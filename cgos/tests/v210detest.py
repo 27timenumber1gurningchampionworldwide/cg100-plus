@@ -59,4 +59,116 @@ for x, got in zip(rows, out + [''] * len(rows)):
 def one(l): return subprocess.run([exe], input=l + '\n', capture_output=True, text=True).stdout.strip()
 check('an error names its line', one('solve 2|x;x+*Y|0|1;1|1|1|1') == 'ERR 1 1', one('solve 2|x;x+*Y|0|1;1|1|1|1'))
 
+#--- the screens, from HOME
+LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0'.split()))
+def words(p):
+    log = re.sub(r'\\x([0-9a-f]{2})', lambda g: chr(int(g.group(1), 16)), p.stderr.decode('latin-1'))
+    last = re.split(r'(?:^|\n)KEY ', log)[-1]
+    out = []
+    for l in last.split('\n'):
+        f = l.split(' ', 3)
+        if f[0] in ('TEXT', 'MATH') and len(f) == 4 and (not out or out[-1] != f[3]): out.append(f[3])
+    return [w.replace('\x0f', 'e').replace('\x87', '-') for w in out]
+def sim(keys, **env):
+    e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
+    e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', **env)
+    p = subprocess.run([SIM + '/build/sim'] + keys.split(), capture_output=True, env=e, timeout=120)
+    return dict(rc=p.returncode, img=p.stdout, t=words(p))
+find = lambda w: 'CATALOG ' + ' '.join('DOT' if c == ' ' else LET[c] for c in w.upper() if c != "'") + ' '
+OPEN = '2 ' + 'DOWN ' * 9 + 'EXE DOWN DOWN DOWN EXE '            # Equation > Differential Equation > Slope Field, Phase Plane
+def first(f, x, y): return OPEN + '%s EXE %s EXE %s EXE EXE ' % (f, x, y)
+def example(n): return OPEN + 'TOOLS EXE ' + ('DOWN ' * (n - 1) + 'EXE ' if n > 5 else '%d ' % n) + 'NEXTTAB '
+XMY, YY = 'XTT MINUS ALPHA MINUS', 'ALPHA MINUS SQUARE'         # x-y, y^2
+JOBS = {
+    'trace': first(XMY, 0, 1) + 'TOOLS 1 2 EXE', 'exact': first(XMY, 0, 1) + 'TOOLS 3', 'euler': first(XMY, 0, 1) + 'TOOLS 4',
+    'heun': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 2', 'mid': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 3', 'rk4': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 4',
+    'step': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 2 DOT 2 5 EXE', 'working': first(XMY, 0, 1) + 'TOOLS 4 DOWN DOWN OK',
+    'pole': first(YY, 0, 1), 'poletable': first(YY, 0, 1) + 'TOOLS 4' + ' DOWN' * 12, 'none': first('SIN XTT SQUARE PLUS ALPHA MINUS SQUARE RPAR', 0, 1) + 'TOOLS 3',
+    'damped': example(4) + 'TOOLS 5', 'phase4': example(4) + 'TOOLS 3 TOOLS', 'prey': example(7) + 'TOOLS 5', 'coupled': example(9) + 'TOOLS 6',
+    'coupledpoint': example(9) + 'TOOLS 5', 'modify': example(6) + 'TOOLS 3 RIGHT RIGHT', 'modifytools': example(6) + 'TOOLS 3 TOOLS',
+    'epidemic': example(10) + 'TOOLS', 'empty': OPEN + 'NEXTTAB', 'syntax': first('XTT PLUS MUL 2', 0, 1), 'cooling': example(2) + 'TOOLS 6',
+}
+SEARCH = {'slope field': 'Slope Field  Equation', 'tangent field': 'Slope Field  Equation', 'direction field': 'Slope Field  Equation', 'phase plane': 'Phase Plane  Equation',
+    'predator prey': 'Phase Plane  Equation', 'epidemic': 'Examples  Slope Field', 'heun': 'Numerical Methods  Slope Field', 'runge kutta': 'Numerical Methods  Slope Field',
+    "euler's method": "Further: Euler's Method  Question", 'differential equation': 'Differential Equation  Equation'}
+JOBS.update({'find ' + w: find(w) for w in SEARCH})
+JOBS['open'] = find('slope field') + 'OK'
+with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '6'))) as p:
+    R = dict(zip(JOBS, p.map(sim, JOBS.values())))
+    gone = dict(zip(SEARCH, p.map(lambda w: sim(find(w), SIM_NOPART='diff'), SEARCH)))
+    plain = list(p.map(lambda a: sim(OPEN, **a), ({'SIM_VANILLA': '1'}, {'SIM_VANILLA': '1', 'SIM_NOPART': 'diff'})))
+for n, r in R.items(): check('%s: no fault' % n, r['rc'] == 0 and r['img'])
+from math import exp, cos, sin, sqrt
+def sig(v, n=6): return float('%.*g' % (n, v))
+def table(name):                        # the rows on the screen as numbers (None: ERROR)
+    t = R[name]['t']
+    v = [None if x == 'ERROR' else float(x) for x in t[t.index('Error') + 1:] if re.match(r'(ERROR|-?[\d.]+(e-?\d+)?)$', x)]
+    return [v[i:i + 4] for i in range(0, len(v) - 3, 4)]
+def words2(name): return ' | '.join(R[name]['t'])
+def rows_are(name, h, ys, y):           # x, the method's y, the exact y, the error
+    got = R[name]['t']
+    t = got[got.index('Error') + 1:]
+    # (two equal words after each other were logged as one: put against the whole row's text)
+    want = []
+    for i, v in enumerate(ys):
+        for w in (i * h, v, y(i * h), abs(v - y(i * h))): want.append(w)
+    g = [float(x) for x in t if re.match(r'-?[\d.]+(e-?\d+)?$', x)]
+    w2 = []
+    for k, w in enumerate(want):
+        w = sig(w, 3) if k % 4 == 3 else sig(w)
+        if not w2 or w2[-1] != w: w2.append(w)
+    n = len(g)
+    check('%s: the table' % name, n >= 16 and len(w2) >= n and all(abs(a - b) < 2e-6 * (1 + abs(b)) for a, b in zip(g, w2)), '%s, wanted %s' % (g, w2))
+f = lambda x, y: x - y
+Y = lambda x: x - 1 + 2 * exp(-x)        # (Y' = 1-2e^-x = x-Y, Y(0) = 1)
+check('its exact solution, by substitution', all(abs((Y(x + 1e-5) - Y(x - 1e-5)) / 2e-5 - f(x, Y(x))) < 1e-8 for x in (0, 1, 2.5)) and Y(0) == 1)
+def method(m, h, n):
+    y = [1.0]
+    for i in range(n):
+        x, a = i * h, y[-1]
+        k1 = h * f(x, a)
+        if m == 'euler' or (m == 'mid' and not i): y.append(a + k1)
+        elif m == 'mid': y.append(y[-2] + 2 * k1)
+        elif m == 'heun': y.append(a + (k1 + h * f(x + h, a + k1)) / 2)
+        else:
+            k2 = h * f(x + h / 2, a + k1 / 2); k3 = h * f(x + h / 2, a + k2 / 2); k4 = h * f(x + h, a + k3)
+            y.append(a + (k1 + 2 * k2 + 2 * k3 + k4) / 6)
+    return y
+for m in ('euler', 'heun', 'mid'): rows_are(m, .1, method(m, .1, 6), Y)
+rows_are('step', .25, method('euler', .25, 6), Y)
+check('rk4: four figures of the error are gone', all(abs(a - b) < 1e-6 for a, b in zip(method('rk4', .1, 6), map(Y, (0, .1, .2, .3, .4, .5, .6)))) and '0.909675' in R['rk4']['t'], words2('rk4'))
+check('trace: x, y and the slope', all(w in R['trace']['t'] for w in ('x=2', 'y=%.6g' % Y(2), 'dy/dx=%.6g' % f(2, Y(2)))), words2('trace'))
+check('the exact solution comes with its Working', R['exact']['t'][0] == 'Working: Exact Solution' and 'Integrating factor' in words2('exact'), words2('exact'))
+check('one it can\'t solve says so', 'No exact solution' in words2('none'), words2('none'))
+s = lambda n: '\xe5' + chr(0xd0 + n)
+t = ''.join(R['working']['t'])          # (its digits were logged one by one)
+check('the Working of a step', t.startswith("Working: Euler's Method") and 'f(0.1, 0.9)=-0.8' in t and '=0.9+0.1\xa9(-0.8)' in t and t.endswith('=0.82'), t)
+check('a pole is named', 'Goes to infinity near x=1' in R['pole']['t'], words2('pole'))
+t = R['poletable']['t']
+check('... and beyond it the table has no exact values', t.count('ERROR') >= 1 and t[t.index('1.1') + 2] == 'ERROR' and '-10' not in t, words2('poletable'))
+# y''=-0.4y'-4y, y(0)=1, y'(0)=0
+w = sqrt(4 - .04)
+D = lambda x: exp(-.2 * x) * (cos(w * x) + .2 / w * sin(w * x))
+d1 = lambda x, h=1e-4: (D(x + h) - D(x - h)) / (2 * h)
+check('damped: by substitution', all(abs((D(x + 1e-4) - 2 * D(x) + D(x - 1e-4)) / 1e-8 + .4 * d1(x) + 4 * D(x)) < 1e-5 for x in (.5, 2, 5)))
+y = [1, 1 + .1 ** 2 / 2 * -4]           # the first step: y+hy'+h^2/2 y''
+for i in range(5): y.append((2 * y[-1] - y[-2] + .2 * .1 * y[-2] - .04 * y[-1]) / (1 + .02))         # (y+ -2y+y-)/h^2 = -0.4(y+ -y-)/2h-4y
+rows_are('damped', .1, y, D)
+check('predator and prey: (c/d, a/b) is a centre', all(x in R['prey']['t'] for x in ('Centre', 'x=3', 'y=2')) and 'Eigenvalues 0.866025i, -0.866025i' in words2('prey'), words2('prey'))
+check('coupled: a stable spiral', all(x in R['coupledpoint']['t'] for x in ('Stable Spiral', 'x=0', 'y=0')) and '-0.5+2i' in words2('coupledpoint'), words2('coupledpoint'))
+check('... solved with its Working', R['coupled']['t'][0] == 'Working: Exact Solution' and 'cos' in words2('coupled'), words2('coupled'))
+check('Phase Plane\'s TOOLS', all(x in R['phase4']['t'] for x in ('Against x', 'Equilibrium Points')), words2('phase4'))
+check('a slider moves a letter', 'Step=0.1' in R['modify']['t'] and '=1.2' in R['modify']['t'], words2('modify'))
+check('... its TOOLS have no Copy', R['modifytools']['t'][-4:] == ['Tools', 'Zoom', 'Pan', 'Slider Range'], words2('modifytools'))
+check('three equations: nothing that is for two', 'Phase Plane' in words2('epidemic') and 'Equilibrium Points' not in words2('epidemic') and 'Exact Solution' not in words2('epidemic'), words2('epidemic'))
+check('an example has a window of its own', all(x in R['cooling']['t'] for x in ('View Window', '-2', '12')), words2('cooling'))
+check('nothing typed: it says so', R['empty']['t'][-2:] == ['Type dy/dx', 'first'], words2('empty'))
+check('what can\'t be read: Syntax ERROR', 'Syntax ERROR' in words2('syntax'), words2('syntax'))
+for w, row in SEARCH.items():
+    t = R['find ' + w]['t']
+    check('found by "%s"' % w, row in t[1:3], t)
+    check('... not without its part', not any(x.endswith('Slope Field') or x.startswith(('Slope Field', 'Phase Plane')) for x in gone[w]['t']), gone[w]['t'])
+check('the search opens it', R['open']['t'][:2] == ['Slope Field', 'Type:'] or 'Slope Field' in R['open']['t'], words2('open'))
+check('with the + off nothing of it is there', plain[0]['img'] == plain[1]['img'] and 'Slope' not in ' '.join(plain[0]['t']))
+
 print('passed %d of %d' % (passed, total))

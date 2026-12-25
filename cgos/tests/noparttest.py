@@ -15,7 +15,7 @@ def check(name, ok, info=''):
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
 MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2 = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps'
 FURTH = 'furth'
-ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2))
+ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, 'diff', APP2))
 def run(keys, no='', board=0, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_BOARD=str(board), **env)
@@ -96,6 +96,17 @@ a, b, c = run('HOME 0 UP'), run('HOME 0 UP', DISC), run('HOME 0 UP', CS)
 check("Discrete not installed: not in Question's list", 'Further: Discrete, Decision' in a['t'] and not any('Discrete, Dec' in x for x in b['t'] + c['t']) and 'Further: Explain, Mechanics' in b['t'], j(b))
 a, b = run(find('TURING')), run(find('TURING'), DISC)
 check('... Computer Science without it is as with it', a['img'] == b['img'] and run(find('HASH TABLE') + ['OK'], DISC)['img'] == run(find('HASH TABLE') + ['OK'])['img'])
+
+#--- Slope Field: a row of Equation > Differential Equation and of the search; it works things out with the symbolic maths
+DE = 'HOME 2 ' + 'DOWN ' * 9 + 'EXE'
+a, b = run(DE), run(DE, 'diff')
+check("Slope Field not installed: not in Equation's list", 'Slope Field, Phase Plane' in a['t'] and b['rc'] == 0 and not any('Slope' in x for x in b['t']) and [x for x in a['t'] if 'Slope' not in x] == b['t'], j(b))
+check('... the other differential equations are as with it', run(DE + ' EXE', 'diff')['img'] == run(DE + ' EXE')['img'])
+for w, name in (('SLOPE FIELD', 'Slope Field'), ('PHASE PLANE', 'Phase Plane')):
+    a, b = run(find(w)), run(find(w), 'diff')
+    check('%s: in the search with it, not without' % w, any(name in x for x in a['t'][1:]) and b['rc'] == 0 and not any(name in x for x in b['t'][1:]), j(b))
+r = run(find('SLOPE FIELD') + ['OK'], MATHS)
+check('... without A-level Maths: no crash', r['rc'] == 0, j(r))
 
 #--- Geometry and Financial: apps of Casio's that are in a part of their own (V200KIN173)
 for k, name in (('EXP', 'Financial'), ('COMMA', 'Geometry')):

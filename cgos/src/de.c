@@ -213,7 +213,7 @@ bool de_text(char const *s, expr_t *e)
         int k = 0;
         while(k < 3 && strncmp(s, tk[k].s, strlen(tk[k].s))) k++;
         if(k < 3) { m2_insert_char(&c, tk[k].code); s += strlen(tk[k].s); continue; }
-        char one[2] = { *s == 'x' ? '\x90' : *s, 0 };
+        char one[2] = { *s == 'x' ? '\x90' : *s == '*' ? '\xA9' : *s, 0 };
         m2_insert_string(&c, one);
         s++;
     }
@@ -383,8 +383,8 @@ static example_t const ex[] = {
     { "Newton's Law of Cooling", DE_FIRST, 0, { "-A(Y-B)" }, "0,90", NULL, "A0.2 B20" },
     { "Logistic Growth", DE_FIRST, 0, { "AY(1-Y/B)" }, "0,1", NULL, "A0.8 B10" },
     { "Damped Oscillation", DE_SECOND, 0, { "-AD-BY" }, "1,0", "20", "A0.4 B4" },
-    { "Forced Oscillation", DE_SECOND, 0, { "-AD-BY+Ccos(x)" }, "0,0", "40", "A0.2 B1.5 C1" },
-    { "Pendulum", DE_SECOND, 1, { "-Asin(Y)-BD" }, "2,0", "20", "A1 B0.2" },
+    { "Forced Oscillation", DE_SECOND, 0, { "-AD-BY+C*cos(x)" }, "0,0", "40", "A0.2 B1.5 C1" },
+    { "Pendulum", DE_SECOND, 1, { "-A*sin(Y)-BD" }, "2,0", "20", "A1 B0.2" },
     { "Predator and Prey", DE_TWO, 1, { "Ax-BxY", "-CY+DxY" }, "2,1;4,1", "20", "A1 B0.5 C0.75 D0.25" },
     { "Competing Species", DE_TWO, 1, { "x(3-x-AY)", "Y(2-x-Y)" }, "0.5,1;1,0.5", "20", "A2" },
     { "Coupled Equations", DE_TWO, 1, { "Ax+BY", "Cx+DY" }, "1,0", "10", "A-0.5 B2 C-2 D-0.5" },

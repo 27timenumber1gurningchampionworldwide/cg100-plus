@@ -123,6 +123,7 @@ hs_row_t const hs_rows[] = {
     /* V210DE: differential equations drawn */
     { "Slope Field  Equation", "tangent direction field isocline solution curve", HS_DIFF, 0, DEW_FIRST, 0 },
     { "Phase Plane  Equation", "portrait trajectory equilibrium predator prey spiral saddle", HS_DIFF, 0, DEW_PHASE, 0 },
+    { "Numerical Methods  Slope Field", "euler improved heun midpoint runge kutta rk4 step table", HS_DIFF, 0, DEW_FIRST, 0 },
     { "Examples  Slope Field", "epidemic sir pendulum oscillation oscillator cooling logistic competing species", HS_DIFF, 0, DEW_EXAMPLES, 0 },
 };
 int const hs_nrows = (int)(sizeof hs_rows / sizeof *hs_rows);

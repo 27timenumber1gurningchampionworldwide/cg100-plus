@@ -284,7 +284,11 @@ bool de_go(de_sys_t const *s, de_path_t *p, int steps)
         /* near a pole the steps shrink and y goes on growing; where only the slope is infinite, y doesn't */
         if(p->h > 1e-5 * p->range) p->near = 0;
         else if(!p->near && p->h < 1e-6 * p->range) p->near = fmax(big, 1e-6);
-        if(p->near && big > 1000 * p->near) p->stop = DE_INF;
+        double tall = 0;
+        for(int i = 0; i < s->n; i++) tall = fmax(tall, fabs(p->y[i]));
+        if(!p->near || big < 30 * p->near) p->rate = 0;
+        else if(!p->rate) p->rate = steep / tall;
+        if(p->near && big > 1000 * p->near && steep > 1.5 * p->rate * tall) p->stop = DE_INF;
         else if(p->h < least) p->stop = p->near && big > 3 * p->near ? DE_INF : nan_last && steep * p->range < 1e6 * (1 + big) ? DE_NONE : DE_STEEP;
         else if(p->steps >= DE_STEPS) p->stop = DE_STIFF;
     }

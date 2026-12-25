@@ -45,6 +45,7 @@ solve(0, '-sqrt(Y)', lambda x, y: [-sqrt(max(y, 0))], 0, [1], 6, [1, 1.9], 'none
 # stiff: one it can do, one it says it can't
 solve(0, '-1000*(Y-cos(x))', lambda x, y: [-1000 * (y - cos(x))], 0, [0], 3, [1, 2.5], stiff=True)
 print('solve 0|-100000*Y|0|1|6|6|5\tstiff\t')
+print('solve 0|-1000000*(Y-cos(x))|0|3|-6.3|12.6|-5\tbig\t')
 print('solve 0|ln(-1-x^(2))|0|1|6|6|5\tnone\t')
 solve(1, '-Y-0.2D+cos(x)', lambda x, y, d: [d, -y - .2 * d + cos(x)], 0, [1, 0], 20, [5, 20])
 solve(1, '5*(1-Y^(2))*D-Y', lambda x, y, d: [d, 5 * (1 - y * y) * d - y], 0, [2, 0], 20, [5, 20], tol=1e-5)

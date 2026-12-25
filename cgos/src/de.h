@@ -39,7 +39,8 @@ typedef struct {
     double end, range;                  /* where it is to end; what the longest step is taken from */
     double t, h, y[DE_MAX], f[DE_MAX], tol[DE_MAX];
     int steps;
-    double near;                        /* how large it was when the steps got tiny: a pole grows on from there */
+    double near, rate;                  /* how large it was when the steps got tiny: at a pole it grows on from there; and y'/y a little
+                                           later: at a pole that grows too (where it stays the same it is only a fast exponential) */
     double at;                          /* where it stopped */
 } de_path_t;
 #define DE_STEPS 6000
