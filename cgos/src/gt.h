@@ -194,6 +194,7 @@ void gt_pointer_move(int k, int *col, int *row);     /* the arrows, and the numb
 bool gt_ask_x(char const *label, double *v, int first, void (*under)(void));
 uint32_t gt_picture_key(void);      /* V110AUDITGRAPH: what the graph is drawn from (not a ∫dx's shading) */
 bool gt_modify_run(void);           /* false: no formula on has a letter */
+extern uint32_t gt_mod_letters;     /* V210DE: Modify's letters when it isn't the rows' (Slope Field): the curves are gt_data_draw's */
 typedef struct { bool on, prev, fast; int fi; double old[26]; } gt_modify_t;     /* fi: the one graph, or -1; fast: V110SLIDER (gt_graph.c) */
 bool gt_moves(int i);                  /* V110SLIDER: a y= graph on with a letter or another graph in it */
 bool gt_memo(bool on);                 /* V110SLIDER: gt_eval keeps the formula's text (as a curve does); the old setting back */

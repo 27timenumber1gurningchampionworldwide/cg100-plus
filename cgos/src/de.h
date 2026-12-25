@@ -39,6 +39,7 @@ typedef struct {
     double end, range;                  /* where it is to end; what the longest step is taken from */
     double t, h, y[DE_MAX], f[DE_MAX], tol[DE_MAX];
     int steps;
+    double near;                        /* how large it was when the steps got tiny: a pole grows on from there */
     double at;                          /* where it stopped */
 } de_path_t;
 #define DE_STEPS 6000
@@ -54,9 +55,10 @@ typedef struct { double x, y, tr, det; int type; } de_point_t;
 int de_points(de_sys_t const *s, double const *win, de_point_t *p, int max);
 extern char const *const de_point_name[7];
 
-/* The methods of a table: one step of h */
-enum { DE_EULER, DE_HEUN, DE_MID, DE_RK4, DE_METHODS };
-double de_method(de_sys_t const *s, int m, double x, double y, double h, double *k);    /* k[4]: the slopes used */
+/* The methods of a table (DE_SECDER: Second Order's) */
+enum { DE_EULER, DE_HEUN, DE_MID, DE_RK4, DE_SECDER };
+void de_table(de_sys_t const *s, int m, double x, double y0, double d0, double h, int n, double *y, double *k);
+bool de_compile_tree(de_prog_t *p, int kind, uint16_t tree);        /* a cx */
 
 //--- de.c: what is typed --------------------------------------------------------------------
 #define DE_STARTS 8
@@ -84,7 +86,21 @@ extern int de_ncv;
 extern double de_t0, de_t1;             /* the time the curves of the other kinds cover */
 void de_graph_new(bool fit);            /* de_sys and the starts are new; fit: a window that shows them */
 void de_graph_free(void);
+bool de_letters_moved(void);            /* de_let brought up to date; true: one had another value */
+void de_line_up(double a, double b);    /* every curve worked out from a to b (First Order), or its whole time */
 void de_graph_tab(void);                /* its keys, until Setup or HOME */
 void de_window(int view, double *w, bool set);      /* the View Windows, for the record and the examples */
 extern int de_view;                     /* 0: against x or the time, 1: the phase plane */
 char const *de_name(int kind, int i);   /* the unknowns: y, dy/dx; x, y, z */
+
+//--- de_exact.c: the exact solution beside a curve --------------------------------------------
+extern int de_ex;                       /* the curve it goes with, or -1: none */
+void de_ex_drop(void);
+bool de_exact(int i, bool show, void (*behind)(void));      /* find curve i's; show: its Working, or that there is none */
+bool de_exact_at(double t, double *y);  /* its value (Second Order: and dy/dx); false: only an equation with y in it */
+void de_rows_view(char const *title, expr_t *top, expr_t **rows, int n);        /* the Working viewer; frees them */
+
+//--- de_table.c: the numerical methods --------------------------------------------------------
+extern int de_method_on;                /* the method and the step: kept in the record */
+extern double de_h;
+void de_table_run(int i, void (*behind)(void));     /* from curve i's start */

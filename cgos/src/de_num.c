@@ -237,6 +237,7 @@ static bool keep(de_sys_t const *s, de_path_t *p)
 void de_start(de_sys_t const *s, de_path_t *p, double t, double const *y, double end, double range)
 {
     p->n = p->steps = 0;
+    p->near = 0;
     p->stop = DE_GOING;
     p->end = end; p->range = range; p->t = p->at = t;
     double big = 0;
@@ -280,8 +281,11 @@ bool de_go(de_sys_t const *s, de_path_t *p, int steps)
             if(last) { p->stop = DE_END; break; }
             if(big > 1e100) { p->stop = DE_BIG; break; }
         }
-        if(p->h < 1e-7 * p->range && big > 1e6) p->stop = DE_INF;
-        else if(p->h < least) p->stop = nan_last && steep * p->range < 1e6 * (1 + big) ? DE_NONE : DE_STEEP;
+        /* near a pole the steps shrink and y goes on growing; where only the slope is infinite, y doesn't */
+        if(p->h > 1e-5 * p->range) p->near = 0;
+        else if(!p->near && p->h < 1e-6 * p->range) p->near = fmax(big, 1e-6);
+        if(p->near && big > 1000 * p->near) p->stop = DE_INF;
+        else if(p->h < least) p->stop = p->near && big > 3 * p->near ? DE_INF : nan_last && steep * p->range < 1e6 * (1 + big) ? DE_NONE : DE_STEEP;
         else if(p->steps >= DE_STEPS) p->stop = DE_STIFF;
     }
     if(p->stop > DE_END && p->n && de_node(s, p, p->n - 1)[0] != p->t && p->stop != DE_NOMEM) keep(s, p);
@@ -376,17 +380,58 @@ int de_points(de_sys_t const *s, double const *w, de_point_t *p, int max)
 
 //--- the methods of a table -----------------------------------------------------------------
 
-double de_method(de_sys_t const *s, int m, double x, double y, double h, double *k)
+/* As the A-level Further Maths papers have them (AQA 7367, Edexcel's FP1): the midpoint formula goes from the value before
+   last, so its first step is Euler's; so does the second derivative's, whose first step is y0 + h y0' + h^2/2 y0''.
+   y[0..n]: the values; k: where the last step's own numbers go (k1.. of the improved method and Runge-Kutta, times h) */
+void de_table(de_sys_t const *s, int m, double x, double y0, double d0, double h, int n, double *y, double *k)
 {
-    de_prog_t const *f = &s->f[0];
-    double u;
-    k[0] = de_run1(f, x, &y);
-    k[1] = k[2] = k[3] = 0;
-    if(m == DE_EULER) return y + h * k[0];
-    if(m == DE_HEUN) { u = y + h * k[0]; k[1] = de_run1(f, x + h, &u); return y + h * (k[0] + k[1]) / 2; }
-    u = y + h / 2 * k[0]; k[1] = de_run1(f, x + h / 2, &u);
-    if(m == DE_MID) return y + h * k[1];
-    u = y + h / 2 * k[1]; k[2] = de_run1(f, x + h / 2, &u);
-    u = y + h * k[2]; k[3] = de_run1(f, x + h, &u);
-    return y + h * (k[0] + 2 * k[1] + 2 * k[2] + k[3]) / 6;
+    y[0] = y0;
+    for(int i = 0; i < n; i++) {
+        double a = x + i * h, b = y[i];
+        double const *q = &b;
+        for(int j = 0; j < 4; j++) k[j] = 0;
+        if(m == DE_SECDER) {
+            double v[DE_MAX] = { b, d0, 0 };
+            de_prog_t const *f = &s->f[1];
+            if(!i) { k[0] = de_run1(f, a, v); y[1] = b + h * d0 + h * h / 2 * k[0]; continue; }
+            /* D there is (next - last) / 2h: with D in the equation the next value is on both sides; two tries and the line
+               through them solve it when D is only multiplied by something, a few more when not */
+            double last = y[i - 1], u0 = 2 * b - last, u1 = 0, g0 = 0, u = u0;
+            for(int t = 0; t < 30; t++) {
+                v[1] = (u - last) / (2 * h);
+                k[0] = de_run1(f, a, v);
+                double g = 2 * b - last + h * h * k[0] - u;
+                if(!(s->f[1].uses & 4)) { u += g; break; }
+                if(!isfinite(g)) { u = NAN; break; }
+                if(fabs(g) <= 1e-15 * (1 + fabs(u))) break;
+                if(!t) { u1 = u; g0 = g; u = u + g; continue; }
+                double d = (g - g0) / (u - u1);
+                u1 = u; g0 = g;
+                if(!d || !isfinite(d)) break;
+                u -= g / d;
+                if(fabs(u - u1) <= 1e-15 * (1 + fabs(u))) break;
+            }
+            y[i + 1] = u;
+            continue;
+        }
+        de_prog_t const *f = &s->f[0];
+        double u;
+        k[0] = h * de_run1(f, a, q);
+        if(m == DE_EULER || (m == DE_MID && !i)) { y[i + 1] = b + k[0]; continue; }
+        if(m == DE_MID) { y[i + 1] = y[i - 1] + 2 * k[0]; continue; }
+        if(m == DE_HEUN) { u = b + k[0]; k[1] = h * de_run1(f, a + h, &u); y[i + 1] = b + (k[0] + k[1]) / 2; continue; }
+        u = b + k[0] / 2; k[1] = h * de_run1(f, a + h / 2, &u);
+        u = b + k[1] / 2; k[2] = h * de_run1(f, a + h / 2, &u);
+        u = b + k[2]; k[3] = h * de_run1(f, a + h, &u);
+        y[i + 1] = b + (k[0] + 2 * k[1] + 2 * k[2] + k[3]) / 6;
+    }
+}
+
+/* a solution's right-hand side, for the exact curve; false: something in it can't be worked out */
+bool de_compile_tree(de_prog_t *p, int kind, uint16_t tree)
+{
+    memset(p, 0, sizeof *p);
+    bad_why = deep = 0;
+    comp(p, kind, tree, 0);
+    return !bad_why;
 }

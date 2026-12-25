@@ -52,6 +52,7 @@ static uint16_t colour(int i) { static uint8_t const c[4] = { 1, 2, 4, 3 }; retu
 
 static void draw_data(void);
 static void draw_over(void);
+static void draw_exact(void);
 static bool auto_range(double *w);
 
 static void draw_tabs(void) { conic_tabs(3); }
@@ -108,7 +109,7 @@ static void curve_start(de_curve_t *c, double a, double b)
     de_start(&de_sys, &c->p[1], c->t, c->y, fmin(a, c->t), b - a);
 }
 /* the letters as they are now: a slider moved one, and every curve is another */
-static bool letters_moved(void)
+bool de_letters_moved(void)
 {
     uint32_t all = 0;
     bool moved = false;
@@ -122,7 +123,8 @@ static bool letters_moved(void)
 /* every curve from a to b (First Order), or its whole time; AC stops it between two steps */
 static void work_out(double a, double b)
 {
-    bool again = letters_moved();
+    bool again = de_letters_moved();
+    if(again) de_ex_drop();
     for(int i = 0; i < de_ncv; i++) {
         de_curve_t *c = &de_cv[i];
         if(again || !(c->p[0].n || c->p[0].stop)) curve_start(c, a, b);
@@ -141,6 +143,8 @@ static void work_out(double a, double b)
         }
     }
 }
+
+void de_line_up(double a, double b) { work_begin(); work_out(a, b); work_end(); }
 
 /* where a point of a curve is on the graph: component j against the time, or the phase plane */
 static void place(double t, double const *y, int j, double *px, double *py)
@@ -239,6 +243,7 @@ static void draw_data(void)
         else if(de_sys.kind) for(int j = 0; j < (de_sys.kind == DE_SECOND ? 1 : de_sys.n); j++) draw_path(&c->p[0], j, colour(j));
         else for(int k = 0; k < 2; k++) draw_path(&c->p[k], 0, colour(i));
     }
+    draw_exact();
 }
 
 /* why a curve ended before the edge, in plain words; false: it didn't */
@@ -264,7 +269,36 @@ static bool stopped(de_path_t const *p, bool back, char *t, int size)
     }
     return true;
 }
+/* the exact solution over its curve, in dashes, and only as far as the curve goes: beyond a pole it is another solution */
+static void draw_exact(void)
+{
+    if(de_ex < 0) return;
+    de_curve_t const *c = &de_cv[de_ex];
+    double y[DE_MAX] = { 0, 0, 0 }, a = c->t, b = c->t, sx, sy;
+    if(c->p[0].n) b = de_node(&de_sys, &c->p[0], c->p[0].n - 1)[0];
+    if(c->p[1].n) a = de_node(&de_sys, &c->p[1], c->p[1].n - 1)[0];
+    if(!de_sys.kind) { a = fmax(a, gt_frac_x(PX0)); b = fmin(b, gt_frac_x(PX1)); }
+    for(int j = 0; j < (phase() || de_sys.kind < DE_TWO ? 1 : de_sys.n); j++) {
+        bool smooth = gt_ln_begin(OS_BLACK, GT_BROKEN), pen = false;
+        int lx = 0, ly = 0, s = 0;
+        for(int i = 0; i <= 250 && !work_stop(); i++) {
+            double t = a + (b - a) * i / 250;
+            if(!de_exact_at(t, y)) { pen = false; if(smooth) ln_lift(); continue; }
+            place(t, y, j, &sx, &sy);
+            if(smooth) ln_to(sx, sy);
+            else {
+                int px = (int)round(sx), py = (int)round(sy);
+                if(pen && abs(py - ly) < 2000) gt_step(s++, lx, ly, px, py, OS_BLACK, GT_BROKEN);
+                lx = px; ly = py;
+            }
+            pen = true;
+        }
+        if(smooth) ln_end();
+    }
+}
+
 static bool tracing;
+static int cur;                         /* the curve looked at last: Exact Solution and the table are about it */
 
 /* over the picture: the starting points, and why a curve stops short */
 static void draw_over(void)
@@ -345,7 +379,7 @@ static bool auto_range(double *w)
         a = fmin(a, lo); b = fmax(b, hi);
     }
     if(phase() && de_sys.kind == DE_SECOND && !spread(1, &a, &b)) return false;
-    side(s, a - (b - a) * 0.08, b);         /* (the tab bar lies over the lowest rows) */
+    side(s, a - (b - a) * 0.16, b);         /* (the tab bar lies over the lowest rows) */
     w[2] = s[0]; w[3] = s[1];
     return true;
 }
@@ -369,6 +403,7 @@ static void fit(int v)
         w[0] = floor((a - wide / 10) / w[2]) * w[2]; w[1] = w[0] + ceil(wide / w[2]) * w[2];
     }
     enter();
+    g[0] = gt_xmin; g[1] = gt_xmax;         /* (First Order: auto_range leaves the x's as they are) */
     if(auto_range(g)) {
         gt_xmin = g[0]; gt_xmax = g[1]; gt_ymin = g[2]; gt_ymax = g[3];
         if(de_sys.kind) gt_xscl = nice(g[1] - g[0]);
@@ -382,6 +417,8 @@ void de_graph_new(bool f)
 {
     for(int v = 0; v < 26; v++) de_let[v] = vars_alpha_d(v);
     gt_data_key++;
+    de_ex = -1;
+    cur = 0;
     full = false;
     gt_sketch_clear();
     if(!f) return;
@@ -407,9 +444,9 @@ static void say(int x, int y, uint16_t c, char const *name, double v)
 /* First Order and against the time: a column at a time; the phase plane: along the curve by its time */
 static void trace(void)
 {
-    int i = 0, j = 0, each = phase() || !de_sys.kind || de_sys.kind == DE_SECOND ? 1 : de_sys.n;
+    int i = cur < de_ncv ? cur : 0, j = 0, each = phase() || !de_sys.kind || de_sys.kind == DE_SECOND ? 1 : de_sys.n;
     if(!de_ncv) { popup_message("No curve yet", "Pick a starting point", gt_behind_graph); return; }
-    double t = de_cv[0].t, dt = (de_t1 - de_t0) / 120, px = (gt_xmax - gt_xmin) / (GX1 - GX0);
+    double t = de_cv[i].t, dt = (de_t1 - de_t0) / 120, px = (gt_xmax - gt_xmin) / (GX1 - GX0);
     tracing = true;
     key_wait_release();
     while(!de_home) {
@@ -466,7 +503,7 @@ static void trace(void)
         }
         if(k == K_UP || k == K_DOWN) {
             int n = de_ncv * each, at = (i * each + j + (k == K_DOWN ? 1 : n - 1)) % n;
-            i = at / each; j = at % each;
+            cur = i = at / each; j = at % each;
         }
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
         if(popup_value_key(k) && k != K_PLUS) {
@@ -495,6 +532,7 @@ static void add_start(double x, double y)
         if(d->st[i][j]) conic_value_expr(d->st[i][j], v[j]);
     }
     d->nst = i + 1;
+    cur = de_ncv;
     de_curve_t *c = &de_cv[de_ncv++];
     memset(c, 0, sizeof *c);
     c->t = de_sys.kind ? de_t0 : v[0];
@@ -529,7 +567,7 @@ static void points(void)
 {
     de_point_t p[12];
     double w[4] = { gt_xmin, gt_xmax, gt_ymin, gt_ymax };
-    letters_moved();
+    de_letters_moved();
     work_begin();
     int n = de_points(&de_sys, w, p, 12), how = work_end(), i = 0;
     if(how) { work_break(how, gt_behind_graph); return; }
@@ -568,14 +606,22 @@ static void points(void)
 
 //--- the tab --------------------------------------------------------------------------------
 
+static uint32_t letters(void)
+{
+    uint32_t all = 0;
+    for(int i = 0; i < de_sys.n; i++) all |= de_sys.f[i].letters;
+    return all;
+}
+
 static void tools(void)
 {
-    enum { TRACE, START, OTHER, POINTS, WINDOW, ZOOM, PAN };
-    static char const *const name[7] = { "Trace", "New Starting Point", "Phase Plane", "Equilibrium Points", "View Window", "Zoom", "Pan" };
-    popitem_t it[7];
-    int ids[7], n = 0, sel = 0;
-    for(int i = 0; i < 7; i++) {
-        if((i == START && !can_pick()) || (i == OTHER && !de_sys.kind) || (i == POINTS && !(phase() && has_field()))) continue;
+    enum { TRACE, START, MODIFY, OTHER, POINTS, EXACT, TABLE, WINDOW, ZOOM, PAN, ALL };
+    static char const *const name[ALL] = { "Trace", "New Starting Point", "Modify", "Phase Plane", "Equilibrium Points", "Exact Solution", "Numerical Table",
+        "View Window", "Zoom", "Pan" };
+    popitem_t it[ALL];
+    int ids[ALL], n = 0, sel = 0;
+    for(int i = 0; i < ALL; i++) {
+        if((i == EXACT && (!de_ncv || de_sys.kind == DE_THREE)) || (i == TABLE && (!de_ncv || de_sys.kind > DE_SECOND)) || (i == START && !can_pick()) || (i == MODIFY && !letters()) || (i == OTHER && !de_sys.kind) || (i == POINTS && !(phase() && has_field()))) continue;
         it[n] = (popitem_t){ i == OTHER && de_view ? "Against the Time" : name[i], NULL, i == ZOOM ? POP_CHEVRON : 0 };
         if(i == OTHER && de_view && de_sys.kind == DE_SECOND) it[n].label = "Against x";
         ids[n++] = i;
@@ -583,11 +629,14 @@ static void tools(void)
     while((sel = popup_list("Tools", it, n, sel, behind)) >= 0) {
         int t = ids[sel];
         if(t == OTHER) { if(de_ncv || !de_view) de_view = !de_view; else popup_message("Pick a starting", "point first", behind); return; }
+        if(t == EXACT) { de_exact(cur, true, behind); full = true; return; }
+        if(t == TABLE) { de_table_run(cur, behind); de_ex_drop(); full = true; return; }
         enter();
         gt_hold_graph();
         bool done = true;
         if(t == TRACE) trace();
         if(t == START) pick();
+        if(t == MODIFY) { gt_mod_letters = letters(); gt_modify_run(); gt_mod_letters = 0; }
         if(t == POINTS) points();
         if(t == WINDOW) gt_view_window(behind_tool, false);
         if(t == ZOOM) done = gt_zoom_menu(behind);

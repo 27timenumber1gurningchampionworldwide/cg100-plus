@@ -82,7 +82,7 @@ static expr_t *small_of(expr_t const *e)
 {
     int w, up, down;
     m2_measure(e, &w, &up, &down);
-    if(up <= 0 && down <= 24) return NULL;
+    if(up <= 0 && down <= 24 && w <= 190) return NULL;      /* (or too long for its row) */
     expr_t *s = m2_copy(e, NULL, 0);
     if(s) m2_set_small(s);
     return s;
@@ -120,6 +120,10 @@ static void draw_row(int i, int y, int rh, bool sb)
     if(r->type == R_KIND) {
         int x = eq_put(18, my, OSF_MATH, fg, "Type:");
         eq_put(x + 6, my + 3, OSF_MENU, fg, kind_name[de_kind]);
+        if(de_kind == DE_SECOND) {
+            snprintf(t, sizeof t, "%c is dy/dx", m2_shown_letter('D'));
+            eq_put(at_right(358) - os_text_width(OSF_MENU, t), my + 3, OSF_MENU, lit ? fg : GREY, t);
+        }
         return;
     }
     char const *lab = t, *tag = NULL;
@@ -129,7 +133,6 @@ static void draw_row(int i, int y, int rh, bool sb)
     if(r->type == R_T0) lab = de_kind == DE_SECOND ? "x=" : "T=";
     if(r->type == R_END) lab = de_kind == DE_SECOND ? "To x=" : "To T=";
     if(r->type == R_ST) lab = st_label[de_kind][r->b];
-    if(r->type == R_EQN && de_kind == DE_SECOND) tag = "(D is dy/dx)";
     if(r->type == R_T0) tag = "Start";
     if(r->type == R_ST && !r->b) {
         static char s[16];
@@ -319,7 +322,7 @@ void de_pack(void)
 {
     vpack_t w;
     vp_begin(&w, DF_STATE);
-    vp_u8(&w, de_kind); vp_u8(&w, de_view);
+    vp_u8(&w, de_kind); vp_u8(&w, de_view); vp_u8(&w, de_method_on); vp_bytes(&w, &de_h, sizeof de_h);
     for(int v = 0; v < 3; v++) { double g[6]; de_window(v, g, false); vp_bytes(&w, g, sizeof g); }
     for(int k = 0; k < 4; k++) {
         de_in_t *d = &de_in[k];
@@ -346,9 +349,10 @@ static void unpack(void)
     done = true;
     vread_t r;
     if(!vr_begin(&r, VA_APP_DIFF, DF_STATE)) return;
-    int kind = vr_u8(&r), view = vr_u8(&r);
+    int kind = vr_u8(&r), view = vr_u8(&r), method = vr_u8(&r);
+    double h = 0;
     double g[3][6];
-    bool ok = kind < 4 && view < 2;
+    bool ok = kind < 4 && view < 2 && method <= DE_RK4 && vr_bytes(&r, &h, sizeof h) && isfinite(h) && h != 0;
     for(int v = 0; v < 3; v++) {
         ok = vr_bytes(&r, g[v], sizeof g[v]) && ok;
         for(int i = 0; ok && i < 6; i++) ok = isfinite(g[v][i]);
@@ -365,7 +369,7 @@ static void unpack(void)
         for(int i = 0; i < 4; i++) letters[k] |= (uint32_t)vr_u8(&r) << (8 * i);
     }
     if(!ok || !vr_done(&r)) { for(int k = 0; k < 4; k++) { clear_in(&de_in[k]); letters[k] = 0; } return; }
-    de_kind = kind; de_view = view;
+    de_kind = kind; de_view = view; de_method_on = method; de_h = h;
     for(int v = 0; v < 3; v++) de_window(v, g[v], true);
     for(int k = 0; k < 4; k++) changed[k] = false;
 }
@@ -414,7 +418,7 @@ static void fill(int k)
         p += n + (p[n] != 0);
     }
     d->nst = i + 1;
-    double g[6] = { -6.3, 6.3, 1, -3.1, 3.1, 1 };
+    double g[6] = { 100, 112, 1, -3.1, 3.1, 1 };      /* (the start isn't in it: fit() finds one that shows the curve) */
     de_window(de_kind ? 1 + de_view : 0, g, true);
     letters[de_kind] = 0;
     for(char const *p = x->let; *p; ) {
@@ -526,12 +530,13 @@ static void execute(void)
 
 static void tools(void)
 {
-    enum { EXAMPLES, ADD, REMOVE, CLEAR };
-    static char const *const name[4] = { "Examples", "Add Starting Point", "Remove Starting Point", "Clear All" };
+    enum { EXAMPLES, ADD, REMOVE, TABLE, CLEAR, ALL };
+    static char const *const name[ALL] = { "Examples", "Add Starting Point", "Remove Starting Point", "Numerical Table", "Clear All" };
     de_in_t *d = &de_in[de_kind];
-    popitem_t it[4];
-    int ids[4], n = 0;
-    for(int i = 0; i < 4; i++) {
+    popitem_t it[ALL];
+    int ids[ALL], n = 0;
+    for(int i = 0; i < ALL; i++) {
+        if(i == TABLE && de_kind > DE_SECOND) continue;
         if(i == ADD && d->nst >= DE_STARTS) continue;
         if(i == REMOVE && (rows[line].type != R_ST || d->nst < 2)) continue;
         it[n] = (popitem_t){ name[i], NULL, i == EXAMPLES ? POP_CHEVRON : 0 };
@@ -546,6 +551,7 @@ static void tools(void)
         make_rows();
         for(int i = 0; i < nrows; i++) if(rows[i].type == R_ST && rows[i].a == d->nst - 1 && !rows[i].b) line = i;
     }
+    if(r == TABLE && de_ready(de_draw_setup)) { de_table_run(0, de_draw_setup); de_graph_free(); de_pack(); }
     if(r == REMOVE) remove_start(rows[line].a);
     if(r == CLEAR) { clear_in(d); letters[de_kind] = 0; line = 1; off = 0; edited(); }
 }

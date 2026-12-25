@@ -645,11 +645,15 @@ static bool tg_up, tg_ok, tg_pt;
 void shown_letters(expr_t *e)
 {
     if(!e) return;
+    uint16_t was = 0;                   /* (a letter is changed after the next one is read: AD is a and d, not a word's D) */
     for(int i = 0; i < e->n; i++) {
         item_t *t = &e->it[i];
-        if(t->kind == IT_CHAR) { uint16_t k = m2_shown_code(e, i); if(k != t->code) t->code = k; }
+        uint16_t k = t->kind == IT_CHAR ? m2_shown_code(e, i) : 0;
+        if(was) t[-1].code = was;
+        was = k;
         shown_letters(t->a); shown_letters(t->b); shown_letters(t->c); shown_letters(t->d);
     }
+    if(was) e->it[e->n - 1].code = was;
 }
 static void insert_shown(cursor_t *c, expr_t const *e)
 {
@@ -902,7 +906,7 @@ void gt_sketch(int s)
    line of the sketch colour (measured). UP/DOWN pick a letter or the Step, LEFT/RIGHT change the letter by
    the step, a number types a value; BACK leaves. */
 gt_modify_t gt_modify;
-static double mod_step = 1;
+static double mod_step = 1, step_keep;     /* step_keep: V210DE: Graph&Table's own, while Slope Field has another */
 static int mod_sel, mod_n;
 static uint8_t mod_var[8];
 
@@ -925,6 +929,7 @@ static void letters(expr_t const *e, uint32_t *set)
     }
 }
 
+uint32_t gt_mod_letters;
 /* the letters of every y= graph that is on into mod_var; how many graphs
    have any, with the first of them in *first */
 static int find_letters(int *first)
@@ -937,6 +942,7 @@ static int find_letters(int *first)
         if(own && !graphs++) *first = i;
         set |= own;
     }
+    if(gt_mod_letters) { set = gt_mod_letters; graphs = 2; }
     mod_n = 0;
     for(int v = 0; v < 26 && mod_n < 8; v++)
         if((set >> v) & 1) mod_var[mod_n++] = v;
@@ -1000,7 +1006,7 @@ static void sl_save(void)
 {
     vpack_t w;
     vp_begin(&w, 1);
-    vp_d(&w, mod_step);
+    vp_d(&w, gt_mod_letters ? step_keep : mod_step);
     for(int v = 0; v < 26; v++) { vp_d(&w, sl_lo[v]); vp_d(&w, sl_hi[v]); }
     vp_end(&w, VA_APP_SLIDER);
 }
@@ -1361,6 +1367,7 @@ static void change(int v, double d)
     for(int i = 0; i < 26; i++) gt_modify.old[i] = ev_vars[i].d;
     gt_modify.prev = true;
     vars_set_alpha_d(v, d);
+    if(gt_mod_letters) gt_data_key++;
 }
 
 /* Copy (measured): the graph is picked, then the function memory it goes
@@ -1443,11 +1450,12 @@ static void modify_copy(int fi)
 static void gt_modify_tools(int first, int v, void (*under)(void))
 {
     static popitem_t const tl[4] = { { "Copy", NULL, 0 }, { "Zoom", NULL, POP_CHEVRON }, { "Pan", NULL, 0 }, { "Slider Range", NULL, 0 } };
-    int t = 0;
-    while((t = popup_list("Tools", tl, os_extras ? 4 : 3, t, under)) >= 0) {
+    int t = 0, from = gt_mod_letters != 0;      /* (V210DE: no row to copy) */
+    while((t = popup_list("Tools", tl + from, (os_extras ? 4 : 3) - from, t, under)) >= 0) {
+        t += from;
         if(t == 3) sl_range(v, under);
         if(t == 0) modify_copy(first);
-        if(t == 1 && !gt_zoom_menu(under)) continue;
+        if(t == 1 && !gt_zoom_menu(under)) { t -= from; continue; }
         if(t == 2) gt_pan();
         return;
     }
@@ -1467,6 +1475,15 @@ bool gt_modify_run(void)
     gt_modify.prev = false;
     rl.key = 0;
     if(os_extras) { sl_load(); sl_starts(); }
+    step_keep = mod_step;
+    if(gt_mod_letters) {            /* a step that suits the smallest of them: 0.1 for 0.5 */
+        mod_step = 1;
+        for(int i = 0; i < mod_n; i++) {
+            double d = fabs(ev_vars[mod_var[i]].d);
+            while(d > 0 && d < mod_step * 0.9999 && mod_step > 1e-6) mod_step /= 10;
+        }
+        mod_step = gt_clean(mod_step, 1);
+    }
     key_wait_release();
     while(1) {
         modify_screen();
@@ -1507,5 +1524,6 @@ bool gt_modify_run(void)
         }
     }
     gt_modify.on = false;
+    if(gt_mod_letters) mod_step = step_keep;
     return true;
 }

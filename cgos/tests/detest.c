@@ -29,7 +29,7 @@ int main(void)
         int n = split(arg, '|', v, 8), bad;
         bool table = !strcmp(in, "table");
         split(v[1], ';', f, 3);
-        int why = de_compile(&s, table ? DE_FIRST : atoi(v[0]), (char const *const *)f, &bad);
+        int why = de_compile(&s, table ? (atoi(v[0]) == DE_SECDER ? DE_SECOND : DE_FIRST) : atoi(v[0]), (char const *const *)f, &bad);
         if(why) { printf("ERR %d %d\n", why, bad); fflush(stdout); continue; }
         if(!strcmp(in, "solve") && n == 7) {
             double y[3] = { 0 };
@@ -60,8 +60,10 @@ int main(void)
             puts("");
         }
         else if(table) {
-            double x = atof(v[2]), y = atof(v[3]), h = atof(v[4]), k[4];
-            for(int i = 0; i < atoi(v[5]); i++) { y = de_method(&s, atoi(v[0]), x + i * h, y, h, k); printf("%s%.12g", i ? " " : "", y); }
+            double y[40], k[4], d = 0;                      /* (y;y' for the second derivative's) */
+            if(split(v[3], ';', w, 2) > 1) d = atof(w[1]);
+            de_table(&s, atoi(v[0]), atof(v[2]), atof(w[0]), d, atof(v[4]), atoi(v[5]), y, k);
+            for(int i = 1; i <= atoi(v[5]); i++) printf("%s%.12g", i > 1 ? " " : "", y[i]);
             puts("");
         }
         fflush(stdout);
