@@ -1135,6 +1135,7 @@ static cgrow_t const cg_all[] = {
     { "Style", PG_OFF, CK_LIST, SI_OFFANIM },
     { "Effect", PG_OFF, CK_LIST, SI_OFFFX },
     { "My Subjects", PG_CG, CK_PAGE, SI_SUBJ },                 /* V200SUBJ (subject.c) */
+    { "CAS on HOME", PG_CG, CK_TOG, SI_CASHOME },               /* V210CAS (cw_app.c) */
     { "Level", PG_CG, CK_LIST, SI_LEVEL },
     { NULL, PG_CG, CK_LINE, 0 },        /* what Advanced adds (advanced.c): only when it adds something */
 };

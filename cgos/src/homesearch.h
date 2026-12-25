@@ -26,6 +26,7 @@ enum { HS_APP,          /* a: the app (apps.h, HOME order) */
        HS_CALCF,        /* Calculate's TOOLS form a, row b (xq_calc_form; an answer OK'd goes to Calculate) */
        HS_DB,           /* Database: a 0 the Periodic Table, 1 the Physical Constants, 2 My files */
        HS_LINK,         /* V200KINFIX: Link (usblink.h link_run's go) */
+       HS_CAS,          /* V210CAS: the CAS app (cw_app.c) */
        HS_HELP,         /* Calculate's Help page */
        HS_FIN };        /* Financial's calculation a (fin.h FM_*), its Setup */
 #define HSF_OVERRIDE 1  /* not listed itself: what catalog.c's topic row of the same label opens from HOME */

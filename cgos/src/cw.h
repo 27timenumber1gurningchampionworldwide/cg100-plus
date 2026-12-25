@@ -6,6 +6,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "math2d.h"
+#include <math.h>
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+#ifndef M_E
+#define M_E 2.7182818284590452354
+#endif
 
 /*--- the tree: nodes of one arena, first child and next sibling. 0: none ---*/
 typedef uint16_t wx;
@@ -47,6 +54,7 @@ int w_cas(wx a, char *out, int size);       /* in Calculate's (cas_line) */
 wx w_read(char const *t);                   /* giac's text; 0: it can't be read */
 /* a typed line. 0: a Syntax ERROR, *at where */
 wx w_line(expr_t const *e, cursor_t *at);
+extern char w_unknown[24];                  /* ... because this name before a bracket is no command; "": something else */
 extern wx (*w_ans)(void);                   /* what Ans is */
 void w_show(wx a, expr_t *out);             /* 2D, appended to out */
 wx w_tidy(wx a);                            /* one fraction for each term, whole numbers multiplied out and cancelled: the same value */
@@ -73,6 +81,7 @@ extern cw_item_t const cw_items[];
 extern int const cw_nitems;
 enum { MN_ALG, MN_SOLVE, MN_CALC, MN_DE, MN_TRANS, MN_MAT, MN_NUM, MN_ASSUME, MN_COUNT };
 extern char const *const cw_menus[MN_COUNT];
+int cw_more(char *t, int i);                   /* the names of giac's that have no row in cw_cmds: t: the i'th (32 bytes); NULL: how many */
 cw_cmd_t const *cw_cmd(char const *name);
 void cw_type(cursor_t *c, char const *t);      /* cw_type.c: a menu's text typed; "|": where the cursor is left */
 /* the name (its own spelling) of what is typed as t[0..n-1] before a bracket, or NULL. exact: as spelled only */

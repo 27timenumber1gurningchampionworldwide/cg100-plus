@@ -145,6 +145,8 @@ enum {
        for an older CG100+), 1 not taken, 2 + its board. Not rows: My Subjects. NSJ_MAX of them, some for subjects to come. Appended */
 #define NSJ_MAX 12
     SI_SUBJ, SI_SUBJ_LAST = SI_SUBJ + NSJ_MAX - 1,
+    /* V210CAS: CAS on HOME (cw_app.c): Off is the default. System > CG100+. + on only. Appended */
+    SI_CASHOME,
     SI_COUNT
 };
 

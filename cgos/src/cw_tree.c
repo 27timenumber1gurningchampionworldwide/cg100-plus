@@ -167,7 +167,7 @@ static void out(wx a)
     case W_NUM: number(w_name(a)); break;
     case W_SYM: sym_out(wn[a].sub); break;
     case W_WORD: put(w_name(a)); break;
-    case W_ADD: ch('('); W_KIDS(m, a) { if(m != k && wn[m].op != W_NEG) ch('+'); out(m); } ch(')'); break;
+    case W_ADD: ch('('); W_KIDS(m, a) { if(m != k && wn[m].op == W_NEG && for_cas) { ch('-'); out(wn[m].kid); continue; } if(m != k && wn[m].op != W_NEG) ch('+'); out(m); } ch(')'); break;       /* (Calculate reads x(-5) as a product) */
     case W_MUL: ch('('); row(a, "*"); ch(')'); break;
     case W_DIV: put("(("); out(k); put(")/("); out(wn[k].next); put("))"); break;
     case W_NEG: if(for_cas) ch('('); ch('-'); out(k); if(for_cas) ch(')'); break;
@@ -384,6 +384,7 @@ wx w_read(char const *t)
 wx (*w_ans)(void);
 typedef struct { expr_t const *e; int i; } in_t;
 static cursor_t bad_at;
+char w_unknown[24];
 static bool bad_in(in_t *p) { if(!bad) { bad = true; bad_at.e = (expr_t *)p->e; bad_at.pos = p->i < p->e->n ? p->i : p->e->n; } return false; }
 static wx l_or(in_t *p);
 static wx l_imp(in_t *p);
@@ -542,7 +543,7 @@ static wx l_atom(in_t *p)
         if(code(p, 0) == ')') p->i++;
         else if(p->i < p->e->n) bad_in(p);
     }
-    else if(c == '[') a = w_new(W_LIST, 0, l_args(p, ']'), 0);
+    else if(c == '[' || c == '{') a = w_new(W_LIST, 0, l_args(p, c == '[' ? ']' : '}'), 0);      /* ({1,2}: Calculate's lists) */
     else if(c == 0x90) a = w_sym(WS_X);
     else if(c == 0xE647) a = w_sym(WS_THETA);
     else if(c == 0xE64F) a = w_sym(WS_PI);
@@ -560,6 +561,11 @@ static wx l_atom(in_t *p)
         p->i--;
         char const *name;
         int len, at = l_name(p, &name, &len);
+        if(at < 0) {                                /* facter(x): a word that is no command, not f times a times c ... */
+            int n = 0;
+            while(wordy(code(p, n)) && !dig((char)code(p, n))) n++;
+            if(n > 3 && code(p, n) == '(') { for(int i = 0; i < n && i < 23; i++) { w_unknown[i] = (char)code(p, i); w_unknown[i + 1] = 0; } bad_in(p); deep--; return 0; }
+        }
         if(!at) {
             int was = in_ode;
             if(!strcmp(name, "desolve")) in_ode = 1;
@@ -701,7 +707,7 @@ static wx l_or(in_t *p)
 wx w_line(expr_t const *e, cursor_t *at)
 {
     in_t p = { e, 0 };
-    bad = false; deep = 0; in_ode = 0;
+    bad = false; deep = 0; in_ode = 0; w_unknown[0] = 0;
     wx a = 0;
     /* f(x):=... with f not a function yet: the letters before := are read by themselves */
     int k = 0;

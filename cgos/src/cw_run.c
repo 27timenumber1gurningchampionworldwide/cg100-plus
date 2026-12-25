@@ -2493,6 +2493,7 @@ bool cw_working(wx line, wx val)
     bool ok = false;
     if(t && e && w_cas(f, t, 250) >= 0 && cas_line(t, e, &code) && code == EV_OK && cas_work_nrows > 0) {
         wx r = w_line(e, NULL);
+        if(r && wn[r].op == W_LIST && wn[r].kid && wn[wn[r].kid].op == W_REL && wn[wn[r].kid].sub != WR_EQ) wn[r].op = wn[wn[r].kid].next ? W_OR : W_AND;
         if(r) {
             bool sums = truth_like(r) || truth_like(val);
             if(sums) {

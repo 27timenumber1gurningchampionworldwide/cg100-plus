@@ -2354,6 +2354,13 @@ int main(int argc, char **argv)
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
     }
+    extern bool cas_app_open(void) __attribute__((weak));
+    if(!strcmp(want, "cas") && cas_app_open) {      /* V210CAS: the CAS app, over and over (SIM_CASLINES: cw_app.c) */
+        cost_start();
+        setjmp(restart);
+        ELOG(elog_start);
+        while(1) { vars_save_if_dirty(); cas_app_open(); }
+    }
     /* V200SUBJ: SIM_APP=biology, chemistry, physics, computing, gcse: that subject's own screens, over and over */
     for(int i = 0; i < NSJ; i++) if(!strcmp(want, subjects[i].key)) {
         cost_start();

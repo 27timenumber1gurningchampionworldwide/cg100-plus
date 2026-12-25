@@ -248,6 +248,17 @@ static char const more[] =
     "tan2sincos2 tanh taylor tcoeff tcollectsin total_degree tran trigexpand trigsimplify trunc tsimplify unapply uniformd uniformd_cdf "
     "uniformd_icdf valuation vpotential weibulld weibulld_cdf weibulld_icdf when zeros a2q acos2asin acos2atan asin2acos asin2atan "
     "atan2acos atan2asin atrig2ln cos2sintan halftan_hyp2exp rassembler_trigo ";
+/* t: the i'th of them; NULL: how many there are */
+int cw_more(char *t, int i)
+{
+    int n = 0;
+    for(char const *p = more; (p = strchr(p, ' ')) && p[1]; p++) {
+        if(t && n == i) { int k = (int)strcspn(p + 1, " "); if(k > 31) k = 31; memcpy(t, p + 1, (size_t)k); t[k] = 0; return k; }
+        n++;
+    }
+    if(t) t[0] = 0;
+    return n;
+}
 /* other spellings */
 static char const *const same[][2] = {
     { "factorise", "factor" }, { "factorize", "factor" }, { "int", "integrate" }, { "integral", "integrate" }, { "lim", "limit" }, { "inv", "inverse" }, { "derivative", "diff" },

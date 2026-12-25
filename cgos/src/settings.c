@@ -134,6 +134,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_CASIOTIMES] = { "Casio's times", NULL, T_VALUE },
     [SI_OLDEXE]     = { "Old Calculations", "Copy\nWork Out Again=Redo", T_LIST },     /* V200STOP */
     [SI_LINES]      = { "Graph Lines", "Smooth\nCasio", T_LIST },     /* V200SMOOTH */
+    [SI_CASHOME]    = { "CAS on HOME", NULL, T_TOG },         /* V210CAS */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
 };
 
@@ -880,6 +881,7 @@ static srow_t const sys_rows[] = {
     { "Exam Board", "Calculate Settings", "exam board aqa edexcel pearson specification gcse 8300 1ma1", W_CG, SP_CALC, SI_BOARD },   /* V110EDEXCEL */
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take exam board aqa edexcel ocr mei gcse", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
+    { "CAS on HOME", "System > CG100+", "cas icon computer algebra symbolic giac app", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
     /* Level stays after it: left out of search while the Advanced tube adds nothing (adv_count) */
     { "Level", "System > CG100+", "student advanced university research tube", W_CG, SP_CG, SI_LEVEL },
