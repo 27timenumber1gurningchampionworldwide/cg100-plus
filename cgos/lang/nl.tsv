@@ -1,0 +1,2430 @@
+    folder, then eject. Open My files	    "My files", werp uit. Open My files
+    the "My files" folder	    de map "My files"
+  Venn symbols	  Vennsymbolen
+ (can leave out)	 (optioneel)
+ (nothing stored)	 (niets opgeslagen)
+ (positive)	 (positief)
+ (stored)	 (opgeslagen)
+ Expected:Mat %s	 Verwacht:Mat %s
+ Steps   :%d	 Stappen :%d
+ Times   :%d	 Keer    :%d
+ Traces	 Sporen
+ and	 en
+ and x	 en x
+ any real value	 elke reële waarde
+ from memory	 uit het geheugen
+ in use	 in gebruik
+ more than you get	 meer dan u krijgt
+ more than you pay	 meer dan u betaalt
+ never reaches	 bereikt nooit
+ outside the data	 buiten de gegevens
+# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n
+# CG100+ themes. Colours: #rrggbb or r,g,b\n\n# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n
+%d Bytes Free	%d bytes vrij
+%d Heads	%d Kop
+%d KBytes Free	%d KB vrij
+%d digits	%d cijfers
+%d lines (first: %d) of	%d regels (eerste: %d) van
+%d numbers	%d getallen
+%d of %d files  [AC]: stop	%d van %d bestanden  [AC]: stop
+%d selected	%d geselecteerd
+%d to %d (0: till AC)	%d tot %d (0: tot AC)
+%d% of intervals	%d% van de intervallen
+%d:Line	%d:Lijn
+%s  Question	%s  Opgave
+%s (%s, %d)  Periodic Table	%s (%s, %d)  Periodiek Systeem
+%s (acute)	%s (scherp)
+%s (in %s now)	%s (nu in %s)
+%s (obtuse)	%s (stomp)
+%s above i	%s boven i
+%s below i	%s onder i
+%s evidence at the %s% level to suggest 	%s bewijs op niveau %s% voor 
+%s failures, then a success	%s mislukkingen, dan een succes
+%s needs %d %s %d values:	%1 vraagt %2 %3 %4 waarden:
+%s needs %d or more values:\n%s	%1 vraagt %2 of meer waarden:\n%3
+%s needs %d value%s:	%1: aantal waarden nodig: %2:
+%s to the ceiling	%s met het plafond
+%s to the horizontal	%s met de horizontaal
+%s triangles, each %s	%s driehoeken, elk %s
+%s years	%s jaar
+%s% decrease	%s% daling
+%s% increase	%s% stijging
+%s(⑥0) has no real value, so %s=⑥1 is not a solution	%1(⑥0) heeft geen reële waarde, dus %2=⑥1 is geen oplossing
+%s, acute	%s, scherp
+%s, obtuse	%s, stomp
+%s, prime	%s, priem
+%s, reflex	%s, inspringend
+%s, tangent at %s	%s, raaklijn in %s
+%s-axis	%s-as
+%s: %s in front of	%s: %s ervoor
+%s: %s is missing	%s: %s ontbreekt
+%s: %s must be	%s: %s moet zijn
+%s: mass %s at (%s)	%s: massa %s in (%s)
+%s: put the %s point	%s: zet het punt %s
+%s:List%d	%s:Lijst%d
+%s=%s: Lft=%s, Rgt=%s, Lft%sRgt	%s=%s: L=%s, R=%s, L%sR
+%s] payments=%s	%s] betalingen=%s
+%sd is Prime	%sd is een priemgetal
+%sₙ is in CATALOG > Recursion	%sₙ staat in CATALOG > Recursie
+(%s is not put back)	(%s wordt niet teruggezet)
+(02.00 and 02.20 only)	(alleen 02.00 en 02.20)
+(1-p)^n < 1-t, take logs (log(1-p)<0 flips the sign)	(1-p)^n < 1-t, neem logs (log(1-p)<0 klapt het teken om)
+(40 characters at most)	(maximaal 40 tekens)
+(64 KB at most)	(maximaal 64 KB)
+(< CATALOG), SETTINGS 4 Intersection	(< CATALOG), SETTINGS 4 Doorsnede
+(Line)	(Lijn)
+(X<) fewer than	(X<) minder dan
+(X>) more than	(X>) meer dan
+(about a standard deviation or more)	(ongeveer één standaardafwijking of meer)
+(asymptote at x = %s)	(asymptoot bij x = %s)
+(cut: over 64 KB)	(ingekort: meer dan 64 KB)
+(days)	(dagen)
+(empty)	(leeg)
+(lib/: LGPL-3.0 or later)	(lib/: LGPL-3.0 of later)
+(not %s = ⑥0: no value there)	(niet %s = ⑥0: daar geen waarde)
+(repeated, ×%d)	(meervoudig, ×%d)
+(where the x² term is not 0)	(waar de x²-term niet 0 is)
+(⑥0, ⑥1): d²y/dx² = 0: the nature is not decided here	(⑥0, ⑥1): d²y/dx² = 0: dit bepaalt de soort niet
+(⑥0, ⑥1): d²y/dx² = ⑥2: its sign decides the nature	(⑥0, ⑥1): d²y/dx² = ⑥2: het teken bepaalt de soort
++ and - need two of the same size	+ en - vragen twee van dezelfde afmeting
++%d complex root%s (Complex Mode: a+bi)	+%1 complexe wortels (Complexe modus: a+bi)
+, if you like	, optioneel
+, so Lft=Rgt	, dus L=R
+, then	, dan
+, then, if you like	, dan, optioneel
+-f(x): reflection in the x-axis (y × -1)	-f(x): spiegeling in de x-as (y × -1)
+... and went on by itself	... en ging vanzelf verder
+0 (in %s now)	0 (nu in %s)
+0 inside: no	0 erin: geen
+0 outside: they	0 erbuiten: ze
+0 to the power 0 has no value	0 tot de macht 0 heeft geen waarde
+0/0: differentiate top and bottom	0/0: differentieer teller en noemer
+1 Hour	1 uur
+1 a power law  2 exponential	1 machtsverband  2 exponentieel
+1 changed 2 decreased 3 increased	1 anders 2 kleiner 3 groter
+1 failure, then a success	1 mislukking, dan een succes
+1 or 2; with - if it falls	1 of 2; met - als het daalt
+1-Variable: frequencies in List 2	1-variabele: frequenties in Lijst 2
+1-[Margin	1-[Marge
+1. Plug the USB cable into this	1. Sluit de USB-kabel hier aan
+1. Press HOME, then plug the USB	1. Druk op HOME en sluit USB aan
+1/0: undefined at this angle	1/0: niet gedefinieerd bij deze hoek
+10 Sec	10 sec
+100]×[days	100]×[dagen
+15 MB storage. Everything else works without it	van 15 MB van Casio Unlocked. De rest werkt zonder
+16 KB at most	maximaal 16 KB
+1st higher	1e hoger
+2 Hours	2 uur
+2 gives d²y/dx²	2 geeft d²y/dx²
+2+ picks without replacement	2 of meer trekkingen zonder teruglegging
+2. Choose USB Flash	2. Kies USB Flash
+2. On the computer, drag files into	2. Sleep op de computer bestanden naar
+20 Sec	20 sec
+2nd-Order DE	2e-orde DV
+2nd-Order DE (Any)	2e-orde DV (elke)
+3 Hours	3 uur
+3-D: Line and Base	3D: lijn en grondvlak
+3. Drag files into the "My files"	3. Sleep bestanden naar de map
+3. Eject. The files are listed here	3. Werp uit. De bestanden staan dan hier
+3D Cone  3D Graph	3D-kegel  3D-grafiek
+3D Cylinder  3D Graph	3D-cilinder  3D-grafiek
+3D Graph Settings	Instellingen 3D-grafiek
+3D Line  3D Graph	3D-lijn  3D-grafiek
+3D Plane  3D Graph	3D-vlak  3D-grafiek
+3D Sphere  3D Graph	3D-bol  3D-grafiek
+4 sides	4 zijden
+6 custom themes at most	maximaal 6 eigen thema's
+6 then the fraction key gives 6 over an empty box, as on Casio	6 en dan de breuktoets geeft 6 boven een leeg vakje, zoals bij Casio
+: 0 on the bottom, the tangent is upright	: 0 in de noemer, de raaklijn is verticaal
+: root in %s≤x≤%s	: wortel in %s≤x≤%s
+: upright tangent	: verticale raaklijn
+<  less than	<  kleiner dan
+<: negative skew, =: symmetrical	<: linksscheef, =: symmetrisch
+= A that are also B ÷ everyone in B	= A die ook B zijn ÷ iedereen in B
+= [%s] from %s to %s	= [%s] van %s tot %s
+= is SHIFT then the ( key. Letters are ALPHA then a key	= is SHIFT en dan de toets (. Letters: ALPHA en dan een toets
+= the surd times	= de wortel keer
+= total × bar squares a to b ÷ all	= totaal × hokjes van a tot b ÷ alle
+= ⑥0+k, where k=c+⑥1	= ⑥0+k, met k=c+⑥1
+= ⑥0+k, where k=c-⑥1	= ⑥0+k, met k=c-⑥1
+=, ≠: Normal TOOLS	=, ≠: TOOLS van Normaal
+=0 for every ⑥0, so (⑥1) is a factor for all values of ⑥0	=0 voor elke ⑥0, dus (⑥1) is een factor voor elke waarde van ⑥0
+>  greater than	>  groter dan
+> < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, dan de lijst
+? Find this	? Dit vinden
+A Cell function takes a range of cells, such as A1:A5	Een Cell-functie werkt op een celbereik, zoals A1:A5
+A circle: centre (⑥0, ⑥1), radius ⑥2	Een cirkel: middelpunt (⑥0, ⑥1), straal ⑥2
+A coefficient must be real	Een coëfficiënt moet reëel zijn
+A column number is a whole number	Een kolomnummer is een geheel getal
+A denominator is 0 there	Daar is een noemer 0
+A dimension is {rows,columns}	Een dimensie is {rijen,kolommen}
+A first term has no value	Een eerste term heeft geen waarde
+A folder can't go	Een map kan niet
+A formula uses a later term	Een formule gebruikt een latere term
+A formula uses an empty sequence	Een formule gebruikt een lege rij
+A frequency cannot be negative	Een frequentie kan niet negatief zijn
+A list and a matrix or vector cannot be mixed	Een lijst en een matrix of vector gaan niet samen
+A list ends with }	Een lijst eindigt met }
+A list has 1 to 999 elements	Een lijst heeft 1 tot 999 elementen
+A list has at most 999 elements	Een lijst heeft maximaal 999 elementen
+A list is stored in a list	Een lijst slaat u op in een lijst
+A list's length is a whole number	De lengte van een lijst is een geheel getal
+A matrix ends with ]]	Een matrix eindigt met ]]
+A matrix is stored in Mat or Vct	Een matrix slaat u op in Mat of Vct
+A matrix is written [[1,2][3,4]]	Een matrix schrijft u als [[1,2][3,4]]
+A matrix or vector cannot be used here	Hier kan geen matrix of vector staan
+A matrix power is -1 or a whole number from 0	Een matrixmacht is -1 of een geheel getal vanaf 0
+A number can't follow a value:\nput × between them	Een getal kan niet na een waarde staan:\nzet er × tussen
+A number has two decimal points	Een getal heeft twee decimaaltekens
+A number here has over 2700 digits	Een getal heeft hier meer dan 2700 cijfers
+A point or a list is typed in brackets: (3,4)	Een punt of lijst typt u tussen haakjes: (3,4)
+A probability is outside 0 to 1	Een kans ligt niet tussen 0 en 1
+A product is 0 when one of its factors is 0	Een product is 0 als een van de factoren 0 is
+A row of a matrix ends with ]	Een rij van een matrix eindigt met ]
+A row or column number is a whole number	Een rij- of kolomnummer is een geheel getal
+A sample needs more than one value	Een steekproef heeft meer dan één waarde nodig
+A square matrix, 2x2 to 4x4	Een vierkante matrix, 2x2 tot 4x4
+A square root of a negative there	Daar staat een wortel uit een negatief getal
+A stored element must be real	Een opgeslagen element moet reëel zijn
+A stored entry must be real	Een opgeslagen element moet reëel zijn
+A stored list must be real	Een opgeslagen lijst moet reëel zijn
+A stored matrix must be real	Een opgeslagen matrix moet reëel zijn
+A straight line, gradient log b	Een rechte lijn, rc log b
+A straight line, gradient n	Een rechte lijn, rc n
+A term has no value	Een term heeft geen waarde
+A test's result ends with H0, H1 and the conclusion in words	Het resultaat van een toets eindigt met H0, H1 en de conclusie in woorden
+A value is out of range: check n, x, the s.d., p0, df or C-Level	Een waarde valt buiten het bereik: controleer n, x, de st.afw., p0, df of C-Level
+A value is outside the range this function takes	Een waarde valt buiten het bereik van deze functie
+A value is outside this distribution's range	Een waarde valt buiten het bereik van deze verdeling
+A value, or f's domain: 0<x<4	Een waarde, of het domein van f: 0<x<4
+A vector has one row or one column	Een vector heeft één rij of één kolom
+A wrong argument gives Argument ERROR with what was expected	Een verkeerd argument geeft Argumentfout, met wat er werd verwacht
+A ×10 exponent has at most 2 digits	Een exponent van ×10 heeft maximaal 2 cijfers
+A': not A;  P(A	A': niet A;  P(A
+A, B: any constants	A, B: willekeurige constanten
+A-level Maths	A-level wiskunde
+A-level maths and sciences, GCSE maths	A-level wiskunde en exact, GCSE wiskunde
+A-level: Booklet	A-level: boekje
+A-level: Must Know	A-level: uit het hoofd
+A: all are +	A: alle +
+A=%s (stored)	A=%s (opgeslagen)
+AB and AC are parallel: the points are in a straight line, no triangle	AB en AC zijn evenwijdig: de punten liggen op een lijn, geen driehoek
+AB.AC=0: right angle at A	AB.AC=0: rechte hoek bij A
+ABCD in order	ABCD op volgorde
+AC on an empty line asks before it clears the history	AC op een lege regel vraagt eerst of de geschiedenis gewist mag worden
+AC stops a script. After an error, Editor opens at the line it is in	AC stopt een script. Na een fout opent Editor bij de regel met de fout
+AC: leave CG100+	AC: CG100+ afsluiten
+About 95% is within 2σ: %s to %s	Ongeveer 95% ligt binnen 2σ: %s tot %s
+Add apps with Casio Unlocked	Voeg apps toe met Casio Unlocked
+Add files	Bestanden toevoegen
+Add text	Tekst toevoegen
+Add to all three parts	Tel op bij alle drie de delen
+Add ⑥0	Tel ⑥0 op
+Add-In File	Add-in-bestand
+Advanced	Gevorderd
+Advanced adds	Gevorderd voegt toe
+Advertised rate	Nominale rente
+After %s %s: %s	Na %s %s: %s
+After payment %d	Na betaling %d
+Algebraic Fractions	Algebraïsche breuken
+Algebraic Proof	Algebraïsch bewijs
+All Real Numbers	Alle reële getallen
+All boards	Alle instanties
+All on one side	Alles naar één kant
+All sides equal: equilateral	Alle zijden gelijk: gelijkzijdig
+All tools	Alle gereedschappen
+Also new in 2.0.0	Ook nieuw in 2.0.0
+Always True	Altijd waar
+Amounts are in	Bedragen in
+An element is written [row,column]	Een element schrijft u als [rij,kolom]
+An element number is a whole number	Een elementnummer is een geheel getal
+An element of a list is a number	Een element van een lijst is een getal
+An equation in x and y:\nimplicit() differentiates it	Een vergelijking in x en y:\nimplicit() differentieert die
+An equation in x and y:\nimplicit() differentiates itAn equation in x and y:\nimplicit() differentiates it	Een vergelijking in x en y:\nimplicit() differentieert dieEen vergelijking in x en y:\nimplicit() differentieert die
+An equation row cannot be used as a function	Een vergelijkingsrij kan niet als functie dienen
+An estimate: exact values unknown	Een schatting: exacte waarden onbekend
+An identity when	Een identiteit als
+Angle Between Vectors	Hoek tussen vectoren
+Angle Reasons	Hoeken verklaren
+Angle between the tangents	Hoek tussen de raaklijnen
+Angle with -i: %s above	Hoek met -i: %s erboven
+Angle with -i: %s below	Hoek met -i: %s eronder
+Angles in a triangle add up to 180°	De hoeken van een driehoek zijn samen 180°
+Angles in radians	Hoeken in radialen
+Angles in the same segment are equal	Omtrekshoeken op dezelfde boog zijn gelijk
+Angles on a straight line add up to 180°	Hoeken op een rechte lijn zijn samen 180°
+Angles with x	Hoeken met x
+Animation Speed	Animatiesnelheid
+Annually=Annual	Jaarlijks
+Ans is 10^100 or more	Ans is 10^100 of meer
+Answer	Antwoord
+Answer Form	Antwoordvorm
+Any relation in x and y can be typed in a row: x²+y²=9, xy=4, y²=x³-x. The = is SHIFT (. With < or > from CATALOG (or TOOLS > Change Symbol) its region is shaded. Trace and Graph Solve go along the curve	Elke relatie in x en y kan in een rij: x²+y²=9, xy=4, y²=x³-x. De = is SHIFT (. Met < of > uit CATALOG (of TOOLS > Symbool wijzigen) wordt het gebied gearceerd. Traceren en Grafiek oplosser volgen de kromme
+Arc length	Booglengte
+Arc, Sector (Degrees)	Boog, sector (graden)
+Arctic	Arctisch
+Area (crosses at	Oppervlakte (snijdt bij
+Area (crosses the x-axis)	Oppervlakte (snijdt de x-as)
+Area of a Shape	Oppervlakte van een figuur
+Arguments (arg w + 2πk)/n	Argumenten (arg w + 2πk)/n
+Arguments (arg w + 360k)/n	Argumenten (arg w + 360k)/n
+Arithmetic Series	Rekenkundige reeksen
+Arithmetic Series  Formula Solver	Rekenkundige reeksen  Formules
+Arrows and + -, or type its number: 0-9 A-F	Pijlen en + -, of typ het nummer: 0-9 A-F
+As a decimal	Als decimaal getal
+As h∞0: gradient	Als h∞0: richtingscoëfficiënt
+As one ln(a): a	Als één ln(a): a
+As required	Wat te bewijzen was
+As required if %s is a new constant, not the %s above, for	Zoals gevraagd als %s een nieuwe constante is, niet de %s hierboven, voor
+As required only if this is positive: %s=	Zoals gevraagd, alleen als dit positief is: %s=
+As required, with a new constant %s for	Zoals gevraagd, met een nieuwe constante %s voor
+Ask	Vragen
+Assume it is false	Neem aan dat het onwaar is
+Assume true for n=k: the sum to k is	Neem aan: waar voor n=k. De som tot k is
+Assumed: it mixes evenly at once (really it takes time)	Aanname: het mengt meteen (in werkelijkheid duurt dat even)
+Assumptions	Aannamen
+At %s% a year for %s year%s	Tegen %1% per jaar, %2 jaar
+At (⑥0, ⑥1): the tangent is upright	In (⑥0, ⑥1): de raaklijn is verticaal
+At least 1	Minstens 1
+At least 1 = 1 - P(none); same type	Minstens 1 = 1 - P(geen); zelfde soort
+At rest	In rust
+At the lower limit	Bij de ondergrens
+At the upper limit	Bij de bovengrens
+Atomic mass constant	Atomaire massaconstante
+Augment needs the same number of rows	Augment vraagt hetzelfde aantal rijen
+Automatic	Automatisch
+Auxiliary equation	Karakteristieke vergelijking
+Averages and Range	Gemiddelden en spreiding
+Axis log₁₀y? Then a=%s, %s=%s	As log₁₀y? Dan a=%s, %s=%s
+A∩B: A and B (both);  A∪B: A or B	A∩B: A en B (beide);  A∪B: A of B
+B for |AB| or a length like 15	B voor |AB| of een lengte zoals 15
+B or length	B of lengte
+B): P(A given B)	B): P(A gegeven B)
+BA.BC=0: right angle at B	BA.BC=0: rechte hoek bij B
+BACK undoes the change	BACK maakt de wijziging ongedaan
+Back at that height	Terug op die hoogte
+Back in %s:	Terug in %s:
+Back: [TOOLS] on Casio's HOME, then [EXE]	Terug: [TOOLS] op HOME van Casio, dan [EXE]
+Backlight %s, dimmed %s of the time	Achtergrondlicht %s, gedimd %s van de tijd
+Backlight is now	Achtergrondverlichting
+Battery Log	Batterijlogboek
+Battery Saver	Batterijbesparing
+Battery Warning	Batterijwaarschuwing
+Bearing (i east, j north)	Koers (i oost, j noord)
+Beginning=Begin	Begin
+Behaviour	Gedrag
+Behaviour of %s:	Gedrag van %s:
+Behind Menus	Achter menu's
+Behind it all, {giac} checks the answers	Op de achtergrond controleert {giac} alles
+Behind, m₂	Achter, m₂
+Best Buy	Voordeligste koop
+Between the limits	Tussen de grenzen
+Bigger IQR or range: more spread	Grotere spreidingsbreedte: meer spreiding
+Bigger SD/IQR (Q3-Q1): more spread	Grotere st.afw. of Q3-Q1: meer spreiding
+Bigger mean/Med: higher on average	Groter gem./Med: gemiddeld hoger
+Binomial  Expansions	Binomium  Reeksontwikkelingen
+Binomial (1+u)^n	Binomium (1+u)^n
+Binomial Cumulative	Cumulatief binomiaal
+Binomial Expansion	Binomiale ontwikkeling
+Binomial Test	Binomiale toets
+Binomial Test  Statistics	Binomiale toets  Statistiek
+Binomial: C+iS	Binomium: C+iS
+Binomial: Term in x^k	Binomium: term met x^k
+Biology	Biologie
+Bisector	Bissectrice
+Blink	Knipperen
+Block	Blok
+Blueprint	Blauwdruk
+Bonds	Obligaties
+Both sides are	Beide kanten zijn
+Bottom	Noemer
+Box plot: min, Q1, Med, Q3, max	Boxplot: min, Q1, Med, Q3, max
+Bring it to one side	Breng alles naar één kant
+Build	Construeren
+But a square is never negative	Maar een kwadraat is nooit negatief
+But a square is never negative, so this is above 0	Maar een kwadraat is nooit negatief, dus dit is groter dan 0
+By Parts  Integration	Partieel  Integratie
+By Substitution  Integration	Door substitutie  Integratie
+By differentiating	Door te differentiëren
+By the identities	Met de identiteiten
+C acute	C scherp
+C obtuse	C stomp
+C+iS Binomial Sum	Binomiale som C+iS
+C+iS Series Sum	Reekssom C+iS
+C+iS, first terms	C+iS, eerste termen
+C: only cos is +	C: alleen cos is +
+CA.CB=0: right angle at C	CA.CB=0: rechte hoek bij C
+CATALOG > Algebra and CATALOG > Calculus hold CG100+'s commands	CATALOG > Algebra en CATALOG > Analyse bevatten de opdrachten van CG100+
+CG100+ Help	CG100+-hulp
+CG100+ Help  System > CG100+	CG100+-hulp  Systeem > CG100+
+CG100+ is free software: GPL-3.0 or later	CG100+ is vrije software: GPL-3.0 of later
+CG100+ is not answering	CG100+ reageert niet
+CG100+ needs it	CG100+ heeft het nodig
+CG100+ only adds to them	CG100+ voegt alleen toe
+CG100+ subjects	CG100+-vakken
+CG100+'s settings are with Casio's own	De CG100+-instellingen staan bij die van Casio
+CG100P.THM is too big	CG100P.THM is te groot
+CPU awake %s% of the time on battery	CPU %s% van de tijd actief op batterijen
+CPU awake: no data yet	CPU actief: nog geen gegevens
+CR: none	Kritiek gebied: geen
+Calculate Settings	Instellingen Rekenen
+Calculate: commands	Rekenen: opdrachten
+Calculate: old lines	Rekenen: oude regels
+Calculate: solving	Rekenen: oplossen
+Calculate: typing	Rekenen: invoeren
+Calculus	Analyse
+Calculus in radians, x in degrees at the end	Rekenen in radialen, x aan het eind in graden
+Calculus: x in radians	Analyse: x in radialen
+Can't Solve!\nAdjust initial value or bounds.\nThen try again	Kan niet oplossen!\nPas beginwaarde of grenzen aan.\nProbeer het opnieuw
+Can't delete the theme	Kan het thema niet verwijderen
+Can't delete this folder	Kan deze map niet verwijderen
+Can't open %s	Kan %s niet openen
+Can't open A-level Maths	Kan A-level wiskunde niet openen
+Can't open this kind of file	Kan dit soort bestand niet openen
+Can't open this picture	Kan deze foto niet openen
+Can't open: its name has	Kan niet openen: de naam heeft
+Can't open: its name is too	Kan niet openen: naam te
+Can't open: its name is too long	Kan niet openen: naam te lang
+Can't paste this folder: too deep	Kan deze map niet plakken: te diep
+Can't read this file	Kan dit bestand niet lezen
+Can't rename this folder	Kan deze map niet hernoemen
+Can't save the theme	Kan het thema niet opslaan
+Can't solve dy/dx=0 exactly:\nGraph Solve: turning points	dy/dx=0 niet exact op te lossen:\nGrafiek oplosser: toppen
+Can't solve exactly. A decimal:\nEquation > Solver	Niet exact op te lossen. Decimaal:\nVergelijking > Oplosser
+Can't solve for T exactly	Kan T niet exact vinden
+Can't solve the curve there exactly	Kan de kromme daar niet exact oplossen
+Can't solve this	Kan dit niet oplossen
+Can't solve this differential\nequation exactly	Kan deze differentiaalvergelijking\nniet exact oplossen
+Can't solve this exactly	Kan dit niet exact oplossen
+Can't solve: %s of %s	Niet op te lossen: %s van %s
+Can't tell where f goes at an\nend: give From, To	Onduidelijk waar f heen gaat aan\neen eind: geef Van, Tot
+Can't work this out exactly	Kan dit niet exact berekenen
+Cancel: dy/dx	Wegstrepen: dy/dx
+Cannot Reach Form	Vorm niet bereikt
+Cannot make x the subject	Kan x niet vrijmaken
+Cannot put f into g	Kan f niet in g invullen
+Cannot solve this	Kan deze vergelijking
+Cannot solve this inequality exactly	Kan deze ongelijkheid niet exact oplossen
+Cannot take t out / no exact integral	Kan t niet wegwerken / geen exacte integraal
+Cannot tell	Niet te zeggen
+Case	Geval
+Cash flow	Kasstroom
+Casio Unlocked on a computer adds it	Casio Unlocked op een computer voegt het toe
+Casio's apps look and work as Casio's	Casio's apps zien eruit en werken als altijd
+Casio's calculator, plus tools for	De Casio-rekenmachine, met hulp voor
+Casio's keys and menus work as always	Toetsen en menu's van Casio werken als altijd
+Casio's own screens	De schermen van Casio
+Casio's times	Tijden van Casio
+Catalog > %s	Catalogus > %s
+Catalog > All > %s	Catalogus > Alles > %s
+Centre	Middelpunt
+Centre (⑥0, ⑥1), radius ⑥2	Middelpunt (⑥0, ⑥1), straal ⑥2
+Chain rule: d%s/dT=d%s/d%s × d%s/dT	Kettingregel: d%s/dT=d%s/d%s × d%s/dT
+Chain rule: u	Kettingregel: u
+Change	Wijzigen
+Change [OK]	Wijzigen [OK]
+Change it, press EXE: that line and every line under it are worked out again	Wijzig hem en druk op EXE: die regel en alle regels eronder worden opnieuw berekend
+Change the Subject	Variabele vrijmaken
+Change these any time in System	Altijd te wijzigen in Systeem
+Changes its bend (inflection) at μ-σ=%s and μ+σ=%s	Buigpunten bij μ-σ=%s en μ+σ=%s
+Check P(X<x₁), P(X<x₂)	Controleer P(X<x₁), P(X<x₂)
+Check n	Controleer n
+Check n-1	Controleer n-1
+Check the brackets and commas:\n%s	Controleer haakjes en komma's:\n%s
+Check: Lft=%s, Rgt=%s	Controle: L=%s, R=%s
+Chemistry	Scheikunde
+Choose	Kiezen
+Choose x so that	Kies x zodat
+Circle Theorem Angle	Hoek in een cirkel
+Circle Theorems	Cirkelstellingen
+Circle Through 3 Points	Cirkel door 3 punten
+Circle, Inequality  Function tab	Cirkel, Ongelijkheid  Tab Functie
+Circle, Tangent	Cirkel, raaklijn
+Circle: Centre, Radius	Cirkel: middelpunt, straal
+Circumference	Omtrek
+Clear all	Alles wissen
+Close	Sluiten
+Coffee	Koffie
+Coin %d	Munt %d
+Col %d	Kol %d
+Colour-blind Safe	Kleurenblindmodus
+Colours of every screen: Light is Casio's	Kleuren van elk scherm: Licht is van Casio
+Colours: #rrggbb or r,g,b. 6 at most	Kleuren: #rrggbb of r,g,b. Maximaal 6
+Column Vectors	Kolomvectoren
+Combine Logs	Logaritmen samenvoegen
+Combine Two Ratios	Twee verhoudingen combineren
+Combine the logs	Neem de logs samen
+Combined Mean	Gecombineerd gemiddelde
+Coming in a future update	Komt in een latere update
+Comment	Toelichting
+Comp Science	Informatica
+Compare parts	Vergelijk de delen
+Compare rates added at different times	Rentes met andere termijnen vergelijken
+Compare two groups	Twee groepen vergelijken
+Compare with half the level: %s	Vergelijk met de helft van het niveau: %s
+Compare with the level: %s	Vergelijk met het niveau: %s
+Compare with the printed form	Vergelijk met de gedrukte vorm
+Complete Square	Kwadraat afsplitsen
+Complex Series	Complexe reeksen
+Composite	Samengesteld
+Composite (here: compose()	Samengesteld (hier: compose()
+Composite gf(x)	Samengesteld gf(x)
+Composite gf(x)  Function tab	Samengesteld gf(x)  Tab Functie
+Compound and double angles	Som- en verdubbelingsformules
+Compound interest	Samengestelde rente
+Concave (d²y/dx² < 0)	Concaaf (d²y/dx² < 0)
+Concave for every x (d²y/dx² < 0)	Concaaf voor elke x (d²y/dx² < 0)
+Concentration = x/volume	Concentratie = x/volume
+Conditional	Voorwaardelijk
+Conductance quantum	Geleidingskwantum
+Congruent, Similar	Congruent, gelijkvormig
+Conic Graphs Settings	Instellingen Con. grafiek
+Constants	Constanten
+Continuous and the sign changes: a root lies between	Continu en het teken wisselt: er ligt een wortel tussen
+Continuous pdf E, Var	Continue dichtheid: E, Var
+Contributions	Bijdragen
+Convergent (to %s)	Convergent (naar %s)
+Convert rates	Rente omrekenen
+Convex for every x (d²y/dx² > 0)	Convex voor elke x (d²y/dx² > 0)
+Copied, but the original	Gekopieerd, maar het origineel
+Copy Colours From	Kleuren kopiëren van
+Copy an Answer	Een antwoord kopiëren
+Copy and Edit	Kopiëren en bewerken
+Copy your animation, POWEROFF.CGA, to the My files folder first	Kopieer eerst uw animatie, POWEROFF.CGA, naar de map My files
+Copy your animation, STARTUP.CGA, to the My files folder first	Kopieer eerst uw animatie, STARTUP.CGA, naar de map My files
+Copy, then SHIFT . pastes it	Kopiëren, dan plakt SHIFT . het
+Correlation (PMCC)	Correlatie (Pearson)
+Correlation r	Correlatie r
+Correlation r (pmcc)	Correlatie r (Pearson)
+Cosine Rule: 3 Sides	Cosinusregel: 3 zijden
+Cosine Rule: Side	Cosinusregel: zijde
+Cost	Kosten
+Cost and profit	Kosten en winst
+Cost price	Kostprijs
+Cost price, selling price and margin	Kostprijs, verkoopprijs en marge
+Counter-Example	Tegenvoorbeeld
+Coupled DEs	Gekoppelde DV's
+Coupon per year	Coupon per jaar
+Critical values: level, one-tailed test	Kritieke waarden: niveau, eenzijdige toets
+Cross	Kruis
+CrossP needs vectors of 2 or 3 elements	CrossP vraagt vectoren met 2 of 3 componenten
+Crosses at x	Snijdt bij x
+Crossing	Snijpunt
+Cube root	Derdemachtswortel
+Cursor Settings	Cursorinstellingen
+Curve concave (f''<0): an underestimate	Concave kromme (f''<0): te klein geschat
+Curve convex (f''>0): an overestimate	Convexe kromme (f''>0): te groot geschat
+Curve: Gradient, Area	Kromme: helling, oppervlakte
+Custom %d	Eigen %d
+Dark	Donker
+Darken	Donkerder
+Darken More	Nog donkerder
+Data (estimate)	Gegevens (geschat)
+Database > My files opens a CSV; TOOLS > CSV > Load reads one into the app	Database > My files opent een CSV; TOOLS > CSV > Laden leest er een in de app
+Database > My files opens it;	Database > My files opent het;
+Date after	Datum erna
+Date before	Datum ervoor
+Date it ends	Einddatum
+Date you buy	Aankoopdatum
+Days and dates	Dagen en datums
+Days between	Dagen ertussen
+Days between dates, or a date later	Dagen tussen datums, of een latere datum
+Days to count	Te tellen dagen
+Decreasing	Dalend
+Decreasing (dy/dx < 0)	Dalend (dy/dx < 0)
+Decreasing for every x	Dalend voor elke x
+Deg	Gr
+Delete Theme?	Thema verwijderen?
+Delete all of it	Alles verwijderen
+Delete file	Bestand verwijderen
+Delete this add-in?	Deze add-in verwijderen?
+Density, Mass, Volume	Dichtheid, massa, volume
+Describe the Move	De transformatie beschrijven
+Determinant (Letters)	Determinant (letters)
+Diameter	Middellijn
+Die %d	Dobbelsteen %d
+Different ones, a of n are A: P(all A)	Zonder teruglegging, a van n zijn A: P(alle A)
+Differential Equation  Equation	Differentiaalvergelijking  Vergelijking
+Differentiate again	Nog eens differentiëren
+Differentiate again, with dy/dx = 0	Nog eens differentiëren, met dy/dx = 0
+Differentiate each term (y terms get dy/dx)	Differentieer elke term (y-termen krijgen dy/dx)
+Differentiate term by term	Term voor term differentiëren
+Dim( needs Mat or Vct and a letter	Dim( vraagt Mat of Vct en een letter
+Direct and Inverse	Recht en omgekeerd evenredig
+Dirty Price	Vuile koers
+Discrete	Discreet
+Discrete  Distribution	Discreet  Verdeling
+Discrete Table E, Var	Discrete tabel: E, Var
+Dissolve	Oplossen
+Distance from %s	Afstand tot %s
+Distribution > Normal > TOOLS: find x, P, mu or sigma	Verdeling > Normaal > TOOLS: x, P, μ of σ vinden
+Distribution Settings	Instellingen Verdeling
+Diverges	Divergeert
+Divide AB in m:n	AB verdelen in m:n
+Divide all three parts	Deel alle drie de delen
+Divide all three, the signs turn round	Deel alle drie: de tekens klappen om
+Divide by cos	Deel door cos
+Divide by h	Deel door h
+Divide by the mass	Deel door de massa
+Divide by ⑥0 (negative: the sign turns round)	Deel door ⑥0 (negatief: het teken klapt om)
+Divide by ⑥0 (positive)	Deel door ⑥0 (positief)
+Do a 1-Variable calculation in Statistics first	Doe eerst een 1-variabele-berekening in Statistiek
+Do not reject H0	H0 niet verwerpen
+Domain	Domein
+Domain and Range	Domein en bereik
+Domain of f\xe5\xca = range of f	Domein van f\xe5\xca = bereik van f
+Don't Save	Niet opslaan
+Done	Klaar
+Done [OK]	Klaar [OK]
+Double angle	Dubbele hoek
+Double angle form of the answer	Antwoord met de dubbele hoek
+Double angles, then cos²=1-sin²	Dubbele hoeken, dan cos²=1-sin²
+Double angles, then sin²=1-cos²	Dubbele hoeken, dan sin²=1-cos²
+Drag	Slepen
+Drawn with	Getekend met
+Dyna Graph Settings	Instellingen Dynam. grafk
+E(mean)	E(gemiddelde)
+Each hour off: not enough data yet	Per uur uit: nog te weinig gegevens
+Each hour off: reading up %s	Per uur uit: meting stijgt %s
+Each hour on: not enough data yet	Per uur aan: nog te weinig gegevens
+Each hour on: reading down %s	Per uur aan: meting daalt %s
+Each is typed as shown. What comes after "if you like" can be left out	Typ elke opdracht zoals getoond. Wat na "optioneel" komt, mag weg
+Each root has modulus	Elke wortel heeft modulus
+Each step: new x = x - f(x)/f'(x)	Elke stap: nieuwe x = x - f(x)/f'(x)
+Each year	Elk jaar
+Edexcel: Booklet	Edexcel: boekje
+Edges in a Ratio	Ribben in een verhouding
+Edit Mat %s	Mat %s bewerken
+Edit Theme	Thema bewerken
+Electric constant	Elektrische constante
+Electron magnetic moment	Magnetisch moment elektron
+Electron mass	Massa van het elektron
+Elementary charge	Elementaire lading
+Ember	Gloed
+Empty: type here	Leeg: typ hier
+End amount	Eindbedrag
+End x	Eindpunt x
+English only: the texts of	Alleen Engels: de teksten van
+Enlargement	Vergroting
+Enter %s-Value:	Voer %s-waarde in:
+Equal at every value tried (not proved by algebra)	Gelijk bij elke geteste waarde (niet bewezen)
+Equal roots: b²-4ac=0	Dubbele wortel: b²-4ac=0
+Equal to the printed form	Gelijk aan de gedrukte vorm
+Equal y	Gelijke y
+Equal, Not Shown	Gelijk, niet aangetoond
+Equate the parts	Stel de componenten gelijk
+Equation Settings	Instellingen Vergelijking
+Error Interval	Foutinterval
+Error Reasons	Uitleg bij fouten
+Error Reasons: a line under Math ERROR that says why	Uitleg bij fouten: een regel onder Wiskundige fout zegt waarom
+Estimate	Schatting
+Estimate by Rounding	Schatten door afronden
+Even powers on one side	Even machten aan één kant
+Even root of a negative number	Even wortel van een negatief getal
+Every app	Alle apps
+Every part fits: they meet at	Alles klopt: ze snijden in
+Every root found numerically, then checked exactly	Elke wortel numeriek gevonden, daarna exact gecontroleerd
+Every row needs the same number of entries	Elke rij moet evenveel elementen hebben
+Every value that both sides have an answer for	Elke waarde waarvoor beide kanten bestaan
+Everything here is extra: Casio's own keys and menus work as they always do	Dit is allemaal extra: de toetsen en menu's van Casio werken zoals altijd
+Evidence for H1	Bewijs voor H1
+Exact Maths	Exact rekenen
+Exact Values	Exacte waarden
+Exact Values  Database	Exacte waarden  Database
+Exact ln and e	Exacte ln en e
+Exact ln and e: answers like ln(2) and e^2 stay exact	Exacte ln en e: antwoorden als ln(2) en e^2 blijven exact
+Exact sin, cos, tan	Exacte sin, cos, tan
+Exact value	Exacte waarde
+Exactly one solution	Precies één oplossing
+Exam Board	Exameninstantie
+Exit	Afsluiten
+Exit CG100+	CG100+ afsluiten
+Exit CG100+  HOME TOOLS	CG100+ afsluiten  TOOLS van HOME
+Exit CG100+?	CG100+ afsluiten?
+Expand	Uitwerken
+Expand Brackets	Haakjes wegwerken
+Expand along the top row	Ontwikkel naar de bovenste rij
+Expand the top	Werk de teller uit
+Expand, all on one side	Werk uit, alles naar één kant
+Expansions	Reeksontwikkelingen
+Expected Cells	Verwachte cellen
+Expected Frequencies	Verwachte frequenties
+Exponential model	Exponentieel model
+F(...) once, then numbers	F(...) één keer, dan getallen
+Factor Theorem	Factorstelling
+Factorize	Ontbinden
+Fade	Vervagen
+Fade and Pulse are off	Vervagen en Pulseren staan uit
+Fails the condition	Voldoet niet aan de voorwaarde
+Falling balance	Degressief
+False for n=1	Onwaar voor n=1
+Fast: quicker answers, more battery use	Snel: sneller antwoord, meer verbruik
+Femboy Dark	Femboy donker
+File damaged	Bestand beschadigd
+File missing	Bestand ontbreekt
+File too big	Bestand te groot
+Files: %d  Folders: %d	Bestanden: %d  Mappen: %d
+Files:%d  Folders:%d	Bestanden:%d  Mappen:%d
+Fill needs a list variable	Fill vraagt een lijstvariabele
+Fill needs a matrix or vector variable	Fill vraagt een matrix- of vectorvariabele
+Fill's value is a number	De waarde van Fill is een getal
+Financial Settings	Instellingen Financieel
+Find %s	%s vinden
+Find Next	Volgende zoeken
+Find Previous	Vorige zoeken
+Find another	Iets anders vinden
+Find this	Dit vinden
+Find x, P, μ or σ	x, P, μ of σ vinden
+Find μ and σ	μ en σ vinden
+Find μ and σ; Find x, P, μ or σ	μ en σ vinden; x, P, μ of σ vinden
+Fine-structure constant	Fijnstructuurconstante
+First 400	Eerste 400
+First Principles	Met de definitie
+First date	Eerste datum
+First x	Eerste x
+Fixed percent	Vast percentage
+Fixed-Point Iteration	Dekpuntiteratie
+Fixed-Point Iteration  Equation	Dekpuntiteratie  Vergelijking
+Folders go three deep	Drie mappen diep
+For answers CG100+ can't find by itself: harder	Voor wat CG100+ zelf niet vindt:
+Forest	Bos
+Form 1 Rsin(x+a), 2 Rsin(x-a), 3 Rcos(x+a), 4 Rcos(x-a)	Vorm 1 Rsin(x+a), 2 Rsin(x-a), 3 Rcos(x+a), 4 Rcos(x-a)
+Form DE: Forces (F=ma)	DV opstellen: krachten (F=ma)
+Form DE: Linked Rates	DV opstellen: gekoppelde snelheden
+Form DE: Proportional	DV opstellen: evenredig
+Form DE: Tank	DV opstellen: tank
+Formula Solver  Equation TOOLS	Formules  TOOLS van Vergelijking
+Formulae	Formuleblad
+Formulae  Database	Formuleblad  Database
+Formulae Sheet	Formuleblad
+Formulae: AQA's formulae booklet, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formuleblad: het formuleboekje van AQA (in het Engels), wat u uit het hoofd moet kennen, het GCSE-blad, een eenheidscirkel en de exacte waarden. OK op een rij met een pijl opent het scherm dat het uitrekent. Mijn vakken in Systeem > CG100+ wijzigt de instantie
+Formulae: Edexcel's formulae booklet and its statistical tables, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formuleblad: het formuleboekje van Edexcel met de statistische tabellen (in het Engels), wat u uit het hoofd moet kennen, het GCSE-blad, een eenheidscirkel en de exacte waarden. OK op een rij met een pijl opent het scherm dat het uitrekent. Mijn vakken in Systeem > CG100+ wijzigt de instantie
+Formulae: the Exam Aid you get in the GCSE exam, what is not on it, and the exact values of sin, cos and tan. OK on a row with an arrow opens the screen that works it out. GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	Formuleblad: de Exam Aid die u bij het GCSE-examen krijgt (in het Engels), wat er niet op staat, en de exacte waarden van sin, cos en tan. OK op een rij met een pijl opent het scherm dat het uitrekent. GCSE wiskunde op HOME heeft de soorten examenopgaven. Mijn vakken in Systeem > CG100+ wijzigt de instantie
+Formulae: the sheet you get in the GCSE exam, what is not on it, and the exact values of sin, cos and tan. OK on a row with an arrow opens the screen that works it out. GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	Formuleblad: het blad dat u bij het GCSE-examen krijgt (in het Engels), wat er niet op staat, en de exacte waarden van sin, cos en tan. OK op een rij met een pijl opent het scherm dat het uitrekent. GCSE wiskunde op HOME heeft de soorten examenopgaven. Mijn vakken in Systeem > CG100+ wijzigt de instantie
+Found exactly by computer algebra, each root checked	Exact gevonden met computeralgebra, elke wortel gecontroleerd
+Fraction, Decimal, %	Breuk, decimaal, %
+Fractions, then Ratio	Breuken, dan verhouding
+Free Body  Formula Solver	Krachtendiagram  Formules
+From O(0, 0)	Vanaf O(0, 0)
+From and To: numbers, or empty	Van en Tot: getallen, of leeg
+From must be less than To	Van moet kleiner zijn dan Tot
+From payment	Van betaling
+From payment %d to payment %d	Van betaling %d tot betaling %d
+From the values as x grows	Uit de waarden als x groeit
+From the values close to it on both sides	Uit de waarden dichtbij aan beide kanten
+From three points on it, a circle	Uit drie punten erop: een cirkel
+Full Screen	Volledig scherm
+Function memories are used inside one another too deeply (or one uses itself)	Functiegeheugens te diep genest (of een gebruikt zichzelf)
+Function tab, header, Setup > Type > Equation: type any equation in x and Y, like x^2+Y^2=9 or cos(x)=sin(x), and it is drawn. TOOLS > Solve gives its exact solutions	Tab Functie, kop, Configuratie > Type > Vergelijking: typ een vergelijking in x en Y, zoals x^2+Y^2=9 of cos(x)=sin(x), en die wordt getekend. TOOLS > Oplossen geeft de exacte oplossingen
+Functions f, g, fg	Functies f, g, fg
+Further Maths	Further Maths (A-level)
+Furthest point from O: ⑥0	Verste punt van O: ⑥0
+GCSE Formulae  Database	GCSE-formuleblad  Database
+GCSE Maths	GCSE wiskunde
+GCSE: Formulae	GCSE: formules
+Gay Dark	Gay donker
+Geometric Series	Meetkundige reeksen
+Geometric Series  Formula Solver	Meetkundige reeksen  Formules
+Geometric: a	Meetkundig: a
+Geometry Settings	Instellingen Meetkunde
+Geometry, Financial	Meetkunde, Financieel
+Give ((row),(row)): 2 x 2 or 3 x 3	Geef ((rij),(rij)): 2 x 2 of 3 x 3
+Give ((row),(row)): a square of up to 4 x 4	Geef ((rij),(rij)): een vierkant van max. 4 x 4
+Give 2 or 3 equations in as many unknowns	Geef 2 of 3 vergelijkingen met evenveel onbekenden
+Give a quadratic	Geef een kwadratische vorm
+Give a sin(x) + b cos(x)	Geef a sin(x) + b cos(x)
+Give an equation in x and Y	Geef een vergelijking in x en Y
+Given	Gegeven
+Gives	Geeft
+Glitch	Storing
+Go to End	Naar einde
+Go to Start	Naar begin
+Gradient of radius = ①⑥0②⑥1③ = ⑥2	Helling van de straal = ①⑥0②⑥1③ = ⑥2
+Gradient of radius = ⑥0	Helling van de straal = ⑥0
+Grape	Druif
+Graph Lines	Grafieklijnen
+Graph Shapes	Grafiekvormen
+Graph Solve > Key Points	Grafiek oplosser > Kernpunten
+Graph Solve > Key Points labels them all at once, for a sketch	Grafiek oplosser > Kernpunten zet er in één keer labels bij, voor een schets
+Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working	Tab Grafiek, TOOLS > Grafiek oplosser: nulpunt, maximum, minimum, snijpunt, x-Cal en y-Cal tonen de exacte waarde in blauw boven de decimalen van Casio. TOOLS bij een resultaat: Toon uitwerking
+Graph%d	Grafiek%d
+Graph&Table Settings	Instellingen Graf&Tabel
+Graph&Table, Function tab: TOOLS >	Graf&Tabel, tab Functie: TOOLS >
+Graph&Table, Function tab: type	Graf&Tabel, tab Functie: typ
+Graph&Table, Graph tab: TOOLS >	Graf&Tabel, tab Grafiek: TOOLS >
+Graph&Table, a Param row: TOOLS >	Graf&Tabel, een Param-rij: TOOLS >
+Graph&Table: type y<2x+1	Graf&Tabel: typ y<2x+1
+Gravitational constant	Gravitatieconstante
+Greater Than (>)	Groter dan (>)
+Greater or Equal (≥)	Groter of gelijk (≥)
+Greatest value at x	Grootste waarde bij x
+Grows with x	Groeit met x
+H0: median = %s	H0: mediaan = %s
+H1: 1 changed, 2 decreased, 3 increased	H1: 1 veranderd, 2 gedaald, 3 gestegen
+H1: median ≠ %s	H1: mediaan ≠ %s
+H=value or the printed form	H=waarde of de gegeven vorm
+HCF and LCM, Primes	GGD en KGV, priemgetallen
+Half ab sin C	Halve ab sin C
+Half angle	Halve hoek
+Half turn	Halve draai
+Hard to read on this Background: adjusted	Slecht leesbaar op deze Achtergrond: aangepast
+Harmonic Form: Rcos, Rsin	Harmonische vorm: Rcos, Rsin
+High Contrast	Hoog contrast
+High Contrast Dark	Hoog contrast donker
+Histogram: frequency density	Histogram: frequentiedichtheid
+Histogram: number from a to b	Histogram: aantal tussen a en b
+Hypothesis Test; level: Which Test?	Hypothesetoets; niveau: Welke toets?
+H₀:no association	H₀:geen verband
+H₀:the model fits	H₀:het model past
+H₁:an association	H₁:wel verband
+H₁:it does not fit	H₁:het past niet
+Identity	Identiteit
+Identity Check  Show That	Identiteit controleren  Toon aan dat
+Identity needs a whole number from 1	Identity vraagt een geheel getal vanaf 1
+If a=AB and b=BC, turn AB round (BA) for angle ABC	Als a=AB en b=BC, draai AB om (BA) voor hoek ABC
+If a=AB, b=BC: angle ABC=%s	Als a=AB, b=BC: hoek ABC=%s
+If not equal: not independent	Niet gelijk: niet onafhankelijk
+If the y-axis is log y (base 10), the points are on that line	Als de y-as log y (grondtal 10) is, liggen de punten op die lijn
+Imaginary parts	Imaginaire delen
+Impedance of vacuum	Impedantie van vacuüm
+Implicit dy/dx	Impliciete dy/dx
+In Calculate, SETTINGS	In Rekenen, SETTINGS
+In Calculate: [TOOLS], Solve a Question	In Rekenen: [TOOLS], Opgave oplossen
+In System > Display Settings	In Systeem > Weergave-inst.
+In any editor: SHIFT BACK Undo	In elke editor: SHIFT BACK ongedaan
+In decimals	In decimalen
+In degrees	In graden
+In general	In het algemeen
+In grads	In gradiënten
+In one	In één
+In payment %d	In betaling %d
+In set notation	In verzamelingnotatie
+In the critical region: reject H0	In het kritieke gebied: verwerp H0
+In the new range	In het nieuwe interval
+In the range	In het interval
+In u it can't be integrated exactly	In u is het niet exact te integreren
+Increasing	Stijgend
+Increasing (dy/dx > 0)	Stijgend (dy/dx > 0)
+Increasing for every x	Stijgend voor elke x
+Independent events	Onafhankelijke gebeurtenissen
+Induction	Inductie
+Induction (Sum)	Inductie (som)
+Inequalities Drawn	Ongelijkheden getekend
+Inequalities Drawn  Graph	Ongelijkheden getekend  Grafiek
+Inequalities: Region	Ongelijkheden: gebied
+Inequality	Ongelijkheid
+Infinitely Many Solutions	Oneindig veel oplossingen
+Input value must be a matrix\nor vector	Invoerwaarde moet een\nmatrix of vector zijn
+Inside a command's brackets a bar above the tabs says what to type next	Tussen de haakjes van een opdracht zegt een balk boven de tabs wat u nu moet typen
+Inside the bracket	Binnen de haakjes
+Install CG100+ again to repair it	Installeer CG100+ opnieuw ter reparatie
+Installed, and ready to use	Geïnstalleerd en klaar
+Insufficient	Onvoldoende
+Integral	Integraal
+Integral in %s, of:	Integraal in %s, van:
+Integral ∫	Integraal ∫
+Integral: Match Form	Integraal: vorm herkennen
+Integration (+ constant)	Integratie (+ constante)
+Integration Methods	Integratiemethoden
+Interest	Rente
+Interest added	Rente bijgeschreven
+Interest in it	Rentedeel
+Interest on the start amount only	Rente alleen over het beginbedrag
+Interest once a year? Set P/Y and C/Y to 1	Rente eens per jaar? Zet P/Y en C/Y op 1
+Interest per year	Rente per jaar
+Interest so far	Opgelopen rente
+Invalid	Ongeldig
+Invalid Range	Ongeldig bereik
+Inverse (Letters)	Inverse (letters)
+Inverse = (1/det) × adjugate (cofactors, transposed)	Inverse = (1/det) × geadjungeerde (cofactoren, getransponeerd)
+Inverse Function	Inverse functie
+Inverse: 2x2 or 3x3	Inverse: 2x2 of 3x3
+Inversely proportional	Omgekeerd evenredig
+Is it worth it? Money in and out	Is het de moeite waard? Geld erin en eruit
+Isolate	Vrijmaken
+Isosceles	Gelijkbenig
+It can't be used	Niet bruikbaar
+It changes sign: point of inflection	Het teken wisselt: buigpunt
+It divides by 0	Er wordt door 0 gedeeld
+It does not factorise	Niet te ontbinden
+It has an icon on HOME	Het heeft een pictogram op HOME
+It has i: set Complex Mode\nto a+bi in SETTINGS, then EXE	Bevat i: zet Complexe modus\nop a+bi in SETTINGS, dan EXE
+It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	Dit is MicroPython 1.29, nieuwer dan dat van Casio. Scripts voor de Python van Casio werken als voorheen
+It is a factor, so f=0	Het is een factor, dus f=0
+It is giac, by Bernard Parisse: CGGIAC.CGP	Het is giac, van Bernard Parisse: CGGIAC.CGP
+It is minus: x goes right to left, or the curve is below the x-axis	Het is negatief: x loopt van rechts naar links, of de kromme ligt onder de x-as
+It isn't installed	Niet geïnstalleerd
+It keeps its sign: no inflection	Het teken blijft: geen buigpunt
+It solves for x, or for the one letter in it	Er wordt opgelost naar x, of naar de enige letter die erin staat
+It's from another version of CG100+	Hoort bij een andere versie van CG100+
+Iterate	Itereer
+Iteration Limit	Iteratielimiet
+Its 9th row, Discrete (Table)	De 9e rij, Discreet (Tabel)
+Its direction is at right angles to the radius: %s to the horizontal	De richting staat loodrecht op de straal: %s met de horizontaal
+Its file is damaged	Het bestand is beschadigd
+Its name in the Theme list	De naam in de themalijst
+Its questions are in Solve a Question	De opgaven staan bij Opgave oplossen
+Joined Shapes	Samengestelde figuren
+Josephson constant (1990)	Josephsonconstante (1990)
+Key Points	Kernpunten
+Key Points  Graph Solve	Kernpunten  Grafiek oplosser
+Keys that matter	Belangrijke toetsen
+Large Data Set  Formulae	Large Data Set  Formuleblad
+Large Text	Grote tekst
+Large Text: bigger letters in menus, lists and questions. Colour-blind Safe: graph colours that stay apart for colour-blind eyes	Grote tekst: grotere letters in menu's, lijsten en opgaven. Kleurenblindmodus: grafiekkleuren die ook kleurenblinden onderscheiden
+Lavender	Lavendel
+Least n	Kleinste n
+Least n (At Least One)	Kleinste n (minstens één)
+Least value at x	Kleinste waarde bij x
+Leave CG100+, start it on Casio's HOME	Sluit CG100+ af, start het op HOME van Casio
+Leave it	Zo laten
+Lemon	Citroen
+Length %s	Lengte %s
+Less Than (<)	Kleiner dan (<)
+Less or Equal (≤)	Kleiner of gelijk (≤)
+Let	Stel
+Let %s=	Stel %s=
+Let Y	Stel Y
+Letters, numbers and lines	Letters, getallen en lijnen
+Licence	Licentie
+Light	Licht
+Limit	Limiet
+Line %d of	Regel %d van
+Line 1 gradient	Helling lijn 1
+Line 1 meets the x-axis at	Lijn 1 snijdt de x-as in
+Line 1 meets the y-axis at	Lijn 1 snijdt de y-as in
+Line 2 gradient	Helling lijn 2
+Line 2 meets the x-axis at	Lijn 2 snijdt de x-as in
+Line 2 meets the y-axis at	Lijn 2 snijdt de y-as in
+Line: %s	Lijn: %s
+Line: x=%s	Lijn: x=%s
+Line: y=%s	Lijn: y=%s
+Line: y=%s\x90%s	Lijn: y=%s\x90%s
+Linearise a Model	Model lineariseren
+Lines & Planes	Lijnen en vlakken
+Lines Meet?	Snijden de lijnen?
+Lines and Points	Lijnen en punten
+Lines and Points  Equation	Lijnen en punten  Vergelijking
+Link	Verbinden
+List %d	Lijst %d
+List %d: 	Lijst %d: 
+List 1	Lijst 1
+List 2	Lijst 2
+List 3	Lijst 3
+List 4	Lijst 4
+List 5	Lijst 5
+List 6	Lijst 6
+List needs a number from 1 to 26, Ans or a sub-name	List vraagt een getal van 1 tot 26, Ans of een subnaam
+Lists are not supported here yet	Lijsten kunnen hier nog niet
+Lists, Matrix, Spreadsheet and the Table: TOOLS > CSV > Save As puts the table in My files. The computer's installer copies it to Documents	Lijsten, Matrix, Spreadsheet en de Tabel: TOOLS > CSV > Opslaan als zet de tabel in My files. Het installatieprogramma op de computer kopieert die naar Documenten
+Lists, matrices, sheets, tables	Lijsten, matrices, bladen, tabellen
+Loan amount	Leenbedrag
+Loan paid off by it	Aflossingsdeel
+Loan payments	Leningaflossing
+Log law	Rekenregel voor logs
+Log laws	Rekenregels voor logs
+Log of a power	Log van een macht
+Long tail on the left: negative skew	Lange staart links: linksscheef
+Longer than 2 seconds	Langer dan 2 seconden
+Loses each year	Verlies per jaar
+Lower is above Upper, or n or M above N	Onder ligt boven Boven, of n of M boven N
+Lowercase Letters	Kleine letters
+Lowercase Letters: ALPHA letters show as a, b, c. They are the same memories A, B, C	Kleine letters: ALPHA-letters verschijnen als a, b, c. Het zijn dezelfde geheugens A, B, C
+Maclaurin Series	Maclaurinreeks
+Made for AQA	Gemaakt voor AQA
+Magnetic constant	Magnetische constante
+Magnetic flux quantum	Magnetisch fluxkwantum
+Magnitude, Unit Vector	Lengte, eenheidsvector
+Make t the subject	Maak t vrij
+Make x the subject	Maak x vrij
+Marble %s	Knikker %s
+Margin	Marge
+Mat and Vct need a letter A to Z, or Ans	Mat en Vct vragen een letter A tot Z, of Ans
+Math ERRORMath ERROR	Wiskundige foutWiskundige fout
+Mat→List needs a matrix	Mat→List vraagt een matrix
+Mat→List(matrix, column)	Mat→List(matrix, kolom)
+Mean Value of f	Gemiddelde waarde van f
+Mean and Variance, When to Use It	Gemiddelde en variantie, Wanneer te gebruiken
+Mean of Grouped Data	Gemiddelde van klassen
+Mean of f²	Gemiddelde van f²
+Mean, SD from sums	Gemiddelde, st.afw. uit sommen
+Mean, SD, quartiles	Gemiddelde, st.afw., kwartielen
+Mean, SD, quartiles  1-Variable	Gemiddelde, st.afw., kwartielen  1-variabele
+Measure	Meten
+Measurement	Meting
+Mechanics > Free Body: forces on a slope or a pulley, with the diagram and the Working	Mechanica > Krachtendiagram: krachten op een helling of katrol, met tekening en uitwerking
+Median: F(m)=1/2	Mediaan: F(m)=1/2
+MedianColor	MediaanKleur
+Medium	Middel
+Meets the x-axis at	Snijdt de x-as in
+Meets the y-axis at	Snijdt de y-as in
+Memory app for this	Geheugen van het OS zelf
+Menu Animations	Menu-animaties
+Menu Animations are off	Menu-animaties staan uit
+Midnight	Middernacht
+Min area	Min oppervlakte
+Minimal	Minimaal
+Mint	Munt
+Moderate	Matig
+Modify (a, b, c in y=)	Wijzigen (a, b, c in y=)
+Molar gas constant	Molaire gasconstante
+Molar volume of ideal gas	Molair volume van ideaal gas
+Money in and out	Geld in en uit
+Money paid out is negative	Betaald geld is negatief
+Months in year 1	Maanden in jaar 1
+More control: solve( , trigsolve( and simult( in the Catalog	Meer opties: solve( , trigsolve( en simult( in de Catalogus
+More strips: smaller gaps, a closer area	Meer stroken: kleinere gaten, een betere oppervlakte
+More than 2 letters: Solve a Question, Further: Discrete X	Meer dan 2 letters: Los een vraag op, Verder: discrete X
+More than one: f's domain decides	Meer dan één: het domein van f beslist
+More than one: restrict the domain to choose	Meer dan één: beperk het domein om te kiezen
+More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has	Meer om te importeren: statistics, fractions, datetime, time, itertools, json, re, cmath en andere. CATALOG toont wat elk bevat
+Move	Verplaatsen
+Move a Graph	Grafiek verschuiven
+Move it, then put it down	Verplaats en zet neer
+Move the drawing	Tekening verplaatsen
+Mrb %s	Knk %s
+Multiple of %s	Veelvoud van %s
+Multiplied out	Uitgewerkt
+Multiply	Vermenigvuldig
+Multiply by ⑥0 (never negative)	Vermenigvuldig met ⑥0 (nooit negatief)
+Multiply by ⑥0 (positive)	Vermenigvuldig met ⑥0 (positief)
+Multiply top and bottom by -1	Vermenigvuldig teller en noemer met -1
+Muon magnetic moment	Magnetisch moment muon
+Muon mass	Massa van het muon
+Must Know	Uit het hoofd
+Must Know  Formulae	Uit het hoofd  Formuleblad
+Mutually exclusive	Disjuncte gebeurtenissen
+My Subjects	Mijn vakken
+N odd, N = 2M + 1: %s	N oneven, N = 2M + 1: %s
+N(μ, σ²): μ = mean, σ² = variance	N(μ, σ²): μ = gemiddelde, σ² = variantie
+NOT the printed form	NIET de gedrukte vorm
+NOT the printed form, the sign differs	NIET de gedrukte vorm, het teken verschilt
+NOT valid: outside	NIET geldig: erbuiten
+Name a Transformation	Transformatie benoemen
+Near 1, -1: strong (line); 0: scattered	Bij 1, -1: sterk (lijn); 0: verspreid
+Needs OS 02.20	Vraagt OS 02.20
+Needs a newer CG100+	Vraagt een nieuwere CG100+
+Needs |r|<1, |r|	Nodig: |r|<1, |r|
+Needs σ>0: check P(X<x₁), P(X<x₂)	σ>0 nodig: controleer P(X<x₁), P(X<x₂)
+Neither increasing nor decreasing	Niet stijgend en niet dalend
+Neutron magnetic moment	Magnetisch moment neutron
+Neutron mass	Massa van het neutron
+New File	Nieuw bestand
+New Folder	Nieuwe map
+New Theme	Nieuw thema
+New range	Nieuw interval
+Newton-Raphson  Equation	Newton-Raphson  Vergelijking
+Next	Volgende
+Next [OK]	Volgende [OK]
+Next page	Volgende pagina
+Next terms are negative: an over-estimate	De volgende termen zijn negatief: te groot geschat
+Next terms are positive: an under-estimate	De volgende termen zijn positief: te klein geschat
+No Graph	Geen grafiek
+No L, M fit: the lines do not meet (skew)	Geen L, M past: de lijnen snijden niet (kruisend)
+No Maclaurin series (a value at 0 is missing)	Geen maclaurinreeks (een waarde in 0 ontbreekt)
+No Match	Niets gevonden
+No Sign Change	Geen tekenwisseling
+No Stationary Points	Geen stationaire punten
+No derivative found	Geen afgeleide gevonden
+No evidence for H1	Geen bewijs voor H1
+No exact integral found	Geen exacte integraal gevonden
+No exact integral, or no k that makes the total 1	Geen exacte integraal, of geen k geeft totaal 1
+No exact integral. A decimal:\nCATALOG > Function Analysis > ∫	Geen exacte integraal. Decimaal:\nCATALOG > Functieanalyse > ∫
+No exact method: found numerically	Geen exacte methode: numeriek gevonden
+No exact method: found numerically by a sign change search	Geen exacte methode: numeriek gevonden via een tekenwisseling
+No exact working	Geen exacte uitwerking
+No file	Geen bestand
+No file has this	In geen enkel bestand gevonden
+No files yet	Nog geen bestanden
+No finite limit	Geen eindige limiet
+No greatest value	Geen grootste waarde
+No least value	Geen kleinste waarde
+No limit found	Geen limiet gevonden
+No ln terms to combine	Geen ln-termen om samen te nemen
+No lower bound	Geen ondergrens
+No maximum in this window	Geen maximum in dit venster
+No minimum in this window	Geen minimum in dit venster
+No range found	Geen bereik gevonden
+No readings yet: one is taken every 5 minutes while on	Nog geen metingen: elke 5 minuten één als hij aan staat
+No readings: this OS's battery reading is not known	Geen metingen: de batterijmeting van dit OS is onbekend
+No real T gives this x	Geen reële T geeft deze x
+No real T gives this y	Geen reële T geeft deze y
+No real roots when ⑥0	Geen reële wortels als ⑥0
+No real roots: no stationary point here	Geen reële wortels: hier geen stationair punt
+No real value makes it 0	Geen reële waarde maakt het 0
+No second derivative here	Hier is geen tweede afgeleide
+No single translation, stretch or reflection found	Geen enkele verschuiving, uitrekking of spiegeling gevonden
+No solution	Geen oplossing
+No solution found from this start value	Geen oplossing gevonden vanaf deze beginwaarde
+No surd left in the bottom	Geen wortel meer in de noemer
+No term: r not whole	Geen term: r niet geheel
+No two logs of one base to combine	Geen twee logs met hetzelfde grondtal om samen te nemen
+No upper bound	Geen bovengrens
+No value of T gives that point	Geen waarde van T geeft dat punt
+No values fit	Geen waarden passen
+No working for this answer	Geen uitwerking bij dit antwoord
+Normal gradient = -1 ÷ ⑥0 = ⑥1	Helling van de normaal = -1 ÷ ⑥0 = ⑥1
+Normal: Find x, P, μ or σ  Formula Solver	Normaal: x, P, μ of σ vinden  Formules
+Normal: Find μ and σ  Formula Solver	Normaal: μ en σ vinden  Formules
+Normal: P(Z>z)=p, where Z~N(0, 1)	Normaal: P(Z>z)=p, met Z~N(0, 1)
+Not 0, so not a factor. The remainder is	Niet 0, dus geen factor. De rest is
+Not Capt	Niet Capt
+Not Continuous	Niet continu
+Not Equal	Niet gelijk
+Not a Factor	Geen factor
+Not a circle in X and Y	Geen cirkel in X en Y
+Not a fraction with a bottom that factorises	Geen breuk met een ontbindbare noemer
+Not a number	Geen getal
+Not a square, or a square and more	Geen kwadraat, of een kwadraat en meer
+Not a text file	Geen tekstbestand
+Not an Identity	Geen identiteit
+Not an identity	Geen identiteit
+Not enough memory for symbolic maths	Te weinig geheugen voor symbolisch rekenen
+Not enough memory for this n	Te weinig geheugen voor deze n
+Not enough storage	Te weinig geheugen
+Not equal: false for n=1	Niet gelijk: onwaar voor n=1
+Not equal: the step fails	Niet gelijk: de stap mislukt
+Not everything was deleted	Niet alles is verwijderd
+Not found	Niet gevonden
+Not in the critical region: do not reject H0	Niet in het kritieke gebied: verwerp H0 niet
+Not in the domain: x	Niet in het domein: x
+Not installed	Niet geïnstalleerd
+Not installed. It needs 3 MB, so Casio Unlocked's	Niet geïnstalleerd. Vraagt 3 MB: het geheugen
+Not made	Niet gemaakt
+Not of the form c(a+bx)^n	Niet van de vorm c(a+bx)^n
+Not on this OS version	Niet op deze OS-versie
+Not pasted	Niet geplakt
+Not reached by algebra: equal at every value tried	Niet bereikt met algebra: gelijk bij elke geteste waarde
+Not renamed	Niet hernoemd
+Not saved	Niet opgeslagen
+Not separable or linear in Y	Niet scheidbaar of lineair in Y
+Not settled after %d terms	Niet stabiel na %d termen
+Not settled yet: more steps go to ⑥0 = %s (3 d.p.)	Nog niet stabiel: meer stappen gaan naar ⑥0 = %s (3 d.p.)
+Not taken	Niet gevolgd
+Not the printed form	Niet de gedrukte vorm
+Not true for every value	Niet waar voor elke waarde
+Note (.md)	Notitie (.md)
+Nothing	Niets
+Nothing to measure here	Hier valt niets te meten
+Nuclear magneton	Kernmagneton
+Num Ineq Settings	Instellingen Num. ongel.
+Number of days	Aantal dagen
+Number of payments	Aantal betalingen
+OK opens the welcome tour	OK opent de rondleiding
+OK: I study this	OK: ik volg dit vak
+Ocean	Oceaan
+Old Calculations	Oude berekeningen
+On HOME, HOME again lists the apps used last	Op HOME toont nogmaals HOME de laatst gebruikte apps
+On HOME: HOME again	Op HOME: nogmaals HOME
+On a result, SHIFT 0 then Copy. Then (SHIFT .) pastes it into any app	Bij een resultaat: SHIFT 0 en dan Kopiëren. Daarna plakt (SHIFT .) het in elke app
+On all 5	Op alle 5
+On an answer or line: SHIFT 0	Bij een antwoord of regel: SHIFT 0
+On an axis	Op een as
+On the line too	Ook op de lijn
+On: Solve a Question on HOME, key [0]	Aan: Opgave oplossen op HOME, toets [0]
+On: the calculator switches on in CG100+	Aan: de rekenmachine start in CG100+
+On: the whole panel; Off: Casio's border	Aan: hele scherm; Uit: rand van Casio
+One inequality at a time	Eén ongelijkheid tegelijk
+One inequality at a time here.\nBoth: GCSE Maths > Inequality	Hier één ongelijkheid tegelijk.\nBeide: GCSE wiskunde > Ongelijkheid
+One logarithm	Eén logaritme
+One logarithm, k ln(a): a	Eén logaritme, k ln(a): a
+One logarithm, ln(a): a	Eén logaritme, ln(a): a
+One more is right: lower, upper, then the rest	Eén meer: onder, boven, dan de rest
+Only a list can be stored in a list	In een lijst kan alleen een lijst
+Only a matrix or vector can be stored in Mat or Vct	In Mat of Vct kan alleen een matrix of vector
+Open a CSV  My files	Een CSV openen  My files
+Open it	Openen
+Open that one	Die openen
+Or put x = ⑥0: ⑥1	Of vul x = ⑥0 in: ⑥1
+Ordinary Number	Gewoon getal
+Ordinates	y-waarden
+Oscillating (either side of it)	Schommelend (aan beide kanten)
+Oscillating (sign alternates)	Schommelend (teken wisselt)
+Other File	Ander bestand
+Other angle	Andere hoek
+Other roots	Andere oplossingen
+Other subjects	Andere vakken
+Otherwise it has an inverse	Anders heeft ze een inverse
+Out of DomainOut of Domain	Buiten domeinBuiten domein
+Outline	Omtrek
+Outside	Buiten
+P divides AB in the ratio m to n	P verdeelt AB in de verhouding m staat tot n
+P(A and B) = 0: none in both	P(A en B) = 0: geen in beide
+P(A and B) = number in both ÷ total	P(A en B) = aantal in beide ÷ totaal
+P(A or B) = 1 - P(A' and B'): neither	P(A of B) = 1 - P(A' en B'): geen van beide
+P(A or B) = P(A) + P(B) - P(A and B)	P(A of B) = P(A) + P(B) - P(A en B)
+P(A) = all of A ÷ total (everyone)	P(A) = alle A ÷ totaal
+P(X only)	P(alleen X)
+P(X>x₂) must be between 0 and 1	P(X>x₂) moet tussen 0 en 1 liggen
+P(X≤x), where X~B(%d, p)	P(X≤x), met X~B(%d, p)
+P(X≤x); or lower then upper	P(X≤x); of onder en dan boven
+P(Y only)	P(alleen Y)
+P(Z only)	P(alleen Z)
+P(at least one) must pass this	P(minstens één) moet hierboven komen
+P(none)	P(geen)
+PDF pages can't be	pdf-pagina's zijn niet
+PDFs and pictures: only by their title	Pdf's en foto's: alleen op titel
+PDFs need converting	Pdf's moeten worden omgezet
+PI (a constant): Y	Part. oplossing (constante): Y
+Paid at the end	Betaald aan het eind
+Paid in	Ingelegd
+Pairs of Numbers	Getallenparen
+Pan: take hold, then move	Pannen: pak vast en beweeg
+Paper	Papier
+Parallel	Evenwijdig
+Parallel Vectors: Find k	Evenwijdige vectoren: k vinden
+Parallelogram Corner	Hoekpunt parallellogram
+Parametric Area	Parametrische oppervlakte
+Parametric dy/dx	Parametrische dy/dx
+Parametric to Cartesian	Parametrisch naar cartesisch
+Part 1 (area)	Deel 1 (oppervlakte)
+Part 1 (circle)	Deel 1 (cirkel)
+Part 2 (area)	Deel 2 (oppervlakte)
+Part 2 (circle)	Deel 2 (cirkel)
+Part counts as + and part as -: not one area	Een deel telt als + en een deel als -: niet één oppervlakte
+Partial Fractions	Breuksplitsing
+Paste Here	Hier plakken
+Pay / get	Betalen / krijgen
+Payments made	Gedane betalingen
+Percentage Change	Procentuele verandering
+Percentage Points	Percentagepunten
+Percentage of Amount	Percentage van een aantal
+Period %d	Periode %d
+Period %d (radians)	Periode %d (radialen)
+Periodic (period %d)	Periodiek (periode %d)
+Perpendicular	Loodlijn
+Physics	Natuurkunde
+Pick texts	Teksten kiezen
+Pick the type, fill in what it gives	Kies het type, vul de gegevens in
+Picking Counters	Fiches trekken
+Plain Casio: [HOME] [TOOLS] [OK], then [HOME]	Alleen Casio: [HOME] [TOOLS] [OK], dan [HOME]
+Plane Through 3 Points	Vlak door 3 punten
+Plans, Elevations	Aanzichten
+Plug in the USB cable	Sluit de USB-kabel aan
+Plugged in	Aangesloten
+Plugged in. Press EXE to start	Aangesloten. Druk op EXE om te beginnen
+Point (⑥0, ⑥1)	Punt (⑥0, ⑥1)
+Point With Gradient k	Punt met helling k
+Point at something first	Wijs eerst iets aan
+Point to Line Distance	Afstand punt tot lijn
+Poly Divide	Staartdeling polynomen
+Polygon: point %d, or back on the 1st	Veelhoek: punt %d, of terug naar het 1e
+Pool <5	<5 samenvoegen
+Pooled: %s	Samengevoegd: %s
+Population (census	Populatie (volkstelling
+Positive x-axis	Positieve x-as
+Positive x-axis: P = (	Positieve x-as: P = (
+Positive y-axis: P = (	Positieve y-as: P = (
+Power Mode	Energiemodus
+Power and add laws	Machts- en somregels
+Power model	Machtsmodel
+Power of x	Macht van x
+Power-off	Uitschakelen
+Power-off Effect	Uitschakeleffect
+Power-off Style	Uitschakelstijl
+Powers %d and %d: both are T^%d	Machten %d en %d: beide zijn T^%d
+Powers and the inverse need a square matrix	Machten en de inverse vragen een vierkante matrix
+Powers of t	Machten van t
+Practise on Casio's own apps	Oefen met de apps van Casio zelf
+Predict only inside	Voorspel alleen binnen
+Preview	Voorbeeld
+Price	Prijs
+Price when new	Nieuwprijs
+Price with interest	Prijs met rente
+Primary	Primair
+Printed form	Gedrukte vorm
+Prism, Cuboid	Prisma, balk
+Prob Sim Settings	Instellingen Kans sim
+Probabilities (table, Venn) add to 1	Kansen (tabel, Venn) zijn samen 1
+Probability Table	Kanstabel
+Probability from counts (table)	Kans uit aantallen (tabel)
+Product Rule Counting	Tellen met productregel
+Product of roots	Product van de wortels
+Product rule: u	Productregel: u
+Profit margin	Winstmarge
+Proportional	Evenredig
+Proportional, decreasing (K>0): dN/dT=−KN	Evenredig, dalend (K>0): dN/dT=−KN
+Proportional, increasing (K>0): dN/dT=KN	Evenredig, stijgend (K>0): dN/dT=KN
+Protected file	Beveiligd bestand
+Protected: CG100+ needs this file	Beveiligd: CG100+ heeft dit bestand nodig
+Proton magnetic moment	Magnetisch moment proton
+Proton mass	Massa van het proton
+Proved	Bewezen
+Pulse	Pulseren
+Push	Duwen
+Put	Zetten
+Put -⑥0 for ⑥0	Zet -⑥0 in plaats van ⑥0
+Put back: P(both A) = P(A) × P(A)	Met teruglegging: P(twee A) = P(A) × P(A)
+Put down	Neerzetten
+Put f(x) in place of x in g	Zet f(x) op de plaats van x in g
+Put in %s and d%s:	Vul %s en d%s in:
+Put in %s:	Vul %s in:
+Put in %s=	Vul in %s=
+Put in Order	Op volgorde zetten
+Put in the values	Vul de waarden in
+Put into the curve	Vul in de kromme in
+Put it in f(x)=0	Vul in f(x)=0 in
+Put it in f(x)=0, times	Vul in f(x)=0 in, keer
+Put it into x	Vul in x in
+Put it into y	Vul in y in
+Put it on the drawing	Zet het op de tekening
+Put notes, tables and pictures in	Zet notities, tabellen en foto's in
+Put x	Neem x
+Put z=x+iy, z*=x-iy	Stel z=x+iy, z*=x-iy
+Pythagoras in the base	Pythagoras in het grondvlak
+Q3-Med > Med-Q1: positive skew	Q3-Med > Med-Q1: rechtsscheef
+Quadratic Graph	Kwadratische grafiek
+Quadratic formula	abc-formule
+Quadratic: Vertex	Kwadratisch: top
+Question	Opgave
+Question on HOME	Opgave op HOME
+Quotient rule	Quotiëntregel
+R Form	R-vorm
+R Form  Calculate TOOLS	R-vorm  TOOLS van Rekenen
+RMS Value of f	Effectieve waarde van f
+RMS=√(mean of f²), mean=(∫f²dx)/(b-a)	RMS=√(gem. van f²), gem.=(∫f²dx)/(b-a)
+Ran#'s sequence number must be a whole number	Het reeksnummer van Ran# moet een geheel getal zijn
+RanSamp#(list, how many[, 1 to pick again])	RanSamp#(lijst, hoeveel[, 1 met teruglegging])
+Range of f\xe5\xca = domain of f	Bereik van f\xe5\xca = domein van f
+Rate (FP and DB)	Percentage (FP en DB)
+Rate in	Snelheid in
+Rate of change = rate in - rate out	Verandering = in - uit
+Rate of return	Rendement
+Rate out = outflow × concentration	Snelheid uit = uitstroom × concentratie
+Ratio on a Line	Verhouding op een lijn
+Rationalise	Wortel wegwerken
+Ratios	Verhoudingen
+Real parts	Reële delen
+Real yearly rate	Effectieve jaarrente
+Rearrange	Herschikken
+Rearrange to the printed form	Herschik tot de gedrukte vorm
+Recent Apps	Recente apps
+Rectangles, %s heights: %s	Rechthoeken, hoogten %s: %s
+Recursion Settings	Instellingen Recursie
+Redo	Opnieuw
+Reduced Planck constant	Gereduceerde constante van Planck
+Reflect	Spiegelen
+Reflected Part	Gespiegeld deel
+Reflection (x-axis)	Spiegeling (x-as)
+Reflection (y-axis)	Spiegeling (y-as)
+Reflection in the %s	Spiegeling in de %s
+Reflection in the %s and a stretch	Spiegeling in de %s en een strekking
+Reflection in the x-axis	Spiegeling in de x-as
+Reflection in the y-axis	Spiegeling in de y-as
+Reflection, Then More	Spiegeling, dan meer
+Reflection, Translation	Spiegeling, verschuiving
+Regular payment	Vaste betaling
+Reject H0	H0 verwerpen
+Rejected (does not fit the original equation)	Verworpen (voldoet niet aan de oorspronkelijke vergelijking)
+Rejected (outside the domain: a log or root of a negative)	Verworpen (buiten het domein: log of wortel van een negatief getal)
+Rejected (undefined)	Verworpen (niet gedefinieerd)
+Rejected, sums fail	Verworpen, de sommen kloppen niet
+Relative Frequency	Relatieve frequentie
+Relaxed	Rustig
+Remainder	Rest
+Remainder 0: it is a factor	Rest 0: het is een factor
+Remote	Op afstand
+Remote (cg100-remote)	Op afstand (cg100-remote)
+Remote: connected	Op afstand: verbonden
+Remote: not connected yet	Op afstand: nog niet verbonden
+Rename it on a computer	Hernoem het op een computer
+Repeated % Change	Herhaalde % verandering
+Resize	Formaat wijzigen
+Result %d	Resultaat %d
+Resultant force	Resulterende kracht
+Right (a minus: left)	Rechts (min: links)
+Right angle	Rechte hoek
+Right-Angled Triangle	Rechthoekige driehoek
+Rings	Ringen
+Rising, m₂	Omhoog, m₂
+RndFix needs 0 to 9 decimal places	RndFix vraagt 0 tot 9 decimalen
+Root (modulus, argument)	Wortel (modulus, argument)
+Root Pattern (Vieta)	Wortelpatroon (Viète)
+Root Patterns	Wortelpatronen
+Root and Rearrange	Oplossing en omwerken
+Root at %s	Wortel bij %s
+Root found: %s=%s	Gevonden oplossing: %s=%s
+Root on its own	Wortel apart zetten
+Roots found numerically (decimals)	Wortels numeriek gevonden (decimalen)
+Rslt %d	Res %d
+S: only sin is +	S: alleen sin is +
+SHIFT 0 on it: Copy. SHIFT . pastes it in any app	SHIFT 0 erop: Kopiëren. SHIFT . plakt het in elke app
+SHIFT BACK undoes the last change in an editor. SHIFT OK redoes it	SHIFT BACK maakt de laatste wijziging in een editor ongedaan. SHIFT OK herstelt die
+SHIFT CATALOG searches them all: type part of a name or a word like area	SHIFT CATALOG doorzoekt ze allemaal: typ een deel van een naam of een woord als oppervlakte
+SHIFT OK Redo	SHIFT OK opnieuw
+Same Curve	Zelfde kromme
+Same base: k log a = log a^k, log a + log b = log ab	Zelfde grondtal: k log a = log a^k, log a + log b = log ab
+Same length?	Even lang?
+Same log both sides, so	Zelfde log aan beide kanten, dus
+Same sign: no root shown (there may be an even number)	Zelfde teken: geen wortel aangetoond (het kan een even aantal zijn)
+Same type: P(both A) + P(both B)	Zelfde soort: P(twee A) + P(twee B)
+Samples and Estimates	Steekproeven en schattingen
+Sampling	Steekproeven
+Sampling (the last row)	Steekproeven (de laatste rij)
+Sampling methods	Steekproefmethoden
+Save Theme?	Thema opslaan?
+Save as	Opslaan als
+Save as CSV  My files	Opslaan als CSV  My files
+Saved by the OS	Opgeslagen door OS
+Savings or loans, interest on interest	Sparen of lenen, rente op rente
+Screen Receiver  Link	Screen Receiver  Verbinden
+Screen Receiver is on	Screen Receiver staat aan
+Screen Receiver: connected	Screen Receiver: verbonden
+Screen Receiver: waiting	Screen Receiver: wacht
+Scroll: use the arrows	Scrollen: met de pijlen
+Search my files for %s	%s zoeken in mijn bestanden
+Search my files for this	Dit zoeken in mijn bestanden
+Second date	Tweede datum
+Secondary	Secundair
+See it all	Alles zien
+Segment	Lijnstuk
+Select Text	Tekst selecteren
+Select all	Alles selecteren
+Select none	Niets selecteren
+Selected	Geselecteerd
+Sell	Verkoop
+Sell]×100	Verkoop]×100
+Selling price	Verkoopprijs
+Semi-annually=Semi	Halfjaarl.
+Semicircle	Halve cirkel
+Send to List	Naar lijst sturen
+Seq's expression gives a number	De expressie van Seq geeft een getal
+Seq's limits and step are numbers	De grenzen en stap van Seq zijn getallen
+Seq's step must lead from the first value to the last	De stap van Seq moet van de eerste naar de laatste waarde leiden
+Seq(expression, variable, first, last, step)	Seq(expressie, variabele, begin, eind, stap)
+Sequence Behaviour	Gedrag van een rij
+Sequence Behaviour  Recursion	Gedrag van een rij  Recursie
+Sequence with Letters	Rij met letters
+Series Sum	Som van een reeks
+Series of cos u	Reeks van cos u
+Series of cosh u	Reeks van cosh u
+Series of e^u	Reeks van e^u
+Series of e④u③=⑥0	Reeks van e④u③=⑥0
+Series of ln(1+u)	Reeks van ln(1+u)
+Series of sin u	Reeks van sin u
+Series of sinh u	Reeks van sinh u
+Series of tan¹ u	Reeks van tan¹ u
+Series: Known Results	Reeksen: bekende resultaten
+Set it	Instellen
+Set notation	Verzamelingnotatie
+Settings >	Instellingen >
+Settings: Calculate's and System's	Instellingen: van Rekenen en Systeem
+Setup tab: 1Var Freq > List > 2	Tab Configuratie: 1Var Freq > Lijst > 2
+Several, in Order	Meerdere, op volgorde
+Shape	Figuur
+Shapes with x	Figuren met x
+Share in a Ratio	Verdelen in een verhouding
+Show Expected & Cells	Verwacht en cellen tonen
+Show Results	Resultaten tonen
+Show That	Toon aan dat
+Show That  (Start, Target)	Toon aan dat  (begin, doel)
+Show Working	Toon uitwerking
+Show all	Alles tonen
+Show angle	Hoek tonen
+Show it for every t	Toon het aan voor elke t
+Shown	Aangetoond
+Shown if %s0	Aangetoond als %s0
+Shutter	Sluiter
+Sign Change	Tekenwissel
+Sign Change  Equation	Tekenwissel  Vergelijking
+Sign is not fixed	Het teken ligt niet vast
+Similar Shapes	Gelijkvormige figuren
+Simple interest	Enkelvoudige rente
+Simplify a Ratio	Verhouding vereenvoudigen
+Simulation data is cleared	De simulatiegegevens worden gewist
+Simulation data is cleared\nContinue?	De simulatiegegevens worden gewist\nDoorgaan?
+Simultaneous (Curves)	Stelsel (krommen)
+Simultaneous (Curves)  Equation	Stelsel (krommen)  Vergelijking
+Simultaneous Equations	Stelsel vergelijkingen
+Sine Rule	Sinusregel
+Singular (no inverse) when det=0	Singulier (geen inverse) als det=0
+Size of %s	Lengte van %s
+Skew (Do Not Meet)	Kruisend (snijden niet)
+Sky	Lucht
+Slate	Leisteen
+Slide	Schuiven
+Slide along	Verschuiven
+Slide by	Verschuiven met
+Slider Range	Bereik van de schuif
+Sliders  Modify	Schuiven  Wijzigen
+Small Angles	Kleine hoeken
+Small Angles  Expansions	Kleine hoeken  Reeksontwikkelingen
+Small angles: sin, cos, tan of kx only	Kleine hoeken: alleen sin, cos, tan van kx
+Smooth	Vloeiend
+Smooth Cursor	Vloeiende cursor
+Smooth Cursor is off	Vloeiende cursor staat uit
+So Lft=Rgt between %s=%s and %s=%s	Dus L=R tussen %s=%s en %s=%s
+So angle ABC = 90°, and the angle in a semicircle is 90°	Dus hoek ABC = 90°, en de hoek in een halve cirkel is 90°
+So f has no inverse for all real x	Dus f heeft geen inverse voor alle reële x
+So for every value	Dus voor elke waarde
+So it is true for n=1	Dus het is waar voor n=1
+So the gradient	Dus de richtingscoëfficiënt
+So the new equation is	Dus de nieuwe vergelijking is
+So the point is outside the circle	Dus het punt ligt buiten de cirkel
+So valid for	Dus geldig voor
+So ⑥0 for every ⑥1	Dus ⑥0 voor elke ⑥1
+Solid (least power)	Vast (minste verbruik)
+Solution	Oplossing
+Solutions	Oplossingen
+Solve	Oplossen
+Solve Exact	Exact oplossen
+Solve a Question	Opgave oplossen
+Solve dy/dx	dy/dx oplossen
+Solve each side on its own:\nkeep where both are true	Los elke kant apart op:\nneem waar beide waar zijn
+Solve in z and z*	Oplossen in z en z*
+Solve two of them	Los er twee van op
+Solve with Y for %s, x for %s	Los op met Y voor %s, x voor %s
+SolveN cannot be used inside SolveN	SolveN kan niet binnen SolveN
+Something is in the wrong place	Er staat iets op de verkeerde plaats
+Special Sequences	Bijzondere rijen
+Speed of light	Lichtsnelheid
+Speed, Distance, Time	Snelheid, afstand, tijd
+Speeding up steadily	Eenparig versneld
+Spreadsheet Settings	Instellingen Spreadsheet
+Square and add	Kwadrateer en tel op
+Square both sides	Kwadrateer beide kanten
+Square root	Vierkantswortel
+Square root of a negative number	Wortel van een negatief getal
+Standard Form	Wetenschappelijke notatie
+Standard gravity	Standaardvalversnelling
+Standard result	Standaardresultaat
+Standard results for the sums of r, r², r³	Standaardresultaten voor de sommen van r, r², r³
+Start [OK]	Beginnen [OK]
+Start amount	Beginbedrag
+Start in CG100+	Starten in CG100+
+Start-up	Opstarten
+Start-up Animation	Opstartanimatie
+Stationary Points	Stationaire punten
+Stationary at x	Stationair bij x
+Stationary points	Stationaire punten
+Statistical Tables	Statistische tabellen
+Statistical Tables  Formulae	Statistische tabellen  Formuleblad
+Statistics Help	Hulp bij statistiek
+Statistics Settings	Instellingen Statistiek
+Statistics and Distribution	Statistiek en Verdeling
+Statistics in Words	Statistiek in woorden
+Statistics in Words  Formulae	Statistiek in woorden  Formuleblad
+Statistics, List Editor: TOOLS >	Statistiek, lijsteditor: TOOLS >
+Statistics, Setup tab: top row >	Statistiek, tab Configuratie: bovenste rij >
+Statistics: data in List 1, Results	Statistiek: gegevens in Lijst 1, Resultaten
+Step Fails	Stap mislukt
+Step=%s	Stap=%s
+Still 0/0: differentiate again	Nog steeds 0/0: nog eens differentiëren
+Still to pay	Nog te betalen
+Stop Screen Receiver	Screen Receiver stoppen
+Stop it in Link	Stop het in Verbinden
+Stopped (AC)	Gestopt (AC)
+Storage full, or the	Geheugen vol, of de
+Storage full?	Geheugen vol?
+Storage is reset by	Het geheugen wist u met
+Store {rows,columns} into Dim(	Sla {rijen,kolommen} op in Dim(
+Straight Line	Rechte lijn
+Stretch (x)	Uitrekking (x)
+Stretch (x), Stretch (y)	Uitrekking (x), uitrekking (y)
+Stretch (x), Translation	Uitrekking (x), verschuiving
+Stretch (y)	Uitrekking (y)
+Stretch (y), Translation	Uitrekking (y), verschuiving
+Stretch parallel to the %s-axis,	Strekking evenwijdig aan de %s-as,
+Stretch parallel to the x-axis, scale factor	Uitrekking evenwijdig aan de x-as, factor
+Stretch parallel to the y-axis, scale factor	Uitrekking evenwijdig aan de y-as, factor
+Student	Leerling
+Style	Stijl
+Subject	Vak
+Substituting gives a value	Invullen geeft een waarde
+Subtract from all three parts	Trek af van alle drie de delen
+Subtract ⑥0	Trek ⑥0 af
+Sufficient	Voldoende
+Sum %d	Som %d
+Sum Sₙ doesn't fit\nthe series	De som Sₙ past niet\nbij de reeks
+Sum a(1-r^n)/(1-r)	Som a(1-r^n)/(1-r)
+Sum a(r^n-1)/(r-1)	Som a(r^n-1)/(r-1)
+Sum of n terms	Som van n termen
+Sum of pairs	Som van de producten per twee
+Sum of roots	Som van de wortels
+Sum of the digits	Som der jaren
+Sum of triples	Som van de producten per drie
+Sum to	Som tot
+Sum to infinity	Som tot oneindig
+Sum to k+1 = (sum to k) + term k+1	Som tot k+1 = (som tot k) + term k+1
+Sunset	Zonsondergang
+Supp Angle	Suppl. hoek
+Syrup	Siroop
+System > CG100+	Systeem > CG100+
+T = ⑥0 gives (⑥1, ⑥2)	T = ⑥0 geeft (⑥1, ⑥2)
+T at the end	T aan het eind
+T at the start	T aan het begin
+T from	T van
+T is the variable: dY/dT	T is de variabele: dY/dT
+T: only tan is +	T: alleen tan is +
+TOOLS > CSV > Load reads it in	TOOLS > CSV > Laden leest het in
+TOOLS > CSV > Save As > My files	TOOLS > CSV > Opslaan als > My files
+TOOLS > Comment;  IQR = Q3 - Q1	TOOLS > Toelichting;  kwartielafstand = Q3 - Q1
+TOOLS > Formula Solver: Mechanics, Normal Distribution and Pure forms. Fill in what you know, Execute finds the rest	TOOLS > Formules: mechanica, normale verdeling en wiskunde. Vul in wat bekend is, Uitvoeren vindt de rest
+TOOLS > Modify: a slider for each letter in y= (a, b, c). LEFT/RIGHT move it; the words at the top name the transformation	TOOLS > Wijzigen: een schuif voor elke letter in y= (a, b, c). LINKS/RECHTS verschuiven hem; bovenaan staat de naam van de transformatie
+TOOLS: Working	TOOLS: Uitwerking
+TOOLS: WorkingTOOLS: Working	TOOLS: UitwerkingTOOLS: Uitwerking
+TOOLS: show cells	TOOLS: cellen tonen
+Table End must be > Start	Tabeleinde moet > begin zijn
+Table Start %d is before %s	Tabelbegin %d ligt voor %s
+Table: turn row %d off	Tabel: zet rij %d uit
+Tables saved in an app come here too	Tabellen uit een app komen hier ook
+Take %s of both sides:	Neem %s van beide kanten:
+Take 10 to the power of both sides	Neem 10 tot de macht van beide kanten
+Take e to the power of both sides	Neem e tot de macht van beide kanten
+Take ln	Neem ln
+Take ln (ln 1 = 0)	Neem ln (ln 1 = 0)
+Take ln of both sides	Neem aan beide kanten ln
+Take out -1: ⑥0 = -(⑥1)	Haal -1 buiten haakjes: ⑥0 = -(⑥1)
+Take the imag. part	Neem het imaginaire deel
+Take the real part	Neem het reële deel
+Tangent gradient = -1 ÷ ⑥0 = ⑥1	Helling van de raaklijn = -1 ÷ ⑥0 = ⑥1
+Tangent to y=f(x)	Raaklijn aan y=f(x)
+Tangent: parametric curve	Raaklijn: parameterkromme
+Tau mass	Massa van het tau
+Term r: nCr times	Term r: nCr keer
+Test entry	Testinvoer
+Text (.txt)	Tekst (.txt)
+Text 123	Tekst 123
+Text not saved	Tekst niet opgeslagen
+Thank you for boosting Casio Unlocked	Bedankt voor het boosten van Casio Unlocked
+That dimension is not allowed	Die dimensie is niet toegestaan
+That function memory is empty	Dat functiegeheugen is leeg
+That point is not on the curve	Dat punt ligt niet op de kromme
+That year	Dat jaar
+The angle between a tangent and a radius is 90°	De hoek tussen een raaklijn en de straal is 90°
+The answer has more than 10 digits	Het antwoord heeft meer dan 10 cijfers
+The answer is 10^100 or more	Het antwoord is 10^100 of meer
+The area given = this, so	De gegeven oppervlakte = dit, dus
+The bar at the top	De balk bovenaan
+The calculator's own screen	Het scherm van de rekenmachine
+The commands	De opdrachten
+The commas are already there:\n∞ moves over them	De komma's staan er al:\n∞ gaat eroverheen
+The curve never has this x\n(no real y)	De kromme heeft deze x nooit\n(geen reële y)
+The curve never has this y\n(no real x)	De kromme heeft deze y nooit\n(geen reële x)
+The data give no answer: too few values, or no spread	De gegevens geven geen antwoord: te weinig waarden of geen spreiding
+The derivative is ⑥0, not ⑥1	De afgeleide is ⑥0, niet ⑥1
+The directions are multiples: parallel	De richtingen zijn veelvouden: evenwijdig
+The domain of f\xe5\xca is the range of f	Het domein van f\xe5\xca is het bereik van f
+The domain: like x>2 or 0<x<4	Het domein: zoals x>2 of 0<x<4
+The elements add up to 0	De elementen zijn samen 0
+The equation has no solution here	De vergelijking heeft hier geen oplossing
+The expression is too large to work on	De expressie is te groot
+The first coefficient is 0	De eerste coëfficiënt is 0
+The first n-1 trials hold r-1 successes, then a success	De eerste n-1 pogingen hebben r-1 successen, dan een succes
+The formula with n=k+1	De formule met n=k+1
+The frequencies add up to 0	De frequenties zijn samen 0
+The function has no value in this range	De functie heeft in dit interval geen waarde
+The function is undefined between the limits	De functie is tussen de grenzen niet gedefinieerd
+The integral is ⑥0, not ⑥1	De integraal is ⑥0, niet ⑥1
+The inverse undoes f	De inverse maakt f ongedaan
+The iterates grow: it diverges	De waarden groeien: het divergeert
+The letter cancels out. Left with	De letter valt weg. Over blijft
+The level must be between 0 and 1, like 0.05	Het niveau moet tussen 0 en 1 liggen, zoals 0.05
+The limits: values of x	De grenzen: waarden van x
+The line is too long	De regel is te lang
+The list has no element with that number	De lijst heeft geen element met dat nummer
+The list needs two elements or more	De lijst moet twee of meer elementen hebben
+The lists (or the matrix) are not the sizes this needs	De lijsten (of de matrix) hebben niet de juiste afmetingen
+The lists must have the same number of elements	De lijsten moeten evenveel elementen hebben
+The matrix could not be stored	De matrix kon niet worden opgeslagen
+The matrix has no column with that number	De matrix heeft geen kolom met dat nummer
+The matrix is too big for the memory	De matrix is te groot voor het geheugen
+The name could not be saved	De naam kon niet worden opgeslagen
+The name is too long	De naam is te lang
+The normal is along the radius	De normaal ligt langs de straal
+The number of terms is 1 to 12	Het aantal termen is 1 tot 12
+The numbers are too large	De getallen zijn te groot
+The other part does not fit: skew	De andere klopt niet: kruisend
+The page behind everything	De pagina achter alles
+The parts cannot both be 0: no z	De delen kunnen niet allebei 0 zijn: geen z
+The path is too long	Het pad is te lang
+The points are on a line	De punten liggen op één lijn
+The points are on a line: no circle	De punten liggen op één lijn: geen cirkel
+The printed form	De gedrukte vorm
+The printed form, as required	De gedrukte vorm, zoals gevraagd
+The probabilities do not add to 1	De kansen zijn samen niet 1
+The radius is level: the tangent is upright	De straal is horizontaal: de raaklijn is verticaal
+The radius is upright: the tangent is level	De straal is verticaal: de raaklijn is horizontaal
+The range holds no numbers	Het bereik bevat geen getallen
+The range is for	Het bereik geldt voor
+The range is for %s < x < %s	Het interval is %s < x < %s
+The result failed its check: not shown	Het resultaat klopte niet bij de controle: niet getoond
+The root that gives T for	De wortel die T geeft voor
+The same roots from	Dezelfde wortels uit
+The same value of k for many x	Dezelfde waarde van k voor veel x
+The series gives	De reeks geeft
+The substitution needs x in it	In de substitutie moet x staan
+The tab bar at the bottom	De tabbalk onderaan
+The target	Het doel
+The target has letters to find: type their values	Het doel heeft onbekende letters: typ hun waarden
+The term needs a letter (r) and the formula one (n)	De term heeft een letter (r) nodig, de formule ook (n)
+The text is full	De tekst is vol
+The total is not 1	Het totaal is niet 1
+The two vectors must have the same dimensions	De twee vectoren moeten dezelfde dimensie hebben
+The unknown cancels out: this is\nonly about the other letters	De onbekende valt weg: dit gaat\nalleen over de andere letters
+The value has a part the form lacks	De waarde heeft een deel dat de vorm mist
+The values do not settle: try another rearrangement	De waarden komen niet tot rust: probeer een andere vorm
+The values have settled: the root to this accuracy	De waarden liggen vast: de wortel met deze nauwkeurigheid
+The values settle on a root	De waarden komen uit op een wortel
+The y-direction makes %s with the vertical, the x-direction %s	De y-richting maakt %s met de verticaal, de x-richting %s
+The zero vector has no angle	De nulvector heeft geen hoek
+The zero vector has no direction	De nulvector heeft geen richting
+Theme	Thema
+Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Thema > Nieuw thema: uw eigen kleuren. TOOLS bewerkt of kopieert daar een thema, of zegt hoe u het als bestand deelt
+Theme Files	Themabestanden
+Theme Name	Themanaam
+Then Y tends to	Dan nadert Y tot
+Then use GCSE Maths > Histogram	Gebruik dan GCSE wiskunde > Histogram
+There are not that many elements to pick	Zoveel elementen zijn er niet om te trekken
+There is no 0th root	Een 0e-machtswortel bestaat niet
+There is no element with that row and column	Er is geen element op die rij en kolom
+There is no such date	Die datum bestaat niet
+These files need a newer CG100+	Deze bestanden vragen een nieuwere CG100+
+These values do not make a binomial test	Deze waarden vormen geen binomiale toets
+They are equal, so true for n=k+1	Ze zijn gelijk, dus waar voor n=k+1
+They differ at %s	Ze verschillen bij %s
+This OS can't start CG100+	Dit OS kan CG100+ niet starten
+This function was given a number	Deze functie kreeg een getal
+This function works on a list	Deze functie werkt op een lijst
+This has no solution: no stationary point here	Geen oplossing: hier geen stationair punt
+This holds for every point: no single points	Dit geldt voor elk punt: geen losse punten
+This is the printed form	Dit is de gedrukte vorm
+This list is empty	Deze lijst is leeg
+This loader can't start CG100+	Deze loader kan CG100+ niet starten
+This matrix has no inverse (its determinant is 0)	Deze matrix heeft geen inverse (de determinant is 0)
+This needs a square matrix	Hier is een vierkante matrix nodig
+This needs real numbers	Hier zijn reële getallen nodig
+This subject isn't on the calculator yet	Dit vak staat nog niet op de rekenmachine
+This substitution doesn't turn f into an integral in u alone	Deze substitutie geeft geen integraal in alleen u
+This value must be a whole number	Deze waarde moet een geheel getal zijn
+This variable is empty: give it a dimension first	Deze variabele is leeg: geef eerst een dimensie op
+Three: See Working	Drie: zie de uitwerking
+Tick [OK]	Aanvinken [OK]
+Time to pay back	Terugverdientijd
+Times a year	Keer per jaar
+Times the bottom	Vermenigvuldig met de noemer
+Title	Titel
+To back	Naar achteren
+To front	Naar voren
+To payment	Tot betaling
+To share one, copy its lines. A theme	Deel er een door de regels te kopiëren. Een thema
+To solve it: dsolve(Ans)	Oplossen: dsolve(Ans)
+Too	Te
+Too close to Background: adjusted	Te dicht bij Achtergrond: aangepast
+Too few terms to tell	Te weinig termen om iets te zeggen
+Too long to open here	Te lang om hier te openen
+Too many values for this function	Te veel waarden voor deze functie
+Too many values: it takes %d	Te veel waarden: het zijn er %d
+Top	Teller
+Top is not 0 but the bottom is: no finite limit	Teller niet 0, noemer wel: geen eindige limiet
+Top, bottom times	Teller en noemer keer
+Total amount	Totaalbedrag
+Total interest	Totale rente
+Total paid off	Totaal afgelost
+Total probability = 1	Totale kans = 1
+Total with x	Totaal met x
+Trace stops on roots, turning points, intercepts, crossings and asymptotes as it passes them, and names them	Traceren stopt bij nulpunten, toppen, snijpunten met de assen, snijpunten en asymptoten, en noemt ze
+Transformation	Transformatie
+Translation by the vector	Verschuiving over de vector
+Trapezium Rule	Trapeziumregel
+Trapezium Rule  Equation	Trapeziumregel  Vergelijking
+Tree Diagram	Boomdiagram
+Triangle From Vectors	Driehoek uit vectoren
+Tried sin²+cos²=1; x and y must be a+b cos t and c+d sin t	sin²+cos²=1 geprobeerd; x en y moeten a+b cos t en c+d sin t zijn
+Tried t from x or y, powers of t and sin²+cos²=1; none works	Geprobeerd: t uit x of y, machten van t en sin²+cos²=1; niets werkt
+Tries	Pogingen
+Trig Expand	Goniometrisch uitwerken
+Trig Solve	Goniometrisch oplossen
+Trig Solve  Equation	Goniometrisch  Vergelijking
+True for a range of x, not for\nevery x: draw both sides	Waar voor een bereik van x, niet\nvoor elke x: teken beide kanten
+True for every %s	Waar voor elke %s
+True for every %s, not only this one	Waar voor elke %s, niet alleen deze
+True for n=1; n=k gives n=k+1: true for all n≥1 by induction	Waar voor n=1; n=k geeft n=k+1: waar voor alle n≥1 met inductie
+True only for some x: solve Start = Target	Alleen waar voor sommige x: los begin = doel op
+True only when ⑥0<0: check that it is given	Alleen waar als ⑥0<0: controleer of dat gegeven is
+True only when ⑥0>0: check that it is given	Alleen waar als ⑥0>0: controleer of dat gegeven is
+Turn	Draaien
+Turning point	Top
+Turns at x	Keert om bij x
+Two equations for %s and %s	Twee vergelijkingen in %s en %s
+Two letters: a second equation is needed	Twee letters: er is een tweede vergelijking nodig
+Two letters: can't solve this.\nTo prove one: Show That	Twee letters: niet op te lossen.\nBewijzen: Toon aan
+Two letters: set this equal to the value given	Twee letters: stel dit gelijk aan de gegeven waarde
+Two lists of the same length; at most 2 letters	Twee lijsten van gelijke lengte; hooguit 2 letters
+Two sides equal: isosceles	Twee zijden gelijk: gelijkbenig
+Two terms each need the other	Twee termen hebben elkaar nodig
+Two values of t: the first is taken (the range of T decides)	Twee waarden van t: de eerste geldt (het bereik van T beslist)
+Two values of t: the range of T needs both	Twee waarden van t: het bereik van T vraagt beide
+Type a letter in a field to get a formula instead of a number	Typ een letter in een veld om een formule in plaats van een getal te krijgen
+Type a number here, not a letter	Typ hier een getal, geen letter
+Type a number, not the letter %s	Typ een getal, niet de letter %s
+Type a word to search	Typ een woord om te zoeken
+Type a y= function first	Typ eerst een functie y=
+Type an equation and press EXE: x^2-5x+6=0 gives {2,3}	Typ een vergelijking en druk op EXE: x^2-5x+6=0 geeft {2,3}
+Type it like 3F(x-2)+1	Typ het als 3F(x-2)+1
+Type its condition in Target,\ne.g. x>0	Typ de voorwaarde bij Doel,\nbijv. x>0
+Type the inequality by itself, then EXE	Typ alleen de ongelijkheid, dan EXE
+T₁ is %s% less than T₂	T₁ is %s% kleiner dan T₂
+T₁ is %s% more than T₂	T₁ is %s% groter dan T₂
+UP and DOWN scroll. LEFT and RIGHT jump to the next part. BACK closes	OMHOOG en OMLAAG scrollen. LINKS en RECHTS gaan naar het vorige of volgende deel. BACK sluit
+UP highlights an old line. LEFT or RIGHT puts the cursor in it	OMHOOG selecteert een oude regel. LINKS of RECHTS zet de cursor erin
+UP to a calculation or an answer, then OK or EXE: it is copied into the new line. (SETTINGS, Old Calculations: Copy, or Work Out Again as Casio does.)	OMHOOG naar een berekening of antwoord, dan OK of EXE: het wordt in de nieuwe regel gekopieerd. (SETTINGS, Oude berekeningen: Kopiëren, of Herberekenen zoals Casio doet.)
+USB Flash  Link	USB Flash  Verbinden
+Undefined for	Niet gedefinieerd voor
+Under an answer with a method, a grey row says TOOLS: Working. FORMAT turns it exact or decimal	Onder een antwoord met methode staat een grijze regel TOOLS: Uitwerking. FORMAT maakt het exact of decimaal
+Underline	Onderstreept
+Undo	Ongedaan maken
+Undo ln	Werk ln weg
+Undo the log	Log wegwerken
+Undo, Redo	Ongedaan maken, Opnieuw
+Unequal class widths?	Ongelijke klassenbreedtes?
+Unit Circle	Eenheidscirkel
+Unit Circle  Database	Eenheidscirkel  Database
+UnitV needs a vector	UnitV vraagt een vector
+Unlimited Integers	Onbeperkte gehele getallen
+Unlimited Integers: whole numbers up to 2700 digits (1000!)	Onbeperkte gehele getallen: tot 2700 cijfers (1000!)
+Up (a minus: down)	Omhoog (min: omlaag)
+Upper - lower	Boven - onder
+Use	Gebruik
+Use Z for z and W for z* (X and Y are taken)	Gebruik Z voor z en W voor z* (X en Y zijn bezet)
+Use cosec²=1+cot², cot=1/tan	Gebruik cosec²=1+cot², cot=1/tan
+Use cos²=1-sin²	Gebruik cos²=1-sin²
+Use cot²=cosec²-1, cosec=1/sin	Gebruik cot²=cosec²-1, cosec=1/sin
+Use it	Gebruiken
+Use sec²=1+tan²	Gebruik sec²=1+tan²
+Use sec²t=1+tan²t	Gebruik sec²t=1+tan²t
+Use sin²=1-cos²	Gebruik sin²=1-cos²
+Use sin²t+cos²t=1	Gebruik sin²t+cos²t=1
+Use tan=sin/cos	Gebruik tan=sin/cos
+Use tan=sin/cos, then cos²=1-sin²	Gebruik tan=sin/cos, dan cos²=1-sin²
+Use tan=sin/cos, then sin²=1-cos²	Gebruik tan=sin/cos, dan sin²=1-cos²
+Use tan²=sec²-1, sec=1/cos	Gebruik tan²=sec²-1, sec=1/cos
+Use the OS's own	Gebruik hiervoor de app
+Use the double angle formulae	Gebruik de verdubbelingsformules
+Used as the class widths differ	Gebruikt omdat de klassenbreedtes verschillen
+V or H: the one whose rate is given	V of H: die waarvan de snelheid gegeven is
+Valid for -1<u≤1	Geldig voor -1<u≤1
+Valid for |u|<1	Geldig voor |u|<1
+Valid: it is inside	Geldig: het ligt erbinnen
+Value at the end	Eindwaarde
+Value today	Huidige waarde
+Var(mean)	Var(gemiddelde)
+Variable    :%s	Variabele   :%s
+Vectors in a and b	Vectoren in a en b
+Verify Identity	Identiteit controleren
+Very weak	Zeer zwakke
+Volume at time T	Volume op tijdstip T
+Von Klitzing constant	Constante van Von Klitzing
+Von Klitzing constant (1990)	Constante van Von Klitzing (1990)
+Waiting for the cable	Wacht op de kabel
+Warning: some E<5	Let op: sommige E<5
+Welcome	Welkom
+Welcome Tour	Rondleiding
+Welcome Tour  System > CG100+	Rondleiding  Systeem > CG100+
+Welcome to CG100+	Welkom bij CG100+
+What Graphs Mean	Grafieken lezen
+What a bond costs and what it earns	Wat een obligatie kost en opbrengt
+What a thing is worth as it gets old	Wat iets waard is naarmate het ouder wordt
+What do you study?	Wat studeert u?
+What do you want to draw?	Wat wilt u tekenen?
+What each payment of a loan pays off	Wat elke betaling van een lening aflost
+What is selected	Wat geselecteerd is
+When plugged in	Bij aansluiten
+Where both sides have a value	Waar beide kanten een waarde hebben
+Which year	Welk jaar
+Whole exam questions, part by part	Hele examenopgaven, deel voor deel
+Whole group the sample is from	De hele groep waaruit de steekproef komt
+Whole shape	Hele figuur
+Window	Venster
+With %s>0 it is wrong: %s would be	Met %s>0 klopt het niet: %s zou zijn
+With Letters	Met letters
+With a letter, type\n3 terms	Typ met een letter\n3 termen
+Words in pictures and	Woorden in foto's en
+Work Out Again=Redo	Herberekenen
+Working	Uitwerking
+Working: Polynomial	Uitwerking: polynoom
+Working: Solver	Uitwerking: Oplosser
+Working: solve	Uitwerking: solve
+Write it as	Schrijf het als
+Write it as a column, the 1st number on top	Schrijf het als kolom, het eerste getal bovenaan
+Wrong number of values for this function	Verkeerd aantal waarden voor deze functie
+X is %s to %s: %s values, each %s	X is %s tot %s: %s waarden, elk %s
+Y stays finite, so	Y blijft eindig, dus
+Y=0 when x	Y=0 als x
+Year 1	Jaar 1
+Year after the last	Jaar na het laatste
+Yearly yield	Jaarrendement
+Years it lasts	Levensduur in jaren
+You divided by zero	Er is door nul gedeeld
+Your Own	Eigen
+Your Own File	Eigen bestand
+Your Screen	Uw scherm
+Your Screen needs no file	Uw scherm heeft geen bestand nodig
+Your first choices	Uw eerste keuzes
+Your themes are text in CG100P.THM	Uw thema's zijn tekst in CG100P.THM
+Zero to a negative power	Nul tot een negatieve macht
+Zoom Box: put a corner	Zoomkader: zet een hoek
+Zoom Box: the other corner	Zoomkader: de andere hoek
+Zoom box	Zoomkader
+Zoom in	Inzoomen
+Zoom out	Uitzoomen
+[%s] = LT①-1③   (speed)	[%s] = LT①-1③   (snelheid)
+[%s] from %s to %s	[%s] van %s tot %s
+[.]: a space between two words	[.]: een spatie tussen twee woorden
+[BACK] Skip	[BACK] Overslaan
+[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tOp HOME: zoeken, zoals {raaklijn}
+[FORMAT]\tExact answer or decimal	[FORMAT]\tExact antwoord of decimaal
+[HOME]\tEvery app	[HOME]\tAlle apps
+[OK]: %s Again	[OK]: nog eens %s
+[OK]: Add files	[OK]: Bestanden toevoegen
+[OK]:Copy  [DEL]:Cut	[OK]:Kopiëren  [DEL]:Knippen
+[OK]:Jump to %s	[OK]:Naar %s
+[OK]:Next	[OK]:Volgende
+[SHIFT] [ALPHA]\tThe words above the keys	[SHIFT] [ALPHA]\tDe tekst boven de toetsen
+[SHIFT] [TOOLS]\tHelp, in Calculate	[SHIFT] [TOOLS]\tHulp, in Rekenen
+[TOOLS]\tOn an answer: Show Working	[TOOLS]\tBij een antwoord: Toon uitwerking
+\xe6\xe3/\xe6\xe4: Move cross section\xe6\xe3/\xe6\xe4: Move cross section	\xe6\xe3/\xe6\xe4: Doorsnede verpl.\xe6\xe3/\xe6\xe4: Doorsnede verpl.
+\xe6\xe3: Next, \xe6\xe4: Back\xe6\xe3: Next, \xe6\xe4: Back	\xe6\xe3: Verder, \xe6\xe4: Terug\xe6\xe3: Verder, \xe6\xe4: Terug
+a %scorrelation between ___ and ___	een %1correlatie tussen ___ en ___
+a contradiction, so the assumption is false	tegenspraak, dus de aanname is onwaar
+a corner	een hoekpunt
+a cubic or quartic	derde- of vierdegraads
+a f(x+c)+d with c	a f(x+c)+d met c
+a letter	een letter
+a letter or a number	een letter of een getal
+a list, typed (a,b,c,...)	een lijst, getypt als (a,b,c,...)
+a matrix	een matrix
+a matrix, typed ((a,b),(c,d))	een matrix, getypt als ((a,b),(c,d))
+a number	een getal
+a or the point A	a of het punt A
+a point (x y) on the line or its gradient	een punt (x y) op de lijn of de helling
+a point on line 1	een punt op lijn 1
+a point on line 2	een punt op lijn 2
+a point on the curve	een punt op de kromme
+a point on the line	een punt op de lijn
+a point on the line or its intercept	een punt op de lijn of het snijpunt met de y-as
+a point on the plane	een punt in het vlak
+a point, typed (x,y)	een punt, getypt als (x,y)
+a side	een zijde
+a side: like 7	een zijde: zoals 7
+a value or an expression	een waarde of een expressie
+a value to put in	een waarde om in te vullen
+a vector	een vector
+a vector, typed (a,b,c)	een vector, getypt als (a,b,c)
+a whole number	een geheel getal
+a year	per jaar
+a, b, c must be numbers; f: polynomial, e^kx, sin, cos	a, b, c moeten getallen zijn; f: polynoom, e^kx, sin, cos
+a.b=0: perpendicular	a.b=0: loodrecht
+add them with Casio Unlocked	voeg ze toe met Casio Unlocked
+after	na
+against distance from (%s)	tegen de afstand tot (%s)
+all ___ on the list (sampling frame)	alle ___ op de lijst (steekproefkader)
+all real values	alle reële waarden
+all real x	alle reële x
+an equation	een vergelijking
+an expression	een expressie
+and My files: your own notes and PDFs	en My files: uw eigen notities en pdf's
+and by	en met
+and does the maths CG100+'s own can't	en rekent uit wat CG100+ zelf niet kan
+and gint-cu, both on branch v1giac	en gint-cu, beide op branch v1giac
+are allowed for sub name	zijn toegestaan in de subnaam
+area	oppervlakte
+as the derivative of %s	als afgeleide van %s
+at %s	bij %s
+at most	maximaal
+at: a point like (4,0)	bij: een punt zoals (4,0)
+at: like y=0 (meets the x-axis),\nT=2, or a point (4,0)	bij: zoals y=0 (snijdt de x-as),\nT=2, of een punt (4,0)
+b=10^gradient	b=10^rc
+bad page count	verkeerd aantal pagina's
+bad page size	verkeerde paginagrootte
+bad version	verkeerde versie
+before	voor
+binomtest needs x, n, p, level and H1	binomtest vraagt x, n, p, het niveau en H1
+binterm((ax^m+bx^k)^n, power of x[, coefficient])	binterm((ax^m+bx^k)^n, macht van x[, coëfficiënt])
+bracket	haakjes
+cable, choose USB Flash, drag them in	kabel aan, kies USB Flash, sleep ze erin
+chance of success each time	kans op succes per keer
+circle	cirkel
+cis(term, letter, from[, to]): a^k cos or sin, |r|<1	cis(term, letter, van[, tot]): a^k cos of sin, |r|<1
+clear difference	duidelijk verschil
+coefficient	coëfficiënt
+command	opdracht
+compose(outer g, inner f)	compose(buitenste g, binnenste f)
+contain %s	bevat %s
+convert it with Casio Unlocked	converteer hem met Casio Unlocked
+cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca vraagt een waarde van 1 of meer
+couldn't be deleted	kon niet worden verwijderd
+count	aantal
+counting letter	index
+cpdf(f, from, to)	cpdf(f, van, tot)
+deforce(mass, forces, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, printed])	deforce(massa, krachten, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, gedrukt])
+degrees	graden
+delete one first	verwijder er eerst een
+deprop(Q, expression, 1 or 2 (- falls)[, Q=value, rate[, printed]])	deprop(Q, expressie, 1 of 2 (- daalt)[, Q=waarde, snelheid[, gedrukt]])
+derates(V=g(H), V or H (rate known), rate[, H=value or printed])	derates(V=g(H), V of H (snelheid bekend), snelheid[, H=waarde of gedrukt])
+det=0: no inverse	det=0: geen inverse
+det=0: singular, no inverse	det=0: singulier, geen inverse
+det\xe6\x930: it has an inverse	det\xe6\x930: er is een inverse
+detank(volume, flow in, flow out, solute in[, printed])	detank(volume, instroom, uitstroom, stof in[, gedrukt])
+df=%s (%s estimated)	df=%s (%s geschat)
+diff(f, x, n): n is 1 to 5	diff(f, x, n): n is 1 tot 5
+divisor	deler
+dtable((x values), (probabilities))	dtable((x-waarden), (kansen))
+dx/dt = 0 there	dx/dt = 0 daar
+dx/dt = 0 there: the tangent is upright	dx/dt = 0 daar: de raaklijn is verticaal
+dy/dx = 0 at no point of the curve: no stationary points	dy/dx = 0 in geen enkel punt van de kromme: geen stationaire punten
+dy/dx = 0 has no real roots: no stationary points	dy/dx = 0 heeft geen reële wortels: geen stationaire punten
+dy/dx has 0 on the bottom there:\nthe tangent is upright	dy/dx heeft daar 0 in de noemer:\nde raaklijn is verticaal
+dy/dx is never 0: no stationary points	dy/dx is nooit 0: geen stationaire punten
+dy/dx, At T=: Tangent, Normal	dy/dx, Bij T=: raaklijn, normaal
+dy/dx: Differentiate	dy/dx: differentiëren
+dy/dx=0 cannot be solved exactly	dy/dx=0 is niet exact op te lossen
+e to the power of each side	e tot de macht van elke kant
+equation	vergelijking
+equation 1	vergelijking 1
+equation 2	vergelijking 2
+equation 3	vergelijking 3
+equation exactly	niet exact oplossen
+every answer, with the Working to write	elk antwoord, met de uitwerking erbij
+expression	expressie
+f (done first): like x²+5	f (als eerste): zoals x²+5
+f has a letter as well as x	f heeft naast x nog een letter
+f has no value at a or b	f heeft geen waarde in a of b
+f has no value somewhere between the limits	f heeft ergens tussen de grenzen geen waarde
+f has no x in it	f bevat geen x
+f is not continuous between them: no conclusion	f is ertussen niet continu: geen conclusie
+f is not one-to-one	f is niet injectief
+f is not one-to-one on that domain	f is op dat domein niet injectief
+f is undefined at x	f is niet gedefinieerd bij x
+f is undefined for every x	f is voor geen enkele x gedefinieerd
+f is undefined from From to To	f is van Van tot Tot niet gedefinieerd
+f is undefined in places	f is op sommige plaatsen niet gedefinieerd
+f never takes that value	f neemt die waarde nooit aan
+f or f' has no value here: it fails	f of f' heeft hier geen waarde: het mislukt
+f turns where it cannot be found	f heeft een top die niet te vinden is
+f'(x)=0 here: it fails (a turning point)	f'(x)=0 hier: het mislukt (een top)
+f(%s)=0 for every %s, so (%s) is a factor for all values of %s	f(%s)=0 voor elke %s, dus (%s) is een factor voor alle waarden van %s
+f(%s)=0: x=%s is itself a root	f(%s)=0: x=%s is zelf een wortel
+f(-x): reflection in the y-axis (x × -1)	f(-x): spiegeling in de y-as (x × -1)
+f(x) (k allowed): like kx(4-x)	f(x) (k mag): zoals kx(4-x)
+f(x) when solving f(x)=0	f(x) bij het oplossen van f(x)=0
+f(|x|): the part for x≥0, and its mirror image in the y-axis	f(|x|): het deel met x≥0 en het spiegelbeeld in de y-as
+f: in x, not in u	f: in x, niet in u
+f=0, so by the factor theorem this is a factor	f=0, dus volgens de factorstelling is dit een factor
+f\xe5\xca(\x90)  inverse function	f\xe5\xca(\x90)  inverse functie
+factorthm(polynomial, value)	factorthm(polynoom, waarde)
+file over 16 MB	bestand groter dan 16 MB
+fixedpt(g, start[, steps up to 30])	fixedpt(g, begin[, stappen, max. 30])
+flash it with Casio Unlocked	installeer het met Casio Unlocked
+flow in	instroom
+flow out	uitstroom
+for %s>0	voor %s>0
+for every value of the letter	voor elke waarde van de letter
+for this point	voor dit punt
+force	kracht
+forces	krachten
+form	vorm
+fraction	breuk
+from	van
+from x=g(x)	uit x=g(x)
+function	functie
+g (done second): like √x	g (als tweede): zoals √x
+g has no value here: the iteration stops	g heeft hier geen waarde: de iteratie stopt
+g' at the last value	g' bij de laatste waarde
+g'<0: a cobweb diagram	g'<0: een webdiagram
+g'>0: a staircase diagram	g'>0: een trapdiagram
+g(x)=a f(x+c)+d with c	g(x)=a f(x+c)+d met c
+g(x)=f(-x): reflection in the y-axis	g(x)=f(-x): spiegeling in de y-as
+g(x)=f(x): the same curve	g(x)=f(x): dezelfde kromme
+g(x)=f(x+c)+d with c	g(x)=f(x+c)+d met c
+giac (C) Bernard Parisse, GPL-3.0 or later	giac (C) Bernard Parisse, GPL-3.0 of later
+giac Command	giac-opdracht
+giac Digits	giac-cijfers
+giac commands	giac-opdrachten
+giac isn't installed	giac is niet geïnstalleerd
+giac's own: like IFACTOR(2^67-1)	die van giac: zoals IFACTOR(2^67-1)
+giac() is in the Advanced level:\nSystem > CG100+ > Level	giac() zit in niveau Gevorderd:\nSysteem > CG100+ > Niveau
+gradians	gradiënten
+gradient	helling
+gradient %s, so %s	richtingscoëfficiënt %s, dus %s
+h/2 (first + last + 2(the rest))	h/2 (eerste + laatste + 2(de rest))
+half = %s	helft = %s
+highest power (1 to 8)	hoogste macht (1 tot 8)
+how many (up to 20)	hoeveel (tot 20)
+how many (up to 30)	hoeveel (tot 30)
+if you like	optioneel
+implicit(equation, at)	implicit(vergelijking, bij)
+in N (P: primes): like N²+N+41	in N (P: priemgetallen): zoals N²+N+41
+in N: like (N+1)³-N³	in N: zoals (N+1)³-N³
+in R: like R(R+1)	in R: zoals R(R+1)
+in X and Y	in X en Y
+in Z; W stands for z*	in Z; W staat voor z*
+in row %d	in rij %d
+in {System}; search finds them by name	in {Systeem}; zoeken vindt ze op naam
+induct(term in r, sum to n)	induct(term in r, som tot n)
+inflection	buigpunt
+inner	binnenste
+integrals, limits and roots, in exact form	integralen, limieten, wortels, in exacte vorm
+intercept, so a=10^intercept	snijpunt y-as, dus a=10^snijpunt
+intform(f, from, to[, K ln(A)]) or intform(value, A+B√(2))	intform(f, van, tot[, K ln(A)]) of intform(waarde, A+B√(2))
+into itself	in zichzelf staan
+intparts(f[, u][, from, to])	intparts(f[, u][, van, tot])
+intsub(f, U=g(x) or x=g(U)[, from, to][, k sin(U)])	intsub(f, U=g(x) of x=g(U)[, van, tot][, k sin(U)])
+it can't be edited	het kan niet worden bewerkt
+it can't be opened here	het kan hier niet worden geopend
+its letter	de letter ervan
+its rate is proportional to this	de snelheid is hiermee evenredig
+its value	zijn waarde
+k ln a = ln a^k, then ln a + ln b = ln ab	k ln a = ln a^k, dan ln a + ln b = ln ab
+k=%s times a year	k=%s keer per jaar
+keep where both are true	neem waar beide waar zijn
+known	bekend
+lacks. Rename it on a computer	niet heeft. Hernoem het op een computer
+leastn(p, target)	leastn(p, doel)
+left side	linkerlid
+letters the calculator lacks	letters die de rekenmachine niet heeft
+level	niveau
+like (1+2x)⁵	zoals (1+2x)⁵
+like (2x+1)/(x-3)	zoals (2x+1)/(x-3)
+like (2x+3/x)⁶	zoals (2x+3/x)⁶
+like (5x+1)/((x+1)(x-2))	zoals (5x+1)/((x+1)(x-2))
+like (x+2)(x-3)²	zoals (x+2)(x-3)²
+like (x²-4)/(x-2)	zoals (x²-4)/(x-2)
+like (x²-9)/(x+3)	zoals (x²-9)/(x+3)
+like 0	zoals 0
+like 0.05 for 5%	zoals 0.05 voor 5%
+like 1	zoals 1
+like 1/(1+x²)	zoals 1/(1+x²)
+like 2 or m	zoals 2 of m
+like 2/(3-√5)	zoals 2/(3-√5)
+like 20 or N	zoals 20 of N
+like 2cos²x=sin x+1	zoals 2cos²x=sin x+1
+like 2ln x-ln(x+1)	zoals 2ln x-ln(x+1)
+like 2ln x=ln(x+6) or x²<3x	zoals 2ln x=ln(x+6) of x²<3x
+like 2x²-12x+5	zoals 2x²-12x+5
+like 3	zoals 3
+like 3r+2	zoals 3r+2
+like 3sin x+4cos x	zoals 3sin x+4cos x
+like 4	zoals 4
+like 5	zoals 5
+like A then 1/A then B	zoals A dan 1/A dan B
+like List 1	zoals List 1
+like Mat A	zoals Mat A
+like U=1+x² or x=sin U	zoals U=1+x² of x=sin U
+like V=g(H)	zoals V=g(H)
+like cos x=5/6 for an acute x	zoals cos x=5/6 met x scherp
+like ln(1+2x)	zoals ln(1+2x)
+like r	zoals r
+like sin(x+30) or tan 2x	zoals sin(x+30) of tan 2x
+like t when there is no x	zoals t als er geen x is
+like x ln x	zoals x ln x
+like x+y=1	zoals x+y=1
+like x-2 or x²+1	zoals x-2 of x²+1
+like x²+3x	zoals x²+3x
+like x²-4x	zoals x²-4x
+like x²-5x+3	zoals x²-5x+3
+like x²sin x	zoals x²sin x
+like x³+2x-5	zoals x³+2x-5
+like x³-6x²+9x	zoals x³-6x²+9x
+like x³-7x+6	zoals x³-7x+6
+like x³-x-1	zoals x³-x-1
+like x³=2x+1	zoals x³=2x+1
+like y=0 (meets the x-axis)	zoals y=0 (snijdt de x-as)
+like y=x²-3x	zoals y=x²-3x
+limit(f, value) or limit(f, x, value)	limit(f, waarde) of limit(f, x, waarde)
+line %s=%s	lijn %s=%s
+linear correlation	lineaire correlatie
+linmodel(1: y=ax^n or 2: y=ab^x, (x,y), (x,y))	linmodel(1: y=ax^n of 2: y=ab^x, (x,y), (x,y))
+list	lijst
+ln and log of a negative number are not real	ln en log van een negatief getal zijn niet reëel
+ln of 0 or a negative number	ln van 0 of een negatief getal
+ln of 0 or a negative there	Daar staat ln van 0 of een negatief getal
+ln of zero	ln van nul
+ln of zero or a negative number	ln van nul of een negatief getal
+log base must be positive and not 1	grondtal van log: positief en niet 1
+log of zero or a negative number	log van nul of een negatief getal
+long. Rename it on a computer	lang. Hernoem het op een computer
+lower	onder
+made this way	zo gemaakt
+mass	massa
+mean	gemiddelde
+meanval(f, from, to[, printed])	meanval(f, van, tot[, gedrukt])
+more	meer
+more than one unknown	meer dan één onbekende
+n is in CATALOG > Recursion	n staat in CATALOG > Recursie
+n must be a whole number from 1 to 2000	n moet een geheel getal van 1 tot 2000 zijn
+n! needs a whole number from 0 to 69	n! vraagt een geheel getal van 0 tot 69
+n-gon	n-hoek
+n=1: left side	n=1: linkerkant
+n=gradient	n=rc
+name is too long	naam is te lang
+needs a newer CG100+	vraagt een nieuwere CG100+
+negative	negatieve
+newton(f, start[, steps up to 20])	newton(f, begin[, stappen, max. 20])
+no answer	geen antwoord
+no rows	geen rijen
+no warranty. Source	zonder garantie. Broncode
+not a list in brackets	geen lijst tussen haakjes
+not a picture file	geen afbeeldingsbestand
+not enough memory	te weinig geheugen
+now how wide	nu de breedte
+now the opposite corner	nu de hoek ertegenover
+nth Term of a Sequence	n-de term van een rij
+one entry per command	één invoer per opdracht
+one sample t	t één steekproef
+only for three unknowns	alleen bij drie onbekenden
+only the first 6 are shown	alleen de eerste 6 worden getoond
+open() reads and writes your own files. The os module lists, renames and deletes them. CG100+'s and Casio's files are protected	open() leest en schrijft uw eigen bestanden. De module os toont, hernoemt en verwijdert ze. De bestanden van CG100+ en Casio zijn beveiligd
+or has letters the calculator	of met letters die de rekenmachine
+or some files can't be reached	of sommige bestanden zijn onbereikbaar
+order	orde
+out	uit
+outer	buitenste
+p and the target must be between 0 and 1	p en het doel moeten tussen 0 en 1 liggen
+p from	p uit
+p if H0 is true: like 0.7	p als H0 waar is: zoals 0.7
+p must be from 0 to 1	p moet tussen 0 en 1 liggen
+page %d cut short	pagina %d afgekapt
+page %d outside the file	pagina %d buiten het bestand
+page %d: %s	pagina %d: %s
+page cut short	pagina afgekapt
+page outside the file	pagina buiten het bestand
+page over 1 MB	pagina groter dan 1 MB
+page table cut short	paginatabel afgekapt
+parallel to the %s-axis, scale factor %s	evenwijdig aan de %s-as, factor %s
+paramdiff(x in T, y in T[, at])	paramdiff(x in T, y in T[, bij])
+parea(x in T, y in T, from, to)	parea(x in T, y in T, van, tot)
+pdf	dichtheid
+places	decimalen
+point	punt
+polydiv(polynomial, divisor)	polydiv(polynoom, deler)
+polynomial	polynoom
+positive	positieve
+power	macht
+prime	priem
+print(f"{x:.2f}") shows x to two decimals	print(f"{x:.2f}") toont x met twee decimalen
+printed	gegeven
+printed value	gegeven waarde
+proportion of	proportie van
+put a corner	zet een hoek
+put it	zet het neer
+put the center	zet het middelpunt
+put the end	zet het eind
+put the start	zet het begin
+quadratic	kwadratisch
+quantity	grootheid
+r and the angle of r<theta must be real numbers	r en de hoek van r<theta moeten reëel zijn
+r is -1 to 1 only; r>0: rise, r<0: fall	r is -1 tot 1; r>0: stijgend, r<0: dalend
+r must not be bigger than n (and neither negative)	r mag niet groter zijn dan n (en geen van beide negatief)
+r-th Success	r-de succes
+r-th Success on Trial n	r-de succes bij poging n
+r-th term	r-de term
+r^n=1, so the sum	r^n=1, dus de som
+radians	radialen
+rate	veranderingssnelheid
+really differ	verschillen echt
+reflex	inspringend
+relation	verband
+right side	rechterlid
+rmsval(f, from, to[, printed])	rmsval(f, van, tot[, gedrukt])
+rootmap(polynomial, 1 to 4, k)	rootmap(polynoom, 1 tot 4, k)
+rootpat(cubic or quartic, A, 1/A, B[, A>0])	rootpat(graad 3 of 4, A, 1/A, B[, A>0])
+roots	wortels
+row	rij
+rth(r, n, p): whole numbers r <= n	rth(r, n, p): gehele getallen r <= n
+r² is not positive: not a circle	r² is niet positief: geen cirkel
+scale factor %s	factor %s
+scale factor %s, with %s fixed	factor %s, met %s vast
+searched, only titles	te doorzoeken, alleen titels
+seriesx(f[, highest power 1-8[, x or a surd]])	seriesx(f[, hoogste macht 1-8[, x of een wortel]])
+showthat(start, the result to reach)	showthat(begin, het te bereiken resultaat)
+sign	teken
+sin(half the angle)	sin(halve hoek)
+sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca: waarde van -1 tot 1 nodig
+sinh, cosh as powers of e	sinh, cosh als machten van e
+skipped: not understood	overgeslagen: niet begrepen
+so P(A') = P(not A) = 1 - P(A)	dus P(A') = P(niet A) = 1 - P(A)
+solute	opgeloste stof
+solute coming in	opgeloste stof die instroomt
+solve(), diff() ... have it	solve(), diff() ... wel
+some files in it can't be reached	sommige bestanden zijn onbereikbaar
+speed	snelheid
+start	begin
+start x	begin x
+start y	begin y
+steps	stappen
+storage can't be written	kan niet naar het geheugen schrijven
+stretch parallel to the x-axis, factor ⑥0 (x × ⑥0)	uitrekking evenwijdig aan de x-as, factor ⑥0 (x × ⑥0)
+stretch parallel to the y-axis, factor ⑥0 (y × ⑥0)	uitrekking evenwijdig aan de y-as, factor ⑥0 (y × ⑥0)
+strips	stroken
+substitution	substitutie
+successes	successen
+successes seen: like 21	waargenomen successen: zoals 21
+sum	som
+sumseries(term, letter, from, to)	sumseries(term, letter, van, tot)
+tan is undefined here (90° + 180°n)	tan is hier niet gedefinieerd (90° + 180°n)
+tan is undefined there	tan is daar niet gedefinieerd
+tan is undefined there (cos is 0)	tan is daar niet gedefinieerd (cos is 0)
+tangent at %s	raaklijn in %s
+tanh\xe5\xca needs a value between -1 and 1	tanh\xe5\xca vraagt een waarde tussen -1 en 1
+target	doel
+tests the factor (x-a): like 1	test de factor (x-a): zoals 1
+that the %s ___ has %s	dat: %s ___: %s
+the "My files" folder: connect the	de map "My files": sluit de
+the OS's own System app	de app Systeem van het OS zelf
+the angle between them	de hoek ertussen
+the angle between them: like 60	de hoek ertussen: zoals 60
+the area to the left	de oppervlakte links
+the curve after	de kromme erna
+the curve before	de kromme ervoor
+the data range	het gegevensbereik
+the direction of line 1	de richting van lijn 1
+the direction of line 2	de richting van lijn 2
+the direction of the line	de richting van de lijn
+the divisor	de deler
+the first x: like 1.5	de eerste x: zoals 1.5
+the first x: like 2	de eerste x: zoals 2
+the formula in N	de formule in N
+the highest power wanted: like 3	de hoogste gewenste macht: zoals 3
+the highest power: like 3 (1 to 12)	de hoogste macht: zoals 3 (1 tot 12)
+the left end: like 1	het linkereind: zoals 1
+the lower limit: like 1	de ondergrens: zoals 1
+the number in front of y	het getal voor y
+the number in front of y'	het getal voor y'
+the number in front of y''	het getal voor y''
+the one given to find k	de gegeven coëfficiënt om k te vinden
+the origin	de oorsprong
+the other side	de andere zijde
+the other side: like 8	de andere zijde: zoals 8
+the point	het punt
+the power	de macht
+the power of x wanted	de gewenste macht van x
+the printed equation	de gegeven vergelijking
+the printed result	het gegeven resultaat
+the range of T: it decides a root	het interval van T: bepaalt een oplossing
+the rate given: like 5	de gegeven snelheid: zoals 5
+the right end: like 2	het rechtereind: zoals 2
+the same as Auto Power Off	gelijk aan Autom uitzetten
+the side opposite the angle wanted	de zijde tegenover de gevraagde hoek
+the side you start from	de kant waar u begint
+the tangent is upright	de raaklijn is verticaal
+the trial of the r-th	de poging van de r-de
+the upper limit: like 2	de bovengrens: zoals 2
+the vector it is parallel to	de vector waaraan hij evenwijdig is
+the vertex (p q)	de top (p q)
+the x values	de x-waarden
+their probabilities	hun kansen
+their sum: like 10-2V	hun som: zoals 10-2V
+then Equation > Simultaneous	dan Vergelijking > Simultaan
+then Results tab: TOOLS > Comment	dan tab Resultaten: TOOLS > Toelichting
+then reflection in the x-axis	dan spiegeling in de x-as
+then stretch parallel to the y-axis, scale factor	dan uitrekking evenwijdig aan de y-as, factor
+then translation by the vector	dan verschuiving over de vector
+there is a value with	er is een waarde met
+there is an ⑥0 with	er is een ⑥0 met
+this OS version are not known	deze OS-versie zijn niet bekend
+those answers are decimals, or none is found	die antwoorden zijn decimaal, of ontbreken
+time	tijd
+to check	ter controle
+to look inside the files	om in de bestanden te zoeken
+to the ceiling	met het plafond
+to the centre ⑥0; furthest ⑥0 + ⑥1 = ⑥2, nearest ⑥3	tot het middelpunt ⑥0; verst ⑥0 + ⑥1 = ⑥2, dichtstbij ⑥3
+translation of ⑥0 down (y - ⑥0)	verschuiving ⑥0 omlaag (y - ⑥0)
+translation of ⑥0 to the left (x - ⑥0)	verschuiving ⑥0 naar links (x - ⑥0)
+translation of ⑥0 to the right (x + ⑥0)	verschuiving ⑥0 naar rechts (x + ⑥0)
+translation of ⑥0 up (y + ⑥0)	verschuiving ⑥0 omhoog (y + ⑥0)
+trap(f, from, to, strips); {y values}: strips one fewer	trap(f, van, tot, stroken); {y-waarden}: één strook minder
+trials: like 25	pogingen: zoals 25
+turning point	top
+type a name or a word	typ een naam of een woord
+type error	type fout
+type its words	typ de woorden ervan
+typed with Y: like xY/(4-x²)	getypt met Y: zoals xY/(4-x²)
+typed with Y: like x²+xY+Y²=7	getypt met Y: zoals x²+xY+Y²=7
+u has no value at a limit	u heeft bij een grens geen waarde
+upper	boven
+uₙ: CATALOG > Recursion	uₙ: CATALOG > Recursie
+value	waarde
+variable	variabele
+vdist(point, line point, line direction)	vdist(punt, punt op de lijn, richting)
+verify(left side, right side)	verify(linkerkant, rechterkant)
+vmeet(point1, dir1, point2, dir2)	vmeet(punt1, richt1, punt2, richt2)
+w=0: the only root is 0	w=0: de enige wortel is 0
+what ay''+by'+cy equals: like 3x+2	waaraan ay''+by'+cy gelijk is: zoals 3x+2
+what to integrate	wat geïntegreerd wordt
+what x tends to: like 2	waar x naartoe gaat: zoals 2
+which is not	wat niet is
+while Power Mode is Battery Saver	zolang Energiemodus op Batterijbesparing staat
+with	met
+with a letter like K	met een letter zoals K
+with sin cos tan of kx	met sin cos tan van kx
+with u	met u
+x = f\xe5\xca(⑥0) means f(x) = ⑥0	x = f\xe5\xca(⑥0) betekent f(x) = ⑥0
+x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx + then -: maximum	x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx + dan -: maximum
+x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx - then +: minimum	x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx - dan +: minimum
+x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx keeps its sign: inflection	x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx houdt zijn teken: buigpunt
+x = ⑥0: y = ⑥1, d²y/dx² = ⑥2: its sign decides	x = ⑥0: y = ⑥1, d²y/dx² = ⑥2: het teken beslist
+x acute, so sin x > 0	x scherp, dus sin x > 0
+x and P(X=x) (letters: k, or c and k)	x en P(X=x) (letters: k, of c en k)
+x in terms of T	x uitgedrukt in T
+x is in radians, as in all calculus: 90° is π/2	x is in radialen, zoals altijd bij analyse: 90° is π/2
+x is not %sₙ here:	x is hier niet %sₙ:
+x is not n here	x is hier niet n
+x must be a whole number from 0 to n	x moet een geheel getal van 0 tot n zijn
+x out of n. Its TOOLS menu has	x van n. Het menu TOOLS heeft
+x value	x-waarde
+x when T=0	x bij T=0
+x-axis	x-as
+x²+y²+Dx+Ey+F=0 through each point	x²+y²+Dx+Ey+F=0 door elk punt
+y any real value	y elke reële waarde
+y in terms of T	y uitgedrukt in T
+y needs the number of a function memory: y1 to y20	y vraagt het nummer van een functiegeheugen: y1 tot y20
+y when T=0	y bij T=0
+y' when x=0	y' bij x=0
+y(0)=1 gives 0	y(0)=1 geeft 0
+y(0)=1 gives 1	y(0)=1 geeft 1
+y-axis	y-as
+you get	u krijgt
+you pay	u betaalt
+you've got this, cutie	jij kunt dit, schatje
+z-direction with vertical	z-richting met de verticaal
+zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet vergelijkingen in z en z*.\nVoor een macht van z = w: EXE, a+bi
+{Database}: Periodic Table, Constants	{Database}: periodiek systeem, constanten
+{Display Settings}: themes, animations	{Weergave-inst.}: thema's, animaties
+{Power Mode}: Battery Saver, Normal, Fast	{Energiemodus}: besparing, normaal, snel
+|\x90|  modulus	|\x90|  absolute waarde
+|f(x)|: any part below the x-axis is reflected in it	|f(x)|: elk deel onder de x-as wordt erin gespiegeld
+|g'|<1 there: it converges	|g'|<1 daar: het convergeert
+|g'|>1 there: it diverges (try another rearrangement)	|g'|>1 daar: het divergeert (probeer een andere vorm)
+|r|<1 fails: no sum	|r|<1 klopt niet: geen som
+×: the columns of the first must equal the rows of the second	×: de eerste moet evenveel kolommen hebben als de tweede rijen
+Σ  sum	Σ  som
+Σ needs whole-number limits (at most 100000 terms)	Σ vraagt gehele grenzen (maximaal 100000 termen)
+θ (degrees)	θ (graden)
+θ (gradians)	θ (gradiënten)
+θ (radians)	θ (radialen)
+θ is between a and b drawn from the same point	θ ligt tussen a en b, getekend vanuit hetzelfde punt
+λ from	λ uit
+π inside %s: radians	π in %s: radialen
+π inside sin: radians	π in sin: radialen
+σ = standard deviation = √(2nd)	σ = standaardafwijking = √(tweede)
+χ² GOF: Expected Model	χ² GOF: verwacht model
+χ²GOF Model Test	Model van de χ²GOF-toets
+∞ > Draw Cross Section	∞ > Doorsnede tekenen
+∞ > Pre-set Windows > Square	∞ > Vooraf ingestelde vensters > Vierkant
+∪: P(A or B), neither	∪: P(A of B), geen van beide
+∫  integral	∫  integraal
+≤  less than or equal	≤  kleiner dan of gelijk aan
+≥  greater than or equal	≥  groter dan of gelijk aan
+⑥0 = 0: none in the range	⑥0 = 0: geen in het interval
+⑥0 = ⑥1 (negative root: ⑥0 ≤ 0 for %s ≤ T ≤ %s)	⑥0 = ⑥1 (negatieve wortel: ⑥0 ≤ 0 voor %s ≤ T ≤ %s)
+⑥0 = ⑥1 (positive root: ⑥0 ≥ 0 for %s ≤ T ≤ %s)	⑥0 = ⑥1 (positieve wortel: ⑥0 ≥ 0 voor %s ≤ T ≤ %s)
+⑥0 = ⑥1 (the positive root; the range of T decides: give For T from, to)	⑥0 = ⑥1 (de positieve wortel; het bereik van T beslist: geef Voor T van, tot)
+⑥0 = ⑥1 + n×⑥2 (n whole)	⑥0 = ⑥1 + n×⑥2 (n geheel)
+⑥0 = ⑥1 + ⑥2n (n whole)	⑥0 = ⑥1 + ⑥2n (n geheel)
+⑥0 = ⑥1: both roots (⑥0 changes sign for %s ≤ T ≤ %s)	⑥0 = ⑥1: beide wortels (⑥0 wisselt van teken voor %s ≤ T ≤ %s)
+⑥0 = ⑥1×Area - ⑥2	⑥0 = ⑥1×Opp. - ⑥2
+⑥0<0 (given), so ⑥1<0: dividing turns the sign round	⑥0<0 (gegeven), dus ⑥1<0: bij delen klapt het teken om
+⑥0<0 (given), so ⑥1>0: divide by it	⑥0<0 (gegeven), dus ⑥1>0: deel erdoor
+⑥0>0 (given), so ⑥1<0: dividing turns the sign round	⑥0>0 (gegeven), dus ⑥1<0: bij delen klapt het teken om
+⑥0>0 (given), so ⑥1>0: divide by it	⑥0>0 (gegeven), dus ⑥1>0: deel erdoor

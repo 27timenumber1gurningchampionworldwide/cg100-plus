@@ -97,10 +97,12 @@ def table(lang):
 def holes_wrong(en, tr):
     """'' or what is wrong with tr's numbers"""
     a = HOLE.findall(en)
-    b = re.findall(rb'%[dsr]|%[1-8](?!\d*%)', tr) if a else []
+    b = re.findall(rb'%[dsr]|%[1-8]', tr) if a else []
     if not a: return ''
     if any(re.fullmatch(rb'%\d', x) for x in b):
-        if any(not re.fullmatch(rb'%\d', x) for x in b) or sorted(set(b)) != [b'%%%d' % (i + 1) for i in range(len(a))]: return 'its numbers (%%1 ...) are not 1 to %d' % len(a)
+        # (a plural's "s", "value%s", may be left out)
+        need = {b'%%%d' % (i + 1) for i, m in enumerate(HOLE.finditer(en)) if not re.search(rb'[a-z]$', en[:m.start()])}
+        if any(not re.fullmatch(rb'%\d', x) for x in b) or need - set(b) or max(int(x[1:]) for x in b) > len(a): return 'its numbers (%%1 ...) are not 1 to %d' % len(a)
     elif [x.replace(b'r', b's') for x in b] != a: return 'its %d and %s are not the English one\'s'
     return ''
 

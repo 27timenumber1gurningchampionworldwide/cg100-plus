@@ -1,0 +1,2463 @@
+    folder, then eject. Open My files	    "My files", espellere. Aprire My files
+    the "My files" folder	    cartella "My files"
+  Venn symbols	  Simboli di Venn
+ (can leave out)	 (facoltativo)
+ (nothing stored)	 (niente in memoria)
+ (positive)	 (positivo)
+ (stored)	 (memorizzato)
+ Expected:Mat %s	 Atteso:Mat %s
+ Steps   :%d	 Passi   :%d
+ Times   :%d	 Volte   :%d
+ Traces	 Tracce
+ and	 e
+ and x	 e x
+ any real value	 qualsiasi valore reale
+ from memory	 in memoria
+ in use	 in uso
+ more than you get	 più di quanto si riceve
+ more than you pay	 più di quanto si paga
+ never reaches	 non raggiunge mai
+ outside the data	 fuori dai dati
+# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# Temi di CG100+. Colori: #rrggbb o r,g,b\n\n
+# CG100+ themes. Colours: #rrggbb or r,g,b\n\n# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# Temi di CG100+. Colori: #rrggbb o r,g,b\n\n# Temi di CG100+. Colori: #rrggbb o r,g,b\n\n
+%d Bytes Free	%d byte liberi
+%d Heads	%d Teste
+%d KBytes Free	%d KB liberi
+%d digits	%d cifre
+%d lines (first: %d) of	%d righe (prima: %d) di
+%d numbers	%d numeri
+%d of %d files  [AC]: stop	%d file su %d  [AC]: stop
+%d selected	%d selezionati
+%d to %d (0: till AC)	da %d a %d (0: fino ad AC)
+%d% of intervals	Il %d% degli intervalli
+%d:Line	%d:Linea
+%s  Question	%s  Esercizio
+%s (%s, %d)  Periodic Table	%s (%s, %d)  Tavola periodica
+%s (acute)	%s (acuto)
+%s (in %s now)	%s (ora in %s)
+%s (obtuse)	%s (ottuso)
+%s above i	%s sopra i
+%s below i	%s sotto i
+%s evidence at the %s% level to suggest 	Prove %s al livello del %s% per affermare 
+%s failures, then a success	%s insuccessi, poi un successo
+%s needs %d %s %d values:	%1 vuole %2 %3 %4 valori:
+%s needs %d or more values:\n%s	%1 vuole %2 valori o più:\n%3
+%s needs %d value%s:	%1: valori necessari: %2:
+%s to the ceiling	%s con il soffitto
+%s to the horizontal	%s con l'orizzontale
+%s triangles, each %s	%s triangoli, ciascuno %s
+%s years	%s anni
+%s% decrease	calo del %s%
+%s% increase	aumento del %s%
+%s(⑥0) has no real value, so %s=⑥1 is not a solution	%1(⑥0) non ha valore reale, quindi %2=⑥1 non è una soluzione
+%s, acute	%s, acuto
+%s, obtuse	%s, ottuso
+%s, prime	%s, primo
+%s, reflex	%s, concavo
+%s, tangent at %s	%s, tangente in %s
+%s-axis	asse %s
+%s: %s in front of	%s: %s davanti
+%s: %s is missing	%s: manca %s
+%s: %s must be	%s: %s deve essere
+%s: mass %s at (%s)	%s: massa %s in (%s)
+%s: put the %s point	%s: mettere il punto %s
+%s:List%d	%s:Elen%d
+%s=%s: Lft=%s, Rgt=%s, Lft%sRgt	%s=%s: Sin=%s, Des=%s, Sin%sDes
+%s] payments=%s	%s] pagamenti=%s
+%sd is Prime	%sd è primo
+%sₙ is in CATALOG > Recursion	%sₙ è in CATALOG > Ricorsione
+(%s is not put back)	(%s non viene risostituito)
+(02.00 and 02.20 only)	(solo 02.00 e 02.20)
+(1-p)^n < 1-t, take logs (log(1-p)<0 flips the sign)	(1-p)^n < 1-t, applicare i log (log(1-p)<0 inverte il segno)
+(40 characters at most)	(40 caratteri al massimo)
+(64 KB at most)	(64 KB al massimo)
+(< CATALOG), SETTINGS 4 Intersection	(< CATALOG), SETTINGS 4 Intersezione
+(Line)	(Retta)
+(X<) fewer than	(X<) meno di
+(X>) more than	(X>) più di
+(about a standard deviation or more)	(circa una deviazione standard o più)
+(asymptote at x = %s)	(asintoto in x = %s)
+(cut: over 64 KB)	(tagliato: oltre 64 KB)
+(days)	(giorni)
+(empty)	(vuoto)
+(lib/: LGPL-3.0 or later)	(lib/: LGPL-3.0 o successiva)
+(not %s = ⑥0: no value there)	(non %s = ⑥0: lì nessun valore)
+(repeated, ×%d)	(multipla, ×%d)
+(where the x² term is not 0)	(dove il termine in x² non è 0)
+(⑥0, ⑥1): d²y/dx² = 0: the nature is not decided here	(⑥0, ⑥1): d²y/dx² = 0: questo non decide il tipo
+(⑥0, ⑥1): d²y/dx² = ⑥2 < 0: maximum	(⑥0, ⑥1): d²y/dx² = ⑥2 < 0: massimo
+(⑥0, ⑥1): d²y/dx² = ⑥2 > 0: minimum	(⑥0, ⑥1): d²y/dx² = ⑥2 > 0: minimo
+(⑥0, ⑥1): d²y/dx² = ⑥2: its sign decides the nature	(⑥0, ⑥1): d²y/dx² = ⑥2: il segno decide il tipo
++ and - need two of the same size	+ e - vogliono due della stessa dimensione
++%d complex root%s (Complex Mode: a+bi)	+%1 radici complesse (Modalità complessa: a+bi)
+, if you like	, facoltativo
+, so Lft=Rgt	, quindi Sin=Des
+, then	, poi
+, then, if you like	, poi, facoltativo
+-f(x): reflection in the x-axis (y × -1)	-f(x): simmetria rispetto all'asse x (y × -1)
+... and went on by itself	... e ha ripreso da solo
+0 (in %s now)	0 (ora in %s)
+0 inside: no	0 dentro: nessuna
+0 outside: they	0 fuori: sono
+0 to the power 0 has no value	0 elevato a 0 non ha valore
+0/0: differentiate top and bottom	0/0: derivare numeratore e denominatore
+1 Hour	1 ora
+1 a power law  2 exponential	1 a potenza  2 esponenziale
+1 changed 2 decreased 3 increased	1 diverso 2 minore 3 maggiore
+1 failure, then a success	1 insuccesso, poi un successo
+1 or 2; with - if it falls	1 o 2; con - se cala
+1-Variable: frequencies in List 2	1-Variabile: frequenze in Elenco 2
+1-[Margin	1-[Margine
+1. Plug the USB cable into this	1. Collegare qui il cavo USB
+1. Press HOME, then plug the USB	1. Premere HOME, collegare l'USB
+1/0: undefined at this angle	1/0: non definito per questo angolo
+10 Sec	10 s
+100]×[days	100]×[giorni
+15 MB storage. Everything else works without it	da 15 MB di Casio Unlocked. Il resto va anche senza
+16 KB at most	16 KB al massimo
+1st higher	prima più alta
+2 Hours	2 ore
+2 gives d²y/dx²	2 dà d²y/dx²
+2+ picks without replacement	2 o più estrazioni senza reinserimento
+2. Choose USB Flash	2. Scegliere USB Flash
+2. On the computer, drag files into	2. Sul computer, trascinare i file nella
+20 Sec	20 s
+2nd-Order DE	Eq. diff. del secondo ordine
+2nd-Order DE (Any)	Eq. diff. secondo ordine (tutte)
+3 Hours	3 ore
+3-D: Line and Base	3D: retta e base
+3. Drag files into the "My files"	3. Trascinare i file nella cartella
+3. Eject. The files are listed here	3. Espellere. I file compaiono qui
+3D Cone  3D Graph	Cono 3D  Grafici 3D
+3D Cylinder  3D Graph	Cilindro 3D  Grafici 3D
+3D Graph Settings	Impostazioni Grafici 3D
+3D Line  3D Graph	Retta 3D  Grafici 3D
+3D Plane  3D Graph	Piano 3D  Grafici 3D
+3D Sphere  3D Graph	Sfera 3D  Grafici 3D
+4 sides	4 lati
+6 custom themes at most	6 temi personali al massimo
+6 then the fraction key gives 6 over an empty box, as on Casio	6 e poi il tasto frazione dà 6 sopra una casella vuota, come su Casio
+: 0 on the bottom, the tangent is upright	: 0 al denominatore, la tangente è verticale
+: root in %s≤x≤%s	: radice in %s≤x≤%s
+: upright tangent	: tangente verticale
+<  less than	<  minore di
+<: negative skew, =: symmetrical	<: asimmetria negativa, =: simmetrica
+= A that are also B ÷ everyone in B	= gli A che sono anche B ÷ tutti i B
+= [%s] from %s to %s	= [%s] da %s a %s
+= is SHIFT then the ( key. Letters are ALPHA then a key	= è SHIFT e poi il tasto (. Le lettere: ALPHA e poi un tasto
+= the surd times	= il radicale per
+= total × bar squares a to b ÷ all	= totale × quadretti da a a b ÷ tutti
+= ⑥0+k, where k=c+⑥1	= ⑥0+k, dove k=c+⑥1
+= ⑥0+k, where k=c-⑥1	= ⑥0+k, dove k=c-⑥1
+=, ≠: Normal TOOLS	=, ≠: TOOLS di Normale
+=0 for every ⑥0, so (⑥1) is a factor for all values of ⑥0	=0 per ogni ⑥0, quindi (⑥1) è un fattore per ogni valore di ⑥0
+>  greater than	>  maggiore di
+> < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, poi l'elenco
+? Find this	? Trova questo
+A Cell function takes a range of cells, such as A1:A5	Una funzione Cell usa un intervallo di celle, come A1:A5
+A circle: centre (⑥0, ⑥1), radius ⑥2	Una circonferenza: centro (⑥0, ⑥1), raggio ⑥2
+A coefficient must be real	Un coefficiente deve essere reale
+A column number is a whole number	Un numero di colonna è un intero
+A denominator is 0 there	Lì un denominatore è 0
+A dimension is {rows,columns}	Una dimensione è {righe,colonne}
+A first term has no value	Un primo termine non ha valore
+A folder can't go	Una cartella non può
+A formula uses a later term	Una formula usa un termine successivo
+A formula uses an empty sequence	Una formula usa una successione vuota
+A frequency cannot be negative	Una frequenza non può essere negativa
+A list and a matrix or vector cannot be mixed	Non si possono mescolare un elenco e una matrice o un vettore
+A list ends with }	Un elenco finisce con }
+A list has 1 to 999 elements	Un elenco ha da 1 a 999 elementi
+A list has at most 999 elements	Un elenco ha al massimo 999 elementi
+A list is stored in a list	Un elenco si memorizza in un elenco
+A list's length is a whole number	La lunghezza di un elenco è un intero
+A matrix ends with ]]	Una matrice finisce con ]]
+A matrix is stored in Mat or Vct	Una matrice si memorizza in Mat o Vct
+A matrix is written [[1,2][3,4]]	Una matrice si scrive [[1,2][3,4]]
+A matrix or vector cannot be used here	Qui non si può usare una matrice o un vettore
+A matrix power is -1 or a whole number from 0	La potenza di una matrice è -1 o un intero da 0
+A number can't follow a value:\nput × between them	Un numero non può seguire un valore:\nmettere × in mezzo
+A number has two decimal points	Un numero ha due punti decimali
+A number here has over 2700 digits	Un numero qui ha più di 2700 cifre
+A point or a list is typed in brackets: (3,4)	Un punto o un elenco si scrive tra parentesi: (3,4)
+A probability is outside 0 to 1	Una probabilità non è tra 0 e 1
+A product is 0 when one of its factors is 0	Un prodotto è 0 quando uno dei fattori è 0
+A row of a matrix ends with ]	Una riga di matrice finisce con ]
+A row or column number is a whole number	Un numero di riga o colonna è un intero
+A sample needs more than one value	Un campione vuole più di un valore
+A square matrix, 2x2 to 4x4	Una matrice quadrata, da 2x2 a 4x4
+A square root of a negative there	Lì c'è la radice di un negativo
+A stored element must be real	Un elemento memorizzato deve essere reale
+A stored entry must be real	Un elemento memorizzato deve essere reale
+A stored list must be real	Un elenco memorizzato deve essere reale
+A stored matrix must be real	Una matrice memorizzata deve essere reale
+A straight line, gradient log b	Una retta di coefficiente log b
+A straight line, gradient n	Una retta di coefficiente n
+A term has no value	Un termine non ha valore
+A test's result ends with H0, H1 and the conclusion in words	Il risultato di un test termina con H0, H1 e la conclusione a parole
+A value is out of range: check n, x, the s.d., p0, df or C-Level	Un valore è fuori intervallo: controllare n, x, la dev. standard, p0, df o C-Level
+A value is outside the range this function takes	Un valore è fuori da ciò che questa funzione accetta
+A value is outside this distribution's range	Un valore è fuori dal dominio di questa distribuzione
+A value, or f's domain: 0<x<4	Un valore, o il dominio di f: 0<x<4
+A vector has one row or one column	Un vettore ha una riga o una colonna
+A wrong argument gives Argument ERROR with what was expected	Un argomento sbagliato dà ERRORE argomento e ciò che era atteso
+A ×10 exponent has at most 2 digits	Un esponente di ×10 ha al massimo 2 cifre
+A': not A;  P(A	A': non A;  P(A
+A, B: any constants	A, B: costanti qualsiasi
+A-level Maths	Matematica A-level
+A-level maths and sciences, GCSE maths	matematica e scienze A-level, mat. GCSE
+A-level: Booklet	A-level: libretto
+A-level: Must Know	A-level: da sapere
+A: all are +	A: tutti +
+A=%s (stored)	A=%s (memorizzato)
+AB and AC are parallel: the points are in a straight line, no triangle	AB e AC sono paralleli: punti allineati, nessun triangolo
+AB.AC=0: right angle at A	AB.AC=0: angolo retto in A
+ABCD in order	ABCD in ordine
+AC on an empty line asks before it clears the history	AC su una riga vuota chiede conferma prima di cancellare la cronologia
+AC stops a script. After an error, Editor opens at the line it is in	AC ferma uno script. Dopo un errore, Editor si apre alla riga dell'errore
+AC: leave CG100+	AC: esci da CG100+
+About 95% is within 2σ: %s to %s	Circa il 95% è entro 2σ: da %s a %s
+Accent	Accento
+Add apps with Casio Unlocked	Aggiungere app con Casio Unlocked
+Add files	Aggiungi file
+Add text	Aggiungi testo
+Add to all three parts	Sommare alle tre parti
+Add ⑥0	Sommare ⑥0
+Add-In File	File add-in
+Advanced	Avanzato
+Advanced adds	Avanzato aggiunge
+Advertised rate	Tasso nominale
+After %s %s: %s	Dopo %s %s: %s
+After payment %d	Dopo la rata %d
+Algebraic Fractions	Frazioni algebriche
+Algebraic Proof	Dimostrazione algebrica
+All Real Numbers	Tutti i numeri reali
+All boards	Tutti gli enti
+All on one side	Tutto da una parte
+All sides equal: equilateral	Tutti i lati uguali: equilatero
+All tools	Tutti gli strumenti
+Also new in 2.0.0	Altre novità della 2.0.0
+Always True	Sempre vero
+Amber	Ambra
+Amounts are in	Importi in
+An element is written [row,column]	Un elemento si scrive [riga,colonna]
+An element number is a whole number	Un numero di elemento è un intero
+An element of a list is a number	Un elemento di un elenco è un numero
+An equation in x and y:\nimplicit() differentiates it	Un'equazione in x e y:\nimplicit() la deriva
+An equation in x and y:\nimplicit() differentiates itAn equation in x and y:\nimplicit() differentiates it	Un'equazione in x e y:\nimplicit() la derivaUn'equazione in x e y:\nimplicit() la deriva
+An equation row cannot be used as a function	Una riga di equazione non si può usare come funzione
+An estimate: exact values unknown	Una stima: valori esatti ignoti
+An identity when	Un'identità quando
+Angle Between Vectors	Angolo tra vettori
+Angle Reasons	Giustificare gli angoli
+Angle between the tangents	Angolo tra le tangenti
+Angle with -i: %s above	Angolo con -i: %s sopra
+Angle with -i: %s below	Angolo con -i: %s sotto
+Angles in a triangle add up to 180°	La somma degli angoli di un triangolo è 180°
+Angles in radians	Angoli in radianti
+Angles in the same segment are equal	Gli angoli alla circonferenza sullo stesso arco sono uguali
+Angles on a straight line add up to 180°	Gli angoli su una retta hanno somma 180°
+Angles with x	Angoli con x
+Animation Speed	Veloc. animazioni
+Annually=Annual	Annuale
+Ans is 10^100 or more	Ans è 10^100 o più
+Answer	Risposta
+Answer Form	Forma risultato
+Any relation in x and y can be typed in a row: x²+y²=9, xy=4, y²=x³-x. The = is SHIFT (. With < or > from CATALOG (or TOOLS > Change Symbol) its region is shaded. Trace and Graph Solve go along the curve	Qualsiasi relazione in x e y si può scrivere in una riga: x²+y²=9, xy=4, y²=x³-x. Il segno = è SHIFT (. Con < o > da CATALOG (o TOOLS > Cambia tipo) la sua regione è ombreggiata. Traccia e Studio del grafico seguono la curva
+Arc length	Lunghezza arco
+Arc, Sector (Degrees)	Arco, settore (gradi)
+Arctic	Artico
+Area (crosses at	Area (attraversa in
+Area (crosses the x-axis)	Area (attraversa l'asse x)
+Area of a Shape	Area di una figura
+Argument arg w	Argomento arg w
+Arguments (arg w + 2πk)/n	Argomenti (arg w + 2πk)/n
+Arguments (arg w + 360k)/n	Argomenti (arg w + 360k)/n
+Arithmetic Series	Serie aritmetiche
+Arithmetic Series  Formula Solver	Serie aritmetiche  Formule
+Arrows and + -, or type its number: 0-9 A-F	Frecce e + -, o il suo numero: 0-9 A-F
+As a decimal	In decimale
+As h∞0: gradient	Per h∞0: coefficiente angolare
+As one ln(a): a	Come un solo ln(a): a
+As required	Come volevasi dimostrare
+As required if %s is a new constant, not the %s above, for	Come richiesto se %s è una nuova costante, non la %s sopra, per
+As required only if this is positive: %s=	Come richiesto solo se questo è positivo: %s=
+As required, with a new constant %s for	Come richiesto, con una nuova costante %s per
+Ask	Chiedi
+Assume it is false	Supporre che sia falso
+Assume true for n=k: the sum to k is	Supporre vero per n=k: la somma fino a k è
+Assumed: it mixes evenly at once (really it takes time)	Ipotesi: si mescola subito (in realtà ci vuole tempo)
+Assumptions	Ipotesi
+At %s% a year for %s year%s	Al %1% annuo, anni: %2
+At (⑥0, ⑥1): the tangent is upright	In (⑥0, ⑥1): la tangente è verticale
+At least 1	Almeno 1
+At least 1 = 1 - P(none); same type	Almeno 1 = 1 - P(nessuno); stesso tipo
+At rest	In quiete
+At the lower limit	Nell'estremo inferiore
+At the upper limit	Nell'estremo superiore
+Atomic mass constant	Costante di massa atomica
+Augment needs the same number of rows	Augment vuole lo stesso numero di righe
+Automatic	Automatico
+Auxiliary equation	Equazione caratteristica
+Averages and Range	Medie e range
+Axis log₁₀y? Then a=%s, %s=%s	Asse log₁₀y? Allora a=%s, %s=%s
+A∩B: A and B (both);  A∪B: A or B	A∩B: A e B (entrambi);  A∪B: A o B
+B for |AB| or a length like 15	B per |AB| o una lunghezza come 15
+B or length	B o lunghezza
+B): P(A given B)	B): P(A dato B)
+BA.BC=0: right angle at B	BA.BC=0: angolo retto in B
+BACK undoes the change	BACK annulla la modifica
+Back at that height	Di nuovo a quell'altezza
+Back in %s:	Tornando a %s:
+Back: [TOOLS] on Casio's HOME, then [EXE]	Ritorno: [TOOLS] sul HOME di Casio, poi [EXE]
+Backlight %s, dimmed %s of the time	Retroilluminazione %s, ridotta %s del tempo
+Backlight is now	Retroilluminazione
+Battery Log	Registro pile
+Battery Saver	Risparmio pile
+Battery Warning	Avviso pile
+Bearing (i east, j north)	Rotta (i est, j nord)
+Beginning=Begin	Inizio
+Behaviour	Andamento
+Behaviour of %s:	Andamento di %s:
+Behind Menus	Dietro i menu
+Behind it all, {giac} checks the answers	Dietro le quinte {giac} controlla le risposte
+Behind, m₂	Dietro, m₂
+Best Buy	Miglior acquisto
+Between the limits	Tra gli estremi
+Bigger IQR or range: more spread	Range maggiore: più dispersione
+Bigger SD/IQR (Q3-Q1): more spread	Dev. standard o Q3-Q1 maggiore: più dispersione
+Bigger mean/Med: higher on average	Media/Med maggiore: più alto in media
+Binomial  Expansions	Binomio  Sviluppi
+Binomial (1+u)^n	Binomio (1+u)^n
+Binomial Cumulative	Binomiale cumulativa
+Binomial Expansion	Sviluppo binomiale
+Binomial Test	Test binomiale
+Binomial Test  Statistics	Test binomiale  Statistiche
+Binomial: C+iS	Binomio: C+iS
+Binomial: Term in x^k	Binomio: termine in x^k
+Biology	Biologia
+Bisector	Bisettrice
+Blink	Lampeggio
+Block	Blocco
+Blueprint	Cianografia
+Bonds	Obbligazioni
+Both sides are	I due membri sono
+Bottom	Denominatore
+Bring it to one side	Portare tutto da una parte
+Build	Costruisci
+But a square is never negative	Ma un quadrato non è mai negativo
+But a square is never negative, so this is above 0	Ma un quadrato non è mai negativo, quindi questo è maggiore di 0
+By Parts  Integration	Per parti  Integrazione
+By Substitution  Integration	Per sostituzione  Integrazione
+By differentiating	Derivando
+By the identities	Per le identità
+C acute	C acuto
+C obtuse	C ottuso
+C+iS Binomial Sum	Somma binomiale C+iS
+C+iS Series Sum	Somma di serie C+iS
+C+iS, first terms	C+iS, primi termini
+C: only cos is +	C: solo cos è +
+CA.CB=0: right angle at C	CA.CB=0: angolo retto in C
+CATALOG > Algebra and CATALOG > Calculus hold CG100+'s commands	CATALOG > Algebra e CATALOG > Analisi contengono i comandi di CG100+
+CG100+ Help	Guida CG100+
+CG100+ Help  System > CG100+	Guida CG100+  Sistema > CG100+
+CG100+ is free software: GPL-3.0 or later	CG100+ è software libero: GPL-3.0 o successiva
+CG100+ is not answering	CG100+ non risponde
+CG100+ needs it	CG100+ ne ha bisogno
+CG100+ only adds to them	CG100+ aggiunge soltanto
+CG100+ subjects	Materie di CG100+
+CG100+'s settings are with Casio's own	Le impostazioni CG100+ sono con quelle Casio
+CG100P.THM is too big	CG100P.THM è troppo grande
+CPU awake %s% of the time on battery	CPU attiva il %s% del tempo a pile
+CPU awake: no data yet	CPU attiva: ancora nessun dato
+CR: none	Regione critica: nessuna
+Calculate Settings	Impostazioni Calcoli
+Calculate: commands	Calcoli: comandi
+Calculate: old lines	Calcoli: vecchie righe
+Calculate: solving	Calcoli: risolvere
+Calculate: typing	Calcoli: scrivere
+Calculus	Analisi
+Calculus in radians, x in degrees at the end	Calcolo in radianti, x in gradi alla fine
+Calculus: x in radians	Analisi: x in radianti
+Can't Solve!\nAdjust initial value or bounds.\nThen try again	Impossibile risolvere!\nModificare valore iniziale o limiti.\nPoi riprovare
+Can't delete the theme	Impossibile eliminare il tema
+Can't delete this folder	Impossibile eliminare questa cartella
+Can't open %s	Impossibile aprire %s
+Can't open A-level Maths	Impossibile aprire Matematica A-level
+Can't open this kind of file	Impossibile aprire questo tipo di file
+Can't open this picture	Impossibile aprire questa immagine
+Can't open: its name has	Impossibile aprire: il nome ha
+Can't open: its name is too	Impossibile aprire: nome troppo
+Can't open: its name is too long	Impossibile aprire: nome troppo lungo
+Can't paste this folder: too deep	Impossibile incollare: cartella troppo interna
+Can't read this file	Impossibile leggere questo file
+Can't rename this folder	Impossibile rinominare questa cartella
+Can't save the theme	Impossibile salvare il tema
+Can't solve dy/dx=0 exactly:\nGraph Solve: turning points	dy/dx=0 senza soluzione esatta:\nStudio del grafico: estremi
+Can't solve exactly. A decimal:\nEquation > Solver	Nessuna soluzione esatta. Decimale:\nEquazioni > Risolutore
+Can't solve for T exactly	Impossibile trovare T in modo esatto
+Can't solve the curve there exactly	Impossibile risolvere lì la curva in modo esatto
+Can't solve this	Impossibile risolvere
+Can't solve this differential\nequation exactly	Impossibile risolvere esattamente\nquesta equazione differenziale
+Can't solve this exactly	Impossibile risolvere in modo esatto
+Can't solve: %s of %s	Non si risolve: %s di %s
+Can't tell where f goes at an\nend: give From, To	Non si sa dove va f a un\nestremo: dare Da, A
+Can't work this out exactly	Impossibile calcolarlo esattamente
+Cancel: dy/dx	Semplificare: dy/dx
+Cannot Reach Form	Forma non raggiunta
+Cannot make x the subject	Impossibile isolare x
+Cannot put f into g	Impossibile mettere f in g
+Cannot solve this	Impossibile risolvere
+Cannot solve this inequality exactly	Disequazione senza soluzione esatta
+Cannot take t out / no exact integral	Impossibile eliminare t / nessun integrale esatto
+Cannot tell	Impossibile dirlo
+Case	Caso
+Cash flow	Flusso di cassa
+Casio Unlocked on a computer adds it	Casio Unlocked la aggiunge da un computer
+Casio's apps look and work as Casio's	Le app Casio sono come quelle Casio
+Casio's calculator, plus tools for	La calcolatrice Casio, con strumenti per
+Casio's keys and menus work as always	Tasti e menu Casio funzionano come sempre
+Casio's own screens	Le schermate di Casio
+Casio's times	Tempi di Casio
+Catalog > %s	Catalogo > %s
+Catalog > All > %s	Catalogo > Tutto > %s
+Centre	Centro
+Centre (⑥0, ⑥1), radius ⑥2	Centro (⑥0, ⑥1), raggio ⑥2
+Chain rule: d%s/dT=d%s/d%s × d%s/dT	Regola della catena: d%s/dT=d%s/d%s × d%s/dT
+Chain rule: u	Regola della catena: u
+Change	Cambia
+Change [OK]	Cambia [OK]
+Change it, press EXE: that line and every line under it are worked out again	Modificarla e premere EXE: quella riga e tutte le successive vengono ricalcolate
+Change the Subject	Esplicitare una variabile
+Change these any time in System	Modificabili quando si vuole in Sistema
+Changes its bend (inflection) at μ-σ=%s and μ+σ=%s	Flessi in μ-σ=%s e μ+σ=%s
+Check P(X<x₁), P(X<x₂)	Controllare P(X<x₁), P(X<x₂)
+Check n	Verificare n
+Check n-1	Verificare n-1
+Check the brackets and commas:\n%s	Controllare parentesi e virgole:\n%s
+Check: Lft=%s, Rgt=%s	Verifica: Sin=%s, Des=%s
+Chemistry	Chimica
+Choose	Scegli
+Choose x so that	Scegliere x tale che
+Circle Theorem Angle	Angolo in un cerchio
+Circle Theorems	Teoremi sul cerchio
+Circle Through 3 Points	Circonferenza per 3 punti
+Circle, Inequality  Function tab	Circonferenza, Disequazione  Scheda Funzione
+Circle, Tangent	Circonferenza, tangente
+Circle: Centre, Radius	Circonferenza: centro, raggio
+Circumference	Circonferenza
+Clear all	Cancella tutto
+Close	Chiudi
+Coffee	Caffè
+Coin %d	Moneta %d
+Colour-blind Safe	Modalità daltonici
+Colours of every screen: Light is Casio's	Colori degli schermi: Chiaro è quello Casio
+Colours: #rrggbb or r,g,b. 6 at most	Colori: #rrggbb o r,g,b. 6 al massimo
+Column Vectors	Vettori colonna
+Combine Logs	Riunire i logaritmi
+Combine Two Ratios	Combina due rapporti
+Combine the logs	Unire i logaritmi
+Combined Mean	Media combinata
+Coming in a future update	In arrivo in un prossimo aggiornamento
+Comment	Commento
+Comp Science	Informatica
+Compare parts	Confrontare le parti
+Compare rates added at different times	Confrontare tassi con scadenze diverse
+Compare two groups	Confrontare due gruppi
+Compare with half the level: %s	Confrontare con metà del livello: %s
+Compare with the level: %s	Confrontare con il livello: %s
+Compare with the printed form	Confrontare con la forma stampata
+Complete Square	Completamento del quadrato
+Complex Series	Serie complesse
+Composite	Composta
+Composite (here: compose()	Composta (qui: compose()
+Composite gf(x)	Composta gf(x)
+Composite gf(x)  Function tab	Composta gf(x)  Scheda Funzione
+Compound and double angles	Formule di addizione e duplicazione
+Compound interest	Interesse composto
+Concave (d²y/dx² < 0)	Concava (d²y/dx² < 0)
+Concave for every x (d²y/dx² < 0)	Concava per ogni x (d²y/dx² < 0)
+Concentration = x/volume	Concentrazione = x/volume
+Conditional	Condizionata
+Conductance quantum	Quanto di conduttanza
+Congruent, Similar	Congruenti, simili
+Conic Graphs Settings	Impostazioni Coniche
+Constant	Costante
+Constants	Costanti
+Continuous and the sign changes: a root lies between	Continua e cambia segno: c'è una radice tra i due
+Continuous pdf E, Var	Densità continua: E, Var
+Contributions	Contributi
+Convergent (to %s)	Convergente (a %s)
+Convert rates	Converti tassi
+Convex (d²y/dx² > 0)	Convessa (d²y/dx² > 0)
+Convex for every x (d²y/dx² > 0)	Convessa per ogni x (d²y/dx² > 0)
+Copied, but the original	Copiato, ma l'originale
+Copy Colours From	Copia colori da
+Copy an Answer	Copia una risposta
+Copy and Edit	Copia e modifica
+Copy your animation, POWEROFF.CGA, to the My files folder first	Copiare prima la propria animazione, POWEROFF.CGA, nella cartella My files
+Copy your animation, STARTUP.CGA, to the My files folder first	Copiare prima la propria animazione, STARTUP.CGA, nella cartella My files
+Copy, then SHIFT . pastes it	Copia, poi SHIFT . lo incolla
+Correlation (PMCC)	Correlazione (Pearson)
+Correlation r	Correlazione r
+Correlation r (pmcc)	Correlazione r (Pearson)
+Cosine Rule: 3 Sides	Teorema del coseno: 3 lati
+Cosine Rule: Side	Teorema del coseno: lato
+Cost	Costo
+Cost and profit	Costo e profitto
+Cost price	Prezzo di costo
+Cost price, selling price and margin	Prezzo di costo, di vendita e margine
+Counter-Example	Controesempio
+Coupled DEs	Eq. diff. accoppiate
+Coupon per year	Cedola annua
+Critical values: level, one-tailed test	Valori critici: livello, test a una coda
+Cross	Croce
+CrossP needs vectors of 2 or 3 elements	CrossP vuole vettori di 2 o 3 componenti
+Crosses at x	Interseca in x
+Crossing	Incrocio
+Cube root	Radice cubica
+Cursor	Cursore
+Cursor Settings	Impostazioni cursore
+Curve concave (f''<0): an underestimate	Curva concava (f''<0): per difetto
+Curve convex (f''>0): an overestimate	Curva convessa (f''>0): per eccesso
+Curve: Gradient, Area	Curva: pendenza, area
+Custom %d	Personale %d
+Dark	Scuro
+Darken	Scurisci
+Darken More	Scurisci di più
+Data (estimate)	Dati (stimato)
+Database > My files opens a CSV; TOOLS > CSV > Load reads one into the app	Database > My files apre un CSV; TOOLS > CSV > Carica ne legge uno nell'app
+Database > My files opens it;	Database > My files lo apre;
+Date after	Data dopo
+Date before	Data prima
+Date it ends	Data di scadenza
+Date you buy	Data di acquisto
+Days and dates	Giorni e date
+Days between	Giorni tra le due
+Days between dates, or a date later	Giorni tra due date, o una data futura
+Days to count	Giorni da contare
+Decreasing	Decrescente
+Decreasing (dy/dx < 0)	Decrescente (dy/dx < 0)
+Decreasing for every x	Decrescente per ogni x
+Deg	Gra
+Delete Theme?	Eliminare tema?
+Delete all of it	Elimina tutto
+Delete file	Elimina file
+Delete this add-in?	Eliminare questo add-in?
+Density, Mass, Volume	Densità, massa, volume
+Describe the Move	Descrivere la trasformazione
+Determinant (Letters)	Determinante (lettere)
+Diameter	Diametro
+Die %d	Dado %d
+Different ones, a of n are A: P(all A)	Senza reinserimento, a su n sono A: P(tutti A)
+Differential Equation  Equation	Equazione differenziale  Equazioni
+Differentiate again	Derivare ancora
+Differentiate again, with dy/dx = 0	Derivare ancora, con dy/dx = 0
+Differentiate each term (y terms get dy/dx)	Derivare ogni termine (quelli in y danno dy/dx)
+Differentiate term by term	Derivare termine a termine
+Dim( needs Mat or Vct and a letter	Dim( vuole Mat o Vct e una lettera
+Direct and Inverse	Proporzione diretta e inversa
+Dirty Price	Prezzo tel quel
+Discrete	Discreta
+Discrete  Distribution	Discreta  Distribuz.
+Discrete Table E, Var	Tabella discreta: E, Var
+Dissolve	Dissolvi
+Distance from %s	Distanza da %s
+Distribution > Normal > TOOLS: find x, P, mu or sigma	Distribuz. > Normale > TOOLS: trovare x, P, μ o σ
+Distribution Settings	Impostazioni Distribuz.
+Divergent	Divergente
+Diverges	Diverge
+Divide AB in m:n	Dividere AB in m:n
+Divide all three parts	Dividere le tre parti
+Divide all three, the signs turn round	Dividere le tre: i segni si invertono
+Divide by cos	Dividere per cos
+Divide by h	Dividere per h
+Divide by the mass	Dividere per la massa
+Divide by ⑥0 (negative: the sign turns round)	Dividere per ⑥0 (negativo: il segno si inverte)
+Divide by ⑥0 (positive)	Dividere per ⑥0 (positivo)
+Do a 1-Variable calculation in Statistics first	Fare prima un calcolo 1-Variabile in Statistiche
+Do not reject H0	Non rifiutare H0
+Domain	Dominio
+Domain and Range	Dominio e immagine
+Domain of f\xe5\xca = range of f	Dominio di f\xe5\xca = immagine di f
+Don't Save	Non salvare
+Done	Fatto
+Done [OK]	Fine [OK]
+Double angle	Angolo doppio
+Double angle form of the answer	Risposta con l'angolo doppio
+Double angles, then cos²=1-sin²	Angoli doppi, poi cos²=1-sin²
+Double angles, then sin²=1-cos²	Angoli doppi, poi sin²=1-cos²
+Drag	Trascina
+Drawn with	Disegnato con
+Dyna Graph Settings	Impostazioni Grafici din.
+E(mean)	E(media)
+Each hour off: not enough data yet	Per ora spenta: dati insufficienti
+Each hour off: reading up %s	Per ora spenta: la lettura sale di %s
+Each hour on: not enough data yet	Per ora accesa: dati insufficienti
+Each hour on: reading down %s	Per ora accesa: la lettura scende di %s
+Each is typed as shown. What comes after "if you like" can be left out	Ognuno si scrive come indicato. Ciò che segue "facoltativo" si può omettere
+Each root has modulus	Ogni radice ha modulo
+Each step: new x = x - f(x)/f'(x)	Ogni passo: nuovo x = x - f(x)/f'(x)
+Each year	Ogni anno
+Edexcel: Booklet	Edexcel: libretto
+Edges in a Ratio	Spigoli in un rapporto
+Edit Mat %s	Modifica Mat %s
+Edit Theme	Modifica tema
+Effect	Effetto
+Electric constant	Permittività del vuoto
+Electron magnetic moment	Momento magnetico dell'elettrone
+Electron mass	Massa dell'elettrone
+Elementary charge	Carica elementare
+Ember	Brace
+Empty: type here	Vuoto: scrivere qui
+End amount	Somma finale
+End x	x dell'estremo
+English only: the texts of	Solo inglese: i testi di
+Enlargement	Omotetia
+Enter %s-Value:	Inserisci valore %s:
+Equal at every value tried (not proved by algebra)	Uguale in ogni valore provato (non dimostrato)
+Equal roots: b²-4ac=0	Radici coincidenti: b²-4ac=0
+Equal to the printed form	Uguale alla forma stampata
+Equal y	y uguali
+Equal, Not Shown	Uguale, non dimostrato
+Equate the parts	Uguagliare le componenti
+Equation Settings	Impostazioni Equazioni
+Error Interval	Intervallo d'errore
+Error Reasons	Cause degli errori
+Error Reasons: a line under Math ERROR that says why	Cause degli errori: una riga sotto ERRORE matematico dice perché
+Estimate	Stima
+Estimate by Rounding	Stima arrotondando
+Even powers on one side	Potenze pari da una parte
+Even root of a negative number	Radice di indice pari di un numero negativo
+Every app	Tutte le app
+Every part fits: they meet at	Tutte verificate: si incontrano in
+Every root found numerically, then checked exactly	Ogni radice trovata numericamente, poi verificata esattamente
+Every row needs the same number of entries	Ogni riga deve avere lo stesso numero di elementi
+Every value that both sides have an answer for	Ogni valore in cui esistono i due membri
+Everything here is extra: Casio's own keys and menus work as they always do	Tutto questo è in più: tasti e menu di Casio funzionano come sempre
+Evidence for H1	Prove a favore di H1
+Exact Maths	Calcolo esatto
+Exact Values	Valori esatti
+Exact Values  Database	Valori esatti  Database
+Exact ln and e	ln ed e esatti
+Exact ln and e: answers like ln(2) and e^2 stay exact	ln ed e esatti: risposte come ln(2) ed e^2 restano esatte
+Exact sin, cos, tan	sin, cos, tan esatti
+Exact value	Valore esatto
+Exactly one solution	Esattamente una soluzione
+Exam Board	Ente d'esame
+Exit	Esci
+Exit CG100+	Esci da CG100+
+Exit CG100+  HOME TOOLS	Esci da CG100+  TOOLS di HOME
+Exit CG100+?	Uscire da CG100+?
+Expand	Sviluppa
+Expand Brackets	Sviluppare le parentesi
+Expand along the top row	Sviluppare lungo la prima riga
+Expand the top	Sviluppare il numeratore
+Expand, all on one side	Sviluppare, tutto da una parte
+Expansions	Sviluppi
+Expected Cells	Celle attese
+Expected Frequencies	Frequenze attese
+Exponential model	Modello esponenziale
+F(...) once, then numbers	F(...) una volta, poi numeri
+Factor Theorem	Teorema del fattore
+Factorize	Scomponi
+Fade	Dissolvenza
+Fade and Pulse are off	Dissolvenza e Pulsazione disattivate
+Fails the condition	Non verifica la condizione
+Falling balance	A quote decrescenti
+False for n=1	Falso per n=1
+Fast: quicker answers, more battery use	Veloce: risposte rapide, più consumo
+Femboy Dark	Femboy scuro
+File damaged	File danneggiato
+File missing	File mancante
+File too big	File troppo grande
+Files: %d  Folders: %d	File: %d  Cartelle: %d
+Files:%d  Folders:%d	File:%d  Cartelle:%d
+Fill needs a list variable	Fill vuole una variabile elenco
+Fill needs a matrix or vector variable	Fill vuole una variabile matrice o vettore
+Fill's value is a number	Il valore di Fill è un numero
+Financial Settings	Impostazioni Finanziaria
+Find %s	Trovare %s
+Find Next	Trova successivo
+Find Previous	Trova precedente
+Find another	Trova un altro
+Find this	Trova questo
+Find x, P, μ or σ	Trova x, P, μ o σ
+Find μ and σ	Trova μ e σ
+Find μ and σ; Find x, P, μ or σ	Trova μ e σ; Trova x, P, μ o σ
+Fine-structure constant	Costante di struttura fine
+First 400	Primi 400
+First Principles	Dalla definizione
+First date	Prima data
+First x	Primo x
+Fixed percent	Percentuale fissa
+Fixed-Point Iteration	Iterazione di punto fisso
+Fixed-Point Iteration  Equation	Iterazione di punto fisso  Equazioni
+Folders go three deep	Tre livelli di cartelle
+For answers CG100+ can't find by itself: harder	Per ciò che CG100+ non trova da solo:
+Forest	Foresta
+Form 1 Rsin(x+a), 2 Rsin(x-a), 3 Rcos(x+a), 4 Rcos(x-a)	Forma 1 Rsin(x+a), 2 Rsin(x-a), 3 Rcos(x+a), 4 Rcos(x-a)
+Form DE: Forces (F=ma)	Impostare eq. diff.: forze (F=ma)
+Form DE: Linked Rates	Impostare eq. diff.: tassi collegati
+Form DE: Proportional	Impostare eq. diff.: proporzionale
+Form DE: Tank	Impostare eq. diff.: serbatoio
+Formula Solver  Equation TOOLS	Formule  TOOLS di Equazioni
+Formulae	Formulario
+Formulae  Database	Formulario  Database
+Formulae Sheet	Foglio di formule
+Formulae: AQA's formulae booklet, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formulario: il libretto di formule AQA (in inglese), ciò che va saputo a memoria, il foglio GCSE, una circonferenza goniometrica e i valori esatti. OK su una riga con freccia apre la schermata che fa il calcolo. Le mie materie, in Sistema > CG100+, cambia l'ente
+Formulae: Edexcel's formulae booklet and its statistical tables, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formulario: il libretto di formule Edexcel con le tavole statistiche (in inglese), ciò che va saputo a memoria, il foglio GCSE, una circonferenza goniometrica e i valori esatti. OK su una riga con freccia apre la schermata che fa il calcolo. Le mie materie, in Sistema > CG100+, cambia l'ente
+Formulae: the Exam Aid you get in the GCSE exam, what is not on it, and the exact values of sin, cos and tan. OK on a row with an arrow opens the screen that works it out. GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	Formulario: l'Exam Aid dato all'esame GCSE (in inglese), ciò che non contiene e i valori esatti di sin, cos e tan. OK su una riga con freccia apre la schermata che fa il calcolo. Matematica GCSE su HOME ha i tipi di esercizio d'esame. Le mie materie, in Sistema > CG100+, cambia l'ente
+Formulae: the sheet you get in the GCSE exam, what is not on it, and the exact values of sin, cos and tan. OK on a row with an arrow opens the screen that works it out. GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	Formulario: il foglio dato all'esame GCSE (in inglese), ciò che non contiene e i valori esatti di sin, cos e tan. OK su una riga con freccia apre la schermata che fa il calcolo. Matematica GCSE su HOME ha i tipi di esercizio d'esame. Le mie materie, in Sistema > CG100+, cambia l'ente
+Found exactly by computer algebra, each root checked	Trovato con il calcolo simbolico, ogni radice verificata
+Fraction, Decimal, %	Frazione, decimale, %
+Fractions, then Ratio	Frazioni, poi rapporto
+Free Body  Formula Solver	Diagramma delle forze  Formule
+From O(0, 0)	Da O(0, 0)
+From and To: numbers, or empty	Da e A: numeri, o vuoto
+From must be less than To	Da deve essere minore di A
+From payment	Dalla rata
+From payment %d to payment %d	Dalla rata %d alla rata %d
+From the values as x grows	Dai valori al crescere di x
+From the values close to it on both sides	Dai valori vicini dalle due parti
+From three points on it, a circle	Da tre suoi punti, una circonferenza
+Full Screen	Schermo intero
+Function memories are used inside one another too deeply (or one uses itself)	Troppe memorie di funzione annidate (o una usa se stessa)
+Function tab, header, Setup > Type > Equation: type any equation in x and Y, like x^2+Y^2=9 or cos(x)=sin(x), and it is drawn. TOOLS > Solve gives its exact solutions	Scheda Funzione, intestazione, Configura > Tipo > Equazione: scrivere qualsiasi equazione in x e Y, come x^2+Y^2=9 o cos(x)=sin(x), e viene disegnata. TOOLS > Risolvi dà le soluzioni esatte
+Functions f, g, fg	Funzioni f, g, fg
+Further Maths	Matematica avanzata (A-level)
+Furthest point from O: ⑥0	Punto più lontano da O: ⑥0
+GCSE Formulae  Database	Formulario GCSE  Database
+GCSE Maths	Matematica GCSE
+GCSE: Formulae	GCSE: formule
+Gay Dark	Gay scuro
+Geometric Series	Serie geometriche
+Geometric Series  Formula Solver	Serie geometriche  Formule
+Geometric: a	Geometrica: a
+Geometry Settings	Impostazioni Geometria
+Geometry, Financial	Geometria, Finanziaria
+Give ((row),(row)): 2 x 2 or 3 x 3	Dare ((riga),(riga)): 2 x 2 o 3 x 3
+Give ((row),(row)): a square of up to 4 x 4	Dare ((riga),(riga)): un quadrato fino a 4 x 4
+Give 2 or 3 equations in as many unknowns	Dare 2 o 3 equazioni in altrettante incognite
+Give a quadratic	Dare un trinomio di secondo grado
+Give a sin(x) + b cos(x)	Dare a sin(x) + b cos(x)
+Give an equation in x and Y	Dare un'equazione in x e Y
+Given	Dato
+Gives	Dà
+Glitch	Disturbo
+Go to End	Vai alla fine
+Go to Start	Vai all'inizio
+Gradient of radius = ①⑥0②⑥1③ = ⑥2	Pendenza del raggio = ①⑥0②⑥1③ = ⑥2
+Gradient of radius = ⑥0	Pendenza del raggio = ⑥0
+Grape	Uva
+Graph Lines	Linee dei grafici
+Graph Shapes	Forme dei grafici
+Graph Solve > Key Points	Studio del grafico > Punti chiave
+Graph Solve > Key Points labels them all at once, for a sketch	Studio del grafico > Punti chiave li etichetta tutti insieme, per uno schizzo
+Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working	Scheda Grafico, TOOLS > Studio del grafico: zeri, massimo, minimo, intersezione, x-Cal e y-Cal mostrano il valore esatto in blu sopra i decimali di Casio. TOOLS su un risultato: Mostra passaggi
+Graph%d	Grafico%d
+Graph&Table Settings	Impostazioni Graf. e tab.
+Graph&Table, Function tab: TOOLS >	Graf. e tab., scheda Funzione: TOOLS >
+Graph&Table, Function tab: type	Graf. e tab., scheda Funzione: scrivere
+Graph&Table, Graph tab: TOOLS >	Graf. e tab., scheda Grafico: TOOLS >
+Graph&Table, a Param row: TOOLS >	Graf. e tab., una riga Param: TOOLS >
+Graph&Table: type y<2x+1	Graf. e tab.: scrivere y<2x+1
+Gravitational constant	Costante gravitazionale
+Greater Than (>)	Maggiore di (>)
+Greater or Equal (≥)	Maggiore o uguale (≥)
+Greatest value at x	Valore massimo in x
+Grows with x	Cresce con x
+H0: median = %s	H0: mediana = %s
+H1: 1 changed, 2 decreased, 3 increased	H1: 1 cambiata, 2 diminuita, 3 aumentata
+H1: median ≠ %s	H1: mediana ≠ %s
+H=value or the printed form	H=valore o la forma data
+HCF and LCM, Primes	MCD e mcm, primi
+Half ab sin C	Metà di ab sin C
+Half angle	Metà angolo
+Half turn	Mezzo giro
+Hard to read on this Background: adjusted	Poco leggibile su questo Sfondo: corretto
+Harmonic Form: Rcos, Rsin	Forma armonica: Rcos, Rsin
+High Contrast	Contrasto elevato
+High Contrast Dark	Contrasto elevato scuro
+Hint	Aiuto
+Histogram: frequency density	Istogramma: densità di frequenza
+Histogram: number from a to b	Istogramma: quanti tra a e b
+Hypothesis Test; level: Which Test?	Test di ipotesi; livello: Quale test?
+H₀:no association	H₀:nessun legame
+H₀:the model fits	H₀:il modello si adatta
+H₁:an association	H₁:c'è un legame
+H₁:it does not fit	H₁:non si adatta
+Identity	Identità
+Identity Check  Show That	Verifica identità  Dimostrare che
+Identity needs a whole number from 1	Identity vuole un intero da 1
+If a=AB and b=BC, turn AB round (BA) for angle ABC	Se a=AB e b=BC, invertire AB (BA) per l'angolo ABC
+If a=AB, b=BC: angle ABC=%s	Se a=AB, b=BC: angolo ABC=%s
+If not equal: not independent	Se diverso: non indipendenti
+If the y-axis is log y (base 10), the points are on that line	Se l'asse y è log y (base 10), i punti sono su quella retta
+Imaginary parts	Parti immaginarie
+Impedance of vacuum	Impedenza del vuoto
+Implicit dy/dx	dy/dx implicita
+In Calculate, SETTINGS	In Calcoli, SETTINGS
+In Calculate: [TOOLS], Solve a Question	In Calcoli: [TOOLS], Risolvi un esercizio
+In System > Display Settings	In Sistema > Imp. visual.
+In any editor: SHIFT BACK Undo	In ogni editor: SHIFT BACK annulla
+In decimals	In decimali
+In degrees	In gradi
+In general	In generale
+In grads	In gradi centesimali
+In one	In uno solo
+In payment %d	Nella rata %d
+In set notation	In notazione insiemistica
+In the critical region: reject H0	Nella regione critica: rifiutare H0
+In the new range	Nel nuovo intervallo
+In the range	Nell'intervallo
+In u it can't be integrated exactly	In u non si integra in modo esatto
+Increasing	Crescente
+Increasing (dy/dx > 0)	Crescente (dy/dx > 0)
+Increasing for every x	Crescente per ogni x
+Independent events	Eventi indipendenti
+Index	Indice
+Induction	Induzione
+Induction (Sum)	Induzione (somma)
+Inequalities Drawn	Disequazioni disegnate
+Inequalities Drawn  Graph	Disequazioni disegnate  Grafico
+Inequalities: Region	Disequazioni: regione
+Inequality	Disequazione
+Infinitely Many Solutions	Infinite soluzioni
+Input value must be a matrix\nor vector	Il valore di input deve essere\nuna matrice o un vettore
+Inside a command's brackets a bar above the tabs says what to type next	Dentro le parentesi di un comando, una barra sopra le schede dice cosa scrivere dopo
+Inside the bracket	Dentro la parentesi
+Install CG100+ again to repair it	Reinstallare CG100+ per riparare
+Installed, and ready to use	Installato e pronto
+Insufficient	insufficienti
+Integral	Integrale
+Integral in %s, of:	Integrale in %s, di:
+Integral ∫	Integrale ∫
+Integral: Match Form	Integrale: confronto di forma
+Integration (+ constant)	Integrazione (+ costante)
+Integration Methods	Metodi di integrazione
+Interest	Interessi
+Interest added	Interesse aggiunto
+Interest in it	Quota interessi
+Interest on the start amount only	Interesse solo sulla somma iniziale
+Interest once a year? Set P/Y and C/Y to 1	Interesse una volta l'anno? Impostare P/Y e C/Y a 1
+Interest per year	Interesse annuo
+Interest so far	Interessi maturati
+Invalid	Non valido
+Invalid Range	Intervallo non valido
+Inverse (Letters)	Inversa (lettere)
+Inverse = (1/det) × adjugate (cofactors, transposed)	Inversa = (1/det) × aggiunta (cofattori, trasposta)
+Inverse Function	Funzione inversa
+Inverse: 2x2 or 3x3	Inversa: 2x2 o 3x3
+Inversely proportional	Inversamente proporzionale
+Is it worth it? Money in and out	Conviene? Denaro in entrata e uscita
+Isolate	Isolare
+Isosceles	Isoscele
+It can't be used	Non utilizzabile
+It changes sign: point of inflection	Cambia segno: punto di flesso
+It divides by 0	Divide per 0
+It does not factorise	Non si scompone
+It has an icon on HOME	Ha un'icona su HOME
+It has i: set Complex Mode\nto a+bi in SETTINGS, then EXE	Contiene i: impostare Modalità complessa\nsu a+bi in SETTINGS, poi EXE
+It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	È MicroPython 1.29, più recente di quello di Casio. Gli script scritti per il Python di Casio funzionano come prima
+It is a factor, so f=0	È un fattore, quindi f=0
+It is giac, by Bernard Parisse: CGGIAC.CGP	È giac, di Bernard Parisse: CGGIAC.CGP
+It is minus: x goes right to left, or the curve is below the x-axis	È negativo: x va da destra a sinistra, o la curva è sotto l'asse x
+It isn't installed	Non è installato
+It keeps its sign: no inflection	Mantiene il segno: nessun flesso
+It solves for x, or for the one letter in it	Risolve rispetto a x, o all'unica lettera presente
+It's from another version of CG100+	È di un'altra versione di CG100+
+Iterate	Iterare
+Iteration Limit	Limite di iterazioni
+Its 9th row, Discrete (Table)	La riga 9, Discreta (Tabella)
+Its direction is at right angles to the radius: %s to the horizontal	La sua direzione è perpendicolare al raggio: %s con l'orizzontale
+Its file is damaged	Il suo file è danneggiato
+Its name in the Theme list	Il nome nell'elenco dei temi
+Its questions are in Solve a Question	I suoi esercizi sono in Risolvi un esercizio
+Joined Shapes	Figure unite
+Josephson constant (1990)	Costante di Josephson (1990)
+Key Points	Punti chiave
+Key Points  Graph Solve	Punti chiave  Studio del grafico
+Keys that matter	Tasti importanti
+Large Data Set  Formulae	Large Data Set  Formulario
+Large Text	Testo grande
+Large Text: bigger letters in menus, lists and questions. Colour-blind Safe: graph colours that stay apart for colour-blind eyes	Testo grande: lettere più grandi in menu, elenchi ed esercizi. Modalità daltonici: colori dei grafici distinguibili dai daltonici
+Lavender	Lavanda
+Least n	Minimo n
+Least n (At Least One)	Minimo n (almeno uno)
+Least value at x	Valore minimo in x
+Leave CG100+, start it on Casio's HOME	Uscire da CG100+, avviarlo dal HOME di Casio
+Leave it	Lascia
+Lemon	Limone
+Length %s	Lunghezza %s
+Less Than (<)	Minore di (<)
+Less or Equal (≤)	Minore o uguale (≤)
+Let	Sia
+Let %s=	Sia %s=
+Let Y	Sia Y
+Letters, numbers and lines	Lettere, numeri e linee
+Licence	Licenza
+Light	Chiaro
+Limit	Limite
+Line %d of	Riga %d di
+Line 1 gradient	Pendenza retta 1
+Line 1 meets the x-axis at	La retta 1 interseca l'asse x in
+Line 1 meets the y-axis at	La retta 1 interseca l'asse y in
+Line 2 gradient	Pendenza retta 2
+Line 2 meets the x-axis at	La retta 2 interseca l'asse x in
+Line 2 meets the y-axis at	La retta 2 interseca l'asse y in
+Line: %s	Retta: %s
+Line: x=%s	Retta: x=%s
+Line: y=%s	Retta: y=%s
+Line: y=%s\x90%s	Retta: y=%s\x90%s
+Linearise a Model	Linearizzare un modello
+Lines & Planes	Rette e piani
+Lines Meet?	Rette incidenti?
+Lines and Points	Rette e punti
+Lines and Points  Equation	Rette e punti  Equazioni
+Link	Collega
+List %d	Elenco %d
+List %d: 	Elenco %d: 
+List 1	Elenco 1
+List 2	Elenco 2
+List 3	Elenco 3
+List 4	Elenco 4
+List 5	Elenco 5
+List 6	Elenco 6
+List needs a number from 1 to 26, Ans or a sub-name	List vuole un numero da 1 a 26, Ans o un sottonome
+Lists are not supported here yet	Gli elenchi qui non sono ancora ammessi
+Lists, Matrix, Spreadsheet and the Table: TOOLS > CSV > Save As puts the table in My files. The computer's installer copies it to Documents	Elenchi, Matrice, Foglio calc. e la Tabella: TOOLS > CSV > Salva con nome mette la tabella in My files. L'installer del computer la copia in Documenti
+Lists, matrices, sheets, tables	Elenchi, matrici, fogli, tabelle
+Loan amount	Importo del prestito
+Loan paid off by it	Quota capitale
+Loan payments	Rate del prestito
+Log law	Proprietà dei logaritmi
+Log laws	Proprietà dei logaritmi
+Log of a power	Logaritmo di una potenza
+Long tail on the left: negative skew	Coda lunga a sinistra: asimmetria negativa
+Longer than 2 seconds	Più di 2 secondi
+Loses each year	Perde ogni anno
+Lower is above Upper, or n or M above N	Minimo sopra Massimo, o n o M sopra N
+Lowercase Letters	Lettere minuscole
+Lowercase Letters: ALPHA letters show as a, b, c. They are the same memories A, B, C	Lettere minuscole: le lettere di ALPHA appaiono a, b, c. Sono le stesse memorie A, B, C
+Maclaurin Series	Serie di Maclaurin
+Made for AQA	Fatto per AQA
+Magnetic constant	Permeabilità del vuoto
+Magnetic flux quantum	Quanto di flusso magnetico
+Magnitude, Unit Vector	Modulo, vettore unitario
+Make t the subject	Isolare t
+Make x the subject	Isolare x
+Marble %s	Biglia %s
+Margin	Margine
+Mat and Vct need a letter A to Z, or Ans	Mat e Vct vogliono una lettera da A a Z, o Ans
+Math ERRORMath ERROR	ERRORE matematicoERRORE matematico
+Mat→List needs a matrix	Mat→List vuole una matrice
+Mat→List(matrix, column)	Mat→List(matrice, colonna)
+Max volume	Volume max
+Mean Value of f	Valore medio di f
+Mean and Variance, When to Use It	Media e varianza, Quando usarla
+Mean of Grouped Data	Media di dati raggruppati
+Mean of f²	Media di f²
+Mean, SD from sums	Media e dev. standard dalle somme
+Mean, SD, quartiles	Media, dev. standard, quartili
+Mean, SD, quartiles  1-Variable	Media, dev. standard, quartili  1-Variabile
+Measure	Misura
+Measurement	Misura
+Mechanics > Free Body: forces on a slope or a pulley, with the diagram and the Working	Meccanica > Diagramma delle forze: forze su un piano inclinato o una carrucola, con disegno e passaggi
+Median: F(m)=1/2	Mediana: F(m)=1/2
+MedianColor	ColoreMediana
+Medium	Medio
+Meets the x-axis at	Interseca l'asse x in
+Meets the y-axis at	Interseca l'asse y in
+Memory app for this	Memoria dell'OS
+Menu Animations	Animazioni menu
+Menu Animations are off	Animazioni dei menu disattivate
+Midnight	Mezzanotte
+Min area	Area min
+Minimal	Minimo
+Mint	Menta
+Model	Modello
+Moderate	Moderata
+Modify (a, b, c in y=)	Modifica (a, b, c in y=)
+Modulus |w|	Modulo |w|
+Molar gas constant	Costante dei gas
+Molar volume of ideal gas	Volume molare del gas ideale
+Money in and out	Entrate e uscite
+Money paid out is negative	Il denaro pagato è negativo
+Months in year 1	Mesi nell'anno 1
+More control: solve( , trigsolve( and simult( in the Catalog	Più opzioni: solve( , trigsolve( e simult( nel Catalogo
+More strips: smaller gaps, a closer area	Più strisce: meno spazi, area più precisa
+More than 2 letters: Solve a Question, Further: Discrete X	Più di 2 lettere: Risolvi un quesito, Avanzata: X discreta
+More than one: f's domain decides	Più di una: decide il dominio di f
+More than one: restrict the domain to choose	Più di una: restringere il dominio per scegliere
+More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has	Altri moduli: statistics, fractions, datetime, time, itertools, json, re, cmath e altri. CATALOG elenca il contenuto di ciascuno
+Move	Sposta
+Move a Graph	Spostare un grafico
+Move it, then put it down	Spostare, poi posare
+Move the drawing	Sposta il disegno
+Mrb %s	Big %s
+Multiple of %s	Multiplo di %s
+Multiplied out	Sviluppato
+Multiply	Moltiplicare
+Multiply by ⑥0 (never negative)	Moltiplicare per ⑥0 (mai negativo)
+Multiply by ⑥0 (positive)	Moltiplicare per ⑥0 (positivo)
+Multiply top and bottom by -1	Moltiplicare numeratore e denominatore per -1
+Muon magnetic moment	Momento magnetico del muone
+Muon mass	Massa del muone
+Must Know	Da sapere a memoria
+Must Know  Formulae	Da sapere a memoria  Formulario
+Mutually exclusive	Incompatibili
+My Subjects	Le mie materie
+N even, N = 2M: %s	N pari, N = 2M: %s
+N odd, N = 2M + 1: %s	N dispari, N = 2M + 1: %s
+N(μ, σ²): μ = mean, σ² = variance	N(μ, σ²): μ = media, σ² = varianza
+NOT the printed form	NON è la forma stampata
+NOT the printed form, the sign differs	NON è la forma stampata, il segno è diverso
+NOT valid: outside	NON valida: è fuori
+Name a Transformation	Nome di una trasformazione
+Near 1, -1: strong (line); 0: scattered	Vicino a 1, -1: forte (retta); 0: sparso
+Needs OS 02.20	Richiede l'OS 02.20
+Needs a newer CG100+	Richiede un CG100+ più recente
+Needs |r|<1, |r|	Serve |r|<1, |r|
+Needs σ>0: check P(X<x₁), P(X<x₂)	Serve σ>0: controllare P(X<x₁), P(X<x₂)
+Neither increasing nor decreasing	Né crescente né decrescente
+Neutron magnetic moment	Momento magnetico del neutrone
+Neutron mass	Massa del neutrone
+New File	Nuovo file
+New Folder	Nuova cartella
+New Theme	Nuovo tema
+New range	Nuovo intervallo
+Newton-Raphson  Equation	Newton-Raphson  Equazioni
+Next	Avanti
+Next [OK]	Avanti [OK]
+Next page	Pagina successiva
+Next terms are negative: an over-estimate	I termini successivi sono negativi: per eccesso
+Next terms are positive: an under-estimate	I termini successivi sono positivi: per difetto
+No Graph	Nessun grafico
+No L, M fit: the lines do not meet (skew)	Nessun L, M va bene: le rette non si incontrano (sghembe)
+No Maclaurin series (a value at 0 is missing)	Nessuna serie di Maclaurin (manca un valore in 0)
+No Match	Nessun risultato
+No Sign Change	Nessun cambio di segno
+No Stationary Points	Nessun punto stazionario
+No derivative found	Nessuna derivata trovata
+No evidence for H1	Nessuna prova a favore di H1
+No exact integral found	Nessun integrale esatto trovato
+No exact integral, or no k that makes the total 1	Nessun integrale esatto, o nessun k dà totale 1
+No exact integral. A decimal:\nCATALOG > Function Analysis > ∫	Nessun integrale esatto. Decimale:\nCATALOG > Analisi funzione > ∫
+No exact method: found numerically	Nessun metodo esatto: trovato numericamente
+No exact method: found numerically by a sign change search	Nessun metodo esatto: trovata cercando un cambio di segno
+No exact working	Nessun passaggio esatto
+No file	Nessun file
+No file has this	Nessun file lo contiene
+No files yet	Ancora nessun file
+No finite limit	Nessun limite finito
+No greatest value	Nessun valore massimo
+No least value	Nessun valore minimo
+No limit found	Nessun limite trovato
+No ln terms to combine	Nessun termine in ln da unire
+No lower bound	Nessun limite inferiore
+No maximum in this window	Nessun massimo in questa finestra
+No minimum in this window	Nessun minimo in questa finestra
+No range found	Insieme immagine non trovato
+No readings yet: one is taken every 5 minutes while on	Ancora nessuna lettura: una ogni 5 minuti da accesa
+No readings: this OS's battery reading is not known	Nessuna lettura: su questo OS quella delle pile è ignota
+No real T gives this x	Nessun T reale dà questo x
+No real T gives this y	Nessun T reale dà questo y
+No real roots when ⑥0	Nessuna radice reale quando ⑥0
+No real roots: no stationary point here	Nessuna radice reale: qui nessun punto stazionario
+No real value makes it 0	Nessun valore reale lo annulla
+No second derivative here	Qui non c'è derivata seconda
+No single translation, stretch or reflection found	Nessuna singola traslazione, dilatazione o simmetria trovata
+No solution	Nessuna soluzione
+No solution found from this start value	Nessuna soluzione trovata da questo valore iniziale
+No surd left in the bottom	Nessun radicale al denominatore
+No term: r not whole	Nessun termine: r non intero
+No two logs of one base to combine	Non ci sono due log della stessa base da unire
+No upper bound	Nessun limite superiore
+No value of T gives that point	Nessun valore di T dà quel punto
+No values fit	Nessun valore va bene
+No working for this answer	Nessun passaggio per questa risposta
+Normal gradient = -1 ÷ ⑥0 = ⑥1	Pendenza della normale = -1 ÷ ⑥0 = ⑥1
+Normal: Find x, P, μ or σ  Formula Solver	Normale: trova x, P, μ o σ  Formule
+Normal: Find μ and σ  Formula Solver	Normale: trova μ e σ  Formule
+Normal: P(Z>z)=p, where Z~N(0, 1)	Normale: P(Z>z)=p, con Z~N(0, 1)
+Not 0, so not a factor. The remainder is	Non è 0, quindi non è un fattore. Il resto è
+Not Capt	Non Capt
+Not Continuous	Non continua
+Not Equal	Non uguale
+Not a Factor	Non è un fattore
+Not a circle in X and Y	Non è una circonferenza in X e Y
+Not a fraction with a bottom that factorises	Non è una frazione con denominatore scomponibile
+Not a number	Non è un numero
+Not a square, or a square and more	Non è un quadrato, o un quadrato e altro
+Not a text file	Non è un file di testo
+Not an Identity	Non è un'identità
+Not an identity	Non è un'identità
+Not enough memory for symbolic maths	Memoria insufficiente per il calcolo simbolico
+Not enough memory for this n	Memoria insufficiente per questo n
+Not enough storage	Memoria insufficiente
+Not equal: false for n=1	Non uguale: falso per n=1
+Not equal: the step fails	Non uguale: il passo fallisce
+Not everything was deleted	Non tutto è stato eliminato
+Not found	Non trovato
+Not in the critical region: do not reject H0	Fuori dalla regione critica: non rifiutare H0
+Not in the domain: x	Non è nel dominio: x
+Not installed	Non installato
+Not installed. It needs 3 MB, so Casio Unlocked's	Non installato. Servono 3 MB: la memoria
+Not made	Non creato
+Not of the form c(a+bx)^n	Non è della forma c(a+bx)^n
+Not on this OS version	Non con questa versione dell'OS
+Not pasted	Non incollato
+Not reached by algebra: equal at every value tried	Non raggiunto con l'algebra: uguale in ogni valore provato
+Not renamed	Non rinominato
+Not saved	Non salvato
+Not separable or linear in Y	Né separabile né lineare in Y
+Not settled after %d terms	Non stabile dopo %d termini
+Not settled yet: more steps go to ⑥0 = %s (3 d.p.)	Non ancora stabile: altri passi portano a ⑥0 = %s (3 d.p.)
+Not taken	Non seguita
+Not the printed form	Non è la forma stampata
+Not true for every value	Non vero per ogni valore
+Note (.md)	Nota (.md)
+Nothing	Nulla
+Nothing to measure here	Niente da misurare qui
+Nuclear magneton	Magnetone nucleare
+Num Ineq Settings	Impostazioni Disequazioni
+Number of days	Numero di giorni
+Number of payments	Numero di pagamenti
+OK opens the welcome tour	OK apre la visita guidata
+OK: I study this	OK: la studio
+Ocean	Oceano
+Old Calculations	Vecchi calcoli
+On HOME, HOME again lists the apps used last	Su HOME, di nuovo HOME elenca le ultime app usate
+On HOME: HOME again	Su HOME: di nuovo HOME
+On a result, SHIFT 0 then Copy. Then (SHIFT .) pastes it into any app	Su un risultato, SHIFT 0 e poi Copia. Quindi (SHIFT .) lo incolla in qualsiasi app
+On all 5	Su tutti e 5
+On an answer or line: SHIFT 0	Su una risposta o riga: SHIFT 0
+On an axis	Su un asse
+On the line too	Anche sulla retta
+On: Solve a Question on HOME, key [0]	On: Risolvi un esercizio su HOME, tasto [0]
+On: the calculator switches on in CG100+	On: la calcolatrice si accende in CG100+
+On: the whole panel; Off: Casio's border	On: tutto lo schermo; Off: il bordo Casio
+One inequality at a time	Una disequazione per volta
+One inequality at a time here.\nBoth: GCSE Maths > Inequality	Qui una disequazione per volta.\nDue: Matematica GCSE > Disequazione
+One logarithm	Un solo logaritmo
+One logarithm, k ln(a): a	Un solo logaritmo, k ln(a): a
+One logarithm, ln(a): a	Un solo logaritmo, ln(a): a
+One more is right: lower, upper, then the rest	Uno in più: inferiore, superiore, poi il resto
+Only a list can be stored in a list	In un elenco si memorizza solo un elenco
+Only a matrix or vector can be stored in Mat or Vct	In Mat o Vct si memorizza solo una matrice o un vettore
+Open a CSV  My files	Apri un CSV  My files
+Open it	Apri
+Open that one	Apri quella
+Or put x = ⑥0: ⑥1	Oppure mettere x = ⑥0: ⑥1
+Ordinary Number	Numero ordinario
+Ordinates	Ordinate
+Oscillating (either side of it)	Oscillante (dalle due parti)
+Oscillating (sign alternates)	Oscillante (segno alterno)
+Other File	Altro file
+Other angle	Altro angolo
+Other roots	Altre radici
+Other subjects	Altre materie
+Otherwise it has an inverse	Altrimenti ha un'inversa
+Out of DomainOut of Domain	Fuori dominioFuori dominio
+Outline	Contorno
+Outside	Fuori
+P divides AB in the ratio m to n	P divide AB nel rapporto m a n
+P(A and B) = 0: none in both	P(A e B) = 0: nessuno in entrambi
+P(A and B) = number in both ÷ total	P(A e B) = numero in entrambi ÷ totale
+P(A or B) = 1 - P(A' and B'): neither	P(A o B) = 1 - P(A' e B'): nessuno dei due
+P(A or B) = P(A) + P(B) - P(A and B)	P(A o B) = P(A) + P(B) - P(A e B)
+P(A) = all of A ÷ total (everyone)	P(A) = tutti gli A ÷ totale
+P(X only)	P(solo X)
+P(X>x₂) must be between 0 and 1	P(X>x₂) deve essere tra 0 e 1
+P(X≤x), where X~B(%d, p)	P(X≤x), con X~B(%d, p)
+P(X≤x); or lower then upper	P(X≤x); o inferiore poi superiore
+P(Y only)	P(solo Y)
+P(Z only)	P(solo Z)
+P(at least one) must pass this	P(almeno uno) deve superarlo
+P(none)	P(nessuno)
+PDF pages can't be	pagine PDF non si possono
+PDFs and pictures: only by their title	PDF e immagini: solo per titolo
+PDFs need converting	I PDF vanno convertiti
+PI (a constant): Y	Sol. particolare (costante): Y
+Paid at the end	Pagato alla fine
+Paid in	Versato
+Pairs of Numbers	Coppie di numeri
+Pan: take hold, then move	Sposta vista: prendere e muovere
+Paper	Carta
+Parallel	Parallele
+Parallel Vectors: Find k	Vettori paralleli: trova k
+Parallelogram Corner	Vertice di parallelogramma
+Parametric Area	Area parametrica
+Parametric dy/dx	dy/dx parametrica
+Parametric to Cartesian	Da parametrica a cartesiana
+Part 1 (area)	Parte 1 (area)
+Part 1 (circle)	Parte 1 (cerchio)
+Part 2 (area)	Parte 2 (area)
+Part 2 (circle)	Parte 2 (cerchio)
+Part counts as + and part as -: not one area	Una parte conta come + e una come -: non è un'unica area
+Partial Fractions	Fratti semplici
+Paste Here	Incolla qui
+Pay / get	Pagare / ricevere
+Payments made	Pagamenti fatti
+Percentage Change	Variazione percentuale
+Percentage Points	Punti percentuali
+Percentage of Amount	Percentuale di una quantità
+Period %d	Periodo %d
+Period %d (radians)	Periodo %d (radianti)
+Periodic (period %d)	Periodica (periodo %d)
+Perpendicular	Perpendicolare
+Physics	Fisica
+Pick texts	Scegli testi
+Pick the type, fill in what it gives	Scegliere il tipo, inserire i dati
+Picking Counters	Estrarre gettoni
+Plain Casio: [HOME] [TOOLS] [OK], then [HOME]	Solo Casio: [HOME] [TOOLS] [OK], poi [HOME]
+Plane Through 3 Points	Piano per 3 punti
+Plans, Elevations	Pianta e prospetti
+Plug in the USB cable	Collegare il cavo USB
+Plugged in	Collegata
+Plugged in. Press EXE to start	Collegata. Premere EXE per iniziare
+Plus	Più
+Point (⑥0, ⑥1)	Punto (⑥0, ⑥1)
+Point With Gradient k	Punto con pendenza k
+Point at something first	Puntare prima qualcosa
+Point to Line Distance	Distanza punto-retta
+Poly Divide	Divisione di polinomi
+Polygon: point %d, or back on the 1st	Poligono: punto %d, o di nuovo il primo
+Pool <5	Unire <5
+Pooled: %s	Uniti: %s
+Population (census	Popolazione (censimento
+Positive x-axis	Semiasse positivo delle x
+Positive x-axis: P = (	Asse x positivo: P = (
+Positive y-axis: P = (	Asse y positivo: P = (
+Power Mode	Modo energia
+Power and add laws	Regole delle potenze e delle somme
+Power model	Modello di potenza
+Power of x	Potenza di x
+Power-off	Spegnimento
+Power-off Effect	Effetto spegnimento
+Power-off Style	Stile spegnimento
+Powers %d and %d: both are T^%d	Potenze %d e %d: entrambe sono T^%d
+Powers and the inverse need a square matrix	Le potenze e l'inversa vogliono una matrice quadrata
+Powers of t	Potenze di t
+Practise on Casio's own apps	Fare pratica con le app di Casio
+Predict only inside	Prevedere solo entro
+Preview	Anteprima
+Price	Prezzo
+Price when new	Prezzo da nuovo
+Price with interest	Prezzo con interessi
+Primary	Primario
+Printed form	Forma stampata
+Prism, Cuboid	Prisma, parallelepipedo
+Prob Sim Settings	Impostazioni Simul. prob.
+Probabilities (table, Venn) add to 1	Le probabilità (tabella, Venn) hanno somma 1
+Probability Table	Tabella di probabilità
+Probability from counts (table)	Probabilità dai conteggi (tabella)
+Product Rule Counting	Principio del prodotto
+Product of roots	Prodotto delle radici
+Product rule: u	Regola del prodotto: u
+Profit margin	Margine
+Proportional	Proporzionale
+Proportional, decreasing (K>0): dN/dT=−KN	Proporzionale, decrescente (K>0): dN/dT=−KN
+Proportional, increasing (K>0): dN/dT=KN	Proporzionale, crescente (K>0): dN/dT=KN
+Protected file	File protetto
+Protected: CG100+ needs this file	Protetto: CG100+ ha bisogno di questo file
+Proton magnetic moment	Momento magnetico del protone
+Proton mass	Massa del protone
+Proved	Dimostrato
+Pulse	Pulsazione
+Push	Spinta
+Put	Metti
+Put -⑥0 for ⑥0	Mettere -⑥0 al posto di ⑥0
+Put back: P(both A) = P(A) × P(A)	Con reinserimento: P(due A) = P(A) × P(A)
+Put down	Posa
+Put f(x) in place of x in g	Mettere f(x) al posto di x in g
+Put in %s and d%s:	Sostituire %s e d%s:
+Put in %s:	Sostituire %s:
+Put in %s=	Sostituire %s=
+Put in Order	Mettere in ordine
+Put in the values	Sostituire i valori
+Put into the curve	Sostituire nella curva
+Put it in f(x)=0	Metterlo in f(x)=0
+Put it in f(x)=0, times	Metterlo in f(x)=0, per
+Put it into x	Sostituire in x
+Put it into y	Sostituire in y
+Put it on the drawing	Metterlo sul disegno
+Put notes, tables and pictures in	Mettere note, tabelle e immagini nella
+Put x	Mettere x
+Put z=x+iy, z*=x-iy	Porre z=x+iy, z*=x-iy
+Pythagoras in the base	Pitagora nella base
+Q3-Med > Med-Q1: positive skew	Q3-Med > Med-Q1: asimmetria positiva
+Quadratic Graph	Grafico quadratico
+Quadratic formula	Formula risolutiva
+Quadratic: Vertex	Quadratica: vertice
+Question	Esercizio
+Question on HOME	Esercizio su HOME
+Quotient rule	Regola del quoziente
+R Form	Forma R
+R Form  Calculate TOOLS	Forma R  TOOLS di Calcoli
+RMS Value of f	Valore efficace di f
+RMS=√(mean of f²), mean=(∫f²dx)/(b-a)	RMS=√(media di f²), media=(∫f²dx)/(b-a)
+Ran#'s sequence number must be a whole number	Il numero di sequenza di Ran# deve essere un intero
+RanSamp#(list, how many[, 1 to pick again])	RanSamp#(elenco, quanti[, 1 per ripetere])
+Range of f\xe5\xca = domain of f	Immagine di f\xe5\xca = dominio di f
+Rate (FP and DB)	Tasso (FP e DB)
+Rate in	Tasso in entrata
+Rate of change = rate in - rate out	Tasso di variazione = entrata - uscita
+Rate of return	Tasso di rendimento
+Rate out = outflow × concentration	Tasso in uscita = portata × concentrazione
+Ratio on a Line	Rapporto su una retta
+Rationalise	Razionalizza
+Ratios	Rapporti
+Real parts	Parti reali
+Real yearly rate	Tasso annuo effettivo
+Rearrange	Riordinare
+Rearrange to the printed form	Riordinare fino alla forma stampata
+Recent	Recenti
+Recent Apps	App recenti
+Rectangles, %s heights: %s	Rettangoli, altezze %s: %s
+Recursion Settings	Impostazioni Ricorsione
+Redo	Ripeti
+Reduced Planck constant	Costante di Planck ridotta
+Reflect	Rifletti
+Reflected Part	Parte riflessa
+Reflection (x-axis)	Simmetria (asse x)
+Reflection (y-axis)	Simmetria (asse y)
+Reflection in the %s	Simmetria: %s
+Reflection in the %s and a stretch	Simmetria (%s) e dilatazione
+Reflection in the x-axis	Simmetria rispetto all'asse x
+Reflection in the y-axis	Simmetria rispetto all'asse y
+Reflection, Then More	Simmetria, poi altre
+Reflection, Translation	Simmetria, traslazione
+Regular payment	Pagamento periodico
+Reject H0	Rifiutare H0
+Rejected (does not fit the original equation)	Scartata (non verifica l'equazione di partenza)
+Rejected (outside the domain: a log or root of a negative)	Scartata (fuori dal dominio: log o radice di un negativo)
+Rejected (undefined)	Scartato (non definito)
+Rejected, sums fail	Scartato, le somme non tornano
+Relative Frequency	Frequenza relativa
+Relaxed	Rilassata
+Remainder	Resto
+Remainder 0: it is a factor	Resto 0: è un fattore
+Remote	Remoto
+Remote (cg100-remote)	Remoto (cg100-remote)
+Remote: connected	Remoto: collegato
+Remote: not connected yet	Remoto: non ancora collegato
+Rename it on a computer	Rinominarlo su un computer
+Repeated % Change	Variazione % ripetuta
+Resize	Ridimensiona
+Result %d	Risultato %d
+Resultant force	Forza risultante
+Retro	Retrò
+Right (a minus: left)	Destra (meno: sinistra)
+Right angle	Angolo retto
+Right-Angled Triangle	Triangolo rettangolo
+Rings	Anelli
+Rising, m₂	Sale, m₂
+RndFix needs 0 to 9 decimal places	RndFix vuole da 0 a 9 decimali
+Root (modulus, argument)	Radice (modulo, argomento)
+Root Pattern (Vieta)	Relazioni tra radici (Viète)
+Root Patterns	Relazioni tra radici
+Root and Rearrange	Radice e riordinare
+Root at %s	Radice in %s
+Root found: %s=%s	Radice trovata: %s=%s
+Root on its own	Isolare la radice
+Roots found numerically (decimals)	Radici trovate numericamente (decimali)
+Rslt %d	Ris %d
+S: only sin is +	S: solo sin è +
+SHIFT 0 on it: Copy. SHIFT . pastes it in any app	SHIFT 0 su di esso: Copia. SHIFT . lo incolla in qualsiasi app
+SHIFT BACK undoes the last change in an editor. SHIFT OK redoes it	SHIFT BACK annulla l'ultima modifica in un editor. SHIFT OK la ripete
+SHIFT CATALOG searches them all: type part of a name or a word like area	SHIFT CATALOG li cerca tutti: scrivere parte di un nome o una parola come area
+SHIFT OK Redo	SHIFT OK ripete
+Same Curve	Stessa curva
+Same base: k log a = log a^k, log a + log b = log ab	Stessa base: k log a = log a^k, log a + log b = log ab
+Same length?	Stessa lunghezza?
+Same log both sides, so	Stesso log ai due membri, quindi
+Same sign: no root shown (there may be an even number)	Stesso segno: nessuna radice mostrata (possono essere in numero pari)
+Same type: P(both A) + P(both B)	Stesso tipo: P(due A) + P(due B)
+Samples and Estimates	Campioni e stime
+Sampling	Campionamento
+Sampling (the last row)	Campionamento (l'ultima riga)
+Sampling methods	Metodi di campionamento
+Save Theme?	Salvare il tema?
+Save as	Salva con nome
+Save as CSV  My files	Salva come CSV  My files
+Saved by the OS	Salvato dall'OS
+Savings or loans, interest on interest	Risparmi o prestiti, interessi su interessi
+Screen Receiver  Link	Screen Receiver  Collega
+Screen Receiver is on	Screen Receiver è attivo
+Screen Receiver: connected	Screen Receiver: collegato
+Screen Receiver: waiting	Screen Receiver: in attesa
+Scroll: use the arrows	Scorri: usare le frecce
+Search my files for %s	Cerca %s nei miei file
+Search my files for this	Cerca questo nei miei file
+Second date	Seconda data
+Secondary	Secondario
+Sector %d	Settore %d
+See it all	Vedi tutto
+Segment	Segmento
+Select Text	Seleziona testo
+Select all	Seleziona tutto
+Select none	Deseleziona tutto
+Selected	Selezionato
+Sell	Vendita
+Sell]×100	Vendita]×100
+Selling price	Prezzo di vendita
+Semi-annually=Semi	Semestr.
+Semicircle	Semicerchio
+Send to List	Invia a un elenco
+Seq's expression gives a number	L'espressione di Seq dà un numero
+Seq's limits and step are numbers	Gli estremi e il passo di Seq sono numeri
+Seq's step must lead from the first value to the last	Il passo di Seq deve portare dal primo valore all'ultimo
+Seq(expression, variable, first, last, step)	Seq(espressione, variabile, inizio, fine, passo)
+Sequence Behaviour	Andamento di una successione
+Sequence Behaviour  Recursion	Andamento di una successione  Ricorsione
+Sequence with Letters	Successione con lettere
+Series Sum	Somma di una serie
+Series of cos u	Serie di cos u
+Series of cosh u	Serie di cosh u
+Series of e^u	Serie di e^u
+Series of e④u③=⑥0	Serie di e④u③=⑥0
+Series of ln(1+u)	Serie di ln(1+u)
+Series of sin u	Serie di sin u
+Series of sinh u	Serie di sinh u
+Series of tan¹ u	Serie di tan¹ u
+Series: Known Results	Serie: risultati noti
+Set it	Imposta
+Set notation	Notazione insiemistica
+Settings >	Impostazioni >
+Settings: Calculate's and System's	Impostazioni: di Calcoli e di Sistema
+Setup tab: 1Var Freq > List > 2	Scheda Configura: 1Var Freq > Elenco > 2
+Several, in Order	Più di una, in ordine
+Shape	Figura
+Shapes with x	Figure con x
+Share in a Ratio	Ripartire in un rapporto
+Show Expected & Cells	Mostra attesi e celle
+Show Results	Mostra risultati
+Show That	Dimostrare che
+Show That  (Start, Target)	Dimostrare che  (inizio, meta)
+Show Working	Mostra passaggi
+Show all	Mostra tutto
+Show angle	Mostra angolo
+Show it for every t	Dimostrarlo per ogni t
+Shown	Dimostrato
+Shown if %s0	Dimostrato se %s0
+Shutter	Otturatore
+Sign Change	Cambio di segno
+Sign Change  Equation	Cambio di segno  Equazioni
+Sign is not fixed	Il segno non è fisso
+Similar Shapes	Figure simili
+Simple interest	Interesse semplice
+Simplify a Ratio	Semplifica un rapporto
+Simulation data is cleared	I dati della simulazione vengono cancellati
+Simulation data is cleared\nContinue?	I dati della simulazione vengono cancellati\nContinuare?
+Simultaneous (Curves)	Sistema (curve)
+Simultaneous (Curves)  Equation	Sistema (curve)  Equazioni
+Simultaneous Equations	Sistema di equazioni
+Sine Rule	Teorema dei seni
+Singular (no inverse) when det=0	Singolare (senza inversa) quando det=0
+Size of %s	Modulo di %s
+Skew (Do Not Meet)	Sghembe (non si incontrano)
+Sky	Cielo
+Slate	Ardesia
+Slide	Scorri
+Slide along	Trasla
+Slide by	Trasla di
+Slider Range	Intervallo del cursore
+Sliders  Modify	Cursori  Modifica
+Small Angles	Angoli piccoli
+Small Angles  Expansions	Angoli piccoli  Sviluppi
+Small angles: sin, cos, tan of kx only	Angoli piccoli: solo sin, cos, tan di kx
+Smooth	Lisce
+Smooth Cursor	Cursore fluido
+Smooth Cursor is off	Cursore fluido disattivato
+So Lft=Rgt between %s=%s and %s=%s	Quindi Sin=Des tra %s=%s e %s=%s
+So angle ABC = 90°, and the angle in a semicircle is 90°	Quindi l'angolo ABC = 90°, e l'angolo inscritto in una semicirconferenza è di 90°
+So f has no inverse for all real x	Quindi f non ha inversa per ogni x reale
+So for every value	Quindi per ogni valore
+So it is true for n=1	Quindi è vero per n=1
+So the gradient	Quindi il coefficiente angolare
+So the new equation is	Quindi la nuova equazione è
+So the point is outside the circle	Quindi il punto è esterno alla circonferenza
+So valid for	Quindi valida per
+So ⑥0 for every ⑥1	Quindi ⑥0 per ogni ⑥1
+Solid (least power)	Fisso (consumo minimo)
+Solution	Soluzione
+Solutions	Soluzioni
+Solve	Risolvi
+Solve Exact	Risolvi esatto
+Solve a Question	Risolvi un esercizio
+Solve dy/dx	Risolvi dy/dx
+Solve each side on its own:\nkeep where both are true	Risolvere ogni lato da solo:\ntenere dove sono vere entrambe
+Solve in z and z*	Risolvi in z e z*
+Solve two of them	Risolverne due
+Solve with Y for %s, x for %s	Risolvere con Y al posto di %s, x al posto di %s
+SolveN cannot be used inside SolveN	SolveN non si può usare dentro SolveN
+Something is in the wrong place	Qualcosa è nel posto sbagliato
+Special Sequences	Successioni speciali
+Speed of light	Velocità della luce
+Speed, Distance, Time	Velocità, distanza, tempo
+Speeding up steadily	Accelerazione costante
+Spreadsheet Settings	Impostazioni Foglio calc.
+Square and add	Elevare al quadrato e sommare
+Square both sides	Elevare al quadrato i due membri
+Square root	Radice quadrata
+Square root of a negative number	Radice quadrata di un numero negativo
+Standard Form	Notazione scientifica
+Standard gravity	Gravità standard
+Standard result	Risultato noto
+Standard results for the sums of r, r², r³	Risultati noti per le somme di r, r², r³
+Start [OK]	Inizia [OK]
+Start amount	Somma iniziale
+Start in CG100+	Avvia in CG100+
+Start-up	Avvio
+Start-up Animation	Animazione di avvio
+Stationary Points	Punti stazionari
+Stationary at x	Stazionaria in x
+Stationary points	Punti stazionari
+Statistical Tables	Tavole statistiche
+Statistical Tables  Formulae	Tavole statistiche  Formulario
+Statistics Help	Guida statistica
+Statistics Settings	Impostazioni Statistiche
+Statistics and Distribution	Statistiche e Distribuzioni
+Statistics in Words	Statistica a parole
+Statistics in Words  Formulae	Statistica a parole  Formulario
+Statistics, List Editor: TOOLS >	Statistiche, editor elenchi: TOOLS >
+Statistics, Setup tab: top row >	Statistiche, scheda Configura: prima riga >
+Statistics: data in List 1, Results	Statistiche: dati in Elenco 1, Risultati
+Step Fails	Il passo fallisce
+Step=%s	Passo=%s
+Still 0/0: differentiate again	Ancora 0/0: derivare di nuovo
+Still to pay	Resta da pagare
+Stop Screen Receiver	Ferma Screen Receiver
+Stop it in Link	Fermarlo in Collega
+Stopped (AC)	Interrotto (AC)
+Storage full, or the	Memoria piena, o il
+Storage full?	Memoria piena?
+Storage is reset by	La memoria si reimposta con
+Store {rows,columns} into Dim(	Memorizzare {righe,colonne} in Dim(
+Straight Line	Retta
+Stretch (x)	Dilatazione (x)
+Stretch (x), Stretch (y)	Dilatazione (x), dilatazione (y)
+Stretch (x), Translation	Dilatazione (x), traslazione
+Stretch (y)	Dilatazione (y)
+Stretch (y), Translation	Dilatazione (y), traslazione
+Stretch parallel to the %s-axis,	Dilatazione parallela all'asse %s,
+Stretch parallel to the x-axis, scale factor	Dilatazione parallela all'asse x, di fattore
+Stretch parallel to the y-axis, scale factor	Dilatazione parallela all'asse y, di fattore
+Student	Studente
+Style	Stile
+Subject	Materia
+Substituting gives a value	Sostituendo si ottiene un valore
+Subtract from all three parts	Sottrarre dalle tre parti
+Subtract ⑥0	Sottrarre ⑥0
+Sufficient	sufficienti
+Sum %d	Somma %d
+Sum Sₙ doesn't fit\nthe series	La somma Sₙ non corrisponde\nalla serie
+Sum a(1-r^n)/(1-r)	Somma a(1-r^n)/(1-r)
+Sum a(r^n-1)/(r-1)	Somma a(r^n-1)/(r-1)
+Sum of n terms	Somma di n termini
+Sum of pairs	Somma dei prodotti a due a due
+Sum of roots	Somma delle radici
+Sum of the digits	Somma delle cifre
+Sum of triples	Somma dei prodotti a tre a tre
+Sum to	Somma fino a
+Sum to infinity	Somma all'infinito
+Sum to k+1 = (sum to k) + term k+1	Somma fino a k+1 = (somma fino a k) + termine k+1
+Sunset	Tramonto
+Supp Angle	Ang. suppl.
+Supporters	Sostenitori
+Syrup	Sciroppo
+System > CG100+	Sistema > CG100+
+T = ⑥0 gives (⑥1, ⑥2)	T = ⑥0 dà (⑥1, ⑥2)
+T at the end	T alla fine
+T at the start	T all'inizio
+T from	T da
+T is the variable: dY/dT	T è la variabile: dY/dT
+T: only tan is +	T: solo tan è +
+TOOLS > CSV > Load reads it in	TOOLS > CSV > Carica lo legge
+TOOLS > CSV > Save As > My files	TOOLS > CSV > Salva con nome > My files
+TOOLS > Comment;  IQR = Q3 - Q1	TOOLS > Commento;  scarto interquartile = Q3 - Q1
+TOOLS > Formula Solver: Mechanics, Normal Distribution and Pure forms. Fill in what you know, Execute finds the rest	TOOLS > Formule: meccanica, distribuzione normale e matematica. Inserire i dati noti, Esegui trova il resto
+TOOLS > Modify: a slider for each letter in y= (a, b, c). LEFT/RIGHT move it; the words at the top name the transformation	TOOLS > Modifica: un cursore per ogni lettera di y= (a, b, c). SINISTRA/DESTRA lo spostano; in alto si legge la trasformazione
+TOOLS: Working	TOOLS: Passaggi
+TOOLS: WorkingTOOLS: Working	TOOLS: PassaggiTOOLS: Passaggi
+TOOLS: show cells	TOOLS: mostra celle
+Tab	Scheda
+Table End must be > Start	La fine tabella deve essere > inizio
+Table Start %d is before %s	L'inizio tabella %d è prima di %s
+Table: turn row %d off	Tabella: disattivare la riga %d
+Tables saved in an app come here too	Qui arrivano anche le tabelle salvate in un'app
+Take %s of both sides:	Applicare %s ai due membri:
+Take 10 to the power of both sides	Elevare 10 ai due membri
+Take e to the power of both sides	Elevare e ai due membri
+Take ln	Applicare ln
+Take ln (ln 1 = 0)	Applicare ln (ln 1 = 0)
+Take ln of both sides	Applicare ln ai due membri
+Take out -1: ⑥0 = -(⑥1)	Raccogliere -1: ⑥0 = -(⑥1)
+Take the imag. part	Prendere la parte immaginaria
+Take the real part	Prendere la parte reale
+Tangent gradient = -1 ÷ ⑥0 = ⑥1	Pendenza della tangente = -1 ÷ ⑥0 = ⑥1
+Tangent to y=f(x)	Tangente a y=f(x)
+Tangent: parametric curve	Tangente: curva parametrica
+Tau mass	Massa del tau
+Term	Termine
+Term r: nCr times	Termine r: nCr per
+Test entry	Voce di prova
+Text (.txt)	Testo (.txt)
+Text 123	Testo 123
+Text not saved	Testo non salvato
+Thank you for boosting Casio Unlocked	Grazie per il boost a Casio Unlocked
+That dimension is not allowed	Quella dimensione non è ammessa
+That function memory is empty	Quella memoria di funzione è vuota
+That point is not on the curve	Quel punto non è sulla curva
+That year	Quell'anno
+The angle between a tangent and a radius is 90°	L'angolo tra una tangente e il raggio è di 90°
+The answer has more than 10 digits	Il risultato ha più di 10 cifre
+The answer is 10^100 or more	Il risultato è 10^100 o più
+The area given = this, so	L'area data = questo, quindi
+The bar at the top	La barra in alto
+The calculator's own screen	Lo schermo della calcolatrice
+The commands	I comandi
+The commas are already there:\n∞ moves over them	Le virgole ci sono già:\n∞ le supera
+The curve never has this x\n(no real y)	La curva non ha mai questo x\n(nessun y reale)
+The curve never has this y\n(no real x)	La curva non ha mai questo y\n(nessun x reale)
+The data give no answer: too few values, or no spread	I dati non danno risultato: pochi valori o nessuna dispersione
+The derivative is ⑥0, not ⑥1	La derivata è ⑥0, non ⑥1
+The directions are multiples: parallel	Le direzioni sono multiple: parallele
+The domain of f\xe5\xca is the range of f	Il dominio di f\xe5\xca è l'immagine di f
+The domain: like x>2 or 0<x<4	Il dominio: come x>2 o 0<x<4
+The elements add up to 0	Gli elementi hanno somma 0
+The equation has no solution here	L'equazione non ha soluzione qui
+The expression is too large to work on	L'espressione è troppo grande
+The first coefficient is 0	Il primo coefficiente è 0
+The first n-1 trials hold r-1 successes, then a success	Le prime n-1 prove hanno r-1 successi, poi un successo
+The formula with n=k+1	La formula con n=k+1
+The frequencies add up to 0	Le frequenze hanno somma 0
+The function has no value in this range	La funzione non ha valori in questo intervallo
+The function is undefined between the limits	La funzione non è definita tra gli estremi
+The integral is ⑥0, not ⑥1	L'integrale è ⑥0, non ⑥1
+The inverse undoes f	L'inversa annulla f
+The iterates grow: it diverges	I valori crescono: diverge
+The letter cancels out. Left with	La lettera si elimina. Resta
+The level must be between 0 and 1, like 0.05	Il livello deve essere tra 0 e 1, come 0.05
+The limits: values of x	Gli estremi: valori di x
+The line is too long	La riga è troppo lunga
+The list has no element with that number	L'elenco non ha un elemento con quel numero
+The list needs two elements or more	L'elenco deve avere almeno due elementi
+The lists (or the matrix) are not the sizes this needs	Gli elenchi (o la matrice) non hanno le dimensioni richieste
+The lists must have the same number of elements	Gli elenchi devono avere lo stesso numero di elementi
+The matrix could not be stored	Impossibile memorizzare la matrice
+The matrix has no column with that number	La matrice non ha una colonna con quel numero
+The matrix is too big for the memory	La matrice è troppo grande per la memoria
+The name could not be saved	Impossibile salvare il nome
+The name is too long	Il nome è troppo lungo
+The normal is along the radius	La normale è lungo il raggio
+The number of terms is 1 to 12	Il numero di termini va da 1 a 12
+The numbers are too large	I numeri sono troppo grandi
+The other part does not fit: skew	L'altra non è verificata: sghembe
+The page behind everything	La pagina dietro a tutto
+The parts cannot both be 0: no z	Le parti non possono essere entrambe 0: nessun z
+The path is too long	Il percorso è troppo lungo
+The points are on a line	I punti sono allineati
+The points are on a line: no circle	I punti sono allineati: nessuna circonferenza
+The printed form	La forma stampata
+The printed form, as required	La forma stampata, come richiesto
+The probabilities do not add to 1	Le probabilità non hanno somma 1
+The radius is level: the tangent is upright	Il raggio è orizzontale: la tangente è verticale
+The radius is upright: the tangent is level	Il raggio è verticale: la tangente è orizzontale
+The range holds no numbers	L'intervallo non contiene numeri
+The range is for	L'insieme immagine è per
+The range is for %s < x < %s	L'intervallo è %s < x < %s
+The result failed its check: not shown	Il risultato non ha superato la verifica: non mostrato
+The root that gives T for	La radice che dà T per
+The same roots from	Le stesse radici da
+The same value of k for many x	Lo stesso valore di k per molti x
+The series gives	La serie dà
+The substitution needs x in it	La sostituzione deve contenere x
+The tab bar at the bottom	La barra delle schede in basso
+The target	La meta
+The target has letters to find: type their values	La meta ha lettere da trovare: scriverne i valori
+The term needs a letter (r) and the formula one (n)	Il termine vuole una lettera (r), la formula un'altra (n)
+The text is full	Il testo è pieno
+The total is not 1	Il totale non è 1
+The two vectors must have the same dimensions	I due vettori devono avere la stessa dimensione
+The unknown cancels out: this is\nonly about the other letters	L'incognita si elimina: restano\nsolo le altre lettere
+The value has a part the form lacks	Il valore ha una parte che la forma non ha
+The values do not settle: try another rearrangement	I valori non si stabilizzano: provare un'altra forma
+The values have settled: the root to this accuracy	I valori sono stabili: la radice con questa precisione
+The values settle on a root	I valori si stabilizzano su una radice
+The y-direction makes %s with the vertical, the x-direction %s	La direzione y forma %s con la verticale, la direzione x %s
+The zero vector has no angle	Il vettore nullo non ha angolo
+The zero vector has no direction	Il vettore nullo non ha direzione
+Theme	Tema
+Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Tema > Nuovo tema: i propri colori. TOOLS lì modifica o copia un tema, o dice come condividerlo come file
+Theme Files	File dei temi
+Theme Name	Nome del tema
+Then Y tends to	Allora Y tende a
+Then use GCSE Maths > Histogram	Usare allora Matematica GCSE > Istogramma
+There are not that many elements to pick	Non ci sono così tanti elementi da estrarre
+There is no 0th root	Non esiste la radice di indice 0
+There is no element with that row and column	Non c'è alcun elemento in quella riga e colonna
+There is no such date	Quella data non esiste
+These files need a newer CG100+	Questi file richiedono un CG100+ più recente
+These values do not make a binomial test	Questi valori non danno un test binomiale
+They are equal, so true for n=k+1	Sono uguali, quindi vero per n=k+1
+They differ at %s	Sono diversi in %s
+This OS can't start CG100+	Questo OS non può avviare CG100+
+This function was given a number	Questa funzione ha ricevuto un numero
+This function works on a list	Questa funzione lavora su un elenco
+This has no solution: no stationary point here	Nessuna soluzione: qui nessun punto stazionario
+This holds for every point: no single points	Vale in ogni punto: nessun punto isolato
+This is the printed form	Questa è la forma stampata
+This list is empty	Questo elenco è vuoto
+This loader can't start CG100+	Questo loader non può avviare CG100+
+This matrix has no inverse (its determinant is 0)	Questa matrice non ha inversa (il determinante è 0)
+This needs a square matrix	Serve una matrice quadrata
+This needs real numbers	Qui servono numeri reali
+This subject isn't on the calculator yet	Questa materia non è ancora sulla calcolatrice
+This substitution doesn't turn f into an integral in u alone	Questa sostituzione non dà un integrale nella sola u
+This value must be a whole number	Questo valore deve essere un numero intero
+This variable is empty: give it a dimension first	Questa variabile è vuota: darle prima una dimensione
+Three: See Working	Tre: vedere i passaggi
+Tick [OK]	Spunta [OK]
+Time to pay back	Tempo di recupero
+Times a year	Volte all'anno
+Times the bottom	Moltiplicare per il denominatore
+Title	Titolo
+To back	In secondo piano
+To front	In primo piano
+To payment	Alla rata
+To share one, copy its lines. A theme	Per condividerne uno, copiare le sue righe. Un tema
+To solve it: dsolve(Ans)	Per risolverla: dsolve(Ans)
+Too	Troppo
+Too close to Background: adjusted	Troppo simile allo Sfondo: corretto
+Too few terms to tell	Troppo pochi termini per dirlo
+Too long to open here	Troppo lungo per aprirlo qui
+Too many values for this function	Troppi valori per questa funzione
+Too many values: it takes %d	Troppi valori: ne servono %d
+Top	Numeratore
+Top is not 0 but the bottom is: no finite limit	Numeratore non 0, denominatore 0: nessun limite finito
+Top, bottom times	Num. e den. per
+Total amount	Somma totale
+Total interest	Interessi totali
+Total paid off	Totale rimborsato
+Total probability = 1	Probabilità totale = 1
+Total with x	Totale con x
+Trace stops on roots, turning points, intercepts, crossings and asymptotes as it passes them, and names them	Traccia si ferma su zeri, estremi, intercette, intersezioni e asintoti mentre li passa, e li nomina
+Transformation	Trasformazione
+Translation by the vector	Traslazione di vettore
+Trapezium Rule	Regola dei trapezi
+Trapezium Rule  Equation	Regola dei trapezi  Equazioni
+Tree Diagram	Diagramma ad albero
+Triangle From Vectors	Triangolo da vettori
+Tried sin²+cos²=1; x and y must be a+b cos t and c+d sin t	Provato sin²+cos²=1; x e y devono essere a+b cos t e c+d sin t
+Tried t from x or y, powers of t and sin²+cos²=1; none works	Provati t da x o y, potenze di t e sin²+cos²=1; niente funziona
+Tries	Prove
+Trig Expand	Sviluppo goniometrico
+Trig Solve	Eq. goniometrica
+Trig Solve  Equation	Eq. goniometrica  Equazioni
+True for a range of x, not for\nevery x: draw both sides	Vero in un intervallo di x, non\nper ogni x: tracciare i due membri
+True for every %s	Vero per ogni %s
+True for every %s, not only this one	Vero per ogni %s, non solo questo
+True for n=1; n=k gives n=k+1: true for all n≥1 by induction	Vero per n=1; n=k implica n=k+1: vero per ogni n≥1 per induzione
+True only for some x: solve Start = Target	Vero solo per alcuni x: risolvere inizio = meta
+True only when ⑥0<0: check that it is given	Vero solo se ⑥0<0: controllare che sia dato
+True only when ⑥0>0: check that it is given	Vero solo se ⑥0>0: controllare che sia dato
+Turn	Ruota
+Turning point	Estremo
+Turns at x	Cambia verso in x
+Two equations for %s and %s	Due equazioni in %s e %s
+Two letters: a second equation is needed	Due lettere: serve una seconda equazione
+Two letters: can't solve this.\nTo prove one: Show That	Due lettere: non si risolve.\nPer dimostrarla: Dimostra
+Two letters: set this equal to the value given	Due lettere: uguagliare questo al valore dato
+Two lists of the same length; at most 2 letters	Due elenchi della stessa lunghezza; al massimo 2 lettere
+Two sides equal: isosceles	Due lati uguali: isoscele
+Two terms each need the other	Due termini dipendono l'uno dall'altro
+Two values of t: the first is taken (the range of T decides)	Due valori di t: si prende il primo (decide l'intervallo di T)
+Two values of t: the range of T needs both	Due valori di t: l'intervallo di T li richiede entrambi
+Type %s	Tipo %s
+Type a letter in a field to get a formula instead of a number	Scrivere una lettera in un campo per ottenere una formula invece di un numero
+Type a number here, not a letter	Scrivere qui un numero, non una lettera
+Type a number, not the letter %s	Scrivere un numero, non la lettera %s
+Type a word to search	Scrivere una parola da cercare
+Type a y= function first	Scrivere prima una funzione y=
+Type an equation and press EXE: x^2-5x+6=0 gives {2,3}	Scrivere un'equazione e premere EXE: x^2-5x+6=0 dà {2,3}
+Type it like 3F(x-2)+1	Scrivere come 3F(x-2)+1
+Type its condition in Target,\ne.g. x>0	Scrivere la condizione in Meta,\nad es. x>0
+Type the inequality by itself, then EXE	Scrivere solo la disequazione, poi EXE
+T₁ is %s% less than T₂	T₁ è minore di T₂ del %s%
+T₁ is %s% more than T₂	T₁ è maggiore di T₂ del %s%
+UP and DOWN scroll. LEFT and RIGHT jump to the next part. BACK closes	SU e GIÙ scorrono. SINISTRA e DESTRA passano alla parte vicina. BACK chiude
+UP highlights an old line. LEFT or RIGHT puts the cursor in it	SU evidenzia una vecchia riga. SINISTRA o DESTRA vi mette il cursore
+UP to a calculation or an answer, then OK or EXE: it is copied into the new line. (SETTINGS, Old Calculations: Copy, or Work Out Again as Casio does.)	SU fino a un calcolo o a una risposta, poi OK o EXE: viene copiato nella nuova riga. (SETTINGS, Vecchi calcoli: Copia, o Ricalcola come fa Casio.)
+USB Flash  Link	USB Flash  Collega
+Undefined for	Non definita per
+Under an answer with a method, a grey row says TOOLS: Working. FORMAT turns it exact or decimal	Sotto una risposta con metodo, una riga grigia dice TOOLS: Passaggi. FORMAT la rende esatta o decimale
+Underline	Sottolineato
+Undo	Annulla
+Undo ln	Eliminare ln
+Undo the log	Eliminare il log
+Undo, Redo	Annulla, Ripeti
+Unequal class widths?	Classi di ampiezza diversa?
+Uniform	Uniforme
+Unit Circle	Circonferenza goniometrica
+Unit Circle  Database	Circonferenza goniometrica  Database
+UnitV needs a vector	UnitV vuole un vettore
+Unlimited Integers	Interi illimitati
+Unlimited Integers: whole numbers up to 2700 digits (1000!)	Interi illimitati: numeri interi fino a 2700 cifre (1000!)
+Up (a minus: down)	Su (meno: giù)
+Upper - lower	Superiore - inferiore
+Use	Usare
+Use Z for z and W for z* (X and Y are taken)	Usare Z per z e W per z* (X e Y sono occupati)
+Use cosec²=1+cot², cot=1/tan	Usare cosec²=1+cot², cot=1/tan
+Use cos²=1-sin²	Usare cos²=1-sin²
+Use cot²=cosec²-1, cosec=1/sin	Usare cot²=cosec²-1, cosec=1/sin
+Use it	Usalo
+Use sec²=1+tan²	Usare sec²=1+tan²
+Use sec²t=1+tan²t	Usare sec²t=1+tan²t
+Use sin²=1-cos²	Usare sin²=1-cos²
+Use sin²t+cos²t=1	Usare sin²t+cos²t=1
+Use tan=sin/cos	Usare tan=sin/cos
+Use tan=sin/cos, then cos²=1-sin²	Usare tan=sin/cos, poi cos²=1-sin²
+Use tan=sin/cos, then sin²=1-cos²	Usare tan=sin/cos, poi sin²=1-cos²
+Use tan²=sec²-1, sec=1/cos	Usare tan²=sec²-1, sec=1/cos
+Use the OS's own	Usare per questo l'app
+Use the double angle formulae	Usare le formule di duplicazione
+Used as the class widths differ	Si usa se le classi hanno ampiezze diverse
+V or H: the one whose rate is given	V o H: quella di cui è dato il tasso
+Valid for -1<u≤1	Valida per -1<u≤1
+Valid for |u|<1	Valida per |u|<1
+Valid: it is inside	Valida: è dentro
+Value at the end	Valore finale
+Value today	Valore attuale
+Var(mean)	Var(media)
+Variable    :%s	Variabile   :%s
+Vectors in a and b	Vettori in a e b
+Verify Identity	Verifica identità
+Very weak	Molto debole
+Volume at time T	Volume all'istante T
+Von Klitzing constant	Costante di Von Klitzing
+Von Klitzing constant (1990)	Costante di Von Klitzing (1990)
+Waiting for the cable	In attesa del cavo
+Warning: some E<5	Attenzione: alcuni E<5
+Welcome	Benvenuto
+Welcome Tour	Visita guidata
+Welcome Tour  System > CG100+	Visita guidata  Sistema > CG100+
+Welcome to CG100+	Benvenuto in CG100+
+What Graphs Mean	Leggere i grafici
+What a bond costs and what it earns	Quanto costa e rende un'obbligazione
+What a thing is worth as it gets old	Quanto vale un bene invecchiando
+What do you study?	Cosa studi?
+What do you want to draw?	Cosa disegnare?
+What each payment of a loan pays off	Quanto rimborsa ogni rata del prestito
+What is selected	Ciò che è selezionato
+When plugged in	Al collegamento
+Where both sides have a value	Dove i due membri hanno valore
+Which year	Quale anno
+Whole exam questions, part by part	Interi quesiti d'esame, punto per punto
+Whole group the sample is from	Tutto il gruppo da cui viene il campione
+Whole shape	Figura intera
+Window	Finestra
+With %s>0 it is wrong: %s would be	Con %s>0 è sbagliato: %s sarebbe
+With Letters	Con lettere
+With a letter, type\n3 terms	Con una lettera, scrivere\n3 termini
+Words in pictures and	Le parole in immagini e
+Work Out Again=Redo	Ricalcola
+Working	Passaggi
+Working: Polynomial	Passaggi: polinomio
+Working: Solver	Passaggi: Risolutore
+Working: solve	Passaggi: solve
+Write it as	Scriverlo come
+Write it as a column, the 1st number on top	Scriverlo in colonna, il primo numero in alto
+Wrong number of values for this function	Numero di valori errato per questa funzione
+X is %s to %s: %s values, each %s	X va da %s a %s: %s valori, ciascuno %s
+Y stays finite, so	Y resta finito, quindi
+Y=0 when x	Y=0 quando x
+Year 1	Anno 1
+Year after the last	Anno dopo l'ultimo
+Yearly yield	Rendimento annuo
+Years it lasts	Anni di durata
+You divided by zero	Si è diviso per zero
+Your Own	Personale
+Your Own File	Il tuo file
+Your Screen	Il tuo schermo
+Your Screen needs no file	Il tuo schermo non richiede file
+Your first choices	Le prime scelte
+Your themes are text in CG100P.THM	I temi sono testo in CG100P.THM
+Zero to a negative power	Zero elevato a una potenza negativa
+Zoom Box: put a corner	Riquadro zoom: mettere un angolo
+Zoom Box: the other corner	Riquadro zoom: l'altro angolo
+Zoom box	Riquadro zoom
+Zoom in	Ingrandisci
+Zoom out	Riduci
+[%s] = LT①-1③   (speed)	[%s] = LT①-1③   (velocità)
+[%s] from %s to %s	[%s] da %s a %s
+[.]: a space between two words	[.]: uno spazio tra due parole
+[BACK] Skip	[BACK] Salta
+[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tSu HOME: cerca, ad es. {tangente}
+[FORMAT]\tExact answer or decimal	[FORMAT]\tRisposta esatta o decimale
+[HOME]\tEvery app	[HOME]\tTutte le app
+[OK]: %s Again	[OK]: %s di nuovo
+[OK]: Add files	[OK]: Aggiungi file
+[OK]:Copy  [DEL]:Cut	[OK]:Copia  [DEL]:Taglia
+[OK]:Jump to %s	[OK]:Vai a %s
+[OK]:Next	[OK]:Avanti
+[SHIFT] [ALPHA]\tThe words above the keys	[SHIFT] [ALPHA]\tLe scritte sopra i tasti
+[SHIFT] [TOOLS]\tHelp, in Calculate	[SHIFT] [TOOLS]\tGuida, in Calcoli
+[TOOLS]\tOn an answer: Show Working	[TOOLS]\tSu una risposta: Mostra passaggi
+\xe6\xe3/\xe6\xe4: Move cross section\xe6\xe3/\xe6\xe4: Move cross section	\xe6\xe3/\xe6\xe4: Sposta sezione\xe6\xe3/\xe6\xe4: Sposta sezione
+\xe6\xe3: Next, \xe6\xe4: Back\xe6\xe3: Next, \xe6\xe4: Back	\xe6\xe3: Succ., \xe6\xe4: Prec.\xe6\xe3: Succ., \xe6\xe4: Prec.
+a %scorrelation between ___ and ___	una correlazione %1tra ___ e ___
+a contradiction, so the assumption is false	contraddizione, quindi l'ipotesi è falsa
+a corner	un vertice
+a cubic or quartic	di terzo o quarto grado
+a f(x+c)+d with c	a f(x+c)+d con c
+a letter	una lettera
+a letter or a number	una lettera o un numero
+a list, typed (a,b,c,...)	un elenco, scritto (a,b,c,...)
+a matrix	una matrice
+a matrix, typed ((a,b),(c,d))	una matrice, scritta ((a,b),(c,d))
+a number	un numero
+a or the point A	a o il punto A
+a point (x y) on the line or its gradient	un punto (x y) della retta o la pendenza
+a point on line 1	un punto della retta 1
+a point on line 2	un punto della retta 2
+a point on the curve	un punto della curva
+a point on the line	un punto della retta
+a point on the line or its intercept	un punto della retta o la sua intercetta
+a point on the plane	un punto del piano
+a point, typed (x,y)	un punto, scritto (x,y)
+a side	un lato
+a side: like 7	un lato: come 7
+a value or an expression	un valore o un'espressione
+a value to put in	un valore da sostituire
+a vector	un vettore
+a vector, typed (a,b,c)	un vettore, scritto (a,b,c)
+a whole number	un numero intero
+a year	all'anno
+a, b, c must be numbers; f: polynomial, e^kx, sin, cos	a, b, c devono essere numeri; f: polinomio, e^kx, sin, cos
+a.b=0: perpendicular	a.b=0: perpendicolari
+add them with Casio Unlocked	aggiungerli con Casio Unlocked
+after	dopo
+against distance from (%s)	rispetto alla distanza da (%s)
+all ___ on the list (sampling frame)	tutti i ___ dell'elenco (lista di campionamento)
+all real values	tutti i valori reali
+all real x	ogni x reale
+an equation	un'equazione
+an expression	un'espressione
+and My files: your own notes and PDFs	e My files: i propri appunti e PDF
+and by	e per
+and does the maths CG100+'s own can't	e calcola ciò che CG100+ non sa fare
+and gint-cu, both on branch v1giac	e gint-cu, entrambi nel branch v1giac
+are allowed for sub name	ammessi nel sottonome
+as the derivative of %s	come derivata di %s
+at %s	in %s
+at most	al massimo
+at: a point like (4,0)	in: un punto come (4,0)
+at: like y=0 (meets the x-axis),\nT=2, or a point (4,0)	in: come y=0 (incontra l'asse x),\nT=2, o un punto (4,0)
+b=10^gradient	b=10^coeff. angolare
+bad page count	numero di pagine errato
+bad page size	dimensione pagina errata
+bad version	versione errata
+before	prima
+binomtest needs x, n, p, level and H1	binomtest vuole x, n, p, il livello e H1
+binterm((ax^m+bx^k)^n, power of x[, coefficient])	binterm((ax^m+bx^k)^n, potenza di x[, coefficiente])
+bracket	parentesi
+cable, choose USB Flash, drag them in	cavo, scegliere USB Flash, trascinarli
+chance of success each time	probabilità di successo ogni volta
+circle	cerchio
+cis(term, letter, from[, to]): a^k cos or sin, |r|<1	cis(termine, lettera, da[, a]): a^k cos o sin, |r|<1
+cisbin(term, letter, n)	cisbin(termine, lettera, n)
+clear difference	differenza netta
+coefficient	coefficiente
+command	comando
+compose(outer g, inner f)	compose(g esterna, f interna)
+contain %s	contiene %s
+convert it with Casio Unlocked	convertirla con Casio Unlocked
+cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca vuole un valore da 1 in su
+couldn't be deleted	non è stato eliminato
+count	quanti
+counting letter	indice
+cpdf(f, from, to)	cpdf(f, da, a)
+deforce(mass, forces, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, printed])	deforce(massa, forze, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, stampato])
+degrees	gradi
+delete one first	eliminarne prima uno
+deprop(Q, expression, 1 or 2 (- falls)[, Q=value, rate[, printed]])	deprop(Q, espressione, 1 o 2 (- cala)[, Q=valore, tasso[, stampato]])
+derates(V=g(H), V or H (rate known), rate[, H=value or printed])	derates(V=g(H), V o H (tasso noto), tasso[, H=valore o stampato])
+det=0: no inverse	det=0: nessuna inversa
+det=0: singular, no inverse	det=0: singolare, senza inversa
+det\xe6\x930: it has an inverse	det\xe6\x930: ha un'inversa
+detank(volume, flow in, flow out, solute in[, printed])	detank(volume, portata in, out, soluto in[, stampato])
+df=%s (%s estimated)	df=%s (%s stimati)
+diff(f, x, n): n is 1 to 5	diff(f, x, n): n va da 1 a 5
+divisor	divisore
+dtable((x values), (probabilities))	dtable((valori di x), (probabilità))
+dx/dt = 0 there	dx/dt = 0 lì
+dx/dt = 0 there: the tangent is upright	dx/dt = 0 lì: la tangente è verticale
+dy/dx = 0 at no point of the curve: no stationary points	dy/dx = 0 in nessun punto della curva: nessun punto stazionario
+dy/dx = 0 has no real roots: no stationary points	dy/dx = 0 non ha radici reali: nessun punto stazionario
+dy/dx has 0 on the bottom there:\nthe tangent is upright	dy/dx lì ha 0 al denominatore:\nla tangente è verticale
+dy/dx is never 0: no stationary points	dy/dx non è mai 0: nessun punto stazionario
+dy/dx, At T=: Tangent, Normal	dy/dx, In T=: tangente, normale
+dy/dx: Differentiate	dy/dx: derivare
+dy/dx=0 cannot be solved exactly	dy/dx=0 non si risolve in modo esatto
+d²y/dx²<0: maximum	d²y/dx²<0: massimo
+d²y/dx²>0: minimum	d²y/dx²>0: minimo
+e to the power of each side	e elevato a ogni membro
+equation	equazione
+equation 1	equazione 1
+equation 2	equazione 2
+equation 3	equazione 3
+equation exactly	questa equazione in modo esatto
+every answer, with the Working to write	ogni risposta, con i passaggi da scrivere
+expression	espressione
+f (done first): like x²+5	f (la prima): come x²+5
+f has a letter as well as x	f ha un'altra lettera oltre a x
+f has no value at a or b	f non ha valore in a o b
+f has no value somewhere between the limits	f non ha valore in qualche punto tra gli estremi
+f has no x in it	f non contiene x
+f is not continuous between them: no conclusion	f non è continua tra i due: nessuna conclusione
+f is not one-to-one	f non è iniettiva
+f is not one-to-one on that domain	f non è iniettiva su quel dominio
+f is undefined at x	f non è definita in x
+f is undefined for every x	f non è definita per nessun x
+f is undefined from From to To	f non è definita da Da ad A
+f is undefined in places	f in alcuni punti non è definita
+f never takes that value	f non assume mai quel valore
+f or f' has no value here: it fails	f o f' non ha valore qui: fallisce
+f turns where it cannot be found	f ha un estremo che non si riesce a trovare
+f'(x)=0 here: it fails (a turning point)	f'(x)=0 qui: fallisce (un estremo)
+f(%s)=0 for every %s, so (%s) is a factor for all values of %s	f(%s)=0 per ogni %s, quindi (%s) è un fattore per ogni valore di %s
+f(%s)=0: x=%s is itself a root	f(%s)=0: x=%s è già una radice
+f(-x): reflection in the y-axis (x × -1)	f(-x): simmetria rispetto all'asse y (x × -1)
+f(x) (k allowed): like kx(4-x)	f(x) (con k): come kx(4-x)
+f(x) when solving f(x)=0	f(x) per risolvere f(x)=0
+f(|x|): the part for x≥0, and its mirror image in the y-axis	f(|x|): la parte con x≥0 e la sua simmetrica rispetto all'asse y
+f: in x, not in u	f: in x, non in u
+f=0, so by the factor theorem this is a factor	f=0, quindi per il teorema di Ruffini è un fattore
+f\xe5\xca(\x90)  inverse function	f\xe5\xca(\x90)  funzione inversa
+factorthm(polynomial, value)	factorthm(polinomio, valore)
+file over 16 MB	file oltre 16 MB
+fixedpt(g, start[, steps up to 30])	fixedpt(g, inizio[, passi, fino a 30])
+flash it with Casio Unlocked	installarlo con Casio Unlocked
+flow in	portata in entrata
+flow out	portata in uscita
+for %s>0	per %s>0
+for every value of the letter	per ogni valore della lettera
+for this point	per questo punto
+force	forza
+forces	forze
+form	forma
+fraction	frazione
+from	da
+from x=g(x)	da x=g(x)
+function	funzione
+g (done second): like √x	g (la seconda): come √x
+g has no value here: the iteration stops	g non ha valore qui: l'iterazione si ferma
+g' at the last value	g' nell'ultimo valore
+g'<0: a cobweb diagram	g'<0: diagramma a ragnatela
+g'>0: a staircase diagram	g'>0: diagramma a scala
+g(x)=a f(x+c)+d with c	g(x)=a f(x+c)+d con c
+g(x)=f(-x): reflection in the y-axis	g(x)=f(-x): simmetria rispetto all'asse y
+g(x)=f(x): the same curve	g(x)=f(x): la stessa curva
+g(x)=f(x+c)+d with c	g(x)=f(x+c)+d con c
+giac (C) Bernard Parisse, GPL-3.0 or later	giac (C) Bernard Parisse, GPL-3.0 o successiva
+giac Command	Comando giac
+giac Digits	Cifre giac
+giac commands	comandi giac
+giac isn't installed	giac non è installato
+giac's own: like IFACTOR(2^67-1)	quelli di giac: come IFACTOR(2^67-1)
+giac() is in the Advanced level:\nSystem > CG100+ > Level	giac() è nel livello Avanzato:\nSistema > CG100+ > Livello
+gradians	gradianti
+gradient	pendenza
+gradient %s, so %s	coefficiente angolare %s, quindi %s
+h/2 (first + last + 2(the rest))	h/2 (primo + ultimo + 2(gli altri))
+half = %s	metà = %s
+highest power (1 to 8)	massima potenza (da 1 a 8)
+how many (up to 20)	quanti (fino a 20)
+how many (up to 30)	quanti (fino a 30)
+if you like	facoltativo
+implicit(equation, at)	implicit(equazione, in)
+in N (P: primes): like N²+N+41	in N (P: primi): come N²+N+41
+in N: like (N+1)³-N³	in N: come (N+1)³-N³
+in R: like R(R+1)	in R: come R(R+1)
+in X and Y	in X e Y
+in Z; W stands for z*	in Z; W sta per z*
+in row %d	nella riga %d
+in {System}; search finds them by name	in {Sistema}; la ricerca le trova per nome
+induct(term in r, sum to n)	induct(termine in r, somma fino a n)
+inflection	flesso
+inner	interna
+integrals, limits and roots, in exact form	integrali, limiti e radici, in forma esatta
+intercept, so a=10^intercept	intercetta, quindi a=10^intercetta
+intform(f, from, to[, K ln(A)]) or intform(value, A+B√(2))	intform(f, da, a[, K ln(A)]) o intform(valore, A+B√(2))
+into itself	andare dentro se stessa
+intparts(f[, u][, from, to])	intparts(f[, u][, da, a])
+intsub(f, U=g(x) or x=g(U)[, from, to][, k sin(U)])	intsub(f, U=g(x) o x=g(U)[, da, a][, k sin(U)])
+it can't be edited	non si può modificare
+it can't be opened here	non si può aprire qui
+its letter	la sua lettera
+its rate is proportional to this	il suo tasso è proporzionale a questo
+its value	il suo valore
+k ln a = ln a^k, then ln a + ln b = ln ab	k ln a = ln a^k, poi ln a + ln b = ln ab
+k=%s times a year	k=%s volte all'anno
+keep where both are true	tenere dove sono vere entrambe
+known	noto
+lacks. Rename it on a computer	non ha. Rinominarlo su un computer
+leastn(p, target)	leastn(p, obiettivo)
+left side	primo membro
+letters the calculator lacks	lettere che la calcolatrice non ha
+level	livello
+like (1+2x)⁵	come (1+2x)⁵
+like (2x+1)/(x-3)	come (2x+1)/(x-3)
+like (2x+3/x)⁶	come (2x+3/x)⁶
+like (5x+1)/((x+1)(x-2))	come (5x+1)/((x+1)(x-2))
+like (x+2)(x-3)²	come (x+2)(x-3)²
+like (x²-4)/(x-2)	come (x²-4)/(x-2)
+like (x²-9)/(x+3)	come (x²-9)/(x+3)
+like 0	come 0
+like 0.05 for 5%	come 0.05 per 5%
+like 1	come 1
+like 1/(1+x²)	come 1/(1+x²)
+like 2 or m	come 2 o m
+like 2/(3-√5)	come 2/(3-√5)
+like 20 or N	come 20 o N
+like 2cos²x=sin x+1	come 2cos²x=sin x+1
+like 2ln x-ln(x+1)	come 2ln x-ln(x+1)
+like 2ln x=ln(x+6) or x²<3x	come 2ln x=ln(x+6) o x²<3x
+like 2x²-12x+5	come 2x²-12x+5
+like 3	come 3
+like 3r+2	come 3r+2
+like 3sin x+4cos x	come 3sin x+4cos x
+like 4	come 4
+like 5	come 5
+like A then 1/A then B	come A poi 1/A poi B
+like List 1	come List 1
+like Mat A	come Mat A
+like U=1+x² or x=sin U	come U=1+x² o x=sin U
+like V=g(H)	come V=g(H)
+like cos x=5/6 for an acute x	come cos x=5/6 con x acuto
+like ln(1+2x)	come ln(1+2x)
+like r	come r
+like sin(x+30) or tan 2x	come sin(x+30) o tan 2x
+like t when there is no x	come t quando non c'è x
+like x ln x	come x ln x
+like x+y=1	come x+y=1
+like x-2 or x²+1	come x-2 o x²+1
+like x²+3x	come x²+3x
+like x²-4x	come x²-4x
+like x²-5x+3	come x²-5x+3
+like x²sin x	come x²sin x
+like x³+2x-5	come x³+2x-5
+like x³-6x²+9x	come x³-6x²+9x
+like x³-7x+6	come x³-7x+6
+like x³-x-1	come x³-x-1
+like x³=2x+1	come x³=2x+1
+like y=0 (meets the x-axis)	come y=0 (interseca l'asse x)
+like y=x²-3x	come y=x²-3x
+limit(f, value) or limit(f, x, value)	limit(f, valore) o limit(f, x, valore)
+line %s=%s	retta %s=%s
+linear correlation	correlazione lineare
+linmodel(1: y=ax^n or 2: y=ab^x, (x,y), (x,y))	linmodel(1: y=ax^n o 2: y=ab^x, (x,y), (x,y))
+list	elenco
+ln and log of a negative number are not real	ln e log di un negativo non sono reali
+ln of 0 or a negative number	ln di 0 o di un numero negativo
+ln of 0 or a negative there	Lì c'è il ln di 0 o di un negativo
+ln of zero	ln di zero
+ln of zero or a negative number	ln di zero o di un numero negativo
+log base must be positive and not 1	la base del log deve essere positiva e non 1
+log of zero or a negative number	log di zero o di un numero negativo
+long. Rename it on a computer	lungo. Rinominarlo su un computer
+lower	inferiore
+made this way	fatti così
+mass	massa
+matrix	matrice
+mean	media
+meanval(f, from, to[, printed])	meanval(f, da, a[, stampato])
+model	modello
+more	altro
+more than one unknown	più di un'incognita
+n is in CATALOG > Recursion	n è in CATALOG > Ricorsione
+n must be a whole number from 1 to 2000	n deve essere un intero da 1 a 2000
+n! needs a whole number from 0 to 69	n! vuole un numero intero da 0 a 69
+n-gon	n-gono
+n=1: left side	n=1: membro sinistro
+n=gradient	n=coeff. angolare
+name is too long	nome è troppo lungo
+needs a newer CG100+	richiede un CG100+ più recente
+negative	negativa
+newton(f, start[, steps up to 20])	newton(f, inizio[, passi, fino a 20])
+no answer	nessuna risposta
+no rows	nessuna riga
+no warranty. Source	senza garanzia. Codice
+not a list in brackets	non un elenco tra parentesi
+not a picture file	non è un file immagine
+not enough memory	memoria insufficiente
+now how wide	ora la larghezza
+now the opposite corner	ora l'angolo opposto
+nth Term of a Sequence	Termine n-esimo di una successione
+one entry per command	una voce per comando
+one sample t	t a un campione
+only for three unknowns	solo con tre incognite
+only the first 6 are shown	si vedono solo i primi 6
+open() reads and writes your own files. The os module lists, renames and deletes them. CG100+'s and Casio's files are protected	open() legge e scrive i propri file. Il modulo os li elenca, rinomina ed elimina. I file di CG100+ e di Casio sono protetti
+or has letters the calculator	o con lettere che la calcolatrice
+or some files can't be reached	o alcuni file non sono raggiungibili
+order	ordine
+out	uscita
+outer	esterna
+p and the target must be between 0 and 1	p e l'obiettivo devono essere tra 0 e 1
+p from	p da
+p if H0 is true: like 0.7	p se H0 è vera: come 0.7
+p must be from 0 to 1	p deve essere tra 0 e 1
+page %d cut short	pagina %d troncata
+page %d outside the file	pagina %d fuori dal file
+page %d: %s	pagina %d: %s
+page cut short	pagina troncata
+page outside the file	pagina fuori dal file
+page over 1 MB	pagina oltre 1 MB
+page table cut short	tabella delle pagine troncata
+parallel to the %s-axis, scale factor %s	parallela all'asse %s, fattore %s
+paramdiff(x in T, y in T[, at])	paramdiff(x in T, y in T[, in])
+parea(x in T, y in T, from, to)	parea(x in T, y in T, da, a)
+pdf	densità
+places	decimali
+point	punto
+polydiv(polynomial, divisor)	polydiv(polinomio, divisore)
+polynomial	polinomio
+positive	positiva
+power	potenza
+prime	primo
+print(f"{x:.2f}") shows x to two decimals	print(f"{x:.2f}") mostra x con due decimali
+printed	data
+printed value	valore dato
+proportion of	proporzione di
+put a corner	mettere un angolo
+put it	metterlo
+put the center	mettere il centro
+put the end	mettere la fine
+put the start	mettere l'inizio
+quadratic	quadratica
+quantity	grandezza
+r and the angle of r<theta must be real numbers	r e l'angolo di r<theta devono essere numeri reali
+r is -1 to 1 only; r>0: rise, r<0: fall	r va da -1 a 1; r>0: sale, r<0: scende
+r must not be bigger than n (and neither negative)	r non deve superare n (e nessuno negativo)
+r-th Success	r-esimo successo
+r-th Success on Trial n	r-esimo successo alla prova n
+r-th term	termine r-esimo
+r^n=1, so the sum	r^n=1, quindi la somma
+radians	radianti
+rate	tasso
+really differ	davvero diverse
+reflex	concavo
+relation	relazione
+right side	secondo membro
+rmsval(f, from, to[, printed])	rmsval(f, da, a[, stampato])
+rootmap(polynomial, 1 to 4, k)	rootmap(polinomio, da 1 a 4, k)
+rootpat(cubic or quartic, A, 1/A, B[, A>0])	rootpat(grado 3 o 4, A, 1/A, B[, A>0])
+roots	radici
+row	riga
+rth(r, n, p): whole numbers r <= n	rth(r, n, p): interi r <= n
+r² is not positive: not a circle	r² non è positivo: non è una circonferenza
+scale factor %s	fattore %s
+scale factor %s, with %s fixed	fattore %s, con %s fissa
+searched, only titles	cercare, solo i titoli
+seriesx(f[, highest power 1-8[, x or a surd]])	seriesx(f[, massima potenza 1-8[, x o un radicale]])
+showthat(start, the result to reach)	showthat(inizio, il risultato da ottenere)
+sign	segno
+sin(half the angle)	sin(metà angolo)
+sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca vogliono un valore da -1 a 1
+sinh, cosh as powers of e	sinh, cosh come potenze di e
+skipped: not understood	saltata: non compresa
+so P(A') = P(not A) = 1 - P(A)	quindi P(A') = P(non A) = 1 - P(A)
+solute	soluto
+solute coming in	soluto in entrata
+solve(), diff() ... have it	solve(), diff() ... li hanno
+some files in it can't be reached	alcuni file non sono raggiungibili
+speed	velocità
+start	inizio
+start x	x iniziale
+start y	y iniziale
+steps	passi
+storage can't be written	impossibile scrivere in memoria
+stretch parallel to the x-axis, factor ⑥0 (x × ⑥0)	dilatazione parallela all'asse x, fattore ⑥0 (x × ⑥0)
+stretch parallel to the y-axis, factor ⑥0 (y × ⑥0)	dilatazione parallela all'asse y, fattore ⑥0 (y × ⑥0)
+strips	strisce
+substitution	sostituzione
+successes	successi
+successes seen: like 21	successi osservati: come 21
+sum	somma
+sumseries(term, letter, from, to)	sumseries(termine, lettera, da, a)
+tan is undefined here (90° + 180°n)	tan non è definita qui (90° + 180°n)
+tan is undefined there	tan non è definita lì
+tan is undefined there (cos is 0)	tan non è definita lì (cos è 0)
+tangent at %s	tangente in %s
+tanh\xe5\xca needs a value between -1 and 1	tanh\xe5\xca vuole un valore tra -1 e 1
+target	obiettivo
+tests the factor (x-a): like 1	prova il fattore (x-a): come 1
+that the %s ___ has %s	che: %s ___: %s
+the "My files" folder: connect the	cartella "My files": collegare il
+the OS's own System app	l'app Sistema dell'OS
+the angle between them	l'angolo compreso
+the angle between them: like 60	l'angolo compreso: come 60
+the area to the left	l'area a sinistra
+the curve after	la curva dopo
+the curve before	la curva prima
+the data range	l'intervallo dei dati
+the direction of line 1	la direzione della retta 1
+the direction of line 2	la direzione della retta 2
+the direction of the line	la direzione della retta
+the divisor	il divisore
+the first x: like 1.5	il primo x: come 1.5
+the first x: like 2	il primo x: come 2
+the formula in N	la formula in N
+the highest power wanted: like 3	la massima potenza voluta: come 3
+the highest power: like 3 (1 to 12)	la massima potenza: come 3 (da 1 a 12)
+the left end: like 1	l'estremo sinistro: come 1
+the lower limit: like 1	l'estremo inferiore: come 1
+the number in front of y	il numero davanti a y
+the number in front of y'	il numero davanti a y'
+the number in front of y''	il numero davanti a y''
+the one given to find k	quello dato per trovare k
+the origin	l'origine
+the other side	l'altro lato
+the other side: like 8	l'altro lato: come 8
+the point	il punto
+the power	la potenza
+the power of x wanted	la potenza di x voluta
+the printed equation	l'equazione data
+the printed result	il risultato dato
+the range of T: it decides a root	l'intervallo di T: decide una radice
+the rate given: like 5	il tasso dato: come 5
+the right end: like 2	l'estremo destro: come 2
+the same as Auto Power Off	come Spegnimento autom.
+the side opposite the angle wanted	il lato opposto all'angolo cercato
+the side you start from	il membro da cui si parte
+the tangent is upright	la tangente è verticale
+the trial of the r-th	la prova dell'r-esimo
+the upper limit: like 2	l'estremo superiore: come 2
+the vector it is parallel to	il vettore a cui è parallelo
+the vertex (p q)	il vertice (p q)
+the x values	i valori di x
+their probabilities	le loro probabilità
+their sum: like 10-2V	la loro somma: come 10-2V
+then Equation > Simultaneous	poi Equazioni > Simultanee
+then Results tab: TOOLS > Comment	poi scheda Risultati: TOOLS > Commento
+then reflection in the x-axis	poi simmetria rispetto all'asse x
+then stretch parallel to the y-axis, scale factor	poi dilatazione parallela all'asse y, di fattore
+then translation by the vector	poi traslazione di vettore
+there is a value with	esiste un valore con
+there is an ⑥0 with	esiste un ⑥0 con
+this OS version are not known	questa versione dell'OS sono ignoti
+those answers are decimals, or none is found	quelle risposte sono decimali, o assenti
+time	tempo
+to check	da verificare
+to look inside the files	per cercare dentro i file
+to the ceiling	con il soffitto
+to the centre ⑥0; furthest ⑥0 + ⑥1 = ⑥2, nearest ⑥3	al centro ⑥0; più lontano ⑥0 + ⑥1 = ⑥2, più vicino ⑥3
+translation of ⑥0 down (y - ⑥0)	traslazione di ⑥0 in basso (y - ⑥0)
+translation of ⑥0 to the left (x - ⑥0)	traslazione di ⑥0 a sinistra (x - ⑥0)
+translation of ⑥0 to the right (x + ⑥0)	traslazione di ⑥0 a destra (x + ⑥0)
+translation of ⑥0 up (y + ⑥0)	traslazione di ⑥0 in alto (y + ⑥0)
+trap(f, from, to, strips); {y values}: strips one fewer	trap(f, da, a, strisce); {valori di y}: una striscia in meno
+trials: like 25	prove: come 25
+turning point	estremo
+type 1	tipo 1
+type 2	tipo 2
+type a name or a word	scrivere un nome o una parola
+type error	tipo di errore
+type i	tipo i
+type ii	tipo ii
+type its words	scrivere le sue parole
+typed with Y: like xY/(4-x²)	scritto con Y: come xY/(4-x²)
+typed with Y: like x²+xY+Y²=7	scritto con Y: come x²+xY+Y²=7
+u has no value at a limit	u non ha valore in un estremo
+upper	superiore
+uₙ: CATALOG > Recursion	uₙ: CATALOG > Ricorsione
+value	valore
+variable	variabile
+vdist(point, line point, line direction)	vdist(punto, punto della retta, direzione)
+vector	vettore
+verify(left side, right side)	verify(membro sinistro, membro destro)
+vmeet(point1, dir1, point2, dir2)	vmeet(punto1, dir1, punto2, dir2)
+w=0: the only root is 0	w=0: l'unica radice è 0
+what ay''+by'+cy equals: like 3x+2	a cosa è uguale ay''+by'+cy: come 3x+2
+what to integrate	cosa integrare
+what x tends to: like 2	a cosa tende x: come 2
+which is not	che non è
+while Power Mode is Battery Saver	finché Modo energia è Risparmio pile
+with	con
+with a letter like K	con una lettera come K
+with sin cos tan of kx	con sin cos tan di kx
+with u	con u
+x = f\xe5\xca(⑥0) means f(x) = ⑥0	x = f\xe5\xca(⑥0) significa f(x) = ⑥0
+x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx + then -: maximum	x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx + poi -: massimo
+x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx - then +: minimum	x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx - poi +: minimo
+x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx keeps its sign: inflection	x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx mantiene il segno: flesso
+x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 < 0: maximum	x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 < 0: massimo
+x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 > 0: minimum	x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 > 0: minimo
+x = ⑥0: y = ⑥1, d²y/dx² = ⑥2: its sign decides	x = ⑥0: y = ⑥1, d²y/dx² = ⑥2: decide il segno
+x acute, so sin x > 0	x acuto, quindi sin x > 0
+x and P(X=x) (letters: k, or c and k)	x e P(X=x) (lettere: k, o c e k)
+x in terms of T	x in funzione di T
+x is in radians, as in all calculus: 90° is π/2	x è in radianti, come in tutta l'analisi: 90° è π/2
+x is not %sₙ here:	qui x non è %sₙ:
+x is not n here	qui x non è n
+x must be a whole number from 0 to n	x deve essere un intero da 0 a n
+x out of n. Its TOOLS menu has	x su n. Il suo menu TOOLS ha
+x value	valore di x
+x when T=0	x quando T=0
+x-axis	asse x
+x²+y²+Dx+Ey+F=0 through each point	x²+y²+Dx+Ey+F=0 per ogni punto
+y any real value	y qualsiasi valore reale
+y in terms of T	y in funzione di T
+y needs the number of a function memory: y1 to y20	y vuole il numero di una memoria di funzione: da y1 a y20
+y when T=0	y quando T=0
+y' when x=0	y' quando x=0
+y(0)=1 gives 0	y(0)=1 dà 0
+y(0)=1 gives 1	y(0)=1 dà 1
+y-axis	asse y
+you get	si riceve
+you pay	si paga
+you've got this, cutie	puoi farcela, tesoro
+z-direction with vertical	direzione z con la verticale
+zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve risolve in z e z*.\nPer una potenza di z = w: EXE, a+bi
+{Database}: Periodic Table, Constants	{Database}: tavola periodica, costanti
+{Display Settings}: themes, animations	{Imp. visual.}: temi, animazioni
+{Power Mode}: Battery Saver, Normal, Fast	{Modo energia}: risparmio, normale, veloce
+|\x90|  modulus	|\x90|  valore assoluto
+|f(x)|: any part below the x-axis is reflected in it	|f(x)|: ogni parte sotto l'asse x si riflette in esso
+|g'|<1 there: it converges	Lì |g'|<1: converge
+|g'|>1 there: it diverges (try another rearrangement)	Lì |g'|>1: diverge (provare un'altra forma)
+|r|<1 fails: no sum	|r|<1 non vale: nessuna somma
+×: the columns of the first must equal the rows of the second	×: le colonne della prima devono essere quante le righe della seconda
+Σ  sum	Σ  sommatoria
+Σ needs whole-number limits (at most 100000 terms)	Σ vuole estremi interi (al massimo 100000 termini)
+θ (degrees)	θ (gradi)
+θ (gradians)	θ (gradi centesimali)
+θ (radians)	θ (radianti)
+θ is between a and b drawn from the same point	θ è tra a e b tracciati dallo stesso punto
+λ from	λ da
+π inside %s: radians	π in %s: radianti
+π inside sin: radians	π in sin: radianti
+σ = standard deviation = √(2nd)	σ = deviazione standard = √(secondo)
+χ² GOF: Expected Model	χ² GOF: modello atteso
+χ²GOF Model Test	Modello del test χ²GOF
+∞ > Draw Cross Section	∞ > Disegna sezione
+∞ > Pre-set Windows > Square	∞ > Finestre predefinite > Quadrata
+∪: P(A or B), neither	∪: P(A o B), nessuno dei due
+∫  integral	∫  integrale
+≤  less than or equal	≤  minore o uguale a
+≥  greater than or equal	≥  maggiore o uguale a
+⑥0 = 0: none in the range	⑥0 = 0: nessuna nell'intervallo
+⑥0 = ⑥1 (negative root: ⑥0 ≤ 0 for %s ≤ T ≤ %s)	⑥0 = ⑥1 (radice negativa: ⑥0 ≤ 0 per %s ≤ T ≤ %s)
+⑥0 = ⑥1 (positive root: ⑥0 ≥ 0 for %s ≤ T ≤ %s)	⑥0 = ⑥1 (radice positiva: ⑥0 ≥ 0 per %s ≤ T ≤ %s)
+⑥0 = ⑥1 (the positive root; the range of T decides: give For T from, to)	⑥0 = ⑥1 (la radice positiva; decide l'intervallo di T: dare Per T da, a)
+⑥0 = ⑥1 + n×⑥2 (n whole)	⑥0 = ⑥1 + n×⑥2 (n intero)
+⑥0 = ⑥1 + ⑥2n (n whole)	⑥0 = ⑥1 + ⑥2n (n intero)
+⑥0 = ⑥1: both roots (⑥0 changes sign for %s ≤ T ≤ %s)	⑥0 = ⑥1: entrambe le radici (⑥0 cambia segno per %s ≤ T ≤ %s)
+⑥0<0 (given), so ⑥1<0: dividing turns the sign round	⑥0<0 (dato), quindi ⑥1<0: dividendo il segno si inverte
+⑥0<0 (given), so ⑥1>0: divide by it	⑥0<0 (dato), quindi ⑥1>0: dividere per esso
+⑥0>0 (given), so ⑥1<0: dividing turns the sign round	⑥0>0 (dato), quindi ⑥1<0: dividendo il segno si inverte
+⑥0>0 (given), so ⑥1>0: divide by it	⑥0>0 (dato), quindi ⑥1>0: dividere per esso
