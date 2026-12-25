@@ -39,6 +39,7 @@ void mpy_draw_text(int x, int y, char const *s, uint16_t c, int z) {}
 void mpy_draw_show(void) {}
 void mpy_draw_clear(void) {}
 int mpy_draw_key(void) { return 0; }
+char const *mpy_app_numpy(void) { return getenv("PY_NONUMPY") ? "It isn't installed" : NULL; }
 bool mpy_fs_closed(char const *p) { return false; }
 int main(int c, char **v)
 {

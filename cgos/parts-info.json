@@ -39,6 +39,15 @@
    "required": false,
    "needs": []
   },
+  "CGNUMPY.CGP": {
+   "title": "Python: numpy",
+   "about": "numpy, and scipy's optimize and integrate, for scripts in the Python app (CG100+ extras on)",
+   "default": true,
+   "required": false,
+   "needs": [
+    "CGPYTHON.CGP"
+   ]
+  },
   "CGBIO.CGP": {
    "title": "Biology",
    "about": "Biology on HOME: AQA A-level (7402)",

@@ -135,6 +135,7 @@ void py_stop(void)
     stack = NULL;
     PART_FORGET(python);
     PART_FORGET(pyplus);
+    PART_FORGET(numpy);
     free(canvas);
     canvas = NULL;
     py_waiting = py_drawn = false;
@@ -229,6 +230,18 @@ int py_app_call(int (*f)(void))
     want = W_CALL;
     to_app();
     return w_n;
+}
+/* V210NUMPY: (its arrays point into it, so it can't go while the interpreter has any) */
+static int numpy_open(void)
+{
+    int why = PART_OPEN(numpy);
+    if(!why) PART_HOLD(numpy);
+    return why;
+}
+char const *mpy_app_numpy(void)
+{
+    int why = py_app_call(numpy_open);
+    return why ? part_why(why) : NULL;
 }
 bool mpy_app_dir(char const *name)
 {
