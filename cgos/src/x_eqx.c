@@ -51,6 +51,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include "coldstr.h"
 #include "cs.h"              /* dm_run */
 #include "parts.h"
+#include "de.h"
 #include <stddef.h>
 #include "txtadd.h"
 extern char working_title[48];
@@ -5778,10 +5779,12 @@ bool xq_run(int k, void (*behind)(void))
     }
     if(k == 6) {
         /* HOMES3 */
-        static popitem_t const it[3] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 } };
-        int r = popup_list("Differential Equation", it, 3, last_d, behind);
+        static popitem_t const it[4] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 },
+            { "Slope Field, Phase Plane", NULL, 0 } };          /* V210DE: drawn (de.c), a part of its own */
+        int r = popup_list("Differential Equation", it, PART_THERE(diff) ? 4 : 3, last_d, behind);
         if(r < 0) return false;
         last_d = r;
+        if(r == 3) return de_open(0, behind);
         return run_form(X_DE1 + r);
     }
     static popitem_t const it[4] = { { "Sign Change", NULL, 0 }, { "Newton-Raphson", NULL, 0 },
