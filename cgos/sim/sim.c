@@ -1804,6 +1804,7 @@ static int sim_key(void)
 
 /* V110FMPURE: --solve's rows as text */
 #include "x_solve.h"
+#include "simdoc.h"
 static void solve_line(expr_t *e, bool blue)
 {
     char t[900] = "";
@@ -2241,6 +2242,7 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 2 && !strncmp(argv[1], "--doc", 5) && dc_read) return doc_cli(argc, argv);     /* V210DOC: simdoc.h */
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
            (one result per line, as Calculate would show them; errors as text) */

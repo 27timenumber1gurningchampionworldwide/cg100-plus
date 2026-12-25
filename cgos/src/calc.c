@@ -36,6 +36,8 @@
 #include "bigint.h"
 #include "settings.h"
 #include "vars.h"
+#include "parts.h"
+#include "doc.h"
 #include "cas.h"
 #include "fn_dist.h"
 #include "matrix.h"
@@ -3201,16 +3203,25 @@ os_next_t calc_run(void)
                 /* V1SOLVE: Solve a Question (x_eqx.c) after Expansions: every other item keeps its place from the
                    top (DOWN x5 Integration Methods) and from the bottom (UP UP Show That) */
                 { "Integration Methods", NULL, 0 }, { "Expansions", NULL, 0 }, { "Solve a Question", NULL, 0 },
-                { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 } };
+                { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 },
+                { "Copy to Document", NULL, 0 } };      /* V210DOC: doc.c; shown after Solve a Question */
             /* HOMES4: Complex Series in a+bi only; c is the item's index in items[] */
-            popitem_t it[12];
-            int n = 0, id[12];
-            for(int i = 0; i < 12 && os_extras; i++) if(i != 10 || ev_complex == 1) { id[n] = i; it[n++] = items[i]; }
+            popitem_t it[13];
+            int n = 0, id[13];
+            bool const doc = os_extras && PART_THERE(docs) && (nhist > 0 || !m2_empty(line));
+            for(int i = 0; i < 12 && os_extras; i++) {
+                if(i != 10 || ev_complex == 1) { id[n] = i; it[n++] = items[i]; }
+                if(i == 7 && doc) { id[n] = 12; it[n++] = items[12]; }
+            }
             /* NOV1FIX1: the answer the grey row "TOOLS: Working" is under: the list opens on Show Working */
             int at = os_extras && nhist > 0 && hist[menu_entry()].nwork > 0 ? 4 : 0;
             int c = os_extras ? calc_popup_at("Tools", it, n, at) : calc_popup("Tools", items, 4);
             if(c >= 0 && os_extras) c = id[c];
             if(c == 11 && os_extras) { help_run(); continue; }
+            if(c == 12) {
+                if(PART_READY(docs, draw_behind)) doc_add((sel >= 0 || edit >= 0 || m2_empty(line)) && nhist > 0 ? hist[menu_entry()].expr : line, draw_behind);
+                continue;
+            }
             if(c == 7 && os_extras) {
                 if(xq_solve(draw_behind)) { mod = MOD_NONE; hist_save(); return GO_HOME; }
                 continue;

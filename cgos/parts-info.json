@@ -126,6 +126,13 @@
    "default": true,
    "required": false,
    "needs": []
+  },
+  "CGDOCS.CGP": {
+   "title": "Documents",
+   "about": "My files: notes with sums, equations, graphs and tables that work themselves out again when a number changes",
+   "default": true,
+   "required": false,
+   "needs": []
   }
  },
  "in_place": {
