@@ -7,6 +7,7 @@
    Keys: UP / DOWN a row, PGUP / PGDOWN a page, LEFT / RIGHT the part before /
    after, BACK, AC or EXE close. V1ONB: OK opens the welcome tour (onboard.c). */
 #include "os.h"
+#include "lang.h"
 #include "osfont.h"
 #include "catalog.h"
 #include "help.h"
@@ -148,7 +149,8 @@ static char const *const help_page[] = {
 /* body text: one row group per sentence, without its full stop (the menu font's is a wide cell) */
 static void body(char const *s)
 {
-    char part[200];
+    char part[200], own[640];
+    if(lang_cur) { snprintf(own, sizeof own, "%s", TR(s)); s = own; }      /* (whole: its sentences may come in another order) */
     while(*s) {
         int n = 0;
         while(s[n] && !(s[n] == '.' && (s[n + 1] == ' ' || !s[n + 1])) && n < (int)sizeof part - 1) n++;
@@ -176,7 +178,7 @@ static void build(void)
             char sig[80], line[160];
             char const *name;
             for(int k = 0; cat_help_command(k, sig, sizeof sig, &name); k++) {
-                snprintf(line, sizeof line, "%s%s%s", sig, name ? "  " : "", name ? name : "");
+                snprintf(line, sizeof line, "%s%s%s", sig, name ? "  " : "", name ? TR(name) : "");
                 add(line, H_BODY);
             }
             continue;

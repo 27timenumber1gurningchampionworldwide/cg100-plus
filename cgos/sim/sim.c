@@ -22,11 +22,44 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <stdint.h>
 #include <setjmp.h>
 #include <math.h>
 static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
+/* V200LANGTEXT: where this program is: the languages' files (tools/langpack.py) lie beside it, SIM_LANGDIR: elsewhere */
+char const *sim_own_dir(void)
+{
+    static char d[400];
+    if(!d[0]) {
+        ssize_t n = readlink("/proc/self/exe", d, sizeof d - 1);
+        d[n > 0 ? n : 0] = 0;
+        char *s = strrchr(d, '/');
+        if(s) *s = 0;
+    }
+    return d;
+}
+/* unlz.S for the PC (lib/host/lzpack.c says how it is packed) */
+int unlz(uint8_t *out, uint8_t const *z, int n)
+{
+    uint8_t *o = out;
+    uint8_t const *e = z + n;
+    unsigned off = 0;
+    while(1) {
+        unsigned t = *z++, l = t >> 6, c = t & 7;
+        if(l == 3) { while(*z == 255) { l += 255; z++; } l += *z++; }
+        while(l--) *o++ = *z++;
+        if(z >= e) return (int)(o - out);
+        if(c >= 4) { off = (z[0] | z[1] << 8) + ((c - 4) << 16) + 1; z += 2; }
+        else if(c) off = *z++ + ((c - 1) << 8) + 1;
+        l = t >> 3 & 7;
+        if(l == 7) { while(*z == 255) { l += 255; z++; } l += *z++; }
+        for(l += c >= 4 ? 3 : 2; l--; o++) *o = o[-(int)off];
+    }
+}
+
 /* V200LANG: SIM_LANGLOG=1: each text drawn, "LANG app x y font width-in-English width|English|as drawn" */
 void sim_lang_log(int x, int y, int font, char const *en, char const *t)
 {

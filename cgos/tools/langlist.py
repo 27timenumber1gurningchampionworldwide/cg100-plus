@@ -48,6 +48,29 @@ def c_text(lit):
     return ''.join(out)
 
 
+MACRO = re.compile(r'^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)[ \t]+((?:"(?:\\.|[^"\\])*"|[A-Z_]\w*|[ \t])+)(?:[ \t]*/\*.*)?$', re.M)
+_macros = None
+
+
+def macros():
+    """{name: the literals it stands for} of every #define that is only strings (S_X: a times sign): between two literals its text counts"""
+    global _macros
+    if _macros is None:
+        raw = {}
+        for f in sorted(os.listdir(SRC)):
+            if f.endswith(('.c', '.h', '.inc')) and not SKIP.search(f):
+                for m in MACRO.finditer(open(os.path.join(SRC, f), encoding='latin-1').read()):
+                    if '"' in m[2]: raw[(f, m[1])] = m[2]; raw.setdefault(m[1], m[2])
+        _macros = raw
+    return _macros
+
+
+def macro(f, name, deep=0):
+    t = macros().get((f, name)) or macros().get(name)
+    if t is None or deep > 4: return None
+    return ''.join(c_text(p) if p[0] == '"' else macro(f, p, deep + 1) or '' for p in re.findall(r'"(?:\\.|[^"\\])*"|\w+', t))
+
+
 def literals(path):
     """(line, text, calls it is in from the innermost out, the tokens just before) of each string; neighbours joined"""
     src = open(path, encoding='latin-1').read()
@@ -73,6 +96,14 @@ def literals(path):
                 last = [at, c_text(t), [c for c in reversed(stack) if c], prev]
                 found.append(last)
             continue
+        if t[0].isalpha() or t[0] == '_':
+            v = macro(os.path.basename(path), t)
+            if v is not None:
+                if last is not None: last[1] += v; continue
+                if not src[m.end():m.end() + 40].lstrip(' \t').startswith('('):
+                    last = [at, v, [c for c in reversed(stack) if c], prev]
+                    found.append(last)
+                    continue
         if not (last is not None and re.match(r'[A-Z_]\w*$', t) and t not in ('NULL',)):
             last = None
         if t in '([{':
@@ -105,7 +136,7 @@ def wanted(text, calls):
 def pattern(text):
     """a format as lang_own.c's pattern"""
     text = re.sub(r'%\+?[a-zA-Z]?(?:\{[^}]*\})+', '%s', text)          # %f{a+b}: sci_gcse_geo.inc works it out
-    t = re.sub(r'%%', '%', re.sub(r'%[-+ 0#]*\d*(?:\.\d+)?(?:l|ll|h|z)?([a-zA-Z])', lambda m: '%d' if m[1] in 'diu' else '%s', text))
+    t = re.sub(r'%%', '%', re.sub(r'%[-+0#]*\d*(?:\.\d+)?(?:l|ll|h|z)?([a-zA-Z])', lambda m: '%d' if m[1] in 'diu' else '%s', text))
     return re.sub(r'(%s)+', '%s', t)
 
 
@@ -133,6 +164,13 @@ def kind(text, calls, before, after):
     if inner in ('add', 'head', 'push', 'row') or len(text) > 60:
         return 'help', 'wraps'
     return 'row', '250'
+
+
+def words_only(f, line, p):
+    """words that find something, never drawn: a language's own are in lang/words.tsv (langpack.py)"""
+    if f in ('catalog.c', 'homesearch.c', 'settings.c') and re.fullmatch(r"[a-z0-9 +/'.()=^;:*-]+", p) and not re.match(r'(a|an|the|type|one) ', p) and ' or ' not in p:
+        return True
+    return re.fullmatch(r"[a-z0-9 +/'.:=^()-]+", p) and p.count(' ') >= 7 and not re.search(r' (is|are|has|have|needs?|must|do|does|there|fails|so|you) ', p + ' ')
 
 
 def casio_english():
@@ -170,11 +208,39 @@ def composed(t, casio):
     return len(parts) > 1 and all(not p or p in casio for p in parts)
 
 
+def catalog_texts():
+    """the names of the commands and of what goes in their brackets, from tools/mkcatalog.py's tables (catalog_data.h has them packed)"""
+    import ast
+    space, out = {}, []
+    names = ('SQ', 'TT', 'VT', 'HELP', 'LU', 'SG', 'OSHELP', 'ALGEBRA', 'ALG_SIGNS')
+    tree = ast.parse(open(os.path.join(HERE, 'mkcatalog.py'), encoding='utf-8').read())
+    for n in tree.body:
+        if isinstance(n, ast.Assign):
+            t = n.targets[0]
+            if (t.id if isinstance(t, ast.Name) else t.elts[0].id if isinstance(t, ast.Tuple) else '') in names:
+                exec(compile(ast.Module([n], []), 'mkcatalog.py', 'exec'), space)
+    for r in space['ALGEBRA'] + space['ALG_SIGNS']:
+        out.append((r[1] if len(r) == 3 else r[0], 'row'))
+    out += [('Algebra', 'row'), ('Calculus', 'row')]
+    for spec, _ in list(space['HELP'].values()) + list(space['OSHELP'].values()):
+        for a in filter(None, spec.split(',')):
+            p = a.lstrip('?').split(':', 2)
+            if len(p[0]) > 2 and WORD.search(p[0]) and not re.search(r"[(=/^]", p[0]):
+                out.append((p[0], 'small print'))
+            if len(p) == 3 and WORD.search(p[2]):
+                out.append((p[2], 'small print'))
+    return out
+
+
 def collect():
     casio, wide = casio_english(), widths()
     out = {}
+    for p, k in catalog_texts():
+        if casio and (p.rstrip() in casio or composed(p, casio)):
+            continue
+        out.setdefault(p, [k, '250' if k == 'row' else '-', sum(wide[ord(c)] if ord(c) < 128 else 10 for c in p) if wide else 0, []])[3].append('mkcatalog.py:1')
     for f in sorted(os.listdir(SRC)):
-        if not f.endswith(('.c', '_stats.h', '.inc')) or f.startswith('lang_') or SKIP.search(f):     # (x_solve_stats.h, x_ecalc.inc, sci_gcse_num.inc: parts of .c files)
+        if not (f.endswith(('.c', '.inc')) or re.match(r'x_\w+\.h$', f)) or f.startswith('lang_') or SKIP.search(f):     # (x_solve_stats.h, x_ecalc.inc, sci_gcse_num.inc: parts of .c files)
             continue
         path = os.path.join(SRC, f)
         lines = open(path, encoding='latin-1').read().split('\n')
@@ -182,24 +248,38 @@ def collect():
             pieces = [text]
             if text.count('\n') >= 1 and max(map(len, text.split('\n'))) < 26 and 'popup_message' not in ''.join(calls[:1]):
                 pieces = text.split('\n')           # a setting's choices
-            elif text.count('|') and (f in ('x_eqx.c', 'x_eqx_stats.h', 'x_basen.c', 'x_solve.c') or re.match(r'cs(_\w+)?\.c$', f)):
-                pieces = text.split('|')            # a form's choices
-            if '\0' in text and f.startswith('sci_gcse'):
+            elif text.count('|') and not re.search(r'\|[^|]{0,4}\||\|\w[^|]{0,8}\|(?=[<>= ])', text):        # (|x| is maths)
+                pieces = [p.strip('!') if f.startswith('sci_') else p for p in text.split('|')]            # a form's choices, a note's sentences
+            if '\0' in text and (f.startswith('sci_gcse') or f == 'homesearch.c'):
                 pieces = text.split('\0')          # g_fail: a refusal's two lines
             for p in pieces:
                 if not wanted(p, calls):
                     continue
-                p = pattern(re.sub(r'\x1d(\d+)?\x1d', '', p)) if re.search(r'printf|status_text|cat', ''.join(calls[:1])) or '%' in p else p
+                if f == 'x_statnotes.c':
+                    p = p.lstrip('#~+')
+                p = p if f == 'x_statnotes.c' and re.search(r'%[1-6]|%%', p) else pattern(re.sub(r'\x1d(\d+)?\x1d', '', p)) if re.search(r'printf|status_text|cat', ''.join(calls[:1])) or '%' in p else p
                 p = re.sub(r'\x1d(\d+)?\x1d', '', p)
+                if f == 'help.c':
+                    p = p.lstrip('#')
                 if p[:1] == '=' and f == 'settings.c':       # an option's short name ("Normal=Norm"), cut off by LANG_ID
                     p = p[1:]
                 if casio and (p.rstrip() in casio or composed(p, casio)):
+                    continue
+                if not (calls and calls[0] in ('TR', 'snprintf')) and words_only(f, line, p):
                     continue
                 k, room = kind(p, calls, before, ' '.join(lines[line - 1:line + 1])[:240])
                 if k == 'search words' or re.fullmatch(r'[a-z0-9 ]+', p) and ' ' in p and f in ('homesearch.c', 'settings.c'):
                     k, room = 'search words', '-'
                 w = sum(wide[ord(c)] if ord(c) < 128 else 10 for c in p) if wide else 0
                 out.setdefault(p, [k, room, w, []])[3].append('%s:%d' % (f, line))
+    try:            # texts put together from pieces, where the pieces alone would not be found
+        for i, l in enumerate(open(os.path.join(HERE, '../lang/extra.txt'), encoding='utf-8')):
+            import langpack
+            p = langpack.casio(l.rstrip('\n')).decode('latin-1') if l[0] != '#' else ''
+            if p and p not in out:
+                out[p] = ['row', '250', sum(wide[ord(c)] if ord(c) < 128 else 10 for c in p) if wide else 0, ['lang/extra.txt:%d' % (i + 1)]]
+    except OSError:
+        pass
     return casio is not None, out
 
 

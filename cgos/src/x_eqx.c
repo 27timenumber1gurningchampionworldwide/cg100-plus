@@ -2844,8 +2844,8 @@ static bool enter(int first)
 /* Distribution's panel: five lines over an OK row; UP and DOWN move a line */
 static void descriptions(void)
 {
-    enum { DLINES = 68 };                   /* (16 fields: a space, a name and two lines each) */
-    char (*text)[48] = malloc(DLINES * sizeof *text);
+    enum { DLINES = 84, DWIDE = 80 };       /* (16 fields: a space, a name and two lines each; a translation: three) */
+    char (*text)[DWIDE] = malloc(DLINES * sizeof *text);
     if(!text) return;
     bool fur = which == X_SOLVE && solve_t >= XS_FZ && solve_t <= XS_MSAY;     /* V110FMMECH: each one under its field's name, from the field it is on */
     int n = 0, top = 0;
@@ -2864,13 +2864,11 @@ static void descriptions(void)
             if(strncmp(d, text[n], k) || d[k] != ':') { strcpy(text[n] + k, ":"); n++; }
         }
         while(*d && n < DLINES) {
-            char const *nl = lang_break(d);
-            size_t len = nl ? (size_t)(nl - d) : strlen(d);
-            if(len > 47) len = 47;
-            memcpy(text[n], d, len);
+            char const *at = d;
+            int len = lang_line(at, OSF_MENU, 304, &d);     /* (V200LANGTEXT: a translation is cut where it fits) */
+            if(len > DWIDE - 1) len = DWIDE - 1;
+            memcpy(text[n], at, (size_t)len);
             text[n++][len] = 0;
-            d += len + (nl ? 1 : 0);
-            if(!nl) break;
         }
     }
     if(top > n - 5) top = n > 5 ? n - 5 : 0;

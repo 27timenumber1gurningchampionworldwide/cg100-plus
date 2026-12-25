@@ -101,7 +101,8 @@ static uint32_t hash(char const *s, int n)
 
 static bool lang_load(int l)
 {
-    if(l == LANG_EN) { lang_cur = LANG_EN; free(slots); slots = NULL; return true; }
+    lang_own_forget();
+    if(l == LANG_EN) { lang_cur = LANG_EN; free(slots); slots = NULL; lang_own_load(l); return true; }
     if(!lang_known()) return false;
     pack_at(&en_pack, en_place());
     if(!slots) {
@@ -117,6 +118,7 @@ static bool lang_load(int l)
     }
     pack_at(&tr_pack, place_of(l));
     lang_cur = (uint8_t)l;
+    lang_own_load(l);                   /* (V200LANGTEXT: without its file CG100+'s own texts are in English) */
     return true;
 }
 
@@ -198,7 +200,13 @@ static int chars(char const *s, int n)
 /* s, n bytes, with its translation's spaces at the end gone; spaces round it kept */
 static char const *part(char const *s, int n, int *len)
 {
-    char const *t = n ? in_table(s, n, 0) : NULL;
+    char const *t = n > 0 ? in_table(s, n, 0) : NULL;
+    if(!t && n > 0 && n < MADE) {           /* (V200LANGTEXT: or ours) */
+        char w[MADE];
+        memcpy(w, s, (size_t)n);
+        w[n] = 0;
+        t = lang_own(w, lang_cur);
+    }
     if(t) *len = trimmed(t);
     return t;
 }
@@ -245,6 +253,21 @@ static char const *composed(char const *s)
     put(o, at, tv, (int)strlen(tv));
     return o;
 }
+
+char const *lang_words(char const *s)
+{
+    int run = 0, most = 0;
+    for(char const *p = s; *p; p++) {
+        uint8_t c = (uint8_t)*p;
+        if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && p[1]) { p++; run = 0; continue; }
+        run = c >= 'a' && c <= 'z' ? run + 1 : 0;
+        if(run > most) most = run;
+        if(c == '(' && p > s && p[-1] >= 'a' && p[-1] <= 'z') return s;      /* (a command) */
+    }
+    return most < 3 || (most == 3 && strlen(s) < 5) ? s : TR(s);
+}
+
+char const *lang_os_word(char const *s) { int n = trimmed(s); return n ? in_table(s, n, 0) : NULL; }
 
 char const *lang_find(char const *s)
 {
@@ -313,6 +336,23 @@ char const *lang_break(char const *s)
         if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && s[1]) s++;
     }
     return NULL;
+}
+
+int lang_line(char const *s, osfont_t font, int w, char const **next)
+{
+    int n = 0, sp = 0;
+    char t[200];
+    for(; s[n] && s[n] != '\n' && n < (int)sizeof t - 3; ) {
+        uint8_t c = (uint8_t)s[n];
+        int l = (c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && s[n + 1] ? 2 : 1;
+        if(c == ' ') sp = n;
+        memcpy(t + n, s + n, (size_t)l);
+        t[n + l] = 0;
+        if(lang_cur && c != ' ' && sp && os_text_raw_width(font, t) > w) { n = sp; break; }
+        n += l;
+    }
+    *next = s + n + (s[n] == ' ' || s[n] == '\n');
+    return n;
 }
 
 //--- The setting ------------------------------------------------------------------------

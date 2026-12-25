@@ -26,6 +26,8 @@ extern uint8_t lang_cur;                /* the language on show */
 /* The text in the current language (s itself: English, or no translation). The result is in flash or static: it
    lasts until 8 more calls */
 char const *lang_find(char const *s);
+/* For what goes into a formula's line: s in the language if it is words, as it is if it is maths ("sin(", "x=") */
+char const *lang_words(char const *s);
 static inline char const *TR(char const *s) { return lang_cur || *s == '\x1d' ? lang_find(s) : s; }
 
 /* Which of equal English texts is meant, for what is drawn now (popup.c): the pages every app has, which have numbers
@@ -47,8 +49,12 @@ void lang_choose(int l);
 void lang_start(bool fresh);            /* after the settings are read (fresh: a new CG100+) */
 int lang_os(void);                      /* the OS's own language, -1 unknown */
 
-/* V200LANGTEXT: CG100+'s own words. NULL: none (yet) */
+/* V200LANGTEXT: CG100+'s own words, from the language's file (lang_own.c). NULL: none (yet) */
 char const *lang_own(char const *en, int lang);
+bool lang_own_load(int l);              /* false: no file, or not a whole one */
+bool lang_own_there(void);
+void lang_own_forget(void);
+char const *lang_os_word(char const *s);        /* the OS's word for s, NULL: it has none */
 
 /* A translated text of several lines: the OS's line before (-1) or after (1) en's own that English leaves empty, or NULL;
    and where a text's first line ends ('\n'), or NULL: strchr would stop inside an e acute */
@@ -56,6 +62,9 @@ char const *lang_beside(char const *en, int step);
 char const *lang_after(char const *en, int step);      /* the text step after en's in the OS's table, in the language */
 char const *lang_english(void);                         /* the English of the text lang_after gave */
 char const *lang_break(char const *s);
+/* A translation has no line feeds where the English one has them: how many bytes of s go on a line w pixels wide (cut at
+   a space), *next: where the next line begins. English texts: up to their line feed, as they were cut */
+int lang_line(char const *s, osfont_t font, int w, char const **next);
 char const *lang_decimal(void);         /* "Decimal" on FORMAT's row */
 
 /* Pictures with words in them (tab bars, the status bar, buttons, HOME): the words again, in the language */

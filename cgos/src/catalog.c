@@ -265,10 +265,10 @@ static void signature(int h, char *out, int size, int arg, int *a0, int *a1, int
     while(*s && n < size - 8) { out[n++] = *s; if(*s++ == '(') break; }
     for(int i = 0; i < na && n < size - 8; i++) {
         char const *sep = !i ? "" : words ? ", " : ",";
-        if(words && a[i].opt && !opt) { sep = !i ? "if you like: " : words > 1 ? ", then, if you like: " : ", if you like: "; opt = true; }
+        if(words && a[i].opt && !opt) { sep = TR(!i ? "if you like: " : words > 1 ? ", then, if you like: " : ", if you like: "); opt = true; }
         while(*sep && n < size - 8) out[n++] = *sep++;
         if(i == arg) o0 = n;
-        for(char const *p = a[i].name; *p && n < size - 8; ) out[n++] = *p++;
+        for(char const *p = TR(a[i].name); *p && n < size - 8; ) out[n++] = *p++;
         if(i == arg) o1 = n;
     }
     if(more && n < size - 8) { char const *m = words ? ", ..." : ",..."; while(*m) out[n++] = *m++; }
@@ -294,6 +294,7 @@ static void note_text(char const *n, char *out, int size)
     if(!strcmp(n, "@F")) snprintf(out, size, "0 (in %s now)", unit[u]);
     else if(!strcmp(n, "@T")) snprintf(out, size, "%s (in %s now)", turn[u], unit[u]);
     else snprintf(out, size, "%s", n);
+    if(lang_cur) { char const *t = TR(out); if(t != out) snprintf(out, size, "%s", t); }
 }
 
 /* UX6: the font a hint row fits in: the menu font, else the condensed one (plain
@@ -404,14 +405,14 @@ void cat_hint_draw(int h, int arg, int x0, int y0, int w)
     char const *name = item_name(cat_help_item[h]);
     if(arg < na) {
         cat_arg_t const *g = &a[arg];
-        char const *type = cat_type_text(g->type);
+        char const *type = TR(cat_type_text(g->type)), *what = TR(g->name);
         bool list = g->type == 'p' || g->type == 'c' || g->type == 'l' || g->type == 'm';
         note_text(g->note, note, sizeof note);
-        if(list && note[0]) snprintf(t, sizeof t, "%s: %s%s", g->name, note, strchr(type, ','));
+        if(list && note[0]) snprintf(t, sizeof t, "%s: %s%s", what, note, strchr(type, ',') ? strchr(type, ',') : "");
         else {
-            snprintf(t, sizeof t, "%s: %s%s", g->name, note[0] ? note : type, g->opt ? " (can leave out)" : "");
+            snprintf(t, sizeof t, "%s: %s%s", what, note[0] ? note : type, g->opt ? TR(" (can leave out)") : "");
             if(g->opt && hint_font(t, w - 6) < 0)        /* no room for the words: the first row says it */
-                snprintf(t, sizeof t, "%s: %s", g->name, note[0] ? note : type);
+                snprintf(t, sizeof t, "%s: %s", what, note[0] ? note : type);
         }
     }
     else if(more) snprintf(t, sizeof t, "%s", name ? name : "");

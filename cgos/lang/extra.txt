@@ -1,0 +1,150 @@
+# Texts CG100+ puts together from pieces, for tools/langlist.py: one a line
+Quotient rule
+Length %s
+Gradient of both
+Distance from %s
+Midpoint
+prime
+%s, prime
+Start amount
+reflex
+%s, obtuse
+%s, acute
+%s, reflex
+%s, tangent at %s
+%s years
+Part 1
+Part 2
+Part 1 (circle)
+Part 2 (circle)
+Part 1 (area)
+Part 2 (area)
+circle
+area
+Integration (+ constant)
+Values
+at %s
+(Line)
+(days)
+(empty)
+Find %s
+1st higher
+Two equations for %s and %s
+H0: median = %s
+H1: median ≠ %s
+%s (acute)
+%s (obtuse)
+C acute
+C obtuse
+Max volume
+Min area
+Conditional
+At rest
+(about a standard deviation or more)
+half = %s
+tangent at %s
+0 (in %s now)
+%s (in %s now)
+degrees
+radians
+gradians
+1 failure, then a success
+%s failures, then a success
+%s% decrease
+%s% increase
+2+ picks without replacement
+%s above i
+%s below i
+%s: mass %s at (%s)
+%s triangles, each %s
+= [%s] from %s to %s
+[%s] from %s to %s
+A, B: any constants
+A=%s (stored)
+About 95% is within 2σ: %s to %s
+Angle between the tangents
+Angle with -i: %s above
+Angle with -i: %s below
+B(%s, %s): mean np = %s, variance np(1-p) = %s
+Back at that height
+Backlight %s, dimmed %s of the time
+CPU awake: no data yet
+CPU awake %s% of the time on battery
+Bearing (i east, j north)
+Behind, m₂
+Front, m₁
+Rising, m₂
+Falling, m₁
+Changes its bend (inflection) at μ-σ=%s and μ+σ=%s
+Check P(X<x₁), P(X<x₂)
+Needs σ>0: check P(X<x₁), P(X<x₂)
+P(X>x₂) must be between 0 and 1
+Each hour off: not enough data yet
+Each hour on: not enough data yet
+Each hour off: reading up %s
+Each hour on: reading down %s
+In one
+Its direction is at right angles to the radius: %s to the horizontal
+Line 1 gradient
+Line 2 gradient
+Line 1 meets the x-axis at
+Line 1 meets the y-axis at
+Line 2 meets the x-axis at
+Line 2 meets the y-axis at
+Meets the x-axis at
+Meets the y-axis at
+Multiple of %s
+N even, N = 2M: %s
+N odd, N = 2M + 1: %s
+No readings yet: one is taken every 5 minutes while on
+No readings: this OS's battery reading is not known
+%s: %s in front of
+On all 5
+On the line too
+Positive x-axis
+Proportional, increasing (K>0): dN/dT=KN
+Proportional, decreasing (K>0): dN/dT=−KN
+Perimeter
+Size of %s
+So angle ABC = 90°, and the angle in a semicircle is 90°
+So the point is outside the circle
+Speeding up steadily
+Sum Sₙ doesn't fit\nthe series
+Tries
+The range is for %s < x < %s
+The y-direction makes %s with the vertical, the x-direction %s
+T₁ is %s% more than T₂
+T₁ is %s% less than T₂
+Use sec²=1+tan²
+Use tan²=sec²-1, sec=1/cos
+Use cosec²=1+cot², cot=1/tan
+Use cot²=cosec²-1, cosec=1/sin
+With a letter, type\n3 terms
+X is %s to %s: %s values, each %s
+[%s] = LT①-1③   (speed)
+speed
+mass
+force
+time
+mean
+its total
+their sum
+P(X only)
+P(Y only)
+P(Z only)
+P(none)
+Var(mean)
+E(mean)
+against distance from (%s)
+as the derivative of %s
+dy/dx = 0 at no point of the curve: no stationary points
+f(%s)=0 for every %s, so (%s) is a factor for all values of %s
+x acute, so sin x > 0
+sin(half the angle)
+fog
+to the ceiling
+%s to the ceiling
+%s to the horizontal
+z-direction with vertical
+y-direction with vertical
+x-direction with vertical

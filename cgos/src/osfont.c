@@ -25,6 +25,7 @@
 uint8_t lang_cur = LANG_EN, lang_page = LANG_APP;
 bool lang_last;
 __attribute__((weak)) char const *lang_find(char const *s) { return s; }
+__attribute__((weak)) char const *lang_words(char const *s) { return s; }
 __attribute__((weak)) void lang_picture(int x, int y, bopti_image_t const *img, int left, int top, int w, int h)
 {
     (void)x; (void)y; (void)img; (void)left; (void)top; (void)w; (void)h;

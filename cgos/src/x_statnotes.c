@@ -5,6 +5,7 @@
    the Working viewer. Wording
    follows the AQA 7357 and OCR H645 mark schemes, including what they refuse:
    never "the data are Normal" (always the population), never "reduces bias" alone. */
+#include "lang.h"
 #include "os.h"
 #include "coldstr.h"
 #include "letters.h"
@@ -294,12 +295,13 @@ static void add_raw(char const *s)
 /* template id with the slots put in: "1. ..." numbered, # a heading, + and ~ plain rows */
 static void say(int id)
 {
-    char out[200];
+    char out[300];
     int o = 0;
     char const *t = tpl[id];
     if(*t == '#' || *t == '~') t++;
     else if(*t == '+') { t++; o = snprintf(out, sizeof out, "   "); }
     else o = snprintf(out, sizeof out, "%d. ", ++numbered);
+    t = TR(t);                          /* (V200LANGTEXT: with the slots in it) */
     for(; *t && o < (int)sizeof out - 1; t++) {
         if(*t == '%' && t[1] >= '1' && t[1] <= '6') {
             char const *s = slot[t[1] - '1'];
