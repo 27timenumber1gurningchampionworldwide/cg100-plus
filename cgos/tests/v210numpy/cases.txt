@@ -948,4 +948,24 @@ from numpy import *; round(sin(pi / 6), 6)
 from numpy import *; [int(3.7), float(2), abs(-2), sum([1, 2])]
 from numpy import array, linspace; array([1, 2]) * 2
 import numpy; numpy.zeros(2)
+# fft and the rest of NumWorks' names
+np.fft.fft([1, 2, 3, 4])
+np.fft.ifft(np.fft.fft([1, 2, 3, 4])).real
+np.fft.fft([1, 2, 3]).round(9)
+np.fft.fft(np.sin(np.arange(16))).round(9)
+abs(np.fft.rfft(np.cos(2 * np.pi * np.arange(8) / 8))).round(9)
+np.fft.fftfreq(5, 0.1)
+np.fft.fftfreq(4)
+np.fft.fft([1, 2, 3], 4)
+np.random.seed(1); x = np.random.rand(12); np.fft.ifft(np.fft.fft(x)).real.round(9) - x.round(9)
+import numpy.fft as f; f.fft([0, 1])
+np.compress([True, False, True], [5, 6, 7])
+np.array([5, 6, 7]).compress([0, 1, 1])
+np.zeros((2, 3)).strides
+np.array([1, 258], dtype=np.int16).tobytes()
+np.array([1.5]).tobytes()
+np.array([[1, 2], [3, 4]]).transpose()
+np.array([3, 1, 2]).argsort()
+np.array([1.0, 2.0]).size
+np.trace(np.eye(3))
 

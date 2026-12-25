@@ -37,6 +37,14 @@ char const *py_rom_file(char const *name, int *n);
 /* the names a file's text sets, for VARIABLE: the i-th into out ("f(,)"); false: no more */
 int py_names(char const *s, int n, char (*out)[40], int max);
 
+//--- py_np.c: numpy's words for CATALOG -----------------------------------------------------
+bool py_np_there(void);
+int py_np_words(py_word_t **out);       /* malloc'd (what they point to: until py_np_free); 0: no memory */
+void py_np_free(void);
+void py_np_line(int i, int y, bool sel);        /* what row i's word is, on its row */
+char const *py_np_example(int i, void (*behind)(void), int *r);        /* r: popup_list's answer */
+char const *py_np_pre(char const *pre, char const *text, int cur);      /* what goes in before the cursor, at cur in text */
+
 //--- py_run.c -------------------------------------------------------------------------------
 bool py_part(void (*behind)(void));      /* V200CORE: the interpreter is open; false: a message said why not (parts.h) */
 enum { PY_DONE, PY_INPUT };

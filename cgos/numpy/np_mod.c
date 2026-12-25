@@ -57,7 +57,7 @@ BIS(BI)
 SAME(DECL)
 #define ALSO(X) X(flatten) X(astype) X(tolist) X(fill) X(item) X(m_sort) X(solve) X(inv) X(det) X(matrix_power) X(qr) X(cholesky) X(svd) X(svdvals) X(matrix_rank) X(pinv) X(lstsq) X(cond) X(norm) \
     X(eigh) X(eigvalsh) X(eig) X(eigvals) X(r_seed) X(r_random) X(r_uniform) X(r_normal) X(r_standard_normal) X(r_exponential) X(r_poisson) X(r_binomial) X(r_randint) X(r_permutation) \
-    X(r_shuffle) X(r_choice) X(newton) X(bisect) X(brentq) X(fsolve) X(minimize_scalar) X(quad) X(simpson) X(odeint)
+    X(r_shuffle) X(r_choice) X(compress) X(tobytes) X(f_fft) X(f_ifft) X(f_rfft) X(f_fftfreq) X(newton) X(bisect) X(brentq) X(fsolve) X(minimize_scalar) X(quad) X(simpson) X(odeint)
 ALSO(DECL)
 extern mp_obj_type_t const np_poly1d_type, np_vectorize_type;
 extern mp_obj_fun_builtin_var_t const np_meshgrid_obj, np_ix_obj, np_m_reshape_obj, np_m_transpose_obj, np_rand_obj, np_randn_obj;
@@ -71,7 +71,7 @@ extern mp_obj_fun_builtin_var_t const np_meshgrid_obj, np_ix_obj, np_m_reshape_o
 static mp_rom_map_elem_t const arr_table[] = {
     ROWS(sum) ROWS(prod) ROWS(mean) ROWS(var) ROWS(std) ROWS(min) ROWS(max) ROWS(argmin) ROWS(argmax) ROWS(any) ROWS(all) ROWS(ptp) ROWS(cumsum) ROWS(cumprod) ROWS(argsort)
     ROWS(dot) ROWS(round) ROWS(clip) ROWS(copy) ROWS(ravel) ROWS(flatten) ROWS(squeeze) ROWS(swapaxes) ROWS(take) ROWS(repeat) ROWS(diagonal) ROWS(trace) ROWS(nonzero) ROWS(searchsorted)
-    ROWS(astype) ROWS(tolist) ROWS(fill) ROWS(item)
+    ROWS(astype) ROWS(tolist) ROWS(fill) ROWS(item) ROWS(compress) ROWS(tobytes)
     ROW(sort, &npo_m_sort) ROW(reshape, &np_m_reshape_obj) ROW(transpose, &np_m_transpose_obj) ROW(conj, &u_conj) ROW(conjugate, &u_conj)
 };
 static MP_DEFINE_CONST_DICT(arr_dict, arr_table);
@@ -102,6 +102,7 @@ static void arr_attr(mp_obj_t self, qstr q, mp_obj_t *dest)
     case MP_QSTR_dtype: dest[0] = MP_OBJ_FROM_PTR(&np_dtypes[0][a->dt]); return;
     case MP_QSTR_itemsize: dest[0] = MP_OBJ_NEW_SMALL_INT(np_size[a->dt]); return;
     case MP_QSTR_nbytes: dest[0] = MP_OBJ_NEW_SMALL_INT(a->n * np_size[a->dt]); return;
+    case MP_QSTR_strides: { mp_obj_t t[ND]; for(int i = 0; i < a->nd; i++) t[i] = MP_OBJ_NEW_SMALL_INT(a->st[i]); dest[0] = mp_obj_new_tuple(a->nd, t); return; }
     case MP_QSTR_T: { arr_t *v = np_view(a); for(int i = 0; i < a->nd; i++) { v->sh[i] = a->sh[a->nd - 1 - i]; v->st[i] = a->st[a->nd - 1 - i]; } dest[0] = OBJ(v); return; }
     case MP_QSTR_flat: dest[0] = OBJ(np_reshape(a, 1, (int[]){ a->n })); return;
     case MP_QSTR_real: case MP_QSTR_imag:
@@ -129,6 +130,10 @@ static mp_rom_map_elem_t const linalg_table[] = {
 };
 static MP_DEFINE_CONST_DICT(linalg_dict, linalg_table);
 static mp_obj_module_t const linalg_mod = { { &mp_type_module }, (mp_obj_dict_t *)&linalg_dict };
+
+static mp_rom_map_elem_t const fft_table[] = { NAME(MP_QSTR_numpy_dot_fft) ROW(fft, &npo_f_fft) ROW(ifft, &npo_f_ifft) ROW(rfft, &npo_f_rfft) ROW(fftfreq, &npo_f_fftfreq) };
+static MP_DEFINE_CONST_DICT(fft_dict, fft_table);
+static mp_obj_module_t const fft_mod = { { &mp_type_module }, (mp_obj_dict_t *)&fft_dict };
 
 /* default_rng(): an object with the module's functions; its names are other ones for three */
 extern mp_obj_type_t const rng_type;
@@ -168,7 +173,7 @@ static num_t const n_pi = { { &mp_type_float }, M_PI }, n_e = { { &mp_type_float
 static mp_rom_map_elem_t const numpy_table[] = {
     NAME(MP_QSTR_numpy)
     ROW(ndarray, &np_arr_type) ROW(dtype, &np_dtype_type) ROW(poly1d, &np_poly1d_type) ROW(vectorize, &np_vectorize_type) ROW(meshgrid, &np_meshgrid_obj) ROW(ix_, &np_ix_obj)
-    ROW(linalg, &linalg_mod) ROW(random, &random_mod)
+    ROW(linalg, &linalg_mod) ROW(random, &random_mod) ROW(fft, &fft_mod) ROWS(compress)
     ROW(pi, &n_pi) ROW(e, &n_e) ROW(inf, &n_inf) ROW(nan, &n_nan) ROW(euler_gamma, &n_gamma)
     { MP_ROM_QSTR(MP_QSTR_newaxis), MP_ROM_NONE },
     TYPE_ROW(bool_, T_BOOL) TYPE_ROW(bool, T_BOOL) TYPE_ROW(int8, T_I8) TYPE_ROW(uint8, T_U8) TYPE_ROW(int16, T_I16) TYPE_ROW(uint16, T_U16) TYPE_ROW(int32, T_I32) TYPE_ROW(uint32, T_U32)

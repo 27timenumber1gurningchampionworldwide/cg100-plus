@@ -11,6 +11,7 @@
 #define mpy129_line mpy_line
 #define mpy129_syntax_ok mpy_syntax_ok
 #define mpy129_poll() ((void)0)
+#define mpy129_np_word(i, l, e) ((char const *)0)
 #else
 bool mpy129_start(void);
 void mpy129_stop(void);
@@ -18,6 +19,9 @@ bool mpy129_running(void);
 bool mpy129_line(char const *line);
 bool mpy129_syntax_ok(char const *s, int n);
 #endif
+
+/* numpy's words for CATALOG (npwords.c); NULL: no more */
+char const *mpy129_np_word(int i, char const **line, char const **example);
 
 //--- from the app, for this one only ------------------------------------------------------------
 uint32_t mpy_app_clock(void);           /* the calculator's clock: seconds since 1 Jan 2000 */

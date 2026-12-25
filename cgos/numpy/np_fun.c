@@ -934,3 +934,23 @@ NPF(nan_to_num, NPQ(nan_to_num), 1, NPQ(x), NPQ(nan))
     }
     return np_ret(x);
 }
+
+NPF(compress, NPQ(compress), 2, NPQ(condition), NPQ(a), NPQ(axis))
+{
+    /* (as a method the array comes first) */
+    int m = IS_ARR(a[0]) && ARR(a[0])->dt != T_BOOL;
+    arr_t *c = np_flat(np_array(a[m], T_BOOL), -1), *x = np_array(a[!m], -1);
+    if(!GIVEN(a[2])) x = np_reshape(x, 1, (int[]){ x->n });
+    mp_obj_t q[3] = { OBJ(x), OBJ(np_nonzero1(c)), GIVEN(a[2]) ? a[2] : MP_OBJ_NEW_SMALL_INT(0) };
+    return npo_take.fn(q);
+}
+/* (the calculator has the high byte first, a PC the low one: here as on a PC) */
+NPF(tobytes, NPQ(tobytes), 1, NPQ(a))
+{
+    arr_t *x = np_flat(np_array(a[0], -1), -1);
+    int size = np_size[x->dt], one = x->dt == T_C128 ? 8 : size;
+    vstr_t v;
+    vstr_init_len(&v, (size_t)x->n * size);
+    for(int i = 0; i < x->n * size; i++) v.buf[i] = x->p[MP_ENDIANNESS_LITTLE ? i : i / one * one + one - 1 - i % one];
+    return mp_obj_new_bytes_from_vstr(&v);
+}

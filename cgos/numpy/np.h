@@ -13,6 +13,7 @@
 #ifndef M_PI                            /* (fxlibc has none) */
 #define M_PI 3.14159265358979323846
 #define M_E 2.7182818284590452354
+#define M_SQRT1_2 0.70710678118654752440
 #define M_LN2 0.69314718055994530942
 #define M_LN10 2.30258509299404568402
 #endif

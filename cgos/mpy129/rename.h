@@ -735,6 +735,7 @@
 #define npo_cholesky p29_npo_cholesky
 #define npo_clip p29_npo_clip
 #define npo_column_stack p29_npo_column_stack
+#define npo_compress p29_npo_compress
 #define npo_concatenate p29_npo_concatenate
 #define npo_cond p29_npo_cond
 #define npo_convolve p29_npo_convolve
@@ -759,6 +760,10 @@
 #define npo_eigvalsh p29_npo_eigvalsh
 #define npo_expand_dims p29_npo_expand_dims
 #define npo_eye p29_npo_eye
+#define npo_f_fft p29_npo_f_fft
+#define npo_f_fftfreq p29_npo_f_fftfreq
+#define npo_f_ifft p29_npo_f_ifft
+#define npo_f_rfft p29_npo_f_rfft
 #define npo_fill p29_npo_fill
 #define npo_flatnonzero p29_npo_flatnonzero
 #define npo_flatten p29_npo_flatten
@@ -867,6 +872,7 @@
 #define npo_swapaxes p29_npo_swapaxes
 #define npo_take p29_npo_take
 #define npo_tile p29_npo_tile
+#define npo_tobytes p29_npo_tobytes
 #define npo_tolist p29_npo_tolist
 #define npo_trace p29_npo_trace
 #define npo_transpose p29_npo_transpose
