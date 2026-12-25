@@ -2241,6 +2241,10 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 2 && !strcmp(argv[1], "--cw")) {              /* V210CAS: lines for the CAS app, from a file (cw_type.c) */
+        extern int cw_batch(char const *path);
+        return cw_batch(argv[2]);
+    }
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
            (one result per line, as Calculate would show them; errors as text) */

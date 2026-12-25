@@ -288,6 +288,7 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
 
 bool giac_on(void) { see(); return !failed && giac_file_there(); }
 bool giac_used(void) { return giac_mem[1] != 0; }
+uint32_t giac_starts(void) { return giac_mem[10]; }
 int giac_state(void)
 {
     see();
@@ -305,6 +306,7 @@ int giac_state(void)
 #else       /* the simulator: giac is linked into it (sim-giac, CG_GIAC) or it is not there. SIM_NOPART=giac: not there, as parts.c's others */
 void giac_new_files(void) { }
 void giac_halt(void) { }
+uint32_t giac_starts(void) { return 1; }
 #if defined CG_GIAC && CG_GIAC
 bool giac_used(void) { return true; }
 #include "giac_cg.h"
