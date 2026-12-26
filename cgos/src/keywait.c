@@ -229,18 +229,6 @@ void os_save_now(void)
     since = false;
 }
 
-/* V210SHOW: what an off saves, for a lesson: the next start opens the app that is open now, as it is */
-void os_save_leaving(void)
-{
-    vars_resume = os_cur_subject >= 0 ? APP_COUNT + os_cur_subject : os_cur_app;
-    save_start(true);
-    while(save_piece()) {}
-    busy_quiet = true;
-    vars_save_log();
-    save_let_go();
-    since = busy_quiet = false;
-}
-
 static void activity(void)
 {
     uint32_t now = cg_ms();
@@ -1218,6 +1206,18 @@ void os_hw_off(void)
     backlight_on();
 }
 #endif
+
+/* V210SHOW: what an off saves, for a lesson: the next start opens the app that is open now, as it is */
+void os_save_leaving(void)
+{
+    vars_resume = os_cur_subject >= 0 ? APP_COUNT + os_cur_subject : os_cur_app;
+    save_start(true);
+    while(save_piece()) {}
+    busy_quiet = true;
+    vars_save_log();
+    save_let_go();
+    since = busy_quiet = false;
+}
 
 #if !defined(M2_HOST) && !OS_KEYS_WAIT
 #undef key_wait

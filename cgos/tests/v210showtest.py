@@ -83,6 +83,8 @@ for l in HOME:
     check('SHOW ME %s: first' % l['title'].split()[0].upper(), rows('show me ' + l['find'].split(',')[0].split()[0])[:1] and rows('show me ' + l['find'].split(',')[0])[0] == row, rows('show me ' + l['find'].split(',')[0]))
 check('SHOW ME: the list, one row', [x for x in rows('show me') if x.startswith('Show Me')] == ['Show Me'] and rows('show me')[0] == 'Show Me', rows('show me'))
 for w in ('binomial', 'normal', 'show', 'mean', 'line', 'theme', 'photon', 'max', 'x', 'expected value'): check('"%s": no row of it' % w, not any(x.startswith('Show Me') for x in rows(w)), rows(w))
+t = rows('simultaneous', SIM_BOARD='2')
+check('GCSE: under the first three', t[3:4] == ['Show Me: Simultaneous'] and any(x.startswith('Two Equations') for x in t[:3]), t)
 for n, env in (('the + off', dict(SIM_VANILLA='1')), ('its part not there', dict(SIM_NOPART='show'))):
     for w in ('show me', 'binomial probability', 'integral'): check('%s, "%s": no row of it' % (n, w), not any('Show Me' in x for x in rows(w, **env)), rows(w, **env))
 t = texts(run(FIND('show me') + 'OK')[2])

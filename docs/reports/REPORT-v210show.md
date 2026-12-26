@@ -25,7 +25,7 @@ never guess. The example teaches the way; a student in an exam wants their own a
 - Lessons: binomial and normal probabilities, table of values, polynomial, simultaneous, regression, matrices, definite integral, maximum and minimum, complex numbers.
 - EXE stops it and lets it go on, LEFT and RIGHT are a step back and on, - and + make it slower or faster, AC ends it.
 - Your Turn: the right key goes on. Another key does nothing, but the right one is shown. So is waiting 9 seconds.
-- Found by the words of the task, as the second row, under what the search found before. SHOW ME lists all ten. No other word brings a row, and Help and the tour stay as they were.
+- Found by the words of the task, as the second row, under what the search found before (with Exam Board: GCSE the fourth, under GCSE's own tools). SHOW ME lists all ten. No other word brings a row, and Help and the tour stay as they were.
 - With the + off, or without the part, nothing of it is there.
 
 **The student's own work cannot change.** A lesson is a new CG100+ of its own: what is open is saved as SHIFT AC saves it, the lesson keeps all its files in memory, and the next start opens what was open. This is how the self-test runs its checks, and Show Me uses that player.
@@ -41,7 +41,7 @@ Ways I did not take:
 
 **Checked:**
 
-- `v210showtest` (529 checks): all lessons to their answer, the ten also in three countries, French, Full Screen and Amber; every word that finds them and ten that must not; pause, steps, speed, AC, BACK, HOME; Your Turn of all ten; the files after a lesson.
+- `v210showtest` (530 checks): all lessons to their answer, the ten also in three countries, French, Full Screen and Amber; every word that finds them and ten that must not; pause, steps, speed, AC, BACK, HOME; Your Turn of all ten; the files after a lesson.
 - `v210showemu` (56 checks), in the emulator: each of the ten lessons' last screen is the simulator's, pixel for pixel. The storage is byte for byte the same after a lesson, after Your Turn, after AC at 12 places, with the batteries out in the middle, and with the USB cable put in.
 
 ## 2. Every question type
@@ -75,7 +75,7 @@ A mistake in a file is said with its line: a key that is none, an app that is no
 - The words that find a lesson are English only.
 - A fault found on the way: CASIO's é ends in the byte of a line end, so a French question was cut in two. The page and the rows' words know that now.
 
-**For the merge:** v200langtext replaces `lang_own.inc` and `tools/langlist.txt`. Delete both, keep `NO_WORDS` in `langlist.py`, and put the 70 rows of this branch's `lang_own.inc` into `cgos/lang/*.tsv` (`langpack.py --check` names them).
+**When v200langtext lands:** it replaces `lang_own.inc` and `tools/langlist.txt`. Delete both, keep `NO_WORDS` in `langlist.py`, and put the 70 rows of this branch's `lang_own.inc` into `cgos/lang/*.tsv` (`langpack.py --check` names them).
 
 ## For Criftal
 
@@ -84,7 +84,11 @@ A mistake in a file is said with its line: a key that is none, an app that is no
 
 ## Tests and notes
 
-- By name, all at their baseline: v210showtest 529, v210showemu 56, v200selftest 420, v200selftestemu 94, latetest 2077, partstest 299, searchtest 692, homesearchtest 48, opt1test 406, noparttest 96, v200langtest 9797, sizetest 4.
+- After the last merge of main, by name, all at their baseline: v210showtest 530, v210showemu 56, v200selftest 420, v200selftestemu 94, latetest 2081, partstest 299, searchtest 692, homesearchtest 48, v200subjsearchtest 287, opt1test 406,
+  noparttest 96, v200langtest 9797, themetest 1163, v1solvetest 127, v110searchtest 368, solveidtest 132, v200uxsearchtest 21, v200uxtasktest 100, crithomefixtest 233, v200stoptest 314, v103powertest 43, v101crashtest 54, groupstest 86, boot1test 63, boot2test 72, batlogtest 105, gcseboardtest 284, lettertest 3806, v110merge2test 56, v110polishtest 1919, pwr1test 130, clk1test 84,
+  v1smalltest 47, v200animtest 204, v200snaptest 52, sizetest 4.
+- `boot1test` reads `main.c`'s text for one check. That line now asks "the self-test or a lesson", so the check allows both ways to write it.
+- All four builds are made without errors. The other suites have not run on this branch.
 - `sizes.txt` was raised. Of the core's 14 KB, about 5 are the translations, which go when v200langtext lands.
 - Inbox note of 26 December, 16:15, no full runs before 2.0.0: done so.
 - Real calculator: six lines in the maintainer's list. The first is whether the speed can be followed on the real screen.

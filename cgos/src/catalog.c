@@ -4018,7 +4018,8 @@ static int show_rows(char const *q, uint16_t *found, int n)
             p += strspn(p, ", ");
         }
     if(row < 0) return n;
-    int const at = n && !asked && row != SHOW_ALL;
+    int at = asked || row == SHOW_ALL ? 0 : board_gcse() ? 3 : 1;      /* (GCSE's own tool is among the first three) */
+    if(at > n) at = n;
     memmove(found + at + 1, found + at, (size_t)(n - at) * sizeof *found);
     found[at] = (uint16_t)(SHOW0 + row);
     return n + 1;
