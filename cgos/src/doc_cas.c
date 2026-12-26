@@ -40,6 +40,7 @@ static bool relation(expr_t const *e)
 bool dcas_work(expr_t const *e, int letter, expr_t const *from, expr_t const *to, dcas_out_t *o)
 {
     memset(o, 0, sizeof *o);
+    for(int i = 0; i < e->n; i++) if(e->it[i].kind == IT_GRID) { snprintf(o->why, sizeof o->why, "A matrix can't be used here"); return false; }
     m2_to_ascii(e, line, sizeof line);
     if(m2_ascii_cut || strlen(line) > 230) { snprintf(o->why, sizeof o->why, "Too long with everything put in"); return false; }
     if(letter >= 0) {

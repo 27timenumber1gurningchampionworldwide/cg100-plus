@@ -340,7 +340,16 @@ static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, i
     for(int i = a; i < b && !failed; i++) {
         item_t const *it = &e->it[i];
         if(++size_now > 3000) { fail_("Too long with everything put in"); break; }
-        if(it->kind == IT_GRID) { fail_("A matrix can't be used here"); break; }
+        if(it->kind == IT_GRID && !dd->cas) { fail_("A matrix can't be used here"); break; }
+        if(it->kind == IT_GRID) {            /* (whether it can is the engine's to say) */
+            expr_t *one = m2_copy_range(e, i, i + 1);
+            for(int k = 0, n = (it->code >> 8) * (it->code & 255); one && one->n && k < n && !failed; k++) {
+                expr_t *cell = m2_grid_cell(&one->it[0], k), *x = cell ? inst(cell, 0, cell->n, line, bi, depth + 1) : NULL;
+                if(x) { m2_clear(cell); put_expr(cell, x); m2_free(x); }
+            }
+            if(one) { put_expr(o, one); m2_free(one); }
+            continue;
+        }
         if(it->kind != IT_CHAR) {
             expr_t *one = m2_copy_range(e, i, i + 1);
             if(!one || !one->n) { fail_("Not enough memory"); if(one) m2_free(one); break; }

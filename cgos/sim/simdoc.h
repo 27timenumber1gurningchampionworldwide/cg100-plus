@@ -85,12 +85,14 @@ static int doc_cli(int argc, char **argv)
     doc_t d = { 0 };
     if(!strcmp(argv[1], "--docjunk")) {
         static char const *const w[] = { "= ", "solve ", "graph ", "table ", "if ", " from ", " to ", " step ", " for ", " to 3 sf", " to 2 dp", " as decimal", ":", "|", "x", "u", "v", "f(x)", "f(",
-            ")", "(", "=", "<", "1", "0", "2.5", "+", "-", "*", "/", "^", ",", "sqrt(", "int(", "sum(", "diff(", "[[", "]", "{", "}", "{E691}", "\xc3\x97" "10^", "theta", "pi", "BinomialCD(", "degrees", "radians", "V1", "\xff", "Ans", "{D000}", " " };
-        dseed = (unsigned)atoi(argv[2]);
+            ")", "(", "=", "<", "1", "0", "2.5", "+", "-", "*", "/", "^", ",", "sqrt(", "int(", "sum(", "diff(", "[[", "]", "{", "}", "{E691}", "\xc3\x97" "10^", "theta", "pi", "BinomialCD(", "degrees", "radians", "V1", "\xff", "assume ", "A", "expand(", "integrate(", "solve(", ",x)", "[[1,A][2,x]]", "Ans", "{D000}", " " };
+        unsigned const dseed0 = dseed = (unsigned)atoi(argv[2]);
         for(int i = 0; i < atoi(argv[3]); i++) {
             char t[400] = "= ";
             for(int k = drnd(12); k >= 0; k--) strcat(t, w[drnd(sizeof w / sizeof *w)]);
-            doc_put(&d, d.n < 12 ? d.n : drnd(12), t);
+            bool cas = dseed0 % 2 == 0;            /* (every other seed: a CAS page) */
+            if(cas && !i) strcpy(t, "= letters");
+            doc_put(&d, d.n < 12 ? d.n : cas ? 1 + drnd(11) : drnd(12), t);
             dc_update(&d);
         }
         for(int i = 0; i < d.n; i++) { doc_line_out(&d, i); dc_free_line(&d.ln[i]); }
