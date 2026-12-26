@@ -273,6 +273,7 @@ try:
     B += ['EXP 2 1 EXE 2 EXE', 'COMMA 1 EXE']        # (Financial: a card; Geometry: a triangle's first corner)
     B += ['SQRT DOWN DOWN OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
     B += [W('CAS') + ' OK OK 2 XTT PLUS XTT EXE CATALOG 1 2 XTT PLUS 1 EXE', W('CAS') + ' OK OK SHIFT CATALOG DOWN FORMAT EXE']        # (CAS: a page's sums, the menus, the list)
+    EXPER = (W('CAS') + ' OK OK', 'SQRT DOWN DOWN OK TOOLS 4')
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
     trips += ['%s HOME %s' % (a, b) for a in B for b in B if a != b]
@@ -288,6 +289,7 @@ try:
     def text(e): return [l for l in e.split('\n') if not l.startswith('LATE ')]
     def both(j):
         more = dict(j[1], SIM_TEXTLOG='1')
+        if any(w in k for k in j[0] for w in EXPER): more['SIM_CASHOME'] = '1'       # (CAS (Experimental) and its documents are off by default)
         return shot('../sim/build/sim', j[0], **more), shot(tmp + '/sim', j[0], LATE_LOOK='1', **more)
     trips = [((t,), {}) for t in trips] + [((t,), {'SIM_LANG': 'fr'}) for t in trips[::9]] + [((a + ' PAUSE=3000', b + ' HOME ' + a), {}) for x, y in ((A, B), (B, A)) for a in x for b in y[:3]]
     for n in sciences:

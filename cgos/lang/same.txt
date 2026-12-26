@@ -200,6 +200,7 @@ Area=(1/2)ab sin C
 Area=1÷2×%s sin %s
 Area=1÷2×%s sin %s, so %s=%s
 Area=∫y (dx/dt) dt, y dx/dt
+Arg
 At least one: b²-4ac≥0
 At rest: 0
 At rest: F≤μR
@@ -266,6 +267,7 @@ Complementary function: ⑥0
 Complete the square: ⑥0
 Conditional: P(A
 Conditional: P(A given B)
+Conjg
 Consecutive: %s=%s+1
 Copy to Document
 Corner: x
@@ -372,6 +374,7 @@ First: %s
 For large x: y→0
 Formulae: Edexcel
 Formulae: GCSE
+Frac
 Français
 Friction = μR = ⑥0
 Friction F=μR
@@ -428,6 +431,7 @@ Impulse: on B, in N s
 Inflection: %s, %s
 Init All Atomic\n     Weight Data?
 Inputs: at most 20
+Int
 Int/
 Integral = ⑥0
 Integral = ⑥0 + c
@@ -438,6 +442,7 @@ Interest=%s×%s=%s
 Interest=P×[r
 Interquartile range=%s-%s=%s
 Intersection=Intsect
+Intg
 Italiano
 Its length = ⑥0
 Its new duration: a number
@@ -580,6 +585,7 @@ Point: y
 PointOfPressure
 Points: (0,0),(1,0),(1,1)
 Points: (x,y)
+Pol
 Português
 Positive: an increase
 Power of x: a whole number
@@ -636,6 +642,7 @@ Real area=%s×%s=%s %s
 Real length=%s×%s=%s %s
 Real roots: b²-4ac ≥ 0
 Real value: a number
+Rec
 Rejected: %s < 0
 Rejected: %s = 0
 Rejected: %s > 1
@@ -648,6 +655,8 @@ Reset OK?\nSettings
 Reset OK?\nStorage Memory
 Residual=%s
 Right side = ⑥0
+Rnd
+RndFix
 Rod's weight: in N
 R×cos (θ-(3π)\xbb2)=P
 R×cos (θ-π)=P

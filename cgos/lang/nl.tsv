@@ -340,6 +340,7 @@
 %d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d vergelijkingen. Mergesort: O(n log n), vraagt extra geheugen voor de lijsten
 %d digits	%d cijfers
 %d edges	%d kanten
+%d found: there may be others	%d gevonden: er kunnen er meer zijn
 %d in all	%d in totaal
 %d instructions run%s	%d instructies uitgevoerd%s
 %d is a factor: %s is not prime	%d is een factor: %s is niet priem
@@ -347,6 +348,7 @@
 %d is the lower bound, so it can't be done with fewer	%d is de ondergrens, dus met minder kan het niet
 %d item%s looked at	%1 item%2 bekeken
 %d letters here: see Notes	Hier %d letters: zie Notities
+%d letters need %d equations	%d letters vragen %d vergelijkingen
 %d lines (first: %d) of	%d regels (eerste: %d) van
 %d lines are needed to cover every 0: optimal	Er zijn %d lijnen nodig om elke 0 te bedekken: optimaal
 %d loops: %d×⑥0 = ⑥1	%d lussen: %d×⑥0 = ⑥1
@@ -3054,6 +3056,7 @@ An equation has no table	Een vergelijking heeft geen tabel
 An equation in Z and W, with	Een vergelijking in Z en W, met
 An equation in x and y with\nsquares, or xy	Een vergelijking in x en y met\nkwadraten, of xy
 An equation in x and y:\nimplicit() differentiates it	Een vergelijking in x en y:\nimplicit() differentieert die
+An equation needs an = sign	Een vergelijking heeft een = teken nodig
 An equation row cannot be used as a function	Een vergelijkingsrij kan niet als functie dienen
 An equation, with	Een vergelijking, met
 An equation: with = in it	Een vergelijking: met = erin
@@ -5415,6 +5418,7 @@ Digital Sampling (list)	Bemonsteren
 Digits 0-9 only	Alleen cijfers 0-9
 Digits before the dots	Cijfers voor de herhaling
 Digits that recur	Cijfers die herhalen
+Digits, A to F, - or .	Cijfers, A t/m F, - of .
 Digits, a letter for one that\nis not known: 52A4B	Cijfers, een letter voor een\nonbekend cijfer: 52A4B
 Dijkstra needs distances	Dijkstra heeft afstanden nodig
 Dijkstra, Shortest Path	Dijkstra, kortste pad
@@ -5768,6 +5772,7 @@ Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Elk van 1, 2, ..., ⑥0 h
 Each one	Elk
 Each one changes by its number×x	Elk verandert met zijn getal×x
 Each one is	Elk is
+Each one is put back into every equation: it fits	Elke oplossing klopt, ingevuld in elke vergelijking
 Each one produces	Elk brengt voort
 Each one, with x	Elk, met x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Elk pakket heeft bron- en doeladres, volgnummer, controlesom, levensduur (TTL). De ontvanger controleert en ordent ze, vraagt verloren pakketten opnieuw
@@ -5992,6 +5997,7 @@ Entropy change ΔS	Entropieverandering ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Verg1: een vergelijking in x en Y,\nbijv. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Vgl2: de andere,\nbijv. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Verg3: alleen bij drie letters;\nlaat anders leeg
+Eq4, Eq5, Eq6: one more for each\nmore letter	Verg4, Verg5, Verg6: één extra voor\nelke extra letter
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Verg: de cirkel, in x en Y,\nbijv. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Verg: de vergelijking, in x of θ,\nbijv. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Verg: de vergelijking, in x of θ,\nbijv. sin 2x=cos x
@@ -6661,6 +6667,7 @@ Fill in the mass to find the work	Vul de massa in om de arbeid te vinden
 Fill in the masses	Vul de massa's in
 Fill in the masses and the\nspeeds before	Vul de massa's en de\nsnelheden ervoor in
 Fill in the masses, a row for each piece	Vul de massa's in, een rij per stukje
+Fill in the matrix	Vul de matrix in
 Fill in the mean and the SD	Vul het gemiddelde en de st.afw. in
 Fill in the mean too	Vul ook het gemiddelde in
 Fill in the mean, and it is found	Vul het gemiddelde in, dan wordt die gevonden
@@ -10935,6 +10942,7 @@ No such temperature	Er is niet zo'n temperatuur
 No such time	Geen zo'n moment
 No sum found	Geen som gevonden
 No sum to infinity	Geen oneindige som
+No sum to infinity: it diverges	Geen som tot oneindig: divergeert
 No supply given: a real output can't pass it	Geen voeding gegeven: een echte uitgang kan er niet voorbij
 No surd left in the bottom	Geen wortel meer in de noemer
 No t gives this point	Geen t geeft dit punt
@@ -11242,6 +11250,7 @@ Not negative: choose which way it turns	Niet negatief: kies welke kant het op dr
 Not normalised: it starts %s	Niet genormaliseerd: het begint met %s
 Not normalised: it starts %s (normalised: 01 or 10)	Niet genormaliseerd: het begint met %s (genormaliseerd: 01 of 10)
 Not of the form c(a+bx)^n	Niet van de vorm c(a+bx)^n
+Not on the form now	Nu niet op het formulier
 Not on this OS version	Niet op deze OS-versie
 Not on this line	Niet op deze lijn
 Not one answer: the equations\nsay the same, or disagree	Niet één antwoord: de vergelijkingen\nzijn gelijk of strijdig
@@ -14040,9 +14049,9 @@ Simulation	Simulatie
 Simulation data is cleared	De simulatiegegevens worden gewist
 Simulation data is cleared\nContinue?	De simulatiegegevens worden gewist\nDoorgaan?
 Simulator	Simulator
-Simultaneous (Curves)	Stelsel (krommen)
-Simultaneous (Curves)  Equation	Stelsel (krommen)  Vergelijking
-Simultaneous Curves	Snijdende krommen
+Simultaneous (Any)	Stelsel (willekeurig)
+Simultaneous (Any)  Equation	Stelsel (willekeurig)  Vergelijking
+Simultaneous: Any	Stelsel: willekeurig
 Simultaneous Equations	Stelsel vergelijkingen
 Simultaneous: %s and %s	Samen oplossen: %s en %s
 Sine Rule	Sinusregel
@@ -14058,6 +14067,7 @@ Singular when	Singulier als
 Singular: no way back	Singulier: geen weg terug
 Sink	Put
 Sit solids along the x-axis,\nflat end at Position	Leg lichamen langs de x-as, het\nplatte eind bij Positie
+Six letters at most	Hoogstens zes letters
 Size	Grootte
 Size (Anticlockwise)	Grootte (linksom)
 Size (Clockwise: Minus)	Grootte (rechtsom: min)
@@ -14912,6 +14922,7 @@ Take away a multiple	Trek een veelvoud af
 Take away multiples of them	Trek er veelvouden van af
 Take away the ones not allowed: %s-%s=%s	Trek de verboden manieren af: %s-%s=%s
 Take away the part cut off	Haal het afgesneden deel weg
+Take away to lose a square	Trek af om een kwadraat kwijt te raken
 Take away: ⑥0	Trek af: ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Neem auto's uit elke groep tot die er 20 heeft; niet aselect, dus misschien vertekend
 Take e of both sides	Neem aan beide kanten de e-macht
@@ -16023,6 +16034,7 @@ The rows are more than the total	De rijen zijn meer dan het totaal
 The rows don't add up to the totals	De rijen zijn samen niet de totalen
 The rows don't agree	De rijen kloppen niet samen
 The rows don't fix every order	De rijen leggen niet elke orde vast
+The rows have no gap	De rijen hebben geen gat
 The rows under P	De rijen onder P
 The rule	De regel
 The rule does not give that one	De regel geeft die niet
@@ -16505,6 +16517,7 @@ There is no element with that row and column	Er is geen element op die rij en ko
 There is no feasible region	Er is geen toelaatbaar gebied
 There is no friction, so the tension is the same on both sides	Er is geen wrijving, dus de spankracht is aan beide kanten gelijk
 There is no item with that number	Er is geen item met dat nummer
+There is no letter to find	Er is geen letter om te vinden
 There is no oxygen in it	Er zit geen zuurstof in
 There is no room for any water	Er is geen plaats voor water
 There is no significant difference between the observed and the expected numbers	Er is geen significant verschil tussen de waargenomen en de verwachte aantallen
@@ -16525,6 +16538,7 @@ There is nowhere	Er is geen plek
 There is sufficient evidence at the %s% level to suggest that %s	Voldoende bewijs op niveau %s% voor: %s
 There is sufficient evidence at the %s% level to suggest that there is %s	Voldoende bewijs op niveau %s% voor: er is %s
 There may be more, not found exactly	Er kunnen er meer zijn, niet exact gevonden
+There may still be a solution	Er kan toch een oplossing zijn
 There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Daar v² = ω²(A²-x²) = ⑥0, v = ⑥1
 There y	Daar y
 There ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, the others the same way	Daar is ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, de andere net zo
@@ -16643,6 +16657,7 @@ Third side, facing C	Derde zijde, tegenover C
 This Ar can't come from these isotopes	Deze Ar kan niet van deze isotopen komen
 This CG100+ was built without the	Deze CG100+ is gebouwd zonder de
 This OS can't start CG100+	Dit OS kan CG100+ niet starten
+This can't be 0	Dit kan niet 0 zijn
 This changes with n: not arithmetic	Dit verandert met n: niet rekenkundig
 This contradicts the assumption, so the statement is true	Dit is in tegenspraak met de aanname, dus de bewering is waar
 This contradicts what is given	Dit is in tegenspraak met het gegeven
@@ -19723,6 +19738,7 @@ gravity, a mass	zwaartekracht, een massa
 greater	groter
 greater than	groter dan
 greater than or equal	groter dan of gelijk aan
+greater than, exceeds	groter dan, meer dan
 greatest	de grootste
 greatest (1)	grootste (1)
 greatest acceleration, at the ends	grootste versnelling, aan de uiteinden
@@ -21448,6 +21464,7 @@ total length	totale lengte
 total mass	totale massa
 total volume	totaal volume
 Trans Dark	Trans donker
+Type the equation as printed	Typ de vergelijking zoals ze er staat
 transferred	overgedragen
 translation of ⑥0 down (y - ⑥0)	verschuiving ⑥0 omlaag (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	verschuiving ⑥0 naar links (x - ⑥0)

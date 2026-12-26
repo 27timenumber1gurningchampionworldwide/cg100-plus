@@ -344,6 +344,7 @@
 %d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d comparaisons. Tri fusion : O(n log n), demande de la mémoire en plus pour les listes
 %d digits	%d chiffres
 %d edges	%d arêtes
+%d found: there may be others	%d trouvée(s) : il peut y en avoir d'autres
 %d in all	%d en tout
 %d instructions run%s	%d instructions exécutées%s
 %d is a factor: %s is not prime	%d est un facteur : %s n'est pas premier
@@ -351,6 +352,7 @@
 %d is the lower bound, so it can't be done with fewer	%d est le minorant, donc impossible avec moins
 %d item%s looked at	%1 élément%2 examiné(s)
 %d letters here: see Notes	%d lettres ici : voir Notes
+%d letters need %d equations	%d lettres demandent %d équations
 %d lines (first: %d) of	%d lignes (1re : %d) de
 %d lines are needed to cover every 0: optimal	Il faut %d traits pour couvrir tous les 0 : optimal
 %d loops: %d×⑥0 = ⑥1	%d boucles : %d×⑥0 = ⑥1
@@ -3065,6 +3067,7 @@ An equation has no table	Une équation n'a pas de tableau
 An equation in Z and W, with	Une équation en Z et W, avec
 An equation in x and y with\nsquares, or xy	Une équation en x et y avec\ndes carrés, ou xy
 An equation in x and y:\nimplicit() differentiates it	Une équation en x et y :\nimplicit() la dérive
+An equation needs an = sign	Une équation a besoin d'un signe =
 An equation row cannot be used as a function	Une ligne d'équation ne peut pas servir de fonction
 An equation, with	Une équation, avec
 An equation: with = in it	Une équation : avec = dedans
@@ -5389,6 +5392,7 @@ Digital Sampling (list)	Échantillonnage
 Digits 0-9 only	Chiffres 0-9 seulement
 Digits before the dots	Chiffres avant les points
 Digits that recur	Chiffres répétés
+Digits, A to F, - or .	Chiffres, A à F, - ou .
 Digits, a letter for one that\nis not known: 52A4B	Des chiffres, une lettre pour\nun inconnu : 52A4B
 Dijkstra needs distances	Dijkstra demande des distances
 Dijkstra, Shortest Path	Dijkstra, plus court chemin
@@ -5728,6 +5732,7 @@ Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Chacun de 1, 2, ..., ⑥0
 Each one	Chacun
 Each one changes by its number×x	Chacun varie de son nombre×x
 Each one is	Chacun est
+Each one is put back into every equation: it fits	Chacune, remise dans chaque équation, convient
 Each one produces	Chacun produit
 Each one, with x	Chacun, avec x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Chaque paquet a adresse source et destination, numéro de séquence, somme de contrôle, durée de vie. Le récepteur les vérifie et les remet en ordre, redemande ceux qui sont perdus
@@ -5954,6 +5959,7 @@ Entropy change ΔS	Variation d'entropie ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Éq1 : une équation en x et Y,\npar ex. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Éq2 : l'autre équation,\npar ex. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Éq3 : seulement pour trois lettres ;\nsinon laissez vide
+Eq4, Eq5, Eq6: one more for each\nmore letter	Éq4, Éq5, Éq6 : une de plus par\nlettre en plus
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Éq : le cercle, en x et Y,\npar ex. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Éq : l'équation, en x ou θ,\npar ex. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Éq : l'équation, en x ou θ,\npar ex. sin 2x=cos x
@@ -6630,6 +6636,7 @@ Fill in the mass to find the work	Remplissez la masse pour trouver le travail
 Fill in the masses	Remplissez les masses
 Fill in the masses and the\nspeeds before	Remplissez les masses et les\nvitesses avant
 Fill in the masses, a row for each piece	Remplissez les masses, une ligne par morceau
+Fill in the matrix	Remplir la matrice
 Fill in the mean and the SD	Remplissez la moyenne et l'écart-type
 Fill in the mean too	Remplissez aussi la moyenne
 Fill in the mean, and it is found	Remplissez la moyenne, et elle est trouvée
@@ -10897,6 +10904,7 @@ No such temperature	Pas de telle température
 No such time	Pas de tel instant
 No sum found	Aucune somme trouvée
 No sum to infinity	Pas de limite
+No sum to infinity: it diverges	Pas de somme infinie : diverge
 No supply given: a real output can't pass it	Pas d'alimentation donnée : une vraie sortie ne peut pas la dépasser
 No surd left in the bottom	Plus de radical au dénominateur
 No t gives this point	Aucun t ne donne ce point
@@ -11204,6 +11212,7 @@ Not negative: choose which way it turns	Pas négatif : choisissez dans quel sens
 Not normalised: it starts %s	Pas normalisé : il commence par %s
 Not normalised: it starts %s (normalised: 01 or 10)	Pas normalisé : il commence par %s (normalisé : 01 ou 10)
 Not of the form c(a+bx)^n	Pas de la forme c(a+bx)^n
+Not on the form now	Pas dans ce formulaire
 Not on this OS version	Pas avec cette version de l'OS
 Not on this line	Pas sur cette droite
 Not one answer: the equations\nsay the same, or disagree	Pas une réponse unique : les\néquations se répètent ou s'opposent
@@ -13987,9 +13996,9 @@ Simpson: differences	Simpson : écarts
 Simulation data is cleared	Les données de simulation sont effacées
 Simulation data is cleared\nContinue?	Les données de simulation sont effacées\nContinuer ?
 Simulator	Simulateur
-Simultaneous (Curves)	Système (courbes)
-Simultaneous (Curves)  Equation	Système (courbes)  Équations
-Simultaneous Curves	Courbes simultanées
+Simultaneous (Any)	Système (tous types)
+Simultaneous (Any)  Equation	Système (tous types)  Équations
+Simultaneous: Any	Système : tous types
 Simultaneous Equations	Système d'équations
 Simultaneous: %s and %s	Simultanées : %s et %s
 Sine Rule	Loi des sinus
@@ -14005,6 +14014,7 @@ Singular when	Non inversible quand
 Singular: no way back	Singulière : pas de retour possible
 Sink	Puits
 Sit solids along the x-axis,\nflat end at Position	Posez les solides sur l'axe x, le bout\nplat à la Position
+Six letters at most	Six lettres au plus
 Size	Taille
 Size (Anticlockwise)	Valeur (sens antihoraire)
 Size (Clockwise: Minus)	Valeur (sens horaire : moins)
@@ -14858,6 +14868,7 @@ Take away a multiple	Soustraire un multiple
 Take away multiples of them	Soustraire des multiples
 Take away the ones not allowed: %s-%s=%s	Retirer ceux qui sont exclus : %s-%s=%s
 Take away the part cut off	Enlever la partie coupée
+Take away to lose a square	Soustraire pour éliminer un carré
 Take away: ⑥0	Enlever : ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Prenez des voitures de chaque groupe jusqu'à 20 ; pas au hasard, donc peut-être biaisé
 Take e of both sides	Prendre l'exponentielle des deux membres
@@ -15979,6 +15990,7 @@ The rows are more than the total	Les lignes dépassent le total
 The rows don't add up to the totals	Les lignes ne donnent pas les totaux
 The rows don't agree	Les lignes se contredisent
 The rows don't fix every order	Les lignes ne fixent pas tous les ordres
+The rows have no gap	Les lignes sont sans vide
 The rows under P	Les lignes sous P
 The rule	La règle
 The rule does not give that one	La règle ne donne pas celle-là
@@ -16461,6 +16473,7 @@ There is no element with that row and column	Il n'y a pas d'élément à cette l
 There is no feasible region	Il n'y a pas de région admissible
 There is no friction, so the tension is the same on both sides	Il n'y a pas de frottement, donc la tension est la même des deux côtés
 There is no item with that number	Il n'y a pas d'élément avec ce numéro
+There is no letter to find	Il n'y a pas de lettre à trouver
 There is no oxygen in it	Il n'y a pas d'oxygène dedans
 There is no room for any water	Il n'y a pas de place pour de l'eau
 There is no significant difference between the observed and the expected numbers	Il n'y a pas de différence significative entre les effectifs observés et attendus
@@ -16481,6 +16494,7 @@ There is nowhere	Il n'y a aucun endroit
 There is sufficient evidence at the %s% level to suggest that %s	Preuves suffisantes au seuil de %s% pour affirmer que %s
 There is sufficient evidence at the %s% level to suggest that there is %s	Preuves suffisantes au seuil de %s% pour affirmer qu'il y a %s
 There may be more, not found exactly	Il peut y en avoir d'autres, non trouvés exactement
+There may still be a solution	Il peut y avoir une solution
 There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Là v² = ω²(A²-x²) = ⑥0, v = ⑥1
 There y	Là, y
 There ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, the others the same way	Là ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, de même pour les autres
@@ -16601,6 +16615,7 @@ Third side, facing C	Troisième côté, face à C
 This Ar can't come from these isotopes	Cet Ar ne peut venir de ces isotopes
 This CG100+ was built without the	Ce CG100+ a été compilé sans les
 This OS can't start CG100+	Cet OS ne peut pas lancer CG100+
+This can't be 0	Ceci ne peut pas être 0
 This changes with n: not arithmetic	Cela varie avec n : pas arithmétique
 This contradicts the assumption, so the statement is true	Cela contredit la supposition, donc l'énoncé est vrai
 This contradicts what is given	Cela contredit ce qui est donné
@@ -19663,6 +19678,7 @@ gravity, a mass	gravité, une masse
 greater	plus grand
 greater than	supérieur à
 greater than or equal	supérieur ou égal
+greater than, exceeds	plus grand que, dépasse
 greatest	le plus grand
 greatest (1)	maximum (1)
 greatest acceleration, at the ends	accélération maximale, aux bouts
@@ -21402,6 +21418,7 @@ total length	longueur totale
 total mass	masse totale
 total volume	volume total
 Trans Dark	Trans sombre
+Type the equation as printed	Tapez l'équation telle quelle
 transferred	transféré
 translation of ⑥0 down (y - ⑥0)	translation de ⑥0 vers le bas (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	translation de ⑥0 vers la gauche (x - ⑥0)

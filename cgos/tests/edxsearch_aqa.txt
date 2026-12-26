@@ -6,7 +6,7 @@ contradiction	Proof, Counter Example  Question
 maximum occurs	Stationary Points  Question	FMax(,,)  Function Maximum	maxX  X-Data Maximum	maxY  Y-Data Maximum	statpts()  Stationary Points
 area rhombus	Points: Parallel, Which Shape?	Vectors: Points A, B, C  Question	Area  Equation	vtri()  Triangle From Vectors	Area Between  Question
 rate	derates()  Form DE: Linked Rates	Connected Rates of Change	Model: a Formula Given  Question	Further: dx/dt and dy/dt	Further: Poisson Distribution
-verify intersect	verify()  Verify Identity	Lines and Points  Equation	Simultaneous (Curves)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
+verify intersect	verify()  Verify Identity	Lines and Points  Equation	Simultaneous (Any)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
 first term common difference	Arithmetic Series  Formula Solver
 solve sin	Trig Solve  Equation	Trig Equation  Question
 minimum surface area	Largest or Smallest: Area, Volume
@@ -40,7 +40,7 @@ range of values	fnrange()  Domain and Range	inverse()  Inverse Function	compose(
 integration	integrate()  Integral \xe6\xbb	By Parts  Integration	By Substitution  Integration	\xe6\xbb(,,)  Integration (\xe6\xbb)	parea()  Parametric Area
 factor constant	Factor Theorem  Question
 decreasing	Stationary Points  Question	Sequence Behaviour  Recursion	Connected Rates of Change
-intersects distinct	Lines and Points  Equation	Discriminant: How Many Roots	Simultaneous (Curves)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
+intersects distinct	Lines and Points  Equation	Discriminant: How Many Roots	Simultaneous (Any)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
 functions defined	Function: Domain, Range, Inverse	inverse()  Inverse Function	F Result  Function Table Result	FMax(,,)  Function Maximum	FMin(,,)  Function Minimum
 infinity geometric	Geometric Series  Formula Solver	Further: Series C+\x7fPS  Question
 maximum number	Stationary Points  Question	FMax(,,)  Function Maximum	maxX  X-Data Maximum	maxY  Y-Data Maximum	Ran#  Random Number (0 to 1)

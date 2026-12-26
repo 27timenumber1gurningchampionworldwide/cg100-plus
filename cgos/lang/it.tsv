@@ -345,6 +345,7 @@
 %d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d confronti. Merge sort: O(n log n), richiede memoria in più per le liste
 %d digits	%d cifre
 %d edges	%d archi
+%d found: there may be others	%d trovata/e: possono essercene altre
 %d in all	%d in tutto
 %d instructions run%s	%d istruzioni eseguite%s
 %d is a factor: %s is not prime	%d è un fattore: %s non è primo
@@ -352,6 +353,7 @@
 %d is the lower bound, so it can't be done with fewer	%d è il limite inferiore, quindi non si può con meno
 %d item%s looked at	%1 elementi esaminati
 %d letters here: see Notes	%d lettere qui: vedere Note
+%d letters need %d equations	%d lettere richiedono %d equazioni
 %d lines (first: %d) of	%d righe (prima: %d) di
 %d lines are needed to cover every 0: optimal	Servono %d linee per coprire tutti gli 0: ottimo
 %d loops: %d×⑥0 = ⑥1	%d cappi: %d×⑥0 = ⑥1
@@ -3084,6 +3086,7 @@ An equation has no table	Un'equazione non ha tabella
 An equation in Z and W, with	Un'equazione in Z e W, con
 An equation in x and y with\nsquares, or xy	Un'equazione in x e y con\nquadrati, o xy
 An equation in x and y:\nimplicit() differentiates it	Un'equazione in x e y:\nimplicit() la deriva
+An equation needs an = sign	Un'equazione ha bisogno di un segno =
 An equation row cannot be used as a function	Una riga di equazione non si può usare come funzione
 An equation, with	Un'equazione, con
 An equation: with = in it	Un'equazione: con =
@@ -5454,6 +5457,7 @@ Digital Sampling (list)	Campionamento
 Digits 0-9 only	Solo cifre 0-9
 Digits before the dots	Cifre prima del periodo
 Digits that recur	Cifre periodiche
+Digits, A to F, - or .	Cifre, A a F, - o .
 Digits, a letter for one that\nis not known: 52A4B	Cifre, una lettera per una\nignota: 52A4B
 Dijkstra needs distances	Dijkstra richiede distanze
 Dijkstra, Shortest Path	Dijkstra, cammino minimo
@@ -5811,6 +5815,7 @@ Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Ognuno di 1, 2, ..., ⑥0
 Each one	Ognuno
 Each one changes by its number×x	Ognuno cambia del suo numero×x
 Each one is	Ognuno è
+Each one is put back into every equation: it fits	Ognuna, rimessa in ogni equazione, la verifica
 Each one produces	Ognuno produce
 Each one, with x	Ognuno, con x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Ogni pacchetto ha indirizzo di origine e destinazione, numero di sequenza, checksum, tempo di vita. Il ricevente li controlla e li ordina, richiede quelli persi
@@ -6038,6 +6043,7 @@ Entropy change ΔS	Variazione di entropia ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Eq1: un'equazione in x e Y,\nes. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Eq2: l'altra,\nes. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Eq3: solo con tre lettere;\naltrimenti lasciarla vuota
+Eq4, Eq5, Eq6: one more for each\nmore letter	Eq4, Eq5, Eq6: una in più per ogni\nlettera in più
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Eq: la circonferenza, in x e Y,\nes. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Eq: l'equazione, in x o θ,\nes. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Eq: l'equazione, in x o θ,\nes. sin 2x=cos x
@@ -6717,6 +6723,7 @@ Fill in the mass to find the work	Inserire la massa per trovare il lavoro
 Fill in the masses	Inserire le masse
 Fill in the masses and the\nspeeds before	Inserire le masse e le\nvelocità prima
 Fill in the masses, a row for each piece	Inserire le masse, una riga per pezzo
+Fill in the matrix	Compilare la matrice
 Fill in the mean and the SD	Inserire la media e la dev. std.
 Fill in the mean too	Inserire anche la media
 Fill in the mean, and it is found	Inserire la media, e si trova
@@ -11016,6 +11023,7 @@ No such temperature	Non c'è una tale temperatura
 No such time	Nessun istante così
 No sum found	Nessuna somma trovata
 No sum to infinity	Somma infinita: no
+No sum to infinity: it diverges	Nessuna somma infinita: diverge
 No supply given: a real output can't pass it	Alimentazione non data: un'uscita reale non può superarla
 No surd left in the bottom	Nessun radicale al denominatore
 No t gives this point	Nessun t dà questo punto
@@ -11323,6 +11331,7 @@ Not negative: choose which way it turns	Non negativo: scegliere in che verso gir
 Not normalised: it starts %s	Non normalizzato: inizia con %s
 Not normalised: it starts %s (normalised: 01 or 10)	Non normalizzato: inizia con %s (normalizzato: 01 o 10)
 Not of the form c(a+bx)^n	Non è della forma c(a+bx)^n
+Not on the form now	Non è nel modulo ora
 Not on this OS version	Non con questa versione dell'OS
 Not on this line	Non è su questa retta
 Not one answer: the equations\nsay the same, or disagree	Non una sola risposta: le equazioni\nsi ripetono o si contraddicono
@@ -14143,9 +14152,9 @@ Simulation	Simulazione
 Simulation data is cleared	I dati della simulazione vengono cancellati
 Simulation data is cleared\nContinue?	I dati della simulazione vengono cancellati\nContinuare?
 Simulator	Simulatore
-Simultaneous (Curves)	Sistema (curve)
-Simultaneous (Curves)  Equation	Sistema (curve)  Equazioni
-Simultaneous Curves	Curve a sistema
+Simultaneous (Any)	Sistema (qualsiasi)
+Simultaneous (Any)  Equation	Sistema (qualsiasi)  Equazioni
+Simultaneous: Any	Sistema: qualsiasi
 Simultaneous Equations	Sistema di equazioni
 Simultaneous: %s and %s	Sistema: %s e %s
 Sine Rule	Teorema dei seni
@@ -14161,6 +14170,7 @@ Singular when	Singolare quando
 Singular: no way back	Singolare: non si torna indietro
 Sink	Pozzo
 Sit solids along the x-axis,\nflat end at Position	Disporre i solidi sull'asse x, il lato\npiatto alla Posizione
+Six letters at most	Sei lettere al massimo
 Size	Dimensione
 Size (Anticlockwise)	Valore (antiorario)
 Size (Clockwise: Minus)	Valore (orario: meno)
@@ -15021,6 +15031,7 @@ Take away a multiple	Sottrarre un multiplo
 Take away multiples of them	Sottrarre dei multipli
 Take away the ones not allowed: %s-%s=%s	Togliere quelli non ammessi: %s-%s=%s
 Take away the part cut off	Togliere la parte tagliata
+Take away to lose a square	Sottrarre per eliminare un quadrato
 Take away: ⑥0	Togliere: ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Prendere auto da ogni gruppo fino ad averne 20; non a caso, quindi può essere distorto
 Take e of both sides	Passare all'esponenziale in entrambi i membri
@@ -16142,6 +16153,7 @@ The rows are more than the total	Le righe superano il totale
 The rows don't add up to the totals	Le righe non danno i totali
 The rows don't agree	Le righe non concordano
 The rows don't fix every order	Le righe non fissano tutti gli ordini
+The rows have no gap	Le righe sono senza vuoti
 The rows under P	Le righe sotto P
 The rule	La regola
 The rule does not give that one	La regola non dà quello
@@ -16624,6 +16636,7 @@ There is no element with that row and column	Non c'è alcun elemento in quella r
 There is no feasible region	Non c'è una regione ammissibile
 There is no friction, so the tension is the same on both sides	Non c'è attrito, quindi la tensione è la stessa ai due lati
 There is no item with that number	Non c'è un elemento con quel numero
+There is no letter to find	Non c'è nessuna lettera da trovare
 There is no oxygen in it	Non contiene ossigeno
 There is no room for any water	Non c'è posto per l'acqua
 There is no significant difference between the observed and the expected numbers	Non c'è differenza significativa tra i numeri osservati e quelli attesi
@@ -16644,6 +16657,7 @@ There is nowhere	Non c'è nessun punto
 There is sufficient evidence at the %s% level to suggest that %s	Prove sufficienti al livello del %s% per affermare che %s
 There is sufficient evidence at the %s% level to suggest that there is %s	Prove sufficienti al livello del %s% per affermare che c'è %s
 There may be more, not found exactly	Possono essercene altri, non trovati esattamente
+There may still be a solution	Può esserci una soluzione
 There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Lì v² = ω²(A²-x²) = ⑥0, v = ⑥1
 There y	Lì y
 There ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, the others the same way	Lì ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, le altre allo stesso modo
@@ -16764,6 +16778,7 @@ Third side, facing C	Terzo lato, di fronte a C
 This Ar can't come from these isotopes	Questo Ar non può venire da questi isotopi
 This CG100+ was built without the	Questo CG100+ è compilato senza le
 This OS can't start CG100+	Questo OS non può avviare CG100+
+This can't be 0	Questo non può essere 0
 This changes with n: not arithmetic	Cambia con n: non è aritmetica
 This contradicts the assumption, so the statement is true	Questo contraddice la supposizione, quindi l'enunciato è vero
 This contradicts what is given	Questo contraddice ciò che è dato
@@ -19876,6 +19891,7 @@ gravity, a mass	gravità, una massa
 greater	maggiore
 greater than	maggiore di
 greater than or equal	maggiore o uguale
+greater than, exceeds	maggiore di, supera
 greatest	il maggiore
 greatest (1)	massimo (1)
 greatest acceleration, at the ends	accelerazione massima, agli estremi
@@ -21632,6 +21648,7 @@ total length	lunghezza totale
 total mass	massa totale
 total volume	volume totale
 Trans Dark	Trans scuro
+Type the equation as printed	Scrivere l'equazione così com'è
 transferred	trasferita
 translation of ⑥0 down (y - ⑥0)	traslazione di ⑥0 in basso (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	traslazione di ⑥0 a sinistra (x - ⑥0)

@@ -349,6 +349,7 @@
 %d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d comparações. Ordenação por fusão: O(n log n), precisa de memória extra para as listas
 %d digits	%d algarismos
 %d edges	%d arestas
+%d found: there may be others	%d achada(s): pode haver outras
 %d in all	%d no total
 %d instructions run%s	%d instruções executadas%s
 %d is a factor: %s is not prime	%d é um fator: %s não é primo
@@ -356,6 +357,7 @@
 %d is the lower bound, so it can't be done with fewer	%d é o minorante, logo não se pode com menos
 %d item%s looked at	%1 elemento%2 visto(s)
 %d letters here: see Notes	%d letras aqui: veja Notas
+%d letters need %d equations	%d letras precisam de %d equações
 %d lines (first: %d) of	%d linhas (primeira: %d) de
 %d lines are needed to cover every 0: optimal	São precisas %d linhas para cobrir todos os 0: ótimo
 %d loops: %d×⑥0 = ⑥1	%d laços: %d×⑥0 = ⑥1
@@ -3087,6 +3089,7 @@ An equation has no table	Uma equação não tem tabela
 An equation in Z and W, with	Uma equação em Z e W, com
 An equation in x and y with\nsquares, or xy	Uma equação em x e y com\nquadrados, ou xy
 An equation in x and y:\nimplicit() differentiates it	Uma equação em x e y:\nimplicit() deriva-a
+An equation needs an = sign	Uma equação precisa de um sinal =
 An equation row cannot be used as a function	Uma linha de equação não pode ser usada como função
 An equation, with	Uma equação, com
 An equation: with = in it	Uma equação: com =
@@ -5465,6 +5468,7 @@ Digital Sampling (list)	Amostragem digital
 Digits 0-9 only	Só dígitos 0-9
 Digits before the dots	Algarismos antes da dízima
 Digits that recur	Algarismos repetidos
+Digits, A to F, - or .	Dígitos, A a F, - ou .
 Digits, a letter for one that\nis not known: 52A4B	Dígitos, uma letra para um\ndesconhecido: 52A4B
 Dijkstra needs distances	Dijkstra precisa de distâncias
 Dijkstra, Shortest Path	Dijkstra, caminho mais curto
@@ -5822,6 +5826,7 @@ Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Cada um de 1, 2, ..., ⑥
 Each one	Cada um
 Each one changes by its number×x	Cada um muda o seu número×x
 Each one is	Cada um é
+Each one is put back into every equation: it fits	Cada uma, posta em cada equação, verifica-a
 Each one produces	Cada um produz
 Each one, with x	Cada um, com x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Cada pacote tem endereço de origem e destino, número de sequência, soma de verificação, tempo de vida. O recetor verifica-os e põe-nos por ordem, volta a pedir os perdidos
@@ -6049,6 +6054,7 @@ Entropy change ΔS	Variação de entropia ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Eq1: uma equação em x e Y,\np. ex. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Eq2: a outra,\np. ex. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Eq3: só com três letras;\nsenão deixe vazia
+Eq4, Eq5, Eq6: one more for each\nmore letter	Eq4, Eq5, Eq6: mais uma por cada\nletra a mais
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Eq: a circunferência, em x e Y,\np. ex. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Eq: a equação, em x ou θ,\np. ex. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Eq: a equação, em x ou θ,\np. ex. sin 2x=cos x
@@ -6726,6 +6732,7 @@ Fill in the mass to find the work	Preencha a massa para achar o trabalho
 Fill in the masses	Preencha as massas
 Fill in the masses and the\nspeeds before	Preencha as massas e as\nvelocidades antes
 Fill in the masses, a row for each piece	Preencha as massas, uma linha por pedaço
+Fill in the matrix	Preencha a matriz
 Fill in the mean and the SD	Preencha a média e o desvio padrão
 Fill in the mean too	Preencha também a média
 Fill in the mean, and it is found	Preencha a média, e acha-se
@@ -11018,6 +11025,7 @@ No such temperature	Não há tal temperatura
 No such time	Não há tal momento
 No sum found	Nenhuma soma achada
 No sum to infinity	Sem soma infinita
+No sum to infinity: it diverges	Sem soma infinita: diverge
 No supply given: a real output can't pass it	Alimentação não dada: uma saída real não a pode superar
 No surd left in the bottom	Já não há radical no denominador
 No t gives this point	Nenhum t dá este ponto
@@ -11320,6 +11328,7 @@ Not negative: choose which way it turns	Não negativo: escolha para que lado rod
 Not normalised: it starts %s	Não normalizado: começa por %s
 Not normalised: it starts %s (normalised: 01 or 10)	Não normalizado: começa por %s (normalizado: 01 ou 10)
 Not of the form c(a+bx)^n	Não é da forma c(a+bx)^n
+Not on the form now	Não está no formulário
 Not on this OS version	Não nesta versão do OS
 Not on this line	Não está nesta reta
 Not one answer: the equations\nsay the same, or disagree	Não há uma só resposta: as\nequações repetem-se ou contradizem-se
@@ -14138,9 +14147,9 @@ Simulation	Simulação
 Simulation data is cleared	Os dados da simulação são apagados
 Simulation data is cleared\nContinue?	Os dados da simulação são apagados\nContinuar?
 Simulator	Simulador
-Simultaneous (Curves)	Sistema (curvas)
-Simultaneous (Curves)  Equation	Sistema (curvas)  Equação
-Simultaneous Curves	Curvas simultâneas
+Simultaneous (Any)	Sistema (qualquer)
+Simultaneous (Any)  Equation	Sistema (qualquer)  Equação
+Simultaneous: Any	Sistema: qualquer
 Simultaneous Equations	Sistema de equações
 Simultaneous: %s and %s	Simultâneas: %s e %s
 Sine Rule	Lei dos senos
@@ -14155,6 +14164,7 @@ Singular when	Singular quando
 Singular: no way back	Singular: não há volta atrás
 Sink	Poço
 Sit solids along the x-axis,\nflat end at Position	Ponha os sólidos no eixo x, o\nextremo plano na Posição
+Six letters at most	Seis letras no máximo
 Size	Tamanho
 Size (Anticlockwise)	Valor (anti-horário)
 Size (Clockwise: Minus)	Valor (horário: menos)
@@ -15017,6 +15027,7 @@ Take away a multiple	Subtraia um múltiplo
 Take away multiples of them	Subtraia múltiplos deles
 Take away the ones not allowed: %s-%s=%s	Tire as não permitidas: %s-%s=%s
 Take away the part cut off	Retire a parte cortada
+Take away to lose a square	Subtrair para eliminar um quadrado
 Take away: ⑥0	Subtraia: ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Tire carros de cada grupo até ter os 20; não ao acaso, logo pode ser enviesada
 Take e of both sides	Tome a exponencial dos dois lados
@@ -16138,6 +16149,7 @@ The rows are more than the total	As linhas são mais do que o total
 The rows don't add up to the totals	As linhas não somam os totais
 The rows don't agree	As linhas não concordam
 The rows don't fix every order	As linhas não fixam todas as ordens
+The rows have no gap	As linhas não têm espaços
 The rows under P	As linhas sob P
 The rule	A regra
 The rule does not give that one	A regra não dá esse
@@ -16620,6 +16632,7 @@ There is no element with that row and column	Não há nenhum elemento nessa linh
 There is no feasible region	Não há região admissível
 There is no friction, so the tension is the same on both sides	Não há atrito, logo a tensão é a mesma dos dois lados
 There is no item with that number	Não há elemento com esse número
+There is no letter to find	Não há nenhuma letra a achar
 There is no oxygen in it	Não tem oxigénio
 There is no room for any water	Não há lugar para água
 There is no significant difference between the observed and the expected numbers	Não há diferença significativa entre os números observados e os esperados
@@ -16640,6 +16653,7 @@ There is nowhere	Não há nenhum lugar
 There is sufficient evidence at the %s% level to suggest that %s	Evidência suficiente ao nível de %s% para afirmar que %s
 There is sufficient evidence at the %s% level to suggest that there is %s	Evidência suficiente ao nível de %s% para afirmar que há %s
 There may be more, not found exactly	Pode haver mais, não achados exatamente
+There may still be a solution	Ainda pode haver uma solução
 There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Aí v² = ω²(A²-x²) = ⑥0, v = ⑥1
 There y	Aí y
 There ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, the others the same way	Aí ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, e as outras da mesma forma
@@ -16760,6 +16774,7 @@ Third side, facing C	Terceiro lado, frente a C
 This Ar can't come from these isotopes	Este Ar não pode vir destes isótopos
 This CG100+ was built without the	Este CG100+ foi compilado sem os
 This OS can't start CG100+	Este OS não pode iniciar o CG100+
+This can't be 0	Isto não pode ser 0
 This changes with n: not arithmetic	Varia com n: não é aritmética
 This contradicts the assumption, so the statement is true	Isto contradiz a suposição, logo a afirmação é verdadeira
 This contradicts what is given	Isto contradiz o que é dado
@@ -19857,6 +19872,7 @@ gravity, a mass	gravidade, uma massa
 greater	maior
 greater than	maior do que
 greater than or equal	maior ou igual
+greater than, exceeds	maior que, excede
 greatest	o maior
 greatest (1)	máximo (1)
 greatest acceleration, at the ends	aceleração máxima, nos extremos
@@ -21621,6 +21637,7 @@ total length	comprimento total
 total mass	massa total
 total volume	volume total
 Trans Dark	Trans escuro
+Type the equation as printed	Escreva a equação tal como está
 transferred	transferida
 translation of ⑥0 down (y - ⑥0)	translação de ⑥0 para baixo (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	translação de ⑥0 para a esquerda (x - ⑥0)
