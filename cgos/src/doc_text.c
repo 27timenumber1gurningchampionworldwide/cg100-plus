@@ -19,9 +19,11 @@ static struct { char const *name; uint16_t code; } const toks[] = {
 static struct { char const *name; uint8_t kind, n; } const tpls[] = {
     { "frac(", IT_FRAC, 2 }, { "sqrt(", IT_SQRT, 1 }, { "mixed(", IT_MIXED, 3 }, { "root(", IT_NROOT, 2 }, { "log(", IT_LOGB, 2 },
     { "pow(", IT_POWB, 2 }, { "abs(", IT_ABS, 1 }, { "int(", IT_INTEG, 3 }, { "diff(", IT_DERIV, 2 }, { "diff2(", IT_DERIV, 2 }, { "sum(", IT_SUM, 4 },
+    { "diffat(", IT_DERIV, 2 },          /* (at a letter: diff(f,x) is the command, which gives the derivative) */
 };
+static bool one_letter(expr_t const *e) { int len; return e && e->n == 1 && dc_name_at(e, 0, &len) >= 0; }
 static struct { char const *s; uint16_t code; } const words[] = {
-    { "theta", 0xE647 }, { "pi", 0xE64F }, { "nCr", 0x1C }, { "nPr", 0xE5B1 },
+    { "Ans", TOK_ANS }, { "theta", 0xE647 }, { "pi", 0xE64F }, { "nCr", 0x1C }, { "nPr", 0xE5B1 },
     { "\xce\xb8", 0xE647 }, { "\xcf\x80", 0xE64F }, { "\xc2\xb0", 0x8C },               /* theta, pi, degree sign */
 };
 /* between two operands */
@@ -220,7 +222,13 @@ static bool operand(rd_t *p, expr_t *e)
                 int k = args(p, v, 4, &open), pos = e->n;
                 stop_comma = was;
                 bool done = false;
-                for(int i = 0; i < COUNT(tpls) && !p->bad && !open; i++) if(!strcmp(tpls[i].name, w) && tpls[i].n == k) {
+                if(!p->bad && !strcmp(w, "diff(") && (k == 3 || (k == 2 && one_letter(v[1])))) {
+                    put(e, cat_code(w));
+                    for(int i = 0; i < k; i++) { if(i) put(e, ','); put_expr(e, v[i]); }
+                    if(!open) put(e, ')');
+                    done = true;
+                }
+                for(int i = 0; i < COUNT(tpls) && !done && !p->bad && !open; i++) if(!strcmp(tpls[i].name, w) && tpls[i].n == k) {
                     put_tpl(e, tpls[i].kind, v, k);
                     if(!strcmp(w, "diff2(") && pos < e->n) e->it[pos].code = 2;
                     done = true;
@@ -452,7 +460,7 @@ static void wexpr(wr_t *w, expr_t const *e, int depth)
             expr_t const *v[4] = { it->a, it->b, it->c, it->d };
             for(int k = 0; k < COUNT(tpls); k++) if(tpls[k].kind == it->kind) {
                 bool second = it->kind == IT_DERIV && it->code == 2;
-                ws(w, second ? "diff2(" : tpls[k].name);
+                ws(w, second ? "diff2(" : it->kind == IT_DERIV && one_letter(it->b) ? "diffat(" : tpls[k].name);
                 for(int a = 0; a < tpls[k].n; a++) { if(a) ws(w, ","); if(v[a]) wexpr(w, v[a], depth + 1); }
                 ws(w, ")");
                 break;

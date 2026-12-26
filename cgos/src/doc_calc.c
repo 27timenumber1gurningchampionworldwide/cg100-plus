@@ -14,12 +14,14 @@
 #include "parts.h"
 #include "doc.h"
 #include <math.h>
+#include "doc_cas.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define NUMS   1002                     /* a letter alone, and with 0 to 999 */
 #define N_X    (26 * NUMS)
+#define N_ANS  (29 * NUMS)               /* Ans: the answer of the line above that has one */
 
 //--- names ------------------------------------------------------------------------------------
 
@@ -52,6 +54,7 @@ int dc_name_at(expr_t const *e, int i, int *len)
 void dc_name_text(int name, char *out)
 {
     int l = name / NUMS, d = name % NUMS, n = 0;
+    if(name == N_ANS) { strcpy(out, "Ans"); return; }
     if(l == 27) { out[n++] = (char)0xE6; out[n++] = 0x47; }
     else out[n++] = l == 26 ? 'x' : (char)m2_shown_letter('A' + l);
     if(d) n += snprintf(out + n, 5, "%d", d - 1);
@@ -70,6 +73,7 @@ void dc_free_line(dline_t *d)
     if(l->e) m2_free(l->e);
     for(int i = 0; i < 3; i++) if(l->r[i]) m2_free(l->r[i]);
     for(int i = 0; i < DOC_ROOTS; i++) if(l->res[i]) m2_free(l->res[i]);
+    if(l->val) m2_free(l->val);
     free(l->t[0]); free(l->t[1]); free(l->dep); free(l->from); free(l->tab);
     free(l);
 }
@@ -126,6 +130,7 @@ static bool names(live_t *l, expr_t const *e, int from, uint32_t own)
         if(it->kind == IT_CHAR) {
             int len, nm = dc_name_at(e, i, &len);
             if(it->code == '.') l->dec = true;
+            if(it->code == TOK_ANS && !need(l, N_ANS)) return false;
             if(nm < 0) continue;
             if(!(nm % NUMS == 0 && (own >> nm / NUMS & 1)) && !need(l, nm)) return false;
             i += len - 1;
@@ -152,8 +157,10 @@ static bool read_live(live_t *l, char const *s, int n)
     l->out = l->in = 0;
     if(!n) { bad(l, "Nothing to work out"); return true; }
     if(n == 7 && (!memcmp(s, "degrees", 7) || !memcmp(s, "radians", 7))) { l->kind = DL_ANGLE; l->yes = s[0] == 'r'; return true; }
+    if(n == 7 && !memcmp(s, "letters", 7)) { l->kind = DL_CAS; return true; }
     l->kind = DL_SUM;
-    if(starts(&s, &n, "solve ")) l->kind = DL_SOLVE;
+    if(starts(&s, &n, "assume ")) l->kind = DL_ASSUME;
+    else if(starts(&s, &n, "solve ")) l->kind = DL_SOLVE;
     else if(starts(&s, &n, "graph ")) l->kind = DL_GRAPH;
     else if(starts(&s, &n, "table ")) l->kind = DL_TABLE;
     else if(starts(&s, &n, "if ")) {
@@ -211,7 +218,7 @@ static bool read_live(live_t *l, char const *s, int n)
     if(l->kind == DL_SUM || l->kind == DL_DEF || l->kind == DL_IF)
         for(int i = l->rhs; i < l->e->n; i++) if(l->e->it[i].kind == IT_CHAR) {
             int c = l->e->it[i].code;
-            if(c == '=' || c == '<' || c == '>' || (c >= 0x10 && c <= 0x12)) l->relation = true;
+            if(c == '=' || c == '<' || c == '>' || (c >= 0x10 && c <= 0x12)) l->relation = l->rel = true;
         }
     if(l->kind == DL_IF && !l->relation) { bad(l, "After if: a comparison such as p<0.05"); return true; }
     if(l->kind == DL_GRAPH || l->kind == DL_TABLE) {
@@ -302,6 +309,21 @@ static uint32_t letters_in(expr_t const *e)
     return m;
 }
 
+/* the letters in e that are nobody's: not a sum's own, not an integral's x */
+static uint32_t free_letters(expr_t const *e, uint32_t own)
+{
+    uint32_t m = 0;
+    for(int i = 0; e && i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        int l = it->kind == IT_CHAR ? letter_of(it->code) : -1;
+        if(l >= 0) m |= 1u << l;
+        if(it->kind == IT_CHAR) continue;
+        uint32_t in = it->kind == IT_INTEG || it->kind == IT_DERIV ? 1u << 26 : it->kind == IT_SUM ? letters_in(it->b) : 0;
+        m |= free_letters(it->a, in) | free_letters(it->b, it->kind == IT_SUM ? in : 0) | free_letters(it->c, 0) | free_letters(it->d, 0);
+    }
+    return m & ~own;
+}
+
 static int from_line(int line, int name)
 {
     live_t const *l = dd->ln[line].l;
@@ -309,6 +331,7 @@ static int from_line(int line, int name)
     return -1;
 }
 static int size_now;
+static bool ans_line(live_t const *l) { return l && (l->kind == DL_SUM || l->kind == DL_DEF || l->kind == DL_SOLVE) && !l->relation; }
 /* items a..b-1 of e, as line has them, with every name's value: a letter lent for it, or the value itself */
 static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, int depth)
 {
@@ -336,11 +359,34 @@ static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, i
             m2_free(one);
             continue;
         }
-        int len = 1, nm = dc_name_at(e, i, &len);
+        bool letters = false;
+        int call = dd->cas ? dcas_call(e, i, &letters) : 0;
+        if(call && letters) {                /* diff(f,x): that x is a letter, whatever x is on the page */
+            bind_t own[3];
+            int j = i + call, d = 1, k = 0, commas = 0, from = j;
+            for(; j <= b; j++) {
+                bool end = j == b, grid = !end && e->it[j].kind != IT_CHAR;
+                int c = end || grid ? 0 : e->it[j].code;
+                if(!end && m2_opens(c)) d++;
+                if(end || (c == ')' && d == 1) || (c == ',' && d == 1)) {
+                    int nl, nn = dc_name_at(e, from, &nl);
+                    if(commas && k < 3 && nn >= 0 && nn % NUMS == 0 && from + nl == j) { own[k] = (bind_t){ nn, NULL, 0, k ? &own[k - 1] : bi }; k++; }
+                    commas++;
+                    from = j + 1;
+                }
+                if(end || (c == ')' && --d == 0)) break;
+            }
+            expr_t *one = m2_copy_range(e, i, i + call), *in = k ? inst(e, i + call, j, line, &own[k - 1], depth + 1) : NULL;
+            if(one) { put_expr(o, one); m2_free(one); }
+            if(in) { put_expr(o, in); m2_free(in); i = j - 1; }
+            else i += call - 1;
+            continue;
+        }
+        if(call) { expr_t *one = m2_copy_range(e, i, i + call); if(one) { put_expr(o, one); m2_free(one); } i += call - 1; continue; }
+        int len = 1, nm = it->code == TOK_ANS ? N_ANS : dc_name_at(e, i, &len);
         if(nm < 0) {
             int c = it->code;
-            if(c == TOK_ANS) fail_("Ans isn't kept: give the answer a letter");
-            else if(c == TOK_LIST || c == 0xE6F1 || (c >= 0xD000 && c < 0xE000)) fail_("Lists and app values can't be used here");
+            if(c == TOK_LIST || c == 0xE6F1 || (c >= 0xD000 && c < 0xE000)) fail_("Lists and app values can't be used here");
             else if(c == 0xE691) fail_("To give a letter a value: A=5");
             else put(o, (uint16_t)c);
             continue;
@@ -364,7 +410,12 @@ static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, i
             i += len - 1;
             continue;
         }
-        if(at < 0) { fail_name("%s has no value here", nm); break; }
+        if(at < 0 && dd->cas && nm % NUMS == 0 && nm != N_ANS) {
+            if(nm / NUMS >= 5 && nm / NUMS <= 7 && is_char(e, i + 1, '(')) { fail_name("%s( isn't defined above", nm); break; }     /* (f, g, h: not a product) */
+            put(o, code_of(nm / NUMS));
+            continue;
+        }
+        if(at < 0) { if(nm == N_ANS) fail_("No answer above for Ans"); else fail_name("%s has no value here", nm); break; }
         live_t const *l = dd->ln[at].l;
         if(l->kind == DL_FN) {
             int j = i + len, d = 0;
@@ -383,11 +434,12 @@ static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, i
             continue;
         }
         if(!l->ok) { fail_name(l->nres > 1 ? "%s has more than one value" : "%s has no answer yet", nm); break; }
-        if(as_text) put_value(o, &l->v);
+        if(dd->cas) { put(o, '('); put_expr(o, l->val); put(o, ')'); }
+        else if(as_text) put_value(o, &l->v);
         else {
             int s = -1;
             for(int k = 0; k < 29; k++) if(slot[k] == at) s = k;
-            if(s < 0 && slot[nm / NUMS] == -1 && nm % NUMS == 0 && !(inner >> nm / NUMS & 1)) s = nm / NUMS;
+            if(s < 0 && nm % NUMS == 0 && nm != N_ANS && slot[nm / NUMS] == -1 && !(inner >> nm / NUMS & 1)) s = nm / NUMS;
             for(int k = 25; k >= 0 && s < 0; k--) if(slot[k] == -1 && !(inner >> k & 1)) s = k;
             if(s < 0) { fail_("Too many letters in one line"); break; }
             slot[s] = at;
@@ -434,12 +486,17 @@ static void inner_letters(expr_t const *e)
 
 #define ASCII 1600
 static char ascii[DOC_FNS][ASCII];
+static uint32_t may = ~0u;              /* a CAS page: the letters that may be left in ready()'s formula */
 static expr_t **keep_expr;              /* ready() leaves the formula here */
 /* items a..b-1 of e in line i, for the evaluator, in ascii[k] */
 static bool ready(expr_t const *e, int a, int b, int i, int k)
 {
     size_now = 0;
     expr_t *x = inst(e, a, b, i, NULL, 0);
+    if(x && !failed && dd->cas) {
+        uint32_t m = free_letters(x, may);
+        for(int k = 0; k < 28 && !failed; k++) if(m >> k & 1) fail_name("%s has no value here", k * NUMS);
+    }
     if(x && !failed) {
         if(!x->n) fail_("Nothing to work out");
         m2_to_ascii(x, ascii[k], ASCII);
@@ -459,7 +516,10 @@ static void slots_clear(live_t const *l)
 static bool number(expr_t const *e, int i, double *v)
 {
     slots_clear(dd->ln[i].l);
-    if(!ready(e, 0, e->n, i, 0)) return false;
+    may = 0;
+    bool ok = ready(e, 0, e->n, i, 0);
+    may = ~0u;
+    if(!ok) return false;
     if(!ev_value(ascii[0], v) || isnan(*v) || isinf(*v)) { fail_("from .. to: no number"); return false; }
     return true;
 }
@@ -535,7 +595,10 @@ static void do_sum(live_t *l, int i)
     expr_t *r = m2_new(NULL, 0, false);
     if(!r) { fail_("Not enough memory"); return; }
     slots_clear(l);
-    if(ready(l->e, l->rhs, l->e->n, i, 0)) {
+    may = 0;
+    bool can = ready(l->e, l->rhs, l->e->n, i, 0);
+    may = ~0u;
+    if(can) {
         int err = ev_line(ascii[0], r);
         value_t v = ev_ans;
         if(err) why_error(err);
@@ -563,13 +626,40 @@ static bool limits(live_t *l, int i, double lo, double hi)
     return true;
 }
 
+/* the letter is inside a sin, cos, tan ... somewhere: there are roots in every turn */
+static bool turning(expr_t const *e, int letter)
+{
+    for(int i = 0; e && i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        if(it->kind != IT_CHAR) { if(turning(it->a, letter) || turning(it->b, letter) || turning(it->c, letter) || turning(it->d, letter)) return true; continue; }
+        char const *t = it->code >= TOK_BASE ? m2_token_text(it->code) : NULL;
+        if(it->code != TOK_SIN && it->code != TOK_COS && it->code != TOK_TAN && !(t && (!strcmp(t, "sec(") || !strcmp(t, "cosec(") || !strcmp(t, "csc(") || !strcmp(t, "cot(")))) continue;
+        for(int j = i + 1, d = 1; j < e->n && d; j++) {
+            item_t const *q = &e->it[j];
+            if(q->kind != IT_CHAR) { if((letters_in(q->a) | letters_in(q->b) | letters_in(q->c) | letters_in(q->d)) >> letter & 1) return true; continue; }
+            if(letter_of(q->code) == letter) return true;
+            if(m2_opens(q->code)) d++;
+            else if(q->code == ')') d--;
+        }
+    }
+    return false;
+}
+/* roots given for one turn only: said */
+static void turn_note(live_t *l, bool all_in)
+{
+    if(!l->nres || l->note[0]) return;
+    snprintf(l->note, sizeof l->note, "%s", !all_in ? "There may be more" : dd->rad ? "From 0 to 2\xe6\x4f" : "From 0 to 360");
+}
+static bool in_turn(double v) { return v > -1e-9 && v < (dd->rad ? 2 * M_PI : 360) + 1e-9; }
+
 static void do_solve(live_t *l, int i)
 {
     if(!limits(l, i, 0, 0)) return;
     if(!cas_here()) { fail_("Needs A-level Maths (CGMATHS.CGP)"); return; }
     slots_clear(l);
     as_text = true;
-    bool ok = ready(l->e, 0, l->e->n, i, 1);
+    bool ok = ready(l->e, 0, l->e->n, i, 1), trig = turning(l->e, l->param / NUMS), all_in = true;
+    if(ok && trig && l->r[0]) ok = ready(l->r[0], 0, l->r[0]->n, i, 2) && ready(l->r[1], 0, l->r[1]->n, i, 3);
     as_text = false;
     if(!ok) return;
     char v[8], *cmd = ascii[0];
@@ -577,7 +667,11 @@ static void do_solve(live_t *l, int i)
     if(s == 27) strcpy(v, "theta");
     else { v[0] = s == 26 ? 'x' : (char)('A' + s); v[1] = 0; }
     if(strlen(ascii[1]) + 20 > ASCII) { fail_("Too long with everything put in"); return; }
-    snprintf(cmd, ASCII, "solve(%s,%s)", ascii[1], v);
+    if(trig && l->r[0]) {
+        if(strlen(ascii[1]) + strlen(ascii[2]) + strlen(ascii[3]) + 30 > ASCII) { fail_("Too long with everything put in"); return; }
+        snprintf(cmd, ASCII, "trigsolve(%s,%s,%s,%s)", ascii[1], v, ascii[2], ascii[3]);
+    }
+    else snprintf(cmd, ASCII, "solve(%s,%s)", ascii[1], v);
     expr_t *out = m2_new(NULL, 0, false), *one[24];
     if(!out) { fail_("Not enough memory"); return; }
     bool keep = cas_keep_ans;
@@ -613,13 +707,96 @@ static void do_solve(live_t *l, int i)
         }
         if(in) all++;
         if(in && l->r[0] && !(w.d >= l->lo - 1e-9 && w.d <= l->hi + 1e-9)) in = false;
+        if(in && l->nres == DOC_ROOTS) l->more = true;
         if(!in || l->nres == DOC_ROOTS) { m2_free(one[k]); continue; }
+        if(!in_turn(w.d)) all_in = false;
         shown(l, w, l->dec, one[k]);
         l->res[l->nres++] = one[k];
         l->v = w;
     }
     if(failed) return;
+    if(trig && !l->r[0]) turn_note(l, all_in);
     if(!l->nres) fail_(all ? "No solution between these two" : "No solution");
+}
+
+//--- a CAS page ----------------------------------------------------------------------------------
+
+static bool engine;                     /* dcas_begin() went well; else why not */
+static char engine_why[72];
+static uint32_t told;                   /* what is assumed so far */
+
+/* e has no letters and is one number */
+static bool number_of(expr_t const *e, value_t *v)
+{
+    if(free_letters(e, 0)) return false;
+    m2_to_ascii(e, ascii[1], ASCII);
+    if(m2_ascii_cut) return false;
+    expr_t *t = m2_new(NULL, 0, false);
+    bool ok = t && ev_line(ascii[1], t) == EV_OK && !ev_ans.im && !ev_ans.kind;
+    if(ok) *v = ev_ans;
+    if(t) m2_free(t);
+    return ok;
+}
+/* the line by the engine; false: a comparison of numbers, which is true or false as on any page */
+static bool do_cas(live_t *l, int i)
+{
+    if(!engine) { fail_(engine_why); return true; }
+    bool solve = l->kind == DL_SOLVE;
+    if(solve && (l->param < 0 || l->param % NUMS)) { fail_("Which letter? End with: for x"); return true; }
+    if(l->r[0] && !limits(l, i, 0, 0)) return true;
+    bool const lim_was = l->r[0] != NULL;
+    expr_t *x = NULL;
+    slots_clear(l);
+    keep_expr = &x;
+    bool ok = ready(l->e, solve ? 0 : l->rhs, l->e->n, i, 0), trig = solve && ok && turning(x, l->param / NUMS), all_in = true;
+    expr_t *lim[2] = { NULL, NULL };
+    for(int k = 0; k < 2 && ok && trig && l->r[0]; k++) { keep_expr = &lim[k]; ok = ready(l->r[k], 0, l->r[k]->n, i, 0); }
+    keep_expr = NULL;
+    if(ok && !solve && l->relation && !free_letters(x, 0)) { m2_free(x); return false; }
+    static dcas_out_t o;
+    if(ok) {
+        ok = dcas_work(x, solve ? l->param / NUMS : -1, lim[0], lim[1], &o);
+        if(!ok) { for(int k = 0; k < o.n; k++) m2_free(o.show[k]); fail_(work_stop() ? "Stopped: not worked out" : o.why[0] ? o.why : "Can't work this one out"); }
+    }
+    if(x) m2_free(x);
+    for(int k = 0; k < 2; k++) if(lim[k]) m2_free(lim[k]);
+    if(!ok) return true;
+    l->relation = false;                /* (an inequality solved is an answer, not true or false) */
+    l->more = o.more;
+    memcpy(l->note, o.note, sizeof l->note);
+    for(int k = 0; k < o.n; k++) {
+        value_t v = { 0 };
+        expr_t *s = o.show[k], *r;
+        bool num = number_of(s, &v);
+        if(num && solve && l->r[0] && !(v.d >= l->lo - 1e-9 && v.d <= l->hi + 1e-9)) { m2_free(s); continue; }
+        if(num) l->v = v; else l->sym = true;
+        if(!num || !in_turn(v.d)) all_in = false;
+        if(o.n == 1) l->val = m2_copy(s, NULL, 0);
+        if((l->as != AS_AUTO || l->dec) && (r = m2_new(NULL, 0, false))) {
+            if(num) shown(l, v, l->dec, r);
+            else if(!cas_expr_decimal(s, r)) { m2_free(r); r = NULL; }
+            if(r) { m2_free(s); s = r; }
+        }
+        l->res[l->nres++] = s;
+    }
+    if(o.n == 1 && !l->val) fail_("Not enough memory");
+    if(!l->nres) fail_("No solution between these two");
+    if(trig && !lim_was) turn_note(l, all_in);
+    return true;
+}
+static void assume(live_t *l, int i)
+{
+    char t[72] = "";
+    expr_t *x = NULL;
+    if(!engine) { fail_(engine_why); return; }
+    slots_clear(l);
+    keep_expr = &x;
+    bool ok = ready(l->e, 0, l->e->n, i, 0);
+    keep_expr = NULL;
+    if(ok && !dcas_assume(x, t)) fail_(t[0] ? t : "This can't be assumed");
+    if(x) m2_free(x);
+    for(char const *c = dd->ln[i].s; !failed && *c; c++) told = (told ^ (uint8_t)*c) * 16777619u;
+    for(int k = 0; !failed && k < l->ndep; k++) if(l->from[k] >= 0) told = (told ^ dd->ln[l->from[k]].l->out) * 16777619u;
 }
 
 /* the place of function k of a graph or table in l->e */
@@ -645,7 +822,10 @@ static bool begin(int i)
     for(int k = 0; k < l->nfn; k++) {
         int a, b;
         part_of(l, k, &a, &b);
-        if(!ready(l->e, a, b, i, k)) return false;
+        may = 1u << 26;
+        bool ok = ready(l->e, a, b, i, k);
+        may = ~0u;
+        if(!ok) return false;
     }
     return true;
 }
@@ -731,21 +911,27 @@ static void work_out(int i)
     for(int k = 0; k < DOC_ROOTS; k++) { if(l->res[k]) m2_free(l->res[k]); l->res[k] = NULL; }
     free(l->tab);
     l->tab = NULL;
+    if(l->val) m2_free(l->val);
+    l->val = NULL;
     l->nres = l->rows = 0;
+    l->more = l->sym = false;
+    l->relation = l->rel;
+    l->note[0] = 0;
     why = l->why;
     why[0] = 0;
     failed = false;
     memset(&l->v, 0, sizeof l->v);
     switch(l->kind) {
-    case DL_SUM: case DL_DEF: case DL_IF: do_sum(l, i); break;
-    case DL_SOLVE: do_solve(l, i); break;
+    case DL_SUM: case DL_DEF: case DL_IF: if(!dd->cas || l->kind == DL_IF || !do_cas(l, i)) do_sum(l, i); break;
+    case DL_SOLVE: if(dd->cas) do_cas(l, i); else do_solve(l, i); break;
+    case DL_ASSUME: if(!dd->cas) fail_("Only where letters stay letters"); else assume(l, i); break;
     case DL_GRAPH: do_graph(l, i); break;
     case DL_TABLE: do_table(l, i); break;
     }
     l->ok = !failed && (l->kind != DL_SOLVE || l->nres == 1);
     if(!failed && l->kind == DL_DEF && l->r[0]) { if(!limits(l, i, 0, 10)) l->ok = false; }
     if(!(was_ok && l->ok && !l->v.kind && was.d == l->v.d && was.n == l->v.n && was.exact == l->v.exact && !memcmp(was.t, l->v.t, was.n * sizeof *was.t))
-       || l->kind == DL_FN) l->out = ++stamp;
+       || l->kind == DL_FN || dd->cas) l->out = ++stamp;
     dd->ln[i].h = 0;
 }
 
@@ -755,12 +941,13 @@ typedef struct { int32_t line; int16_t name; } def_t;
 static int seek(def_t const *def, int nd, int name, int line)
 {
     int below = -1;
+    if(name == N_ANS) { while(--line >= 0 && !ans_line(dd->ln[line].l)) { } return line; }
     for(int k = nd - 1; k >= 0; k--) {
         if(def[k].name != name || def[k].line == line) continue;
         if(def[k].line < line) return def[k].line;
         below = def[k].line;
     }
-    return below;
+    return dd->cas ? -1 : below;            /* (a CAS page is read downwards: what stands below changes nothing above) */
 }
 static int by_line(void const *a, void const *b) { return ((def_t const *)a)->line - ((def_t const *)b)->line; }
 
@@ -772,9 +959,10 @@ static int link(def_t *def)
         live_t *l = dd->ln[i].l;
         if(!l) continue;
         if(l->kind == DL_ANGLE) dd->rad = l->yes;
+        if(l->kind == DL_ASSUME) l->name = -1;
         if(l->kind == DL_SOLVE) l->name = l->param = l->want;
         if(l->kind == DL_GRAPH || l->kind == DL_TABLE) l->param = -1;
-        if(l->name >= 0 && l->kind != DL_BAD) def[nd++] = (def_t){ i, l->name };
+        if(l->name >= 0 && l->kind != DL_BAD && !(dd->cas && l->kind == DL_SOLVE)) def[nd++] = (def_t){ i, l->name };
         inner_letters(l->e);
         if(l->kind == DL_FN) inner |= 1u << l->param / NUMS;
     }
@@ -784,16 +972,17 @@ static int link(def_t *def)
         int own = -1, open = 0;
         bool x = false;
         for(int k = 0; k < l->ndep; k++) {
-            if((l->from[k] = seek(def, nd, l->dep[k], i)) < 0) { own = l->dep[k]; open++; }
+            if((l->from[k] = seek(def, nd, l->dep[k], i)) < 0 && l->dep[k] != N_ANS) { own = l->dep[k]; open++; }
             if(l->dep[k] == N_X) x = true;
         }
         if((l->kind == DL_SOLVE && l->want < 0) || l->kind == DL_GRAPH || l->kind == DL_TABLE) {
             /* the one letter without a value; for a graph x before all, for an equation x if every letter has one */
-            if(x && (l->kind != DL_SOLVE || open != 1)) own = N_X;
+            if(x && (l->kind != DL_SOLVE || open != 1 || dd->cas)) own = N_X;
             else if(open != 1) own = -1;
             l->param = (int16_t)own;
             if(l->kind == DL_SOLVE && own >= 0) {
                 l->name = (int16_t)own;
+                if(dd->cas) continue;
                 def[nd++] = (def_t){ i, (int16_t)own };
                 qsort(def, nd, sizeof *def, by_line);
             }
@@ -825,7 +1014,8 @@ int dc_update(doc_t *d)
 {
     int n = d->n, count = 0, defs = 0;
     dd = d;
-    d->rad = false;
+    d->rad = d->cas = false;
+    for(int i = 0; i < n; i++) if(d->ln[i].l && d->ln[i].l->kind == DL_CAS) d->rad = d->cas = true;       /* (calculus is in radians) */
     inner = 1u << 26;                       /* (x: an integral's, a graph's; never lent) */
     for(int i = 0; i < n; i++) if(d->ln[i].l) defs++;
     if(!defs) return 0;
@@ -837,6 +1027,8 @@ int dc_update(doc_t *d)
     enum { NEW, OPEN, DONE, ROUND };
     work_begin();
     lend();
+    told = 0;
+    if(d->cas) engine = dcas_begin(engine_why);
     for(int i = 0; i < n; i++) {
         if(!d->ln[i].l || state[i]) continue;
         int top = 0;
@@ -867,15 +1059,15 @@ int dc_update(doc_t *d)
                 continue;
             }
             state[j] = DONE;
-            if(l->kind == DL_BAD || l->kind == DL_ANGLE) continue;
+            if(l->kind == DL_BAD || l->kind == DL_ANGLE || l->kind == DL_CAS) continue;
             /* what it is worked out from */
-            uint32_t h = 2166136261u ^ (uint32_t)d->rad;
+            uint32_t h = 2166136261u ^ (uint32_t)d->rad ^ (uint32_t)d->cas << 1 ^ told;
             bool dec = l->dec;
             if(!l->from) l->dec = dec;
             for(int k = 0; k < l->ndep; k++) h = (h ^ (l->from[k] >= 0 ? d->ln[l->from[k]].l->out : (uint32_t)l->from[k])) * 16777619u;
             h = (h ^ (uint32_t)(uint16_t)l->param) * 16777619u;
             if(h < 2) h += 2;
-            if(l->in == h) continue;
+            if(l->in == h && l->kind != DL_ASSUME) continue;
             if(work_stop()) {
                 l->ok = false;
                 l->nres = 0;

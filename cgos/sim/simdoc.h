@@ -3,6 +3,7 @@
    sim --docfuzz SEED N              formulas made at random: written as text and read again they are the same
    sim --docjunk SEED N              lines made of a document's own words in any order: nothing may break (built with ASan) */
 #include "../src/doc.h"
+#include <malloc.h>
 #pragma weak dt_parse
 #pragma weak dt_text
 #pragma weak dt_same
@@ -16,7 +17,7 @@ static int drnd(int n) { dseed = dseed * 1103515245u + 12345u; return (int)((dse
 
 static void doc_line_out(doc_t *d, int i)
 {
-    static char const *const kinds[] = { "text", "sum", "def", "fn", "solve", "graph", "table", "if", "angle", "bad", "pic" };
+    static char const *const kinds[] = { "text", "sum", "def", "fn", "solve", "graph", "table", "if", "angle", "bad", "pic", "cas", "assume" };
     live_t *l = d->ln[i].l;
     if(!l) return;
     char t[600] = "", nm[8] = "";
@@ -26,6 +27,8 @@ static void doc_line_out(doc_t *d, int i)
     if(l->kind == DL_TABLE && l->ok) for(int k = 0; k < l->rows * (l->nfn + 1); k++) printf(" %g", l->tab[k]);
     if(l->kind == DL_GRAPH && l->ok) printf(" %g..%g %g..%g mid %g", l->lo, l->hi, l->y0, l->y1, l->tab[DOC_PTS / 2]);
     if(l->kind == DL_IF && l->ok) printf(" %s", l->t[l->yes ? 0 : 1]);
+    if(l->note[0]) printf(" (%s)", l->note);
+    if(l->more) printf(" ...");
     if(!l->ok && l->why[0]) printf(" ! %s", l->why);
     printf("\n");
 }
@@ -94,12 +97,14 @@ static int doc_cli(int argc, char **argv)
         free(d.ln);
         return 0;
     }
+    size_t before = mallinfo2().uordblks;
     FILE *f = fopen(argv[2], "rb");
     static char line[4000];
     if(!f) return 1;
     while(fgets(line, sizeof line, f)) { line[strcspn(line, "\r\n")] = 0; doc_put(&d, d.n, line); }
     fclose(f);
     printf("worked out %d\n", dc_update(&d));
+    fprintf(stderr, "memory %d\n", (int)(mallinfo2().uordblks - before));
     for(int i = 0; i < d.n; i++) doc_line_out(&d, i);
     for(int a = 3; a + 1 < argc; a += 2) {
         uint32_t *was = calloc(d.n + 1, sizeof *was);

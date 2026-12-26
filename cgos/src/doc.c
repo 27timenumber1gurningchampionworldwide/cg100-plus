@@ -360,11 +360,26 @@ static void answer_draw(live_t const *l, int k, int x, int L)
     m2_draw(l->res[k], x, L, NULL);
 }
 
+/* ... and what stands under a line's answers */
+static int live_body(int i, int y, bool drawn);
 static int live_line(int i, int y, bool drawn)
+{
+    live_t const *l = D.ln[i].l;
+    int h = live_body(i, y, drawn);
+    if((ed && i == cur) || (!l->note[0] && !l->more) || !l->nres) return h;
+    char t[120];
+    snprintf(t, sizeof t, "%s%s%s", l->note, l->note[0] && l->more ? ", " : "", l->more ? "and more" : "");
+    int w = os_text_width(OSF_MENU, t);
+    if(w > X1 - X0) return h + text_line(t, y + h, drawn);
+    if(drawn) os_text(px(X1 - w), py(y + h), OSF_MENU, GREY, t);
+    return h + 20;
+}
+static int live_body(int i, int y, bool drawn)
 {
     live_t const *l = D.ln[i].l;
     bool typing = ed && i == cur;
     if(l->kind == DL_ANGLE) { if(drawn) os_text(px(X0), py(y + 2), OSF_MENU, GREY, l->yes ? "Angles in radians" : "Angles in degrees"); return 22; }
+    if(l->kind == DL_CAS) { if(drawn) os_text(px(X0), py(y + 2), OSF_MENU, GREY, "Letters stay letters"); return 22; }
     if(l->kind == DL_BAD && !typing) {
         int h = text_line(D.ln[i].s + 2, y, drawn);
         if(h < 20) h = 20;
@@ -374,7 +389,7 @@ static int live_line(int i, int y, bool drawn)
     expr_t const *e = typing ? ed : l->e;
     int w, up, down, x = X0;
     m2_measure(e, &w, &up, &down);
-    char const *kw = l->kind == DL_SOLVE ? "Solve" : l->kind == DL_GRAPH ? "Graph" : l->kind == DL_TABLE ? "Table" : l->kind == DL_IF ? "If" : NULL;
+    char const *kw = l->kind == DL_SOLVE ? "Solve" : l->kind == DL_GRAPH ? "Graph" : l->kind == DL_TABLE ? "Table" : l->kind == DL_IF ? "If" : l->kind == DL_ASSUME ? "Assume" : NULL;
     int rw = 0, ru = 0, rd = 0;
     char tag[16] = "";
     bool answers = !typing && l->nres && !(l->kind == DL_DEF && l->as == AS_AUTO && plain_number(l->e, l->rhs)) && l->kind != DL_IF && !l->relation;
@@ -565,7 +580,7 @@ static char *compose(live_t const *l, expr_t const *e)
     char *b = malloc(DOC_LINE + 1);
     int n = 0;
     if(!b) return NULL;
-    bool ok = add(b, &n, "= ") && (l->kind != DL_SOLVE || add(b, &n, "solve ")) && (l->kind != DL_GRAPH || add(b, &n, "graph "))
+    bool ok = add(b, &n, "= ") && (l->kind != DL_SOLVE || add(b, &n, "solve ")) && (l->kind != DL_ASSUME || add(b, &n, "assume ")) && (l->kind != DL_GRAPH || add(b, &n, "graph "))
         && (l->kind != DL_TABLE || add(b, &n, "table ")) && (l->kind != DL_IF || add(b, &n, "if ")) && add_expr(b, &n, e);
     if(ok && l->want >= 0) {
         expr_t *w = m2_new(NULL, 0, false);
@@ -933,6 +948,7 @@ static void find(void)
     popup_filename_space = true;
     bool ok = popup_filename("Find:", w, 20, draw);
     popup_filename_space = false;
+    popup_filename_done();
     if(!ok || !w[0]) return;
     strcpy(word, w);
     int n = (int)strlen(w);
@@ -1128,6 +1144,17 @@ static void angle(void)
     }
     else replace(at, 1, s, 1);
 }
+/* the page's switch: a CAS page, or numbers */
+static void letters(void)
+{
+    static char const *const it[2] = { "Stand for numbers", "Stay letters (CAS)" };
+    int r = popup_choose("Letters", it, 2, D.cas, draw);
+    if(r < 0 || r == D.cas) return;
+    int at = -1, body;
+    for(int i = 0; i < D.n; i++) if(D.ln[i].l && D.ln[i].l->kind == DL_CAS) at = i;
+    if(r) { at = D.n && heading_of(0, &body) ? 1 : 0; if(!replace(at, 0, "= letters", 1)) return; cur = at; show_cur(); }
+    else replace(at, 1, "", 0);
+}
 static void delete_line(void)
 {
     static char const *const ok[2] = { "OK", "Cancel" };
@@ -1135,15 +1162,15 @@ static void delete_line(void)
 }
 static void tools(void)
 {
-    enum { T_INSERT, T_ANSWER, T_RANGE, T_TEXT, T_MOVE, T_DELETE, T_HEAD, T_FIND, T_ANGLE, T_UNDO, T_N };
-    static char const *const names[T_N] = { "Insert", "Answer", "From, To, Step", "Edit as Text", "Move Line", "Delete Line", "Headings", "Find", "Angle", "Undo" };
+    enum { T_INSERT, T_ANSWER, T_RANGE, T_TEXT, T_MOVE, T_DELETE, T_HEAD, T_FIND, T_ANGLE, T_LETTERS, T_UNDO, T_N };
+    static char const *const names[T_N] = { "Insert", "Answer", "From, To, Step", "Edit as Text", "Move Line", "Delete Line", "Headings", "Find", "Angle", "Letters", "Undo" };
     live_t const *l = D.n ? D.ln[cur].l : NULL;
     int k = l ? l->kind : -1, id[T_N], n = 0;
     popitem_t it[T_N];
     for(int i = 0; i < T_N; i++) {
         if(i == T_ANSWER && !((k == DL_SUM || k == DL_DEF || k == DL_SOLVE) && !l->relation)) continue;
         if(i == T_RANGE && k != DL_GRAPH && k != DL_TABLE && k != DL_SOLVE && !(k == DL_DEF && plain_number(l->e, l->rhs))) continue;
-        if((i == T_TEXT && !l) || (!D.n && i && i != T_ANGLE && i != T_UNDO) || (i == T_UNDO && !undo_at)) continue;
+        if((i == T_TEXT && !l) || (!D.n && i && i != T_ANGLE && i != T_LETTERS && i != T_UNDO) || (i == T_UNDO && !undo_at)) continue;
         id[n] = i;
         it[n++] = (popitem_t){ i == T_RANGE && k == DL_DEF ? "Slider" : names[i], NULL, 0 };
     }
@@ -1161,6 +1188,7 @@ static void tools(void)
     case T_HEAD: headings(); break;
     case T_FIND: find(); break;
     case T_ANGLE: angle(); break;
+    case T_LETTERS: letters(); break;
     case T_UNDO: undo(false); break;
     }
 }
@@ -1277,6 +1305,7 @@ static void change(void)
     char name[FILE_NAME_MAX + 1];
     if(!l) { if(picture_of(D.ln[cur].s, name, sizeof name)) edit_text(cur, cur + 1, (int)strlen(D.ln[cur].s)); else edit_words(); }
     else if(l->kind == DL_ANGLE) angle();
+    else if(l->kind == DL_CAS) letters();
     else if(!l->e || l->kind == DL_BAD) edit_text(cur, cur + 1, (int)strlen(D.ln[cur].s));
     else edit_formula(-1);
 }
@@ -1400,19 +1429,15 @@ static char const titration[] =
     "= V = 25\n"
     "= K = M/(V/1000) to 3 sf\n";
 
-int doc_new(void (*behind)(void))
+static int make(char const *start, char const *text, void (*behind)(void))
 {
-    static popitem_t const it[] = { { "Blank", NULL, 0 }, { "Example: Motion", NULL, 0 }, { "Example: Hypothesis Test", NULL, 0 }, { "Example: Titration", NULL, 0 } };
-    static char const *const start[4] = { "", "MOTION", "HYPOTHESIS TEST", "TITRATION" };
-    static char const *const text[4] = { "", suvat, test, titration };
-    int r = popup_list("New Document", it, 4, 0, behind);
-    if(r < 0) return 0;
     char name[32], p[FX_PATH + 1];
-    strcpy(name, start[r]);
+    snprintf(name, sizeof name, "%s", start);
     while(1) {
         popup_filename_space = true;
         bool ok = popup_filename("Name:", name, 24, behind);
         popup_filename_space = false;
+        popup_filename_done();
         if(!ok) return 0;
         while(name[0] && name[strlen(name) - 1] == ' ') name[strlen(name) - 1] = 0;
         if(!name[0]) continue;
@@ -1421,9 +1446,18 @@ int doc_new(void (*behind)(void))
         popup_message("There is one of that name:", "choose another.", behind);
     }
     df_mkdir(FOLDER);
-    if(df_save(p, text[r], (int)strlen(text[r])) < 0) { popup_message("Not saved: storage full", NULL, behind); return 0; }
+    if(df_save(p, text, (int)strlen(text)) < 0) { popup_message("Not saved: storage full", NULL, behind); return 0; }
     return doc_open(p, 0) ? 2 : 1;
 }
+int doc_new(void (*behind)(void))
+{
+    static popitem_t const it[] = { { "Blank", NULL, 0 }, { "Example: Motion", NULL, 0 }, { "Example: Hypothesis Test", NULL, 0 }, { "Example: Titration", NULL, 0 }, { "CAS Page", NULL, 0 } };
+    static char const *const start[5] = { "", "MOTION", "HYPOTHESIS TEST", "TITRATION", "" };
+    static char const *const text[5] = { "", suvat, test, titration, "= letters\n" };
+    int r = popup_list("New Document", it, 5, 0, behind);
+    return r < 0 ? 0 : make(start[r], text[r], behind);
+}
+int doc_new_cas(void (*behind)(void)) { return make("", "= letters\n", behind); }
 
 void doc_add(expr_t const *e, void (*behind)(void))
 {
@@ -1453,6 +1487,7 @@ void doc_add(expr_t const *e, void (*behind)(void))
         popup_filename_space = true;
         ok = popup_filename("Name:", name, 24, behind) && name[0];
         popup_filename_space = false;
+        popup_filename_done();
         said = !ok;
         snprintf(p, sizeof p, "%s\\%s.md", FOLDER, name);
         if(ok && df_size(p) >= 0) { popup_message("There is one of that name:", "choose another.", behind); said = true; ok = false; }

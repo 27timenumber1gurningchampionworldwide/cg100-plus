@@ -103,7 +103,47 @@ check('only what depends on it again', r[1]['n'] == 3 and 3 not in r[1] and 6 no
 r = doc('= f(x) = x^2+K\n= K = 1\n= f(3)\n= f(f(1))\n= sum(f(k),k,1,3)\n= int(f(x),0,3)\n= g(t) = f(t)-t\n= g(4)\n')
 check('functions, in functions, sums and integrals', (r[3], r[4], r[5], r[6], r[8]) == ('| 10', '| 5', '| 17', '| 12', '| 13'), r)
 r = doc('= Ans+1\n= {D000}+1\n')
-check('Ans and app values are refused', '!' in r[1] and '!' in r[2], r)
+check('Ans with nothing above it and app values are refused', '!' in r[1] and '!' in r[2], r)
+r = doc('= 2+3\nwords\n= graph x\n= Ans^2\n= 1/3 to 2 dp\n= Ans*3\n')
+check('Ans is the answer above, unrounded', [r[i].split('| ')[-1] for i in (4, 5, 6)] == ['25', '0.33', '1'], r)
+r = doc('= solve sin(x)=0.5\n= solve sin(x)=0.5 from 0 to 720\n= solve cos(x)=0.5 from 0-180 to 180\n= solve sin(x)=0 from 0 to 3600\n')
+roots = lambda s: [float(x) for x in re.findall(r'\| (-?[\d.]+)', s)]
+check('an equation with sin: one turn, said; between two numbers every root', roots(r[1]) == [30, 150] and '(From 0 to 360)' in r[1] and roots(r[2]) == [30, 150, 390, 510] and sorted(roots(r[3])) == [-60, 60], r)
+check('... more roots than go on the page: said', roots(r[4]) == [180.0 * k for k in range(8)] and r[4].endswith('...'), r)
+
+#--- a CAS page: letters stay letters. The right answers were worked out by hand; they are compared in numbers, at places of the letters
+def value(t, v):
+    out, was = '', ''
+    for w in re.findall(r'sqrt|asin|sin|cos|ln|pi|[\d.]+|[a-zA-Z]|\*\*|\S', t.replace('^', '**')):
+        if re.match(r'[\w(]', w) and re.match(r'[\w)]', was) and was not in ('sqrt', 'asin', 'sin', 'cos', 'ln'): out += '*'
+        out += w
+        was = w
+    return eval(out, dict(v, sqrt=math.sqrt, sin=math.sin, cos=math.cos, ln=math.log, pi=math.pi, asin=math.asin))
+CAS = [('2*A+A+x', '3*A+x'), ('(A+B)^2-A^2', '2*A*B+B**2'), ('sqrt(2)+sqrt(8)', '3*sqrt(2)'), ('diff(x^3*A,x)', '3*A*x**2'), ('expand((x+B)^3)', '(x+B)**3'),
+       ('diff(sin(x)*x,x)', 'sin(x)+x*cos(x)'), ('(x^2-B^2)/(x-B)', 'x+B'), ('sum(K,K,1,N)', 'N*(N+1)/2'), ('1/x+1/A', '(x+A)/(x*A)'), ('int(x^2,0,A)', 'A**3/3')]
+r = doc('= letters\n' + ''.join('= %s\n' % a for a, _ in CAS))
+rnd = random.Random(5)
+for i, (a, want) in enumerate(CAS):
+    got, ok = r[i + 2].split('| ')[-1], '| ' in r[i + 2]
+    try: ok = ok and all(abs(value(got, v) - value(want, v)) < 1e-9 * (1 + abs(value(want, v))) for v in [dict(A=rnd.uniform(1, 3), B=rnd.uniform(4, 6), N=rnd.randint(2, 9), x=rnd.uniform(.2, .9)) for _ in range(4)])
+    except Exception as e: ok, got = False, '%s: %s' % (got, e)
+    check('CAS page: %s' % a, ok, got)
+ans = lambda s: s.split('| ', 1)[-1]
+r = doc('= letters\n= A = 3*B\n= A+B\n= f(x) = x^2+A\n= f(T)\n= A = 1\n= A+B\n= f(2)\n= x = 5\n= diff(x^2,x)\n= x+1\n= g(2)\n= V1+1\n')
+check('... names given a value above are put in, nothing from below', ans(r[3]) == '4B' and ans(r[5]) == 'T^2 + 3B' and ans(r[7]) == 'B + 1' and ans(r[8]) == '3B + 4', r)
+check("... a command's letter stays one though it has a value", ans(r[10]) == '2x' and ans(r[11]) == '6', r)
+check('... g( and v1 without a value: said, never a product', 'g(' in r[12] and '!' in r[12] and 'v1 has no value here' in r[13], r)
+r = doc('= letters\n= solve x^2=C\n= solve A*x+B*x=7\n= solve x^2=0-1\n= solve sin(x)=1/2\n= solve sin(x)=1/2 from 0 to 4pi\n= x^2>4\n= graph x+C\n= P = x^2\n= table P from 0 to 2 step 1\n= if C>1: a | b\n= x+1\n')
+check('... equations with letters', ans(r[2]) == 'sqrt(C) | -sqrt(C)' and ans(r[3]) == '7/(A+B)' and 'No solution' in r[4], r)
+check('... in radians, one turn said, between two numbers all', '(pi)/6 | (5pi)/6' in r[5] and '(From 0' in r[5] and '(17pi)/6' in r[6] and '(From' not in r[6], r)
+check('... an inequality is solved', 'x < -2' in r[7] and 'x > 2' in r[7], r)
+check('... a graph, a table, an if need numbers', 'c has no value here' in r[8] and r[10].endswith('0 0 1 1 2 4') and 'c has no value here' in r[11], r)
+check('... x is not taken by an equation above', ans(r[12]) == 'x + 1', r)
+r = doc('= A = 3\n= A+1\n= x^2>4\n= assume x>0\n')
+check('an ordinary page: numbers as ever', ans(r[2]) == '4' and 'x has no value' in r[3] and 'Only where letters' in r[4], r)
+r = doc('= letters\n= A = 2\n= A+B\n= B = A\n= B^2\n= K+1\n', (2, '= A = 5'), (1, 'words'))
+check('... a new value: what needs it again, the rest left alone', ans(r[1][3]) == 'B + 5' and ans(r[1][5]) == '25' and 6 not in r[1], r)
+check('... the switch taken out: numbers again', 'k has no value' in r[2][6] and ans(r[2][3]) == '10', r)
 
 
 def model(lines):
@@ -295,9 +335,11 @@ check('40 damaged files: no crash', not bad, bad)
 big = ''.join('= A%d = %s\nWords about it.\n' % (i, 'A%d+1' % (i - 1) if i else '1') for i in range(100)) + '= graph x from 0 to 1\n' * 5
 r = doc(big, (1, '= A0 = 5'))
 check('200 lines, each needing the one before', r[0][199] == '| 100' and r[1][199] == '| 104' and r[1]['n'] == 100, (r[0].get(199), r[1]))
+m = int(re.search(r'memory (\d+)', cli('--doc', os.path.join(TMP, 'd.md')).stderr.decode())[1])
+check('... in 300 KB of memory (on this PC, its addresses twice as long)', m < 300000, m)
 d = store(A_md=big)
 c, f, s = run(MY + 'OK DOWN UP 5 EXE PGDOWN BACK BACK', d)
 check('... on the page', c == 0 and back(d).startswith(b'= A0 = 5\n') or back(d).startswith(b'= a0 = 5\n'), (c, back(d)[:40]))
 shutil.rmtree(TMP, ignore_errors=True)
-print('%d passed, %d failed' % (passed, failed))
+print('v210doctest: passed %d of %d' % (passed, passed + failed))
 sys.exit(failed != 0)

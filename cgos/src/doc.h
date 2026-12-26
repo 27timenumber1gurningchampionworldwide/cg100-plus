@@ -20,6 +20,8 @@
 bool doc_open(char const *path, int at);
 /* My files > TOOLS > New document: asked for, written, opened. 0: nothing was made, 1: it was, 2: ... and left with HOME */
 int doc_new(void (*behind)(void));
+/* a new CAS page: the same answers (the CAS icon of HOME, with what it needs checked) */
+int doc_new_cas(void (*behind)(void));
 /* Calculate > TOOLS > Copy to Document */
 void doc_add(expr_t const *e, void (*behind)(void));
 
@@ -37,7 +39,7 @@ int dt_text(expr_t const *e, char *out, int size);      /* its length, or -1: no
 bool dt_same(expr_t const *a, expr_t const *b);
 
 //--- doc_calc.c --------------------------------------------------------------------------------
-enum { DL_TEXT, DL_SUM, DL_DEF, DL_FN, DL_SOLVE, DL_GRAPH, DL_TABLE, DL_IF, DL_ANGLE, DL_BAD, DL_PIC };
+enum { DL_TEXT, DL_SUM, DL_DEF, DL_FN, DL_SOLVE, DL_GRAPH, DL_TABLE, DL_IF, DL_ANGLE, DL_BAD, DL_PIC, DL_CAS, DL_ASSUME };
 enum { AS_AUTO, AS_DEC, AS_SF, AS_DP };
 #define DOC_FNS  4                      /* functions of a graph or table */
 #define DOC_ROOTS 8
@@ -47,7 +49,7 @@ enum { AS_AUTO, AS_DEC, AS_SF, AS_DP };
 typedef struct {
     uint8_t kind, as, asn;
     bool dec;                           /* a decimal was typed, here or in what it needs: the answer is one too */
-    bool yes, relation;                 /* a comparison: true */
+    bool yes, relation, rel;            /* a comparison: true. rel: the line has a sign of one (solved on a CAS page, then relation is false) */
     expr_t *e;                          /* the formula as typed: v=u+at, f(x)=x^2 */
     expr_t *r[3];                       /* from, to, step */
     char *t[2];                         /* DL_IF's two texts; DL_BAD: [0] why */
@@ -64,6 +66,10 @@ typedef struct {
     value_t v;
     expr_t *res[DOC_ROOTS];             /* as it is shown */
     int nres;
+    bool more;                          /* ... and there are more answers than are kept */
+    bool sym;                           /* it has letters in it, or is no number: v isn't set */
+    expr_t *val;                        /* a CAS page: the answer itself, to go on with (res may be rounded) */
+    char note[72];                      /* a line under it, or "" */
     double lo, hi, step, y0, y1;
     double *tab;                        /* graph: DOC_PTS for each function; table: x, f, g ... row by row */
     int rows;
@@ -79,6 +85,7 @@ typedef struct {
 typedef struct {
     dline_t *ln;
     int n, cap;
+    bool cas;                           /* a CAS page (= letters): exact, a letter without a value stays a letter (doc_cas.h) */
     bool rad;                           /* the document's own angle unit: degrees unless a line says = radians */
 } doc_t;
 
