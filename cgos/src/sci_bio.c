@@ -13,7 +13,7 @@
 
 #define N_(x) (int)(sizeof x / sizeof *x)
 #define NEW (ON_EDX | ON_OCR)
-#define FOR_NEW FOR_EDX FOR_OCR
+#define FOR_NEW "" FOR_EDX FOR_OCR           /* (the "": tools/langlist.py reads the macros that have a string) */
 /* What a board has otherwise (sci.h, HOW TO ADD A BOARD). The boards' documents: OCR's Mathematical Skills Handbook for Biology 1.6 (May 2022), Pearson's
    A level Biology Student Maths Guide (October 2019). Edexcel is one setting for two courses: Biology A (9BN0) and Biology B (9BI0) */
 enum { K_SHC = 1, K_LEVELS, K_LEVU, K_RSMIN, K_RSMAX, K_RANK1, K_RS4, K_NO_R, K_WPOS, K_TEN, K_LOG2, K_G };
@@ -660,7 +660,7 @@ static sci_field_t const div_f[] = {
     { 'N', "All organisms, N", "N", NULL, SF_POS | SF_EXACT, .when = 'G', .on = 2 },
     { 'S', SUM "n(n-1)", NULL, NULL, SF_POS | SF_EXACT, .when = 'G', .on = 2 },
 };
-#define DIV "Index of diversity" FOR_OCR "Simpson's Index, D"
+#define BIO_DIV "Index of diversity" FOR_OCR "Simpson's Index, D"
 #define DIV_N "=" SFRAC("N(N-1)", SUM "n(n-1)") "=" SFRAC("%s" S_X "%s", "%s") "=%s"
 /* species richness: how many there are; evenness: how alike their shares are (OCR 4.2.1c, Edexcel A 4.2) */
 static void richness(double const *v, int k, double N)
@@ -688,7 +688,7 @@ static bool diversity(void)
         if(s > N * (N - 1)) return sci_fail("Check the values:", SUM "n(n-1) is more than N(N-1)");
         if(k) sci_check("Not used: the table");
         sci_line("d" DIV_N FOR_NEW "D" DIV_N, sci_n(N, 0), sci_n(N - 1, 0), sci_n(s, -7), sci_n(N * (N - 1) / s, 0));
-        sci_ans(DIV, N * (N - 1) / s, "", 3);
+        sci_ans(BIO_DIV, N * (N - 1) / s, "", 3);
         return true;
     }
     if(k < 2) return sci_fail("Not enough values", "One number for each species, 2 or more");
@@ -709,13 +709,13 @@ static bool diversity(void)
         if(!(s > 0)) return sci_fail("Can't be worked out", "No species has 2 or more: " SUM "n(n-1)=0");
         sci_line(SUM "n(n-1)=%s=%s", t, sci_n(s, -7));
         sci_line("d" DIV_N FOR_NEW "D" DIV_N, sci_n(N, 0), sci_n(N - 1, 0), sci_n(s, -7), sci_n(N * (N - 1) / s, 0));
-        sci_ans(DIV, N * (N - 1) / s, "", 3);
+        sci_ans(BIO_DIV, N * (N - 1) / s, "", 3);
         richness(v, k, N);
         return true;
     }
     sci_line(SUM "(n/N)" S2 "=%s=%s", t, sci_n(s, 0));
     sci_line("d=1-%s=%s" FOR_NEW "D=1-%s=%s", sci_n(s, 0), sci_n(1 - s, 0));
-    sci_ans(DIV, 1 - s, "", 3);
+    sci_ans(BIO_DIV, 1 - s, "", 3);
     sci_line(FOR_NEW "Near 1: a high diversity; near 0: a low one");
     richness(v, k, N);
     return true;
