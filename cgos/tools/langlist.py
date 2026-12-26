@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Every English text CG100+ can draw that the OS has no words for (V200LANG): what a translator still has to do.
+"""Every English text CG100+ can draw that the OS has no words for (V200LANG): what a translation is needed for.
 
-    langlist.py                       writes langlist.txt: kind, room, width in English, where, the text
-    langlist.py --new                 only prints what is not in langlist.txt yet (tests/v200langtest.py runs this)
-    langlist.py --words words.tsv     writes src/lang_own.inc from a table in UTF-8: a line is the English text and its
-                                      French, Spanish, Portuguese, Italian and Dutch, with tabs between; \\n: a new line
+    langlist.py          prints them all: kind, room, width in English, where, the text
+    langpack.py --check  those that have no translation yet (tests/v200langtexttest.py runs it)
 
 The texts come from the source: every string that has words in it, but for those of calls that draw nothing (strcmp,
 getenv, file names, the crash log). A format's numbers and names are %d and %s, as lang_own.c matches them. The OS's own
@@ -18,7 +16,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '../src')
-LIST = os.path.join(HERE, 'langlist.txt')
 OS_IMG = os.environ.get('CG100_OS', os.path.expanduser('~/dev/cg100/os-images/os-2.20.bin'))
 EN_PACK = 0x19CAF8              # OS 02.20's English texts (src/lang.c)
 
@@ -387,54 +384,13 @@ def uncode(s):
     return re.sub(rb'\\(n|\\|x[0-9a-f]{2})', lambda m: {b'n': b'\n', b'\\': b'\\'}.get(m[1]) or bytes([int(m[1][1:], 16)]), s)
 
 
-def words(path):
-    rows = {}
-    for i, line in enumerate(open(path, encoding='utf-8')):
-        line = line.rstrip('\n')
-        if not line or line[0] == '#':
-            continue
-        p = line.split('\t')
-        if len(p) != 6:
-            sys.exit('%s:%d: %d columns, not 6' % (path, i + 1, len(p)))
-        en, tr = p[0], p[1:]
-        holes = re.findall(r'%[ds]', en)
-        for t in tr:
-            if t and re.findall(r'%[ds]', t) != holes:
-                sys.exit('%s:%d: the %%d and %%s are not those of the English: %r' % (path, i + 1, t))
-        key = uncode(casio_code(en))
-        if key in rows:
-            sys.exit('%s:%d: twice: %r' % (path, i + 1, en))
-        rows[key] = [uncode(casio_code(t)) if t else None for t in tr]
-    with open(os.path.join(SRC, 'lang_own.inc'), 'w') as f:
-        for k in sorted(rows):
-            f.write('    { %s, { %s } },\n' % (c_literal(k), ', '.join(c_literal(t) if t else 'NULL' for t in rows[k])))
-    print('%d texts written to src/lang_own.inc' % len(rows))
-
-
 def main():
-    if '--words' in sys.argv:
-        return words(sys.argv[sys.argv.index('--words') + 1])
     have_os, texts = collect()
-    if '--new' in sys.argv:
-        old = set()
-        if os.path.exists(LIST):
-            old = {l.rstrip('\n').split('\t')[4] for l in open(LIST) if l.count('\t') >= 4 and l[0] != '#'}
-        new = [p for p in texts if shown(p) not in old]
-        for p in new:
-            k, room, w, at = texts[p]
-            print('NEW\t%s\t%s\t%s\t%s' % (k, room, at[0], shown(p)))
-        print('%d texts without a translation of the OS, %d of them not in langlist.txt yet%s'
-              % (len(texts), len(new), '' if have_os else ' (no OS image: the OS\'s own texts are among them)'))
-        return
     if not have_os:
-        sys.exit('no OS image (CG100_OS=...): the OS\'s own texts could not be left out')
-    order = sorted(texts, key=lambda p: (texts[p][0], texts[p][3][0].split(':')[0], int(texts[p][3][0].split(':')[1])))
-    with open(LIST, 'w') as f:
-        f.write('# Texts of CG100+ the OS has no words for (tools/langlist.py): what, room in pixels, width in English, where, the text\n')
-        for p in order:
-            k, room, w, at = texts[p]
-            f.write('%s\t%s\t%d\t%s\t%s\n' % (k, room, w, ' '.join(at[:3]) + (' +%d' % (len(at) - 3) if len(at) > 3 else ''), shown(p)))
-    print('%d texts written to tools/langlist.txt' % len(order))
+        print("# no OS image (CG100_OS=...): the OS's own texts are among them")
+    for p in sorted(texts, key=lambda p: (texts[p][0], texts[p][3][0].split(':')[0], int(texts[p][3][0].split(':')[1]))):
+        k, room, w, at = texts[p]
+        print('%s\t%s\t%d\t%s\t%s' % (k, room, w, ' '.join(at[:3]) + (' +%d' % (len(at) - 3) if len(at) > 3 else ''), shown(p)))
 
 
 if __name__ == '__main__':

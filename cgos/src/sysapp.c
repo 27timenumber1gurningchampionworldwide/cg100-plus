@@ -855,7 +855,17 @@ static void pick_language(int p)
 {
     /* V200LANG: an OS whose texts are not where they are known to be (lang.c) */
     if(!lang_known()) { if(p != 0) popup_message("English only: the texts of", "this OS version are not known", draw_language); }
-    else lang_choose(lang_order[p]);
+    else {
+        lang_choose(lang_order[p]);
+        /* V200LANGTEXT: without its file CG100+'s own texts stay English: said in the language, with what is missing */
+        static char const *const without[LANG_COUNT][2] = { { NULL, NULL },
+            { LANG_RAW("Textes de CG100+ en anglais"), LANG_RAW("(CGLANGFR.CGP manque)") },
+            { LANG_RAW("Textos de CG100+ en ingl\xe6\x0as"), LANG_RAW("(falta CGLANGES.CGP)") },
+            { LANG_RAW("Textos do CG100+ em ingl\xe6\x0bs"), LANG_RAW("(falta CGLANGPT.CGP)") },
+            { LANG_RAW("Testi di CG100+ in inglese"), LANG_RAW("(manca CGLANGIT.CGP)") },
+            { LANG_RAW("Teksten van CG100+ in Engels"), LANG_RAW("(CGLANGNL.CGP ontbreekt)") } };
+        if(lang_cur && os_extras && !lang_own_there()) popup_message(without[lang_cur][0], without[lang_cur][1], draw_language);
+    }
 }
 static void pick_country(int p) { country_choose(p); }
 

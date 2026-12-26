@@ -1040,3 +1040,94 @@ Function tab
 A sample from it
 constant acceleration
 Further: Limit, l'Hôpital
+Phys.
+Chem.
+Bio.
+Critical region X≤%s%s
+close
+As x increases, y tends to increase
+As x increases, y tends to decrease
+Strong positive correlation
+Strong negative correlation
+Moderate positive correlation
+Moderate negative correlation
+Weak positive correlation
+Weak negative correlation
+Little or no correlation
+The mean falls: %s was above the mean
+The mean rises: %s was below the mean
+The mean stays the same: %s was at the mean
+s falls: %s was further from the mean than s
+s rises: %s was closer from the mean than s
+there is negative correlation between ___ and ___
+there is positive correlation between ___ and ___
+there is correlation between ___ and ___
+there is negative association between ___ and ___
+there is positive association between ___ and ___
+there is association between ___ and ___
+the median ___ is less than %s
+the median ___ is greater than %s
+the median ___ is not %s
+%s is not even, so the statement is false
+%s is not odd, so the statement is false
+%s is not a multiple of %s, so the statement is false
+%s is not more than %s, so the statement is false
+%s is not less than %s, so the statement is false
+%s is not at least %s, so the statement is false
+%s is not at most %s, so the statement is false
+To find %s and %s:
+Check: Lft=%s, Rgt=%s, so Lft=Rgt
+Not Normal: too few of them for the Central Limit Theorem.
+(separate, independent items: variances are added)
+Or in x: %s
+Or in x: 
+From the first: y = %s
+Critical region: %s or %s
+P(From≤X≤To)
+P(From≤X<To)
+P(From<X≤To)
+P(From<X<To)
+There is sufficient evidence at the %s% level to suggest that %s
+There is insufficient evidence at the %s% level to suggest that %s
+There is sufficient evidence at the %s% level to suggest that there is %s
+There is insufficient evidence at the %s% level to suggest that there is %s
+negative correlation between ___ and ___
+positive correlation between ___ and ___
+correlation between ___ and ___
+negative association between ___ and ___
+positive association between ___ and ___
+association between ___ and ___
+an association between ___ and ___
+the mean of ___ is less than that of ___
+the mean of ___ is greater than that of ___
+the mean of ___ is different from that of ___
+the median of ___ is less than that of ___
+the median of ___ is greater than that of ___
+the median of ___ is different from that of ___
+the variance of ___ is less than that of ___
+the variance of ___ is greater than that of ___
+the variance of ___ is less than %s
+the variance of ___ is greater than %s
+the variance of ___ is different from %s
+the mean ___ is less than %s
+the mean ___ exceeds %s
+the mean ___ is different from %s
+the mean of ___ less the mean of ___ is less than %s
+the mean of ___ less the mean of ___ is more than %s
+the mean of ___ less the mean of ___ is not %s
+___ has decreased
+___ has increased
+the given model does not fit ___
+the uniform model does not fit ___
+the binomial model does not fit ___
+the Poisson model does not fit ___
+the geometric model does not fit ___
+the binomial model fits
+the Poisson model fits
+the geometric model fits
+Largest: row %d, column %d, %s. Observed %s is more than expected %s, so ___ is more likely there than if there were no association.
+Largest: row %d, column %d, %s. Observed %s is fewer than expected %s, so ___ is less likely there than if there were no association.
+On average, ___ is lower in the first group than in the other: mean %s < %s.
+On average, ___ is higher in the first group than in the other: mean %s > %s.
+___ varies less in the first group than in the other: SD %s < %s.
+___ varies more in the first group than in the other: SD %s > %s.

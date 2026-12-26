@@ -3460,7 +3460,7 @@ static char const *lang_row(int item, char const *t)
     char const *gap = strstr(t, "  "), *r;
     while(gap && gap[2] == ' ') gap++;      /* ("Mat " and its name) */
     size_t n = gap ? (size_t)(gap - t) : strlen(t), k = n;
-    bool cmd = item < HROW0, own = item >= FILE0 && item < ADDIN0 + 16 && item != INSIDE;      /* (OTHERS too: it is in the language already) */
+    bool cmd = item < SCI0, own = item >= FILE0 && item < ADDIN0 + 16 && item != INSIDE;      /* (OTHERS too: it is in the language already) */
     if(n >= sizeof a) return t;
     if(item >= ELEM0 && item < ELEM0 + 119) { char const *b = strstr(t, " ("); if(b && b < t + n) k = (size_t)(b - t); }
     memcpy(a, t, k); a[k] = 0;
@@ -3597,9 +3597,24 @@ static char const *search_text(int i, int item, int n)
         char const *c = item >= SOLVE0 + XS_FZ && item < SOLVE0 + XS_NAPPROX ? strstr(w, ": ") : NULL;
         if(os_text_width(OSF_MENU, w) > room) w = c ? c + 2 : lang_row(item, xq_solve_title(item - SOLVE0));
     }
+    /* V200LANGTEXT: "Name  Where" too wide in a language: the name alone, before anything of it is cut */
+    char const *place = lang_cur && !(item >= SCI0 && item < HROW0) && os_text_width(OSF_MENU, w) > room ? strstr(w, "  ") : NULL;
+    char alone[112];
+    char const *on = lang_cur && FURTHER(item) && os_text_width(OSF_MENU, w) > room ? strstr(w, ": ") : NULL;     /* (... a Further type's as with its picture) */
+    if(on) w = on + 2;
+    else if(place && place - w < (int)sizeof alone) { memcpy(alone, w, (size_t)(place - w)); alone[place - w] = 0; w = alone; }
     /* V200SUBJ: a science's row always says whose it is: two subjects have the same words. Its name is cut instead */
     char const *gap = item >= SCI0 && item < HROW0 && os_text_width(OSF_MENU, w) > room ? strstr(w, "  ") : NULL;
     static char tw[176], cw[176];
+    if(gap && lang_cur) for(int s = 0; s < NSJ; s++) {         /* V200LANGTEXT: the translated name of GCSE Maths is GCSE too; a science, its short name, where there is no room */
+        char const *b = s == SJ_BIO ? "Bio." : s == SJ_CHEM ? "Chem." : s == SJ_PHYS ? "Phys." : s == SJ_GCSE ? "GCSE" : s == SJ_CS ? "CS" : NULL;
+        if(!b || strcmp(gap + 2, TR(subjects[s].name))) continue;
+        snprintf(cw, sizeof cw, "%s", w);
+        snprintf(cw + (gap + 2 - w), sizeof cw - (size_t)(gap + 2 - w), "%s", TR(b));
+        w = cw;
+        gap = os_text_width(OSF_MENU, w) > room ? strstr(w, "  ") : NULL;
+        break;
+    }
     int whose = !gap ? NSJ : !strcmp(gap + 2, subjects[SJ_CS].name) ? SJ_CS : !strcmp(gap + 2, subjects[SJ_GCSE].name) ? SJ_GCSE : NSJ;
     if(whose < NSJ) {                       /* (the subject's shorter names first, before anything is cut) */
         size_t at = (size_t)(gap + 2 - w);
@@ -3626,6 +3641,25 @@ static char const *search_text(int i, int item, int n)
     srow[i % POP_ROWS].i = i;
     return o;
 }
+#ifdef M2_HOST
+/* every row a search can list whose name is cut in the language on show (SIM_FITALL; tests/v200langtexttest.py) */
+void catalog_fit_all(void)
+{
+    int from[] = { 0, SCI0, SCI0 + SCISUB, HROW0, SOLVE0, SETROW0, SCREEN0 };
+    int n[] = { CAT_ITEMS, sci_count(), 0, hs_nrows, XS_N, settings_search_count(), SCREENS_ALL };
+    for(int k = 0; k < 7; k++) for(int i = 0; i < n[k]; i++) {
+        if(!k && !item_name(i)) continue;
+        srow[0].i = -1;
+        char const *s = search_text(0, from[k] + i, 9);
+        size_t l = strlen(s);
+        if(!strstr(s, DOTS) || l < 3) continue;
+        fprintf(stderr, "FIT search 1|%d.%d %s|", k, i, k == 0 ? item_name(i) : k == 1 ? sci_name(i, NULL) : k == 3 ? hs_rows[i].label : k == 4 ? xq_solve_name(i) : k == 5 ? settings_search_label(i) : screens[i].label);
+        for(; *s; s++) fprintf(stderr, *s >= 0x20 && *s < 0x7f && *s != '\\' ? "%c" : "\\x%02x", (uint8_t)*s);
+        fputc('\n', stderr);
+    }
+    srow[0].i = -1;
+}
+#endif
 /* row i of the list, k-th on show; its place is white */
 static void search_row(int i, int k, int item, int n, bool lit)
 {

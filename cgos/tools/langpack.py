@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """V200LANGTEXT: CG100+'s own texts in the other languages: lang/fr.tsv ... to the files the calculator reads.
     langpack.py OUTDIR            writes CGLANGFR.CGP, CGLANGES.CGP, CGLANGPT.CGP, CGLANGIT.CGP, CGLANGNL.CGP
-    langpack.py --check           what is missing or wrong in the tables, against tools/langlist.txt; exit 1 if anything is
+    langpack.py --check           the texts of the sources that have no translation (tools/langlist.py); exit 1 if there are any
+    langpack.py --allow           ... they stay as they are: into lang/same.txt (maths, names, British exam content)
 lang/xx.tsv, UTF-8: a line is the English text, a tab, its translation. Casio's signs are written as people know them (SIGNS):
 × ÷ √ π θ ² ₁ °; ① to ⑤ and ⑥0 are the marks of a fraction, a power, a value (cas.h). \n is a new line.
 %d a number, %s anything: the same ones as in the English, in its order, or by their number: %2 ... %1. %r: a %s that is never
@@ -185,27 +186,30 @@ def build(lang):
 def name(lang): return 'CGLANG%s.CGP' % lang.upper()
 
 
-def check():
-    """the tables against the list"""
+def check(allow=False):
+    """every text of the sources has a translation, or its line in lang/same.txt; allow: those that have none get one"""
     import langlist
-    bad = 0
-    want = [l.rstrip('\n').split('\t')[4] for l in open(langlist.LIST) if l.count('\t') >= 4 and l[0] != '\x23']
-    want = {b if HOLE.search(b) else bare(b): w for w in want for b in [langlist.uncode(w.encode('latin-1'))]}
-    same = {l.rstrip('\n') for l in open(LANG + '/same.txt', encoding='utf-8')} if os.path.exists(LANG + '/same.txt') else set()
-    for lang in CODES[1:]:
-        have = dict(table(lang))
-        miss = [w for b, w in want.items() if b not in have and readable(b) not in same]
-        wrong = [(readable(e), holes_wrong(e, t)) for e, t in have.items() if holes_wrong(e, t)]
-        gone = [readable(e) for e in have if e not in want]
-        print('%s: %d texts, %d not translated, %d no longer drawn, %d wrong' % (lang, len(have), len(miss), len(gone), len(wrong)))
-        for w in miss[:5]: print('   missing:', w)
-        for w in wrong[:5]: print('   wrong:', *w)
-        bad += len(miss) + len(wrong)
-    return bad
+    have_os, texts = langlist.collect()
+    if not have_os: print("no OS image: the OS's own texts are not known, so nothing can be said"); return 0
+    have = {e for lang in CODES[1:] for e, _ in table(lang)}
+    p = LANG + '/same.txt'
+    same = {l.rstrip('\n') for l in open(p, encoding='utf-8')} if os.path.exists(p) else set()
+    want = {}
+    for t, (kind, _, _, at) in texts.items():
+        b = t.encode('latin-1')
+        b = b if HOLE.search(b) else bare(b)
+        if kind != 'search words' and b not in have and readable(b) not in same: want.setdefault(readable(b), at[0])
+    if allow:
+        with open(p, 'w', encoding='utf-8') as f: f.write(''.join(l + '\n' for l in sorted(same | set(want))))
+        print('%d more in lang/same.txt' % len(want))
+        return 0
+    for t, at in list(want.items())[:20]: print('no translation: %s: %s' % (at, t))
+    print('%d texts without a translation%s' % (len(want), ' (a line in lang/fr.tsv, es, pt, it, nl; the same in all of them: in lang/same.txt)' if want else ''))
+    return len(want)
 
 
 def main():
-    if '--check' in sys.argv: sys.exit(1 if check() else 0)
+    if '--check' in sys.argv or '--allow' in sys.argv: sys.exit(1 if check('--allow' in sys.argv) else 0)
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     from concurrent.futures import ProcessPoolExecutor

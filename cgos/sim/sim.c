@@ -2435,7 +2435,16 @@ int main(int argc, char **argv)
         return 0;
     }
     keys = argv + 1; nkeys = argc - 1;
-    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); return 0; }
+    if(getenv("SIM_TRFILE")) {              /* V200LANGTEXT: each text of a file (a zero after each) as it would be drawn, the same way to stdout */
+        FILE *f = fopen(getenv("SIM_TRFILE"), "rb");
+        char s[2048];
+        for(int c, n = 0; f && (c = fgetc(f)) != EOF; ) {
+            if(n < (int)sizeof s - 1) s[n++] = (char)c;
+            if(!c) { s[n - 1] = 0; fputs(TR(s), stdout); putchar(0); n = 0; }
+        }
+        return 0;
+    }
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */

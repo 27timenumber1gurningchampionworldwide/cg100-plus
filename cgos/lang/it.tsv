@@ -554,14 +554,21 @@
 %s is neutral: 0	%s è neutro: 0
 %s is not %s, so the statement is false	%s non è %s, quindi l'enunciato è falso
 %s is not a gas: it is not counted	%s non è un gas: non si conta
+%s is not a multiple of %s, so the statement is false	%s non è multiplo di %s, quindi l'enunciato è falso
 %s is not a multiple of %s: not parallel	%s non è un multiplo di %s: non paralleli
 %s is not a multiple of %s: not parallel to %s	%s non è un multiplo di %s: non parallelo a %s
 %s is not a prime number	%s non è un numero primo
 %s is not a whole number: as a count from %s trials it is impossible	%s non è intero: come conteggio su %s prove è impossibile
+%s is not at least %s, so the statement is false	%s non è almeno %s, quindi l'enunciato è falso
+%s is not at most %s, so the statement is false	%s non è al massimo %s, quindi l'enunciato è falso
 %s is not enough people for that time, so round up: %s	%s persone non bastano per quel tempo, quindi arrotondare per eccesso: %s
 %s is not enough, so %s whole ones are needed	%s non basta, quindi ne servono %s intere
 %s is not equal to %s, so there is no stable solution	%s non è uguale a %s, quindi nessuna soluzione stabile
+%s is not even, so the statement is false	%s non è pari, quindi l'enunciato è falso
 %s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s non è nell'intervallo (è %s), quindi l'intervallo suggerisce che %s non è giusto: la media sembra essere %s.
+%s is not less than %s, so the statement is false	%s non è minore di %s, quindi l'enunciato è falso
+%s is not more than %s, so the statement is false	%s non è maggiore di %s, quindi l'enunciato è falso
+%s is not odd, so the statement is false	%s non è dispari, quindi l'enunciato è falso
 %s is not reached	%s non è raggiunto
 %s is not rounded to %s %s	%s non è arrotondato a %s %s
 %s is off the circle:	%s non è sulla circonferenza:
@@ -634,6 +641,7 @@
 %s to %s: trapezium %s×%s÷2=%s	%s a %s: trapezio %s×%s÷2=%s
 %s to %s: triangle %s×%s÷2=%s	%s a %s: triangolo %s×%s÷2=%s
 %s to %s: width×density=%s=%s	da %s a %s: larghezza×densità=%s=%s
+%s to the %s: %s in place of x	%s alla %s: %s al posto di x
 %s to the ceiling	%s con il soffitto
 %s to the horizontal	%s con l'orizzontale
 %s top, %s bottom	%s sopra, %s sotto
@@ -801,7 +809,7 @@
 %s=cube root of %s=%s	%s=radice cubica di %s=%s
 %s>%s: the 1st line has the greater gradient	%s>%s: la prima retta ha pendenza maggiore
 %sCouple %s	%sCoppia %s
-%s\nFiles: %d  Folders: %d	%s\nFile: %d  Cartelle: %d
+%s\nFiles: %d  Folders: %d	%r\nFile: %d  Cartelle: %d
 %s] payments=%s	%s] pagamenti=%s
 %sat %s choose %s	%sin %s scegliere %s
 %sd is Prime	%sd è primo
@@ -1346,6 +1354,7 @@
 (seeds of a plant)	(semi di una pianta)
 (seen)	(visto)
 (separate, independent items: variances are added%s)	(oggetti separati, indipendenti: le varianze si sommano%s)
+(separate, independent items: variances are added)	(oggetti separati, indipendenti: le varianze si sommano)
 (shortening one that is not critical changes nothing)	(accorciarne una non critica non cambia nulla)
 (slope only)	(solo pendenza)
 (slope, or a hill)	(piano, o salita)
@@ -1624,8 +1633,8 @@
 1 to 40 strips	Da 1 a 40 strisce
 1 to n, equally likely	da 1 a n, equiprobabili
 1 u is 931.5 MeV	1 u è 931.5 MeV
-1-Variable: frequencies in List 2	1-Variabile: frequenze in Elenco 2
-1-Variable: one list. 2-Variable and the regressions: x and y	1 variabile: una lista. 2 variabili e le regressioni: x e y
+1-Variable: frequencies in List 2	1-Variabile: freq. in List 2
+1-Variable: one list. 2-Variable and the regressions: x and y	1 variabile: un elenco. 2 variabili e le regressioni: x e y
 1-[Margin	1-[Margine
 1-p = variance÷mean, so p = 1-variance÷mean	1-p = varianza÷media, quindi p = 1-varianza÷media
 1-p=variance÷mean=%s÷%s=%s	1-p=varianza÷media=%s÷%s=%s
@@ -1660,8 +1669,8 @@
 1: the first in the list	1: il primo della lista
 1: yes, %s \xe6\xb2 %s (mod %s)	1: sì, %s \xe6\xb2 %s (mod %s)
 1NF: no repeating groups, every attribute atomic. 2NF: nothing depends on part of a composite key. 3NF: nothing depends on an attribute that is not a key	1NF: nessun gruppo ripetuto, ogni attributo atomico. 2NF: nulla dipende da parte di una chiave composta. 3NF: nulla dipende da un attributo che non è chiave
-1Var Freq: 1, or the list that says how many times each value comes	1Var Freq: 1, o la lista che dice quante volte compare ogni valore
-1Var XList: the list with the values	1Var Elenco X: la lista con i valori
+1Var Freq: 1, or the list that says how many times each value comes	1Var Freq: 1, o l'elenco che dice quante volte compare ogni valore
+1Var XList: the list with the values	1Var Elenco X: l'elenco con i valori
 1st	1°
 1st (A)	1° (A)
 1st after	1° dopo
@@ -1730,7 +1739,7 @@
 2 rows of 2 or 3 rows of 3	2 righe da 2 o 3 righe da 3
 2 rows of 2, or 3 rows of 3	2 righe di 2, o 3 righe di 3
 2 values or more in each group	2 valori o più in ogni gruppo
-2+ picks without replacement	2 o più estrazioni senza reinserimento
+2+ picks without replacement	2+ estrazioni senza reins.
 2,N-2: that many with each\nmultiplier. With a,b= in R: r is\n1 to this	2,N-2: quanti con ogni\nmoltiplicatore. Con a,b= in R: r va\nda 1 a questo
 2-tailed	bilaterale
 2. A encrypts it with A's private key: the signature	2. A lo cifra con la chiave privata di A: la firma
@@ -1742,9 +1751,9 @@
 20 Sec	20 s
 24 yellow with probability 0.16: put yellow in row 1 and 24 in How many in row 1	24 gialli con probabilità 0.16: mettere il giallo nella riga 1 e 24 in Quanti nella riga 1
 2AB,4BC: 2 N from A to B and\n4 N from B to C	2AB,4BC: 2 N da A verso B e\n4 N da B verso C
-2Var Freq: 1, or the list that says how many times each pair comes	2Var Freq: 1, o la lista che dice quante volte compare ogni coppia
-2Var XList: the list with the x values	2Var Elenco X: la lista con i valori di x
-2Var YList: the list with the y values	2Var Elenco Y: la lista con i valori di y
+2Var Freq: 1, or the list that says how many times each pair comes	2Var Freq: 1, o l'elenco che dice quante volte compare ogni coppia
+2Var XList: the list with the x values	2Var Elenco X: l'elenco con i valori di x
+2Var YList: the list with the y values	2Var Elenco Y: l'elenco con i valori di y
 2^%d = %s: enough for %s	2^%d = %s: basta per %s
 2a : 5c=6 : 25 means a : c=6/2 : 25/5: type 6÷2 under a and 25÷5 under c	2a : 5c=6 : 25 significa a : c=6/2 : 25/5: scrivere 6÷2 sotto a e 25÷5 sotto c
 2nd	2°
@@ -2680,6 +2689,7 @@ Acceleration used: %s m s⁻²	Accelerazione usata: %s m s⁻²
 Acceleration, downwards	Accelerazione, verso il basso
 Acceleration: -g sin %s along, -g cos %s away from it	Accelerazione: -g sin %s lungo, -g cos %s in allontanamento
 Acceleration: F=ma	Accelerazione: F=ma
+Acceleration: G too	Accelerazione: anche G
 Acceleration: a constant one	Accelerazione: costante
 Acceleration: differentiate v	Accelerazione: derivare v
 Acceleration: g sin %s along, -g cos %s away from it	Accelerazione: g sin %s lungo, -g cos %s in allontanamento
@@ -2706,6 +2716,7 @@ Across the slope the forces balance	Perpendicolarmente al pendio le forze si bil
 Across the slope, then F=ma along it	Perpendicolare al pendio, poi F=ma lungo di esso
 Across, and up, from the air time	Orizzontale e verticale, dal tempo di volo
 Across, no force: %s=%s×u, so u=%s m/s	In orizzontale, nessuna forza: %s=%s×u, quindi u=%s m/s
+Across: %s cos %s° = %s m/s all the way	Orizzontale: %s cos %s° = %s m/s sempre
 Across: %s m/s all the way (no force)	Orizzontale: %s m/s sempre (nessuna forza)
 Across: F=S	Orizzontale: F=S
 Across: F=T sin θ	Orizzontale: F=T sin θ
@@ -2810,6 +2821,7 @@ After %s: %s=e^(%sk)	Dopo %s: %s=e^(%sk)
 After =: a number from -1 to 1	Dopo =: un numero da -1 a 1
 After Each Pass	Dopo ogni passata
 After Point	Dopo il punto
+After Point: 0 to Bits - 1	Dopo la virgola: 0 a Bit - 1
 After a long time	Dopo molto tempo
 After a long time y gets close to %s	Dopo molto tempo y si avvicina a %s
 After fertilisation	Dopo la fecondazione
@@ -3296,6 +3308,7 @@ Arcs	Archi
 Arcs (A to B)	Archi (A a B)
 Arcs go	Verso degli archi
 Arcs of graph 2	Archi del grafo 2
+Arcs: ⑥0 and 2×(⑥1)	Archi: ⑥0 e 2×(⑥1)
 Arctic	Artico
 Are A, B and C in one line?	A, B e C sono allineati?
 Are They Equal?	Sono uguali?
@@ -3347,6 +3360,7 @@ Area under the graph = distance	Area sotto il grafico = distanza
 Area under the line	Area sotto la retta
 Area, estimate	Area, stima
 Area, to find one y	Area, per trovare una y
+Area: add the two	Area: sommare le due
 Area: fill in both x values	Area: inserire entrambi i valori di x
 Area: integrate	Area: integrare
 Area: rectangle	Area: rettangolo
@@ -3404,7 +3418,7 @@ As h∞0: gradient	Per h∞0: coefficiente angolare
 As logarithms	Come logaritmi
 As many numbers in each row	Tanti numeri in ogni riga
 As many rows as elements, up to 8	Tante righe quanti gli elementi, fino a 8
-As many values in each list	Tanti valori in ogni lista
+As many values in each list	Tanti valori in ogni elenco
 As many values in each row	Tanti valori in ogni riga
 As many x values as y values	Tanti valori di x quanti di y
 As many y values as x values	Tanti valori di y quanti di x
@@ -3433,6 +3447,8 @@ As x gets large ⑥0 doesn't go to 0	Al crescere di x, ⑥0 non va a 0
 As x gets large ⑥0 grows without limit	Al crescere di x, ⑥0 cresce senza limite
 As x gets large, y ∞ ⑥0	Quando x cresce, y ∞ ⑥0
 As x increases, y tends to %1	Quando x aumenta, y tende a %1
+As x increases, y tends to decrease	Quando x aumenta, y tende a diminuire
+As x increases, y tends to increase	Quando x aumenta, y tende ad aumentare
 As x→0 the terms with x go to 0	Per x→0 i termini con x vanno a 0
 Ascending	Crescente
 Ask	Chiedi
@@ -3505,7 +3521,7 @@ At height: how fast it moves\nthere (empty: none)	All'altezza: la velocità lì\
 At its highest all the energy is PE: %s×h = ⑥0, h = ⑥1	Nel punto più alto tutta l'energia è potenziale: %s×h = ⑥0, h = ⑥1
 At least	Almeno
 At least 1	Almeno 1
-At least 1 = 1 - P(none); same type	Almeno 1 = 1 - P(nessuno); stesso tipo
+At least 1 = 1 - P(none); same type	Almeno 1 = 1 - P(nessuno)
 At least 3 decimal places	Almeno 3 cifre decimali
 At least 3 places	Almeno 3 luoghi
 At least n tries	Almeno n prove
@@ -3819,6 +3835,7 @@ Before, into it: that÷(-e) = \x070	Prima, verso di esso: quello÷(-e) = \x070
 Before: %d characters × %d = %d bits	Prima: %d caratteri × %d = %d bit
 Before: %d values × %d = %d bits	Prima: %d valori × %d = %d bit
 Before: %d × %d = %d bits	Prima: %d × %d = %d bit
+Before: %sx and %sx	Prima: %sx e %sx
 Before: 1st part	Prima: prima parte
 Before: into it ⑥0, along it ⑥1	Prima: verso di essa ⑥0, lungo ⑥1
 Before: n=%1, \xc2=%2, s=%3	Prima: n=%1, \xc2=%2, s=%3
@@ -3917,6 +3934,7 @@ Binary search: a list in order	Ricerca binaria: lista ordinata
 Binary to Denary	Da binario a decimale
 Binary, Denary, Hex	Binario, decimale, hex
 Binary, Files, Bits	Binario, file, bit
+Binary: 0s and 1s	Binario: 0 e 1
 Binding Energy	Energia di legame
 Binding energies: of the whole nucleus; a free neutron or proton is 0	Energie di legame: del nucleo intero; un neutrone o protone libero è 0
 Binding energy	Energia di legame
@@ -3933,8 +3951,9 @@ Binomial expansion	Sviluppo binomiale
 Binomial n, p	Binomiale n, p
 Binomial p	p binomiale
 Binomial: C+iS	Binomio: C+iS
-Binomial: One Coefficient, Find k	Binomio: un coefficiente, trovare k
+Binomial: One Coefficient, Find k	Binomio: coefficiente, trova k
 Binomial: Term in x^k	Binomio: termine in x^k
+Bio.	Biol.
 Biological Molecules	Molecole biologiche
 Biological half-life	Emivita biologica
 Biology	Biologia
@@ -4162,7 +4181,7 @@ CG100+'s settings are with Casio's own	Le impostazioni CG100+ sono con quelle Ca
 CG100P.THM is too big	CG100P.THM è troppo grande
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n in un triestere: il resto ha i tre CH₃, e Numero di (CH₂)n è 3
 CMP and the branches change no register: nothing is written for them	CMP e i salti non cambiano registri: per loro non si scrive nulla
-CNTRB: the list each (O-E)²/E goes to	CNTRB: la lista dove va ogni (O-E)²/E
+CNTRB: the list each (O-E)²/E goes to	CNTRB: l'elenco dove va ogni (O-E)²/E
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 pari a 0 o cilindrata 0 è giusto per un'auto elettrica, altrimenti è un errore
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: media 171 g/km nel 2002, 120 g/km nel 2016: minore
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: media 0.41 g/km nel 2002, 0.31 g/km nel 2016: minore
@@ -4524,6 +4543,7 @@ Check: %s %s %s = %s, out of range	Verifica: %s %s %s = %s, fuori intervallo
 Check: (u.w)v-(u.v)w, with u.w = ⑥0, u.v = ⑥1	Verifica: (u.w)v-(u.v)w, con u.w = ⑥0, u.v = ⑥1
 Check: A to the plane by the angle	Verifica: A al piano con l'angolo
 Check: Lft=%s, Rgt=%s	Verifica: Sin=%s, Des=%s
+Check: Lft=%s, Rgt=%s, so Lft=Rgt	Verifica: Sin=%s, Des=%s, quindi Sin=Des
 Check: W+ + W- = %s = n(n+1)÷2	Verifica: W+ + W- = %s = n(n+1)÷2
 Check: l²+m²+n² = 1	Verifica: l²+m²+n² = 1
 Check: together %s = N(N+1)÷2	Verifica: insieme %s = N(N+1)÷2
@@ -4531,6 +4551,7 @@ Check: verify that the median\nis this	Verificare: controllare che la mediana\ns
 Check: ⑥0 = ⑥1⑥2	Verifica: ⑥0 = ⑥1⑥2
 Checked for at the end of each cycle. The registers (volatile environment) are pushed on the stack, the service routine (ISR) runs, the registers are put back and the program goes on	Si controlla alla fine di ogni ciclo. I registri (ambiente volatile) vanno sulla pila, la routine di servizio (ISR) gira, i registri sono ripristinati e il programma continua
 Checking some cases proves it for those cases only, not for every number	Controllare alcuni casi lo dimostra solo per quelli, non per ogni numero
+Chem.	Chim.
 Chemistry	Chimica
 Chi-squared	Chi quadrato
 Chi-squared is never negative	Il chi quadrato non è mai negativo
@@ -4581,7 +4602,7 @@ Circle, Tangent	Circonferenza, tangente
 Circle, centre O, radius	Cerchio, centro O, raggio
 Circle: 3 Points	Cerchio: 3 punti
 Circle: Centre, Radius	Circonferenza: centro, raggio
-Circle: Centre, Radius, Points	Circonferenza: centro, raggio, punti
+Circle: Centre, Radius, Points	Circonferenza: centro, raggio
 Circle: radius	Cerchio: raggio
 Circle: the row that is an\nevent (the others: column A\nand H, the %)	Cerchio: la riga che è un evento\n(gli altri: la colonna A e H, la %)
 Circles	Cerchi
@@ -4784,6 +4805,7 @@ Compound interest	Interesse composto
 Compression	Compressione
 Compression V₁/V₂	Compressione V₁/V₂
 Computer Science	Informatica
+Conc	Conc.
 Conc. after	Conc. dopo
 Conc. after them all	Conc. dopo tutte
 Conc. at point 1	Conc. nel punto 1
@@ -4996,6 +5018,8 @@ Critical damping	Smorzamento critico
 Critical path: %s	Cammino critico: %s
 Critical region	Regione critica
 Critical region X≤%d%s	Regione critica X≤%d%s
+Critical region X≤%s%s	Regione critica X≤%s%s
+Critical region: %s or %s	Regione critica: %s o %s
 Critical region: the rule, or "as\nclose as possible to" the level\n(≠: to half of it in each tail)	Regione critica: la regola, o "il più vicino\npossibile" al livello (≠: alla sua metà\nin ogni coda)
 Critical value	Valore critico
 Critical value %d	Valore critico %d
@@ -5150,7 +5174,7 @@ Data from	Dati da
 Data from, to: the first and\nlast point on the diagram\n(is the estimate inside?)	Dati da, a: il primo e l'ultimo\npunto del diagramma\n(la stima è all'interno?)
 Data of Y	Dati di Y
 Data to	Dati a
-Data: List: the values are in a list. Variable: you type the mean and n	Dati: Lista: i valori sono in una lista. Variabile: si scrivono la media e n
+Data: List: the values are in a list. Variable: you type the mean and n	Dati: Elenco: i valori sono in un elenco. Variabile: si scrivono la media e n
 Data: Variable; σ = standard deviation = √variance	Data: Variable; σ = deviazione standard = √varianza
 Data: found from the frequencies. Value: the question gives it	Dati: ricavato dalle frequenze. Valore: lo dà il quesito
 Data: numbers with commas	Dati: numeri separati da virgole
@@ -5240,7 +5264,7 @@ Density, Mass, Volume	Densità, massa, volume
 Density: mass in a unit volume	Densità: massa per unità di volume
 Density: when it is not uniform,\nas printed, e.g. K(1+x)	Densità: quando non è uniforme, come è\nstampata, es. K(1+x)
 Density=mass÷volume	Densità=massa÷volume
-Dependnt: the list with the values	Dipenden: la lista con i valori
+Dependnt: the list with the values	Dipenden: l'elenco con i valori
 Depth	Profondità
 Depth below top	Sotto la cima
 Depth of a cuboid\tvolume ÷ front area	Profondità\tvolume ÷ area frontale
@@ -5254,7 +5278,7 @@ Derivative %d at 0 = ⑥0	Derivata %d in 0 = ⑥0
 Derivative n	Derivata n
 Descending	Decrescente
 Describe	Descrivere
-Describe the Move	Descrivere la trasformazione
+Describe the Move	Descrivere lo spostamento
 Design	Progetto
 Determinant (Letters)	Determinante (lettere)
 Diagonal of base	Diagonale della base
@@ -5337,13 +5361,14 @@ Dilution	Diluizione
 Dilution each time	Diluizione ogni volta
 Dilution factor	Fattore di diluizione
 Dilution factor counted: %s	Fattore di diluizione contato: %s
+Dilution factor: 100 for 1 in 100, 10000 for 10⁻⁴	Fattore di diluizione: 100 per 1 su 100, 10000 per 10⁻⁴
 Dilution, Stock	Diluizione, soluzione madre
 Dim( needs Mat or Vct and a letter	Dim( vuole Mat o Vct e una lettera
 Dimensionally consistent	Dimensionalmente coerente
 Dimensions of %s	Dimensioni di %s
 Dimmer star's magnitude	Magnitudine, meno luminosa
 Diploid number, 2n	Numero diploide, 2n
-Direct and Inverse	Proporzione diretta e inversa
+Direct and Inverse	Proporzione diretta, inv.
 Direct: an address from 0 to %s	Diretto: un indirizzo da 0 a %s
 Directed (arrows)	Orientato (frecce)
 Direction %d: %s°	Direzione %d: %s°
@@ -5385,6 +5410,7 @@ Discrete Table E, Var	Tabella discreta: E, Var
 Discrete X: E, Var	X discreta: E, Var
 Discriminant	Discriminante
 Discriminant b²-4ac	Discriminante b²-4ac
+Discriminant ⑥0	Discriminante ⑥0
 Discriminant: How Many Roots	Discriminante: quante radici
 Displacement	Spostamento
 Displacement = area (below the axis: minus)	Spostamento = area (sotto l'asse: meno)
@@ -5995,6 +6021,7 @@ Estimate x at y	Stima x in y
 Estimate y	Stimare y
 Estimate y at x	Stima y in x
 Estimate: from the line	Stima: dalla retta
+Estimate: put x in	Stima: inserire x
 Estimate: x in the first %d terms	Stima: x nei primi %d termini
 Estimates by eye are not accurate, and may all be out in the same direction	Le stime a occhio non sono precise, e possono sbagliare tutte nello stesso verso
 Estimator	Stimatore
@@ -6162,7 +6189,7 @@ Expected ΔH	ΔH atteso
 Expected, or ratio	Attesi, o rapporto
 Expected: as if it had separate double bonds, 3× cyclohexene	Atteso: come se avesse doppi legami separati, 3× cicloesene
 Expected: below	Attesi: sotto
-Expected: the list with the expected frequencies	Atteso: la lista con le frequenze attese
+Expected: the list with the expected frequencies	Atteso: l'elenco con le frequenze attese
 Expected: the matrix the expected frequencies go to	Atteso: la matrice dove vanno le frequenze attese
 Expected=probability×trials=%s×%s=%s	Atteso=probabilità×prove=%s×%s=%s
 Experiment %d: rate=%s	Esperimento %d: velocità=%s
@@ -6191,6 +6218,7 @@ Expression: a sin x+b cos x,\ne.g. 2sin x+5cos x	Espressione: a sin x+b cos x,\n
 Expression: e.g. n²+n, or choose a standard proof	Espressione: es. n²+n, o scegliere una dimostrazione classica
 Expression: from %s−%s to %s	Espressione: da %s−%s a %s
 Expression: in N (ALPHA 8),\ne.g. 8^N-3^N	Espressione: in N (ALPHA 8),\nes. 8^N-3^N
+Expression: in n (ALPHA 8)	Espressione: in n (ALPHA 8)
 Expression: the log, with\nwhole numbers: log(2,3)	Espressione: il log, con\nnumeri interi: log(2,3)
 Expression: the number	Espressione: il numero
 Expression: with a letter in it (n, or a and b)	Espressione: con una lettera (n, o a e b)
@@ -6263,8 +6291,8 @@ Fact 2: time	Dato 2: tempo
 Fact: a time and the value then,\nto find the constant (k)	Dato: un tempo e il valore allora,\nper trovare la costante (k)
 Fact: time	Dato: tempo
 Factor	Fattore
-Factor A: the list with each value's group, as 1, 2, 3	Fatt A: la lista con il gruppo di ogni valore: 1, 2, 3
-Factor B: the list with each value's second group, as 1, 2, 3	Fatt B: la lista con il secondo gruppo di ogni valore: 1, 2, 3
+Factor A: the list with each value's group, as 1, 2, 3	Fatt A: l'elenco con il gruppo di ogni valore: 1, 2, 3
+Factor B: the list with each value's second group, as 1, 2, 3	Fatt B: l'elenco con il secondo gruppo di ogni valore: 1, 2, 3
 Factor Theorem	Teorema del fattore
 Factor theorem: put its root in p(x)	Teorema del fattore: mettere la sua radice in p(x)
 Factor theorem: the factor's root makes p(x) = 0	Teorema del fattore: la radice del fattore dà p(x) = 0
@@ -6299,6 +6327,7 @@ Falls ⑥0 m: u² = 2×g×⑥0, u = ⑥1	Cade di ⑥0 m: u² = 2×g×⑥0, u = �
 False	Falso
 False for n=1	Falso per n=1
 False position	Falsa posizione
+False: try %s=%d	Falso: provare %s=%d
 Far outside them (extrapolation): no, the	Molto fuori (estrapolazione): no, la
 Fast: quicker answers, more battery use	Veloce: risposte rapide, più consumo
 Faster than first order	Più veloce del primo ordine
@@ -6773,6 +6802,7 @@ Find: a sum over the roots A,\nB, C, e.g. 1/A+1/B+1/C	Trova: una somma sulle rad
 Find: for 2 or 3 roots	Trova: per 2 o 3 radici
 Find: in Z and W (z* is\nConjg(Z)), e.g. Z/W	Trova: in Z e W (z* è\nConjg(Z)), es. Z/W
 Find: one item	Trova: un elemento
+Find: one key	Cercare: una chiave
 Find: the letter wanted, if there\nare two (empty: x)	Trova: la lettera cercata, se ce ne\nsono due (vuoto: x)
 Find: the probability, with <\nwhere the question has <	Trovare: la probabilità, con <\ndove il quesito ha <
 Find: the same for every root,\ne.g. 1/A+1/B+1/C	Trova: uguale per ogni radice,\nes. 1/A+1/B+1/C
@@ -6842,6 +6872,7 @@ First-fit decreasing: the largest first	First-fit decrescente: prima i maggiori
 First-fit: %d bins	First-fit: %d contenitori
 First-fit: each in the first bin with room	First-fit: ognuno nel primo contenitore con spazio
 First/second	Primo/secondo
+First: %s and 1-%s=%s	Prima: %s e 1-%s=%s
 First: draw lines at %s, %s and %s for the box, whiskers to %s and %s	Primo: tracciare le linee della scatola a %s, %s e %s, baffi fino a %s e %s
 First×cos %s+second×sin %s:	Prima×cos %s+seconda×sin %s:
 Fit here means: the constants are within 10 % of each other	Andare bene qui significa: le costanti differiscono meno del 10 %
@@ -6994,7 +7025,7 @@ Forces at a Point	Forze in un punto
 Forces balance: T = mg = ⑥0	Le forze si bilanciano: T = mg = ⑥0
 Forces in one of V, x or T only	Forze solo in V, x o T
 Forces on a Slope	Forze, piano inclin.
-Forces on a Slope, or Flat	Forze su piano inclinato o orizzontale
+Forces on a Slope, or Flat	Forze: piano inclinato, orizz.
 Forces on sides	Forze sui lati
 Forces on the particle	Forze sul punto materiale
 Forces on the ring	Forze sull'anello
@@ -7006,9 +7037,9 @@ Forces: weight and contact force	Forze: peso e forza di contatto
 Forest	Foresta
 Form	Forma
 Form 1 Rsin(x+a), 2 Rsin(x-a), 3 Rcos(x+a), 4 Rcos(x-a)	Forma 1 Rsin(x+a), 2 Rsin(x-a), 3 Rcos(x+a), 4 Rcos(x-a)
-Form DE: Forces (F=ma)	Impostare eq. diff.: forze (F=ma)
-Form DE: Linked Rates	Impostare eq. diff.: tassi collegati
-Form DE: Proportional	Impostare eq. diff.: proporzionale
+Form DE: Forces (F=ma)	Impostare eq.: forze (F=ma)
+Form DE: Linked Rates	Impostare eq.: tassi collegati
+Form DE: Proportional	Impostare eq.: proporzionale
 Form DE: Tank	Impostare eq. diff.: serbatoio
 Form a DE	Formare un'eq. diff.
 Form: the answer's shape, with\nletters, e.g. K ln A or A+B√2\n(empty: the exact value)	Forma: quella della risposta, con\nlettere, es. K ln A o A+B√2\n(vuoto: il valore esatto)
@@ -7056,7 +7087,7 @@ Free Body	Diagramma delle forze
 Free Body  Formula Solver	Diagramma delle forze  Formule
 Freq(1): 1, or how many times each value of sample 1 comes	Freq(1): 1, o quante volte compare ogni valore del campione 1
 Freq(2): 1, or how many times each value of sample 2 comes	Freq(2): 1, o quante volte compare ogni valore del campione 2
-Freq: 1, or the list that says how many times each value comes	Freq: 1, o la lista che dice quante volte compare ogni valore
+Freq: 1, or the list that says how many times each value comes	Freq: 1, o l'elenco che dice quante volte compare ogni valore
 Frequencies	Frequenze
 Frequencies: more than 0	Frequenze: più di 0
 Frequency and Cumul	Frequenza e cumul
@@ -7173,6 +7204,7 @@ From the first curve to the second	Dalla prima curva alla seconda
 From the first two: S = ⑥0	Dalle prime due: S = ⑥0
 From the first: %s = ⑥0	Dalla prima: %s = ⑥0
 From the first: t = ①x②⑥0 cos %s③	Dalla prima: t = ①x②⑥0 cos %s③
+From the first: y = %s	Dalla prima: y = %s
 From the first: y = ①x'-(⑥0)②⑥1③	Dalla prima: y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Dal punto fisso (coppa: il\nraggio). Anello, due parti: 5,3
 From the left: %d; from the right: %d	Da sinistra: %d; da destra: %d
@@ -7243,7 +7275,7 @@ Function f(x)	Funzione f(x)
 Function memories are used inside one another too deeply (or one uses itself)	Troppe memorie di funzione annidate (o una usa se stessa)
 Function tab	Scheda Funzione
 Function tab, header, Setup > Type > Equation: type any equation in x and Y, like x^2+Y^2=9 or cos(x)=sin(x), and it is drawn. TOOLS > Solve gives its exact solutions	Scheda Funzione, intestazione, Configura > Tipo > Equazione: scrivere qualsiasi equazione in x e Y, come x^2+Y^2=9 o cos(x)=sin(x), e viene disegnata. TOOLS > Risolvi dà le soluzioni esatte
-Function: Domain, Range, Inverse	Funzione: dominio, immagine, inversa
+Function: Domain, Range, Inverse	Funzione: dominio, inversa
 Function: its definition,\ngraph, range, derivative	Funzione: la definizione,\ngrafico, immagine, derivata
 Function: y in x (y-axis: or x\nin Y; its From, To: y values)	Funzione: y in x (asse y: o x in\nY; Da, A: valori di y)
 Functions f and g	Funzioni f e g
@@ -7304,7 +7336,7 @@ Further: Induction, Sum	Avanzata: induzione, somma
 Further: Inequality, |f(x)|	Avanzata: disequazione, |f(x)|
 Further: Integral, Mean, Volume	Avanzata: integrale, media, volume
 Further: Leibnitz's Theorem	Avanzata: teorema di Leibniz
-Further: Limit, l'Hôpital	Avanzato: limite, de l'Hôpital
+Further: Limit, l'Hôpital	Avanzata: limite, de l'Hôpital
 Further: Maclaurin Series	Avanzata: serie di Maclaurin
 Further: Matrices	Avanzata: matrici
 Further: Midpoint, Trapezium	Avanzata: punto medio, trapezi
@@ -7977,6 +8009,7 @@ How many values	Quanti valori
 How many x mean = total. The totals add up, the means don't	Quanti x media = totale. I totali si sommano, le medie no
 How many years	Quanti anni
 How many years: the last row goes on until the end value is reached. To double: no start value, end value 2	Quanti anni: l'ultima riga continua fino al valore finale. Per raddoppiare: nessun valore iniziale, valore finale 2
+How many: 'per 500'	Quanti: 'per 500'
 How many: 0 or more	Quanti: 0 o più
 How many: 10 sheets, or the 10\nin 10A (-2 for the 2 in X-2Y)	Quanti: 10 fogli, o il 10\ndi 10A (-2 per il 2 di X-2Y)
 How many: more than 0	Quanti: più di 0
@@ -8040,6 +8073,7 @@ Identity Check	Verifica identità
 Identity Check  Show That	Verifica identità  Dimostrare che
 Identity e	Identità e
 Identity needs a whole number from 1	Identity vuole un intero da 1
+Identity: Find a and b	Identità: trovare a, b
 Identity: ⑥0 = ⑥1	Identità: ⑥0 = ⑥1
 If %s is acute:	Se %s è acuto:
 If %s is obtuse:	Se %s è ottuso:
@@ -8364,6 +8398,7 @@ Integral of this part	Integrale di questa parte
 Integral of y from %s to %s=%s	Integrale di y da %s a %s=%s
 Integral to	Integrale a
 Integral ∫	Integrale ∫
+Integral: By Parts	Integrale: per parti
 Integral: Match Form	Integrale: confronto di forma
 Integral: fill in From and To	Integrale: inserire Da e A
 Integral: its value, when given to\nfind a letter such as k	Integrale: il valore, quando è dato per\ntrovare una lettera come k
@@ -8439,7 +8474,7 @@ Invariant points: x'=x, y'=y gives only (0, 0)	Punti invarianti: x'=x, y'=y dà 
 Inverse (Letters)	Inversa (lettere)
 Inverse = (1/det) × adjugate (cofactors, transposed)	Inversa = (1/det) × aggiunta (cofattori, trasposta)
 Inverse Function	Funzione inversa
-Inverse Square Law	Legge dell'inverso del quadrato
+Inverse Square Law	Legge inverso del quadrato
 Inverse normal	Normale inversa
 Inverse normal: P(Z<z)=%s, z=%s	Normale inversa: P(Z<z)=%s, z=%s
 Inverse of %s: put y=%s and make x the subject	Inversa di %s: porre y=%s e ricavare x
@@ -8818,7 +8853,7 @@ Iterate twice: 2 after it	Iterare due volte: 2 valori dopo
 Iterate x=g(x)	Iterare x=g(x)
 Iteration Limit	Limite di iterazioni
 Iteration x=g(x)	Iterazione x=g(x)
-Iteration, Next Term	Iterazione, termine successivo
+Iteration, Next Term	Iterazione, successivo
 Its 9th row, Discrete (Table)	La riga 9, Discreta (Tabella)
 Its I changes to	Il suo I diventa
 Its Size (Empty: Find It)	Il valore (vuoto: trovarlo)
@@ -9090,6 +9125,8 @@ Largest whole %s for less	Massimo %s intero per meno
 Largest: %s	Massimo: %s
 Largest: 0.1...1 × 2^%s = %s	Massimo: 0.1...1 × 2^%s = %s
 Largest: row %d, column %d, %s. Observed %s is %s than expected %s, so ___ is %s likely there than if there were no association.	Il maggiore: riga %d, colonna %d, %s. L'osservato %s è %s dell'atteso %s, quindi ___ è lì %s probabile che se non ci fosse associazione.
+Largest: row %d, column %d, %s. Observed %s is fewer than expected %s, so ___ is less likely there than if there were no association.	Il maggiore: riga %d, colonna %d, %s. L'osservato %s è meno dell'atteso %s, quindi ___ è lì meno probabile che se non ci fosse associazione.
+Largest: row %d, column %d, %s. Observed %s is more than expected %s, so ___ is more likely there than if there were no association.	Il maggiore: riga %d, colonna %d, %s. L'osservato %s è più dell'atteso %s, quindi ___ è lì più probabile che se non ci fosse associazione.
 Last class	Ultima cl.
 Last class: 5 or more, or 5\nonly	Ultima classe: 5 o più, o solo\n5
 Last part: #5 (a number) or R5	Ultima parte: #5 (un numero) o R5
@@ -9459,10 +9496,10 @@ List 6	Elenco 6
 List after it	Lista dopo
 List needs a number from 1 to 26, Ans or a sub-name	List vuole un numero da 1 a 26, Ans o un sottonome
 List of arcs	Lista di archi
-List(1): the list with sample 1	Lista(1): la lista con il campione 1
-List(2): the list with sample 2	Lista(2): la lista con il campione 2
+List(1): the list with sample 1	Elenco(1): l'elenco con il campione 1
+List(2): the list with sample 2	Elenco(2): l'elenco con il campione 2
 List: at most 24 numbers	Lista: al massimo 24 numeri
-List: the list with the sample	Lista: la lista con il campione
+List: the list with the sample	Elenco: l'elenco con il campione
 List: whole numbers	Lista: numeri interi
 Lists are not supported here yet	Gli elenchi qui non sono ancora ammessi
 Lists, Matrix, Spreadsheet and the Table: TOOLS > CSV > Save As puts the table in My files. The computer's installer copies it to Documents	Elenchi, Matrice, Foglio calc. e la Tabella: TOOLS > CSV > Salva con nome mette la tabella in My files. L'installer del computer la copia in Documenti
@@ -9471,6 +9508,7 @@ Litres	Litri
 Litres and kg can't be mixed: check the rows	Litri e kg non si mescolano: controllare le righe
 Litres in all	Litri in tutto
 Little or no	Poca o nessuna
+Little or no correlation	Correlazione scarsa o nulla
 Load	Carico
 Load 1 at	Carico 1 in
 Load 1 mass	Massa carico 1
@@ -9509,6 +9547,7 @@ Logical Shift Left	Scorrimento logico a sinistra
 Logical Shift Right	Scorrimento logico a destra
 Logical left: 0s come in on the right	Logico a sinistra: entrano 0 da destra
 Logical right: 0s come in on the left	Logico a destra: entrano 0 da sinistra
+Logs	Logaritmi
 Logs in Terms of a and b	Logaritmi in funzione di a e b
 Logs in a and b	Log in a e b
 Logs need values above 0	I log richiedono valori > 0
@@ -9625,6 +9664,7 @@ Marked the first time	Marcati la prima volta
 Marked, first sample	Marcati, campione 1
 Mask	Maschera
 Mask, or Bits	Maschera, o bit
+Mask: 255.255.255.0, or how	Maschera: 255.255.255.0, o
 Mask: binary digits	Maschera: cifre binarie
 Mass	Massa
 Mass (m/z)	Massa (m/z)
@@ -9807,13 +9847,13 @@ Mean x how many = total	Media x quanti = totale
 Mean y	y media
 Mean μ	Media μ
 Mean, SD and number of both groups	Media, SD e numero di entrambi i gruppi
-Mean, SD from sums	Media e dev. standard dalle somme
+Mean, SD from sums	Media, dev. st. dalle somme
 Mean, SD of A	Media, d.s. A
 Mean, SD of B	Media, d.s. B
 Mean, SD of C	Media, d.s. C
 Mean, SD of D	Media, d.s. D
 Mean, SD, Outliers	Media, dev. standard
-Mean, SD, Outliers, Compare	Media, dev. standard, anomali, confronto
+Mean, SD, Outliers, Compare	Media, d.s., anomali
 Mean, SD, quartiles	Media, dev. standard, quartili
 Mean, SD, quartiles  1-Variable	Media, dev. standard, quartili  1-Variabile
 Mean, SD: e.g. 3.125,0.03	Media, dev. std.: es. 3.125,0.03
@@ -9973,6 +10013,8 @@ Modelled as a particle (no spin)	Trattato come punto materiale (nessuna rotazion
 Modelled as a particle: its size is ignored	Trattato come punto materiale: si ignorano le dimensioni
 Modelled as a particle: no spin, no air resistance or weight during the impact	Modellato come punto materiale: niente rotazione, resistenza dell'aria o peso durante l'urto
 Moderate	Moderata
+Moderate negative correlation	Moderata correlazione negativa
+Moderate positive correlation	Moderata correlazione positiva
 Modified Euler, k1 and k2	Eulero mod., k1, k2
 Modify (a, b, c in y=)	Modifica (a, b, c in y=)
 Modulation	Modulazione
@@ -10020,6 +10062,7 @@ Moles of gas	Moli di gas
 Moles of link	Moli del legame
 Moles of other	Moli dell'altra
 Moles of product	Moli di prodotto
+Moles of product=%s×①%s②%s②=%s mol	Moli di prodotto=%s×①%s②%s②=%s mol
 Moles of reactant	Moli di reagente
 Moles of salt	Moli di sale
 Moles of the ion	Moli dello ione
@@ -10395,6 +10438,7 @@ New value	Valore nuovo
 New variable	Variabile
 New x	Nuova x
 New y	Nuova y
+New y : new x	Nuovo y : nuovo x
 New z≈	Nuovo z≈
 Newton (equal steps)	Newton (passi uguali)
 Newton II along the slope	Secondo principio di Newton lungo il pendio
@@ -10432,7 +10476,7 @@ No %s fits:	Nessun %s va bene:
 No = sign: choose what to prove below	Niente segno =: scegliere sotto cosa dimostrare
 No Graph	Nessun grafico
 No L, M fit: the lines do not meet (skew)	Nessun L, M va bene: le rette non si incontrano (sghembe)
-No List Stored	Nessuna lista memorizzata
+No List Stored	Nessun elenco memorizzato
 No Maclaurin series (a value at 0 is missing)	Nessuna serie di Maclaurin (manca un valore in 0)
 No Match	Nessun risultato
 No P given: P=0	P non data: P=0
@@ -10887,6 +10931,7 @@ Not Eulerian	Non euleriano
 Not Eulerian (nor semi-)	Non euleriano (né semi-)
 Not Eulerian, not semi-Eulerian	Né euleriano né semieuleriano
 Not Normal (curved plot, low p-value): Wilcoxon test, on the median. The population should be symmetrical	Non normale (grafico curvo, valore p basso): test di Wilcoxon, sulla mediana. La popolazione deve essere simmetrica
+Not Normal: too few of them for the Central Limit Theorem.	Non è normale: sono troppo pochi per il teorema del limite centrale.
 Not Normal: too few of them for the Central Limit Theorem.%s	Non è normale: sono troppo pochi per il teorema del limite centrale.%s
 Not Normal? Use a Wilcoxon test (median)	Non normale? Usare un test di Wilcoxon (mediana)
 Not RPN: an operator	Non è RPN: un operatore
@@ -11264,7 +11309,7 @@ Observed %s, expected %s in all	Osservati %s, attesi %s in tutto
 Observed numbers	I numeri osservati
 Observed: how many in each	Osservati: quanti in ognuna
 Observed: how many of each,\ncommas between: 12,30,8	Osservati: quanti di ognuno,\ncon virgole: 12,30,8
-Observed: the list with the observed frequencies	Osservat: la lista con le frequenze osservate
+Observed: the list with the observed frequencies	Osservat: l'elenco con le frequenze osservate
 Observed: the matrix with the table of observed frequencies	Osservat: la matrice con la tabella delle frequenze osservate
 Observed: the number counted,\nor the sample's mean	Osservato: il numero contato, o la\nmedia del campione
 Observed: the numbers counted, never percentages	Osservati: i numeri contati, mai percentuali
@@ -11311,6 +11356,8 @@ On an axis	Su un asse
 On average ___ (%1) are higher than ___ (%2): mean %3 > %4	In media ___ (%1) superano ___ (%2): media %3 > %4
 On average ___ is the same in both: mean %s.	In media ___ è uguale in entrambi: media %s.
 On average, ___ is %s in the first group than in the other: mean %s %s %s.	In media, ___ è %s nel primo gruppo che nell'altro: media %s %s %s.
+On average, ___ is higher in the first group than in the other: mean %s > %s.	In media, ___ è maggiore nel primo gruppo che nell'altro: media %s > %s.
+On average, ___ is lower in the first group than in the other: mean %s < %s.	In media, ___ è minore nel primo gruppo che nell'altro: media %s < %s.
 On for	Acceso per
 On its row: LEFT and RIGHT	Sulla sua riga: SINISTRA e DESTRA
 On the 2nd line, %s=%s: %s=%s	Sulla seconda retta, %s=%s: %s=%s
@@ -11522,6 +11569,7 @@ Only + - × ÷, powers and roots	Solo + - × ÷, potenze e radici
 Only 25 keys: a Caesar cipher is broken by trying them all, or by counting letters (E is the commonest in English)	Solo 25 chiavi: un cifrario di Cesare si rompe provandole tutte, o contando le lettere (E è la più comune in inglese)
 Only A	Solo A
 Only A: a, both: b, only B: c, neither: d	Solo A: a, entrambi: b, solo B: c, nessuno: d
+Only A: in A and not in B	Solo A: in A e non in B
 Only B	Solo B
 Only C	Solo C
 Only C, H and O. Anything else: Empirical Formula with the masses	Solo C, H e O. Altro: Formula empirica con le masse
@@ -11647,6 +11695,8 @@ Option: Medical	Opzione: medica
 Option: Turning Points	Opzione: svolte della fisica
 Or another letter with its own\ndimensions in M, L, T: I=ML²	O un'altra lettera con le proprie\ndimensioni in M, L, T: I=ML²
 Or how high the peg is	O a che altezza è il piolo
+Or in x: 	Oppure in x: 
+Or in x: %s	Oppure in x: %s
 Or its gradient	O la sua pendenza
 Or its nth term	O il termine n-esimo
 Or its probability	O la sua probabilità
@@ -11691,7 +11741,7 @@ Oscillating (either side of it)	Oscillante (dalle due parti)
 Oscillating (sign alternates)	Oscillante (segno alterno)
 Oscillation, Damping	Oscill., smorzamento
 Oscillations timed	Oscillazioni misurate
-Osmosis: Mass Change	Osmosi: variazione di massa
+Osmosis: Mass Change	Osmosi: massa
 Other Boards: Decision	Altri enti: Decision
 Other File	Altro file
 Other IP	Altro IP
@@ -11821,8 +11871,10 @@ P(%s=%s) = their sum = %s	P(%s=%s) = la loro somma = %s
 P(%s∩%s) = %s: %s, so %s and %s are %sindependent.	P(%s∩%s) = %s: %s, quindi %s e %s sono %sindipendenti.
 P(A and B)	P(A e B)
 P(A and B) = 0: none in both	P(A e B) = 0: nessuno in entrambi
+P(A and B) = P(A) × P(B), and so on	P(A e B) = P(A) × P(B), ecc.
 P(A and B) = number in both ÷ total	P(A e B) = numero in entrambi ÷ totale
 P(A given B)	P(A dato B)
+P(A given B) = P(A and B)÷P(B)	P(A dato B) = P(A e B)÷P(B)
 P(A given C)	P(A dato C)
 P(A given not B)	P(A dato non B)
 P(A given not C)	P(A dato non C)
@@ -11842,6 +11894,10 @@ P(C given A)	P(C dato A)
 P(C given B)	P(C dato B)
 P(C given not A)	P(C dato non A)
 P(C given not B)	P(C dato non B)
+P(From<X<To)	P(Da<X<A)
+P(From<X≤To)	P(Da<X≤A)
+P(From≤X<To)	P(Da≤X<A)
+P(From≤X≤To)	P(Da≤X≤A)
 P(S and X=x) is the same for\nevery x. The x values of the\ntable, in order	P(S e X=x) è uguale per ogni x. I\nvalori di x della tabella, in ordine
 P(S given X=x)	P(S dato X=x)
 P(S given X=x): the model,\nwith its letter, e.g. k/x	P(S dato X=x): il modello, con la sua\nlettera, es. k/x
@@ -11987,6 +12043,7 @@ Parallel to	Parallelo a
 Parallel to it	Parallela ad essa
 Parallel to plane	Parallela al piano
 Parallel to ⑥0: no %s part, so	Parallelo a ⑥0: nessuna componente %s, quindi
+Parallel: Find k	Parallele: trovare k
 Parallel: equal gradients. At right angles: they multiply to -1	Parallele: pendenze uguali. Perpendicolari: il prodotto è -1
 Parallel: one is a number times the other	Paralleli: uno è l'altro per un numero
 Parallel: the same gradient	Parallela: lo stesso coefficiente
@@ -12136,6 +12193,7 @@ Perfectly elastic (e=1)	Perfettamente elastico (e=1)
 Perfectly elastic (e=1): no kinetic energy is lost	Perfettamente elastico (e=1): nessuna energia cinetica persa
 Perfectly elastic, e=1	Perfettamente elastico, e=1
 Perimeter	Perimetro
+Perimeter = 2r + arc = ⑥0	Perimetro = 2r + arco = ⑥0
 Perimeter of all three	Perimetro di tutti e tre
 Perimeter of both together: the major arcs	Perimetro dei due insieme: gli archi maggiori
 Perimeter of sector	Perimetro del settore
@@ -12176,6 +12234,7 @@ Photon energy hf=%s J, work function φ=%s J	Energia del fotone hf=%s J, lavoro 
 Photon momentum	Quantità di moto (fotone)
 Photons	Fotoni
 Photons per second	Fotoni al secondo
+Phys.	Fis.
 Physical half-life	Emivita fisica
 Physics	Fisica
 Pick	Estrarre
@@ -12185,6 +12244,7 @@ Pick the type, fill in what it gives	Scegliere il tipo, inserire i dati
 Pick what the diagram shows, type the angle	Scegliere ciò che mostra la figura, scrivere l'angolo
 Picked	Estratti
 Picked at Random	Estrazione a caso
+Picked at Random: Two or More	A caso: due o più
 Picked: how many are taken	Estratti: quanti se ne prendono
 Picking Counters	Estrarre gettoni
 Pipe shut	Condotto chiuso
@@ -12310,6 +12370,7 @@ Pooled: On when both populations have the same variance	Pooled: On se le due pop
 Pooled: the two population variances are equal	Comune: le due varianze delle popolazioni sono uguali
 Population	Popolazione
 Population (census	Popolazione (censimento
+Population (census: all of it)	Popolazione (censimento)
 Population Density	Densità di popolazione
 Population Growth	Crescita di popolazione
 Population bivariate Normal: scatter roughly elliptical	Popolazione normale bivariata: dispersione circa ellittica
@@ -12353,6 +12414,7 @@ Power	Potenza
 Power (diverging: -)	Potere (divergente: -)
 Power (or number sent)	Potenza (o numero emesso)
 Power 1 / power 2	Potenza 1 / potenza 2
+Power = 1-P(Type II) = %s	Potenza = 1-P(tipo II) = %s
 Power = driving force×speed: D = P÷v	Potenza = forza motrice×velocità: D = P÷v
 Power = driving force×speed: P = Dv	Potenza = forza motrice×velocità: P = Dv
 Power = force along the motion×speed	Potenza = forza lungo il moto×velocità
@@ -12462,7 +12524,7 @@ Probabilities: they must add\nup to 1	Probabilità: devono sommare\na 1
 Probability	Probabilità
 Probability Table	Tabella di probabilità
 Probability for X	Probabilità di X
-Probability from counts (table)	Probabilità dai conteggi (tabella)
+Probability from counts (table)	Probabilità dai conteggi
 Probability of	Probabilità di
 Probability of one	Probabilità di uno
 Probability, if given	Probabilità, se data
@@ -12498,9 +12560,11 @@ Proof from a few cases	Prova con pochi casi
 Proof, Counter Example	Dimostrazione, controesempio
 Proof: Divisible By	Prova: divisibile per
 Proof: Matrix Power	Prova: matrice^n
+Proof: Odd, Even	Prova: dispari, pari
 Proof: Sequence	Prova: successione
 Proof: Sum to n	Prova: somma
-Proof: Sums, No Solutions	Dimostrazione: somme, senza soluzioni
+Proof: Sums	Prova: somme
+Proof: Sums, No Solutions	Prova: somme, senza soluzione
 Proof: nth Derivative	Prova: derivata n
 Proof: write the sum twice	Dimostrazione: scrivere la somma due volte
 Proper length	Lunghezza propria
@@ -12707,6 +12771,7 @@ Quick: numbers before the pivot to its left, the others to its right, in the ord
 Quota, opportunity, cluster	Quote, convenienza, grappolo
 Quota: 2 years and 5 makes give 10 groups. For 200 cars: 200÷10=20 from each group	Quote: 2 anni e 5 marche danno 10 gruppi. Per 200 auto: 200÷10=20 da ogni gruppo
 Quota: an interviewer picks ___ until each group's quota is filled	Per quote: un intervistatore sceglie ___ fino a riempire la quota di ogni gruppo
+Quotient	Quoziente
 Quotient rule	Regola del quoziente
 Quotient z/w	Quoziente z/w
 R = mg cos θ-P sin α, friction = μR	R = mg cos θ-P sin α, attrito = μR
@@ -12786,6 +12851,11 @@ Random, no repeats (RanInt#)	Casuale, senza ripetizioni (RanInt#)
 Random: avoids unsuspected sources of bias, allows valid inference about the population	Casuale: evita distorsioni insospettate e consente inferenze valide sulla popolazione
 Range	Gittata
 Range (horizontal)	Gittata (orizzontale)
+Range = 2U² sin θ cos(θ+α)÷(g cos²α)	Gittata = 2U² sin θ cos(θ+α)÷(g cos²α)
+Range = 2U²sin θ cos(θ+α)÷(g cos²α)	Gittata = 2U²sin θ cos(θ+α)÷(g cos²α)
+Range = 2U²sin θ cos(θ-α)÷(g cos²α)	Gittata = 2U²sin θ cos(θ-α)÷(g cos²α)
+Range = U²(sin(2θ+α)-sin α)÷(g cos²α)	Gittata = U²(sin(2θ+α)-sin α)÷(g cos²α)
+Range = U²(sin(2θ-α)+sin α)÷(g cos²α)	Gittata = U²(sin(2θ-α)+sin α)÷(g cos²α)
 Range and greatest height	Gittata e altezza massima
 Range of	Immagine di
 Range of %d-bit %s: %s to %s	Intervallo a %d bit, %s: da %s a %s
@@ -12848,11 +12918,14 @@ Rate per	Velocità per
 Rate really arriving	Tasso che arriva davvero
 Rate then	Tasso allora
 Rate λ	Tasso λ
+Rate: %s bit/s	Velocità: %s bit/s
+Rate: Flow, Pay, Work	Tasso: flusso, paga
 Rate: f(x)=λe^(-λx)	Tasso: f(x)=λe^(-λx)
 Rate: its value, e.g. 5	Tasso: il suo valore, es. 5
 Rate: its value, e.g. 5, or in the\nletter: in-out, 0.48-0.1h	Tasso: il valore, es. 5, o con la\nlettera: entra-esce, 0.48-0.1h
 Rate: proportional or\ninversely proportional to	Tasso: proporzionale o\ninversamente proporzionale a
 Rate: the question's d?/d?	Tasso: il d?/d? del quesito
+Rate=1/Time	Velocità=1/Tempo
 Rate=volume÷time	Portata=volume÷tempo
 Rates of Change	Tassi di variazione
 Ratio	Rapporto
@@ -12871,7 +12944,7 @@ Ratio, Price, Total	Rapporto, prezzo, totale
 Ratio, then One Gives	Rapporto, poi uno dà
 Ratio: 1st part	Rapporto: prima parte
 Ratio: edge a	Rapporto: spigolo a
-Ratio: the list with the ratios	Rapporto: la lista con i rapporti
+Ratio: the list with the ratios	Rapporto: l'elenco con i rapporti
 Ratio: the one to extrapolate\nwith, 1/4 for the trapezium\nrule	Rapporto: quello per\nestrapolare, 1/4 per il metodo\ndei trapezi
 Rational Function	Funzione razionale
 Rational+irrational	Razion.+irraz.
@@ -13152,6 +13225,7 @@ Rhombus or square: AC, BD	Rombo, quadrato
 Rhombus: its two diagonals.\nRectangle: its two sides	Rombo: le due diagonali.\nRettangolo: i due lati
 Right (a minus: left)	Destra (meno: sinistra)
 Right angle	Angolo retto
+Right angle: a, b, hyp	Rettangolo: a, b, ip
 Right at every moment only if the speed changes steadily	Giusta in ogni istante solo se la velocità cambia in modo costante
 Right for this point	Giusta per questo punto
 Right round	Giro completo
@@ -13517,7 +13591,7 @@ Sequence Behaviour  Recursion	Andamento di una successione  Ricorsione
 Sequence u(n+1): Find k	Successione u(n+1): trova k
 Sequence with Letters	Successione con lettere
 Sequence: Terms in k	Successione: termini in k
-Sequence: p and q, Limit, Sum Sₙ	Successione: p e q, limite, somma Sₙ
+Sequence: p and q, Limit, Sum Sₙ	Successione: p, q, limite, somma
 Serial Dilution	Diluizioni seriali
 Serial: a bit at a time on one line; no skew or crosstalk, long distances, cheaper. Parallel: several at once on several lines, short distances	Seriale: un bit alla volta su una linea; niente skew o diafonia, lunghe distanze, più economica. Parallela: più bit insieme su più linee, brevi distanze
 Serialisation: one after another. Timestamp ordering: each transaction gets a timestamp, each record keeps the times of its last read and write, and a transaction that would break the order is stopped. Commitment ordering: by dependency and time	Serializzazione: una dopo l'altra. Ordine per timestamp: ogni transazione ha un timestamp, ogni record tiene l'ora dell'ultima lettura e scrittura, e una transazione che romperebbe l'ordine è fermata. Ordine di commit: per dipendenza e tempo
@@ -13711,6 +13785,8 @@ Sine Rule	Teorema dei seni
 Sine or Cosine Model	Modello seno o coseno
 Sine rule	Teorema dei seni
 Sine rule: a/sin A=b/sin B=c/sin C	Teorema dei seni: a/sin A=b/sin B=c/sin C
+Sine rule: ①%s②sin %s②=①%s②sin %s②	Teorema dei seni: ①%s②sin %s②=①%s②sin %s②
+Sine rule: ①sin %s②%s②=①sin %s②%s②	Teorema dei seni: ①sin %s②%s②=①sin %s②%s②
 Sine, Cosine Model	Modello seno, coseno
 Singular	Singolare
 Singular (no inverse) when det=0	Singolare (senza inversa) quando det=0
@@ -14111,6 +14187,7 @@ Stage: arcs still to go. Bellman: a part of the best route is itself the best	St
 Standard	Classica
 Standard Form	Notazione scientifica
 Standard deviation	Deviazione standard (SD)
+Standard deviation = √Var(X) = %s	Deviazione standard = √Var(X) = %s
 Standard deviation = √variance = √%1 = %2	Deviazione standard = √varianza = √%1 = %2
 Standard error	Errore standard (SE)
 Standard error: s√(1÷n+1÷m) = %s√(1÷%s+1÷%s) = %s	Errore standard: s√(1÷n+1÷m) = %s√(1÷%s+1÷%s) = %s
@@ -14351,6 +14428,8 @@ Strips: how many strips (n),\none fewer than the ordinates	Strisce: quante (n),\
 Stroke volume	Gittata sistolica
 Strong	Forte
 Strong Acid + Base	Acido forte + base
+Strong negative correlation	Forte correlazione negativa
+Strong positive correlation	Forte correlazione positiva
 Strong: the points are close to a line	Forte: i punti sono vicini a una retta
 Student	Studente
 Student's t-test (paired)	Test t di Student (appaiato)
@@ -14426,9 +14505,11 @@ Sum to k+1 = (sum to k) + term k+1	Somma fino a k+1 = (somma fino a k) + termine
 Sum to n	Somma fino a n
 Sum to n < ⑥0	Somma fino a n < ⑥0
 Sum to n > ⑥0	Somma fino a n > ⑥0
+Sum to n: in n (ALPHA 8)	Somma fino a n: in n (ALPHA 8)
 Sum to n: the formula to prove,\nin N, e.g. N(N+1)(2N+1)/6	Somma fino a n: la formula da dimostrare,\nin N, es. N(N+1)(2N+1)/6
 Sum to n: the formula to\nprove, in N (ALPHA 8)	Somma fino a n: la formula da\ndimostrare, in N (ALPHA 8)
 Sum: for arithmetic terms only	Somma: solo per termini aritmetici
+Sum=%s=%s, and %sx	Somma=%s=%s, e %sx
 Sums and products of the roots	Somme e prodotti delle radici
 Sun: M=1.99×10³⁰ kg, radius 6.96×10⁸ m	Sole: M=1.99×10³⁰ kg, raggio 6.96×10⁸ m
 Suns	Soli
@@ -14654,6 +14735,7 @@ Term-to-term\thow to get the next	Da termine a termine\tcome avere il successivo
 Term: a number to the r, times\none cos or sin	Termine: un numero alla r, per\nun solo cos o sin
 Term: a polynomial in r, or a\nfraction that splits up	Termine: un polinomio in r, o una\nfrazione scomponibile
 Term: after the \xce\xa3, in R\n(ALPHA 6), e.g. 1/(R(R+2))	Termine: dopo il \xce\xa3, in R\n(ALPHA 6), es. 1/(R(R+2))
+Term: in r (ALPHA 6)	Termine: in r (ALPHA 6)
 Term: in r alone, not r and x	Termine: solo in r, non r e x
 Term: in r and θ,\ne.g. (1/2)^r cos(rθ)	Termine: in r e θ,\nes. (1/2)^r cos(rθ)
 Term: of C or S, in R (from 0)\nand θ, e.g. (1/2)^R cos(Rθ)	Termine: di C o S, in R (da 0)\ne θ, es. (1/2)^R cos(Rθ)
@@ -15125,6 +15207,7 @@ The formula is	La formula è
 The formula with n=1 (n put in as 1)	La formula con n=1
 The formula with n=k+1	La formula con n=k+1
 The formula with n=k+1: ⑥0	La formula con n=k+1: ⑥0
+The formula: in n and x	La formula: in n e x
 The formulae (booklet)	Le formule (booklet)
 The four-sided shape ABCD	Il quadrilatero ABCD
 The fractions of the total	Le frazioni del totale
@@ -15307,10 +15390,13 @@ The maximum is above the x-axis, the minimum below it	Il massimo è sopra l'asse
 The mean	La media
 The mean %1: %2 was %3 the mean	La media %1: %2 era %3 la media
 The mean and SD, or the two probabilities	La media e la dev. standard, o le due probabilità
+The mean falls: %s was above the mean	La media scende: %s era sopra la media
 The mean needed	La media necessaria
 The mean of T	La media di T
 The mean of a sample	La media di un campione
 The mean of many values is nearly Normal, by the Central Limit Theorem	La media di molti valori è quasi normale, per il teorema del limite centrale
+The mean rises: %s was below the mean	La media sale: %s era sotto la media
+The mean stays the same: %s was at the mean	La media non cambia: %s era uguale alla media
 The mean λ	La media λ
 The mean, or n and p	La media, o n e p
 The means, or the line	Le medie, o la retta
@@ -15616,6 +15702,7 @@ The rest is already more than the Mr	Il resto supera già Mr
 The rest of B's gas (nitrogen in air) stays: %s %s	Il resto del gas di B (azoto dell'aria) rimane: %s %s
 The rest of it	Il resto
 The rest, type %s: %s	Il resto, tipo %s: %s
+The rest: its own I	Il resto: il suo I
 The result can't be worked out	Non si può calcolare il risultato
 The result failed its check: not shown	Il risultato non ha superato la verifica: non mostrato
 The result is	Il risultato è
@@ -16002,6 +16089,7 @@ The wall is along	Il muro è lungo
 The wall pushes the rod away. Friction	Il muro spinge via l'asta. L'attrito
 The wall's direction	La direzione del muro
 The wall's direction, or both\nvelocities to find it	La direzione del muro, o entrambe\nle velocità per trovarla
+The wall's direction: not 0	Direzione del muro: non 0
 The wall's e (f here): f > ⑥0	La e del muro (qui f): f > ⑥0
 The water potential would be over 0	Il potenziale idrico sarebbe sopra 0
 The water's own H⁺ and OH⁻ count too	Contano anche H⁺ e OH⁻ dell'acqua
@@ -16096,7 +16184,7 @@ There are only %s that are not A, so one A is certain	Solo %s non sono A, quindi
 There are such numbers	Tali numeri esistono
 There f''(x) = %s < 0, so f has its maximum: the mode	Lì f''(x) = %s < 0, quindi f ha il suo massimo: la moda
 There is %s %s probability that the %s is due to chance	Probabilità che sia dovuto al caso: %1 %2 (%3)
-There is %s evidence at the %s% level to suggest that %s	C'è %s evidenza al livello del %s% che suggerisce che %s
+There is %s evidence at the %s% level to suggest that %s	Prove %s al livello del %s% per affermare che %s
 There is %s mol of B: B is in excess, A runs out	Ci sono %s mol di B: B è in eccesso, A si esaurisce
 There is %s mol of B: B runs out, A is in excess	Ci sono %s mol di B: B si esaurisce, A è in eccesso
 There is %s probability (%s %) that the %s is due to chance	Probabilità che sia dovuto al caso: %1 (%2 %). (%3)
@@ -16108,6 +16196,8 @@ There is a negative number in the first row: not optimal	C'è un numero negativo
 There is a π in k or α, so the angle is in radians	C'è un π in k o α, quindi l'angolo è in radianti
 There is almost no water	Non c'è quasi acqua
 There is also friction, along the surface	C'è anche attrito, lungo la superficie
+There is insufficient evidence at the %s% level to suggest that %s	Prove insufficienti al livello del %s% per affermare che %s
+There is insufficient evidence at the %s% level to suggest that there is %s	Prove insufficienti al livello del %s% per affermare che c'è %s
 There is just enough B	C'è B quanto basta
 There is just enough of both	Ce n'è quanto basta di entrambi
 There is no 0th root	Non esiste la radice di indice 0
@@ -16139,6 +16229,8 @@ There is none (all ways tried)	Non ce n'è (provati tutti i modi)
 There is none if ⑥0 = 0: a = ⑥1	Non c'è se ⑥0 = 0: a = ⑥1
 There is not enough B: some A is left	Non c'è abbastanza B: resta A
 There is nowhere	Non c'è nessun punto
+There is sufficient evidence at the %s% level to suggest that %s	Prove sufficienti al livello del %s% per affermare che %s
+There is sufficient evidence at the %s% level to suggest that there is %s	Prove sufficienti al livello del %s% per affermare che c'è %s
 There may be more, not found exactly	Possono essercene altri, non trovati esattamente
 There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Lì v² = ω²(A²-x²) = ⑥0, v = ⑥1
 There y	Lì y
@@ -16270,6 +16362,7 @@ This is %s③%s	Questo è %s③%s
 This is a contradiction	È una contraddizione
 This is a contradiction: the list had every prime	È una contraddizione: la lista aveva tutti i primi
 This is a contradiction: x is irrational	È una contraddizione: x è irrazionale
+This is a contradiction: x was the %s.	È una contraddizione: x era il %s.
 This is between ⑥0 and ⑥1, so it can be	È tra ⑥0 e ⑥1, quindi può
 This is never true: a contradiction	Questo non è mai vero: una contraddizione
 This is not %s	Questo non è %s
@@ -16447,6 +16540,7 @@ To draw lines at %s, %s and %s for the box, whiskers to %s and %s	Per tracciare 
 To estimate	Da stimare
 To estimate y use the line of y on x; to estimate x use x on y (when both are random). Both go through (\xc2, y mean)	Per stimare y la retta di y su x; per stimare x quella di x su y (se entrambe sono casuali). Entrambe passano per (\xc2, media di y)
 To estimate: \xe6\x7f5 or ln(1.1):\nfinds the x to use	Da stimare: \xe6\x7f5 o ln(1.1):\ntrova l'x da usare
+To find %s and %s:	Per trovare %s e %s:
 To find %s:	Per trovare %s:
 To find K (empty: leave K)	Per trovare K (vuoto: lasciare K)
 To find a letter k: the rate at that\nmoment, or a second pair of values	Per trovare una lettera k: il tasso in quel\nmomento, o una seconda coppia di valori
@@ -16654,7 +16748,7 @@ Total: more than 0	Totale: più di 0
 Total: right %s, up %s	Totale: destra %s, su %s
 Total=%s, each angle=①number②%s②×360	Totale=%s, ogni angolo=①numero②%s②×360
 Total=%s, mole fraction=①amount②total②	Totale=%s, frazione molare=①quantità②totale②
-Total=RatexAreaxTime	Totale=Velocità x Area x Tempo
+Total=RatexAreaxTime	Totale=Tasso x Area x t
 Total=amount invested+interest	Totale=capitale investito+interesse
 Totals	Totali
 Totals are in	Totali in
@@ -16685,7 +16779,7 @@ Trace Tables	Tabelle di traccia
 Trace stops on roots, turning points, intercepts, crossings and asymptotes as it passes them, and names them	Traccia si ferma su zeri, estremi, intercette, intersezioni e asintoti mentre li passa, e li nomina
 Tractable: polynomial time or better. Intractable: no polynomial time solution is known, so use a heuristic	Trattabile: tempo polinomiale o meglio. Intrattabile: non si conosce una soluzione in tempo polinomiale, quindi usare un'euristica
 Trajectory	Traiettoria
-Transfer Efficiency	Rendimento di trasferimento
+Transfer Efficiency	Efficienza di trasferim.
 Transformation	Trasformazione
 Transformation Matrix	Matrice di trasform.
 Transformations of a Graph	Trasformazioni di un grafico
@@ -16720,7 +16814,7 @@ Triangle From Vectors	Triangolo da vettori
 Triangle area	Area del triangolo
 Triangle of forces	Triangolo delle forze
 Triangle with the axes	Triangolo con gli assi
-Triangle: Sine, Cosine Rule	Triangolo: teoremi dei seni e del coseno
+Triangle: Sine, Cosine Rule	Triangolo: teor. seni, coseno
 Triangle: half of it = ⑥0	Triangolo: la metà = ⑥0
 Triangles	Triangoli
 Triangles %s, %s	Triangoli %s, %s
@@ -17629,6 +17723,8 @@ Wb turns	Wb spire
 Weak	Debole
 Weak (as ammonia)	Debole (come ammoniaca)
 Weak Acid: Ka, pH	Acido debole: Ka, pH
+Weak negative correlation	Debole correlazione negativa
+Weak positive correlation	Debole correlazione positiva
 Wed Thu Fri Sat Sun Mon Tue	mer gio ven sab dom lun mar
 Weight	Peso
 Weight of the beam	Peso della trave
@@ -18080,7 +18176,7 @@ X: mean	X: media
 X<%s: %s values; X>%s: %s values	X<%s: %s valori; X>%s: %s valori
 X=%s) is at most 1, so %s≤%s	X=%s) è al massimo 1, quindi %s≤%s
 X=%s)=%s gives %s=%s	X=%s)=%s dà %s=%s
-XList: the list with the x values	Elenco X: la lista con i valori di x
+XList: the list with the x values	Elenco X: l'elenco con i valori di x
 XOR Mask	Maschera XOR
 XOR: 1 where the bits differ. The same key on the result gives the text back	XOR: 1 dove i bit sono diversi. La stessa chiave sul risultato ridà il testo
 XOR: a 1 in the mask flips (toggles) the bit, a 0 keeps it	XOR: un 1 nella maschera inverte il bit, uno 0 lo mantiene
@@ -18101,7 +18197,7 @@ Y: from	Y: da
 Y: mean	Y: media
 Y: the second sample	Y: il secondo campione
 Y=0 when x	Y=0 quando x
-YList: the list with the y values	Elenco Y: la lista con i valori di y
+YList: the list with the y values	Elenco Y: l'elenco con i valori di y
 Yates X²=%s	X² (Yates)=%s
 Year %d: %s×%s=%s	Anno %d: %s×%s=%s
 Year 1	Anno 1
@@ -18215,12 +18311,16 @@ ___ happen at random	___ avvengono a caso
 ___ happen randomly, independently (not in groups), one at a time, at a constant average rate	___ avvengono a caso, in modo indipendente (non in gruppi), uno alla volta, a un tasso medio costante
 ___ has %s.	___ ha %s.
 ___ has changed	___ è cambiata
+___ has decreased	___ è diminuito
+___ has increased	___ è aumentato
 ___ is a whole number, but the model gives decimals	___ è un numero intero, ma il modello dà decimali
 ___ is less likely	___ è meno probabile
 ___ is more likely	___ è più probabile
 ___ may not be independent, e.g. ___	___ possono non essere indipendenti, es. ___
 ___ may suddenly rise or fall for another reason: a pandemic, a shortage, a new law, new technology, a change of price. Say which, with the question's own words for ___	___ può salire o scendere all'improvviso per un altro motivo: una pandemia, una carenza, una nuova legge, una nuova tecnologia, un cambio di prezzo. Dire quale, con le parole del quesito per ___
 ___ varies %s in the first group than in the other: SD %s %s %s.	___ varia %s nel primo gruppo che nell'altro: dev. std. %s %s %s.
+___ varies less in the first group than in the other: SD %s < %s.	___ varia meno nel primo gruppo che nell'altro: dev. std. %s < %s.
+___ varies more in the first group than in the other: SD %s > %s.	___ varia di più nel primo gruppo che nell'altro: dev. std. %s > %s.
 ___ varies the same amount in both: SD %s.	___ varia allo stesso modo in entrambi: dev. std. %s.
 a %scorrelation between ___ and ___	una correlazione %1tra ___ e ___
 a (acceleration)	a (accelerazione)
@@ -18452,6 +18552,7 @@ amplitude	ampiezza
 an arc to itself	un arco verso se stesso
 an arithmetic	aritmetica
 an association	un'associazione
+an association between ___ and ___	associazione tra ___ e ___
 an equation	un'equazione
 an expression	un'espressione
 an increase	un aumento
@@ -18569,6 +18670,7 @@ as the amount	come la quantità
 as the derivative of %s	come derivata di %s
 as the derivative of (⑥0)⑤⑥1③	come la derivata di (⑥0)⑤⑥1③
 association	associazione
+association between ___ and ___	associazione tra ___ e ___
 at	in
 at %s	in %s
 at %s° below the horizontal	a %s° sotto l'orizzontale
@@ -18736,6 +18838,7 @@ cis(term, letter, from[, to]): a^k cos or sin, |r|<1	cis(termine, lettera, da[, 
 cisbin(term, letter, n)	cisbin(termine, lettera, n)
 clear difference	differenza netta
 clockwise	senso orario
+close	vicino
 close to 1	vicino a 1
 close to 1, so the points lie close to the line	vicino a 1, quindi i punti sono vicini alla retta
 clusters may differ: less representative	i grappoli possono differire: meno rappresentativo
@@ -18777,6 +18880,7 @@ copies	copie
 corrected	corretto
 corrected %s: %s	corretto %s: %s
 correlation	correlazione
+correlation between ___ and ___	correlazione tra ___ e ___
 correlation, not cause	correlazione, non causa
 corresponding angles are equal	angoli corrispondenti uguali
 cos 2θ, sin 2θ over sin 2θ, -cos 2θ (booklet)	cos 2θ, sin 2θ sopra sin 2θ, -cos 2θ (booklet)
@@ -18828,7 +18932,7 @@ daughter	figlia
 day	giorno
 days	giorni
 day⁻¹	giorno⁻¹
-de Broglie Wavelength	Lunghezza d'onda di de Broglie
+de Broglie Wavelength	Lungh. d'onda (Broglie)
 de Broglie wavelength	Lunghezza d'onda di de Broglie
 de Moivre's theorem	Formula di De Moivre
 decayed	decaduti
@@ -19899,6 +20003,8 @@ needs the value before: type x for it	serve il valore precedente: scrivere x
 needs two different numbers	richiede due numeri diversi
 needs two numbers or more	richiede due numeri o più
 negative	negativa
+negative association between ___ and ___	associazione negativa tra ___ e ___
+negative correlation between ___ and ___	correlazione negativa tra ___ e ___
 negative, complex roots: under-damped	negativo, radici complesse: sottosmorzato
 neither	nessuno dei due
 neither 1st nor 2nd	né 1° né 2°
@@ -20029,7 +20135,7 @@ now the opposite corner	ora l'angolo opposto
 np = %1 and n(1-p) = %2, both more than 5	np = %1 e n(1-p) = %2, entrambi maggiori di 5
 np(1-p) is at most n÷4	np(1-p) è al massimo n÷4
 nproof(f): f in N with whole-number coefficients	nproof(f): f in N con coefficienti interi
-nth Term of a Sequence	Termine n-esimo di una successione
+nth Term of a Sequence	Termine n-esimo
 nth derivative	Derivata n
 nth derivative at x=0: ⑥0	n-esima derivata in x=0: ⑥0
 nth derivative: the formula to\nprove, in N (ALPHA 8) and x	Derivata n-esima: la formula da\ndimostrare, in N (ALPHA 8) e x
@@ -20274,6 +20380,8 @@ population	popolazione
 population density	densità di popolazione
 position s	posizione s
 positive	positiva
+positive association between ___ and ___	associazione positiva tra ___ e ___
+positive correlation between ___ and ___	correlazione positiva tra ___ e ___
 positive, two real roots: over-damped	positivo, due radici reali: sovrasmorzato
 power	potenza
 power of the engine	potenza del motore
@@ -20366,6 +20474,7 @@ radius: the length of the string	raggio: la lunghezza della corda
 range: horizontal distance to where it lands	gittata: distanza orizzontale fino a dove cade
 rate	tasso
 rate for each	tasso per unità
+rate=%s×%s=%s mol dm⁻³ s⁻¹	velocità=%s×%s=%s mol dm⁻³ s⁻¹
 rate=k[A]¹[B]²: set each order first	velocità=k[A]¹[B]²: impostare prima ogni ordine
 reactant	reagente
 reaction at support X, upwards	reazione all'appoggio X, verso l'alto
@@ -20423,8 +20532,10 @@ s %1: %2 was %3 from the mean than s	s %1: %2 era %3 dalla media di s
 s %s 0 for %s<t<%s	s %s 0 per %s<t<%s
 s %s 0 for t>%s	s %s 0 per t>%s
 s (displacement)	s (spostamento)
+s falls: %s was further from the mean than s	s scende: %s distava più di s dalla media
 s is	s è
 s needs its start value: Start s	s richiede il valore iniziale: s iniziale
+s rises: %s was closer from the mean than s	s sale: %s distava meno di s dalla media
 s.f., d.p., nearest, cut off: RIGHT	s.f., d.p., più vicino, troncato: DESTRA
 s: its i part is	s: la componente i è
 s: its j part is	s: la componente j è
@@ -20740,11 +20851,15 @@ the %s model fits	il modello %s va bene
 the Earth	la Terra
 the Mr	il Mr
 the OS's own System app	l'app Sistema dell'OS
+the Poisson model does not fit ___	il modello di Poisson non si adatta a ___
+the Poisson model fits	il modello di Poisson si adatta
 the Sun	il Sole
 the angle between them	l'angolo compreso
 the angle between them: like 60	l'angolo compreso: come 60
 the area to the left	l'area a sinistra
 the ball's size, and g changing	le dimensioni della palla e la variazione di g
+the binomial model does not fit ___	il modello binomiale non si adatta a ___
+the binomial model fits	il modello binomiale si adatta
 the centre	centro
 the columns	le colonne
 the curve after	la curva dopo
@@ -20765,6 +20880,9 @@ the first's is less	quella del primo è minore
 the formula in N	la formula in N
 the formula with n=k+1	la formula con n=k+1
 the function is	la funzione è
+the geometric model does not fit ___	il modello geometrico non si adatta a ___
+the geometric model fits	il modello geometrico si adatta
+the given model does not fit ___	il modello dato non si adatta a ___
 the highest power wanted: like 3	la massima potenza voluta: come 3
 the highest power: like 3 (1 to 12)	la massima potenza: come 3 (da 1 a 12)
 the larger	il maggiore
@@ -20780,12 +20898,27 @@ the mark needs them	servono per il punteggio
 the masses	le masse
 the masses from machine X	le masse della macchina X
 the mean ___ %s %s	la media ___ %s %s
+the mean ___ exceeds %s	la media ___ supera %s
+the mean ___ is different from %s	la media ___ è diversa da %s
+the mean ___ is less than %s	la media ___ è minore di %s
 the mean number	il numero medio
 the mean of ___ is %s that of ___	la media di ___ è %s quella di ___
+the mean of ___ is different from that of ___	la media di ___ è diversa da quella di ___
+the mean of ___ is greater than that of ___	la media di ___ è maggiore di quella di ___
+the mean of ___ is less than that of ___	la media di ___ è minore di quella di ___
 the mean of ___ less the mean of ___ is %s %s	la media di ___ meno la media di ___ è %s %s
+the mean of ___ less the mean of ___ is less than %s	la media di ___ meno la media di ___ è minore di %s
+the mean of ___ less the mean of ___ is more than %s	la media di ___ meno la media di ___ è maggiore di %s
+the mean of ___ less the mean of ___ is not %s	la media di ___ meno la media di ___ non è %s
 the median	la mediana
 the median ___ %s %s	la mediana ___ %s %s
+the median ___ is greater than %s	la mediana ___ è maggiore di %s
+the median ___ is less than %s	la mediana ___ è minore di %s
+the median ___ is not %s	la mediana ___ non è %s
 the median of ___ is %s that of ___	la mediana di ___ è %s quella di ___
+the median of ___ is different from that of ___	la mediana di ___ è diversa da quella di ___
+the median of ___ is greater than that of ___	la mediana di ___ è maggiore di quella di ___
+the median of ___ is less than that of ___	la mediana di ___ è minore di quella di ___
 the middle	centro
 the midpoint cuts the line in half	il punto medio divide il segmento a metà
 the model fits	il modello va bene
@@ -20859,11 +20992,17 @@ the table	la tabella
 the term after the Σ, as printed (ALPHA 6 types r); its other letters are unknown constants	il termine dopo il Σ, come è stampato (ALPHA 6 scrive r); le altre lettere sono costanti ignote
 the term's number (40 for the 40th term; two terms: 7,12)	il numero del termine (40 per il 40°; due termini: 7,12)
 the trial of the r-th	la prova dell'r-esimo
-the uniform model fits	il modello uniforme va bene
+the uniform model does not fit ___	il modello uniforme non si adatta a ___
+the uniform model fits	il modello uniforme si adatta
 the upper limit: like 2	l'estremo superiore: come 2
 the value	il valore
 the variance of ___ %s %s	la varianza di ___ %s %s
 the variance of ___ is %s than that of ___	la varianza di ___ è %s di quella di ___
+the variance of ___ is different from %s	la varianza di ___ è diversa da %s
+the variance of ___ is greater than %s	la varianza di ___ è maggiore di %s
+the variance of ___ is greater than that of ___	la varianza di ___ è maggiore di quella di ___
+the variance of ___ is less than %s	la varianza di ___ è minore di %s
+the variance of ___ is less than that of ___	la varianza di ___ è minore di quella di ___
 the variances of ___ and ___ are different	le varianze di ___ e ___ sono diverse
 the vector it is parallel to	il vettore a cui è parallelo
 the vertex (p q)	il vertice (p q)
@@ -20898,7 +21037,13 @@ there is %s between ___ and ___	c'è %s tra ___ e ___
 there is a value with	esiste un valore con
 there is an association between ___ and ___	c'è associazione tra ___ e ___
 there is an ⑥0 with	esiste un ⑥0 con
+there is association between ___ and ___	c'è associazione tra ___ e ___
+there is correlation between ___ and ___	c'è correlazione tra ___ e ___
+there is negative association between ___ and ___	c'è associazione negativa tra ___ e ___
+there is negative correlation between ___ and ___	c'è correlazione negativa tra ___ e ___
 there is no such value	non c'è un tale valore
+there is positive association between ___ and ___	c'è associazione positiva tra ___ e ___
+there is positive correlation between ___ and ___	c'è correlazione positiva tra ___ e ___
 thermal	termico
 they are never in a straight line	non sono mai allineati
 they meet	si incontrano

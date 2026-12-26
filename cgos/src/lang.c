@@ -152,7 +152,7 @@ static struct { int8_t app; uint16_t id; } const prefer[] = {
    asked for (LANG_ID) */
 static char const *in_table(char const *s, int n, int want)
 {
-    int best = -1, first = -1, app = os_cur_app;
+    int best = -1, first = -1, other = -1, app = os_cur_app;
     int lo = 1, hi = 0;
     bool geo = app == 15 && lang_page == LANG_SETTINGS;         /* Geometry has settings of its own: 509 to 525 */
     if(lang_page == LANG_SETTINGS) lo = 288, hi = lang_last ? 484 : 575;     /* (each setting: its list, then the short words) */
@@ -162,7 +162,8 @@ static char const *in_table(char const *s, int n, int want)
     for(unsigned h = hash(s, n) % SLOTS; slots[h]; h = (h + 1) % SLOTS) {
         int i = slots[h] - 1;
         char const *e = text_of(&en_pack, i);
-        if(strncmp(e, s, n) || trimmed(e) != n) continue;
+        if(strncmp(e, s, n) || trimmed(e) != n ) continue;
+        if(text_of(&tr_pack, i) && other < 0) other = i;
         if(first < 0) first = i;
         if(i == want && want) { best = i; break; }
         if(geo && i >= 509 && i <= 525) return shown(i);
@@ -172,6 +173,7 @@ static char const *in_table(char const *s, int n, int want)
         if((best < 0 || lang_last) && i >= lo && i <= hi) best = i;
     }
     if(best < 0) best = first;
+    if(best >= 0 && os_extras && other >= 0 && !text_of(&tr_pack, best)) best = other;       /* ("Distance" is there three times, translated once) */
     return best < 0 ? NULL : shown(best);
 }
 
@@ -238,7 +240,9 @@ static char const *composed(char const *s)
     if(!c) return NULL;
     int col = (int)(c - s), lab = col;
     while(lab > 0 && s[lab - 1] == ' ') lab--;
-    char const *v = c + 1, *tl = lab ? part(s, lab, &len) : s;
+    /* (a label and nothing after it: the OS's word only. Ours may be known with its colon, so lang_own has it whole) */
+    char const *v = c + 1, *tl = !lab ? s : !*v ? in_table(s, lab, 0) : part(s, lab, &len);
+    if(lab && !*v && tl) len = trimmed(tl);
     if(!tl) return NULL;
     char const *tv = *v ? in_table(v, trimmed(v), 0) : NULL;
     if(!lab && !tv) return NULL;

@@ -1155,7 +1155,9 @@ static char const *const *message_lines(char const *const *l)
     char all[192];
     int n = 0;
     for(int i = 0; i < 3; i++) if(l[i] && n < (int)sizeof all) n += snprintf(all + n, sizeof all - n, "%s%s", i ? "\n" : "", l[i]);
-    char const *t = l[1] ? lang_own(all, lang_cur) : NULL;
+    bool os = true;
+    for(int i = 0; i < 3; i++) if(l[i] && *l[i] && !lang_os_word(l[i])) os = false;
+    char const *t = l[1] && !os ? lang_own(all, lang_cur) : NULL;
     out[0] = t ? t : l[0] ? TR(l[0]) : NULL;
     for(int i = 1; i < 3; i++) out[i] = t || !l[i] ? NULL : TR(l[i]);
     return out;

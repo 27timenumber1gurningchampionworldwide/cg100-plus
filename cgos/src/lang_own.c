@@ -237,6 +237,8 @@ static bool small(char const *s)
     return false;
 }
 
+static bool inner;              /* in a hole: its own holes go in as they are */
+static char const *pattern(char const *s, int n), *joined(char const *s, int lang);
 static char const *fill(int i, char const *s, int n)
 {
     char const *p = text_at(be(ploc + i)), *at[HOLES + 1];
@@ -262,6 +264,13 @@ static char const *fill(int i, char const *s, int n)
             uint32_t back = (uint32_t)(t - p);
             char big[OUT];
             m = whole(w, len[h], big, OUT);
+            if(m < 0 && !inner) {       /* ("the median ___ is less than 5" in "... to suggest that %s") */
+                inner = true;
+                char const *in = pattern(w, len[h]);
+                if(!in) in = joined(w, lang_cur);
+                inner = false;
+                if(in) { snprintf(big, OUT, "%s", in); m = (int)strlen(big); }
+            }
             if(!(p = text_at(be(ploc + i)))) return NULL;
             t = p + back;
             if(m >= 0) { for(int j = 0; j < m && k < OUT - 2; j++) o[k++] = big[j]; continue; }
