@@ -788,7 +788,8 @@ static void draw_contributors(void)
     title("Contributors");
     int n = sup_count();
     for(int i = sup_top, y = SUP_Y; i < n && page_row(y, 24, SUP_Y, TO_PAGE); i++, y += 24, page_row_end()) {
-        char const *who = contributors[i % SUP_N].name, *what = contributors[i % SUP_N].what;
+        int const k = i % SUP_N, r = i / SUP_N;         /* (r: more than there are, for a test: each less its first letters, no two alike) */
+        char const *who = contributors[k].name ? contributors[k].name + r : NULL, *what = contributors[k].what + r;
         if(!who) { os_text(FR_X + 8, FR_Y + y, OSF_MENU, OS_BLACK, what); continue; }
         os_text(FR_X + 18, FR_Y + y, OSF_MENU, OS_BLACK, who);
         os_text(FR_X + 178, FR_Y + y, OSF_NARROW, OS_BLACK, what);
