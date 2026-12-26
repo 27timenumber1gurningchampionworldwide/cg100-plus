@@ -163,7 +163,7 @@ def opens(a):
     _, log = run(OPEN[p] + ' DOWN' * k + ' EXE BACK')
     fr, h = frames(log), hashes(log)
     t = [t for kind, x, y, t in fr[-2] if kind == 'TEXT' and y in (3, 24) and x in (0, 39)]
-    return (t[0] if t else None), h[-1] == h[-3]
+    return (t[0] if t else TITLE[p]), h[-1] == h[-3]        # (V200READING: no title: the page itself, scrolled)
 for p in TITLE:
     n = got[p][0] or 0
     res = par(opens, [(p, k) for k in range(n)])
@@ -342,7 +342,7 @@ for q in ('circle', 'surd', 'iterative formula'):
     check('search %s: none of these rows' % q.upper(), not any(t.startswith(('Formulae', 'Must Know', 'GCSE Formulae', 'Unit Circle', 'Exact Values')) for t in ts), ts)
 _, log = run('CATALOG ' + word('formula'), vanilla=True, app='os')
 check('+ off search FORMULA: no Formulae row', not any(t.startswith('Formulae') for t in texts(log)), texts(log))
-_, log = run('SHIFT TOOLS' + ' RIGHT' * 30, app='calc')
+_, log = run('SHIFT TOOLS OK' + ' RIGHT' * 30, env={'SIM_HELP': '1'}, app='calc')
 alltext = [t for f in frames(log) for k, x, y, t in f]
 check("Help: Database's Formulae line", any('Formulae: AQA' in t for t in alltext))
 # the novice: HOME > Database (SQRT) > Formulae, the unit circle at 150 degrees; HOME goes home
@@ -354,6 +354,6 @@ _, h1 = run('SQRT DOWN DOWN DOWN OK EXE EXE HOME', app='os')
 _, h2 = run('SQRT HOME', app='os')
 check('from HOME: a formula row opened, then HOME: HOME', hashes(h1)[-1] == hashes(h2)[-1])
 _, log = run('SQRT DOWN DOWN DOWN OK DOWN EXE' + ' DOWN' * 8, app='os')
-check('from HOME: Must Know scrolls', title(log) == 'A-level: Must Know', texts(log)[:3])
+check('from HOME: Must Know scrolls, its title with it', title(log) is None and 'Laws of logarithms' in texts(log), texts(log)[:3])
 
 print('v110learntest: passed %d of %d' % (passed, passed + failed))

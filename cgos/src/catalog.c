@@ -695,51 +695,8 @@ static void bits16(int x, int y, uint16_t const *rows, int h, uint16_t color)
 static uint16_t const chevron[10] = { 0xc000, 0xe000, 0x7000, 0x3800, 0x1c00,
     0x1c00, 0x3800, 0x7000, 0xe000, 0xc000 };
 
-/* The letters of badges F to Z, cut from the OS (popup.c has 1-9, 0 and
-   A-E): rows 5-16, columns 7-16, one bit each, row after row */
-static uint8_t const badge_letters[21][15] = {
-    { 0x7f,0x9f,0xe6,0x01,0x80,0x60,0x1f,0xc7,0xf1,0x80,0x60,0x18,0x06,0x01,0x80 }, /* F */
-    { 0x1f,0x0f,0xe7,0x19,0x80,0x60,0x19,0xe6,0x79,0x86,0x61,0x9c,0x63,0xf8,0x7c }, /* G */
-    { 0x61,0x98,0x66,0x19,0x86,0x61,0x9f,0xe7,0xf9,0x86,0x61,0x98,0x66,0x19,0x86 }, /* H */
-    { 0x3f,0x0f,0xc0,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30,0x0c,0x03,0x03,0xf0,0xfc }, /* I */
-    { 0x03,0x00,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30,0x0c,0x03,0x19,0xc7,0xe0,0xf0 }, /* J */
-    { 0x61,0x98,0xe6,0x31,0x9c,0x6e,0x1f,0x07,0xe1,0xdc,0x63,0x18,0xe6,0x19,0x86 }, /* K */
-    { 0x60,0x18,0x06,0x01,0x80,0x60,0x18,0x06,0x01,0x80,0x60,0x18,0x07,0xf9,0xfe }, /* L */
-    { 0xc0,0xf0,0x3e,0x1f,0x87,0xf3,0xff,0xfd,0xef,0x7b,0xcc,0xf3,0x3c,0xcf,0x03 }, /* M */
-    { 0x61,0x9c,0x67,0x19,0xe6,0x79,0x9b,0x66,0xd9,0x9e,0x67,0x98,0xe6,0x39,0x86 }, /* N */
-    { 0x3f,0x1f,0xee,0x1f,0x03,0xc0,0xf0,0x3c,0x0f,0x03,0xc0,0xf8,0x77,0xf8,0xfc }, /* O */
-    { 0x7f,0x1f,0xe6,0x1d,0x83,0x60,0xd8,0x77,0xf9,0xfc,0x60,0x18,0x06,0x01,0x80 }, /* P */
-    { 0x3f,0x1f,0xee,0x1f,0x03,0xc0,0xf0,0x3c,0x6f,0x1b,0xe3,0xdf,0xe3,0xdc,0x03 }, /* Q */
-    { 0x7f,0x1f,0xe6,0x1d,0x83,0x60,0xd8,0x77,0xf9,0xfc,0x61,0x98,0x66,0x0d,0x83 }, /* R */
-    { 0x1f,0x0f,0xe7,0x19,0x80,0x70,0x0f,0x81,0xf0,0x0e,0x01,0x98,0xe7,0xf0,0xf8 }, /* S */
-    { 0x7f,0x9f,0xe0,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30 }, /* T */
-    { 0x61,0x98,0x66,0x19,0x86,0x61,0x98,0x66,0x19,0x86,0x61,0x98,0x67,0xf8,0xfc }, /* U */
-    { 0x61,0x98,0x66,0x18,0xcc,0x33,0x0c,0xc1,0xe0,0x78,0x1e,0x03,0x00,0xc0,0x30 }, /* V */
-    { 0xc0,0xf3,0x3c,0xcf,0x7b,0xde,0xf7,0xbf,0x3f,0xcf,0x73,0x98,0x66,0x19,0x86 }, /* W */
-    { 0x61,0x98,0x63,0x30,0xcc,0x1e,0x07,0x81,0xe0,0x78,0x33,0x0c,0xc6,0x19,0x86 }, /* X */
-    { 0x61,0x98,0x66,0x18,0xcc,0x33,0x07,0x81,0xe0,0x30,0x0c,0x03,0x00,0xc0,0x30 }, /* Y */
-    { 0x7f,0x9f,0xe0,0x38,0x1c,0x06,0x03,0x81,0xc0,0x60,0x38,0x1c,0x07,0xf9,0xfe }, /* Z */
-};
-
-static void badge(int y, int k, bool sel)
-{
-    /* the disc: its left edge on each row */
-    static uint8_t const edge[22] = { 12, 12, 10, 8, 6, 5, 5, 4, 4, 3, 3, 3, 3, 4, 4, 5, 5, 6, 8, 10, 12, 12 };
-    if(k < 15) { popup_badge(40, y, k, sel); return; }
-    if(popup_num_dx()) return;
-    for(int r = 0; r < 22; r++)
-        for(int i = 0; i < 24; i++) {
-            bool on = i >= edge[r] && i <= 23 - edge[r];
-            if(on && r >= 5 && r <= 16 && i >= 7 && i < 17) {
-                int b = 10 * (r - 5) + i - 7;
-                if((badge_letters[k - 15][b >> 3] >> (7 - (b & 7))) & 1) on = false;
-            }
-            if(sel) on = !on;
-            if(on) px(40 + i, y + r, OS_BLACK);
-            else if(sel) px(40 + i, y + r, OS_WHITE);
-        }
-}
-void catalog_badge(int y, int k, bool sel) { LATE(catalog); badge(y, k, sel); }   /* V110PYTHON: Python's Catalog > All */
+/* number k's badge (0-8: 1-9, 9: 0, 10-35: A-Z) on the row whose text is 2 under y */
+static void badge(int y, int k, bool sel) { popup_badge(40, y, k, sel); }
 
 static int put_text(int x, int y, uint16_t color, char const *s)
 {
@@ -1681,7 +1638,8 @@ static int hrow_score1(int r, char const *q)
     uint8_t *s = kept_score(&m, r, q);
     char const *l = hs_rows[r].label;
     if(!*s) { char const *cat = strstr(l, "  "); *s = keep(name_score(l, cat ? (int)(cat - l) : (int)strlen(l), hs_rows[r].keys, q, true)); }
-    return kept(*s);
+    int const v = kept(*s);
+    return v < 255 && hs_gone(r) ? 255 : v;
 }
 static bool q_alone;                        /* the query is one word (a symbol or a number names an element) */
 static bool all_digits(char const *q) { if(!*q) return false; for(; *q; q++) if(*q < '0' || *q > '9') return false; return true; }
@@ -3327,7 +3285,7 @@ static int search_fill(char const *q, uint16_t *found)
     for(int r = 0; home && r < hs_nrows && r < 256; r++) {
         char const *l = hs_rows[r].label, *cut = strstr(l, "  ");
         size_t k = cut ? (size_t)(cut - l) : strlen(l);
-        if(!(hs_rows[r].flags & HSF_OVERRIDE) && k == strlen(q) && same(l, q, (int)k)) { found[n++] = (uint16_t)(HROW0 + r); hsc[r] = 255; }
+        if(!(hs_rows[r].flags & HSF_OVERRIDE) && k == strlen(q) && same(l, q, (int)k) && !hs_gone(r)) { found[n++] = (uint16_t)(HROW0 + r); hsc[r] = 255; }
     }
     /* NOV3FIX3: "gradient of C" (AQA 7357/1 Jun21 Q14a, a parametric C): the letter names the curve, and nothing
        else (single letters match nothing): paramdiff() first, as NOV3FIX2 had it */
@@ -3400,6 +3358,7 @@ static int search_fill(char const *q, uint16_t *found)
     /* SET2: every setting by its name, after everything above (so no tool moves for it), and only
        one that has every word of the query ("dark theme": Theme; "decimal places": Display) */
     int ns = *q && !catalog_fields ? settings_search_count() : 0;
+    if(ns) ns = settings_search_pride0();           /* (V200PRIDE: the themes by name are pride_rows') */
     if(ns > NSETROWS) ns = NSETROWS;
     /* V110GEOM: then Geometry's own settings: every word one of a row's words, GEOMETRY one of them
        (one words_score call: a second one un-inlines it, OPT1's cost) */
@@ -3761,7 +3720,7 @@ static __attribute__((noinline)) int begin_rows(char const *q, uint16_t *found, 
     if(home) {
         for(int r = 0; r < hs_nrows; r++) {
             hs_row_t const *h = &hs_rows[r];
-            if(!(h->flags & HSF_OVERRIDE) && row_begins(row + r, h->label, h->keys, NULL) && (h->kind != HS_APP || home_has(h->a))) n = begin_add(found, n, HROW0 + r);
+            if(!(h->flags & HSF_OVERRIDE) && row_begins(row + r, h->label, h->keys, NULL) && !hs_gone(r) && (h->kind != HS_APP || home_has(h->a))) n = begin_add(found, n, HROW0 + r);
         }
         row += hs_nrows;
         for(int i = 0; i < HS_NCONST; i++) if(row_begins(row + i, hs_const_name(i), hs_const_keys(i), NULL)) n = begin_add(found, n, CONST0 + i);
@@ -3816,9 +3775,40 @@ static int named_first(char const *q, uint16_t *found, int n, bool home)
             return put_first(SETROW0 + i, found, n);
     if(!home) return n;
     for(int r = 0; r < hs_nrows; r++)
-        if((hs_rows[r].kind == HS_LINK || hs_rows[r].kind == HS_HELP || hs_rows[r].kind == HS_EXIT) && named_is(hs_rows[r].label)) return put_first(HROW0 + r, found, n);
+        if((hs_rows[r].kind == HS_LINK || hs_rows[r].kind == HS_HELP || hs_rows[r].kind == HS_EXIT) && !hs_gone(r) && named_is(hs_rows[r].label)) return put_first(HROW0 + r, found, n);
     if(named_is("Main Memory") || named_is("Storage Memory")) return put_first(row_by_label("Memory"), found, n);     /* (Reset's rows, and Memory's: not the one that empties them) */
     return n;
+}
+/* V200PRIDE: the themes of the section LGBTQ+ by name (with "theme" after it or not), and the section by PRIDE, LGBT, RAINBOW. A name
+   typed goes first with its dark one, but BI and TRANS, on the way to binomial and transformations, only to the last row in view (alone, without "theme"): no tool
+   moves from the top. A name's start, from three letters on, shows them where the list has room */
+static int pride_rows(char const *q, uint16_t *found, int n)
+{
+    static char const *const flag[] = { "lgbtq+", "lgbtq", "lgbt", "lgbtqia", "pride", "pride flag", "rainbow", "rainbow flag", "gay pride" };
+    int const p0 = settings_search_pride0(), np = settings_search_count() - p0;
+    char w[24];
+    size_t len = strlen(q);
+    if(len < 2 || len >= sizeof w) return n;
+    memcpy(w, q, len + 1);
+    char *th = strstr(w, " theme");
+    if(th && (!th[6] || (th[6] == 's' && !th[7]))) *th = 0;
+    named_q = w;
+    len = strlen(w);
+    uint16_t add[16];
+    int k = 0, at = -1;
+    for(unsigned i = 0; i < sizeof flag / sizeof *flag; i++) if(!k && named_same(flag[i])) { add[k++] = (uint16_t)(SETROW0 + p0); at = 0; }
+    for(int i = 1; i < np && k < 16; i++) {
+        char const *l = settings_search_label(p0 + i);
+        bool const is = named_same(l);
+        if(is && at) at = (!strcmp(l, "Bi") || !strcmp(l, "Trans")) && len == strlen(q) ? POP_ROWS - 1 : 0;
+        if(is || named_so_far(l)) add[k++] = (uint16_t)(SETROW0 + p0 + i);
+    }
+    if(at < 0 && len >= 3 && n < POP_ROWS) at = n;
+    if(!k || at < 0) return n;
+    if(at > n) at = n;
+    memmove(found + at + k, found + at, (size_t)(n - at) * sizeof *found);
+    memcpy(found + at, add, (size_t)k * sizeof *found);
+    return n + k;
 }
 /* every word of q is in the name l (what is before its two spaces) */
 static bool in_name(char const *l, char const *q)
@@ -4079,7 +4069,7 @@ static int home_pick(int picked, cursor_t *c)
     return home ? HS_HOME : typed ? HOME_TYPED : HS_BACK;
 }
 
-static uint16_t found[CAT_ITEMS + SCREENS_ALL + NSETROWS + HOME_FOUND + XS_N + 2 * NSCI + BEGIN_SCI + NSJ + 3];     /* (HOME's search and Solve a Question's list share it) */
+static uint16_t found[CAT_ITEMS + SCREENS_ALL + NSETROWS + HOME_FOUND + XS_N + 2 * NSCI + BEGIN_SCI + NSJ + 3 + 16];     /* (HOME's search and Solve a Question's list share it) */
 /* V110MATHS1: nothing typed: the symbols questions print, each as printed with its name (a sum sign, |x|, > say
    nothing a search could be typed for); picked, the row's item is put in as from the Catalog */
 static struct { char const *item, *text; } const symbols[] = {
@@ -4226,7 +4216,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(home) tools_first(q, qs, found, n); }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); }
             else nother = 0;
             if(home && nq > 1 && os_extras && hs_texts() && !others_on) {
                 inside_q = q;

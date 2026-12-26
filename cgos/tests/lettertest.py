@@ -60,7 +60,7 @@ FD = DE + K('EXE TOOLS DOWN EXE')
 DIST = search('distribution')
 TI = CALC + K('TOOLS DOWN DOWN DOWN DOWN DOWN EXE')
 TE = CALC + K('TOOLS DOWN DOWN DOWN DOWN DOWN DOWN EXE')
-TC = CALC + K('SETTINGS 2 2 BACK TOOLS UP UP EXE')
+TC = CALC + K('SETTINGS 2 2 BACK TOOLS UP EXE')
 REC = search('recursion')
 GT = search('graph')
 PAR = GT + K('UP EXE EXE 3 DOWN XTT SQUARE EXE 2 XTT EXE UP')
@@ -109,7 +109,7 @@ FORMS = {
  'X_BINOM': (TE + D(0), [['(1+2x)^{5}', '4', ''], ['(1+2x)^{5}', '', '3']]),
  'X_MACL': (TE + D(1), [['sin(3x)', '4']]),
  'X_KNOWN': (TE + D(3), [['ln(1+2x)', '4', '0.02']]),
- 'X_RFORM': (CALC + K('TOOLS UP UP UP EXE'), [['3', '4', '']]),
+ 'X_RFORM': (CALC + K('TOOLS UP UP EXE'), [['3', '4', '']]),
  'X_CIS': (TC + D(0), [['(1/2)^{K}cos(Kx)', '1', '4']]),
  'X_CISBIN': (TC + D(1), [['cos(Kx)', '5']]),
  'X_SUMS': (REC + K('TOOLS 2'), [['R^{2}', '2', '10']]),
@@ -322,7 +322,7 @@ def decode(t):
     b = re.sub(r'\\x([0-9a-f]{2})', lambda g: chr(int(g.group(1), 16)), t).encode('latin-1', 'replace')
     for k in REP: b = b.replace(k, REP[k].encode())
     return b.decode('utf-8', 'replace')
-MORE = 8         # DOWNs after the answer: every row of it is read
+MORE = 10        # DOWNs after the answer: every row of it is read
 def play(keys, board, store='', vanilla=False):
     env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     env.update(SIM_APP='os', SIM_BOARD=str(board), SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_ALLROWS='1')      # (ALLROWS: DOWN stops at the rows a choice makes idle too: fill() counts them)
