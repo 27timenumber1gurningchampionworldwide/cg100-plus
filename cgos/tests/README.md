@@ -179,6 +179,13 @@ The calculator is slow and the simulator is not, so speed is measured as cost, n
     cgos/tests/slowcheck.sh                   every frame of every screen suite, normally and with SIM_SLOW=1: must be the same
     cgos/tests/keytest.sh                     src/keywait.c against lib/keys.c on a made-up keyboard
 
+- costtest.py is a suite of run.sh since V103PERF. A key it calls SLOWER does more work than it did: find out what for. When
+  the work is wanted (a new row, a new page), `--update` and say so in the report; never to make it quiet.
+- v103perftest.py (V103PERF): the same question for the calculator's own build, in the emulator: ms from a key to the finished
+  picture on 29 screens and the pace of a held key in 22 lists against `v103perftest.txt` (over a tenth worse fails;
+  `--update` writes it), and that the quick ways of drawing icons, writing numbers and working out a graph's points give
+  exactly what the plain ways give. `v103perfemu.py prof "Trace" 1` says where a key's time goes, `cmp` compares every
+  picture with another build's.
 - The counter: `SIM_COST=1 sim/build/sim KEYS > out.ppm` prints on stderr, per key,
   `COST key instructions pixels-through-gint changed-pixels glyphs measured evals images frames copied-pixels`.
   Instructions are this PC's (perf counter): not the calculator's, but a key that takes 20 times fewer here takes far fewer

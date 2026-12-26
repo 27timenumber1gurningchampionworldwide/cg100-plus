@@ -58,5 +58,5 @@ mixed(1,2,x) cube(x) 3.5x .5x+A theta+x ln(A) sqrt(A)*x A-A A^2+x^2 sin(A)*x tan
 if 'emu' in PARTS:
     import v103perfemu
     for name, ok, why in v103perfemu.compare('--update' in sys.argv): check(name, ok, why)
-print('v103perftest: %d / %d checks' % (passed, total))
+print('v103perftest: passed %d of %d' % (passed, total))
 sys.exit(passed != total)

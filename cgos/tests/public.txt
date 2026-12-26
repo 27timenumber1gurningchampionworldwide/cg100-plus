@@ -14,6 +14,7 @@ calctest 15 93 9 image
 catalogtest 19 294 18 image
 cleartest 28 0 2
 clk1test 64 4 1 image loader private
+costtest 0 1 2 image
 cplxtest 2526 52 5 image
 cqtest 398 0 57
 critcalcfixtest 56 0 2
@@ -162,6 +163,7 @@ v101settest 48 50 4 image emulator
 v101sheettest 30 221 13 image
 v101tlbtest 20 28 0 image emulator
 v101worktest 273 0 7 giac
+v103perftest 3 1 17 image
 v103powertest 19 24 1 image emulator
 v103theme2test 468 0 30
 v103themetest 117 6 557 image

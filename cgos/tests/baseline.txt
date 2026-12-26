@@ -217,7 +217,7 @@ noparttest 96 96
 v200cstest 1933 1933
 latecalltest 15 15
 partscachetest 53 53
-v200powertest 139 139
+v200powertest 181 181
 v200crashtest 69 69
 v200kinfixtest 140 140
 memfilestest 262 262
@@ -233,7 +233,7 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 85 85
+groupstest 86 86
 v200carettest 307 307
 v200caretemutest 14 14
 v200dimtest 1210 1210
@@ -267,3 +267,5 @@ v200eqfasttest 310 310
 v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
 v200readingtest 1209 1209
+costtest 579 579
+v103perftest 58 58

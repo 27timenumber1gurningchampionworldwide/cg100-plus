@@ -1,5 +1,5 @@
 """V103PERF: how long a key takes on the emulated calculator (Casio's OS 02.20, the loader, CGOS.g3a and its parts), and where the time
-goes. v103perftest.py holds the results; docs/reports/REPORT-v103perf.md has them before and after.
+goes. v103perftest.py checks them (v103perftest.txt); docs/reports/REPORT-v103perf.md has them before and after.
   v103perfemu.py [word ...] [set=still|anim|dark]     a table: ms from the press to the first change of the panel, to the last, to the end of the work
   v103perfemu.py prof SCREEN [KEY-NUMBER]             the functions the time of that key went to: by themselves, and with what they call
   OLD=folder: another build (its CGOS.g3a, parts, and ELF as 'elf')
@@ -44,6 +44,8 @@ SCREENS = {
     'Formulae': ('SQRT DOWN DOWN DOWN OK', 'OK DOWN PGDOWN OK DOWN BACK'),
     'Conic Graphs': ('8 EXE', 'DOWN DOWN OK'),
     'Memory': ('COS', 'DOWN NEXTTAB PREVTAB'),
+    'Apps, one': ('', '1 HOME 2 HOME 3 HOME 4 HOME 5 HOME 6 HOME 7 HOME 8 HOME 1 HOME 2 HOME 5 HOME'),
+    'Apps, two': ('', '9 HOME XTT HOME FRAC HOME SQRT HOME POW HOME SQUARE HOME EXP HOME COMMA HOME SIN HOME COS HOME TAN HOME POW HOME'),
     'Recursion': ('7', 'DOWN DOWN UP TOOLS BACK SETTINGS BACK'),
 }
 
@@ -189,6 +191,45 @@ def stacks(o):
         for x in set(f): incl[x] += c
         if len(f) > 1: pairs[f[0] + ' < ' + f[1]] += c
     return n, own, incl, pairs
+
+
+TIMES = os.path.join(HERE, 'v103perftest.txt')
+DARK = ['HOME', 'Graph', 'Periodic Table', 'Statistics']         # (of HELD: a theme's own cost)
+
+
+def measured():
+    """{line's name: [ms ...]}: a screen's keys (first change, last change, end of the work), a held key (between two steps, work a step)"""
+    for s in ('still', 'dark'): state(s)
+    r = {}
+    with ThreadPoolExecutor(8) as ex:
+        a = [('%s | %s' % ('key', s), ex.submit(keys, s)) for s in SCREENS]
+        b = [('%s | %s' % (t, s), ex.submit(held, s, t)) for t, l in (('still', HELD), ('dark', DARK)) for s in l]
+        for n, f in a:
+            for i, d in enumerate(f.result()): r['%s | %d %s' % (n, i + 1, d['key'])] = [d['first'], d['last'], d['busy']]
+        for n, f in b:
+            for d in f.result(): r['%s | held %s' % (n, d['key'])] = [d['mean'], d['awake']]
+    return r
+
+
+def compare(update):
+    """v103perftest: (name, ok, why) for each screen: no key's time over a tenth (and 3 ms) above v103perftest.txt"""
+    if A.missing(): return [('emu: needs %s' % A.missing(), False, 'not here')]
+    build()
+    new = measured()
+    if update:
+        with open(TIMES, 'w') as f:
+            f.write('# ms in the emulated calculator (v103perfemu.py): a key: first change of the panel, last change, end of the work;\n'
+                    '# a held key: from one step to the next, work a step. Written by  v103perftest.py --update  Only ever quicker, or say why.\n')
+            for k, v in new.items(): f.write('%s = %s\n' % (k, ' '.join('%.1f' % x for x in v)))
+    old = {k: [float(x) for x in v.split()] for k, v in (l.rstrip('\n').split(' = ') for l in open(TIMES) if l[0] != '#')}
+    r = {}
+    for k, v in old.items():
+        s = ' | '.join(k.split(' | ')[:2])
+        r.setdefault(s, [])
+        if k not in new: r[s].append('%s: not measured' % k)
+        elif any(n > o * 1.1 and n > o + 3 for n, o in zip(new[k], v)):
+            r[s].append('%s: %s ms, was %s' % (k.split(' | ')[2], '/'.join('%.0f' % x for x in new[k]), '/'.join('%.0f' % x for x in v)))
+    return [('emu: ' + s, not bad, '; '.join(bad)) for s, bad in r.items()]
 
 
 def main():
