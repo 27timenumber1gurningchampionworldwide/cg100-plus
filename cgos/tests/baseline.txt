@@ -217,6 +217,7 @@ noparttest 99 99
 v200cstest 1933 1933
 latecalltest 21 21
 partscachetest 53 53
+v201cachetest 8 8
 v200powertest 181 181
 v200crashtest 71 71
 v200kinfixtest 140 140
