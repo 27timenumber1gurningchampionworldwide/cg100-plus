@@ -71,7 +71,7 @@ imaginary part. `unit.c` (core) knows names and what a line needs; `units.c` is 
   the constants lie in the simulator's memory: main itself costs 1.5 to 1.8 % more on the same keys with 160 bytes of unused text in it. Against that, 0.2 %.
 - Not the same to 1 in 10⁹: mmHg is the conventional 133.322387415 Pa (scipy has the torr, 1.4 in 10⁷ away); the tropical and sidereal year depend on the epoch (1 in 10⁸).
 - With no reference in either library: cal₁₅, kcal₁₅, cal/s. They are from their definitions.
-- Suites: `v210unitstest` (686), `v210unitsemutest` (23); new cases in noparttest, partstest and latetest.
+- Suites: `v210unitstest` (686), `v210unitsemutest` (23); new cases in noparttest, partstest and latetest; the calculator's self-test has a check "Calculate: units".
 
 Mistakes of this job's own that the checks found: the list did not know the last units after a restart when it was opened first; **Ω was drawn as Ψ** (one
 code off, and the test had the same wrong code; seen in the pictures, and now compared with Casio's character table).
