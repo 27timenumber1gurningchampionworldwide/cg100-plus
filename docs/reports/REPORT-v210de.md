@@ -111,7 +111,16 @@ so it takes about as long as the first one.
 - The frame of the Differential Equation popup was recorded again: it has a fourth row.
 - Added to: `noparttest` (without the part), `partstest` (its file on the emulated calculator), `latetest` (no pointer into it is left outside).
 
+### What was run
+
+- `run.sh --touched` on the commit before the last change: 270 suites, all at their baseline but one check of `v200subjtest` (what a letter in HOME's search costs:
+  1,331,937 instructions, 1,330,000 allowed; main itself is at 1,329,600 to 1,330,000). The loop over the search's rows looked up each row's number the long way;
+  it doesn't any more, and a letter costs a little less than on main.
+- After that change: the builds again, and the twelve suites it touches by name.
+- **Full run not done, waits for 2.0.0.**
+
 ## Notes acted on
 
 - 25 Dec 12:15: the methods are on main already, link to them and add only what is missing: done, section 3. AP Calculus' words: "ap calculus" finds Slope Field.
 - 25 Dec 12:19: this is for 2.1. The branch `v210de` stays as it is until 2.0.0 is cut.
+- 26 Dec 16:15: no more full runs until 2.0.0 is out: suites by name only.

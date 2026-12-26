@@ -123,9 +123,9 @@ hs_row_t const hs_rows[] = {
     { "Screen Receiver  Link", "usb cable connect computer projector mirror", HS_LINK, 0, 2, 0 },
 
     /* V210DE: differential equations drawn */
-    { "Slope Field  Equation", "tangent direction field isocline ap calculus", HS_DIFF, 0, DEW_FIRST, 0 },
+    { "Slope Field  Equation", "tangent direction field isocline ap calculus", HS_DIFF, HSF_KEYS, DEW_FIRST, 0 },
     { "Phase Plane  Equation", "portrait trajectory equilibrium predator prey spiral saddle", HS_DIFF, 0, DEW_PHASE, 0 },
-    { "Examples  Slope Field", "epidemic sir pendulum oscillation oscillator cooling logistic competing species", HS_DIFF, 0, DEW_EXAMPLES, 0 },
+    { "Examples  Slope Field", "epidemic sir pendulum oscillator cooling logistic competing species", HS_DIFF, 0, DEW_EXAMPLES, 0 },
     /* Link's other rows, lit there: what is under them isn't started by a search */
     { "OS Update  Link", "", HS_LINK, 0, LINK_LIT + 1, 0 },
     { "When plugged in  Link", "remote", HS_LINK, 0, LINK_LIT + 3, 0 },
