@@ -1030,3 +1030,13 @@ Cumulative Binomial
 Circle
 %s %d: largest in %s %d, %s. More there than expected (%s, not %s).
 %s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).
+Function tab
+3D Line
+3D Plane
+3D Sphere
+3D Cylinder
+3D Cone
+2nd series
+A sample from it
+constant acceleration
+Further: Limit, l'Hôpital

@@ -305,6 +305,16 @@ static char const *labelled(char const *en, int n, int lang)
         while(*r == ' ') o[at++] = *r++;
         char const *s = *r && small(r) ? lang_os_word(r) : NULL;
         if(!s && *r && small(r)) s = lang_own(r, lang);
+        if(!s) {                /* the rest is a sentence that has no translation: not half of the text then */
+            int words = 0, w4 = 0;
+            for(char const *p = r; ; p++) {
+                if(*p >= 'a' && *p <= 'z') { w4++; continue; }
+                words += w4 >= 4;
+                w4 = 0;
+                if(!*p) break;
+            }
+            if(words >= 3) return NULL;
+        }
         snprintf(o + at, (size_t)(OUT - at), "%s", s ? s : r);
         return o;
     }

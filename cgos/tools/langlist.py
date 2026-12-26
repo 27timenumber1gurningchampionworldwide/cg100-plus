@@ -59,7 +59,7 @@ def macros():
         raw = {}
         for f in sorted(os.listdir(SRC)):
             if f.endswith(('.c', '.h', '.inc')) and not SKIP.search(f):
-                for m in MACRO.finditer(open(os.path.join(SRC, f), encoding='latin-1').read()):
+                for m in MACRO.finditer(around(open(os.path.join(SRC, f), encoding='latin-1').read())):
                     if '"' in m[2]: raw[(f, m[1])] = m[2]; raw.setdefault(m[1], m[2])
         _macros = raw
     return _macros
@@ -90,9 +90,25 @@ def macro(f, name, deep=0):
     return ''.join(c_text(p) if p[0] == '"' else macro(f, p, deep + 1) or '' for p in re.findall(r'"(?:\\.|[^"\\])*"|\w+', t))
 
 
+# a fraction, a power, a root round strings: FRA("1", "2") in a sentence is its text (x_fbase.h, sci.h)
+ARG = r'[ \t]*((?:"(?:\\.|[^"\\])*"|[^(),"\n])*)'
+AROUND = {'FRA': r'"\\x01" \1 "\\x02" \2 "\\x03"', 'SFRAC': r'"\\1" \1 "\\2" \2 "\\2"', 'SPOW': r'\1 "\\4" \2 "\\2"', 'SUP': r'"\\x04" \1 "\\x03"', 'RT': r'"\\x05" \1 "\\x03"'}
+
+
+def around(src):
+    for _ in range(4):
+        old = src
+        for n, to in AROUND.items():
+            two = r'\2' in to
+            src = re.sub(r'(?m)^(?![ \t]*#[ \t]*define %s\()(.*?)\b%s\(%s%s\)' % (n, n, ARG, ',' + ARG if two else ''),
+                         lambda m: m[1] + ' ' + re.sub(r'\\([12])', lambda k: m[int(k[1]) + 1], to.replace('\\\\', '\0')).replace('\0', '\\'), src)
+        if src == old: break
+    return src
+
+
 def literals(path):
     """(line, text, calls it is in from the innermost out, the tokens just before) of each string; neighbours joined"""
-    src = open(path, encoding='latin-1').read()
+    src = around(open(path, encoding='latin-1').read())
     src = re.sub(r'#define (?:EDX|GCSE)\(E\)(.*\\\n)+.*', lambda m: '\n' * m[0].count('\n'), src)       # words to search by, never drawn
     line, stack, prev, found, last, pre = 1, [], '', [], None, False
     for m in TOKEN.finditer(src):
@@ -159,7 +175,7 @@ def listed(text):
         c = text[i]
         if c == '|':
             end = text.find('|', i + 1)
-            if end > 0 and (cur[-1:] in (' ', '(', '=') if cur[-1:] not in ('', '+', '-') else end - i < 8 and not re.match(r'[A-Za-z(]', text[end + 1:])):
+            if end > 0 and (cur[-1:] in (' ', '(', '=', '\x01', '\x02', '\xb9') if cur[-1:] not in ('', '+', '-') else end - i < 8 and not re.match(r'[A-Za-z(]', text[end + 1:])):
                 cur += text[i:end + 1]
                 i = end + 1
                 continue
@@ -174,6 +190,7 @@ def listed(text):
 def pattern(text):
     """a format as lang_own.c's pattern"""
     text = re.sub(r'%\+?[a-zA-Z]?(?:\{[^}]*\})+', '%s', text)          # %f{a+b}: sci_gcse_geo.inc works it out
+    text = re.sub(r'%\[[^\]]*\]|%<[^>]*>', '%s', text)          # %[a+b], %<r>: sci_gcse_stat.inc, the same
     t = re.sub(r'%%', '%', re.sub(r'%[-+0#]*\d*(?:\.\d+)?(?:l|ll|h|z)?([a-zA-Z])', lambda m: '%d' if m[1] in 'diu' else '%s', text))
     return re.sub(r'(%s)+', '%s', t)
 

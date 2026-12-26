@@ -12,7 +12,6 @@
     the "My files" folder	    dans le dossier "My files"
     the perpendicular bisector of PQ	    la médiatrice de PQ
    Half (50 %) is between them	   La moitié (50 %) est entre les deux
-   P(all B)=(	   P(toutes B)=(
    Points on a curve: no straight line	   droite. Points en courbe : pas de droite
    all	   servez-vous de tous
    all the others	   tous les autres
@@ -71,14 +70,10 @@
  (stored)	 (mémorisé)
  (table for r)	 (table de r)
  (the first 128 are ASCII's)	 (les 128 premiers sont ceux d'ASCII)
- (the volume cancels: moles will do)	 (le volume se simplifie : les moles suffisent)
  (trapezium)	 (trapèze)
  (twice)	 (double)
  (written X)	 (écrit X)
  - work against friction	 - travail contre le frottement
- = 0 first at t = ⑥0: x = ⑥1	 = 0 d'abord à t = ⑥0 : x = ⑥1
- = ⑥0, as it starts	 = ⑥0, comme au départ
- = ⑥0: no solution, e	 = ⑥0 : pas de solution, e
  Expected:Mat %s	 Attendus:Mat %s
  Steps   :%d	 Pas     :%d
  The Normal values below are only rough	 Les valeurs normales ci-dessous ne sont qu'approximatives
@@ -91,22 +86,15 @@
  and x	 et x
  any real value	 toute valeur réelle
  as asked	 comme demandé
- at right angles	 perpendiculairement
- away	
  ends at	 finit en
  for every n	 pour tout n
  for every value	 pour toute valeur
- for x≥0, 0 otherwise	 pour x≥0, 0 sinon
  from memory	 en mémoire
  from one side (a staircase)	 d'un seul côté (escalier)
- has the remainder ⑥2 on dividing by ⑥3	 a pour reste ⑥2 dans la division par ⑥3
  height	 hauteur
- in front of	 devant
  in use	 utilisé
  is a positive multiple of	 est un multiple positif de
  is any value	 est quelconque
- is positive	 est positif
- make %s	 donnent %s
  more than you get	 de plus que reçu
  more than you pay	 de plus que payé
  negative	 négatif
@@ -120,6 +108,8 @@
  parts in a rule	 parties par règle
  perpendicular to	 perpendiculaire à
  positive	 positif
+ ratio: 1st	 rapport : 1er
+ ratio: 2nd	 rapport : 2e
  regular hexagon	 hexagone régulier
  regular pentagon	 pentagone régulier
  regular polygon	 polygone régulier
@@ -130,7 +120,6 @@
  x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA counts 0 as a natural number	 x \xe6\xbd N \xe6\xcf x < 5} est {0, 1, 2, 3, 4}. AQA compte 0 comme un entier naturel
  ≠ 0 (on the bottom)	 ≠ 0 (au dénominateur)
  ≥ 0 (under a root)	 ≥ 0 (sous une racine)
- ≥ 0 all the time: the extension never gets less	 ≥ 0 tout le temps : l'allongement ne diminue jamais
 !%s h is %s. For hours and minutes type 5+20/60	!%s h, c'est %s. Pour des heures et minutes tapez 5+20/60
 !%s is taken as the radius. If it is the diameter, type half of it	!%s est pris comme rayon. Si c'est le diamètre, tapez-en la moitié
 !%s taken as %s %	!%s pris comme %s %
@@ -305,6 +294,7 @@
 % Uncertainty	% d'incertitude
 % absorbed	% absorbé
 % atom economy	% d'économie d'atomes
+% atom economy=①Mr of desired product②sum of Mr of all reactants②×100	Économie d'atomes en %=①Mr du produit voulu②somme des Mr de tous les réactifs②×100
 % change	% de variation
 % change at %s	% de variation à %s
 % difference	% d'écart
@@ -337,7 +327,6 @@
 %1%: a %1% chance of rejecting H₀ when it is true (in error)	%1% : une probabilité de %1% de rejeter H₀ alors qu'elle est vraie (par erreur)
 %1×%2/%3=%4, take %5	%1×%2/%3=%4, prenez %5
 %: how many in 100 of that row\nalso have H, e.g. work from\nhome (empty: no H)	% : combien sur 100 de cette ligne ont\naussi H, par ex. travailler chez soi\n(vide : pas de H)
-%[a] values, so the total must be %s×%[a]=%[M*a]	%[a] valeurs, donc le total doit être %s×%[a]=%[M*a]
 %d  Angle %s=angle %s: %s	%d  Angle %s=angle %s : %s
 %d Bytes Free	%d octets libres
 %d Heads	%d Piles
@@ -351,7 +340,6 @@
 %d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d comparaisons. Tri fusion : O(n log n), demande de la mémoire en plus pour les listes
 %d digits	%d chiffres
 %d edges	%d arêtes
-%d in a row: 	%d de suite : 
 %d in all	%d en tout
 %d instructions run%s	%d instructions exécutées%s
 %d is a factor: %s is not prime	%d est un facteur : %s n'est pas premier
@@ -371,7 +359,6 @@
 %d of them: %s(%s)^%d×(%s)^%d = %s	%d d'entre eux : %s(%s)^%d×(%s)^%d = %s
 %d passes, %d comparisons	%d passages, %d comparaisons
 %d passes, %d comparisons, %d swaps	%d passages, %d comparaisons, %d échanges
-%d picked, not put back: 	%d tirés, sans remise : 
 %d points, angle ⑥0 apart	%d points, écartés de l'angle ⑥0
 %d rows, %d columns	%d lignes, %d colonnes
 %d rows: %d digits, not %d	%d lignes : %d chiffres, pas %d
@@ -379,7 +366,6 @@
 %d runs: how many times it comes in a row, then the value	%d plages : combien de fois de suite, puis la valeur
 %d selected	%d sélectionnés
 %d to %d (0: till AC)	%d à %d (0 : jusqu'à AC)
-%d triangles, each 	%d triangles, chacun 
 %d vertices have odd degree (%s): Eulerian needs 0, semi-Eulerian exactly 2	%d sommets sont de degré impair (%s) : eulérien demande 0, semi-eulérien exactement 2
 %d vertices, %d edges, %s	%d sommets, %d arêtes, %s
 %d ways to pair them, all tried	%d façons de les apparier, toutes essayées
@@ -406,7 +392,6 @@
 %s %s at %s (%s from %s)	%s %s en %s (%s depuis %s)
 %s %s at %s (plan view)	%s %s en %s (vue de dessus)
 %s %s from %s at %s	%s %s de %s en %s
-%s %s of A needs %s×	%s %s de A demande %s×
 %s %s=%s, %s %s=%s, so the first past %s is n=%s	%s %s=%s, %s %s=%s, donc le premier au-delà de %s est n=%s
 %s %s=%s, so %s=%s to the power %s	%s %s=%s, donc %s=%s puissance %s
 %s %sindependent	%s %sindépendants
@@ -441,7 +426,7 @@
 %s = ((mean of X-mean of Y)-%s)÷standard error	%s = ((moyenne de X-moyenne de Y)-%s)÷erreur-type
 %s = 0 when t = %s	%s = 0 quand t = %s
 %s = 0: %s = ⑥0. It is %s before and %s after	%s = 0 : %s = ⑥0. Elle est %s avant et %s après
-%s = cos(angle with the %s-axis) = 	%s = cos(angle avec l'axe %s) = 
+%s = cos(angle with the %s-axis) = ①⑥0②⑥1③ = ⑥2	%s = cos(angle avec l'axe %s) = ①⑥0②⑥1③ = ⑥2
 %s = size ÷ (%s)	%s = taille ÷ (%s)
 %s = {%s}, %d item%s	%1 = {%2}, %3 élément%4
 %s = ⑥0 is the point itself	%s = ⑥0 est le point lui-même
@@ -482,10 +467,8 @@
 %s at %s°: right %s, up %s	%s à %s° : droite %s, haut %s
 %s at equil.	%s à l'équil.
 %s at equilibrium	%s à l'équilibre
-%s at equilibrium=%s	%s à l'équilibre=%s
 %s at equilibrium=%s=%s %s	%s à l'équilibre=%s=%s %s
 %s at the start	%s au départ
-%s at the start=%s	%s au départ=%s
 %s at the start=%s=%s %s	%s au départ=%s=%s %s
 %s atoms would be %s	Les atomes de %s seraient %s
 %s below i	%s au-dessous de i
@@ -525,7 +508,6 @@
 %s flow: %s %s %s = %s	Flot %s : %s %s %s = %s
 %s for %s, so 1 of area is %s÷%s=%s	%s pour %s, donc 1 d'aire vaut %s÷%s=%s
 %s for:	%s pour :
-%s formed=%s×	%s formé=%s×
 %s from %s: %sC%s = %s	%s parmi %s : %sC%s = %s
 %s from the first fact: %s=%s, %s=%s	%s d'après la première donnée : %s=%s, %s=%s
 %s gets larger for ever, which is not realistic: the model can't be right in the long run.	%s augmente sans fin, ce qui n'est pas réaliste : le modèle ne peut être juste à la longue.
@@ -541,9 +523,8 @@
 %s has no rule	%s n'a pas de règle
 %s has no value yet	%s n'a pas encore de valeur
 %s has order %d, the order of the group, so its powers are every element: cyclic	%s est d'ordre %d, l'ordre du groupe, donc ses puissances donnent tous les éléments : cyclique
-%s has x: %[s]%s%[o]x=%[m](%[n]+x)	%s a x : %[s]%s%[o]x=%[m](%[n]+x)
+%s has x: %sx=%s(%s+x)	%s a x : %sx=%s(%s+x)
 %s hex = %s	%s hexa = %s
-%s how many=	Combien de %s=
 %s in any order: %d orders, %d×%s=%s	%s dans un ordre quelconque : %d ordres, %d×%s=%s
 %s in base %s	%s en base %s
 %s in base %s = %s = %s	%s en base %s = %s = %s
@@ -608,7 +589,6 @@
 %s looks anomalous	%s semble aberrante
 %s memory locations	%s cases mémoire
 %s mm: is that the wire itself? A coil's or a tube's goes in Coiled	%s mm : est-ce le fil lui-même ? Celui d'une bobine ou d'un tube va dans Bobiné
-%s needed=%s×	%s nécessaire=%s×
 %s needs %d %s %d values:\n%s	%1 demande %2 %3 %4 valeurs :\n%5
 %s needs %d or more values:\n%s	%1 demande au moins %2 valeurs :\n%3
 %s needs %d value%s:\n%s	%1 demande %2 valeur(s) :\n%4
@@ -619,7 +599,7 @@
 %s number	%s nombre
 %s number=%s	%s nombre=%s
 %s obtuse=	%s obtus=
-%s of %s %: multiply by 1%s	%s de %s % : multiplier par 1%s
+%s of %s %: multiply by 1%s①%s②100②=%s	%s de %s % : multipliez par 1%s①%s②100②=%s
 %s of the %s below, in any order: %s ways	%s des %s en dessous, dans n'importe quel ordre : %s façons
 %s of the ratio=%s×%s=%s	%s du rapport=%s×%s=%s
 %s of the total is %s: total=%s÷%s=%s	%s du total vaut %s : total=%s÷%s=%s
@@ -634,16 +614,14 @@
 %s only its weight: a=−g	%s seulement son poids : a=−g
 %s only: %s	%s seulement : %s
 %s only=%s	%s seul=%s
-%s out of the total=	%s sur le total=
-%s parts, so 1 part=	%s parts, donc 1 part=
-%s price each=	Prix unitaire %s=
+%s price each=①%s②%s②=%s	Prix unitaire de %s=①%s②%s②=%s
 %s repeats every %s: k = %s÷%s = %s	%s se répète tous les %s : k = %s÷%s = %s
 %s root, since %s0 for %s≤T≤%s	Racine %s, car %s0 pour %s≤T≤%s
 %s rounded to	%s arrondi à
 %s route: %s, %s	Chemin %s : %s, %s
 %s seconds	%s secondes
 %s share	Part du %s
-%s share split: 	Part du %s divisée : 
+%s share split: ①%s②%s②=%s	Partage de %s : ①%s②%s②=%s
 %s share ÷ %s	Part du %s ÷ %s
 %s share=%s×%s=%s	Part du %s=%s×%s=%s
 %s since the base year: %s %s %	%s depuis l'année de base : %s %s %
@@ -669,6 +647,7 @@
 %s triangles, each %s	%s triangles, chacun %s
 %s turns at x=%s, so two x give the same value: it has no inverse	%s a un extremum en x=%s, donc deux x donnent la même valeur : pas de réciproque
 %s values out of %s	%s valeurs sur %s
+%s values, so the total must be %s×%s=%s	%s valeurs, donc le total doit être %s×%s=%s
 %s ways	%s façons
 %s when %s	%s quand %s
 %s when %s is even, %s when %s is odd	%s quand %s est pair, %s quand %s est impair
@@ -748,20 +727,18 @@
 %s: centre (0, 0)	%s : centre (0, 0)
 %s: cut off, so from %s up to %s+%s	%s : tronqué, donc de %s jusqu'à %s+%s
 %s: density	%s : densité
-%s: density=	%s : densité=
-%s: divide the power by %d: 	%s : diviser la puissance par %d : 
+%s: divide the power by %d: %s④%s÷%d②=%s④%s②	%s : divisez la puissance par %d : %s④%s÷%d②=%s④%s②
 %s: first %s, second %s. The %s in the %s are more consistent (less spread out)	%s : premier %s, second %s. Plus régulier (%s) : le %s (moins dispersé)
 %s: for 1	%s : pour 1
 %s: for how many	%s : pour combien
 %s: frequency	%s : effectif
-%s: frequency=%[w]×%[h]=%[f]	%s : effectif=%[w]×%[h]=%[f]
+%s: frequency=%s×%s=%s	%s : effectif=%s×%s=%s
 %s: from %s to x, a change of %s	%s : de %s à x, une variation de %s
 %s: from the centre %s in x, %s in y; %s: %s and %s; image %s	%s : depuis le centre %s en x, %s en y ; %s : %s et %s ; image %s
 %s: greater than, exceeds	%s : supérieur à, dépasse
 %s: half of %s is %s	%s : la moitié de %s est %s
 %s: height	%s : hauteur
 %s: how many	%s : combien
-%s: how many=	%s : combien=
 %s: how many×mean is not the total	%s : combien×moyenne n'est pas le total
 %s: it agrees	%s : cela concorde
 %s: its ratio is two numbers	%s : son rapport, ce sont deux nombres
@@ -769,7 +746,6 @@
 %s: less than	%s : inférieur à
 %s: m=%s kg, charge %s C	%s : m=%s kg, charge %s C
 %s: mass %s at (%s)	%s : masse %s en (%s)
-%s: mean=	%s : moyenne=
 %s: midpoint %s, %s×%s=%s	%s : milieu %s, %s×%s=%s
 %s: no overlap, mutually exclusive	%s : aucune intersection, incompatibles
 %s: no unit chosen, counted as %s	%s : aucune unité choisie, compté comme %s
@@ -787,11 +763,11 @@
 %s: tan = ⑥0÷⑥1, angle with %s = ⑥2°	%s : tan = ⑥0÷⑥1, angle avec %s = ⑥2°
 %s: tan of its angle=	%s : tan de son angle=
 %s: tan(angle with %s) = ⑥0	%s : tan(angle avec %s) = ⑥0
-%s: the same for each as %s: 	%s : le même prix unitaire que %s : 
 %s: the same for each as %s: %s×%s=%s	%s : le même prix unitaire que %s : %s×%s=%s
+%s: the same for each as %s: ①%s②%s②=%s	%s : pareil pour chacun que %s : ①%s②%s②=%s
 %s: they add up to %s	%s : leur somme est %s
 %s: total price	%s : prix total
-%s: total=%[n]×%s=%[s]	%s : total=%[n]×%s=%[s]
+%s: total=%s×%s=%s	%s : total=%s×%s=%s
 %s: two different values	%s : deux valeurs différentes
 %s: whole packs, %s in all	%s : paquets entiers, %s en tout
 %s:List%d	%s:Liste%d
@@ -821,7 +797,7 @@
 %s=%s° (acute) or 180°-%s°=%s° (obtuse)	%s=%s° (aigu) ou 180°-%s°=%s° (obtus)
 %s=%s×%s, a multiple, so %s and %s are parallel	%s=%s×%s, un multiple, donc %s et %s sont parallèles
 %s=%s×%s: %s×%s and %s×%s	%s=%s×%s : %s×%s et %s×%s
-%s=%s×(%s), so %s must be 	%s=%s×(%s), donc %s doit être 
+%s=%s×(%s), so %s must be ①%s②%s②=%s of the first parts	%s=%s×(%s), donc %s doit être ①%s②%s②=%s des premières parts
 %s=0: that fraction is not there	%s=0 : cette fraction disparaît
 %s=cube root of %s=%s	%s=racine cubique de %s=%s
 %s>%s: the 1st line has the greater gradient	%s>%s : la 1re droite a la plus grande pente
@@ -1003,7 +979,6 @@
 (both empty: K stays a letter)	(les deux vides : K reste une lettre)
 (bounces back: -)	(rebondit : -)
 (by calculus f'(%s) = %s)	(par le calcul f'(%s) = %s)
-(by parts, or a substitution) plus	(par parties ou substitution) plus
 (by parts, or a substitution) plus %s	(par parties, ou substitution) plus %s
 (c: the centre; add c again at the end)	(c : le centre ; rajouter c à la fin)
 (choose)	(choisir)
@@ -1489,7 +1464,6 @@
 (⑥0, ⑥1): d²y/dx² = ⑥2: its sign decides the nature	(⑥0, ⑥1) : d²y/dx² = ⑥2 : son signe donne la nature
 (⑥1) is positive, so (⑥0) is positive too	(⑥1) est positif, donc (⑥0) aussi
 ), %d are needed:	), il en faut %d :
-)=%s°: it is refracted	)=%s° : il est réfracté
 * (0 or more)\t*	* (0 ou plus)\t*
 * + ? follow what they repeat	* + ? suivent ce qu'ils répètent
 * 0 or more of what is before it, + 1 or more, ? 0 or 1	* 0 fois ou plus ce qui précède, + 1 ou plus, ? 0 ou 1
@@ -1514,13 +1488,11 @@
 , and dividing by (or taking away) more gives less	, et diviser par (ou retirer) plus donne moins
 , and it is near one end	, et elle est près d'une borne
 , and the population is Normally distributed	, et la population suit une loi normale
-, as one fraction	, en une seule fraction
 , but the points do not lie close to the line	, mais les points ne sont pas près de la droite
 , daughter	, fille
 , for a difference too	, même pour une différence
 , going from side to side (a cobweb)	, d'un côté puis de l'autre (toile d'araignée)
 , if you like	, facultatif
-, multiply up: ⑥0 = 0	, chasser le dénominateur : ⑥0 = 0
 , n is large (Central Limit Theorem)	, n est grand (théorème central limite)
 , never more than 0	, jamais plus de 0
 , normal at %s=%s	, normale en %s=%s
@@ -1532,17 +1504,11 @@
 , son	, fils
 , tangent at %s=%s	, tangente en %s=%s
 , tangent at x=%s	, tangente en x=%s
-, the half with the change of sign kept	, en gardant la moitié où le signe change
-, the mass cancels	, la masse s'annule
-, the others the same way	, les autres de même
 , the population is Normal	, la population suit une loi normale
 , then	, puis
 , then, if you like	, puis, facultatif
 , those equal left out	, les égales mises à part
-, top and bottom	, haut et bas
 , whole numbers	, entiers
-, with [ ]	, avec [ ]
-, with p=mole fraction×P	, avec p=fraction molaire×P
 , with v - 1 edges: a tree	, avec v - 1 arêtes : un arbre
 - 2: all 0s is the network itself, all 1s is the broadcast address	- 2 : tout à 0 est le réseau même, tout à 1 est l'adresse de diffusion
 - in front of f: reflection in the x-axis	- devant f : symétrie d'axe x
@@ -1630,7 +1596,6 @@
 1 The higher median (or mean): on average	1 Médiane (ou moyenne) plus haute : en
 1 a power law  2 exponential	1 loi puissance  2 exponentielle
 1 changed 2 decreased 3 increased	1 différent 2 inférieur 3 supérieur
-1 cm on the map is	1 cm sur la carte vaut
 1 cm on the map is %s	1 cm sur la carte vaut %s
 1 cm represents	1 cm représente
 1 cm represents %s cm=%s m	1 cm représente %s cm=%s m
@@ -1805,6 +1770,7 @@
 2nd point	2e point
 2nd power	2e puiss.
 2nd root	2e racine
+2nd series	2e suite
 2nd series a	a de la 2e suite
 2nd series d	d de la 2e suite
 2nd shape	2e figure
@@ -1865,12 +1831,17 @@
 3. Pairings	3. Appariements
 3. Sent with the message, all encrypted with B's public key	3. Envoyée avec le message, le tout chiffré avec la clé publique de B
 34 sarcomeres that each get 20 % shorter: -20 in Each changes by	34 sarcomères qui raccourcissent chacun de 20 % : -20 dans Chacun varie de
+3D Cone	Cône 3D
 3D Cone  3D Graph	Cône 3D  Graphe 3D
+3D Cylinder	Cylindre 3D
 3D Cylinder  3D Graph	Cylindre 3D  Graphe 3D
 3D Graph Settings	Configuration Graphe 3D
+3D Line	Droite 3D
 3D Line  3D Graph	Droite 3D  Graphe 3D
 3D Lines and Planes	Droites, plans en 3D
+3D Plane	Plan 3D
 3D Plane  3D Graph	Plan 3D  Graphe 3D
+3D Sphere	Sphère 3D
 3D Sphere  3D Graph	Sphère 3D  Graphe 3D
 3a-2b: 3 and -2 in How many; just a is 1	3a-2b : 3 et -2 dans Combien ; juste a, c'est 1
 3rd	3e
@@ -1900,7 +1871,7 @@
 4.3 with a dot over the 3 is 4.3333333, or 4+1/3	4.3 avec un point sur le 3, c'est 4.3333333, ou 4+1/3
 416 words in 8 minutes, then 1534 words: And then=another, same rate	416 mots en 8 minutes, puis 1534 mots : Et ensuite=autre, même débit
 45 minutes is 45 min, or 45/60 h; 2 hours 30 minutes is 2.5 h	45 minutes, c'est 45 min, ou 45/60 h ; 2 heures 30 minutes, c'est 2.5 h
-4km>R²: the root is imaginary, \x7f\x50⑤	4km>R² : la racine est imaginaire, \x7f\x50⑤
+4km>R²: the root is imaginary, \x7f\x50⑤⑥0③	4km>R² : la racine est imaginaire, \x7f\x50⑤⑥0③
 4th number	4e nombre
 4th part	4e part
 4th: how many	4e : combien
@@ -1951,11 +1922,9 @@
 : not possible	 : impossible
 : not whole	: pas entier
 : one revolution	 : un tour
-: order %d for %s	: ordre %d pour %s
 : root in %s≤x≤%s	: racine dans %s≤x≤%s
 : same sign each side, an inflection	 : même signe des deux côtés, une inflexion
 : semi-Eulerian	 : semi-eulérien
-: the lighter one has more	: le plus léger en a plus
 : true	: vrai
 : upright tangent	: tangente verticale
 ::= is missing	Il manque ::=
@@ -2007,19 +1976,7 @@
 = ⑥0, the formula with n=k+1	= ⑥0, la formule avec n=k+1
 = ⑥0: the same	= ⑥0 : la même chose
 = ⑥0×(the sum of them)	= ⑥0×(leur somme)
-=%[T/S], it was %[F]	=%[T/S], c'était %[F]
-=%[l/m] each	=%[l/m] chacune
-=%[w] in order: %[x]	=%[w] dans l'ordre : %[x]
-=%s %s (experiment %d)	=%s %s (expérience %d)
-=%s mol of B	=%s mol de B
-=%s more	=%s de plus
-=%s of the first parts	=%s des premières parts
-=%s when in order, counting up the frequencies	=%s dans l'ordre, en cumulant les effectifs
-=%s, P(A and B)=	=%s, P(A et B)=
 =%s, as required	=%s, comme demandé
-=%s, rest=%s×%s=%s	=%s, reste=%s×%s=%s
-=%s: %s whole stations	=%s : %s stations entières
-=%s: more than 1	=%s : plus de 1
 =, ≠: Normal TOOLS	=, ≠ : TOOLS de Normale
 =0 for every ⑥0, so (⑥1) is a factor for all values of ⑥0	=0 pour tout ⑥0, donc (⑥1) est un facteur pour toute valeur de ⑥0
 =⑥0; across still ⑥1	=⑥0 ; horizontale toujours ⑥1
@@ -2027,7 +1984,6 @@
 > 0, so a minimum	> 0, donc un minimum
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x| : SHIFT CATALOG, puis la liste
 >1, not possible	>1, impossible
->x, so only the + sign	>x, donc seulement le signe +
 ? Find this	? À trouver
 A (reactant)	A (réactif)
 A 0 for each: %s	Un 0 pour chacun : %s
@@ -2240,7 +2196,7 @@ A maximum: a whole number of wavelengths; a minimum: 0.5, 1.5	Un maximum : un no
 A mean above 0	Une moyenne supérieure à 0
 A mean: A only	Une moyenne : A seulement
 A minimum at the start	Un minimum au départ
-A minus power is 1 over it	Une puissance négative est 1 sur elle
+A minus power is 1 over it: ①1②%s④%s②②	Une puissance négative est un inverse : ①1②%s④%s②②
 A minus: the amount falls	Un moins : la quantité diminue
 A mixture in the ratio of an equation: its numbers as the moles	Un mélange dans le rapport d'une équation : ses nombres comme moles
 A model that gives a negative	Un modèle qui donne un négatif
@@ -2251,7 +2207,6 @@ A multiplier may be typed as it is: 1.13 is 13 % more	Un multiplicateur peut se 
 A must be Z+N	A doit être Z+N
 A must be faster than B\n(towards B is +)	A doit être plus rapide que B\n(vers B : +)
 A must go down by 4 for each alpha	A doit baisser de 4 par alpha
-A needs %s×	A demande %s×
 A new person joins: group 1 the old ones, group 2 how many 1	Une personne arrive : groupe 1 les anciens, groupe 2 combien 1
 A node is source and sink	Un sommet est source et puits
 A number	Un nombre
@@ -2398,6 +2353,7 @@ A row with the two letters you want, no numbers	Une ligne avec les deux lettres 
 A row: 2 to 10 numbers	Une ligne : de 2 à 10 nombres
 A rule that uses its own name is recursive: that is how BNF says any number of times. It can count matching brackets, which no regular expression can	Une règle qui utilise son propre nom est récursive : c'est ainsi que la BNF dit n'importe quel nombre de fois. Elle peut compter des parenthèses appariées, ce qu'aucune expression régulière ne peut
 A ruler with mm marks: \xe5\xbe1 mm for a length, or what the question says	Une règle graduée en mm : \xe5\xbe1 mm pour une longueur, ou ce que dit l'énoncé
+A sample from it	Un échantillon
 A sample is not the same fraction of its group	Un échantillon n'est pas la même fraction de son groupe
 A sample mean in it: reject H0	Moyenne dans cette région : rejeter H0
 A sample needs more than one value	Un échantillon demande plus d'une valeur
@@ -2839,7 +2795,7 @@ After one time constant 37 % is left, or it is 63 % charged	Après une constante
 After payment %d	Après le versement %d
 After random fertilisation: (2ₙ)²	Après fécondation au hasard : (2ₙ)²
 After that, ratio	Après cela, rapport
-After that: %[F]-%[o]=%[a] times in %[T]-%[q]=%[T-q] trials	Après cela : %[F]-%[o]=%[a] fois en %[T]-%[q]=%[T-q] essais
+After that: %s-%s=%s times in %s-%s=%s trials	Après cela : %s-%s=%s fois en %s-%s=%s essais
 After, away from it: -e×that = \x070	Après, en s'éloignant : -e×cela = \x070
 After, away from it: v-(along) = \x070	Après, en s'éloignant : v-(le long) = \x070
 After, to the horizontal: up to	Après, avec l'horizontale : jusqu'à
@@ -3168,7 +3124,7 @@ Angle with \x7f\x50	Angle avec \x7f\x50
 Angle with the %s line: tan x=①%s②%s②	Angle avec l'axe %s : tan x=①%s②%s②
 Angle with the %s-axis: %s°C	Angle avec l'axe %s : %s°C
 Angle with the %s-axis: %s°C or %s°C	Angle avec l'axe %s : %s°C ou %s°C
-Angle with the \x7f\x50 direction: tan	Angle avec la direction \x7f\x50 : tan
+Angle with the \x7f\x50 direction: tan④-1③(①⑥0②⑥1③) = ⑥2°	Angle avec la direction \x7f\x50 : tan④-1③(①⑥0②⑥1③) = ⑥2°
 Angle with the base	Angle avec la base
 Angle with the surface	Angle avec la surface
 Angle with the surface: tan = ⑥0÷⑥1, ⑥2°	Angle avec la surface : tan = ⑥0÷⑥1, ⑥2°
@@ -3287,6 +3243,8 @@ Application: chooses the protocol (HTTP, FTP, SMTP...). Transport: sets up an en
 Approximate	Approchée
 Approximate - exact = %s-(%s) = %s	Approché - exact = %s-(%s) = %s
 Approximation: the value found\nby the model or method	Approximation : la valeur trouvée\npar le modèle ou la méthode
+Ar=①sum of mass×abundance②total abundance②	Ar=①somme de masse×abondance②abondance totale②
+Ar=①sum of mass×abundance②total abundance②=①%s②%s②	Ar=①somme de masse×abondance②abondance totale②=①%s②%s②
 Arc & Sector	Arc et secteur
 Arc Length, Surface	Longueur d'arc, aire
 Arc and Sector	Arc et secteur
@@ -3394,7 +3352,7 @@ As a % of the whole: %s×%s=%s, that is %s %	En % du tout : %s×%s=%s, soit %s %
 As a circuit: a gate for each column, in this order, the last one goes to Q	En circuit : une porte par colonne, dans cet ordre, la dernière va vers Q
 As a decimal	En décimal
 As a function: δ(S0, 1) = (S1, 0, →) is the rule S0,1,S1,0,R	En fonction : δ(S0, 1) = (S1, 0, →) est la règle S0,1,S1,0,R
-As a percentage	En pourcentage
+As a percentage: %s%	En pourcentage : %s%
 As a probability	En probabilité
 As bright from 1 at	Aussi brillante de 1 à
 As characters: %s	En caractères : %s
@@ -3583,8 +3541,7 @@ At t: the time asked\n(empty: none)	À t : l'instant demandé\n(vide : aucun)
 At t: where it is then, and\nhow fast (empty: none)	À t : où il est alors, et\nsa vitesse (vide : rien)
 At t=%s s the area so far is 0	À t=%s s l'aire jusque-là est 0
 At t=0: which way it goes first	À t=0 : dans quel sens il part
-At t=0: x = ⑥0, the first extension, and	À t=0 : x = ⑥0, le premier allongement, et
-At t=0: x = ⑥1 and	À t=0 : x = ⑥1 et
+At t=0: x = ⑥0, the first extension, and ①dx②dt③ = ⑥1	En t=0 : x = ⑥0, l'allongement initial, et ①dx②dt③ = ⑥1
 At that angle no speed reaches it	À cet angle aucune vitesse ne l'atteint
 At that distance across	À cette distance horizontale
 At that height	À cette hauteur
@@ -3661,7 +3618,7 @@ Averages and Charts	Moyennes et graphes
 Averages and Range	Moyennes et étendue
 Away from it: the rest, \x070	En s'éloignant : le reste, \x070
 Away from it: v = ⑥0 sin %s-g cos %s×t = ⑥1	En s'éloignant : v = ⑥0 sin %s-g cos %s×t = ⑥1
-Away from the slope: s = ut+①1②2②at² = 0	En s'éloignant de la pente : s = ut+①1②2②at² = 0
+Away from the slope: s = ut+①1②2③at² = 0	Perpendiculairement au plan : s = ut+①1②2③at² = 0
 Away from the wall	En s'éloignant
 Axes: (⑥0, 0), (0, ⑥1)	Axes : (⑥0, 0), (0, ⑥1)
 Axis log₁₀y? Then a=%s, %s=%s	Axe log₁₀y ? Alors a=%s, %s=%s
@@ -3693,7 +3650,6 @@ B hides A and a	B masque A et a
 B hits C	B heurte C
 B hits the wall	B heurte le mur
 B in equation	B dans l'équation
-B in its gas	B dans son gaz
 B is %s of A, so A is %s of B and of C's line	B est %s de A, donc A est %s de B et de la ligne de C
 B is 0, so the product is 0	B vaut 0, donc le produit vaut 0
 B is a proper subset of A: all of B is in A, and A has more	B est strictement inclus dans A : tout B est dans A, et A en a plus
@@ -3732,12 +3688,12 @@ BE per nucleon	El par nucléon
 BS (backspace)	BS (retour arrière)
 Back Titration	Titrage en retour
 Back at that height	De retour à cette hauteur
-Back at that height: 0 = ⑥0 cos %s×t-①1②2②gt²	De retour à cette hauteur : 0 = ⑥0 cos %s×t-①1②2②gt²
+Back at that height: 0 = ⑥0 cos %s×t-①1②2③gt²	De retour à cette hauteur : 0 = ⑥0 cos %s×t-①1②2③gt²
 Back at the top end its speed is ⑥0 again	De retour à l'extrémité haute sa vitesse est encore ⑥0
 Back from %s: the arcs whose length is the difference of the labels	Retour depuis %s : les arêtes dont la longueur est la différence des marques
 Back in %s:	Revenir à %s :
 Back through the lines	En remontant les lignes
-Back to %s: 	Retour à %s : 
+Back to %s: ①%s②%s②×100=%s % of the new amount	Retour à %s : ①%s②%s②×100=%s % de la nouvelle quantité
 Back to x	Retour à x
 Back to y	Retour à y
 Back where it started: areas cancel	De retour au départ : les aires s'annulent
@@ -4129,7 +4085,7 @@ C and H only	C et H seulement
 C and H weigh more than the sample	C et H pèsent plus que l'échantillon
 C and not A	C et non A
 C and not B	C et non B
-C atoms in 1 molecule	Atomes de C dans 1 molécule
+C atoms in 1 molecule=①%s②%s②=%s	Atomes de C dans 1 molécule=①%s②%s②=%s
 C before: u	C avant : u
 C has no regions: fill them in	C n'a pas de régions : remplissez-les
 C is its real part	C est sa partie réelle
@@ -4351,7 +4307,7 @@ Chain rule: dx/dt=(dy/dt)÷(dy/dx)	Dérivée composée : dx/dt=(dy/dt)÷(dy/dx)
 Chain rule: dy/dt=(dy/dx)×(dx/dt)	Dérivée composée : dy/dt=(dy/dx)×(dx/dt)
 Chain rule: u	Dérivée d'une composée : u
 Chains with (CH₂)n counted: %s (a triester has 3)	Chaînes avec (CH₂)n comptées : %s (un triester en a 3)
-Chance that two picked at random are the same	Probabilité que deux tirés au hasard soient les mêmes
+Chance that two picked at random are the same: ①1②%s②	Chance que deux pris au hasard soient identiques : ①1②%s②
 Chance: a probability	Prob. : une probabilité
 Chances must add up to 1	La somme des probabilités doit être 1
 Change	Changer
@@ -4361,9 +4317,9 @@ Change a unit with LEFT and RIGHT on its row	Changez une unité avec GAUCHE et D
 Change activity	Modifier la tâche
 Change from that	Variation par rapport
 Change in KE = work done by the forces along the motion	Variation d'E. cin. = travail des forces dans le sens du mouvement
-Change in KE = ①1②2②×⑥0(⑥1-⑥2) = ⑥3	Variation d'E. cin. = ①1②2②×⑥0(⑥1-⑥2) = ⑥3
-Change in KE = ①1②2②×⑥0×⑥1-①1②2②×⑥0×⑥2	Variation d'E. cin. = ①1②2②×⑥0×⑥1-①1②2②×⑥0×⑥2
-Change in KE = ①1②2②×⑥0×⑥1-①1②2②×⑥0×⑥2 = ⑥3	Variation d'E. cin. = ①1②2②×⑥0×⑥1-①1②2②×⑥0×⑥2 = ⑥3
+Change in KE = ①1②2③×⑥0(⑥1-⑥2) = ⑥3	Variation d'E. cin. = ①1②2③×⑥0(⑥1-⑥2) = ⑥3
+Change in KE = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2	Variation d'E. cin. = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2
+Change in KE = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2 = ⑥3	Variation d'E. cin. = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2 = ⑥3
 Change in PE = mg×d sin %s = ⑥0×⑥1	Variation d'E. pot. = mg×d sin %s = ⑥0×⑥1
 Change in PE = ⑥0	Variation d'E. pot. = ⑥0
 Change in energy	Variation d'énergie
@@ -4717,7 +4673,8 @@ Common difference d = ⑥0	Raison d = ⑥0
 Common factor %s: %s	Facteur commun %s : %s
 Common ratio	Raison r
 Common ratio %s	Raison %s
-Common ratio r	Raison r
+Common ratio r = ①⑥0②⑥1③ = ⑥2	Raison r = ①⑥0②⑥1③ = ⑥2
+Common ratio r = ⑥0	Raison r = ⑥0
 Common to both	Commun aux deux
 Commutative	Commutatif
 Commute when	Commutent quand
@@ -5292,7 +5249,7 @@ Differentiate again	Dériver encore
 Differentiate again, with dy/dx = 0	Dériver encore, avec dy/dx = 0
 Differentiate and put x=a in	Dériver et remplacer x=a
 Differentiate by cos θ: ⑥0 = 0	Dériver par rapport à cos θ : ⑥0 = 0
-Differentiate by x: %s 	Dériver par rapport à x : %s 
+Differentiate by x: %s ①dy②dx③ = 1	Dérivez par rapport à x : %s ①dy②dx③ = 1
 Differentiate each term (y terms get dy/dx)	Dériver chaque terme (ceux en y donnent dy/dx)
 Differentiate each term with respect to x	Dériver chaque terme par rapport à x
 Differentiate r	Dériver r
@@ -5443,19 +5400,18 @@ Divide by what is in front of it	Diviser par ce qui est devant
 Divide by ⑥0	Diviser par ⑥0
 Divide by ⑥0 (negative: the sign turns round)	Diviser par ⑥0 (négatif : l'inégalité change de sens)
 Divide by ⑥0 (positive)	Diviser par ⑥0 (positif)
-Divide by ⑥0: ⑥1x-g = ⑥2-	Diviser par ⑥0 : ⑥1x-g = ⑥2-
+Divide by ⑥0: ⑥1x-g = ⑥2-①d²x②dt²③	Divisez par ⑥0 : ⑥1x-g = ⑥2-①d²x②dt²③
 Divide into	À diviser par t
 Divide the moduli, take away the arguments	Diviser les modules, soustraire les arguments
-Divide them: tanh 2x	Les diviser : tanh 2x
+Divide them: tanh 2x = ①2 tanh x②1+tanh²x③	Divisez-les : tanh 2x = ①2 tanh x②1+tanh²x③
 Divide this by the one before	Diviser ceci par le précédent
 Divide top and bottom by %s: %s	Diviser haut et bas par %s : %s
 Divide top and bottom by ⑥0	Diviser haut et bas par ⑥0
 Divide, top and bottom by cₙ	Diviser, haut et bas, par cₙ
 Divide, top and bottom by sₙ	Diviser, haut et bas, par sₙ
-Divide: (1+sin θ)÷cos θ = rω²÷g, with r = ⑥0×	Diviser : (1+sin θ)÷cos θ = rω²÷g, avec r = ⑥0×
+Divide: (1+sin θ)÷cos θ = rω²÷g, with r = ⑥0×①sin θ②cos θ③	Divisez : (1+sin θ)÷cos θ = rω²÷g, avec r = ⑥0×①sin θ②cos θ③
 Divide: r=⑥0	Diviser : r=⑥0
 Divide: tan θ = ⑥0	Diviser : tan θ = ⑥0
-Divide: y = ⑥0+	Diviser : y = ⑥0+
 Divide: ω² = ⑥0	Diviser : ω² = ⑥0
 Divided by	Divisé par
 Divided by 0	Divisé par 0
@@ -5554,7 +5510,6 @@ E of right electrode	E de l'électrode droite
 E of the new variable	E de la nouvelle variable
 E(M) = ⑥0×⑥1+(⑥2): take away and divide	E(M) = ⑥0×⑥1+(⑥2) : soustraire et diviser
 E(M) = ⑥0×⑥1, so ⑥2M is unbiased	E(M) = ⑥0×⑥1, donc ⑥2M est sans biais
-E(X) = sum of xP(X=x)	E(X) = somme des xP(X=x)
 E(X) and Var(X)	E(X) et Var(X)
 E(X) and Var(X): add the exact values to the integral	E(X) et Var(X) : ajouter les valeurs exactes à l'intégrale
 E(X) given	E(X) donnée
@@ -5568,6 +5523,7 @@ E(X): with the letter that is\nestimated, e.g. M	E(X) : avec la lettre à\nestim
 E(mean)	E(moyenne)
 E(mean) = %s, Var(mean) = %s÷%s = %s	E(moy.) = %s, Var(moy.) = %s÷%s = %s
 E=stress/strain; the gradient of stress against strain	E=contrainte/déformation ; la pente de la contrainte selon la déformation
+E=①row total×column total②total of all②	E=①total ligne×total colonne②total général②
 EF=stroke volume/volume of the full ventricle	EF=volume systolique/volume du ventricule plein
 EMF is not positive: not feasible this way round	La f.é.m. n'est pas positive : pas possible dans ce sens
 EMF is positive: the reaction is feasible this way round	La f.é.m. est positive : la réaction est possible dans ce sens
@@ -5632,7 +5588,7 @@ Each location holds %d bits	Chaque case contient %d bits
 Each must be like 2x+3Y	Chacune doit être comme 2x+3Y
 Each must be more than 0	Chacune doit dépasser 0
 Each must be more than the background	Chacun doit dépasser le bruit de fond
-Each of 1, 2, ..., ⑥0 has probability	Chacun de 1, 2, ..., ⑥0 a la probabilité
+Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Chacun de 1, 2, ..., ⑥0 a la probabilité ①1②⑥0③
 Each one	Chacun
 Each one changes by its number×x	Chacun varie de son nombre×x
 Each one is	Chacun est
@@ -5640,7 +5596,7 @@ Each one produces	Chacun produit
 Each one, with x	Chacun, avec x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Chaque paquet a adresse source et destination, numéro de séquence, somme de contrôle, durée de vie. Le récepteur les vérifie et les remet en ordre, redemande ceux qui sont perdus
 Each pair fits: choose the one the question allows	Chaque paire convient : choisissez celle que l'énoncé permet
-Each pair is counted twice	Chaque paire est comptée deux fois
+Each pair is counted twice: ①%s②2②=%s	Chaque paire est comptée deux fois : ①%s②2②=%s
 Each part can be drawn so	Chaque partie peut se dessiner ainsi
 Each part is a particle at its own centre of mass	Chaque partie est un point matériel en son centre de masse
 Each part must be longer than\nthe radius	Chaque partie doit être plus\nlongue que le rayon
@@ -5744,9 +5700,10 @@ Ejection fraction, EF	Fraction d'éjection, EF
 Ek after	Ec après
 Ek before	Ec avant
 Ek=3kT/2: the same for every gas at one temperature	Ec=3kT/2 : la même pour tout gaz à une température
+Ek=①p④2②②2m②: the lighter one has more	Ek=①p④2②②2m② : le plus léger en a plus
 Elastic Strings	Fils élastiques
 Elastic energy	Én. élastique
-Elastic energy E = λx²÷(2l): ⑥0	Énergie élastique E = λx²÷(2l) : ⑥0
+Elastic energy E = λx²÷(2l): ⑥0 = ①⑥1×⑥2②2×⑥3③	Énergie élastique E = λx²÷(2l) : ⑥0 = ①⑥1×⑥2②2×⑥3③
 Elastic energy at the start	Énergie élastique au départ
 Elastic energy gained = ⑥0	Énergie élastique gagnée = ⑥0
 Elastic: a bigger load	Élastique : charge +
@@ -5811,7 +5768,7 @@ Energy is conserved: the surface is smooth	L'énergie se conserve : la surface e
 Energy kept, %	Én. gardée, %
 Energy lost	Énergie perdue
 Energy lost by the hotter one=energy gained by the colder one	Énergie perdue par le plus chaud=énergie gagnée par le plus froid
-Energy lost: ①1②2②×⑥0×⑥1(1-e²) = ⑥2	Énergie perdue : ①1②2②×⑥0×⑥1(1-e²) = ⑥2
+Energy lost: ①1②2③×⑥0×⑥1(1-e²) = ⑥2	Énergie perdue : ①1②2③×⑥0×⑥1(1-e²) = ⑥2
 Energy needed	Énergie nécessaire
 Energy of 1 u	Énergie de 1 u
 Energy of a Reaction	Énergie d'une réaction
@@ -6110,7 +6067,7 @@ Expected Profit	Bénéfice espéré
 Expected aa	aa attendus
 Expected by Hardy-Weinberg (N=%s):	Attendus par Hardy-Weinberg (N=%s) :
 Expected frequencies	Effectifs théoriques
-Expected if fair: %[T]×	Attendu si équilibré : %[T]×
+Expected if fair: %s×①1②%s②=%s, it was %s	Attendu si équilibré : %s×①1②%s②=%s, obtenu %s
 Expected monetary value: %s	Valeur monétaire espérée : %s
 Expected next time	Attendu la prochaine fois
 Expected not to	Attendu que non
@@ -6126,8 +6083,7 @@ Expected: as if it had separate double bonds, 3× cyclohexene	Attendu : comme s'
 Expected: below	Théoriques : ci-dessous
 Expected: the list with the expected frequencies	Attendus : la liste des effectifs attendus
 Expected: the matrix the expected frequencies go to	Attendus : la matrice où vont les effectifs attendus
-Expected=probability×trials=%<R>×%[N]=%[R*N]	Attendu=probabilité×essais=%<R>×%[N]=%[R*N]
-Experiment %d: [%s]%s=	Expérience %d : [%s]%s=
+Expected=probability×trials=%s×%s=%s	Attendu=probabilité×essais=%s×%s=%s
 Experiment %d: rate=%s	Expérience %d : vitesse=%s
 Experiments %d and %d: [%s] ×%s, rate ×%s	Expériences %d et %d : [%s] ×%s, vitesse ×%s
 Explain, Comment	Expliquer, commenter
@@ -6185,7 +6141,7 @@ F increases as ⑥0 increases: everything else in it is constant	F augmente quan
 F must go from 0 to 1 there	F doit y aller de 0 à 1
 F needs a number	F a besoin d'un nombre
 F tends to 1: ⑥0 = 1	F tend vers 1 : ⑥0 = 1
-F%d's direction=	Direction de F%d=
+F%d's direction=	Direction de F%d
 F(N-1): F needs a bracket	F(N-1) : F a besoin de parenthèses
 F(r+1)-F(r) = ⑥0, the term	F(r+1)-F(r) = ⑥0, le terme
 F(x) has no finite limit as x∞\x7f\x53	F(x) n'a pas de limite finie quand x∞\x7f\x53
@@ -6273,7 +6229,6 @@ Feasible at this temperature and below	Possible à cette température et en dess
 Feasible when ΔG is 0 or less	Possible quand ΔG est 0 ou moins
 Feedback Rf	Contre-réaction Rf
 Femboy Dark	Femboy sombre
-Fewer	Moins
 Fewer A than B left	Reste moins de A que de B
 Fewer than n separate eigenvectors: M can't be written as UDU\xe5\xca	Moins de n vecteurs propres distincts : M ne peut s'écrire UDU\xe5\xca
 Fewest edges, connected: v - 1 = %d (a tree)	Le moins d'arêtes, connexe : v - 1 = %d (un arbre)
@@ -6883,7 +6838,7 @@ For large x	Si x→∞
 For large x and y the 1 doesn't matter	Pour x et y grands, le 1 ne compte pas
 For large x the bottom is far bigger: y→0	Pour x grand, le dénominateur l'emporte : y→0
 For large x the fraction goes to 0: an oblique asymptote	Pour x grand la fraction tend vers 0 : une asymptote oblique
-For large x, y→	Pour x grand, y→
+For large x, y→①⑥0②⑥1③ = ⑥2	Pour x grand, y→①⑥0②⑥1③ = ⑥2
 For large x: if it says what y\ndoes as x tends to infinity	Pour x grand : si l'énoncé dit ce que\nfait y quand x tend vers l'infini
 For letters that are positive	Pour des lettres positives
 For the edges a : b : c : d of a solid, with its volume, surface area or the total of its edges	Pour les arêtes a : b : c : d d'un solide, avec son volume, son aire ou la somme de ses arêtes
@@ -6993,7 +6948,7 @@ Found numerically	Trouvé numériquement
 Four brothers share the 2nd part equally: each share split by 4	Quatre frères se partagent également la 2e part : chaque part divisée par 4
 Fourth order	Ordre 4
 Fraction of energy lost	Fraction d'énergie perdue
-Fraction sampled	Fraction échantillonnée
+Fraction sampled=①%s②%s②	Fraction de l'échantillon=①%s②%s②
 Fraction that breed	Fraction qui se reproduit
 Fraction, Decimal, %	Fraction, décimal, %
 Fraction, decimal, %	Fraction, décimal, %
@@ -7010,6 +6965,7 @@ Frequency and Cumul	Effectif et cumulé
 Frequency and Height	Effectif et hauteur
 Frequency density	Densité
 Frequency density = frequency / class width. Frequency = width x density: the area of the bar	Densité d'effectif = effectif / largeur de classe. Effectif = largeur x densité : l'aire de la barre
+Frequency density=①frequency②class width②	Densité d'effectif=①effectif②amplitude de classe②
 Frequency deviation	Excursion de fréquence
 Frequency of light	Fréquence de la lumière
 Frequency or Height	Effectif ou hauteur
@@ -7064,7 +7020,7 @@ From A: height÷sin %s = ⑥0÷sin %s = ⑥1	Depuis A : hauteur÷sin %s = ⑥0÷
 From A: on the rod	Depuis A : sur la tige
 From A: on the rod (lengths all in\nthe same letter)	Depuis A : sur la tige (toutes les longueurs\navec la même lettre)
 From Known Results	Séries connues
-From O along n each is d÷	De O selon n, chacun est à d÷
+From O along n each is d÷|n| away	De O selon n, chacun est à d÷|n|
 From O(0, 0)	De O(0, 0)
 From T	De T
 From T, To T: the values of T\nat the ends	De T, À T : les valeurs de T\naux extrémités
@@ -7118,8 +7074,8 @@ From the far corner of the base	Depuis le sommet éloigné de la base
 From the first curve to the second	De la première courbe à la seconde
 From the first two: S = ⑥0	Des deux premières : S = ⑥0
 From the first: %s = ⑥0	De la première : %s = ⑥0
-From the first: t	De la première : t
-From the first: y	De la première : y
+From the first: t = ①x②⑥0 cos %s③	De la première : t = ①x②⑥0 cos %s③
+From the first: y = ①x'-(⑥0)②⑥1③	De la première : y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Depuis le point fixe (un bol : son\nrayon). Anneau, deux parties : 5,3
 From the left: %d; from the right: %d	Depuis la gauche : %d ; depuis la droite : %d
 From the new equation	D'après la nouvelle équation
@@ -7187,6 +7143,7 @@ Function	Fonction
 Function Facts	Propriétés de f(x)
 Function f(x)	Fonction f(x)
 Function memories are used inside one another too deeply (or one uses itself)	Trop de mémoires de fonctions imbriquées (ou l'une s'utilise elle-même)
+Function tab	Onglet Fonction
 Function tab, header, Setup > Type > Equation: type any equation in x and Y, like x^2+Y^2=9 or cos(x)=sin(x), and it is drawn. TOOLS > Solve gives its exact solutions	Onglet Fonction, en-tête, Configuration > Type > Équation : tapez toute équation en x et Y, comme x^2+Y^2=9 ou cos(x)=sin(x), et elle est tracée. TOOLS > Résoudre donne ses solutions exactes
 Function: Domain, Range, Inverse	Fonction : domaine, image, réciproque
 Function: its definition,\ngraph, range, derivative	Fonction : sa définition,\ngraphe, image, dérivée
@@ -7249,6 +7206,7 @@ Further: Induction, Sum	Avancé : récurrence, somme
 Further: Inequality, |f(x)|	Avancé : inéquation, |f(x)|
 Further: Integral, Mean, Volume	Avancé : intégrale, moyenne, volume
 Further: Leibnitz's Theorem	Avancé : formule de Leibniz
+Further: Limit, l'Hôpital	Avancé : limite, L'Hospital
 Further: Maclaurin Series	Avancé : série de Maclaurin
 Further: Matrices	Avancé : matrices
 Further: Midpoint, Trapezium	Avancé : point milieu, trapèzes
@@ -7356,7 +7314,7 @@ Gas constant R	Constante des gaz R
 Gas in equation	Gaz dans l'équation
 Gas let in or out, same volume and temperature: fill in both pressures; the change of mass gives the molar mass	Gaz entré ou sorti, même volume et température : remplissez les deux pressions ; la variation de masse donne la masse molaire
 Gas needed for B	Gaz nécessaire pour B
-Gas with that much B	Gaz contenant autant de B
+Gas with that much B=①100②%s②×%s=%s %s	Gaz contenant autant de B=①100②%s②×%s=%s %s
 Gay Dark	Gay sombre
 Gene F is not linked. Mother: %s; father: %s	Le gène F n'est pas lié. Mère : %s ; père : %s
 Gene Technology	Génie génétique
@@ -7611,8 +7569,7 @@ Gross production, GPP	Production brute, GPP
 Group	Groupe
 Group %d	Groupe %d
 Group %d in the sample	Groupe %d, échantillon
-Group %d: 	Groupe %d : 
-Group %d: %[g]×%<k>=%[v]	Groupe %d : %[g]×%<k>=%[v]
+Group %d: %s×%s=%s	Groupe %d : %s×%s=%s
 Group %d: mean=%s, SD=%s, n=%s	Groupe %d : moyenne=%s, SD=%s, n=%s
 Group %s	Groupe %s
 Group 1	Groupe 1
@@ -7635,7 +7592,6 @@ Growth for a long time	Croissance prolongée
 Growth for ever: use one with a limit, y=L-Ae^(-kt)	Croissance sans fin : prenez un modèle avec une limite, y=L-Ae^(-kt)
 Growth rate constant	Constante de croissance
 Gun voltage	Tension du canon
-H atoms	Atomes de H
 H is -1 with boron	H est -1 avec le bore
 H, %s and A	H, %s et A
 H0's value	Valeur de H0
@@ -7780,8 +7736,8 @@ Heights taken as frequency density	Hauteurs prises comme densité d'effectif
 Heights: read off the frequency\ndensity, squares counted (fill in\nevery bar), or a table's f	Hauteurs : lues sur la densité, en carreaux\ncomptés (remplissez chaque barre), ou\nl'effectif d'un tableau
 Held by	Tenu par
 Held by: what stops it falling;\nA is its foot, on the ground	Tenue par : ce qui l'empêche de tomber ;\nA est son pied, au sol
-Held still	Immobile
 Held still by the voltage	Immobilisée par la tension
+Held still: ①QV②d②=mg	Immobile : ①QV②d②=mg
 Held up by	Tenue par
 Held, from A	Soutien, de A
 Hemisphere	Demi-sphère
@@ -7888,7 +7844,7 @@ How many from ... to	Combien, de ... à
 How many happen in one unit of time: Poisson, mean λ = %s	Combien ont lieu par unité de temps : loi de Poisson, moyenne λ = %s
 How many in row 1	Combien en ligne 1
 How many is not a whole number: check the values if it counts things	Combien n'est pas entier : vérifiez les valeurs si ce sont des objets
-How many lots	Combien de lots
+How many lots: ①%s②%s②=%s	Combien de lots : ①%s②%s②=%s
 How many more than	Combien au-dessus de
 How many needed	Combien il en faut
 How many of a	Combien de a
@@ -7963,7 +7919,6 @@ H₁:an association	H₁:un lien
 H₁:an interaction	H₁:une interaction
 H₁:it does not fit	H₁:il ne convient pas
 H₁:not all are equal	H₁:pas toutes égales
-H₂O (liquid)	H₂O (liquide)
 I = 0: a feasible solution. Second stage: without row I and the artificial variables	I = 0 : une solution admissible. Deuxième phase : sans la ligne I ni les variables artificielles
 I(A) and I(B) are codominant, I(O) is recessive	I(A) et I(B) sont codominants, I(O) est récessif
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Contrôleur d'E/S : entre le processeur et un périphérique. Il transforme les signaux pour chacun, garde les données jusqu'à ce qu'on les veuille, et offre une façon standard de connecter
@@ -8013,7 +7968,7 @@ If hours: %d h %d min	En heures : %d h %d min
 If it can be turned over (a ring of beads): ÷2 = %s	S'il peut être retourné (un collier de perles) : ÷2 = %s
 If it does not slide, F≤μR	S'il ne glisse pas, F≤μR
 If it gives E(X), fill in E(X) given	Si l'énoncé donne E(X), remplissez E(X) donné
-If it is fair the probability is	Si c'est équilibré la probabilité est
+If it is fair the probability is ①1②%s②=%s	Si c'est équilibré, la probabilité est ①1②%s②=%s
 If it is friction: F = μR	Si c'est du frottement : F = μR
 If it is given: 3.1+0.7x	Si elle est donnée : 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Sinon (ou si on l'ignore), l'intervalle ne pourrait être trouvé : l'échantillon est trop petit pour le théorème central limite
@@ -8093,7 +8048,7 @@ In N; a mass of 3 kg: 3G	En N ; une masse de 3 kg : 3G
 In Proportion	Proportionnalité
 In System > Display Settings	Dans Paramètres > Réglages Affichage
 In V (speed), x or T (time). A\nconstant power P: P/V	En V (vitesse), x ou T (temps). Une\npuissance constante P : P/V
-In V, find	En V, trouver
+In V, find	Dans V
 In Z (the new y), or T (the\nnew x): Y=xZ, x=e^T	En Z (le nouveau y), ou T (le\nnouveau x) : Y=xZ, x=e^T
 In a byte: %s	Dans un octet : %s
 In a hexagon	Dans un hexagone
@@ -8105,9 +8060,8 @@ In a spreadsheet	Dans un tableur
 In a straight line	Alignés
 In a straight line choose p	En ligne droite choisissez p
 In a triangle	Dans un triangle
-In a year	En un an
 In all three	Dans les trois
-In an impact that is an impulse along the surface as well as the one at right angles, so the total impulse is bigger: ⑤	Lors d'un choc cela ajoute une impulsion le long de la surface à celle perpendiculaire, donc l'impulsion totale est plus grande : ⑤
+In an impact that is an impulse along the surface as well as the one at right angles, so the total impulse is bigger: ⑤I²+J²③ > I	Dans un choc, c'est une impulsion le long de la surface en plus de l'impulsion perpendiculaire, donc l'impulsion totale est plus grande : ⑤I²+J²③ > I
 In any editor: SHIFT BACK Undo	Dans tout éditeur : SHIFT BACK annule
 In at least one	Dans au moins un
 In at least two	Dans au moins deux
@@ -8119,7 +8073,7 @@ In code: ((code - 65 - key + 26) MOD 26) + 65	En code : ((code - 65 - clé + 26)
 In decimals	En décimales
 In degrees	En degrés
 In double-stranded DNA A=T and C=G. In one strand they need not be	Dans l'ADN double brin A=T et C=G. Dans un seul brin, pas forcément
-In each chain	Dans chaque chaîne
+In each chain: ①%s②%s②=%s	Dans chaque chaîne : ①%s②%s②=%s
 In equation: the numbers in front in the balanced equation	Dans l'équation : les nombres devant, dans l'équation équilibrée
 In equilibrium (R=0)	En équilibre (R=0)
 In equilibrium the extra force is \x070	En équilibre la force ajoutée est \x070
@@ -8227,12 +8181,12 @@ Independent: if the question\nsays two of them are	Indépendants : si l'énoncé
 Independent?	Indépendants ?
 Independent? %s, %s	Indépendants ? %s, %s
 Independent? P(%s)×P(%s)=P(%s∩%s)?	Indépendants ? P(%s)×P(%s)=P(%s∩%s) ?
-Independent? P(A)×P(B)	Indépendants ? P(A)×P(B)
+Independent? P(A)×P(B)=P(A∩B)?	Indépendants ? P(A)×P(B)=P(A∩B) ?
 Independent? The two events the\nquestion names: "2nd and not 1st"\nwith 3rd (or test whole circles)	Indépendants ? Les deux événements de\nl'énoncé : "2e et non 1er" avec 3e (ou\ntester des cercles entiers)
 Independent? The two events the\nquestion names: "B and not A"\nwith C (or test whole circles)	Indépendants ? Les deux événements de\nl'énoncé : "B et non A" avec C (ou\ntester des cercles entiers)
 Index Numbers	Indices
-Index number	Indice
 Index number now	Indice maintenant
+Index number=①value now②value in the base year②×100	Indice=①valeur actuelle②valeur de l'année de base②×100
 Index of Diversity	Indice de diversité
 Index of diversity	Indice de diversité
 Indicated power	Puissance indiquée
@@ -8349,7 +8303,8 @@ Intercept on y	Ordonnée à l'origine
 Intercept=%s y₁-gradient×%sx₁=%s	Ordonnée=%s y₁-coef.×%sx₁=%s
 Interest	Intérêts
 Interest added	Intérêts ajoutés
-Interest in 1 year	Intérêts en 1 an
+Interest in 1 year=①%s②%s②=%s	Intérêts sur 1 an=①%s②%s②=%s
+Interest in 1 year=①%s②100②×%s=%s	Intérêts sur 1 an=①%s②100②×%s=%s
 Interest in it	Part d'intérêts
 Interest is %s×%s=%s % of the amount	Les intérêts sont %s×%s=%s % du montant
 Interest on the start amount only	Intérêts sur la somme de départ seulement
@@ -8464,7 +8419,7 @@ It crosses the y-axis at	Elle coupe l'axe y en
 It cuts the axes at	Elle coupe les axes en
 It cuts the axes at (⑥0, 0) and (0, ⑥1)	Elle coupe les axes en (⑥0, 0) et (0, ⑥1)
 It depends on %s	Cela dépend de %s
-It did not: %[T-q]-%[a]=%[b] times	Non arrivé : %[T-q]-%[a]=%[b] fois
+It did not: %s-%s=%s times	Non arrivé : %s-%s=%s fois
 It diverges	Elle diverge
 It divides %s-1 = %s, as Fermat's little theorem says	Il divise %s-1 = %s, comme le dit le petit théorème de Fermat
 It divides by 0	Division par 0
@@ -8928,6 +8883,7 @@ KE gained = elastic energy lost - PE gained	E. cin. gagnée = énergie élastiqu
 KE gained = elastic energy lost - work against friction	E. cin. gagnée = énergie élastique perdue - travail contre le frottement
 KE of each particle	Ec de chaque particule
 KE=mv²/2 with m in kg, v=d/t	KE=mv²/2 avec m en kg, v=d/t
+Ka=①[H⁺][A⁻]②[HA]② (the volume cancels: moles will do)	Ka=①[H⁺][A⁻]②[HA]② (le volume se simplifie : les moles suffisent)
 Keep the one the question allows (a whole number, positive)	Garder celle que l'énoncé permet (un entier, positive)
 Keep the side above it	Garder le côté au-dessus d'elle
 Keep the side below it	Garder le côté au-dessous d'elle
@@ -8964,7 +8920,7 @@ Kinetic energy lost = before - after	Énergie cinétique perdue = avant - après
 Kinetic energy lost, in J	Énergie cinétique perdue, en J
 Kinetic energy then	Énergie cinétique alors
 Kinetic energy there	Énergie cinétique là
-Kinetic energy: before ①1②2②m×⑥0, after ①1②2②m×⑥1	Énergie cinétique : avant ①1②2②m×⑥0, après ①1②2②m×⑥1
+Kinetic energy: before ①1②2③m×⑥0, after ①1②2③m×⑥1	Énergie cinétique : avant ①1②2③m×⑥0, après ①1②2③m×⑥1
 Kinetics	Cinétique
 Kite\t1 pair of opposite angles equal	Cerf-volant\t1 paire d'angles opposés égaux
 Klein four-group (C₂×C₂)	Groupe de Klein (C₂×C₂)
@@ -8977,6 +8933,7 @@ Known x	x connu
 Known x, its probability: to\nfind an empty mean or SD	x connu, sa probabilité : pour\ntrouver la moyenne ou l'écart-type\nlaissé vide
 Known: finds t (or a letter, at\nthe time above) from this	Connu : trouve t (ou une lettre, au\ntemps ci-dessus) avec ceci
 Kp needs an amount at equilibrium of each	Kp demande la quantité de chacun à l'équilibre
+Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, avec p=fraction molaire×P
 Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal : les arêtes depuis %s, en omettant celle qui fait un cycle
 Kruskal: shortest first	Kruskal : plus courte d'abord
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw vaut 1.00×10⁻¹⁴ à 25 °C : tapez celui de l'énoncé s'il en donne un
@@ -9204,7 +9161,7 @@ Less than 0: the curve is concave here	Négatif : la courbe est concave ici
 Less than 7 cm from P\tinside that circle	À moins de 7 cm de P\tà l'intérieur du cercle
 Less than a right angle: the greater arc	Moins qu'un angle droit : le grand arc
 Less than half the gap: from the middle, it gets through	Moins de la moitié de l'écart : partie du milieu, elle passe
-Less than the critical angle, sin⁻¹(	Moins que l'angle critique, sin⁻¹(
+Less than the critical angle, sin⁻¹(①n₂②n₁②)=%s°: it is refracted	Inférieur à l'angle limite, sin⁻¹(①n₂②n₁②)=%s° : il est réfracté
 Let	Soit
 Let %s (whole numbers p%s)	Soit %s (des entiers p%s)
 Let %s = ⑥0 and %s = ⑥1, n an integer	Soit %s = ⑥0 et %s = ⑥1, n un entier
@@ -9226,7 +9183,7 @@ Let the abundance of %s be x %: %s is 100-%s-x=%s-x	Soit x % l'abondance de %s :
 Let the driving force (or resistance) change with time or speed	Faites varier la force motrice (ou la résistance) avec le temps ou la vitesse
 Let the numbers be %s	Soit les nombres %s
 Let the share of %s be y: the total is %s+y	Soit y la part de %s : le total est %s+y
-Let u = e	Posons u = e
+Let u = e④x③, multiply up: ⑥0 = 0	Posez u = e④x③, multipliez : ⑥0 = 0
 Let u = ⑥0	Posons u = ⑥0
 Let v = the value of the game, and	Soit v = la valeur du jeu, et
 Let x be the change in concentration (%s)	Soit x la variation de concentration (%s)
@@ -9491,7 +9448,7 @@ Lower part: sin α = r÷⑥1 = ⑥0, cos α = ⑥2	Partie basse : sin α = r÷�
 Lower pulls down with ⑥0(⑥1-x)	Celui du bas tire vers le bas : ⑥0(⑥1-x)
 Lower quartile	1er quartile
 Lower quartile, about	Premier quartile, environ
-Lower quartile: number	Premier quartile : numéro
+Lower quartile: number ①%s+1②4②=%s in order: %s	Premier quartile : rang ①%s+1②4②=%s dans l'ordre : %s
 Lower quartile: ⑥0 = ⑥1, x = ⑥2	Premier quartile : ⑥0 = ⑥1, x = ⑥2
 Lower string: its tension \xf7\nits extension	Fil du bas : sa tension \xf7\nson allongement
 Lower temperature	Température la plus basse
@@ -9555,8 +9512,8 @@ Mantissa %s = %s	Mantisse %s = %s
 Mantissa %s = %s = %s	Mantisse %s = %s = %s
 Mantissa Bits	Bits de mantisse
 Mantissa: 2 to 24 binary digits	Mantisse : 2 à 24 chiffres binaires
-Map	Carte
 Map Scale	Échelle d'une carte
+Map: %s %s=%s cm	Carte : %s %s=%s cm
 Marble %s	Bille %s
 Margin	Marge
 Mark and Recapture	Capture-recapture
@@ -9701,7 +9658,6 @@ Mean KE of a molecule	Ec moyenne d'une molécule
 Mean Titre	Volume moyen versé
 Mean Value	Valeur moyenne
 Mean Value of f	Valeur moyenne de f
-Mean \xc2	Moyenne \xc2
 Mean and SD	Moyenne et SD
 Mean and SD both empty: fill in\ntwo known x and their\nprobabilities	Moyenne et écart-type vides :\ndonnez deux x connus et\nleurs probabilités
 Mean and SD of %s, from %s	Moyenne et écart-type de %s, à partir de %s
@@ -9733,7 +9689,7 @@ Mean of f² = (1/(b-a))∫f(x)²dx, then its root	Moyenne de f² = (1/(b-a))∫f
 Mean of n	Moyenne de n
 Mean of n: the mean of this\nmany values (of T, or X)	Moyenne de n : la moyenne d'autant\nde valeurs (de T, ou de X)
 Mean of n: the mean of this\nmany values of the total	Moyenne de n : la moyenne de ce\nnombre de valeurs du total
-Mean of the squares	Moyenne des carrés
+Mean of the squares=①%s②%d②=%s	Moyenne des carrés=①%s②%d②=%s
 Mean of x	Moyenne de x
 Mean of x=%s, mean of y=%s	Moyenne de x=%s, moyenne de y=%s
 Mean of y	Moyenne de y
@@ -9794,9 +9750,9 @@ Median, about	Médiane, environ
 Median: F(m)=1/2	Médiane : F(m)=1/2
 Median: better with extreme values	Médiane : mieux avec des valeurs extrêmes
 Median: first %s, second %s. On average the %s in the first are %s	Médiane : premier %s, second %s. En moyenne (%s), le premier est %s
-Median: number	Médiane : numéro
+Median: number ①%s+1②2②=%s when in order, counting up the frequencies	Médiane : rang ①%s+1②2②=%s dans l'ordre, en cumulant les effectifs
 Median: read across at half of the total. Quartiles: at a quarter and three quarters	Médiane : lire à la moitié du total. Quartiles : à un quart et trois quarts
-Median: the middle one in order, number	Médiane : celle du milieu dans l'ordre, numéro
+Median: the middle one in order, number ①%s+1②2②=%s	Médiane : la valeur du milieu dans l'ordre, rang ①%s+1②2②=%s
 MedianColor	CoulMédiane
 Medians: %s in both, so on average the %s are the same	Médianes : %s dans les deux, donc même niveau en moyenne (%s)
 Medium	Moyen
@@ -9841,7 +9797,7 @@ Mid-ordinate rule	Méthode du point milieu
 Mid-point rule: M%s = h(%s) = %s	Point milieu : M%s = h(%s) = %s
 Mid-point: differences	Point milieu : écarts
 Middle	Milieu
-Middle of AB (⑥0, ⑥1), then	Milieu de AB (⑥0, ⑥1), puis
+Middle of AB (⑥0, ⑥1), then ①AB÷2②tan ⑥2③ at right angles	Milieu de AB (⑥0, ⑥1), puis ①AB÷2②tan ⑥2③ perpendiculairement
 Middle to the spot	Du milieu à la tache
 Middle: add the points, halve each	Milieu : additionner les points, diviser chacun par 2
 Midnight	Minuit
@@ -9875,7 +9831,7 @@ Missing value	Valeur manquante
 Missing x	x manquant
 Missing y	y manquant
 Missing, together	Manquantes, ensemble
-Missing: %[M*a]-%s=%[l]	Manque : %[M*a]-%s=%[l]
+Missing: %s-%s=%s	Manque : %s-%s=%s
 Mistake with an expansion	Erreur avec un développement
 Mistake with small angles	Erreur avec de petits angles
 Mistake: an expansion	Erreur : développ.
@@ -9922,7 +9878,8 @@ Molar mass	Masse molaire
 Molar volume of ideal gas	Volume molaire du gaz parfait
 Mole Fraction	Fraction molaire
 Mole fraction of %s	Fraction molaire de %s
-Mole fraction of %s=	Fraction molaire de %s=
+Mole fraction of %s=①%s②%s②=%s	Fraction molaire de %s=①%s②%s②=%s
+Mole fraction of %s=①%s②%s②×%s=%s	Fraction molaire de %s=①%s②%s②×%s=%s
 Mole fraction of A	Fraction molaire de A
 Mole fraction=moles/total moles	Fraction molaire=moles/total des moles
 Molecular Formula	Formule brute
@@ -9939,16 +9896,17 @@ Moles in the sample	Moles dans l'échantillon
 Moles left over	Moles restantes
 Moles let in or out	Moles entrées ou sorties
 Moles of %s	Moles de %s
-Moles of %s=	Moles de %s=
 Moles of %s=%s×%s=%s mol	Moles de %s=%s×%s=%s mol
+Moles of %s=①%s②%s②=%s mol	Quantité de %s=①%s②%s②=%s mol
+Moles of %s=①m②Mr②=①%s②%s②=%s mol	Quantité de %s=①m②Mr②=①%s②%s②=%s mol
 Moles of A	Moles de A
 Moles of B	Moles de B
 Moles of H=2×%s=%s mol, mass of H=%s g	Moles de H=2×%s=%s mol, masse de H=%s g
 Moles of H⁺=%s×%s=%s mol	Moles de H⁺=%s×%s=%s mol
-Moles of O	Moles de O
+Moles of O=①%s②16.0②=%s mol	Quantité de O=①%s②16.0②=%s mol
 Moles of OH⁻ added=%s×%s=%s	Moles de OH⁻ ajoutées=%s×%s=%s
 Moles of OH⁻=%s×%s=%s mol	Moles de OH⁻=%s×%s=%s mol
-Moles of acid	Moles d'acide
+Moles of acid=①%s②%s②=%s mol	Quantité d'acide=①%s②%s②=%s mol
 Moles of gas	Moles de gaz
 Moles of link	Moles du lien
 Moles of other	Moles de l'autre
@@ -10104,7 +10062,6 @@ Mr must be precise	Mr doit être précis
 Mr of acid	Mr de l'acide
 Mr of alkali	Mr de la base
 Mr of all of it	Mr du tout
-Mr of desired product	Mr du produit voulu
 Mr of gas	Mr du gaz
 Mr of other	Mr de l'autre
 Mr of product	Mr du produit
@@ -10128,7 +10085,6 @@ Multiple of %sd	Multiple de %sd
 Multiple of 5\t5n	Multiple de 5\t5n
 Multiplied	Multipliés
 Multiplied out	Développé
-Multiplier	Multiplicateur
 Multiplies by 2^%d: %s × %s = %s	Multiplie par 2^%d : %s × %s = %s
 Multiply	Multiplier
 Multiply both sides by	Multiplier les deux membres par
@@ -10152,7 +10108,7 @@ Multiply the factors' series	Multiplier les développements des facteurs
 Multiply the moduli, add the arguments	Multiplier les modules, ajouter les arguments
 Multiply the ones that add up to %s: %s \xe6\xb2 %s	Multiplier celles dont la somme fait %s : %s \xe6\xb2 %s
 Multiply the probabilities	Multiplier les probabilités
-Multiply the second ratio by	Multiplier le second rapport par
+Multiply the second ratio by ①%s②%s②=%s	Multipliez le second rapport par ①%s②%s②=%s
 Multiply the three: %s	Multiplier les trois : %s
 Multiply to	Ont pour produit
 Multiply top and bottom by	Multiplier numérateur et dénominateur par
@@ -10182,6 +10138,7 @@ N must be less than A	N doit être inférieur à A
 N odd, N = 2M + 1: %s	N impair, N = 2M + 1 : %s
 N(%s, %s): mean %s, variance %s	N(%s, %s) : moyenne %s, variance %s
 N(μ, σ²): μ = mean, σ² = variance	N(μ, σ²) : μ = espérance, σ² = variance
+N=0: mg=①mv④2②②r②, the mass cancels	N=0 : mg=①mv④2②②r②, la masse se simplifie
 NAND flash: floating-gate transistors trap electrons to hold bits, read and written in pages, erased in blocks; a controller spreads the wear. Fast, low power, silent, no moving parts, dearer	Flash NAND : des transistors à grille flottante piègent des électrons pour garder les bits, lus et écrits par pages, effacés par blocs ; un contrôleur répartit l'usure. Rapide, peu d'énergie, silencieux, sans pièces mobiles, plus cher
 NAT, out: the router puts its public address and a new port in place of the private ones and notes both in a table. Back: it looks the port up in the table and sends the data to that private address	NAT, sortie : le routeur met son adresse publique et un nouveau port à la place des privés et note les deux dans une table. Retour : il cherche le port dans la table et envoie les données à cette adresse privée
 NB(%s, %s): mean r÷p = %s, variance r(1-p)÷p² = %s	NB(%s, %s) : moyenne r÷p = %s, variance r(1-p)÷p² = %s
@@ -10200,6 +10157,7 @@ NPay-off	NGain
 NUpper	NSup.
 NValue	NValeur
 NWorkers	NOuvriers
+N\xe5\xcaM\xe5\xca: ①1②⑥0③ in front of	N\xe5\xcaM\xe5\xca : ①1②⑥0③ devant
 Name a Transformation	Nommer une transformation
 Name both events to test	Nommez les deux événements à tester
 Name the letters: T=2,H=2.6	Nommez les lettres : T=2,H=2.6
@@ -10320,7 +10278,6 @@ New sum	Nouvelle somme
 New time	Nouveau temps
 New value	Nouvelle valeur
 New variable	Variable
-New work	Nouveau travail
 New x	Nouveau x
 New y	Nouveau y
 New z≈	Nouveau z≈
@@ -11154,12 +11111,11 @@ Numbers: ⑥0(⑥1) = 0	Nombres : ⑥0(⑥1) = 0
 Numerical Methods	Méthodes numériques
 Nyquist: sample at least twice the highest frequency, or the sound can't be rebuilt	Nyquist : échantillonnez au moins au double de la plus haute fréquence, sinon le son ne peut être reconstruit
 O above floor	O sur le sol
-O atoms	Atomes de O
 O is in the region: least |z| = 0	O est dans la région : |z| minimal = 0
 O is r sin θ = ⑥0 across from there	O est à r sin θ = ⑥0 de là à l'horizontale
 O is the centre, AC up the page, BD across it	O est le centre, AC vers le haut de la page, BD en travers
 O itself is in the region	O lui-même est dans la région
-O to where it touches: ⑤	De O au point de contact : ⑤
+O to where it touches: ⑤⑥0²-⑥1²③ = ⑥2	De O au point de contact : ⑤⑥0²-⑥1²③ = ⑥2
 O%s and O%s are radii, so the triangle is isosceles: base angles are equal	O%s et O%s sont des rayons, donc le triangle est isocèle : les angles à la base sont égaux
 O-H (acids)\t2500-3000	O-H (acides)\t2500-3000
 O-H (alcohols)\t3230-3550	O-H (alcools)\t3230-3550
@@ -11211,7 +11167,6 @@ Of distance, time and speed at\nthe end, leave one empty	Parmi distance, durée 
 Of kf(x)+c: k×integral + c×(width)	De kf(x)+c : k×intégrale + c×(largeur)
 Of order 2: u₃=u₁. Of order 3: u₄=u₁. Give that term u₁'s value to find the letter	D'ordre 2 : u₃=u₁. D'ordre 3 : u₄=u₁. Donnez à ce terme la valeur de u₁ pour trouver la lettre
 Of that, keep	De cela, garder
-Of the %s in %s, %s %s: 	Des %s de %s, %s %s : 
 Of the start, keep	Du départ, garder
 Of these, before: times	Dont, avant : fois
 Of those given only	Parmi ceux-là seulement
@@ -11613,7 +11568,6 @@ Ordinates	Ordonnées
 Ordinates: %d, Strips: %d	Ordonnées : %d, Bandes : %d
 Ordinates: how many x values\n(y values), 2 to 51	Ordonnées : combien de valeurs de x\n(valeurs de y), 2 à 51
 Ore's theorem: every two vertices not adjacent have degrees adding to n = %d or more:	Théorème d'Ore : deux sommets non adjacents ont toujours une somme de degrés d'au moins n = %d :
-Original	Initial
 Original amount	Montant initial
 Original price: leave it empty, fill in the percentage and the new amount	Prix initial : laissez-le vide, remplissez le pourcentage et le nouveau montant
 Original value	Valeur d'origine
@@ -11796,7 +11750,7 @@ P(X=a)=0 for one value a, P(X≠a)=1: X is continuous	P(X=a)=0 pour une valeur a
 P(X=r) is the coefficient of t④r③ (or G④(r)③(0)÷r!)	P(X=r) est le coefficient de t④r③ (ou G④(r)③(0)÷r!)
 P(X=x): its probability (one\nletter such as K is found)\nTOOLS: fill from two Lists	P(X=x) : sa probabilité (une\nlettre comme K est trouvée)\nTOOLS : remplir depuis deux listes
 P(X=x): one for each x, commas\nbetween, letters too; or the\nformula in x: Kx(5-x)	P(X=x) : une pour chaque x, avec des\nvirgules, lettres aussi ; ou la\nformule en x : Kx(5-x)
-P(X>%s given X>%s) = 	P(X>%s sachant X>%s) = 
+P(X>%s given X>%s) = ①P(X>%s)②P(X>%s)③ = ①e④-%s×%s③②e④-%s×%s③③	P(X>%s sachant X>%s) = ①P(X>%s)②P(X>%s)③ = ①e④-%s×%s③②e④-%s×%s③③
 P(X>%s) = at most %s successes in %s tries, B(%s, %s) = %s	P(X>%s) = au plus %s succès en %s essais, B(%s, %s) = %s
 P(X>%s) = no success in the first %s = %s^%s = %s	P(X>%s) = aucun succès dans les %s premiers = %s^%s = %s
 P(X>%s, given >%s)=%s	P(X>%s, sachant >%s)=%s
@@ -11805,7 +11759,6 @@ P(X≤x), where X~B(%d, p)	P(X≤x), avec X~B(%d, p)
 P(X≤x); or lower then upper	P(X≤x) ; ou inf puis sup
 P(Y only)	P(Y seul)
 P(Z only)	P(Z seul)
-P(all A)=(	P(toutes A)=(
 P(all three)=%s×%s×%s=%s	P(les trois)=%s×%s×%s=%s
 P(at least one A)	P(au moins une A)
 P(at least one A)=1-P(none of A)	P(au moins une A)=1-P(aucune A)
@@ -11831,13 +11784,13 @@ P(far) = ⑥0	P(loin) = ⑥0
 P(first happens)	P(le 1er arrive)
 P(first is greater) = (1-⑥0)÷2 = ⑥1	P(la première est plus grande) = (1-⑥0)÷2 = ⑥1
 P(first only)=%s×%s=%s	P(seulement le 1er)=%s×%s=%s
-P(first)=P(both)÷P(second if it did)	P(1er)=P(les deux)÷P(2e si oui)
-P(first, given second)	P(1er, sachant 2e)
+P(first)=P(both)÷P(second if it did)=①%s②%s②=%s	P(premier)=P(les deux)÷P(second s'il a eu lieu)=①%s②%s②=%s
+P(first, given second)=①P(both)②P(second)②=①%s②%s②=%s	P(premier, sachant second)=①P(les deux)②P(second)②=①%s②%s②=%s
 P(first, then second)=%s-%s×%s=%s	P(le 1er, puis le 2e)=%s-%s×%s=%s
 P(mean%s) = %s	P(moyenne%s) = %s
 P(near) = length÷total length = %s	P(près) = longueur÷longueur totale = %s
 P(near) = ⑥0	P(près) = ⑥0
-P(none of A in n picks)=(	P(aucune A en n tirages)=(
+P(none of A in n picks)=(①%s②%s②)④n②	P(aucun A en n tirages)=(①%s②%s②)④n②
 P(none)	P(aucun)
 P(not (A or B or C))	P(non (A ou B ou C))
 P(not (A or B))	P(non (A ou B))
@@ -11861,7 +11814,6 @@ P(row %d)	P(ligne %d)
 P(second only)=%s×%s=%s	P(seulement le 2e)=%s×%s=%s
 P(second) altogether	P(2e) en tout
 P(second) if it did	P(2e) si oui
-P(second) if it did=P(both)÷P(first)	P(2e) si oui=P(les deux)÷P(1er)
 P(second) if not	P(2e) si non
 P(the one left)	P(celle qui reste)
 P, Q, R: three points on the\nplane, each x, y, z\n(z empty: 0)	P, Q, R : trois points du plan,\nchacun x, y, z\n(z vide : 0)
@@ -11874,7 +11826,7 @@ P: not a number	P : pas un nombre
 P: the point, its x, y, z\n(z empty: in 2D)	P : le point, ses x, y, z\n(z vide : dans le plan)
 P: time to the ground	P : durée jusqu'au sol
 P: x from	P : x de
-P: ⑥0t-①1②2②gt². Q: ⑥1t-①1②2②gt², from ⑥2 above P	P : ⑥0t-①1②2②gt². Q : ⑥1t-①1②2②gt², depuis ⑥2 au-dessus de P
+P: ⑥0t-①1②2③gt². Q: ⑥1t-①1②2③gt², from ⑥2 above P	P : ⑥0t-①1②2③gt². Q : ⑥1t-①1②2③gt², depuis ⑥2 au-dessus de P
 P=%s+% lost×P=%s W	P=%s+% perdu×P=%s W
 P=0.5 is the mean: no SD from it	P=0.5 est la moyenne : pas d'écart-type à en tirer
 P=Fv with F the driving force	P=Fv où F est la force motrice
@@ -11902,7 +11854,7 @@ Paired t test	Test t apparié
 Paired: %s with %s, %s with %s	Par paires : %s avec %s, %s avec %s
 Paired: each ___ measured twice, so differences between ___ cancel out	Apparié : chaque ___ mesuré deux fois, donc les différences entre ___ s'annulent
 Pairs (x,y), add mod each	Couples, somme mod
-Pairs from %d: 	Paires parmi %d : 
+Pairs from %d: ①%d×%d②2②=%d	Paires parmi %d : ①%d×%d②2②=%d
 Pairs of Numbers	Couples de nombres
 Pairs: d = first data - second data	Paires : d = premières données - secondes
 Pan: take hold, then move	Déplacer : saisissez, puis bougez
@@ -12024,7 +11976,6 @@ People chose themselves: only some reply	Volontaires : seuls certains répondent
 People may not answer truthfully, or not answer	Les gens peuvent ne pas répondre sincèrement, ou ne pas répondre
 People needed	Personnes nécessaires
 Percentage	Pourcentage
-Percentage %s=	Pourcentage (%s)=
 Percentage Change	Variation en %
 Percentage Error	Erreur en pourcentage
 Percentage Points	Quantiles
@@ -12184,7 +12135,7 @@ Point on it	Un point
 Point on the circle	Point du cercle
 Point on the old graph	Point du graphe initial
 Point to %s:	Du point à %s :
-Point to %s: |n.A-d|÷	Du point à %s : |n.A-d|÷
+Point to %s: |n.A-d|÷|n|	Du point à %s : |n.A-d|÷|n|
 Point to Line Distance	Distance point-droite
 Point: for the tangent and the\nnormal there, (4,3) or\n(5cos T,3sin T)	Point : pour la tangente et la\nnormale là, (4,3) ou\n(5cos T,3sin T)
 Point: on the surface, (1,2,3)\nor its x and y (1,2)	Point : sur la surface, (1,2,3)\nou ses x et y (1,2)
@@ -12361,7 +12312,7 @@ Printed Result (T=...)	Résultat imprimé (T=...)
 Printed answer	Réponse imprimée
 Printed form	Forme imprimée
 Prism (tent shape)	Prisme (forme de tente)
-Prism on the triangle u, v	Prisme sur le triangle u, v
+Prism on the triangle u, v: ①1②2③ of it = ⑥0	Prisme sur le triangle u, v : ①1②2③ de cela = ⑥0
 Prism, Cuboid	Prisme, pavé droit
 Prob Sim Settings	Configuration Simulations
 Probabilities	Probabilités
@@ -12453,7 +12404,6 @@ Pt = (change in KE)+W	Pt = (variation d'E. cin.)+W
 Pt-(work against resistance) = change in KE	Pt-(travail contre la résistance) = variation d'E. cin.
 Pt-(work against resistance)-(change in PE) = change in KE	Pt-(travail contre la résistance)-(variation d'E. pot.) = variation d'E. cin.
 Pt-Rd-(change in PE)	Pt-Rd-(variation d'Ep)
-Pt-Rd-(change in PE) = ①1②2②mv²-①1②2②mu²	Pt-Rd-(variation d'E. pot.) = ①1②2②mv²-①1②2②mu²
 Public address: unique in the world, reached from the Internet. Private: unique only inside its own network, not routed outside; many networks use the same ones	Adresse publique : unique au monde, joignable depuis Internet. Privée : unique dans son réseau seulement, pas routée dehors ; beaucoup de réseaux utilisent les mêmes
 Pull	Traction
 Pull ends: a	Fin de traction : a
@@ -12944,6 +12894,7 @@ Relative error compares the error with the size of the number: 1 out in 10 matte
 Relative frequency	Fréquence relative
 Relative frequency = times it happened / trials	Fréquence relative = combien de fois / essais
 Relative frequency x trials is a count	Fréquence relative × essais est un
+Relative frequency=①times it happened②trials②=①%s②%s②=%s	Fréquence relative=①nombre de fois②essais②=①%s②%s②=%s
 Relative isotopic mass	Masse isotopique relative
 Relative permittivity	Permittivité relative
 Relative: %s in f(x), %s in x	Relative : %s sur f(x), %s sur x
@@ -12986,8 +12937,10 @@ Resistance m₁	Résistance m₁
 Resistance m₂	Résistance m₂
 Resistance of line	Résistance de la ligne
 Resistance there already	Résistance déjà présente
+Resistance ÷ v	Résistance ÷ v
 Resistance: 4 for 4v newtons	Résistance : 4 pour 4v newtons
 Resistance: a constant force, N	Résistance : une force constante, N
+Resistance: e.g. 3V or KV^2	Résistance : par ex. 3V ou KV^2
 Resistance: in N, or in V: KV,\n120+2V	Résistance : en N, ou en V : KV,\n120+2V
 Resistivity	Résistivité
 Resistor R₂	Résistance R₂
@@ -13043,7 +12996,6 @@ Results may not be independent (e.g. the same teaching)	Les résultats peuvent n
 Retro	Rétro
 Reverse Polish	Polonaise inverse
 Reverse Polish (RPN)	Polonaise inverse (RPN)
-Reversed: K becomes	Inversée : K devient
 Rf Value	Valeur Rf
 Rf is never above 1	Rf ne dépasse jamais 1
 Rhesus as well	Rhésus aussi
@@ -13144,7 +13096,6 @@ Route: the next node on the way from the row's to the column's. Read again from 
 Row %d	Ligne %d
 Row %d total	Total de la ligne %d
 Row %d, column %d	Ligne %d, colonne %d
-Row %d, column %d: E=%s, 	Ligne %d, colonne %d : E=%s, 
 Row %d:	Ligne %d :
 Row %d: 	Ligne %d : 
 Row %d: %s	L%d : %s
@@ -13320,7 +13271,6 @@ Scale bar, measured	Barre d'échelle, mesurée
 Scale factor	Rapport (échelle)
 Scale factor, %s to %s	Rapport, %s à %s
 Scale up to	Étendre à
-Scaled	Étendu
 Scaled up	À l'échelle du tout
 Scatter Graphs	Nuages de points
 Screen Receiver  Link	Screen Receiver  Connexion
@@ -13480,7 +13430,7 @@ Shapes with x	Figures avec x
 Share %d	Part %d
 Share in a Ratio	Partage selon un rapport
 Share into boxes	Répartir en boîtes
-Share of 1	Part de 1
+Share of 1=①m₂②m₁+m₂②=①%s②%s②=%s %	Part de 1=①m₂②m₁+m₂②=①%s②%s②=%s %
 Shared side	Côté commun
 Shared side in 1st	Côté commun dans le 1er
 Shared side in 2nd	Côté commun dans le 2e
@@ -13947,8 +13897,8 @@ Speed: the greatest speed has\nacceleration 0	Vitesse : la vitesse maximale a un
 Speed: the size of the velocity	Vitesse : la norme du vecteur vitesse
 Speeding up or slowing down there?	Accélère-t-il ou ralentit-il là ?
 Speeding up steadily	Accélération constante
-Speeding up steadily: d = ①1②2②(u+v)t	Accélération constante : d = ①1②2②(u+v)t
-Speeding up steadily: d = ①1②2②(u+v)t = ①1②2②(⑥0+⑥1)×⑥2 = ⑥3	Accélération constante : d = ①1②2②(u+v)t = ①1②2②(⑥0+⑥1)×⑥2 = ⑥3
+Speeding up steadily: d = ①1②2③(u+v)t	Accélération constante : d = ①1②2③(u+v)t
+Speeding up steadily: d = ①1②2③(u+v)t = ①1②2③(⑥0+⑥1)×⑥2 = ⑥3	Accélération constante : d = ①1②2③(u+v)t = ①1②2③(⑥0+⑥1)×⑥2 = ⑥3
 Speeds	Vitesses
 Speeds after	Vitesses après
 Speeds after the collision	Vitesses après le choc
@@ -14302,10 +14252,7 @@ Sum of interior angles	Somme des angles intérieurs
 Sum of n terms	Somme de n termes
 Sum of n terms Sₙ	Somme de n termes Sₙ
 Sum of pairs	Somme des produits deux à deux
-Sum of r	Somme des r
 Sum of roots	Somme des racines
-Sum of r²	Somme des r²
-Sum of r³	Somme des r³
 Sum of the corners	Somme des sommets
 Sum of the degrees = %d = 2e, so e = %d	Somme des degrés = %d = 2e, donc e = %d
 Sum of the digits	Somme des chiffres
@@ -14313,7 +14260,6 @@ Sum of the first k terms = ⑥0	Somme des k premiers termes = ⑥0
 Sum of the multipliers = ⑥0	Somme des coefficients = ⑥0
 Sum of the terms: a(1-rₙ)/(1-r)	Somme des termes : a(1-rₙ)/(1-r)
 Sum of their squares = ⑥0	Somme de leurs carrés = ⑥0
-Sum of threes = -	Somme par trois = -
 Sum of triples	Somme des produits trois à trois
 Sum passes	Somme dépasse
 Sum passes: a value, for the\nleast n that goes past it	Somme dépasse : une valeur, pour le\nplus petit n qui la dépasse
@@ -14506,7 +14452,7 @@ Tax-free part=%s-%s=%s	Part non imposée=%s-%s=%s
 Tax: % of the rest	Impôt : % du reste
 Tax: 0 % of the first	Impôt : 0 % des premiers
 Tax: fill in two of its three rows	Impôt : remplissez deux de ses trois lignes
-Taxed part	Part imposée
+Taxed part=①%s②%s②×100=%s	Part imposée=①%s②%s②×100=%s
 Taylor Series	Série de Taylor
 Taylor's series	Série de Taylor
 Teeth on the wheel	Dents de la roue
@@ -14591,7 +14537,7 @@ Test: the question's, or found\nfrom the plot and p-value below\n(neither given:
 Testing may destroy ___	Le test peut détruire ___
 Testing the whole population takes too long or costs too much	Tester toute la population prend trop de temps ou coûte trop cher
 Tetrahedron	Tétraèdre
-Tetrahedron with edges u, v, w	Tétraèdre d'arêtes u, v, w
+Tetrahedron with edges u, v, w: ①1②6③ of it = ⑥0	Tétraèdre d'arêtes u, v, w : ①1②6③ de cela = ⑥0
 Text %s	Texte %s
 Text (.txt)	Texte (.txt)
 Text 123	Texte 123
@@ -14707,7 +14653,7 @@ The angle	L'angle
 The angle (as printed, ° or\nπ), m, or the scale factor	L'angle (comme imprimé, ° ou\nπ), m, ou le rapport
 The angle at A, and where the sides meet	L'angle en A, et là où les côtés se coupent
 The angle at the centre is twice	L'angle au centre est le double de
-The angle at the centre is twice as great, so sin ⑥0	L'angle au centre est le double, donc sin ⑥0
+The angle at the centre is twice as great, so sin ⑥0 = ①AB÷2②r③	L'angle au centre est deux fois plus grand, donc sin ⑥0 = ①AB÷2②r③
 The angle at the centre of a circle is twice the angle at the circumference	L'angle au centre d'un cercle est le double de l'angle inscrit
 The angle at this circle's centre	L'angle au centre de ce cercle
 The angle between a line and the base is in the upright triangle: height, line, and its shadow on the base	L'angle entre une droite et la base est dans le triangle vertical : hauteur, droite, et son ombre sur la base
@@ -14762,7 +14708,7 @@ The area	L'aire
 The area given = this, so	L'aire donnée = ceci, donc
 The area inside the curve	L'aire à l'intérieur de la courbe
 The area of the image	L'aire de l'image
-The area shows the frequency. %s: area %[w]×%[h]=%[w*h] is %[f], so 1 of area is 	L'aire montre l'effectif. %s : aire %[w]×%[h]=%[w*h] vaut %[f], donc 1 d'aire vaut 
+The area shows the frequency. %s: area %s×%s=%s is %s, so 1 of area is ①%s②%s②=%s	L'aire donne l'effectif. %s : aire %s×%s=%s vaut %s, donc 1 d'aire vaut ①%s②%s②=%s
 The area, if given: finds a\nletter in the lists above	L'aire, si donnée : trouve une\nlettre dans les listes ci-dessus
 The area, or the length and width	L'aire, ou la longueur et la largeur
 The atom economy would be over 100 %	L'économie d'atomes dépasserait 100 %
@@ -15299,7 +15245,7 @@ The one left	Celle qui reste
 The one that reads as words is the message	Celle qui se lit comme des mots est le message
 The one way of making the	La seule façon d'obtenir le
 The ones	Ceux-là
-The ones given: %s=%[S]	Celles données : %s=%[S]
+The ones given: %s=%s	Celles données : %s=%s
 The ones it is about: how many,\nor the letters	Ceux dont il s'agit : combien,\nou les lettres
 The ones together, or apart:\nhow many, or the letters	Ceux ensemble, ou séparés : combien,\nou les lettres
 The order does not matter	L'ordre ne compte pas
@@ -15984,7 +15930,6 @@ Then: what part (b) asks	Puis : ce que demande la partie (b)
 Theoretical mass	Masse théorique
 Theoretical, if fair	Théorique, si équilibré
 Theory of Computation	Théorie du calcul
-There	Là
 There F	F y vaut
 There are more types than picks	Il y a plus de types que de tirages
 There are n pairs: 2S = n(2a+(n-1)d)	Il y a n paires : 2S = n(2a+(n-1)d)
@@ -16040,6 +15985,7 @@ There is nowhere	Il n'y a aucun endroit
 There may be more, not found exactly	Il peut y en avoir d'autres, non trouvés exactement
 There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Là v² = ω²(A²-x²) = ⑥0, v = ⑥1
 There y	Là, y
+There ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, the others the same way	Là ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, de même pour les autres
 There, coming down	Là, en descente
 There, going up	Là, en montée
 Thermal Physics	Physique thermique
@@ -16302,7 +16248,7 @@ Times fewer: divide by it. A month's share of a year: divide by 12	Fois moins : 
 Times greater (ratio)	Fois plus grand (rapport)
 Times halved	Divisions par 2
 Times in a row	Fois de suite
-Times it did not=%[T]-%[F]=%[T-F]   or   (1-%<R>)×%[T]	Fois où non=%[T]-%[F]=%[T-F]   ou   (1-%<R>)×%[T]
+Times it did not=%s-%s=%s   or   (1-%s)×%s	Fois où non=%s-%s=%s   ou   (1-%s)×%s
 Times it does not	Fois où il n'arrive pas
 Times it happened	Combien de fois arrivé
 Times it happens	Fois où il arrive
@@ -16546,8 +16492,8 @@ Total: how many there are\n(empty: all the bars' areas)	Total : combien il y en 
 Total: how many, if the\nregions are numbers of people\n(empty: probabilities, 1)	Total : combien, si les régions\nsont des nombres de personnes\n(vide : probabilités, 1)
 Total: more than 0	Total : plus de 0
 Total: right %s, up %s	Total : droite %s, haut %s
-Total=%[s], each angle	Total=%[s], chaque angle
-Total=%s, mole fraction=	Total=%s, fraction molaire=
+Total=%s, each angle=①number②%s②×360	Total=%s, chaque angle=①nombre②%s②×360
+Total=%s, mole fraction=①amount②total②	Total=%s, fraction molaire=①quantité②total②
 Total=RatexAreaxTime	Total=Vitesse x Aire x Temps
 Total=amount invested+interest	Total=montant placé+intérêts
 Totals	Totaux
@@ -16606,7 +16552,6 @@ Tree with n vertices	Arbre à n sommets
 Tree: connected, undirected, no cycles. Rooted: one node is the root	Arbre : connexe, non orienté, sans cycle. Enraciné : un sommet est la racine
 Trees	Arbres
 Trial: y = ⑥0	Essai : y = ⑥0
-Trials	Essais
 Trials are repeated until the first success, and X is how many it takes	On répète les épreuves jusqu'au premier succès, X est leur nombre
 Triangle From Vectors	Triangle par vecteurs
 Triangle area	Aire du triangle
@@ -17043,7 +16988,7 @@ Uncertainty, ruler \xe5\xbe	Incertitude, règle \xe5\xbe
 Uncertainty, size \xe5\xbe	Incertitude, taille \xe5\xbe
 Uncertainty: half the range of the readings	Incertitude : la moitié de l'étendue des mesures
 Uncertainty: that of the ruler, divided by the magnification	Incertitude : celle de la règle, divisée par le grossissement
-Uncertainty=half the range	Incertitude=moitié de l'étendue
+Uncertainty=half the range=①%s-%s②2②=%s	Incertitude=demi-étendue=①%s-%s②2②=%s
 Undefined at the greatest or least	Non défini au maximum ou au minimum
 Undefined at the start values	Non défini aux valeurs de départ
 Undefined at this value	Non défini en cette valeur
@@ -17075,10 +17020,10 @@ Uniform: its weight acts at the middle	Uniforme : son poids agit au milieu
 Uniform: the weight acts at the middle	Homogène : le poids agit au milieu
 Unit Circle	Cercle trigo
 Unit Circle  Database	Cercle trigonométrique  Phys-Chimie
-Unit vector = ①a②	Vecteur unitaire = ①a②
+Unit vector = ①a②|a|③ = ①1②⑥0③⑥1 = ⑥2	Vecteur unitaire = ①a②|a|③ = ①1②⑥0③⑥1 = ⑥2
 Unit vector: ①1②⑥0③⑥1	Vecteur unitaire : ①1②⑥0③⑥1
 UnitV needs a vector	UnitV demande un vecteur
-Units	Unités
+Units: %s	Unités : %s
 Unlimited Integers	Entiers illimités
 Unlimited Integers: whole numbers up to 2700 digits (1000!)	Entiers illimités : entiers jusqu'à 2700 chiffres (1000!)
 Unsigned	Non signé
@@ -17152,7 +17097,7 @@ Upper part: sin θ = r÷⑥1 = ⑥0, cos θ = ⑥2	Partie haute : sin θ = r÷�
 Upper pulls up with ⑥0(⑥1+x)	Celui du haut tire vers le haut : ⑥0(⑥1+x)
 Upper quartile	3e quartile
 Upper quartile, about	Troisième quartile, environ
-Upper quartile: number 3×%[w]=%[3*w]: %[y]	Troisième quartile : numéro 3×%[w]=%[3*w] : %[y]
+Upper quartile: number 3×%s=%s: %s	Troisième quartile : numéro 3×%s=%s : %s
 Upper quartile: ⑥0 = ⑥1, x = ⑥2	Troisième quartile : ⑥0 = ⑥1, x = ⑥2
 Upper string: its tension \xf7\nits extension	Fil du haut : sa tension \xf7\nson allongement
 Upward vertical	Verticale vers le haut
@@ -17811,7 +17756,7 @@ With the point leave the air time,\nR and H empty	Avec le point, laissez la dur�
 With the rest: I=%s+%s=%s kg m²	Avec le reste : I=%s+%s=%s kg m²
 With them put back nothing changes	Avec remise rien ne change
 With this power the bracket needs a number, e.g. 1-5x	Avec cette puissance, la parenthèse demande un nombre, par ex. 1-5x
-With u = e	Avec u = e
+With u = e④⑥0③, as one fraction	Avec u = e④⑥0③, en une seule fraction
 With ≥ or	Avec ≥ ou
 With ⑥0 = ⑥1	Avec ⑥0 = ⑥1
 Within	À moins de
@@ -17941,7 +17886,6 @@ X is the number of successes: binomial	X est le nombre de succès : loi binomial
 X is the number of tries until success number %s.	X est le nombre d'essais jusqu'au succès numéro %s.
 X is the number of tries until the first success	X est le nombre d'essais jusqu'au premier succès
 X is whole numbers, so the mean goes up in steps of 1÷%s: use a continuity correction of half a step, %s	X est entier, donc la moyenne monte par pas de 1÷%s : prendre une correction de continuité d'un demi-pas, %s
-X is ⑥0 to ⑥1: ⑥2 values, each	X va de ⑥0 à ⑥1 : ⑥2 valeurs, chacune
 X is: any number from a to b,\nor whole numbers only (a die)	X est : un nombre quelconque de a à b,\nou des entiers seulement (un dé)
 X%s: %s of the values	X%s : %s des valeurs
 X's is greater	celle de X est plus grande
@@ -18281,7 +18225,6 @@ accept	accepter
 accepted	admise
 across to y=x, up or down to y=g(x)	puis aller à y=x, monter ou descendre à y=g(x)
 across, so it acts the opposite way	horizontale : il agit en sens opposé
-across²+up²	horiz.²+vert.²
 activities	tâches
 activity	tâche
 actual mass	masse réelle
@@ -18445,7 +18388,7 @@ as given	données
 as long as the text	aussi longue que le texte
 as the amount	comme la quantité
 as the derivative of %s	comme dérivée de %s
-as the derivative of (⑥0)⑤	comme la dérivée de (⑥0)⑤
+as the derivative of (⑥0)⑤⑥1③	comme la dérivée de (⑥0)⑤⑥1③
 at	en
 at %s	en %s
 at %s° below the horizontal	à %s° sous l'horizontale
@@ -18514,7 +18457,7 @@ below 7	au-dessous de 7
 below AB	en dessous de AB
 below the horizontal by	sous l'horizontale de
 below the line AB	en dessous de la droite AB
-between %[d] and %[e]: %[(d+e)/2]	entre %[d] et %[e] : %[(d+e)/2]
+between %s and %s: %s	entre %s et %s : %s
 between -1 and 1	entre -1 et 1
 between ___ and ___ (the two things in the table)	entre ___ et ___ (les deux grandeurs du tableau)
 between these bounds (dividing by 0?)	entre ces bornes (division par 0 ?)
@@ -18603,7 +18546,6 @@ circular	circulaire
 circular (a plasmid)	circulaire (un plasmide)
 cis(term, letter, from[, to]): a^k cos or sin, |r|<1	cis(terme, lettre, de[, à]): a^k cos ou sin, |r|<1
 cisbin(term, letter, n)	cisbin(terme, lettre, n)
-class width	largeur de classe
 clear difference	différence nette
 clockwise	sens horaire
 close to 1	proche de 1
@@ -18635,6 +18577,7 @@ cone	cône
 congruent	égaux (isométriques)
 consistent with the data coming from a Normal distribution	compatible avec des données issues d'une loi normale
 constant	constante
+constant acceleration	accélération constante
 constant resistance or friction, against the motion	résistance constante ou frottement, contre le mouvement
 contain %s	contiennent %s
 continuous	continue
@@ -18647,12 +18590,12 @@ correlation, not cause	corrélation, non cause
 corresponding angles are equal	angles correspondants égaux
 cos 2θ, sin 2θ over sin 2θ, -cos 2θ (booklet)	cos 2θ, sin 2θ sur sin 2θ, -cos 2θ (booklet)
 cos C < 0, so C is obtuse	cos C < 0, donc C est obtus
-cos is never more than 1, so	cos ne dépasse jamais 1, donc
+cos is never more than 1, so ①dx②dt③ ≥ 0 all the time: the extension never gets less	cos ne dépasse jamais 1, donc ①dx②dt③ ≥ 0 tout le temps : l'allongement ne diminue jamais
 cos y = √(1 - sin²y) = ⑥0, for y from -90° to 90°	cos y = √(1 - sin²y) = ⑥0, pour y de -90° à 90°
 cos θ would be more than 1:\nit never has that force	cos θ serait supérieur à 1 :\njamais cette force
 cos θ, -sin θ over sin θ, cos θ (booklet)	cos θ, -sin θ sur sin θ, cos θ (booklet)
 cosh x = ⑥0: no solution, cosh x is at least 1	cosh x = ⑥0 : pas de solution, cosh x est au moins 1
-cosh y > 0, so cosh y = ⑤	cosh y > 0, donc cosh y = ⑤
+cosh y > 0, so cosh y = ⑤1+x²③	cosh y > 0, donc cosh y = ⑤1+x²③
 cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca demande une valeur ≥ 1
 cosh²x-sinh²x = 1, so	cosh²x-sinh²x = 1, donc
 cosrule(a, b, C): sides a, b and the angle C between them	cosrule(a, b, C) : côtés a, b et l'angle C entre eux
@@ -18728,7 +18671,6 @@ diff(f, x, n): n is 1 to 5	diff(f, x, n) : n va de 1 à 5
 difference	différence
 difference between observed and expected	différence entre observés et attendus
 difference between the means	différence entre les moyennes
-difference of means	différence des moyennes
 difference of two squares	différence de deux carrés
 differences	différences
 different	différents
@@ -18777,7 +18719,6 @@ driving force of the engine	force motrice du moteur
 dtable((x values), (probabilities))	dtable((valeurs de x), (probabilités))
 duty cycle	rapport cyclique
 dv/dt = 0 there, so m×0 = -Rv-kx	dv/dt = 0 là, donc m×0 = -Rv-kx
-dx (by parts)	dx (par parties)
 dx/dT: in x and Y, e.g. x+2Y\n(T is the time)	dx/dT : en x et Y, par ex. x+2Y\n(T est le temps)
 dx/dt = 0 there: the tangent is upright	dx/dt y vaut 0 : la tangente est verticale
 dx/dt = 0 there:\nthe tangent is upright	dx/dt y vaut 0 :\nla tangente est verticale
@@ -18855,6 +18796,7 @@ e=1: perfectly elastic, no kinetic energy lost	e=1 : parfaitement élastique, pa
 e^ is never 0: no solution	e^ n'est jamais 0 : pas de solution
 e^ is never negative: no solution	e^ n'est jamais négatif : pas de solution
 e^(2x)>0, so the fraction is between 0 and 2	e^(2x)>0, donc la fraction est entre 0 et 2
+e^y>0 and ⑤x²+1③>x, so only the + sign	e^y>0 et ⑤x²+1③>x, donc seulement le signe +
 each group represented in proportion	chaque groupe représenté en proportion
 each one is ___ or not: two outcomes	chacun est ___ ou non : deux issues
 each probability	chaque probabilité
@@ -19040,7 +18982,7 @@ for [ ], and for (X:XS)	pour [ ], et pour (X:XS)
 for ___	à ___
 for every value of the letter	pour toute valeur de la lettre
 for every ⑥0	pour tout ⑥0
-for large x, y→	pour x grand, y→
+for large x, y→①⑥0②⑥1③ = ⑥2	pour x grand, y→①⑥0②⑥1③ = ⑥2
 for large x, y→⑥0	pour x grand, y→⑥0
 for the player of the rows	pour le joueur des lignes
 for the surface	pour l'aire totale
@@ -19178,7 +19120,7 @@ height gained	hauteur gagnée
 height gained; - if it goes down	hauteur gagnée ; - s'il descend
 height it starts above the ground	hauteur de départ au-dessus du sol
 height lost	hauteur perdue
-height: %[f/w]÷%[k]=%[h]	hauteur : %[f/w]÷%[k]=%[h]
+height: %s÷%s=%s	hauteur : %s÷%s=%s
 heights	tailles
 hemisphere	demi-sphère
 heptagon	heptagone
@@ -19378,7 +19320,8 @@ length of one	longueur d'un seul
 length of the beam PQ	longueur de la poutre PQ
 length of the chord	longueur de la corde
 lengths	longueurs
-length÷total length	longueur÷longueur totale
+length÷total length = (%s-%s)÷(%s-%s) = %s	longueur÷longueur totale = (%s-%s)÷(%s-%s) = %s
+length÷total length = ①⑥0②⑥1③	longueur÷longueur totale = ①⑥0②⑥1③
 less	moins
 less than	inférieur à
 less than 0.0001	moins de 0.0001
@@ -19463,7 +19406,6 @@ litres per min (cm)	litres par min (cm)
 litres per min (m)	litres par min (m)
 litres per s (cm)	litres par s (cm)
 litres per s (m)	litres par s (m)
-ln A=intercept, A=e	ln A=ordonnée à l'origine, A=e
 ln and log of a negative number are not real	ln et log d'un négatif ne sont pas réels
 ln k Graph: Data	Graphe ln k : données
 ln k Graph: Gradient	Graphe ln k : pente
@@ -19546,7 +19488,6 @@ may be skewed	peut être dissymétrique
 mean	moyenne
 mean of A's sample	moyenne, éch. de A
 mean of d	moyenne de d
-mean of d×③n②	moyenne de d×③n②
 mean\xe5\xbe%s×SD: %s\xe5\xbe%s×%s = %s and %s	moyenne\xe5\xbe%s×écart-type : %s\xe5\xbe%s×%s = %s et %s
 means and SDs	moyennes et SD
 meanval(f, from, to[, printed])	meanval(f, de, à[, imprimé])
@@ -19578,8 +19519,6 @@ modulus = ⑥0÷⑥1 = ⑥2, arg = ⑥3-⑥4 = ⑥5	module = ⑥0÷⑥1 = ⑥2, 
 modulus of elasticity	module d'élasticité
 modulus r = ⑥0, argument θ = ⑥1	module r = ⑥0, argument θ = ⑥1
 molar volume	volume molaire
-moles of H₂O	moles de H₂O
-moles of salt	moles de sel
 moment about A is larger, so %s is larger.	poids en A est plus grand, donc %s augmente.
 more	plus
 more than	plus de
@@ -19631,7 +19570,6 @@ must be more than From	doit dépasser De
 must be more than the amount invested	doit dépasser le montant placé
 must be more than the interest	doit dépasser les intérêts
 must be whole numbers	doivent être des entiers
-mu④2②+mgh; the mass cancels	mu④2②+mgh ; la masse s'annule
 myopia (short)	une myopie
 m₁ goes down: friction acts up the slope	m₁ descend : le frottement agit vers le haut de la pente
 m₁ moves	m₁ va
@@ -19723,6 +19661,7 @@ n=1: left side	n=1 : membre de gauche
 n=gradient	n=coef. directeur
 n=gradient=%s	n=pente=%s
 n=mean÷p=%s÷%s=%s	n=moyenne÷p=%s÷%s=%s
+n=①band②bandwidth②=①%s②%s②=%s: %s whole stations	n=①bande②largeur de bande②=①%s②%s②=%s : %s stations entières
 n=⑥0 rejected	n=⑥0 rejeté
 na = ⑥8: it fits too	na = ⑥8 : convient aussi
 name is too long	nom trop long
@@ -20217,7 +20156,6 @@ range: horizontal distance to where it lands	portée : distance horizontale jusq
 rate	taux
 rate for each	vitesse par unité
 rate=k[A]¹[B]²: set each order first	vitesse=k[A]¹[B]² : réglez d'abord chaque ordre
-ratio	rapport
 reactant	réactif
 reaction at support X, upwards	réaction à l'appui X, vers le haut
 reaction at support Y, upwards	réaction à l'appui Y, vers le haut
@@ -20258,7 +20196,6 @@ row 1	ligne 1
 row 2	ligne 2
 row 3	ligne 3
 row total	total de ligne
-row total×column total	total ligne×total colonne
 rows	lignes
 rs (without its minus)	rs (sans son moins)
 rs: Spearman's coefficient when\nthe question gives it (and n)	rs : le coefficient de Spearman quand\nl'énoncé le donne (et n)
@@ -20334,9 +20271,9 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, pour y de 0° à 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, donc ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ : l'angle trouvé ci-dessus)
-sin θ is at most 1: n	sin θ vaut au plus 1 : n
 sin θ would be %s. The highest order is %d	sin θ serait %s. L'ordre le plus haut est %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ : entre 0 et 1
+sin θ₂=①n₁sin θ₁②n₂②=%s: more than 1	sin θ₂=①n₁sin θ₁②n₂②=%s : plus de 1
 sin(angle between them) = %s	sin(angle entre elles) = %s
 sin(half the angle)	sin(moitié de l'angle)
 sin(half the angle) = ①r②d③ = ⑥0, half = %s°	sin(demi-angle) = ①r②d③ = ⑥0, moitié = %s°
@@ -20389,7 +20326,6 @@ so the old x = ⑥0 and the old y = ⑥1	donc l'ancien x = ⑥0 et l'ancien y = 
 so the population may have a bivariate Normal distribution, which the test needs	donc la population peut suivre une loi normale à deux variables, ce que le test demande
 so the root is about	donc la racine vaut environ
 so the start is right too	donc le départ est juste aussi
-so the term in x	donc le terme en x
 so they meet after ⑥0÷(⑥1) = ⑥2 s more	donc ils se retrouvent après encore ⑥0÷(⑥1) = ⑥2 s
 so this is an overestimate	donc valeur par excès
 so this is an underestimate	donc valeur par défaut
@@ -20481,9 +20417,7 @@ successes	succès
 successes seen: like 21	succès observés : comme 21
 sufficient	suffisants
 sum	somme
-sum of Mr of all reactants	somme des Mr de tous les réactifs
 sum of mass	somme des masses
-sum of mass×abundance	somme des masse×abondance
 sum of the first n terms	somme des n premiers termes
 sum of the first n terms, or of the Σ; or like S6²	somme des n premiers termes, ou du Σ ; ou comme S6²
 sum to infinity; only when r is between -1 and 1	somme infinie ; seulement si r est entre -1 et 1
@@ -20527,6 +20461,8 @@ t: the time in the air	t : la durée du vol
 t=%s s (the root more than 0)	t=%s s (la racine positive)
 t=%s s going up, t=%s s coming down: above it for %s s	t=%s s à la montée, t=%s s à la descente : au-dessus pendant %s s
 t=0: %s = %s sin α, so sin α = %s÷%s	t=0 : %s = %s sin α, donc sin α = %s÷%s
+t=①difference of means②③①SD1²②n1②+①SD2²②n2②②②=①%s②%s②=%s	t=①différence des moyennes②③①ET1²②n1②+①ET2²②n2②②②=①%s②%s②=%s
+t=①mean of d×③n②②SD of d②=①%s×③%d②②%s②=%s	t=①moyenne de d×③n②②écart-type de d②=①%s×③%d②②%s②=%s
 take away	soustraire
 take away its part along the first: (⑥0, ⑥1, ⑥2)	enlever sa partie selon le premier : (⑥0, ⑥1, ⑥2)
 taller	plus grand
@@ -20774,7 +20710,6 @@ time=amount/rate. Per g and per kg are changed into the same unit	temps=quantit�
 times	fois
 times %s	fois %s
 times U\xe5\xca = #	fois U\xe5\xca = #
-times it happened	combien de fois
 to	à
 to 2 s.f., as the data	à 2 s.f., comme les données
 to 2nd angle	au 2e angle
@@ -20797,11 +20732,9 @@ top	haut
 top of a vertical circle	haut d'un cercle vertical
 topples	bascule
 total %	% total
-total abundance	abondance totale
 total cells	total des cellules
 total length	longueur totale
 total mass	masse totale
-total of all	total général
 total volume	volume total
 transferred	transféré
 translation of ⑥0 down (y - ⑥0)	translation de ⑥0 vers le bas (y - ⑥0)
@@ -20919,8 +20852,6 @@ v=∫a dt: integrate	v=∫a dt : intégrer
 vA is negative: A goes back the way it came	vA est négative : A repart en arrière
 vB = ⑥0 is not more than C's speed ⑥1	vB = ⑥0 ne dépasse pas la vitesse de C ⑥1
 value	valeur
-value in the base year	valeur de l'année de base
-value now	valeur maintenant
 value then	valeur alors
 values	valeurs
 values are the Formula Solver's	valeurs viennent de Formules
@@ -21043,6 +20974,7 @@ x = 0: the bottom is 0, so it does not cut the y-axis	x = 0 : le dénominateur v
 x = 180°C has no t; put into the equation it fits too	x = 180°C n'a pas de t ; remplacé dans l'équation, il convient aussi
 x = f\xe5\xca(⑥0) means f(x) = ⑥0	x = f\xe5\xca(⑥0) signifie f(x) = ⑥0
 x = π has no t; put into the equation it fits too	x = π n'a pas de t ; remplacé dans l'équation, il convient aussi
+x = ①a+b②2③, the half with the change of sign kept	x = ①a+b②2③, on garde la moitié où le signe change
 x = ⑥0 in the curve: ⑥1 = 0	x = ⑥0 dans la courbe : ⑥1 = 0
 x = ⑥0 into the circle	x = ⑥0 dans le cercle
 x = ⑥0, y = ⑥1, all ×⑥2	x = ⑥0, y = ⑥1, tout ×⑥2
@@ -21054,7 +20986,6 @@ x = ⑥0: slope ⑥1, between -1 and 1: terms near it go to it	x = ⑥0 : pente 
 x = ⑥0: slope ⑥1, not between -1 and 1: terms near it move away	x = ⑥0 : pente ⑥1, pas entre -1 et 1 : les termes proches s'en éloignent
 x = ⑥0: slope ⑥1, terms near it go to it if that is between -1 and 1	x = ⑥0 : pente ⑥1, les termes proches y vont si elle est entre -1 et 1
 x = ⑥0: slope ⑥1: this doesn't say	x = ⑥0 : pente ⑥1 : cela ne dit rien
-x = ⑥0: t = ⑥1, and	x = ⑥0 : t = ⑥1, et
 x = ⑥0: t goes to -infinity	x = ⑥0 : t tend vers -l'infini
 x = ⑥0: t goes to infinity	x = ⑥0 : t tend vers l'infini
 x = ⑥0: y = ⑥1, d²y/dx² = 0, dy/dx + then -: maximum	x = ⑥0 : y = ⑥1, d²y/dx² = 0, dy/dx + puis - : maximum
@@ -21198,6 +21129,7 @@ x=%s: y=%s (middle of strip %d)	x=%s : y=%s (milieu de la bande %d)
 x=0 is the y-axis: the curve crosses it there	x=0 est l'axe y : la courbe l'y coupe
 x=3\tupright line	x=3\tdroite verticale
 x=: in another letter, e.g. sin θ	x= : dans une autre lettre, par ex. sin θ
+x=①moles of H₂O②moles of salt②=%s	x=①moles de H₂O②moles de sel②=%s
 x>3\tmore than 3, not 3	x>3\tplus que 3, pas 3
 x>3\tright of x=3	x>3\tà droite de x=3
 x\xe7\x30, x₁: the values to start with\n(a and b of the interval)	x\xe7\x30, x₁ : les valeurs de départ\n(a et b de l'intervalle)
@@ -21220,9 +21152,9 @@ y = 0 on the edge: x² = ⑥0×⑥1, x = ⑥2	y = 0 à la limite : x² = ⑥0×�
 y = 0 when ⑥0 = 0: x = ⑥1	y = 0 quand ⑥0 = 0 : x = ⑥1
 y = 0: the top is never 0, so it does not cut the x-axis	y = 0 : le numérateur n'est jamais 0, donc elle ne coupe pas l'axe x
 y = 0: top 0, x = ⑥0	y = 0 : numérateur 0, x = ⑥0
-y = cosh\xe5\xcax, so x = cosh y	y = cosh\xe5\xcax, donc x = cosh y
-y = sinh\xe5\xcax, so x = sinh y	y = sinh\xe5\xcax, donc x = sinh y
-y = tanh\xe5\xcax, so x = tanh y	y = tanh\xe5\xcax, donc x = tanh y
+y = cosh\xe5\xcax, so x = cosh y = ①e^y+e^(-y)②2③	y = cosh\xe5\xcax, donc x = cosh y = ①e^y+e^(-y)②2③
+y = sinh\xe5\xcax, so x = sinh y = ①e^y-e^(-y)②2③	y = sinh\xe5\xcax, donc x = sinh y = ①e^y-e^(-y)②2③
+y = tanh\xe5\xcax, so x = tanh y = ①e^(2y)-1②e^(2y)+1③	y = tanh\xe5\xcax, donc x = tanh y = ①e^(2y)-1②e^(2y)+1③
 y = x tan θ, so tan θ = ⑥0	y = x tan θ, donc tan θ = ⑥0
 y = ⑥0 and y = ⑥1	y = ⑥0 et y = ⑥1
 y = ⑥0 in the curve: ⑥1 = 0	y = ⑥0 dans la courbe : ⑥1 = 0
@@ -21282,7 +21214,7 @@ y values	Valeurs de y
 y values: a table's y row,\ne.g. -3,-2.943,-2.752,0	Valeurs de y : la ligne y d'un tableau,\npar ex. -3,-2.943,-2.752,0
 y when T=0	y quand T=0
 y when x	y quand x
-y ≥ 0, so sinh y = +⑤	y ≥ 0, donc sinh y = +⑤
+y ≥ 0, so sinh y = +⑤x²-1③	y ≥ 0, donc sinh y = +⑤x²-1③
 y%d to y%d: Not Found. The other way, y%d to y%d:	y%d vers y%d : non trouvé. Dans l'autre sens, y%d vers y%d :
 y' = 0 and y'' is less than 0: a maximum there	y' = 0 et y'' est négatif : un maximum là
 y' = 0 and y'' is more than 0: a minimum there	y' = 0 et y'' est positif : un minimum là
@@ -21368,7 +21300,6 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 |g'|<1 there: it converges	|g'|<1 : l'itération converge
 |g'|>1 there: it diverges (try another rearrangement)	|g'|>1 : l'itération diverge (essayez une autre forme)
 |r|<1 fails: no sum	|r|<1 est faux : pas de somme
-|r|<1. Sum to infinity	|r|<1. Somme infinie
 |sin| is at most 1: A = greatest = %s	|sin| vaut au plus 1 : A = maximum = %s
 |sin| repeats every %s: k = %s÷%s = %s	|sin| se répète tous les %s : k = %s÷%s = %s
 |w-1| times the centre to corner	|w-1| fois la distance centre-sommet
@@ -21378,7 +21309,6 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 × ⑥0, and use ⑥1	× ⑥0, et utiliser ⑥1
 × ⑥0: ⑥1 = 0, a quadratic in ⑥0	× ⑥0 : ⑥1 = 0, du second degré en ⑥0
 ×%s: mean×%s = %s, variance×%s² = %s	×%s : moyenne×%s = %s, variance×%s² = %s
-×100=%s % of the new amount	×100=%s % du nouveau montant
 ×: the columns of the first must equal the rows of the second	× : le nombre de colonnes de la première doit égaler le nombre de lignes de la seconde
 ÷ cos ⑥0: tan ⑥0 = ⑥1	÷ cos ⑥0 : tan ⑥0 = ⑥1
 ÷ top and bottom by ⑥0	÷ haut et bas par ⑥0
@@ -21503,11 +21433,12 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ∪: P(A or B), neither	∪ : P(A ou B), ni l'un ni l'autre
 ∫  integral	∫  intégrale
 ∫, %s from 	∫, %s de 
-∫r²dθ, from ⑥0 to ⑥1	∫r²dθ, de ⑥0 à ⑥1
 ≠ P(A∩B) = ⑥0: not independent	≠ P(A∩B) = ⑥0 : pas indépendants
 ≤  less than or equal	≤  inférieur ou égal à
 ≤ or ≥\tsolid line	≤ ou ≥\ttrait plein
 ≥  greater than or equal	≥  supérieur ou égal à
+①1②2②mv④2②=①1②2②mu④2②+mgh; the mass cancels	①1②2②mv④2②=①1②2②mu④2②+mgh ; la masse se simplifie
+①dx②dt③ = 0 first at t = ⑥0: x = ⑥1	①dx②dt③ = 0 pour la première fois en t = ⑥0 : x = ⑥1
 ①u₂②u₁③ = ①u₃②u₂③: subtract the powers	①u₂②u₁③ = ①u₃②u₂③ : soustraire les exposants
 ③, put into y	③, mis dans y
 ⑥0 (higher powers left out)	⑥0 (puissances supérieures omises)
@@ -21575,7 +21506,6 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥0 is not whole: ⑥1 values	⑥0 n'est pas entier : ⑥1 valeurs
 ⑥0 is prime	⑥0 est premier
 ⑥0 odd	⑥0 impair
-⑥0 of the ⑥1 values	⑥0 des ⑥1 valeurs
 ⑥0 there	⑥0 là
 ⑥0 values, each times ⑥1	⑥0 valeurs, chacune fois ⑥1
 ⑥0 ≠ ⑥1: then there is no ⑥2 term	⑥0 ≠ ⑥1 : alors il n'y a pas de terme en ⑥2
@@ -21599,4 +21529,5 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥0≥0 (a square root), so no solution	⑥0≥0 (racine carrée), donc pas de solution
 ⑥0≥0 for every x, so no solution	⑥0≥0 pour tout x, donc pas de solution
 ⑥0≥0, so no solution	⑥0≥0, donc pas de solution
+⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ a pour reste ⑥2 dans la division par ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, donc il glisse d'abord, sans basculer
