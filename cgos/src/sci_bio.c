@@ -2119,7 +2119,7 @@ static sci_form_t const mols[] = {
             FOR_OCR "Q\xe5\xd1\xe5\xd0=R\xe5\xd2/R\xe5\xd1 for a rise of 10 " DEG ": leave both temperatures empty. Fill them in when they are not 10 " DEG " apart.|The two rates are in the same unit."),
     SCI_FORM("pH of a Solution", "ph hydrogen ion concentration acid log enzyme buffer h", ph_f, ph_e, .note = "pH=-log[H\xe5\xcb], [H\xe5\xcb] in mol dm" S_3 ".|Another: to compare two solutions."),
     SCI_FORM("Rf Value", "rf chromatography pigment amino acid spot origin solvent front distance moved" FOR_NEW "solute", rf_f, sci_rf_e, .calc = sci_rf, .note = "Both distances from the origin, to the middle of the spot."),
-    SCI_FORM(FOR_NEW "Calibration Line", "calibration curve line colorimeter absorbance transmission unknown concentration best fit read off" FOR_EDX "beetroot permeability", calib_f, calib_e, .calc = calibration, .sync = calib_sync,
+    SCI_FORM(FOR_NEW "Calibration Line", "calibration curve line colorimeter absorbance transmission unknown concentration best fit read off beetroot permeability", calib_f, calib_e, .calc = calibration, .sync = calib_sync,
         .note = "Read two points from the line you drew, far apart, not two of the measured points.|Then the reading of the sample gives its concentration, or a concentration its reading.|The best line through many points: Statistics, Regression."),
     SCI_FORM(FOR_EDX "Vitamin C, DCPIP", "vitamin c dcpip titration ascorbic acid fruit juice standard decolourise core practical", vitc_f, vitc_e,
         .note = "Biology A.|The same volume of DCPIP each time: it takes the same mass of vitamin C to decolourise it.|So c(juice)" S_X "V(juice)=c(standard)" S_X "V(standard): the less juice is needed, the more vitamin C is in it."),

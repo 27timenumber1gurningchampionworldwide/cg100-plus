@@ -22414,3 +22414,218 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resuelve
 ⑥0≥0, so no solution	⑥0≥0, así que no hay solución
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ da resto ⑥2 al dividir entre ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, así que desliza primero, sin volcar
+Critical value given	Valor crítico dado
+Significant at the %s level: %s % confidence	Significativo al nivel %s: confianza del %s %
+(or 10 °C apart)	(o 10 °C entre sí)
+Both temperatures, or neither	Ambas temperaturas, o ninguna
+!No temperatures: the rates are taken as 10 °C apart	!Sin temperaturas: las tasas se toman con 10 °C de diferencia
+Moved by solute	Recorrido del soluto
+Moved by solvent	Recorrido disolvente
+(on the line)	(en la recta)
+Reading at point 1	Lectura en el punto 1
+Reading at point 2	Lectura en el punto 2
+Reading of the sample	Lectura de la muestra
+The two readings are the same	Las dos lecturas son iguales
+Standard: conc	Patrón: conc
+Standard: volume used	Patrón: volumen
+Juice: volume used	Zumo: volumen
+Juice: conc	Zumo: conc
+Volume of the drink	Volumen de la bebida
+Vitamin C in it	Vitamina C en ella
+Size of real object	Tamaño del objeto real
+or square: its side	o cuadrado: su lado
+Depth of the square	Profundidad
+Cells in original	Células, original
+Osmotic potential π	Potencial osmótico π
+Osmotic potential	Potencial osmótico
+Turgor pressure P	Presión de turgencia P
+The osmotic potential would be over 0	El potencial osmótico sería mayor que 0
+!Over 0: is a minus missing?	!Mayor que 0: ¿falta un menos?
+Each row needs the start and the end	Cada fila necesita el inicio y el final
+A mass or length	Una masa o longitud
+No change: the solution and the tissue have the same water potential	Sin cambio: la disolución y el tejido tienen el mismo potencial hídrico
+Mass that breaks it	Masa de rotura
+Gravity g	Gravedad g
+Force that breaks it	Fuerza de rotura
+Fibres side by side	Fibras en paralelo
+Fibres counted: %s	Fibras contadas: %s
+Diameter of a fibre	Diámetro de una fibra
+Area of one fibre	Sección de una fibra
+Tensile strength	Resist. tracción
+the rate	la tasa
+how many times faster	cuántas veces
+Conc. difference	Diferencia de conc.
+Diffusion constant	Constante de difusión
+Rate of diffusion	Tasa de difusión
+Area: times	Superficie: veces
+(empty: the same)	(vacío: igual)
+Difference: times	Diferencia: veces
+Thickness: times	Espesor: veces
+(half: 0.5)	(mitad: 0.5)
+Rate: times	Tasa: veces
+Fill in what changes, and how many times	Rellene lo que cambia, y cuántas veces
+Fill in 1 for what stays the same	Rellene 1 para lo que no cambia
+Left empty: taken as unchanged	Vacío: se toma sin cambio
+Body mass index, BMI	Índice de masa, IMC
+Waist	Cintura
+Hip	Cadera
+Waist-to-hip ratio	Índice cintura/cadera
+waist/hip	cintura/cadera
+Minute ventilation	Ventilación/min
+Ventilation rate	Ventilación
+Simpson's Index, D	Índice de Simpson, D
+Species richness	Riqueza de especies
+Species richness: %s species	Riqueza de especies: %s especies
+Their shares: %s %	Sus partes: %s %
+Evenness: the more alike the shares, the more even the community	Uniformidad: cuanto más parecidas las partes, más uniforme es la comunidad
+Near 1: a high diversity; near 0: a low one	Cerca de 1: diversidad alta; cerca de 0: baja
+Polymorphic gene loci	Loci polimórficos
+Heterozygotes	Heterocigotos
+All gene loci	Todos los loci
+Individuals in all	Individuos en total
+Genetic diversity	Diversidad genética
+Heterozygosity index	Índice heterocigosidad
+It can't be more than all of them	No puede ser más que el total
+Mean\xe5\xbeSD: %s\xe5\xbe%s	Media\xe5\xbeSD: %s\xe5\xbe%s
+Mean\xe5\xbe1 SD: %s to %s (about 68 % of the data)	Media\xe5\xbe1 SD: de %s a %s (cerca del 68 % de los datos)
+Mean\xe5\xbe1.96 SD: %s to %s (95 % of the data)	Media\xe5\xbe1.96 SD: de %s a %s (95 % de los datos)
+Mean\xe5\xbe2 SD: %s to %s (about 95 % of the data)	Media\xe5\xbe2 SD: de %s a %s (cerca del 95 % de los datos)
+1 SD, bars of 1 SD	1 SD, barras de 1 SD
+The bars overlap: there is no significant difference between the means	Las barras se solapan: no hay diferencia significativa entre las medias
+The bars do not overlap: there is a significant difference between the means	Las barras no se solapan: hay una diferencia significativa entre las medias
+Values are	Los valores son
+Biomass intake	Biomasa ingerida
+Biomass transferred	Biomasa transferida
+Biomass lost	Biomasa perdida
+(below)	(debajo)
+(above)	(encima)
+CO₂ produced	CO₂ producido
+O₂ consumed	O₂ consumido
+neither is dominant	ninguno es dominante
+Recombinants counted	Recombinantes contados
+All the offspring	Todos los descendientes
+Recombinants, %	Recombinantes, %
+Fill in the recombinants and all the offspring	Rellene los recombinantes y todos los descendientes
+Recombinants are 50 % at most: the parental types are the common ones	Los recombinantes son el 50 % como máximo: los tipos parentales son los comunes
+Gametes of parent %d: %s	Gametos, progenitor %d: %s
+No crossing over: the two genes stay together	Sin entrecruzamiento: los dos genes siguen juntos
+Crossing over between the genes makes the recombinants	El entrecruzamiento entre los genes da los recombinantes
+Expected %s: %s %×%s=%s	Esperados %s: %s %×%s=%s
+First sample, S₁	Primera muestra, S₁
+Second sample, S₂	Segunda muestra, S₂
+Marked in it, R	Marcados en ella, R
+numbers, absorbance	números, absorbancia
+already log₁₀	ya en log₁₀
+log₁₀ at the start	log₁₀ al inicio
+log₁₀ at the end	log₁₀ al final
+Generation time	Tiempo de generación
+log₁₀ of 2	log₁₀ de 2
+Generation time T=①1②k②=①1②%s②=%s %s	Tiempo de generación T=①1②k②=①1②%s②=%s %s
+The number doesn't grow: there is no generation time	El número no crece: no hay tiempo de generación
+The groups are	Los grupos son
+There is no difference between the observed and the expected numbers	No hay diferencia entre los números observados y los esperados
+There is no difference between the two means	No hay diferencia entre las dos medias
+The mean of the differences is zero	La media de las diferencias es cero
+Chi-Squared Test	Test chi²
+ (given)	 (dado)
+ from the ratio	 según la proporción
+Null hypothesis: there is no difference between the observed numbers and those expected%s	Hipótesis nula: no hay diferencia entre los números observados y los esperados%s
+Null hypothesis: there is no difference between observed and expected	Hipótesis nula: no hay diferencia entre observados y esperados
+Mean A	Media A
+Mean B	Media B
+Number in A	Número en A
+Number in B	Número en B
+Null hypothesis: there is no difference between the means	Hipótesis nula: no hay diferencia entre las medias
+Group %s: mean=%s, SD=%s, n=%s	Grupo %s: media=%s, SD=%s, n=%s
+t=①difference of means②③①SDA²②nA②+①SDB²②nB②②②=①%s②%s②=%s	t=①diferencia de medias②③①SDA²②nA②+①SDB²②nB②②②=①%s②%s②=%s
+Degrees of freedom=(%s-1)+(%s-1)	Grados de libertad=(%s-1)+(%s-1)
+Size of the effect: the mean of group %s is %s greater	Tamaño del efecto: la media del grupo %s es mayor en %s
+Null hypothesis: the mean of the differences is zero	Hipótesis nula: la media de las diferencias es cero
+Size of the effect: the %s is %s greater on average	Tamaño del efecto: %s, mayor en %s de media
+Spearman's rank needs 4 pairs or more	Los rangos de Spearman necesitan 4 pares o más
+It goes from 5 to 60 pairs	Va de 5 a 60 pares
+It goes from 4 to 60 pairs	Va de 4 a 60 pares
+Not in Spearman's table	No está en la tabla de Spearman
+It has 10 %, 5 %, 2 % and 1 %	Tiene 10 %, 5 %, 2 % y 1 %
+4 pairs or more, a row each	4 pares o más, una fila cada uno
+Rank each variable, the highest 1%s:	Ordene cada variable, la mayor 1%s:
+%s and %s: ranks %s and %s, d=%s, d²=%s	%s y %s: rangos %s y %s, d=%s, d²=%s
+Class: from	Clase: desde
+Class: to	Clase: hasta
+Class width	Anchura de clase
+Readings counted: %s (a difference has 2)	Lecturas: %s (2 en una diferencia)
+Q₁₀=rate at (t+10) °C/rate at t °C: leave both temperatures empty. Fill them in when they are not 10 °C apart	Q₁₀=tasa a (t+10) °C/tasa a t °C: deje vacías ambas temperaturas. Rellénelas si no difieren en 10 °C
+Q₁₀=R₂/R₁ for a rise of 10 °C: leave both temperatures empty. Fill them in when they are not 10 °C apart	Q₁₀=R₂/R₁ para un aumento de 10 °C: deje vacías ambas temperaturas. Rellénelas si no difieren en 10 °C
+Calibration Line	Recta de calibrado
+Read two points from the line you drew, far apart, not two of the measured points	Lea dos puntos de la recta trazada, alejados, no dos de los puntos medidos
+Then the reading of the sample gives its concentration, or a concentration its reading	Luego la lectura de la muestra da su concentración, o una concentración su lectura
+The best line through many points: Statistics, Regression	La mejor recta por muchos puntos: Estadística, Regresión
+Vitamin C, DCPIP	Vitamina C, DCPIP
+The same volume of DCPIP each time: it takes the same mass of vitamin C to decolourise it	El mismo volumen de DCPIP cada vez: hace falta la misma masa de vitamina C para decolorarlo
+So c(juice)×V(juice)=c(standard)×V(standard): the less juice is needed, the more vitamin C is in it	Así c(zumo)×V(zumo)=c(patrón)×V(patrón): cuanto menos zumo hace falta, más vitamina C tiene
+Magnification=size of image/size of real object	Aumento=tamaño de la imagen/tamaño del objeto real
+A quick check: one eyepiece division is about 100 μm divided by the magnification of the objective	Comprobación rápida: una división del ocular es unos 100 μm divididos por el aumento del objetivo
+Mitotic index: the cells in mitosis out of all the cells counted, as a % or from 0 to 1	Índice mitótico: las células en mitosis de entre todas las contadas, en % o de 0 a 1
+A haemocytometer: the mean count in one square, its side (1, 0.2 or 0.05 mm) and the depth, 0.1 mm	Un hemocitómetro: el recuento medio en un cuadrado, su lado (1, 0.2 o 0.05 mm) y la profundidad, 0.1 mm
+Colonies: each one grew from one cell (CFU), each clear spot from one virus (PFU)	Colonias: cada una creció de una célula (CFU), cada calva clara de un virus (PFU)
+ψ=P+π: turgor pressure and osmotic potential. Other books call them pressure potential and solute potential	ψ=P+π: presión de turgencia y potencial osmótico. Otros libros los llaman potencial de presión y potencial de soluto
+Plasmolysed, or in a beaker: P=0. Fully turgid in water: ψ=0	Plasmolizada, o en un vaso: P=0. Plena turgencia en agua: ψ=0
+A row for each solution, the lowest concentration first. Masses or lengths	Una fila por disolución, primero la concentración menor. Masas o longitudes
+Tensile Strength	Resist. a tracción
+Tensile strength=force that breaks it/cross-sectional area	Resistencia a tracción=fuerza de rotura/área de la sección
+Force=mass×g. The area of a round fibre is π×radius²	Fuerza=masa×g. El área de una fibra redonda es π×radio²
+Fick's Law	Ley de Fick
+The rate of diffusion is proportional to surface area×concentration difference/thickness	La tasa de difusión es proporcional a superficie×diferencia de concentración/espesor
+Diffusion constant: 1 if the question gives none	Constante de difusión: 1 si la pregunta no da ninguna
+How many times faster: 2 for twice, 0.5 for half	Cuántas veces más rápida: 2 para el doble, 0.5 para la mitad
+BMI, Waist-to-Hip	IMC, cintura/cadera
+BMI=mass in kg/(height in m)²	IMC=masa en kg/(altura en m)²
+Waist and hip in the same unit: their ratio has none	Cintura y cadera en la misma unidad: su cociente no tiene
+Fill in one of the two, or both	Rellene uno de los dos, o ambos
+Minute Ventilation	Ventilación/minuto
+Minute ventilation=tidal volume×breathing rate. Both can be read from a spirometer trace	Ventilación por minuto=volumen corriente×frecuencia respiratoria. Ambos se leen en un trazado de espirómetro
+Ventilation rate=tidal volume×breathing rate	Tasa de ventilación=volumen corriente×frecuencia respiratoria
+From a spirometer trace: the tidal volume is the height of a normal breath, the vital capacity the height of the deepest one	En un trazado de espirómetro: el volumen corriente es la altura de una respiración normal, la capacidad vital la de la más profunda
+Simpson's Index	Índice de Simpson
+Edexcel's formula is the first. Use the one that the question gives	La fórmula de Edexcel es la primera. Use la que dé la pregunta
+OCR's formula is D=1-Σ(n/N)². Use the one that the question gives	La fórmula de OCR es D=1-Σ(n/N)². Use la que dé la pregunta
+Species richness: the number of species	Riqueza de especies: el número de especies
+Species richness: the number of species. Species evenness: how alike their numbers are	Riqueza de especies: el número de especies. Uniformidad: lo parecidos que son sus números
+Genetic Diversity	Diversidad genética
+Heterozygosity Index	Índ. heterocigosidad
+Heterozygosity	Heterocigosidad
+The proportion of polymorphic gene loci: those with more than one allele, out of all the loci	La proporción de loci polimórficos: los que tienen más de un alelo, de entre todos los loci
+H=heterozygotes/all the individuals in the population	H=heterocigotos/todos los individuos de la población
+1 SD each way has about 68 % of the data, 1.96 SD has 95 %	1 SD a cada lado tiene cerca del 68 % de los datos, 1.96 SD el 95 %
+Trophic Efficiency	Eficiencia trófica
+Any unit, the same for all: kJ stands for kJ m⁻² year⁻¹ too, g for g m⁻² year⁻¹	Cualquier unidad, la misma para todos: kJ vale también por kJ m⁻² año⁻¹, g por g m⁻² año⁻¹
+What one trophic level passes on, out of what it had or took in	Lo que un nivel trófico transmite, de lo que tenía o ingirió
+Only genes that are not linked. On the same chromosome: Linked Genes	Solo genes no ligados. En el mismo cromosoma: Genes ligados
+Codominant alleles, incomplete dominance: neither is dominant, so Aa has a phenotype of its own	Alelos codominantes, dominancia incompleta: ninguno es dominante, así que Aa tiene su propio fenotipo
+Linked Genes	Genes ligados
+Two genes on the same chromosome (not a sex chromosome). Each parent: the alleles on its two chromosomes	Dos genes en el mismo cromosoma (no sexual). Cada progenitor: los alelos en sus dos cromosomas
+Recombinants: the offspring with a new combination. Their % is recombinants/all offspring, from a test cross	Recombinantes: los descendientes con una combinación nueva. Su % es recombinantes/todos los descendientes, de un cruce de prueba
+A and B are dominant	A y B son dominantes
+Lincoln Index	Índice de Lincoln
+S₁: all that were caught and marked the first time	S₁: todos los capturados y marcados la primera vez
+S₂: all that were caught the second time, the marked ones too	S₂: todos los capturados la segunda vez, también los marcados
+R: the marked ones among those	R: los marcados entre esos
+Each division doubles the number: Nt=N₀×2ₙ	Cada división duplica el número: Nt=N₀×2ₙ
+Each division doubles the number: N=N₀×2ₙ	Cada división duplica el número: N=N₀×2ₙ
+k is the number of generations in an hour (or the unit of time you choose): k=(log₁₀Nt-log₁₀N₀)/(0.301×t)	k es el número de generaciones en una hora (o la unidad de tiempo elegida): k=(log₁₀Nt-log₁₀N₀)/(0.301×t)
+Generation time: T=1/k	Tiempo de generación: T=1/k
+Take both values from the straight part of the log graph	Tome ambos valores de la parte recta del gráfico log
+Degrees of freedom: (n1-1)+(n2-1)	Grados de libertad: (n1-1)+(n2-1)
+Degrees of freedom: nA+nB-2	Grados de libertad: nA+nB-2
+5 to 26 pairs	De 5 a 26 pares
+4 to 26 pairs	De 4 a 26 pares
+The highest value is rank 1. Equal values share the mean of their ranks	El valor más alto es el rango 1. Los valores iguales toman la media de sus rangos
+Percentage yield: actual yield/theoretical yield	Rendimiento en %: rendimiento real/rendimiento teórico
+Risk: the cases out of all the people	Riesgo: los casos entre todas las personas
+Species frequency: quadrats with the species out of all the quadrats. Percentage cover: points or squares that hit it out of all	Frecuencia de una especie: cuadrados con ella entre todos. Cobertura en %: puntos o cuadros que la tocan entre todos
+Histogram: Density	Histograma: densidad
+Classes that are not equally wide: the height of a bar is its frequency density, frequency/class width	Clases de distinta anchura: la altura de una barra es su densidad, frecuencia/anchura de clase
+The area of a bar is its frequency	El área de una barra es su frecuencia
+One bar at a time	Una barra cada vez
+Uncertainty of one reading: half a division of a scale (a whole one is accepted too), or 1 in the last digit of a display	Incertidumbre de una lectura: media división de una escala (también se acepta una entera), o 1 en la última cifra de una pantalla
+A difference (start and end) has 2 readings	Una diferencia (inicio y final) tiene 2 lecturas

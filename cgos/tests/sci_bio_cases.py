@@ -696,6 +696,22 @@ CASES += [
  ('Which Test?', 'The data are=2 measured; Values in all=15', {'Statistical test': 'Correlation coefficient (rs)'}, dict(board=['Edexcel', 'OCR'], work=["Use the form: Spearman's Rank"])),
 ]
 # a question's words, and a form that they must find
+# what a student of that board would type: it finds the form with the board's names
+BOARD_WORDS = {
+  'Edexcel': {'calibration': 'Calibration Line', 'beetroot': 'Calibration Line', 'recombinant': 'Linked Genes', 'linkage': 'Linked Genes', 'crossing over': 'Linked Genes',
+    'frequency density': 'Histogram: Density', 'percentage error': 'Percentage Error', 'burette': 'Percentage Error', 'haemocytometer': 'Counting Cells', 'graticule': 'Eyepiece Graticule',
+    'null hypothesis': 'Which Test?', 'minute ventilation': 'Minute Ventilation', 'tidal volume': 'Minute Ventilation', 'turgor pressure': 'Water Potential',
+    'osmotic potential': 'Water Potential', 'plasmolysed': 'Water Potential', 'heterozygosity': 'Heterozygosity Index', 'bmi': 'BMI, Waist-to-Hip', 'waist': 'BMI, Waist-to-Hip',
+    'tensile': 'Tensile Strength', 'plant fibres': 'Tensile Strength', 'dcpip': 'Vitamin C, DCPIP', 'vitamin c': 'Vitamin C, DCPIP', 'fick': "Fick's Law", 'rate of diffusion': "Fick's Law",
+    'generation time': 'Growth Rate Constant', 'lincoln': 'Lincoln Index', 'capture': 'Lincoln Index', 'incomplete dominance': 'Genetic Cross', 'trophic': 'Trophic Efficiency',
+    'index of diversity': 'Index of Diversity', 'percentage yield': 'Percentage'},
+  'OCR': {'calibration': 'Calibration Line', 'beetroot': 'Calibration Line', 'recombinant': 'Linked Genes', 'linkage': 'Linked Genes', 'crossing over': 'Linked Genes',
+    'frequency density': 'Histogram: Density', 'percentage error': 'Percentage Error', 'burette': 'Percentage Error', 'haemocytometer': 'Counting Cells', 'graticule': 'Eyepiece Graticule',
+    'null hypothesis': 'Which Test?', 'polymorphic': 'Genetic Diversity', 'gene loci': 'Genetic Diversity', 'simpson': "Simpson's Index", 'evenness': "Simpson's Index",
+    'species richness': "Simpson's Index", 'spirometer': 'Ventilation Rate', 'vital capacity': 'Ventilation Rate', 'compensation point': 'Gradient, y=mx+c',
+    'transfer efficiency': 'Transfer Efficiency', 'biomass': 'Transfer Efficiency', 'chi squared': 'Chi-Squared Test', 'colony forming': 'Counting Cells',
+    'index of diversity': "Simpson's Index"},
+}
 WORDS = {'pcr': 'PCR: Copies of DNA', 'amplified': 'PCR: Copies of DNA', 'polymerase chain reaction': 'PCR: Copies of DNA', 'cycles': 'PCR: Copies of DNA', 'copies': 'PCR: Copies of DNA',
  'sarcomere': 'Total of Many', 'myofibril': 'Total of Many', 'viable': 'Total of Many', 'seeds': 'Total of Many', 'total mass': 'Total of Many', 'ejection': 'Ejection Fraction',
  'proportional': 'In Proportion', 'restriction': 'Restriction Fragments', 'fragments': 'Restriction Fragments', 'plasmid': 'Restriction Fragments', 'surviving': '% of a % of a %',

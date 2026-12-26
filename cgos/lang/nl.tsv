@@ -22238,3 +22238,218 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 ⑥0≥0, so no solution	⑥0≥0, dus geen oplossing
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ heeft rest ⑥2 bij deling door ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, dus het glijdt eerst, zonder te kantelen
+Critical value given	Gegeven kritieke waarde
+Significant at the %s level: %s % confidence	Significant op niveau %s: betrouwbaarheid %s %
+(or 10 °C apart)	(of 10 °C verschil)
+Both temperatures, or neither	Beide temperaturen, of geen van beide
+!No temperatures: the rates are taken as 10 °C apart	!Geen temperaturen: de snelheden worden 10 °C uit elkaar genomen
+Moved by solute	Afstand opgel. stof
+Moved by solvent	Afstand oplosmiddel
+(on the line)	(op de lijn)
+Reading at point 1	Aflezing bij punt 1
+Reading at point 2	Aflezing bij punt 2
+Reading of the sample	Aflezing van monster
+The two readings are the same	De twee aflezingen zijn gelijk
+Standard: conc	Standaard: conc
+Standard: volume used	Standaard: volume
+Juice: volume used	Sap: volume
+Juice: conc	Sap: conc
+Volume of the drink	Volume van de drank
+Vitamin C in it	Vitamine C erin
+Size of real object	Grootte echt voorwerp
+or square: its side	of vierkant: zijde
+Depth of the square	Diepte van vierkant
+Cells in original	Cellen, origineel
+Osmotic potential π	Osmotische potentiaal π
+Osmotic potential	Osmotische potentiaal
+Turgor pressure P	Turgordruk P
+The osmotic potential would be over 0	De osmotische potentiaal zou boven 0 zijn
+!Over 0: is a minus missing?	!Boven 0: ontbreekt er een min?
+Each row needs the start and the end	Elke rij heeft het begin en het einde nodig
+A mass or length	Een massa of lengte
+No change: the solution and the tissue have the same water potential	Geen verandering: de oplossing en het weefsel hebben dezelfde waterpotentiaal
+Mass that breaks it	Massa bij breuk
+Gravity g	Zwaartekracht g
+Force that breaks it	Kracht bij breuk
+Fibres side by side	Vezels naast elkaar
+Fibres counted: %s	Getelde vezels: %s
+Diameter of a fibre	Diameter van een vezel
+Area of one fibre	Doorsnede van een vezel
+Tensile strength	Treksterkte
+the rate	de snelheid
+how many times faster	hoeveel keer
+Conc. difference	Conc.verschil
+Diffusion constant	Diffusieconstante
+Rate of diffusion	Diffusiesnelheid
+Area: times	Oppervlakte: keer
+(empty: the same)	(leeg: gelijk)
+Difference: times	Verschil: keer
+Thickness: times	Dikte: keer
+(half: 0.5)	(helft: 0.5)
+Rate: times	Snelheid: keer
+Fill in what changes, and how many times	Vul in wat verandert, en hoeveel keer
+Fill in 1 for what stays the same	Vul 1 in voor wat gelijk blijft
+Left empty: taken as unchanged	Leeg gelaten: als onveranderd genomen
+Body mass index, BMI	Body-mass index, BMI
+Waist	Taille
+Hip	Heup
+Waist-to-hip ratio	Taille-heupverhouding
+waist/hip	taille/heup
+Minute ventilation	Ademminuutvolume
+Ventilation rate	Ventilatie
+Simpson's Index, D	Simpsonindex, D
+Species richness	Soortenrijkdom
+Species richness: %s species	Soortenrijkdom: %s soorten
+Their shares: %s %	Hun aandelen: %s %
+Evenness: the more alike the shares, the more even the community	Gelijkmatigheid: hoe meer de aandelen op elkaar lijken, hoe gelijkmatiger de gemeenschap
+Near 1: a high diversity; near 0: a low one	Bij 1: een hoge diversiteit; bij 0: een lage
+Polymorphic gene loci	Polymorfe loci
+Heterozygotes	Heterozygoten
+All gene loci	Alle loci
+Individuals in all	Individuen in totaal
+Genetic diversity	Genetische diversiteit
+Heterozygosity index	Heterozygotie-index
+It can't be more than all of them	Het kan niet meer zijn dan het totaal
+Mean\xe5\xbeSD: %s\xe5\xbe%s	Gemiddelde\xe5\xbeSD: %s\xe5\xbe%s
+Mean\xe5\xbe1 SD: %s to %s (about 68 % of the data)	Gemiddelde\xe5\xbe1 SD: %s tot %s (ongeveer 68 % van de gegevens)
+Mean\xe5\xbe1.96 SD: %s to %s (95 % of the data)	Gemiddelde\xe5\xbe1.96 SD: %s tot %s (95 % van de gegevens)
+Mean\xe5\xbe2 SD: %s to %s (about 95 % of the data)	Gemiddelde\xe5\xbe2 SD: %s tot %s (ongeveer 95 % van de gegevens)
+1 SD, bars of 1 SD	1 SD, balken van 1 SD
+The bars overlap: there is no significant difference between the means	De balken overlappen: er is geen significant verschil tussen de gemiddelden
+The bars do not overlap: there is a significant difference between the means	De balken overlappen niet: er is een significant verschil tussen de gemiddelden
+Values are	Waarden zijn
+Biomass intake	Opgenomen biomassa
+Biomass transferred	Overgedragen biomassa
+Biomass lost	Biomassaverlies
+(below)	(onder)
+(above)	(boven)
+CO₂ produced	Geproduceerd CO₂
+O₂ consumed	Verbruikt O₂
+neither is dominant	geen is dominant
+Recombinants counted	Getelde recombinanten
+All the offspring	Alle nakomelingen
+Recombinants, %	Recombinanten, %
+Fill in the recombinants and all the offspring	Vul de recombinanten en alle nakomelingen in
+Recombinants are 50 % at most: the parental types are the common ones	Recombinanten zijn hoogstens 50 %: de oudertypen komen het meest voor
+Gametes of parent %d: %s	Gameten, ouder %d: %s
+No crossing over: the two genes stay together	Geen crossing-over: de twee genen blijven samen
+Crossing over between the genes makes the recombinants	Crossing-over tussen de genen geeft de recombinanten
+Expected %s: %s %×%s=%s	Verwacht %s: %s %×%s=%s
+First sample, S₁	Eerste monster, S₁
+Second sample, S₂	Tweede monster, S₂
+Marked in it, R	Gemerkt daarin, R
+numbers, absorbance	aantallen, extinctie
+already log₁₀	al in log₁₀
+log₁₀ at the start	log₁₀ aan het begin
+log₁₀ at the end	log₁₀ aan het eind
+Generation time	Generatietijd
+log₁₀ of 2	log₁₀ van 2
+Generation time T=①1②k②=①1②%s②=%s %s	Generatietijd T=①1②k②=①1②%s②=%s %s
+The number doesn't grow: there is no generation time	Het aantal groeit niet: er is geen generatietijd
+The groups are	De groepen zijn
+There is no difference between the observed and the expected numbers	Er is geen verschil tussen de waargenomen en de verwachte aantallen
+There is no difference between the two means	Er is geen verschil tussen de twee gemiddelden
+The mean of the differences is zero	Het gemiddelde van de verschillen is nul
+Chi-Squared Test	Chi²-toets
+ (given)	 (gegeven)
+ from the ratio	 volgens de verhouding
+Null hypothesis: there is no difference between the observed numbers and those expected%s	Nulhypothese: er is geen verschil tussen de waargenomen en de verwachte aantallen%s
+Null hypothesis: there is no difference between observed and expected	Nulhypothese: er is geen verschil tussen waargenomen en verwacht
+Mean A	Gemiddelde A
+Mean B	Gemiddelde B
+Number in A	Aantal in A
+Number in B	Aantal in B
+Null hypothesis: there is no difference between the means	Nulhypothese: er is geen verschil tussen de gemiddelden
+Group %s: mean=%s, SD=%s, n=%s	Groep %s: gemiddelde=%s, SD=%s, n=%s
+t=①difference of means②③①SDA²②nA②+①SDB²②nB②②②=①%s②%s②=%s	t=①verschil gemiddelden②③①SDA²②nA②+①SDB²②nB②②②=①%s②%s②=%s
+Degrees of freedom=(%s-1)+(%s-1)	Vrijheidsgraden=(%s-1)+(%s-1)
+Size of the effect: the mean of group %s is %s greater	Grootte van het effect: het gemiddelde van groep %s is %s groter
+Null hypothesis: the mean of the differences is zero	Nulhypothese: het gemiddelde van de verschillen is nul
+Size of the effect: the %s is %s greater on average	Grootte van het effect: %s, gemiddeld %s groter
+Spearman's rank needs 4 pairs or more	Spearmans rangcorrelatie heeft 4 paren of meer nodig
+It goes from 5 to 60 pairs	Die loopt van 5 tot 60 paren
+It goes from 4 to 60 pairs	Die loopt van 4 tot 60 paren
+Not in Spearman's table	Niet in de tabel van Spearman
+It has 10 %, 5 %, 2 % and 1 %	Die heeft 10 %, 5 %, 2 % en 1 %
+4 pairs or more, a row each	4 paren of meer, elk een rij
+Rank each variable, the highest 1%s:	Rangschik elke variabele, de grootste 1%s:
+%s and %s: ranks %s and %s, d=%s, d²=%s	%s en %s: rangen %s en %s, d=%s, d²=%s
+Class: from	Klasse: van
+Class: to	Klasse: tot
+Class width	Klassenbreedte
+Readings counted: %s (a difference has 2)	Aflezingen: %s (2 bij een verschil)
+Q₁₀=rate at (t+10) °C/rate at t °C: leave both temperatures empty. Fill them in when they are not 10 °C apart	Q₁₀=snelheid bij (t+10) °C/snelheid bij t °C: laat beide temperaturen leeg. Vul ze in als ze niet 10 °C verschillen
+Q₁₀=R₂/R₁ for a rise of 10 °C: leave both temperatures empty. Fill them in when they are not 10 °C apart	Q₁₀=R₂/R₁ voor een stijging van 10 °C: laat beide temperaturen leeg. Vul ze in als ze niet 10 °C verschillen
+Calibration Line	IJklijn
+Read two points from the line you drew, far apart, not two of the measured points	Lees twee punten van de getekende lijn af, ver uit elkaar, niet twee van de meetpunten
+Then the reading of the sample gives its concentration, or a concentration its reading	Dan geeft de aflezing van het monster zijn concentratie, of een concentratie haar aflezing
+The best line through many points: Statistics, Regression	De beste lijn door veel punten: Statistiek, Regressie
+Vitamin C, DCPIP	Vitamine C, DCPIP
+The same volume of DCPIP each time: it takes the same mass of vitamin C to decolourise it	Elke keer hetzelfde volume DCPIP: er is dezelfde massa vitamine C nodig om het te ontkleuren
+So c(juice)×V(juice)=c(standard)×V(standard): the less juice is needed, the more vitamin C is in it	Dus c(sap)×V(sap)=c(standaard)×V(standaard): hoe minder sap er nodig is, hoe meer vitamine C erin zit
+Magnification=size of image/size of real object	Vergroting=grootte van het beeld/grootte van het echte voorwerp
+A quick check: one eyepiece division is about 100 μm divided by the magnification of the objective	Snelle controle: een streepje van het oculair is ongeveer 100 μm gedeeld door de vergroting van het objectief
+Mitotic index: the cells in mitosis out of all the cells counted, as a % or from 0 to 1	Mitose-index: de cellen in mitose van alle getelde cellen, als % of van 0 tot 1
+A haemocytometer: the mean count in one square, its side (1, 0.2 or 0.05 mm) and the depth, 0.1 mm	Een telkamer: het gemiddelde aantal in een vierkant, de zijde (1, 0.2 of 0.05 mm) en de diepte, 0.1 mm
+Colonies: each one grew from one cell (CFU), each clear spot from one virus (PFU)	Kolonies: elke groeide uit één cel (CFU), elke heldere plek uit één virus (PFU)
+ψ=P+π: turgor pressure and osmotic potential. Other books call them pressure potential and solute potential	ψ=P+π: turgordruk en osmotische potentiaal. Andere boeken noemen ze drukpotentiaal en opgelostestofpotentiaal
+Plasmolysed, or in a beaker: P=0. Fully turgid in water: ψ=0	Geplasmolyseerd, of in een bekerglas: P=0. Volledig turgescent in water: ψ=0
+A row for each solution, the lowest concentration first. Masses or lengths	Een rij per oplossing, de laagste concentratie eerst. Massa's of lengtes
+Tensile Strength	Treksterkte
+Tensile strength=force that breaks it/cross-sectional area	Treksterkte=kracht bij breuk/oppervlakte van de doorsnede
+Force=mass×g. The area of a round fibre is π×radius²	Kracht=massa×g. De doorsnede van een ronde vezel is π×straal²
+Fick's Law	Wet van Fick
+The rate of diffusion is proportional to surface area×concentration difference/thickness	De diffusiesnelheid is evenredig met oppervlakte×concentratieverschil/dikte
+Diffusion constant: 1 if the question gives none	Diffusieconstante: 1 als de vraag er geen geeft
+How many times faster: 2 for twice, 0.5 for half	Hoeveel keer sneller: 2 voor het dubbele, 0.5 voor de helft
+BMI, Waist-to-Hip	BMI, taille-heup
+BMI=mass in kg/(height in m)²	BMI=massa in kg/(lengte in m)²
+Waist and hip in the same unit: their ratio has none	Taille en heup in dezelfde eenheid: hun verhouding heeft er geen
+Fill in one of the two, or both	Vul een van de twee in, of beide
+Minute Ventilation	Ademminuutvolume
+Minute ventilation=tidal volume×breathing rate. Both can be read from a spirometer trace	Ademminuutvolume=ademvolume×ademfrequentie. Beide zijn af te lezen van een spirogram
+Ventilation rate=tidal volume×breathing rate	Ventilatiesnelheid=ademvolume×ademfrequentie
+From a spirometer trace: the tidal volume is the height of a normal breath, the vital capacity the height of the deepest one	Op een spirogram: het ademvolume is de hoogte van een gewone ademhaling, de vitale capaciteit die van de diepste
+Simpson's Index	Simpsonindex
+Edexcel's formula is the first. Use the one that the question gives	De formule van Edexcel is de eerste. Gebruik die uit de vraag
+OCR's formula is D=1-Σ(n/N)². Use the one that the question gives	De formule van OCR is D=1-Σ(n/N)². Gebruik die uit de vraag
+Species richness: the number of species	Soortenrijkdom: het aantal soorten
+Species richness: the number of species. Species evenness: how alike their numbers are	Soortenrijkdom: het aantal soorten. Gelijkmatigheid: hoeveel hun aantallen op elkaar lijken
+Genetic Diversity	Genetische diversiteit
+Heterozygosity Index	Heterozygotie-index
+Heterozygosity	Heterozygotie
+The proportion of polymorphic gene loci: those with more than one allele, out of all the loci	Het deel polymorfe loci: die met meer dan één allel, van alle loci
+H=heterozygotes/all the individuals in the population	H=heterozygoten/alle individuen van de populatie
+1 SD each way has about 68 % of the data, 1.96 SD has 95 %	1 SD aan elke kant bevat ongeveer 68 % van de gegevens, 1.96 SD bevat 95 %
+Trophic Efficiency	Trofisch rendement
+Any unit, the same for all: kJ stands for kJ m⁻² year⁻¹ too, g for g m⁻² year⁻¹	Elke eenheid, voor alle dezelfde: kJ staat ook voor kJ m⁻² jaar⁻¹, g voor g m⁻² jaar⁻¹
+What one trophic level passes on, out of what it had or took in	Wat een trofisch niveau doorgeeft, van wat het had of opnam
+Only genes that are not linked. On the same chromosome: Linked Genes	Alleen genen die niet gekoppeld zijn. Op hetzelfde chromosoom: Gekoppelde genen
+Codominant alleles, incomplete dominance: neither is dominant, so Aa has a phenotype of its own	Codominante allelen, onvolledige dominantie: geen is dominant, dus Aa heeft een eigen fenotype
+Linked Genes	Gekoppelde genen
+Two genes on the same chromosome (not a sex chromosome). Each parent: the alleles on its two chromosomes	Twee genen op hetzelfde chromosoom (geen geslachtschromosoom). Elke ouder: de allelen op zijn twee chromosomen
+Recombinants: the offspring with a new combination. Their % is recombinants/all offspring, from a test cross	Recombinanten: de nakomelingen met een nieuwe combinatie. Hun % is recombinanten/alle nakomelingen, uit een testkruising
+A and B are dominant	A en B zijn dominant
+Lincoln Index	Lincoln-index
+S₁: all that were caught and marked the first time	S₁: alle die de eerste keer gevangen en gemerkt zijn
+S₂: all that were caught the second time, the marked ones too	S₂: alle die de tweede keer gevangen zijn, ook de gemerkte
+R: the marked ones among those	R: de gemerkte daarvan
+Each division doubles the number: Nt=N₀×2ₙ	Elke deling verdubbelt het aantal: Nt=N₀×2ₙ
+Each division doubles the number: N=N₀×2ₙ	Elke deling verdubbelt het aantal: N=N₀×2ₙ
+k is the number of generations in an hour (or the unit of time you choose): k=(log₁₀Nt-log₁₀N₀)/(0.301×t)	k is het aantal generaties in een uur (of de gekozen tijdseenheid): k=(log₁₀Nt-log₁₀N₀)/(0.301×t)
+Generation time: T=1/k	Generatietijd: T=1/k
+Take both values from the straight part of the log graph	Neem beide waarden van het rechte deel van de log-grafiek
+Degrees of freedom: (n1-1)+(n2-1)	Vrijheidsgraden: (n1-1)+(n2-1)
+Degrees of freedom: nA+nB-2	Vrijheidsgraden: nA+nB-2
+5 to 26 pairs	5 tot 26 paren
+4 to 26 pairs	4 tot 26 paren
+The highest value is rank 1. Equal values share the mean of their ranks	De hoogste waarde is rang 1. Gelijke waarden krijgen het gemiddelde van hun rangen
+Percentage yield: actual yield/theoretical yield	Opbrengst in %: werkelijke opbrengst/theoretische opbrengst
+Risk: the cases out of all the people	Risico: de gevallen van alle mensen
+Species frequency: quadrats with the species out of all the quadrats. Percentage cover: points or squares that hit it out of all	Frequentie van een soort: kwadranten met de soort van alle kwadranten. Bedekking in %: punten of vakjes die haar raken van alle
+Histogram: Density	Histogram: dichtheid
+Classes that are not equally wide: the height of a bar is its frequency density, frequency/class width	Klassen die niet even breed zijn: de hoogte van een staaf is haar frequentiedichtheid, frequentie/klassenbreedte
+The area of a bar is its frequency	De oppervlakte van een staaf is haar frequentie
+One bar at a time	Eén staaf tegelijk
+Uncertainty of one reading: half a division of a scale (a whole one is accepted too), or 1 in the last digit of a display	Onzekerheid van een aflezing: een halve schaaldeling (een hele mag ook), of 1 in het laatste cijfer van een display
+A difference (start and end) has 2 readings	Een verschil (begin en eind) heeft 2 aflezingen

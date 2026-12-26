@@ -142,7 +142,14 @@ A before: u
 A probability: 0 to 1
 AA: p²N=%s, Aa: 2pqN=%s, aa: q²N=%s
 AB = r÷tan %s+r÷tan %s, r = ⑥0
+AB and AB
+AB and Ab
+AB and aB
+AB and ab
 ABCri
+Ab and Ab
+Ab and aB
+Ab and ab
 Abc
 About: a number
 Abs
@@ -227,6 +234,8 @@ Bias = E(T)-⑥0 = ⑥1
 Big Data
 Bin holds: a number
 Binary: %s
+Biology A
+Biology B
 Bits for a Run: 1 to 32
 Bits for a Value: 1 to 64
 Bits: 1 to 16
@@ -240,6 +249,7 @@ Bottom: ⑥0→0
 C = cos\xe5\xca(⑥0) = ⑥1%s
 CAS  App
 CAS (Experimental)
+CFU cm⁻³
 CG100+ ended
 Called With: numbers
 Capt%d
@@ -567,6 +577,7 @@ P(at least one)=1-(1-p)^n > t
 P(exactly one)=%s+%s=%s
 P(none) = (1-%s)^%s = %s
 P+F−mg sin θ = ma
+PFU cm⁻³
 Particular solution: ⑥0
 Path: y
 Percentage: %s×100=%s %
@@ -863,7 +874,10 @@ a and b: numbers
 a sin x+b cos x
 a title for each group
 a(max)
+aB and aB
+aB and ab
 aaB-
+ab and ab
 abC
 abY1
 abc.Z9 _-.txtmdcsvpngjpegbmppdf
@@ -883,10 +897,13 @@ b = r√(Syy÷Sxx) = %s×√(%s÷%s) = %s
 background=#081828
 bash-zip
 battery %d, then %d; state %d\n
+best fit
+biomass intake transfer efficiency
 bit s⁻¹
 bit/s
 brightness magnitude ratio brighter dimmer star intensity
 c(base)
+capture index
 cdZ2
 cg-start
 cg-wake
@@ -896,6 +913,7 @@ checks need
 circle circumference area radius diameter perimeter semicircle
 circle tangent equation radius centre origin x²+y² point on crosses axis gradient at
 cm³ min⁻¹
+compensation point
 cos %s
 cos %s=
 cos %s°
@@ -978,6 +996,7 @@ du/d@=cos(@), dv/d@=-sin(@)
 effective biological physical half life tracer
 entropy change absolute s standard entropy
 eulerian semi-eulerian hamiltonian planar graph simple-connected kuratowski ore theorem bipartite complement adjacency matrix degree vertex vertices edges faces simple connected tree k5 k3,3 subdivision
+extrapolate predict
 f'(x) = lim (h→0) (⑥0) = ⑥1
 fill in nth term: n
 fog
@@ -987,6 +1006,7 @@ g dm⁻³, ppm, %
 g min⁻¹
 g mol⁻¹
 gas volume molar 24 room temperature rtp
+generation time doubling absorbance culture
 giac: %s
 github.com/PointOfPressure/cg100-plus
 github.com/PointOfPressure/gint-cu
@@ -997,12 +1017,15 @@ gradient = ⑥0
 handshaking lemma complete graph kn km,n k6 bipartite tree degree sequence number of edges hamiltonian cycles
 hcNer
 hess law enthalpy change combustion cycle reaction
+heterozygosity index heterozygotes heterozygous population
 hs_board_rows: codes
 hs_board_words: the lines' boards
 https://wes.casio.com/calc/cg/?q
 i part=p
 icbi @%0
 impulses s⁻¹
+incomplete dominance
+index of diversity species evenness
 integrate( parea( ∫(
 j part=q
 kJ K⁻¹ mol⁻¹
@@ -1018,6 +1041,8 @@ log
 log b=(log y2-log y1)/(x2-x1), b
 log b=log %s÷%s=%s
 log\xe5\x25s
+log₁₀Nt
+log₁₀N₀
 m/min
 max
 mg sin %s
@@ -1063,12 +1088,14 @@ ocbp @%0
 off-black
 off-crt
 off-still
+osmotic potential
 oz%sKTC
 p-value=%s
 p-value=2×%s=%s
 pH=-log[H⁺]=%s
 passes through point points find value of k a b c p r w exponential graph sketch y=ab④x② k④x② x²+c equation form constants lies on check substitute
 ph hydrogen ion concentration convert oh hydroxide
+polymorphic gene loci locus proportion alleles
 pressure force area depth liquid column
 primary=#103050
 probability tree diagram branch branches independent events first second both happen at least one neither exactly one win wins lose late rain given that conditional complete the tree replaces passes fails
@@ -1083,6 +1110,7 @@ rad s⁻¹
 rad/s
 rate=%s
 represent represents meaning interpret what does mean gradient intercept distance-time velocity-time speed-time graph constant k roots straight line cost fixed charge read
+respiratory minute ventilation
 ritical region
 rmdVQ
 rqPt
@@ -1143,6 +1171,7 @@ sin²x + cos²x = 1
 sin²y = 1-cos²y = 1-x²
 sin²θ = 1-cos²θ
 sin²θ=⑥0
+size of real object
 specific charge nucleus ion mass ratio particle
 speed angular impulse momentum change torque time
 start-anim
@@ -1189,8 +1218,11 @@ the mark's room
 the mark's rows
 thermistor constant resistance temperature exponential ntc initial
 transf(f, g)
+true length image length
+turgor pressure osmotic potential plasmolysed
 u.v = ⑥0, cos θ = u.v÷(|u|
 v - %sd + %sd = 2
+vital capacity
 vnwmsMcugAOh
 vplane(P, Q, R)
 x = %s + %sk: %s + %sk \xe6\xb2 %s (mod %s)
@@ -1224,6 +1256,7 @@ y=tan(u), dy/du=sec²(u)
 y=x tan α-
 y=|%s sin(%st%s)%s|
 y=|b sin(kt+α)|
+yield percentage yield actual theoretical
 zLow
 {H} = {R} - {R} cos {T}
 {H} = {S} sin {T}
