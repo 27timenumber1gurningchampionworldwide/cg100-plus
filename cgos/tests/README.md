@@ -346,7 +346,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   that menus, lists, forms and results have the same pixels with it on and off. The other suites have it off (run.sh, SIM_SMOOTHTEXT=0).
 - `v200kin173test.py`: HOME behind its search; constants from the search; Question's letters; a number has EXE's animation; every calculation of
   Financial with its cards against the + off (144 random ones); what can be typed there and in Geometry's strip, wrong input, BACK and AC half way.
-- `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Supporters (every name, scrolling, + off).
+- `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Contributors (every name and what they did, scrolling, + off).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
 

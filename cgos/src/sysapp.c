@@ -761,28 +761,38 @@ static void draw_licence(void)
     for(int i = 0; i < (int)(sizeof licence_lines / sizeof *licence_lines); i++)
         os_text(FR_X + licence_lines[i].x, FR_Y + licence_lines[i].y, OSF_NARROW, OS_BLACK, licence_lines[i].s);
 }
-/* SYRUP: Version > TOOLS > Supporters: who boosts the Casio Unlocked server. ONE MORE: a line more here, at the end.
-   Nothing in CG100+ depends on being in it. More than fit: UP / DOWN scroll (the simulator: SIM_SUPPORTERS=n repeats them) */
-static char const *const supporters[] = {
-    LANG_RAW("OverheatedSyrup"),
+/* CONTRIBUTORS (Sayer, 26 Dec: "all named contributors and overheated syrup at the bottom, not just him"; it was Supporters, SYRUP):
+   Version > TOOLS > Contributors: who made CG100+ and what, as the README's Credits; then who is thanked. ONE MORE: a line more, above
+   the heading or at the end. Nothing in CG100+ depends on being in it. More than fit: UP / DOWN scroll (SIM_SUPPORTERS=n: that many rows) */
+static struct { char const *name, *what; } const contributors[] = {
+    { LANG_RAW("PointOfPressure"), "Maintainer" },
+    { LANG_RAW("Criftal"), "Subjects, GCSE, statistics" },
+    { LANG_RAW("Kin1009"), "Python 1.29, file tools" },
+    { LANG_RAW("bash-zip"), "Simulator" },
+    { NULL, "Thanks to" },          /* a heading */
+    { LANG_RAW("OverheatedSyrup"), "Server boost, early testing" },
 };
-#define SUP_Y 84                /* the first name's row; 24 px each */
+#define SUP_Y 54                /* the first row; 24 px each */
+#define SUP_N ((int)(sizeof contributors / sizeof *contributors))
 static int sup_top;
 static int sup_count(void)
 {
 #ifdef M2_HOST
     if(getenv("SIM_SUPPORTERS")) return atoi(getenv("SIM_SUPPORTERS"));
 #endif
-    return (int)(sizeof supporters / sizeof *supporters);
+    return SUP_N;
 }
 static int sup_vis(void) { return (FR_H - SUP_Y) / 24; }
-static void draw_supporters(void)
+static void draw_contributors(void)
 {
-    title("Supporters");
-    os_text(FR_X + 8, FR_Y + 52, OSF_MENU, OS_BLACK, "Thank you for boosting Casio Unlocked");
+    title("Contributors");
     int n = sup_count();
-    for(int i = sup_top, y = SUP_Y; i < n && page_row(y, 24, SUP_Y, TO_PAGE); i++, y += 24, page_row_end())
-        os_text(FR_X + 18, FR_Y + y, OSF_MATH, OS_BLACK, supporters[i % (int)(sizeof supporters / sizeof *supporters)]);
+    for(int i = sup_top, y = SUP_Y; i < n && page_row(y, 24, SUP_Y, TO_PAGE); i++, y += 24, page_row_end()) {
+        char const *who = contributors[i % SUP_N].name, *what = contributors[i % SUP_N].what;
+        if(!who) { os_text(FR_X + 8, FR_Y + y, OSF_MENU, OS_BLACK, what); continue; }
+        os_text(FR_X + 18, FR_Y + y, OSF_MENU, OS_BLACK, who);
+        os_text(FR_X + 178, FR_Y + y, OSF_NARROW, OS_BLACK, what);
+    }
     scrollbar(n, sup_vis(), sup_top);
 }
 static os_next_t text_page(void (*draw)(void))
@@ -793,8 +803,8 @@ static os_next_t text_page(void (*draw)(void))
         int k = key_wait();
         if(k == K_HOME) return GO_HOME;
         if(k == K_BACK || k == K_LEFT || k == K_EXE || k == K_OK) return GO_QUIT;
-        if(draw == draw_supporters && k == K_DOWN && sup_top < sup_count() - sup_vis()) sup_top++;
-        if(draw == draw_supporters && k == K_UP && sup_top > 0) sup_top--;
+        if(draw == draw_contributors && k == K_DOWN && sup_top < sup_count() - sup_vis()) sup_top++;
+        if(draw == draw_contributors && k == K_UP && sup_top > 0) sup_top--;
     }
 }
 
@@ -842,14 +852,14 @@ static os_next_t version_page(void)
             /* V1GIAC: the licence's notice (GPL-3 section 5(d)) as one more Tools item, with the extras only
                (Casio's own list stays one item). V101TLB: in both builds (CG100+ is GPL-3 without giac too),
                a page of its own with where the source is */
-            static popitem_t const t[5] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "Supporters", NULL, 0 }, { "Exact Maths", NULL, 0 }, { "Self-test", NULL, 0 } };
+            static popitem_t const t[5] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "Contributors", NULL, 0 }, { "Exact Maths", NULL, 0 }, { "Self-test", NULL, 0 } };
             int p = sys_list("Tools", t, !os_extras ? 1 : PART_THERE(test) ? 5 : 4, draw_version);
             if(p == 0) link_update(draw_version);       /* V200CABLE: Casio's own, as Link's */
             else if(p == 3) { if(exact_page() == GO_HOME) return GO_HOME; }
             else if(p == 4) { if(st_page()) return GO_HOME; }       /* V200SELFTEST */
             else if(p > 0) {
                 sup_top = 0;
-                if(text_page(p == 1 ? draw_licence : draw_supporters) == GO_HOME) return GO_HOME;
+                if(text_page(p == 1 ? draw_licence : draw_contributors) == GO_HOME) return GO_HOME;
             }
         }
     }
@@ -1633,7 +1643,7 @@ os_next_t sys_open(int page, int row)
     case SP_VERSION:
         if(row == 3) return exact_page();
         sup_top = 0;
-        return row ? text_page(row == 1 ? draw_licence : draw_supporters) : version_page();
+        return row ? text_page(row == 1 ? draw_licence : draw_contributors) : version_page();
     case SP_THEME:     return theme_page_at(row < 0 ? TP_PRIDE : row ? row - 1 : TP_NEW) ? GO_QUIT : GO_HOME;    /* (row: settings.c pride_open) */
     case SP_CURSOR:    return cg_page(PG_DISPLAY, SI_CARET);
     case SP_OFF:       return cg_page(PG_OFF, row);
