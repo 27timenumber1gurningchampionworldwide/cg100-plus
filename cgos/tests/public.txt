@@ -232,7 +232,7 @@ v200edgestest 669 86 224 image
 v200eqfastemutest 0 1 0 image
 v200eqfasttest 190 120 10 image
 v200fmoptstest 156 0 13
-v200fonttest 169 0 23
+v200fonttest 189 0 24
 v200g3dboxtest 168 0 9 emulator
 v200g3dhwtest 80 0 6
 v200g3dtest 142 0 6 emulator
@@ -244,6 +244,8 @@ v200kin173test 225 0 19
 v200kinbigtest 7248 0 4
 v200kinfixtest 132 0 5 image
 v200langtest 16 11 5 image
+v200langtest 12 16 22 image
+v200langtexttest 43 118 77 image
 v200notefindtest 48 0 5
 v200onbtest 385 0 23
 v200paperstest 97 0 6

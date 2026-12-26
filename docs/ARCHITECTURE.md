@@ -19,6 +19,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
+| `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
 
 There is **one build**. People differ only in which parts are on their calculator (below), and in the subjects they take. giac is a part too, but
 not made like the others: "giac", below.
@@ -37,6 +38,26 @@ screen needs nothing done. A new app gets a check: `tests/v200selftest.py` count
 lesson's CG100+ has all its files in memory, so nothing of the student's can change. The next start opens what was open. The lessons are text files in
 `cgos/lessons/` (docs/LESSONS.md); every build plays all of them and stops if one doesn't get to its answer.
 `SIM_SHOW=number[,turn] cgos/sim/build/sim PLAY` plays one (`PLAY=3 EXE LEFT`: three keys, then the student's).
+
+## Languages
+
+The language is the OS's own setting. Every text goes through `os_text()`, which asks `lang.c` for its translation: Casio's own word from the
+OS's tables in flash if there is one, else CG100+'s from `CGLANGxx.CGP` (`lang_own.c`), else the English. In English nothing is looked up.
+
+The sources are `cgos/lang/`: `fr.tsv` ... (a line: the English text, a tab, the translation), `extra.txt` (English texts that are put together from
+pieces, so `tools/langlist.py` can't see them in the code), `same.txt` (texts that stay as they are in every language), `words.tsv` (what people type in a
+search) and `GLOSSARY.md` (one word per idea and language: keep to it). `tools/langpack.py` packs them; the build does that by itself.
+`first.txt` is the names a search asks for at every letter: packed side by side, so that one unpacked block has many of them.
+
+A new English text needs a line in each of the five files, or in `same.txt`: `tools/langpack.py --check` lists what is missing, and
+`tests/v200langtest.py` fails until it is there. Until then it shows in English.
+- Write whole sentences with `%s` and `%d` in them, not pieces: "The %s is %s" can be put in another order, "The " + word + " is " can't.
+- Casio's table is asked first. Where its word means something else on CG100+'s own screens ("Period" is a full stop there), add the word to `our_sense()` in lang.c and a line `Period (ours)`.
+- A name in a subject's list has 18 letters of room. Where a translation is longer, add a line `Name (list)` with a short form.
+- `LANG_RAW("x")` around a text that is the same in every language; `os_text_raw()` draws without looking anything up.
+- Never split a translated text at `'\n'` or `'\t'` with `strchr()`: Casio's é is E6 0A and its è E6 09. `lang_break()` finds a real line end.
+- The exam's own sheets (the booklet, Must Know, the Large Data Set) stay in English, with a line that says so.
+`tests/v200langtexttest.py` draws the screens in the five languages: nothing cut, nothing left in English, the numbers of the English.
 
 ## Adding a subject or a big app: how to add one
 

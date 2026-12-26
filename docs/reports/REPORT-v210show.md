@@ -41,7 +41,7 @@ Ways I did not take:
 
 **Checked:**
 
-- `v210showtest` (530 checks): all lessons to their answer, the ten also in three countries, French, Full Screen and Amber; every word that finds them and ten that must not; pause, steps, speed, AC, BACK, HOME; Your Turn of all ten; the files after a lesson.
+- `v210showtest` (530 checks): all lessons to their answer, the ten also in three countries, French, Full Screen and Amber (in French a question type's answer is compared by its numbers); every word that finds them and ten that must not; pause, steps, speed, AC, BACK, HOME; Your Turn of all ten; the files after a lesson.
 - `v210showemu` (56 checks), in the emulator: each of the ten lessons' last screen is the simulator's, pixel for pixel. The storage is byte for byte the same after a lesson, after Your Turn, after AC at 12 places, with the batteries out in the middle, and with the USB cable put in.
 
 ## 2. Every question type
@@ -75,7 +75,7 @@ A mistake in a file is said with its line: a key that is none, an app that is no
 - The words that find a lesson are English only.
 - A fault found on the way: CASIO's é ends in the byte of a line end, so a French question was cut in two. The page and the rows' words know that now.
 
-**When v200langtext lands:** it replaces `lang_own.inc` and `tools/langlist.txt`. Delete both, keep `NO_WORDS` in `langlist.py`, and put the 70 rows of this branch's `lang_own.inc` into `cgos/lang/*.tsv` (`langpack.py --check` names them).
+The texts are lines in `cgos/lang/`, in the form v200langtext made, which is on main since today. In the question types the words beside the key are in the student's language too: they are the form's own.
 
 ## For Criftal
 
@@ -89,7 +89,7 @@ A mistake in a file is said with its line: a key that is none, an app that is no
   v1smalltest 47, v200animtest 204, v200snaptest 52, sizetest 4.
 - `boot1test` reads `main.c`'s text for one check. That line now asks "the self-test or a lesson", so the check allows both ways to write it.
 - All four builds are made without errors. The other suites have not run on this branch.
-- `sizes.txt` was raised. Of the core's 14 KB, about 5 are the translations, which go when v200langtext lands.
+- `sizes.txt` was raised. 
 - Inbox note of 26 December, 16:15, no full runs before 2.0.0: done so.
 - Real calculator: six lines in the maintainer's list. The first is whether the speed can be followed on the real screen.
 - Other repos: no branches.

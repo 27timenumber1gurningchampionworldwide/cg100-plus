@@ -91,5 +91,6 @@ How long the calculator shows a key: 1.4 s, more with a new text; `-` and `+` ma
 
 ## Languages
 
-Titles, questions and texts of the lessons that start at HOME are translated like all of CG100+'s own words. The questions of the question types stay in
-English, as the exam is.
+Titles, questions and texts of the lessons that start at HOME are translated like all of CG100+'s own words: a line in each of the five files of
+`cgos/lang/` (docs/ARCHITECTURE.md, "Languages"). `cgos/tools/langpack.py --check` names what is missing. The questions of the question types stay in English,
+as the exam is.

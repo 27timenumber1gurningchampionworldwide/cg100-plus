@@ -58,7 +58,13 @@ new = MK.made()
 for f, t in new.items(): check('%s is what the lessons give' % f, open('../src/' + f).read() == t, 'run tools/mklessons.py')
 WAYS = [('United Kingdom', {}), ('International', dict(SIM_COUNTRY='int')), ('United States', dict(SIM_COUNTRY='us')), ('French', dict(SIM_LANG='fr')), ('Full Screen', dict(SIM_FULL='1')), ('Amber', dict(SIM_THEME='Amber'))]
 jobs = [(n, i, l, env) for i, l in enumerate(LESSONS) for n, env in WAYS if not l['form'] or n in ('United Kingdom', 'French')]
-for (n, i, l, env), w in zip(jobs, ex.map(lambda j: LC.wrong(SIM, j[1], j[2], **j[3]), jobs)): check('%s, %s: it gets to its answer' % (l['name'], n), not w, w)
+def plain(l, env):
+    """in another language: of what the last screen has to show, the numbers and the maths"""
+    if 'SIM_LANG' not in env: return l
+    return dict(l, see=[w for t in l['see'] for w in re.sub('[A-Za-z]{2,}', ' ', t).replace('=', '= ').replace(',', ' ').split() if re.search(r'\d', w)])
+
+
+for (n, i, l, env), w in zip(jobs, ex.map(lambda j: LC.wrong(SIM, j[1], plain(j[2], j[3]), **j[3]), jobs)): check('%s, %s: it gets to its answer' % (l['name'], n), not w, w)
 js = json.loads(subprocess.run([sys.executable, '../tools/mklessons.py', '--json'], capture_output=True, text=True).stdout or '[]')
 check('--json: every lesson, its keys as a player elsewhere reads them', len(js) == len(LESSONS) and js[0]['steps'][0] == ['HOME:Distribution', 'Open Distribution'], js[:1])
 d = scratch.path('bad')
