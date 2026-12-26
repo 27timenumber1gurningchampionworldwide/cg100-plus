@@ -12,7 +12,8 @@ os.environ.setdefault('CG_V200ANIM_WORK', os.path.join(HERE, 'out', 'v103perf'))
 import emustore                                         # noqa: E402
 import v200animemu as A                                 # noqa: E402
 
-SETS = {'still': {'MENUANIM': 0, 'CARET': 0, 'CARETBLINK': 0}, 'anim': {'MENUANIM': 1}, 'dark': {'MENUANIM': 0, 'THEME': 23, 'full': 1}}
+SETS = {'still': {'MENUANIM': 0, 'CARET': 0, 'CARETBLINK': 0}, 'anim': {'MENUANIM': 1}, 'dark': {'MENUANIM': 0, 'THEME': 23, 'full': 1},
+        'quest': {'MENUANIM': 0, 'CARET': 0, 'CARETBLINK': 0, 'HOMEQ': 1}}
 F3 = 'XTT SQUARE MINUS 2 XTT MINUS 3 EXE SIN XTT RPAR EXE 2 XTT PLUS 1 EXE'
 FAM = ('XTT SQUARE COMMA SHIFT 4 0 COMMA 2 SHIFT 5 EXE ALPHA XTT XTT SQUARE COMMA SHIFT 4 ALPHA XTT SHIFT LPAR 1 COMMA 2 COMMA 3 SHIFT 5 EXE')
 NUMS = ' '.join('%d EXE' % k for k in (1, 2, 3, 4, 5, 6, 7, 8))
@@ -45,6 +46,7 @@ SCREENS = {
     'Notes': ('3 OK TOOLS', '2 DOWN DOWN UP PGDOWN PLUS BACK'),
     'Sliders': ('5 ALPHA XTT LPAR XTT PLUS ALPHA SQRT RPAR SQUARE PLUS ALPHA POW EXE NEXTTAB OK TOOLS', '4 RIGHT RIGHT LEFT DOWN RIGHT 2 EXE BACK'),
     'Circle': ('5 XTT SQUARE PLUS ALPHA MINUS SQUARE SHIFT LPAR 9 EXE NEXTTAB', 'OK RIGHT UP PLUS'),
+    'Question list': ('', '0 DOWN DOWN PGDOWN T A OK BACK BACK 0'),
     'Question solver': ('SHIFT CATALOG S U V A T', 'EXE DOWN 0 EXE DOWN 9 EXE 2 EXE NEXTTAB DOWN DOWN PGDOWN PREVTAB'),
     'Question solver, stats': ('SHIFT CATALOG H Y P O T H E S I S', 'EXE DOWN DOWN DOWN UP'),
     'Must Know': ('SHIFT CATALOG L E A R N', 'EXE DOWN DOWN PGDOWN UP'),
@@ -114,6 +116,7 @@ def samples():
 
 
 def state(name, g3a=None, screen=''):
+    if screen == 'Question list' and name == 'still': name = 'quest'       # (0 on HOME opens it with that setting only)
     return A.installed(TAG + name + ('-files' if 'files' in screen else ''), SETS[name], g3a, samples() if 'files' in screen else ())
 
 
@@ -248,6 +251,7 @@ def measured():
     """{line's name: [ms ...]}: a screen's keys (first change, last change, end of the work), a held key (between two steps, work a step)"""
     for s in ('still', 'dark'): state(s)
     state('still', screen='files')
+    state('still', screen='Question list')
     r = {}
     with ThreadPoolExecutor(8) as ex:
         a = [('%s | %s' % ('key', s), ex.submit(keys, s)) for s in SCREENS]
