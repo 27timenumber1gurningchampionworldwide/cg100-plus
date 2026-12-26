@@ -361,7 +361,10 @@
 %d passes, %d comparisons	%d passate, %d confronti
 %d passes, %d comparisons, %d swaps	%d passate, %d confronti, %d scambi
 %d points, angle ⑥0 apart	%d punti, a distanza angolare ⑥0
-%d rows, %d columns	%d righe, %d colonne
+%d row%s, %d column%s	Righe: %1, colonne: %3
+%d row, %d column	%d riga, %d colonna
+%d row, %d columns	%d riga, %d colonne
+%d rows, %d column	%d righe, %d colonna
 %d rows: %d digits, not %d	%d righe: %d cifre, non %d
 %d runs: a value and how many times it comes in a row (also written %s)	%d sequenze: un valore e quante volte di fila (si scrive anche %s)
 %d runs: how many times it comes in a row, then the value	%d sequenze: quante volte di fila, poi il valore
@@ -2620,7 +2623,7 @@ Abelian? Cyclic?	Abeliano? Ciclico?
 About	Su
 About %s, if h was halved each time	Circa %s, se h era dimezzato ogni volta
 About 2σ each side, about 95% inside, so Normal may be suitable	Circa 2σ per lato, circa il 95% dentro, quindi la normale può essere adatta
-About 68% lie within μ\xb1σ, 95% within μ\xb12σ	Circa il 68% è in μ\xb1σ, il 95% in μ\xb12σ
+About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ	Circa il 68% è in μ\xe5\xbeσ, il 95% in μ\xe5\xbe2σ
 About 95% is within 2σ: %s to %s	Circa il 95% è entro 2σ: da %s a %s
 About 95% within 2σ of μ: %1 to %2	Circa il 95% entro 2σ da μ: da %1 a %2
 About constant: first order convergence of an iteration	Circa costante: convergenza del primo ordine di un'iterazione
@@ -3490,7 +3493,6 @@ Asymptote x = ⑥0	Asintoto x = ⑥0
 Asymptote y = 0	Asintoto y = 0
 Asymptote y = ⑥0	Asintoto y = ⑥0
 Asymptote: y=x×	Asintoto: y=x×
-Asymptotes y = \xb1⑥0	Asintoti y = \xb1⑥0
 Asymptotes y = \xe5\xbe⑥0	Asintoti y = \xe5\xbe⑥0
 At	In
 At %s% a year for %s year%s	Al %1% annuo, anni: %2
@@ -3941,7 +3943,7 @@ Binding energy	Energia di legame
 Binomial  Expansions	Binomio  Sviluppi
 Binomial (1+u)^n	Binomio (1+u)^n
 Binomial Coefficient	Coeff. del binomio
-Binomial Cumulative	Binomiale cumul.
+Binomial Cumulative	Binomiale cumulata
 Binomial Distribution	Distr. binomiale
 Binomial Expansion	Sviluppo binomiale
 Binomial Hypothesis Test	Test binomiale
@@ -4917,6 +4919,7 @@ Control unit: fetches and decodes instructions, sends the signals that carry the
 Control's reading	Lettura del controllo
 Convergent (to %s)	Convergente (a %s)
 Converges: only the value with -1<r<1	Converge: solo il valore con -1<r<1
+Convert PDFs on a PC with Casio Unlocked	PDF: convertirli con Casio Unlocked (PC)
 Convert Rates	Convertire tassi
 Convert Rates  Financial	Convertire tassi  Finanziaria
 Convert Units	Convertire unità
@@ -5393,7 +5396,7 @@ Direction: from the right, anticlockwise (up is 90°)	Direzione: da destra, in s
 Direction: right 0°, up 90°, left 180°, down 270°	Direzione: destra 0°, su 90°, sinistra 180°, giù 270°
 Directions	Direzioni
 Directions: d₁.d₂ = 0	Direzioni: d₁.d₂ = 0
-Directrices x = \xb1⑥0	Direttrici x = \xb1⑥0
+Directrices x = \xe5\xbe⑥0	Direttrici x = \xe5\xbe⑥0
 Directrix x = ⑥0	Direttrice x = ⑥0
 Directrix x+y = ⑥0	Direttrice x+y = ⑥0
 Directrix x-y = ⑥0	Direttrice x-y = ⑥0
@@ -6826,7 +6829,7 @@ First %s %s: x=%d	Primo %s %s: x=%d
 First 12 Digits	Prime 12 cifre
 First 400	Primi 400
 First 9 Digits	Prime 9 cifre
-First Law, W=pV	Primo principio, W=pV
+First Law, W=pΔV	Primo principio, W=pΔV
 First Order	Primo ordine
 First Order DE	Eq. diff. 1° ordine
 First Position	Prima posizione
@@ -6911,9 +6914,8 @@ Flux density at start	Densità di flusso iniziale
 Flux linkage	Flusso concatenato
 Flux linkage then	Flusso concatenato allora
 Focal length	Distanza focale
-Foci (\xb1ae, 0), directrices x = \xb1a÷e	Fuochi (\xb1ae, 0), direttrici x = \xb1a÷e
-Foci (\xb1ae, 0), directrices x = \xb1a÷e, asymptotes y = \xb1(b÷a)x	Fuochi (\xb1ae, 0), direttrici x = \xb1a÷e, asintoti y = \xb1(b÷a)x
-Foci (\xb1⑥0, 0)	Fuochi (\xb1⑥0, 0)
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Fuochi (\xe5\xbeae, 0), direttrici x = \xe5\xbea÷e
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Fuochi (\xe5\xbeae, 0), direttrici x = \xe5\xbea÷e, asintoti y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Fuochi (\xe5\xbe⑥0, 0)
 Focus (a, 0), directrix x = -a, e = 1	Fuoco (a, 0), direttrice x = -a, e = 1
 Focus (⑥0, 0)	Fuoco (⑥0, 0)
@@ -7588,7 +7590,7 @@ Gradient of the line AB (radians)	Pendenza della retta AB (radianti)
 Gradient of the radius: ①%s②%s②%s	Pendenza del raggio: ①%s②%s②%s
 Gradient's uncertainty	Incertezza della pendenza
 Gradient, 2nd line	Pendenza, seconda retta
-Gradient, F against L	Pendenza, F su L
+Gradient, F against ΔL	Pendenza, F contro ΔL
 Gradient, R against L	Pendenza, R su L
 Gradient, estimate	Pendenza, stima
 Gradient, intercept: of the\nstraight line of the logs	Pendenza, Intercetta: della\nretta dei logaritmi
@@ -8169,6 +8171,7 @@ Impulse of A on B, along %s	Impulso di A su B, lungo %s
 Impulse on A = mv-mu	Impulso su A = mv-mu
 Impulse on B	Impulso su B
 In %: 30 and not 0.3	In %: 30 e non 0.3
+In %d-bit two's complement it does not fit: that ends at %sd	Non entra nel complemento a due a %d bit: il limite è %sd
 In %s: %s goes to %s	In %s: %s va in %s
 In 3D: vectors are (3,-2,1)	In 3D: i vettori sono (3,-2,1)
 In 6 months the star's direction changes by twice the parallax	In 6 mesi la direzione della stella cambia del doppio della parallasse
@@ -9031,7 +9034,7 @@ Keep the side above it	Tenere il lato sopra
 Keep the side below it	Tenere il lato sotto
 Keep the side to the left of it	Tenere il lato alla sua sinistra
 Keep the side to the right of it	Tenere il lato alla sua destra
-Keeping the carry: %s (%s)	Tenendo il riporto: %s (%s)
+Kept in %d bits: %s, overflow	Tenuto in %d bit: %s, overflow
 Key	Chiave
 Key %s	Chiave %s
 Key Is	La chiave è
@@ -9089,6 +9092,7 @@ LC Filter, Q Factor	Filtro LC, fattore Q
 LCM, if given	mcm, se dato
 LCM: the highest power of each prime: %s	mcm: la potenza maggiore di ogni primo: %s
 LED or Zener voltage	Tensione LED o Zener
+LEFT/RIGHT: p, n	SIN./DES.: p, n
 LEN needs a bracket	LEN richiede parentesi
 LEN needs text or a list	LEN richiede testo o una lista
 LF (new line)	LF (nuova riga)
@@ -9373,8 +9377,8 @@ Level %	Livello %
 Level %s is %s%	Il livello %s è %s%
 Level string	Orizzontale
 Level with the centre	All'altezza del centro
-Level with the centre: x = \xb1⑥0	All'altezza del centro: x = \xb1⑥0
-Level with the centre: x = ⑥0\xb1⑥1	All'altezza del centro: x = ⑥0\xb1⑥1
+Level with the centre: x = \xe5\xbe⑥0	All'altezza del centro: x = \xe5\xbe⑥0
+Level with the centre: x = ⑥0\xe5\xbe⑥1	All'altezza del centro: x = ⑥0\xe5\xbe⑥1
 Level: a percentage, e.g. 5	Livello: una percentuale, es. 5
 Level: e.g. 95	Livello: es. 95
 Level: not in Spearman's tables	Livello: assente nelle tavole di Spearman
@@ -9656,6 +9660,7 @@ Make x the subject	Isolare x
 Mantissa %s (%d bits) = %s	Mantissa %s (%d bit) = %s
 Mantissa Bits	Bit della mantissa
 Mantissa: 2 to 24 binary digits	Mantissa: da 2 a 24 cifre binarie
+Mantissa: its point goes	Mantissa: la virgola va
 Map Scale	Scala di una mappa
 Map: %s %s=%s cm	Mappa: %s %s=%s cm
 Marble %s	Biglia %s
@@ -9667,7 +9672,7 @@ Marked in the second	Marcati nel campione 2
 Marked the first time	Marcati la prima volta
 Marked, first sample	Marcati, campione 1
 Mask	Maschera
-Mask, or Bits	Maschera, o bit
+Mask/Bits	Masch./bit
 Mask: 255.255.255.0, or how	Maschera: 255.255.255.0, o
 Mask: binary digits	Maschera: cifre binarie
 Mass	Massa
@@ -14360,8 +14365,8 @@ Stored exactly: %s	Memorizzato esattamente: %s
 Stored value: %s (nearest that fits)	Valore memorizzato: %s (il più vicino possibile)
 Stores event messages, not sound: note on, note off, pitch, velocity (loudness), channel, instrument. Smaller files, notes easy to edit, instrument easy to change, no quality lost; but no voices, and it sounds different on other devices	Memorizza messaggi di eventi, non suono: note on, note off, altezza, velocity (intensità), canale, strumento. File più piccoli, note facili da modificare, strumento facile da cambiare, nessuna perdita; ma niente voci, e suona diverso su altri dispositivi
 Straight Line	Retta
-Straight above and below it: y = \xb1⑥0	Sulla verticale del centro: y = \xb1⑥0
-Straight above and below it: y = ⑥0\xb1⑥1	Sulla verticale del centro: y = ⑥0\xb1⑥1
+Straight above and below it: y = \xe5\xbe⑥0	Sulla verticale del centro: y = \xe5\xbe⑥0
+Straight above and below it: y = ⑥0\xe5\xbe⑥1	Sulla verticale del centro: y = ⑥0\xe5\xbe⑥1
 Straight down	Verticale verso il basso
 Straight edges: the line 2×(⑥0) and what is left of each side of the middle one: ⑥1 in all	Bordi dritti: la retta 2×(⑥0) e ciò che resta di ogni lato di quello centrale: ⑥1 in tutto
 Straight line from %s to %s: no change at %s	Retta da %s a %s: nessuna variazione a %s
@@ -14629,7 +14634,7 @@ Take away the part cut off	Togliere la parte tagliata
 Take away: ⑥0	Togliere: ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Prendere auto da ogni gruppo fino ad averne 20; non a caso, quindi può essere distorto
 Take e of both sides	Passare all'esponenziale in entrambi i membri
-Take e of both sides (A = \xe5\xbee^C)	Applicare l'esponenziale ai due membri (A = \xe5\xbee^C)
+Take e of both sides (A = \xe5\xbee^C)	Elevare e ai due membri (A = \xe5\xbee^C)
 Take e to the power of both sides	Elevare e ai due membri
 Take e: ⑥0 = ⑥1	Passare all'esponenziale: ⑥0 = ⑥1
 Take everything to one side, as one fraction	Portare tutto da una parte, in un'unica frazione
@@ -15004,6 +15009,7 @@ The branches go round in a circle	I rami girano in tondo
 The calculator's own screen	Lo schermo della calcolatrice
 The carry out of the left bit is discarded	Il riporto del bit di sinistra si scarta
 The carry out of the left bit is lost: overflow	Il riporto del bit di sinistra è perso: overflow
+The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow	Il riporto del bit di sinistra è la prima cifra della somma. In %d bit si perde: overflow
 The centre	Il centro
 The centre (O is 0, 0)	Il centro (O è 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Il centro è (0, 0): r④2②=%s④2②+%s④2②=%s
@@ -16182,6 +16188,7 @@ Theoretical mass	Massa teorica
 Theoretical, if fair	Teorica, se equo
 Theory of Computation	Teoria della computazione
 There F	Lì F
+There are more files than this list shows	Ci sono più file di quanti ne mostri l'elenco
 There are more types than picks	Ci sono più tipi che estrazioni
 There are n pairs: 2S = n(2a+(n-1)d)	Ci sono n coppie: 2S = n(2a+(n-1)d)
 There are not enough of a type for this	Non ce ne sono abbastanza di un tipo per questo
@@ -16265,6 +16272,7 @@ These lines never meet	Queste rette non si incontrano mai
 These numbers don't fit	Questi numeri non vanno bene
 These numbers don't fit: a\nregion would be below 0	Questi numeri non vanno bene:\nuna regione sarebbe sotto 0
 These numbers don't settle:\nno constant solution	Questi numeri non si stabilizzano:\nnessuna soluzione costante
+These pages are in English, as in the exam	In inglese, come all'esame britannico
 These probabilities don't fit together	Queste probabilità non sono compatibili
 These shapes are not similar	Queste figure non sono simili
 These two can't hold it still: which way does each one pull?	Queste due non lo tengono fermo: verso dove tira ognuna?
@@ -16386,6 +16394,7 @@ This matrix has no inverse (its determinant is 0)	Questa matrice non ha inversa 
 This matrix is singular	Questa matrice è singolare
 This needs a square matrix	Serve una matrice quadrata
 This needs real numbers	Qui servono numeri reali
+This note is empty	Questa nota è vuota
 This one needs an nth term too	Questa richiede anche un termine n-esimo
 This one needs another method	Questa richiede un altro metodo
 This one needs types A and B in numbers	Qui servono i tipi A e B in numeri
@@ -18261,6 +18270,7 @@ Zoom out	Riduci
 [%s] from %s to %s	[%s] da %s a %s
 [%s] in experiment %d	[%s] nell'esperimento %d
 [%s] is not used: its order is 0	[%s] non si usa: il suo ordine è 0
+[%s]\nDelete?	[%r]\nEliminare?
 [.]: a space between two words	[.]: uno spazio tra due parole
 [A] doesn't change the rate	[A] non cambia la velocità
 [BACK] Skip	[BACK] Salta
@@ -18520,6 +18530,7 @@ added, subtracted	sommati, sottratti
 adiabatic	adiabatica
 after	dopo
 after a long time (a hot drink: the room's\ntemperature)	dopo molto tempo (bevanda calda: la\ntemperatura della stanza)
+after the first digit	dopo la prima cifra
 against %s: %s = %s	contro %s: %s = %s
 against %s: %s, against %s: %s	contro %s: %s, contro %s: %s
 against distance from	rispetto alla distanza da
@@ -21220,7 +21231,7 @@ v: its parts with commas	v: le componenti, con virgole
 v: numbers with commas	v: numeri con virgole
 v: the vector u is parallel to	v: il vettore a cui u è parallelo
 v=%sc: it is always less than c	v=%sc: è sempre minore di c
-v=\xb1%s m/s up; still %s m/s across	v=\xb1%s m/s in verticale; ancora %s m/s in orizzontale
+v=\xe5\xbe%s m/s up; still %s m/s across	v=\xe5\xbe%s m/s in verticale; ancora %s m/s in orizzontale
 v=ds/dt: differentiate	v=ds/dt: derivare
 v=zc and v=Hd work only when v is less than c	v=zc e v=Hd valgono solo se v è minore di c
 v=∫a dt: integrate	v=∫a dt: integrare

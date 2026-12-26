@@ -360,7 +360,10 @@
 %d passes, %d comparisons	%d passages, %d comparaisons
 %d passes, %d comparisons, %d swaps	%d passages, %d comparaisons, %d échanges
 %d points, angle ⑥0 apart	%d points, écartés de l'angle ⑥0
-%d rows, %d columns	%d lignes, %d colonnes
+%d row%s, %d column%s	%1 ligne(s), %3 colonne(s)
+%d row, %d column	%d ligne, %d colonne
+%d row, %d columns	%d ligne, %d colonnes
+%d rows, %d column	%d lignes, %d colonne
 %d rows: %d digits, not %d	%d lignes : %d chiffres, pas %d
 %d runs: a value and how many times it comes in a row (also written %s)	%d plages : une valeur et combien de fois de suite (s'écrit aussi %s)
 %d runs: how many times it comes in a row, then the value	%d plages : combien de fois de suite, puis la valeur
@@ -2533,7 +2536,7 @@ A- is AA or Aa, B- is BB or Bb: they show the dominant phenotype	A- est AA ou Aa
 A- is AA or Aa: they show the dominant phenotype	A- est AA ou Aa : ils montrent le phénotype dominant
 A-level Maths	Maths A-level
 A-level maths and sciences, GCSE maths	maths et sciences A-level, maths GCSE
-A-level: Booklet	A-level : livret
+A-level: Booklet	A-level: livret
 A-level: Must Know	A-level: à retenir
 A2 and A3: the two values to start with	A2 et A3 : les deux valeurs de départ
 A2: the value to start with	A2 : la valeur de départ
@@ -2601,7 +2604,7 @@ Abelian? Cyclic?	Abélien ? Cyclique ?
 About	Sujet
 About %s, if h was halved each time	Environ %s, si h était divisé par 2 à chaque fois
 About 2σ each side, about 95% inside, so Normal may be suitable	Environ 2σ de chaque côté, environ 95% dedans, donc une loi normale peut convenir
-About 68% lie within μ\xb1σ, 95% within μ\xb12σ	Environ 68% dans μ\xb1σ, 95% dans μ\xb12σ
+About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ	Environ 68% dans μ\xe5\xbeσ, 95% dans μ\xe5\xbe2σ
 About 95% is within 2σ: %s to %s	Environ 95% est à moins de 2σ : de %s à %s
 About 95% within 2σ of μ: %1 to %2	Environ 95% à moins de 2σ de μ : %1 à %2
 About constant: first order convergence of an iteration	À peu près constant : convergence d'ordre 1 d'une itération
@@ -4858,6 +4861,7 @@ Control unit: fetches and decodes instructions, sends the signals that carry the
 Control's reading	Lecture du témoin
 Convergent (to %s)	Convergente (vers %s)
 Converges: only the value with -1<r<1	Converge : seulement la valeur avec -1<r<1
+Convert PDFs on a PC with Casio Unlocked	PDF : convertir avec Casio Unlocked (PC)
 Convert Rates	Convertir un taux
 Convert Rates  Financial	Convertir un taux  Finance
 Convert Units	Convertir des unités
@@ -5682,8 +5686,7 @@ East	Est
 East or west	Est ou ouest
 Eccentricity e	Excentricité e
 Eccentricity, foci, directrices	Excentricité, foyers, directrices
-Edexcel: Booklet	Edexcel : livret
-Edexcel: GCSE	Edexcel : GCSE
+Edexcel: Booklet	Edexcel: livret
 Edexcel: Must Know	Edexcel: à retenir
 Edge	Limite
 Edge a	Arête a
@@ -6740,7 +6743,7 @@ First %s %s: x=%d	Premier %s %s : x=%d
 First 12 Digits	12 premiers chiffres
 First 400	400 premiers
 First 9 Digits	9 premiers chiffres
-First Law, W=pV	Premier principe, W=pV
+First Law, W=pΔV	Premier principe, W=pΔV
 First Order	Premier ordre
 First Order DE	Éq. diff. d'ordre 1
 First Position	Première position
@@ -6824,9 +6827,8 @@ Flux density at start	Champ B au départ
 Flux linkage	Flux total (N tours)
 Flux linkage then	Flux total alors
 Focal length	Distance focale
-Foci (\xb1ae, 0), directrices x = \xb1a÷e	Foyers (\xb1ae, 0), directrices x = \xb1a÷e
-Foci (\xb1ae, 0), directrices x = \xb1a÷e, asymptotes y = \xb1(b÷a)x	Foyers (\xb1ae, 0), directrices x = \xb1a÷e, asymptotes y = \xb1(b÷a)x
-Foci (\xb1⑥0, 0)	Foyers (\xb1⑥0, 0)
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Foyers (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Foyers (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Foyers (\xe5\xbe⑥0, 0)
 Focus (a, 0), directrix x = -a, e = 1	Foyer (a, 0), directrice x = -a, e = 1
 Focus (⑥0, 0)	Foyer (⑥0, 0)
@@ -7326,7 +7328,7 @@ GCSE Formulae  Database	Formulaire GCSE  Phys-Chimie
 GCSE Maths	Maths GCSE
 GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	GCSE Maths dans HOME a les types de question de l'examen. Mes matières, dans Paramètres > CG100+, change l'examen
 GCSE graphs only slide or reflect	Au GCSE, les graphes ne font que glisser ou se réfléchir
-GCSE: Formulae	GCSE : formules
+GCSE: Formulae	GCSE: formules
 Gain × bandwidth	Gain × bande passante
 Game Theory	Théorie des jeux
 Game as LP, Simplex	Jeu en PL, simplexe
@@ -7487,7 +7489,7 @@ Gradient of the line AB (radians)	Pente de la droite AB (radians)
 Gradient of the radius: ①%s②%s②%s	Pente du rayon : ①%s②%s②%s
 Gradient's uncertainty	Incertitude de la pente
 Gradient, 2nd line	Pente, 2e droite
-Gradient, F against L	Pente, F selon L
+Gradient, F against ΔL	Pente, F en fonction de ΔL
 Gradient, R against L	Pente, R selon L
 Gradient, estimate	Pente, estimation
 Gradient, intercept: of the\nstraight line of the logs	Pente, Ordonnée : de la\ndroite des logs
@@ -8068,6 +8070,7 @@ Impulse of A on B, along %s	Impulsion de A sur B, selon %s
 Impulse on A = mv-mu	Impulsion sur A = mv-mu
 Impulse on B	Impulsion sur B
 In %: 30 and not 0.3	En % : 30 et non 0.3
+In %d-bit two's complement it does not fit: that ends at %sd	Il ne tient pas en complément à deux sur %d bits : la limite est %sd
 In %s: %s goes to %s	Dans %s : %s va en %s
 In 3D: vectors are (3,-2,1)	En 3D : les vecteurs sont (3,-2,1)
 In 6 months the star's direction changes by twice the parallax	En 6 mois la direction de l'étoile change de deux fois la parallaxe
@@ -8926,7 +8929,7 @@ Keep the side above it	Garder le côté au-dessus d'elle
 Keep the side below it	Garder le côté au-dessous d'elle
 Keep the side to the left of it	Garder le côté à sa gauche
 Keep the side to the right of it	Garder le côté à sa droite
-Keeping the carry: %s (%s)	En gardant la retenue : %s (%s)
+Kept in %d bits: %s, overflow	Gardé sur %d bits : %s, dépassement
 Key	Clé
 Key %s	Clé %s
 Key Is	La clé est
@@ -8984,6 +8987,7 @@ LC Filter, Q Factor	Filtre LC, facteur Q
 LCM, if given	PPCM, si donné
 LCM: the highest power of each prime: %s	PPCM : la plus grande puissance de chaque nombre premier : %s
 LED or Zener voltage	Tension DEL ou Zener
+LEFT/RIGHT: p, n	GAUCHE/DROITE: p, n
 LEN needs a bracket	LEN a besoin de parenthèses
 LEN needs text or a list	LEN a besoin d'un texte ou d'une liste
 LF (new line)	LF (nouvelle ligne)
@@ -9269,8 +9273,8 @@ Level %	Seuil %
 Level %s is %s%	Le niveau %s est %s%
 Level string	Fil horizontal
 Level with the centre	À la hauteur du centre
-Level with the centre: x = \xb1⑥0	À hauteur du centre : x = \xb1⑥0
-Level with the centre: x = ⑥0\xb1⑥1	À hauteur du centre : x = ⑥0\xb1⑥1
+Level with the centre: x = \xe5\xbe⑥0	À hauteur du centre : x = \xe5\xbe⑥0
+Level with the centre: x = ⑥0\xe5\xbe⑥1	À hauteur du centre : x = ⑥0\xe5\xbe⑥1
 Level: a percentage, e.g. 5	Seuil : un pourcentage, par ex. 5
 Level: e.g. 95	Niveau : par ex. 95
 Level: not in Spearman's tables	Seuil : absent des tables de Spearman
@@ -9554,6 +9558,7 @@ Mantissa %s = %s	Mantisse %s = %s
 Mantissa %s = %s = %s	Mantisse %s = %s = %s
 Mantissa Bits	Bits de mantisse
 Mantissa: 2 to 24 binary digits	Mantisse : 2 à 24 chiffres binaires
+Mantissa: its point goes	Mantisse : sa virgule va
 Map Scale	Échelle d'une carte
 Map: %s %s=%s cm	Carte : %s %s=%s cm
 Marble %s	Bille %s
@@ -9565,7 +9570,7 @@ Marked in the second	Marqués dans le 2e
 Marked the first time	Marqués la 1re fois
 Marked, first sample	Marqués, 1er échantillon
 Mask	Masque
-Mask, or Bits	Masque, ou bits
+Mask/Bits	Masque/bits
 Mask: 255.255.255.0, or how	Masque : 255.255.255.0, ou
 Mask: binary digits	Masque : chiffres binaires
 Mass	Masse
@@ -14204,8 +14209,8 @@ Stored exactly: %s	Stocké exactement : %s
 Stored value: %s (nearest that fits)	Valeur stockée : %s (la plus proche possible)
 Stores event messages, not sound: note on, note off, pitch, velocity (loudness), channel, instrument. Smaller files, notes easy to edit, instrument easy to change, no quality lost; but no voices, and it sounds different on other devices	Stocke des messages, pas du son : note on, note off, hauteur, vélocité (force), canal, instrument. Fichiers plus petits, notes faciles à modifier, instrument facile à changer, aucune perte ; mais pas de voix, et le son diffère selon l'appareil
 Straight Line	Droite
-Straight above and below it: y = \xb1⑥0	À la verticale du centre : y = \xb1⑥0
-Straight above and below it: y = ⑥0\xb1⑥1	À la verticale du centre : y = ⑥0\xb1⑥1
+Straight above and below it: y = \xe5\xbe⑥0	À la verticale du centre : y = \xe5\xbe⑥0
+Straight above and below it: y = ⑥0\xe5\xbe⑥1	À la verticale du centre : y = ⑥0\xe5\xbe⑥1
 Straight down	Verticalement vers le bas
 Straight edges: the line 2×(⑥0) and what is left of each side of the middle one: ⑥1 in all	Bords droits : la droite 2×(⑥0) et ce qui reste de chaque côté de celui du milieu : ⑥1 en tout
 Straight line from %s to %s: no change at %s	Droite de %s à %s : aucune variation à %s
@@ -14469,7 +14474,7 @@ Take away the part cut off	Enlever la partie coupée
 Take away: ⑥0	Enlever : ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Prenez des voitures de chaque groupe jusqu'à 20 ; pas au hasard, donc peut-être biaisé
 Take e of both sides	Prendre l'exponentielle des deux membres
-Take e of both sides (A = \xe5\xbee^C)	Prendre l'exponentielle des deux membres (A = \xe5\xbee^C)
+Take e of both sides (A = \xe5\xbee^C)	Prendre e des deux membres (A = \xe5\xbee^C)
 Take e to the power of both sides	Élever e à la puissance des deux membres
 Take e: ⑥0 = ⑥1	Prendre l'exponentielle : ⑥0 = ⑥1
 Take everything to one side, as one fraction	Tout passer d'un côté, en une seule fraction
@@ -14844,6 +14849,7 @@ The branches go round in a circle	Les branches tournent en rond
 The calculator's own screen	L'écran de la calculatrice
 The carry out of the left bit is discarded	La retenue du bit de gauche est ignorée
 The carry out of the left bit is lost: overflow	La retenue du bit de gauche est perdue : dépassement
+The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow	La retenue du bit de gauche est le premier chiffre de la somme. Sur %d bits elle est perdue : dépassement
 The centre	Le centre
 The centre (O is 0, 0)	Le centre (O est 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Le centre est (0, 0) : r④2②=%s④2②+%s④2②=%s
@@ -16022,6 +16028,7 @@ Theoretical mass	Masse théorique
 Theoretical, if fair	Théorique, si équilibré
 Theory of Computation	Théorie du calcul
 There F	F y vaut
+There are more files than this list shows	Il y a plus de fichiers que cette liste n'en montre
 There are more types than picks	Il y a plus de types que de tirages
 There are n pairs: 2S = n(2a+(n-1)d)	Il y a n paires : 2S = n(2a+(n-1)d)
 There are not enough of a type for this	Il n'y a pas assez d'un type pour cela
@@ -16105,6 +16112,7 @@ These lines never meet	Ces droites ne se coupent jamais
 These numbers don't fit	Ces nombres ne vont pas
 These numbers don't fit: a\nregion would be below 0	Ces nombres ne vont pas : une\nrégion serait négative
 These numbers don't settle:\nno constant solution	Ces nombres ne se stabilisent\npas : pas de solution constante
+These pages are in English, as in the exam	En anglais, comme à l'examen britannique
 These probabilities don't fit together	Ces probabilités ne vont pas ensemble
 These shapes are not similar	Ces figures ne sont pas semblables
 These two can't hold it still: which way does each one pull?	Ces deux-là ne peuvent pas le tenir : dans quel sens tire chacune ?
@@ -16226,6 +16234,7 @@ This matrix has no inverse (its determinant is 0)	Cette matrice n'a pas d'invers
 This matrix is singular	Cette matrice est singulière
 This needs a square matrix	Il faut une matrice carrée
 This needs real numbers	Il faut ici des nombres réels
+This note is empty	Cette note est vide
 This one needs an nth term too	Celle-ci demande aussi un n-ième terme
 This one needs another method	Celle-ci demande une autre méthode
 This one needs types A and B in numbers	Ici il faut les types A et B en nombres
@@ -18082,6 +18091,7 @@ Zoom out	Zoom arrière
 [%s] from %s to %s	[%s] de %s à %s
 [%s] in experiment %d	[%s] dans l'expérience %d
 [%s] is not used: its order is 0	[%s] n'est pas utilisé : son ordre est 0
+[%s]\nDelete?	[%r]\nSupprimer ?
 [.]: a space between two words	[.] : une espace entre deux mots
 [A] doesn't change the rate	[A] ne change pas la vitesse
 [BACK] Skip	[BACK] Passer
@@ -18341,6 +18351,7 @@ added, subtracted	additionnées, soustraites
 adiabatic	adiabatique
 after	après
 after a long time (a hot drink: the room's\ntemperature)	au bout d'un long temps (boisson chaude : la\ntempérature de la pièce)
+after the first digit	après le premier chiffre
 against %s: %s = %s	contre %s : %s = %s
 against %s: %s, against %s: %s	contre %s : %s, contre %s : %s
 against distance from	face à la distance à
@@ -20993,7 +21004,7 @@ v: its parts with commas	v : ses composantes, avec virgules
 v: numbers with commas	v : des nombres avec virgules
 v: the vector u is parallel to	v : le vecteur auquel u est parallèle
 v=%sc: it is always less than c	v=%sc : toujours inférieur à c
-v=\xb1%s m/s up; still %s m/s across	v=\xb1%s m/s en vertical ; toujours %s m/s en horizontal
+v=\xe5\xbe%s m/s up; still %s m/s across	v=\xe5\xbe%s m/s en vertical ; toujours %s m/s en horizontal
 v=ds/dt: differentiate	v=ds/dt : dériver
 v=zc and v=Hd work only when v is less than c	v=zc et v=Hd ne valent que si v est inférieur à c
 v=∫a dt: integrate	v=∫a dt : intégrer

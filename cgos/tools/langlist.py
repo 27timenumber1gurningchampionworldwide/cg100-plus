@@ -57,7 +57,7 @@ def macros():
         for f in sorted(os.listdir(SRC)):
             if f.endswith(('.c', '.h', '.inc')) and not SKIP.search(f):
                 for m in MACRO.finditer(around(open(os.path.join(SRC, f), encoding='latin-1').read())):
-                    if '"' in m[2]: raw[(f, m[1])] = m[2]; raw.setdefault(m[1], m[2])
+                    if '"' in m[2] or re.match(r'S_[A-Z]+\s*$', m[2]): raw[(f, m[1])] = m[2]; raw.setdefault(m[1], m[2])
         _macros = raw
     return _macros
 

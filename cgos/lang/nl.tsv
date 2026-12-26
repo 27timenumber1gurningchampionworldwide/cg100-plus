@@ -356,7 +356,10 @@
 %d passes, %d comparisons	%d rondes, %d vergelijkingen
 %d passes, %d comparisons, %d swaps	%d rondes, %d vergelijkingen, %d wissels
 %d points, angle ⑥0 apart	%d punten, telkens hoek ⑥0 verder
-%d rows, %d columns	%d rijen, %d kolommen
+%d row%s, %d column%s	%1 rij(en), %3 kolom(men)
+%d row, %d column	%d rij, %d kolom
+%d row, %d columns	%d rij, %d kolommen
+%d rows, %d column	%d rijen, %d kolom
 %d rows: %d digits, not %d	%d rijen: %d cijfers, niet %d
 %d runs: a value and how many times it comes in a row (also written %s)	%d reeksen: een waarde en hoe vaak achter elkaar (ook geschreven als %s)
 %d runs: how many times it comes in a row, then the value	%d reeksen: hoe vaak achter elkaar, dan de waarde
@@ -2592,7 +2595,7 @@ Abelian? Cyclic?	Abels? Cyclisch?
 About	Over
 About %s, if h was halved each time	Ongeveer %s, als h steeds gehalveerd is
 About 2σ each side, about 95% inside, so Normal may be suitable	Ongeveer 2σ aan elke kant, ongeveer 95% erbinnen, dus normaal kan geschikt zijn
-About 68% lie within μ\xb1σ, 95% within μ\xb12σ	Ongeveer 68% ligt binnen μ\xb1σ, 95% binnen μ\xb12σ
+About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ	Ongeveer 68% ligt binnen μ\xe5\xbeσ, 95% binnen μ\xe5\xbe2σ
 About 95% is within 2σ: %s to %s	Ongeveer 95% ligt binnen 2σ: %s tot %s
 About 95% within 2σ of μ: %1 to %2	Ongeveer 95% binnen 2σ van μ: %1 tot %2
 About constant: first order convergence of an iteration	Ongeveer constant: eerste-ordeconvergentie van een iteratie
@@ -3460,7 +3463,6 @@ Asymptote x = ⑥0	Asymptoot x = ⑥0
 Asymptote y = 0	Asymptoot y = 0
 Asymptote y = ⑥0	Asymptoot y = ⑥0
 Asymptote: y=x×	Asymptoot: y=x×
-Asymptotes y = \xb1⑥0	Asymptoten y = \xb1⑥0
 Asymptotes y = \xe5\xbe⑥0	Asymptoten y = \xe5\xbe⑥0
 At	Bij
 At %s% a year for %s year%s	Tegen %1% per jaar, %2 jaar
@@ -4887,6 +4889,7 @@ Control unit: fetches and decodes instructions, sends the signals that carry the
 Control's reading	Aflezing van de controle
 Convergent (to %s)	Convergent (naar %s)
 Converges: only the value with -1<r<1	Convergeert: alleen de waarde met -1<r<1
+Convert PDFs on a PC with Casio Unlocked	Zet pdf's op een pc om met Casio Unlocked
 Convert Rates	Rentes omrekenen
 Convert Rates  Financial	Rentes omrekenen  Financieel
 Convert Units	Eenheden omrekenen
@@ -5355,7 +5358,7 @@ Direction: from the right, anticlockwise (up is 90°)	Richting: vanaf rechts, li
 Direction: right 0°, up 90°, left 180°, down 270°	Richting: rechts 0°, omhoog 90°, links 180°, omlaag 270°
 Directions	Richtingen
 Directions: d₁.d₂ = 0	Richtingen: d₁.d₂ = 0
-Directrices x = \xb1⑥0	Richtlijnen x = \xb1⑥0
+Directrices x = \xe5\xbe⑥0	Richtlijnen x = \xe5\xbe⑥0
 Directrix x = ⑥0	Richtlijn x = ⑥0
 Directrix x+y = ⑥0	Richtlijn x+y = ⑥0
 Directrix x-y = ⑥0	Richtlijn x-y = ⑥0
@@ -6772,7 +6775,7 @@ First %s %s: x=%d	Eerste %s %s: x=%d
 First 12 Digits	Eerste 12 cijfers
 First 400	Eerste 400
 First 9 Digits	Eerste 9 cijfers
-First Law, W=pV	Eerste hoofdwet, W=pV
+First Law, W=pΔV	Eerste hoofdwet, W=pΔV
 First Order	Eerste orde
 First Order DE	DV van orde 1
 First Position	Eerste positie
@@ -6856,9 +6859,8 @@ Flux density at start	Fluxdichtheid begin
 Flux linkage	Gekoppelde flux
 Flux linkage then	Gekoppelde flux dan
 Focal length	Brandpuntsafstand
-Foci (\xb1ae, 0), directrices x = \xb1a÷e	Brandpunten (\xb1ae, 0), richtlijnen x = \xb1a÷e
-Foci (\xb1ae, 0), directrices x = \xb1a÷e, asymptotes y = \xb1(b÷a)x	Brandpunten (\xb1ae, 0), richtlijnen x = \xb1a÷e, asymptoten y = \xb1(b÷a)x
-Foci (\xb1⑥0, 0)	Brandpunten (\xb1⑥0, 0)
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Brandpunten (\xe5\xbeae, 0), richtlijnen x = \xe5\xbea÷e
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Brandpunten (\xe5\xbeae, 0), richtlijnen x = \xe5\xbea÷e, asymptoten y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Brandpunten (\xe5\xbe⑥0, 0)
 Focus (a, 0), directrix x = -a, e = 1	Brandpunt (a, 0), richtlijn x = -a, e = 1
 Focus (⑥0, 0)	Brandpunt (⑥0, 0)
@@ -7533,7 +7535,7 @@ Gradient of the line AB (radians)	Helling van de lijn AB (radialen)
 Gradient of the radius: ①%s②%s②%s	Helling van de straal: ①%s②%s②%s
 Gradient's uncertainty	Onzekerheid van de helling
 Gradient, 2nd line	Helling, 2e lijn
-Gradient, F against L	Helling, F tegen L
+Gradient, F against ΔL	Helling, F tegen ΔL
 Gradient, R against L	Helling, R tegen L
 Gradient, estimate	Helling, schatting
 Gradient, intercept: of the\nstraight line of the logs	Helling, Snijpunt: van de\nrechte lijn van de logs
@@ -8111,6 +8113,7 @@ Impulse of A on B, along %s	Stoot van A op B, langs %s
 Impulse on A = mv-mu	Stoot op A = mv-mu
 Impulse on B	Stoot op B
 In %: 30 and not 0.3	In %: 30 en niet 0.3
+In %d-bit two's complement it does not fit: that ends at %sd	Het past niet in %d-bits two's complement: dat gaat tot %sd
 In %s: %s goes to %s	In %s: %s gaat naar %s
 In 3D: vectors are (3,-2,1)	In 3D: vectoren zijn (3,-2,1)
 In 6 months the star's direction changes by twice the parallax	In 6 maanden verandert de richting van de ster twee keer de parallax
@@ -8967,7 +8970,7 @@ Keep the side above it	Houd de kant erboven
 Keep the side below it	Houd de kant eronder
 Keep the side to the left of it	Houd de kant links ervan
 Keep the side to the right of it	Houd de kant rechts ervan
-Keeping the carry: %s (%s)	Met de overdracht erbij: %s (%s)
+Kept in %d bits: %s, overflow	In %d bits bewaard: %s, overflow
 Key	Sleutel
 Key %s	Sleutel %s
 Key Is	Sleutel is
@@ -9024,6 +9027,7 @@ LC Filter, Q Factor	LC-filter, Q-factor
 LCM, if given	KGV, indien gegeven
 LCM: the highest power of each prime: %s	KGV: de hoogste macht van elk priemgetal: %s
 LED or Zener voltage	Led- of zenerspanning
+LEFT/RIGHT: p, n	LINKS/RECHTS: p, n
 LEN needs a bracket	LEN heeft haakjes nodig
 LEN needs text or a list	LEN heeft tekst of een lijst nodig
 LF (new line)	LF (nieuwe regel)
@@ -9305,8 +9309,8 @@ Level %	Niveau %
 Level %s is %s%	Niveau %s is %s%
 Level string	Horizontaal koord
 Level with the centre	Ter hoogte van het midden
-Level with the centre: x = \xb1⑥0	Op de hoogte van het midden: x = \xb1⑥0
-Level with the centre: x = ⑥0\xb1⑥1	Op de hoogte van het midden: x = ⑥0\xb1⑥1
+Level with the centre: x = \xe5\xbe⑥0	Op de hoogte van het midden: x = \xe5\xbe⑥0
+Level with the centre: x = ⑥0\xe5\xbe⑥1	Op de hoogte van het midden: x = ⑥0\xe5\xbe⑥1
 Level: a percentage, e.g. 5	Niveau: een percentage, bijv. 5
 Level: e.g. 95	Niveau: bijv. 95
 Level: not in Spearman's tables	Niveau: niet in de Spearman-tabellen
@@ -9592,6 +9596,7 @@ Mantissa %s = %s	Mantisse %s = %s
 Mantissa %s = %s = %s	Mantisse %s = %s = %s
 Mantissa Bits	Mantissebits
 Mantissa: 2 to 24 binary digits	Mantisse: 2 tot 24 binaire cijfers
+Mantissa: its point goes	Mantisse: de komma komt
 Map Scale	Schaal van een kaart
 Map: %s %s=%s cm	Kaart: %s %s=%s cm
 Marble %s	Knikker %s
@@ -9603,7 +9608,7 @@ Marked in the second	Gemerkt in steekproef 2
 Marked the first time	Gemerkt, 1e keer
 Marked, first sample	Gemerkt, steekproef 1
 Mask	Masker
-Mask, or Bits	Masker, of bits
+Mask/Bits	Masker/bits
 Mask: 255.255.255.0, or how	Masker: 255.255.255.0, of
 Mask: binary digits	Masker: binaire cijfers
 Mass	Massa
@@ -14260,8 +14265,8 @@ Stored exactly: %s	Exact opgeslagen: %s
 Stored value: %s (nearest that fits)	Opgeslagen waarde: %s (dichtstbij die past)
 Stores event messages, not sound: note on, note off, pitch, velocity (loudness), channel, instrument. Smaller files, notes easy to edit, instrument easy to change, no quality lost; but no voices, and it sounds different on other devices	Bewaart gebeurtenissen, geen geluid: note on, note off, toonhoogte, velocity (volume), kanaal, instrument. Kleinere bestanden, noten makkelijk te bewerken, ander instrument zo gekozen, geen kwaliteitsverlies; maar geen stemmen, en het klinkt anders op andere apparaten
 Straight Line	Rechte lijn
-Straight above and below it: y = \xb1⑥0	Recht boven en onder: y = \xb1⑥0
-Straight above and below it: y = ⑥0\xb1⑥1	Recht boven en onder: y = ⑥0\xb1⑥1
+Straight above and below it: y = \xe5\xbe⑥0	Recht boven en onder: y = \xe5\xbe⑥0
+Straight above and below it: y = ⑥0\xe5\xbe⑥1	Recht boven en onder: y = ⑥0\xe5\xbe⑥1
 Straight down	Recht omlaag
 Straight edges: the line 2×(⑥0) and what is left of each side of the middle one: ⑥1 in all	Rechte randen: de lijn 2×(⑥0) en wat overblijft van elke zijde van de middelste: samen ⑥1
 Straight line from %s to %s: no change at %s	Rechte lijn van %s naar %s: geen verandering bij %s
@@ -14889,6 +14894,7 @@ The branches go round in a circle	De takken gaan in een kring
 The calculator's own screen	Het scherm van de rekenmachine
 The carry out of the left bit is discarded	De overdracht uit de linkerbit vervalt
 The carry out of the left bit is lost: overflow	De overdracht uit de linkerbit gaat verloren: overflow
+The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow	De overdracht uit het linkerbit is het eerste cijfer van de som. In %d bits gaat die verloren: overflow
 The centre	Het midden
 The centre (O is 0, 0)	Het midden (O is 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Het middelpunt is (0, 0): r④2②=%s④2②+%s④2②=%s
@@ -16067,6 +16073,7 @@ Theoretical mass	Theoretische massa
 Theoretical, if fair	Theoretisch, indien eerlijk
 Theory of Computation	Berekenbaarheidstheorie
 There F	Daar F
+There are more files than this list shows	Er zijn meer bestanden dan deze lijst toont
 There are more types than picks	Er zijn meer soorten dan trekkingen
 There are n pairs: 2S = n(2a+(n-1)d)	Er zijn n paren: 2S = n(2a+(n-1)d)
 There are not enough of a type for this	Er zijn er te weinig van een soort hiervoor
@@ -16149,6 +16156,7 @@ These lines never meet	Deze lijnen snijden nooit
 These numbers don't fit	Deze getallen passen niet
 These numbers don't fit: a\nregion would be below 0	Deze getallen passen niet: een\ngebied zou onder 0 zijn
 These numbers don't settle:\nno constant solution	Deze getallen komen niet tot rust:\ngeen constante oplossing
+These pages are in English, as in the exam	In het Engels, zoals op het Britse examen
 These probabilities don't fit together	Deze kansen passen niet bij elkaar
 These shapes are not similar	Deze figuren zijn niet gelijkvormig
 These two can't hold it still: which way does each one pull?	Deze twee houden het niet stil: welke kant trekt elk op?
@@ -16270,6 +16278,7 @@ This matrix has no inverse (its determinant is 0)	Deze matrix heeft geen inverse
 This matrix is singular	Deze matrix is singulier
 This needs a square matrix	Hier is een vierkante matrix nodig
 This needs real numbers	Hier zijn reële getallen nodig
+This note is empty	Deze notitie is leeg
 This one needs an nth term too	Deze heeft ook een n-de term nodig
 This one needs another method	Deze vraagt een andere methode
 This one needs types A and B in numbers	Hier zijn soort A en B in getallen nodig
@@ -18129,6 +18138,7 @@ Zoom out	Uitzoomen
 [%s] = LT①-1③   (speed)	[%s] = LT①-1③   (snelheid)
 [%s] from %s to %s	[%s] van %s tot %s
 [%s] is not used: its order is 0	[%s] wordt niet gebruikt: de orde is 0
+[%s]\nDelete?	[%r]\nWissen?
 [.]: a space between two words	[.]: een spatie tussen twee woorden
 [A] doesn't change the rate	[A] verandert de snelheid niet
 [BACK] Skip	[BACK] Overslaan
@@ -18388,6 +18398,7 @@ added, subtracted	opgeteld, afgetrokken
 adiabatic	adiabatisch
 after	na
 after a long time (a hot drink: the room's\ntemperature)	na lange tijd (warme drank: de\nkamertemperatuur)
+after the first digit	na het eerste cijfer
 against %s: %s = %s	tegen %s: %s = %s
 against %s: %s, against %s: %s	tegen %s: %s, tegen %s: %s
 against distance from	tegenover afstand tot
@@ -21043,7 +21054,7 @@ v: its parts with commas	v: de kentallen met komma's
 v: numbers with commas	v: getallen met komma's
 v: the vector u is parallel to	v: de vector waaraan u evenwijdig is
 v=%sc: it is always less than c	v=%sc: altijd minder dan c
-v=\xb1%s m/s up; still %s m/s across	v=\xb1%s m/s omhoog; nog steeds %s m/s horizontaal
+v=\xe5\xbe%s m/s up; still %s m/s across	v=\xe5\xbe%s m/s omhoog; nog steeds %s m/s horizontaal
 v=ds/dt: differentiate	v=ds/dt: differentiëren
 v=zc and v=Hd work only when v is less than c	v=zc en v=Hd gelden alleen als v kleiner dan c is
 v=∫a dt: integrate	v=∫a dt: integreren

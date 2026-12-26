@@ -130,7 +130,13 @@ static void page_free(void)
 static void page_build(char const *s)
 {
     int cap = 0, row = 0;
+    if(lang_cur) {                          /* V200LANGTEXT: the sheets are the British exam's: a line says so in the language */
+        ln_t *p = realloc(ln, 64 * sizeof *p);
+        if(p) { ln = p; cap = 64; ln[nln++] = (ln_t){ .head = "These pages are in English, as in the exam", .row = row++, .h = 22, .kind = '#' }; }
+    }
     bool lw = m2_lower;
+    int lang = lang_cur;
+    lang_cur = LANG_EN;                     /* (its words are the paper's: measured and drawn as they are) */
     m2_lower = false;                       /* (sin A, not sin a: the documents' capitals) */
     for(; *s; s += strlen(s) + 1, row++) {
         if(nln + 8 > cap) {
@@ -155,6 +161,7 @@ static void page_build(char const *s)
         }
     }
     m2_lower = lw;
+    lang_cur = lang;
 }
 
 static int row_end(int i) { int r = ln[i].row; while(i < nln && ln[i].row == r) i++; return i; }
@@ -180,9 +187,11 @@ static void page_draw(void)
     m2_lower = false;
     m2_clip_get(&c0, &c1, &c2, &c3);
     m2_clip(BODY - 1, FR_H - 1);
+    int lang = lang_cur;
+    lang_cur = LANG_EN;
     for(int i = top; i < nln && (i < end || page_row(y, ln[i].h, BODY, TO_PAGE)); page_row_end(), y += ln[i++].h) {
         ln_t const *l = &ln[i];
-        if(l->kind == '#') { os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head); continue; }
+        if(l->kind == '#') { if(!i) lang_cur = lang; os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head); lang_cur = LANG_EN; continue; }
         bool lit = i >= sel && i < e;
         uint16_t fg = lit ? OS_WHITE : OS_BLACK;
         if(lit) {
@@ -197,6 +206,7 @@ static void page_draw(void)
     }
     m2_clip(c0, c1);
     m2_lower = lw;
+    lang_cur = lang;
     if(sb) {                                /* the scrollbar, as the Working viewer's */
         int track = FR_H - BODY - 2, t0 = BODY + track * top / nln, len = track * (end - top) / nln, x = FR_X + LIST_SB_X;
         if(len < 4) len = 4;

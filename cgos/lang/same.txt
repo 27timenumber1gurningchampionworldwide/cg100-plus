@@ -334,6 +334,7 @@ E(Y) = aE(X)+b = ⑥0, Var(Y) = a²Var(X) = ⑥1
 Each term is the two before it added: %s
 Each year=[PV-FV
 Edexcel
+Edexcel: GCSE
 Edges: AB4,AC2,BD
 Edges: a whole number
 Elements: 1,3,7,9
@@ -1241,6 +1242,7 @@ zLow
 |w-1|² = 4sin² ⑥0, |w-1| = 2sin ⑥0
 |zw| = ⑥0×⑥1 = ⑥2, arg = ⑥3+⑥4 = ⑥5
 ° (%s rad)
+ΔVout
 ΔlatH
 ΔsolH
 Σxy

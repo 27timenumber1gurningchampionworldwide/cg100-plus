@@ -1137,3 +1137,21 @@ H1: a negative association
 H1: a positive association
 Perimeter=%s (one sector)
 Start using CG100+
+These pages are in English, as in the exam
+Mask/Bits
+There are more files than this list shows
+This note is empty
+Convert PDFs on a PC with Casio Unlocked
+%d row%s, %d column%s
+Mantissa: its point goes
+after the first digit
+In %d-bit two's complement it does not fit: that ends at %sd
+Kept in %d bits: %s, overflow
+The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow
+About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ
+%d rows, %d column
+%d row, %d columns
+%d row, %d column
+LEFT/RIGHT: p, n
+First Law, W=pΔV
+Gradient, F against ΔL

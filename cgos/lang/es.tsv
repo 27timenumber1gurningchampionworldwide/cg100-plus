@@ -366,7 +366,10 @@
 %d passes, %d comparisons	%d pasadas, %d comparaciones
 %d passes, %d comparisons, %d swaps	%d pasadas, %d comparaciones, %d intercambios
 %d points, angle ⑥0 apart	%d puntos, a un ángulo ⑥0 entre sí
-%d rows, %d columns	%d filas, %d columnas
+%d row%s, %d column%s	%1 fila(s), %3 columna(s)
+%d row, %d column	%d fila, %d columna
+%d row, %d columns	%d fila, %d columnas
+%d rows, %d column	%d filas, %d columna
 %d rows: %d digits, not %d	%d filas: %d dígitos, no %d
 %d runs: a value and how many times it comes in a row (also written %s)	%d rachas: un valor y cuántas veces seguidas sale (también se escribe %s)
 %d runs: how many times it comes in a row, then the value	%d rachas: cuántas veces seguidas sale, luego el valor
@@ -2620,7 +2623,7 @@ Abelian? Cyclic?	¿Abeliano? ¿Cíclico?
 About	Sobre
 About %s, if h was halved each time	Aprox. %s, si h se dividía entre 2 cada vez
 About 2σ each side, about 95% inside, so Normal may be suitable	Unos 2σ a cada lado, cerca del 95% dentro, así que la normal puede ser adecuada
-About 68% lie within μ\xb1σ, 95% within μ\xb12σ	Cerca del 68% está en μ\xb1σ, el 95% en μ\xb12σ
+About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ	Cerca del 68% está en μ\xe5\xbeσ, el 95% en μ\xe5\xbe2σ
 About 95% is within 2σ: %s to %s	Un 95% está a menos de 2σ: de %s a %s
 About 95% within 2σ of μ: %1 to %2	Cerca del 95% a menos de 2σ de μ: %1 a %2
 About constant: first order convergence of an iteration	Casi constante: convergencia de primer orden de una iteración
@@ -3497,7 +3500,6 @@ Asymptote x = ⑥0	Asíntota x = ⑥0
 Asymptote y = 0	Asíntota y = 0
 Asymptote y = ⑥0	Asíntota y = ⑥0
 Asymptote: y=x×	Asíntota: y=x×
-Asymptotes y = \xb1⑥0	Asíntotas y = \xb1⑥0
 Asymptotes y = \xe5\xbe⑥0	Asíntotas y = \xe5\xbe⑥0
 At	En
 At %s% a year for %s year%s	Al %1% anual, años: %2
@@ -4932,6 +4934,7 @@ Control unit: fetches and decodes instructions, sends the signals that carry the
 Control's reading	Lectura del control
 Convergent (to %s)	Convergente (a %s)
 Converges: only the value with -1<r<1	Converge: solo el valor con -1<r<1
+Convert PDFs on a PC with Casio Unlocked	PDF: convertir con Casio Unlocked (PC)
 Convert Rates	Convertir tasas
 Convert Rates  Financial	Convertir tasas  Mat. financ.
 Convert Units	Convertir unidades
@@ -5776,7 +5779,7 @@ East	Este
 East or west	Este u oeste
 Eccentricity e	Excentric. e
 Eccentricity, foci, directrices	Excentricidad, focos, directrices
-Edexcel: Booklet	Edexcel: cuadernillo
+Edexcel: Booklet	Edexcel: cuaderno
 Edexcel: Must Know	Edexcel: memorizar
 Edge	Borde
 Edge a	Arista a
@@ -6830,7 +6833,7 @@ First %s %s: x=%d	Primer %s %s: x=%d
 First 12 Digits	12 primeros dígitos
 First 400	Primeros 400
 First 9 Digits	9 primeros dígitos
-First Law, W=pV	Primera ley, W=pV
+First Law, W=pΔV	Primer principio, W=pΔV
 First Order	Primer orden
 First Order DE	EDO de primer orden
 First Position	Primera posición
@@ -6915,9 +6918,8 @@ Flux density at start	Densidad de flujo inicial
 Flux linkage	Flujo concatenado
 Flux linkage then	Flujo concatenado entonces
 Focal length	Distancia focal
-Foci (\xb1ae, 0), directrices x = \xb1a÷e	Focos (\xb1ae, 0), directrices x = \xb1a÷e
-Foci (\xb1ae, 0), directrices x = \xb1a÷e, asymptotes y = \xb1(b÷a)x	Focos (\xb1ae, 0), directrices x = \xb1a÷e, asíntotas y = \xb1(b÷a)x
-Foci (\xb1⑥0, 0)	Focos (\xb1⑥0, 0)
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Focos (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Focos (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asíntotas y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Focos (\xe5\xbe⑥0, 0)
 Focus (a, 0), directrix x = -a, e = 1	Foco (a, 0), directriz x = -a, e = 1
 Focus (⑥0, 0)	Foco (⑥0, 0)
@@ -7592,7 +7594,7 @@ Gradient of the line AB (radians)	Pendiente de la recta AB (radianes)
 Gradient of the radius: ①%s②%s②%s	Pendiente del radio: ①%s②%s②%s
 Gradient's uncertainty	Incertidumbre de la pendiente
 Gradient, 2nd line	Pendiente, segunda recta
-Gradient, F against L	Pendiente, F frente a L
+Gradient, F against ΔL	Pendiente, F frente a ΔL
 Gradient, R against L	Pendiente, R frente a L
 Gradient, estimate	Pendiente, estimación
 Gradient, intercept: of the\nstraight line of the logs	Pendiente, Ordenada: de la\nrecta de los logaritmos
@@ -8171,6 +8173,7 @@ Impulse of A on B, along %s	Impulso de A sobre B, según %s
 Impulse on A = mv-mu	Impulso sobre A = mv-mu
 Impulse on B	Impulso sobre B
 In %: 30 and not 0.3	En %: 30 y no 0.3
+In %d-bit two's complement it does not fit: that ends at %sd	No cabe en complemento a dos de %d bits: el límite es %sd
 In %s: %s goes to %s	En %s: %s pasa a %s
 In 3D: vectors are (3,-2,1)	En 3D: los vectores son (3,-2,1)
 In 6 months the star's direction changes by twice the parallax	En 6 meses la dirección de la estrella cambia el doble de la paralaje
@@ -9030,7 +9033,7 @@ Keep the side above it	Quédese con el lado de encima
 Keep the side below it	Quédese con el lado de debajo
 Keep the side to the left of it	Quédese con el lado a su izquierda
 Keep the side to the right of it	Quédese con el lado a su derecha
-Keeping the carry: %s (%s)	Conservando el acarreo: %s (%s)
+Kept in %d bits: %s, overflow	Guardado en %d bits: %s, desbordamiento
 Key	Clave
 Key %s	Clave %s
 Key Is	La clave es
@@ -9087,6 +9090,7 @@ LC Filter, Q Factor	Filtro LC, factor Q
 LCM, if given	MCM, si se da
 LCM: the highest power of each prime: %s	MCM: la mayor potencia de cada primo: %s
 LED or Zener voltage	Tensión de LED o Zener
+LEFT/RIGHT: p, n	IZDA./DCHA.: p, n
 LEN needs a bracket	LEN necesita paréntesis
 LEN needs text or a list	LEN necesita texto o una lista
 LF (new line)	LF (línea nueva)
@@ -9371,8 +9375,8 @@ Level %	Nivel %
 Level %s is %s%	El nivel %s es %s%
 Level string	Horizontal
 Level with the centre	A la altura del centro
-Level with the centre: x = \xb1⑥0	A la altura del centro: x = \xb1⑥0
-Level with the centre: x = ⑥0\xb1⑥1	A la altura del centro: x = ⑥0\xb1⑥1
+Level with the centre: x = \xe5\xbe⑥0	A la altura del centro: x = \xe5\xbe⑥0
+Level with the centre: x = ⑥0\xe5\xbe⑥1	A la altura del centro: x = ⑥0\xe5\xbe⑥1
 Level: a percentage, e.g. 5	Nivel: un porcentaje, p. ej. 5
 Level: e.g. 95	Nivel: p. ej. 95
 Level: not in Spearman's tables	Nivel: no está en las tablas de Spearman
@@ -9658,6 +9662,7 @@ Mantissa %s = %s	Mantisa %s = %s
 Mantissa %s = %s = %s	Mantisa %s = %s = %s
 Mantissa Bits	Bits de mantisa
 Mantissa: 2 to 24 binary digits	Mantisa: de 2 a 24 dígitos binarios
+Mantissa: its point goes	Mantisa: su coma va
 Map Scale	Escala de un mapa
 Map: %s %s=%s cm	Mapa: %s %s=%s cm
 Marble %s	Canica %s
@@ -9669,7 +9674,7 @@ Marked in the second	Marcados en la muestra 2
 Marked the first time	Marcados la primera vez
 Marked, first sample	Marcados, muestra 1
 Mask	Máscara
-Mask, or Bits	Máscara, o bits
+Mask/Bits	Másc./bits
 Mask: 255.255.255.0, or how	Máscara: 255.255.255.0, o
 Mask: binary digits	Máscara: dígitos binarios
 Mass	Masa
@@ -14353,8 +14358,8 @@ Stored exactly: %s	Guardado exactamente: %s
 Stored value: %s (nearest that fits)	Valor guardado: %s (el más cercano que cabe)
 Stores event messages, not sound: note on, note off, pitch, velocity (loudness), channel, instrument. Smaller files, notes easy to edit, instrument easy to change, no quality lost; but no voices, and it sounds different on other devices	Guarda mensajes de eventos, no sonido: note on, note off, tono, velocidad (intensidad), canal, instrumento. Archivos más pequeños, notas fáciles de editar, instrumento fácil de cambiar, sin pérdida; pero sin voces, y suena distinto en otros aparatos
 Straight Line	Recta
-Straight above and below it: y = \xb1⑥0	En la vertical del centro: y = \xb1⑥0
-Straight above and below it: y = ⑥0\xb1⑥1	En la vertical del centro: y = ⑥0\xb1⑥1
+Straight above and below it: y = \xe5\xbe⑥0	En la vertical del centro: y = \xe5\xbe⑥0
+Straight above and below it: y = ⑥0\xe5\xbe⑥1	En la vertical del centro: y = ⑥0\xe5\xbe⑥1
 Straight down	Vertical hacia abajo
 Straight edges: the line 2×(⑥0) and what is left of each side of the middle one: ⑥1 in all	Bordes rectos: la recta 2×(⑥0) y lo que queda de cada lado del central: ⑥1 en total
 Straight line from %s to %s: no change at %s	Recta de %s a %s: sin cambio en %s
@@ -14624,7 +14629,7 @@ Take away the part cut off	Quite la parte cortada
 Take away: ⑥0	Reste: ⑥0
 Take cars of each group until it has its 20; not at random, so it may be biased	Tome coches de cada grupo hasta tener sus 20; no al azar, así que puede estar sesgada
 Take e of both sides	Tome la exponencial en ambos lados
-Take e of both sides (A = \xe5\xbee^C)	Tomar e elevado a ambos miembros (A = \xe5\xbee^C)
+Take e of both sides (A = \xe5\xbee^C)	Elevar e a ambos miembros (A = \xe5\xbee^C)
 Take e to the power of both sides	Elevar e a ambos miembros
 Take e: ⑥0 = ⑥1	Tome la exponencial: ⑥0 = ⑥1
 Take everything to one side, as one fraction	Pase todo a un lado, como una sola fracción
@@ -14999,6 +15004,7 @@ The branches go round in a circle	Las ramas van en círculo
 The calculator's own screen	La pantalla de la calculadora
 The carry out of the left bit is discarded	El acarreo del bit izquierdo se descarta
 The carry out of the left bit is lost: overflow	El acarreo del bit izquierdo se pierde: desbordamiento
+The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow	El acarreo del bit izquierdo es la primera cifra de la suma. En %d bits se pierde: desbordamiento
 The centre	El centro
 The centre (O is 0, 0)	El centro (O es 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	El centro es (0, 0): r④2②=%s④2②+%s④2②=%s
@@ -16177,6 +16183,7 @@ Theoretical mass	Masa teórica
 Theoretical, if fair	Teórica, si es justo
 Theory of Computation	Teoría de la computación
 There F	Ahí F
+There are more files than this list shows	Hay más archivos de los que muestra esta lista
 There are more types than picks	Hay más tipos que extracciones
 There are n pairs: 2S = n(2a+(n-1)d)	Hay n pares: 2S = n(2a+(n-1)d)
 There are not enough of a type for this	No hay suficientes de un tipo para esto
@@ -16260,6 +16267,7 @@ These lines never meet	Estas rectas nunca se cortan
 These numbers don't fit	Estos números no encajan
 These numbers don't fit: a\nregion would be below 0	Estos números no encajan: una\nregión sería menor que 0
 These numbers don't settle:\nno constant solution	Estos números no se estabilizan:\nsin solución constante
+These pages are in English, as in the exam	En inglés, como en el examen británico
 These probabilities don't fit together	Estas probabilidades no encajan
 These shapes are not similar	Estas figuras no son semejantes
 These two can't hold it still: which way does each one pull?	Estas dos no pueden sostenerlo: ¿hacia dónde tira cada una?
@@ -16381,6 +16389,7 @@ This matrix has no inverse (its determinant is 0)	Esta matriz no tiene inversa (
 This matrix is singular	Esta matriz es singular
 This needs a square matrix	Hace falta una matriz cuadrada
 This needs real numbers	Aquí hacen falta números reales
+This note is empty	Esta nota está vacía
 This one needs an nth term too	Esta necesita también un término n-ésimo
 This one needs another method	Esta necesita otro método
 This one needs types A and B in numbers	Aquí hacen falta los tipos A y B en números
@@ -18241,6 +18250,7 @@ Zoom out	Alejar
 [%s] from %s to %s	[%s] de %s a %s
 [%s] in experiment %d	[%s] en el experimento %d
 [%s] is not used: its order is 0	[%s] no se usa: su orden es 0
+[%s]\nDelete?	[%r]\n¿Borrar?
 [.]: a space between two words	[.]: un espacio entre dos palabras
 [A] doesn't change the rate	[A] no cambia la velocidad
 [BACK] Skip	[BACK] Omitir
@@ -18501,6 +18511,7 @@ added, subtracted	suman, restan
 adiabatic	adiabático
 after	después
 after a long time (a hot drink: the room's\ntemperature)	al cabo de mucho tiempo (bebida caliente: la\ntemperatura de la habitación)
+after the first digit	tras la primera cifra
 against %s: %s = %s	contra %s: %s = %s
 against %s: %s, against %s: %s	contra %s: %s, contra %s: %s
 against distance from	frente a la distancia a
@@ -21203,7 +21214,7 @@ v: its parts with commas	v: sus componentes, con comas
 v: numbers with commas	v: números con comas
 v: the vector u is parallel to	v: el vector al que u es paralelo
 v=%sc: it is always less than c	v=%sc: siempre es menor que c
-v=\xb1%s m/s up; still %s m/s across	v=\xb1%s m/s en vertical; sigue %s m/s en horizontal
+v=\xe5\xbe%s m/s up; still %s m/s across	v=\xe5\xbe%s m/s en vertical; sigue %s m/s en horizontal
 v=ds/dt: differentiate	v=ds/dt: derivar
 v=zc and v=Hd work only when v is less than c	v=zc y v=Hd solo valen si v es menor que c
 v=∫a dt: integrate	v=∫a dt: integrar

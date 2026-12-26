@@ -14,6 +14,7 @@ import hashlib, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
+import scratch
 from ref_index import skip
 import io
 HERE = os.path.dirname(os.path.abspath(__file__))

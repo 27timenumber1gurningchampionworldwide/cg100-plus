@@ -333,6 +333,7 @@ static char const *labelled(char const *en, int n, int lang)
         if(!wordy(w, k)) continue;
         char const *t = lang_os_word(w), *r = e + 1;
         if(!t) t = lang_own(w, lang);
+        if(!t && lang_joins(r)) t = w;          /* ("Solutions" is French as well; the "or" after it is not) */
         if(!t) continue;
         char *o = out();
         if(!o) return NULL;
@@ -343,7 +344,7 @@ static char const *labelled(char const *en, int n, int lang)
         while(k <= l) o[at++] = en[k++];
         while(*r == ' ') o[at++] = *r++;
         char const *s = *r && small(r) ? lang_os_word(r) : NULL;
-        if(!s && *r && small(r)) s = lang_own(r, lang);
+        if(!s && *r && (small(r) || lang_joins(r))) s = lang_own(r, lang);
         if(!s) {                /* the rest is a sentence that has no translation: not half of the text then */
             int words = 0, w4 = 0;
             for(char const *p = r; ; p++) {
@@ -383,7 +384,7 @@ static int join_at(char const *s, char prev, int *l)
     while(letter(s[n])) n++;
     if(!strncmp(s, "e.g.", 4)) n = 4;
     *l = n;
-    if(n < 2 || n > 4 || (prev && !strchr(" ,:;(", prev)) || (s[n] && !strchr(" ,:;)=", s[n]))) return -1;
+    if(n < 2 || n > 4 || (prev && !strchr(" ,:;(", prev)) || (s[n] && (uint8_t)s[n] < 0x80 && !strchr(" ,:;)=", s[n]))) return -1;
     for(int i = 0; i < (int)(sizeof joins / sizeof *joins); i++) if((int)strlen(joins[i][0]) == n && !memcmp(joins[i][0], s, (size_t)n)) return i;
     return -1;
 }
