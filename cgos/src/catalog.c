@@ -136,7 +136,7 @@ void cat_token_ascii(uint16_t code, char *out, int size)
     char const *own = dist_token_ascii(name);   /* P( Q( R( p xInv ...: fn_dist.c */
     if(!own) { int it = tok_item(code); if(it >= 0 && it < CAT_ITEMS) own = stat_token_ascii(item_label(it)); }   /* ST3: x-bar, minX, a (Regression) ...: fn_stat.c */
     if(own) { snprintf(out, size, "%s", own); return; }
-    if(name[0] == '[' || (name[0] == '\xe6' && name[1] == '\x9e')) { unit_ascii(code, name, out, size); return; }
+    if(name[0] == '[' || (name[0] == '\xe6' && name[1] == '\x9e' && !name[2])) { unit_ascii(code, name, out, size); return; }
     static struct { uint16_t code; char const *ascii; } const map[] = {
         { 0xA9, "*" }, { 0xB9, "/" }, { 0x87, "~" }, { 0x86, "sqrt" }, { 0x90, "x" },
         { 0xE64F, "pi" }, { 0xE5C2, "^2" }, { 0xE691, ">" }, { 0xE647, "theta" },

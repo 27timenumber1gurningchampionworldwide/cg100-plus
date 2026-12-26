@@ -74,11 +74,13 @@ imaginary part. `unit.c` (core) knows names and what a line needs; `units.c` is 
 - Suites: `v210unitstest` (686), `v210unitsemutest` (23); new cases in noparttest, partstest and latetest; the calculator's self-test has a check "Calculate: units".
 
 Mistakes of this job's own that the checks found: the list did not know the last units after a restart when it was opened first; **Ω was drawn as Ψ** (one
-code off, and the test had the same wrong code; seen in the pictures, and now compared with Casio's character table).
+code off, and the test had the same wrong code; seen in the pictures, and now compared with Casio's character table); a faster test for the arrow ▸ also took
+▸DMS and ▸a+bi for one (cplxtest).
 
 Changed in others' suites:
 - `opt1test` recorded again: 24 pictures are Calculate's Tools with a shorter scroll bar, 9 are search lists with the row "Units  Calculate" more. Of 29,055 search lists
   679 have that row more, late in the list; no other row moved.
+- `homes4test`, `ux2test`: the pictures of Calculate's Tools have the row Units (looked at beside main's); `v1solvetest`, `v110merge2test` name it.
 - `sizes.txt`: the new part.
 
 ## Pictures

@@ -133,7 +133,7 @@ FRAMES = [
     ('help-first', 'calc', 'TOOLS UP OK'),
     ('help-shift-tools', 'calc', 'SHIFT TOOLS RIGHT RIGHT'),
     ('help-graph', 'calc', 'SHIFT TOOLS RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT'),
-    ('help-commands', 'calc', 'SHIFT TOOLS ' + 'RIGHT ' * 12),       # (V110LEARN: Help's Database part is before it; V110DAILY: and "Every app"; PY129: and "Python")
+    ('help-commands', 'calc', 'SHIFT TOOLS ' + 'RIGHT ' * 13),       # (V110LEARN: Help's Database part is before it; V110DAILY: and "Every app"; PY129: and "Python"; V210UNITS: and "Units in Calculate")
     ('help-end', 'calc', 'SHIFT TOOLS ' + 'PGDOWN ' * 40),
     ('eq-type-menu', 'gt', 'UP OK 1 UP'),
     ('eq-rows', 'gt', EQT + CIRC + TRIG),
