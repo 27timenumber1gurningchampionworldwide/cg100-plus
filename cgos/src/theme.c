@@ -658,15 +658,15 @@ static uint32_t cache[2944];            /* (colour << 16) | mapped */
 #define PAIRS 256
 #define PHASH(w) ((w) * 0x9e3779b1u >> 24)
 static uint32_t pairs[PAIRS][2];
-static bool pairs_ok;
+static uint8_t pairs_ok;                /* the surface they are on, and 1 */
 static void cache_clear(void)
 {
-    pairs_ok = false;
+    pairs_ok = 0;
     memset(cache, 0, sizeof cache);
     for(int k = 0; k < CACHES; k++) cache[cbase[k]] = 1u << 16;     /* (CHASH(0) is 0) */
     blend_again();
 }
-static void cache_put(uint16_t c, uint16_t v) { pairs_ok = false; cache[CHASH(c) & cmask[0]] = (uint32_t)c << 16 | v; }
+static void cache_put(uint16_t c, uint16_t v) { pairs_ok = 0; cache[CHASH(c) & cmask[0]] = (uint32_t)c << 16 | v; }
 
 /* THEME2: the frame as last sent (theme_present): each row's VRAM sum and what
    else its mapping depended on, so only the rows that changed are mapped again */
@@ -1137,6 +1137,25 @@ bool theme_popup_at(int x, int y)
     return in_pop(x, y);
 }
 
+static uint16_t const *row_p1(int y);
+static inline __attribute__((always_inline)) uint16_t blk_px(uint16_t c) { return c == 0x0000 ? TH_T_BLK : c == 0xffff ? TH_T_BLK_INK : c; }
+__attribute__((optimize("O2"), noinline))
+static void blk_row(uint16_t *r, uint16_t const *s, int x, int e)
+{
+    typedef uint32_t __attribute__((may_alias)) two_t;
+    if(x & 1 && x < e) { r[x] = blk_px(s[x]); x++; }
+    two_t const *q = (two_t const *)(s + x), *end = (two_t const *)(s + (e & ~1));
+    two_t *d = (two_t *)(r + x);
+    uint32_t last = 0x12341234, val = last;     /* V103PERF: a pair at a time, most like the one before */
+    bool same = true;
+    while(q < end) {
+        uint32_t w = *q++;
+        if(w != last) { last = w; val = (uint32_t)blk_px(w >> 16) << 16 | blk_px(w & 0xffff); same = val == w; }
+        if(!same) *d = val;
+        d++;
+    }
+    if(e & 1 && x < e) r[e - 1] = blk_px(s[e - 1]);
+}
 void theme_black_page(int x0, int y0, int x1, int y1)
 {
     if(!theme_cur) return;
@@ -1146,13 +1165,10 @@ void theme_black_page(int x0, int y0, int x1, int y1)
     if(y1 > DHEIGHT - 1) y1 = DHEIGHT - 1;
     blkr[0] = x0; blkr[1] = y0; blkr[2] = x1; blkr[3] = y1;
     blk_on = true;
-    for(int y = y0; y <= y1; y++) {
-        uint16_t *r = gint_vram + DWIDTH * y;
-        for(int x = x0; x <= x1; x++) {
-            if(r[x] == 0x0000) r[x] = TH_T_BLK;
-            else if(r[x] == 0xffff) r[x] = TH_T_BLK_INK;
-        }
-    }
+#ifndef M2_HOST
+    (void)*(uint16_t volatile *)gint_vram;     /* (what is drawn is in memory before it is read through the cache) */
+#endif
+    for(int y = y0; y <= y1; y++) blk_row(gint_vram + DWIDTH * y, row_p1(y), x0, x1 + 1);
 }
 
 /* V110GEOM: this frame's last rows are no tab bar, however black (Geometry's measurement box: its tab
@@ -2028,27 +2044,27 @@ static void behind_row(uint16_t *dst, uint16_t const *src, int x0, int y)
     }
 }
 
-/* (none of the tags: those change what comes after them) */
-TH_INL bool tag_colour(uint16_t c) { return behind_px(c) || sel_px(c) || c == TH_T_BLK || c == TH_T_BLK_INK; }
+/* (none of the tags: those change what comes after them; on the black page its own do not) */
+TH_INL bool tag_colour(uint16_t c, int on) { return behind_px(c) || sel_px(c) || (on != TH_ON_BLACK && (c == TH_T_BLK || c == TH_T_BLK_INK)); }
 __attribute__((optimize("O2"), noinline))
-static bool pair_new(uint32_t *q, uint32_t w)
+static bool pair_new(uint32_t *q, uint32_t w, int on)
 {
     uint16_t const a = w >> 16, b = w & 0xffff;
-    if(tag_colour(a) || tag_colour(b)) return false;
+    if(tag_colour(a, on) || tag_colour(b, on)) return false;
     q[0] = w;
-    q[1] = (uint32_t)lookup(a, 0) << 16 | lookup(b, 0);
+    q[1] = (uint32_t)lookup(a, on) << 16 | lookup(b, on);
     return true;
 }
 
 __attribute__((optimize("O2"), noinline))
-static int map_pairs(uint16_t *dst, uint16_t const *src, int i, int e)
+static int map_pairs(uint16_t *dst, uint16_t const *src, int i, int e, int on)
 {
     u32a const *s = (u32a const *)(src + i), *end = (u32a const *)(src + (e & ~1));
     u32a *d = (u32a *)(dst + i);
-    if(!pairs_ok) {
+    if(pairs_ok != on + 1) {
         memset(pairs, 0, sizeof pairs);         /* (as in cache_clear: an empty one holds a pair that isn't its own) */
         pairs[0][0] = 1;
-        pairs_ok = true;
+        pairs_ok = (uint8_t)(on + 1);
     }
     if(s >= end) return i;
     uint32_t last = ~*s, val = 0;
@@ -2056,7 +2072,7 @@ static int map_pairs(uint16_t *dst, uint16_t const *src, int i, int e)
         uint32_t w = *s++;
         if(w != last) {
             uint32_t *q = pairs[PHASH(w)];
-            if(q[0] != w && !pair_new(q, w)) { s--; break; }
+            if(q[0] != w && !pair_new(q, w, on)) { s--; break; }
             last = w; val = q[1];
         }
         *d++ = val;
@@ -2077,10 +2093,10 @@ static void map_span(uint16_t *dst, uint16_t const *src, int i, int e, int bar, 
     uint16_t last = (uint16_t)~src[i], val = 0;
     uint32_t last2 = ((uint32_t)last << 16) | last, val2 = 0;     /* (no pair is two of a colour not its first's) */
     int on = bar;
-    if(wide && !bar && !lit) {
-        /* V103PERF: the plain page, most rows: by pairs as far as there are no tags */
-        if(i & 1 && !tag_colour(src[i])) { dst[i] = lookup(src[i], 0); i++; }
-        if(!(i & 1)) i = map_pairs(dst, src, i, e);
+    if(wide && !lit && (!bar || bar == TH_ON_BLACK)) {
+        /* V103PERF: the plain page, most rows, and a black one: by pairs as far as there are no tags */
+        if(i & 1 && !tag_colour(src[i], bar)) { dst[i] = lookup(src[i], bar); i++; }
+        if(!(i & 1)) i = map_pairs(dst, src, i, e, bar);
         if(i >= e) return;
         last = (uint16_t)~src[i];
         last2 = ((uint32_t)last << 16) | last;
