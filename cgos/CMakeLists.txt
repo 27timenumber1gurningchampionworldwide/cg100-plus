@@ -11,7 +11,7 @@ file(GLOB CGOS_MPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy/*.c" "${CM
 file(GLOB CGOS_MPY129 CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/py/*.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/extmod/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/shared/*/*.c")
 set(CGOS_PYPLUS pyplus=mpy129/*.c.obj)      # (LATE, below)
-# V210NUMPY: numpy and a little of scipy for the + 's Python, written with its interpreter's own calls
+# V210NUMPY: numpy for the + 's Python, written with its interpreter's own calls
 file(GLOB CGOS_NUMPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/numpy/*.c")
 list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S")
 cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020

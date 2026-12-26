@@ -86,12 +86,6 @@ array([[[ 0,  1,  2,  3],
 >>> np.full((2, 2), 1.5)
 [[1.5 1.5]
  [1.5 1.5]]
->>> np.zeros_like(np.array([1, 2]))
-[0 0]
->>> np.ones_like(np.array([1.5, 2]))
-[1. 1.]
->>> np.full_like(np.array([1, 2]), 9)
-[9 9]
 >>> np.eye(3)
 [[1. 0. 0.]
  [0. 1. 0.]
@@ -103,9 +97,6 @@ array([[[ 0,  1,  2,  3],
 [[0. 1. 0.]
  [0. 0. 1.]
  [0. 0. 0.]]
->>> np.identity(2)
-[[1. 0.]
- [0. 1.]]
 >>> np.arange(5)
 [0 1 2 3 4]
 >>> np.arange(2, 8)
@@ -140,8 +131,6 @@ array([[[ 0,  1,  2,  3],
 [-3.14159265 -2.0943951  -1.04719755  0.          1.04719755  2.0943951
   3.14159265]
 >>> np.logspace(0, 3, 4)
-[   1.   10.  100. 1000.]
->>> np.geomspace(1, 1000, 4)
 [   1.   10.  100. 1000.]
 >>> np.arange(6).reshape(2, 3)
 [[0 1 2]
@@ -295,8 +284,6 @@ array([[[ 0,  1,  2,  3],
 3.7
 >>> np.int64(5)
 5
->>> np.array2string(np.array([1.23456, 2]), precision=2)
-[1.23 2.  ]
 >>> np.array([[1, 2], [3, 4]]).tolist()
 [[1, 2], [3, 4]]
 >>> np.array([1.5, 2]).tolist()
@@ -423,42 +410,12 @@ UFuncTypeError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype
 ValueError: operands could not be broadcast together with shapes (3,) (2,) 
 >>> divmod(7, 2)
 (3, 1)
->>> np.divide(1, 4)
-0.25
->>> np.add([1, 2], [3, 4])
-[4 6]
->>> np.subtract(5, [1, 2])
-[4 3]
->>> np.multiply([1, 2], 3)
-[3 6]
->>> np.power(2, [1, 2, 3])
-[2 4 8]
->>> np.mod([5, 6], 4)
-[1 2]
->>> np.floor_divide(7, 2)
-3
 >>> np.maximum([1, 5], [3, 2])
 [3 5]
 >>> np.minimum([1, 5], [3, 2])
 [1 2]
->>> np.negative([1, -2])
-[-1  2]
->>> np.hypot(3, 4)
-5.0
 >>> np.arctan2(1, 1)
 0.7853981633974483
->>> np.gcd(12, 18)
-6
->>> np.lcm(4, 6)
-12
->>> np.logical_and([True, False], [True, True])
-[ True False]
->>> np.logical_or([1, 0], [0, 0])
-[ True False]
->>> np.logical_not([1, 0])
-[False  True]
->>> np.greater([1, 2], [2, 1])
-[False  True]
 >>> np.array([2, 3]) ** -1.0
 [0.5        0.33333333]
 >>> np.sin(0)
@@ -501,34 +458,20 @@ ValueError: operands could not be broadcast together with shapes (3,) (2,)
 [0. 2.]
 >>> np.log2([1, 8])
 [0. 3.]
->>> np.log1p(1e-10)
-9.999999999500001e-11
 >>> np.sqrt([1, 2, 4])
 [1.         1.41421356 2.        ]
 >>> np.sqrt(16)
 4.0
->>> np.cbrt([1, 8, 27])
-[1. 2. 3.]
->>> np.square([1, 2, 3])
-[1 4 9]
 >>> np.abs([-1, 2, -3.5])
 [1.  2.  3.5]
 >>> np.absolute(-3)
 3
 >>> np.abs(3+4j)
 5.0
->>> np.fabs([-1, 2])
-[1. 2.]
->>> np.sign([-5, 0, 3])
-[-1  0  1]
 >>> np.floor([1.5, -1.5])
 [ 1. -2.]
 >>> np.ceil([1.5, -1.5])
 [ 2. -1.]
->>> np.trunc([1.5, -1.5])
-[ 1. -1.]
->>> np.rint([1.5, 2.5])
-[2. 2.]
 >>> np.round([1.234, 5.678], 1)
 [1.2 5.7]
 >>> np.round(2.5)
@@ -537,28 +480,12 @@ ValueError: operands could not be broadcast together with shapes (3,) (2,)
 1.23
 >>> np.round([12, 25], -1)
 [10 20]
->>> np.around([0.5, 1.5, 2.5])
-[0. 2. 2.]
 >>> round(np.array([1.234, 5.678]), 2)
 TypeError: type numpy.ndarray doesn't define __round__ method
 >>> np.degrees(np.pi)
 180.0
 >>> np.radians([0, 90, 180])
 [0.         1.57079633 3.14159265]
->>> np.deg2rad(180)
-3.141592653589793
->>> np.rad2deg([0, np.pi])
-[  0. 180.]
->>> np.real([1+2j, 3])
-[1. 3.]
->>> np.imag([1+2j, 3])
-[2. 0.]
->>> np.conj([1+2j, 3])
-[1.-2.j 3.-0.j]
->>> np.angle([1, 1j])
-[0.         1.57079633]
->>> np.angle(1j, deg=True)
-90.0
 >>> np.exp(1j * np.pi / 2).round(3)
 1j
 >>> np.isnan([1, np.nan])
@@ -567,18 +494,10 @@ TypeError: type numpy.ndarray doesn't define __round__ method
 [False  True]
 >>> np.isfinite([1, np.inf, np.nan])
 [ True False False]
->>> np.nan_to_num([np.nan, 1])
-[0. 1.]
 >>> np.clip([1, 5, 10], 2, 8)
 [2 5 8]
 >>> np.array([1, 5, 10]).clip(2, 8)
 [2 5 8]
->>> np.sinc([0, 0.5])
-[1.         0.63661977]
->>> np.reciprocal([2.0, 4])
-[0.5  0.25]
->>> np.heaviside([-1, 0, 1], 0.5)
-[0.  0.5 1. ]
 >>> np.pi
 3.141592653589793
 >>> np.e
@@ -591,14 +510,6 @@ inf
 2j
 >>> np.log(-1+0j)
 3.141592653589793j
->>> np.isclose(0.1 + 0.2, 0.3)
-True
->>> np.isclose([1, 2], [1, 2.1])
-[ True False]
->>> np.allclose([1, 2], [1, 2 + 1e-9])
-True
->>> np.array_equal([1, 2], [1, 2])
-True
 >>> np.sum([1, 2, 3])
 6
 >>> np.sum([[1, 2], [3, 4]], axis=0)
@@ -642,8 +553,6 @@ True
 [5 7]
 >>> np.array([[1, 5], [7, 2]]).min(axis=0)
 [1 2]
->>> np.amax([1, 9])
-9
 >>> np.argmax([1, 9, 3])
 1
 >>> np.argmin([[4, 2], [1, 3]], axis=1)
@@ -656,21 +565,6 @@ True
 2.5
 >>> np.median([[1, 2], [3, 4]], axis=0)
 [2. 3.]
->>> np.percentile([1, 2, 3, 4], 25)
-1.75
->>> np.percentile([1, 2, 3, 4], [25, 50, 75])
-[1.75 2.5  3.25]
->>> np.quantile([1, 2, 3, 4], 0.1)
-1.3
->>> np.cumsum([1, 2, 3])
-[1 3 6]
->>> np.cumsum([[1, 2], [3, 4]], axis=0)
-[[1 2]
- [4 6]]
->>> np.cumsum([[1, 2], [3, 4]])
-[ 1  3  6 10]
->>> np.cumprod([1, 2, 3])
-[1 2 6]
 >>> np.diff([1, 4, 9])
 [3 5]
 >>> np.diff([1, 4, 9, 16], 2)
@@ -685,20 +579,6 @@ False
 [ True False]
 >>> np.all(np.array([1, 2]) > 0)
 True
->>> np.ptp([1, 5, 3])
-4
->>> np.count_nonzero([1, 0, 2])
-2
->>> np.nansum([1, np.nan])
-1.0
->>> np.nanmean([1, np.nan, 3])
-2.0
->>> np.nanmax([1, np.nan, 3])
-3.0
->>> np.average([1, 2, 3])
-2.0
->>> np.average([1, 2, 3], weights=[3, 1, 1])
-1.6
 >>> np.sort([3, 1, 2])
 [1 2 3]
 >>> np.sort([[3, 1], [2, 0]])
@@ -713,10 +593,6 @@ True
 [1 2 3]
 >>> np.sort([3, 1, 2])[::-1]
 [3 2 1]
->>> np.unique([3, 1, 1, 2])
-[1 2 3]
->>> np.unique([3, 1, 1, 2], return_counts=True)
-(array([1, 2, 3]), array([2, 1, 1]))
 >>> sum(np.array([1, 2, 3]))
 6
 >>> max(np.array([1, 5, 3]))
@@ -729,22 +605,6 @@ True
 [1, 2, 3]
 >>> list(np.array([1, 2]))
 [1, 2]
->>> np.corrcoef([1, 2, 3], [1, 2, 3.5])
-[[1.         0.99339927]
- [0.99339927 1.        ]]
->>> np.cov([1, 2, 3], [1, 2, 4])
-[[1.         1.5       ]
- [1.5        2.33333333]]
->>> np.histogram([1, 2, 1, 3, 5], bins=4)
-(array([2, 1, 1, 1]), array([1., 2., 3., 4., 5.]))
->>> np.histogram([1, 2, 1], bins=[0, 1, 2, 3])
-(array([0, 2, 1]), array([0, 1, 2, 3]))
->>> np.bincount([0, 1, 1, 3])
-[1 2 0 1]
->>> np.digitize([0.5, 1.5], [0, 1, 2])
-[1 2]
->>> np.searchsorted([1, 2, 3], 2.5)
-2
 >>> np.arange(10)[3]
 3
 >>> np.arange(10)[-1]
@@ -840,13 +700,6 @@ True
 [1. 4.]
 >>> np.nonzero([1, 0, 2])
 (array([0, 2]),)
->>> np.argwhere(np.array([1, 0, 2]))
-[[0]
- [2]]
->>> np.take([5, 6, 7], [0, 2])
-[5 7]
->>> np.select([np.array([1, 2, 3]) < 2, np.array([1, 2, 3]) > 2], [10, 20], 0)
-[10  0 20]
 >>> a, b = np.array([1, 2]); b
 2
 >>> a = np.array([[1, 2], [3, 4]]); a[0], a[1] = a[1].copy(), a[0].copy(); a
@@ -861,8 +714,6 @@ True
  [2 4]]
 >>> np.arange(6).reshape(2, 3).flatten()
 [0 1 2 3 4 5]
->>> np.arange(6).reshape(2, 3).ravel()
-[0 1 2 3 4 5]
 >>> np.arange(6).reshape(2, 3).size
 6
 >>> np.arange(6).reshape(2, 3).ndim
@@ -871,63 +722,10 @@ True
 [1 2 3 4]
 >>> np.concatenate(([[1, 2]], [[3, 4]]), axis=1)
 [[1 2 3 4]]
->>> np.vstack(([1, 2], [3, 4]))
-[[1 2]
- [3 4]]
->>> np.hstack(([1, 2], [3, 4]))
-[1 2 3 4]
->>> np.stack(([1, 2], [3, 4]), axis=1)
-[[1 3]
- [2 4]]
->>> np.column_stack(([1, 2], [3, 4]))
-[[1 3]
- [2 4]]
->>> np.append([1, 2], 3)
-[1 2 3]
->>> np.append([[1, 2]], [[3, 4]], axis=0)
-[[1 2]
- [3 4]]
->>> np.insert([1, 2, 3], 1, 9)
-[1 9 2 3]
->>> np.delete([1, 2, 3], 1)
-[1 3]
->>> np.delete([[1, 2], [3, 4]], 0, axis=1)
-[[2]
- [4]]
->>> np.split(np.arange(6), 3)
-[array([0, 1]), array([2, 3]), array([4, 5])]
->>> np.array_split(np.arange(5), 2)
-[array([0, 1, 2]), array([3, 4])]
->>> np.tile([1, 2], 2)
-[1 2 1 2]
->>> np.tile([1, 2], (2, 2))
-[[1 2 1 2]
- [1 2 1 2]]
->>> np.repeat([1, 2], 2)
-[1 1 2 2]
->>> np.repeat([[1, 2], [3, 4]], 2, axis=0)
-[[1 2]
- [1 2]
- [3 4]
- [3 4]]
 >>> np.roll([1, 2, 3], 1)
 [3 1 2]
 >>> np.flip([1, 2, 3])
 [3 2 1]
->>> np.fliplr([[1, 2], [3, 4]])
-[[2 1]
- [4 3]]
->>> np.flipud([[1, 2], [3, 4]])
-[[3 4]
- [1 2]]
->>> np.rot90([[1, 2], [3, 4]])
-[[2 4]
- [1 3]]
->>> np.squeeze([[1, 2]])
-[1 2]
->>> np.expand_dims([1, 2], 1)
-[[1]
- [2]]
 >>> np.diag([1, 2])
 [[1 0]
  [0 2]]
@@ -935,16 +733,6 @@ True
 [1 4]
 >>> np.trace([[1, 2], [3, 4]])
 5
->>> np.triu([[1, 2], [3, 4]])
-[[1 2]
- [0 4]]
->>> np.tril([[1, 2], [3, 4]])
-[[1 0]
- [3 4]]
->>> np.meshgrid([1, 2], [3, 4])
-(array([[1, 2],
-       [1, 2]]), array([[3, 3],
-       [4, 4]]))
 >>> np.array([1.7, 2.2]).astype(int)
 [1 2]
 >>> np.array([1, 2]).astype(float)
@@ -954,38 +742,12 @@ True
 >>> a = np.arange(6); a.shape = (2, 3); a
 [[0 1 2]
  [3 4 5]]
->>> a = np.zeros(3); a.fill(2); a
-[2. 2. 2.]
 >>> np.array([5]).item()
 5
 >>> np.shape([[1, 2], [3, 4]])
 (2, 2)
 >>> np.arange(6).reshape(4, 2)
 ValueError: cannot reshape array of size 6 into shape (4,2)
->>> np.isin([1, 2, 3], [2, 3])
-[False  True  True]
->>> np.intersect1d([1, 2, 3], [2, 3, 4])
-[2 3]
->>> np.union1d([1, 2], [2, 3])
-[1 2 3]
->>> np.setdiff1d([1, 2, 3], [2])
-[1 3]
->>> np.vander([1, 2, 3], 3)
-[[1 1 1]
- [4 2 1]
- [9 3 1]]
->>> np.outer([1, 2], [3, 4])
-[[3 4]
- [6 8]]
->>> np.kron([1, 2], [1, 1])
-[1 1 2 2]
->>> np.fromfunction(lambda i, j: i + j, (2, 3))
-[[0. 1. 2.]
- [1. 2. 3.]]
->>> f = np.vectorize(lambda x: x * 2 if x > 1 else 0); f([1, 2, 3])
-[0 4 6]
->>> np.apply_along_axis(sum, 0, np.array([[1, 2], [3, 4]]))
-[4 6]
 >>> np.dot([1, 2, 3], [4, 5, 6])
 32
 >>> np.dot([[1, 2], [3, 4]], [[5, 6], [7, 8]])
@@ -1009,10 +771,6 @@ ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with
 [0 0 1]
 >>> np.cross([1, 2, 3], [4, 5, 6])
 [-3  6 -3]
->>> np.inner([1, 2], [3, 4])
-11
->>> np.vdot([1, 2], [3, 4])
-11
 >>> np.linalg.det([[1, 2], [3, 4]])
 -2.0000000000000004
 >>> np.linalg.det(np.eye(3))
@@ -1037,43 +795,6 @@ LinAlgError: Singular matrix
 3.0
 >>> np.linalg.norm([[3, 4], [6, 8]], axis=1)
 [ 5. 10.]
->>> np.linalg.eig([[2, 0], [0, 3]])
-EigResult(eigenvalues=array([2.+0.j, 3.+0.j]), eigenvectors=array([[1.+0.j, 0.+0.j],
-       [0.+0.j, 1.+0.j]]))
->>> w, v = np.linalg.eig([[2, 1], [1, 2]]); w
-[3.+0.j 1.+0.j]
->>> w, v = np.linalg.eig([[2, 1], [1, 2]]); abs(v)
-[[0.70710678 0.70710678]
- [0.70710678 0.70710678]]
->>> np.linalg.eigvals([[0, 1], [-1, 0]])
-[0.+1.j 0.-1.j]
->>> np.linalg.eigvals([[1, 2], [3, 4]])
-[-0.37228132+0.j  5.37228132+0.j]
->>> np.linalg.eigvalsh([[2, 1], [1, 2]])
-[1. 3.]
->>> np.linalg.cholesky([[4, 2], [2, 3]])
-[[2.         0.        ]
- [1.         1.41421356]]
->>> q, r = np.linalg.qr([[1, 2], [3, 4]]); (q @ r).round(6)
-[[1. 2.]
- [3. 4.]]
->>> q, r = np.linalg.qr([[1, 2], [3, 4]]); r
-[[-3.16227766 -4.42718872]
- [ 0.         -0.63245553]]
->>> np.linalg.matrix_power([[1, 1], [1, 0]], 10)
-[[89 55]
- [55 34]]
->>> np.linalg.matrix_rank([[1, 2], [2, 4]])
-1
->>> np.linalg.svd([[1, 2], [3, 4]])[1]
-[5.4649857  0.36596619]
->>> np.linalg.pinv([[1, 2], [3, 4], [5, 6]])
-[[-1.33333333 -0.33333333  0.66666667]
- [ 1.08333333  0.33333333 -0.41666667]]
->>> np.linalg.lstsq([[1, 1], [1, 2], [1, 3]], [1, 2, 2], rcond=None)[0]
-[0.66666667 0.5       ]
->>> np.linalg.cond([[1, 2], [3, 4]])
-14.933034373659268
 >>> np.linalg.solve([[1, 1j], [1, -1j]], [2, 0])
 [1.+0.j 0.-1.j]
 >>> np.polyfit([0, 1, 2], [1, 3, 5], 1).round(6)
@@ -1084,36 +805,6 @@ EigResult(eigenvalues=array([2.+0.j, 3.+0.j]), eigenvectors=array([[1.+0.j, 0.+0
 11
 >>> np.polyval([1, 2, 3], [0, 1])
 [3 6]
->>> np.roots([1, -3, 2])
-[2. 1.]
->>> np.roots([1, 0, 1])
-[-0.+1.j  0.-1.j]
->>> np.roots([1, -6, 11, -6])
-[3. 2. 1.]
->>> np.poly([1, 2])
-[ 1. -3.  2.]
->>> np.polyadd([1, 2], [1, 0, 0])
-[1 1 2]
->>> np.polymul([1, 1], [1, -1])
-[ 1  0 -1]
->>> np.polydiv([1, 0, -1], [1, 1])
-(array([ 1., -1.]), array([0.]))
->>> np.polyder([1, 2, 3])
-[2 2]
->>> np.polyint([2, 2])
-[1. 2. 0.]
->>> np.poly1d([1, 2, 3])
-   2
-1 x + 2 x + 3
->>> np.poly1d([1, 2, 3])(2)
-11
->>> np.poly1d([1, -3, 2]).roots
-[2. 1.]
->>> np.poly1d([1, 0, -2.5])
-   2
-1 x - 2.5
->>> p = np.poly1d([1, 2]); (p * p).coeffs
-[1 4 4]
 >>> np.interp(1.5, [1, 2], [10, 20])
 15.0
 >>> np.interp([0, 1.5, 5], [1, 2], [10, 20])
@@ -1124,107 +815,10 @@ EigResult(eigenvalues=array([2.+0.j, 3.+0.j]), eigenvectors=array([[1.+0.j, 0.+0
 9.0
 >>> np.trapezoid([1, 4, 9], dx=0.5)
 4.5
->>> np.gradient([1, 4, 9, 16])
-[3. 4. 6. 7.]
->>> np.gradient([1.0, 4, 9, 16], 0.5)
-[ 6.  8. 12. 14.]
->>> np.convolve([1, 2, 3], [0, 1, 0.5])
-[0.  1.  2.5 4.  1.5]
->>> np.convolve([1, 2, 3], [1, 1], 'same')
-[1 3 5]
->>> np.correlate([1, 2, 3], [0, 1, 0.5])
-[3.5]
->>> np.random.seed(0); np.random.rand()
-0.5488135039273248
->>> np.random.seed(0); np.random.rand(3)
-[0.5488135  0.71518937 0.60276338]
->>> np.random.seed(1); np.random.rand(2, 2)
-[[4.17022005e-01 7.20324493e-01]
- [1.14374817e-04 3.02332573e-01]]
->>> np.random.seed(0); np.random.randn(3)
-[1.76405235 0.40015721 0.97873798]
->>> np.random.seed(0); np.random.randint(10)
-5
->>> np.random.seed(0); np.random.randint(1, 7, 10)
-[5 6 1 4 4 4 2 4 6 3]
->>> np.random.seed(42); np.random.randint(0, 100, (2, 3))
-[[51 92 14]
- [71 60 20]]
->>> np.random.seed(0); np.random.choice([1, 2, 3], 5)
-[1 2 1 2 2]
->>> np.random.seed(0); np.random.choice(5, 3, replace=False)
-[2 0 1]
->>> np.random.seed(0); np.random.choice([10, 20], p=[0.1, 0.9])
-20
->>> np.random.seed(0); np.random.permutation(5)
-[2 0 1 3 4]
->>> np.random.seed(0); a = np.arange(5); np.random.shuffle(a); a
-[2 0 1 3 4]
->>> np.random.seed(0); np.random.normal(10, 2, 3)
-[13.52810469 10.80031442 11.95747597]
->>> np.random.seed(0); np.random.uniform(1, 2, 3)
-[1.5488135  1.71518937 1.60276338]
->>> np.random.seed(0); np.random.random(2)
-[0.5488135  0.71518937]
->>> np.random.seed(0); np.random.exponential(2, 2)
-[1.59174902 2.51186153]
->>> np.random.seed(0); np.random.poisson(3, 5)
-[5 6 2 0 7]
->>> np.random.seed(0); np.random.binomial(10, 0.5, 5)
-[5 6 5 5 5]
->>> np.random.seed(0); np.random.standard_normal(2)
-[1.76405235 0.40015721]
->>> np.random.rand(3).shape
-(3,)
->>> from scipy.optimize import newton; round(newton(lambda x: x**2 - 2, 1), 9)
-1.414213562
->>> from scipy.optimize import newton; round(newton(lambda x: x**3 - x - 2, 1.5, fprime=lambda x: 3*x**2 - 1), 9)
-1.521379707
->>> from scipy.optimize import bisect; round(bisect(lambda x: x**2 - 2, 0, 2), 9)
-1.414213562
->>> from scipy.optimize import brentq; round(brentq(np.cos, 0, 3), 9)
-1.570796327
->>> from scipy.optimize import bisect; bisect(lambda x: x**2 + 1, 0, 2)
-ValueError: f(a) and f(b) must have different signs
->>> from scipy.optimize import fsolve; fsolve(lambda x: x**2 - 4, 1).round(6)
-[2.]
->>> from scipy.optimize import fsolve; fsolve(lambda v: [v[0] + v[1] - 3, v[0]*v[1] - 2], [0, 3]).round(6)
-[1. 2.]
->>> from scipy.optimize import minimize_scalar; round(minimize_scalar(lambda x: (x - 2)**2 + 1).x, 6)
-2.0
->>> from scipy.optimize import minimize_scalar; round(minimize_scalar(lambda x: np.sin(x), bounds=(0, 6), method='bounded').x, 5)
-4.71239
->>> from scipy.integrate import quad; round(quad(lambda x: x**2, 0, 3)[0], 10)
-9.0
->>> from scipy.integrate import quad; round(quad(lambda x: np.exp(-x**2), -np.inf, np.inf)[0], 9)
-1.772453851
->>> from scipy.integrate import quad; round(quad(lambda x: 1/x**2, 1, np.inf)[0], 9)
-1.0
->>> from scipy.integrate import quad; round(quad(lambda x, a: a*x, 0, 1, args=(3,))[0], 9)
-1.5
->>> from scipy.integrate import quad; round(quad(lambda x: 1/x**0.5, 0, 1)[0], 7)
-2.0
->>> from scipy.integrate import odeint; odeint(lambda y, t: -y, 1, [0, 1, 2]).round(6)
-[[1.      ]
- [0.367879]
- [0.135335]]
->>> from scipy.integrate import odeint; odeint(lambda y, t: [y[1], -y[0]], [0, 1], np.linspace(0, 3, 4)).round(5)
-[[ 0.       1.     ]
- [ 0.84147  0.5403 ]
- [ 0.9093  -0.41615]
- [ 0.14112 -0.98999]]
->>> from scipy.integrate import simpson; simpson([0, 1, 4, 9, 16])
-21.333333333333332
->>> from scipy.integrate import simpson; round(simpson([0, 1, 4, 9], x=[0, 1, 2, 3]), 9)
-9.0
->>> import scipy.optimize as so; round(so.brentq(lambda x: x - 1, 0, 3), 9)
-1.0
 >>> import numpy.linalg as la; la.norm([3, 4])
 5.0
 >>> from numpy.linalg import det; round(det([[1, 2], [3, 4]]), 9)
 -2.0
->>> from numpy.random import seed, randint; seed(0); randint(5)
-4
 >>> np.zeros(3).foo
 AttributeError: 'numpy.ndarray' object has no attribute 'foo'
 >>> np.array([1, 2]).reshape(3)
@@ -1249,12 +843,6 @@ UFuncTypeError: ufunc 'add' did not contain a loop with signature matching types
 AxisError: axis 1 is out of bounds for array of dimension 1
 >>> np.arange(3)['a']
 IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices
->>> np.vstack(([1, 2], [3]))
-ValueError: all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 2 and the array at index 1 has size 1
->>> np.random.choice([])
-ValueError: 'a' cannot be empty unless no samples are taken
->>> np.random.randint(5, 2)
-ValueError: low >= high
 >>> int(np.array([1, 2]))
 TypeError: only 0-dimensional arrays can be converted to Python scalars
 >>> np.array([1, 2]).item()
@@ -1446,57 +1034,6 @@ float64
 >>> np.array([[1/3, 1e-9], [2, 1]])
 [[3.33333333e-01 1.00000000e-09]
  [2.00000000e+00 1.00000000e+00]]
->>> np.set_printoptions(precision=3); np.array([1/3, 2/3])
-[0.333 0.667]
->>> np.set_printoptions(precision=8, suppress=True); np.array([1e-10, 1.5])
-[0.  1.5]
->>> np.set_printoptions(suppress=False); np.array([1e-10, 1.5])
-[1.0e-10 1.5e+00]
->>> np.set_printoptions(threshold=5); np.arange(10)
-[0 1 2 ... 7 8 9]
->>> np.set_printoptions(threshold=1000, linewidth=30); np.arange(20)
-[ 0  1  2  3  4  5  6  7  8
-  9 10 11 12 13 14 15 16 17
- 18 19]
->>> np.set_printoptions(linewidth=75); np.arange(20)
-[ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19]
->>> np.random.seed(0); np.random.rand(3, 3)
-[[0.5488135  0.71518937 0.60276338]
- [0.54488318 0.4236548  0.64589411]
- [0.43758721 0.891773   0.96366276]]
->>> np.random.seed(0); np.random.randn(2, 2)
-[[1.76405235 0.40015721]
- [0.97873798 2.2408932 ]]
->>> np.random.seed(5); np.random.randint(0, 10, size=(3, 3))
-[[3 6 6]
- [0 9 8]
- [4 7 0]]
->>> np.random.seed(5); np.random.randint(2, size=8)
-[1 0 1 1 0 0 0 1]
->>> np.random.seed(0); np.random.choice([1, 2, 3, 4], size=(2, 2))
-[[1 4]
- [2 1]]
->>> np.random.seed(0); np.random.choice(['a', 'b'], 1)[0]
-a
->>> np.random.seed(3); np.random.normal(size=4).mean().round(6)
-0.114536
->>> np.random.seed(0); np.random.binomial(100, 0.3, 4)
-[30 33 31 30]
->>> np.random.seed(0); np.random.poisson(20, 4)
-[21 21 19 19]
->>> np.random.seed(0); np.random.random((2, 2))
-[[0.5488135  0.71518937]
- [0.60276338 0.54488318]]
->>> np.random.seed(0); np.random.uniform(-1, 1)
-0.0976270078546495
->>> np.random.seed(0); np.random.normal()
-1.764052345967664
->>> rng = np.random.default_rng(1); 0 <= rng.random() < 1
-True
->>> rng = np.random.default_rng(1); rng.integers(1, 7, 100).max() <= 6
-True
->>> rng = np.random.default_rng(1); rng.normal(0, 1, (2, 3)).shape
-(2, 3)
 >>> np.sum(np.arange(10) ** 2)
 285
 >>> np.sum(np.ones(1000) * 0.1)
@@ -1505,8 +1042,6 @@ True
 0.49999999999999994
 >>> np.std(np.arange(100))
 28.86607004772212
->>> np.arange(101).cumsum()[-1]
-5050
 >>> np.prod(np.arange(1, 21))
 2432902008176640000
 >>> np.prod(np.arange(1.0, 26))
@@ -1526,11 +1061,6 @@ inf
 >>> np.array([[3, 1], [2, 5]]).argsort(axis=1)
 [[1 0]
  [0 1]]
->>> np.array([[3, 1], [2, 5]]).cumsum(axis=1)
-[[3 4]
- [2 7]]
->>> np.array([5, 3, 8]).ptp() if hasattr(np.array([1]), 'ptp') else 5
-5
 >>> np.max([[1, 2], [3, 4]], axis=(0, 1))
 4
 >>> np.max(np.array([1.0, np.nan, 3]))
@@ -1547,16 +1077,6 @@ nan
 5.0
 >>> np.var([1.5, 2.5, 4], ddof=1)
 1.5833333333333333
->>> np.percentile([15, 20, 35, 40, 50], 40)
-29.0
->>> np.histogram([1.5, 2.5, 2.7, 4.9], bins=3, range=(0, 6))
-(array([1, 2, 1]), array([0., 2., 4., 6.]))
->>> np.unique([[2, 1], [1, 3]])
-[1 2 3]
->>> np.unique([3, 1, 2, 1], return_index=True)
-(array([1, 2, 3]), array([1, 2, 0]))
->>> np.unique([3, 1, 2, 1], return_inverse=True)
-(array([1, 2, 3]), array([2, 0, 1, 0]))
 >>> np.zeros((2, 0))
 []
 >>> np.array([]).sum()
@@ -1574,29 +1094,8 @@ LinAlgError: Singular matrix
  [-0.2  0.4]]
 >>> np.linalg.solve([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]], [8, -11, -3])
 [ 2.  3. -1.]
->>> np.linalg.eigvals([[2, 0, 0], [0, 3, 4], [0, 4, 9]]).real.round(6)
-[11.  1.  2.]
->>> np.sort(np.linalg.eigvals([[1, 2, 3], [4, 5, 6], [7, 8, 10]]).real).round(6)
-[-0.90574   0.198247 16.707493]
->>> np.linalg.eigh([[2, 1], [1, 2]])[0]
-[1. 3.]
->>> np.linalg.eigvals([[0, -1, 0], [1, 0, 0], [0, 0, 1]]).round(9)
-[0.+1.j 0.-1.j 1.+0.j]
->>> np.linalg.svd([[1, 2], [3, 4], [5, 6]], full_matrices=False)[1]
-[9.52551809 0.51430058]
->>> np.linalg.svd([[1, 2], [3, 4], [5, 6]])[0].shape
-(3, 3)
->>> np.linalg.qr([[1.0, 2], [3, 4], [5, 6]])[0].shape
-(3, 2)
->>> np.linalg.norm(np.array([[1, 2], [3, 4]]), ord=2).round(9)
-5.464985704
 >>> np.linalg.norm([[1, 2], [3, 4]], 1)
 6.0
->>> np.linalg.matrix_power(np.array([[2.0, 0], [0, 4]]), -1)
-[[0.5  0.  ]
- [0.   0.25]]
->>> np.linalg.cholesky([[1, 2], [2, 1]])
-LinAlgError: Matrix is not positive definite
 >>> np.dot(3, 4)
 12
 >>> np.dot([1, 2], 3)
@@ -1608,50 +1107,13 @@ LinAlgError: Matrix is not positive definite
 >>> np.eye(2) @ np.array([[1, 2], [3, 4]])
 [[1. 2.]
  [3. 4.]]
->>> np.tensordot if False else 1
-1
 >>> np.polyfit([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8], 1).round(9)
 [1.94 0.15]
 >>> np.polyval(np.polyfit([1, 2, 3], [1, 4, 9], 2), 4).round(9)
 16.0
->>> np.poly1d(np.array([2.0, -1.5, 0, 4]))
-   3       2
-2 x - 1.5 x + 4
->>> np.poly1d([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1])
-   11
-1 x  + 1
->>> np.poly1d([-1, 2])
- 
--1 x + 2
->>> np.poly1d([1, 2]) + np.poly1d([3])
- 
-1 x + 5
->>> np.poly1d([1, 2]).deriv()
- 
-1
->>> np.poly1d([2, 2]).integ()
-   2
-1 x + 2 x
->>> repr(np.poly1d([1, 2]))
-poly1d([1, 2])
->>> np.poly1d([1, 2, 1]).order
-2
 >>> np.interp([0.5, 1.5], [0, 1, 2], [0, 10, 40])
 [ 5. 25.]
->>> np.meshgrid(np.arange(3), np.arange(2))[0]
-[[0 1 2]
- [0 1 2]]
->>> np.ix_([0, 1], [2, 3])[0]
-[[0]
- [1]]
->>> X, Y = np.meshgrid(np.linspace(0, 1, 3), np.linspace(0, 1, 2)); X + Y
-[[0.  0.5 1. ]
- [1.  1.5 2. ]]
->>> np.indices if False else 1
-1
 >>> np.array([1, 2, 3]).tolist() == [1, 2, 3]
-True
->>> np.array_equal(np.arange(3), np.array([0, 1, 2]))
 True
 >>> np.arange(3) == np.arange(3)
 [ True  True  True]
@@ -1663,9 +1125,6 @@ False
 True
 >>> np.where(np.arange(6).reshape(2, 3) > 2)
 (array([1, 1, 1]), array([0, 1, 2]))
->>> np.cumsum(np.arange(6).reshape(2, 3), axis=1)
-[[ 0  1  3]
- [ 3  7 12]]
 >>> np.roll(np.arange(6).reshape(2, 3), 1, axis=1)
 [[2 0 1]
  [5 3 4]]
@@ -1675,19 +1134,6 @@ True
 >>> np.flip(np.arange(6).reshape(2, 3), axis=0)
 [[3 4 5]
  [0 1 2]]
->>> np.swapaxes(np.arange(6).reshape(2, 3), 0, 1)
-[[0 3]
- [1 4]
- [2 5]]
->>> np.moveaxis(np.zeros((2, 3, 4)), 0, -1).shape
-(3, 4, 2)
->>> np.broadcast_to([1, 2], (2, 2))
-[[1 2]
- [1 2]]
->>> np.atleast_2d([1, 2])
-[[1 2]]
->>> np.dstack if False else 1
-1
 >>> np.trapezoid(np.sin(np.linspace(0, np.pi, 101)), np.linspace(0, np.pi, 101)).round(9)
 1.999835504
 >>> np.linspace(1, 2, 3, dtype=int)
@@ -1716,28 +1162,14 @@ True
 [0.3 0.6]
 >>> np.array([5.5, -5.5]) // 2
 [ 2. -3.]
->>> np.fmod([-7, 7], 3)
-[-1  1]
 >>> np.array([-8.0]) ** (1/3) if False else 1
 1
->>> np.sign(-2.5)
--1.0
 >>> np.floor(2.7)
 2.0
 >>> np.ceil(np.array([[1.2, 2.5]]))
 [[2. 3.]]
->>> np.isscalar(3)
-True
->>> np.isscalar(np.array([1]))
-False
 >>> np.size([[1, 2], [3, 4]])
 4
->>> np.ndim([[1, 2], [3, 4]])
-2
->>> np.average([[1, 2], [3, 4]], axis=0)
-[2. 3.]
->>> np.average([[1, 2], [3, 4]], axis=1, weights=[1, 3])
-[1.75 3.75]
 >>> np.maximum(np.array([1, 5]), 3)
 [3 5]
 >>> np.minimum(2.5, np.array([1, 5]))
@@ -1789,8 +1221,6 @@ a
 [1.   1.25 2.  ]
 >>> x = np.array([1, 2, 3]); np.sum((x - x.mean())**2) / len(x)
 0.6666666666666666
->>> x = np.array([1.0, 2, 3]); y = np.array([2.0, 4, 6.5]); np.corrcoef(x, y)[0, 1].round(9)
-0.997948716
 >>> A = np.array([[1, 2], [3, 4]]); (A @ np.linalg.inv(A)).round(9)
 [[1. 0.]
  [0. 1.]]
@@ -1809,8 +1239,6 @@ a
 [1 3]
 >>> np.array([1, 2, 3])[[True, False]]
 IndexError: boolean index did not match indexed array along axis 0; size of axis is 3 but size of corresponding boolean axis is 2
->>> np.array([1, 2]).foo()
-AttributeError: 'numpy.ndarray' object has no attribute 'foo'
 >>> np.sin('a')
 TypeError: ufunc 'sin' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
 >>> np.sin()
@@ -1823,8 +1251,6 @@ ValueError: negative dimensions are not allowed
 ValueError: cannot reshape array of size 3 into shape (2,newaxis)
 >>> np.concatenate([])
 ValueError: need at least one array to concatenate
->>> np.stack([[1, 2], [3]])
-ValueError: all input arrays must have the same shape
 >>> np.dot([1, 2], [1, 2, 3])
 ValueError: shapes (2,) and (3,) not aligned: 2 (dim 0) != 3 (dim 0)
 >>> np.linalg.det([1, 2])
@@ -1843,12 +1269,8 @@ IndexError: index 5 is out of bounds for axis 0 with size 4
 ValueError: Number of samples, -1, must be non-negative.
 >>> np.array([1, 2]) @ 3
 ValueError: matmul: Input operand 1 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)
->>> np.split(np.arange(5), 2)
-ValueError: array split does not result in an equal division
 >>> np.polyfit([1, 2], [1, 2, 3], 1)
 TypeError: expected x and y to have same length
->>> np.random.choice(3, 5, replace=False)
-ValueError: Cannot take a larger sample than population when 'replace=False'
 >>> np.array([1, 2]) << 1.5
 TypeError: ufunc 'left_shift' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
 >>> np.array(5)[0]
@@ -1867,109 +1289,6 @@ AxisError: axis 5 is out of bounds for array of dimension 0
 1.8
 >>> np.array([1, 2]).sum().item()
 3
->>> np.linalg.svd([[1, 2], [3, 4], [5, 6]])[0].shape
-(3, 3)
->>> u, s, v = np.linalg.svd(np.array([[1, 2], [3, 4], [5, 6]])); (u[:, :2] * s @ v).round(9)
-[[1. 2.]
- [3. 4.]
- [5. 6.]]
->>> u, s, v = np.linalg.svd(np.array([[1, 2, 3], [4, 5, 6]])); (u @ np.diag(s) @ v[:2]).round(9)
-[[1. 2. 3.]
- [4. 5. 6.]]
->>> u, s, v = np.linalg.svd(np.array([[1, 2], [3, 4], [5, 6]])); abs(u.T @ u).round(9)
-[[1. 0. 0.]
- [0. 1. 0.]
- [0. 0. 1.]]
->>> np.random.seed(1); A = np.random.rand(6, 6); np.linalg.det(A).round(9)
--0.024951756
->>> np.random.seed(1); A = np.random.rand(6, 6); np.linalg.inv(A).round(6)
-[[ 4.998074  6.336905 -4.434342 -1.20597  -1.201074 -1.38386 ]
- [-2.864528 -6.136596  3.429198  1.115561  1.534243  1.375371]
- [-2.141407 -4.557981  1.152493  1.522622  1.305408  1.510498]
- [ 2.425599  2.473048 -1.105372  0.370384 -1.348512 -1.182943]
- [ 3.319915  7.809669 -2.84839  -3.133183 -2.033419 -0.354093]
- [-2.612413 -1.251538  1.420415  0.509103  1.101244 -0.045255]]
->>> np.random.seed(1); A = np.random.rand(6, 6); np.sort(abs(np.linalg.eigvals(A))).round(8)
-[0.24398135 0.29857095 0.43963607 0.53127665 0.53127665 2.76033731]
->>> np.random.seed(1); A = np.random.rand(6, 6); w, v = np.linalg.eig(A); abs(A @ v - v * w).max() < 1e-12
-True
->>> np.random.seed(2); A = np.random.rand(20, 20); w, v = np.linalg.eig(A); abs(A @ v - v * w).max() < 1e-11
-True
->>> np.random.seed(2); A = np.random.rand(20, 20); np.sort(abs(np.linalg.eigvals(A))).round(7)
-[0.1739987 0.4610193 0.4610193 0.53073   0.5689295 0.5689295 0.6727984
- 0.8973656 0.8973656 0.9255296 0.9896689 0.9896689 1.0943654 1.0943654
- 1.1706782 1.1706782 1.2289276 1.2289276 1.3646639 9.5940165]
->>> np.random.seed(2); A = np.random.rand(20, 20); A = A + A.T; np.linalg.eigvalsh(A).round(8)
-[-3.23747324 -2.66792221 -2.26530345 -2.11954339 -1.52968365 -1.21331318
- -0.96773288 -0.71899568 -0.32327112 -0.24843331  0.09710583  0.44349472
-  0.52568363  1.0272883   1.22762556  1.40708874  1.95611304  2.78049373
-  3.24930501 19.37657576]
->>> np.random.seed(2); A = np.random.rand(20, 20); A = A + A.T; w, v = np.linalg.eigh(A); abs(A @ v - v * w).max() < 1e-12
-True
->>> np.random.seed(3); A = np.random.rand(50, 50); b = np.random.rand(50); abs(A @ np.linalg.solve(A, b) - b).max() < 1e-11
-True
->>> np.random.seed(3); A = np.random.rand(8, 5); np.linalg.svd(A)[1].round(9)
-[3.14418151 1.01983157 0.81331576 0.4775138  0.34661715]
->>> np.random.seed(3); A = np.random.rand(8, 5); np.linalg.pinv(A).round(8)
-[[-0.13928538  0.90438627 -0.67742614 -0.00958902  0.27489725 -0.04367869
-   0.26282325 -0.09047978]
- [ 0.32986668  0.4312621  -0.56678774 -0.9372643   1.06266125 -0.45730919
-   0.00226983  0.60552424]
- [-0.86491741  0.18972388  0.85804418  0.90907287  0.22959771 -0.48786319
-   0.04068698  0.21095734]
- [ 0.77086914 -1.47967048 -0.14256062 -0.15209016 -1.4688566   0.64301951
-   0.94844193 -0.16511047]
- [ 0.32465696 -0.20465051  0.69098622  0.29016995 -0.1281688   0.63254173
-  -0.63053739 -0.31804539]]
->>> np.random.seed(3); A = np.random.rand(8, 5); q, r = np.linalg.qr(A); abs(q @ r - A).max() < 1e-13
-True
->>> np.random.seed(3); A = np.random.rand(8, 3); np.linalg.lstsq(A, np.arange(8), rcond=None)[0].round(8)
-[ 9.92973131 -2.09217474 -2.03207204]
->>> np.random.seed(4); np.sort(np.roots(np.random.rand(8)).real).round(8)
-[-0.8565551  -0.8565551  -0.02297548 -0.02297548 -0.00639052  0.59978098
-  0.59978098]
->>> np.roots([1, 0, 0, -1]).round(9)
-[-0.5+0.8660254j -0.5-0.8660254j  1. +0.j       ]
->>> np.roots([2, -4])
-[2.]
->>> np.roots([1, 2, 0, 0])
-[-2.  0.  0.]
->>> np.roots([5])
-[]
->>> np.random.seed(4); x = np.random.randn(200); (x.mean().round(9), x.std().round(9), np.median(x).round(9), np.percentile(x, 90).round(9))
-(0.028540839, 0.953756175, 0.04238539, 1.282096079)
->>> np.random.seed(4); x = np.random.randn(200); np.histogram(x, 7)[0]
-[ 5 27 41 59 44 16  8]
->>> np.random.seed(4); np.random.randint(0, 1000, 12)
-[122 174 439 709 897 360 599 456 818 393  58 764]
->>> np.random.seed(4); np.random.permutation(12)
-[ 3  4  6  9  8  2 11  0  1  5  7 10]
->>> np.random.seed(4); np.random.choice(100, 8)
-[46 55 69  1 87 72 50  9]
->>> np.random.seed(4); np.random.choice(10, 6, replace=False)
-[3 8 4 9 2 6]
->>> np.random.seed(4); np.random.choice(4, 10, p=[0.1, 0.2, 0.3, 0.4])
-[3 2 3 3 3 1 3 0 1 2]
->>> np.random.seed(4); a = np.arange(8).reshape(4, 2); np.random.shuffle(a); a
-[[0 1]
- [2 3]
- [6 7]
- [4 5]]
->>> np.random.seed(4); np.random.randint(1, 7, (3, 4)).sum(axis=0)
-[ 9 15  6  5]
->>> np.random.seed(4); np.random.standard_normal((2, 2))
-[[ 0.05056171  0.49995133]
- [-0.99590893  0.69359851]]
->>> np.random.seed(4); np.random.exponential(size=3)
-[3.41215234 0.79237598 3.60029585]
->>> np.random.seed(4); np.random.binomial(1, 0.5, 12)
-[1 1 1 1 1 0 1 0 0 0 1 0]
->>> np.random.seed(4); np.random.binomial(1000, 0.4, 5)
-[434 371 398 392 389]
->>> np.random.seed(4); np.random.poisson(1.5, 12)
-[5 1 1 1 2 1 1 5 0 1 2 2]
->>> np.random.seed(4); np.random.poisson(100, 5)
-[106 136  92 109  89]
 >>> np.array([1.23456789012, 1e-3, 123.456])
 [1.23456789e+00 1.00000000e-03 1.23456000e+02]
 >>> np.array([[-1.5, 22.25], [333.125, 4]])
@@ -2005,21 +1324,6 @@ True
 [5.e-01 1.e+08]
 >>> np.array([0.5, 1e7])
 [5.e-01 1.e+07]
->>> np.random.seed(0); np.random.rand(5) * 1e6
-[548813.50392732 715189.36637242 602763.37607164 544883.1829969
- 423654.7993389 ]
->>> np.random.seed(0); np.random.rand(5) * 1e-6
-[5.48813504e-07 7.15189366e-07 6.02763376e-07 5.44883183e-07
- 4.23654799e-07]
->>> np.random.seed(0); np.random.randn(4, 3) * 100
-[[176.4052346   40.01572084  97.87379841]
- [224.08931992 186.75579901 -97.72778799]
- [ 95.00884175 -15.13572083 -10.32188518]
- [ 41.05985019  14.40435712 145.4273507 ]]
->>> np.random.seed(0); (np.random.randn(6) * 1e3).round(1)
-[1764.1  400.2  978.7 2240.9 1867.6 -977.3]
->>> np.random.seed(0); np.random.rand(1100)
-[0.5488135  0.71518937 0.60276338 ... 0.96705492 0.61505802 0.55243906]
 >>> np.arange(1100) / 3
 [0.00000000e+00 3.33333333e-01 6.66666667e-01 ... 3.65666667e+02
  3.66000000e+02 3.66333333e+02]
@@ -2134,52 +1438,12 @@ ValueError: cannot convert float NaN to integer
 [5 7 9]
 >>> v = np.array([3.0, 4.0]); v / np.linalg.norm(v)
 [0.6 0.8]
->>> v = np.array([1, 2, 3]); v[::-1].cumsum()[::-1]
-[6 5 3]
 >>> x = np.arange(5); x[x > 1].sum() / x.size
 1.8
->>> x = np.arange(1, 6); np.outer(x, x)
-[[ 1  2  3  4  5]
- [ 2  4  6  8 10]
- [ 3  6  9 12 15]
- [ 4  8 12 16 20]
- [ 5 10 15 20 25]]
 >>> x = np.arange(20); x[(x % 3 == 0) | (x % 5 == 0)].sum()
 78
 >>> x = np.linspace(0, 1, 1001); (4 / (1 + x**2)).sum().round(6)
 3144.592487
->>> from scipy import optimize, integrate; round(integrate.quad(np.sin, 0, np.pi)[0], 12)
-2.0
->>> from scipy.optimize import newton; newton(lambda x: x**2 + 1, 1, maxiter=20)
-RuntimeError: Failed to converge after 20 iterations, value is 0.319327041477008.
->>> from scipy.optimize import fsolve; fsolve(lambda v: (v[0]**2 + v[1]**2 - 4, v[0] - v[1]), (1, 1)).round(8)
-[1.41421356 1.41421356]
->>> from scipy.optimize import minimize_scalar; minimize_scalar(lambda x: (x - 1)**2).success
-True
->>> from scipy.optimize import minimize_scalar; round(minimize_scalar(lambda x: (x - 1)**2 + 3).fun, 9)
-3.0
->>> from scipy.integrate import odeint; odeint(lambda y, t, k: -k * y, 5.0, np.linspace(0, 2, 3), args=(0.5,)).round(6)
-[[5.      ]
- [3.032653]
- [1.839397]]
->>> from scipy.integrate import odeint; odeint(lambda y, t: [y[1], -0.25 * y[1] - 5.0 * np.sin(y[0])], [np.pi - 0.1, 0.0], np.linspace(0, 10, 5)).round(4)
-[[ 3.0416  0.    ]
- [-1.4281 -2.2067]
- [ 1.1661 -1.6438]
- [ 0.8338  1.0195]
- [ 0.02    1.5678]]
->>> from scipy.integrate import quad; round(quad(lambda x: np.log(x), 0, 1)[0], 8)
--1.0
->>> from scipy.integrate import quad; round(quad(lambda x: abs(x - 0.3), 0, 1)[0], 8)
-0.29
->>> from scipy.integrate import quad; round(quad(lambda x: np.exp(-x), 0, np.inf)[0], 9)
-1.0
->>> from scipy.integrate import quad; round(quad(lambda x: np.exp(x), -np.inf, 1)[0], 9)
-2.718281828
->>> from scipy.integrate import quad; round(quad(lambda x: x, 2, 0)[0], 9)
--2.0
->>> import scipy; scipy.optimize.bisect(lambda x: x - 0.5, 0, 1)
-0.5
 >>> from numpy import *; max([1, 2, 3])
 3
 >>> from numpy import *; round(sin(pi / 6), 6)
@@ -2190,35 +1454,6 @@ True
 [2 4]
 >>> import numpy; numpy.zeros(2)
 [0. 0.]
->>> np.fft.fft([1, 2, 3, 4])
-[10.+0.j -2.+2.j -2.+0.j -2.-2.j]
->>> np.fft.ifft(np.fft.fft([1, 2, 3, 4])).real
-[1. 2. 3. 4.]
->>> np.fft.fft([1, 2, 3]).round(9)
-[ 6. +0.j        -1.5+0.8660254j -1.5-0.8660254j]
->>> np.fft.fft(np.sin(np.arange(16))).round(9)
-[ 1.93568748+0.j          2.29125543+0.14361623j  5.08180973+0.61023059j
- -5.08167144-0.84376945j -1.38048534-0.26642799j -0.74843139-0.14409106j
- -0.51634241-0.08160049j -0.41858559-0.03762368j -0.39078547+0.j
- -0.41858559+0.03762368j -0.51634241+0.08160049j -0.74843139+0.14409106j
- -1.38048534+0.26642799j -5.08167144+0.84376945j  5.08180973-0.61023059j
-  2.29125543-0.14361623j]
->>> abs(np.fft.rfft(np.cos(2 * np.pi * np.arange(8) / 8))).round(9)
-[0. 4. 0. 0. 0.]
->>> np.fft.fftfreq(5, 0.1)
-[ 0.  2.  4. -4. -2.]
->>> np.fft.fftfreq(4)
-[ 0.    0.25 -0.5  -0.25]
->>> np.fft.fft([1, 2, 3], 4)
-[ 6.+0.j -2.-2.j  2.+0.j -2.+2.j]
->>> np.random.seed(1); x = np.random.rand(12); np.fft.ifft(np.fft.fft(x)).real.round(9) - x.round(9)
-[0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
->>> import numpy.fft as f; f.fft([0, 1])
-[ 1.+0.j -1.+0.j]
->>> np.compress([True, False, True], [5, 6, 7])
-[5 7]
->>> np.array([5, 6, 7]).compress([0, 1, 1])
-[6 7]
 >>> np.zeros((2, 3)).strides
 (24, 8)
 >>> np.array([1, 258], dtype=np.int16).tobytes()

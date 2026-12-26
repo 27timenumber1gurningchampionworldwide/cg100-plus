@@ -1,4 +1,4 @@
-/* CG100+ (V210NUMPY): numpy's and scipy's names, the array's own, and Casio's pyplot with arrays (np.h) */
+/* CG100+ (V210NUMPY): numpy's names, the array's own, and Casio's pyplot with arrays (np.h) */
 #include "np.h"
 #include "py/objmodule.h"
 
@@ -32,35 +32,23 @@ MP_DEFINE_CONST_OBJ_TYPE(np_fun_type, MP_QSTR_function, MP_TYPE_FLAG_BINDS_SELF 
 
 #define UN(id, op_) static npfun_t const u_##id = { { &np_fun_type }, MP_QSTR_##id, 1, op_, 1, 1, NULL, NULL };
 #define BI(id, op_) static npfun_t const b_##id = { { &np_fun_type }, MP_QSTR_##id, 2, op_, 2, 2, NULL, NULL };
-#define UNS(X) X(negative, U_NEG) X(positive, U_POS) X(absolute, U_ABS) X(abs, U_ABS) X(sign, U_SIGN) X(square, U_SQUARE) X(conjugate, U_CONJ) X(conj, U_CONJ) X(reciprocal, U_RECIP) \
-    X(floor, U_FLOOR) X(ceil, U_CEIL) X(trunc, U_TRUNC) X(fix, U_TRUNC) X(rint, U_RINT) X(invert, U_INVERT) X(bitwise_not, U_INVERT) X(logical_not, U_LNOT) X(isnan, U_ISNAN) X(isinf, U_ISINF) \
-    X(isfinite, U_ISFINITE) X(real, U_REAL) X(imag, U_IMAG) X(sin, U_SIN) X(cos, U_COS) X(tan, U_TAN) X(arcsin, U_ASIN) X(arccos, U_ACOS) X(arctan, U_ATAN) X(asin, U_ASIN) X(acos, U_ACOS) \
-    X(atan, U_ATAN) X(sinh, U_SINH) X(cosh, U_COSH) X(tanh, U_TANH) X(arcsinh, U_ASINH) X(arccosh, U_ACOSH) X(arctanh, U_ATANH) X(exp, U_EXP) X(exp2, U_EXP2) X(expm1, U_EXPM1) X(log, U_LOG) \
-    X(log2, U_LOG2) X(log10, U_LOG10) X(log1p, U_LOG1P) X(sqrt, U_SQRT) X(cbrt, U_CBRT) X(fabs, U_FABS) X(degrees, U_DEG) X(rad2deg, U_DEG) X(radians, U_RAD) X(deg2rad, U_RAD) X(sinc, U_SINC)
-#define BIS(X) X(add, B_ADD) X(subtract, B_SUB) X(multiply, B_MUL) X(divide, B_DIV) X(true_divide, B_DIV) X(floor_divide, B_FDIV) X(mod, B_MOD) X(remainder, B_MOD) X(fmod, B_FMOD) \
-    X(power, B_POW) X(pow, B_POW) X(float_power, B_FPOW) X(maximum, B_MAX) X(minimum, B_MIN) X(fmax, B_FMAX) X(fmin, B_FMIN) X(less, B_LT) X(greater, B_GT) X(equal, B_EQ) X(less_equal, B_LE) \
-    X(greater_equal, B_GE) X(not_equal, B_NE) X(logical_and, B_LAND) X(logical_or, B_LOR) X(logical_xor, B_LXOR) X(bitwise_and, B_AND) X(bitwise_or, B_OR) X(bitwise_xor, B_XOR) \
-    X(left_shift, B_SHL) X(right_shift, B_SHR) X(arctan2, B_ATAN2) X(atan2, B_ATAN2) X(hypot, B_HYPOT) X(copysign, B_COPYSIGN) X(logaddexp, B_LOGADD) X(heaviside, B_HEAVI) X(gcd, B_GCD) X(lcm, B_LCM)
+#define UNS(X) X(absolute, U_ABS) X(abs, U_ABS) X(floor, U_FLOOR) X(ceil, U_CEIL) X(isnan, U_ISNAN) X(isinf, U_ISINF) X(isfinite, U_ISFINITE) \
+    X(sin, U_SIN) X(cos, U_COS) X(tan, U_TAN) X(arcsin, U_ASIN) X(arccos, U_ACOS) X(arctan, U_ATAN) X(asin, U_ASIN) X(acos, U_ACOS) X(atan, U_ATAN) X(sinh, U_SINH) \
+    X(cosh, U_COSH) X(tanh, U_TANH) X(arcsinh, U_ASINH) X(arccosh, U_ACOSH) X(arctanh, U_ATANH) X(exp, U_EXP) X(expm1, U_EXPM1) X(log, U_LOG) X(log2, U_LOG2) \
+    X(log10, U_LOG10) X(sqrt, U_SQRT) X(degrees, U_DEG) X(radians, U_RAD)
+#define BIS(X) X(maximum, B_MAX) X(minimum, B_MIN) X(equal, B_EQ) X(not_equal, B_NE) X(arctan2, B_ATAN2) X(atan2, B_ATAN2)
 UNS(UN)
 BIS(BI)
 
 /* the functions of the other files: the name in the module, and in its file */
-#define SAME(X) X(array) X(asarray) X(copy) X(zeros) X(ones) X(full) X(zeros_like) X(ones_like) X(full_like) X(eye) X(identity) X(arange) X(linspace) X(logspace) X(geomspace) X(fromfunction) \
-    X(reshape) X(transpose) X(ravel) X(squeeze) X(expand_dims) X(swapaxes) X(moveaxis) X(broadcast_to) X(atleast_1d) X(atleast_2d) X(flip) X(fliplr) X(flipud) X(rot90) X(concatenate) X(stack) \
-    X(vstack) X(hstack) X(column_stack) X(append) X(take) X(delete) X(insert) X(split) X(array_split) X(hsplit) X(vsplit) X(tile) X(repeat) X(roll) X(diag) X(diagonal) X(trace) X(triu) X(tril) \
-    X(vander) X(nonzero) X(flatnonzero) X(argwhere) X(where) X(select) X(clip) X(round) X(isclose) X(allclose) X(array_equal) X(searchsorted) X(digitize) X(unique) X(isin) X(intersect1d) \
-    X(setdiff1d) X(union1d) X(average) X(histogram) X(bincount) X(interp) X(trapezoid) X(trapz) X(gradient) X(cov) X(corrcoef) X(apply_along_axis) X(shape) X(ndim) X(size) X(isscalar) \
-    X(iscomplexobj) X(angle) X(nan_to_num) X(sum) X(prod) X(mean) X(var) X(std) X(min) X(max) X(argmin) X(argmax) X(any) X(all) X(ptp) X(count_nonzero) X(median) X(nansum) X(nanmean) X(nanstd) \
-    X(nanmin) X(nanmax) X(cumsum) X(cumprod) X(diff) X(percentile) X(quantile) X(sort) X(argsort) X(dot) X(matmul) X(vdot) X(inner) X(outer) X(kron) X(cross) X(polyval) X(roots) X(poly) \
-    X(polyadd) X(polysub) X(polymul) X(polydiv) X(polyder) X(polyint) X(polyfit) X(convolve) X(correlate) X(set_printoptions) X(array2string)
+#define SAME(X) X(array) X(asarray) X(copy) X(zeros) X(ones) X(full) X(eye) X(arange) X(linspace) X(logspace) X(reshape) X(transpose) X(flip) X(concatenate) X(roll) \
+    X(diag) X(trace) X(nonzero) X(where) X(clip) X(round) X(interp) X(trapezoid) X(trapz) X(shape) X(size) X(sum) X(prod) X(mean) X(var) X(std) X(min) X(max) \
+    X(argmin) X(argmax) X(any) X(all) X(median) X(diff) X(sort) X(argsort) X(dot) X(matmul) X(cross) X(polyval) X(polyfit)
 #define DECL(id) NPX(id);
 SAME(DECL)
-#define ALSO(X) X(flatten) X(astype) X(tolist) X(fill) X(item) X(m_sort) X(solve) X(inv) X(det) X(matrix_power) X(qr) X(cholesky) X(svd) X(svdvals) X(matrix_rank) X(pinv) X(lstsq) X(cond) X(norm) \
-    X(eigh) X(eigvalsh) X(eig) X(eigvals) X(r_seed) X(r_random) X(r_uniform) X(r_normal) X(r_standard_normal) X(r_exponential) X(r_poisson) X(r_binomial) X(r_randint) X(r_permutation) \
-    X(r_shuffle) X(r_choice) X(compress) X(tobytes) X(f_fft) X(f_ifft) X(f_rfft) X(f_fftfreq) X(newton) X(bisect) X(brentq) X(fsolve) X(minimize_scalar) X(quad) X(simpson) X(odeint)
+#define ALSO(X) X(flatten) X(astype) X(tolist) X(item) X(m_sort) X(solve) X(inv) X(det) X(norm) X(r_randint) X(tobytes)
 ALSO(DECL)
-extern mp_obj_type_t const np_poly1d_type, np_vectorize_type;
-extern mp_obj_fun_builtin_var_t const np_meshgrid_obj, np_ix_obj, np_m_reshape_obj, np_m_transpose_obj, np_rand_obj, np_randn_obj;
+extern mp_obj_fun_builtin_var_t const np_m_reshape_obj, np_m_transpose_obj, np_rand_obj;
 #define ROW(name, ptr) { MP_ROM_QSTR(MP_QSTR_##name), MP_ROM_PTR(ptr) },
 #define ROWS(id) ROW(id, &npo_##id)
 #define ROWU(id, op) ROW(id, &u_##id)
@@ -69,10 +57,10 @@ extern mp_obj_fun_builtin_var_t const np_meshgrid_obj, np_ix_obj, np_m_reshape_o
 //--- the array -------------------------------------------------------------------------------------------------
 
 static mp_rom_map_elem_t const arr_table[] = {
-    ROWS(sum) ROWS(prod) ROWS(mean) ROWS(var) ROWS(std) ROWS(min) ROWS(max) ROWS(argmin) ROWS(argmax) ROWS(any) ROWS(all) ROWS(ptp) ROWS(cumsum) ROWS(cumprod) ROWS(argsort)
-    ROWS(dot) ROWS(round) ROWS(clip) ROWS(copy) ROWS(ravel) ROWS(flatten) ROWS(squeeze) ROWS(swapaxes) ROWS(take) ROWS(repeat) ROWS(diagonal) ROWS(trace) ROWS(nonzero) ROWS(searchsorted)
-    ROWS(astype) ROWS(tolist) ROWS(fill) ROWS(item) ROWS(compress) ROWS(tobytes)
-    ROW(sort, &npo_m_sort) ROW(reshape, &np_m_reshape_obj) ROW(transpose, &np_m_transpose_obj) ROW(conj, &u_conj) ROW(conjugate, &u_conj)
+    ROWS(sum) ROWS(prod) ROWS(mean) ROWS(var) ROWS(std) ROWS(min) ROWS(max) ROWS(argmin) ROWS(argmax) ROWS(any) ROWS(all) ROWS(argsort)
+    ROWS(dot) ROWS(round) ROWS(clip) ROWS(copy) ROWS(flatten) ROWS(trace) ROWS(nonzero)
+    ROWS(astype) ROWS(tolist) ROWS(item) ROWS(tobytes)
+    ROW(sort, &npo_m_sort) ROW(reshape, &np_m_reshape_obj) ROW(transpose, &np_m_transpose_obj)
 };
 static MP_DEFINE_CONST_DICT(arr_dict, arr_table);
 static void arr_attr(mp_obj_t self, qstr q, mp_obj_t *dest)
@@ -125,76 +113,34 @@ MP_DEFINE_CONST_OBJ_TYPE(np_arr_type, MP_QSTR_numpy_dot_ndarray, MP_TYPE_FLAG_EQ
 #define NAME(q) { MP_ROM_QSTR(MP_QSTR___name__), MP_ROM_QSTR(q) },
 static mp_rom_map_elem_t const linalg_table[] = {
     NAME(MP_QSTR_numpy_dot_linalg)
-    ROWS(solve) ROWS(inv) ROWS(det) ROWS(matrix_power) ROWS(qr) ROWS(cholesky) ROWS(svd) ROWS(svdvals) ROWS(matrix_rank) ROWS(pinv) ROWS(lstsq) ROWS(cond) ROWS(norm) ROWS(eigh) ROWS(eigvalsh)
-    ROWS(eig) ROWS(eigvals) ROW(LinAlgError, &np_linerr_type)
+    ROWS(solve) ROWS(inv) ROWS(det) ROWS(norm)
+    ROW(LinAlgError, &np_linerr_type)
 };
 static MP_DEFINE_CONST_DICT(linalg_dict, linalg_table);
 static mp_obj_module_t const linalg_mod = { { &mp_type_module }, (mp_obj_dict_t *)&linalg_dict };
 
-static mp_rom_map_elem_t const fft_table[] = { NAME(MP_QSTR_numpy_dot_fft) ROW(fft, &npo_f_fft) ROW(ifft, &npo_f_ifft) ROW(rfft, &npo_f_rfft) ROW(fftfreq, &npo_f_fftfreq) };
-static MP_DEFINE_CONST_DICT(fft_dict, fft_table);
-static mp_obj_module_t const fft_mod = { { &mp_type_module }, (mp_obj_dict_t *)&fft_dict };
-
-/* default_rng(): an object with the module's functions; its names are other ones for three */
-extern mp_obj_type_t const rng_type;
-static mp_obj_t default_rng(size_t n, mp_obj_t const *v)
-{
-    if(n && v[0] != mp_const_none) { mp_obj_t a[1] = { v[0] }; npo_r_seed.fn(a); }
-    mp_obj_base_t *o = m_new_obj(mp_obj_base_t);
-    o->type = &rng_type;
-    return MP_OBJ_FROM_PTR(o);
-}
-static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(default_rng_obj, 0, 1, default_rng);
-static mp_rom_map_elem_t const random_table[] = {
-    NAME(MP_QSTR_numpy_dot_random)
-    ROW(seed, &npo_r_seed) ROW(rand, &np_rand_obj) ROW(randn, &np_randn_obj) ROW(random, &npo_r_random) ROW(random_sample, &npo_r_random) ROW(uniform, &npo_r_uniform) ROW(normal, &npo_r_normal)
-    ROW(standard_normal, &npo_r_standard_normal) ROW(exponential, &npo_r_exponential) ROW(poisson, &npo_r_poisson) ROW(binomial, &npo_r_binomial) ROW(randint, &npo_r_randint)
-    ROW(permutation, &npo_r_permutation) ROW(shuffle, &npo_r_shuffle) ROW(choice, &npo_r_choice) ROW(default_rng, &default_rng_obj)
-};
+static mp_rom_map_elem_t const random_table[] = { NAME(MP_QSTR_numpy_dot_random) ROW(rand, &np_rand_obj) ROW(randint, &npo_r_randint) };
 static MP_DEFINE_CONST_DICT(random_dict, random_table);
 static mp_obj_module_t const random_mod = { { &mp_type_module }, (mp_obj_dict_t *)&random_dict };
-static void rng_attr(mp_obj_t self, qstr q, mp_obj_t *dest)
-{
-    (void)self;
-    if(dest[0] != MP_OBJ_NULL) return;
-    if(q == MP_QSTR_integers) q = MP_QSTR_randint;
-    else if(q == MP_QSTR_randint || q == MP_QSTR_rand || q == MP_QSTR_randn || q == MP_QSTR_seed || q == MP_QSTR_default_rng) return;
-    mp_map_elem_t *e = mp_map_lookup((mp_map_t *)&random_dict.map, MP_OBJ_NEW_QSTR(q), MP_MAP_LOOKUP);
-    if(e) dest[0] = e->value;
-}
-MP_DEFINE_CONST_OBJ_TYPE(rng_type, MP_QSTR_Generator, MP_TYPE_FLAG_NONE, attr, rng_attr);
 
 //--- numpy ------------------------------------------------------------------------------------------------------------
 
 typedef struct { mp_obj_base_t base; mp_float_t value; } num_t;         /* (as objfloat.c has it) */
-static num_t const n_pi = { { &mp_type_float }, M_PI }, n_e = { { &mp_type_float }, M_E }, n_inf = { { &mp_type_float }, INFINITY }, n_nan = { { &mp_type_float }, NAN },
-    n_gamma = { { &mp_type_float }, 0.57721566490153286061 };
+static num_t const n_pi = { { &mp_type_float }, M_PI }, n_e = { { &mp_type_float }, M_E }, n_inf = { { &mp_type_float }, INFINITY }, n_nan = { { &mp_type_float }, NAN };
 #define TYPE_ROW(name, t) ROW(name, &np_dtypes[1][t])
 static mp_rom_map_elem_t const numpy_table[] = {
     NAME(MP_QSTR_numpy)
-    ROW(ndarray, &np_arr_type) ROW(dtype, &np_dtype_type) ROW(poly1d, &np_poly1d_type) ROW(vectorize, &np_vectorize_type) ROW(meshgrid, &np_meshgrid_obj) ROW(ix_, &np_ix_obj)
-    ROW(linalg, &linalg_mod) ROW(random, &random_mod) ROW(fft, &fft_mod) ROWS(compress)
-    ROW(pi, &n_pi) ROW(e, &n_e) ROW(inf, &n_inf) ROW(nan, &n_nan) ROW(euler_gamma, &n_gamma)
+    ROW(ndarray, &np_arr_type) ROW(dtype, &np_dtype_type)
+    ROW(linalg, &linalg_mod) ROW(random, &random_mod)
+    ROW(pi, &n_pi) ROW(e, &n_e) ROW(inf, &n_inf) ROW(nan, &n_nan)
     { MP_ROM_QSTR(MP_QSTR_newaxis), MP_ROM_NONE },
     TYPE_ROW(bool_, T_BOOL) TYPE_ROW(bool, T_BOOL) TYPE_ROW(int8, T_I8) TYPE_ROW(uint8, T_U8) TYPE_ROW(int16, T_I16) TYPE_ROW(uint16, T_U16) TYPE_ROW(int32, T_I32) TYPE_ROW(uint32, T_U32)
     TYPE_ROW(int64, T_I64) TYPE_ROW(int_, T_I64) TYPE_ROW(float32, T_F32) TYPE_ROW(float64, T_F64) TYPE_ROW(complex128, T_C128)
-    ROW(empty, &npo_zeros) ROW(empty_like, &npo_zeros_like) ROW(amin, &npo_min) ROW(amax, &npo_max) ROW(around, &npo_round) ROW(concat, &npo_concatenate)
+    ROW(empty, &npo_zeros) 
     SAME(ROWS) UNS(ROWU) BIS(ROWB)
 };
 static MP_DEFINE_CONST_DICT(numpy_dict, numpy_table);
 static mp_obj_module_t const numpy_mod = { { &mp_type_module }, (mp_obj_dict_t *)&numpy_dict };
-
-//--- scipy ---------------------------------------------------------------------------------------------------------------
-
-static mp_rom_map_elem_t const optimize_table[] = { NAME(MP_QSTR_scipy_dot_optimize) ROWS(newton) ROWS(bisect) ROWS(brentq) ROWS(fsolve) ROWS(minimize_scalar) };
-static MP_DEFINE_CONST_DICT(optimize_dict, optimize_table);
-static mp_obj_module_t const optimize_mod = { { &mp_type_module }, (mp_obj_dict_t *)&optimize_dict };
-static mp_rom_map_elem_t const integrate_table[] = { NAME(MP_QSTR_scipy_dot_integrate) ROWS(quad) ROWS(odeint) ROWS(trapezoid) ROWS(simpson) };
-static MP_DEFINE_CONST_DICT(integrate_dict, integrate_table);
-static mp_obj_module_t const integrate_mod = { { &mp_type_module }, (mp_obj_dict_t *)&integrate_dict };
-static mp_rom_map_elem_t const scipy_table[] = { NAME(MP_QSTR_scipy) ROW(optimize, &optimize_mod) ROW(integrate, &integrate_mod) };
-static MP_DEFINE_CONST_DICT(scipy_dict, scipy_table);
-static mp_obj_module_t const scipy_mod = { { &mp_type_module }, (mp_obj_dict_t *)&scipy_dict };
 
 //--- pyplot with arrays -----------------------------------------------------------------------------------------------------
 
@@ -320,15 +266,13 @@ void mpnp_pyplot(void)
 
 //--- from the interpreter (port.c) ---------------------------------------------------------------------------------------------
 
-void np_print_reset(void);
 void np_rand_reset(void);
 mp_obj_type_t const *mpnp_begin(void)       /* the first import of this run */
 {
-    np_print_reset();
     np_rand_reset();
     return &np_arr_type;
 }
-mp_obj_t mpnp_module(bool scipy) { return MP_OBJ_FROM_PTR(scipy ? &scipy_mod : &numpy_mod); }
+mp_obj_t mpnp_module(void) { return MP_OBJ_FROM_PTR(&numpy_mod); }
 /* what numpy's numbers can do and Python's own can't: np.mean(x).round(2), a.sum().item() */
 void mpnp_attr(mp_obj_t o, qstr q, mp_obj_t *dest)
 {

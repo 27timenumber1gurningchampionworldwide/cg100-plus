@@ -1,5 +1,5 @@
 /* CG100+ (V210NUMPY): an array as numpy prints it, to the character: the shortest digits that are still the number, cut at
-   8 places, all in one format and in columns, lines of 75, "..." from 1000 elements on, and np.set_printoptions */
+   8 places, all in one format and in columns, lines of 75, "..." from 1000 elements on */
 #include "np.h"
 
 //--- a double's digits, exactly (Steele and White's, "Dragon4"): value = num / den, whole numbers of any length ------
@@ -150,21 +150,7 @@ static int number(char *o, double v, bool f32, int prec, bool sci, bool plus, in
     return n;
 }
 
-//--- the options ---------------------------------------------------------------------------------------
-
-static struct { bool set, suppress; int prec, threshold, edge, width; } opt;
-static void options(void) { if(!opt.set) { opt.set = true; opt.suppress = false; opt.prec = 8; opt.threshold = 1000; opt.edge = 3; opt.width = 75; } }
-void np_print_reset(void) { opt.set = false; }
-NPF(set_printoptions, NPQ(set_printoptions), 0, NPQ(precision), NPQ(threshold), NPQ(edgeitems), NPQ(linewidth), NPQ(suppress))
-{
-    options();
-    if(GIVEN(a[0])) { opt.prec = mp_obj_get_int(a[0]); if(opt.prec < 0 || opt.prec > 17) opt.prec = 17; }
-    if(GIVEN(a[1])) { double t = np_f64(a[1]); opt.threshold = t > 1e9 ? 1000000000 : (int)t; }
-    if(GIVEN(a[2])) opt.edge = mp_obj_get_int(a[2]);
-    if(GIVEN(a[3])) opt.width = mp_obj_get_int(a[3]);
-    if(GIVEN(a[4])) opt.suppress = mp_obj_is_true(a[4]);
-    return mp_const_none;
-}
+enum { PREC = 8, THRESHOLD = 1000, EDGE = 3, WIDTH = 75 };        /* (numpy's own; np.set_printoptions is not there) */
 
 //--- a column's format -----------------------------------------------------------------------------------
 
@@ -220,7 +206,7 @@ static void see_width(fmt_t *f, char const *p, void *c)
     double v = half(f, p, part);
     if(!isfinite(v)) return;
     char t[NUM + 40];
-    int n = number(t, v, w->f32, opt.prec, w->sci, w->plus, 0, 0);
+    int n = number(t, v, w->f32, PREC, w->sci, w->plus, 0, 0);
     t[n] = 0;
     char *dot = strchr(t, '.'), *e = strchr(t, 'e');
     int left = (int)(dot - t), frac = (int)((e ? e : t + n) - dot - 1);
@@ -245,7 +231,7 @@ static void decimals(fmt_t *f, int part)
     w->plus = part;
     each(f, 0, f->a->p, see_range, &r);
     double ratio = r.any ? r.hi / r.lo : 0;
-    w->sci = r.any && (r.hi >= 1e8 || (!opt.suppress && (r.lo < 1e-4 || ratio > 1000)));
+    w->sci = r.any && (r.hi >= 1e8 || r.lo < 1e-4 || ratio > 1000);
     each(f, 0, f->a->p, see_width, &part);
     w->right = w->sci ? w->prec + 2 + w->size_e : w->prec;
     /* (nan and inf take the room there is, or more to the left) */
@@ -349,12 +335,11 @@ void np_print(mp_print_t const *print, mp_obj_t o, mp_print_kind_t kind)
 {
     arr_t const *a = ARR(o);
     bool repr = kind == PRINT_REPR;
-    options();
     if(!a->nd && !repr) { mp_obj_print_helper(print, np_get(a->dt, a->p), PRINT_STR); return; }
     vstr_t v;
     vstr_init(&v, 80);
-    fmt_t f = { .a = a, .dt = a->dt, .edge = opt.edge, .some = a->n > opt.threshold, .sep = repr ? ", " : " ", .out = &v };
-    int indent = 1, width = opt.width;
+    fmt_t f = { .a = a, .dt = a->dt, .edge = EDGE, .some = a->n > THRESHOLD, .sep = repr ? ", " : " ", .out = &v };
+    int indent = 1, width = WIDTH;
     char t[2 * NUM + 90];
     if(repr) { vstr_add_str(&v, "array("); indent = 7; width--; }
     if(!a->n && a->nd) vstr_add_str(&v, "[]");
@@ -373,26 +358,11 @@ void np_print(mp_print_t const *print, mp_obj_t o, mp_print_kind_t kind)
         if(!usual) n += sprintf(t + n, n ? ", dtype=%s" : "dtype=%s", mp_obj_str_get_str(mp_load_attr(MP_OBJ_FROM_PTR(&np_dtypes[0][a->dt]), MP_QSTR_name)));
         if(n) {
             for(int i = (int)v.len - 1; i >= 0 && v.buf[i] != '\n'; i--) last++;
-            vstr_add_str(&v, last + n + 3 > opt.width ? ",\n      " : ", ");
+            vstr_add_str(&v, last + n + 3 > WIDTH ? ",\n      " : ", ");
             vstr_add_strn(&v, t, n);
         }
         vstr_add_char(&v, ')');
     }
     mp_print_strn(print, v.buf, v.len, 0, 0, 0);
     vstr_clear(&v);
-}
-NPF(array2string, NPQ(array2string), 1, NPQ(a), NPQ(precision), NPQ(suppress_small))
-{
-    options();
-    int was = opt.prec;
-    bool sup = opt.suppress;
-    vstr_t v;
-    mp_print_t pr;
-    if(GIVEN(a[1])) opt.prec = mp_obj_get_int(a[1]);
-    if(GIVEN(a[2])) opt.suppress = mp_obj_is_true(a[2]);
-    vstr_init_print(&v, 64, &pr);
-    np_print(&pr, OBJ(np_array(a[0], -1)), PRINT_STR);
-    opt.prec = was;
-    opt.suppress = sup;
-    return mp_obj_new_str_from_vstr(&v);
 }

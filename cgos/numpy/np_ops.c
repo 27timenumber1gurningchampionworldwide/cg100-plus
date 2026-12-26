@@ -54,7 +54,6 @@ static double f_floor_div(double a, double b)
     return d - f > 0.5 ? f + 1 : f;
 }
 static double f_pow(double a, double b) { return b == 2 ? a * a : b == 1 ? a : b == 0.5 ? sqrt(a) : b == -1 ? 1 / a : pow(a, b); }
-static i64 i_gcd(i64 a, i64 b) { a = a < 0 ? -a : a; b = b < 0 ? -b : b; while(b) { i64 t = a % b; a = b; b = t; } return a; }
 
 #define EACH(E) for(int i = 0; i < n; i++) o[i] = (E); return;
 static void run_i(int op, i64 const *a, i64 const *b, int n, i64 *o)
@@ -66,7 +65,6 @@ static void run_i(int op, i64 const *a, i64 const *b, int n, i64 *o)
     case B_MUL: EACH((i64)((u64)a[i] * (u64)b[i]))
     case B_FDIV: EACH(b[i] == 0 ? 0 : b[i] == -1 ? (i64)-(u64)a[i] : a[i] / b[i] - (a[i] % b[i] != 0 && (a[i] < 0) != (b[i] < 0)))
     case B_MOD: EACH(b[i] == 0 || b[i] == -1 ? 0 : a[i] % b[i] + (a[i] % b[i] != 0 && (a[i] < 0) != (b[i] < 0) ? b[i] : 0))
-    case B_FMOD: EACH(b[i] == 0 || b[i] == -1 ? 0 : a[i] % b[i])
     case B_POW:
         for(int i = 0; i < n; i++) {
             u64 r = 1, x = (u64)a[i];
@@ -75,24 +73,19 @@ static void run_i(int op, i64 const *a, i64 const *b, int n, i64 *o)
             o[i] = (i64)r;
         }
         return;
-    case B_MAX: case B_FMAX: EACH(a[i] > b[i] ? a[i] : b[i])
-    case B_MIN: case B_FMIN: EACH(a[i] < b[i] ? a[i] : b[i])
+    case B_MAX: EACH(a[i] > b[i] ? a[i] : b[i])
+    case B_MIN: EACH(a[i] < b[i] ? a[i] : b[i])
     case B_LT: EACH(a[i] < b[i])
     case B_GT: EACH(a[i] > b[i])
     case B_EQ: EACH(a[i] == b[i])
     case B_LE: EACH(a[i] <= b[i])
     case B_GE: EACH(a[i] >= b[i])
     case B_NE: EACH(a[i] != b[i])
-    case B_LAND: EACH(a[i] && b[i])
-    case B_LOR: EACH(a[i] || b[i])
-    case B_LXOR: EACH(!a[i] != !b[i])
     case B_AND: EACH(a[i] & b[i])
     case B_OR: EACH(a[i] | b[i])
     case B_XOR: EACH(a[i] ^ b[i])
     case B_SHL: EACH(b[i] < 0 || b[i] > 63 ? 0 : (i64)((u64)a[i] << b[i]))
     case B_SHR: EACH(b[i] < 0 || b[i] > 63 ? (a[i] < 0 ? -1 : 0) : a[i] >> b[i])
-    case B_GCD: EACH(i_gcd(a[i], b[i]))
-    case B_LCM: EACH(a[i] && b[i] ? llabs(a[i] / i_gcd(a[i], b[i]) * b[i]) : 0)
     }
 }
 static void run_f(int op, double const *a, double const *b, int n, double *o)
@@ -104,17 +97,10 @@ static void run_f(int op, double const *a, double const *b, int n, double *o)
     case B_DIV: EACH(a[i] / b[i])
     case B_FDIV: EACH(f_floor_div(a[i], b[i]))
     case B_MOD: EACH(f_mod(a[i], b[i]))
-    case B_FMOD: EACH(fmod(a[i], b[i]))
-    case B_POW: case B_FPOW: EACH(f_pow(a[i], b[i]))
+    case B_POW: EACH(f_pow(a[i], b[i]))
     case B_MAX: EACH(isnan(a[i]) || a[i] >= b[i] ? a[i] : b[i])
     case B_MIN: EACH(isnan(a[i]) || a[i] <= b[i] ? a[i] : b[i])
-    case B_FMAX: EACH(isnan(b[i]) || a[i] >= b[i] ? a[i] : b[i])
-    case B_FMIN: EACH(isnan(b[i]) || a[i] <= b[i] ? a[i] : b[i])
     case B_ATAN2: EACH(atan2(a[i], b[i]))
-    case B_HYPOT: EACH(hypot(a[i], b[i]))
-    case B_COPYSIGN: EACH(copysign(a[i], b[i]))
-    case B_LOGADD: EACH(a[i] == b[i] ? a[i] + 0.69314718055994530942 : a[i] > b[i] ? a[i] + log1p(exp(b[i] - a[i])) : b[i] + log1p(exp(a[i] - b[i])))
-    case B_HEAVI: EACH(isnan(a[i]) ? a[i] : a[i] < 0 ? 0 : a[i] > 0 ? 1 : b[i])
     }
 }
 /* comparisons answer in whole numbers */
@@ -127,9 +113,6 @@ static void run_fc(int op, double const *a, double const *b, int n, i64 *o)
     case B_LE: EACH(a[i] <= b[i])
     case B_GE: EACH(a[i] >= b[i])
     case B_NE: EACH(a[i] != b[i])
-    case B_LAND: EACH(a[i] != 0 && b[i] != 0)
-    case B_LOR: EACH(a[i] != 0 || b[i] != 0)
-    case B_LXOR: EACH((a[i] != 0) != (b[i] != 0))
     }
 }
 static bool c_less(cpx a, cpx b) { return a.re < b.re || (a.re == b.re && a.im < b.im); }
@@ -140,7 +123,7 @@ static void run_c(int op, cpx const *a, cpx const *b, int n, cpx *o)
     case B_SUB: EACH(((cpx){ a[i].re - b[i].re, a[i].im - b[i].im }))
     case B_MUL: EACH(c_mul(a[i], b[i]))
     case B_DIV: EACH(c_div(a[i], b[i]))
-    case B_POW: case B_FPOW: EACH(c_pow(a[i], b[i]))
+    case B_POW: EACH(c_pow(a[i], b[i]))
     case B_MAX: EACH(c_less(a[i], b[i]) ? b[i] : a[i])
     case B_MIN: EACH(c_less(b[i], a[i]) ? b[i] : a[i])
     }
@@ -156,39 +139,34 @@ static void run_cc(int op, cpx const *a, cpx const *b, int n, i64 *o)
     case B_LE: EACH(EQ_ || c_less(a[i], b[i]))
     case B_GE: EACH(EQ_ || c_less(b[i], a[i]))
     case B_NE: EACH(!EQ_)
-    case B_LAND: EACH(T_(a) && T_(b))
-    case B_LOR: EACH(T_(a) || T_(b))
-    case B_LXOR: EACH(T_(a) != T_(b))
     }
 }
 
-static char const *const b_name[] = { "add", "subtract", "multiply", "divide", "floor_divide", "remainder", "power", "fmod", "maximum", "minimum", "fmax", "fmin", "less", "greater",
-    "equal", "less_equal", "greater_equal", "not_equal", "logical_and", "logical_or", "logical_xor", "bitwise_and", "bitwise_or", "bitwise_xor", "left_shift", "right_shift",
-    "arctan2", "hypot", "copysign", "float_power", "logaddexp", "heaviside", "gcd", "lcm" };
+static char const *const b_name[] = { "add", "subtract", "multiply", "divide", "floor_divide", "remainder", "power", "maximum", "minimum", "less", "greater",
+    "equal", "less_equal", "greater_equal", "not_equal", "bitwise_and", "bitwise_or", "bitwise_xor", "left_shift", "right_shift",
+    "arctan2", };
 static NORETURN void not_for(char const *name) { TYPE("ufunc '%s' not supported for the input types", name); }
 
 /* the types: what both are reckoned in, and what comes out */
 static int out_type(int *op, int dt, int *k)
 {
     int o = *op;
-    if(o >= B_LT && o <= B_LXOR) { *k = np_kind[dt]; return T_BOOL; }
-    if(o == B_DIV || (o >= B_ATAN2 && o <= B_HEAVI)) {
+    if(o >= B_LT && o <= B_NE) { *k = np_kind[dt]; return T_BOOL; }
+    if(o == B_DIV || o == B_ATAN2) {
         if(np_kind[dt] == K_I) dt = T_F64;
-        if(dt == T_C128 && o != B_DIV && o != B_FPOW) not_for(b_name[o]);
-        if(o == B_FPOW && dt == T_F32) dt = T_F64;
+        if(dt == T_C128 && o != B_DIV) not_for(b_name[o]);
     }
-    else if(o >= B_AND && o != B_GCD && o != B_LCM) {
+    else if(o >= B_AND) {
         if(np_kind[dt] != K_I) not_for(b_name[o]);
         if(dt == T_BOOL && o >= B_SHL) dt = T_I8;
     }
-    else if(o == B_GCD || o == B_LCM) { if(np_kind[dt] != K_I || dt == T_BOOL) not_for(b_name[o]); }
     else if(dt == T_BOOL) {
         if(o == B_ADD) *op = B_OR;
         else if(o == B_MUL) *op = B_AND;
         else if(o == B_SUB) TYPE("numpy boolean subtract, the '-' operator, is not supported, use the bitwise_xor, the '^' operator, or the logical_xor function instead.");
         else if(o < B_MAX) dt = T_I8;
     }
-    else if(dt == T_C128 && (o == B_FDIV || o == B_MOD || o == B_FMOD)) not_for(b_name[o]);
+    else if(dt == T_C128 && (o == B_FDIV || o == B_MOD)) not_for(b_name[o]);
     *k = np_kind[dt];
     return dt;
 }
@@ -215,7 +193,7 @@ static arr_t *both(int op, arr_t *a, arr_t *b, int dt, arr_t *r)
         r = np_new(out, nd, sh);
     }
     arr_t *x = np_stretch(a, nd, sh), *y = np_stretch(b, nd, sh);
-    bool truth = out == T_BOOL && op >= B_LT && op <= B_LXOR;
+    bool truth = out == T_BOOL && op >= B_LT && op <= B_NE;
     int ko = truth ? K_I : k, size = k == K_C ? 16 : 8, sizeo = ko == K_C ? 16 : 8;
     int native = k == K_I ? T_I64 : k == K_F ? T_F64 : T_C128, nativeo = ko == K_I ? T_I64 : ko == K_F ? T_F64 : T_C128;
     cpx bx[CH], by[CH], bo[CH];
@@ -297,24 +275,18 @@ mp_obj_t np_mp_binary(mp_binary_op_t op, mp_obj_t l, mp_obj_t r)
 
 static void un_f(int op, double const *a, int n, double *o)
 {
-    static double (*const f[])(double) = { sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, asinh, acosh, atanh, exp, exp2, expm1, log, log2, log10, log1p, sqrt, cbrt, fabs };
-    if(op >= U_SIN && op <= U_FABS) { double (*g)(double) = f[op - U_SIN]; EACH(g(a[i])) }
+    static double (*const f[])(double) = { sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, asinh, acosh, atanh, exp, expm1, log, log2, log10, sqrt };
+    if(op >= U_SIN && op <= U_SQRT) { double (*g)(double) = f[op - U_SIN]; EACH(g(a[i])) }
     switch(op) {
     case U_NEG: EACH(-a[i])
-    case U_POS: case U_CONJ: case U_REAL: EACH(a[i])
+    case U_POS: case U_REAL: EACH(a[i])
     case U_IMAG: EACH(0)
     case U_ABS: EACH(fabs(a[i]))
-    case U_SIGN: EACH(a[i] > 0 ? 1 : a[i] < 0 ? -1 : a[i])
-    case U_SQUARE: EACH(a[i] * a[i])
-    case U_RECIP: EACH(1 / a[i])
     case U_FLOOR: EACH(floor(a[i]))
     case U_CEIL: EACH(ceil(a[i]))
-    case U_TRUNC: EACH(trunc(a[i]))
     case U_RINT: EACH(rint(a[i]))
     case U_DEG: EACH(a[i] * (180.0 / M_PI))
     case U_RAD: EACH(a[i] * (M_PI / 180.0))
-    case U_SINC: EACH(a[i] == 0 ? 1 : sin(M_PI * a[i]) / (M_PI * a[i]))
-    case U_ANGLE: EACH(atan2(0, a[i]))
     }
 }
 static void un_i(int op, i64 const *a, int n, i64 *o)
@@ -322,9 +294,6 @@ static void un_i(int op, i64 const *a, int n, i64 *o)
     switch(op) {
     case U_NEG: EACH((i64)-(unsigned long long)a[i])
     case U_ABS: EACH(a[i] < 0 ? (i64)-(unsigned long long)a[i] : a[i])
-    case U_SIGN: EACH(a[i] > 0 ? 1 : a[i] < 0 ? -1 : 0)
-    case U_SQUARE: EACH((i64)((unsigned long long)a[i] * (unsigned long long)a[i]))
-    case U_RECIP: EACH(a[i] == 1 || a[i] == -1 ? a[i] : 0)
     case U_INVERT: EACH(~a[i])
     case U_IMAG: EACH(0)
     default: EACH(a[i])
@@ -335,9 +304,6 @@ static void un_c(int op, cpx const *a, int n, cpx *o)
     switch(op) {
     case U_NEG: EACH(((cpx){ -a[i].re, -a[i].im }))
     case U_POS: EACH(a[i])
-    case U_SQUARE: EACH(c_mul(a[i], a[i]))
-    case U_CONJ: EACH(((cpx){ a[i].re, -a[i].im }))
-    case U_RECIP: EACH(c_div((cpx){ 1, 0 }, a[i]))
     case U_SIN: EACH(((cpx){ sin(a[i].re) * cosh(a[i].im), cos(a[i].re) * sinh(a[i].im) }))
     case U_COS: EACH(((cpx){ cos(a[i].re) * cosh(a[i].im), -sin(a[i].re) * sinh(a[i].im) }))
     case U_TAN: EACH(c_div((cpx){ sin(a[i].re) * cosh(a[i].im), cos(a[i].re) * sinh(a[i].im) }, (cpx){ cos(a[i].re) * cosh(a[i].im), -sin(a[i].re) * sinh(a[i].im) }))
@@ -365,9 +331,8 @@ arr_t *np_un(int op, arr_t *a)
     else if(op >= U_FIRST_F) { if(k == K_I) out = T_F64; }
     else if(op == U_INVERT) { if(k != K_I) TYPE("ufunc 'invert' not supported for the input types"); if(out == T_BOOL) op = U_LNOT; }
     else if(out == T_BOOL && op == U_NEG) TYPE("The numpy boolean negative, the '-' operator, is not supported, use the '~' operator or the logical_not function instead.");
-    else if(out == T_BOOL && (op == U_SQUARE || op == U_RECIP)) out = T_I8;
-    if(k == K_C && (op == U_ABS || op == U_REAL || op == U_IMAG || op == U_ANGLE)) out = T_F64;
-    else if(k == K_C && out != T_BOOL && !strchr((char const[]){ U_POS, U_NEG + 100, U_SQUARE, U_CONJ, U_RECIP, U_SIN, U_COS, U_TAN, U_SINH, U_COSH, U_EXP, U_LOG, U_LOG10, U_SQRT, U_RINT, 0 }, op ? op : 100))
+    if(k == K_C && (op == U_ABS || op == U_REAL || op == U_IMAG)) out = T_F64;
+    else if(k == K_C && out != T_BOOL && !strchr((char const[]){ U_POS, U_NEG + 100, U_SIN, U_COS, U_TAN, U_SINH, U_COSH, U_EXP, U_LOG, U_LOG10, U_SQRT, U_RINT, 0 }, op ? op : 100))
         TYPE("this function is not available for complex numbers");
     int kr = out == T_BOOL ? k : k == K_C ? K_C : np_kind[out];      /* reckoned in */
     ko = np_kind[out];
@@ -489,26 +454,22 @@ double np_sum(double const *p, int n)
     h -= h % 8;
     return np_sum(p, h) + np_sum(p + h, n - h);
 }
-typedef struct { int what, ddof; double q; bool skip; } red_t;
-enum { R_SUM, R_PROD, R_MEAN, R_VAR, R_STD, R_MIN, R_MAX, R_ARGMIN, R_ARGMAX, R_ANY, R_ALL, R_PTP, R_COUNT, R_CUMSUM, R_CUMPROD, R_DIFF, R_QUANT, R_SORT, R_ARGSORT };
+typedef struct { int what, ddof; double q; } red_t;
+enum { R_SUM, R_PROD, R_MEAN, R_VAR, R_STD, R_MIN, R_MAX, R_ARGMIN, R_ARGMAX, R_ANY, R_ALL, R_DIFF, R_QUANT, R_SORT, R_ARGSORT };
 
 static void red_i(void *in, int n, void *out, void *ctx)
 {
     red_t *c = ctx;
-    i64 *a = in, *o = out, s = c->what == R_PROD || c->what == R_CUMPROD || c->what == R_ALL;
+    i64 *a = in, *o = out, s = c->what == R_PROD || c->what == R_ALL;
     int at = 0;
     switch(c->what) {
     case R_SUM: for(int i = 0; i < n; i++) s += a[i]; break;
     case R_PROD: for(int i = 0; i < n; i++) s *= a[i]; break;
-    case R_CUMSUM: for(int i = 0; i < n; i++) o[i] = s += a[i]; return;
-    case R_CUMPROD: for(int i = 0; i < n; i++) o[i] = s *= a[i]; return;
     case R_DIFF: for(int i = 0; i + 1 < n; i++) o[i] = a[i + 1] - a[i]; return;
     case R_ANY: for(int i = 0; i < n && !s; i++) s = a[i] != 0; break;
     case R_ALL: for(int i = 0; i < n && s; i++) s = a[i] != 0; break;
-    case R_COUNT: for(int i = 0; i < n; i++) s += a[i] != 0; break;
     case R_MIN: case R_ARGMIN: for(int i = 1; i < n; i++) if(a[i] < a[at]) at = i; s = c->what == R_MIN ? a[at] : at; break;
     case R_MAX: case R_ARGMAX: for(int i = 1; i < n; i++) if(a[i] > a[at]) at = i; s = c->what == R_MAX ? a[at] : at; break;
-    case R_PTP: s = a[0]; for(int i = 1; i < n; i++) { if(a[i] < s) s = a[i]; if(a[i] > a[at]) at = i; } s = a[at] - s; break;
     }
     o[0] = s;
 }
@@ -517,14 +478,6 @@ static void red_f(void *in, int n, void *out, void *ctx)
     red_t *c = ctx;
     double *a = in, *o = out, s = 1;
     int at = 0;
-    if(c->skip) {                       /* the nan... functions: without them */
-        double *b = m_new(double, n + 1);
-        int m = 0;
-        for(int i = 0; i < n; i++) if(!isnan(a[i])) b[m++] = a[i];
-        a = b;
-        n = m;
-        if(!n && c->what != R_SUM && c->what != R_PROD) { o[0] = NAN; return; }
-    }
     switch(c->what) {
     case R_SUM: s = np_sum(a, n); break;
     case R_PROD: for(int i = 0; i < n; i++) s *= a[i]; break;
@@ -537,12 +490,9 @@ static void red_f(void *in, int n, void *out, void *ctx)
         if(c->what == R_STD) s = sqrt(s);
         break;
     }
-    case R_CUMSUM: s = 0; for(int i = 0; i < n; i++) o[i] = i ? s += a[i] : (s = a[0]); return;
-    case R_CUMPROD: for(int i = 0; i < n; i++) o[i] = s *= a[i]; return;
     case R_DIFF: for(int i = 0; i + 1 < n; i++) o[i] = a[i + 1] - a[i]; return;
     case R_MIN: case R_ARGMIN: for(int i = 1; i < n && !isnan(a[at]); i++) if(a[i] < a[at] || isnan(a[i])) at = i; break;
     case R_MAX: case R_ARGMAX: for(int i = 1; i < n && !isnan(a[at]); i++) if(a[i] > a[at] || isnan(a[i])) at = i; break;
-    case R_PTP: { double lo = a[0], hi = a[0]; for(int i = 1; i < n; i++) { if(a[i] < lo) lo = a[i]; if(a[i] > hi) hi = a[i]; if(isnan(a[i])) { lo = a[i]; break; } } s = hi - lo; break; }
     case R_QUANT: {
         double *b = m_new(double, n + 1);
         memcpy(b, a, n * sizeof *b);
@@ -563,15 +513,14 @@ static void red_f(void *in, int n, void *out, void *ctx)
 static void red_c(void *in, int n, void *out, void *ctx)
 {
     red_t *c = ctx;
-    cpx *a = in, *o = out, s = { c->what == R_PROD || c->what == R_CUMPROD, 0 };
+    cpx *a = in, *o = out, s = { c->what == R_PROD, 0 };
     for(int i = 0; i < n; i++) {
-        if(c->what == R_PROD || c->what == R_CUMPROD) s = c_mul(s, a[i]);
+        if(c->what == R_PROD) s = c_mul(s, a[i]);
         else { s.re += a[i].re; s.im += a[i].im; }
-        if(c->what == R_CUMSUM || c->what == R_CUMPROD) o[i] = s;
     }
     if(c->what == R_DIFF) { for(int i = 0; i + 1 < n; i++) o[i] = (cpx){ a[i + 1].re - a[i].re, a[i + 1].im - a[i].im }; return; }
     if(c->what == R_MEAN) { s.re /= n; s.im /= n; }
-    if(c->what != R_CUMSUM && c->what != R_CUMPROD) o[0] = s;
+    o[0] = s;
 }
 
 /* sorted and stable; not-a-number goes last. By halves, short pieces by putting each in its place */
@@ -630,76 +579,53 @@ static int last_axis(mp_obj_t *axis, arr_t *a)
     if(*axis == MP_OBJ_NULL) *axis = MP_OBJ_NEW_SMALL_INT(-1);
     return *axis == mp_const_none ? a->n : a->nd ? a->sh[np_axis(*axis, a->nd)] : 1;
 }
-static mp_obj_t reduce(int what, mp_obj_t *q, mp_obj_t axis, mp_obj_t dtype, mp_obj_t keep, int ddof, double quant, bool skip)
+static mp_obj_t reduce(int what, mp_obj_t *q, mp_obj_t axis, mp_obj_t dtype, mp_obj_t keep, int ddof, double quant)
 {
     static char const *const name[] = { "add", "multiply", "mean", "var", "std", "minimum", "maximum", "argmin", "argmax" };
     arr_t *a = np_array(q[0], -1);
     int k = np_kind[a->dt], out = a->dt, nout = -1, dt = DT(dtype);
     if(dt >= 0) { a = np_array(OBJ(a), dt); k = np_kind[dt]; out = dt; }
-    red_t c = { what, ddof, quant, skip && k != K_I };
-    bool line = what == R_CUMSUM || what == R_CUMPROD || what == R_DIFF;
+    red_t c = { what, ddof, quant };
+    bool line = what == R_DIFF;
     if(what == R_MEAN || what == R_VAR || what == R_STD || what == R_QUANT) { if(k == K_I) { k = K_F; out = T_F64; } }
-    else if(what == R_ANY || what == R_ALL || what == R_COUNT) { a = np_un(U_LNOT, np_un(U_LNOT, a)); k = K_I; out = what == R_COUNT ? T_I64 : T_BOOL; }
+    else if(what == R_ANY || what == R_ALL) { a = np_un(U_LNOT, np_un(U_LNOT, a)); k = K_I; out = T_BOOL; }
     else if(what == R_ARGMIN || what == R_ARGMAX) out = T_I64;
-    else if(k == K_I && dt < 0 && what != R_MIN && what != R_MAX && what != R_PTP && what != R_DIFF) out = T_I64;
+    else if(k == K_I && dt < 0 && what != R_MIN && what != R_MAX && what != R_DIFF) out = T_I64;
     if(k == K_C && what != R_SUM && what != R_PROD && what != R_MEAN && !line) TYPE("this function is not available for complex numbers");
     if(line) {
-        nout = what == R_DIFF ? last_axis(&axis, a) - 1 : GIVEN(axis) && a->nd ? a->sh[np_axis(axis, a->nd)] : a->n;
+        nout = last_axis(&axis, a) - 1;
         if(nout < 0) nout = 0;
     }
-    else if(!a->n && what >= R_MIN && what != R_ANY && what != R_ALL && what != R_COUNT) {
+    else if(!a->n && what >= R_MIN && what != R_ANY && what != R_ALL) {
         if(what == R_ARGMIN || what == R_ARGMAX) VALUE("attempt to get %s of an empty sequence", name[what]);
-        if(what != R_QUANT) VALUE("zero-size array to reduction operation %s which has no identity", name[what == R_PTP ? R_MAX : what]);
+        if(what != R_QUANT) VALUE("zero-size array to reduction operation %s which has no identity", name[what]);
     }
     return np_ret(np_lines(a, axis, YES(keep, false), k, out, nout, k == K_I ? red_i : k == K_F ? red_f : red_c, &c));
 }
-#define RED(id, qn, what, skip) NPF(id, qn, 1, NPQ(a), NPQ(axis), NPQ(dtype), NPQ(keepdims)) { return reduce(what, a, a[1], a[2], a[3], 0, 0, skip); }
-#define RED2(id, qn, what, skip) NPF(id, qn, 1, NPQ(a), NPQ(axis), NPQ(keepdims)) { return reduce(what, a, a[1], MP_OBJ_NULL, a[2], 0, 0, skip); }
-#define VAR(id, qn, what, skip) NPF(id, qn, 1, NPQ(a), NPQ(axis), NPQ(dtype), NPQ(ddof), NPQ(keepdims)) { return reduce(what, a, a[1], a[2], a[4], GIVEN(a[3]) ? mp_obj_get_int(a[3]) : 0, 0, skip); }
-RED(sum, NPQ(sum), R_SUM, false)
-RED(prod, NPQ(prod), R_PROD, false)
-RED(mean, NPQ(mean), R_MEAN, false)
-VAR(var, NPQ(var), R_VAR, false)
-VAR(std, NPQ(std), R_STD, false)
-RED2(min, NPQ(min), R_MIN, false)
-RED2(max, NPQ(max), R_MAX, false)
-RED2(argmin, NPQ(argmin), R_ARGMIN, false)
-RED2(argmax, NPQ(argmax), R_ARGMAX, false)
-RED2(any, NPQ(any), R_ANY, false)
-RED2(all, NPQ(all), R_ALL, false)
-RED2(ptp, NPQ(ptp), R_PTP, false)
-RED2(count_nonzero, NPQ(count_nonzero), R_COUNT, false)
-NPF(median, NPQ(median), 1, NPQ(a), NPQ(axis), NPQ(keepdims)) { return reduce(R_QUANT, a, a[1], MP_OBJ_NULL, a[2], 0, 0.5, false); }
-RED(nansum, NPQ(nansum), R_SUM, true)
-RED(nanmean, NPQ(nanmean), R_MEAN, true)
-VAR(nanstd, NPQ(nanstd), R_STD, true)
-RED2(nanmin, NPQ(nanmin), R_MIN, true)
-RED2(nanmax, NPQ(nanmax), R_MAX, true)
-NPF(cumsum, NPQ(cumsum), 1, NPQ(a), NPQ(axis), NPQ(dtype)) { return reduce(R_CUMSUM, a, a[1], a[2], MP_OBJ_NULL, 0, 0, false); }
-NPF(cumprod, NPQ(cumprod), 1, NPQ(a), NPQ(axis), NPQ(dtype)) { return reduce(R_CUMPROD, a, a[1], a[2], MP_OBJ_NULL, 0, 0, false); }
+#define RED(id, qn, what) NPF(id, qn, 1, NPQ(a), NPQ(axis), NPQ(dtype), NPQ(keepdims)) { return reduce(what, a, a[1], a[2], a[3], 0, 0); }
+#define RED2(id, qn, what) NPF(id, qn, 1, NPQ(a), NPQ(axis), NPQ(keepdims)) { return reduce(what, a, a[1], MP_OBJ_NULL, a[2], 0, 0); }
+#define VAR(id, qn, what) NPF(id, qn, 1, NPQ(a), NPQ(axis), NPQ(dtype), NPQ(ddof), NPQ(keepdims)) { return reduce(what, a, a[1], a[2], a[4], GIVEN(a[3]) ? mp_obj_get_int(a[3]) : 0, 0); }
+RED(sum, NPQ(sum), R_SUM)
+RED(prod, NPQ(prod), R_PROD)
+RED(mean, NPQ(mean), R_MEAN)
+VAR(var, NPQ(var), R_VAR)
+VAR(std, NPQ(std), R_STD)
+RED2(min, NPQ(min), R_MIN)
+RED2(max, NPQ(max), R_MAX)
+RED2(argmin, NPQ(argmin), R_ARGMIN)
+RED2(argmax, NPQ(argmax), R_ARGMAX)
+RED2(any, NPQ(any), R_ANY)
+RED2(all, NPQ(all), R_ALL)
+NPF(median, NPQ(median), 1, NPQ(a), NPQ(axis), NPQ(keepdims)) { return reduce(R_QUANT, a, a[1], MP_OBJ_NULL, a[2], 0, 0.5); }
 NPF(diff, NPQ(diff), 1, NPQ(a), NPQ(n), NPQ(axis))
 {
     int n = GIVEN(a[1]) ? np_len(a[1]) : 1;
     mp_obj_t o = OBJ(np_array(a[0], -1));
     if(!ARR(o)->nd) VALUE("diff requires input that is at least one dimensional");
     if(a[2] == MP_OBJ_NULL) a[2] = MP_OBJ_NEW_SMALL_INT(-1);
-    while(n-- > 0) o = ARR(o)->dt == T_BOOL ? reduce(R_DIFF, &o, a[2], MP_OBJ_FROM_PTR(&np_dtypes[0][T_I64]), MP_OBJ_NULL, 0, 0, false) : reduce(R_DIFF, &o, a[2], MP_OBJ_NULL, MP_OBJ_NULL, 0, 0, false);
+    while(n-- > 0) o = ARR(o)->dt == T_BOOL ? reduce(R_DIFF, &o, a[2], MP_OBJ_FROM_PTR(&np_dtypes[0][T_I64]), MP_OBJ_NULL, 0, 0) : reduce(R_DIFF, &o, a[2], MP_OBJ_NULL, MP_OBJ_NULL, 0, 0);
     return o;
 }
-/* quantile(a, 0.25) or a list of them */
-static mp_obj_t quant(mp_obj_t *a, double by, char const *bad)
-{
-    arr_t *q = np_array(a[1], T_F64);
-    if(q->nd > 1) TYPE("q: a number or a list");
-    q = np_flat(q, T_F64);
-    double const *v = (double const *)q->p;
-    for(int i = 0; i < q->n; i++) if(!(v[i] / by >= 0 && v[i] / by <= 1)) VALUE("%s", bad);
-    mp_obj_t *r = m_new(mp_obj_t, q->n + 1);
-    for(int i = 0; i < q->n; i++) r[i] = reduce(R_QUANT, a, a[2], MP_OBJ_NULL, a[3], 0, v[i] / by, false);
-    return q->nd ? OBJ(np_array(mp_obj_new_list(q->n, r), -1)) : r[0];
-}
-NPF(percentile, NPQ(percentile), 2, NPQ(a), NPQ(q), NPQ(axis), NPQ(keepdims)) { return quant(a, 100, "Percentiles must be in the range [0, 100]"); }
-NPF(quantile, NPQ(quantile), 2, NPQ(a), NPQ(q), NPQ(axis), NPQ(keepdims)) { return quant(a, 1, "Quantiles must be in the range [0, 1]"); }
 
 static arr_t *sorted(arr_t *a, mp_obj_t axis, bool arg)
 {

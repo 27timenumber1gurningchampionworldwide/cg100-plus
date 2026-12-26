@@ -81,24 +81,23 @@ if part('programs'):
 SRC = open('../mpy129/npwords.c').read()
 NPW = [tuple(json.loads('[' + r + ']')) for r in re.findall(r'^    \{ (".*") \},$', SRC, re.M)]
 if part('words'):
-    check('words: found', len(NPW) > 120, len(NPW))
+    check('words: found', len(NPW) > 80, len(NPW))
     names = [w for w, _, _ in NPW if ' ' not in w]
-    t = 'import numpy as np\nfrom scipy.optimize import *\nfrom scipy.integrate import *\nbad = []\n'
+    t = 'import numpy as np\nbad = []\n'
     for w in names:
         n = w.split('(')[0]
         t += ('if not hasattr(np.arange(3), %r): bad.append(%r)\n' % (n[1:], w)) if n[0] == '.' else 'try: %s\nexcept Exception: bad.append(%r)\n' % (n, w)
     g = script(t + 'print("bad", bad)\n')
     check('words: each is there', g == 'bad []\n', g)
-    first = 'import numpy as np\nfrom numpy import *\nfrom scipy.optimize import *\nfrom scipy.integrate import *\nx = np.arange(1.0, 9)\ny = x * x\na = np.array([1, 2, 3, 4])\nb = a * 2\nA = np.array([[4.0, 1], [1, 3]])\nt = np.linspace(0, 1, 5)\nf = lambda x: (x - 1) ** 2 * np.exp(-x ** 2)\n'
+    first = 'import numpy as np\nfrom numpy import *\nx = np.arange(1.0, 9)\ny = x * x\na = np.array([1, 2, 3, 4])\nb = a * 2\nA = np.array([[4.0, 1], [1, 3]])\nt = np.linspace(0, 1, 5)\nf = lambda x: (x - 1) ** 2 * np.exp(-x ** 2)\n'
     for w, l, e in NPW:
         g = script(first + ('b = np.array([1, 2])\n' if 'A, b' in e else 'a = A\n' if 'axis=' in e or 'trace' in e else '') + e + '\nprint("ran")\n')
         check('words: the example of %s' % w, g.endswith('ran\n') and '!' not in g, (e, g))
     check('words: they fit', all(len(l) <= 26 and len(e) <= 38 for _, l, e in NPW), [n for n, l, e in NPW if len(l) > 26 or len(e) > 38])
 if part('safe'):
     np_ = 'import numpy as np'
-    for n, l in {'a product': 'a=np.ones((150,150))@np.ones((150,150))', 'an inverse': 'a=np.linalg.inv(np.random.rand(90,90))', 'eigenvalues': 'a=np.linalg.eig(np.random.rand(60,60))', 'a loop in a loop': 'while 1: a=np.arange(100)',
-                 'a sum': 'for i in range(1000): a=np.arange(50000).sum()', 'sorting': 'for i in range(1000): a=np.sort(np.random.rand(3000))', 'printing': 'for i in range(1000): a=str(np.arange(900))',
-                 'an integral': 'from scipy.integrate import quad\nwhile 1: a=quad(lambda x: x, 0, 1)', 'fft': 'for i in range(1000): a=np.fft.fft(np.arange(301))'}.items():
+    for n, l in {'a product': 'a=np.ones((150,150))@np.ones((150,150))', 'an inverse': 'a=np.linalg.inv(np.random.rand(90,90))', 'a fit': 'while 1: a=np.polyfit(np.arange(900),np.random.rand(900),9)', 'a loop in a loop': 'while 1: a=np.arange(100)',
+                 'a sum': 'for i in range(1000): a=np.arange(50000).sum()', 'sorting': 'for i in range(1000): a=np.sort(np.random.rand(3000))', 'printing': 'for i in range(1000): a=str(np.arange(900))'}.items():
         g = lines(np_, *l.split('\n'), 'print(1+1)', PY_AC='6')[0]
         check('safe: AC stops ' + n, 'KeyboardInterrupt' in g, g)
     g = lines(np_, 'a=np.zeros(10**7)', 'a=np.zeros((10**6,10**6))', 'print(np.ones(3))')[0]
@@ -107,9 +106,9 @@ if part('safe'):
     check('safe: what is no longer used is there again', g == '299.0\n', g)
     g = lines(np_, 'a=np.zeros(20000)', 'b=np.linalg.inv(np.eye(20))', PY_LOOP='5')[1]
     check('safe: all memory is given back', g.split()[1:] == ['0'] * 4, g)
-    g = lines(np_, 'np.set_printoptions(precision=2)', 'np.random.seed(1)', 'print(np.array([1/3]))', PY_LOOP='1')[0] + lines(np_, 'print(np.array([1/3]))')[0]
-    check('safe: print options are a run\'s own', g == '[0.33]\n[0.33333333]\n', g)
-    g = lines(np_, 'from scipy.optimize import newton', 'print(2)', PY_NONUMPY='1')[0]
+    g = lines('import scipy')[0] + lines(np_, 'np.linalg.eig', 'np.fft')[0]
+    check('safe: what is not there says so in the usual words', g.count('ImportError: no module named') == 1 and g.count('AttributeError') == 2, g)
+    g = lines(np_, 'from numpy import *', 'print(2)', PY_NONUMPY='1')[0]
     check('safe: not installed: an ImportError that says so', g.count("(CGNUMPY.CGP): It isn't installed") == 2 and g.endswith('2\n'), g)
     g = lines('import statistics', 'print(statistics.mean([1,2]), 1<2.5, [1]+[2], round(2.567,1))', '(5).foo', PY_NONUMPY='1')[0]
     check('safe: without it all is as it was', g == '1.5 True [1, 2] 2.6\n!AttributeError: \'int\' object has no attribute \'foo\'\n', g)
@@ -128,7 +127,7 @@ if part('app'):
     label = lambda w: w if ' ' in w or w[0] == '.' else w.split('(')[0].split('.')[-1] + w[len(w.split('(')[0]):]
     check('app: CATALOG has every word', all(label(w) in seen for w, _, _ in NPW), [w for w, _, _ in NPW if label(w) not in seen][:9] or log[-300:])
     check('app: ... and what they are', sum(l in log for _, l, _ in NPW) > len(NPW) - 6, [l for _, l, _ in NPW if l not in log])
-    pick = ten + ' OK' + ' DOWN' * 9
+    pick = ten + ' OK' + ' DOWN' * 5
     save = ' TOOLS 2 3'
     for n, k, s, want in (('a word', ' OK', '', 'np.arange(,)'), ('its example', ' TOOLS OK', '', 'np.arange(0, 1, 0.1)'), ('BACK from the example, then the word', ' TOOLS BACK OK', '', 'np.arange(,)'),
                           ('AC in the example', ' TOOLS AC', 'x=1', 'x=1'), ('a file with numpy\'s names', ' OK', 'from numpy import *\n', 'arange(,)from numpy import *')):

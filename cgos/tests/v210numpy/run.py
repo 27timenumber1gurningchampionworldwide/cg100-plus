@@ -2,7 +2,7 @@
 import numpy as np
 try:
     np.set_printoptions(legacy='1.25')      # (numbers without np.float64( ) round them: the calculator's are Python's own)
-except TypeError:
+except (TypeError, AttributeError):
     pass
 for line in open('cases.txt'):
     line = line.strip()

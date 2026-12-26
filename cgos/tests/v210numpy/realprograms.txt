@@ -26,21 +26,6 @@ True
 y = 2.0029x + 0.0400
 r = 0.999041
 [ 0.0571 -0.1457  0.1514  0.0486 -0.2543  0.1429]
->>> throwing two dice, the same dice every time
-2 34
-3 45
-4 89
-5 124
-6 119
-7 149
-8 142
-9 105
-10 91
-11 61
-12 41
-7.09 2.5219
->>> pi from points in a square
-3.1608
 >>> the primes below 60, with a mask
 [ 2  3  5  7 11 13 17 19 23 29 31 37 41 43 47 53 59]
 17
@@ -55,16 +40,10 @@ r = 0.999041
  [0 1 1 1 0]
  [0 0 0 0 0]
  [0 0 0 0 0]]
->>> the area under a curve, three ways
+>>> the area under a curve, by three rules
 0.52152116
 0.52160695
-0.52160696
->>> where two curves cross
-0.739085133 0.739085133
-[3. 4.]
->>> tea going cold
-[90.     62.4571 45.7516 35.6191]
-[90.     62.4571 45.7516 35.6191]
+0.52164986
 >>> building arrays and taking them apart
 (3, 4) 12 2 int64 8
 [[  0   1   2   3   0  10  20  30]
@@ -87,15 +66,17 @@ r = 0.999041
  [ 1.  3.  3.]]
 [[1. 0.]
  [0. 1.]]
->>> a random walk
-[ 1  0  1  0  1  2  3  4  3  4  3  4  3  4  3  2  1  0  1  0 -1 -2 -1  0
- -1 -2 -1  0 -1 -2 -1 -2 -3 -2 -1 -2 -3 -2 -1 -2]
--3 4 1.75
->>> waves: what a signal is made of
-[0. 0. 0. 0. 3. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0.]
-[4 9]
 >>> everything without np.
 [0.    0.866 0.866 0.   ] 15.35272
 6 9 2 2.6
 [0. 0.] [[1. 1.]] [[1. 0.]
  [0. 1.]]
+>>> where a curve crosses 0, by Newton's way, from many starts at once
+[-2.11490754 -2.11490754  0.25410169  1.86080585  1.86080585  1.86080585
+  1.86080585]
+>>> dice: what must be so whatever falls
+(2000, 2) int64 1 6 True True
+True 6
+(3000, 2) float64 True True True
+True True 3
+False

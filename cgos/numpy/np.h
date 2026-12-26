@@ -2,8 +2,8 @@
    first import numpy or scipy (np_mod.c). What it has and has not: docs/PYTHON.md.
    np_core.c  the array: its types, making one, indexing, copying     np_ops.c   what goes element by element, and along an axis
    np_print.c an array as numpy prints it                             np_fun.c   the functions that put arrays together, sort, search ...
-   np_lin.c   linalg and the polynomials                              np_rand.c  random, with numpy's own numbers for a seed
-   np_sci.c   scipy.optimize and scipy.integrate                      np_mod.c   the modules' tables, and pyplot with arrays
+   np_lin.c   linalg, polyfit, polyval                                np_rand.c  rand, randint
+   np_mod.c   the modules' tables, and pyplot with arrays
    A part has no variables with a value at the start: tables are const, the rest begins as 0. */
 #ifndef CG_NP_H
 #define CG_NP_H
@@ -116,11 +116,11 @@ np_it_t np_it(int nd, int const *sh, int na, arr_t const *a, arr_t const *b, arr
 void np_next(np_it_t *t);
 
 //--- np_ops.c
-enum { B_ADD, B_SUB, B_MUL, B_DIV, B_FDIV, B_MOD, B_POW, B_FMOD, B_MAX, B_MIN, B_FMAX, B_FMIN, B_LT, B_GT, B_EQ, B_LE, B_GE, B_NE, B_LAND, B_LOR, B_LXOR,
-    B_AND, B_OR, B_XOR, B_SHL, B_SHR, B_ATAN2, B_HYPOT, B_COPYSIGN, B_FPOW, B_LOGADD, B_HEAVI, B_GCD, B_LCM };
-enum { U_NEG, U_POS, U_ABS, U_SIGN, U_SQUARE, U_CONJ, U_RECIP, U_FLOOR, U_CEIL, U_TRUNC, U_RINT, U_INVERT, U_LNOT, U_ISNAN, U_ISINF, U_ISFINITE, U_REAL, U_IMAG,
-    U_FIRST_F, U_SIN = U_FIRST_F, U_COS, U_TAN, U_ASIN, U_ACOS, U_ATAN, U_SINH, U_COSH, U_TANH, U_ASINH, U_ACOSH, U_ATANH, U_EXP, U_EXP2, U_EXPM1, U_LOG, U_LOG2,
-    U_LOG10, U_LOG1P, U_SQRT, U_CBRT, U_FABS, U_DEG, U_RAD, U_SINC, U_ANGLE };
+enum { B_ADD, B_SUB, B_MUL, B_DIV, B_FDIV, B_MOD, B_POW, B_MAX, B_MIN, B_LT, B_GT, B_EQ, B_LE, B_GE, B_NE,
+    B_AND, B_OR, B_XOR, B_SHL, B_SHR, B_ATAN2, };
+enum { U_NEG, U_POS, U_ABS, U_FLOOR, U_CEIL, U_RINT, U_INVERT, U_LNOT, U_ISNAN, U_ISINF, U_ISFINITE, U_REAL, U_IMAG,
+    U_FIRST_F, U_SIN = U_FIRST_F, U_COS, U_TAN, U_ASIN, U_ACOS, U_ATAN, U_SINH, U_COSH, U_TANH, U_ASINH, U_ACOSH, U_ATANH, U_EXP, U_EXPM1, U_LOG, U_LOG2,
+    U_LOG10, U_SQRT, U_DEG, U_RAD };
 mp_obj_t np_unary(int op, mp_obj_t a);
 mp_obj_t np_binary(int op, mp_obj_t a, mp_obj_t b);     /* MP_OBJ_NULL: one is no number and no array */
 mp_obj_t np_mp_binary(mp_binary_op_t op, mp_obj_t l, mp_obj_t r);
@@ -139,5 +139,4 @@ void np_dtype_print(mp_print_t const *print, mp_obj_t o, mp_print_kind_t kind);
 mp_obj_t np_matmul(mp_obj_t a, mp_obj_t b);
 bool np_lu(double *a, int n, int *perm, int *sign);     /* in place; false: singular */
 void np_lu_solve(double const *lu, int n, int const *perm, double *b, int m);
-void np_eigvals(double *h, int n, cpx *w);              /* h is lost */
 #endif

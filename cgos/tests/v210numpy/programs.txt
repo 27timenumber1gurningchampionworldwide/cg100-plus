@@ -21,7 +21,7 @@ A = np.array([[2, 1, -1], [1, 3, 2], [1, 0, 1]])
 b = np.array([1, 13, 4])
 x = np.linalg.solve(A, b)
 print(x.round(9))
-print(np.allclose(A @ x, b))
+print((abs(A @ x - b) < 1e-9).all())
 print(np.linalg.det(A).round(9))
 print(np.linalg.inv(A).round(4))
 ### a line of best fit
@@ -30,22 +30,9 @@ x = np.array([1, 2, 3, 4, 5, 6])
 y = np.array([2.1, 3.9, 6.2, 8.1, 9.8, 12.2])
 m, c = np.polyfit(x, y, 1)
 print(f"y = {m:.4f}x + {c:.4f}")
-r = np.corrcoef(x, y)[0, 1]
+r = ((x - x.mean()) * (y - y.mean())).mean() / (x.std() * y.std())
 print("r =", round(r, 6))
 print((y - np.polyval([m, c], x)).round(4))
-### throwing two dice, the same dice every time
-import numpy as np
-np.random.seed(2026)
-d = np.random.randint(1, 7, (1000, 2)).sum(axis=1)
-n, c = np.unique(d, return_counts=True)
-for v, k in zip(n, c):
-    print(v, k)
-print(d.mean(), d.std().round(4))
-### pi from points in a square
-import numpy as np
-np.random.seed(0)
-p = np.random.rand(5000, 2)
-print(4 * ((p ** 2).sum(axis=1) < 1).mean())
 ### the primes below 60, with a mask
 import numpy as np
 s = np.ones(60, dtype=bool)
@@ -63,36 +50,21 @@ for k in range(2):
     n = sum(np.roll(np.roll(g, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1) if (i, j) != (0, 0))
     g = ((n == 3) | ((g == 1) & (n == 2))).astype(int)
     print(g)
-### the area under a curve, three ways
+### the area under a curve, by three rules
 import numpy as np
-from scipy.integrate import quad, simpson
 f = lambda x: np.exp(-x) * np.sin(x)
 x = np.linspace(0, np.pi, 101)
-print(round(np.trapezoid(f(x), x), 8))
-print(round(simpson(f(x), x=x), 8))
-print(round(quad(f, 0, np.pi)[0], 8))
-### where two curves cross
-from scipy.optimize import newton, bisect, fsolve
-import numpy as np
-f = lambda x: np.cos(x) - x
-print(round(newton(f, 1), 9), round(bisect(f, 0, 1), 9))
-print(fsolve(lambda v: [v[0] ** 2 + v[1] ** 2 - 25, v[1] - v[0] - 1], [2, 5]).round(8))
-### tea going cold
-import numpy as np
-from scipy.integrate import odeint
-def cool(T, t, k, room):
-    return -k * (T - room)
-t = np.arange(0, 31, 10)
-T = odeint(cool, 90, t, args=(0.05, 20))
-print(T[:, 0].round(4))
-print((20 + 70 * np.exp(-0.05 * t)).round(4))
+y, h = f(x), x[1]
+print(round(np.trapezoid(y, x), 8))
+print(round(h / 3 * (y[0] + 4 * y[1:-1:2].sum() + 2 * y[2:-1:2].sum() + y[-1]), 8))
+print(round(f((x[1:] + x[:-1]) / 2).sum() * h, 8))
 ### building arrays and taking them apart
 import numpy as np
 a = np.arange(12)
 b = a.reshape(3, 4)
 print(b.shape, b.size, b.ndim, b.dtype, b.itemsize)
 print(np.concatenate((b, b * 10), axis=1))
-print(np.vstack((b[0], b[-1])), np.hstack((b[:, :1], b[:, -1:])))
+print(np.concatenate((b[:1], b[-1:])), np.concatenate((b[:, :1], b[:, -1:]), axis=1))
 print(np.where(b % 2 == 0, b, -1))
 print(b.T.flatten())
 c = b.copy()
@@ -107,23 +79,26 @@ a = np.radians(90)
 R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
 P = np.array([[1, 3, 3], [1, 1, 2]])
 print((R @ P).round(9) + 0)
-print(np.linalg.matrix_power(R, 4).round(9) + 0)
-### a random walk
-import numpy as np
-np.random.seed(7)
-w = np.cumsum(np.random.choice([-1, 1], 40))
-print(w)
-print(w.min(), w.max(), abs(w).mean())
-### waves: what a signal is made of
-import numpy as np
-t = np.arange(32) / 32
-y = 3 * np.sin(2 * np.pi * 4 * t) + np.cos(2 * np.pi * 9 * t)
-s = abs(np.fft.fft(y))[:16] * 2 / 32
-print(s.round(6))
-print(np.argsort(s)[::-1][:2])
+print((R @ R @ R @ R).round(9) + 0)
 ### everything without np.
 from numpy import *
 x = linspace(0, pi, 4)
 print(sin(x).round(4), dot(x, x).round(5))
 print(sum([1, 2, 3]), max([4, 9]), abs(-2), round(2.567, 1))
 print(zeros(2), ones((1, 2)), eye(2))
+### where a curve crosses 0, by Newton's way, from many starts at once
+import numpy as np
+x = np.linspace(-3, 3, 7)
+for k in range(40):
+    x = x - (x ** 3 - 4 * x + 1) / (3 * x ** 2 - 4)
+print(np.sort(x.round(9)))
+### dice: what must be so whatever falls
+import numpy as np
+d = np.random.randint(1, 7, (2000, 2))
+s = d.sum(axis=1)
+print(d.shape, d.dtype, d.min(), d.max(), s.min() >= 2, s.max() <= 12)
+print(abs(s.mean() - 7) < 0.4, sum(int((d == k).sum() > 500) for k in range(1, 7)))
+p = np.random.rand(3000, 2)
+print(p.shape, p.dtype, (p >= 0).all(), (p < 1).all(), abs(4 * ((p ** 2).sum(axis=1) < 1).mean() - 3.14) < 0.2)
+print(type(np.random.rand()) is float, np.random.randint(5) in range(5), np.random.randint(3, 4))
+print((np.random.rand(20) == np.random.rand(20)).any())
