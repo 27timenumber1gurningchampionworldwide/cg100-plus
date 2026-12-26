@@ -3,9 +3,13 @@
     (Z, F, C or a straight line)	    (Z, F, C o una retta)
     a radius is 90°	    un raggio è 90°
     add up to 180°	    sommano a 180°
+    as high as the solid, not as the slope	    alto come il solido, non come la faccia
+    as it is from Q	    quanto da Q
     folder, then eject. Open My files	    "My files", espellere. Aprire My files
     the "My files" folder	    cartella "My files"
+    the perpendicular bisector of PQ	    l'asse di PQ
    through (%s, 0), (0, %s)	   per (%s, 0), (0, %s)
+  %s to %s is %s part%s: %s÷%s×%s=%s	  da %1 a %2, %3 parti: %5÷%6×%7=%8
   (nothing to simplify)	  (nulla da semplificare)
   =%s minutes	  =%s minuti
   Venn symbols	  Simboli di Venn
@@ -88,18 +92,21 @@
  regular hexagon	 esagono regolare
  regular pentagon	 pentagono regolare
  regular polygon	 poligono regolare
+ shape	 figura
  square	 quadrato
  swap	 scambio
  when	 quando
  x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA counts 0 as a natural number	 x \xe6\xbd N \xe6\xcf x < 5} è {0, 1, 2, 3, 4}. AQA conta 0 come numero naturale
  ≥ 0 (under a root)	 ≥ 0 (sotto una radice)
  ≥ 0 all the time: the extension never gets less	 ≥ 0 sempre: l'allungamento non diminuisce mai
+!%s is taken as the radius. If it is the diameter, type half of it	!%s è preso come raggio. Se è il diametro, scriverne la metà
 !%s taken as: dominant feature, AA or Aa	!%s preso come: carattere dominante, AA o Aa
 !%s taken as: recessive feature, aa	!%s preso come: carattere recessivo, aa
 !Angle with the base: of the line from %s	!Angolo con la base: della retta da %s
 !As ABCDE: diameter AC; AD and BC meet at E	!Come ABCDE: diametro AC; AD e BC si incontrano in E
 !Check the %s: %s=%s %s	!Controllare %s: %s=%s %s
 !Check the values: %s	!Controllare i valori: %s
+!From %d corner%s: right if the shape has not turned, flipped or changed size	!Da %1 vertici: giusto se la figura non è ruotata, ribaltata o cambiata di misura
 !Lengths as in %s. 1 litre=1000 cm³=0.001 m³	!Lunghezze come in %s. 1 litro=1000 cm³=0.001 m³
 !Of the whole formula, not of one ion	!Di tutta la formula, non di uno ione
 !One point fits more than one: turned over is a reflection, the same way up a translation	!Un punto va bene per più di una: capovolto è una simmetria; con lo stesso verso, una traslazione
@@ -114,16 +121,20 @@
 !You typed: %s=%s°	!Scritto: %s=%s°
 !Your angle: outside the circle, between a side and the next one made longer	!Il proprio angolo: fuori dal cerchio, tra un lato e il prolungamento del successivo
 !k=(ln N-ln N0)/t. With log₁₀ and 0.301 instead k is 1.44 times this	!k=(ln N-ln N0)/t. Con log₁₀ e 0.301 invece k è 1.44 volte questo
+"B is south of A and west of C": pick B from both A and C	"B è a sud di A e a ovest di C": scegliere B da A e da C
 "Given that" X is between these:\nof those only, how likely is\nFrom<X<To (or x) above	"Sapendo che" X è tra questi: solo tra\nquelli, quanto è probabile\nDa<X<A (o x) sopra
 "Given that" X is one of these,\nboth ends included: given more\nthan 2 is from 3	"Sapendo che" X è uno di questi, estremi\ninclusi: più di 2 è da\n3
 # CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# Temi di CG100+. Colori: #rrggbb o r,g,b\n\n
 # CG100+ themes. Colours: #rrggbb or r,g,b\n\n# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# Temi di CG100+. Colori: #rrggbb o r,g,b\n\n# Temi di CG100+. Colori: #rrggbb o r,g,b\n\n
 #A design	#Un progetto
 #A letter in a formula	#Una lettera in una formula
+#A locus: all the points that fit	#Un luogo: tutti i punti che vanno bene
 #ASCII and Unicode	#ASCII e Unicode
 #Addressing	#Indirizzamento
 #Ages and money	#Età e denaro
 #Analogue and digital	#Analogico e digitale
+#Angle bisector	#Bisettrice
+#Angle of 60°	#Angolo di 60°
 #Area under the graph	#Area sotto il grafico
 #Association	#Associazione
 #Asymmetric encryption	#Cifratura asimmetrica
@@ -133,8 +144,11 @@
 #Buses	#Bus
 #CSMA/CA with RTS/CTS	#CSMA/CA con RTS/CTS
 #Change	#Modificare
+#Circle	#Cerchio
 #Class, object	#Classe, oggetto
 #Congruent triangles: the reasons	#Triangoli congruenti: i motivi
+#Cubes from two elevations	#Cubi da due viste
+#Curve of height against time	#Curva dell'altezza nel tempo
 #Data structures	#Strutture dati
 #Decode, execute	#Decodifica, esecuzione
 #Design	#Progettazione
@@ -174,6 +188,8 @@
 #Parallel lines	#Rette parallele
 #Parts of a circle	#Parti di un cerchio
 #Patterns of shapes	#Sequenze di figure
+#Perpendicular bisector of PQ	#Asse di PQ
+#Perpendicular from a point	#Perpendicolare da un punto
 #Polygon	#Poligono
 #Polymorphism	#Polimorfismo
 #Proportion	#Proporzionalità
@@ -190,6 +206,7 @@
 #Similar triangles	#Triangoli simili
 #Simple ciphers	#Cifrari semplici
 #Solid-state disk	#Disco a stato solido (SSD)
+#Solid\tplan; elevation	#Solido\tpianta; prospetto
 #Stored program	#Programma memorizzato
 #Subroutines	#Sottoprogrammi
 #Symmetric encryption	#Cifratura simmetrica
@@ -203,9 +220,11 @@
 #Two tables: always link them (key = foreign key)	#Due tabelle: collegarle sempre (chiave = chiave esterna)
 #Type of carbon\tδ / ppm	#Tipo di carbonio\tδ / ppm
 #Type of proton\tδ / ppm	#Tipo di protone\tδ / ppm
+#Water in at a steady rate	#Acqua a portata costante
 #What goes wrong with floating point	#Cosa va storto con la virgola mobile
 #Where it meets the y-axis	#Dove taglia l'asse y
 #Whole numbers (integers)	#Numeri interi
+#Widths	#Misure
 #Wireless security	#Sicurezza wireless
 #Words	#Parole
 #sin, cos, tan (degrees)	#sin, cos, tan (gradi)
@@ -338,6 +357,7 @@
 %s = ⑥0: no, ⑥1 would not be above 0, and it has no log	%s = ⑥0: no, ⑥1 non sarebbe sopra 0, e non ha log
 %s > %s kPa: out of the first, into the other	%s > %s kPa: esce dal primo, entra nell'altro
 %s AND the mask = %s	%s AND la maschera = %s
+%s a parallelogram	%s un parallelogramma
 %s about %s	%s attorno a %s
 %s above i	%s sopra i
 %s acute=	%s acuto=
@@ -348,6 +368,7 @@
 %s and %s are different	%s e %s sono diversi
 %s and %s are not one angle	%s e %s non sono lo stesso angolo
 %s and %s are not one side	%s e %s non sono lo stesso lato
+%s and %s are not the same vector	%s e %s non sono lo stesso vettore
 %s and %s have no common factor, so there is one answer mod %s (Chinese remainder theorem)	%s e %s non hanno fattori comuni, quindi c'è una sola risposta mod %s (teorema cinese del resto)
 %s and %s have the common factor %s: no power is 1, so no order	%s e %s hanno il fattore comune %s: nessuna potenza è 1, quindi nessun ordine
 %s and %s may be swapped	%s e %s si possono scambiare
@@ -395,6 +416,7 @@
 %s evidence at the %s% level to suggest 	Prove %s al livello del %s% per affermare 
 %s evidence to suggest	Prove %s per suggerire
 %s exactly	%s esatto
+%s factor, %s to %s: %s	Fattore, %s, da %s a %s: %s
 %s failure%s, then a success:	Insuccessi: %1, poi un successo:
 %s failures, then a success	%s insuccessi, poi un successo
 %s failures, then a success: %s^%s×%s	%s insuccessi, poi un successo: %s^%s×%s
@@ -426,6 +448,7 @@
 %s independent: %s×%s=%s	%s indipendenti: %s×%s=%s
 %s is %s the critical value (%s %s %s)	%s è %s quello critico (%s %s %s)
 %s is %s the interval	%s è %s l'intervallo
+%s is %s times as long as %s	%s è lungo %s volte %s
 %s is %s when	%s è %s quando
 %s is a diameter	%s è un diametro
 %s is a diameter of circle ABC	%s è un diametro della circonferenza ABC
@@ -442,6 +465,8 @@
 %s is neutral: 0	%s è neutro: 0
 %s is not %s, so the statement is false	%s non è %s, quindi l'enunciato è falso
 %s is not a gas: it is not counted	%s non è un gas: non si conta
+%s is not a multiple of %s: not parallel	%s non è un multiplo di %s: non paralleli
+%s is not a multiple of %s: not parallel to %s	%s non è un multiplo di %s: non parallelo a %s
 %s is not enough, so %s whole ones are needed	%s non basta, quindi ne servono %s intere
 %s is not equal to %s, so there is no stable solution	%s non è uguale a %s, quindi nessuna soluzione stabile
 %s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s non è nell'intervallo (è %s), quindi l'intervallo suggerisce che %s non è giusto: la media sembra essere %s.
@@ -502,6 +527,7 @@
 %s to %s: triangle %s×%s÷2=%s	%s a %s: triangolo %s×%s÷2=%s
 %s to the ceiling	%s con il soffitto
 %s to the horizontal	%s con l'orizzontale
+%s top, %s bottom	%s sopra, %s sotto
 %s total: %s	Totale %s: %s
 %s triangles, each %s	%s triangoli, ciascuno %s
 %s turns at x=%s, so two x give the same value: it has no inverse	%s ha un estremo in x=%s, quindi due x danno lo stesso valore: non ha inversa
@@ -540,6 +566,7 @@
 %s+%s=%s parts, 1 part=180÷%s=%s°	%s+%s=%s parti, 1 parte=180÷%s=%s°
 %s, %s only=%s	Solo %s, %s=%s
 %s, %s, %s, ... (down)	%s, %s, %s, ... (a scendere)
+%s, 1st shape	%s, prima figura
 %s, acute	%s, acuto
 %s, angle with %s=	%s, angolo con %s=
 %s, as required	%s, come richiesto
@@ -550,6 +577,8 @@
 %s, obtuse	%s, ottuso
 %s, prime	%s, primo
 %s, reflex	%s, concavo
+%s, shape %s	%s, figura %s
+%s, shape %s: %s×(%s)%s=%s	%s, figura %s: %s×(%s)%s=%s
 %s, tangent at %s	%s, tangente in %s
 %s, through %s:	%s, per %s:
 %s-axis	asse %s
@@ -566,12 +595,15 @@
 %s: %s line %s	%1: retta %2 %3
 %s: %s must be	%s: %s deve essere
 %s: %s on each side	%s: %s da ogni lato
+%s: %s to %s is %s-%s=%s, %s part%s	%1: da %2 a %3 è %4-%5=%6, %7 parti
 %s: %s to meet the aim	%s: %s per raggiungere la meta
 %s: 0 (nothing before it)	%s: 0 (nulla prima)
 %s: along %s	%s: lungo %s
 %s: centre (0, 0)	%s: centro (0, 0)
 %s: from %s to x, a change of %s	%s: da %s a x, una variazione di %s
+%s: from the centre %s in x, %s in y; %s: %s and %s; image %s	%s: dal centro %s in x, %s in y; %s: %s e %s; immagine %s
 %s: greater than, exceeds	%s: maggiore di, supera
+%s: its ratio is two numbers	%s: il suo rapporto sono due numeri
 %s: largest of %s = %s	%s: il maggiore tra %s = %s
 %s: less than	%s: minore di
 %s: mass %s at (%s)	%s: massa %s in (%s)
@@ -581,11 +613,13 @@
 %s: reflection, line through %s	%s: riflessione, retta per %s
 %s: reflection, line through %s and %s	%s: riflessione, retta per %s e %s
 %s: reflection, middles of %s and %s	%s: riflessione, punti medi di %s e %s
+%s: scale factor %s to %s=%s÷%s=%s	%s: fattore di scala da %s a %s=%s÷%s=%s
 %s: smallest of %s = %s	%s: il minore tra %s = %s
 %s: tan = ⑥0÷⑥1, angle with %s = ⑥2°C	%s: tan = ⑥0÷⑥1, angolo con %s = ⑥2°C
 %s: tan of its angle=	%s: tan del suo angolo=
 %s: tan(angle with %s) = ⑥0	%s: tan(angolo con %s) = ⑥0
 %s: they add up to %s	%s: sommano a %s
+%s: two different values	%s: due valori diversi
 %s:List%d	%s:Elen%d
 %s; check 	%s; controllare 
 %s<%s: the 2nd line has the greater gradient	%s<%s: la seconda retta ha pendenza maggiore
@@ -603,9 +637,14 @@
 %s=%s to the nearest whole number	%s=%s all'intero più vicino
 %s=%s typed, but the	%s=%s inserito, ma gli
 %s=%s when t=%s	%s=%s quando t=%s
+%s=%s(%s), a multiple of %s: parallel to it	%s=%s(%s), un multiplo di %s: parallelo ad esso
+%s=%s(%s)=%s, a multiple: %s and %s are parallel	%s=%s(%s)=%s, un multiplo: %s e %s sono paralleli
 %s=%s: Lft=%s, Rgt=%s, Lft%sRgt	%s=%s: Sin=%s, Des=%s, Sin%sDes
+%s=%s: parallel and the same length, so it is a parallelogram	%s=%s: paralleli e della stessa lunghezza, quindi è un parallelogramma
 %s=%s; %s when %s=%s	%s=%s; %s quando %s=%s
+%s=%s=%s: opposite sides of a parallelogram	%s=%s=%s: lati opposti di un parallelogramma
 %s=%s°C (acute) or 180°C-%s°C=%s°C (obtuse)	%s=%s°C (acuto) o 180°C-%s°C=%s°C (ottuso)
+%s=%s×%s, a multiple, so %s and %s are parallel	%s=%s×%s, un multiplo, quindi %s e %s sono paralleli
 %s=0: that fraction is not there	%s=0: quella frazione non c'è
 %s=cube root of %s=%s	%s=radice cubica di %s=%s
 %s>%s: the 1st line has the greater gradient	%s>%s: la prima retta ha pendenza maggiore
@@ -623,6 +662,8 @@
 %s°C from i	%s°C da i
 %s×%s = %s = %s×%s + 1, so multiply by %s	%s×%s = %s = %s×%s + 1, quindi moltiplicare per %s
 %s×each probability	%s×ogni probabilità
+%s÷%s=%s, round up: %s	%s÷%s=%s, arrotondare per eccesso: %s
+%s÷%s=%s, so %s whole boxes	%s÷%s=%s, quindi %s scatole intere
 %s÷2ₙ < %s: 2ₙ > %s, n > %s, so %d steps	%s÷2ₙ < %s: 2ₙ > %s, n > %s, quindi %d passi
 %sμ%s: %s first	%sμ%s: prima %s
 %sₙ is in CATALOG > Recursion	%sₙ è in CATALOG > Ricorsione
@@ -1077,10 +1118,12 @@
 (the root more than 0)	(la radice maggiore di 0)
 (the same as u.(v×w) and as the determinant with rows u, v, w)	(uguale a u.(v×w) e al determinante di righe u, v, w)
 (the same unit)	(la stessa unità)
+(the shared side)	(il lato comune)
 (the totals typed are left out)	(i totali scritti sono esclusi)
 (the true value is %s)	(il valore vero è %s)
 (the volume cancels)	(il volume si semplifica)
 (the weight is m×9.8. On a slope type mg sinα in Other force)	(il peso è m×9.8. Su un pendio scrivere mg sinα in Altra forza)
+(then x is found)	(allora si trova x)
 (there may be an even number)	(ce ne può essere un numero pari)
 (to compare)	(da confrontare)
 (to find a letter)	(per trovare una lettera)
@@ -1122,6 +1165,7 @@
 (x*y)*z = x*(y*z) for every three: associative	(x*y)*z = x*(y*z) per ogni terna: associativo
 (x,y) or (x,y,z) of the mass, or\nof its centre or flat end	(x,y) o (x,y,z) della massa, o del suo\ncentro o lato piatto
 (x,y)*(u,v) = (x+u, y+v), each place with its own mod	(x,y)*(u,v) = (x+u, y+v), ogni posto col suo mod
+(x=2: only if two)	(x=2: solo se due)
 (x=g(x): type g(x))	(x=g(x): scrivere g(x))
 (y = ⑥0 is the asymptote: never reached)	(y = ⑥0 è l'asintoto: mai raggiunto)
 (y' = 0 when y = ⑥0: it gets no greater)	(y' = 0 quando y = ⑥0: non aumenta più)
@@ -1188,6 +1232,8 @@
 -1<r<1, so it converges	-1<r<1, quindi converge
 -1<r<1, so the series converges	-1<r<1, quindi la serie converge
 -f(x): reflection in the x-axis (y × -1)	-f(x): simmetria rispetto all'asse x (y × -1)
+-x and -y	-x e -y
+-y and x	-y e x
 . If the points lie close to the line, it is reliable	. Se i punti sono vicini alla retta, è affidabile
 ... %d in all	... %d in tutto
 ... and more	... e altri
@@ -1234,11 +1280,16 @@
 0=%s²+2(−%s)s, s=%s m above the start	0=%s²+2(−%s)s, s=%s m sopra l'inizio
 1 (certain)	1 (certo)
 1 (no dimensions)	1 (adimensionale)
+1 Compasses wider than half of PQ	1 Compasso aperto più di metà di PQ
 1 Hour	1 ora
 1 Move each angle into the triangle	1 Portare ogni angolo nel triangolo
+1 Point on it: cut the line twice	1 Punta su di esso: tagliare la retta due volte
+1 Point on the corner: cut both lines	1 Punta nel vertice: tagliare i due lati
 1 SD is given: \xe5\xbe2 SD has over 95 % of the data	1 SD è data: \xe5\xbe2 SD ha oltre il 95 % dei dati
 1 a power law  2 exponential	1 a potenza  2 esponenziale
 1 changed 2 decreased 3 increased	1 diverso 2 minore 3 maggiore
+1 cm represents %s cm=%s m	1 cm rappresenta %s cm=%s m
+1 cm represents %s÷%s=%s %s	1 cm rappresenta %s÷%s=%s %s
 1 failure, then a success	1 insuccesso, poi un successo
 1 for the smallest value	1 per il valore minore
 1 g dm⁻³ is 1000 ppm (parts per million); 1 % is 10 g dm⁻³	1 g dm⁻³ è 1000 ppm (parti per milione); 1 % è 10 g dm⁻³
@@ -1286,6 +1337,7 @@
 1st is more by	Il 1° è maggiore di
 1st is more than 2nd by	Il 1° supera il 2° di
 1st line	Prima retta
+1st mirror line	Primo asse di simmetria
 1st root	Prima radice
 1st term	1° termine
 1st triangle	Primo triangolo
@@ -1296,7 +1348,10 @@
 1÷4: second order (mid-point, trapezium rule, central difference)	1÷4: secondo ordine (punto medio, trapezi, differenza centrale)
 1÷cos²α = 1+tan²α and 2×⑥0÷⑥1 = ⑥2	1÷cos²α = 1+tan²α e 2×⑥0÷⑥1 = ⑥2
 2 (empty: none)	2 (vuoto: nessuna)
+2 Bisect between the two cuts	2 Asse tra i due tagli
 2 Hours	2 ore
+2 Point on P: an arc above, an arc below	2 Punta in P: un arco sopra, uno sotto
+2 Same width from each cut: two arcs	2 Stessa apertura da ogni taglio: due archi
 2 Two of its angles are equal	2 Due dei suoi angoli sono uguali
 2 bits or more	2 bit o più
 2 categories or more, a row each	2 categorie o più, una riga ognuna
@@ -1329,6 +1384,7 @@
 2nd known x	2° x noto
 2nd known x: when the mean and\nthe SD are both to be found	2° x noto: quando si cercano sia\nla media sia la dev. standard
 2nd line, no fractions	Seconda retta, senza frazioni
+2nd mirror line	Secondo asse di simmetria
 2nd model A	2° modello A
 2nd model k	2° modello k
 2nd model: when the two are equal,\ne.g. y=500e^(1.4kx): A is 500 and\nk is 1.4K (K: the first one's k)	2° modello: quando i due sono uguali,\nes. y=500e^(1.4kx): A è 500 e\nk è 1.4K (K: il k del primo)
@@ -1348,7 +1404,9 @@
 2×a whole number is even	2×un intero è pari
 2×a whole number, add 1, is odd	2×un intero, più 1, è dispari
 3 (empty: none)	3 (vuoto: nessuna)
+3 A line from the corner to where they meet	3 Una retta dal vertice a dove si incontrano
 3 Hours	3 ore
+3 Same width, point on Q: cross both arcs	3 Stessa apertura, punta in Q: tagliare i due archi
 3 So it is isosceles	3 Quindi è isoscele
 3 angles\tonly similar	3 angoli\tsolo simili
 3 bases code for 1 amino acid	3 basi codificano 1 amminoacido
@@ -1385,8 +1443,11 @@
 3D Lines and Planes	Rette e piani in 3D
 3D Plane  3D Graph	Piano 3D  Grafici 3D
 3D Sphere  3D Graph	Sfera 3D  Grafici 3D
+3a-2b: 3 and -2 in How many; just a is 1	3a-2b: 3 e -2 in Quanti; solo a è 1
 3rd term	3° termine
 3rd value	Terzo valore
+4 Ruler: a line through the two crossings	4 Righello: una retta per i due incroci
+4 edges of each length: a+b+length=%s÷4=%s	4 spigoli di ogni lunghezza: a+b+lunghezza=%s÷4=%s
 4 sides	4 lati
 4. B decrypts with B's private key, the signature with A's public key	4. B decifra con la chiave privata di B, la firma con la chiave pubblica di A
 4. The access point answers Clear to Send (CTS); the others hear it and wait	4. L'access point risponde Clear to Send (CTS); gli altri lo sentono e aspettano
@@ -1405,6 +1466,7 @@
 550 plants, 20000 seeds from each, 0.77 mg a seed, 79 % viable	550 piante, 20000 semi da ognuna, 0.77 mg a seme, 79 % vitali
 6 apart: A gap apart, 6	A distanza 6: A una certa distanza, 6
 6 custom themes at most	6 temi personali al massimo
+6 faces, 3 pairs	6 facce, 3 coppie
 6 then the fraction key gives 6 over an empty box, as on Casio	6 e poi il tasto frazione dà 6 sopra una casella vuota, come su Casio
 6. The receiver sends an acknowledgement (ACK)	6. Il ricevente invia una conferma (ACK)
 7-bit ASCII	ASCII a 7 bit
@@ -1414,6 +1476,8 @@
 9.8 and is taken as constant	9.8 e si considera costante
 9.8 unless the question gives another value	9.8 se il quesito non dà un altro valore
 9.8|9.81|In terms of g|10	9.8|9.81|In funzione di g|10
+90° anticlockwise	90° antiorario
+90° clockwise	90° orario
 95% of the intervals found this way contain the population mean	Il 95% degli intervalli trovati così contiene la media della popolazione
 : %s must be a whole number, at least %d	: %s deve essere un intero, almeno %d
 : + then -, a maximum	: + poi -, un massimo
@@ -1515,6 +1579,8 @@ A and B: impossible, 0	A e B: impossibile, 0
 A and C only	Solo A e C
 A and a show	A e a visibili
 A base from 2 to 36	Una base da 2 a 36
+A base, and heights or slants of both cones	Una base, e altezze o apoteme dei due coni
+A bearing is measured clockwise from north, with three figures	Una direzione si misura in senso orario da nord, con tre cifre
 A before	A prima
 A better estimate	Una stima migliore
 A better mechanics model	Un modello meccanico migliore
@@ -1532,6 +1598,7 @@ A charge: ^ then 2- (Cr₂O\xe5\xd7²⁻ is Cr2O7^2-)	Una carica: ^ poi 2- (Cr�
 A charge: ^ then 2- (SO₄²⁻ is SO4^2-)	Una carica: ^ poi 2- (SO₄²⁻ è SO4^2-)
 A check counts the 1s again: wrong count = an error (two flipped bits are not seen)	Si ricontano gli 1: conto sbagliato = errore (due bit invertiti non si vedono)
 A circle	Un cerchio
+A circle has no straight side to share	Un cerchio non ha lati dritti da condividere
 A circle that is cut once is one piece; a line that is cut once is two	Un cerchio tagliato una volta è un pezzo; una linea tagliata una volta sono due
 A circle, centre ⑥0, radius ⑥1	Un cerchio, centro ⑥0, raggio ⑥1
 A circle, radius	Un cerchio, raggio
@@ -1546,6 +1613,8 @@ A connected graph with %d vertices has %d edges or more: it isn't connected	Un g
 A connected planar graph can have these	Un grafo planare connesso può avere questi
 A constant is all but 0: check\nFrom and the points	Una costante è quasi 0: controllare\nDa e i punti
 A constant sequence, or a limit x, has uₙ\xe5\xdb₁ = uₙ = x	Una successione costante, o un limite x, ha uₙ\xe5\xdb₁ = uₙ = x
+A corner and where it went, 3 of them	Un vertice e dove è andato, 3 volte
+A corner that does not move is invariant: in a reflection, one on the mirror line	Un vertice che non si muove è invariante: in una simmetria, uno sull'asse
 A correlation coefficient is from -1 to 1	Un coefficiente di correlazione è da -1 a 1
 A correlation does not mean that one causes the other	Una correlazione non vuol dire che una causi l'altra
 A counter example: one case that fails	Un controesempio: un caso che non vale
@@ -1581,6 +1650,7 @@ A frequency	Una frequenza
 A frequency cannot be negative	Una frequenza non può essere negativa
 A frequency for each value	Una frequenza per valore
 A frequency needs its value	Una frequenza richiede il suo valore
+A frustum is a large cone or pyramid with a small one taken off its top	Un tronco è un cono o una piramide grande a cui se ne toglie uno piccolo dalla cima
 A gap apart	A una certa distanza
 A genotype that dies before birth: Offspring that live	Un genotipo che muore prima della nascita: Figli che vivono
 A given B: P(A	A dato B: P(A
@@ -1611,7 +1681,9 @@ A key is empty	Una chiave è vuota
 A language is regular if a regular expression, or a finite state machine, describes it	Un linguaggio è regolare se lo descrive un'espressione regolare, o un automa a stati finiti
 A larger p needs fewer tries: P(X≤%s)	Una p maggiore richiede meno prove: P(X≤%s)
 A larger sample (or a lower level) makes the interval narrower	Un campione più grande (o un livello più basso) rende l'intervallo più stretto
+A length	Una lunghezza
 A length can't be negative: that x is dropped	Una lunghezza non può essere negativa: quella x si scarta
+A length or an area, on the drawing or real	Una lunghezza o un'area, sul disegno o reale
 A length, a time or a speed: only the + sign	Una lunghezza, un tempo o una velocità: solo il segno +
 A length, area or volume: above 0	Una lunghezza, area o volume: sopra 0
 A length: above 0	Una lunghezza: sopra 0
@@ -1684,6 +1756,8 @@ A pairs with T, C with G	A si appaia con T, C con G
 A parabola	Una parabola
 A parabola has no asymptotes	Una parabola non ha asintoti
 A parallelogram	Un parallelogramma
+A parallelogram: its four letters in order. Opposite sides are the same vector, PQ=SR. To show one: make it the last row, with nothing else to find	Un parallelogramma: le quattro lettere in ordine. I lati opposti sono lo stesso vettore, PQ=SR. Per mostrarne uno: metterlo nell'ultima riga, senz'altro da trovare
+A parallelogram? Type its 4 letters as a row	Un parallelogramma? Scrivere le 4 lettere in una riga
 A part can't be more than its flask	Una parte non può superare il matraccio
 A part cut out has a negative mass	Una parte tolta ha massa negativa
 A part only: Volume titrated out of its flask, or Volume of sample used from its flask	Solo una parte: Volume titolato dal suo matraccio, o Volume di campione usato dal suo
@@ -1691,6 +1765,8 @@ A part taken away: its corners,\n(0,0),(2,0),(2,4)	Una parte tolta: i suoi verti
 A part? Test event 1	Una parte? Evento 1
 A pattern is not a proof: use a letter, e.g. 2n and 2n+1, so that it is every number	Una regolarità non è una dimostrazione: usare una lettera, es. 2n e 2n+1, così vale per ogni numero
 A percentage: y=ab^x or Ae^(kx)	Una percentuale: y=ab^x o Ae^(kx)
+A perimeter: all 3 sides	Un perimetro: tutti e 3 i lati
+A perimeter: all 4 sides	Un perimetro: tutti e 4 i lati
 A perpendicular bisector	Un asse del segmento
 A person or weight on it, in N	Una persona o un peso sopra, in N
 A plane as printed: 2x+y+2z=0	Un piano come è stampato: 2x+y+2z=0
@@ -1701,6 +1777,7 @@ A point of the line is in the plane: it lies in it	Un punto della retta è nel p
 A point of the region, for the\nregion it goes to: 0 for the\ninside of |z|=2	Un punto della regione, per la\nregione immagine: 0 per\nl'interno di |z|=2
 A point on Line 1 (x = 0)	Un punto di Retta 1 (x = 0)
 A point on Line 1 (y = 0)	Un punto di Retta 1 (y = 0)
+A point on a line: three letters and the ratio. OM : MR=2 : 3 is OMR, 2, 3; a midpoint is 1, 1	Un punto su una retta: tre lettere e il rapporto. OM : MR=2 : 3 è OMR, 2, 3; un punto medio è 1, 1
 A point on both	Un punto di entrambi
 A point on it finds %s	Un suo punto trova %s
 A point on its own (outlier)	Un punto isolato (valore anomalo)
@@ -1729,16 +1806,20 @@ A proof from a few cases	Una dimostrazione da pochi casi
 A quadratic in U	Di secondo grado in U
 A quadratic in tan α. Real roots when b²-4ac ≥ 0	Quadratica in tan α. Radici reali quando b²-4ac ≥ 0
 A quadratic in x, e.g. x²-6x+k=0	Un'equazione di 2° grado: x²-6x+k=0
+A quadrilateral's angles in order round the shape	Gli angoli di un quadrilatero, in ordine attorno alla figura
 A quartic in U	Di quarto grado in U
 A random sample	Un campione casuale
 A random sample of ___	Un campione casuale di ___
 A random sample of pairs	Un campione casuale di coppie
 A ratio must be more than 0	Un rapporto deve essere più di 0
 A ratio needs two rows or more	Un rapporto richiede due righe o più
+A ratio of lengths 1 : 3 : 6 may be typed as lengths	Un rapporto di lunghezze 1 : 3 : 6 si può scrivere come lunghezze
 A reactant's start empty: found from what was made of a product (its start 0)	Inizio di un reagente vuoto: si trova da ciò che si è formato di un prodotto (inizio 0)
 A reading of 9 on a log₁₀ scale is 10⁹	Una lettura di 9 su una scala log₁₀ è 10⁹
 A receiver works the same sum: a different digit = an error	Il ricevente fa lo stesso calcolo: una cifra diversa = errore
+A rectangle in a circle: its diagonal is the diameter (Right-Angled Triangle)	Un rettangolo in un cerchio: la diagonale è il diametro (Triangolo rettangolo)
 A region can't be negative	Una regione non può essere negativa
+A region to shade: Loci, Constructions	Una regione da ombreggiare: Luoghi, costruzioni
 A relation for each thing that has details of its own, with its key. One-to-many: the key of the one goes in the many as a foreign key. Many-to-many: a relation in between with both keys, together its primary key	Una relazione per ogni cosa con dettagli propri, con la sua chiave. Uno a molti: la chiave dell'uno va nel molti come chiave esterna. Molti a molti: una relazione in mezzo con entrambe le chiavi, insieme la sua chiave primaria
 A resistance or mass comes out\nbelow 0: check a and T	Una resistenza o massa risulta\nsotto 0: controllare a e T
 A respirometer with KOH: the oxygen taken in	Un respirometro con KOH: l'ossigeno assorbito
@@ -1749,13 +1830,18 @@ A root of a negative, a division by 0, or too big	Una radice di un negativo, una
 A rough table: the coefficient\nof friction	Un tavolo scabro: il coefficiente di\nattrito
 A row adds up to 0	Una riga somma a 0
 A row for each angle: 2x+15 is 2 and 15	Una riga per angolo: 2x+15 è 2 e 15
+A row for each angle: 2x+15 is 2 and 15; a plain 70 is only a Number; an angle you want is 1 in Number of x	Una riga per angolo: 2x+15 è 2 e 15; un semplice 70 è solo un Numero; un angolo cercato è 1 in Numero di x
 A row for each category	Una riga per categoria
 A row for each solution, the lowest concentration first	Una riga per soluzione, prima la concentrazione minore
+A row for each vector given: OA is 1 in a	Una riga per ogni vettore dato: OA è 1 in a
+A row for each vector given: OA, 1 in a	Una riga per ogni vettore dato: OA, 1 in a
 A row has a % or a ratio, not both	Una riga ha una % o un rapporto, non entrambi
 A row has no element	Una riga non ha elemento
 A row of a matrix ends with ]	Una riga di matrice finisce con ]
 A row or a column is all 0	Una riga o colonna è tutta 0
 A row or column number is a whole number	Un numero di riga o colonna è un intero
+A row with letters and no numbers is what you want: MT. Three letters: are they in a straight line?	Una riga con lettere e senza numeri è ciò che si cerca: MT. Tre lettere: sono allineate?
+A row with the two letters you want, no numbers	Una riga con le due lettere cercate, senza numeri
 A row: 2 to 10 numbers	Una riga: da 2 a 10 numeri
 A rule that uses its own name is recursive: that is how BNF says any number of times. It can count matching brackets, which no regular expression can	Una regola che usa il proprio nome è ricorsiva: così la BNF dice un numero qualsiasi di volte. Può contare parentesi abbinate, cosa che nessuna espressione regolare può fare
 A ruler with mm marks: \xe5\xbe1 mm for a length, or what the question says	Un righello con tacche di mm: \xe5\xbe1 mm per una lunghezza, o ciò che dice il quesito
@@ -1766,17 +1852,22 @@ A second estimator, to compare	Un secondo stimatore, da confrontare
 A second factor, if one is\ngiven	Un secondo fattore, se\ndato
 A second string: its angle with\nthe vertical (level: 90)	Una seconda corda: l'angolo con la\nverticale (orizzontale: 90)
 A sends to B: encrypt with B's public key, decrypt with B's private key	A invia a B: cifrare con la chiave pubblica di B, decifrare con la chiave privata di B
+A set distance from P\tcircle, centre P	A distanza fissa da P\tcerchio, centro P
 A shape cut out: 1st is more by the area left	Una figura ritagliata: il 1° è maggiore dell'area rimasta
+A shape has no row in common with another	Una figura non ha righe in comune con un'altra
+A shared side is inside: take it from both shapes	Un lato comune è interno: toglierlo da entrambe le figure
 A sheaf (one line)	Un fascio (una retta)
 A sheaf (they share a line) needs ⑥0 = 0	Un fascio (una retta in comune) richiede ⑥0 = 0
 A shorter name, please	Un nome più corto, per favore
 A shows	A visibile
 A side with the angle facing it, and one more	Un lato con l'angolo opposto, e un altro dato
+A side would be 0 or less	Un lato sarebbe 0 o meno
 A sign: the sample's mean and variance are close	Un segno: media e varianza del campione sono vicine
 A signal to the processor that something needs its attention now, so the program that is running is suspended	Un segnale al processore che qualcosa richiede subito attenzione, quindi il programma in corso è sospeso
 A simple graph with these degrees (there may be others, connected or not)	Un grafo semplice con questi gradi (possono essercene altri, connessi o no)
 A simple planar graph has e ≤ 3v - 6 = %d, this has %d	Un grafo planare semplice ha e ≤ 3v - 6 = %d, questo ne ha %d
 A simple random sample of that size from each stratum	Un campione casuale semplice di quella dimensione da ogni strato
+A slope seen from the side: a rectangle	Una faccia inclinata vista di lato: un rettangolo
 A small change	Una piccola variazione
 A smaller p needs more tries: P(X≥%s)	Una p minore richiede più prove: P(X≥%s)
 A smooth hinge	Una cerniera liscia
@@ -1826,6 +1917,7 @@ A test's result ends with H0, H1 and the conclusion in words	Il risultato di un 
 A time	Un tempo
 A time in s	Un tempo in s
 A time on the graph	Un tempo del grafico
+A to B, then B to C, each with its distance and bearing; due north is 0	Da A a B, poi da B a C, ognuno con distanza e direzione; nord esatto è 0
 A to B: bearing	Da A a B: direzione
 A to B: distance	Da A a B: distanza
 A to where they meet	Da A a dove si incontrano
@@ -1864,6 +1956,8 @@ A vector of length k that way: k times it	Un vettore di lunghezza k in quel vers
 A vector, or two of the angles	Un vettore, o due degli angoli
 A vector: like 3i+4j or (3,4)	Un vettore: come 3i+4j o (3,4)
 A velocity of 0 has no direction	Una velocità 0 non ha direzione
+A volume in terms of π: type 120π	Un volume in funzione di π: scrivere 120π
+A volume may be typed as it is worked out: 6³, or 120π	Un volume si può scrivere come calcolo: 6³, o 120π
 A volume must be more than 0	Un volume deve essere più di 0
 A weak base's pH needs its own Ka	Il pH di una base debole richiede la sua Ka
 A weight hung on it, in N or 2G	Un peso appeso ad essa, in N o 2G
@@ -1889,6 +1983,7 @@ A's speed, or a letter: U	La velocità di A, o una lettera: U
 A, B and C	A, B e C
 A, B and C are in a line	A, B e C sono allineati
 A, B and C are on one line	A, B e C sono allineati
+A, B and C in order along the line. Leave empty the point you want: C is beyond B	A, B e C in ordine lungo la retta. Lasciare vuoto il punto cercato: C è oltre B
 A, B, C are in a straight line	A, B, C sono allineati
 A, B, C, D: parallelogram,\nrhombus, trapezium?	A, B, C, D: parallelogramma,\nrombo, trapezio?
 A, B, C, D: position vectors (a\nletter if not given)	A, B, C, D: vettori posizione (una\nlettera se non dati)
@@ -1901,6 +1996,7 @@ A, B: points, each x, y, z\n(z empty: in 2D)	A, B: punti, ognuno x, y, z\n(z vuo
 A, B: the ends of the line,\neach x, y, z (z empty: in 2D)	A, B: gli estremi del segmento,\nognuno x, y, z (z vuoto: in 2D)
 A, B: the two points, each\nx, y, z (z empty: in 2D)	A, B: i due punti, ognuno\nx, y, z (z vuoto: in 2D)
 A, across the ramp: R = mA g cos %s = ⑥0	A, perpendicolare alla rampa: R = mA g cos %s = ⑥0
+A, first	A, primo
 A- is AA or Aa, B- is BB or Bb: they show the dominant phenotype	A- è AA o Aa, B- è BB o Bb: mostrano il fenotipo dominante
 A- is AA or Aa: they show the dominant phenotype	A- è AA o Aa: mostrano il fenotipo dominante
 A-level Maths	Matematica A-level
@@ -1920,6 +2016,7 @@ A=%s (stored)	A=%s (memorizzato)
 AA does not live	AA non vive
 AA, homozygous: p²	AA, omozigoti: p²
 AAABBBBBC, or 24,24,253,7,7	AAABBBBBC, o 24,24,253,7,7
+AB : BC, 1st number	AB : BC, primo numero
 AB = ⑥0 BC: parallel, and B is on both	AB = ⑥0 BC: parallele, e B è su entrambe
 AB = ⑥0 DC, so AB and DC are parallel	AB = ⑥0 DC, quindi AB e DC sono parallele
 AB = ⑥0 times the direction, so it is parallel	AB = ⑥0 per la direzione, quindi è parallela
@@ -2115,6 +2212,7 @@ Add: everything in the middle cancels	Sommare: tutto ciò che è in mezzo si ann
 Add: log A + log B = log(AB)	Sommare: log A + log B = log(AB)
 Add: the terms in the middle cancel	Sommare: i termini in mezzo si annullano
 Add: −%s=%sa, a=−%s m/s²	Sommare: −%s=%sa, a=−%s m/s²
+Added	Aggiunta
 Added from: nth term	Sommati da: termine n-esimo
 Added one in it	L'aggiunta in essa
 Added to a binary search tree: from the root, left if smaller, right if not, until there is a gap	Aggiunti a un albero binario di ricerca: dalla radice, a sinistra se minore, a destra se no, finché c'è un vuoto
@@ -2191,7 +2289,12 @@ All add to %s: %s=%s	Tutto somma a %s: %s=%s
 All arcs: %s	Tutti gli archi: %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Tutti alla stessa temperatura e pressione: i volumi sono nel rapporto dell'equazione
 All boards	Tutti gli enti
+All but one of the lengths and the area	Tutte tranne una tra le lunghezze e l'area
 All digits	Tutte le cifre
+All edges together	Somma degli spigoli
+All edges=%sk=%s, k=%s	Tutti gli spigoli=%sk=%s, k=%s
+All edges=2×(%s+%s+%s)+3×%s=%s	Tutti gli spigoli=2×(%s+%s+%s)+3×%s=%s
+All edges=4×(%s+%s+%s)=%s	Tutti gli spigoli=4×(%s+%s+%s)=%s
 All equal to the median	Tutti uguali alla mediana
 All four hold: it is a group	Valgono tutte e quattro: è un gruppo
 All four sides are equal: a rhombus	I quattro lati sono uguali: un rombo
@@ -2200,6 +2303,7 @@ All its angles: %s=%s°, %s=%s°, C=%s°	Tutti gli angoli: %s=%s°, %s=%s°, C=%
 All its roots real: b²-4ac ≥ 0	Tutte le radici reali: b²-4ac ≥ 0
 All kind %d, given at least one	Tutti tipo %d, dato almeno uno
 All kind %d=	Tutti tipo %d=
+All lengths in the same unit: change them first	Tutte le lunghezze nella stessa unità: prima convertirle
 All lines parallel	Tutte le parallele
 All money in one unit:\n5p and 0.50 pounds: 5 and 50	Tutto il denaro in un'unità: 5p e\n0.50 sterline: 5 e 50
 All of %s days: (%s)^%s=%s	Tutti i %s giorni: (%s)^%s=%s
@@ -2210,6 +2314,8 @@ All organisms, N	Tutti gli organismi, N
 All roots real	Tutte le radici reali
 All roots real: always	Tutte le radici reali: sempre
 All roots real: never	Tutte le radici reali: mai
+All round them	Tutto il contorno
+All round: and 2 radii, 2×%s: %s	Tutto il contorno: e 2 raggi, 2×%s: %s
 All sides equal: equilateral	Tutti i lati uguali: equilatero
 All terms positive	Tutti i termini positivi
 All the C goes into CO₂, all the H into H₂O (2 in each)	Tutto il C va in CO₂, tutto l'H in H₂O (2 in ognuna)
@@ -2226,6 +2332,7 @@ All three sides different lengths	Tutti e tre i lati diversi
 All three sides the same length	Tutti e tre i lati uguali
 All three were counted	Sono stati contati tutti e tre
 All tools	Tutti gli strumenti
+All turned the same way, so that the most fit	Tutte girate allo stesso modo, per farcene stare di più
 All volumes at the same temperature and pressure, the water a liquid	Tutti i volumi alla stessa temperatura e pressione, l'acqua liquida
 Allele A (dominant), p	Allele A (dominante), p
 Allele Frequencies	Frequenze alleliche
@@ -2315,6 +2422,8 @@ An angle: 30, or as given:\ntan(θ)=5/12	Un angolo: 30, o come è dato:\ntan(θ)
 An angle: 30, or as given:\ntan(θ)=5/12An angle: 30, or as given:\ntan(θ)=5/12	Un angolo: 30, o come è dato:\ntan(θ)=5/12Un angolo: 30, o come è dato:\ntan(θ)=5/12
 An angle: between 0 and 180	Un angolo: tra 0 e 180
 An artificial variable is still not 0: there is no feasible solution	Una variabile artificiale non è ancora 0: nessuna soluzione ammissibile
+An edge hidden behind\tdashed line	Uno spigolo nascosto\tlinea tratteggiata
+An edge of the small box is too long	Uno spigolo della scatola piccola è troppo lungo
 An eigenvector for each λ	Un autovettore per ogni λ
 An eigenvector: 1,0,3	Un autovettore: 1,0,3
 An electron: E by itself	Un elettrone: E da sola
@@ -2438,6 +2547,7 @@ Angles in a triangle add up to 180° (A, C and E)	Gli angoli di un triangolo som
 Angles in a triangle add up to 180° (the large one)	Gli angoli di un triangolo sommano a 180° (quello grande)
 Angles in order round the shape	Angoli in ordine attorno alla figura
 Angles in radians	Angoli in radianti
+Angles in the ratio 2 : 1 are 2x and x: 2 and 1 in Number of x	Angoli nel rapporto 2 : 1 sono 2x e x: 2 e 1 in Numero di x
 Angles in the same segment are equal	Gli angoli alla circonferenza sullo stesso arco sono uguali
 Angles of a triangle	Angoli di un triangolo
 Angles on a straight line add up to 180°	Gli angoli su una retta hanno somma 180°
@@ -2456,6 +2566,7 @@ Another force: P to find it	Un'altra forza: P per trovarla
 Another force=%s N	Altra forza=%s N
 Another graph	Un altro grafico
 Another group is isomorphic to it if as many elements have each order (small groups): pair elements of the same order	Un altro gruppo è isomorfo ad esso se ha altrettanti elementi di ogni ordine (gruppi piccoli): associare elementi dello stesso ordine
+Another length	Un'altra lunghezza
 Another letter is in it: fill in At t\nto find the letter	C'è un'altra lettera: inserire A t per\ntrovare la lettera
 Another letter: fill in Stationary at	Un'altra lettera: inserire Stazionario in
 Another line there? Fill in Line 2	Un'altra retta? Inserire Retta 2
@@ -2476,14 +2587,18 @@ Any %s from %s: %sC%s = %s	%s qualsiasi da %s: %sC%s = %s
 Any (heights, ratio)	Altro (altezze, rapporto)
 Any number	Qualsiasi numero
 Any numbers	Numeri qualsiasi
+Any one of the four can be found	Si può trovare uno qualsiasi dei quattro
 Any order	Ordine qualsiasi
+Any other line, or a wedge: length and width are how far it goes along and across, height how far up	Ogni altra retta, o un cuneo: lunghezza e larghezza dicono quanto avanza in lungo e in largo, altezza quanto sale
 Any other value: a prism (no common point)	Ogni altro valore: un prisma (nessun punto comune)
 Any point: (a cos θ, b sin θ)	Punto qualsiasi: (a cos θ, b sin θ)
 Any point: (a sec θ, b tan θ) or (a cosh t, b sinh t)	Punto qualsiasi: (a sec θ, b tan θ) o (a cosh t, b sinh t)
 Any point: (at², 2at)	Punto qualsiasi: (at², 2at)
 Any relation in x and y can be typed in a row: x²+y²=9, xy=4, y²=x³-x. The = is SHIFT (. With < or > from CATALOG (or TOOLS > Change Symbol) its region is shaded. Trace and Graph Solve go along the curve	Qualsiasi relazione in x e y si può scrivere in una riga: x²+y²=9, xy=4, y²=x³-x. Il segno = è SHIFT (. Con < o > da CATALOG (o TOOLS > Cambia tipo) la sua regione è ombreggiata. Traccia e Studio del grafico seguono la curva
+Any three with that total will do. Different whole numbers, volume as great as can be: %d×%d×%d=%d	Vanno bene tre qualsiasi con quel totale. Interi diversi, volume massimo possibile: %d×%d×%d=%d
 Any two even	Due pari qualsiasi
 Any two odd	Due dispari qualsiasi
+Any two of radius, angle, arc, area	Due qualsiasi tra raggio, angolo, arco, area
 Any unit, the same for all: kJ stands for kJ m⁻² year⁻¹ too	Un'unità qualsiasi, la stessa per tutto: kJ sta anche per kJ m⁻² anno⁻¹
 Any whole numbers|Odd|Even|One odd, one even|Consecutive|Prime|Positive|Any real numbers|Consecutive odd|Consecutive even	Interi qualsiasi|Dispari|Pari|Uno dispari, uno pari|Consecutivi|Primo|Positivo|Reali qualsiasi|Dispari consecutivi|Pari consecutivi
 Anywhere, two places	Ovunque, due luoghi
@@ -2499,6 +2614,7 @@ Arc Length, Surface	Lunghezza d'arco, superficie
 Arc and Sector	Arco e settore
 Arc length	Lunghezza arco
 Arc of a circle	Arco di cerchio
+Arc only	Solo l'arco
 Arc, Sector (Degrees)	Arco, settore (gradi)
 Arc=rθ, sector=(1/2)r²θ	Arco=rθ, settore=(1/2)r²θ
 Arc\tpart of the edge	Arco\tparte del bordo
@@ -2517,22 +2633,28 @@ Area = ⑥0, centre (⑥1, ⑥2)	Area = ⑥0, centro (⑥1, ⑥2)
 Area Between	Area compresa
 Area and moments	Area e momenti
 Area and moments, second part	Area e momenti, seconda parte
+Area factor=%s÷%s=%s	Fattore delle aree=%s÷%s=%s
 Area from x	Area da x
 Area inside	Area interna
+Area known	Area nota
 Area of a Shape	Area di una figura
 Area of all three	Area di tutti e tre
+Area of base	Area della base
 Area of card	Area di cartone
 Area of each	Area di ognuno
 Area of metal	Area di metallo
 Area of one loop: from r=0 to r=0	Area di un cappio: da r=0 a r=0
 Area of sector	Area del settore
 Area of segment	Area del segmento
+Area of the end	Area della sezione
 Area of the habitat	Area dell'habitat
 Area of the image	Area dell'immagine
 Area of the inner loop	Area del cappio interno
 Area of the shape = ⑥0	Area della figura = ⑥0
 Area of the whole	Area del tutto
 Area of triangle ABC	Area del triangolo ABC
+Area on drawing	Area sul disegno
+Area on drawing (cm²)	Area sul disegno (cm²)
 Area scale factor ⑥0	Fattore di area ⑥0
 Area to x	Area a x
 Area under f(x): ⑥0, so ⑥1+⑥0 = ⑥2	Area sotto f(x): ⑥0, quindi ⑥1+⑥0 = ⑥2
@@ -2550,6 +2672,8 @@ Area=∫y dx: limits in t	Area=∫y dx: estremi in t
 Area=①1②2②ab sin C, C is between a and b	Area=①1②2②ab sin C, C è tra a e b
 Area=①1②2②ab sin C, turned round	Area=①1②2②ab sin C, invertita
 Areas	Aree
+Areas %s	Aree %s
+Areas (square them) %s=%s	Aree (al quadrato) %s=%s
 Areas are given	Aree date
 Areas are given: fill in two of surface area, volume and ratio	Aree date: inserire due tra superficie, volume e rapporto
 Areas are multiplied by	Le aree si moltiplicano per
@@ -2585,6 +2709,7 @@ As characters: %s	In caratteri: %s
 As close as possible to %s%	Il più vicino possibile a %s%
 As close as possible to %s% in each tail	Il più vicino possibile a %s% in ogni coda
 As far as it can go at that height	Il più lontano possibile a quell'altezza
+As far from two lines\tangle bisector	Equidistante da due rette\tbisettrice
 As good	Altrettanto buono
 As h∞0: gradient	Per h∞0: coefficiente angolare
 As logarithms	Come logaritmi
@@ -2730,7 +2855,10 @@ At rest: T = mg = ⑥0	In quiete: T = mg = ⑥0
 At rest: a=0	Fermo: a=0
 At rest: the two strings	In quiete: le due corde
 At rest: v=0	In quiete: v=0
+At right angles	Perpendicolare
+At right angles to a horizontal line: vertical	Perpendicolare a una retta orizzontale: verticale
 At right angles to a level tangent: straight up	Perpendicolare a una tangente orizzontale: verticale
+At right angles to a vertical line: horizontal, gradient 0	Perpendicolare a una retta verticale: orizzontale, pendenza 0
 At right angles to an upright line: it is level	Perpendicolare a una retta verticale: è orizzontale
 At right angles to it	Perpendicolare ad essa
 At right angles to the force of unknown size	Perpendicolarmente alla forza di valore ignoto
@@ -2759,6 +2887,7 @@ At the - electrode	All'elettrodo -
 At the 3rd corner	Nel 3° vertice
 At the centre	Al centro
 At the circumference	Alla circonferenza
+At the edge: its corner is on the circle	Sul bordo: il suo vertice è sul cerchio
 At the end of the half-line	All'estremo della semiretta
 At the end: %s	Alla fine: %s
 At the highest point	Nel punto più alto
@@ -2820,6 +2949,7 @@ Axis log₁₀y? Then a=%s, %s=%s	Asse log₁₀y? Allora a=%s, %s=%s
 A⁻ in the buffer	A⁻ nel tampone
 A₄, rotations of a tetrahedron	A₄, rotazioni di un tetraedro
 A∩B: A and B (both);  A∪B: A or B	A∩B: A e B (entrambi);  A∪B: A o B
+B (between)	B (in mezzo)
 B (reactant)	B (reagente)
 B after	B dopo
 B after C	B dopo C
@@ -2842,6 +2972,7 @@ B is %s of A, so A is %s of B and of C's line	B è a %s di A, quindi A è a %s d
 B is 0, so the product is 0	B è 0, quindi il prodotto è 0
 B is a proper subset of A: all of B is in A, and A has more	B è un sottoinsieme proprio di A: tutto B è in A, e A ne ha di più
 B is in excess	B è in eccesso
+B is not between A and C	B non è tra A e C
 B is taken as pure (from air? fill in its %)	B è preso come puro (dall'aria? inserire la %)
 B moves to A, and the line AB becomes the tangent at A	B si avvicina ad A e la retta AB diventa la tangente in A
 B never reaches C	B non raggiunge mai C
@@ -2856,6 +2987,7 @@ B): P(A given B)	B): P(A dato B)
 B)=P(A and B)÷P(B)	B)=P(A e B)÷P(B)
 B, C and D share what A leaves, in the ratio in the table	B, C e D dividono ciò che lascia A, nel rapporto della tabella
 B, C, D: other kinds of item	B, C, D: altri tipi di oggetto
+B, middle	B, in mezzo
 B: %s\xe5\xbe%s: from %s to %s	B: %s\xe5\xbe%s: da %s a %s
 B: binary digits	B: cifre binarie
 B: from ⑥0°C to ⑥1°C, it turns through ⑥2°C	B: da ⑥0°C a ⑥1°C, ruota di ⑥2°C
@@ -2902,6 +3034,7 @@ Bars: %s, Total: %s	Barre: %s, Totale: %s
 Base and height, with a comma	Base e altezza, con una virgola
 Base angles of an isosceles triangle	Angoli alla base di un triangolo isoscele
 Base in the burette	Base nella buretta
+Base or length	Base o lunghezza
 Base pairs in a turn	Coppie di basi per giro
 Base pairs in all	Coppie di basi in tutto
 Base pairs in each	Coppie di basi in ognuna
@@ -2934,6 +3067,7 @@ Bearing of B from C	Direzione di B da C
 Bearing of C from A	Direzione di C da A
 Bearing of C from B	Direzione di C da B
 Bearing of R (clockwise from North): %s°C	Azimut di R (orario da Nord): %s°C
+Bearings	Direzioni
 Before %d bytes, after %d bytes	Prima %d byte, dopo %d byte
 Before t=0: not after the start	Prima di t=0: non dopo l'inizio
 Before, R² was %s N. Now it is %s N: it has changed, it is %s	Prima R² era %s N. Ora è %s N: è cambiata, è %s
@@ -2980,6 +3114,7 @@ Between	Tra
 Between %s and %s	Tra %s e %s
 Between -1 and 1	Tra -1 e 1
 Between -1 and 1, so it converges%s	Tra -1 e 1, quindi converge%s
+Between 0 and 1: smaller, nearer the centre	Tra 0 e 1: più piccola, più vicina al centro
 Between 0 and 2π: θ	Tra 0 e 2π: θ
 Between 1÷4 and 1÷2 if h was halved: order log²(1÷%s) = %s, between first and second	Tra 1÷4 e 1÷2 se h era dimezzato: ordine log²(1÷%s) = %s, tra primo e secondo
 Between a	Tra a
@@ -3086,6 +3221,8 @@ Both distances from the origin, to the middle of the spot	Entrambe le distanze d
 Both empty: the general	Entrambi vuoti: la soluzione
 Both first terms, or neither	Entrambi i primi termini, o nessuno
 Both forms and E of each half-cell	Le due forme ed E di ogni semipila
+Both go through %s, so %s, %s and %s are on a straight line	Entrambi passano per %s, quindi %s, %s e %s sono allineati
+Both have the same radius	Entrambi hanno lo stesso raggio
 Both have the same sign: this shows nothing	Entrambi hanno lo stesso segno: non mostra nulla
 Both limits, or neither	Entrambi gli estremi, o nessuno
 Both make a length 0 or negative	Entrambi danno una lunghezza 0 o negativa
@@ -3120,12 +3257,14 @@ Bottom	Denominatore
 Bottom 0: x = ⑥0	Denominatore 0: x = ⑥0
 Bottom 0: x = ⑥0 (never allowed)	Denominatore 0: x = ⑥0 (mai ammesso)
 Bottom 0: ⑥0 = 0	Denominatore 0: ⑥0 = 0
+Bottom ×%s: %s	Sotto ×%s: %s
 Bottom' = ⑥0	Sotto' = ⑥0
 Bottom: discriminant = ⑥0, negative, so it is never 0	Denominatore: discriminante = ⑥0, negativo, quindi non è mai 0
 Bottom: ⑥0 grows without limit	Denominatore: ⑥0 cresce senza limite
 Bounce	Rimbalzo
 Bounds: %s to %s and %s to %s	Limiti: da %s a %s e da %s a %s
 Bounds: numbers	Limiti: numeri
+Boxes that fit	Scatole che ci stanno
 Bracket	Parentesi
 Bracket 1	Parentesi 1
 Bracket 2	Parentesi 2
@@ -3190,6 +3329,7 @@ By the identities	Per le identità
 By trying values: %s=%s	Provando valori: %s=%s
 By: the method the question\nasks for	Con: il metodo chiesto dal\nquesito
 Bytecode: a compiler makes it, a virtual machine on each platform runs it, so it is portable	Bytecode: lo fa un compilatore, lo esegue una macchina virtuale su ogni piattaforma, quindi è portabile
+C (beyond B)	C (oltre B)
 C (product)	C (prodotto)
 C : H%s, divide by the smallest, %s: %s	C : H%s, dividere per il minore, %s: %s
 C acute	C acuto
@@ -3212,6 +3352,7 @@ C+iS Binomial Sum	Somma binomiale C+iS
 C+iS Series Sum	Somma di serie C+iS
 C+iS, first terms	C+iS, primi termini
 C, H and O	C, H e O
+C, last	C, ultimo
 C-O (alcohol, ether, ester)\t50-90	C-O (alcol, etere, estere)\t50-90
 C: a third point, for the angle\nat A and the area (empty: none)	C: un terzo punto, per l'angolo\nin A e l'area (vuoto: nessuno)
 C: only cos is +	C: solo cos è +
@@ -3389,6 +3530,7 @@ Centre of mass nearer B: the weight's	Centro di massa più vicino a B: il moment
 Centre to corner = ⑥0	Centro-vertice = ⑥0
 Centre, spread and shape	Centro, dispersione e forma
 Centre: a point, e.g. (3,-2)	Centro: un punto, es. (3,-2)
+Centre: half way, %s	Centro: a metà strada, %s
 Centre: the middle of the diameter	Centro: il punto medio del diametro
 Centres	Centri
 Centres apart	Tra i centri
@@ -3464,18 +3606,26 @@ Check the angle	Controllare l'angolo
 Check the angles	Controllare gli angoli
 Check the bearing	Controllare la direzione
 Check the brackets and commas:\n%s	Controllare parentesi e virgole:\n%s
+Check the corners	Controllare i vertici
 Check the curve and its ends	Controllare la curva e i suoi estremi
+Check the edges	Controllare gli spigoli
 Check the equation and the form	Controllare l'equazione e la forma
 Check the equation and the points	Controllare l'equazione e i punti
 Check the formula	Controllare la formula
 Check the formulae, charges and sides	Controllare le formule, le cariche e i lati
 Check the hypotenuse	Controllare l'ipotenusa
 Check the kinetic energy lost	Controllare l'energia cinetica persa
+Check the lengths	Controllare le lunghezze
+Check the letters	Controllare le lettere
 Check the numbers	Controllare i numeri
 Check the parts	Controllare le parti
+Check the points	Controllare i punti
 Check the points, or choose any number	Controllare i punti, o scegliere qualsiasi numero
 Check the population	Controllare la popolazione
+Check the ratio	Controllare il rapporto
 Check the readings	Controllare le letture
+Check the scale factor	Controllare il fattore di scala
+Check the sides	Controllare i lati
 Check the sign	Controllare il segno
 Check the sign: a 1st electron affinity is -	Controllare il segno: la prima affinità elettronica è -
 Check the sign: a 2nd electron affinity is +	Controllare il segno: la seconda affinità elettronica è +
@@ -3562,6 +3712,7 @@ Circle, centre O, radius	Cerchio, centro O, raggio
 Circle: 3 Points	Circonferenza: 3 punti
 Circle: Centre, Radius	Circonferenza: centro, raggio
 Circle: Centre, Radius, Points	Circonferenza: centro, raggio, punti
+Circle: radius	Cerchio: raggio
 Circle: the row that is an\nevent (the others: column A\nand H, the %)	Cerchio: la riga che è un evento\n(gli altri: la colonna A e H, la %)
 Circular Shift Left	Rotazione a sinistra
 Circular Shift Right	Rotazione a destra
@@ -3584,11 +3735,13 @@ Clear the fraction	Eliminare la frazione
 Clear the one you want ([DEL])	Cancellare quello voluto ([DEL])
 Clear the other rows	Cancellare le altre righe
 Clear the relative atomic mass ([DEL])	Cancellare la massa atomica relativa ([DEL])
+Clear the vector you want ([DEL])	Cancellare il vettore cercato ([DEL])
 Clockwise from north: %s=%s°	Da nord in senso orario: %s=%s°
 Clockwise from north: %s°	Da nord in senso orario: %s°
 Close	Chiudi
 Close, so a good (reliable) model	Vicino, quindi un buon modello (affidabile)
 Closed, associative, an identity, an inverse for each: a group	Chiuso, associativo, un'identità, un inverso per ognuno: un gruppo
+Closer to Q than to P\tQ's side of it	Più vicino a Q che a P\tlato di Q
 Closest point	Punto più vicino
 Closest point on the line	Punto più vicino sulla retta
 Closest point to %s on %s:	Punto più vicino a %s su %s:
@@ -3775,9 +3928,15 @@ Condition	Condizione
 Conditional	Condizionata
 Conditional Probability	Probabilità condizionata
 Conductance quantum	Quanto di conduttanza
+Cone, hemisphere	Cono, semisfera
+Cone=total-cylinder	Cono=totale-cilindro
+Cone=total-hemisphere	Cono=totale-semisfera
+Cone\tcircle with a dot; triangle	Cono\tcerchio con un punto; triangolo
 Confidence interval	Intervallo di confidenza
 Confidence level	Livello di confidenza
+Congruence Proof	Dimostrare la congruenza
 Congruences, mod n	Congruenze, mod n
+Congruent shapes: give the matching side the same vector	Figure congruenti: dare al lato omologo lo stesso vettore
 Congruent, Similar	Congruenti, simili
 Conic Graphs Settings	Impostazioni Coniche
 Conics	Coniche
@@ -3858,6 +4017,7 @@ Corner D=%s	Vertice D=%s
 Corner to corner	Da vertice a vertice
 Corners	Vertici
 Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Vertici A, B, C, ... antiorario; s: la riflessione nella retta per A
+Corners on the mirror line don't move: they are invariant	I vertici sull'asse non si muovono: sono invarianti
 Corners: (0,0),(4,0),(4,3)\nin order round it	Vertici: (0,0),(4,0),(4,3)\nseguendo il contorno
 Correlation	Correlazione
 Correlation (PMCC)	Correlazione (Pearson)
@@ -3952,6 +4112,7 @@ Cube root of both sides	Radice cubica dei due membri
 Cube\t1, 8, 27, 64, 125	Cubi\t1, 8, 27, 64, 125
 Cuboid	Parallelepipedo
 Cuboid or wedge	Parallelepipedo o cuneo
+Cuboid\trectangle; rectangle	Parallelepipedo\trettangolo; rettangolo
 Cumulative distribution F(x)	Funzione di ripartizione F(x)
 Cumulative distribution function	Funzione di ripartizione
 Cursor	Cursore
@@ -3980,11 +4141,18 @@ Curve: its equation as printed,\ne.g. x³-3x²-9x+5	Curva: l'equazione come è s
 Curve: its equation in x and y,\ne.g. x²+xy+y²=7 (y: ALPHA Y)	Curva: l'equazione in x e y,\nes. x²+xy+y²=7 (y: ALPHA Y)
 Curve: the model as printed,\nwith its letter k or its number	Curva: il modello come è stampato, con la\nlettera k o il numero
 Curved surface and one circle	Superficie laterale e un cerchio
+Curved surface and the flat circle	Superficie curva e il cerchio piano
 Curved surface and two circles	Superficie laterale e due cerchi
+Curved surface area	Area laterale
+Curved surfaces and one circle	Superfici curve e un cerchio
+Curved surfaces only	Solo le superfici curve
+Curved surfaces: %s-%s=%s	Superfici laterali: %s-%s=%s
 Curves: y= in x only	Curve: y= solo in x
 Custom %d	Personale %d
+Cut from a	Tagliato da
 Cut off	Tolto
 Cut off: at least 3 corners,\n(K,0),(4,0),(4,4)	Tagliato: almeno 3 vertici,\n(K,0),(4,0),(4,4)
+Cut out	Ritagliata
 Cuts	Taglia
 Cuts it twice	Lo taglia due volte
 Cuts x = ⑥0 at y = ⑥1 and ⑥2	Taglia x = ⑥0 in y = ⑥1 e ⑥2
@@ -3995,12 +4163,18 @@ Cycles of %d	Cicli di %d
 Cyclic	Ciclico
 Cyclic quadrilateral	Quadrilatero inscritto
 Cyclic, sides meet	Inscritto, lati prolungati
+Cyclic, sides meet: AB and ED of ABDE meet at C: ABDEC. The angle is DBC, the ratio EAB : BCD	Inscritto, lati prolungati: AB e ED di ABDE si incontrano in C: ABDEC. L'angolo è DBC, il rapporto EAB : BCD
 Cylinder in a hemisphere	Cilindro in una semisfera
 Cylinder in a sphere	Cilindro in una sfera
+Cylinder, cone	Cilindro, cono
+Cylinder, hemisphere	Cilindro, semisfera
 Cylinder, surface area known	Cilindro, area totale nota
 Cylinder, volume known	Cilindro, volume noto
 Cylinder: radius r, height h; hemisphere: radius R	Cilindro: raggio r, altezza h; semisfera: raggio R
 Cylinder: radius r, height h; sphere: radius R	Cilindro: raggio r, altezza h; sfera: raggio R
+Cylinder=total-cone	Cilindro=totale-cono
+Cylinder=total-hemisphere	Cilindro=totale-semisfera
+Cylinder\tcircle; rectangle	Cilindro\tcerchio; rettangolo
 Cytosine (C)	Citosina (C)
 D (product)	D (prodotto)
 D = A total-(the others)	D = totale di A-(gli altri)
@@ -4113,6 +4287,7 @@ Density: mass in a unit volume	Densità: massa per unità di volume
 Density: when it is not uniform,\nas printed, e.g. K(1+x)	Densità: quando non è uniforme, come è\nstampata, es. K(1+x)
 Density=mass÷volume	Densità=massa÷volume
 Depth below top	Sotto il vertice
+Depth of a cuboid\tvolume ÷ front area	Profondità\tvolume ÷ area frontale
 Depth-First	In profondità
 Depth-first: as far as it goes, then back, with a stack. Use: getting through a maze	In profondità: il più lontano possibile, poi indietro, con una pila. Uso: attraversare un labirinto
 Depth: how far below the ceiling\n(for Lengths)	Profondità: quanto sotto il soffitto\n(per Lunghezze)
@@ -4129,6 +4304,7 @@ Diagonal of base	Diagonale della base
 Diagonal of side l, h	Diagonale faccia l, h
 Diagram	Diagramma
 Diameter	Diametro
+Diameter AC: ABCDE, AD and BC meet at E, the angle is CAD	Diametro AC: ABCDE, AD e BC si incontrano in E, l'angolo è CAD
 Diameter of tube	Diametro del tubo
 Diameter\tedge to edge through the centre	Diametro\tda bordo a bordo per il centro
 Dictionary (Words)	Dizionario (parole)
@@ -4436,6 +4612,9 @@ Each bounce takes 2×(speed up)÷g: ⑥0e, ⑥0e²	Ogni rimbalzo dura 2×(veloci
 Each bounce: e×the speed, so e×the time, e = ⑥0	Ogni rimbalzo: e×la velocità, quindi e×il tempo, e = ⑥0
 Each bracket: like 3x+2Y	Ogni parentesi: come 3x+2Y
 Each changes by	Ognuno cambia di
+Each corner and where it went	Ogni vertice e dove è andato
+Each corner goes through the centre to the other side: a half turn	Ogni vertice passa per il centro dall'altra parte: mezzo giro
+Each corner needs its x and its y	Ogni vertice richiede x e y
 Each corner of the graph, commas\nbetween: its times, 0,5,12; its\nspeeds, 0,8,8	Ogni vertice del grafico, con virgole:\ni tempi, 0,5,12; le velocità,\n0,8,8
 Each corner of the graph, commas\nbetween: its times, 0,5,12; its\nvelocities, 0,8,8	Ogni vertice del grafico, con\nvirgole: i tempi, 0,5,12; le\nvelocità, 0,8,8
 Each cycle doubles the DNA: copies=start×2ₙ	Ogni ciclo raddoppia il DNA: copie=inizio×2ₙ
@@ -4443,6 +4622,7 @@ Each denary digit in 4 bits: %s	Ogni cifra decimale in 4 bit: %s
 Each dilution: 1 in %s in all (1 part and 9 of water is 1 in 10)	Ogni diluizione: 1 a %s in tutto (1 parte e 9 d'acqua è 1 a 10)
 Each division doubles the number: N=N(start)×2ₙ	Ogni divisione raddoppia il numero: N=N(inizio)×2ₙ
 Each edge of graph 1 is then an edge of graph 2	Ogni arco del grafo 1 è allora un arco del grafo 2
+Each face is a square	Ogni faccia è un quadrato
 Each fact holds one piece of information, with a timestamp, never changed or deleted. Graph schema: nodes, edges, properties	Ogni fatto contiene un'informazione, con un timestamp, mai modificato o eliminato. Schema a grafo: nodi, archi, proprietà
 Each force: its parts across and up	Ogni forza: le sue parti orizzontale e verticale
 Each force×its distance from A	Ogni forza×la sua distanza da A
@@ -4466,6 +4646,7 @@ Each letter goes back %d; before A it goes on from Z	Ogni lettera torna indietro
 Each letter goes on %d; past Z it goes on from A	Ogni lettera avanza di %d; dopo Z si riprende da A
 Each location holds %d bits	Ogni cella contiene %d bit
 Each must be like 2x+3Y	Ognuna deve essere come 2x+3Y
+Each must be more than 0	Ognuna deve essere più di 0
 Each of 1, 2, ..., ⑥0 has probability	Ognuno di 1, 2, ..., ⑥0 ha probabilità
 Each one	Ognuno
 Each one changes by its number×x	Ognuno cambia del suo numero×x
@@ -4479,6 +4660,7 @@ Each part must be longer than\nthe radius	Ogni parte deve essere più\nlunga del
 Each part to the power: %s	Ogni parte alla potenza: %s
 Each part: how much, and its centre	Ogni parte: quanto, e il suo centro
 Each pass compares neighbours and swaps them if they are the wrong way round; the largest left goes to the end, so the next pass is one shorter	Ogni passata confronta i vicini e li scambia se sono nell'ordine sbagliato; il maggiore rimasto va in fondo, quindi la successiva è più corta di uno
+Each point needs its x and its y	Ogni punto richiede x e y
 Each population Normal, with equal variances	Ogni popolazione normale, con varianze uguali
 Each probability is more than 0, and a log is more than 0 only for a number above 1	Ogni probabilità è maggiore di 0, e un log è maggiore di 0 solo per un numero sopra 1
 Each region	Ogni regione
@@ -4523,9 +4705,15 @@ Eccentricity e	Eccentricità e
 Eccentricity, foci, directrices	Eccentricità, fuochi, direttrici
 Edexcel: Booklet	Edexcel: libretto
 Edge	Bordo
+Edge a	Spigolo a
+Edge b	Spigolo b
+Edge c	Spigolo c
+Edge c, longest side	Spigolo c, il più lungo
 Edge of the region: put y back for that height	Bordo della regione: mettere y per quell'altezza
 Edge taken: the upright line x=%s	Bordo preso: la retta verticale x=%s
 Edges	Archi
+Edges %sk, %sk, %sk	Spigoli %sk, %sk, %sk
+Edges could be	Spigoli possibili
 Edges e	Archi e
 Edges in a Ratio	Spigoli in un rapporto
 Edges: a number, or with x, y	Archi: un numero, o con x, y
@@ -4572,6 +4760,7 @@ Empty: type here	Vuoto: scrivere qui
 Encapsulate what varies; favour composition over inheritance; program to interfaces, not implementation	Incapsulare ciò che varia; preferire la composizione all'ereditarietà; programmare per interfacce, non per implementazione
 Encrypt	Cifra
 End	Fine
+End (cross section)	Base (sezione)
 End A on	Estremo A su
 End amount	Somma finale
 End speed	Velocità finale
@@ -4639,12 +4828,15 @@ Equal roots (touches)	Radici coincidenti (tocca)
 Equal roots: b²-4ac=0	Radici coincidenti: b²-4ac=0
 Equal sides	Lati uguali
 Equal sides: Area=①1②2②a④2②sin C, turned round	Lati uguali: Area=①1②2②a④2②sin C, invertita
+Equal steps: each step is one part	Passi uguali: ogni passo è una parte
 Equal tangents	Tangenti uguali
+Equal to it	Uguale ad esso
 Equal to the printed form	Uguale alla forma stampata
 Equal to the value given	Uguale al valore dato
 Equal values share the mean of their ranks	Valori uguali hanno la media dei loro ranghi
 Equal y	y uguali
 Equal, Not Shown	Uguale, non dimostrato
+Equal: alternate, corresponding, vertically opposite, or the base angles of an isosceles triangle	Uguali: alterni interni, corrispondenti, opposti al vertice, o alla base di un triangolo isoscele
 Equal: true for n=1	Uguali: vero per n=1
 Equally good	Equivalenti
 Equate the parts	Uguagliare le componenti
@@ -4680,6 +4872,7 @@ Equations of motion: F=ma	Equazioni del moto: F=ma
 Equations, Proof	Equazioni, dimostrazioni
 Equations: of the two curves (or\none equation to have roots),\nthe unknown letter as K	Equazioni: delle due curve (o una\nequazione con radici), la lettera\nincognita come K
 Equidistant	Equidistante
+Equidistant from P and Q (as far)	Equidistante da P e Q (ugualmente lontano)
 Equilibria	Equilibri
 Equilibrium: R=0	Equilibrio: R=0
 Equilibrium: the force that balances	Equilibrio: la forza che bilancia
@@ -4751,6 +4944,7 @@ Every degree is %d, even: Eulerian	Ogni grado è %d, pari: euleriano
 Every degree is %d, odd: not Eulerian	Ogni grado è %d, dispari: non euleriano
 Every division is taken to last as long, the first too	Si suppone che ogni divisione duri uguale, anche la prima
 Every duration is 0	Ogni durata è 0
+Every edge you can see is a line	Ogni spigolo visibile è una linea
 Every element has one	Ogni elemento ne ha uno
 Every entry of the table is in the set: closed	Ogni voce della tavola è nell'insieme: chiuso
 Every even n fits: 2, 4, 6	Ogni n pari va bene: 2, 4, 6
@@ -4765,6 +4959,7 @@ Every number halved: K becomes ③K②	Ogni numero dimezzato: K diventa ③K②
 Every number must be given	Devono essere dati tutti i numeri
 Every number ×%s: K becomes K④%s②	Ogni numero ×%s: K diventa K④%s②
 Every odd n fits: 1, 3, 5	Ogni n dispari va bene: 1, 3, 5
+Every outside side, with commas	Ogni lato esterno, con virgole
 Every pair across is joined: complete bipartite, K%d,%d	Ogni coppia è unita: bipartito completo, K%d,%d
 Every pair with the total %s, in both orders:	Ogni coppia con totale %s, nei due ordini:
 Every part fits: they meet at	Tutte verificate: si incontrano in
@@ -4792,7 +4987,9 @@ Every value is between %s and %s: no outliers.	Tutti i valori sono tra %s e %s: 
 Every value that both sides have an answer for	Ogni valore in cui esistono i due membri
 Every value works	Ogni valore va bene
 Every way of making the	Tutti i modi per ottenere il
+Every x is on it, or none	Ogni x è su di essa, o nessuna
 Every x: the function takes any number	Ogni x: la funzione accetta ogni numero
+Every y is on it, or none	Ogni y è su di essa, o nessuna
 Everything here is extra: Casio's own keys and menus work as they always do	Tutto questo è in più: tasti e menu di Casio funzionano come sempre
 Everything in cosh	Tutto in cosh
 Everything in sinh	Tutto in sinh
@@ -4994,6 +5191,7 @@ Femboy Dark	Femboy scuro
 Fewer	Meno
 Fewer than n separate eigenvectors: M can't be written as UDU\xe5\xca	Meno di n autovettori distinti: M non si può scrivere come UDU\xe5\xca
 Fewest edges, connected: v - 1 = %d (a tree)	Minimo di archi, connesso: v - 1 = %d (un albero)
+Fewest\tif cubes must share a face, an L	Minimo\tse i cubi condividono una faccia, una L
 Fibonacci type	tipo Fibonacci
 Fibonacci: add last two	Fibonacci: somma ultimi due
 File In	File in
@@ -5090,6 +5288,7 @@ Fill in every S	Inserire ogni S
 Fill in every amount at the start	Inserire ogni quantità all'inizio
 Fill in every cell (0 if there are none)	Inserire ogni casella (0 se non ce ne sono)
 Fill in every frequency	Inserire ogni frequenza
+Fill in every number of the ratio	Inserire ogni numero del rapporto
 Fill in every reactant at the start	Inserire ogni reagente all'inizio
 Fill in every region but one\n(0 for an empty one)	Inserire tutte le regioni tranne\nuna (0 se vuota)
 Fill in every row's %, or none	Inserire la % di ogni riga, o nessuna
@@ -5112,6 +5311,8 @@ Fill in one more amount, or K	Inserire un'altra quantità, o K
 Fill in one more value	Inserire ancora un valore
 Fill in one of them	Inserirne uno
 Fill in one resistance (0: none)	Inserire una resistenza (0: nessuna)
+Fill in one row for two shapes: the scale factor follows	Inserire una riga per due figure: ne segue il fattore di scala
+Fill in one: radius, volume or area	Inserirne uno: raggio, volume o area
 Fill in only	Inserire solo
 Fill in only one	Inserirne solo uno
 Fill in row %d	Inserire la riga %d
@@ -5137,6 +5338,7 @@ Fill in the bearing	Inserire la direzione
 Fill in the circle's radius	Inserire il raggio del cerchio
 Fill in the concentrations and volume	Inserire le concentrazioni e il volume
 Fill in the concentrations, volume and Ka	Inserire le concentrazioni, il volume e Ka
+Fill in the corners of the shape	Inserire i vertici della figura
 Fill in the costs	Inserire i costi
 Fill in the curve	Inserire la curva
 Fill in the degrees of freedom	Inserire i gradi di libertà
@@ -5268,6 +5470,7 @@ Fill's value is a number	Il valore di Fill è un numero
 Filled circle\tincluded: ≤ or ≥	Cerchio pieno\tincluso: ≤ o ≥
 Filled in (9.8 too): the times of\nthe bounces until it stops	Inserito (anche 9.8): i tempi dei\nrimbalzi finché si ferma
 Filled right up	Riempiti del tutto
+Filling a Container	Riempire un recipiente
 Final	Finale
 Final / cm³	Finale / cm³
 Final must be more than initial	Finale deve superare iniziale
@@ -5366,6 +5569,7 @@ First n: of the first term the\nquestion gives	Primo n: quello del primo termine
 First or rth Success	Primo o r-esimo successo
 First order	Primo ordine
 First past %s: n=%s	Primo oltre %s: n=%s
+First say what that side is in each: the hypotenuse, facing the angle, or next to it	Dire prima cos'è quel lato in ognuno: l'ipotenusa, di fronte all'angolo, o accanto
 First slack at t	Lenta per la prima volta a t
 First stage: maximise I = -(the artificial variables added up) until it is 0	Prima fase: massimizzare I = -(somma delle variabili artificiali) finché è 0
 First success on that try	Primo successo in quella prova
@@ -5428,6 +5632,7 @@ Focus: ae from the centre, (⑥0, ⑥1)	Fuoco: a ae dal centro, (⑥0, ⑥1)
 Focus: x	Fuoco: x
 Folders go three deep	Tre livelli di cartelle
 Follow the arrows of the diagram: each % in turn	Seguire le frecce del diagramma: ogni % a turno
+Follow three points through both mirrors	Seguire tre punti nelle due simmetrie
 Foot	Piede
 Foot of the perpendicular	Piede della perpendicolare
 For	Per
@@ -5447,6 +5652,7 @@ For answers CG100+ can't find by itself: harder	Per ciò che CG100+ non trova da
 For any other value: one point	Per ogni altro valore: un punto
 For any p, P(%s) = %s	Per ogni p, P(%s) = %s
 For degrees: SETTINGS, Angle, Degree	Per i gradi: SETTINGS, Angolo, Gradi
+For each side or angle you know is equal, pick why	Per ogni lato o angolo che si sa uguale, scegliere perché
 For every term to be the first one	Perché ogni termine sia il primo
 For f(x)=x+3 type x+3	Per f(x)=x+3 scrivere x+3
 For large %s:	Per %s grande:
@@ -5458,13 +5664,16 @@ For large x the fraction goes to 0: an oblique asymptote	Per x grande la frazion
 For large x, y→	Per x grande, y→
 For large x: if it says what y\ndoes as x tends to infinity	Per x grande: se si dice cosa fa\ny quando x tende a infinito
 For letters that are positive	Per lettere positive
+For the edges a : b : c : d of a solid, with its volume, surface area or the total of its edges	Per gli spigoli a : b : c : d di un solido, con il volume, l'area o la somma degli spigoli
 For the force and the energy	Per la forza e l'energia
 For the impulse and the energy	Per l'impulso e l'energia
+For the other shapes too: Straight sides	Anche per le altre figure: Lati dritti
 For the point of no change: put the concentrations in order, lowest first	Per il punto senza variazione: mettere le concentrazioni in ordine crescente
 For the rest	Per il resto
 For the whole time the mean is %s×%s = %s	Per tutto il tempo la media è %s×%s = %s
 For the work done over a time:\nenergy to the end speed	Per il lavoro in un certo tempo:\nenergia fino alla velocità finale
 For these x, the range is	Per questi x, l'insieme immagine è
+For two right-angled triangles with one side in common	Per due triangoli rettangoli con un lato in comune
 For x and y together: Region of Inequalities	Per x e y insieme: Regione di disequazioni
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Per y=x④2②+bx+c. Se comincia con un altro numero, scrivere anche dove taglia l'asse y
 Force 1	Forza 1
@@ -5618,6 +5827,7 @@ From and To, e.g. AB	Da e A, es. AB
 From and To: a letter each	Da e A: una lettera ognuno
 From and To: numbers, or empty	Da e A: numeri, o vuoto
 From and To: the values of x\nthe question gives	Da e A: i valori di x\ndati nel quesito
+From both ends: arcs as wide as the line	Dai due estremi: archi lunghi come il segmento
 From each	Da ognuno
 From each: 2,3 for 2 men and 3\nwomen	Da ognuno: 2,3 per 2 uomini e 3\ndonne
 From each: that is %s together	Da ognuno: sono %s in tutto
@@ -5646,6 +5856,7 @@ From straight below O	Dalla verticale di O
 From t=%s to %s: %s m%s	Da t=%s a %s: %s m%s
 From the	Da
 From the arc	Dall'arco
+From the centre to each corner, times %s	Dal centro a ogni vertice, per %s
 From the curve	Dalla curva
 From the end back: * the best action in each state	Dalla fine all'indietro: * l'azione migliore in ogni stato
 From the ends back: at a chance node the expected value, at a decision node the best	Dalle fini all'indietro: in un nodo di caso il valore atteso, in uno di decisione il migliore
@@ -5705,9 +5916,13 @@ From: the first x (lower limit)	Da: il primo x (estremo inferiore)
 From: what the question gives	Da: ciò che dà il quesito
 From: where the range starts	Da: dove inizia l'intervallo
 Front a	a davanti
+Front elevation\tfrom the front	Prospetto frontale\tdavanti
+Front elevation\twidth × height	Prospetto frontale\tlarghezza × altezza
 Front, m₁	Davanti, m₁
 Front, m₁: no T pulls it back, so its acceleration goes up to %s m/s²	Davanti, m₁: nessuna T lo tira indietro, quindi la sua accelerazione sale a %s m/s²
+Frustum	Tronco
 Frustum cut from it? Subtract the volumes	È un tronco tagliato? Sottrarre i volumi
+Frustum-hemisphere	Tronco-semisfera
 Fuel: petrol or diesel; a few are electric or electric/petrol	Carburante: benzina o diesel; poche elettriche o elettrico/benzina
 Full Screen	Schermo intero
 Full-bin: %d bins. Lower bound: %d	Contenitori pieni: %d contenitori. Limite inferiore: %d
@@ -5902,6 +6117,8 @@ Geometric: the same ratio each time	Geometrica: sempre lo stesso rapporto
 Geometric\tmultiply by the same	Geometrica\tmoltiplicare per lo stesso
 Geometry Settings	Impostazioni Geometria
 Geometry, Financial	Geometria, Finanziaria
+Gets less steep\twider towards the top	Meno ripida\tpiù largo verso l'alto
+Gets steeper\tnarrower towards the top	Più ripida\tpiù stretto verso l'alto
 Gibbs Free Energy	Energia libera di Gibbs
 Gibbs change ΔG	Variazione di Gibbs ΔG
 Gibbs from a Table	Gibbs da una tabella
@@ -5915,6 +6132,7 @@ Give a 3rd term, or a term's number and value	Dare un terzo termine, o numero e 
 Give a quadratic	Dare un trinomio di secondo grado
 Give a sin x + b cos x	Dare a sin x + b cos x
 Give a sin(x) + b cos(x)	Dare a sin(x) + b cos(x)
+Give a third corner	Dare un terzo vertice
 Give an angle with x in it	Dare un angolo con x
 Give an equation in x and Y	Dare un'equazione in x e Y
 Give each ___ a number, get random numbers, ignore repeats, take those ___	Dare un numero a ogni ___, estrarre numeri casuali, ignorare i ripetuti, prendere quei ___
@@ -5989,12 +6207,15 @@ Gradient 0: the tangent is flat	Pendenza 0: la tangente è orizzontale
 Gradient AB	Coeff. angolare AB
 Gradient and point	Pendenza e punto
 Gradient at a point	Pendenza in un punto
+Gradient at right angles=-1÷(%s)=%s	Pendenza perpendicolare=-1÷(%s)=%s
 Gradient from First Principles	Derivata con la definizione
 Gradient m (rate)	Pendenza m (velocità)
 Gradient of %s:	Coefficiente angolare di %s:
+Gradient of 1st line	Pendenza della 1° retta
 Gradient of AB	Coefficiente angolare di AB
 Gradient of both	Coefficiente di entrambe
 Gradient of curve at A	Pendenza della curva in A
+Gradient of new line	Pendenza nuova retta
 Gradient of radius = ①⑥0②⑥1③ = ⑥2	Pendenza del raggio = ①⑥0②⑥1③ = ⑥2
 Gradient of radius = ⑥0	Pendenza del raggio = ⑥0
 Gradient of tangent	Pendenza della tangente
@@ -6158,6 +6379,7 @@ Half angle	Metà angolo
 Half its width	Metà della sua ampiezza
 Half of %s is %s: (%s)④2②-%s④2②%s	La metà di %s è %s: (%s)④2②-%s④2②%s
 Half of %s is %s: it starts %s	La metà di %s è %s: comincia con %s
+Half of 4πr④2②	Metà di 4πr④2②
 Half of a sphere	Metà di una sfera
 Half of it, by the cosine rule: cos(θ÷2) = (%s²+%s²-%s²)÷(2×%s×%s) = %s	La metà, col teorema del coseno: cos(θ÷2) = (%s²+%s²-%s²)÷(2×%s×%s) = %s
 Half of side c, and the height 2×area÷c: Pythagoras	Metà del lato c, e l'altezza 2×area÷c: Pitagora
@@ -6215,10 +6437,18 @@ Height below the top	Altezza sotto la cima
 Height gained	Altezza guadagnata
 Height is continuous	L'altezza è continua
 Height lost	Altezza persa
+Height of a side face	Altezza di una faccia
+Height of frustum	Altezza del tronco
+Height of the cone	Altezza del cono
+Height of the cylinder	Altezza del cilindro
+Height of the end	Altezza della sezione
 Height or length	Altezza o lunghezza
+Height or width	Altezza o larghezza
 Height then	Altezza allora
 Height there	Altezza lì
 Height to fall = ⑥0-⑥1×⑥2 = ⑥3	Altezza di caduta = ⑥0-⑥1×⑥2 = ⑥3
+Height, large solid	Altezza, solido grande
+Height, small solid	Altezza, solido piccolo
 Height: 0 or more	Altezza: 0 o più
 Heights	Altezze
 Heights at the strips	Altezze alle strisce
@@ -6229,6 +6459,9 @@ Held by: what stops it falling;\nA is its foot, on the ground	Trattenuta da: ci�
 Held up by	Sostenuta da
 Held, from A	Sostegno, da A
 Hemisphere	Semisfera
+Hemisphere cut out: r	Semisfera tolta: r
+Hemisphere: half of ①4②3②πr④3②	Semisfera: metà di ①4②3②πr④3②
+Hemisphere\tcircle; half circle	Semisfera\tcerchio; semicerchio
 Hence the product is irrational	Dunque il prodotto è irrazionale
 Hence the sum (or difference) is irrational	Dunque la somma (o differenza) è irrazionale
 Hence there are infinitely many primes	Dunque ci sono infiniti primi
@@ -6290,6 +6523,7 @@ How far the circle is below a\ncone's top (a ring: below A)	Di quanto il cerchio
 How fast: the ratio of differences	Velocità: il rapporto delle differenze
 How good is it?	È buona?
 How it moves	Come si muove
+How many	Quanti
 How many A	Quanti A
 How many A: the sample size	Quanti A: la dimensione del campione
 How many B	Quanti B
@@ -6303,10 +6537,14 @@ How many below: 0 to how many\nvalues are taken	Quanti sotto: da 0 a quanti\nval
 How many columns?	Quante colonne?
 How many happen in one unit of time: Poisson, mean λ = %s	Quanti accadono in un'unità di tempo: Poisson, media λ = %s
 How many needed	Quanti ne servono
+How many of a	Quanti di a
+How many of a, how many of b (1: just a)	Quanti di a, quanti di b (1: solo a)
+How many of b	Quanti di b
 How many of each	Quanti di ognuno
 How many of each kind, commas\nbetween: 6,4	Quanti di ogni tipo, con\nvirgole: 6,4
 How many of each kind, commas\nbetween: 6,4 (or probabilities\nor percentages: 20,80)	Quanti di ogni tipo, con virgole:\n6,4 (o probabilità o\npercentuali: 20,80)
 How many of each: with one\nmean and one variance	Quanti di ciascuno: con una\nsola media e varianza
+How many of it can't be 0	Quanti ce ne sono non può essere 0
 How many of kind %d	Quanti di tipo %d
 How many of the rows	Quante delle righe
 How many of them	Quanti di essi
@@ -6321,6 +6559,7 @@ How many there are	Quanti ce ne sono
 How many things, or a word with\nALPHA letters: LEVEL	Quanti oggetti, o una parola con\nlettere ALPHA: LEVEL
 How many things, or the word	Quanti oggetti, o la parola
 How many times faster for a rise of 10 °C	Quante volte più veloce per un aumento di 10 °C
+How many to buy	Quanti comprarne
 How many: 0 or more	Quanti: 0 o più
 How many: 10 sheets, or the 10\nin 10A (-2 for the 2 in X-2Y)	Quanti: 10 fogli, o il 10\ndi 10A (-2 per il 2 di X-2Y)
 How many: more than 0	Quanti: più di 0
@@ -6379,6 +6618,7 @@ If %s is acute:	Se %s è acuto:
 If %s is obtuse:	Se %s è ottuso:
 If A comes back the other way	Se A torna indietro
 If A goes on the same way	Se A continua nello stesso verso
+If A is inside B and B inside C, the areas A : between A and B : between B and C are %s	Se A è dentro B e B dentro C, le aree A : tra A e B : tra B e C sono %s
 If A, B, C are in a straight line	Se A, B, C sono allineati
 If ABCD is a parallelogram, DC=AB	Se ABCD è un parallelogramma, DC=AB
 If H0 is true, %s	Se H0 è vera, %s
@@ -6427,6 +6667,8 @@ Image File Size	Dimensione file immagine
 Image Size from Colours	Dimensione dai colori
 Image of A	Immagine di A
 Image of a Point	Immagine di un punto
+Image x	x dell'immagine
+Image y	y dell'immagine
 Image: equal sides	Immagine: lati uguali
 Imaginary part of the top: ⑥0	Parte immaginaria del numeratore: ⑥0
 Imaginary parts	Parti immaginarie
@@ -6451,6 +6693,7 @@ Impulse of A on B, along %s	Impulso di A su B, lungo %s
 Impulse on A = mv-mu	Impulso su A = mv-mu
 Impulse on B	Impulso su B
 In %: 30 and not 0.3	In %: 30 e non 0.3
+In %s: %s goes to %s	In %s: %s va in %s
 In 3D: vectors are (3,-2,1)	In 3D: i vettori sono (3,-2,1)
 In A and B: A+B+AB	In A e B: A+B+AB
 In Calculate, SETTINGS	In Calcoli, SETTINGS
@@ -6467,7 +6710,9 @@ In a hexagon	In un esagono
 In a minute: 60ω÷(2π) = ⑥0 revolutions	In un minuto: 60ω÷(2π) = ⑥0 giri
 In a pentagon	In un pentagono
 In a quadrilateral	In un quadrilatero
+In a regular polygon two sides and a diagonal make an isosceles triangle	In un poligono regolare due lati e una diagonale formano un triangolo isoscele
 In a spreadsheet	In un foglio di calcolo
+In a straight line	Allineati
 In a straight line choose p	In linea retta scegliere p
 In a triangle	In un triangolo
 In a year	In un anno
@@ -6728,6 +6973,7 @@ Isosceles triangle	Triangolo isoscele
 It agrees with S%s to %d decimal place%s	Concorda con S%1 fino alla cifra decimale %2
 It avoids bias, and the theory (tests, intervals) needs it	Evita distorsioni, e la teoria (test, intervalli) lo richiede
 It can be %d: at %s=%d	Può essere %d: con %s=%d
+It can't be 0	Non può essere 0
 It can't be balanced	Non si può bilanciare
 It can't be done	Non si può fare
 It can't be found from these	Non si può trovare da questi
@@ -6770,6 +7016,7 @@ It does not factorise	Non si scompone
 It does not factorise: b④2②-4ac=%s is not a square number	Non si scompone: b④2②-4ac=%s non è un quadrato perfetto
 It does not get that high	Non arriva così in alto
 It does not get there	Non ci arriva
+It does not go in	Non ci entra
 It does not go right round	Non fa il giro completo
 It does not go up and down: b is 0	Non sale e non scende: b è 0
 It does not match: an error	Non coincide: c'è un errore
@@ -6787,6 +7034,7 @@ It fails here: f'(x)=0	Qui fallisce: f'(x)=0
 It falls for longer than that:\ncheck the values	Cade per più tempo:\ncontrollare i valori
 It gets there	Ci arriva
 It gives an estimate: another run gives other values	Dà una stima: un'altra simulazione dà altri valori
+It gives the angle of the triangle, the way back and its bearing	Dà l'angolo del triangolo, il ritorno e la sua direzione
 It goes from 5 to 15 pairs	Va da 5 a 15 coppie
 It goes on calling itself: check where it stops	Continua a chiamarsi: controllare dove si ferma
 It goes past the fixed end	Supera l'estremo fisso
@@ -6859,6 +7107,7 @@ It is in volts, eg -0.76	È in volt, es. -0.76
 It is inextensible (does not stretch), so both objects have the same acceleration	È inestensibile, quindi i due oggetti hanno la stessa accelerazione
 It is less than 180° in a triangle	In un triangolo è minore di 180°
 It is light: its own weight is ignored, so the tension is the same all along it	È leggera: si trascura il suo peso, quindi la tensione è la stessa in ogni punto
+It is longer than a side of the shapes	È più lungo di un lato delle figure
 It is minus: x goes right to left, or the curve is below the x-axis	È negativo: x va da destra a sinistra, o la curva è sotto l'asse x
 It is negative	È negativa
 It is neutral at any pH: [H⁺]=[OH⁻]	È neutra a ogni pH: [H⁺]=[OH⁻]
@@ -7056,6 +7305,7 @@ Its greatest value: R cos(x-α)	Il valore massimo: R cos(x-α)
 Its highest power must be the graph's	La potenza più alta deve essere quella del grafico
 Its kinetic energy after, as a %\nof before	L'energia cinetica dopo, in %\ndi quella di prima
 Its least value, and where it is 0	Il valore minimo, e dove vale 0
+Its length	La sua lunghezza
 Its length from A on the floor to\nwhere it touches the wall	La lunghezza da A al suolo fino a dove\ntocca il muro
 Its length is ⑥0+⑥1, so it has moved ⑥0+⑥1-⑥2 = ⑥3	La lunghezza è ⑥0+⑥1, quindi si è spostato di ⑥0+⑥1-⑥2 = ⑥3
 Its lengths	Le sue lunghezze
@@ -7071,6 +7321,7 @@ Its new duration	La nuova durata
 Its normal	La sua normale
 Its normal: when its equation is\ngiven, to find the letters p, q\nin the curve	La sua normale: quando è data la sua\nequazione, per trovare le lettere p, q\ndella curva
 Its nth power, to prove	La sua n-esima potenza, da dimostrare
+Its number of sides	Il suo numero di lati
 Its numbers	I suoi numeri
 Its numbers: the proportions,\nprobabilities or expected\nfrequencies, commas between	I suoi numeri: le proporzioni,\nprobabilità o frequenze attese,\ncon virgole
 Its order is 0	Il suo ordine è 0
@@ -7078,6 +7329,7 @@ Its other angle: 90-%s=%s°	L'altro angolo: 90-%s=%s°
 Its other side, in the same letters\n(ALPHA for each); k: to be found	L'altro membro, con le stesse lettere\n(ALPHA per ognuna); k: da trovare
 Its other side, in the same\nletters (ALPHA for each)	L'altro membro, con le stesse\nlettere (ALPHA per ognuna)
 Its own inverse: a*a = e	Inverso di sé stesso: a*a = e
+Its parallel side	Il suo lato parallelo
 Its part that is not 0 or 1, in\nx, letters too: K(4-x)	La parte che non è 0 né 1, in\nx, anche con lettere: K(4-x)
 Its parts don't cancel along	Le sue parti non si annullano
 Its period	Il suo periodo
@@ -7127,10 +7379,13 @@ JSON: easier to read, shorter, quicker to parse, easier to make. XML: more flexi
 Join or take away the integrals	Unire o sottrarre gli integrali
 Join the two points on the curve	Unire i due punti sulla curva
 Joined Shapes	Figure unite
+Joined along	Unite lungo
+Joined along: a semicircle on a side of 8 shares 8. Or Arc only, and the outside edges as Straight sides	Unite lungo: un semicerchio su un lato di 8 condivide 8. O Solo l'arco, e i bordi esterni come Lati dritti
 Joined so far	Uniti finora
 Joined: v	Uniti: v
 Joins 1 and 2 (Hinge, String)	Unisce 1 e 2 (cerniera, corda)
 Josephson constant (1990)	Costante di Josephson (1990)
+Journey, Two Bearings	Viaggio, due direzioni
 Just as good	Altrettanto buono
 Just feasible when ΔG=ΔH-TΔS=0	Appena possibile quando ΔG=ΔH-TΔS=0
 Just in contact: R = 0	Appena a contatto: R = 0
@@ -7223,7 +7478,12 @@ Lands: how long, how far	Arrivo a terra: quando e dove
 Large Data Set  Formulae	Large Data Set  Formulario
 Large Text	Testo grande
 Large Text: bigger letters in menus, lists and questions. Colour-blind Safe: graph colours that stay apart for colour-blind eyes	Testo grande: lettere più grandi in menu, elenchi ed esercizi. Modalità daltonici: colori dei grafici distinguibili dai daltonici
+Large box: its edges	Scatola grande: spigoli
+Large cone-small cone	Cono grande-cono piccolo
+Large pyramid-small pyramid	Piramide grande-piramide piccola
+Large radius (base)	Raggio maggiore (base)
 Large samples: Normal	Campioni grandi: normale
+Large side (base)	Lato maggiore (base)
 Largest = %s × 2^%d = %s	Massimo = %s × 2^%d = %s
 Largest and Smallest	Massimo e minimo
 Largest exponent %s = %d	Massimo esponente %s = %d
@@ -7267,6 +7527,7 @@ Least n: the first term beyond\nthis value	Minimo n: il primo termine oltre\nque
 Least number not covered: %s. Off those not covered, onto those covered twice	Minimo non coperto: %s. Toglierlo dai non coperti, aggiungerlo a quelli coperti due volte
 Least period	Periodo minimo
 Least speed for complete circles	Velocità minima per cerchi completi
+Least steep halfway\twide in the middle	Meno ripida a metà\tlargo al centro
 Least to repeat: %s	Minimo da ripetere: %s
 Least total (minimise)	Totale minimo (minimizzare)
 Least v: a=0	v minima: a=0
@@ -7284,11 +7545,15 @@ Least: ⑥0-⑥1 = ⑥2	Minimo: ⑥0-⑥1 = ⑥2
 Leave CG100+, start it on Casio's HOME	Uscire da CG100+, avviarlo dal HOME di Casio
 Leave T or a empty	Lasciare vuoto T o a
 Leave empty only two of the\nspeeds, masses and e	Lasciare vuoti solo due tra\nvelocità, masse ed e
+Leave empty the vector you want	Lasciare vuoto il vettore cercato
 Leave empty what to find	Lasciare vuoto ciò che si cerca
+Leave every arc on the paper: marks	Lasciare ogni arco sul foglio: punti
 Leave it	Lascia
 Leave it empty: it is found	Lasciare vuoto: si trova
+Leave its "How many" empty	Lasciare vuoto il suo "Quanti"
 Leave one of them empty	Lasciarne uno vuoto
 Leave one value empty to find it, with ΔH filled in	Lasciare vuoto un valore per trovarlo, con ΔH inserito
+Leave one vector empty, the one you want	Lasciare vuoto un vettore, quello cercato
 Leave out an empty first or last\nclass	Escludere una prima o ultima\nclasse vuota
 Leave out the centre O: see Notes	Omettere il centro O: vedere Note
 Leave out the electrons	Omettere gli elettroni
@@ -7325,6 +7590,8 @@ Length AB	Lunghezza AB
 Length AB²	Lunghezza AB²
 Length and width, with a comma	Lunghezza e larghezza, con una virgola
 Length between them	Lunghezza tra loro
+Length factor=cube root of %s=%s	Fattore delle lunghezze=radice cubica di %s=%s
+Length factor=③%s②=%s	Fattore delle lunghezze=③%s②=%s
 Length is	Lunghezza è
 Length of AB	Lunghezza di AB
 Length of a side	Lunghezza di un lato
@@ -7335,14 +7602,20 @@ Length of each tangent = ⑥0	Lunghezza di ogni tangente = ⑥0
 Length of one	Lunghezza di uno
 Length of the DNA	Lunghezza del DNA
 Length of the line	Lunghezza del segmento
+Length of the prism	Lunghezza del prisma
 Length of tube	Lunghezza del tubo
+Length on drawing	Lunghezza sul disegno
+Length on drawing (cm)	Lunghezza disegno (cm)
 Length then	Lunghezza allora
 Length, width and height	Lunghezza, larghezza e altezza
+Length, width and height, with commas	Lunghezza, larghezza e altezza, con virgole
 Length, width and one more, as height (a ratio: both)	Lunghezza, larghezza e un'altra, come l'altezza (un rapporto: entrambi)
 Length: a number, not negative	Lunghezza: un numero, non negativo
 Length: empty for |a| and the\nunit vector; a number for the\nvector that long along a	Lunghezza: vuota per |a| e il\nversore; un numero per il vettore\nlungo così nella direzione di a
 Length: more than 0	Lunghezza: più di 0
 Length: of the beam or rod	Lunghezza: della trave o asta
+Lengths %s	Lunghezze %s
+Lengths %s=%s	Lunghezze %s=%s
 Lengths and depth	Lunghezze e profondità
 Lengths in	Lunghezze in
 Lengths missing	Lunghezze mancanti
@@ -7359,6 +7632,7 @@ Less than 0: it stops before it gets there	Sotto 0: si ferma prima di arrivarci
 Less than 0: no line makes these two angles	Minore di 0: nessuna retta forma questi due angoli
 Less than 0: no real solutions, so they never meet	Meno di 0: nessuna soluzione reale, quindi non si incontrano mai
 Less than 0: the curve is concave here	Meno di 0: la curva è concava qui
+Less than 7 cm from P\tinside that circle	A meno di 7 cm da P\tdentro quel cerchio
 Less than a right angle: the greater arc	Meno di un angolo retto: l'arco maggiore
 Let	Sia
 Let %s (whole numbers p%s)	Sia %s (interi p%s)
@@ -7406,6 +7680,7 @@ Letters from Points	Lettere da punti
 Letters in matching order: which corner is which?	Lettere in ordine: quale vertice è quale?
 Letters in the expression	Lettere nell'espressione
 Letters in the terms	Lettere nei termini
+Letters name the angles, the corner in the middle. Centre, edge: ACB, C at the edge. Semicircle: your angle. Two tangents from P: APB. Cyclic: ABCD in order round it, your angle is at A	Le lettere danno il nome agli angoli, il vertice in mezzo. Centro, bordo: ACB, C sul bordo. Semicerchio: il proprio angolo. Due tangenti da P: APB. Inscritto: ABCD in ordine, l'angolo è in A
 Letters of the word	Lettere della parola
 Letters only with 0 on the right	Lettere solo con 0 a destra
 Letters only, commas between	Solo lettere, separate da virgole
@@ -7416,6 +7691,7 @@ Letters too: M, 2M. Not given:\nleave both empty	Anche lettere: M, 2M. Non date:
 Letters too: U	Anche lettere: U
 Letters, numbers and lines	Lettere, numeri e linee
 Letters, numbers, brackets	Lettere, numeri, parentesi
+Letters: 3a goes in as it is, every length with the same letter. An area or volume typed as a number then gives a	Lettere: 3a si scrive così com'è, ogni lunghezza con la stessa lettera. Un'area o un volume scritto come numero dà allora a
 Letters: Z and W, with U for z*\nand V for w*	Lettere: Z e W, con U per z*\ne V per w*
 Letters: only with real roots	Lettere: solo con radici reali
 Letters: the question's d?/d?	Lettere: il d?/d? del quesito
@@ -7570,6 +7846,7 @@ Loan amount	Importo del prestito
 Loan paid off by it	Quota capitale
 Loan payments	Rate del prestito
 Locate a Root	Localizzare una radice
+Loci, Constructions	Luoghi, costruzioni
 Locus 1	Luogo 1
 Locus 2	Luogo 2
 Locus 2: where they meet, or\nthe region that has both	Luogo 2: dove si incontrano, o\nla regione comune
@@ -7732,6 +8009,7 @@ Match a Form	Ricondurre a una forma
 Match the parts	Uguagliare le parti
 Match the vertices so	Abbinare i vertici così
 Matches %s	Corrisponde a %s
+Matching order: in ACE and DBE, A goes with D, C with B	Ordine corrispondente: in ACE e DBE, A va con D, C con B
 Math ERRORMath ERROR	ERRORE matematicoERRORE matematico
 Matrices	Matrici
 Matrix M	Matrice M
@@ -7911,11 +8189,14 @@ Minimum completion time: %s	Tempo minimo di completamento: %s
 Minimum flow	Flusso minimo
 Mint	Menta
 Minutes and hours are changed into the time of the rate	Minuti e ore sono convertiti nel tempo della velocità
+Mirror line	Asse di simmetria
 Misses the x-axis	Non incontra l'asse x
 Misses the y-axis	Non incontra l'asse y
 Missing Value	Valore mancante
 Missing one: %s-%s = %s	La mancante: %s-%s = %s
 Missing region	Regione mancante
+Missing x	x mancante
+Missing y	y mancante
 Mistake with an expansion	Errore con uno sviluppo
 Mistake with small angles	Errore con angoli piccoli
 Mistake: an expansion	Errore: uno sviluppo
@@ -8069,6 +8350,7 @@ Most negative = -1 × 2^%d = %s	Il più negativo = -1 × 2^%d = %s
 Most negative mantissa %s = -1	Mantissa più negativa %s = -1
 Most negative: %s	Il più negativo: %s
 Most negative: 1.0...0 × 2^%s = %s	Il più negativo: 1.0...0 × 2^%s = %s
+Most\tfill each place both views allow	Massimo\triempire ciò che le viste permettono
 Mother	Madre
 Mother, gene F	Madre, gene F
 Motion	Moto
@@ -8156,6 +8438,7 @@ Multiply the factors' series	Moltiplicare le serie dei fattori
 Multiply the moduli, add the arguments	Moltiplicare i moduli, sommare gli argomenti
 Multiply the ones that add up to %s: %s \xe6\xb2 %s	Moltiplicare quelle di somma %s: %s \xe6\xb2 %s
 Multiply the probabilities	Moltiplicare le probabilità
+Multiply the three: %s	Moltiplicare i tre: %s
 Multiply to	Hanno per prodotto
 Multiply top and bottom by	Moltiplicare numeratore e denominatore per
 Multiply top and bottom by %s:	Moltiplicare numeratore e denominatore per %s:
@@ -8196,6 +8479,7 @@ Name a Transformation	Nome di una trasformazione
 Name both events to test	Indicare i due eventi da verificare
 Name the letters: T=2,H=2.6	Indicare le lettere: T=2,H=2.6
 Names	Nomi
+Narrow part\theight goes up fast: steep	Parte stretta\tsale in fretta: ripida
 Narrower: a larger sample, a lower level or a smaller SD	Più stretto: un campione maggiore, un livello più basso o una dev. std. minore
 Natural length	Lunghezza a riposo
 Natural numbers count, real numbers measure	I naturali contano, i reali misurano
@@ -8229,6 +8513,7 @@ Negative: flip the mantissa %s, add 1: %s	Negativo: invertire la mantissa %s, ag
 Negative: light damping, it oscillates	Negativo: smorzamento debole, oscilla
 Negative: moving back, at a speed of %s	Negativo: torna indietro, a velocità %s
 Negative: no real roots, so det is never 0	Negativo: nessuna radice reale, quindi det non è mai 0
+Negative: on the other side of the centre, upside down	Negativo: dall'altra parte del centro, capovolto
 Negative: orientation reversed (a reflection)	Negativo: orientamento invertito (una riflessione)
 Negative: slowing down	Negativo: rallenta
 Negative: the region is below the x-axis, so Area	Negativo: la regione è sotto l'asse x, quindi Area
@@ -8285,6 +8570,7 @@ New curve: with F for f, e.g.\n3F(x-2)+2 or Abs(F(x))	Nuova curva: con F per f, 
 New equation, y	Nuova equazione, y
 New graph	Nuovo grafico
 New graph, y	Nuovo grafico, y
+New line	Nuova retta
 New pairs	Nuove coppie
 New product	Nuovo prodotto
 New range	Nuovo intervallo
@@ -8535,6 +8821,7 @@ No resistance: simple harmonic motion, d²x/dt² = -ω²x	Nessuna resistenza: mo
 No root: it never gets that high	Nessuna radice: non arriva mai così in alto
 No roots in the range: no stationary points there	Nessuna radice nell'intervallo: nessun punto stazionario
 No row and column are the same as the header: no identity, so not a group	Nessuna riga e colonna uguali all'intestazione: nessuna identità, quindi non è un gruppo
+No rule between a and b	Nessuna regola tra a e b
 No rule for %s reading %s: the machine stops there	Nessuna regola per %s che legge %s: la macchina si ferma lì
 No rule found	Nessuna regola trovata
 No second derivative here	Qui non c'è derivata seconda
@@ -8639,7 +8926,9 @@ No values make them equal	Nessun valore li rende uguali
 No values of the letters fit	Nessun valore delle lettere va bene
 No values of x	Nessun valore di x
 No volumes: both concentrations are those in the buffer itself	Nessun volume: le due concentrazioni sono quelle nel tampone stesso
+No way along %s with these vectors	Nessun percorso lungo %s con questi vettori
 No way from %s to %s	Nessun cammino da %s a %s
+No way from %s to %s with these vectors	Nessun percorso da %s a %s con questi vettori
 No whole n gives this sum	Nessun n intero dà questa somma
 No whole n gives this term	Nessun n intero dà questo termine
 No whole number does it	Nessun intero lo fa
@@ -8832,6 +9121,7 @@ Not equal: the step fails	Non uguale: il passo fallisce
 Not everything was deleted	Non tutto è stato eliminato
 Not exact: nearest is %s	Non esatto: il più vicino è %s
 Not factorised	Non scomposto
+Not for this shape	Non per questa figura
 Not found	Non trovato
 Not found with a letter: put\na number for n	Non trovato con una lettera:\nmettere un numero per n
 Not found: %s (add an equation)	Non trovato: %s (aggiungere un'equazione)
@@ -8840,6 +9130,7 @@ Not geometric	Non geometrica
 Not given	Non dato
 Not given: fill in G and where\nthe peg is	Non data: inserire G e la posizione\ndel piolo
 Not in GCSE: only moves and reflections	Non nel GCSE: solo spostamenti e simmetrie
+Not in a straight line	Non allineati
 Not in one line	Non allineati
 Not in the critical region: do not reject H0	Fuori dalla regione critica: non rifiutare H0
 Not in the domain: x	Non è nel dominio: x
@@ -8862,6 +9153,7 @@ Not on this line	Non è su questa retta
 Not one answer: the equations\nsay the same, or disagree	Non una sola risposta: le equazioni\nsi ripetono o si contraddicono
 Not one height at From and To	Altezze diverse in Da e A
 Not one simple	Non una sola
+Not one transformation	Non è una sola trasformazione
 Not optimal yet: P = %s now	Non ancora ottimo: P = %s ora
 Not over the level	Non oltre il livello
 Not parallel	Non parallela
@@ -8941,6 +9233,7 @@ Notes	Note
 Nothing	Nulla
 Nothing else	Nient'altro
 Nothing found from this formula	Nulla trovato con questa formula
+Nothing has moved	Nulla si è mosso
 Nothing is left	Non resta nulla
 Nothing is left over from more than 100 %	Non resta nulla di più del 100 %
 Nothing is reduced: check the charges	Nulla si riduce: controllare le cariche
@@ -8953,6 +9246,7 @@ Nothing to find	Nulla da trovare
 Nothing to measure here	Niente da misurare qui
 Nothing to solve	Niente da risolvere
 Nothing under %s: ___ could be less	Niente sotto %s: ___ potrebbe essere di meno
+Nothing would be left	Non resterebbe nulla
 Now B's speed after is wB, C's is wC. Momentum	La velocità di B dopo è ora wB, quella di C wC. Quantità di moto
 Nowhere	Da nessuna parte
 Nuclear magneton	Magnetone nucleare
@@ -9020,6 +9314,7 @@ Numbers are needed to find θ	Servono numeri per trovare θ
 Numbers for	Numeri per
 Numbers for the speeds and\nheights	Numeri per le velocità\ne le altezze
 Numbers for: a whole set, e.g.\neveryone in A (a table or a list),\nor each region of a diagram	Numeri per: un insieme intero, es.\ntutti quelli in A (tabella o elenco), o\nogni regione di un diagramma
+Numbers more than 0	Numeri maggiori di 0
 Numbers of organisms are whole	I numeri di organismi sono interi
 Numbers only	Solo numeri
 Numbers only with a landing speed	Solo numeri con una velocità all'arrivo
@@ -9145,6 +9440,7 @@ One activity needs more	Un'attività richiede più
 One activity shortened by %s	Un'attività accorciata di %s
 One allele	Un allele
 One at a time, less the pairs%s: %s	Uno alla volta, meno le coppie%s: %s
+One bag, tin covers	Un sacco, latta copre
 One bracket must be a sum	Una parentesi deve essere una somma
 One call does not make another more or less likely	Una chiamata non ne rende un'altra più o meno probabile
 One character only	Un solo carattere
@@ -9220,6 +9516,7 @@ One new case every 30 s: One more every, for a year of 365 days (31536000 s)	Un 
 One number for each species, 2 or more	Un numero per specie, 2 o più
 One of the two ways only	Solo uno dei due modi
 One of the two: y'' or dy/dx	Uno dei due: y'' o dy/dx
+One of the vectors is parallel to it already	Uno dei vettori è già parallelo ad esso
 One of them	Una di loro
 One of them a power of x (its\nderivatives stop at 0)	Uno di essi una potenza di x\n(le derivate finiscono a 0)
 One of them must be a line	Una di esse deve essere una retta
@@ -9244,8 +9541,10 @@ One power of N: (sin x)^N,\nx^N e^x, (ln x)^N, (1-x²)^N	Una potenza N: (sin x)^
 One probability for each x	Una probabilità per ogni x
 One reaches the ground before\nthey meet	Uno arriva al suolo prima\ndi incontrarsi
 One roll does not affect the next	Un lancio non influenza il successivo
+One row filled in for two shapes	Una riga compilata per due figure
 One row for each species: how many there were	Una riga per specie: quanti ce n'erano
 One row, when one person can be\nin two rows	Una riga, se una persona può\nessere in due
+One shared side for each shape after the 1st	Un lato comune per ogni figura dopo la prima
 One side in each row	Un membro per riga
 One solution: x = %s, y = %s	Una soluzione: x = %s, y = %s
 One speed for each time	Una velocità per ogni tempo
@@ -9306,6 +9605,9 @@ Only one real root	Una sola radice reale
 Only one real root: always	Una sola radice reale: sempre
 Only one real root: never	Una sola radice reale: mai
 Only one value can be unknown	Solo un valore può essere incognito
+Only outside sides count	Contano solo i lati esterni
+Only parallel	Solo parallelo
+Only parallel: gives b in terms of a	Solo parallelo: dà b in funzione di a
 Only powers of x	Solo potenze di x
 Only powers of x and numbers	Solo potenze di x e numeri
 Only powers with whole numbers	Solo potenze con numeri interi
@@ -9320,10 +9622,12 @@ Only the letter n	Solo la lettera n
 Only the multiplying changes the spread: SD of %s = %s = %s	Solo la moltiplicazione cambia la dispersione: dev. std. di %s = %s = %s
 Only the number, no = sign	Solo il numero, senza segno =
 Only the places next to each other count: fix one, arrange the rest	Conta solo chi è vicino: fissarne uno, disporre gli altri
+Only the radius: half the diameter	Solo il raggio: metà del diametro
 Only the salt is left: not an A-level calculation	Resta solo il sale: non è un calcolo da A-level
 Only the strategies whose lines meet at that point: %s and %s	Solo le strategie le cui rette si incontrano in quel punto: %s e %s
 Only the two forms, eg Fe^3+ and Fe^2+	Solo le due forme, es. Fe^3+ e Fe^2+
 Only three forces act and it is in equilibrium, so their total is 0: drawn end to end they make a closed triangle	Agiscono solo tre forze ed è in equilibrio, quindi il totale è 0: messe in fila formano un triangolo chiuso
+Only two short sides? Type them as opposite and adjacent	Solo due cateti? Scriverli come opposto e adiacente
 Only up to 400	Solo fino a 400
 Only up to degree %d, as asked	Solo fino al grado %d, come richiesto
 Only value: z	Unico valore: z
@@ -9358,6 +9662,7 @@ Opposite angles	Angoli opposti
 Opposite angles of a cyclic quadrilateral	Gli angoli opposti di un quadrilatero inscritto
 Opposite angles of a cyclic quadrilateral add up to 180°	Gli angoli opposti di un quadrilatero inscritto sommano a 180°
 Opposite directions: on the line AB, between A and B	Direzioni opposte: sulla retta AB, tra A e B
+Opposite faces the angle you know or want; adjacent is next to it	L'opposto è di fronte all'angolo noto o cercato; l'adiacente è accanto
 Opposite that, far corner	Opposto, vertice lontano
 Opposite that, on the circle	Opposto a quello, sul cerchio
 Opposite the other far corner	Opposto all'altro vertice lontano
@@ -9422,6 +9727,7 @@ Other roots	Altre radici
 Other roots: b²-4ac of the quadratic	Altre radici: b²-4ac del 2° grado
 Other sequence: nth term	Altra successione: termine n-esimo
 Other sequence: take away: %s-(%s)=%s	Altra successione: sottrarre: %s-(%s)=%s
+Other side	Altro lato
 Other sign: ⑥0 = ⑥1	Altro segno: ⑥0 = ⑥1
 Other speed	Altra velocità
 Other subjects	Altre materie
@@ -9633,6 +9939,7 @@ Pair k (adding mod %d) with k×%s:	Associare k (somma mod %d) a k×%s:
 Pair k (adding mod %d) with the power k of %s:	Associare k (somma mod %d) alla potenza k di %s:
 Pair the terms	Raggruppare i termini a due a due
 Paired t test	Test t appaiato
+Paired: %s with %s, %s with %s	A coppie: %s con %s, %s con %s
 Paired: each ___ measured twice, so differences between ___ cancel out	Appaiato: ogni ___ misurato due volte, quindi le differenze tra ___ si annullano
 Pairs (x,y), add mod each	Coppie (x,y), somma mod
 Pairs of Numbers	Coppie di numeri
@@ -9655,6 +9962,7 @@ Parallel: the same gradient	Parallela: lo stesso coefficiente
 Parallel: the same gradient, %s	Parallela: la stessa pendenza, %s
 Parallelepiped	Parallelepipedo
 Parallelepiped with edges u, v, w: |⑥0|	Parallelepipedo di spigoli u, v, w: |⑥0|
+Parallelogram	Parallelogramma
 Parallelogram (sides AB, AC)	Parallelogramma (lati AB, AC)
 Parallelogram ABCD	Parallelogramma ABCD
 Parallelogram Corner	Vertice di parallelogramma
@@ -9696,6 +10004,7 @@ Part 4	Parte 4
 Part counts as + and part as -: not one area	Una parte conta come + e una come -: non è un'unica area
 Part discrete: X can also be\nexactly these, commas between:\n0,10, each with its own P	In parte discreta: X può anche\nessere esattamente questi: 0,10,\nognuno con la sua P
 Part lost = ⑥0	Parte persa = ⑥0
+Part of a circle: Arc and Sector	Parte di un cerchio: Arco e settore
 Partial Fractions	Fratti semplici
 Partial application: some arguments given, the result is a function that takes the rest. Composition: one function, then another on its result	Applicazione parziale: dati alcuni argomenti, il risultato è una funzione che prende il resto. Composizione: una funzione, poi un'altra sul suo risultato
 Partial derivatives	Derivate parziali
@@ -9711,6 +10020,7 @@ Particular solution	Soluzione particolare
 Particulates are measured for diesel cars only, so a petrol car's is blank	Il particolato si misura solo per le auto diesel, quindi per una a benzina è vuoto
 Parts	Per parti
 Parts in all: %s	Parti in tutto: %s
+Parts of a circle	Parti di un cerchio
 Parts, twice	Per parti, due volte
 Pass	Passata
 Past 360°: %s-360=%s°	Oltre 360°: %s-360=%s°
@@ -9761,8 +10071,10 @@ Perimeter	Perimetro
 Perimeter of all three	Perimetro di tutti e tre
 Perimeter of both together: the major arcs	Perimetro dei due insieme: gli archi maggiori
 Perimeter of sector	Perimetro del settore
+Perimeter of the end	Perimetro della sezione
 Perimeter of the three together	Perimetro dei tre insieme
 Perimeter: all sides	Perimetro: tutti i lati
+Perimeter: every side of a triangle or trapezium. A semicircle counts all round, or pick Arc only	Perimetro: ogni lato di un triangolo o trapezio. Un semicerchio conta tutto il contorno, o scegliere Solo l'arco
 Perimeter: only when one r is a number times the other	Perimetro: solo se un r è un numero per l'altro
 Perimeter: rectangle	Perimetro: rettangolo
 Perimeter: the sector's	Perimetro: quello del settore
@@ -9784,8 +10096,10 @@ Petrol is the most common fuel, then diesel	La benzina è il carburante più com
 Phenotype %s	Fenotipo %s
 Phenotype ratio	Rapporto dei fenotipi
 Physics	Fisica
+Pick Arc only: its straight edges are not outside	Scegliere Solo l'arco: i bordi dritti non sono esterni
 Pick texts	Scegli testi
 Pick the type, fill in what it gives	Scegliere il tipo, inserire i dati
+Pick what the diagram shows, type the angle	Scegliere ciò che mostra la figura, scrivere l'angolo
 Picked	Estratti
 Picked at Random	Estrazione a caso
 Picked: how many are taken	Estratti: quanti se ne prendono
@@ -9799,6 +10113,8 @@ Place values: ..., 4, 2, 1 . 0.5, 0.25, 0.125, ...%s	Valori posizionali: ..., 4,
 Places	Posizioni
 Places: 0 to the number	Posizioni: da 0 al numero
 Plain Casio: [HOME] [TOOLS] [OK], then [HOME]	Solo Casio: [HOME] [TOOLS] [OK], poi [HOME]
+Plan\twhat you see from above	Pianta\tciò che si vede dall'alto
+Plan\twidth × depth	Pianta\tlarghezza × profondità
 Planar	Planare
 Planar needs e ≤ 3v - 6 = %d: it isn't planar	Planare richiede e ≤ 3v - 6 = %d: non è planare
 Planar needs e ≤ 3v - 6 = %d: it may be	Planare richiede e ≤ 3v - 6 = %d: può esserlo
@@ -9854,6 +10170,7 @@ Point With Gradient k	Punto con pendenza k
 Point at something first	Puntare prima qualcosa
 Point moved to start 0.1: %s × 2^%s	Punto spostato per iniziare con 0.1: %s × 2^%s
 Point of inflection	Punto di flesso
+Point on P, as wide as the distance	Punta in P, aperto quanto la distanza
 Point on a Line	Punto su una retta
 Point on it	Suo punto
 Point on the circle	Punto del cerchio
@@ -9970,6 +10287,9 @@ Pressure potential ψp	Potenz. di pressione ψp
 Pressures are in	Pressioni in
 Preview	Anteprima
 Price	Prezzo
+Price by area	Prezzo per area
+Price by volume	Prezzo per volume
+Price of one	Prezzo di uno
 Price when new	Prezzo da nuovo
 Price with interest	Prezzo con interessi
 Prices may go up or down for another reason (inflation, demand)	I prezzi possono salire o scendere per un altro motivo (inflazione, domanda)
@@ -10122,6 +10442,10 @@ Put it into %s:	Sostituire in %s:
 Put it into %s: %s=%s	Sostituire in %s: %s=%s
 Put it into (%d): %s	Sostituire in (%d): %s
 Put it into (2): %s=%s	Sostituire in (2): %s=%s
+Put it into the %s one: %sn=%s	Sostituire in quella %s: %sn=%s
+Put it into the %s one: %sn=%s, n=%s	Sostituire in quella %s: %sn=%s, n=%s
+Put it into the other: %sm=%s	Sostituire nell'altra: %sm=%s
+Put it into the other: %sm=%s, m=%s	Sostituire nell'altra: %sm=%s, m=%s
 Put it into x	Sostituire in x
 Put it into y	Sostituire in y
 Put it on the drawing	Metterlo sul disegno
@@ -10156,10 +10480,13 @@ Put z=x+\x7f\x50y and square both sides	Porre z=x+\x7f\x50y ed elevare al quadra
 Put z=x+iy, z*=x-iy	Porre z=x+iy, z*=x-iy
 Put ⑥0 in place of n	Mettere ⑥0 al posto di n
 Pyramid	Piramide
+Pyramid, square base	Piramide, base quadrata
+Pyramid\tsquare, diagonals; triangle	Piramide\tquadrato, diagonali; triangolo
 Pythagoras	Pitagora
 Pythagoras in the base	Pitagora nella base
 Pythagoras in the side face	Pitagora nella faccia laterale
 Pythagoras in the upright triangle	Pitagora nel triangolo verticale
+Pythagoras, half the base	Pitagora, metà della base
 P④T③MP = D, the λs in the same order	P④T③MP = D, i λ nello stesso ordine
 P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, quindi P\xe5\xca è P④T③: righe e colonne scambiate
 Q Column	Colonna Q
@@ -10187,6 +10514,7 @@ Quadrats or fields	Quadrati o campi
 Quadrats, Density	Quadrati, densità
 Quantity	Quantità
 Quantity: to make largest or\nsmallest, in x and y, e.g. xy	Quantità: da rendere massima o\nminima, in x e y, es. xy
+Quarter circle: radius	Quarto di cerchio: raggio
 Quartiles (z=-0.6745, 0.6745): %s and %s	Quartili (z=-0.6745, 0.6745): %s e %s
 Quartiles, median: when the\nquestion gives them	Quartili, mediana: quando il\nquesito li dà
 Quartiles: F = 0.25 at %s, F = 0.75 at %s; interquartile range %s	Quartili: F = 0.25 in %s, F = 0.75 in %s; scarto interquartile %s
@@ -10297,6 +10625,7 @@ Rate	Velocità
 Rate (FP and DB)	Tasso (FP e DB)
 Rate Equation	Equazione cinetica
 Rate In	Velocità in
+Rate and time and radius: how full it is	Portata, tempo e raggio: quanto è pieno
 Rate at the higher T	Velocità alla T maggiore
 Rate at the lower T	Velocità alla T minore
 Rate at time	Tasso al tempo
@@ -10334,6 +10663,7 @@ Ratio 1 : n	Rapporto 1 : n
 Ratio of Differences	Rapporto delle differenze
 Ratio on a Line	Rapporto su una retta
 Ratio r	Ragione r
+Ratio: edge a	Rapporto: spigolo a
 Ratio: the one to extrapolate\nwith, 1/4 for the trapezium\nrule	Rapporto: quello per\nestrapolare, 1/4 per il metodo\ndei trapezi
 Rational Function	Funzione razionale
 Rational+irrational	Razionale+irrazionale
@@ -10359,7 +10689,11 @@ Readings of the 2nd: %s	Letture del 2°: %s
 Readings: 2 for a difference (a titre, a temperature change, a mass by difference), 1 for one reading or a total uncertainty	Letture: 2 per una differenza (un volume versato, una variazione di temperatura, una massa per differenza), 1 per una sola lettura o un'incertezza totale
 Readings: 2 for a difference (start and end), 1 for one reading	Letture: 2 per una differenza (inizio e fine), 1 per una sola lettura
 Real and imaginary parts	Parti reale e immaginaria
+Real area	Area reale
+Real area: %s is counted in m²	Area reale: %s è contato in m²
 Real coefficients: roots come in conjugate pairs	Coefficienti reali: le radici sono a coppie coniugate
+Real length	Lunghezza reale
+Real length: %s is counted in metres	Lunghezza reale: %s è contato in metri
 Real part of the top: ⑥0	Parte reale del numeratore: ⑥0
 Real parts	Parti reali
 Real parts: ⑥0 = 0	Parti reali: ⑥0 = 0
@@ -10383,6 +10717,8 @@ Rectangle in a semicircle	Rettangolo in un semicerchio
 Rectangle, perimeter known	Rettangolo, perimetro noto
 Rectangle: (⑥0 - %s⑥1%s) × %s⑥2%s = ⑥3	Rettangolo: (⑥0 - %s⑥1%s) × %s⑥2%s = ⑥3
 Rectangle: AB, BC	Rettangolo: AB, BC
+Rectangle: cuboid	Rettangolo: parallelepipedo
+Rectangle: length, width. Triangle: base, height. Trapezium: both parallel sides, height. Circle, its parts: radius. Sector: radius, angle	Rettangolo: lunghezza, larghezza. Triangolo: base, altezza. Trapezio: i due lati paralleli, altezza. Cerchio e parti: raggio. Settore: raggio, angolo
 Rectangles, %s heights: %s	Rettangoli, altezze %s: %s
 Rectangular hyperbola	Iperbole equilatera
 Rectangular: e = √2	Equilatera: e = √2
@@ -10404,6 +10740,7 @@ Reflect	Rifletti
 Reflect A in the plane	Riflettere A nel piano
 Reflect first, then translate	Prima riflettere, poi traslare
 Reflected Part	Parte riflessa
+Reflected twice? Type only the two mirror lines, in order	Due simmetrie? Scrivere solo i due assi, in ordine
 Reflection (x-axis)	Simmetria (asse x)
 Reflection (y-axis)	Simmetria (asse y)
 Reflection in the	Simmetria rispetto a
@@ -10437,7 +10774,10 @@ Regression can still be used: only the line of y on x, where x is the one chosen
 Regression line of x on y	Retta di regressione di x su y
 Regression line of y on x	Retta di regressione di y su x
 Regular Expression	Espressione regolare
+Regular Polygon	Poligono regolare
 Regular payment	Pagamento periodico
+Regular polygon	Poligono regolare
+Regular polygon: n triangles, each ①1②2②a×height	Poligono regolare: n triangoli, ognuno ①1②2②a×altezza
 Regular shape	Figura regolare
 Reject	Scartare
 Reject H0	Rifiutare H0
@@ -10602,6 +10942,7 @@ Roots, New root or Find	Radici, Nuova radice o Trova
 Roots, y=0: %s=0	Radici, y=0: %s=0
 Roots: p(x) = 0	Radici: p(x) = 0
 Roots: what the question says	Radici: ciò che dice il quesito
+Rotate a Shape	Ruota una figura
 Rotation %s°C %s about O	Rotazione di %s°C %s attorno a O
 Rotation %s°C %s about O, and enlargement, scale factor %s	Rotazione di %s°C %s attorno a O, e omotetia di rapporto %s
 Rotation 180°C about O	Rotazione di 180°C attorno a O
@@ -10625,6 +10966,7 @@ Route: the next node on the way from the row's to the column's. Read again from 
 Row %d, column %d: E=%s, 	Riga %d, colonna %d: E=%s, 
 Row %d:	Riga %d:
 Row %d: 	Riga %d: 
+Row %d: 2 letters, 3 in a line, 4 a parallelogram	Riga %d: 2 lettere, 3 allineate, 4 un parallelogramma
 Row %s, column %s:	Riga %s, colonna %s:
 Row 4	Riga 4
 Row 5	Riga 5
@@ -10714,6 +11056,7 @@ Same on each of	Uguale in ognuno di
 Same on each of: 5 for "at least\n3 on each of the 5 days"	Uguale in ognuno di: 5 per "almeno\n3 in ognuno dei 5 giorni"
 Same on each of: not with Given	Uguale in ognuno di: non con Dato
 Same place, same time: s=%s m	Stesso posto, stesso tempo: s=%s m
+Same price per cm³: Price by volume. Paint, foil, cloth: Price by area	Stesso prezzo al cm³: Prezzo per volume. Vernice, carta, stoffa: Prezzo per area
 Same segment	Stesso arco
 Same sign: no root shown	Stesso segno: nessuna radice mostrata
 Same sign: no root shown (there may be an even number)	Stesso segno: nessuna radice mostrata (possono essere in numero pari)
@@ -10759,9 +11102,13 @@ Say why each pair of angles is equal	Dire perché ogni coppia di angoli è ugual
 Say why: 'reduces bias' alone is not enough	Dire perché: solo 'riduce la distorsione' non basta
 Scalar	Scalare
 Scalar: one number	Scalare: un solo numero
+Scale 1	Scala 1
 Scale Bar	Barra di scala
+Scale Drawing, Map	Disegno in scala, mappa
 Scale bar, its label	Barra di scala, etichetta
 Scale bar, measured	Barra di scala, misurata
+Scale factor	Fattore di scala
+Scale factor, %s to %s	Fattore di scala, da %s a %s
 Screen Receiver  Link	Screen Receiver  Collega
 Screen Receiver is on	Screen Receiver è attivo
 Screen Receiver: connected	Screen Receiver: collegato
@@ -10802,6 +11149,7 @@ Sector %d	Settore %d
 Sector area	Area del settore
 Sector's area	Area del settore
 Sector: its area	Settore: la sua area
+Sector: radius, angle	Settore: raggio, angolo
 Sector\tslice between two radii	Settore\tfetta tra due raggi
 Security	Sicurezza
 Security, Encryption	Sicurezza, cifratura
@@ -10826,6 +11174,8 @@ Semi-Eulerian	Semieuleriano
 Semi-Eulerian (if connected)	Semieuleriano (se connesso)
 Semi-annually=Semi	Semestr.
 Semicircle	Semicerchio
+Semicircle: 180°. Quarter circle: 90°	Semicerchio: 180°. Quarto di cerchio: 90°
+Semicircle: radius	Semicerchio: raggio
 Send to List	Invia a un elenco
 Sentences below	Frasi sotto
 Separate	Separare
@@ -10860,6 +11210,7 @@ Series of sinh u	Serie di sinh u
 Series of tan¹ u	Serie di tan¹ u
 Series: Known Results	Serie: risultati noti
 Set comprehension: {x	Insieme per proprietà: {x
+Set distance from a line\tparallel lines	Distanza fissa da una retta\tparallele
 Set it	Imposta
 Set moving from rest	Messa in moto dalla quiete
 Set moving: let go from this far\nbeyond its rest position	Messa in moto: lasciata a questa\ndistanza dalla posizione di quiete
@@ -10887,6 +11238,9 @@ Shade the side with (⑥0, ⑥1)	Ombreggiare il lato con (⑥0, ⑥1)
 Shaded: the feasible region. Red: P at its %s	Ombreggiata: la regione ammissibile. Rosso: P al suo %s
 Shadow costs (R + K = cost in the cells used), then improvement indices cost - R - K	Costi ombra (R + K = costo nelle caselle usate), poi indici di miglioramento costo - R - K
 Shape	Figura
+Shape A	Figura A
+Shape B	Figura B
+Shape C	Figura C
 Shape: the one in the question\n(Other: its formulas in x and y)	Figura: quella del quesito\n(Altra: le sue formule in x e y)
 Shapes with x	Figure con x
 Share %d	Quota %d
@@ -10904,6 +11258,7 @@ Shear, x-axis fixed, (0, 1) goes to (%s, 1)	Scorrimento, asse x fisso, (0, 1) va
 Shear, y-axis fixed	Scorrimento, asse y fisso
 Shear, y-axis fixed, (1, 0) goes to (1, %s)	Scorrimento, asse y fisso, (1, 0) va in (1, %s)
 Shifts and Masks	Scorrimenti e maschere
+Ship 1 and ship 2 leave the same port: both lines start at A	Le navi 1 e 2 lasciano lo stesso porto: i due tratti partono da A
 Shorten one by	Accorciarne una di
 Shortest	più breve
 Shortest distance	Distanza minima
@@ -10944,7 +11299,12 @@ Shutter	Otturatore
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: il numero successivo torna indietro fino al suo posto. Al massimo n(n - 1)/2 = %d confronti
 Side	Lato
 Side a	Lato a
+Side a faces angle A, side b faces angle B	Il lato a è di fronte all'angolo A, il lato b all'angolo B
 Side b	Lato b
+Side elevation\tdepth × height	Prospetto laterale\tprofondità × altezza
+Side elevation\tfrom the side	Prospetto laterale\tdi lato
+Side of base	Lato della base
+Side of the image÷side of the shape: %s÷%s=%s	Lato dell'immagine÷lato della figura: %s÷%s=%s
 Side of the square	Lato del quadrato
 Side: letters 1, 2	Lato: lettere 1, 2
 Side: letters 1, 3	Lato: lettere 1, 3
@@ -10953,6 +11313,7 @@ Sides	Lati
 Sides a and b are	I lati a e b sono
 Sides next to each other are equal, so it is a rhombus	Due lati consecutivi sono uguali, quindi è un rombo
 Sides next to each other are not equal, so it is not a rhombus	Due lati consecutivi non sono uguali, quindi non è un rombo
+Sides rounded to the nearest 0.1: type 0.1 for the bounds of the angle	Lati arrotondati a 0.1: scrivere 0.1 per i limiti dell'angolo
 Sides to the nearest	Lati arrotondati a
 Sides: pentagon 5, hexagon 6,\noctagon 8	Lati: pentagono 5, esagono 6,\nottagono 8
 Sign	Segno
@@ -10972,7 +11333,9 @@ Significant at a lower level (1%, not 10%) is the stronger evidence: such a resu
 Significant means: not likely to be by chance. It does not mean strong	Significativo vuol dire: probabilmente non per caso. Non vuol dire forte
 Significant: reject H0	Significativo: rifiutare H0
 Signs	Segni
+Similar	Simili
 Similar Shapes	Figure simili
+Similar solids: the lengths are in the same ratio	Solidi simili: le lunghezze sono nello stesso rapporto
 Simple Harmonic	Armonico semplice
 Simple Random	Casuale semplice
 Simple harmonic motion	Moto armonico semplice
@@ -11039,6 +11402,8 @@ Slack variables for ≤, surplus and artificial variables for ≥ and	Variabili 
 Slack when it goes ⑥0 above rest; ⑥1 > ⑥0, so it goes slack	Lenta quando sale di ⑥0 sopra il riposo; ⑥1 > ⑥0, quindi si allenta
 Slack: only gravity, up to its highest	Lenta: solo la gravità, fino al punto più alto
 Slant height	Apotema
+Slant, large cone	Apotema, cono grande
+Slant, small cone	Apotema, cono piccolo
 Slate	Ardesia
 Slide	Scorri
 Slide along	Trasla
@@ -11069,8 +11434,12 @@ Small Angles  Expansions	Angoli piccoli  Sviluppi
 Small angles	Angoli piccoli
 Small angles: Yes when the question\nsays to use the approximation	Angoli piccoli: Sì quando il quesito dice\ndi usare l'approssimazione
 Small angles: sin, cos, tan of kx only	Angoli piccoli: solo sin, cos, tan di kx
+Small box: its edges	Scatola piccola: spigoli
+Small boxes in a box	Scatole piccole in una scatola
 Small changes: 0.1,-0.2 for\nthe change in z	Piccole variazioni: 0.1,-0.2 per\nla variazione di z
 Small contributions (under 1): about as many as expected	Contributi piccoli (sotto 1): circa quanto atteso
+Small radius (top)	Raggio minore (sopra)
+Small side (top)	Lato minore (sopra)
 Small, so %s = %s (%s)	Piccolo, quindi %s = %s (%s)
 Smallest	Il minore
 Smallest a=⑥0	Minimo a=⑥0
@@ -11162,6 +11531,7 @@ Solid	Solido
 Solid (least power)	Fisso (consumo minimo)
 Solid about the x-axis	Solido attorno all'asse x
 Solid about the y-axis	Solido attorno all'asse y
+Solids	Solidi
 Solute potential	Potenziale osmotico
 Solute potential ψs	Potenziale osmotico ψs
 Solution	Soluzione
@@ -11292,6 +11662,8 @@ Speeds after the collision	Velocità dopo l'urto
 Speeds just before: v = u+at	Velocità appena prima: v = u+at
 Speeds: one way is +, the other\nway -	Velocità: un verso è +, l'altro\n-
 Speeds: towards the wall or C\nis +. A letter too: U	Velocità: verso il muro o C è +.\nAnche una lettera: U
+Sphere, Hemisphere	Sfera, semisfera
+Sphere\tcircle; circle	Sfera\tcerchio; cerchio
 Split an Instruction	Dividere un'istruzione
 Split at	Dividere a
 Split at, with more values: 3\nrolls, 1 of them below it and\n2 above	Dividere a, con più valori: 3\nlanci, 1 sotto e\n2 sopra
@@ -11321,6 +11693,7 @@ Square root: both sides are positive	Radice quadrata: entrambi i membri sono pos
 Square roots: %s < Σ < %s	Radici quadrate: %s < Σ < %s
 Square: 2=a²÷b², so a²=2b²	Al quadrato: 2=a²÷b², quindi a²=2b²
 Square: 3=a²÷b², so a²=3b²	Al quadrato: 3=a²÷b², quindi a²=3b²
+Square: cube	Quadrato: cubo
 Square: w(⑥0)² = (⑥1)²	Al quadrato: w(⑥0)² = (⑥1)²
 Square: ⑥0 = ⑥1	Al quadrato: ⑥0 = ⑥1
 Square\t1, 4, 9, 16, 25, 36	Quadrati\t1, 4, 9, 16, 25, 36
@@ -11449,6 +11822,7 @@ Stays at	Resta in
 Std form, 2 s.f	Not. scient., 2 s.f
 Steady speed: no acceleration	Velocità costante: nessuna accelerazione
 Steeper\tfaster	Più ripida\tpiù veloce
+Steepest halfway\tnarrow in the middle	Più ripida a metà\tstretto al centro
 Step Fails	Il passo fallisce
 Step by step	Passo per passo
 Step=%s	Passo=%s
@@ -11497,7 +11871,11 @@ Straight down	Verticale verso il basso
 Straight edges: the line 2×(⑥0) and what is left of each side of the middle one: ⑥1 in all	Bordi dritti: la retta 2×(⑥0) e ciò che resta di ogni lato di quello centrale: ⑥1 in tutto
 Straight line from %s to %s: no change at %s	Retta da %s a %s: nessuna variazione a %s
 Straight line, triangle, areas	Allineamento, triangolo, aree
+Straight sides	Lati dritti
+Straight sides are for a perimeter	Lati dritti è per un perimetro
+Straight sides, and a curve	Lati dritti, e una curva
 Straight up	Verticale verso l'alto
+Straight up (cylinder)\tstraight line	Pareti dritte (cilindro)\tretta
 Straight up: use Constant Acceleration	In verticale: usare Accelerazione costante
 Strand 1: A	Filamento 1: A
 Strand 1: C	Filamento 1: C
@@ -11565,6 +11943,7 @@ Substitute	Sostituire
 Substituting gives a value	Sostituendo si ottiene un valore
 Substitution	Sostituzione
 Substitution: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)	Sostituzione: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)
+Subtract	Sottrarre
 Subtract %s from both sides:	Sottrarre %s dai due membri:
 Subtract by adding -B: flip B's bits, add 1	Sottrarre sommando -B: invertire i bit di B, aggiungere 1
 Subtract from all three parts	Sottrarre dalle tre parti
@@ -11794,6 +12173,7 @@ Temperature rise	Aumento di temperatura
 Temperature, Q₁₀	Temperatura, Q₁₀
 Tension or contact force there,\nto find u (leaves it: 0)	Tensione o reazione lì, per trovare u\n(si stacca: 0)
 Tension, or the bowl's or	Tensione, o la forza della
+Tent shape, its top T above the middle: type the whole width, it is halved for you. P on the edge AB of the base, A at T's end: AP : PB=5 : 2 is 5 and 2	A tenda, la cima T sopra il centro: scrivere tutta la larghezza, viene dimezzata. P sullo spigolo AB della base, A dalla parte di T: AP : PB=5 : 2 è 5 e 2
 Term	Termine
 Term $4=$0, not $3	Termine $4=$0, non $3
 Term $4=$0, term $5=$1	Termine $4=$0, termine $5=$1
@@ -11913,6 +12293,7 @@ The %s parts do not change	Le parti %s non cambiano
 The %s warms: exothermic, ΔH is -	Si scalda (%s): esotermica, ΔH è -
 The %swhole numbers that make every probability more than 0, and the total 1:	Gli interi %s che rendono ogni probabilità maggiore di 0, e il totale 1:
 The - ion's hydration is for one ion: CaBr₂ has 2	L'idratazione dello ione - è per un solo ione: CaBr₂ ne ha 2
+The 1st line is vertical	La prima retta è verticale
 The 1st line needs its equation	La prima retta richiede la sua equazione
 The 2 parallel sides, then the height	I 2 lati paralleli, poi l'altezza
 The 2 short sides, then the hypotenuse	I 2 cateti, poi l'ipotenusa
@@ -11947,6 +12328,7 @@ The angle at the centre is twice	L'angolo al centro è il doppio
 The angle at the centre is twice as great, so sin ⑥0	L'angolo al centro è il doppio, quindi sin ⑥0
 The angle at the centre of a circle is twice the angle at the circumference	L'angolo al centro di un cerchio è il doppio dell'angolo alla circonferenza
 The angle at this circle's centre	L'angolo al centro di questo cerchio
+The angle between a line and the base is in the upright triangle: height, line, and its shadow on the base	L'angolo tra una retta e la base è nel triangolo verticale: altezza, retta, e la sua ombra sulla base
 The angle between a tangent and	L'angolo tra una tangente e
 The angle between a tangent and a radius is 90°	L'angolo tra una tangente e il raggio è di 90°
 The angle between the edge and the base	L'angolo tra lo spigolo e la base
@@ -11961,6 +12343,7 @@ The angle is	L'angolo è
 The angle is between the base and the edge	L'angolo è tra la base e lo spigolo
 The angle is between the diagonal of the base and the line	L'angolo è tra la diagonale della base e la retta
 The angle is between the sides	L'angolo è tra i lati
+The angle is between the two sides	L'angolo è tra i due lati
 The angle is between two of\nthem: a line and a plane	L'angolo è tra due di essi:\nuna retta e un piano
 The angle is typed already:\nleave x stands for empty	L'angolo è già scritto:\nlasciare vuoto x sta per
 The angle must be between the two sides	L'angolo deve essere tra i due lati
@@ -12009,6 +12392,8 @@ The bars hold %s and the Total is %s: right only if some bars are left out	Le ba
 The bars hold more than the total: heights in squares?	Le barre superano il totale: altezze in quadretti?
 The bars in cm	Le barre in cm
 The bars overlap: the difference is not likely to be significant, it could be due to chance	Le barre si sovrappongono: la differenza probabilmente non è significativa, può essere dovuta al caso
+The base and 4 triangles, each ①1②2②al	La base e 4 triangoli, ognuno ①1②2②al
+The base and the height, or the volume	La base e l'altezza, o il volume
 The beam is rigid: it does not bend	La trave è rigida: non si piega
 The beam is uniform, so its weight acts at its midpoint	La trave è uniforme: il peso agisce nel punto medio
 The beam, rod or plank: uniform,\nso its weight is at its middle	La trave, asta o tavola: uniforme,\nquindi il peso è nel mezzo
@@ -12033,6 +12418,7 @@ The calculator's own screen	Lo schermo della calcolatrice
 The carry out of the left bit is discarded	Il riporto del bit di sinistra si scarta
 The carry out of the left bit is lost: overflow	Il riporto del bit di sinistra è perso: overflow
 The centre	Il centro
+The centre (O is 0, 0)	Il centro (O è 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Il centro è (0, 0): r④2②=%s④2②+%s④2②=%s
 The centre then moves by (⑥0, ⑥1)	Il centro si sposta poi di (⑥0, ⑥1)
 The change divided by the original value	La variazione divisa per il valore originale
@@ -12070,6 +12456,10 @@ The control's reading is taken away from both, then the amounts are in proportio
 The corner is the centre	Il vertice è il centro
 The corner's x and y are whole already, or another point is as good	x e y del vertice sono già interi, o un altro punto va ugualmente bene
 The corners are in a line	I vertici sono allineati
+The corners don't match: check them, in order	I vertici non corrispondono: controllarli, in ordine
+The corners of the shape and the centre (the origin O is 0, 0)	I vertici della figura e il centro (l'origine O è 0, 0)
+The corners of the shape, the scale factor and the centre (the origin O is 0, 0)	I vertici della figura, il fattore di scala e il centro (l'origine O è 0, 0)
+The corners, or the two mirror lines	I vertici, o i due assi di simmetria
 The cosines of the angles	I coseni degli angoli
 The couple balances it: G = ⑥0, %s	La coppia lo bilancia: G = ⑥0, %s
 The critical region	La regione critica
@@ -12109,6 +12499,7 @@ The derivatives	Le derivate
 The derivatives in t	Le derivate in t
 The determinant	Il determinante
 The determinant is 0	Il determinante è 0
+The diagonal of a rectangle is the hypotenuse of a right-angled triangle	La diagonale di un rettangolo è l'ipotenusa di un triangolo rettangolo
 The dictionary has to be sent too, so a short text can get larger. Lossless: the text comes back exactly	Va inviato anche il dizionario, quindi un testo corto può crescere. Senza perdita: il testo torna esatto
 The difference is what delocalisation makes it more stable by	La differenza è la stabilità in più data dalla delocalizzazione
 The differences are all the same: SD 0	Le differenze sono tutte uguali: SD 0
@@ -12131,10 +12522,13 @@ The domain's ends: numbers	Gli estremi del dominio: numeri
 The domain: like x>2 or 0<x<4	Il dominio: come x>2 o 0<x<4
 The driving force changes: a person gets tired, a driver changes gear	La forza motrice cambia: una persona si stanca, un guidatore cambia marcia
 The driving force or pull, to the\nway it moves	La forza motrice o la trazione, con il\nverso del moto
+The edges	Gli spigoli
 The edges go up from left to right	Gli estremi crescono da sinistra a destra
 The eigenvalues can't be found\nexactly	Impossibile trovare gli\nautovalori esatti
 The elements add up to 0	Gli elementi hanno somma 0
 The elements: 0,1,2,3	Gli elementi: 0,1,2,3
+The end is not right-angled	La sezione non è un triangolo rettangolo
+The end's sides (or its area) and the length	I lati della sezione (o la sua area) e la lunghezza
 The ends are the wrong way\nround	Gli estremi sono\ninvertiti
 The engine must be able to give this much power	Il motore deve poter dare questa potenza
 The equation	L'equazione
@@ -12223,6 +12617,7 @@ The function or the values,\nnot both	La funzione o i valori,\nnon entrambi
 The function, or the values\ngiven: not both	La funzione, o i valori\ndati: non entrambi
 The genes are not linked: multiply the two	I geni non sono associati: moltiplicare i due
 The gradient at the point	La pendenza nel punto
+The gradient is not that of the two points	La pendenza non è quella dei due punti
 The gradient there	La pendenza lì
 The gradient there, from the normal	La pendenza lì, dalla normale
 The gradient there, from the tangent	La pendenza lì, dalla tangente
@@ -12244,11 +12639,13 @@ The groups have %s together	I gruppi ne hanno %s in tutto
 The growing term goes when its number is 0: ⑥0 = 0	Il termine crescente sparisce quando il suo numero è 0: ⑥0 = 0
 The hemisphere is too big for it	La semisfera è troppo grande
 The highest common factor is 1 for every %s	Il massimo comun divisore è 1 per ogni %s
+The hypotenuse faces the right angle (the little square) and is the longest side	L'ipotenusa è di fronte all'angolo retto (il quadratino) ed è il lato più lungo
 The hypotenuse is the longest side	L'ipotenusa è il lato più lungo
 The hypotenuse may be the shorter side	L'ipotenusa potrebbe essere il lato minore
 The i parts and the j parts\ngive different values	Le parti i e le parti j danno\nvalori diversi
 The identity first	Prima l'identità
 The image is as far again: t = ⑥0	L'immagine è altrettanto oltre: t = ⑥0
+The image is upside down: the scale factor is negative	L'immagine è capovolta: il fattore di scala è negativo
 The image of each corner: MN	L'immagine di ogni vertice: MN
 The index would be over 1	L'indice sarebbe sopra 1
 The integral has no limit there	L'integrale non ha limite lì
@@ -12281,6 +12678,7 @@ The largest value	Il valore massimo
 The last digit is %d every time, so it always ends in %d	L'ultima cifra è %d ogni volta, quindi finisce sempre per %d
 The last digit of the answer comes only from the last digit put in	L'ultima cifra del risultato dipende solo dall'ultima cifra messa
 The last digit: 10; the last\ntwo digits: 100	L'ultima cifra: 10; le ultime\ndue: 100
+The last one is	L'ultima è
 The last remainder that is not 0 (here %s itself) is the highest common factor	L'ultimo resto diverso da 0 (qui %s stesso) è il massimo comun divisore
 The last remainder that is not 0: %s	L'ultimo resto diverso da 0: %s
 The last two columns are the same in every row	Le ultime due colonne sono uguali in ogni riga
@@ -12312,6 +12710,7 @@ The letter's value: a number	Il valore della lettera: un numero
 The letters add nothing to the remainder: it is always %s	Le lettere non aggiungono nulla al resto: è sempre %s
 The letters are	Le lettere sono
 The letters can't be found	Impossibile trovare le lettere
+The letters pair the sides: ABC and AED: AB with AE, AC with AD	Le lettere accoppiano i lati: ABC e AED: AB con AE, AC con AD
 The letters, or a check	Le lettere, o una verifica
 The level must be between 0 and 1, like 0.05	Il livello deve essere tra 0 e 1, come 0.05
 The limit: go on until it settles	Il limite: continuare finché si stabilizza
@@ -12342,6 +12741,7 @@ The lines are parallel	Le rette sono parallele
 The lines do not meet	Le rette non si incontrano
 The lines give too few equations	Le righe danno troppo poche equazioni
 The lines meet at	Le rette si incontrano in
+The lines through matching corners meet at %s	Le rette per i vertici omologhi si incontrano in %s
 The link looks	Il legame sembra
 The list ends: it is not there	La lista finisce: non c'è
 The list has no element with that number	L'elenco non ha un elemento con quel numero
@@ -12384,6 +12784,7 @@ The means: to find the line	Le medie: per trovare la retta
 The median to check	La mediana da verificare
 The metal would not have a usual state	Il metallo non avrebbe uno stato usuale
 The mid-point values	I valori del punto medio
+The mirror line goes half way between matching corners, as %s: %s	L'asse passa a metà tra i vertici omologhi, come %s: %s
 The missing number	Il numero mancante
 The mitotic index is a decimal: mark schemes reject a percentage	L'indice mitotico è un decimale: i criteri di correzione rifiutano una percentuale
 The model has no air resistance and no friction	Il modello non ha resistenza dell'aria né attrito
@@ -12412,6 +12813,9 @@ The new equation: bx+c for each x	La nuova equazione: bx+c per ogni x
 The new graph with f, or both equations	Il nuovo grafico con f, o le due equazioni
 The new graph, or the equation before and after	Il nuovo grafico, o l'equazione prima e dopo
 The new line	La nuova retta
+The new line is	La nuova retta è
+The new line is horizontal	La nuova retta è orizzontale
+The new line is vertical	La nuova retta è verticale
 The new roots' sum and product	Somma e prodotto delle nuove radici
 The new variable	La nuova variabile
 The next one = ⑥0	La successiva = ⑥0
@@ -12468,13 +12872,16 @@ The other one	L'altro
 The other one: ⑥0 = ⑥1	L'altra: ⑥0 = ⑥1
 The other part does not fit: skew	L'altra non è verificata: sghembe
 The other parts need another k	Le altre parti richiedono un altro k
+The other point is on it	L'altro punto è su di essa
 The other reading	L'altra lettura
 The other roots	Le altre radici
 The other speed	L'altra velocità
+The other two edges: their sum and product are known, a quadratic	Gli altri due spigoli: somma e prodotto sono noti, una quadratica
 The other two: 180-%s=%s°	Gli altri due: 180-%s=%s°
 The other values are between %s and %s, so %s is the only outlier.	Gli altri valori sono tra %s e %s, quindi %s è l'unico valore anomalo.
 The other way is a half turn: %s180°	Al contrario è mezzo giro: %s180°
 The other way round: a minus	Al contrario: un meno
+The other way: %s÷%s=%s and %s÷%s=%s, equal	Al contrario: %s÷%s=%s e %s÷%s=%s, uguali
 The others don't lead to this:\ncheck them	Gli altri non portano a\nquesto: controllarli
 The others: 1-%s=%s in all, in the ratio of %s parts	Gli altri: 1-%s=%s in tutto, nel rapporto di %s parti
 The others: 180° minus it; add or take away 360°	Le altre: 180° meno essa; sommare o togliere 360°
@@ -12493,6 +12900,7 @@ The part along the wall changes:\ncheck the velocities	La parte lungo il muro ca
 The parts cannot both be 0: no z	Le parti non possono essere entrambe 0: nessun z
 The parts don't agree: no such D	Le parti non concordano: nessun D così
 The parts of v are in the same ratio	Le parti di v sono nello stesso rapporto
+The parts would be too big	Le parti sarebbero troppo grandi
 The path is too long	Il percorso è troppo lungo
 The pattern is too long	Il modello è troppo lungo
 The percentages add up to %s, not 100	Le percentuali sommano a %s, non 100
@@ -12517,6 +12925,7 @@ The point is on the circle	Il punto è sulla circonferenza
 The point is on the curve	Il punto è sulla curva
 The point is on the line	Il punto è sulla retta
 The point is outside the circle	Il punto è fuori dalla circonferenza
+The point that the new line goes through	Il punto per cui passa la nuova retta
 The point, by the inverse matrix	Il punto, con la matrice inversa
 The point, e.g. (4,3)	Il punto, es. (4,3)
 The point, e.g. (4,3) or	Il punto, es. (4,3) o
@@ -12576,12 +12985,15 @@ The quadratic residues mod %s: %s	I residui quadratici mod %s: %s
 The question gives	Il quesito dà
 The question must say which allele is the more common	Il quesito deve dire quale allele è il più comune
 The question's other facts choose	Decidono gli altri dati del quesito
+The radius first, then an angle under 360°	Prima il raggio, poi un angolo minore di 360°
 The radius is flat: the tangent is upright	Il raggio è orizzontale: la tangente è verticale
 The radius is level, so the tangent is upright: x=%s	Il raggio è orizzontale, quindi la tangente è verticale: x=%s
 The radius is level: the tangent is upright	Il raggio è orizzontale: la tangente è verticale
 The radius is upright, so the tangent is level	Il raggio è verticale, quindi la tangente è orizzontale
 The radius is upright: the tangent is flat	Il raggio è verticale: la tangente è orizzontale
 The radius is upright: the tangent is level	Il raggio è verticale: la tangente è orizzontale
+The radius, and heights or the total volume	Il raggio, e le altezze o il volume totale
+The radius, then the angle	Il raggio, poi l'angolo
 The radius: the letter on its own	Il raggio: la lettera da sola
 The range holds no numbers	L'intervallo non contiene numeri
 The range is for	L'insieme immagine è per
@@ -12595,6 +13007,7 @@ The rate doesn't change with temperature	La velocità non cambia con la temperat
 The rate is at the start: x₁ is 0	Il tasso è all'inizio: x₁ è 0
 The rate may change: weather, disease, season, competition	Il tasso può cambiare: meteo, malattia, stagione, concorrenza
 The rate on its own	Il tasso da solo
+The ratio AB : BC (middle point: 1 : 1)	Il rapporto AB : BC (punto medio: 1 : 1)
 The ratio depends on the unit of the lengths: compare in the same unit	Il rapporto dipende dall'unità delle lunghezze: confrontare nella stessa unità
 The ratio goes to 1÷16: fourth order, halving h divides the error by 16	Il rapporto va a 1÷16: quarto ordine, dimezzare h divide l'errore per 16
 The ratio goes to 1÷2: first order, halving h halves the error	Il rapporto va a 1÷2: primo ordine, dimezzare h dimezza l'errore
@@ -12622,6 +13035,8 @@ The rest is already more than the Mr	Il resto supera già Mr
 The rest of B's gas (nitrogen in air) stays: %s %s	Il resto del gas di B (azoto dell'aria) rimane: %s %s
 The rest of it	Il resto
 The result failed its check: not shown	Il risultato non ha superato la verifica: non mostrato
+The result is	Il risultato è
+The result is counted once	Il risultato si conta una volta
 The right side	Il membro destro
 The right side: modulus, argument	Il membro destro: modulo, argomento
 The rim is as high as the start, so P leaves it with speed ⑥0	Il bordo è all'altezza dell'inizio, quindi P lo lascia con velocità ⑥0
@@ -12641,6 +13056,7 @@ The roots' sums and products	Somme e prodotti delle radici
 The rounding was not used: it needs two sides	L'arrotondamento non è stato usato: servono due lati
 The route starts at %s and ends at %s: those two must be odd, all others even	Il percorso inizia in %s e finisce in %s: quei due devono essere dispari, gli altri pari
 The row and the column of %s are the header: the identity is %s	La riga e la colonna di %s sono l'intestazione: l'identità è %s
+The rows don't agree	Le righe non concordano
 The rows don't fix every order	Le righe non fissano tutti gli ordini
 The rows under P	Le righe sotto P
 The rule	La regola
@@ -12677,6 +13093,8 @@ The same product for every x	Lo stesso prodotto per ogni x
 The same ratio: %s=%s	Lo stesso rapporto: %s=%s
 The same ratio: 2nd÷1st = 3rd÷2nd	Lo stesso rapporto: 2°÷1° = 3°÷2°
 The same roots from	Le stesse radici da
+The same size and flipped: a reflection	Stessa misura e ribaltata: una simmetria
+The same size and not flipped: a rotation of %s about %s	Stessa misura e non ribaltata: una rotazione di %s attorno a %s
 The same size, the opposite way: bearing %s°C	Stessa grandezza, verso opposto: azimut %s°C
 The same speed the same way: never closer	Stessa velocità nello stesso verso: mai più vicini
 The same t each time: A is on the line	Lo stesso t ogni volta: A è sulla retta
@@ -12699,6 +13117,8 @@ The sample's mean, or its total	La media del campione, o il suo totale
 The samples are random and independent. They are large, so their means are nearly Normal (Central Limit Theorem) and s² can stand for Σ²	I campioni sono casuali e indipendenti. Sono grandi, quindi le medie sono quasi normali (teorema del limite centrale) e s² può sostituire Σ²
 The scalar product is 0	Il prodotto scalare è 0
 The scalar triple product	Il prodotto misto
+The scale factor and the centre (O is 0, 0)	Il fattore di scala e il centro (O è 0, 0)
+The scale, and a length or an area	La scala, e una lunghezza o un'area
 The scatter diagram is not roughly an ellipse, so the population may not be bivariate Normal, which a test on r (pmcc) needs. Spearman's uses only the ranks. The sample must be random	Il diagramma di dispersione non è circa un'ellisse, quindi la popolazione può non essere normale bivariata, come richiede un test su r (pmcc). Spearman usa solo i ranghi. Il campione deve essere casuale
 The secant method	Il metodo della secante
 The second % is of the first part, not of the rest	La seconda % è della prima parte, non del resto
@@ -12717,6 +13137,7 @@ The shared side is %s: it is in the other triangle too	Il lato comune è %s: è 
 The shortest tour of all is %s: %s	Il giro più breve di tutti è %s: %s
 The shortest with the same truth table	La più corta con la stessa tabella di verità
 The side with %s is even, the side with %s is odd	Il membro con %s è pari, quello con %s è dispari
+The sides are in the same ratio, so the shapes are similar	I lati sono nello stesso rapporto, quindi le figure sono simili
 The sides to keep have nothing in common	I lati da tenere non hanno nulla in comune
 The sign	Il segno
 The sine of the angle would be more than 1	Il seno dell'angolo sarebbe maggiore di 1
@@ -12727,6 +13148,7 @@ The slant height is the longest	L'apotema è il più lungo
 The slope is a straight line at the same angle all the way	Il pendio è rettilineo, con lo stesso angolo ovunque
 The slope of the rule: ⑥0	La pendenza della regola: ⑥0
 The slope, from the greatest range	Il pendio, dalla gittata massima
+The small one must be smaller	Quello piccolo deve essere minore
 The smaller sample has m = %s, the other n = %s; its rank sum is Rm = %s	Il campione minore ha m = %s, l'altro n = %s; la sua somma dei ranghi è Rm = %s
 The smallest value	Il valore minimo
 The solute potential would be over 0	Il potenziale osmotico sarebbe sopra 0
@@ -12757,6 +13179,7 @@ The start, times the same number each time	L'inizio, per lo stesso numero ogni v
 The starting rate: differentiate	Il tasso iniziale: derivare
 The statement is false when %s	L'enunciato è falso quando %s
 The statements	Gli enunciati
+The steps A to B and B to C are not parallel	I passi da A a B e da B a C non sono paralleli
 The steps after it	I passi successivi
 The stop codon is not taken off	Il codone di stop non è tolto
 The straight line from A to B	Il segmento da A a B
@@ -12940,6 +13363,7 @@ The vector product u×v	Il prodotto vettoriale u×v
 The vector triple product	Il doppio prodotto vettoriale
 The velocity before, as a	La velocità prima, come
 The velocity v	La velocità v
+The volume, surface area or total of the edges	Il volume, l'area o la somma degli spigoli
 The wall and the sphere are smooth: the impulse is perpendicular to the wall	Il muro e la sfera sono lisci: l'impulso è perpendicolare al muro
 The wall is along	Il muro è lungo
 The wall pushes the rod away. Friction	Il muro spinge via l'asta. L'attrito
@@ -12970,6 +13394,7 @@ Their line of intersection	La loro retta di intersezione
 Their other sides and angles are then equal too	Anche gli altri lati e angoli sono allora uguali
 Their sum	La loro somma
 Their values at the start	I loro valori all'inizio
+Their volume	Il loro volume
 Theme	Tema
 Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Tema > Nuovo tema: i propri colori. TOOLS lì modifica o copia un tema, o dice come condividerlo come file
 Theme Files	File dei temi
@@ -12998,10 +13423,13 @@ Then n: the one to work out	Poi n: quello da calcolare
 Then only the other term is left, and it goes to 0	Allora resta solo l'altro termine, che va a 0
 Then slides at a steady	Poi scivola a velocità costante
 Then test the events	Poi testare gli eventi
+Then the two values of one triangle and the one of the other	Poi i due valori di un triangolo e quello dell'altro
 Then to C: bearing	Poi a C: direzione
 Then to C: distance	Poi a C: distanza
+Then translated by its vector back, a corner is invariant	Poi, traslato del suo vettore di ritorno, un vertice è invariante
 Then translation (	Poi traslazione (
 Then use GCSE Maths > Histogram	Usare allora Matematica GCSE > Istogramma
+Then what you know of a shape gives the same of the other	Poi ciò che si sa di una figura dà lo stesso dell'altra
 Then work out	Poi calcolare
 Then x<y<%s, so y is in the interval and is larger than x.	Allora x<y<%s, quindi y è nell'intervallo ed è maggiore di x.
 Then x=c÷d-a÷b=(bc-ad)÷(bd)	Allora x=c÷d-a÷b=(bc-ad)÷(bd)
@@ -13010,6 +13438,7 @@ Then y	Allora y
 Then, if asked: a value from the\nanswer	Poi, se richiesto: un valore della\nrisposta
 Then: a second number, in the\nsame base	Poi: un secondo numero, nella\nstessa base
 Then: the time it is reached, or\nthe value at a time	Poi: il tempo in cui si raggiunge, o il\nvalore a un tempo
+Then: the time to fill it, its mass, or litres	Poi: il tempo per riempirlo, la massa, o litri
 Then: what part (b) asks	Poi: ciò che chiede la parte (b)
 Theoretical mass	Massa teorica
 Theory of Computation	Teoria della computazione
@@ -13047,6 +13476,7 @@ There is no oxygen in it	Non contiene ossigeno
 There is no room for any water	Non c'è posto per l'acqua
 There is no significant difference between the observed and the expected numbers	Non c'è differenza significativa tra i numeri osservati e quelli attesi
 There is no significant difference between the two means	Non c'è differenza significativa tra le due medie
+There is no single answer	Non c'è una risposta unica
 There is no such date	Quella data non esiste
 There is no such time	Non c'è un tale istante
 There is no term in this power of x	Non c'è un termine con quella potenza di x
@@ -13065,6 +13495,7 @@ These are the triangular numbers: ①n(n+1)②2②	Sono i numeri triangolari: �
 These can't be in equilibrium	Queste non possono essere in equilibrio
 These can't be multiplied	Non si possono moltiplicare
 These circles do not cross	Questi cerchi non si intersecano
+These corners are invariant	Questi vertici sono invarianti
 These don't balance: check the\nreactions and places	Non c'è equilibrio: controllare\nle reazioni e le posizioni
 These don't fit together: check them	Non sono compatibili: controllarli
 These don't join up to give it	Queste non si uniscono per darlo
@@ -13077,6 +13508,7 @@ These numbers don't fit	Questi numeri non vanno bene
 These numbers don't fit: a\nregion would be below 0	Questi numeri non vanno bene:\nuna regione sarebbe sotto 0
 These numbers don't settle:\nno constant solution	Questi numeri non si stabilizzano:\nnessuna soluzione costante
 These probabilities don't fit together	Queste probabilità non sono compatibili
+These shapes are not similar	Queste figure non sono simili
 These two don't give the rest	Questi due non danno il resto
 These values can't be right	Questi valori non possono essere giusti
 These values do not make a binomial test	Questi valori non danno un test binomiale
@@ -13124,6 +13556,7 @@ They don't add up to the total	Non sommano al totale
 They go opposite ways, so two sides cross	Versi opposti: due lati si incrociano
 They happen one at a time (singly)	Avvengono uno alla volta
 They happen randomly, independently, one at a time, at a constant average rate	Accadono a caso, in modo indipendente, uno alla volta, a un tasso medio costante
+They have the same length	Hanno la stessa lunghezza
 They leave %s gaps, ends too; %d of the gaps, one in each: %sC%d = %s	Lasciano %s spazi, estremi compresi; %d degli spazi, uno in ciascuno: %sC%d = %s
 They meet	Si incontrano
 They meet again if A is not getting away from B faster than B comes: vA > -(B's speed back)	Si incontrano di nuovo se A non si allontana da B più in fretta di quanto B arrivi: vA > -(velocità di ritorno di B)
@@ -13196,6 +13629,7 @@ Those that look the same are added together	Quelli dall'aspetto uguale si somman
 Those two are in one line	Quelle due sono sulla stessa retta
 Three Alleles, ABO	Tre alleli, ABO
 Three Planes	Tre piani
+Three corners of the shape, each with the corner it went to	Tre vertici della figura, ognuno con il vertice in cui è andato
 Three different real roots	Tre radici reali distinte
 Three terms one after another,\nwith their letter (K, θ or x)	Tre termini consecutivi, con la loro\nlettera (K, θ o x)
 Three values, or the ratio	Tre valori, o il rapporto
@@ -13287,6 +13721,7 @@ To check	Per controllo
 To check a claim: every order tried	Per verificare un'affermazione: provati tutti gli ordini
 To check a height asked about,\nor find the letter for it	Per verificare un'altezza data, o\ntrovare la lettera che la dà
 To compare: the healthy heart, or the one before, goes in the Compared rows	Per confrontare: il cuore sano, o quello di prima, va nelle righe Confronto
+To draw it: %s %s, %s %s, with an arrow	Per disegnarlo: %s %s, %s %s, con una freccia
 To estimate	Da stimare
 To estimate y use the line of y on x; to estimate x use x on y (when both are random). Both go through (\xc2, y mean)	Per stimare y la retta di y su x; per stimare x quella di x su y (se entrambe sono casuali). Entrambe passano per (\xc2, media di y)
 To estimate: \xe6\x7f5 or ln(1.1):\nfinds the x to use	Da stimare: \xe6\x7f5 o ln(1.1):\ntrova l'x da usare
@@ -13296,6 +13731,7 @@ To find a letter k: the rate at that\nmoment, or a second pair of values	Per tro
 To find a letter: the angle's\nsine (line and plane) or\ncosine, e.g. cos(60)	Per trovare una lettera: il seno\ndell'angolo (retta e piano) o il\ncoseno, es. cos(60)
 To find a mass of salt: fill in the pH and Mr of salt	Per trovare una massa di sale: inserire il pH e Mr del sale
 To find letters in the curve (p,\nq): a point on it, e.g. (-5,37)	Per trovare lettere nella curva (p,\nq): un suo punto, es. (-5,37)
+To find the scale factor or the centre: Describe the Move	Per trovare il fattore di scala o il centro: Descrivi la trasformazione
 To first order	Al primo ordine
 To front	In primo piano
 To go right round	Per fare il giro completo
@@ -13398,6 +13834,7 @@ Top and bottom times the conjugate	Sopra e sotto per il coniugato
 Top end moved: its acceleration\nupwards, in T, e.g. KT	Estremo superiore mobile: la sua\naccelerazione in su, in T, es. KT
 Top is not 0 but the bottom is: no finite limit	Numeratore non 0, denominatore 0: nessun limite finito
 Top rewritten with the bottom	Numeratore riscritto con il denominatore
+Top ×%s: %s	Sopra ×%s: %s
 Top' = ⑥0	Sopra' = ⑥0
 Top's accel	Accel. in alto
 Top'÷Bottom' = ⑥0	Sopra'÷Sotto' = ⑥0
@@ -13414,6 +13851,7 @@ Total Moment (a Couple)	Momento totale (una coppia)
 Total amount	Somma totale
 Total before = ⑥0, so ⑥1% is lost	Totale prima = ⑥0, quindi si perde il ⑥1%
 Total cells seen	Totale cellule viste
+Total cost	Costo totale
 Total counted	Totale contato
 Total counted in all the quadrats, or the mean in each	Il totale contato in tutti i quadrati, o la media in ognuno
 Total distance	Distanza totale
@@ -13422,6 +13860,9 @@ Total force	Forza totale
 Total force at %s	Forza totale in %s
 Total force at A	Forza totale in A
 Total gas after	Gas totale dopo
+Total height	Altezza totale
+Total height=cone+radius	Altezza totale=cono+raggio
+Total height=cylinder+radius	Altezza totale=cilindro+raggio
 Total interest	Interessi totali
 Total length	Lunghezza totale
 Total mass	Massa totale
@@ -13444,6 +13885,7 @@ Total to share	Totale da dividere
 Total volume	Volume totale
 Total volume after	Volume totale dopo
 Total with x	Totale con x
+Total, if given	Totale, se dato
 Total: X is taken twice,\nindependently: P(their total)	Totale: X è preso due volte,\nindipendenti: P(il loro totale)
 Total: above 0	Totale: sopra 0
 Total: how many the histogram\nshows, e.g. 90 patients	Totale: quanti ne mostra l'istogramma, es.\n90 pazienti
@@ -13488,8 +13930,10 @@ Translation (	Traslazione (
 Translation by (0, ⑥0)	Traslazione di (0, ⑥0)
 Translation by (⑥0, 0)	Traslazione di (⑥0, 0)
 Translation by the vector	Traslazione di vettore
+Translation by the vector with %s on top and %s below	Traslazione di vettore %s sopra e %s sotto
 Transportation	Trasporto
 Transposed: #	Trasposta: #
+Trapezium	Trapezio
 Trapezium Rule	Regola dei trapezi
 Trapezium Rule  Equation	Regola dei trapezi  Equazioni
 Trapezium rule: T%s = %s	Regola dei trapezi: T%s = %s
@@ -13516,6 +13960,9 @@ Triangle: Sine, Cosine Rule	Triangolo: teoremi dei seni e del coseno
 Triangle: half of it = ⑥0	Triangolo: la metà = ⑥0
 Triangles	Triangoli
 Triangles %s, %s	Triangoli %s, %s
+Triangular prism	Prisma triangolare
+Triangular prism: a and b meet at the right angle, c is the longest side of the end	Prisma triangolare: a e b formano l'angolo retto, c è il lato più lungo della sezione
+Triangular prism\trectangle(s); triangle	Prisma triangolare\trettangoli; triangolo
 Triangular\t1, 3, 6, 10, 15, 21, 28	Triangolari\t1, 3, 6, 10, 15, 21, 28
 Tried at x	Provato in x
 Tried at x: an experiment's x\nand the probability it found	Provato in x: l'x di un esperimento e la\nprobabilità trovata
@@ -13571,6 +14018,7 @@ Turn by 2π÷%d = ⑥0 about the centre: times w	Ruotare di 2π÷%d = ⑥0 attor
 Turn is the angle the direction of motion turns through	Deviazione è l'angolo di cui ruota la direzione del moto
 Turned	Ruotata
 Turned over the same: %s	Capovolto, uguale: %s
+Turned, x across and y up become %s	Ruotando, x in orizzontale e y in su diventano %s
 Turning point	Estremo
 Turning point (⑥0, ⑥1): y = ⑥2	Vertice (⑥0, ⑥1): y = ⑥2
 Turning point form	Forma con il vertice
@@ -13595,6 +14043,8 @@ Two Events A, B	Due eventi A, B
 Two Means	Due medie
 Two Normals Both, Assumption	Due normali: entrambi, ipotesi
 Two Normals, Both	Due normali, entrambi
+Two Right Triangles	Due triangoli rettangoli
+Two Solids Joined	Due solidi uniti
 Two Strings	Due corde
 Two abundances can be unknown, with Ar given	Due abbondanze possono essere incognite, con Ar dato
 Two activities are called	Due attività si chiamano
@@ -13605,17 +14055,20 @@ Two answers: put the right one in the regions, then test	Due risposte: mettere q
 Two are needed: Ka, [HA], pH	Ne servono due: Ka, [HA], pH
 Two brackets first, then the answer times the third	Prima due parentesi, poi la risposta per la terza
 Two branches end at one node	Due rami finiscono in uno stesso nodo
+Two can't tell a turn from a reflection	Due non distinguono una rotazione da una simmetria
 Two colours: codominant, A one and a the other. A second gene that stops the colour: F	Due colori: codominante, A uno e a l'altro. Un secondo gene che blocca il colore: F
 Two columns or more	Due colonne o più
 Two consecutive even numbers	Due pari consecutivi
 Two consecutive odd numbers	Due dispari consecutivi
 Two corners have it: every point of the edge between them is as good	Due vertici lo hanno: ogni punto del lato tra loro va ugualmente bene
 Two curves meet at x	Due curve si incontrano in x
+Two different corners are needed	Servono due vertici diversi
 Two different days: conditions, such as the weather, may differ	Due giorni diversi: le condizioni, come il meteo, possono cambiare
 Two different positive roots: b²-4ac > 0	Due radici positive distinte: b²-4ac > 0
 Two different real roots	Due radici reali distinte
 Two different x, with different\nprobabilities	Due x diversi, con\nprobabilità diverse
 Two ellipses or two hyperbolas	Due ellissi o due iperboli
+Two ends, and perimeter of the end×length	Due basi, e perimetro della sezione×lunghezza
 Two equal angles beside it: ①π-θ②2③ = ⑥0	Due angoli uguali accanto: ①π-θ②2③ = ⑥0
 Two equal angles: (π-%s)÷2 = %s	Due angoli uguali: (π-%s)÷2 = %s
 Two equations find two letters	Due equazioni trovano due lettere
@@ -13675,8 +14128,10 @@ Two points far apart on the calibration line, 0 and 0 if it goes through the ori
 Two points far apart on the tangent or the straight line	Due punti lontani sulla tangente o sulla retta
 Two points fit: choose the one the question shows	Due punti vanno bene: scegliere quello mostrato dal quesito
 Two points give the gradient and the intercept; then an x gives its y, or a y its x	Due punti danno la pendenza e l'intercetta; poi una x dà la sua y, o una y la sua x
+Two points of the 1st line, or its gradient	Due punti della prima retta, o la sua pendenza
 Two points on the tangent, far apart: %s, %s	Due punti della tangente, lontani: %s, %s
 Two points say how it moves	Due punti dicono come si sposta
+Two points, and the ratio AB : BC	Due punti, e il rapporto AB : BC
 Two points: both in one row, (1,3),(4,9)	Due punti: entrambi in una riga, (1,3),(4,9)
 Two points: the radius is between these	Due punti: il raggio è tra questi
 Two positive roots	Due radici positive
@@ -13684,15 +14139,21 @@ Two radii and the arc	Due raggi e l'arco
 Two real roots	Due radici reali
 Two right angles	Due angoli retti
 Two rows have the same mass	Due righe hanno la stessa massa
+Two rows of lengths: it says if the shapes are similar	Due righe di lunghezze: dice se le figure sono simili
 Two rows or more	Due righe o più
+Two rules at once: shade where both fit	Due regole insieme: ombreggiare dove valgono entrambe
 Two sequences were added, term by term: type the total's terms, and the nth term of the one you know. It gives the other	Due successioni sommate, termine a termine: scrivere i termini del totale, e il termine n-esimo di quella nota. Dà l'altra
+Two shapes joined: Joined Shapes adds them	Due figure unite: Figure unite le somma
 Two shortest arcs from %s: %s %s, %s %s	I due archi più brevi da %s: %s %s, %s %s
+Two sides and an angle that is not between them can fit two triangles: an acute and an obtuse angle	Due lati e un angolo non compreso possono dare due triangoli: un angolo acuto e uno ottuso
 Two sides and the angle, or the third side	Due lati e l'angolo, o il terzo lato
 Two sides equal: isosceles	Due lati uguali: isoscele
 Two sides the same length	Due lati uguali
+Two sides with the angle between them, or three sides: the cosine rule, in Solve a Question > Triangle	Due lati con l'angolo compreso, o tre lati: il teorema del coseno, in Risolvi un quesito > Triangolo
 Two signs next to each other	Due segni vicini
 Two spheres. Line of centres:\nalong \x7f\x50, or choose along j	Due sfere. Linea dei centri:\nlungo \x7f\x50, o scegliere lungo j
 Two statements give two equations in μ and σ	Due dati danno due equazioni in μ e σ
+Two straight lines\tsteeper: narrower	Due rette\tpiù ripida: più stretto
 Two strings, A above C	Due corde, A sopra C
 Two strings: T above, S below	Due corde: T sopra, S sotto
 Two strings: all five rows	Due corde: tutte e cinque le righe
@@ -13758,6 +14219,7 @@ Type it as I=ML²	Scriverlo come I=ML²
 Type it as f(x+3) or f(-x)+2	Scriverlo come f(x+3) o f(-x)+2
 Type it as printed: |z-2| = 3	Scriverla come è stampata: |z-2| = 3
 Type it as the question has it:\na letter = its formula	Scriverla come nel quesito:\nuna lettera = la sua formula
+Type it as x=2, y=-1 or y=x	Scriverlo come x=2, y=-1 o y=x
 Type it as x=4 or y=0	Scriverlo come x=4 o y=0
 Type it as y	Scriverla come y=
 Type it first: a whole number	Scriverla prima: un intero
@@ -13815,6 +14277,7 @@ Type the text and the key	Scrivere il testo e la chiave
 Type the transitions	Scrivere le transizioni
 Type them all as 3a, 2a, or all as numbers	Scriverle tutte come 3a, 2a, o tutte con numeri
 Type them as fg(x) or f(x)g(x)	Scriverle come fg(x) o f(x)g(x)
+Type them in order along the line	Scriverli in ordine lungo la retta
 Type two equations	Scrivere due equazioni
 Type up to 6 terms	Scrivere fino a 6 termini
 Type what F gives	Scrivere cosa dà F
@@ -14014,6 +14477,7 @@ Use the letters a and b	Usare le lettere a e b
 Use the model	Usare il modello
 Use the precise Ar the question gives	Usare gli Ar precisi dati dal quesito
 Use the same rule with more strips (more ordinates): h is smaller	Usare la stessa regola con più strisce (più ordinate): h è minore
+Use the scale first: 14 km at 2 km	Prima la scala: 14 km a 2 km per cm sono 7 cm
 Use the start values	Usare i valori iniziali
 Use the value given	Usare il valore dato
 Use two points of it	Usarne due punti
@@ -14104,8 +14568,11 @@ Vector AB	Vettore AB
 Vector AC	Vettore AC
 Vector BC	Vettore BC
 Vector Product	Prodotto vettoriale
+Vector a	Vettore a
 Vector and line: the angle	Vettore e retta: l'angolo
 Vector and plane: the angle	Vettore e piano: l'angolo
+Vector b	Vettore b
+Vector back to %s	Vettore di ritorno a %s
 Vector u (with a letter)	Vettore u (con una lettera)
 Vector v	Vettore v
 Vector, bottom (y)	Vettore, sotto (y)
@@ -14161,6 +14628,7 @@ Very weak	Molto debole
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus: si attacca a un file, si diffonde quando gira. Worm: si diffonde da solo in una rete. Trojan: sembra utile, non lo è
 Visit	Visita
 Visited	Visitati
+Volume (and mass, price)	Volume (e massa, prezzo)
 Volume about x-axis	Volume attorno all'asse x
 Volume about y-axis	Volume attorno all'asse y
 Volume added	Volume aggiunto
@@ -14172,10 +14640,12 @@ Volume at start: the liquid\nin the tank when T=0	Volume iniziale: il liquido\nn
 Volume at time T	Volume all'istante T
 Volume before	Volume prima
 Volume counted	Volume contato
+Volume cut out=①2②3②πx④3②	Volume tolto=①2②3②πx④3②
 Volume diluted	Volume diluito
 Volume diluted: a solution put in that flask, eg 10.0 cm³ of bleach	Volume diluito: una soluzione messa in quel matraccio, es. 10.0 cm³ di candeggina
 Volume in each tube	Volume in ogni provetta
 Volume in the tube=π×radius²×distance	Volume nel tubo=π×raggio²×distanza
+Volume left	Volume rimasto
 Volume moved on	Volume trasferito
 Volume moved on: from each tube to the next	Volume trasferito: da ogni provetta alla successiva
 Volume of %s formed	Volume di %s formato
@@ -14183,9 +14653,12 @@ Volume of %s left	Volume di %s rimasto
 Volume of %s needed	Volume di %s necessario
 Volume of 1 mol	Volume di 1 mol
 Volume of CxHy	Volume di CxHy
+Volume of a prism=area of the end×length	Volume di un prisma=area della sezione×lunghezza
+Volume of a pyramid=①1②3②×area of base×height	Volume di una piramide=①1②3②×area della base×altezza
 Volume of acid	Volume di acido
 Volume of all	Volume di tutti
 Volume of base	Volume di base
+Volume of frustum	Volume del tronco
 Volume of gas	Volume di gas
 Volume of liquid	Volume di liquido
 Volume of product	Volume di prodotto
@@ -14204,10 +14677,14 @@ Volume to inject	Volume da iniettare
 Volume when full	Volume da pieno
 Volume, distance\tamount at the start	Volume, distanza\tquantità all'inizio
 Volume: cuboid	Volume: parallelepipedo
+Volume: more than %s	Volume: più di %s
+Volume: not more than %s	Volume: non più di %s
 Volume: too big for one server. Velocity: streams in and must be answered fast. Variety: structured, unstructured, text, video	Volume: troppo grande per un server. Velocità: arriva in flusso e va risposto in fretta. Varietà: strutturato, non strutturato, testo, video
 Volume=mass÷density	Volume=massa÷densità
 Volume=rate×time	Volume=portata×tempo
 Volumes	Volumi
+Volumes %s	Volumi %s
+Volumes (cube them) %s=%s	Volumi (al cubo) %s=%s
 Volumes are in	Volumi in
 Von Klitzing constant	Costante di Von Klitzing
 Von Klitzing constant (1990)	Costante di Von Klitzing (1990)
@@ -14454,9 +14931,14 @@ Why take a sample?	Perché prendere un campione?
 Why this model	Perché questo modello
 Why this test of a mean?	Perché questo test su una media?
 Why, and what can go wrong	Perché, e cosa può andare storto
+Why: a crossing is as far from P	Perché: un incrocio è tanto lontano da P
 Why: cut it into thin discs across the x-axis, each δx thick	Perché: tagliarlo in dischi sottili attraverso l'asse x, di spessore δx
 Why: cut it into thin discs across the y-axis, each δy thick	Perché: tagliarlo in dischi sottili attraverso l'asse y, di spessore δy
+Why: it is as far from both lines	Perché: è ugualmente lontana dai due lati
+Why: they keep that distance from P	Perché: mantengono quella distanza da P
+Why\teach second brings the same volume	Perché\togni secondo entra lo stesso volume
 WiFi, Transmission	WiFi, trasmissione
+Wide part\theight goes up slowly	Parte larga\tsale lentamente
 Width	Larghezza
 Width 2x, height y (its top corners on the arc)	Larghezza 2x, altezza y (vertici alti sull'arco)
 Width at most	Ampiezza massima
@@ -14466,6 +14948,7 @@ Width of each strip	Larghezza di ogni striscia
 Width of the rim = 2r cos %s = ⑥0	Larghezza del bordo = 2r cos %s = ⑥0
 Width so that it slides first	Larghezza perché scivoli prima
 Width x, height y	Larghezza x, altezza y
+Width, base or side	Larghezza, base o lato
 Width: more than 0	Ampiezza: più di 0
 Wilcoxon rank-sum	Somma dei ranghi di Wilcoxon
 Wilcoxon table, n = %d, %s%, %s-tailed	Tavola di Wilcoxon, n = %d, %s%, code: %s
@@ -14512,6 +14995,7 @@ With outliers or skew, use the median and IQR	Con valori anomali o asimmetria, u
 With that ω	Con quell'ω
 With the %s-axis: %s°C	Con l'asse %s: %s°C
 With the greatest height: v=0	Con l'altezza massima: v=0
+With the hollow: +2πx④2②-πx④2②	Con la cavità: +2πx④2②-πx④2②
 With the letter's value	Con il valore della lettera
 With the numbers of each corner, fill in Times and Velocity	Con i numeri di ogni vertice, inserire Tempi e Velocità
 With the point leave the air time,\nR and H empty	Con il punto lasciare tempo di volo,\nR e H vuoti
@@ -14600,6 +15084,7 @@ Write out the terms	Scrivere i termini
 Write the bracket left over as (⑥0) times the rest: part of it is Iₙ again	Scrivere la parentesi rimasta come (⑥0) per il resto: una parte è di nuovo Iₙ
 Write the rate with the other letter	Scrivere il tasso con l'altra lettera
 Write the term as a difference	Scrivere il termine come una differenza
+Write the theorem's words as the working shows them: they are a mark	Scrivere le parole del teorema come nei passaggi: valgono un punto
 Write the vector as a column, 3 over 4, with no fraction line	Scrivere il vettore in colonna, 3 sopra 4, senza linea di frazione
 Write what ___ is, in the question's words	Scrivere cos'è ___, con le parole del quesito
 Write ⑥0 as (⑥1)-(⑥2)	Scrivere ⑥0 come (⑥1)-(⑥2)
@@ -14769,6 +15254,8 @@ a = ⑥0: order 2	a = ⑥0: ordine 2
 a = ⑥0: the identity	a = ⑥0: l'identità
 a U shape, lowest at (0, 1), the y-axis its mirror line	a forma di U, minimo in (0, 1), l'asse y è asse di simmetria
 a and b	a e b
+a and b are how many of each vector	a e b sono quanti di ogni vettore
+a and b are parallel	a e b sono paralleli
 a and b are the same log	a e b sono lo stesso log
 a and d	a e d
 a below b	a minore di b
@@ -14787,6 +15274,7 @@ a geometric	geometrica
 a goes from + to − there, so v is greatest	lì a passa da + a −, quindi v è massima
 a goes from − to + there, so v is least	lì a passa da − a +, quindi v è minima
 a half turn about O	un mezzo giro attorno a O
+a in terms of b	a in funzione di b
 a is negative: it is slowing down	a è negativa: sta rallentando
 a is the 1st number, b the 2nd, c the 3rd	a è il primo numero, b il secondo, c il terzo
 a is the 1st number, b the 2nd, c the 3rd. The sum of the squares of two numbers is a²+b²	a è il primo numero, b il secondo, c il terzo. La somma dei quadrati di due numeri è a²+b²
@@ -14849,6 +15337,7 @@ a%s0, b%s0: %s fits	a%s0, b%s0: va bene %s
 a*b = ⑥0: a value for every a and b, so closed (if the bottom of a fraction can't be 0)	a*b = ⑥0: un valore per ogni a e b, quindi chiuso (se il denominatore di una frazione non può essere 0)
 a*b: the rule for numbers, in\nA and B (ALPHA): A+B-AB	a*b: la regola per i numeri, in\nA e B (ALPHA): A+B-AB
 a*b: the rule, in A and B	a*b: la regola, in A e B
+a+b+length	a+b+lunghezza
 a, T: empty to find them	a, T: vuoti per trovarli
 a, b and the greatest, least don't agree	a, b e massimo, minimo non concordano
 a, b, c must be numbers; f: polynomial, e^kx, sin, cos	a, b, c devono essere numeri; f: polinomio, e^kx, sin, cos
@@ -15019,7 +15508,9 @@ average speed	velocità media
 ax+by: the other side of an\nequation to solve in whole\nnumbers	ax+by: l'altro membro di\nun'equazione da risolvere in\ninteri
 a² = ⑥0 (the greater), b² = ⑥1	a² = ⑥0 (il maggiore), b² = ⑥1
 a² = ⑥0 (the positive one), b² = ⑥1	a² = ⑥0 (quello positivo), b² = ⑥1
+a²+b² is not c²: c is the longest	a²+b² non è c²: c è il più lungo
 b = (greatest - least)÷2 = %s	b = (massimo - minimo)÷2 = %s
+b in terms of a	b in funzione di a
 b: its direction	b: la sua direzione
 b: the number in front of y'	b: il numero davanti a y'
 b: the other end	b: l'altro estremo
@@ -15429,6 +15920,7 @@ for every ⑥0	per ogni ⑥0
 for large x, y→	per x grande, y→
 for large x, y→⑥0	per x grande, y→⑥0
 for the player of the rows	per il giocatore delle righe
+for the surface	per la superficie
 for this choice of They	per questa scelta di Essi
 for this point	per questo punto
 force	forza
@@ -15628,6 +16120,7 @@ j part	Componente j
 j part: for a vector	Componente j: per un vettore
 j part: with i, j vectors\n(empty: in a straight line)	Componente j: con vettori i, j\n(vuoto: in linea retta)
 j part: ⑥0 = 0	parte j: ⑥0 = 0
+k (one part)	k (una parte)
 k = %1/%2 = %3, so use %4	k = %1/%2 = %3, quindi usare %4
 k = %s (Normal, %s%)	k = %s (normale, %s%)
 k is ALPHA and (	k è ALPHA e (
@@ -15971,6 +16464,7 @@ no such activity	attività inesistente
 no warranty. Source	senza garanzia. Codice
 no, not the same	no, non è la stessa
 no: makes a cycle	no: fa un ciclo
+no: the factors are not equal	no: i fattori non sono uguali
 none (a corner), %s	nessuno (un punto angoloso), %s
 none, it is upright	nessuna, è verticale
 none, the same graph	nessuna, lo stesso grafico
@@ -16162,6 +16656,7 @@ page outside the file	pagina fuori dal file
 page over 1 MB	pagina oltre 1 MB
 page table cut short	tabella delle pagine troncata
 parallel to the %s-axis, scale factor %s	parallela all'asse %s, fattore %s
+parallel, %s=%s	paralleli, %s=%s
 parallelogram or rhombus	parallelogramma o rombo
 paramdiff(x in T, y in T[, at])	paramdiff(x in T, y in T[, in])
 parea(x in T, y in T, from, to)	parea(x in T, y in T, da, a)
@@ -16262,6 +16757,7 @@ r=1: every term is a, sum=na	r=1: ogni termine è a, somma=na
 r=: what r equals, in θ	r=: quanto vale r, in θ
 r^n=1, so the sum	r^n=1, quindi la somma
 radians	radianti
+radius (empty: none)	raggio (vuoto: nessuna)
 radius ⑥0	raggio ⑥0
 radius: the length of the string	raggio: la lunghezza della corda
 range: horizontal distance to where it lands	gittata: distanza orizzontale fino a dove cade
@@ -16657,6 +17153,7 @@ time	tempo
 time in the air, until it lands	tempo in aria, fino alla caduta
 time taken	tempo impiegato
 time=amount/rate. Per g and per kg are changed into the same unit	tempo=quantità/velocità. Per g e per kg sono portati alla stessa unità
+times %s	per %s
 times U\xe5\xca = #	per U\xe5\xca = #
 to 2 s.f., as the data	a 2 s.f., come i dati
 to check	da verificare
@@ -17028,6 +17525,7 @@ y = ⑥0 into the circle	y = ⑥0 nel cerchio
 y = ⑥0: one value, just one angle reaches it	y = ⑥0: un valore, un solo angolo lo raggiunge
 y = ⑥1, all ×⑥2	y = ⑥1, tutto ×⑥2
 y > ⑥0: no real root, it can't get there	y > ⑥0: nessuna radice reale, non può arrivarci
+y and -x	y e -x
 y any real value	y qualsiasi valore reale
 y at that x	y in quel x
 y at the start	y all'inizio
@@ -17098,6 +17596,7 @@ y=cos x\twave from 1, 0 at 90	y=cos x\tonda da 1, 0 a 90
 y=k is a horizontal line. Above the maximum or below the	y=k è una retta orizzontale. Sopra il massimo o sotto il
 y=kx\tk is y for each 1 of x	y=kx\tk è y per ogni 1 di x
 y=kx\tline through (0, 0)	y=kx\tretta per (0, 0)
+y=mx+c through (%s, %s): %s=%s×%s+c	y=mx+c per (%s, %s): %s=%s×%s+c
 y=sin x\twave from 0, top at 90	y=sin x\tonda da 0, massimo a 90
 y=tan x\t0 at 0, 180, 360;	y=tan x\t0 a 0, 180, 360;
 y=x④3②\tup, flat at 0, up again	y=x④3②\tsale, piatta in 0, sale
@@ -17105,12 +17604,15 @@ y=①k②x②\tfalls, never touches 0	y=①k②x②\tscende, non tocca mai 0
 y>...\tabove the line	y>...\tsopra la retta
 year⁻¹	anno⁻¹
 yes (must)	sì (obbligatorio)
+yes if %s goes with %s	sì se %s va con %s
+yes, %s=%s	sì, %s=%s
 yes, an identity	sì, un'identità
 yes, line by line	sì, riga per riga
 yes, not linked	sì, non associato
 yes, term %s	sì, termine %s
 yes: 1 codon less	sì: 1 codone in meno
 yes: stop	sì: stop
+yes: the factors are equal	sì: i fattori sono uguali
 you get	si riceve
 you pay	si paga
 you've got this, cutie	puoi farcela, tesoro

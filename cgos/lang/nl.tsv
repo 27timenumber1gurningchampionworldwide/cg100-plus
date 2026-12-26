@@ -3,9 +3,13 @@
     (Z, F, C or a straight line)	    (Z, F, C of een rechte lijn)
     a radius is 90°	    een straal is 90°
     add up to 180°	    zijn samen 180°
+    as high as the solid, not as the slope	    zo hoog als het lichaam, niet als het vlak
+    as it is from Q	    als van Q
     folder, then eject. Open My files	    "My files", werp uit. Open My files
     the "My files" folder	    de map "My files"
+    the perpendicular bisector of PQ	    de middelloodlijn van PQ
    through (%s, 0), (0, %s)	   door (%s, 0), (0, %s)
+  %s to %s is %s part%s: %s÷%s×%s=%s	  %1 naar %2 is %3 deel/delen: %5÷%6×%7=%8
   (nothing to simplify)	  (niets te vereenvoudigen)
   =%s minutes	  =%s minuten
   Venn symbols	  Vennsymbolen
@@ -85,18 +89,21 @@
  regular hexagon	 regelmatige zeshoek
  regular pentagon	 regelmatige vijfhoek
  regular polygon	 regelmatige veelhoek
+ shape	 figuur
  square	 vierkant
  swap	 wissel
  when	 als
  x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA counts 0 as a natural number	 x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA telt 0 als natuurlijk getal
  ≥ 0 (under a root)	 ≥ 0 (onder een wortel)
  ≥ 0 all the time: the extension never gets less	 ≥ 0 de hele tijd: de uitrekking wordt nooit kleiner
+!%s is taken as the radius. If it is the diameter, type half of it	!%s geldt als de straal. Is het de diameter, typ dan de helft
 !%s taken as: dominant feature, AA or Aa	!%s genomen als: dominant kenmerk, AA of Aa
 !%s taken as: recessive feature, aa	!%s genomen als: recessief kenmerk, aa
 !Angle with the base: of the line from %s	!Hoek met grondvlak: van de lijn vanuit %s
 !As ABCDE: diameter AC; AD and BC meet at E	!Als ABCDE: diameter AC; AD en BC snijden in E
 !Check the %s: %s=%s %s	!Controleer %s: %s=%s %s
 !Check the values: %s	!Controleer de waarden: %s
+!From %d corner%s: right if the shape has not turned, flipped or changed size	!Uit %1 hoekpunt(en): juist als de figuur niet gedraaid, omgeklapt of van grootte veranderd is
 !Lengths as in %s. 1 litre=1000 cm³=0.001 m³	!Lengten zoals in %s. 1 liter=1000 cm³=0.001 m³
 !Of the whole formula, not of one ion	!Van de hele formule, niet van één ion
 !One point fits more than one: turned over is a reflection, the same way up a translation	!Eén punt past bij meer: omgeklapt is een spiegeling, zelfde stand een verschuiving
@@ -111,16 +118,20 @@
 !You typed: %s=%s°	!U typte: %s=%s°
 !Your angle: outside the circle, between a side and the next one made longer	!Uw hoek: buiten de cirkel, tussen een zijde en het verlengde van de volgende
 !k=(ln N-ln N0)/t. With log₁₀ and 0.301 instead k is 1.44 times this	!k=(ln N-ln N0)/t. Met log₁₀ en 0.301 is k 1.44 keer deze
+"B is south of A and west of C": pick B from both A and C	"B ligt ten zuiden van A en ten westen van C": kies B vanuit A en C
 "Given that" X is between these:\nof those only, how likely is\nFrom<X<To (or x) above	"Gegeven dat" X hiertussen ligt: hoe\nwaarschijnlijk is dan\nVan<X<Tot (of x) hierboven
 "Given that" X is one of these,\nboth ends included: given more\nthan 2 is from 3	"Gegeven dat" X een van deze is, grenzen\ninbegrepen: meer dan 2 is vanaf\n3
 # CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n
 # CG100+ themes. Colours: #rrggbb or r,g,b\n\n# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n
 #A design	#Een ontwerp
 #A letter in a formula	#Een letter in een formule
+#A locus: all the points that fit	#Meetkundige plaats: alle punten die kloppen
 #ASCII and Unicode	#ASCII en Unicode
 #Addressing	#Adressering
 #Ages and money	#Leeftijd en geld
 #Analogue and digital	#Analoog en digitaal
+#Angle bisector	#Bissectrice
+#Angle of 60°	#Hoek van 60°
 #Area under the graph	#Oppervlakte onder de grafiek
 #Association	#Associatie
 #Asymmetric encryption	#Asymmetrische versleuteling
@@ -130,8 +141,11 @@
 #Buses	#Bussen
 #CSMA/CA with RTS/CTS	#CSMA/CA met RTS/CTS
 #Change	#Wijzigen
+#Circle	#Cirkel
 #Class, object	#Klasse, object
 #Congruent triangles: the reasons	#Congruente driehoeken: de redenen
+#Cubes from two elevations	#Kubussen uit twee aanzichten
+#Curve of height against time	#Kromme van hoogte tegen tijd
 #Data structures	#Datastructuren
 #Decode, execute	#Decoderen, uitvoeren
 #Design	#Ontwerp
@@ -170,6 +184,8 @@
 #Parallel lines	#Evenwijdige lijnen
 #Parts of a circle	#Delen van een cirkel
 #Patterns of shapes	#Patronen van figuren
+#Perpendicular bisector of PQ	#Middelloodlijn van PQ
+#Perpendicular from a point	#Loodlijn vanuit een punt
 #Polygon	#Veelhoek
 #Polymorphism	#Polymorfie
 #Proportion	#Evenredigheid
@@ -186,6 +202,7 @@
 #Similar triangles	#Gelijkvormige driehoeken
 #Simple ciphers	#Eenvoudige versleuteling
 #Solid-state disk	#Solid-state-schijf (SSD)
+#Solid\tplan; elevation	#Lichaam\tboven; voor
 #Stored program	#Opgeslagen programma
 #Symmetric encryption	#Symmetrische versleuteling
 #System software	#Systeemsoftware
@@ -198,9 +215,11 @@
 #Two tables: always link them (key = foreign key)	#Twee tabellen: koppel ze altijd (sleutel = vreemde sleutel)
 #Type of carbon\tδ / ppm	#Soort koolstof\tδ / ppm
 #Type of proton\tδ / ppm	#Soort proton\tδ / ppm
+#Water in at a steady rate	#Water met constant debiet
 #What goes wrong with floating point	#Wat er misgaat met drijvende komma
 #Where it meets the y-axis	#Waar die de y-as snijdt
 #Whole numbers (integers)	#Gehele getallen
+#Widths	#Afmetingen
 #Wireless security	#Draadloze beveiliging
 #Words	#Woorden
 #sin, cos, tan (degrees)	#sin, cos, tan (graden)
@@ -332,6 +351,7 @@
 %s = ⑥0: no, ⑥1 would not be above 0, and it has no log	%s = ⑥0: nee, ⑥1 zou niet boven 0 zijn, en heeft geen log
 %s > %s kPa: out of the first, into the other	%s > %s kPa: uit de eerste, naar de andere
 %s AND the mask = %s	%s AND het masker = %s
+%s a parallelogram	%s een parallellogram
 %s about %s	%s om %s
 %s above i	%s boven i
 %s acute=	%s scherp=
@@ -342,6 +362,7 @@
 %s and %s are different	%s en %s zijn verschillend
 %s and %s are not one angle	%s en %s zijn niet één hoek
 %s and %s are not one side	%s en %s zijn niet één zijde
+%s and %s are not the same vector	%s en %s zijn niet dezelfde vector
 %s and %s have no common factor, so there is one answer mod %s (Chinese remainder theorem)	%s en %s hebben geen gemeenschappelijke factor, dus er is één antwoord mod %s (Chinese reststelling)
 %s and %s have the common factor %s: no power is 1, so no order	%s en %s hebben factor %s gemeen: geen macht is 1, dus geen orde
 %s and %s may be swapped	%s en %s mogen verwisseld worden
@@ -387,6 +408,7 @@
 %s evidence at the %s% level to suggest 	%s bewijs op niveau %s% voor 
 %s evidence to suggest	%s bewijs voor
 %s exactly	%s exact
+%s factor, %s to %s: %s	Factor, %s, %s naar %s: %s
 %s failure%s, then a success:	Mislukkingen: %1, dan een succes:
 %s failures, then a success	%s mislukkingen, dan een succes
 %s failures, then a success: %s^%s×%s	%s mislukkingen, dan een succes: %s^%s×%s
@@ -421,6 +443,7 @@
 %s independent: %s×%s=%s	%s onafhankelijk: %s×%s=%s
 %s is %s the critical value (%s %s %s)	%s is %s de kritieke waarde (%s %s %s)
 %s is %s the interval	%s ligt %s het interval
+%s is %s times as long as %s	%s is %s keer zo lang als %s
 %s is %s when	%s is %s als
 %s is a diameter	%s is een middellijn
 %s is a diameter of circle ABC	%s is een middellijn van cirkel ABC
@@ -437,6 +460,8 @@
 %s is neutral: 0	%s is neutraal: 0
 %s is not %s, so the statement is false	%s is niet %s, dus de bewering is onjuist
 %s is not a gas: it is not counted	%s is geen gas: telt niet mee
+%s is not a multiple of %s: not parallel	%s is geen veelvoud van %s: niet evenwijdig
+%s is not a multiple of %s: not parallel to %s	%s is geen veelvoud van %s: niet evenwijdig met %s
 %s is not enough, so %s whole ones are needed	%s is niet genoeg, dus %s hele zijn nodig
 %s is not equal to %s, so there is no stable solution	%s is niet gelijk aan %s, dus er is geen stabiele oplossing
 %s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s ligt niet in het interval (het ligt %s), dus het interval wijst erop dat %s niet klopt: het gemiddelde lijkt %s te zijn.
@@ -495,6 +520,7 @@
 %s to %s: triangle %s×%s÷2=%s	%s tot %s: driehoek %s×%s÷2=%s
 %s to the ceiling	%s met het plafond
 %s to the horizontal	%s met de horizontaal
+%s top, %s bottom	%s boven, %s onder
 %s total: %s	%s totaal: %s
 %s triangles, each %s	%s driehoeken, elk %s
 %s turns at x=%s, so two x give the same value: it has no inverse	%s heeft een top bij x=%s, dus twee x geven dezelfde waarde: geen inverse
@@ -532,6 +558,7 @@
 %s+%s=%s parts, 1 part=180÷%s=%s°	%s+%s=%s delen, 1 deel=180÷%s=%s°
 %s, %s only=%s	Alleen %s, %s=%s
 %s, %s, %s, ... (down)	%s, %s, %s, ... (omlaag)
+%s, 1st shape	%s, 1e figuur
 %s, acute	%s, scherp
 %s, angle with %s=	%s, hoek met %s=
 %s, as required	%s, zoals gevraagd
@@ -542,6 +569,8 @@
 %s, obtuse	%s, stomp
 %s, prime	%s, priem
 %s, reflex	%s, inspringend
+%s, shape %s	%s, figuur %s
+%s, shape %s: %s×(%s)%s=%s	%s, figuur %s: %s×(%s)%s=%s
 %s, tangent at %s	%s, raaklijn in %s
 %s, through %s:	%s, door %s:
 %s-axis	%s-as
@@ -558,12 +587,15 @@
 %s: %s line %s	%1: %2 lijn %3
 %s: %s must be	%s: %s moet zijn
 %s: %s on each side	%s: %s aan elke kant
+%s: %s to %s is %s-%s=%s, %s part%s	%1: %2 naar %3 is %4-%5=%6, %7 deel/delen
 %s: %s to meet the aim	%s: %s om het doel te halen
 %s: 0 (nothing before it)	%s: 0 (niets ervoor)
 %s: along %s	%s: langs %s
 %s: centre (0, 0)	%s: middelpunt (0, 0)
 %s: from %s to x, a change of %s	%s: van %s naar x, een verandering van %s
+%s: from the centre %s in x, %s in y; %s: %s and %s; image %s	%s: vanaf het midden %s in x, %s in y; %s: %s en %s; beeld %s
 %s: greater than, exceeds	%s: groter dan, boven
+%s: its ratio is two numbers	%s: de verhouding is twee getallen
 %s: largest of %s = %s	%s: grootste van %s = %s
 %s: less than	%s: kleiner dan
 %s: mass %s at (%s)	%s: massa %s in (%s)
@@ -573,11 +605,13 @@
 %s: reflection, line through %s	%s: spiegeling, lijn door %s
 %s: reflection, line through %s and %s	%s: spiegeling, lijn door %s en %s
 %s: reflection, middles of %s and %s	%s: spiegeling, middens van %s en %s
+%s: scale factor %s to %s=%s÷%s=%s	%s: schaalfactor %s naar %s=%s÷%s=%s
 %s: smallest of %s = %s	%s: kleinste van %s = %s
 %s: tan = ⑥0÷⑥1, angle with %s = ⑥2°C	%s: tan = ⑥0÷⑥1, hoek met %s = ⑥2°C
 %s: tan of its angle=	%s: tan van de hoek=
 %s: tan(angle with %s) = ⑥0	%s: tan(hoek met %s) = ⑥0
 %s: they add up to %s	%s: samen zijn ze %s
+%s: two different values	%s: twee verschillende waarden
 %s:List%d	%s:Lijst%d
 %s; check 	%s; controleer 
 %s<%s: the 2nd line has the greater gradient	%s<%s: de 2e lijn heeft de grootste helling
@@ -595,9 +629,14 @@
 %s=%s to the nearest whole number	%s=%s afgerond op een geheel getal
 %s=%s typed, but the	%s=%s getypt, maar de
 %s=%s when t=%s	%s=%s als t=%s
+%s=%s(%s), a multiple of %s: parallel to it	%s=%s(%s), een veelvoud van %s: evenwijdig ermee
+%s=%s(%s)=%s, a multiple: %s and %s are parallel	%s=%s(%s)=%s, een veelvoud: %s en %s zijn evenwijdig
 %s=%s: Lft=%s, Rgt=%s, Lft%sRgt	%s=%s: L=%s, R=%s, L%sR
+%s=%s: parallel and the same length, so it is a parallelogram	%s=%s: evenwijdig en even lang, dus het is een parallellogram
 %s=%s; %s when %s=%s	%s=%s; %s als %s=%s
+%s=%s=%s: opposite sides of a parallelogram	%s=%s=%s: overstaande zijden van een parallellogram
 %s=%s°C (acute) or 180°C-%s°C=%s°C (obtuse)	%s=%s°C (scherp) of 180°C-%s°C=%s°C (stomp)
+%s=%s×%s, a multiple, so %s and %s are parallel	%s=%s×%s, een veelvoud, dus %s en %s zijn evenwijdig
 %s=0: that fraction is not there	%s=0: die breuk is er niet
 %s=cube root of %s=%s	%s=derdemachtswortel van %s=%s
 %s>%s: the 1st line has the greater gradient	%s>%s: de 1e lijn heeft de grootste helling
@@ -615,6 +654,8 @@
 %s°C from i	%s°C vanaf i
 %s×%s = %s = %s×%s + 1, so multiply by %s	%s×%s = %s = %s×%s + 1, dus vermenigvuldig met %s
 %s×each probability	%s×elke kans
+%s÷%s=%s, round up: %s	%s÷%s=%s, naar boven afronden: %s
+%s÷%s=%s, so %s whole boxes	%s÷%s=%s, dus %s hele dozen
 %s÷2ₙ < %s: 2ₙ > %s, n > %s, so %d steps	%s÷2ₙ < %s: 2ₙ > %s, n > %s, dus %d stappen
 %sμ%s: %s first	%sμ%s: %s eerst
 %sₙ is in CATALOG > Recursion	%sₙ staat in CATALOG > Recursie
@@ -1068,10 +1109,12 @@
 (the root more than 0)	(de wortel groter dan 0)
 (the same as u.(v×w) and as the determinant with rows u, v, w)	(gelijk aan u.(v×w) en aan de determinant met rijen u, v, w)
 (the same unit)	(dezelfde eenheid)
+(the shared side)	(de gedeelde zijde)
 (the totals typed are left out)	(de getypte totalen tellen niet mee)
 (the true value is %s)	(de echte waarde is %s)
 (the volume cancels)	(het volume valt weg)
 (the weight is m×9.8. On a slope type mg sinα in Other force)	(het gewicht is m×9.8. Typ op een helling mg sinα bij Andere kracht)
+(then x is found)	(dan wordt x gevonden)
 (there may be an even number)	(er kan een even aantal zijn)
 (to compare)	(om te vergelijken)
 (to find a letter)	(om een letter te vinden)
@@ -1112,6 +1155,7 @@
 (x*y)*z = x*(y*z) for every three: associative	(x*y)*z = x*(y*z) voor elk drietal: associatief
 (x,y) or (x,y,z) of the mass, or\nof its centre or flat end	(x,y) of (x,y,z) van de massa, of van\nhet midden of platte eind
 (x,y)*(u,v) = (x+u, y+v), each place with its own mod	(x,y)*(u,v) = (x+u, y+v), elke plaats met een eigen mod
+(x=2: only if two)	(x=2: alleen als er twee zijn)
 (x=g(x): type g(x))	(x=g(x): typ g(x))
 (y = ⑥0 is the asymptote: never reached)	(y = ⑥0 is de asymptoot: nooit bereikt)
 (y' = 0 when y = ⑥0: it gets no greater)	(y' = 0 als y = ⑥0: groter wordt het niet)
@@ -1175,6 +1219,8 @@
 -1<r<1, so it converges	-1<r<1, dus convergeert
 -1<r<1, so the series converges	-1<r<1, dus de reeks convergeert
 -f(x): reflection in the x-axis (y × -1)	-f(x): spiegeling in de x-as (y × -1)
+-x and -y	-x en -y
+-y and x	-y en x
 . If the points lie close to the line, it is reliable	. Als de punten dicht bij de lijn liggen, is het betrouwbaar
 ... %d in all	... %d in totaal
 ... and more	... en meer
@@ -1221,11 +1267,16 @@
 0=%s²+2(−%s)s, s=%s m above the start	0=%s²+2(−%s)s, s=%s m boven het begin
 1 (certain)	1 (zeker)
 1 (no dimensions)	1 (dimensieloos)
+1 Compasses wider than half of PQ	1 Passer wijder dan de helft van PQ
 1 Hour	1 uur
 1 Move each angle into the triangle	1 Breng elke hoek in de driehoek
+1 Point on it: cut the line twice	1 Punt erop: snijd de lijn twee keer
+1 Point on the corner: cut both lines	1 Punt op het hoekpunt: snijd beide lijnen
 1 SD is given: \xe5\xbe2 SD has over 95 % of the data	1 SD is gegeven: \xe5\xbe2 SD bevat meer dan 95 % van de gegevens
 1 a power law  2 exponential	1 machtsverband  2 exponentieel
 1 changed 2 decreased 3 increased	1 anders 2 kleiner 3 groter
+1 cm represents %s cm=%s m	1 cm stelt %s cm=%s m voor
+1 cm represents %s÷%s=%s %s	1 cm stelt %s÷%s=%s %s voor
 1 failure, then a success	1 mislukking, dan een succes
 1 for the smallest value	1 voor de kleinste waarde
 1 g dm⁻³ is 1000 ppm (parts per million); 1 % is 10 g dm⁻³	1 g dm⁻³ is 1000 ppm (delen per miljoen); 1 % is 10 g dm⁻³
@@ -1272,6 +1323,7 @@
 1st is more by	1e is meer met
 1st is more than 2nd by	1e is meer dan 2e met
 1st line	1e lijn
+1st mirror line	1e spiegelas
 1st root	1e wortel
 1st term	1e term
 1st triangle	1e driehoek
@@ -1282,7 +1334,10 @@
 1÷4: second order (mid-point, trapezium rule, central difference)	1÷4: tweede orde (middelpuntsregel, trapeziumregel, centrale differentie)
 1÷cos²α = 1+tan²α and 2×⑥0÷⑥1 = ⑥2	1÷cos²α = 1+tan²α en 2×⑥0÷⑥1 = ⑥2
 2 (empty: none)	2 (leeg: geen)
+2 Bisect between the two cuts	2 Middelloodlijn tussen de twee sneden
 2 Hours	2 uur
+2 Point on P: an arc above, an arc below	2 Punt op P: een boog boven, een boog onder
+2 Same width from each cut: two arcs	2 Zelfde wijdte vanaf elke snede: twee bogen
 2 Two of its angles are equal	2 Twee hoeken ervan zijn gelijk
 2 bits or more	2 of meer bits nodig
 2 categories or more, a row each	2 of meer categorieën, elk een rij
@@ -1315,6 +1370,7 @@
 2nd known x	2e bekende x
 2nd known x: when the mean and\nthe SD are both to be found	2e bekende x: als gemiddelde en\nst.afw. beide gezocht zijn
 2nd line, no fractions	2e lijn, zonder breuken
+2nd mirror line	2e spiegelas
 2nd model A	2e model A
 2nd model k	2e model k
 2nd model: when the two are equal,\ne.g. y=500e^(1.4kx): A is 500 and\nk is 1.4K (K: the first one's k)	2e model: als de twee gelijk zijn,\nbijv. y=500e^(1.4kx): A is 500 en\nk is 1.4K (K: de k van het eerste)
@@ -1334,7 +1390,9 @@
 2×a whole number is even	2×een geheel getal is even
 2×a whole number, add 1, is odd	2×een geheel getal, plus 1, is oneven
 3 (empty: none)	3 (leeg: geen)
+3 A line from the corner to where they meet	3 Een lijn van het hoekpunt naar hun snijpunt
 3 Hours	3 uur
+3 Same width, point on Q: cross both arcs	3 Zelfde wijdte, punt op Q: snijd beide bogen
 3 So it is isosceles	3 Dus is die gelijkbenig
 3 angles\tonly similar	3 hoeken\talleen gelijkvormig
 3 bases code for 1 amino acid	3 basen coderen voor 1 aminozuur
@@ -1371,8 +1429,11 @@
 3D Lines and Planes	Lijnen en vlakken in 3D
 3D Plane  3D Graph	3D-vlak  3D-grafiek
 3D Sphere  3D Graph	3D-bol  3D-grafiek
+3a-2b: 3 and -2 in How many; just a is 1	3a-2b: 3 en -2 bij Hoeveel; alleen a is 1
 3rd term	3e term
 3rd value	3e waarde
+4 Ruler: a line through the two crossings	4 Liniaal: een lijn door de twee snijpunten
+4 edges of each length: a+b+length=%s÷4=%s	4 ribben van elke lengte: a+b+lengte=%s÷4=%s
 4 sides	4 zijden
 4. B decrypts with B's private key, the signature with A's public key	4. B ontsleutelt met de privésleutel van B, de handtekening met de openbare sleutel van A
 4. The access point answers Clear to Send (CTS); the others hear it and wait	4. Het accesspoint antwoordt Clear to Send (CTS); de anderen horen het en wachten
@@ -1390,6 +1451,7 @@
 550 plants, 20000 seeds from each, 0.77 mg a seed, 79 % viable	550 planten, elk 20000 zaden, 0.77 mg per zaad, 79 % kiemkrachtig
 6 apart: A gap apart, 6	6 uit elkaar: Met een tussenafstand, 6
 6 custom themes at most	maximaal 6 eigen thema's
+6 faces, 3 pairs	6 vlakken, 3 paren
 6 then the fraction key gives 6 over an empty box, as on Casio	6 en dan de breuktoets geeft 6 boven een leeg vakje, zoals bij Casio
 6. The receiver sends an acknowledgement (ACK)	6. De ontvanger stuurt een bevestiging (ACK)
 7. No CTS or no ACK in time: wait a random time and start again	7. Geen CTS of geen ACK op tijd: wacht een willekeurige tijd en begin opnieuw
@@ -1397,6 +1459,8 @@
 9.8 and is taken as constant	9.8 en wordt constant genomen
 9.8 unless the question gives another value	9.8, tenzij de vraag een andere waarde geeft
 9.8|9.81|In terms of g|10	9.8|9.81|Uitgedrukt in g|10
+90° anticlockwise	90° linksom
+90° clockwise	90° rechtsom
 95% of the intervals found this way contain the population mean	95% van de zo gevonden intervallen bevat het populatiegemiddelde
 : %s must be a whole number, at least %d	: %s moet een geheel getal zijn, minstens %d
 : + then -, a maximum	: + dan -, een maximum
@@ -1494,6 +1558,8 @@ A and B: impossible, 0	A en B: onmogelijk, 0
 A and C only	Alleen A en C
 A and a show	A en a zichtbaar
 A base from 2 to 36	Een grondtal van 2 tot 36
+A base, and heights or slants of both cones	Een grondvlak, en hoogten of schuine hoogten van beide kegels
+A bearing is measured clockwise from north, with three figures	Een koershoek meet u met de klok mee vanaf noord, met drie cijfers
 A before	A ervoor
 A better estimate	Een betere schatting
 A better mechanics model	Een beter mechanicamodel
@@ -1511,6 +1577,7 @@ A charge: ^ then 2- (Cr₂O\xe5\xd7²⁻ is Cr2O7^2-)	Een lading: ^ dan 2- (Cr�
 A charge: ^ then 2- (SO₄²⁻ is SO4^2-)	Een lading: ^ dan 2- (SO₄²⁻ is SO4^2-)
 A check counts the 1s again: wrong count = an error (two flipped bits are not seen)	De enen worden opnieuw geteld: klopt het niet = een fout (twee omgekeerde bits vallen niet op)
 A circle	Een cirkel
+A circle has no straight side to share	Een cirkel heeft geen rechte zijde om te delen
 A circle that is cut once is one piece; a line that is cut once is two	Een cirkel één keer geknipt is één stuk; een lijn één keer geknipt is twee
 A circle, centre ⑥0, radius ⑥1	Een cirkel, middelpunt ⑥0, straal ⑥1
 A circle, radius	Een cirkel, straal
@@ -1525,6 +1592,8 @@ A connected graph with %d vertices has %d edges or more: it isn't connected	Een 
 A connected planar graph can have these	Een samenhangende planaire graaf kan deze hebben
 A constant is all but 0: check\nFrom and the points	Een constante is bijna 0: controleer\nUit en de punten
 A constant sequence, or a limit x, has uₙ\xe5\xdb₁ = uₙ = x	Een constante rij, of een limiet x, heeft uₙ\xe5\xdb₁ = uₙ = x
+A corner and where it went, 3 of them	Een hoekpunt en waar het heen ging, 3 stuks
+A corner that does not move is invariant: in a reflection, one on the mirror line	Een hoekpunt dat niet beweegt is invariant: bij een spiegeling een punt op de as
 A correlation coefficient is from -1 to 1	Een correlatiecoëfficiënt is van -1 tot 1
 A correlation does not mean that one causes the other	Een correlatie betekent niet dat het ene het andere veroorzaakt
 A counter example: one case that fails	Een tegenvoorbeeld: één geval dat niet klopt
@@ -1560,6 +1629,7 @@ A frequency	Een frequentie
 A frequency cannot be negative	Een frequentie kan niet negatief zijn
 A frequency for each value	Een frequentie per waarde
 A frequency needs its value	Bij een frequentie hoort een waarde
+A frustum is a large cone or pyramid with a small one taken off its top	Een afgeknotte kegel of piramide is een grote waar een kleine van de top af is
 A gap apart	Met een tussenafstand
 A genotype that dies before birth: Offspring that live	Een genotype dat voor de geboorte sterft: Levende nakomelingen
 A given B: P(A	A gegeven B: P(A
@@ -1590,7 +1660,9 @@ A key is empty	Een sleutel is leeg
 A language is regular if a regular expression, or a finite state machine, describes it	Een taal is regulier als een reguliere expressie, of een eindige automaat, die beschrijft
 A larger p needs fewer tries: P(X≤%s)	Een grotere p vraagt minder pogingen: P(X≤%s)
 A larger sample (or a lower level) makes the interval narrower	Een grotere steekproef (of een lager niveau) maakt het interval smaller
+A length	Een lengte
 A length can't be negative: that x is dropped	Een lengte kan niet negatief zijn: die x valt af
+A length or an area, on the drawing or real	Een lengte of oppervlakte, op tekening of echt
 A length, a time or a speed: only the + sign	Een lengte, tijd of snelheid: alleen het + teken
 A length, area or volume: above 0	Een lengte, oppervlakte of inhoud: boven 0
 A length: above 0	Een lengte: boven 0
@@ -1663,6 +1735,8 @@ A pairs with T, C with G	A paart met T, C met G
 A parabola	Een parabool
 A parabola has no asymptotes	Een parabool heeft geen asymptoten
 A parallelogram	Een parallellogram
+A parallelogram: its four letters in order. Opposite sides are the same vector, PQ=SR. To show one: make it the last row, with nothing else to find	Een parallellogram: de vier letters op volgorde. Overstaande zijden zijn dezelfde vector, PQ=SR. Om er een aan te tonen: zet die in de laatste rij, zonder iets anders te vinden
+A parallelogram? Type its 4 letters as a row	Een parallellogram? Typ de 4 letters als rij
 A part can't be more than its flask	Een deel kan niet meer zijn dan de kolf
 A part cut out has a negative mass	Een weggesneden deel heeft een negatieve massa
 A part only: Volume titrated out of its flask, or Volume of sample used from its flask	Maar een deel: Getitreerd volume uit de kolf, of Gebruikt monstervolume uit de kolf
@@ -1670,6 +1744,8 @@ A part taken away: its corners,\n(0,0),(2,0),(2,4)	Een weggesneden deel: de hoek
 A part? Test event 1	Een deel? Gebeurtenis 1
 A pattern is not a proof: use a letter, e.g. 2n and 2n+1, so that it is every number	Een patroon is geen bewijs: gebruik een letter, bijv. 2n en 2n+1, zodat het elk getal is
 A percentage: y=ab^x or Ae^(kx)	Een percentage: y=ab^x of Ae^(kx)
+A perimeter: all 3 sides	Een omtrek: alle 3 zijden
+A perimeter: all 4 sides	Een omtrek: alle 4 zijden
 A perpendicular bisector	Een middelloodlijn
 A person or weight on it, in N	Een persoon of gewicht erop, in N
 A plane as printed: 2x+y+2z=0	Een vlak zoals gedrukt: 2x+y+2z=0
@@ -1680,6 +1756,7 @@ A point of the line is in the plane: it lies in it	Een punt van de lijn ligt in 
 A point of the region, for the\nregion it goes to: 0 for the\ninside of |z|=2	Een punt van het gebied, voor het\nbeeldgebied: 0 voor de binnenkant\nvan |z|=2
 A point on Line 1 (x = 0)	Een punt op Lijn 1 (x = 0)
 A point on Line 1 (y = 0)	Een punt op Lijn 1 (y = 0)
+A point on a line: three letters and the ratio. OM : MR=2 : 3 is OMR, 2, 3; a midpoint is 1, 1	Een punt op een lijn: drie letters en de verhouding. OM : MR=2 : 3 is OMR, 2, 3; een midden is 1, 1
 A point on both	Een punt op beide
 A point on it finds %s	Een punt erop vindt %s
 A point on its own (outlier)	Een punt apart (uitschieter)
@@ -1708,16 +1785,20 @@ A proof from a few cases	Een bewijs uit een paar gevallen
 A quadratic in U	Kwadratisch in U
 A quadratic in tan α. Real roots when b²-4ac ≥ 0	Kwadratisch in tan α. Reële wortels als b²-4ac ≥ 0
 A quadratic in x, e.g. x²-6x+k=0	Een kwadratische in x: x²-6x+k=0
+A quadrilateral's angles in order round the shape	De hoeken van een vierhoek, op volgorde rond de figuur
 A quartic in U	Vierdegraads in U
 A random sample	Een aselecte steekproef
 A random sample of ___	Een aselecte steekproef van ___
 A random sample of pairs	Een aselecte steekproef van paren
 A ratio must be more than 0	Een verhouding moet meer dan 0 zijn
 A ratio needs two rows or more	Een verhouding vraagt twee of meer rijen
+A ratio of lengths 1 : 3 : 6 may be typed as lengths	Een verhouding van lengten 1 : 3 : 6 mag als lengten getypt worden
 A reactant's start empty: found from what was made of a product (its start 0)	Begin van een beginstof leeg: gevonden uit wat van een product gemaakt is (begin 0)
 A reading of 9 on a log₁₀ scale is 10⁹	Een aflezing van 9 op een log₁₀-schaal is 10⁹
 A receiver works the same sum: a different digit = an error	De ontvanger doet dezelfde som: een ander cijfer = een fout
+A rectangle in a circle: its diagonal is the diameter (Right-Angled Triangle)	Een rechthoek in een cirkel: de diagonaal is de diameter (Rechthoekige driehoek)
 A region can't be negative	Een gebied kan niet negatief zijn
+A region to shade: Loci, Constructions	Een gebied arceren: Meetk. plaatsen, constructies
 A relation for each thing that has details of its own, with its key. One-to-many: the key of the one goes in the many as a foreign key. Many-to-many: a relation in between with both keys, together its primary key	Een relatie voor elk ding met eigen gegevens, met een sleutel. Eén-op-veel: de sleutel van de één gaat als vreemde sleutel naar de veel. Veel-op-veel: een relatie ertussen met beide sleutels, samen de primaire sleutel
 A resistance or mass comes out\nbelow 0: check a and T	Een weerstand of massa komt\nonder 0 uit: controleer a en T
 A respirometer with KOH: the oxygen taken in	Een respirometer met KOH: de opgenomen zuurstof
@@ -1728,13 +1809,18 @@ A root of a negative, a division by 0, or too big	Een wortel van een negatief ge
 A rough table: the coefficient\nof friction	Een ruwe tafel: de\nwrijvingscoëfficiënt
 A row adds up to 0	Een rij is samen 0
 A row for each angle: 2x+15 is 2 and 15	Een rij per hoek: 2x+15 is 2 en 15
+A row for each angle: 2x+15 is 2 and 15; a plain 70 is only a Number; an angle you want is 1 in Number of x	Een rij per hoek: 2x+15 is 2 en 15; een gewone 70 is alleen een Getal; een gezochte hoek is 1 bij Aantal x
 A row for each category	Een rij per categorie
 A row for each solution, the lowest concentration first	Een rij per oplossing, de laagste concentratie eerst
+A row for each vector given: OA is 1 in a	Een rij per gegeven vector: OA is 1 bij a
+A row for each vector given: OA, 1 in a	Een rij per gegeven vector: OA, 1 bij a
 A row has a % or a ratio, not both	Een rij heeft een % of een verhouding, niet beide
 A row has no element	Een rij heeft geen element
 A row of a matrix ends with ]	Een rij van een matrix eindigt met ]
 A row or a column is all 0	Een rij of kolom is helemaal 0
 A row or column number is a whole number	Een rij- of kolomnummer is een geheel getal
+A row with letters and no numbers is what you want: MT. Three letters: are they in a straight line?	Een rij met letters en zonder getallen is wat u zoekt: MT. Drie letters: liggen ze op één lijn?
+A row with the two letters you want, no numbers	Een rij met de twee gezochte letters, zonder getallen
 A row: 2 to 10 numbers	Een rij: 2 tot 10 getallen
 A rule that uses its own name is recursive: that is how BNF says any number of times. It can count matching brackets, which no regular expression can	Een regel die de eigen naam gebruikt is recursief: zo zegt BNF een willekeurig aantal keer. Die kan bijpassende haakjes tellen, wat geen reguliere expressie kan
 A ruler with mm marks: \xe5\xbe1 mm for a length, or what the question says	Een liniaal met mm-streepjes: \xe5\xbe1 mm voor een lengte, of wat de vraag zegt
@@ -1745,17 +1831,22 @@ A second estimator, to compare	Een tweede schatter, ter vergelijking
 A second factor, if one is\ngiven	Een tweede factor, indien\ngegeven
 A second string: its angle with\nthe vertical (level: 90)	Een tweede koord: de hoek met de\nverticaal (horizontaal: 90)
 A sends to B: encrypt with B's public key, decrypt with B's private key	A stuurt naar B: versleutel met de openbare sleutel van B, ontsleutel met de privésleutel van B
+A set distance from P\tcircle, centre P	Vaste afstand van P\tcirkel, middelpunt P
 A shape cut out: 1st is more by the area left	Een uitgesneden figuur: 1e is meer met de overgebleven oppervlakte
+A shape has no row in common with another	Een figuur heeft geen rij gemeen met een andere
+A shared side is inside: take it from both shapes	Een gedeelde zijde ligt binnen: haal die van beide figuren af
 A sheaf (one line)	Een waaier (één lijn)
 A sheaf (they share a line) needs ⑥0 = 0	Een waaier (een gemeenschappelijke lijn) vraagt ⑥0 = 0
 A shorter name, please	Een kortere naam, a.u.b.
 A shows	A zichtbaar
 A side with the angle facing it, and one more	Een zijde met de hoek ertegenover, en nog één
+A side would be 0 or less	Een zijde zou 0 of minder zijn
 A sign: the sample's mean and variance are close	Een teken: gemiddelde en variantie van de steekproef liggen dicht bij elkaar
 A signal to the processor that something needs its attention now, so the program that is running is suspended	Een signaal aan de processor dat iets nu aandacht vraagt, dus het lopende programma wordt onderbroken
 A simple graph with these degrees (there may be others, connected or not)	Een enkelvoudige graaf met deze graden (er kunnen andere zijn, samenhangend of niet)
 A simple planar graph has e ≤ 3v - 6 = %d, this has %d	Een enkelvoudige planaire graaf heeft e ≤ 3v - 6 = %d, deze heeft %d
 A simple random sample of that size from each stratum	Uit elk stratum een enkelvoudige aselecte steekproef van die omvang
+A slope seen from the side: a rectangle	Een schuin vlak van opzij: een rechthoek
 A small change	Een kleine verandering
 A smaller p needs more tries: P(X≥%s)	Een kleinere p vraagt meer pogingen: P(X≥%s)
 A smooth hinge	Een glad scharnier
@@ -1805,6 +1896,7 @@ A test's result ends with H0, H1 and the conclusion in words	Het resultaat van e
 A time	Een tijd
 A time in s	Een tijd in s
 A time on the graph	Een tijd in de grafiek
+A to B, then B to C, each with its distance and bearing; due north is 0	A naar B, dan B naar C, elk met afstand en koershoek; pal noord is 0
 A to B: bearing	A naar B: koershoek
 A to B: distance	A naar B: afstand
 A to where they meet	A tot het snijpunt
@@ -1843,6 +1935,8 @@ A vector of length k that way: k times it	Een vector van lengte k die kant op: k
 A vector, or two of the angles	Een vector, of twee van de hoeken
 A vector: like 3i+4j or (3,4)	Een vector: zoals 3i+4j of (3,4)
 A velocity of 0 has no direction	Een snelheid van 0 heeft geen richting
+A volume in terms of π: type 120π	Een volume in π: typ 120π
+A volume may be typed as it is worked out: 6³, or 120π	Een volume mag als berekening: 6³, of 120π
 A volume must be more than 0	Een volume moet meer dan 0 zijn
 A weak base's pH needs its own Ka	De pH van een zwakke base heeft een eigen Ka nodig
 A weight hung on it, in N or 2G	Een gewicht eraan, in N of 2G
@@ -1868,6 +1962,7 @@ A's speed, or a letter: U	De snelheid van A, of een letter: U
 A, B and C	A, B en C
 A, B and C are in a line	A, B en C liggen op één lijn
 A, B and C are on one line	A, B en C liggen op één lijn
+A, B and C in order along the line. Leave empty the point you want: C is beyond B	A, B en C op volgorde langs de lijn. Laat het gezochte punt leeg: C ligt voorbij B
 A, B, C are in a straight line	A, B, C liggen op één lijn
 A, B, C, D: parallelogram,\nrhombus, trapezium?	A, B, C, D: parallellogram,\nruit, trapezium?
 A, B, C, D: position vectors (a\nletter if not given)	A, B, C, D: plaatsvectoren (een letter\nals niet gegeven)
@@ -1880,6 +1975,7 @@ A, B: points, each x, y, z\n(z empty: in 2D)	A, B: punten, elk x, y, z\n(z leeg:
 A, B: the ends of the line,\neach x, y, z (z empty: in 2D)	A, B: de eindpunten van de lijn,\nelk x, y, z (z leeg: in 2D)
 A, B: the two points, each\nx, y, z (z empty: in 2D)	A, B: de twee punten, elk\nx, y, z (z leeg: in 2D)
 A, across the ramp: R = mA g cos %s = ⑥0	A, loodrecht op de helling: R = mA g cos %s = ⑥0
+A, first	A, eerste
 A- is AA or Aa, B- is BB or Bb: they show the dominant phenotype	A- is AA of Aa, B- is BB of Bb: ze tonen het dominante fenotype
 A- is AA or Aa: they show the dominant phenotype	A- is AA of Aa: ze tonen het dominante fenotype
 A-level Maths	A-level wiskunde
@@ -1899,6 +1995,7 @@ A=%s (stored)	A=%s (opgeslagen)
 AA does not live	AA leeft niet
 AA, homozygous: p²	AA, homozygoot: p²
 AAABBBBBC, or 24,24,253,7,7	AAABBBBBC, of 24,24,253,7,7
+AB : BC, 1st number	AB : BC, 1e getal
 AB = ⑥0 BC: parallel, and B is on both	AB = ⑥0 BC: evenwijdig, en B ligt op beide
 AB = ⑥0 DC, so AB and DC are parallel	AB = ⑥0 DC, dus AB en DC zijn evenwijdig
 AB = ⑥0 times the direction, so it is parallel	AB = ⑥0 keer de richting, dus evenwijdig
@@ -2091,6 +2188,7 @@ Add: everything in the middle cancels	Tel op: alles in het midden valt weg
 Add: log A + log B = log(AB)	Tel op: log A + log B = log(AB)
 Add: the terms in the middle cancel	Tel op: de termen in het midden vallen weg
 Add: −%s=%sa, a=−%s m/s²	Tel op: −%s=%sa, a=−%s m/s²
+Added	Erbij
 Added from: nth term	Opgeteld vanaf: n-de term
 Added one in it	Het toegevoegde erin
 Added to a binary search tree: from the root, left if smaller, right if not, until there is a gap	Toegevoegd aan een binaire zoekboom: vanaf de wortel, links als kleiner, anders rechts, tot er een gat is
@@ -2166,7 +2264,12 @@ All add to %s: %s=%s	Alles samen is %s: %s=%s
 All arcs: %s	Alle kanten: %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Alles bij dezelfde temperatuur en druk: volumes staan in de verhouding van de vergelijking
 All boards	Alle instanties
+All but one of the lengths and the area	Alle lengten en de oppervlakte op één na
 All digits	Alle cijfers
+All edges together	Alle ribben samen
+All edges=%sk=%s, k=%s	Alle ribben=%sk=%s, k=%s
+All edges=2×(%s+%s+%s)+3×%s=%s	Alle ribben=2×(%s+%s+%s)+3×%s=%s
+All edges=4×(%s+%s+%s)=%s	Alle ribben=4×(%s+%s+%s)=%s
 All equal to the median	Allemaal gelijk aan de mediaan
 All four hold: it is a group	Alle vier gelden: het is een groep
 All four sides are equal: a rhombus	Alle vier de zijden zijn gelijk: een ruit
@@ -2175,6 +2278,7 @@ All its angles: %s=%s°, %s=%s°, C=%s°	Alle hoeken: %s=%s°, %s=%s°, C=%s°
 All its roots real: b²-4ac ≥ 0	Alle wortels reëel: b²-4ac ≥ 0
 All kind %d, given at least one	Alle soort %d, gegeven minstens één
 All kind %d=	Alle soort %d=
+All lengths in the same unit: change them first	Alle lengten in dezelfde eenheid: reken ze eerst om
 All lines parallel	Alle lijnen evenwijdig
 All money in one unit:\n5p and 0.50 pounds: 5 and 50	Al het geld in één eenheid: 5p en\n0.50 pond: 5 en 50
 All of %s days: (%s)^%s=%s	Alle %s dagen: (%s)^%s=%s
@@ -2185,6 +2289,8 @@ All organisms, N	Alle organismen, N
 All roots real	Alle wortels reëel
 All roots real: always	Alle wortels reëel: altijd
 All roots real: never	Alle wortels reëel: nooit
+All round them	Helemaal rond
+All round: and 2 radii, 2×%s: %s	Helemaal rond: en 2 stralen, 2×%s: %s
 All sides equal: equilateral	Alle zijden gelijk: gelijkzijdig
 All terms positive	Alle termen positief
 All the C goes into CO₂, all the H into H₂O (2 in each)	Alle C gaat naar CO₂, alle H naar H₂O (2 per stuk)
@@ -2201,6 +2307,7 @@ All three sides different lengths	Alle drie de zijden verschillend
 All three sides the same length	Alle drie de zijden even lang
 All three were counted	Alle drie zijn geteld
 All tools	Alle gereedschappen
+All turned the same way, so that the most fit	Alle op dezelfde manier gedraaid, zodat de meeste passen
 All volumes at the same temperature and pressure, the water a liquid	Alle volumes bij dezelfde temperatuur en druk, het water vloeibaar
 Allele A (dominant), p	Allel A (dominant), p
 Allele A, p	Allel A, p
@@ -2293,6 +2400,8 @@ An angle: 30, or as given:\ntan(θ)=5/12	Een hoek: 30, of zoals gegeven:\ntan(θ
 An angle: 30, or as given:\ntan(θ)=5/12An angle: 30, or as given:\ntan(θ)=5/12	Een hoek: 30, of zoals gegeven:\ntan(θ)=5/12Een hoek: 30, of zoals gegeven:\ntan(θ)=5/12
 An angle: between 0 and 180	Een hoek: tussen 0 en 180
 An artificial variable is still not 0: there is no feasible solution	Een kunstmatige variabele is nog niet 0: er is geen toelaatbare oplossing
+An edge hidden behind\tdashed line	Een verborgen ribbe\tstippellijn
+An edge of the small box is too long	Een ribbe van de kleine doos is te lang
 An eigenvector for each λ	Een eigenvector bij elke λ
 An eigenvector: 1,0,3	Een eigenvector: 1,0,3
 An electron: E by itself	Een elektron: E alleen
@@ -2416,6 +2525,7 @@ Angles in a triangle add up to 180° (A, C and E)	De hoeken van een driehoek zij
 Angles in a triangle add up to 180° (the large one)	De hoeken van een driehoek zijn samen 180° (de grote)
 Angles in order round the shape	Hoeken op volgorde rond de figuur
 Angles in radians	Hoeken in radialen
+Angles in the ratio 2 : 1 are 2x and x: 2 and 1 in Number of x	Hoeken in de verhouding 2 : 1 zijn 2x en x: 2 en 1 bij Aantal x
 Angles in the same segment are equal	Omtrekshoeken op dezelfde boog zijn gelijk
 Angles of a triangle	Hoeken van een driehoek
 Angles on a straight line add up to 180°	Hoeken op een rechte lijn zijn samen 180°
@@ -2434,6 +2544,7 @@ Another force: P to find it	Een andere kracht: P om die te vinden
 Another force=%s N	Andere kracht=%s N
 Another graph	Een andere grafiek
 Another group is isomorphic to it if as many elements have each order (small groups): pair elements of the same order	Een andere groep is ermee isomorf als er evenveel elementen van elke orde zijn (kleine groepen): koppel elementen van dezelfde orde
+Another length	Een andere lengte
 Another letter is in it: fill in At t\nto find the letter	Er staat nog een letter in: vul Op t in\nom die te vinden
 Another letter: fill in Stationary at	Nog een letter: vul Stationair bij in
 Another line there? Fill in Line 2	Nog een lijn? Vul Lijn 2 in
@@ -2454,14 +2565,18 @@ Any %s from %s: %sC%s = %s	Willekeurig %s uit %s: %sC%s = %s
 Any (heights, ratio)	Vrij (hoogten, verhouding)
 Any number	Elk getal
 Any numbers	Willekeurige getallen
+Any one of the four can be found	Elk van de vier kan gevonden worden
 Any order	Elke volgorde
+Any other line, or a wedge: length and width are how far it goes along and across, height how far up	Elke andere lijn, of een wig: lengte en breedte zijn hoe ver die langs en dwars gaat, hoogte hoe ver omhoog
 Any other value: a prism (no common point)	Elke andere waarde: een prisma (geen gemeenschappelijk punt)
 Any point: (a cos θ, b sin θ)	Elk punt: (a cos θ, b sin θ)
 Any point: (a sec θ, b tan θ) or (a cosh t, b sinh t)	Elk punt: (a sec θ, b tan θ) of (a cosh t, b sinh t)
 Any point: (at², 2at)	Elk punt: (at², 2at)
 Any relation in x and y can be typed in a row: x²+y²=9, xy=4, y²=x³-x. The = is SHIFT (. With < or > from CATALOG (or TOOLS > Change Symbol) its region is shaded. Trace and Graph Solve go along the curve	Elke relatie in x en y kan in een rij: x²+y²=9, xy=4, y²=x³-x. De = is SHIFT (. Met < of > uit CATALOG (of TOOLS > Symbool wijzigen) wordt het gebied gearceerd. Traceren en Grafiek oplosser volgen de kromme
+Any three with that total will do. Different whole numbers, volume as great as can be: %d×%d×%d=%d	Elk drietal met dat totaal is goed. Verschillende gehele getallen, zo groot mogelijk volume: %d×%d×%d=%d
 Any two even	Twee willekeurig even
 Any two odd	Twee willekeurig oneven
+Any two of radius, angle, arc, area	Twee van straal, hoek, boog, oppervlakte
 Any unit, the same for all: kJ stands for kJ m⁻² year⁻¹ too	Elke eenheid, overal dezelfde: kJ staat ook voor kJ m⁻² jaar⁻¹
 Any whole numbers|Odd|Even|One odd, one even|Consecutive|Prime|Positive|Any real numbers|Consecutive odd|Consecutive even	Gehele getallen|Oneven|Even|Eén oneven, één even|Opeenvolgend|Priem|Positief|Reële getallen|Opeenvolgend oneven|Opeenvolgend even
 Anywhere, two places	Overal, twee plaatsen
@@ -2476,6 +2591,7 @@ Arc Length, Surface	Booglengte, oppervlak
 Arc and Sector	Boog en sector
 Arc length	Booglengte
 Arc of a circle	Cirkelboog
+Arc only	Alleen de boog
 Arc, Sector (Degrees)	Boog, sector (graden)
 Arc=rθ, sector=(1/2)r²θ	Boog=rθ, sector=(1/2)r²θ
 Arc\tpart of the edge	Boog\tdeel van de rand
@@ -2496,22 +2612,28 @@ Area ABC	Oppervlakte ABC
 Area Between	Oppervlakte tussen
 Area and moments	Oppervlakte en momenten
 Area and moments, second part	Oppervlakte en momenten, tweede deel
+Area factor=%s÷%s=%s	Oppervlaktefactor=%s÷%s=%s
 Area from x	Oppervlakte van x
 Area inside	Oppervlakte binnen
+Area known	Oppervlakte bekend
 Area of a Shape	Oppervlakte van een figuur
 Area of all three	Oppervlakte van alle drie
+Area of base	Oppervlakte grondvlak
 Area of card	Oppervlakte karton
 Area of each	Oppervlakte van elk
 Area of metal	Oppervlakte metaal
 Area of one loop: from r=0 to r=0	Oppervlakte van één lus: van r=0 tot r=0
 Area of sector	Oppervlakte sector
 Area of segment	Oppervlakte segment
+Area of the end	Oppervlakte doorsnede
 Area of the habitat	Oppervlakte habitat
 Area of the image	Oppervlakte beeld
 Area of the inner loop	Oppervlakte van de binnenste lus
 Area of the shape = ⑥0	Oppervlakte van de figuur = ⑥0
 Area of the whole	Oppervlakte geheel
 Area of triangle ABC	Oppervlakte van driehoek ABC
+Area on drawing	Oppervlakte op tekening
+Area on drawing (cm²)	Opp. op tekening (cm²)
 Area scale factor ⑥0	Oppervlaktefactor ⑥0
 Area to x	Oppervlakte tot x
 Area under f(x): ⑥0, so ⑥1+⑥0 = ⑥2	Oppervlakte onder f(x): ⑥0, dus ⑥1+⑥0 = ⑥2
@@ -2529,6 +2651,8 @@ Area=∫y dx: limits in t	Opp.=∫y dx: grenzen in t
 Area=①1②2②ab sin C, C is between a and b	Opp.=①1②2②ab sin C, C zit tussen a en b
 Area=①1②2②ab sin C, turned round	Opp.=①1②2②ab sin C, omgewerkt
 Areas	Oppervlakten
+Areas %s	Oppervlakten %s
+Areas (square them) %s=%s	Oppervlakten (kwadraat) %s=%s
 Areas are given	Oppervlakten gegeven
 Areas are given: fill in two of surface area, volume and ratio	Oppervlakten gegeven: vul er twee in van oppervlakte, volume en verhouding
 Areas are multiplied by	Oppervlakten worden vermenigvuldigd met
@@ -2563,6 +2687,7 @@ As characters: %s	Als tekens: %s
 As close as possible to %s%	Zo dicht mogelijk bij %s%
 As close as possible to %s% in each tail	Zo dicht mogelijk bij %s% in elke staart
 As far as it can go at that height	Zo ver mogelijk op die hoogte
+As far from two lines\tangle bisector	Even ver van twee lijnen\tbissectrice
 As good	Even goed
 As h∞0: gradient	Als h∞0: richtingscoëfficiënt
 As logarithms	Als logaritmen
@@ -2708,7 +2833,10 @@ At rest: T = mg = ⑥0	In rust: T = mg = ⑥0
 At rest: a=0	In rust: a=0
 At rest: the two strings	In rust: de twee koorden
 At rest: v=0	In rust: v=0
+At right angles	Loodrecht
+At right angles to a horizontal line: vertical	Loodrecht op een horizontale lijn: verticaal
 At right angles to a level tangent: straight up	Loodrecht op een horizontale raaklijn: verticaal
+At right angles to a vertical line: horizontal, gradient 0	Loodrecht op een verticale lijn: horizontaal, helling 0
 At right angles to an upright line: it is level	Loodrecht op een verticale lijn: die is horizontaal
 At right angles to it	Loodrecht erop
 At right angles to the force of unknown size	Loodrecht op de kracht van onbekende grootte
@@ -2737,6 +2865,7 @@ At the - electrode	Bij de - elektrode
 At the 3rd corner	In het 3e hoekpunt
 At the centre	Bij het middelpunt
 At the circumference	Op de omtrek
+At the edge: its corner is on the circle	Op de rand: het hoekpunt ligt op de cirkel
 At the end of the half-line	Aan het eind van de halve lijn
 At the end: %s	Aan het eind: %s
 At the highest point	In het hoogste punt
@@ -2798,6 +2927,7 @@ Axis log₁₀y? Then a=%s, %s=%s	As log₁₀y? Dan a=%s, %s=%s
 A⁻ in the buffer	A⁻ in de buffer
 A₄, rotations of a tetrahedron	A₄, draaiingen van een viervlak
 A∩B: A and B (both);  A∪B: A or B	A∩B: A en B (beide);  A∪B: A of B
+B (between)	B (ertussen)
 B (reactant)	B (beginstof)
 B after	B erna
 B after C	B na C
@@ -2820,6 +2950,7 @@ B is %s of A, so A is %s of B and of C's line	B ligt %s van A, dus A ligt %s van
 B is 0, so the product is 0	B is 0, dus het product is 0
 B is a proper subset of A: all of B is in A, and A has more	B is een echte deelverzameling van A: heel B zit in A, en A heeft meer
 B is in excess	B is in overmaat
+B is not between A and C	B ligt niet tussen A en C
 B is taken as pure (from air? fill in its %)	B geldt als zuiver (uit lucht? vul het % in)
 B moves to A, and the line AB becomes the tangent at A	B gaat naar A, en de lijn AB wordt de raaklijn in A
 B never reaches C	B bereikt C nooit
@@ -2834,6 +2965,7 @@ B): P(A given B)	B): P(A gegeven B)
 B)=P(A and B)÷P(B)	B)=P(A en B)÷P(B)
 B, C and D share what A leaves, in the ratio in the table	B, C en D delen wat A overlaat, in de verhouding van de tabel
 B, C, D: other kinds of item	B, C, D: andere soorten dingen
+B, middle	B, midden
 B: %s\xe5\xbe%s: from %s to %s	B: %s\xe5\xbe%s: van %s tot %s
 B: binary digits	B: binaire cijfers
 B: from ⑥0°C to ⑥1°C, it turns through ⑥2°C	B: van ⑥0°C naar ⑥1°C, draait ⑥2°C
@@ -2880,6 +3012,7 @@ Bars: %s, Total: %s	Staven: %s, Totaal: %s
 Base and height, with a comma	Basis en hoogte, met een komma
 Base angles of an isosceles triangle	Basishoeken van een gelijkbenige driehoek
 Base in the burette	Base in de buret
+Base or length	Basis of lengte
 Base pairs in a turn	Basenparen per winding
 Base pairs in all	Basenparen in totaal
 Base pairs in each	Basenparen in elk
@@ -2912,6 +3045,7 @@ Bearing of B from C	Koershoek van B vanuit C
 Bearing of C from A	Koershoek van C vanuit A
 Bearing of C from B	Koershoek van C vanuit B
 Bearing of R (clockwise from North): %s°C	Koers van R (rechtsom vanaf het noorden): %s°C
+Bearings	Koershoeken
 Before %d bytes, after %d bytes	Eerst %d bytes, daarna %d bytes
 Before t=0: not after the start	Voor t=0: niet na het begin
 Before, R² was %s N. Now it is %s N: it has changed, it is %s	Eerst was R² %s N. Nu is het %s N: veranderd, het is %s
@@ -2958,6 +3092,7 @@ Between	Tussen
 Between %s and %s	Tussen %s en %s
 Between -1 and 1	Tussen -1 en 1
 Between -1 and 1, so it converges%s	Tussen -1 en 1, dus de rij convergeert%s
+Between 0 and 1: smaller, nearer the centre	Tussen 0 en 1: kleiner, dichter bij het midden
 Between 0 and 2π: θ	Tussen 0 en 2π: θ
 Between 1÷4 and 1÷2 if h was halved: order log²(1÷%s) = %s, between first and second	Tussen 1÷4 en 1÷2 als h gehalveerd is: orde log²(1÷%s) = %s, tussen eerste en tweede
 Between a	Tussen a
@@ -3066,6 +3201,8 @@ Both distances from the origin, to the middle of the spot	Beide afstanden vanaf 
 Both empty: the general	Beide leeg: de algemene
 Both first terms, or neither	Beide eerste termen, of geen
 Both forms and E of each half-cell	Beide vormen en E van elke halfcel
+Both go through %s, so %s, %s and %s are on a straight line	Beide gaan door %s, dus %s, %s en %s liggen op één lijn
+Both have the same radius	Beide hebben dezelfde straal
 Both have the same sign: this shows nothing	Beide hebben hetzelfde teken: dit toont niets aan
 Both limits, or neither	Beide grenzen, of geen
 Both make a length 0 or negative	Beide maken een lengte 0 of negatief
@@ -3100,6 +3237,7 @@ Bottom	Noemer
 Bottom 0: x = ⑥0	Noemer 0: x = ⑥0
 Bottom 0: x = ⑥0 (never allowed)	Noemer 0: x = ⑥0 (nooit toegestaan)
 Bottom 0: ⑥0 = 0	Noemer 0: ⑥0 = 0
+Bottom ×%s: %s	Onder ×%s: %s
 Bottom' = ⑥0	Noemer' = ⑥0
 Bottom: discriminant = ⑥0, negative, so it is never 0	Noemer: discriminant = ⑥0, negatief, dus hij is nooit 0
 Bottom: ⑥0 grows without limit	Noemer: ⑥0 groeit onbegrensd
@@ -3107,6 +3245,7 @@ Bounce	Stuiten
 Bounds: %s to %s and %s to %s	Grenzen: %s tot %s en %s tot %s
 Bounds: numbers	Grenzen: getallen
 Box plot: min, Q1, Med, Q3, max	Boxplot: min, Q1, Med, Q3, max
+Boxes that fit	Dozen die passen
 Bracket	Haakjes
 Bracket 1	Haakjes 1
 Bracket 2	Haakjes 2
@@ -3171,6 +3310,7 @@ By the identities	Met de identiteiten
 By trying values: %s=%s	Door waarden te proberen: %s=%s
 By: the method the question\nasks for	Met: de methode die de vraag\nwil
 Bytecode: a compiler makes it, a virtual machine on each platform runs it, so it is portable	Bytecode: een compiler maakt het, een virtuele machine op elk platform voert het uit, dus het is overdraagbaar
+C (beyond B)	C (voorbij B)
 C : H%s, divide by the smallest, %s: %s	C : H%s, deel door het kleinste, %s: %s
 C acute	C scherp
 C and H are all of the mass: choose C and H only	C en H zijn de hele massa: kies Alleen C en H
@@ -3192,6 +3332,7 @@ C+iS Binomial Sum	Binomiale som C+iS
 C+iS Series Sum	Reekssom C+iS
 C+iS, first terms	C+iS, eerste termen
 C, H and O	C, H en O
+C, last	C, laatste
 C: a third point, for the angle\nat A and the area (empty: none)	C: een derde punt, voor de hoek\nbij A en de oppervlakte (leeg: geen)
 C: only cos is +	C: alleen cos is +
 C: the other end of CD	C: het andere eind van CD
@@ -3367,6 +3508,7 @@ Centre of mass nearer B: the weight's	Zwaartepunt dichter bij B: het moment van 
 Centre to corner = ⑥0	Middelpunt tot hoekpunt = ⑥0
 Centre, spread and shape	Centrum, spreiding en vorm
 Centre: a point, e.g. (3,-2)	Middelpunt: een punt, bijv. (3,-2)
+Centre: half way, %s	Midden: halverwege, %s
 Centre: the middle of the diameter	Middelpunt: het midden van de middellijn
 Centres	Middelpunten
 Centres apart	Tussen de middens
@@ -3442,18 +3584,26 @@ Check the angle	Controleer de hoek
 Check the angles	Controleer de hoeken
 Check the bearing	Controleer de koershoek
 Check the brackets and commas:\n%s	Controleer haakjes en komma's:\n%s
+Check the corners	Controleer de hoekpunten
 Check the curve and its ends	Controleer de kromme en de grenzen
+Check the edges	Controleer de ribben
 Check the equation and the form	Controleer de vergelijking en de vorm
 Check the equation and the points	Controleer de vergelijking en de punten
 Check the formula	Controleer de formule
 Check the formulae, charges and sides	Controleer de formules, ladingen en kanten
 Check the hypotenuse	Controleer de schuine zijde
 Check the kinetic energy lost	Controleer de verloren kinetische energie
+Check the lengths	Controleer de lengten
+Check the letters	Controleer de letters
 Check the numbers	Controleer de getallen
 Check the parts	Controleer de delen
+Check the points	Controleer de punten
 Check the points, or choose any number	Controleer de punten, of kies elk getal
 Check the population	Controleer de populatie
+Check the ratio	Controleer de verhouding
 Check the readings	Controleer de aflezingen
+Check the scale factor	Controleer de schaalfactor
+Check the sides	Controleer de zijden
 Check the sign	Controleer het teken
 Check the sign: a 1st electron affinity is -	Controleer het teken: een 1e elektronenaffiniteit is -
 Check the sign: a 2nd electron affinity is +	Controleer het teken: een 2e elektronenaffiniteit is +
@@ -3542,6 +3692,7 @@ Circle, centre O, radius	Cirkel, middelpunt O, straal
 Circle: 3 Points	Cirkel: 3 punten
 Circle: Centre, Radius	Cirkel: middelpunt, straal
 Circle: Centre, Radius, Points	Cirkel: middelpunt, straal, punten
+Circle: radius	Cirkel: straal
 Circle: the row that is an\nevent (the others: column A\nand H, the %)	Cirkel: de rij die een gebeurtenis is\n(de andere: kolom A en H, het %)
 Circular Shift Left	Rotatie links
 Circular Shift Right	Rotatie rechts
@@ -3564,11 +3715,13 @@ Clear the fraction	Werk de breuk weg
 Clear the one you want ([DEL])	Wis de gewenste ([DEL])
 Clear the other rows	Wis de andere rijen
 Clear the relative atomic mass ([DEL])	Wis de relatieve atoommassa ([DEL])
+Clear the vector you want ([DEL])	Wis de gezochte vector ([DEL])
 Clockwise from north: %s=%s°	Met de klok mee vanaf noord: %s=%s°
 Clockwise from north: %s°	Met de klok mee vanaf noord: %s°
 Close	Sluiten
 Close, so a good (reliable) model	Dichtbij, dus een goed (betrouwbaar) model
 Closed, associative, an identity, an inverse for each: a group	Gesloten, associatief, een identiteit, voor elk een inverse: een groep
+Closer to Q than to P\tQ's side of it	Dichter bij Q dan bij P\tde kant van Q
 Closest point	Dichtstbijzijnde punt
 Closest point on the line	Dichtstbijzijnde punt op de lijn
 Closest point to %s on %s:	Dichtstbijzijnde punt bij %s op %s:
@@ -3752,9 +3905,15 @@ Condition	Voorwaarde
 Conditional	Voorwaardelijk
 Conditional Probability	Voorwaardelijke kans
 Conductance quantum	Geleidingskwantum
+Cone, hemisphere	Kegel, halve bol
+Cone=total-cylinder	Kegel=totaal-cilinder
+Cone=total-hemisphere	Kegel=totaal-halve bol
+Cone\tcircle with a dot; triangle	Kegel\tcirkel met een punt; driehoek
 Confidence interval	Betrouwbaarheidsinterval
 Confidence level	Betrouwbaarheidsniveau
+Congruence Proof	Congruentie bewijzen
 Congruences, mod n	Congruenties, mod n
+Congruent shapes: give the matching side the same vector	Congruente figuren: geef de overeenkomstige zijde dezelfde vector
 Congruent, Similar	Congruent, gelijkvormig
 Conic Graphs Settings	Instellingen Con. grafiek
 Conics	Kegelsneden
@@ -3830,6 +3989,7 @@ Corner D=%s	Hoekpunt D=%s
 Corner to corner	Hoek tot hoek
 Corners	Hoekpunten
 Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Hoekpunten A, B, C, ... linksom; s: de spiegeling in de lijn door A
+Corners on the mirror line don't move: they are invariant	Hoekpunten op de spiegelas bewegen niet: ze zijn invariant
 Corners: (0,0),(4,0),(4,3)\nin order round it	Hoekpunten: (0,0),(4,0),(4,3)\nop volgorde rondom
 Correlation	Correlatie
 Correlation (PMCC)	Correlatie (Pearson)
@@ -3924,6 +4084,7 @@ Cube root of both sides	Derdemachtswortel van beide kanten
 Cube\t1, 8, 27, 64, 125	Derdemachten\t1, 8, 27, 64, 125
 Cuboid	Balk
 Cuboid or wedge	Balk of wig
+Cuboid\trectangle; rectangle	Balk\trechthoek; rechthoek
 Cumulative distribution F(x)	Verdelingsfunctie F(x)
 Cumulative distribution function	Verdelingsfunctie
 Cursor Settings	Cursorinstellingen
@@ -3951,11 +4112,18 @@ Curve: its equation as printed,\ne.g. x³-3x²-9x+5	Kromme: de vergelijking zoal
 Curve: its equation in x and y,\ne.g. x²+xy+y²=7 (y: ALPHA Y)	Kromme: de vergelijking in x en y,\nbijv. x²+xy+y²=7 (y: ALPHA Y)
 Curve: the model as printed,\nwith its letter k or its number	Kromme: het model zoals gedrukt, met de\nletter k of het getal
 Curved surface and one circle	Mantel en één cirkel
+Curved surface and the flat circle	Gebogen oppervlak en de platte cirkel
 Curved surface and two circles	Mantel en twee cirkels
+Curved surface area	Manteloppervlakte
+Curved surfaces and one circle	Gebogen oppervlakken en één cirkel
+Curved surfaces only	Alleen de gebogen oppervlakken
+Curved surfaces: %s-%s=%s	Mantels: %s-%s=%s
 Curves: y= in x only	Krommen: y= alleen in x
 Custom %d	Eigen %d
+Cut from a	Gesneden uit een
 Cut off	Weggesneden
 Cut off: at least 3 corners,\n(K,0),(4,0),(4,4)	Afgesneden: minstens 3 hoeken,\n(K,0),(4,0),(4,4)
+Cut out	Uitgesneden
 Cuts	Snijdt
 Cuts it twice	Snijdt twee keer
 Cuts x = ⑥0 at y = ⑥1 and ⑥2	Snijdt x = ⑥0 bij y = ⑥1 en ⑥2
@@ -3966,12 +4134,18 @@ Cycles of %d	Cykels van %d
 Cyclic	Cyclisch
 Cyclic quadrilateral	Koordenvierhoek
 Cyclic, sides meet	Koordenvierh., verlengd
+Cyclic, sides meet: AB and ED of ABDE meet at C: ABDEC. The angle is DBC, the ratio EAB : BCD	Koordenvierhoek, verlengd: AB en ED van ABDE snijden in C: ABDEC. De hoek is DBC, de verhouding EAB : BCD
 Cylinder in a hemisphere	Cilinder in een halve bol
 Cylinder in a sphere	Cilinder in een bol
+Cylinder, cone	Cilinder, kegel
+Cylinder, hemisphere	Cilinder, halve bol
 Cylinder, surface area known	Cilinder, oppervlakte bekend
 Cylinder, volume known	Cilinder, inhoud bekend
 Cylinder: radius r, height h; hemisphere: radius R	Cilinder: straal r, hoogte h; halve bol: straal R
 Cylinder: radius r, height h; sphere: radius R	Cilinder: straal r, hoogte h; bol: straal R
+Cylinder=total-cone	Cilinder=totaal-kegel
+Cylinder=total-hemisphere	Cilinder=totaal-halve bol
+Cylinder\tcircle; rectangle	Cilinder\tcirkel; rechthoek
 D = A total-(the others)	D = totaal van A-(de andere)
 D = R+mg sin θ, and P = Dv	D = R+mg sin θ, en P = Dv
 D = R, and P = Dv	D = R, en P = Dv
@@ -4081,6 +4255,7 @@ Density: mass in a unit volume	Dichtheid: massa per volume-eenheid
 Density: when it is not uniform,\nas printed, e.g. K(1+x)	Dichtheid: als die niet uniform is,\nzoals gedrukt, bijv. K(1+x)
 Density=mass÷volume	Dichtheid=massa÷volume
 Depth below top	Diepte onder top
+Depth of a cuboid\tvolume ÷ front area	Diepte van een balk\tvolume ÷ voorvlak
 Depth-First	Diepte-eerst
 Depth-first: as far as it goes, then back, with a stack. Use: getting through a maze	Diepte-eerst: zo ver mogelijk, dan terug, met een stapel. Gebruik: door een doolhof komen
 Depth: how far below the ceiling\n(for Lengths)	Diepte: hoe ver onder het plafond\n(bij Lengten)
@@ -4096,6 +4271,7 @@ Determinant (Letters)	Determinant (letters)
 Diagonal of base	Diagonaal grondvlak
 Diagonal of side l, h	Diagonaal zijvlak l, h
 Diameter	Middellijn
+Diameter AC: ABCDE, AD and BC meet at E, the angle is CAD	Diameter AC: ABCDE, AD en BC snijden in E, de hoek is CAD
 Diameter of tube	Diameter van de buis
 Diameter\tedge to edge through the centre	Diameter\trand tot rand door het midden
 Dictionary (Words)	Woordenboek (woorden)
@@ -4401,6 +4577,9 @@ Each bounce takes 2×(speed up)÷g: ⑥0e, ⑥0e²	Elke stuit duurt 2×(snelheid
 Each bounce: e×the speed, so e×the time, e = ⑥0	Elke stuit: e×de snelheid, dus e×de tijd, e = ⑥0
 Each bracket: like 3x+2Y	Elk haakje: zoals 3x+2Y
 Each changes by	Elk verandert met
+Each corner and where it went	Elk hoekpunt en waar het heen ging
+Each corner goes through the centre to the other side: a half turn	Elk hoekpunt gaat door het midden naar de andere kant: een halve draai
+Each corner needs its x and its y	Elk hoekpunt heeft x en y nodig
 Each corner of the graph, commas\nbetween: its times, 0,5,12; its\nspeeds, 0,8,8	Elk hoekpunt van de grafiek, met komma's:\nde tijden, 0,5,12; de snelheden,\n0,8,8
 Each corner of the graph, commas\nbetween: its times, 0,5,12; its\nvelocities, 0,8,8	Elk hoekpunt van de grafiek, met\nkomma's: de tijden, 0,5,12; de\nsnelheden, 0,8,8
 Each cycle doubles the DNA: copies=start×2ₙ	Elke cyclus verdubbelt het DNA: kopieën=begin×2ₙ
@@ -4408,6 +4587,7 @@ Each denary digit in 4 bits: %s	Elk decimaal cijfer in 4 bits: %s
 Each dilution: 1 in %s in all (1 part and 9 of water is 1 in 10)	Elke verdunning: 1 op %s in totaal (1 deel en 9 water is 1 op 10)
 Each division doubles the number: N=N(start)×2ₙ	Elke deling verdubbelt het aantal: N=N(begin)×2ₙ
 Each edge of graph 1 is then an edge of graph 2	Elke kant van graaf 1 is dan een kant van graaf 2
+Each face is a square	Elk vlak is een vierkant
 Each fact holds one piece of information, with a timestamp, never changed or deleted. Graph schema: nodes, edges, properties	Elk feit bevat één gegeven, met een tijdstempel, nooit gewijzigd of gewist. Graafschema: knopen, kanten, eigenschappen
 Each force: its parts across and up	Elke kracht: de delen opzij en omhoog
 Each force×its distance from A	Elke kracht×de afstand tot A
@@ -4431,6 +4611,7 @@ Each letter goes back %d; before A it goes on from Z	Elke letter gaat %d terug; 
 Each letter goes on %d; past Z it goes on from A	Elke letter gaat %d verder; na Z gaat het verder vanaf A
 Each location holds %d bits	Elke geheugenplaats bevat %d bits
 Each must be like 2x+3Y	Elk moet zijn zoals 2x+3Y
+Each must be more than 0	Elk moet meer dan 0 zijn
 Each of 1, 2, ..., ⑥0 has probability	Elk van 1, 2, ..., ⑥0 heeft kans
 Each one	Elk
 Each one changes by its number×x	Elk verandert met zijn getal×x
@@ -4444,6 +4625,7 @@ Each part must be longer than\nthe radius	Elk deel moet langer zijn\ndan de stra
 Each part to the power: %s	Elk deel tot de macht: %s
 Each part: how much, and its centre	Elk deel: hoeveel, en het midden ervan
 Each pass compares neighbours and swaps them if they are the wrong way round; the largest left goes to the end, so the next pass is one shorter	Elke ronde vergelijkt buren en wisselt ze als ze verkeerd om staan; de grootste gaat naar het eind, dus de volgende ronde is één korter
+Each point needs its x and its y	Elk punt heeft x en y nodig
 Each population Normal, with equal variances	Elke populatie normaal, met gelijke varianties
 Each probability is more than 0, and a log is more than 0 only for a number above 1	Elke kans is meer dan 0, en een log is alleen meer dan 0 bij een getal boven 1
 Each region	Elk gebied
@@ -4488,9 +4670,15 @@ Eccentricity e	Excentriciteit e
 Eccentricity, foci, directrices	Excentriciteit, brandpunten, richtlijnen
 Edexcel: Booklet	Edexcel: boekje
 Edge	Rand
+Edge a	Ribbe a
+Edge b	Ribbe b
+Edge c	Ribbe c
+Edge c, longest side	Ribbe c, langste zijde
 Edge of the region: put y back for that height	Rand van het gebied: vul y in voor die hoogte
 Edge taken: the upright line x=%s	Rand genomen: de verticale lijn x=%s
 Edges	Kanten
+Edges %sk, %sk, %sk	Ribben %sk, %sk, %sk
+Edges could be	Mogelijke ribben
 Edges e	Kanten e
 Edges in a Ratio	Ribben in een verhouding
 Edges: a number, or with x, y	Kanten: een getal, of met x, y
@@ -4535,6 +4723,7 @@ Empty: type here	Leeg: typ hier
 Encapsulate what varies; favour composition over inheritance; program to interfaces, not implementation	Kapsel in wat varieert; verkies compositie boven overerving; programmeer naar interfaces, niet naar implementatie
 Encrypt	Versleutelen
 End	Einde
+End (cross section)	Grondvlak (doorsnede)
 End A on	Eind A op
 End amount	Eindbedrag
 End speed	Eindsnelheid
@@ -4602,12 +4791,15 @@ Equal roots (touches)	Gelijke wortels (raakt)
 Equal roots: b²-4ac=0	Dubbele wortel: b²-4ac=0
 Equal sides	Gelijke zijden
 Equal sides: Area=①1②2②a④2②sin C, turned round	Gelijke zijden: Opp.=①1②2②a④2②sin C, omgewerkt
+Equal steps: each step is one part	Gelijke stappen: elke stap is één deel
 Equal tangents	Gelijke raaklijnen
+Equal to it	Gelijk eraan
 Equal to the printed form	Gelijk aan de gedrukte vorm
 Equal to the value given	Gelijk aan de gegeven waarde
 Equal values share the mean of their ranks	Gelijke waarden delen het gemiddelde van hun rangnummers
 Equal y	Gelijke y
 Equal, Not Shown	Gelijk, niet aangetoond
+Equal: alternate, corresponding, vertically opposite, or the base angles of an isosceles triangle	Gelijk: Z-hoeken, F-hoeken, overstaande hoeken, of de basishoeken van een gelijkbenige driehoek
 Equal: true for n=1	Gelijk: waar voor n=1
 Equally good	Even goed
 Equate the parts	Stel de componenten gelijk
@@ -4643,6 +4835,7 @@ Equations of motion: F=ma	Bewegingsvergelijkingen: F=ma
 Equations, Proof	Vergelijkingen, bewijs
 Equations: of the two curves (or\none equation to have roots),\nthe unknown letter as K	Vergelijkingen: van de twee krommen (of\néén vergelijking met wortels), de\nonbekende letter als K
 Equidistant	Even ver
+Equidistant from P and Q (as far)	Even ver van P en Q
 Equilibria	Evenwichten
 Equilibrium: R=0	Evenwicht: R=0
 Equilibrium: the force that balances	Evenwicht: de kracht die compenseert
@@ -4711,6 +4904,7 @@ Every degree is %d, even: Eulerian	Elke graad is %d, even: euleriaans
 Every degree is %d, odd: not Eulerian	Elke graad is %d, oneven: niet euleriaans
 Every division is taken to last as long, the first too	Elke deling duurt naar aanname even lang, de eerste ook
 Every duration is 0	Elke duur is 0
+Every edge you can see is a line	Elke zichtbare ribbe is een lijn
 Every element has one	Elk element heeft er een
 Every entry of the table is in the set: closed	Elk vak van de tabel zit in de verzameling: gesloten
 Every even n fits: 2, 4, 6	Elke even n past: 2, 4, 6
@@ -4725,6 +4919,7 @@ Every number halved: K becomes ③K②	Elk getal gehalveerd: K wordt ③K②
 Every number must be given	Elk getal moet gegeven zijn
 Every number ×%s: K becomes K④%s②	Elk getal ×%s: K wordt K④%s②
 Every odd n fits: 1, 3, 5	Elke oneven n past: 1, 3, 5
+Every outside side, with commas	Elke buitenzijde, met komma's
 Every pair across is joined: complete bipartite, K%d,%d	Elk paar ertussen is verbonden: volledig bipartiet, K%d,%d
 Every pair with the total %s, in both orders:	Elk paar met totaal %s, in beide volgordes:
 Every part fits: they meet at	Alles klopt: ze snijden in
@@ -4752,7 +4947,9 @@ Every value is between %s and %s: no outliers.	Elke waarde ligt tussen %s en %s:
 Every value that both sides have an answer for	Elke waarde waarvoor beide kanten bestaan
 Every value works	Elke waarde voldoet
 Every way of making the	Elke manier om te krijgen: de
+Every x is on it, or none	Elke x ligt erop, of geen
 Every x: the function takes any number	Elke x: de functie neemt elk getal
+Every y is on it, or none	Elke y ligt erop, of geen
 Everything here is extra: Casio's own keys and menus work as they always do	Dit is allemaal extra: de toetsen en menu's van Casio werken zoals altijd
 Everything in cosh	Alles in cosh
 Everything in sinh	Alles in sinh
@@ -4946,6 +5143,7 @@ Femboy Dark	Femboy donker
 Fewer	Minder
 Fewer than n separate eigenvectors: M can't be written as UDU\xe5\xca	Minder dan n aparte eigenvectoren: M is niet te schrijven als UDU\xe5\xca
 Fewest edges, connected: v - 1 = %d (a tree)	Minste kanten, samenhangend: v - 1 = %d (een boom)
+Fewest\tif cubes must share a face, an L	Minste\tals kubussen een vlak delen, een L
 Fibonacci type	type Fibonacci
 Fibonacci: add last two	Fibonacci: laatste twee op
 File In	Bestand in
@@ -5042,6 +5240,7 @@ Fill in every S	Vul elke S in
 Fill in every amount at the start	Vul elke hoeveelheid bij het begin in
 Fill in every cell (0 if there are none)	Vul elke cel in (0 als er geen zijn)
 Fill in every frequency	Vul elke frequentie in
+Fill in every number of the ratio	Vul elk getal van de verhouding in
 Fill in every reactant at the start	Vul elke beginstof bij het begin in
 Fill in every region but one\n(0 for an empty one)	Vul alle gebieden in op één na\n(0 voor een leeg)
 Fill in every row's %, or none	Vul het % van elke rij in, of geen
@@ -5064,6 +5263,8 @@ Fill in one more amount, or K	Vul nog een hoeveelheid in, of K
 Fill in one more value	Vul nog één waarde in
 Fill in one of them	Vul er één in
 Fill in one resistance (0: none)	Vul één weerstand in (0: geen)
+Fill in one row for two shapes: the scale factor follows	Vul één rij in voor twee figuren: de schaalfactor volgt daaruit
+Fill in one: radius, volume or area	Vul er één in: straal, volume of oppervlakte
 Fill in only	Vul alleen in:
 Fill in only one	Vul er maar één in
 Fill in row %d	Vul rij %d in
@@ -5089,6 +5290,7 @@ Fill in the bearing	Vul de koershoek in
 Fill in the circle's radius	Vul de straal van de cirkel in
 Fill in the concentrations and volume	Vul de concentraties en het volume in
 Fill in the concentrations, volume and Ka	Vul de concentraties, het volume en Ka in
+Fill in the corners of the shape	Vul de hoekpunten van de figuur in
 Fill in the costs	Vul de kosten in
 Fill in the curve	Vul de kromme in
 Fill in the degrees of freedom	Vul de vrijheidsgraden in
@@ -5220,6 +5422,7 @@ Fill's value is a number	De waarde van Fill is een getal
 Filled circle\tincluded: ≤ or ≥	Dicht rondje\tinbegrepen: ≤ of ≥
 Filled in (9.8 too): the times of\nthe bounces until it stops	Ingevuld (ook 9.8): de tijden van de\nstuiten tot stilstand
 Filled right up	Helemaal gevuld
+Filling a Container	Een vat vullen
 Final	Definitief
 Final / cm³	Eind / cm³
 Final must be more than initial	Eind moet meer zijn dan begin
@@ -5318,6 +5521,7 @@ First n: of the first term the\nquestion gives	Eerste n: van de eerste term die\
 First or rth Success	Eerste of r-de succes
 First order	Eerste orde
 First past %s: n=%s	Eerste voorbij %s: n=%s
+First say what that side is in each: the hypotenuse, facing the angle, or next to it	Zeg eerst wat die zijde in elk is: de schuine zijde, tegenover de hoek, of ernaast
 First slack at t	Voor het eerst slap op t
 First stage: maximise I = -(the artificial variables added up) until it is 0	Eerste fase: maximaliseer I = -(som van de kunstmatige variabelen) tot het 0 is
 First success on that try	Eerste succes bij die poging
@@ -5380,6 +5584,7 @@ Focus: ae from the centre, (⑥0, ⑥1)	Brandpunt: ae vanaf het midden, (⑥0, �
 Focus: x	Brandpunt: x
 Folders go three deep	Drie mappen diep
 Follow the arrows of the diagram: each % in turn	Volg de pijlen van het schema: elk % op zijn beurt
+Follow three points through both mirrors	Volg drie punten door beide spiegelingen
 Foot	Voetpunt
 Foot of the perpendicular	Voetpunt van de loodlijn
 For	Voor
@@ -5399,6 +5604,7 @@ For answers CG100+ can't find by itself: harder	Voor wat CG100+ zelf niet vindt:
 For any other value: one point	Voor elke andere waarde: één punt
 For any p, P(%s) = %s	Voor elke p: P(%s) = %s
 For degrees: SETTINGS, Angle, Degree	Voor graden: SETTINGS, Hoek, Graden
+For each side or angle you know is equal, pick why	Kies bij elke zijde of hoek die gelijk is waarom
 For every term to be the first one	Opdat elke term de eerste is
 For f(x)=x+3 type x+3	Voor f(x)=x+3 typt u x+3
 For large %s:	Voor grote %s:
@@ -5410,13 +5616,16 @@ For large x the fraction goes to 0: an oblique asymptote	Voor grote x gaat de br
 For large x, y→	Voor grote x, y→
 For large x: if it says what y\ndoes as x tends to infinity	Voor grote x: als er staat wat y\ndoet als x naar oneindig gaat
 For letters that are positive	Voor positieve letters
+For the edges a : b : c : d of a solid, with its volume, surface area or the total of its edges	Voor de ribben a : b : c : d van een lichaam, met volume, oppervlakte of alle ribben samen
 For the force and the energy	Voor de kracht en de energie
 For the impulse and the energy	Voor de stoot en de energie
+For the other shapes too: Straight sides	Ook voor de andere figuren: Rechte zijden
 For the point of no change: put the concentrations in order, lowest first	Voor het punt zonder verandering: zet de concentraties op volgorde, laagste eerst
 For the rest	Voor de rest
 For the whole time the mean is %s×%s = %s	Voor de hele tijd is het gemiddelde %s×%s = %s
 For the work done over a time:\nenergy to the end speed	Voor de arbeid in een tijd: energie\ntot de eindsnelheid
 For these x, the range is	Voor deze x is het bereik
+For two right-angled triangles with one side in common	Voor twee rechthoekige driehoeken met een gedeelde zijde
 For x and y together: Region of Inequalities	Voor x en y samen: Gebied van ongelijkheden
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Voor y=x④2②+bx+c. Begint die met een ander getal, typ dan ook het snijpunt met de y-as
 Force 1	Kracht 1
@@ -5570,6 +5779,7 @@ From and To, e.g. AB	Van en Naar, bijv. AB
 From and To: a letter each	Van en Naar: elk een letter
 From and To: numbers, or empty	Van en Tot: getallen, of leeg
 From and To: the values of x\nthe question gives	Van en Tot: de waarden van x\nuit de vraag
+From both ends: arcs as wide as the line	Vanaf beide einden: bogen zo wijd als de lijn
 From each	Uit elk
 From each: 2,3 for 2 men and 3\nwomen	Uit elk: 2,3 voor 2 mannen en 3\nvrouwen
 From each: that is %s together	Uit elk: dat is samen %s
@@ -5598,6 +5808,7 @@ From straight below O	Vanaf recht onder O
 From t=%s to %s: %s m%s	Van t=%s tot %s: %s m%s
 From the	Vanaf
 From the arc	Uit de boog
+From the centre to each corner, times %s	Van het midden naar elk hoekpunt, keer %s
 From the curve	Uit de kromme
 From the end back: * the best action in each state	Van het einde terug: * de beste actie in elke toestand
 From the ends back: at a chance node the expected value, at a decision node the best	Van de einden terug: bij een kansknoop de verwachtingswaarde, bij een beslisknoop de beste
@@ -5657,9 +5868,13 @@ From: the first x (lower limit)	Van: de eerste x (ondergrens)
 From: what the question gives	Uit: wat de vraag geeft
 From: where the range starts	Van: waar het interval begint
 Front a	Voorste a
+Front elevation\tfrom the front	Vooraanzicht\tvan voren
+Front elevation\twidth × height	Vooraanzicht\tbreedte × hoogte
 Front, m₁	Voor, m₁
 Front, m₁: no T pulls it back, so its acceleration goes up to %s m/s²	Voor, m₁: geen T trekt terug, dus de versnelling stijgt naar %s m/s²
+Frustum	Afgeknotte kegel
 Frustum cut from it? Subtract the volumes	Afgeknot? Trek de inhouden af
+Frustum-hemisphere	Afgeknot deel-halve bol
 Fuel: petrol or diesel; a few are electric or electric/petrol	Brandstof: benzine of diesel; enkele elektrisch of elektrisch/benzine
 Full Screen	Volledig scherm
 Full-bin: %d bins. Lower bound: %d	Volle bakken: %d bakken. Ondergrens: %d
@@ -5854,6 +6069,8 @@ Geometric: the same ratio each time	Meetkundig: steeds dezelfde verhouding
 Geometric\tmultiply by the same	Meetkundig\tmaal hetzelfde
 Geometry Settings	Instellingen Meetkunde
 Geometry, Financial	Meetkunde, Financieel
+Gets less steep\twider towards the top	Wordt minder steil\tbreder naar boven
+Gets steeper\tnarrower towards the top	Wordt steiler\tsmaller naar boven
 Gibbs Free Energy	Vrije energie van Gibbs
 Gibbs change ΔG	Gibbsverandering ΔG
 Gibbs from a Table	Gibbs uit een tabel
@@ -5867,6 +6084,7 @@ Give a 3rd term, or a term's number and value	Geef een 3e term, of nummer en waa
 Give a quadratic	Geef een kwadratische vorm
 Give a sin x + b cos x	Geef a sin x + b cos x
 Give a sin(x) + b cos(x)	Geef a sin(x) + b cos(x)
+Give a third corner	Geef een derde hoekpunt
 Give an angle with x in it	Geef een hoek met x erin
 Give an equation in x and Y	Geef een vergelijking in x en Y
 Give each ___ a number, get random numbers, ignore repeats, take those ___	Geef elke ___ een nummer, trek toevalsgetallen, sla dubbele over, neem die ___
@@ -5941,12 +6159,15 @@ Gradient 0: the tangent is flat	Helling 0: de raaklijn is horizontaal
 Gradient AB	Rc AB
 Gradient and point	Helling en punt
 Gradient at a point	Helling in een punt
+Gradient at right angles=-1÷(%s)=%s	Helling loodrecht=-1÷(%s)=%s
 Gradient from First Principles	Afgeleide met de definitie
 Gradient m (rate)	Helling m (snelheid)
 Gradient of %s:	Richtingscoëfficiënt van %s:
+Gradient of 1st line	Helling van 1e lijn
 Gradient of AB	Richtingscoëfficiënt van AB
 Gradient of both	Rc van beide
 Gradient of curve at A	Helling van de kromme in A
+Gradient of new line	Helling nieuwe lijn
 Gradient of radius = ①⑥0②⑥1③ = ⑥2	Helling van de straal = ①⑥0②⑥1③ = ⑥2
 Gradient of radius = ⑥0	Helling van de straal = ⑥0
 Gradient of tangent	Helling van de raaklijn
@@ -6109,6 +6330,7 @@ Half angle	Halve hoek
 Half its width	De helft van de breedte
 Half of %s is %s: (%s)④2②-%s④2②%s	De helft van %s is %s: (%s)④2②-%s④2②%s
 Half of %s is %s: it starts %s	De helft van %s is %s: die begint met %s
+Half of 4πr④2②	De helft van 4πr④2②
 Half of a sphere	De helft van een bol
 Half of it, by the cosine rule: cos(θ÷2) = (%s²+%s²-%s²)÷(2×%s×%s) = %s	De helft, met de cosinusregel: cos(θ÷2) = (%s²+%s²-%s²)÷(2×%s×%s) = %s
 Half of side c, and the height 2×area÷c: Pythagoras	De helft van zijde c, en de hoogte 2×opp.÷c: Pythagoras
@@ -6166,10 +6388,18 @@ Height below the top	Hoogte onder de top
 Height gained	Gewonnen hoogte
 Height is continuous	Hoogte is continu
 Height lost	Verloren hoogte
+Height of a side face	Hoogte van een zijvlak
+Height of frustum	Hoogte afgeknot deel
+Height of the cone	Hoogte van de kegel
+Height of the cylinder	Hoogte van de cilinder
+Height of the end	Hoogte doorsnede
 Height or length	Hoogte of lengte
+Height or width	Hoogte of breedte
 Height then	Hoogte dan
 Height there	Hoogte daar
 Height to fall = ⑥0-⑥1×⑥2 = ⑥3	Valhoogte = ⑥0-⑥1×⑥2 = ⑥3
+Height, large solid	Hoogte, groot lichaam
+Height, small solid	Hoogte, klein lichaam
 Height: 0 or more	Hoogte: 0 of meer
 Heights	Hoogten
 Heights at the strips	Hoogten bij de stroken
@@ -6180,6 +6410,9 @@ Held by: what stops it falling;\nA is its foot, on the ground	Gehouden door: wat
 Held up by	Ondersteund door
 Held, from A	Steun, vanaf A
 Hemisphere	Halve bol
+Hemisphere cut out: r	Uitgesneden halve bol: r
+Hemisphere: half of ①4②3②πr④3②	Halve bol: de helft van ①4②3②πr④3②
+Hemisphere\tcircle; half circle	Halve bol\tcirkel; halve cirkel
 Hence the product is irrational	Dus het product is irrationaal
 Hence the sum (or difference) is irrational	Dus de som (of het verschil) is irrationaal
 Hence there are infinitely many primes	Dus er zijn oneindig veel priemgetallen
@@ -6239,6 +6472,7 @@ How far the circle is below a\ncone's top (a ring: below A)	Hoe ver de cirkel on
 How fast: the ratio of differences	Hoe snel: de verhouding van de verschillen
 How good is it?	Hoe goed is het?
 How it moves	Hoe het beweegt
+How many	Hoeveel
 How many A	Hoeveel A
 How many A: the sample size	Hoeveel A: de steekproefgrootte
 How many B	Hoeveel B
@@ -6252,10 +6486,14 @@ How many below: 0 to how many\nvalues are taken	Hoeveel eronder: 0 tot het\naant
 How many columns?	Hoeveel kolommen?
 How many happen in one unit of time: Poisson, mean λ = %s	Hoeveel er per tijdseenheid gebeuren: Poisson, gemiddelde λ = %s
 How many needed	Hoeveel nodig
+How many of a	Hoeveel a
+How many of a, how many of b (1: just a)	Hoeveel a, hoeveel b (1: alleen a)
+How many of b	Hoeveel b
 How many of each	Hoeveel van elk
 How many of each kind, commas\nbetween: 6,4	Hoeveel van elke soort, met\nkomma's: 6,4
 How many of each kind, commas\nbetween: 6,4 (or probabilities\nor percentages: 20,80)	Hoeveel van elke soort, met\nkomma's: 6,4 (of kansen of\npercentages: 20,80)
 How many of each: with one\nmean and one variance	Hoeveel van elk: met één\ngemiddelde en één variantie
+How many of it can't be 0	Hoeveel het er zijn kan niet 0 zijn
 How many of kind %d	Hoeveel van soort %d
 How many of the rows	Hoeveel van de rijen
 How many of them	Hoeveel ervan
@@ -6270,6 +6508,7 @@ How many there are	Hoeveel er zijn
 How many things, or a word with\nALPHA letters: LEVEL	Hoeveel dingen, of een woord met\nALPHA-letters: LEVEL
 How many things, or the word	Hoeveel dingen, of het woord
 How many times faster for a rise of 10 °C	Hoeveel keer sneller bij een stijging van 10 °C
+How many to buy	Hoeveel te kopen
 How many: 0 or more	Hoeveel: 0 of meer
 How many: 10 sheets, or the 10\nin 10A (-2 for the 2 in X-2Y)	Hoeveel: 10 vellen, of de 10\nin 10A (-2 voor de 2 in X-2Y)
 How many: more than 0	Hoeveel: meer dan 0
@@ -6328,6 +6567,7 @@ If %s is acute:	Als %s scherp is:
 If %s is obtuse:	Als %s stomp is:
 If A comes back the other way	Als A teruggaat
 If A goes on the same way	Als A dezelfde kant op blijft gaan
+If A is inside B and B inside C, the areas A : between A and B : between B and C are %s	Als A in B ligt en B in C, zijn de oppervlakten A : tussen A en B : tussen B en C %s
 If A, B, C are in a straight line	Als A, B, C op één lijn liggen
 If ABCD is a parallelogram, DC=AB	Als ABCD een parallellogram is, DC=AB
 If H0 is true, %s	Als H0 waar is, %s
@@ -6376,6 +6616,8 @@ Image File Size	Grootte afbeeldingsbestand
 Image Size from Colours	Grootte uit kleuren
 Image of A	Beeld van A
 Image of a Point	Beeld van een punt
+Image x	x van het beeld
+Image y	y van het beeld
 Image: equal sides	Beeld: gelijke zijden
 Imaginary part of the top: ⑥0	Imaginair deel van de teller: ⑥0
 Imaginary parts	Imaginaire delen
@@ -6400,6 +6642,7 @@ Impulse of A on B, along %s	Stoot van A op B, langs %s
 Impulse on A = mv-mu	Stoot op A = mv-mu
 Impulse on B	Stoot op B
 In %: 30 and not 0.3	In %: 30 en niet 0.3
+In %s: %s goes to %s	In %s: %s gaat naar %s
 In 3D: vectors are (3,-2,1)	In 3D: vectoren zijn (3,-2,1)
 In A and B: A+B+AB	In A en B: A+B+AB
 In Calculate, SETTINGS	In Rekenen, SETTINGS
@@ -6416,7 +6659,9 @@ In a hexagon	In een zeshoek
 In a minute: 60ω÷(2π) = ⑥0 revolutions	In een minuut: 60ω÷(2π) = ⑥0 omwentelingen
 In a pentagon	In een vijfhoek
 In a quadrilateral	In een vierhoek
+In a regular polygon two sides and a diagonal make an isosceles triangle	In een regelmatige veelhoek vormen twee zijden en een diagonaal een gelijkbenige driehoek
 In a spreadsheet	In een spreadsheet
+In a straight line	Op een rechte lijn
 In a straight line choose p	Kies p bij een rechte lijn
 In a triangle	In een driehoek
 In a year	In een jaar
@@ -6673,6 +6918,7 @@ Isosceles triangle	Gelijkbenige driehoek
 It agrees with S%s to %d decimal place%s	Stemt overeen met S%1 op %2 decimalen
 It avoids bias, and the theory (tests, intervals) needs it	Het voorkomt vertekening, en de theorie (toetsen, intervallen) vraagt het
 It can be %d: at %s=%d	Het kan %d zijn: bij %s=%d
+It can't be 0	Die kan niet 0 zijn
 It can't be balanced	Niet kloppend te maken
 It can't be done	Het kan niet
 It can't be found from these	Hieruit is het niet te vinden
@@ -6715,6 +6961,7 @@ It does not factorise	Niet te ontbinden
 It does not factorise: b④2②-4ac=%s is not a square number	Niet te ontbinden: b④2②-4ac=%s is geen kwadraatgetal
 It does not get that high	Zo hoog komt het niet
 It does not get there	Het komt daar niet
+It does not go in	Die past er niet in
 It does not go right round	Het gaat niet helemaal rond
 It does not go up and down: b is 0	Het gaat niet op en neer: b is 0
 It does not match: an error	Klopt niet: een fout
@@ -6732,6 +6979,7 @@ It fails here: f'(x)=0	Hier mislukt het: f'(x)=0
 It falls for longer than that:\ncheck the values	Het valt langer dan dat:\ncontroleer de waarden
 It gets there	Het komt daar
 It gives an estimate: another run gives other values	Het geeft een schatting: een andere simulatie geeft andere waarden
+It gives the angle of the triangle, the way back and its bearing	U krijgt de hoek van de driehoek, de weg terug en de koershoek ervan
 It goes from 5 to 15 pairs	Die gaat van 5 tot 15 paren
 It goes on calling itself: check where it stops	Die blijft zichzelf aanroepen: controleer waar die stopt
 It goes past the fixed end	Het gaat voorbij het vaste punt
@@ -6804,6 +7052,7 @@ It is in volts, eg -0.76	Die is in volt, bijv. -0.76
 It is inextensible (does not stretch), so both objects have the same acceleration	Het is onrekbaar, dus beide voorwerpen hebben dezelfde versnelling
 It is less than 180° in a triangle	In een driehoek is die kleiner dan 180°
 It is light: its own weight is ignored, so the tension is the same all along it	Het is licht: het eigen gewicht telt niet, dus de spankracht is overal gelijk
+It is longer than a side of the shapes	Die is langer dan een zijde van de figuren
 It is minus: x goes right to left, or the curve is below the x-axis	Het is negatief: x loopt van rechts naar links, of de kromme ligt onder de x-as
 It is negative	Die is negatief
 It is neutral at any pH: [H⁺]=[OH⁻]	Het is neutraal bij elke pH: [H⁺]=[OH⁻]
@@ -6999,6 +7248,7 @@ Its greatest value: R cos(x-α)	De grootste waarde: R cos(x-α)
 Its highest power must be the graph's	De hoogste macht moet die van de grafiek zijn
 Its kinetic energy after, as a %\nof before	De kinetische energie erna, in %\nvan die ervoor
 Its least value, and where it is 0	De kleinste waarde, en waar het 0 is
+Its length	De lengte ervan
 Its length from A on the floor to\nwhere it touches the wall	De lengte van A op de vloer tot waar\nhet de muur raakt
 Its length is ⑥0+⑥1, so it has moved ⑥0+⑥1-⑥2 = ⑥3	De lengte is ⑥0+⑥1, dus het is ⑥0+⑥1-⑥2 = ⑥3 verplaatst
 Its lengths	De lengten
@@ -7014,6 +7264,7 @@ Its new duration	Nieuwe duur ervan
 Its normal	De normaal
 Its normal: when its equation is\ngiven, to find the letters p, q\nin the curve	De normaal: als de vergelijking gegeven\nis, om de letters p, q in de kromme\nte vinden
 Its nth power, to prove	De n-de macht, om te bewijzen
+Its number of sides	Aantal zijden ervan
 Its numbers	De getallen
 Its numbers: the proportions,\nprobabilities or expected\nfrequencies, commas between	De getallen: verhoudingen, kansen\nof verwachte frequenties, met\nkomma's
 Its order is 0	De orde ervan is 0
@@ -7021,6 +7272,7 @@ Its other angle: 90-%s=%s°	De andere hoek: 90-%s=%s°
 Its other side, in the same letters\n(ALPHA for each); k: to be found	De andere kant, met dezelfde letters\n(ALPHA voor elk); k: te vinden
 Its other side, in the same\nletters (ALPHA for each)	De andere kant, met dezelfde\nletters (ALPHA voor elke letter)
 Its own inverse: a*a = e	Eigen inverse: a*a = e
+Its parallel side	Evenwijdige zijde ervan
 Its part that is not 0 or 1, in\nx, letters too: K(4-x)	Het deel dat niet 0 of 1 is, in\nx, ook met letters: K(4-x)
 Its parts don't cancel along	De delen vallen niet weg
 Its period	De periode ervan
@@ -7070,10 +7322,13 @@ JSON: easier to read, shorter, quicker to parse, easier to make. XML: more flexi
 Join or take away the integrals	Voeg de integralen samen of trek ze af
 Join the two points on the curve	Verbind de twee punten op de kromme
 Joined Shapes	Samengestelde figuren
+Joined along	Samen langs
+Joined along: a semicircle on a side of 8 shares 8. Or Arc only, and the outside edges as Straight sides	Samen langs: een halve cirkel op een zijde van 8 deelt 8. Of Alleen de boog, en de buitenranden als Rechte zijden
 Joined so far	Tot nu toe verbonden
 Joined: v	Samen: v
 Joins 1 and 2 (Hinge, String)	Verbindt 1 en 2 (scharnier, koord)
 Josephson constant (1990)	Josephsonconstante (1990)
+Journey, Two Bearings	Reis, twee koershoeken
 Just as good	Net zo goed
 Just feasible when ΔG=ΔH-TΔS=0	Kan net als ΔG=ΔH-TΔS=0
 Just in contact: R = 0	Net in contact: R = 0
@@ -7164,7 +7419,12 @@ Lands: how long, how far	Neerkomen: hoe lang, hoe ver
 Large Data Set  Formulae	Large Data Set  Formuleblad
 Large Text	Grote tekst
 Large Text: bigger letters in menus, lists and questions. Colour-blind Safe: graph colours that stay apart for colour-blind eyes	Grote tekst: grotere letters in menu's, lijsten en opgaven. Kleurenblindmodus: grafiekkleuren die ook kleurenblinden onderscheiden
+Large box: its edges	Grote doos: ribben
+Large cone-small cone	Grote kegel-kleine kegel
+Large pyramid-small pyramid	Grote piramide-kleine piramide
+Large radius (base)	Grote straal (onder)
 Large samples: Normal	Grote steekproeven: normaal
+Large side (base)	Grote zijde (onder)
 Largest = %s × 2^%d = %s	Grootste = %s × 2^%d = %s
 Largest and Smallest	Grootste en kleinste
 Largest exponent %s = %d	Grootste exponent %s = %d
@@ -7208,6 +7468,7 @@ Least n: the first term beyond\nthis value	Kleinste n: de eerste term voorbij\nd
 Least number not covered: %s. Off those not covered, onto those covered twice	Kleinste onbedekte getal: %s. Trek het af van de onbedekte, tel het op bij de dubbel bedekte
 Least period	Kleinste periode
 Least speed for complete circles	Kleinste snelheid voor hele cirkels
+Least steep halfway\twide in the middle	Minst steil halverwege\tbreed in het midden
 Least to repeat: %s	Minst te herhalen: %s
 Least total (minimise)	Laagste totaal (minimaliseren)
 Least v: a=0	Kleinste v: a=0
@@ -7225,11 +7486,15 @@ Least: ⑥0-⑥1 = ⑥2	Kleinste: ⑥0-⑥1 = ⑥2
 Leave CG100+, start it on Casio's HOME	Sluit CG100+ af, start het op HOME van Casio
 Leave T or a empty	Laat T of a leeg
 Leave empty only two of the\nspeeds, masses and e	Laat maar twee leeg van\nsnelheden, massa's en e
+Leave empty the vector you want	Laat de gezochte vector leeg
 Leave empty what to find	Laat leeg wat u zoekt
+Leave every arc on the paper: marks	Laat elke boog staan: punten
 Leave it	Zo laten
 Leave it empty: it is found	Laat leeg: het wordt gevonden
+Leave its "How many" empty	Laat bij "Hoeveel" niets staan
 Leave one of them empty	Laat er één leeg
 Leave one value empty to find it, with ΔH filled in	Laat één waarde leeg om die te vinden, met ΔH ingevuld
+Leave one vector empty, the one you want	Laat één vector leeg, die u zoekt
 Leave out an empty first or last\nclass	Laat een lege eerste of laatste\nklasse weg
 Leave out the centre O: see Notes	Laat middelpunt O weg: zie Notities
 Leave out the electrons	Laat de elektronen weg
@@ -7266,6 +7531,8 @@ Length AB	Lengte AB
 Length AB²	Lengte AB²
 Length and width, with a comma	Lengte en breedte, met een komma
 Length between them	Lengte ertussen
+Length factor=cube root of %s=%s	Lengtefactor=derdemachtswortel van %s=%s
+Length factor=③%s②=%s	Lengtefactor=③%s②=%s
 Length is	Lengte is
 Length of AB	Lengte van AB
 Length of a side	Lengte van een zijde
@@ -7276,14 +7543,20 @@ Length of each tangent = ⑥0	Lengte van elke raaklijn = ⑥0
 Length of one	Lengte van één
 Length of the DNA	Lengte van het DNA
 Length of the line	Lengte van de lijn
+Length of the prism	Lengte van het prisma
 Length of tube	Lengte van de buis
+Length on drawing	Lengte op tekening
+Length on drawing (cm)	Lengte op tekening (cm)
 Length then	Lengte dan
 Length, width and height	Lengte, breedte en hoogte
+Length, width and height, with commas	Lengte, breedte en hoogte, met komma's
 Length, width and one more, as height (a ratio: both)	Lengte, breedte en nog één, zoals de hoogte (een verhouding: beide)
 Length: a number, not negative	Lengte: een getal, niet negatief
 Length: empty for |a| and the\nunit vector; a number for the\nvector that long along a	Lengte: leeg voor |a| en de\neenheidsvector; een getal voor de\nvector met die lengte langs a
 Length: more than 0	Lengte: meer dan 0
 Length: of the beam or rod	Lengte: van de balk of staaf
+Lengths %s	Lengten %s
+Lengths %s=%s	Lengten %s=%s
 Lengths and depth	Lengten en diepte
 Lengths in	Lengten in
 Lengths missing	Lengten ontbreken
@@ -7300,6 +7573,7 @@ Less than 0: it stops before it gets there	Onder 0: het stopt voor het er is
 Less than 0: no line makes these two angles	Kleiner dan 0: geen lijn maakt deze twee hoeken
 Less than 0: no real solutions, so they never meet	Minder dan 0: geen reële oplossingen, dus ze snijden nooit
 Less than 0: the curve is concave here	Minder dan 0: de kromme is hier concaaf
+Less than 7 cm from P\tinside that circle	Minder dan 7 cm van P\tbinnen die cirkel
 Less than a right angle: the greater arc	Kleiner dan een rechte hoek: de grote boog
 Let	Stel
 Let %s (whole numbers p%s)	Stel %s (gehele getallen p%s)
@@ -7345,6 +7619,7 @@ Letters from Points	Letters uit punten
 Letters in matching order: which corner is which?	Letters op volgorde: welk hoekpunt is welk?
 Letters in the expression	Letters in de expressie
 Letters in the terms	Letters in de termen
+Letters name the angles, the corner in the middle. Centre, edge: ACB, C at the edge. Semicircle: your angle. Two tangents from P: APB. Cyclic: ABCD in order round it, your angle is at A	Letters benoemen de hoeken, het hoekpunt in het midden. Midden, rand: ACB, C op de rand. Halve cirkel: uw hoek. Twee raaklijnen vanuit P: APB. Koordenvierhoek: ABCD op volgorde, uw hoek zit bij A
 Letters of the word	Letters van het woord
 Letters only with 0 on the right	Letters alleen met 0 rechts
 Letters only, commas between	Alleen letters, met komma's
@@ -7355,6 +7630,7 @@ Letters too: M, 2M. Not given:\nleave both empty	Ook letters: M, 2M. Niet gegeve
 Letters too: U	Ook letters: U
 Letters, numbers and lines	Letters, getallen en lijnen
 Letters, numbers, brackets	Letters, getallen, haakjes
+Letters: 3a goes in as it is, every length with the same letter. An area or volume typed as a number then gives a	Letters: 3a typt u zoals het is, elke lengte met dezelfde letter. Een oppervlakte of volume als getal geeft dan a
 Letters: Z and W, with U for z*\nand V for w*	Letters: Z en W, met U voor z*\nen V voor w*
 Letters: only with real roots	Letters: alleen bij reële wortels
 Letters: the question's d?/d?	Letters: de d?/d? in de vraag
@@ -7509,6 +7785,7 @@ Loan amount	Leenbedrag
 Loan paid off by it	Aflossingsdeel
 Loan payments	Leningaflossing
 Locate a Root	Een wortel insluiten
+Loci, Constructions	Meetk. plaatsen, constructies
 Locus 1	Verzameling 1
 Locus 2	Verzameling 2
 Locus 2: where they meet, or\nthe region that has both	Verzameling 2: waar ze snijden, of\nhet gebied dat in beide ligt
@@ -7675,6 +7952,7 @@ Match a Form	Naar een vorm
 Match the parts	Stel de delen gelijk
 Match the vertices so	Koppel de knopen zo
 Matches %s	Past bij %s
+Matching order: in ACE and DBE, A goes with D, C with B	Overeenkomstige volgorde: in ACE en DBE hoort A bij D, C bij B
 Math ERRORMath ERROR	Wiskundige foutWiskundige fout
 Matrix M done before it	Matrix M ervoor
 Matrix M: Each row, commas between:\n1,2 (empty: no more rows)	Matrix M: elke rij, met komma's:\n1,2 (leeg: geen rijen meer)
@@ -7847,11 +8125,14 @@ Minimum completion time: %s	Minimale voltooiingstijd: %s
 Minimum flow	Minimale stroom
 Mint	Munt
 Minutes and hours are changed into the time of the rate	Minuten en uren worden omgerekend naar de tijd van de snelheid
+Mirror line	Spiegelas
 Misses the x-axis	Snijdt de x-as niet
 Misses the y-axis	Snijdt de y-as niet
 Missing Value	Waarde ontbreekt
 Missing one: %s-%s = %s	De ontbrekende: %s-%s = %s
 Missing region	Ontbrekend gebied
+Missing x	Ontbrekende x
+Missing y	Ontbrekende y
 Mistake with an expansion	Fout met een reeksontwikkeling
 Mistake with small angles	Fout met kleine hoeken
 Mistake: an expansion	Fout: een ontwikkeling
@@ -8002,6 +8283,7 @@ Most negative = -1 × 2^%d = %s	Meest negatief = -1 × 2^%d = %s
 Most negative mantissa %s = -1	Meest negatieve mantisse %s = -1
 Most negative: %s	Meest negatief: %s
 Most negative: 1.0...0 × 2^%s = %s	Meest negatief: 1.0...0 × 2^%s = %s
+Most\tfill each place both views allow	Meeste\tvul wat beide aanzichten toelaten
 Mother	Moeder
 Mother, gene F	Moeder, gen F
 Motion	Beweging
@@ -8089,6 +8371,7 @@ Multiply the factors' series	Vermenigvuldig de reeksen van de factoren
 Multiply the moduli, add the arguments	Vermenigvuldig de moduli, tel de argumenten op
 Multiply the ones that add up to %s: %s \xe6\xb2 %s	Vermenigvuldig die samen %s zijn: %s \xe6\xb2 %s
 Multiply the probabilities	Vermenigvuldig de kansen
+Multiply the three: %s	Vermenigvuldig de drie: %s
 Multiply to	Hebben als product
 Multiply top and bottom by	Vermenigvuldig teller en noemer met
 Multiply top and bottom by %s:	Vermenigvuldig teller en noemer met %s:
@@ -8128,6 +8411,7 @@ Name a Transformation	Transformatie benoemen
 Name both events to test	Noem beide gebeurtenissen om te toetsen
 Name the letters: T=2,H=2.6	Noem de letters: T=2,H=2.6
 Names	Namen
+Narrow part\theight goes up fast: steep	Smal deel\tstijgt snel: steil
 Narrower: a larger sample, a lower level or a smaller SD	Smaller: een grotere steekproef, een lager niveau of een kleinere st.afw.
 Natural length	Natuurlijke lengte
 Natural numbers count, real numbers measure	Natuurlijke getallen tellen, reële getallen meten
@@ -8161,6 +8445,7 @@ Negative: flip the mantissa %s, add 1: %s	Negatief: keer de mantisse %s om, tel 
 Negative: light damping, it oscillates	Negatief: zwakke demping, het trilt
 Negative: moving back, at a speed of %s	Negatief: beweegt terug, met snelheid %s
 Negative: no real roots, so det is never 0	Negatief: geen reële wortels, dus det is nooit 0
+Negative: on the other side of the centre, upside down	Negatief: aan de andere kant van het midden, ondersteboven
 Negative: orientation reversed (a reflection)	Negatief: oriëntatie omgekeerd (een spiegeling)
 Negative: slowing down	Negatief: remt af
 Negative: the region is below the x-axis, so Area	Negatief: het gebied ligt onder de x-as, dus Oppervlakte
@@ -8217,6 +8502,7 @@ New curve: with F for f, e.g.\n3F(x-2)+2 or Abs(F(x))	Nieuwe kromme: met F voor 
 New equation, y	Nieuwe vergelijking, y
 New graph	Nieuwe grafiek
 New graph, y	Nieuwe grafiek, y
+New line	Nieuwe lijn
 New pairs	Nieuwe paren
 New product	Nieuw product
 New range	Nieuw interval
@@ -8467,6 +8753,7 @@ No resistance: simple harmonic motion, d²x/dt² = -ω²x	Geen weerstand: harmon
 No root: it never gets that high	Geen wortel: zo hoog komt het nooit
 No roots in the range: no stationary points there	Geen wortels in het interval: geen stationaire punten
 No row and column are the same as the header: no identity, so not a group	Geen rij en kolom zijn gelijk aan de kop: geen identiteit, dus geen groep
+No rule between a and b	Geen regel tussen a en b
 No rule for %s reading %s: the machine stops there	Geen regel voor %s bij het lezen van %s: de machine stopt daar
 No rule found	Geen regel gevonden
 No second derivative here	Hier is geen tweede afgeleide
@@ -8571,7 +8858,9 @@ No values make them equal	Geen waarden maken ze gelijk
 No values of the letters fit	Geen waarden van de letters passen
 No values of x	Geen waarden van x
 No volumes: both concentrations are those in the buffer itself	Geen volumes: beide concentraties zijn die in de buffer zelf
+No way along %s with these vectors	Geen weg langs %s met deze vectoren
 No way from %s to %s	Geen weg van %s naar %s
+No way from %s to %s with these vectors	Geen weg van %s naar %s met deze vectoren
 No whole n gives this sum	Geen gehele n geeft deze som
 No whole n gives this term	Geen gehele n geeft deze term
 No whole number does it	Geen geheel getal doet dit
@@ -8764,6 +9053,7 @@ Not equal: the step fails	Niet gelijk: de stap mislukt
 Not everything was deleted	Niet alles is verwijderd
 Not exact: nearest is %s	Niet exact: dichtstbij is %s
 Not factorised	Niet ontbonden
+Not for this shape	Niet voor deze figuur
 Not found	Niet gevonden
 Not found with a letter: put\na number for n	Niet gevonden met een letter:\nvul een getal in voor n
 Not found: %s (add an equation)	Niet gevonden: %s (voeg een vergelijking toe)
@@ -8772,6 +9062,7 @@ Not geometric	Niet meetkundig
 Not given	Niet gegeven
 Not given: fill in G and where\nthe peg is	Niet gegeven: vul G in en waar de\npen is
 Not in GCSE: only moves and reflections	Niet bij GCSE: alleen verschuiven en spiegelen
+Not in a straight line	Niet op een rechte lijn
 Not in one line	Niet op één lijn
 Not in the critical region: do not reject H0	Niet in het kritieke gebied: verwerp H0 niet
 Not in the domain: x	Niet in het domein: x
@@ -8794,6 +9085,7 @@ Not on this line	Niet op deze lijn
 Not one answer: the equations\nsay the same, or disagree	Niet één antwoord: de vergelijkingen\nzijn gelijk of strijdig
 Not one height at From and To	Niet dezelfde hoogte bij Van en Tot
 Not one simple	Niet één enkele
+Not one transformation	Niet één transformatie
 Not optimal yet: P = %s now	Nog niet optimaal: P = %s nu
 Not over the level	Niet boven het niveau
 Not parallel	Niet evenwijdig
@@ -8873,6 +9165,7 @@ Notes	Notities
 Nothing	Niets
 Nothing else	Niets anders
 Nothing found from this formula	Niets gevonden uit deze formule
+Nothing has moved	Er is niets bewogen
 Nothing is left	Er blijft niets over
 Nothing is left over from more than 100 %	Er blijft niets over van meer dan 100 %
 Nothing is reduced: check the charges	Niets wordt gereduceerd: controleer de ladingen
@@ -8885,6 +9178,7 @@ Nothing to find	Niets te vinden
 Nothing to measure here	Hier valt niets te meten
 Nothing to solve	Niets op te lossen
 Nothing under %s: ___ could be less	Niets onder %s: ___ kan kleiner zijn
+Nothing would be left	Er zou niets overblijven
 Now B's speed after is wB, C's is wC. Momentum	De snelheid van B erna is nu wB, die van C wC. Impuls
 Nowhere	Nergens
 Nuclear magneton	Kernmagneton
@@ -8952,6 +9246,7 @@ Numbers are needed to find θ	Getallen zijn nodig om θ te vinden
 Numbers for	Getallen voor
 Numbers for the speeds and\nheights	Getallen voor de snelheden\nen hoogten
 Numbers for: a whole set, e.g.\neveryone in A (a table or a list),\nor each region of a diagram	Getallen voor: een hele verzameling,\nbijv. iedereen in A (tabel of lijst),\nof elk gebied van een diagram
+Numbers more than 0	Getallen groter dan 0
 Numbers of organisms are whole	Aantallen organismen zijn gehele getallen
 Numbers only	Alleen getallen
 Numbers only with a landing speed	Alleen getallen bij een landingssnelheid
@@ -9077,6 +9372,7 @@ One activity needs more	Eén activiteit vraagt meer
 One activity shortened by %s	Eén activiteit %s korter
 One allele	Eén allel
 One at a time, less the pairs%s: %s	Eén tegelijk, min de paren%s: %s
+One bag, tin covers	Eén zak, blik dekt
 One bracket must be a sum	Eén haakje moet een som zijn
 One call does not make another more or less likely	Het ene telefoontje maakt een ander niet meer of minder waarschijnlijk
 One character only	Eén teken, niet meer
@@ -9152,6 +9448,7 @@ One new case every 30 s: One more every, for a year of 365 days (31536000 s)	Elk
 One number for each species, 2 or more	Eén getal per soort, 2 of meer
 One of the two ways only	Slechts één van de twee manieren
 One of the two: y'' or dy/dx	Eén van de twee: y'' of dy/dx
+One of the vectors is parallel to it already	Eén van de vectoren is er al evenwijdig mee
 One of them	Eén van hen
 One of them a power of x (its\nderivatives stop at 0)	Eén ervan een macht van x (de\nafgeleiden eindigen op 0)
 One of them must be a line	Eén ervan moet een lijn zijn
@@ -9176,8 +9473,10 @@ One power of N: (sin x)^N,\nx^N e^x, (ln x)^N, (1-x²)^N	Eén macht N: (sin x)^N
 One probability for each x	Eén kans voor elke x
 One reaches the ground before\nthey meet	Eén raakt de grond voor ze\nelkaar treffen
 One roll does not affect the next	Een worp beïnvloedt de volgende niet
+One row filled in for two shapes	Eén rij ingevuld voor twee figuren
 One row for each species: how many there were	Een rij per soort: hoeveel er waren
 One row, when one person can be\nin two rows	Eén rij, als iemand in twee\nrijen kan zitten
+One shared side for each shape after the 1st	Eén gedeelde zijde voor elke figuur na de 1e
 One side in each row	Eén kant per rij
 One solution: x = %s, y = %s	Eén oplossing: x = %s, y = %s
 One speed for each time	Eén snelheid voor elke tijd
@@ -9238,6 +9537,9 @@ Only one real root	Maar één reële wortel
 Only one real root: always	Eén reële wortel: altijd
 Only one real root: never	Eén reële wortel: nooit
 Only one value can be unknown	Maar één waarde mag onbekend zijn
+Only outside sides count	Alleen buitenzijden tellen
+Only parallel	Alleen evenwijdig
+Only parallel: gives b in terms of a	Alleen evenwijdig: geeft b uitgedrukt in a
 Only powers of x	Alleen machten van x
 Only powers of x and numbers	Alleen machten van x en getallen
 Only powers with whole numbers	Alleen machten met gehele getallen
@@ -9252,10 +9554,12 @@ Only the letter n	Alleen de letter n
 Only the multiplying changes the spread: SD of %s = %s = %s	Alleen het vermenigvuldigen verandert de spreiding: st.afw. van %s = %s = %s
 Only the number, no = sign	Alleen het getal, geen = teken
 Only the places next to each other count: fix one, arrange the rest	Alleen wie naast wie zit telt: zet er één vast, schik de rest
+Only the radius: half the diameter	Alleen de straal: de halve diameter
 Only the salt is left: not an A-level calculation	Alleen het zout is over: geen A-level-berekening
 Only the strategies whose lines meet at that point: %s and %s	Alleen de strategieën waarvan de lijnen daar snijden: %s en %s
 Only the two forms, eg Fe^3+ and Fe^2+	Alleen de twee vormen, bijv. Fe^3+ en Fe^2+
 Only three forces act and it is in equilibrium, so their total is 0: drawn end to end they make a closed triangle	Er werken maar drie krachten en er is evenwicht, dus het totaal is 0: achter elkaar getekend vormen ze een gesloten driehoek
+Only two short sides? Type them as opposite and adjacent	Alleen twee korte zijden? Typ ze als overstaand en aanliggend
 Only up to 400	Alleen tot 400
 Only up to degree %d, as asked	Alleen tot graad %d, zoals gevraagd
 Only value: z	Enige waarde: z
@@ -9289,6 +9593,7 @@ Opposite angles	Overstaande hoeken
 Opposite angles of a cyclic quadrilateral	Overstaande hoeken van een koordenvierhoek
 Opposite angles of a cyclic quadrilateral add up to 180°	Overstaande hoeken van een koordenvierhoek zijn samen 180°
 Opposite directions: on the line AB, between A and B	Tegengestelde richtingen: op de lijn AB, tussen A en B
+Opposite faces the angle you know or want; adjacent is next to it	Overstaand ligt tegenover de hoek die u kent of zoekt; aanliggend ligt ernaast
 Opposite that, far corner	Ertegenover, verste hoek
 Opposite that, on the circle	Daartegenover, op de cirkel
 Opposite the other far corner	Tegenover de andere verste hoek
@@ -9353,6 +9658,7 @@ Other roots	Andere oplossingen
 Other roots: b²-4ac of the quadratic	Andere wortels: b²-4ac van de kwadratische
 Other sequence: nth term	Andere rij: n-de term
 Other sequence: take away: %s-(%s)=%s	Andere rij: trek af: %s-(%s)=%s
+Other side	Andere zijde
 Other sign: ⑥0 = ⑥1	Ander teken: ⑥0 = ⑥1
 Other speed	Andere snelheid
 Other subjects	Andere vakken
@@ -9563,6 +9869,7 @@ Pair k (adding mod %d) with k×%s:	Koppel k (optellen mod %d) aan k×%s:
 Pair k (adding mod %d) with the power k of %s:	Koppel k (optellen mod %d) aan macht k van %s:
 Pair the terms	Neem de termen in paren
 Paired t test	Gepaarde t-toets
+Paired: %s with %s, %s with %s	Paren: %s met %s, %s met %s
 Paired: each ___ measured twice, so differences between ___ cancel out	Gepaard: elke ___ twee keer gemeten, dus verschillen tussen ___ vallen weg
 Pairs (x,y), add mod each	Paren (x,y), optellen mod
 Pairs of Numbers	Getallenparen
@@ -9587,6 +9894,7 @@ Parallel: the same gradient	Evenwijdig: dezelfde rc
 Parallel: the same gradient, %s	Evenwijdig: dezelfde helling, %s
 Parallelepiped	Parallellepipedum
 Parallelepiped with edges u, v, w: |⑥0|	Parallellepipedum met ribben u, v, w: |⑥0|
+Parallelogram	Parallellogram
 Parallelogram (sides AB, AC)	Parallellogram (zijden AB, AC)
 Parallelogram ABCD	Parallellogram ABCD
 Parallelogram Corner	Hoekpunt parallellogram
@@ -9628,6 +9936,7 @@ Part 4	Deel 4
 Part counts as + and part as -: not one area	Een deel telt als + en een deel als -: niet één oppervlakte
 Part discrete: X can also be\nexactly these, commas between:\n0,10, each with its own P	Deels discreet: X kan ook precies\ndeze waarden zijn: 0,10, elk met\neen eigen P
 Part lost = ⑥0	Verloren deel = ⑥0
+Part of a circle: Arc and Sector	Deel van een cirkel: Boog en sector
 Partial Fractions	Breuksplitsing
 Partial application: some arguments given, the result is a function that takes the rest. Composition: one function, then another on its result	Partiële toepassing: enkele argumenten gegeven, het resultaat is een functie die de rest neemt. Compositie: een functie, dan een andere op het resultaat
 Partial derivatives	Partiële afgeleiden
@@ -9643,6 +9952,7 @@ Particular solution	Particuliere oplossing
 Particulates are measured for diesel cars only, so a petrol car's is blank	Fijnstof wordt alleen bij dieselauto's gemeten, dus bij een benzineauto is het leeg
 Parts	Partieel
 Parts in all: %s	Delen in totaal: %s
+Parts of a circle	Delen van een cirkel
 Parts, twice	Partieel, twee keer
 Pass	Ronde
 Past 360°: %s-360=%s°	Voorbij 360°: %s-360=%s°
@@ -9694,8 +10004,10 @@ Perimeter	Omtrek
 Perimeter of all three	Omtrek van alle drie
 Perimeter of both together: the major arcs	Omtrek van beide samen: de grote bogen
 Perimeter of sector	Omtrek sector
+Perimeter of the end	Omtrek doorsnede
 Perimeter of the three together	Omtrek van de drie samen
 Perimeter: all sides	Omtrek: alle zijden
+Perimeter: every side of a triangle or trapezium. A semicircle counts all round, or pick Arc only	Omtrek: elke zijde van een driehoek of trapezium. Een halve cirkel telt helemaal rond, of kies Alleen de boog
 Perimeter: only when one r is a number times the other	Omtrek: alleen als de ene r een getal keer de andere is
 Perimeter: rectangle	Omtrek: rechthoek
 Perimeter: the sector's	Omtrek: die van de sector
@@ -9717,8 +10029,10 @@ Petrol is the most common fuel, then diesel	Benzine is de meest gebruikte brands
 Phenotype %s	Fenotype %s
 Phenotype ratio	Fenotypeverhouding
 Physics	Natuurkunde
+Pick Arc only: its straight edges are not outside	Kies Alleen de boog: de rechte randen liggen niet buiten
 Pick texts	Teksten kiezen
 Pick the type, fill in what it gives	Kies het type, vul de gegevens in
+Pick what the diagram shows, type the angle	Kies wat de figuur toont, typ de hoek
 Picked	Getrokken
 Picked at Random	Willekeurig trekken
 Picked: how many are taken	Getrokken: hoeveel u er neemt
@@ -9732,6 +10046,8 @@ Place values: ..., 4, 2, 1 . 0.5, 0.25, 0.125, ...%s	Plaatswaarden: ..., 4, 2, 1
 Places	Plaatsen
 Places: 0 to the number	Plaatsen: 0 tot het aantal
 Plain Casio: [HOME] [TOOLS] [OK], then [HOME]	Alleen Casio: [HOME] [TOOLS] [OK], dan [HOME]
+Plan\twhat you see from above	Bovenaanzicht\twat u van boven ziet
+Plan\twidth × depth	Bovenaanzicht\tbreedte × diepte
 Planar	Planair
 Planar needs e ≤ 3v - 6 = %d: it isn't planar	Planair vraagt e ≤ 3v - 6 = %d: hij is niet planair
 Planar needs e ≤ 3v - 6 = %d: it may be	Planair vraagt e ≤ 3v - 6 = %d: dat kan
@@ -9786,6 +10102,7 @@ Point With Gradient k	Punt met helling k
 Point at something first	Wijs eerst iets aan
 Point moved to start 0.1: %s × 2^%s	Punt verplaatst tot het begint met 0.1: %s × 2^%s
 Point of inflection	Buigpunt
+Point on P, as wide as the distance	Punt op P, zo wijd als de afstand
 Point on a Line	Punt op een lijn
 Point on it	Punt erop
 Point on the circle	Punt op de cirkel
@@ -9900,6 +10217,9 @@ Pressure potential ψp	Drukpotentiaal ψp
 Pressures are in	Drukken in
 Preview	Voorbeeld
 Price	Prijs
+Price by area	Prijs per oppervlakte
+Price by volume	Prijs per volume
+Price of one	Prijs per stuk
 Price when new	Nieuwprijs
 Price with interest	Prijs met rente
 Prices may go up or down for another reason (inflation, demand)	Prijzen kunnen door iets anders stijgen of dalen (inflatie, vraag)
@@ -10048,6 +10368,10 @@ Put it into %s:	Vul in %s in:
 Put it into %s: %s=%s	Vul in %s in: %s=%s
 Put it into (%d): %s	Vul in (%d) in: %s
 Put it into (2): %s=%s	Vul in (2) in: %s=%s
+Put it into the %s one: %sn=%s	Vul in die %s in: %sn=%s
+Put it into the %s one: %sn=%s, n=%s	Vul in die %s in: %sn=%s, n=%s
+Put it into the other: %sm=%s	Vul in de andere in: %sm=%s
+Put it into the other: %sm=%s, m=%s	Vul in de andere in: %sm=%s, m=%s
 Put it into x	Vul in x in
 Put it into y	Vul in y in
 Put it on the drawing	Zet het op de tekening
@@ -10082,9 +10406,12 @@ Put z=x+\x7f\x50y and square both sides	Vul z=x+\x7f\x50y in en kwadrateer beide
 Put z=x+iy, z*=x-iy	Stel z=x+iy, z*=x-iy
 Put ⑥0 in place of n	Zet ⑥0 in plaats van n
 Pyramid	Piramide
+Pyramid, square base	Piramide, vierkant grondvlak
+Pyramid\tsquare, diagonals; triangle	Piramide\tvierkant, diagonalen; driehoek
 Pythagoras in the base	Pythagoras in het grondvlak
 Pythagoras in the side face	Pythagoras in het zijvlak
 Pythagoras in the upright triangle	Pythagoras in de staande driehoek
+Pythagoras, half the base	Pythagoras, halve basis
 P④T③MP = D, the λs in the same order	P④T③MP = D, de λ's in dezelfde volgorde
 P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, dus P\xe5\xca is P④T③: rijen en kolommen verwisseld
 Q Column	Kolom Q
@@ -10112,6 +10439,7 @@ Quadrats or fields	Kwadranten of velden
 Quadrats, Density	Kwadranten, dichtheid
 Quantity	Grootheid
 Quantity: to make largest or\nsmallest, in x and y, e.g. xy	Grootheid: zo groot of klein\nmogelijk, in x en y, bijv. xy
+Quarter circle: radius	Kwart cirkel: straal
 Quartiles (z=-0.6745, 0.6745): %s and %s	Kwartielen (z=-0.6745, 0.6745): %s en %s
 Quartiles, median: when the\nquestion gives them	Kwartielen, mediaan: als de\nvraag ze geeft
 Quartiles: F = 0.25 at %s, F = 0.75 at %s; interquartile range %s	Kwartielen: F = 0.25 bij %s, F = 0.75 bij %s; kwartielafstand %s
@@ -10219,6 +10547,7 @@ Rate	Snelheid
 Rate (FP and DB)	Percentage (FP en DB)
 Rate Equation	Snelheidsvergelijking
 Rate In	Snelheid in
+Rate and time and radius: how full it is	Debiet, tijd en straal: hoe vol het is
 Rate at the higher T	Snelheid bij hogere T
 Rate at the lower T	Snelheid bij lagere T
 Rate at time	Snelheid op tijd
@@ -10256,6 +10585,7 @@ Ratio 1 : n	Verhouding 1 : n
 Ratio of Differences	Verhouding van verschillen
 Ratio on a Line	Verhouding op een lijn
 Ratio r	Reden r
+Ratio: edge a	Verhouding: ribbe a
 Ratio: the one to extrapolate\nwith, 1/4 for the trapezium\nrule	Verhouding: om mee te\nextrapoleren, 1/4 bij de\ntrapeziumregel
 Rational Function	Gebroken functie
 Rational+irrational	Rationaal+irrationaal
@@ -10281,7 +10611,11 @@ Readings of the 2nd: %s	Aflezingen van de 2e: %s
 Readings: 2 for a difference (a titre, a temperature change, a mass by difference), 1 for one reading or a total uncertainty	Aflezingen: 2 voor een verschil (een titratievolume, een temperatuurverandering, een massa door aftrekken), 1 voor één aflezing of een totale onzekerheid
 Readings: 2 for a difference (start and end), 1 for one reading	Aflezingen: 2 voor een verschil (begin en eind), 1 voor één aflezing
 Real and imaginary parts	Reëel en imaginair deel
+Real area	Echte oppervlakte
+Real area: %s is counted in m²	Echte oppervlakte: %s telt in m²
 Real coefficients: roots come in conjugate pairs	Reële coëfficiënten: wortels komen in geconjugeerde paren
+Real length	Echte lengte
+Real length: %s is counted in metres	Echte lengte: %s telt in meters
 Real part of the top: ⑥0	Reëel deel van de teller: ⑥0
 Real parts	Reële delen
 Real parts: ⑥0 = 0	Reële delen: ⑥0 = 0
@@ -10304,6 +10638,8 @@ Rectangle in a semicircle	Rechthoek in een halve cirkel
 Rectangle, perimeter known	Rechthoek, omtrek bekend
 Rectangle: (⑥0 - %s⑥1%s) × %s⑥2%s = ⑥3	Rechthoek: (⑥0 - %s⑥1%s) × %s⑥2%s = ⑥3
 Rectangle: AB, BC	Rechthoek: AB, BC
+Rectangle: cuboid	Rechthoek: balk
+Rectangle: length, width. Triangle: base, height. Trapezium: both parallel sides, height. Circle, its parts: radius. Sector: radius, angle	Rechthoek: lengte, breedte. Driehoek: basis, hoogte. Trapezium: beide evenwijdige zijden, hoogte. Cirkel en delen: straal. Sector: straal, hoek
 Rectangles, %s heights: %s	Rechthoeken, hoogten %s: %s
 Rectangular hyperbola	Orthogonale hyperbool
 Rectangular: e = √2	Orthogonaal: e = √2
@@ -10325,6 +10661,7 @@ Reflect	Spiegelen
 Reflect A in the plane	Spiegel A in het vlak
 Reflect first, then translate	Eerst spiegelen, dan verschuiven
 Reflected Part	Gespiegeld deel
+Reflected twice? Type only the two mirror lines, in order	Twee keer gespiegeld? Typ alleen de twee spiegelassen, op volgorde
 Reflection (x-axis)	Spiegeling (x-as)
 Reflection (y-axis)	Spiegeling (y-as)
 Reflection in the	Spiegeling in de
@@ -10356,7 +10693,10 @@ Regression can still be used: only the line of y on x, where x is the one chosen
 Regression line of x on y	Regressielijn van x op y
 Regression line of y on x	Regressielijn van y op x
 Regular Expression	Reguliere expressie
+Regular Polygon	Regelmatige veelhoek
 Regular payment	Vaste betaling
+Regular polygon	Regelmatige veelhoek
+Regular polygon: n triangles, each ①1②2②a×height	Regelmatige veelhoek: n driehoeken, elk ①1②2②a×hoogte
 Regular shape	Regelmatige figuur
 Reject	Verwerp
 Reject H0	H0 verwerpen
@@ -10520,6 +10860,7 @@ Roots, New root or Find	Wortels, Nieuwe wortel of Vind
 Roots, y=0: %s=0	Wortels, y=0: %s=0
 Roots: p(x) = 0	Wortels: p(x) = 0
 Roots: what the question says	Wortels: wat de vraag zegt
+Rotate a Shape	Een figuur draaien
 Rotation %s°C %s about O	Draaiing %s°C %s om O
 Rotation %s°C %s about O, and enlargement, scale factor %s	Draaiing %s°C %s om O, en vermenigvuldiging met factor %s
 Rotation 180°C about O	Draaiing 180°C om O
@@ -10540,6 +10881,7 @@ Route: the next node on the way from the row's to the column's. Read again from 
 Row %d, column %d: E=%s, 	Rij %d, kolom %d: E=%s, 
 Row %d:	Rij %d:
 Row %d: 	Rij %d: 
+Row %d: 2 letters, 3 in a line, 4 a parallelogram	Rij %d: 2 letters, 3 op een lijn, 4 een parallellogram
 Row %s, column %s:	Rij %s, kolom %s:
 Row 4	Rij 4
 Row 5	Rij 5
@@ -10629,6 +10971,7 @@ Same on each of	Zelfde op elk van
 Same on each of: 5 for "at least\n3 on each of the 5 days"	Zelfde op elk van: 5 voor "minstens\n3 op elk van de 5 dagen"
 Same on each of: not with Given	Zelfde op elk van: niet met Gegeven
 Same place, same time: s=%s m	Zelfde plaats, zelfde tijd: s=%s m
+Same price per cm³: Price by volume. Paint, foil, cloth: Price by area	Zelfde prijs per cm³: Prijs per volume. Verf, folie, stof: Prijs per oppervlakte
 Same segment	Zelfde boog
 Same sign: no root shown	Zelfde teken: geen wortel aangetoond
 Same sign: no root shown (there may be an even number)	Zelfde teken: geen wortel aangetoond (het kan een even aantal zijn)
@@ -10674,9 +11017,13 @@ Say why each pair of angles is equal	Zeg waarom elk paar hoeken gelijk is
 Say why: 'reduces bias' alone is not enough	Zeg waarom: alleen 'vermindert vertekening' is niet genoeg
 Scalar	Scalair
 Scalar: one number	Scalair: één getal
+Scale 1	Schaal 1
 Scale Bar	Schaalbalk
+Scale Drawing, Map	Schaaltekening, kaart
 Scale bar, its label	Schaalbalk, opschrift
 Scale bar, measured	Schaalbalk, gemeten
+Scale factor	Schaalfactor
+Scale factor, %s to %s	Schaalfactor, %s naar %s
 Screen Receiver  Link	Screen Receiver  Verbinden
 Screen Receiver is on	Screen Receiver staat aan
 Screen Receiver: connected	Screen Receiver: verbonden
@@ -10715,6 +11062,7 @@ Section: x=2, Y=0, Y=x	Doorsnede: x=2, Y=0, Y=x
 Sector area	Oppervlakte van sector
 Sector's area	Oppervlakte van de sector
 Sector: its area	Sector: de oppervlakte
+Sector: radius, angle	Sector: straal, hoek
 Sector\tslice between two radii	Sector\tpunt tussen twee stralen
 Security	Beveiliging
 Security, Encryption	Beveiliging, versleuteling
@@ -10739,6 +11087,8 @@ Semi-Eulerian	Semi-euleriaans
 Semi-Eulerian (if connected)	Semi-euleriaans (als samenhangend)
 Semi-annually=Semi	Halfjaarl.
 Semicircle	Halve cirkel
+Semicircle: 180°. Quarter circle: 90°	Halve cirkel: 180°. Kwart cirkel: 90°
+Semicircle: radius	Halve cirkel: straal
 Send to List	Naar lijst sturen
 Sentences below	Zinnen hieronder
 Separate	Scheid
@@ -10773,6 +11123,7 @@ Series of sinh u	Reeks van sinh u
 Series of tan¹ u	Reeks van tan¹ u
 Series: Known Results	Reeksen: bekende resultaten
 Set comprehension: {x	Verzameling met voorwaarde: {x
+Set distance from a line\tparallel lines	Vaste afstand van een lijn\tevenwijdig
 Set it	Instellen
 Set moving from rest	In beweging gezet uit rust
 Set moving: let go from this far\nbeyond its rest position	In beweging: losgelaten zo ver voorbij\nde rustpositie
@@ -10800,6 +11151,9 @@ Shade the side with (⑥0, ⑥1)	Arceer de kant met (⑥0, ⑥1)
 Shaded: the feasible region. Red: P at its %s	Gearceerd: het toelaatbare gebied. Rood: P op zijn %s
 Shadow costs (R + K = cost in the cells used), then improvement indices cost - R - K	Schaduwkosten (R + K = kosten in de gebruikte cellen), dan verbeteringsindexen kosten - R - K
 Shape	Figuur
+Shape A	Figuur A
+Shape B	Figuur B
+Shape C	Figuur C
 Shape: the one in the question\n(Other: its formulas in x and y)	Vorm: die uit de vraag\n(Andere: formules in x en y)
 Shapes with x	Figuren met x
 Share %d	Aandeel %d
@@ -10817,6 +11171,7 @@ Shear, x-axis fixed, (0, 1) goes to (%s, 1)	Afschuiving, x-as vast, (0, 1) gaat 
 Shear, y-axis fixed	Afschuiving, y-as vast
 Shear, y-axis fixed, (1, 0) goes to (1, %s)	Afschuiving, y-as vast, (1, 0) gaat naar (1, %s)
 Shifts and Masks	Schuiven en maskers
+Ship 1 and ship 2 leave the same port: both lines start at A	Schip 1 en 2 verlaten dezelfde haven: beide lijnen beginnen bij A
 Shorten one by	Eén korter maken met
 Shortest	Kortste
 Shortest distance	Kortste afstand
@@ -10858,7 +11213,12 @@ Shuttle sort	Shuttlesort
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: het volgende getal schuift terug tot het op zijn plaats staat. Hoogstens n(n - 1)/2 = %d vergelijkingen
 Side	Zijde
 Side a	Zijde a
+Side a faces angle A, side b faces angle B	Zijde a ligt tegenover hoek A, zijde b tegenover hoek B
 Side b	Zijde b
+Side elevation\tdepth × height	Zijaanzicht\tdiepte × hoogte
+Side elevation\tfrom the side	Zijaanzicht\tvan opzij
+Side of base	Zijde van grondvlak
+Side of the image÷side of the shape: %s÷%s=%s	Zijde van het beeld÷zijde van de figuur: %s÷%s=%s
 Side of the square	Zijde van het vierkant
 Side: letters 1, 2	Zijde: letters 1, 2
 Side: letters 1, 3	Zijde: letters 1, 3
@@ -10867,6 +11227,7 @@ Sides	Zijden
 Sides a and b are	Zijden a en b zijn
 Sides next to each other are equal, so it is a rhombus	Aangrenzende zijden zijn gelijk, dus het is een ruit
 Sides next to each other are not equal, so it is not a rhombus	Aangrenzende zijden zijn niet gelijk, dus het is geen ruit
+Sides rounded to the nearest 0.1: type 0.1 for the bounds of the angle	Zijden afgerond op 0.1: typ 0.1 voor de grenzen van de hoek
 Sides to the nearest	Zijden afgerond op
 Sides: pentagon 5, hexagon 6,\noctagon 8	Zijden: vijfhoek 5, zeshoek 6,\nachthoek 8
 Sign	Teken
@@ -10886,7 +11247,9 @@ Significant at a lower level (1%, not 10%) is the stronger evidence: such a resu
 Significant means: not likely to be by chance. It does not mean strong	Significant betekent: waarschijnlijk geen toeval. Het betekent niet sterk
 Significant: reject H0	Significant: verwerp H0
 Signs	Tekens
+Similar	Gelijkvormig
 Similar Shapes	Gelijkvormige figuren
+Similar solids: the lengths are in the same ratio	Gelijkvormige lichamen: de lengten staan in dezelfde verhouding
 Simple Harmonic	Harmonisch
 Simple Random	Enkelvoudig aselect
 Simple harmonic motion	Harmonische beweging
@@ -10953,6 +11316,8 @@ Slack variables for ≤, surplus and artificial variables for ≥ and	Spelingsva
 Slack when it goes ⑥0 above rest; ⑥1 > ⑥0, so it goes slack	Slap als het ⑥0 boven rust komt; ⑥1 > ⑥0, dus het wordt slap
 Slack: only gravity, up to its highest	Slap: alleen zwaartekracht, tot het hoogste punt
 Slant height	Schuine hoogte
+Slant, large cone	Schuine h., grote kegel
+Slant, small cone	Schuine h., kleine kegel
 Slate	Leisteen
 Slide	Schuiven
 Slide along	Verschuiven
@@ -10983,8 +11348,12 @@ Small Angles  Expansions	Kleine hoeken  Reeksontwikkelingen
 Small angles	Kleine hoeken
 Small angles: Yes when the question\nsays to use the approximation	Kleine hoeken: Ja als de vraag zegt de\nbenadering te gebruiken
 Small angles: sin, cos, tan of kx only	Kleine hoeken: alleen sin, cos, tan van kx
+Small box: its edges	Kleine doos: ribben
+Small boxes in a box	Kleine dozen in een doos
 Small changes: 0.1,-0.2 for\nthe change in z	Kleine veranderingen: 0.1,-0.2\nvoor de verandering van z
 Small contributions (under 1): about as many as expected	Kleine bijdragen (onder 1): ongeveer zoveel als verwacht
+Small radius (top)	Kleine straal (boven)
+Small side (top)	Kleine zijde (boven)
 Small, so %s = %s (%s)	Klein, dus %s = %s (%s)
 Smallest	Kleinste
 Smallest a=⑥0	Kleinste a=⑥0
@@ -11076,6 +11445,7 @@ Solid	Lichaam
 Solid (least power)	Vast (minste verbruik)
 Solid about the x-axis	Lichaam om de x-as
 Solid about the y-axis	Lichaam om de y-as
+Solids	Lichamen
 Solute potential	Osmotische potentiaal
 Solute potential ψs	Osmotische pot. ψs
 Solution	Oplossing
@@ -11206,6 +11576,8 @@ Speeds after the collision	Snelheden na de botsing
 Speeds just before: v = u+at	Snelheden vlak ervoor: v = u+at
 Speeds: one way is +, the other\nway -	Snelheden: de ene kant op is +, de\nandere -
 Speeds: towards the wall or C\nis +. A letter too: U	Snelheden: naar de muur of C is +.\nOok een letter: U
+Sphere, Hemisphere	Bol, halve bol
+Sphere\tcircle; circle	Bol\tcirkel; cirkel
 Split an Instruction	Een instructie splitsen
 Split at	Splitsen bij
 Split at, with more values: 3\nrolls, 1 of them below it and\n2 above	Splitsen bij, met meer waarden: 3\nworpen, 1 eronder en\n2 erboven
@@ -11235,6 +11607,7 @@ Square root: both sides are positive	Wortel: beide kanten zijn positief
 Square roots: %s < Σ < %s	Wortels: %s < Σ < %s
 Square: 2=a²÷b², so a²=2b²	Kwadrateer: 2=a²÷b², dus a²=2b²
 Square: 3=a²÷b², so a²=3b²	Kwadrateer: 3=a²÷b², dus a²=3b²
+Square: cube	Vierkant: kubus
 Square: w(⑥0)² = (⑥1)²	Kwadrateer: w(⑥0)² = (⑥1)²
 Square: ⑥0 = ⑥1	Kwadrateer: ⑥0 = ⑥1
 Square\t1, 4, 9, 16, 25, 36	Kwadraten\t1, 4, 9, 16, 25, 36
@@ -11363,6 +11736,7 @@ Stays at	Blijft op
 Std form, 2 s.f	Wet. not., 2 s.f
 Steady speed: no acceleration	Constante snelheid: geen versnelling
 Steeper\tfaster	Steiler\tsneller
+Steepest halfway\tnarrow in the middle	Steilst halverwege\tsmal in het midden
 Step Fails	Stap mislukt
 Step by step	Stap voor stap
 Step=%s	Stap=%s
@@ -11411,7 +11785,11 @@ Straight down	Recht omlaag
 Straight edges: the line 2×(⑥0) and what is left of each side of the middle one: ⑥1 in all	Rechte randen: de lijn 2×(⑥0) en wat overblijft van elke zijde van de middelste: samen ⑥1
 Straight line from %s to %s: no change at %s	Rechte lijn van %s naar %s: geen verandering bij %s
 Straight line, triangle, areas	Rechte lijn, driehoek, oppervlakten
+Straight sides	Rechte zijden
+Straight sides are for a perimeter	Rechte zijden is voor een omtrek
+Straight sides, and a curve	Rechte zijden, en een kromme
 Straight up	Recht omhoog
+Straight up (cylinder)\tstraight line	Rechte wand (cilinder)\trechte lijn
 Straight up: use Constant Acceleration	Recht omhoog: gebruik Constante versnelling
 Strand 1: A	Streng 1: A
 Strand 1: C	Streng 1: C
@@ -11476,6 +11854,7 @@ Substitute	Vul in
 Substituting gives a value	Invullen geeft een waarde
 Substitution	Substitutie
 Substitution: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)	Substitutie: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)
+Subtract	Aftrekken
 Subtract %s from both sides:	Trek aan beide kanten %s af:
 Subtract by adding -B: flip B's bits, add 1	Trek af door -B op te tellen: keer de bits van B om, tel 1 op
 Subtract from all three parts	Trek af van alle drie de delen
@@ -11703,6 +12082,7 @@ Temperature rise	Temperatuurstijging
 Temperature, Q₁₀	Temperatuur, Q₁₀
 Tension or contact force there,\nto find u (leaves it: 0)	Spankracht of contactkracht daar, om\nu te vinden (laat los: 0)
 Tension, or the bowl's or	Spankracht, of de kracht van
+Tent shape, its top T above the middle: type the whole width, it is halved for you. P on the edge AB of the base, A at T's end: AP : PB=5 : 2 is 5 and 2	Tentvorm, top T boven het midden: typ de hele breedte, die wordt gehalveerd. P op ribbe AB van het grondvlak, A aan de kant van T: AP : PB=5 : 2 is 5 en 2
 Term $4=$0, not $3	Term $4=$0, niet $3
 Term %d, the same difference: %s=%s	Term %d, hetzelfde verschil: %s=%s
 Term %d, the same ratio: %s=%s	Term %d, dezelfde verhouding: %s=%s
@@ -11814,6 +12194,7 @@ The %s parts do not change	De %s-delen veranderen niet
 The %s warms: exothermic, ΔH is -	Opwarming (%s): exotherm, ΔH is -
 The %swhole numbers that make every probability more than 0, and the total 1:	De %s gehele getallen waarbij elke kans meer dan 0 is, en het totaal 1:
 The - ion's hydration is for one ion: CaBr₂ has 2	De hydratatie van het - ion is voor één ion: CaBr₂ heeft er 2
+The 1st line is vertical	De 1e lijn is verticaal
 The 1st line needs its equation	De 1e lijn heeft een vergelijking nodig
 The 2 parallel sides, then the height	De 2 evenwijdige zijden, dan de hoogte
 The 2 short sides, then the hypotenuse	De 2 rechthoekszijden, dan de schuine zijde
@@ -11848,6 +12229,7 @@ The angle at the centre is twice	De middelpuntshoek is twee keer
 The angle at the centre is twice as great, so sin ⑥0	De middelpuntshoek is twee keer zo groot, dus sin ⑥0
 The angle at the centre of a circle is twice the angle at the circumference	De middelpuntshoek is twee keer de omtrekshoek
 The angle at this circle's centre	De hoek bij het midden van deze cirkel
+The angle between a line and the base is in the upright triangle: height, line, and its shadow on the base	De hoek tussen een lijn en het grondvlak zit in de staande driehoek: hoogte, lijn, en de schaduw op het grondvlak
 The angle between a tangent and	De hoek tussen een raaklijn en
 The angle between a tangent and a radius is 90°	De hoek tussen een raaklijn en de straal is 90°
 The angle between the edge and the base	De hoek tussen de ribbe en het grondvlak
@@ -11862,6 +12244,7 @@ The angle is	De hoek is
 The angle is between the base and the edge	De hoek zit tussen het grondvlak en de ribbe
 The angle is between the diagonal of the base and the line	De hoek zit tussen de diagonaal van het grondvlak en de lijn
 The angle is between the sides	De hoek zit tussen de zijden
+The angle is between the two sides	De hoek zit tussen de twee zijden
 The angle is between two of\nthem: a line and a plane	De hoek is tussen twee ervan:\neen lijn en een vlak
 The angle is typed already:\nleave x stands for empty	De hoek is al getypt:\nlaat x staat voor leeg
 The angle must be between the two sides	De hoek moet tussen de twee zijden zitten
@@ -11910,6 +12293,8 @@ The bars hold %s and the Total is %s: right only if some bars are left out	De st
 The bars hold more than the total: heights in squares?	De staven zijn meer dan het totaal: hoogten in hokjes?
 The bars in cm	De staven in cm
 The bars overlap: the difference is not likely to be significant, it could be due to chance	De balken overlappen: het verschil is waarschijnlijk niet significant, het kan door toeval komen
+The base and 4 triangles, each ①1②2②al	Het grondvlak en 4 driehoeken, elk ①1②2②al
+The base and the height, or the volume	Het grondvlak en de hoogte, of het volume
 The beam is rigid: it does not bend	De balk is star: hij buigt niet
 The beam is uniform, so its weight acts at its midpoint	De balk is uniform: het gewicht grijpt in het midden aan
 The beam, rod or plank: uniform,\nso its weight is at its middle	De balk, staaf of plank: homogeen,\ndus het gewicht zit in het midden
@@ -11934,6 +12319,7 @@ The calculator's own screen	Het scherm van de rekenmachine
 The carry out of the left bit is discarded	De overdracht uit de linkerbit vervalt
 The carry out of the left bit is lost: overflow	De overdracht uit de linkerbit gaat verloren: overflow
 The centre	Het midden
+The centre (O is 0, 0)	Het midden (O is 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Het middelpunt is (0, 0): r④2②=%s④2②+%s④2②=%s
 The centre then moves by (⑥0, ⑥1)	Het midden verplaatst dan over (⑥0, ⑥1)
 The change divided by the original value	De verandering gedeeld door de oude waarde
@@ -11971,6 +12357,10 @@ The control's reading is taken away from both, then the amounts are in proportio
 The corner is the centre	Het hoekpunt is het middelpunt
 The corner's x and y are whole already, or another point is as good	De x en y van het hoekpunt zijn al geheel, of een ander punt is even goed
 The corners are in a line	De hoekpunten liggen op één lijn
+The corners don't match: check them, in order	De hoekpunten passen niet: controleer ze, op volgorde
+The corners of the shape and the centre (the origin O is 0, 0)	De hoekpunten van de figuur en het midden (de oorsprong O is 0, 0)
+The corners of the shape, the scale factor and the centre (the origin O is 0, 0)	De hoekpunten van de figuur, de schaalfactor en het midden (de oorsprong O is 0, 0)
+The corners, or the two mirror lines	De hoekpunten, of de twee spiegelassen
 The cosines of the angles	De cosinussen van de hoeken
 The couple balances it: G = ⑥0, %s	Het koppel houdt evenwicht: G = ⑥0, %s
 The critical region	Het kritieke gebied
@@ -12010,6 +12400,7 @@ The derivatives	De afgeleiden
 The derivatives in t	De afgeleiden in t
 The determinant	De determinant
 The determinant is 0	De determinant is 0
+The diagonal of a rectangle is the hypotenuse of a right-angled triangle	De diagonaal van een rechthoek is de schuine zijde van een rechthoekige driehoek
 The dictionary has to be sent too, so a short text can get larger. Lossless: the text comes back exactly	Het woordenboek moet ook mee, dus een korte tekst kan groter worden. Zonder verlies: de tekst komt exact terug
 The difference is what delocalisation makes it more stable by	Het verschil is hoeveel stabieler delokalisatie het maakt
 The differences are all the same: SD 0	De verschillen zijn alle gelijk: SD 0
@@ -12032,10 +12423,13 @@ The domain's ends: numbers	De grenzen van het domein: getallen
 The domain: like x>2 or 0<x<4	Het domein: zoals x>2 of 0<x<4
 The driving force changes: a person gets tired, a driver changes gear	De aandrijfkracht verandert: iemand wordt moe, een bestuurder schakelt
 The driving force or pull, to the\nway it moves	De aandrijf- of trekkracht, met de\nbewegingsrichting
+The edges	De ribben
 The edges go up from left to right	De grenzen lopen op van links naar rechts
 The eigenvalues can't be found\nexactly	De eigenwaarden zijn niet\nexact te vinden
 The elements add up to 0	De elementen zijn samen 0
 The elements: 0,1,2,3	De elementen: 0,1,2,3
+The end is not right-angled	De doorsnede is niet rechthoekig
+The end's sides (or its area) and the length	De zijden van de doorsnede (of de oppervlakte) en de lengte
 The ends are the wrong way\nround	De grenzen staan\nverkeerd om
 The engine must be able to give this much power	De motor moet dit vermogen kunnen leveren
 The equation	De vergelijking
@@ -12124,6 +12518,7 @@ The function or the values,\nnot both	De functie of de waarden,\nniet beide
 The function, or the values\ngiven: not both	De functie, of de gegeven\nwaarden: niet beide
 The genes are not linked: multiply the two	De genen zijn niet gekoppeld: vermenigvuldig de twee
 The gradient at the point	De helling in het punt
+The gradient is not that of the two points	De helling is niet die van de twee punten
 The gradient there	De helling daar
 The gradient there, from the normal	De helling daar, uit de normaal
 The gradient there, from the tangent	De helling daar, uit de raaklijn
@@ -12145,11 +12540,13 @@ The groups have %s together	De groepen hebben er samen %s
 The growing term goes when its number is 0: ⑥0 = 0	De groeiende term valt weg als het getal ervoor 0 is: ⑥0 = 0
 The hemisphere is too big for it	De halve bol is er te groot voor
 The highest common factor is 1 for every %s	De grootste gemene deler is 1 voor elke %s
+The hypotenuse faces the right angle (the little square) and is the longest side	De schuine zijde ligt tegenover de rechte hoek (het vierkantje) en is de langste zijde
 The hypotenuse is the longest side	De schuine zijde is de langste
 The hypotenuse may be the shorter side	De schuine zijde kan dan de kortste zijn
 The i parts and the j parts\ngive different values	De i-delen en de j-delen geven\nverschillende waarden
 The identity first	Eerst de identiteit
 The image is as far again: t = ⑥0	Het beeld ligt nog eens zo ver: t = ⑥0
+The image is upside down: the scale factor is negative	Het beeld staat ondersteboven: de schaalfactor is negatief
 The image of each corner: MN	Het beeld van elk hoekpunt: MN
 The index would be over 1	De index zou boven 1 zijn
 The integral has no limit there	De integraal heeft daar geen limiet
@@ -12182,6 +12579,7 @@ The largest value	De grootste waarde
 The last digit is %d every time, so it always ends in %d	Het laatste cijfer is elke keer %d, dus het eindigt altijd op %d
 The last digit of the answer comes only from the last digit put in	Het laatste cijfer van het antwoord hangt alleen af van het ingevulde laatste cijfer
 The last digit: 10; the last\ntwo digits: 100	Het laatste cijfer: 10; de laatste\ntwee: 100
+The last one is	De laatste is
 The last remainder that is not 0 (here %s itself) is the highest common factor	De laatste rest die niet 0 is (hier %s zelf) is de grootste gemene deler
 The last remainder that is not 0: %s	De laatste rest die niet 0 is: %s
 The last two columns are the same in every row	De laatste twee kolommen zijn in elke rij gelijk
@@ -12213,6 +12611,7 @@ The letter's value: a number	De waarde van de letter: een getal
 The letters add nothing to the remainder: it is always %s	De letters veranderen de rest niet: die is altijd %s
 The letters are	De letters zijn
 The letters can't be found	De letters zijn niet te vinden
+The letters pair the sides: ABC and AED: AB with AE, AC with AD	De letters koppelen de zijden: ABC en AED: AB met AE, AC met AD
 The letters, or a check	De letters, of een controle
 The level must be between 0 and 1, like 0.05	Het niveau moet tussen 0 en 1 liggen, zoals 0.05
 The limit: go on until it settles	De limiet: ga door tot het niet meer verandert
@@ -12243,6 +12642,7 @@ The lines are parallel	De lijnen zijn evenwijdig
 The lines do not meet	De lijnen snijden elkaar niet
 The lines give too few equations	De regels geven te weinig vergelijkingen
 The lines meet at	De lijnen snijden in
+The lines through matching corners meet at %s	De lijnen door overeenkomstige hoekpunten snijden in %s
 The link looks	Het verband lijkt
 The list ends: it is not there	De lijst is op: die staat er niet
 The list has no element with that number	De lijst heeft geen element met dat nummer
@@ -12285,6 +12685,7 @@ The means: to find the line	De gemiddelden: om de lijn te vinden
 The median to check	De te controleren mediaan
 The metal would not have a usual state	Het metaal zou geen gebruikelijk getal hebben
 The mid-point values	De middelpuntswaarden
+The mirror line goes half way between matching corners, as %s: %s	De spiegelas ligt midden tussen overeenkomstige hoekpunten, zoals %s: %s
 The missing number	Het ontbrekende getal
 The mitotic index is a decimal: mark schemes reject a percentage	De mitose-index is een decimaal: correctievoorschriften keuren een percentage af
 The model has no air resistance and no friction	Het model heeft geen luchtweerstand en geen wrijving
@@ -12313,6 +12714,9 @@ The new equation: bx+c for each x	De nieuwe vergelijking: bx+c voor elke x
 The new graph with f, or both equations	De nieuwe grafiek met f, of beide vergelijkingen
 The new graph, or the equation before and after	De nieuwe grafiek, of de vergelijking ervoor en erna
 The new line	De nieuwe lijn
+The new line is	De nieuwe lijn is
+The new line is horizontal	De nieuwe lijn is horizontaal
+The new line is vertical	De nieuwe lijn is verticaal
 The new roots' sum and product	Som en product van de nieuwe wortels
 The new variable	De nieuwe variabele
 The next one = ⑥0	De volgende = ⑥0
@@ -12369,13 +12773,16 @@ The other one	De andere
 The other one: ⑥0 = ⑥1	De andere: ⑥0 = ⑥1
 The other part does not fit: skew	De andere klopt niet: kruisend
 The other parts need another k	De andere delen vragen een andere k
+The other point is on it	Het andere punt ligt erop
 The other reading	De andere aflezing
 The other roots	De andere wortels
 The other speed	De andere snelheid
+The other two edges: their sum and product are known, a quadratic	De andere twee ribben: som en product zijn bekend, een kwadratische vergelijking
 The other two: 180-%s=%s°	De andere twee: 180-%s=%s°
 The other values are between %s and %s, so %s is the only outlier.	De andere waarden liggen tussen %s en %s, dus %s is de enige uitschieter.
 The other way is a half turn: %s180°	Andersom is een halve draai: %s180°
 The other way round: a minus	Andersom: een min
+The other way: %s÷%s=%s and %s÷%s=%s, equal	Andersom: %s÷%s=%s en %s÷%s=%s, gelijk
 The others don't lead to this:\ncheck them	De andere leiden hier niet\nnaar: controleer ze
 The others: 1-%s=%s in all, in the ratio of %s parts	De andere: 1-%s=%s in totaal, in de verhouding van %s delen
 The others: 180° minus it; add or take away 360°	De andere: 180° min deze; tel 360° op of trek af
@@ -12394,6 +12801,7 @@ The part along the wall changes:\ncheck the velocities	Het deel langs de muur ve
 The parts cannot both be 0: no z	De delen kunnen niet allebei 0 zijn: geen z
 The parts don't agree: no such D	De delen kloppen niet: zo'n D is er niet
 The parts of v are in the same ratio	De delen van v hebben dezelfde verhouding
+The parts would be too big	De delen zouden te groot zijn
 The path is too long	Het pad is te lang
 The pattern is too long	Het patroon is te lang
 The percentages add up to %s, not 100	De percentages zijn samen %s, niet 100
@@ -12418,6 +12826,7 @@ The point is on the circle	Het punt ligt op de cirkel
 The point is on the curve	Het punt ligt op de kromme
 The point is on the line	Het punt ligt op de lijn
 The point is outside the circle	Het punt ligt buiten de cirkel
+The point that the new line goes through	Het punt waar de nieuwe lijn door gaat
 The point, by the inverse matrix	Het punt, met de inverse matrix
 The point, e.g. (4,3)	Het punt, bijv. (4,3)
 The point, e.g. (4,3) or	Het punt, bijv. (4,3) of
@@ -12477,12 +12886,15 @@ The quadratic residues mod %s: %s	De kwadraatresten mod %s: %s
 The question gives	De vraag geeft
 The question must say which allele is the more common	De vraag moet zeggen welk allel het vaakst voorkomt
 The question's other facts choose	De andere gegevens beslissen
+The radius first, then an angle under 360°	Eerst de straal, dan een hoek onder 360°
 The radius is flat: the tangent is upright	De straal is horizontaal: de raaklijn is verticaal
 The radius is level, so the tangent is upright: x=%s	De straal is horizontaal, dus de raaklijn is verticaal: x=%s
 The radius is level: the tangent is upright	De straal is horizontaal: de raaklijn is verticaal
 The radius is upright, so the tangent is level	De straal is verticaal, dus de raaklijn is horizontaal
 The radius is upright: the tangent is flat	De straal is verticaal: de raaklijn is horizontaal
 The radius is upright: the tangent is level	De straal is verticaal: de raaklijn is horizontaal
+The radius, and heights or the total volume	De straal, en de hoogten of het totale volume
+The radius, then the angle	De straal, dan de hoek
 The radius: the letter on its own	De straal: alleen de letter
 The range holds no numbers	Het bereik bevat geen getallen
 The range is for	Het bereik geldt voor
@@ -12496,6 +12908,7 @@ The rate doesn't change with temperature	De snelheid verandert niet met de tempe
 The rate is at the start: x₁ is 0	De snelheid is aan het begin: x₁ is 0
 The rate may change: weather, disease, season, competition	De snelheid kan veranderen: weer, ziekte, seizoen, concurrentie
 The rate on its own	Alleen de snelheid
+The ratio AB : BC (middle point: 1 : 1)	De verhouding AB : BC (midden: 1 : 1)
 The ratio depends on the unit of the lengths: compare in the same unit	De verhouding hangt af van de lengte-eenheid: vergelijk in dezelfde eenheid
 The ratio goes to 1÷16: fourth order, halving h divides the error by 16	De verhouding gaat naar 1÷16: vierde orde, h halveren deelt de fout door 16
 The ratio goes to 1÷2: first order, halving h halves the error	De verhouding gaat naar 1÷2: eerste orde, h halveren halveert de fout
@@ -12523,6 +12936,8 @@ The rest is already more than the Mr	De rest is al meer dan Mr
 The rest of B's gas (nitrogen in air) stays: %s %s	De rest van het gas van B (stikstof in lucht) blijft: %s %s
 The rest of it	De rest ervan
 The result failed its check: not shown	Het resultaat klopte niet bij de controle: niet getoond
+The result is	Het resultaat is
+The result is counted once	Het resultaat telt één keer
 The right side	De rechterkant
 The right side: modulus, argument	De rechterkant: modulus, argument
 The rim is as high as the start, so P leaves it with speed ⑥0	De rand is even hoog als het begin, dus P gaat eruit met snelheid ⑥0
@@ -12542,6 +12957,7 @@ The roots' sums and products	Sommen en producten van de wortels
 The rounding was not used: it needs two sides	De afronding is niet gebruikt: die vraagt twee zijden
 The route starts at %s and ends at %s: those two must be odd, all others even	De route begint bij %s en eindigt bij %s: die twee moeten oneven zijn, alle andere even
 The row and the column of %s are the header: the identity is %s	De rij en de kolom van %s zijn de kop: de identiteit is %s
+The rows don't agree	De rijen kloppen niet samen
 The rows don't fix every order	De rijen leggen niet elke orde vast
 The rows under P	De rijen onder P
 The rule	De regel
@@ -12578,6 +12994,8 @@ The same product for every x	Hetzelfde product voor elke x
 The same ratio: %s=%s	Dezelfde verhouding: %s=%s
 The same ratio: 2nd÷1st = 3rd÷2nd	Dezelfde verhouding: 2e÷1e = 3e÷2e
 The same roots from	Dezelfde wortels uit
+The same size and flipped: a reflection	Even groot en omgeklapt: een spiegeling
+The same size and not flipped: a rotation of %s about %s	Even groot en niet omgeklapt: een rotatie van %s om %s
 The same size, the opposite way: bearing %s°C	Even groot, de andere kant op: koers %s°C
 The same speed the same way: never closer	Dezelfde snelheid dezelfde kant op: nooit dichterbij
 The same t each time: A is on the line	Telkens dezelfde t: A ligt op de lijn
@@ -12600,6 +13018,8 @@ The sample's mean, or its total	Het gemiddelde van de steekproef, of het totaal
 The samples are random and independent. They are large, so their means are nearly Normal (Central Limit Theorem) and s² can stand for Σ²	De steekproeven zijn aselect en onafhankelijk. Ze zijn groot, dus hun gemiddelden zijn bijna normaal (centrale limietstelling) en s² mag Σ² vervangen
 The scalar product is 0	Het inproduct is 0
 The scalar triple product	Het gemengd product
+The scale factor and the centre (O is 0, 0)	De schaalfactor en het midden (O is 0, 0)
+The scale, and a length or an area	De schaal, en een lengte of een oppervlakte
 The scatter diagram is not roughly an ellipse, so the population may not be bivariate Normal, which a test on r (pmcc) needs. Spearman's uses only the ranks. The sample must be random	Het spreidingsdiagram is niet ongeveer een ellips, dus de populatie is misschien niet bivariaat normaal, wat een toets op r (pmcc) vraagt. Spearman gebruikt alleen de rangnummers. De steekproef moet aselect zijn
 The secant method	De secantmethode
 The second % is of the first part, not of the rest	Het tweede % is van het eerste deel, niet van de rest
@@ -12618,6 +13038,7 @@ The shared side is %s: it is in the other triangle too	De gedeelde zijde is %s: 
 The shortest tour of all is %s: %s	De allerkortste rondreis is %s: %s
 The shortest with the same truth table	De kortste met dezelfde waarheidstabel
 The side with %s is even, the side with %s is odd	De kant met %s is even, de kant met %s is oneven
+The sides are in the same ratio, so the shapes are similar	De zijden staan in dezelfde verhouding, dus de figuren zijn gelijkvormig
 The sides to keep have nothing in common	De te houden kanten hebben niets gemeen
 The sign	Het teken
 The sine of the angle would be more than 1	De sinus van de hoek zou meer dan 1 zijn
@@ -12628,6 +13049,7 @@ The slant height is the longest	De schuine hoogte is de langste
 The slope is a straight line at the same angle all the way	De helling is recht, overal onder dezelfde hoek
 The slope of the rule: ⑥0	De helling van de regel: ⑥0
 The slope, from the greatest range	De helling, uit de grootste dracht
+The small one must be smaller	De kleine moet kleiner zijn
 The smaller sample has m = %s, the other n = %s; its rank sum is Rm = %s	De kleinste steekproef heeft m = %s, de andere n = %s; de rangsom is Rm = %s
 The smallest value	De kleinste waarde
 The solute potential would be over 0	De osmotische potentiaal zou boven 0 zijn
@@ -12658,6 +13080,7 @@ The start, times the same number each time	Het begin, telkens keer hetzelfde get
 The starting rate: differentiate	De beginsnelheid: differentieer
 The statement is false when %s	De bewering is onjuist als %s
 The statements	De gegevens
+The steps A to B and B to C are not parallel	De stappen A naar B en B naar C zijn niet evenwijdig
 The steps after it	De stappen erna
 The stop codon is not taken off	Het stopcodon wordt niet afgetrokken
 The straight line from A to B	Het lijnstuk van A naar B
@@ -12841,6 +13264,7 @@ The vector product u×v	Het uitproduct u×v
 The vector triple product	Het dubbele uitproduct
 The velocity before, as a	De snelheid ervoor, als
 The velocity v	De snelheid v
+The volume, surface area or total of the edges	Het volume, de oppervlakte of alle ribben samen
 The wall and the sphere are smooth: the impulse is perpendicular to the wall	De muur en de bol zijn glad: de stoot staat loodrecht op de muur
 The wall is along	De muur ligt langs
 The wall pushes the rod away. Friction	De muur duwt de staaf weg. Wrijving is
@@ -12871,6 +13295,7 @@ Their line of intersection	Hun snijlijn
 Their other sides and angles are then equal too	Hun andere zijden en hoeken zijn dan ook gelijk
 Their sum	Hun som
 Their values at the start	Hun waarden aan het begin
+Their volume	Volume ervan
 Theme	Thema
 Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Thema > Nieuw thema: uw eigen kleuren. TOOLS bewerkt of kopieert daar een thema, of zegt hoe u het als bestand deelt
 Theme Files	Themabestanden
@@ -12899,10 +13324,13 @@ Then n: the one to work out	Dan n: die u wilt berekenen
 Then only the other term is left, and it goes to 0	Dan blijft alleen de andere term over, en die gaat naar 0
 Then slides at a steady	Glijdt daarna met constant
 Then test the events	Toets dan de gebeurtenissen
+Then the two values of one triangle and the one of the other	Dan de twee waarden van de ene driehoek en die van de andere
 Then to C: bearing	Dan naar C: koershoek
 Then to C: distance	Dan naar C: afstand
+Then translated by its vector back, a corner is invariant	Daarna, verschoven over de vector terug, is een hoekpunt invariant
 Then translation (	Dan translatie (
 Then use GCSE Maths > Histogram	Gebruik dan GCSE wiskunde > Histogram
+Then what you know of a shape gives the same of the other	Wat u van de ene figuur weet geeft dan hetzelfde van de andere
 Then work out	Bereken dan
 Then x<y<%s, so y is in the interval and is larger than x.	Dan x<y<%s, dus y ligt in het interval en is groter dan x.
 Then x=c÷d-a÷b=(bc-ad)÷(bd)	Dan x=c÷d-a÷b=(bc-ad)÷(bd)
@@ -12911,6 +13339,7 @@ Then y	Dan is y
 Then, if asked: a value from the\nanswer	Dan, indien gevraagd: een waarde uit\nhet antwoord
 Then: a second number, in the\nsame base	Dan: een tweede getal, in\nhetzelfde grondtal
 Then: the time it is reached, or\nthe value at a time	Dan: de tijd waarop die bereikt wordt, of\nde waarde op een tijd
+Then: the time to fill it, its mass, or litres	Daarna: de vultijd, de massa, of liters
 Then: what part (b) asks	Dan: wat deel (b) vraagt
 Theoretical mass	Theoretische massa
 Theory of Computation	Berekenbaarheidstheorie
@@ -12948,6 +13377,7 @@ There is no oxygen in it	Er zit geen zuurstof in
 There is no room for any water	Er is geen plaats voor water
 There is no significant difference between the observed and the expected numbers	Er is geen significant verschil tussen de waargenomen en de verwachte aantallen
 There is no significant difference between the two means	Er is geen significant verschil tussen de twee gemiddelden
+There is no single answer	Er is niet één antwoord
 There is no such date	Die datum bestaat niet
 There is no such time	Zo'n moment is er niet
 There is no term in this power of x	Er is geen term met deze macht van x
@@ -12966,6 +13396,7 @@ These are the triangular numbers: ①n(n+1)②2②	Dit zijn de driehoeksgetallen
 These can't be in equilibrium	Deze kunnen niet in evenwicht zijn
 These can't be multiplied	Niet te vermenigvuldigen
 These circles do not cross	Deze cirkels snijden elkaar niet
+These corners are invariant	Deze hoekpunten zijn invariant
 These don't balance: check the\nreactions and places	Geen evenwicht: controleer de\nreactiekrachten en plaatsen
 These don't fit together: check them	Ze passen niet bij elkaar: controleer ze
 These don't join up to give it	Deze sluiten niet aan om die te geven
@@ -12978,6 +13409,7 @@ These numbers don't fit	Deze getallen passen niet
 These numbers don't fit: a\nregion would be below 0	Deze getallen passen niet: een\ngebied zou onder 0 zijn
 These numbers don't settle:\nno constant solution	Deze getallen komen niet tot rust:\ngeen constante oplossing
 These probabilities don't fit together	Deze kansen passen niet bij elkaar
+These shapes are not similar	Deze figuren zijn niet gelijkvormig
 These two don't give the rest	Deze twee geven de rest niet
 These values can't be right	Deze waarden kunnen niet kloppen
 These values do not make a binomial test	Deze waarden vormen geen binomiale toets
@@ -13025,6 +13457,7 @@ They don't add up to the total	Samen zijn ze niet het totaal
 They go opposite ways, so two sides cross	Tegengesteld gericht: twee zijden kruisen elkaar
 They happen one at a time (singly)	Ze gebeuren één tegelijk
 They happen randomly, independently, one at a time, at a constant average rate	Ze gebeuren willekeurig, onafhankelijk, één tegelijk, met een constant gemiddelde
+They have the same length	Ze zijn even lang
 They leave %s gaps, ends too; %d of the gaps, one in each: %sC%d = %s	Ze laten %s openingen, uiteinden ook; %d van de openingen, één in elk: %sC%d = %s
 They meet	Ze snijden
 They meet again if A is not getting away from B faster than B comes: vA > -(B's speed back)	Ze treffen elkaar weer als A niet sneller van B weggaat dan B komt: vA > -(snelheid terug van B)
@@ -13097,6 +13530,7 @@ Those that look the same are added together	Die er gelijk uitzien worden opgetel
 Those two are in one line	Die twee liggen op één lijn
 Three Alleles, ABO	Drie allelen, ABO
 Three Planes	Drie vlakken
+Three corners of the shape, each with the corner it went to	Drie hoekpunten van de figuur, elk met het hoekpunt waar het heen ging
 Three different real roots	Drie verschillende reële wortels
 Three terms one after another,\nwith their letter (K, θ or x)	Drie opeenvolgende termen, met hun\nletter (K, θ of x)
 Three values, or the ratio	Drie waarden, of de verhouding
@@ -13187,6 +13621,7 @@ To check	Ter controle
 To check a claim: every order tried	Om een bewering te controleren: elke volgorde geprobeerd
 To check a height asked about,\nor find the letter for it	Om een gevraagde hoogte na te gaan, of\nde letter ervoor te vinden
 To compare: the healthy heart, or the one before, goes in the Compared rows	Om te vergelijken: het gezonde hart, of dat van eerder, komt in de rijen Vergeleken
+To draw it: %s %s, %s %s, with an arrow	Om te tekenen: %s %s, %s %s, met een pijl
 To estimate	Te schatten
 To estimate y use the line of y on x; to estimate x use x on y (when both are random). Both go through (\xc2, y mean)	Om y te schatten de lijn van y op x; om x te schatten die van x op y (als beide aselect zijn). Beide gaan door (\xc2, gemiddelde y)
 To estimate: \xe6\x7f5 or ln(1.1):\nfinds the x to use	Te schatten: \xe6\x7f5 of ln(1.1):\nvindt de x die u nodig hebt
@@ -13196,6 +13631,7 @@ To find a letter k: the rate at that\nmoment, or a second pair of values	Om een 
 To find a letter: the angle's\nsine (line and plane) or\ncosine, e.g. cos(60)	Om een letter te vinden: de sinus\nvan de hoek (lijn en vlak) of de\ncosinus, bijv. cos(60)
 To find a mass of salt: fill in the pH and Mr of salt	Om een massa zout te vinden: vul de pH en Mr van het zout in
 To find letters in the curve (p,\nq): a point on it, e.g. (-5,37)	Om letters in de kromme te vinden\n(p, q): een punt erop, bijv. (-5,37)
+To find the scale factor or the centre: Describe the Move	Om de schaalfactor of het midden te vinden: Beschrijf de beweging
 To first order	Tot de eerste orde
 To front	Naar voren
 To go right round	Om helemaal rond te gaan
@@ -13298,6 +13734,7 @@ Top and bottom times the conjugate	Teller en noemer keer de geconjugeerde
 Top end moved: its acceleration\nupwards, in T, e.g. KT	Bewegend boveneinde: de versnelling\nomhoog, in T, bijv. KT
 Top is not 0 but the bottom is: no finite limit	Teller niet 0, noemer wel: geen eindige limiet
 Top rewritten with the bottom	Teller herschreven met de noemer
+Top ×%s: %s	Boven ×%s: %s
 Top' = ⑥0	Teller' = ⑥0
 Top's accel	Versn. boveneind
 Top'÷Bottom' = ⑥0	Teller'÷Noemer' = ⑥0
@@ -13314,6 +13751,7 @@ Total Moment (a Couple)	Totaal moment (een koppel)
 Total amount	Totaalbedrag
 Total before = ⑥0, so ⑥1% is lost	Totaal ervoor = ⑥0, dus ⑥1% gaat verloren
 Total cells seen	Totaal cellen gezien
+Total cost	Totale kosten
 Total counted	Totaal geteld
 Total counted in all the quadrats, or the mean in each	Het totaal geteld in alle kwadranten, of het gemiddelde per stuk
 Total distance	Totale afstand
@@ -13322,6 +13760,9 @@ Total force	Totale kracht
 Total force at %s	Totale kracht in %s
 Total force at A	Totale kracht bij A
 Total gas after	Totaal gas erna
+Total height	Totale hoogte
+Total height=cone+radius	Totale hoogte=kegel+straal
+Total height=cylinder+radius	Totale hoogte=cilinder+straal
 Total interest	Totale rente
 Total length	Totale lengte
 Total mass	Totale massa
@@ -13344,6 +13785,7 @@ Total to share	Totaal om te verdelen
 Total volume	Totaal volume
 Total volume after	Totaal volume erna
 Total with x	Totaal met x
+Total, if given	Totaal, indien gegeven
 Total: X is taken twice,\nindependently: P(their total)	Totaal: X wordt twee keer genomen,\nonafhankelijk: P(hun totaal)
 Total: above 0	Totaal: boven 0
 Total: how many the histogram\nshows, e.g. 90 patients	Totaal: hoeveel het histogram er toont,\nbijv. 90 patiënten
@@ -13388,6 +13830,7 @@ Translation (	Translatie (
 Translation by (0, ⑥0)	Verschuiving over (0, ⑥0)
 Translation by (⑥0, 0)	Verschuiving over (⑥0, 0)
 Translation by the vector	Verschuiving over de vector
+Translation by the vector with %s on top and %s below	Verschuiving over de vector met %s boven en %s onder
 Transportation	Transport
 Transposed: #	Getransponeerd: #
 Trapezium Rule	Trapeziumregel
@@ -13416,6 +13859,9 @@ Triangle: Sine, Cosine Rule	Driehoek: sinus- en cosinusregel
 Triangle: half of it = ⑥0	Driehoek: de helft ervan = ⑥0
 Triangles	Driehoeken
 Triangles %s, %s	Driehoeken %s, %s
+Triangular prism	Driezijdig prisma
+Triangular prism: a and b meet at the right angle, c is the longest side of the end	Driezijdig prisma: a en b vormen de rechte hoek, c is de langste zijde van de doorsnede
+Triangular prism\trectangle(s); triangle	Driezijdig prisma\trechthoek(en); driehoek
 Triangular\t1, 3, 6, 10, 15, 21, 28	Driehoeks\t1, 3, 6, 10, 15, 21, 28
 Tried at x	Geprobeerd bij x
 Tried at x: an experiment's x\nand the probability it found	Geprobeerd bij x: de x van een experiment\nen de gevonden kans
@@ -13471,6 +13917,7 @@ Turn by 2π÷%d = ⑥0 about the centre: times w	Draai 2π÷%d = ⑥0 om het mid
 Turn is the angle the direction of motion turns through	Draaiing is de hoek waarover de bewegingsrichting draait
 Turned	Gedraaid
 Turned over the same: %s	Omgekeerd gelijk: %s
+Turned, x across and y up become %s	Gedraaid worden x opzij en y omhoog %s
 Turning point	Top
 Turning point (⑥0, ⑥1): y = ⑥2	Top (⑥0, ⑥1): y = ⑥2
 Turning point form	Topvorm
@@ -13495,6 +13942,8 @@ Two Events A, B	Twee gebeurtenissen A, B
 Two Means	Twee gemiddelden
 Two Normals Both, Assumption	Twee normale: beide, aanname
 Two Normals, Both	Twee normale, beide
+Two Right Triangles	Twee rechthoekige driehoeken
+Two Solids Joined	Twee lichamen samen
 Two Strings	Twee touwen
 Two abundances can be unknown, with Ar given	Twee abundanties mogen onbekend zijn, met Ar gegeven
 Two activities are called	Twee activiteiten heten
@@ -13505,17 +13954,20 @@ Two answers: put the right one in the regions, then test	Twee antwoorden: zet he
 Two are needed: Ka, [HA], pH	Er zijn er twee nodig: Ka, [HA], pH
 Two brackets first, then the answer times the third	Eerst twee haakjes, dan het antwoord keer de derde
 Two branches end at one node	Twee takken eindigen bij één knoop
+Two can't tell a turn from a reflection	Twee tonen geen verschil tussen draaien en spiegelen
 Two colours: codominant, A one and a the other. A second gene that stops the colour: F	Twee kleuren: codominant, A de ene en a de andere. Een tweede gen dat de kleur stopt: F
 Two columns or more	Twee kolommen of meer
 Two consecutive even numbers	Twee opeenvolgende even getallen
 Two consecutive odd numbers	Twee opeenvolgende oneven getallen
 Two corners have it: every point of the edge between them is as good	Twee hoekpunten halen het: elk punt van de zijde ertussen is even goed
 Two curves meet at x	Twee krommen snijden bij x
+Two different corners are needed	Er zijn twee verschillende hoekpunten nodig
 Two different days: conditions, such as the weather, may differ	Twee verschillende dagen: de omstandigheden, zoals het weer, kunnen verschillen
 Two different positive roots: b²-4ac > 0	Twee verschillende positieve wortels: b²-4ac > 0
 Two different real roots	Twee verschillende reële wortels
 Two different x, with different\nprobabilities	Twee verschillende x, met\nverschillende kansen
 Two ellipses or two hyperbolas	Twee ellipsen of twee hyperbolen
+Two ends, and perimeter of the end×length	Twee eindvlakken, en omtrek doorsnede×lengte
 Two equal angles beside it: ①π-θ②2③ = ⑥0	Twee gelijke hoeken ernaast: ①π-θ②2③ = ⑥0
 Two equal angles: (π-%s)÷2 = %s	Twee gelijke hoeken: (π-%s)÷2 = %s
 Two equations find two letters	Twee vergelijkingen vinden twee letters
@@ -13575,8 +14027,10 @@ Two points far apart on the calibration line, 0 and 0 if it goes through the ori
 Two points far apart on the tangent or the straight line	Twee punten ver uit elkaar op de raaklijn of de rechte lijn
 Two points fit: choose the one the question shows	Twee punten kloppen: kies het punt uit de vraag
 Two points give the gradient and the intercept; then an x gives its y, or a y its x	Twee punten geven de helling en het snijpunt; dan geeft een x de y, of een y de x
+Two points of the 1st line, or its gradient	Twee punten van de 1e lijn, of de helling
 Two points on the tangent, far apart: %s, %s	Twee punten op de raaklijn, ver uit elkaar: %s, %s
 Two points say how it moves	Twee punten zeggen hoe die beweegt
+Two points, and the ratio AB : BC	Twee punten, en de verhouding AB : BC
 Two points: both in one row, (1,3),(4,9)	Twee punten: beide in één rij, (1,3),(4,9)
 Two points: the radius is between these	Twee punten: de straal ligt hiertussen
 Two positive roots	Twee positieve wortels
@@ -13584,15 +14038,21 @@ Two radii and the arc	Twee stralen en de boog
 Two real roots	Twee reële wortels
 Two right angles	Twee rechte hoeken
 Two rows have the same mass	Twee rijen hebben dezelfde massa
+Two rows of lengths: it says if the shapes are similar	Twee rijen lengten: het zegt of de figuren gelijkvormig zijn
 Two rows or more	Twee rijen of meer
+Two rules at once: shade where both fit	Twee regels tegelijk: arceer waar beide gelden
 Two sequences were added, term by term: type the total's terms, and the nth term of the one you know. It gives the other	Twee rijen zijn term voor term opgeteld: typ de termen van het totaal, en de n-de term van de rij die u kent. U krijgt de andere
+Two shapes joined: Joined Shapes adds them	Twee figuren samen: Samengestelde figuren telt ze op
 Two shortest arcs from %s: %s %s, %s %s	Twee kortste kanten van %s: %s %s, %s %s
+Two sides and an angle that is not between them can fit two triangles: an acute and an obtuse angle	Bij twee zijden en een hoek die er niet tussen zit passen soms twee driehoeken: een scherpe en een stompe hoek
 Two sides and the angle, or the third side	Twee zijden en de hoek, of de derde zijde
 Two sides equal: isosceles	Twee zijden gelijk: gelijkbenig
 Two sides the same length	Twee zijden even lang
+Two sides with the angle between them, or three sides: the cosine rule, in Solve a Question > Triangle	Twee zijden met de hoek ertussen, of drie zijden: de cosinusregel, in Los een vraag op > Driehoek
 Two signs next to each other	Twee tekens naast elkaar
 Two spheres. Line of centres:\nalong \x7f\x50, or choose along j	Twee bollen. Lijn door de centra:\nlangs \x7f\x50, of kies langs j
 Two statements give two equations in μ and σ	Twee gegevens geven twee vergelijkingen in μ en σ
+Two straight lines\tsteeper: narrower	Twee rechte lijnen\tsteiler: smaller
 Two strings, A above C	Twee koorden, A boven C
 Two strings: T above, S below	Twee koorden: T boven, S onder
 Two strings: all five rows	Twee koorden: alle vijf de rijen
@@ -13657,6 +14117,7 @@ Type it as I=ML²	Typ het als I=ML²
 Type it as f(x+3) or f(-x)+2	Typ het als f(x+3) of f(-x)+2
 Type it as printed: |z-2| = 3	Typ hem zoals gedrukt: |z-2| = 3
 Type it as the question has it:\na letter = its formula	Typ die zoals in de vraag:\neen letter = de formule
+Type it as x=2, y=-1 or y=x	Typ het als x=2, y=-1 of y=x
 Type it as x=4 or y=0	Typ het als x=4 of y=0
 Type it as y	Typ het als y=
 Type it first: a whole number	Typ die eerst: een geheel getal
@@ -13714,6 +14175,7 @@ Type the text and the key	Typ de tekst en de sleutel
 Type the transitions	Typ de overgangen
 Type them all as 3a, 2a, or all as numbers	Typ ze alle als 3a, 2a, of alle als getal
 Type them as fg(x) or f(x)g(x)	Typ ze als fg(x) of f(x)g(x)
+Type them in order along the line	Typ ze op volgorde langs de lijn
 Type two equations	Typ twee vergelijkingen
 Type up to 6 terms	Typ hooguit 6 termen
 Type what F gives	Typ wat F geeft
@@ -13912,6 +14374,7 @@ Use the letters a and b	Gebruik de letters a en b
 Use the model	Gebruik het model
 Use the precise Ar the question gives	Gebruik de precieze Ar uit de vraag
 Use the same rule with more strips (more ordinates): h is smaller	Gebruik dezelfde regel met meer stroken (meer ordinaten): h is kleiner
+Use the scale first: 14 km at 2 km	Eerst de schaal: 14 km bij 2 km per cm is 7 cm
 Use the start values	Gebruik de beginwaarden
 Use the value given	Gebruik de gegeven waarde
 Use two points of it	Gebruik er twee punten van
@@ -14000,6 +14463,7 @@ Variation, Diversity	Variatie, diversiteit
 Vector Product	Uitproduct
 Vector and line: the angle	Vector en lijn: de hoek
 Vector and plane: the angle	Vector en vlak: de hoek
+Vector back to %s	Vector terug naar %s
 Vector u (with a letter)	Vector u (met een letter)
 Vector, bottom (y)	Vector, onder (y)
 Vector, top (x)	Vector, boven (x)
@@ -14054,6 +14518,7 @@ Very weak	Zeer zwakke
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus: hecht zich aan een bestand, verspreidt zich als dat draait. Worm: verspreidt zichzelf door een netwerk. Trojaans paard: lijkt nuttig, is het niet
 Visit	Bezoek
 Visited	Bezocht
+Volume (and mass, price)	Volume (en massa, prijs)
 Volume about x-axis	Inhoud om de x-as
 Volume about y-axis	Inhoud om de y-as
 Volume added	Toegevoegd volume
@@ -14065,10 +14530,12 @@ Volume at start: the liquid\nin the tank when T=0	Beginvolume: de vloeistof\nin 
 Volume at time T	Volume op tijdstip T
 Volume before	Volume ervoor
 Volume counted	Geteld volume
+Volume cut out=①2②3②πx④3②	Uitgesneden volume=①2②3②πx④3②
 Volume diluted	Verdund volume
 Volume diluted: a solution put in that flask, eg 10.0 cm³ of bleach	Verdund volume: een oplossing in die kolf gedaan, bijv. 10.0 cm³ bleekmiddel
 Volume in each tube	Volume per buis
 Volume in the tube=π×radius²×distance	Volume in de buis=π×straal²×afstand
+Volume left	Overgebleven volume
 Volume moved on	Overgebracht volume
 Volume moved on: from each tube to the next	Overgebracht volume: van elke buis naar de volgende
 Volume of %s formed	Gevormd volume %s
@@ -14076,9 +14543,12 @@ Volume of %s left	Overgebleven volume %s
 Volume of %s needed	Nodig volume van %s
 Volume of 1 mol	Volume van 1 mol
 Volume of CxHy	Volume CxHy
+Volume of a prism=area of the end×length	Volume van een prisma=oppervlakte doorsnede×lengte
+Volume of a pyramid=①1②3②×area of base×height	Volume van een piramide=①1②3②×oppervlakte grondvlak×hoogte
 Volume of acid	Volume zuur
 Volume of all	Volume van alle
 Volume of base	Volume base
+Volume of frustum	Volume afgeknot deel
 Volume of gas	Volume gas
 Volume of liquid	Volume vloeistof
 Volume of product	Volume product
@@ -14097,9 +14567,12 @@ Volume to inject	Te injecteren volume
 Volume when full	Volume indien vol
 Volume, distance\tamount at the start	Volume, afstand\thoeveelheid aan het begin
 Volume: cuboid	Inhoud: balk
+Volume: more than %s	Volume: meer dan %s
+Volume: not more than %s	Volume: niet meer dan %s
 Volume: too big for one server. Velocity: streams in and must be answered fast. Variety: structured, unstructured, text, video	Volume: te groot voor één server. Velocity: stroomt binnen en vraagt snel antwoord. Variety: gestructureerd, ongestructureerd, tekst, video
 Volume=mass÷density	Volume=massa÷dichtheid
 Volume=rate×time	Volume=debiet×tijd
+Volumes (cube them) %s=%s	Volumes (derde macht) %s=%s
 Volumes are in	Volumes in
 Von Klitzing constant	Constante van Von Klitzing
 Von Klitzing constant (1990)	Constante van Von Klitzing (1990)
@@ -14345,9 +14818,14 @@ Why take a sample?	Waarom een steekproef nemen?
 Why this model	Waarom dit model
 Why this test of a mean?	Waarom deze toets voor een gemiddelde?
 Why, and what can go wrong	Waarom, en wat er mis kan gaan
+Why: a crossing is as far from P	Waarom: een snijpunt ligt even ver van P
 Why: cut it into thin discs across the x-axis, each δx thick	Waarom: snijd het in dunne schijven dwars op de x-as, elk δx dik
 Why: cut it into thin discs across the y-axis, each δy thick	Waarom: snijd het in dunne schijven dwars op de y-as, elk δy dik
+Why: it is as far from both lines	Waarom: die ligt even ver van beide lijnen
+Why: they keep that distance from P	Waarom: ze houden die afstand tot P
+Why\teach second brings the same volume	Waarom\telke seconde hetzelfde volume erbij
 WiFi, Transmission	WiFi, transmissie
+Wide part\theight goes up slowly	Breed deel\tstijgt langzaam
 Width	Breedte
 Width 2x, height y (its top corners on the arc)	Breedte 2x, hoogte y (bovenhoeken op de boog)
 Width at most	Breedte hooguit
@@ -14357,6 +14835,7 @@ Width of each strip	Breedte van elke strook
 Width of the rim = 2r cos %s = ⑥0	Breedte van de rand = 2r cos %s = ⑥0
 Width so that it slides first	Breedte zodat het eerst glijdt
 Width x, height y	Breedte x, hoogte y
+Width, base or side	Breedte, basis of zijde
 Width: more than 0	Breedte: meer dan 0
 Wilcoxon rank-sum	Rangsomtoets van Wilcoxon
 Wilcoxon table, n = %d, %s%, %s-tailed	Wilcoxon-tabel, n = %d, %s%, zijden: %s
@@ -14403,6 +14882,7 @@ With outliers or skew, use the median and IQR	Gebruik bij uitschieters of scheef
 With that ω	Met die ω
 With the %s-axis: %s°C	Met de %s-as: %s°C
 With the greatest height: v=0	Met de grootste hoogte: v=0
+With the hollow: +2πx④2②-πx④2②	Met de holte: +2πx④2②-πx④2②
 With the letter's value	Met de waarde van de letter
 With the numbers of each corner, fill in Times and Velocity	Vul met de getallen van elk hoekpunt Tijden en Snelheid in
 With the point leave the air time,\nR and H empty	Laat bij het punt de vluchttijd,\nR en H leeg
@@ -14491,6 +14971,7 @@ Write out the terms	Schrijf de termen uit
 Write the bracket left over as (⑥0) times the rest: part of it is Iₙ again	Schrijf het overgebleven haakje als (⑥0) keer de rest: een deel is weer Iₙ
 Write the rate with the other letter	Schrijf de snelheid met de andere letter
 Write the term as a difference	Schrijf de term als een verschil
+Write the theorem's words as the working shows them: they are a mark	Schrijf de woorden van de stelling zoals in de uitwerking: ze zijn een punt waard
 Write the vector as a column, 3 over 4, with no fraction line	Schrijf de vector als kolom, 3 boven 4, zonder breukstreep
 Write what ___ is, in the question's words	Schrijf wat ___ is, in de woorden van de vraag
 Write ⑥0 as (⑥1)-(⑥2)	Schrijf ⑥0 als (⑥1)-(⑥2)
@@ -14659,6 +15140,8 @@ a = ⑥0: order 2	a = ⑥0: orde 2
 a = ⑥0: the identity	a = ⑥0: de identiteit
 a U shape, lowest at (0, 1), the y-axis its mirror line	een U-vorm, laagst in (0, 1), de y-as is symmetrieas
 a and b	a en b
+a and b are how many of each vector	a en b zijn hoeveel er van elke vector is
+a and b are parallel	a en b zijn evenwijdig
 a and b are the same log	a en b zijn dezelfde log
 a and d	a en d
 a below b	a kleiner dan b
@@ -14677,6 +15160,7 @@ a geometric	een meetkundige
 a goes from + to − there, so v is greatest	a gaat daar van + naar −, dus v is het grootst
 a goes from − to + there, so v is least	a gaat daar van − naar +, dus v is het kleinst
 a half turn about O	een halve draai om O
+a in terms of b	a uitgedrukt in b
 a is negative: it is slowing down	a is negatief: het remt af
 a is the 1st number, b the 2nd, c the 3rd	a is het 1e getal, b het 2e, c het 3e
 a is the 1st number, b the 2nd, c the 3rd. The sum of the squares of two numbers is a²+b²	a is het 1e getal, b het 2e, c het 3e. De som van de kwadraten van twee getallen is a²+b²
@@ -14739,6 +15223,7 @@ a%s0, b%s0: %s fits	a%s0, b%s0: %s past
 a*b = ⑥0: a value for every a and b, so closed (if the bottom of a fraction can't be 0)	a*b = ⑥0: een waarde voor elke a en b, dus gesloten (als de noemer van een breuk niet 0 kan zijn)
 a*b: the rule for numbers, in\nA and B (ALPHA): A+B-AB	a*b: de regel voor getallen, in\nA en B (ALPHA): A+B-AB
 a*b: the rule, in A and B	a*b: de regel, in A en B
+a+b+length	a+b+lengte
 a, T: empty to find them	a, T: leeg om ze te vinden
 a, b and the greatest, least don't agree	a, b en de grootste, kleinste kloppen niet
 a, b, c must be numbers; f: polynomial, e^kx, sin, cos	a, b, c moeten getallen zijn; f: polynoom, e^kx, sin, cos
@@ -14910,7 +15395,9 @@ average speed	gemiddelde snelheid
 ax+by: the other side of an\nequation to solve in whole\nnumbers	ax+by: de andere kant van een\nvergelijking op te lossen in\ngehele getallen
 a² = ⑥0 (the greater), b² = ⑥1	a² = ⑥0 (de grootste), b² = ⑥1
 a² = ⑥0 (the positive one), b² = ⑥1	a² = ⑥0 (de positieve), b² = ⑥1
+a²+b² is not c²: c is the longest	a²+b² is niet c²: c is de langste
 b = (greatest - least)÷2 = %s	b = (grootste - kleinste)÷2 = %s
+b in terms of a	b uitgedrukt in a
 b: its direction	b: de richting
 b: the number in front of y'	b: het getal voor y'
 b: the other end	b: het andere eind
@@ -15314,6 +15801,7 @@ for every ⑥0	voor elke ⑥0
 for large x, y→	voor grote x, y→
 for large x, y→⑥0	voor grote x, y→⑥0
 for the player of the rows	voor de speler van de rijen
+for the surface	voor de oppervlakte
 for this choice of They	voor deze keuze bij Ze
 for this point	voor dit punt
 force	kracht
@@ -15509,6 +15997,7 @@ j part	j-component
 j part: for a vector	j-component: voor een vector
 j part: with i, j vectors\n(empty: in a straight line)	j-component: bij vectoren i, j\n(leeg: langs een rechte lijn)
 j part: ⑥0 = 0	j-deel: ⑥0 = 0
+k (one part)	k (één deel)
 k = %1/%2 = %3, so use %4	k = %1/%2 = %3, dus neem %4
 k = %s (Normal, %s%)	k = %s (normaal, %s%)
 k is ALPHA and (	k is ALPHA en (
@@ -15849,6 +16338,7 @@ no such activity	geen zo'n activiteit
 no warranty. Source	zonder garantie. Broncode
 no, not the same	nee, niet dezelfde
 no: makes a cycle	nee: geeft een cykel
+no: the factors are not equal	nee: de factoren zijn niet gelijk
 none (a corner), %s	geen (een knik), %s
 none, it is upright	geen, die is verticaal
 none, the same graph	geen, dezelfde grafiek
@@ -16039,6 +16529,7 @@ page outside the file	pagina buiten het bestand
 page over 1 MB	pagina groter dan 1 MB
 page table cut short	paginatabel afgekapt
 parallel to the %s-axis, scale factor %s	evenwijdig aan de %s-as, factor %s
+parallel, %s=%s	evenwijdig, %s=%s
 parallelogram or rhombus	parallellogram of ruit
 paramdiff(x in T, y in T[, at])	paramdiff(x in T, y in T[, bij])
 parea(x in T, y in T, from, to)	parea(x in T, y in T, van, tot)
@@ -16134,6 +16625,7 @@ r=1: every term is a, sum=na	r=1: elke term is a, som=na
 r=: what r equals, in θ	r=: wat r is, in θ
 r^n=1, so the sum	r^n=1, dus de som
 radians	radialen
+radius (empty: none)	straal (leeg: geen)
 radius ⑥0	straal ⑥0
 radius: the length of the string	straal: de lengte van het koord
 range: horizontal distance to where it lands	dracht: horizontale afstand tot waar het neerkomt
@@ -16529,6 +17021,7 @@ time	tijd
 time in the air, until it lands	tijd in de lucht, tot het neerkomt
 time taken	benodigde tijd
 time=amount/rate. Per g and per kg are changed into the same unit	tijd=hoeveelheid/snelheid. Per g en per kg worden dezelfde eenheid
+times %s	keer %s
 times U\xe5\xca = #	keer U\xe5\xca = #
 to 2 s.f., as the data	op 2 s.f., zoals de gegevens
 to check	ter controle
@@ -16891,6 +17384,7 @@ y = ⑥0 into the circle	y = ⑥0 in de cirkel
 y = ⑥0: one value, just one angle reaches it	y = ⑥0: één waarde, maar één hoek komt er
 y = ⑥1, all ×⑥2	y = ⑥1, alles ×⑥2
 y > ⑥0: no real root, it can't get there	y > ⑥0: geen reële wortel, het kan er niet komen
+y and -x	y en -x
 y any real value	y elke reële waarde
 y at that x	y bij die x
 y at the start	y aan het begin
@@ -16961,6 +17455,7 @@ y=cos x\twave from 1, 0 at 90	y=cos x\tgolf vanaf 1, 0 bij 90
 y=k is a horizontal line. Above the maximum or below the	y=k is een horizontale lijn. Boven het maximum of onder het
 y=kx\tk is y for each 1 of x	y=kx\tk is y per 1 van x
 y=kx\tline through (0, 0)	y=kx\tlijn door (0, 0)
+y=mx+c through (%s, %s): %s=%s×%s+c	y=mx+c door (%s, %s): %s=%s×%s+c
 y=sin x\twave from 0, top at 90	y=sin x\tgolf vanaf 0, top bij 90
 y=tan x\t0 at 0, 180, 360;	y=tan x\t0 bij 0, 180, 360;
 y=x④3②\tup, flat at 0, up again	y=x④3②\tstijgt, vlak bij 0, stijgt
@@ -16968,12 +17463,15 @@ y=①k②x②\tfalls, never touches 0	y=①k②x②\tdaalt, raakt nooit 0
 y>...\tabove the line	y>...\tboven de lijn
 year⁻¹	jaar⁻¹
 yes (must)	ja (verplicht)
+yes if %s goes with %s	ja als %s bij %s hoort
+yes, %s=%s	ja, %s=%s
 yes, an identity	ja, een identiteit
 yes, line by line	ja, regel voor regel
 yes, not linked	ja, niet gekoppeld
 yes, term %s	ja, term %s
 yes: 1 codon less	ja: 1 codon minder
 yes: stop	ja: stop
+yes: the factors are equal	ja: de factoren zijn gelijk
 you get	u krijgt
 you pay	u betaalt
 you've got this, cutie	jij kunt dit, schatje
