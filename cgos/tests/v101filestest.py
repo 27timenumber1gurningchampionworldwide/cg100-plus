@@ -424,7 +424,7 @@ def add_cases(d):
     code, out, log = sim(MY + ['OK', 'BACK'], s)
     case('add: BACK, the list again', last_screen(log)[:2] == ['My files', 'No files yet.'], last_screen(log))
     code, out, log = sim(MY + ['TOOLS'], s)
-    case('add: TOOLS has Add files', last_screen(log)[-4:] == ['Search', 'Delete', 'Add files', 'New Document'], last_screen(log))
+    case('add: TOOLS has Add files', last_screen(log)[-3:] == ['Search', 'Delete', 'Add files'], last_screen(log))
     case('add frame tools', frame('tools', out) == 0, 'differs')
     code, out, log = sim(MY + ['TOOLS', '3'], s)
     case('add: TOOLS 3 opens it', 'Add files' in last_screen(log)[:1] and 'Waiting for the cable...' in last_screen(log), last_screen(log))
