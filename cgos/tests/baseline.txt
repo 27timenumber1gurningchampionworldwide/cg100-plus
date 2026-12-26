@@ -265,7 +265,7 @@ v200selftest 417 417
 v200selftestemu 94 94
 v200fonttest 169 169
 v200eqfasttest 310 310
-v200eqfastemutest 118 118
+v200eqfastemutest 119 119
 critsubjectsfixtest 75 75
 v200readingtest 1209 1209
 costtest 579 579
