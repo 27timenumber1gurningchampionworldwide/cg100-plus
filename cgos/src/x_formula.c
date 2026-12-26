@@ -5539,6 +5539,7 @@ static bool run_form(int which)
 bool x_formula_form(int which)
 {
     LATE(formula);
+    LANG_OURS;
     xform_load();                   /* SAVE1 */
     bool home = run_form(which);
     xform_save();
@@ -5548,6 +5549,7 @@ bool x_formula_form(int which)
 bool x_formula_menu(void (*behind)(void))
 {
     LATE(formula);
+    LANG_OURS;
     /* two lists: Mechanics, Normal Distribution; BACK in one returns to them */
     /* (PG09's forms are a list of their own: the earlier lists and their keys stay as they were) */
     static popitem_t const cats[4] = { { "Mechanics", NULL, POP_CHEVRON },

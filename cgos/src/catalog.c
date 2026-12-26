@@ -1649,7 +1649,8 @@ static int hrow_score1(int r, char const *q)
     uint8_t *s = kept_score(&m, r, q);
     char const *l = hs_rows[r].label;
     if(!*s) { char const *cat = strstr(l, "  "); *s = keep(name_score(l, cat ? (int)(cat - l) : (int)strlen(l), hs_rows[r].keys, q, true)); }
-    return kept(*s);
+    int const v = kept(*s);
+    return v < 255 && hs_gone(r) ? 255 : v;
 }
 static bool q_alone;                        /* the query is one word (a symbol or a number names an element) */
 static bool all_digits(char const *q) { if(!*q) return false; for(; *q; q++) if(*q < '0' || *q > '9') return false; return true; }
@@ -3295,7 +3296,7 @@ static int search_fill(char const *q, uint16_t *found)
     for(int r = 0; home && r < hs_nrows && r < 256; r++) {
         char const *l = hs_rows[r].label, *cut = strstr(l, "  ");
         size_t k = cut ? (size_t)(cut - l) : strlen(l);
-        if(!(hs_rows[r].flags & HSF_OVERRIDE) && k == strlen(q) && same(l, q, (int)k)) { found[n++] = (uint16_t)(HROW0 + r); hsc[r] = 255; }
+        if(!(hs_rows[r].flags & HSF_OVERRIDE) && k == strlen(q) && same(l, q, (int)k) && !hs_gone(r)) { found[n++] = (uint16_t)(HROW0 + r); hsc[r] = 255; }
     }
     /* NOV3FIX3: "gradient of C" (AQA 7357/1 Jun21 Q14a, a parametric C): the letter names the curve, and nothing
        else (single letters match nothing): paramdiff() first, as NOV3FIX2 had it */
@@ -3602,6 +3603,18 @@ static char const *search_text(int i, int item, int n)
 /* every row a search can list whose name is cut in the language on show (SIM_FITALL; tests/v200langtexttest.py) */
 void catalog_fit_all(void)
 {
+    /* the empty search's line: its box is 326 px */
+    for(int k = 0; k < 2; k++) {
+        solve_pick = k;
+        int w = os_text_width(OSF_MENU, k ? "Question: " : "Search: ") + os_text_width(OSF_MENU, k ? "type its words" : "type a name or a word");
+        if(w > 306) fprintf(stderr, "FIT prompt %d|%d|\n", w - 306, k);
+    }
+    solve_pick = true;                      /* and Question's own list, its names beside a picture */
+    for(int k = 0; k < XS_N; k++) {
+        srow[0].i = -1;
+        if(strstr(search_text(0, SOLVE0 + k, 9), DOTS)) fprintf(stderr, "FIT question 1|%s|\n", xq_solve_name(k));
+    }
+    solve_pick = false;
     int from[] = { 0, SCI0, SCI0 + SCISUB, HROW0, SOLVE0, SETROW0, SCREEN0 };
     int n[] = { CAT_ITEMS, sci_count(), 0, hs_nrows, XS_N, settings_search_count(), SCREENS_ALL };
     for(int k = 0; k < 7; k++) for(int i = 0; i < n[k]; i++) {
@@ -3763,7 +3776,7 @@ static __attribute__((noinline)) int begin_rows(char const *q, uint16_t *found, 
     if(home) {
         for(int r = 0; r < hs_nrows; r++) {
             hs_row_t const *h = &hs_rows[r];
-            if(!(h->flags & HSF_OVERRIDE) && row_begins(row + r, h->label, h->keys, NULL) && (h->kind != HS_APP || home_has(h->a))) n = begin_add(found, n, HROW0 + r);
+            if(!(h->flags & HSF_OVERRIDE) && row_begins(row + r, h->label, h->keys, NULL) && !hs_gone(r) && (h->kind != HS_APP || home_has(h->a))) n = begin_add(found, n, HROW0 + r);
         }
         row += hs_nrows;
         for(int i = 0; i < HS_NCONST; i++) if(row_begins(row + i, hs_const_name(i), hs_const_keys(i), NULL)) n = begin_add(found, n, CONST0 + i);
@@ -3818,7 +3831,7 @@ static int named_first(char const *q, uint16_t *found, int n, bool home)
             return put_first(SETROW0 + i, found, n);
     if(!home) return n;
     for(int r = 0; r < hs_nrows; r++)
-        if((hs_rows[r].kind == HS_LINK || hs_rows[r].kind == HS_HELP || hs_rows[r].kind == HS_EXIT) && named_is(hs_rows[r].label)) return put_first(HROW0 + r, found, n);
+        if((hs_rows[r].kind == HS_LINK || hs_rows[r].kind == HS_HELP || hs_rows[r].kind == HS_EXIT) && !hs_gone(r) && named_is(hs_rows[r].label)) return put_first(HROW0 + r, found, n);
     if(named_is("Main Memory") || named_is("Storage Memory")) return put_first(row_by_label("Memory"), found, n);     /* (Reset's rows, and Memory's: not the one that empties them) */
     return n;
 }

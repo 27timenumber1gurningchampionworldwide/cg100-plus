@@ -318,13 +318,14 @@ static char const *pattern(char const *s, int n)
 
 /* A screen asks for the same texts at every drawing: what was found is kept (NULL: nothing was), a text a hash */
 enum { ASKED = 256 };
-static struct { uint32_t h; char *t; } *asked;
-static char const *keep(uint32_t h, char const *t)
+static struct { uint32_t h, n; char *t; } *asked;       /* n: its length (and a hash alone can look like a pointer to tests/latetest.py) */
+static char const *keep(uint32_t h, int n, char const *t)
 {
     if(!asked) return t;
     free(asked[h & (ASKED - 1)].t);
     char *c = t ? malloc(strlen(t) + 1) : NULL;
     asked[h & (ASKED - 1)].h = t && !c ? 0 : h;
+    asked[h & (ASKED - 1)].n = (uint32_t)n;
     if(c) strcpy(c, t);
     asked[h & (ASKED - 1)].t = c;
     return t;
@@ -465,23 +466,23 @@ char const *lang_own(char const *en, int lang)
     if(!asked) asked = calloc(ASKED, sizeof *asked);
     char *o = out();
     if(!o) return NULL;
-    if(asked && asked[h & (ASKED - 1)].h == h) {
+    if(asked && asked[h & (ASKED - 1)].h == h && asked[h & (ASKED - 1)].n == (uint32_t)n) {
         char const *t = asked[h & (ASKED - 1)].t;
         if(!t) return NULL;
         strcpy(o, t);           /* (its own place: the kept one may go while the caller still draws it) */
         return o;
     }
-    if(whole(en, n, o, OUT) >= 0) return keep(h, o);
+    if(whole(en, n, o, OUT) >= 0) return keep(h, n, o);
     char const *t;
     int k = before(en);
     if(k && en[k] && ((t = lang_os_word(en + k)) || (t = lang_own(en + k, lang)))) {
         o = out();
         snprintf(o, OUT, "%s", en);
         snprintf(o + k, (size_t)(OUT - k), "%s", t);
-        return keep(h, o);
+        return keep(h, n, o);
     }
-    if((t = pattern(en, n)) || (t = labelled(en, n, lang)) || (t = joined(en, lang))) return keep(h, t);
-    return keep(h, NULL);
+    if((t = pattern(en, n)) || (t = labelled(en, n, lang)) || (t = joined(en, lang))) return keep(h, n, t);
+    return keep(h, n, NULL);
 }
 char const *lang_short(char const *en)
 {

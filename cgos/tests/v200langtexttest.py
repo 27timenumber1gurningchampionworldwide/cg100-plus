@@ -2,7 +2,7 @@
 """V200LANGTEXT: CG100+'s own words in French, Spanish, Portuguese, Italian and Dutch (lang/*.tsv).
     tests/v200langtexttest.py [-v]          COST_SIM=path: another build      ROUTES=n: every n-th screen route (3)
 1. every form of Solve a Question, every row of the search and every name in a subject's lists, for both boards: nothing cut (SIM_FITALL);
-   the tour's rows and System > CG100+'s names too;
+   the tour's rows and buttons, Help's parts, the empty search's line and System > CG100+'s names too;
 2. routes of crashhunt's through all the apps, half of them in Full Screen: no text over another one or off the screen where
    the English one is not (SIM_FITLOG), and no English sentence left (SIM_LANGMISS) but those in LEFT_OK;
 3. every pattern of the tables, its holes filled with numbers: each number is in the translation, and nothing of the pattern;
@@ -12,6 +12,8 @@
 7. the exam's sheets stay in English, and a line in the language says so; a language whose file is missing says so.
 8. what a few common keys cost in the languages;
 9. HOME's Question cell is named in the language; the tour's rows keep an e with a grave (its second byte is a tab's).
+10. a word that is another one in Casio's table ("Weight" an atomic mass, "Period" a full stop) in the sciences and Graph; the words in a
+   Working's symbols ("c(stock)"); no text put together from a translated half and an English one.
 Prints 'passed N of M'."""
 import collections, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -200,9 +202,9 @@ check('a language without its file: says which one is missing', 'CGLANG' not in 
 
 # 8. speed: a language may not cost much more than English (Help took ten seconds, a letter in the search eight times English's:
 #    each text unpacked a hundred blocks of the file). This PC's instructions, as in costtest.py
-for what, keys, at, most in (('Help', '1 SHIFT TOOLS', 'TOOLS', 20e6), ('a letter in the search', 'CATALOG XTT SQUARE', 'SQUARE', 15e6),
+for what, keys, at, most in (('Help', '1 SHIFT TOOLS OK', 'OK', 20e6), ('a letter in the search', 'CATALOG XTT SQUARE', 'SQUARE', 15e6),
                              ('Solve a Question', '1 TOOLS 8', '8', 15e6), ('a key in its form', '1 TOOLS 8 OK XTT', 'XTT', 8e6)):
-    c = {l: [int(x) for x in re.findall(r'^COST %s (\d+)' % at, run(keys, SIM_COST='1', **({'SIM_LANG': l} if l != 'en' else {}))[1], re.M)][-1:] for l in ['en'] + LANGS}
+    c = {l: [int(x) for x in re.findall(r'^COST %s (\d+)' % at, run(keys, SIM_COST='1', SIM_HELP='1', **({'SIM_LANG': l} if l != 'en' else {}))[1], re.M)][-1:] for l in ['en'] + LANGS}
     check('%s: not slow in any language' % what, {l: v for l, v in c.items() if not v or v[0] > most}, c)
 
 # 9. HOME's cell, the tour
@@ -211,4 +213,29 @@ for l, name in zip(LANGS, ('Exercice', 'Ejercicio', 'Exerc\\xe6\\x0ecio', 'Eserc
     check("%s: HOME's Question cell" % l, name not in got and got)
 got = TEXT(run('OK OK OK', SIM_LANG='fr', SIM_ONBOARD='1', SIM_TEXTLOG='1')[1])
 check('fr: the tour keeps its accents', not any(t.endswith('th\\xe6\\x09mes, animations') for t in got) and got)
+
+# 10. Casio's word in another sense; symbols; halves
+show = lambda t: ''.join(chr(c) if 0x20 <= c < 0x7f else '\\x%02x' % c for c in P.casio(t))
+def words(what, keys, want, **env):
+    for l, w in zip(LANGS, want):
+        got = TEXT(run(keys, SIM_LANG=l, SIM_TEXTLOG='1', SIM_SLOW='1', **env)[1])
+        for t in w: check('%s, %s: %s' % (what, l, t), show(t) not in got and got)
+
+
+words('Physics, waves', 'DOWN DOWN OK TOOLS OK', (('Fréquence', 'Période'), ('Frecuencia', 'Período'), ('Frequência', 'Período'), ('Frequenza', 'Periodo'), ('Frequentie', 'Periode')), SIM_APP='physics')
+words("Graph, a function's range", 'XTT SQUARE EXE NEXTTAB OK TOOLS 2 UP UP', (('Image de f',), ('Recorrido de f',), ('Contradomínio de f',), ('Insieme immagine di f',), ('Bereik van f',)), SIM_APP='gt')
+for l, w in zip(LANGS, ('mère', 'madre', 'mãe', 'madre', 'stam')):
+    log = run('OK OK DOWN 4 EXE 1 EXE 2 EXE NEXTTAB DOWN DOWN', SIM_APP='biology', SIM_LANG=l, SIM_TEXTLOG='1', SIM_SLOW='1')[1]
+    log = log[log.rfind('KEY '):]
+    check("%s: a Working's symbols" % l, not (show('V(%s)' % w) in log and 'stock)' not in log and 'wanted)' not in log) and log[-600:])
+same = [x.rstrip('\n') for x in open('../lang/same.txt', encoding='utf-8')]
+same = [x for x in same if ('%' not in x or '% ' in x and x.count('%') == 1) and '⑥' not in x and '\\' not in x and '|' not in x
+        and not re.fullmatch('[a-z ]{60,}', x)]     # (that one: words a search knows)
+ENG = set('the of from by with and number numbers whole more up to at out before after each least Mean From Flow Exponent Mantissa'.split())
+for l in LANGS:
+    bad = []
+    for en, x in zip(same, tr(l, [P.casio(x) for x in same])):
+        t = P.readable(x)
+        if t != en and set(re.findall('[A-Za-z]+', t)) & ENG & set(re.findall('[A-Za-z]+', en)) - ({'of'} if l == 'nl' else set()): bad.append((en, t))
+    check('%s: nothing half in English' % l, bad)
 print('passed %d of %d' % (passed, total))

@@ -48,7 +48,6 @@
 %s evidence to suggest\n%s correlation between\n___ and ___
 %s mod %s = %s
 %s sin %s
-%s to the %s: %s in place of x
 %s θ=%s: sin θ=%s, cos θ=%s
 %s*%s = ⑥0 (mod %d)
 %s: %sd - %sd + %sd = 2
@@ -111,7 +110,6 @@
 1-cos²u=sin²u
 1-sin²u=cos²u
 15 Min
-1st line: at
 1st time: v
 1÷cos²θ=1+tan²θ
 2 Min
@@ -158,7 +156,6 @@ Across: %s = T = ⑥0
 Across: %s = T cos(%s-%s) = ⑥0
 Across: %s m/s. Up: %s m/s
 Across: %s×%s=%s m
-Across: ⑥0, up: ⑥1
 Activity: its letter
 Actual significance level: %s
 Acute angle: 180°-%s°
@@ -231,7 +228,6 @@ Bin holds: a number
 Binary: %s
 Bits for a Run: 1 to 32
 Bits for a Value: 1 to 64
-Bits: 1 or more
 Bits: 1 to 16
 Bits: 1 to 32
 Bits: 2 to 16
@@ -265,7 +261,6 @@ Comment: Remove a Value
 Compared: EF
 Complementary function: ⑥0
 Complete the square: ⑥0
-Conc
 Conditional: P(A
 Conditional: P(A given B)
 Consecutive: %s=%s+1
@@ -327,7 +322,6 @@ Discriminant ⑥0
 Distance across = ⑥0 sin %s×t = ⑥1
 Distance: a whole number
 Divide By: 2 or more
-Divide by ⑥0 (positive): ⑥1 %s 0
 Divide: %s÷%s=e^(%sx-%s x)
 Divide: e^(-%sk)=%s÷%s
 Divided by: e.g. 9, 11 or 12
@@ -358,7 +352,6 @@ Everything on one side: %s=0
 Exact value: %s
 Exact values: numbers
 Exam Aid
-Exponent Bits: 2 to 8
 Express: in θ, e.g. sin(θ)⁵
 Express: sin(θ)⁵, or sin(5θ)
 F = μR = μmg = ⑥0
@@ -366,14 +359,11 @@ Femboy
 Fibonacci\t1, 1, 2, 3, 5, 8, 13
 File "%s", line 
 Fill in: Atoms of M in it
-Find E of: e.g. 1/x or x²
 Find: from
 First fall: t = u÷g = ⑥0
 First n: 1 to 64
 First term a=⑥0
 First: %s
-First: a % of
-Flow: a number
 For large x: y→0
 Formulae: Edexcel
 Formulae: GCSE
@@ -388,7 +378,6 @@ From r: a whole number
 From rest: 0
 From x = %s, y = %s:
 From: a letter
-From: a number
 Front, m₁: −%s−T=%sa
 Gay
 Gbit/s
@@ -424,7 +413,6 @@ Highest: x
 How many: %s
 How many=%s
 If that is n: from
-If that is n: to
 Image: a rhombus
 Impulse = Ft = (\x070)×⑥0 = \x071
 Impulse = Ft = ⑥1×⑥0 = ⑥2
@@ -438,7 +426,6 @@ Inputs: at most 20
 Int/
 Integral = ⑥0
 Integral = ⑥0 + c
-Integral: By Parts
 Integral: Substitution
 Intercept=%s
 Interest=%s-%s=%s
@@ -472,14 +459,11 @@ Lft-Rgt=0
 Limit: %s
 Limit=%s (%s)
 List%d
-Logs
 Lower bound: %s
 Lower bounds: 15,19
 Lower limit: %s=
 Maclaurin
-Mantissa Bits: 2 to 24
 Map, Filter, Fold
-Margin=[Sell-Cost
 Mass of C=%s×12.0=%s g
 Mass of one ion=Mr/1000/L
 Mass: in kg, e.g. 2
@@ -502,7 +486,6 @@ Mean = μ = %1
 Mean = ⑥0÷⑥1 = ⑥2
 Mean: 1\xf7λ
 Mean: 1st %s
-Mean: a number
 Mean=%s
 Mean=(∫f dx)/(b-a)
 Mean=1÷λ, SD=1÷λ
@@ -523,8 +506,6 @@ Mono
 Mpc
 Multiplied out: %s = %s
 Multiplied: %s=%s
-Multiply by ⑥0 (positive): ⑥1 %s ⑥2
-Multiply out: ⑥0 = ⑥1
 Multiply: %s=%s
 My files
 My files: %s
@@ -535,7 +516,6 @@ Nederlands
 Neither: 1-%s = %s
 Neutrons=A-Z=%s-%s=%s
 New amount=%s×%s=%s
-New line: at
 New root: in A, e.g. 2A-1
 New time=%d h %d min
 New variable: in x, e.g. 3x-2
@@ -584,8 +564,6 @@ Particular solution: ⑥0
 Path: y
 Percentage: %s×100=%s %
 Percentile: 1 to 99
-Perimeter = 2r+rθ = ⑥0
-Perimeter = ⑥0
 Period = 2π÷ω = ⑥0
 Picked: 2 to 8
 Point: (1,2) or (1,2,3)
@@ -594,7 +572,6 @@ Point: x,y
 Point: y
 Points: (0,0),(1,0),(1,1)
 Points: (x,y)
-Points: up to 4
 Português
 Positive: an increase
 Power of x: a whole number
@@ -677,14 +654,11 @@ Sampling: Stratified
 Sampling: Systematic
 Scale 1 : n, n is
 Screen Receiver (Beta)
-Second: a % of
-Second: centre (⑥0, ⑥1)
 Segment = ⑥0 - ⑥1
 Segment = ⑥0 - ⑥1 = ⑥2
 Segment=%s
 Segment=(1/2)r²(θ-sin θ)
 Selftest %d\n
-Sell=[Cost
 Shorten one by: a number
 Show: %s
 Side = ⑥0 sin ⑥1%s
@@ -693,6 +667,7 @@ Sides: 3 to 12
 Slant height: Pythagoras
 Slope angle: 0 to 90°
 Small angles: %s=0
+Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1
 Solarized Dark
 Solarized Light
 Spearman, rs
@@ -762,7 +737,6 @@ The rest: 360-%s=%s °
 Then n=: 0 to 12
 Then: %s
 Theoretical mass=%s×%s=%s g
-Third event
 Thumbs.db
 Times it happened=%s×%s=%s
 Together: %s
@@ -807,11 +781,9 @@ U² sin²θ=⑥0
 V/div
 Value = %s
 Value in base year=①%s②%s②×100=%s
-Value now=①%s②100②×%s=%s
 Value: %s
 Value: a number
 Values at t: a number
-Values of x: 0,1,2,3 (up to 8)
 Var
 Var(%s) = 
 Var(%s) = G''(1)+G'(1)-(G'(1))²
@@ -836,7 +808,6 @@ Variance = np(1-p) = %1×%2×%3 = %4
 Variance = Σ(x-\xc2)²÷n = %s÷%s = %s
 Variance = Σx²÷n-\xc2²
 Variance = σ² = %1² = %2
-Variance: a number
 Variance=%s
 Variance=1÷λ²
 Vct%s
@@ -870,7 +841,6 @@ Work done against friction = Fd = ⑥0
 Work done by it = Pd = ⑥0
 Work done by it = Pd cos α = ⑥0
 Working: %s
-Working: Free Body
 Xst
 X~Geo(%s): %s×P(X=x)
 Year 1=%s×[%s
@@ -881,6 +851,8 @@ Zst
 `ang
 a and b: numbers
 a sin x+b cos x
+a title for each group
+a(max)
 aaB-
 abC
 abY1
@@ -903,6 +875,7 @@ battery %d, then %d; state %d\n
 bit s⁻¹
 bit/s
 brightness magnitude ratio brighter dimmer star intensity
+c(base)
 cdZ2
 cg-start
 cg-wake

@@ -2030,7 +2030,7 @@ static void sim_selftest_start(void)
     if(st_from() >= st_checks_n()) exit(3);
     st_on = true;
     cg_file_fake = (int (*)(cg_file_call_t const *))st_file;
-    settings_default_angle = settings_default_anim = 0;
+    settings_default_angle = settings_default_anim = settings_default_start = 0;
     settings_default_full = settings_default_lower = 1;
     setenv("SIM_APP", "os", 1);
     st_host(st_from());
@@ -2053,6 +2053,7 @@ int main(int argc, char **argv)
     { char const *lw = getenv("SIM_LOWER"); if(lw) settings_default_lower = lw[0] != '0'; }
     settings_default_anim = getenv("SIM_ANIMDEF") != NULL;     /* V200ANIM: Slide for a new setup; the suites: only when asked */
     settings_default_full = getenv("SIM_FULLDEF") != NULL;      /* V110FIXES: Full Screen On for a new setup; the suites: only when asked */
+    settings_default_start = getenv("SIM_STARTDEF") != NULL;    /* V200ONB: Start in CG100+ On for a new setup; the suites: only when asked */
     /* V200LANG: SIM_LANG=fr: the OS's language (en fr es pt it nl), CG100+'s too; SIM_OSLANG=fr: only the OS's
        (a CG100+ that keeps its own: SIM_STORE) */
     static char const ln[] = "enfresptitnl";
@@ -2061,6 +2062,7 @@ int main(int argc, char **argv)
     { extern int cold_unpack(void) __attribute__((weak)); if(cold_unpack) cold_unpack(); }   /* V110G3D: as main.c, first */
     sim_selftest_start();
     calc_load_settings();
+    if(settings_default_start) settings_files_check();     /* (as main.c: the loader's file agrees with the setting) */
     if(&st_on && st_on) st_settings();
     if(getenv("SIM_LANG")) set_v[SI_LANG] = 1;
     lang_start(settings_fresh);
@@ -2108,9 +2110,13 @@ int main(int argc, char **argv)
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
+    /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
+    if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));
+    if(getenv("SIM_TEXTSIZE")) set_v[SI_TEXTSIZE] = atoi(getenv("SIM_TEXTSIZE"));
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
     if(getenv("SIM_MENUANIM")) set_v[SI_SELANIM] = (set_v[SI_MENUANIM] = atoi(getenv("SIM_MENUANIM"))) != 0;
     if(getenv("SIM_MENUNUM")) set_v[SI_MENUNUM] = atoi(getenv("SIM_MENUNUM"));    /* V200MENUNUM: Menu Numbers: 0 Off, 1 On */
+    if(getenv("SIM_HELP")) set_v[SI_HELP] = atoi(getenv("SIM_HELP"));    /* V200ONB: CG100+ Help: 0 Off (as it starts), 1 On */
     if(getenv("SIM_SELANIM")) set_v[SI_SELANIM] = atoi(getenv("SIM_SELANIM"));
     if(getenv("SIM_CARET")) set_v[SI_CARET] = atoi(getenv("SIM_CARET"));
     if(getenv("SIM_BLINK")) set_v[SI_CARETBLINK] = atoi(getenv("SIM_BLINK"));
@@ -2530,7 +2536,7 @@ int main(int argc, char **argv)
         }
         return 0;
     }
-    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); extern void sci_fit_all(void) __attribute__((weak)); extern void cs_fit_all(void) __attribute__((weak)); extern void learn_fit_all(void) __attribute__((weak)); if(sci_fit_all) sci_fit_all(); if(cs_fit_all) cs_fit_all(); if(learn_fit_all) learn_fit_all(); extern void onb_fit_all(void) __attribute__((weak)); extern void cg_fit_all(void) __attribute__((weak)); if(onb_fit_all) onb_fit_all(); if(cg_fit_all) cg_fit_all(); return 0; }
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); extern void sci_fit_all(void) __attribute__((weak)); extern void cs_fit_all(void) __attribute__((weak)); extern void learn_fit_all(void) __attribute__((weak)); if(sci_fit_all) sci_fit_all(); if(cs_fit_all) cs_fit_all(); if(learn_fit_all) learn_fit_all(); extern void help_fit_all(void) __attribute__((weak)); if(help_fit_all) help_fit_all(); extern void onb_fit_all(void) __attribute__((weak)); extern void cg_fit_all(void) __attribute__((weak)); if(onb_fit_all) onb_fit_all(); if(cg_fit_all) cg_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */

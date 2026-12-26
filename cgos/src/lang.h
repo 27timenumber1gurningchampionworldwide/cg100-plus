@@ -36,6 +36,12 @@ static inline char const *TR(char const *s) { return lang_cur || *s == '\x1d' ? 
 enum { LANG_APP, LANG_SETTINGS, LANG_CATALOG, LANG_CATALOG_DATA };      /* (.._DATA: its Variable Data) */
 extern uint8_t lang_page;
 extern bool lang_last;
+/* V200LANGTEXT: CG100+'s own screens (a science, Computer Science, the formula forms) are open: a few of the OS's words mean
+   something else there ("Weight" is an atomic mass in its table, "Period" a full stop), so these come from "Weight (ours)" and the
+   like in CG100+'s file. LANG_OURS: from here to the end of the function */
+extern bool lang_ours;
+static inline void lang_ours_back(bool *was) { lang_ours = *was; }
+#define LANG_OURS __attribute__((cleanup(lang_ours_back), unused)) bool ours_was_ = lang_ours; lang_ours = true
 
 /* A text that names the OS string it means. In English it is the text (lang_find skips the mark) */
 #define LANG_MARK '\x1d'

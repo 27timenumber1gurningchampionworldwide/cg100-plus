@@ -17,6 +17,7 @@
 #include "os.h"
 #include "osfont.h"
 #include "settings.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -276,6 +277,17 @@ char const *lang_words(char const *s)
 
 char const *lang_os_word(char const *s) { int n = trimmed(s); return n ? in_table(s, n, 0) : NULL; }
 
+static char const *our_sense(char const *s)
+{
+    static char const *const words[] = { "Weight", "Period", "Frequency", "Range", "Side", "Perimeter", "Broken", "High", "Order", "Argument", "Equation", "Input" };
+    for(unsigned i = 0; i < sizeof words / sizeof *words; i++) if(*s == *words[i] && !strcmp(s, words[i])) {
+        char k[24];
+        snprintf(k, sizeof k, "%s (ours)", s);
+        return lang_own(k, lang_cur);
+    }
+    return NULL;
+}
+
 char const *lang_find(char const *s)
 {
     int want = 0;
@@ -290,8 +302,8 @@ char const *lang_find(char const *s)
     /* a digit or a sign on its own, x, y: most of what is drawn */
     if(!lang_cur || !s[0] || (!s[1] && !want)) return s;
     int n = trimmed(s);
-    char const *t = in_table(s, n, want);
-    if(t) return t;
+    char const *t = lang_ours && lang_page == LANG_APP ? our_sense(s) : NULL;
+    if(t || (t = in_table(s, n, want))) return t;
     char const *c = strchr(s, ':');
     if(c && !c[1] && (t = composed(s))) return t;       /* the OS's word before CG100+'s own: "Donn\xe6\x0a" "es:", as it writes it */
     if((t = lang_own(s, lang_cur)) || (t = composed(s))) return t;
