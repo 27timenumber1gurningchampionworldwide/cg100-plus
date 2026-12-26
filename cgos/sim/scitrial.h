@@ -5,6 +5,7 @@ static sci_const_t const trial_k[] = { { TK_G, 0, 10 }, { TK_G, ON_OCR | ON_GOCR
     { K_AR(29), ON_OCR, 64 }, { K_AR(17), ON_EDX | ON_OCR, 36 }, { K_LEAST, ON_EDX, 4 }, { K_WHOLE3, ON_OCR, 1 }, { 0 } };
 
 /* a name and its short one, the note, a constant, a unit, a default, a flag, a field's words, a row of one course */
+static sci_unit_t const trial_u[] = { { "g", 1, 0 }, { FOR_AQA FOR_OCR "u", 100, 0 }, { FOR_EDX "u" FOR_GCSE "atoms", 200, 0 }, { FOR_EDX "MeV", 300, 0 }, { "lb" FOR_OCR "pound", 450, 0 }, { 0 } };
 static sci_field_t const trial_weight_f[] = {
     { 'm', "Mass" FOR_OCR "Mass of the body" FOR_EDX "Mass m", "m" FOR_OCR "M", SU_KG, SF_POS },
     { 'g', "g" FOR_OCR "Field strength", "g", NULL, SF_DEF | SF_EXACT | SF_POS, .k = TK_G, .say = "g used: %s" FOR_EDX "Edexcel's g: %s" },
@@ -21,8 +22,10 @@ static sci_field_t const trial_gas_f[] = {
     { 'Z', "Method", .flags = SF_HIDE, .opts = "one|other" },
 };
 static char const *const trial_gas_e[] = { "V=n*Q" FOR_OCR "V=Q*n", 0 };
+static char const *const trial_words[] = { "nobody" FOR_OCR "OCR's cat", FOR_EDX "Edexcel's dog", "a cow" FOR_AQA "AQA's hen" FOR_EDX "a duck" };
 static bool trial_gas(void)
 {
+    sci_line("Words: %s, %s, %s", sci_own(trial_words[0]), sci_own(trial_words[1]), sci_own(trial_words[2]));
     sci_line(FOR_OCR "OCR's line: %s", sci_n(sci_v('n'), 3));
     sci_line("Everybody's line" FOR_EDX FOR_OCR "The line of two");
     sci_check(FOR_AQA "AQA's check");
@@ -34,6 +37,21 @@ static bool trial_gas(void)
     return sci_solve_eqs();
 }
 static char const *const trial_page[] = { "#Bonds" FOR_OCR "#OCR's bonds", "C-H\t2900", FOR_AQA "O-H\t3300", FOR_EDX FOR_OCR "C=O\t1700" FOR_OCR "C=O\t1710", 0 };
+/* a table: its heads and its rows; units */
+static sci_field_t const trial_unit_f[] = { { 'a', "A mass", "a", trial_u, SF_POS }, { 'b', "Another", "b", trial_u, SF_POS, .unit = 1 }, { 'c', "Both", "c", trial_u, SF_POS } };
+static char const *const trial_unit_e[] = { "c=a+b", 0 };
+static sci_field_t const trial_none[] = { { 0 } };
+static sci_grid_t const trial_g = { 3, 2, { "x", "y" FOR_OCR "OCR's y" }, "nn", .down = 1 };
+static bool trial_table(void)
+{
+    double t = 0;
+    int n = 0;
+    for(int r = 0; r < SCI_ROWS; r++) if(!isnan(sci_num(r, 0))) { t += sci_num(r, 0); n++; }
+    if(!n) return sci_fail("Fill in a row", NULL);
+    sci_ans("Rows" FOR_OCR "Lines", n, "", SCI_PLAIN);
+    sci_ans("Sum of x", t, "", SCI_PLAIN);
+    return true;
+}
 static sci_form_t const trial_a[] = {
     SCI_FORM("Trial Weight" FOR_OCR "Weight at OCR", "zebra mass" FOR_OCR "yellow" FOR_EDX FOR_OCR "walrus", trial_weight_f, trial_weight_e, .list = "Trial W" FOR_OCR "OCR W",
              .note = "Everybody's giraffe.|Second." FOR_OCR "OCR's hippo.", SCI_BY({ 'm', ON_OCR, BY_UNIT, 1 }, { 'k', ON_EDX | ON_OCR, BY_DEF, 1 }, { 'x', ON_EDX, BY_FLIP, SF_WHOLE })),
@@ -44,6 +62,8 @@ static sci_form_t const trial_a[] = {
 static sci_form_t const trial_b[] = { SCI_FORM(FOR_AQA "AQA Alone", "zebra", trial_gas_f, trial_gas_e) };
 static sci_form_t const trial_c[] = {
     { .name = "Trial Table", .keys = "zebra table", .page = trial_page },
+    SCI_FORM("Trial Grid", "zebra grid", trial_none, NULL, .calc = trial_table, .grid = &trial_g, SCI_BY({ '#', ON_EDX, BY_ROWS, 5 }, { '#', ON_OCR, BY_ROWS, 26 })),
+    SCI_FORM("Trial Units", "zebra units", trial_unit_f, trial_unit_e, SCI_BY({ 'a', ON_EDX, BY_UNIT, 2 })),
     SCI_FORM("Trial for All" FOR_GAQA FOR_GEDX FOR_GOCR "GCSE at OCR", "zebra everybody", trial_gas_f, trial_gas_e),
 };
 static sci_group_t const trial_groups[] = {
