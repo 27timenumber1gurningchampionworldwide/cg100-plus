@@ -119,6 +119,27 @@ What differs from numpy on a computer:
 - `@` and `dot` are for one and two dimensions, and `axis` is one number or none.
 - A few error messages are shorter.
 
+## Scripts made for a NumWorks
+
+`kandinsky` (its screen), `ion` (its keys) and `time.monotonic()` are here, so scripts published for that calculator run: copy the .py file over
+and run it.
+
+    from kandinsky import *
+    from ion import *
+    x = 145
+    while not keydown(KEY_BACK):
+        fill_rect(x, 100, 30, 30, "red")
+        if keydown(KEY_RIGHT): x += 1
+        if keydown(KEY_LEFT): x -= 1
+
+- The screen is NumWorks' 320 by 222, in the middle and black round it. `color` `fill_rect` `draw_string` `set_pixel` `get_pixel` do what they do there,
+  with the same shades for the names. A theme leaves its colours alone.
+- When the script ends its picture stays until BACK. **AC** stops it.
+- A key of NumWorks' that has no key of that name here is one near it: the toolbox is CATALOG, var VARIABLE, backspace DEL, ln the fraction key, log
+  TOOLS, i SETTINGS, pi PAGE UP, ans FORMAT. On/off is the calculator's own.
+- Its `turtle` and `matplotlib` are Casio's here, on Casio's screen: a script that uses one of those together with `kandinsky` shows only
+  `kandinsky`'s picture.
+
 ## Differences from Casio's Python
 
 - `sort()` and `sorted()` keep the order of what is equal, as Python does. Casio's may swap them.

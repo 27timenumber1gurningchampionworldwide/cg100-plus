@@ -143,6 +143,39 @@ if part('app'):
                  'with an axis': 'plt.axis([-3,3,-2,9])\nplt.plot(x,y)'}.items():
         a, b = app(P % ('', 'x', 'y', c), 'NEXTTAB'), app(P % ('import numpy as np', 'np.array(x)', 'np.array(y)', c), 'NEXTTAB')
         check('app: pyplot, %s: arrays as lists' % n, a[2] and b[2] and len(set(a[2].getdata())) > 2 and np.array_equal(np.asarray(a[2]), np.asarray(b[2])), b[1][-300:])
+if part('numworks'):                    # kandinsky and ion: what NumWorks' own source and manual say they do (the shades, the numbers of the keys)
+    for e, want in {'color(255,255,255)': '(248, 252, 248)', 'color("red")': '(248, 0, 0)', 'color("g")': '(80, 192, 0)', 'color("#1080ff")': '(16, 128, 248)', 'color("0.5")': '(120, 124, 120)', 'color((9,9,9))': '(8, 8, 8)',
+                    'color([1.5,300,20])': '(0, 44, 16)', 'get_pixel(0,0)': '(248, 252, 248)', 'get_pixel(400,0)': '(0, 0, 0)', 'color(5)': '!TypeError: Int are not colors', 'color(1,2)': '!TypeError: color takes 1 or 3 arguments', 'color("#123")': '!ValueError:', 'color("mauve")': '!ValueError:',
+                    'color((1,2))': '!TypeError: Color needs 3 components', 'fill_rect(5,5,-3,-3,"r"),get_pixel(3,3),get_pixel(5,5)': 'None (248, 0, 0) (248, 252, 248)', 'fill_rect(-9,-9,999,999,"b"),get_pixel(319,221)': 'None (0, 0, 248)', 'set_pixel(-1,0,"r"),set_pixel(0,999,"r")': 'None None',
+                    'fill_rect(10**6,0,10**6,5,"r")': 'None', 'draw_string("x\\ny",-400,-400)': 'None'}.items():
+        g = lines('from kandinsky import *', 'print(%s)' % e)[0]
+        check('numworks: ' + e, g.startswith(want) and (want[0] == '!' or g == want + '\n'), g)
+    KEYS = dict(LEFT=0, UP=1, DOWN=2, RIGHT=3, OK=4, BACK=5, HOME=6, ONOFF=8, SHIFT=12, ALPHA=13, XNT=14, VAR=15, TOOLBOX=16, BACKSPACE=17, EXP=18, LN=19, LOG=20, IMAGINARY=21, COMMA=22, POWER=23, SINE=24, COSINE=25, TANGENT=26, PI=27, SQRT=28, SQUARE=29,
+                SEVEN=30, EIGHT=31, NINE=32, LEFTPARENTHESIS=33, RIGHTPARENTHESIS=34, FOUR=36, FIVE=37, SIX=38, MULTIPLICATION=39, DIVISION=40, ONE=42, TWO=43, THREE=44, PLUS=45, MINUS=46, ZERO=48, DOT=49, EE=50, ANS=51, EXE=52)
+    g = lines('import ion', 'print(all([getattr(ion,"KEY_"+k)==v for k,v in %r.items()]), ion.keydown(0), ion.keydown(99), ion.keydown(-1))' % KEYS)[0]
+    check('numworks: the keys have their numbers', g == 'True False False False\n', g)
+    g = lines('import time', 'a=time.monotonic()', 'time.sleep(1)', 'print(1<=time.monotonic()-a<1.2)')[0]
+    check('numworks: time.monotonic()', g == 'True\n', g)
+    GAME = "from kandinsky import *\nfrom ion import *\nfrom time import sleep\nfill_rect(0,0,320,222,color(16,32,64))\nx=100\nfor i in range(9):\n  if keydown(KEY_RIGHT): x+=20\n  if keydown(KEY_LEFT): x-=50\n  sleep(0.01)\nfill_rect(x,200,30,10,'red')\ndraw_string('HI',0,40,'yellow','k')\nopen('out.txt','w').write(str(x))\n%s"
+    rc, log, im, _, out = app(GAME % '', 'NEXTTAB') if 'app' in globals() else (0, '', None, '', '')
+    red = lambda im: int(((np.asarray(im)[:, :, 0] > 180) & (np.asarray(im)[:, :, 1] < 80)).sum())
+    if im:
+        a = np.asarray(im)              # (the frame is 6 and 4 into the panel, NumWorks' screen 38 and 1)
+        px = lambda x, y: tuple(a[y + 1 - 4, x + 38 - 6] & [0xf8, 0xfc, 0xf8])
+        check('numworks: its screen, in the middle, all round it black', px(160, 100) == (16, 32, 64) and px(110, 205) == (248, 0, 0) and px(99, 205) == (16, 32, 64) and not a[:, :30].any() and not a[:, -30:].any(), [px(160, 100), px(110, 205)])
+        cell = {px(x, y) for x in range(20) for y in range(40, 58)}
+        check('numworks: letters on their paper, 10 by 18 each', cell == {(248, 252, 0), (0, 0, 0)} and px(20, 45) == px(160, 100) == px(5, 58) == px(5, 39), cell)
+        check('numworks: a theme leaves its colours', np.array_equal(np.asarray(app(GAME % '', 'NEXTTAB', SIM_THEME='Femboy Dark')[2])[:, 2:], a[:, 2:]), '')
+        k = app(GAME.replace('for i in range(9)', 'while x < 140').replace('  sleep(0.01)\n', '') % '', 'NEXTTAB RIGHT RIGHT RIGHT RIGHT')
+        check('numworks: keydown()', k[4] == '140', (k[4], k[1][-200:]))
+        k = app(GAME % '1/0\n', 'NEXTTAB')
+        check('numworks: an error brings the Shell back', red(k[2]) > 300 and tuple(np.asarray(k[2])[100, 200]) != (16, 32, 64), red(k[2]))
+        k = app(GAME % '', 'NEXTTAB BACK')
+        check('numworks: BACK, and the Shell is there', tuple(np.asarray(k[2])[100, 200]) != (16, 32, 64), '')
+        k = app('from kandinsky import *\nfill_rect(0,0,320,222,(0,0,96))\n', 'NEXTTAB')
+        check('numworks: what is drawn last is shown too', tuple(np.asarray(k[2])[100, 200])[:2] == (0, 0) and np.asarray(k[2])[100, 200][2] > 80, np.asarray(k[2])[100, 200])
+        k = app('import kandinsky\n', 'NEXTTAB', SIM_VANILLA='1', SIM_LOWER='0')
+        check('numworks: not with the + off', red(k[2]) > 300, red(k[2]))
 if part('build'):
     cm, info = open('../CMakeLists.txt').read(), json.load(open('../parts-info.json'))['parts']
     check('build: a part of its own', 'CGNUMPY.CGP=numpy' in cm and 'PART_INSIDE numpy=pyplus' in cm and info['CGNUMPY.CGP']['needs'] == ['CGPYTHON.CGP'])

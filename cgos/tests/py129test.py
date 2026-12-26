@@ -312,8 +312,8 @@ if part('off'):
     check('off: no list of the + in the Catalog', not re.search(r'TEXT \d+ \d+ (os|time)\n', r.log) and 'Built-in' in r.log, r.log[-300:])
     SRC = open('../src/py_text.c').read()
     MODS = {(m or k): w.split() for k, m, w in re.findall(r'\{ PW_(\w+)(?: \| PW_ALL)?, (?:NULL|"(\w+)"), "([^"]*)" \}', SRC)}
-    r = Run('', keys='CATALOG' + ' DOWN' * 29)
-    check('on: every module is there', len(MODS) == 22 and all(re.search(r'TEXT \d+ \d+ %s\n' % n.lower(), r.log) for n in MODS), r.log[-300:])
+    r = Run('', keys='CATALOG' + ' DOWN' * 31)
+    check('on: every module is there', len(MODS) == 24 and all(re.search(r'TEXT \d+ \d+ %s\n' % n.lower(), r.log) for n in MODS), r.log[-300:])
     def words(keys, n):                 # the words of a Catalog list, all the way down
         return set(re.findall(r'TEXT \d+ \d+ (\S.*)\n', Run('', keys=keys + ' DOWN' * n).log))
     OS, TIME = {'import os', 'from os import *', 'os.', 'listdir()', 'mkdir()', 'remove()', 'rename(,)', 'rmdir()'}, \
@@ -328,7 +328,7 @@ if part('off'):
         a, b = list(dict.fromkeys(a)), list(dict.fromkeys(b))
         check('on: %s is as with the + off%s' % (n, ', and what 1.29 has more' if more else ''), [x for x in b if x not in more or x in a] == a and set(b) - set(a) == more - set(a) and len(set(a)) > 5, set(a) ^ set(b))
     #    each word of the lists is one its module has (a .word: something the module makes)
-    q = 'import array,binascii,cmath,collections,datetime,errno,fractions,functools,gc,heapq,io,itertools,json,re,statistics,string,struct,sys,os,time,math,random\nD=datetime.datetime(2026,1,2)\nT=[open("out.txt","w"),io.StringIO(),D,D-D,collections.deque([],3),fractions.Fraction(1,2),re.match("a","a"),statistics.NormalDist()]\nbad=[]\n'
+    q = 'import kandinsky,ion,array,binascii,cmath,collections,datetime,errno,fractions,functools,gc,heapq,io,itertools,json,re,statistics,string,struct,sys,os,time,math,random\nD=datetime.datetime(2026,1,2)\nT=[open("out.txt","w"),io.StringIO(),D,D-D,collections.deque([],3),fractions.Fraction(1,2),re.match("a","a"),statistics.NormalDist()]\nbad=[]\n'
     for m, ws in MODS.items():
         for w in ws:
             w = w.split('(')[0]

@@ -264,5 +264,5 @@ critgraphfixtest 572 572
 v200eqfasttest 310 310
 v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
-v210numpytest 768 768
-v210numpyemutest 21 21
+v210numpytest 797 797
+v210numpyemutest 24 24

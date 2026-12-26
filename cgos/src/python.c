@@ -953,7 +953,8 @@ static bool catalog(py_word_t *out)
         { "os", PW_OS }, { "time", PW_TIME }, { "statistics", PW_STATISTICS }, { "fractions", PW_FRACTIONS }, { "itertools", PW_ITERTOOLS },
         { "datetime", PW_DATETIME }, { "cmath", PW_CMATH }, { "array", PW_ARRAY }, { "binascii", PW_BINASCII },
         { "collections", PW_COLLECTIONS }, { "errno", PW_ERRNO }, { "functools", PW_FUNCTOOLS }, { "gc", PW_GC }, { "heapq", PW_HEAPQ },
-        { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS }, { "numpy", 0 } };
+        { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS },
+        { "kandinsky", PW_KANDINSKY }, { "ion", PW_ION }, { "numpy", 0 } };
     enum { GROUPS = sizeof groups / sizeof *groups };
     bool const np = py_np_there();
     int const n_groups = os_extras ? GROUPS - !np : 8;

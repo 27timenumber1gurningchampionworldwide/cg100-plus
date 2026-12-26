@@ -27,6 +27,14 @@ char const *mpy129_np_word(int i, char const **line, char const **example);
 uint32_t mpy_app_clock(void);           /* the calculator's clock: seconds since 1 Jan 2000 */
 uint32_t mpy_app_ms(void);              /* milliseconds that only go up */
 char const *mpy_app_numpy(void);        /* V210NUMPY: numpy's part opened, and it stays; not NULL: why it can't be */
+/* V210NUMPY: the screen of NumWorks' scripts (src/py_nw.c) and its keys (src/py_run.c) */
+#define NW_W 320
+#define NW_H 222
+uint16_t *mpy_app_nw(void);             /* its picture, white at first; NULL: no memory */
+void mpy_app_nw_drew(int y0, int y1);   /* these rows are other ones now */
+void mpy_app_nw_char(int x, int y, unsigned ch, uint16_t ink, uint16_t paper);
+bool mpy_app_key(int code);             /* is it held now (cg.h's code) */
+void mpy129_work(int n);
 void mpy129_poll(void);                 /* AC looked for now (a loop that sleeps runs few instructions between two looks) */
 void mpy_app_sleep(int ms);             /* a short pause, the processor asleep */
 

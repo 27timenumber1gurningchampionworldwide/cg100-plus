@@ -34,7 +34,7 @@ enum { PW_BUILTIN = 1, PW_MATH = 2, PW_SYMBOL = 4, PW_RANDOM = 8, PW_CASIOPLOT =
        PW_OS = 0x400, PW_TIME = 0x800, PW_ARRAY = 0x1000, PW_BINASCII = 0x2000, PW_CMATH = 0x4000, PW_COLLECTIONS = 0x8000,
        PW_DATETIME = 0x10000, PW_ERRNO = 0x20000, PW_FRACTIONS = 0x40000, PW_FUNCTOOLS = 0x80000, PW_GC = 0x100000,
        PW_HEAPQ = 0x200000, PW_IO = 0x400000, PW_ITERTOOLS = 0x800000, PW_JSON = 0x1000000, PW_RE = 0x2000000,
-       PW_STATISTICS = 0x4000000, PW_STRING = 0x8000000, PW_STRUCT = 0x10000000, PW_SYS = 0x20000000, PW_OWN = 0x3ffffc00 };
+       PW_STATISTICS = 0x4000000, PW_STRING = 0x8000000, PW_STRUCT = 0x10000000, PW_SYS = 0x20000000, PW_KANDINSKY = 0x40000000, PW_ION = 0x80, PW_OWN = 0x7ffffc80 };
 int py_words(void);
 bool py_word(int i, py_word_t *w);
 void py_words_free(void);               /* (what the + adds is on the heap from the first look on) */
@@ -63,6 +63,12 @@ int py_answer(char const *s);
 bool py_syntax_ok(char const *s, int n);
 extern bool py_waiting;                 /* between PY_INPUT and py_answer */
 extern bool py_drawn;                   /* the drawing screen is what is shown */
+extern bool py_did_draw;
+/* V210NUMPY, py_nw.c: the screen of NumWorks' scripts */
+bool py_nw_on(void);
+bool py_nw_screen(void);                /* drawn, if there is one; no dupdate */
+void py_nw_show(bool now);              /* what changed goes to the display; now: also if the last time was just before */
+void py_nw_free(void);
 void py_draw_screen(void);              /* the drawing screen, no dupdate */
 void py_busy(void);
 

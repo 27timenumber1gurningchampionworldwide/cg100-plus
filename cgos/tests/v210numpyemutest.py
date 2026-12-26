@@ -5,7 +5,8 @@
           real numpy): the compiler, the C library and the byte order are other ones
 2. speed  import, a 50 by 50 system, 10,000 sines, a graph of 1000 points: within their time (45 million instructions a second, no caches)
 3. stop   AC ends what runs long inside one call of numpy within a second
-4. big    100,000 decimals fit, too many are a MemoryError, and the script goes on
+4. numworks  the screen and the keys of its scripts (kandinsky, ion): how fast, and AC
+5. big    100,000 decimals fit, too many are a MemoryError, and the script goes on
     v210numpyemutest.py [-v] [part ...]
 Prints 'v210numpyemu: passed/total'."""
 import glob, os, re, subprocess, sys, tempfile
@@ -15,7 +16,7 @@ os.environ.setdefault('CG_V200ANIM_WORK', os.path.join(HERE, 'out', 'v210numpyem
 from concurrent.futures import ThreadPoolExecutor
 import v200animemu as A
 V = '-v' in sys.argv
-PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['cases', 'speed', 'stop', 'big']
+PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['cases', 'speed', 'numworks', 'stop', 'big']
 passed = total = 0
 def check(name, ok, why=''):
     global passed, total
@@ -85,6 +86,14 @@ if 'cases' in PARTS:
 if 'speed' in PARTS:
     for (n, (_, most)), (ms, ok, o) in zip(SPEED.items(), POOL.map(lambda a: run('speed_' + re.sub(r'\W', '_', a[0]), a[1][0]), SPEED.items())):
         check('speed: %s: right, and in %d ms' % (n, most), ok and 0 < ms <= most, '%d ms, ok %s' % (ms, ok))
+if 'numworks' in PARTS:
+    # NumWorks' screen: 100 moves of a square over it, as a game makes them; a key held is seen, let go it isn't; AC in its loop
+    ms, ok, o = run('nw_pace', 'from kandinsky import *\nfill_rect(0,0,320,222,"b")\nfor i in range(100):\n  fill_rect(i,99,30,30,"b")\n  fill_rect(i+1,99,30,30,"r")\n  draw_string(str(i),0,0)\nif get_pixel(110,110)!=(248,0,0): 1/0\n')
+    check('numworks: 100 moves of a game in 2500 ms', ok and 0 < ms <= 2500, '%d ms, ok %s' % (ms, ok))
+    ms, ok, o = run('nw_keys', 'from ion import *\nwhile not keydown(KEY_RIGHT): pass\nwhile keydown(KEY_RIGHT): pass\nif keydown(KEY_LEFT): 1/0\n', wait=1500, more=('down=RIGHT', 'wait=300', 'up=RIGHT', 'wait=800'))
+    check('numworks: a key is down as long as it is held', ok and 1600 < ms < 2000, '%d ms, ok %s' % (ms, ok))
+    ms, ok, o = run('nw_ac', 'from kandinsky import *\nfrom ion import *\nwhile 1:\n  if keydown(KEY_OK): fill_rect(0,0,9,9,"r")\n', wait=1500, more=('down=AC', 'wait=100', 'up=AC', 'wait=1500'))
+    check('numworks: AC stops a loop that looks at keys', not ok and 'FAULT' not in o and 1300 < ms < 2200, '%d ms, ok %s' % (ms, ok))
 if 'stop' in PARTS:
     HOLD = 2500
     for n, (ms, ok, o) in zip(STOP, POOL.map(lambda a: run('stop_' + re.sub(r'\W', '_', a[0]), 'import numpy as np\n' + a[1] + '\n', wait=HOLD, more=('down=AC', 'wait=100', 'up=AC', 'wait=2500', 'shot=%s/stop_%s.png' % (A.WORK, re.sub(r'\W', '_', a[0])))), STOP.items())):
