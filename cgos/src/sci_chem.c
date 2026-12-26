@@ -1530,9 +1530,9 @@ static void chem_feasible(double G)
 static sci_field_t const gibbs_f[] = {
     { 'X', "Find", NULL, NULL, 0, .opts = "\xe5\x43G, or any other|T where it is just feasible" FOR_TWO "\xe5\x43G, or any other|T where \xe5\x43G is 0" },
     { 'H', "Enthalpy change " S_DELTA "H", S_DELTA "H", SU_KJMOL, 0 },
-    { 'S', "Entropy change " S_DELTA "S" FOR_EDX "Entropy change " S_DELTA "Ssystem", SYS_, U_SKJ, 0, .lo = -3, .hi = 3 },
+    { 'S', "Entropy change " S_DELTA "S" FOR_EDX "Entropy " S_DELTA "Ssystem", SYS_, U_SKJ, 0, .lo = -3, .hi = 3 },
     { 'T', "Temperature", "T", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
-    { 'G', "Gibbs change " S_DELTA "G" FOR_OCR "Free energy change " S_DELTA "G", S_DELTA "G", SU_KJMOL, 0, .when = 'X', .on = 1 },
+    { 'G', "Gibbs change " S_DELTA "G" FOR_OCR "Free energy " S_DELTA "G", S_DELTA "G", SU_KJMOL, 0, .when = 'X', .on = 1 },
 };
 static char const *const gibbs_e[] = { "X0:G=H-T*S", "X1:T=H/S", 0 };
 static bool gibbs(void)

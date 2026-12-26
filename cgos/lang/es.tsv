@@ -6171,7 +6171,7 @@ Entropy Change	Cambio de entropía
 Entropy Change (list)	Cambio de entropía
 Entropy S	Entropía S
 Entropy change ΔS	Cambio de entropía ΔS
-Entropy change ΔSsystem	Entropía ΔSsystem
+Entropy ΔSsystem	Entropía ΔSsystem
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Ec1: una ecuación en x e Y,\np. ej. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Ec2: la otra,\np. ej. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Ec3: solo con tres letras;\nsi no, déjela vacía
@@ -7382,7 +7382,7 @@ Fractions, then Ratio	Fracciones y luego razón
 Fragments	Fragmentos
 Free Body	Diagrama de fuerzas
 Free Body  Formula Solver	Diagrama de fuerzas  Fórmulas
-Free energy change ΔG	Energía libre ΔG
+Free energy ΔG	Energía libre ΔG
 Freq(1): 1, or how many times each value of sample 1 comes	Frec(1): 1, o cuántas veces sale cada valor de la muestra 1
 Freq(2): 1, or how many times each value of sample 2 comes	Frec(2): 1, o cuántas veces sale cada valor de la muestra 2
 Freq: 1, or the list that says how many times each value comes	Frec: 1, o la lista que dice cuántas veces sale cada valor

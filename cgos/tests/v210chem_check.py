@@ -93,7 +93,7 @@ S = [[R, '1', '186.2'], [R, '2', '205.0'], [P, '1', '213.6'], [P, '2', '69.9']]
 case(E, 'Entropy Change', '', {'DSsystem': '-242.8 J K-1 mol-1'}, table=S, work=['DSsystem=sum S'], miss=S[:1] + [[P, '1', '']] + [[P, '2', '']])
 case(E, 'Gibbs Free Energy', 'Enthalpy=178; Entropy=161; Temp=298 K', {'Gibbs change DG': sf(178 - 298 * .161, 3, 'kJ mol-1')}, work=['TxDSsystem', 'is positive: not feasible'], miss='Enthalpy=178; Temp=298 K')
 case(O, 'Gibbs Free Energy', 'Find=T; Enthalpy=178; Entropy=161', {'Temperature': sf(178 / .161, 3, 'K')}, work=['Feasible above'], bad='Find=T; Enthalpy=178; Entropy=-161')
-case(O, 'Gibbs Free Energy', 'Enthalpy=-92.0; Entropy=-199; Temp=298 K', {'Free energy change DG': sf(-92 + 298 * .199, 3, 'kJ mol-1')}, work=['is negative: feasible'])
+case(O, 'Gibbs Free Energy', 'Enthalpy=-92.0; Entropy=-199; Temp=298 K', {'Free energy DG': sf(-92 + 298 * .199, 3, 'kJ mol-1')}, work=['is negative: feasible'])
 G = [[R, '1', '-1206.9', '92.9'], [P, '1', '-635.1', '39.7'], [P, '1', '-393.5', '213.6']]
 case(E, 'Gibbs from a Table', 'Temp=298 K', {'DG': sf(178.3 - .298 * 160.4, 4, 'kJ mol-1'), 'DH': '178.3 kJ mol-1', 'DSsystem': '160.4 J K-1 mol-1'}, table=G, work=['DH-TDSsystem'], miss=G[:1] + [[P, '1', '-635.1', '']])
 case(O, 'Gibbs from a Table', 'Temp=1200 K', {'DG': sf(178.3 - 1.2 * 160.4, 3, 'kJ mol-1'), 'DS': '160.4 J K-1 mol-1'}, table=G, work=['is negative: feasible'], bad='or DH=100; Temp=1200 K')
