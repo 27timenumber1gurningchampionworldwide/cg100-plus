@@ -1,0 +1,44 @@
+ref: aqa B6, edexcel 2.6, ocr 4.02m, mei Pj8
+group: Complex Numbers
+find: multiply divide modulus-argument form multiply moduli add arguments rotation enlargement argand geometric effect of multiplying by i
+find: describe the transformation when z is multiplied by
+
+# Multiply in Mod-Arg Form
+
+**Multiply:** multiply the moduli, **add** the arguments. **Divide:** divide the moduli, **subtract** the arguments.
+
+$$abs(zw)=abs(z)*abs(w)$$ learn
+arg(zw) = arg z + arg w and arg(z/w) = arg z − arg w.
+Then add or take away 2π if the argument is outside −π < θ ≤ π.
+
+## What it does on the Argand diagram
+find: rotate by 90 degrees anticlockwise about the origin, multiply by i
+
+Multiplying by r(cos θ + i sin θ) **enlarges** by scale factor r and **turns** by θ anticlockwise, about O. Multiplying by i turns by π/2.
+
+```fig 136
+slider T 0.8 0 3 0.2 "Argument of w / rad"
+slider R 1.5 0.5 2 0.5 "Modulus of w"
+view 20 8 220 130 -4.6 4.6 -1.8 3.81
+axes "Re" "Im"
+arrow 0 0 1.8 0.6 blue thick
+arrow 0 0 R*(1.8*cos(T)-0.6*sin(T)) R*(1.8*sin(T)+0.6*cos(T)) red thick
+view
+text 236 30 "z" bold blue
+text 236 52 "zw" bold red
+```
+
+## Worked example
+z = 2(cos π/3 + i sin π/3), w = 3(cos π/4 + i sin π/4)
+1. |zw| = 6, arg zw = π/3 + π/4 = 7π/12
+2. |z/w| = 2/3, arg z/w = π/3 − π/4 = π/12
+x Forgetting to bring the argument back: 5π/4 must be written −3π/4.
+
+## Why it works
+find: prove arg(zw) = arg z + arg w, show that
+
+Multiply out rs(cos A + i sin A)(cos B + i sin B). The real part is cos A cos B − sin A sin B = cos(A + B), the imaginary part sin A cos B + cos A sin B = sin(A + B).
+
+## Go on
+[Work one out](solve:Further: Complex Numbers)
+[Powers: de Moivre](note:B8)

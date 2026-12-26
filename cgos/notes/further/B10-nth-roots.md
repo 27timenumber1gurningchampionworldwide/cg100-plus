@@ -1,0 +1,45 @@
+ref: aqa B10, edexcel 2.10, ocr 4.02r, mei Pj16
+group: Complex Numbers
+find: nth roots of a complex number cube roots fourth roots fifth roots solve z^n= regular polygon vertices roots on argand diagram
+find: solve z^3 = 8i, find the five roots of, give your answers in the form r e^i theta
+
+# nth Roots
+
+z has exactly **n** nth roots. They all have modulus ⁿ√r, their arguments are 2π/n apart, and on the Argand diagram they are the corners of a **regular n-sided polygon**, centre O.
+
+## Method
+1. Write the right side as re^(iθ).
+2. Add 2πk to the argument: r e^(i(θ + 2πk))
+3. Take the nth root: r^(1/n) e^(i(θ + 2πk)/n)
+4. Use n values of k in a row, such as 0, 1, ..., n − 1. Bring arguments into −π < θ ≤ π.
+
+## Worked example
+Solve z³ = 8i.
+1. 8i = 8e^(iπ/2)
+2. z = 2 e^(i(π/2 + 2πk)/3) = 2 e^(i(π/6 + 2πk/3))
+3. k = 0, 1, −1: arguments π/6, 5π/6, −π/2
+4. z = √3 + i, −√3 + i, −2i
+
+```fig 130
+view 100 6 218 124 -2.7 2.7 -2.7 2.7
+axes "Re" "Im"
+circle 0 0 43.7 dash grey
+poly 1.732 1 -1.732 1 0 -2 blue
+dot 1.732 1 4 red
+dot -1.732 1 4 red
+dot 0 -2 4 red
+view
+text 228 40 "√3 + i" red
+text 88 40 "−√3 + i" r red
+text 166 114 "−2i" red
+```
+
+## Roots of 1
+The roots of zⁿ = 1 are e^(2πki/n) for k = 0, 1, ..., n − 1. This line is **given** in the booklet. Roots of any other number are not: learn the method.
+x Giving only one root, or forgetting 2πk until after the root is taken.
++ Check: the roots of zⁿ = a (n ≥ 2) add up to 0.
+
+## Go on
+[Work one out](solve:Further: Complex Equation)
+[Draw the polygon](solve:Further: Regular Polygon)
+[Roots of unity](note:B11)
