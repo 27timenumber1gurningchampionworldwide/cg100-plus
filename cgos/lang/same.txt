@@ -667,6 +667,7 @@ Segment = ⑥0 - ⑥1 = ⑥2
 Segment=%s
 Segment=(1/2)r²(θ-sin θ)
 Selftest %d\n
+Server boost
 Shorten one by: a number
 Show: %s
 Side = ⑥0 sin ⑥1%s

@@ -88,10 +88,17 @@ While a graph is drawn the keys were read a thousand times; once a millisecond i
 - Two suites that time long work were given longer work, because theirs was done too soon.
 - **Crash tour** (crashhunt.py) on this branch with main as of 17:00: 14,071 runs in 19 minutes, 103,009 places in the code reached. One finding, the search's line above, mended; its keys are in v200crashtest and in the tour.
   1,081 more runs with other random keys on the mended build: nothing. An earlier tour of 7,000 runs found the pointer in the quick evaluator.
+- **After the last merge** (756a38eb3: v200langtext, with main and v200contrib) these ran by name and are at their baselines: v103perftest, costtest, v200crashtest, groupstest, roundhalftest, searchtest, homesearchtest,
+  v200subjsearchtest, v200langtexttest, v200uxsearchtest, v110searchtest, ux2test, opt1test, v200notefindtest, v200dimtest, v103themetest, v103theme2test, themetest, theme2test, v200pridetest, sizetest, v200powertest, v200teartest,
+  v200selftestemu, v200eqfastemutest. The key times in section 1 and the crash tours are from before that merge.
+- **Not run:** all suites together, or `run.sh --touched`, on this branch; the landing does that.
+- **Open:** without the toolchain's compiler where v103perftest looks for it (CG_TOOLCHAIN, CG100_TOOLCHAIN or the usual folder), the test stops with a Python error at its doubles instead of a failed check. That happened in the last public run here.
+  Its line in public.txt is therefore the earlier one (3 1 17), not measured again.
 
 ## 6. Size
 
-CGOS.g3a is 8.7 KB larger (1,995,844 bytes; the limit is 2,097,152): machine code for doubles, loops compiled for speed, tables. The parts are as large as before.
+This job makes CGOS.g3a 8.7 KB larger: machine code for doubles, loops compiled for speed, tables. The parts are as large as before.
+With v200langtext and v200contrib merged it is 2,007,632 bytes; the limit is 2,097,152. sizes.txt is recorded again: 25,060 bytes more than its last entry, the other 16 KB from the jobs merged since.
 
 ## For 2.1
 
@@ -107,4 +114,6 @@ CGOS.g3a is 8.7 KB larger (1,995,844 bytes; the limit is 2,097,152): machine cod
 
 ## Notes for the maintainer
 
-- No inbox notes came. No branch in another repository, and nothing in lib/ changed.
+- Two inbox notes came on 26 December and were followed: stop improving, merge v200langtext and run suites by name only; then commit what is left and end.
+- 756a38eb3 is in v200cas. The commit after it (this report, public.txt, sizes.txt) has no code and lands later.
+- No branch in another repository, and nothing in lib/ changed.

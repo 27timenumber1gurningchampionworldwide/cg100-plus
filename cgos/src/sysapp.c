@@ -771,8 +771,10 @@ static struct { char const *name, *what; } const contributors[] = {
     { LANG_RAW("bash-zip"), "Simulator" },
     { NULL, "Thanks to" },          /* a heading */
     { LANG_RAW("OverheatedSyrup"), "Server boost, early testing" },
+    { LANG_RAW("hexfalk"), "Server boost" },
 };
-#define SUP_Y 54                /* the first row; 24 px each */
+#define SUP_Y 52                /* the first row; SUP_H px each: seven fit */
+#define SUP_H 23
 #define SUP_N ((int)(sizeof contributors / sizeof *contributors))
 static int sup_top;
 static int sup_count(void)
@@ -782,12 +784,12 @@ static int sup_count(void)
 #endif
     return SUP_N;
 }
-static int sup_vis(void) { return (FR_H - SUP_Y) / 24; }
+static int sup_vis(void) { return (FR_H - SUP_Y) / SUP_H; }
 static void draw_contributors(void)
 {
     title("Contributors");
     int n = sup_count();
-    for(int i = sup_top, y = SUP_Y; i < n && page_row(y, 24, SUP_Y, TO_PAGE); i++, y += 24, page_row_end()) {
+    for(int i = sup_top, y = SUP_Y; i < n && page_row(y, SUP_H, SUP_Y, TO_PAGE); i++, y += SUP_H, page_row_end()) {
         int const k = i % SUP_N, r = i / SUP_N;         /* (r: more than there are, for a test: each less its first letters, no two alike) */
         char const *who = contributors[k].name ? contributors[k].name + r : NULL, *what = contributors[k].what + r;
         if(!who) { os_text(FR_X + 8, FR_Y + y, OSF_MENU, OS_BLACK, what); continue; }
