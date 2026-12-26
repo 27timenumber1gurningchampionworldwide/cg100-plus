@@ -6,6 +6,7 @@
 #include "parts.h"
 #include "os.h"
 #include <string.h>
+uint16_t giac_names;
 
 #if !defined M2_HOST && defined CG_COLD
 #include "cg.h"
@@ -15,13 +16,17 @@
 #include <gint/timer.h>
 #include <setjmp.h>
 
-enum { PAGE = 4096, HEAD = 128, PAGES_MAX = GIAC_PART_MAX / PAGE, CHUNKS = 24, CHUNK = 128 << 10, SPARE = 48 << 10 };
+enum { PAGE = 4096, HEAD = 128, PAGES_MAX = GIAC_PART_MAX / PAGE, CHUNKS = 24, CHUNK = 128 << 10, SPARE = 48 << 10,
+       /* V210CAS: the OS's stack, which add-ins are on too, has 368 KB, and nothing notices its end. A sum that goes round for ever goes
+          deeper each time (simplify after integrate(1/(2+cos(x)),x) did) */
+       DEEP = 300 << 10 };
 static giac_part_t const *const part = (giac_part_t const *)GIAC_PART_BASE;
 
 /* what it costs, for the emulator's peek (tests/giacparttest.py): 'GMEM', sums asked, the heap it holds now (its variables too), the most it held,
    the last look for its pieces, look through the file and start in us, sums thrown out, the last sum and the longest in ms, starts, looks through,
    and the pieces its file was in the last time and a mark of where they were */
-__attribute__((used)) volatile uint32_t giac_mem[14] = { 0x474D454D };
+/* (and where the stack was when it was asked, and the deepest it was) */
+__attribute__((used)) volatile uint32_t giac_mem[16] = { 0x474D454D };
 
 static uint8_t *vars_raw, *vars_at;         /* the block its variables are in (NULL: it is not started), and their addresses */
 static uint32_t vars_size, used;
@@ -65,6 +70,9 @@ static void chunk_free(int i)
 }
 static void *alloc(size_t n)
 {
+    uint32_t sp = (uint32_t)__builtin_frame_address(0);
+    if(sp < giac_mem[15]) giac_mem[15] = sp;
+    if(giac_mem[14] - sp > DEEP) throw_out(GIAC_LONG);
     void *p = from(cur, n);
     for(int i = 0; i < CHUNKS && !p; i++) if(i != cur) p = from(i, n);
     if(p) return p;
@@ -266,6 +274,7 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
     uint32_t t0 = cg_ms();
     running = true;
     thrown = false;
+    giac_mem[14] = giac_mem[15] = (uint32_t)__builtin_frame_address(0);
     int r = setjmp(out_of_it);
     if(r) r--;
     else if(!begin()) r = GIAC_MEMORY;

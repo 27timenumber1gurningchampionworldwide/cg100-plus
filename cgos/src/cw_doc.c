@@ -192,6 +192,10 @@ bool cas_app_run(void (*behind)(void))
     }
     free(f);
     if(!n) { start_page(1, behind, &home); return home; }
+    char u[FX_PATH + 1];
+    snprintf(u, sizeof u, no[0] > 1 ? FOLDER "\\CAS %d.md" : FOLDER "\\CAS.md", no[0]);
+    bool const unused = df_size(u) == (int)strlen(page_text);       /* (nothing was written in the newest: that is the new one) */
+    if(unused && n == 1) { start_page(no[0], behind, &home); return home; }
     char t[MOST][12];
     popitem_t it[MOST + 1];
     it[0] = (popitem_t){ "New Page", NULL, 0 };
@@ -199,8 +203,6 @@ bool cas_app_run(void (*behind)(void))
     int r = popup_list("CAS", it, n + 1, 0, behind);
     if(r < 0) return popup_exit_key == K_HOME;
     if(r) { char p[FX_PATH + 1]; snprintf(p, sizeof p, FOLDER "\\%s.md", t[r - 1]); return doc_open(p, 0); }
-    char p[FX_PATH + 1];
-    snprintf(p, sizeof p, FOLDER "\\%s.md", t[0]);
-    start_page(df_size(p) == (int)strlen(page_text) ? no[0] : no[0] + 1, behind, &home);        /* (one nothing was written in is the new one) */
+    start_page(unused ? no[0] : no[0] + 1, behind, &home);
     return home;
 }

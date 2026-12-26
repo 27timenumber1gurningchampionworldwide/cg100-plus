@@ -1926,6 +1926,7 @@ int main(int argc, char **argv)
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
+    if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = 1;       /* V210CAS */
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */

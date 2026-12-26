@@ -96,6 +96,21 @@ int cw_batch(char const *path)
         l[strcspn(l, "\n")] = 0;
         if(!l[0]) continue;
         if(!strcmp(l, "#new")) { cw_forget_all(); continue; }
+        if(!strcmp(l, "#menus")) {          /* every row of the menus and every example: its place, how it is typed, as the page's file has it */
+            for(int i = 0; i < cw_nitems + cw_ncmds; i++) {
+                char const *put = i < cw_nitems ? cw_items[i].put : cw_cmds[i - cw_nitems].eg;
+                expr_t *e = m2_new(NULL, 0, false);
+                cursor_t c = { e, 0 };
+                if(*put != '#') cw_type(&c, put);
+                int n = dt_text(e, t, sizeof t);
+                expr_t *b = n > 0 ? dt_parse(t, n) : NULL;
+                printf("%s\t%s\t%s\t%s\t%d %d\n", i < cw_nitems ? cw_menus[cw_items[i].menu] : "Example", i < cw_nitems ? cw_items[i].label : cw_cmds[i - cw_nitems].name, put, n > 0 ? t : "",
+                    b && dt_same(e, b), c.e != e || c.pos < c.e->n);
+                m2_free(b);
+                m2_free(e);
+            }
+            continue;
+        }
         cw_reset();
         expr_t *e = m2_new(NULL, 0, false);
         cursor_t c = { e, 0 }, at = { 0 };

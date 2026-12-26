@@ -859,6 +859,8 @@ static bool cas_key(int k)
     }
     return true;
 }
+static void as_decimal(void);
+static bool can_decimal(void) { return D.cas && D.n && D.ln[cur].l && D.ln[cur].l->nres; }
 /* until EXE, BACK or HOME. more: EXE goes on with a new line under it */
 static void type_line(int first, bool more)
 {
@@ -882,6 +884,11 @@ static void type_line(int first, bool more)
             continue;
         }
         if(k == K_BACK) { if(commit() || !ed) return; continue; }
+        /* V210CAS: straight after an answer, as in Calculate: Up goes to it, FORMAT is about it */
+        if(D.cas && m2_empty(ed) && ec.e == ed && (k == K_UP || k == K_FORMAT)) {
+            if(commit() || !ed) { if(k == K_FORMAT && can_decimal()) as_decimal(); return; }
+            continue;
+        }
         if(cas_key(k)) continue;
         if(k == K_AC) { m2_clear(ed); ec = (cursor_t){ ed, 0 }; dirty = true; continue; }
         if(field_type(&ec, k, draw)) dirty = true;
@@ -1428,7 +1435,7 @@ bool doc_open(char const *p, int at)
         else if(k == K_PGDOWN || k == K_RIGHT) { page(1); page_on(k, scroll, last_scroll() + 1); }
         else if(k == K_TOOLS) tools();
         else if(k == K_CATALOG && D.cas && os_extras && PART_THERE(casapp)) { if(new_line("= ")) { cas_key(k); type_line(-1, true); } }
-        else if(k == K_FORMAT && D.cas && D.n && D.ln[cur].l && D.ln[cur].l->nres) as_decimal();
+        else if(k == K_FORMAT && can_decimal()) as_decimal();
         else if(k == K_UNDO || k == K_REDO) undo(k == K_REDO);
         else if(k == K_DEL) delete_line();
         else if(k == K_OK && D.n && D.ln[cur].l && D.ln[cur].l->kind == DL_GRAPH && D.ln[cur].l->ok) whole_graph();

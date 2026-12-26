@@ -191,6 +191,15 @@ static int find_rows(char const *q, uint16_t *f)
     }
     return n;
 }
+/* the command of row i, its help and its example: a menu's row has the one it types */
+static cw_cmd_t const *cmd_of(int i)
+{
+    if(i < 0 || i >= cw_nitems + cw_ncmds) return NULL;
+    if(i >= cw_nitems) return &cw_cmds[i - cw_nitems];
+    char const *t = cw_items[i].put, *p = strchr(t, '(');
+    char const *n = p && *t != '#' ? cw_known(t, (int)(p - t), false) : NULL;
+    return n ? cw_cmd(n) : NULL;
+}
 enum { LIST_Y = 48 };
 static void draw_find(char const *q, uint16_t const *f, int n, int at, int top, int fit)
 {
@@ -223,8 +232,8 @@ static void draw_find(char const *q, uint16_t const *f, int n, int at, int top, 
         drect(x, FR_Y + t0, x, FR_Y + t0 + len - 1, OS_BLACK);
     }
     int y0 = FR_Y + FR_H - HINT_H, i = n ? f[at] : -1;
-    if(i >= cw_nitems && i < cw_nitems + cw_ncmds) {
-        cw_cmd_t const *c = &cw_cmds[i - cw_nitems];
+    cw_cmd_t const *c = cmd_of(i);
+    if(c) {
         hint_box(y0);
         snprintf(t, sizeof t, "%s", c->eg);
         int x = os_text(FR_X + 4, y0 + 3, OSF_MENU, 0x001f, "Example: ");
@@ -262,13 +271,14 @@ static bool commands(void)                                      /* true: somethi
         else if((k == K_OK || k == K_EXE || k == K_FORMAT) && n) {
             int i = f[at];
             char w[36];
-            if(i < cw_nitems) put_item(cw_items[i].put);
+            cw_cmd_t const *c = cmd_of(i);
+            if(k == K_FORMAT) { if(!c) continue; put_item(c->eg); }
+            else if(i < cw_nitems) put_item(cw_items[i].put);
             else {
                 bool cmd = i < cw_nitems + cw_ncmds;
-                if(k == K_FORMAT && !cmd) continue;
                 if(cmd) snprintf(w, sizeof w, "%.30s(|)", cw_cmds[i - cw_nitems].name);
                 else { cw_more(w, i - cw_nitems - cw_ncmds); strcat(w, "(|)"); }
-                put_item(k == K_FORMAT ? cw_cmds[i - cw_nitems].eg : !strcmp(w, "assume(|)") ? "assume(|a>0)" : w);
+                put_item(!strcmp(w, "assume(|)") ? "assume(|a>0)" : w);
             }
             put = true;
         }

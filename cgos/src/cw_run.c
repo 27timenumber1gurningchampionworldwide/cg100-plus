@@ -75,7 +75,6 @@ static int raw(char const *t)
    it. purge() doesn't always find it: its table is kept by the address of a name that may be gone. So after a question that can leave
    something the letters get new names (w_fresh), and what is assumed is told about those. */
 static bool soiled;
-static int fresh;
 static void tell(void)
 {
     char t[48];
@@ -88,7 +87,7 @@ static void tell(void)
     first_ = false;
     if(!again && !soiled) return;
     soiled = false;
-    w_fresh = ++fresh;
+    w_fresh = ++giac_names;
     for(int i = 0; i < WS_LETTERS; i++) {
         if(!cw_assumed[i]) continue;
         static char const *const how[] = { "", ">0", "<0", ">=0" };
@@ -164,22 +163,24 @@ static wx ask_own(wx call)
     m2_free(e);
     return a;
 }
+static bool only_shorter;                   /* the answer is there, this is about a nicer way to write it: a few seconds, and no error if it is too hard */
 static wx ask(wx call)
 {
     if(dead() || !call) { asked = GIAC_BREAK; return 0; }
     if(!giac_on()) return ask_own(call);
     tell();
-    w_fresh = fresh;
+    w_fresh = giac_names;
     int long_ = w_giac(call, in_, IN);
     w_fresh = 0;
     if(long_ < 0) { no(CW_LONG, NULL); asked = GIAC_LONG; return 0; }
     static char const tidy_ones[] = " simplify expand diff factor normal evalf subst det tcollect texpand partfrac ";
     { char t[24]; snprintf(t, sizeof t, " %.20s ", w_name(call)); if(wn[call].op != W_CALL || !strstr(tidy_ones, t)) soiled = true; }
-    asked = giac_run(in_, out_, OUT, LIMIT_MS, 12);
+    asked = giac_run(in_, out_, OUT, only_shorter ? 8000 : LIMIT_MS, 12);
 #ifdef M2_HOST
     if(getenv("SIM_CASLOG")) fprintf(stderr, "GIAC %s\t%d\t%s\n", in_, asked, out_);
 #endif
     if(asked == GIAC_BREAK) { R->err = CW_STOP; return 0; }
+    if(only_shorter && (asked == GIAC_MEMORY || asked == GIAC_LONG)) return 0;
     if(asked == GIAC_MEMORY) { no(CW_MEMORY, NULL); return 0; }
     if(asked == GIAC_LONG) { no(CW_SLOW, NULL); return 0; }
     if(asked) { raw("complex_mode:=0"); return 0; }     /* (an error can leave it in C) */
@@ -195,6 +196,13 @@ static wx failed(char const *why)
     return math(why);
 }
 #define ASK1(name, a) ask(w_call(name, w_copy(a)))
+static wx shorter(wx a)
+{
+    only_shorter = true;
+    wx s = ASK1("simplify", a);
+    only_shorter = false;
+    return s;
+}
 static wx ask2(char const *name, wx a, wx b) { wx c = w_call(name, w_copy(a)); w_add(c, w_copy(b)); return ask(c); }
 static wx ask3(char const *name, wx a, wx b, wx d) { wx c = w_call(name, w_copy(a)); w_add(c, w_copy(b)); w_add(c, w_copy(d)); return ask(c); }
 static wx ask4(char const *name, wx a, wx b, wx d, wx e) { wx c = w_call(name, w_copy(a)); w_add(c, w_copy(b)); w_add(c, w_copy(d)); w_add(c, w_copy(e)); return ask(c); }
@@ -361,7 +369,7 @@ static wx nicer(wx a)
     if(!a || dead()) return 0;
     wx t = w_tidy(a);
     if(w_size(t) < 3 || has_list(t)) return t;
-    wx s = ASK1("simplify", a);
+    wx s = shorter(a);
     if(!s) return R->err ? 0 : t;
     s = w_tidy(s);
     return s && w_size(s) < w_size(t) && same(a, s) == SAME ? s : t;
@@ -812,7 +820,7 @@ static wx run_integrate(wx c)
         if(R->err) return 0;
         if(!r || w_has_call(r, "integrate") || (ok = is_slope(r, f, v)) == DIFFER) return math("No answer that passed CG100+'s check");
     }
-    wx t = w_tidy(r), s = w_size(t) > 3 ? ASK1("simplify", r) : 0;
+    wx t = w_tidy(r), s = w_size(t) > 3 ? shorter(r) : 0;
     if(R->err) return 0;
     if(s && w_size(s = w_tidy(s)) < w_size(t) && is_slope(s, f, v) == SAME) t = s;
     if(ok == UNKNOWN) note(NOT_CHECKED);
