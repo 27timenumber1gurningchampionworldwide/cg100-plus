@@ -1528,7 +1528,7 @@ static void chem_feasible(double G)
         : S_DELTA "G is more than 0: not feasible at this T" FOR_TWO S_DELTA "G is positive: not feasible at this T");
 }
 static sci_field_t const gibbs_f[] = {
-    { 'X', "Find", NULL, NULL, 0, .opts = "\xe5\x43G, or any other|T where it is just feasible" },
+    { 'X', "Find", NULL, NULL, 0, .opts = "\xe5\x43G, or any other|T where it is just feasible" FOR_TWO "\xe5\x43G, or any other|T where \xe5\x43G is 0" },
     { 'H', "Enthalpy change " S_DELTA "H", S_DELTA "H", SU_KJMOL, 0 },
     { 'S', "Entropy change " S_DELTA "S" FOR_EDX "Entropy change " S_DELTA "Ssystem", SYS_, U_SKJ, 0, .lo = -3, .hi = 3 },
     { 'T', "Temperature", "T", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
@@ -1895,13 +1895,14 @@ static bool orders(void)
     return true;
 }
 
-#define ARR_A "Arrhenius constant A" FOR_OCR "Pre-exponential factor"
+/* (short for the two boards: beside 2.50x10^13 dm3 mol-1 s-1 there is no room for more) */
+#define ARR_A "Arrhenius constant A" FOR_EDX "Constant A" FOR_OCR "Pre-exp. A"
 static sci_field_t const arr_f[] = {
     { 'k', "Rate constant k", "k", U_K, SF_POS },
     { 'l', "or ln k", "ln k", NULL, SF_IN },
     { 'A', ARR_A, "A", U_K, SF_POS, .lo = 1000, .hi = 1e30 },
     { 'L', "or ln A", "ln A", NULL, SF_IN },
-    { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
+    { 'E', "Activation energy Ea" FOR_TWO "Activation energy", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
     { 'T', "Temperature", "T", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
     { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
@@ -3229,7 +3230,7 @@ static struct { float a, b; char const *name; } const chem_inds[] = { { 1.2f, 2.
     { 2.8f, 4.6f, "bromophenol blue" }, { 3.8f, 5.4f, "bromocresol green" }, { 4.2f, 6.3f, "methyl red" }, { 5, 8, "litmus" }, { 6, 7.6f, "bromothymol blue" },
     { 6.8f, 8.4f, "phenol red" }, { 8.2f, 10, "phenolphthalein" } };
 /* the steep part: what 2 % of the volume makes on either side; the indicator has to change inside it */
-static bool chem_indicator(double pe)
+static bool chem_indicator(void)
 {
     if(!*sci_own("" FOR_TWO "y")) return true;
     double lo = curve_ph(cu.Ve * 0.98), hi = curve_ph(cu.Ve * 1.02), i = sci_v('i'), j = sci_v('j');
@@ -3279,7 +3280,7 @@ static bool curve(void)
             sci_line("Half-equivalence (%s cm" S3 "): [HA]=[A\xe5\xcc], pH=pKa=%s", sci_n(cu.Ve * 500, 0), sci_n(-log10(cu.K), 4));
         }
         double pe = curve_ph(cu.Ve);
-        if(!chem_indicator(pe)) return false;
+        if(!chem_indicator()) return false;
         sci_line("pH at equivalence is %s: %s" FOR_TWO "pH at equivalence is %s", pe > 7.3 ? "above 7" : pe < 6.7 ? "below 7" : "7",
                  cu.wa && cu.wb ? "no steep part, no indicator suits" : cu.wa ? "phenolphthalein suits, not methyl orange" : cu.wb ? "methyl orange suits, not phenolphthalein" : "either indicator suits");
         sci_line("TOOLS: Graph draws the curve");
