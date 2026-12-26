@@ -1247,6 +1247,7 @@
 (integral: ⑥0)	(integrale: ⑥0)
 (interpolation)	(interpolazione)
 (isothermal: 0)	(isoterma: 0)
+(it is -)	(negativa)
 (it is slowing down)	(sta rallentando)
 (it is the standard deviation of the sample mean \xc2)	(è la deviazione standard della media campionaria \xc2)
 (it turns between them: the ends are not its least and greatest)	(ha un estremo tra essi: le estremità non danno il minimo e il massimo)
@@ -1738,6 +1739,7 @@
 1st time	1° tempo
 1st total=2nd total ×	Primo totale=secondo ×
 1st triangle	Primo triangolo
+1st unit	1a unità
 1st, 2nd, 3rd: in the order of\nthe letters (two sets only: leave\nthe 3rd empty)	1°, 2°, 3°: nell'ordine delle\nlettere (solo due insiemi: lasciare\nvuoto il 3°)
 1st, real parts: ⑥0 = 0	1a, parti reali: ⑥0 = 0
 1st, to the power	1a, alla potenza
@@ -19382,6 +19384,7 @@ and its concentration	e la concentrazione
 and its moles	e le sue moli
 and its volume	e il suo volume
 and its wavelength	e la lunghezza d'onda
+and mass	e massa
 and more	e altri
 and nowhere higher: a maximum	e in nessun punto maggiore: un massimo
 and nowhere lower: a minimum	e in nessun punto minore: un minimo
@@ -20099,6 +20102,7 @@ first value of X	primo valore di X
 fit	adattamento
 fixedpt(g, start[, steps up to 30])	fixedpt(g, inizio[, passi, fino a 30])
 flash it with Casio Unlocked	installarlo con Casio Unlocked
+floating	galleggiante
 floating point	virgola mobile
 flow in	portata in entrata
 flow out	portata in uscita
@@ -21088,17 +21092,22 @@ or Z%s, the smaller	o Z%s, la minore
 or a ball's diameter	o diametro di una sfera
 or angle (high)	o angolo (alto)
 or bond dissociation	o dissociazione
+or braking force	o forza frenante
 or change of it	o la sua variazione
 or change of volume	o variazione di volume
 or choose ASCII Codes for words	o scegliere Somma ASCII per le parole
+or distance it falls	o distanza di caduta
 or dy/dx: in x and Y (ALPHA -)	o dy/dx: in x e Y (ALPHA -)
 or efficiency as engine	o rendimento da motore
 or gradient	o pendenza
 or gradient of ln N, t	o pendenza di ln N, t
 or has letters the calculator	o con lettere che la calcolatrice
+or its area	o la sua area
 or its concentration	o la concentrazione
+or its diameter	o il suo diametro
 or its mass	o la sua massa
 or its number	o il suo numero
+or its power	o il suo potere
 or its radius	o il suo raggio
 or its volume	o il suo volume
 or its y values	o valori di y
@@ -21118,6 +21127,7 @@ or polar r	o r polare
 or radius	o raggio
 or ratio	o rapporto
 or say a=3k, b=5k	o porre a=3k, b=5k
+or slit spacing d	o passo reticolo d
 or some files can't be reached	o alcuni file non sono raggiungibili
 or the change	o la variazione
 or the wire's diameter	o diametro del filo
@@ -21984,6 +21994,10 @@ time=amount/rate. Per g and per kg are changed into the same unit	tempo=quantit�
 times	volte
 times %s	per %s
 times U\xe5\xca = #	per U\xe5\xca = #
+times the 2nd	per la 2a
+times the 3rd	per la 3a
+times the 4th	per la 4a
+times the 5th	per la 5a
 to	a
 to 2 s.f., as the data	a 2 s.f., come i dati
 to 2nd angle	al 2° angolo

@@ -1235,6 +1235,7 @@
 (integral: ⑥0)	(integraal: ⑥0)
 (interpolation)	(interpolatie)
 (isothermal: 0)	(isotherm: 0)
+(it is -)	(negatief)
 (it is slowing down)	(het remt af)
 (it is the standard deviation of the sample mean \xc2)	(het is de standaardafwijking van het steekproefgemiddelde \xc2)
 (it turns between them: the ends are not its least and greatest)	(er zit een top tussen: de uiteinden zijn niet de kleinste en grootste waarde)
@@ -1720,6 +1721,7 @@
 1st time	1e tijd
 1st total=2nd total ×	1e totaal=2e totaal ×
 1st triangle	1e driehoek
+1st unit	1e eenheid
 1st, 2nd, 3rd: in the order of\nthe letters (two sets only: leave\nthe 3rd empty)	1e, 2e, 3e: in de volgorde van de\nletters (maar twee verzamelingen:\nlaat de 3e leeg)
 1st, real parts: ⑥0 = 0	1e, reële delen: ⑥0 = 0
 1st, to the power	1e, tot de macht
@@ -19242,6 +19244,7 @@ and its concentration	en concentratie ervan
 and its moles	en mol ervan
 and its volume	en volume ervan
 and its wavelength	en golflengte ervan
+and mass	en massa
 and more	en meer
 and nowhere higher: a maximum	en nergens hoger: een maximum
 and nowhere lower: a minimum	en nergens lager: een minimum
@@ -19947,6 +19950,7 @@ first term of a second series (Sₙ = Tₙ)	eerste term van een tweede reeks (S�
 first value of X	eerste waarde van X
 fixedpt(g, start[, steps up to 30])	fixedpt(g, begin[, stappen, max. 30])
 flash it with Casio Unlocked	installeer het met Casio Unlocked
+floating	drijvend
 floating point	drijvende komma
 flow in	instroom
 flow out	uitstroom
@@ -20919,17 +20923,22 @@ or Z%s, the smaller	of Z%s, de kleinste
 or a ball's diameter	of diameter van een bol
 or angle (high)	of hoek (hoog)
 or bond dissociation	of bindingsdissociatie
+or braking force	of remkracht
 or change of it	of verandering ervan
 or change of volume	of volumeverandering
 or choose ASCII Codes for words	of kies Som van ASCII voor woorden
+or distance it falls	of valafstand
 or dy/dx: in x and Y (ALPHA -)	of dy/dx: in x en Y (ALPHA -)
 or efficiency as engine	of rendement als motor
 or gradient	of helling
 or gradient of ln N, t	of helling van ln N, t
 or has letters the calculator	of met letters die de rekenmachine
+or its area	of de oppervlakte
 or its concentration	of concentratie ervan
+or its diameter	of de diameter
 or its mass	of massa ervan
 or its number	of het aantal ervan
+or its power	of de sterkte
 or its radius	of de straal ervan
 or its volume	of volume ervan
 or its y values	of y-waarden
@@ -20949,6 +20958,7 @@ or polar r	of polaire r
 or radius	of straal
 or ratio	of verhouding
 or say a=3k, b=5k	of stel a=3k, b=5k
+or slit spacing d	of tralieconstante d
 or some files can't be reached	of sommige bestanden zijn onbereikbaar
 or the change	of de verandering
 or the wire's diameter	of diameter van de draad
@@ -21800,6 +21810,10 @@ time=amount/rate. Per g and per kg are changed into the same unit	tijd=hoeveelhe
 times	keer
 times %s	keer %s
 times U\xe5\xca = #	keer U\xe5\xca = #
+times the 2nd	keer de 2e
+times the 3rd	keer de 3e
+times the 4th	keer de 4e
+times the 5th	keer de 5e
 to	tot
 to 2 s.f., as the data	op 2 s.f., zoals de gegevens
 to 2nd angle	tot 2e hoek

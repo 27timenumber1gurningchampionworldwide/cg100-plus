@@ -1241,6 +1241,7 @@
 (inside the cell...)	(dans la pile...)
 (integral: ⑥0)	(intégrale : ⑥0)
 (isothermal: 0)	(isotherme : 0)
+(it is -)	(négative)
 (it is slowing down)	(il ralentit)
 (it is the standard deviation of the sample mean \xc2)	(c'est l'écart-type de la moyenne d'échantillon \xc2)
 (it turns between them: the ends are not its least and greatest)	(elle a un extremum entre eux : les bouts ne donnent pas son minimum et son maximum)
@@ -1727,6 +1728,7 @@
 1st time	1er temps
 1st total=2nd total ×	1er total=2e total ×
 1st triangle	1er triangle
+1st unit	1re unité
 1st, 2nd, 3rd: in the order of\nthe letters (two sets only: leave\nthe 3rd empty)	1er, 2e, 3e : dans l'ordre des lettres\n(deux ensembles seulement : laissez\nle 3e vide)
 1st, real parts: ⑥0 = 0	1re, parties réelles : ⑥0 = 0
 1st, to the power	1re, à la puissance
@@ -19197,6 +19199,7 @@ and its concentration	et sa concentration
 and its moles	et ses moles
 and its volume	et son volume
 and its wavelength	et sa longueur d'onde
+and mass	et masse
 and more	et d'autres
 and nowhere higher: a maximum	et nulle part plus haut : un maximum
 and nowhere lower: a minimum	et nulle part plus bas : un minimum
@@ -19891,6 +19894,7 @@ first value of X	première valeur de X
 fit	ajustement
 fixedpt(g, start[, steps up to 30])	fixedpt(g, départ[, étapes, 30 au plus])
 flash it with Casio Unlocked	installez-le avec Casio Unlocked
+floating	flottant
 floating point	virgule flottante
 flow in	débit entrant
 flow out	débit sortant
@@ -20862,17 +20866,22 @@ or Z%s, the smaller	ou Z%s, la plus petite
 or a ball's diameter	ou diamètre d'une boule
 or angle (high)	ou angle (haut)
 or bond dissociation	ou dissociation
+or braking force	ou force de freinage
 or change of it	ou sa variation
 or change of volume	ou variation de volume
 or choose ASCII Codes for words	ou choisissez Codes ASCII pour des mots
+or distance it falls	ou hauteur de chute
 or dy/dx: in x and Y (ALPHA -)	ou dy/dx : en x et Y (ALPHA -)
 or efficiency as engine	ou rendement moteur
 or gradient	ou pente
 or gradient of ln N, t	ou pente de ln N, t
 or has letters the calculator	ou avec des lettres absentes de la
+or its area	ou son aire
 or its concentration	ou sa concentration
+or its diameter	ou son diamètre
 or its mass	ou sa masse
 or its number	ou son nombre
+or its power	ou sa vergence
 or its radius	ou son rayon
 or its volume	ou son volume
 or its y values	ou les y
@@ -20892,6 +20901,7 @@ or polar r	ou r polaire
 or radius	ou le rayon
 or ratio	ou rapport
 or say a=3k, b=5k	ou poser a=3k, b=5k
+or slit spacing d	ou pas du réseau d
 or some files can't be reached	ou certains fichiers sont inaccessibles
 or the change	ou la variation
 or the wire's diameter	ou diamètre du fil
@@ -21757,6 +21767,10 @@ time=amount/rate. Per g and per kg are changed into the same unit	temps=quantit�
 times	fois
 times %s	fois %s
 times U\xe5\xca = #	fois U\xe5\xca = #
+times the 2nd	fois la 2e
+times the 3rd	fois la 3e
+times the 4th	fois la 4e
+times the 5th	fois la 5e
 to	à
 to 2 s.f., as the data	à 2 s.f., comme les données
 to 2nd angle	au 2e angle
