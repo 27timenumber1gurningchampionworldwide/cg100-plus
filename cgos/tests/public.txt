@@ -21,6 +21,7 @@ critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
 crithomefixtest 233 0 9
+crithomefixtest 233 0 10
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
 critsubjectsfixtest 75 0 3
@@ -53,6 +54,7 @@ giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 39 51 0 image private
 groupstest 87 0 16
+groupstest 86 0 15
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -66,6 +68,8 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 19 0 3
+latetest 2069 0 577
+latecalltest 18 0 3
 latetest 2336 0 333
 lettertest 3264 542 233 image
 leveltest 56 0 3
@@ -74,6 +78,7 @@ loadertest 9 0 0
 mattest 3205 60 11 image
 memfilestest 262 0 12
 menunumtest 608 0 72
+menunumtest 608 0 73
 nb1test 57 0 2
 noexamtest 7 0 1
 noparttest 99 0 6
@@ -99,6 +104,8 @@ oct21mechtest 38 0 3
 oct21stattest 109 0 8
 onbtest 203 21 7 image emulator
 opt1test 177 229 28 image
+onbtest 178 20 5 image emulator
+opt1test 177 229 29 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
