@@ -542,8 +542,10 @@ static void tap(int k)
 }
 static int fresh_key(uint8_t const now[12])
 {
-    for(int r = 0; r < 12; r++)
-        for(int c = 0; c < 8; c++) if((now[r] & ~seen[r]) >> c & 1) return r << 4 | (7 - c);
+    for(int r = 0; r < 12; r++) {
+        int b = now[r] & ~seen[r];
+        if(b) return r << 4 | (7 - __builtin_ctz(b));       /* (V103PERF: a long work asks at every other step) */
+    }
     return -1;
 }
 

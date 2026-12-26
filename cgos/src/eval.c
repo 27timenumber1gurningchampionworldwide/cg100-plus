@@ -2484,6 +2484,28 @@ uint32_t ev_letters(char const *ascii)
 
 /* A number as plain text with sig significant digits, trailing zeros cut
    (no float printf: fxlibc cannot print doubles). neg: the minus to use. */
+/* V103PERF: an axis, a table, a readout write dozens of numbers a frame, and each took a pow, a log10 and thirty 64-bit divisions
+   without an FPU. A power of ten is pow's own value, kept; the exponent is found among them, and by log10 where v is so near one
+   that its rounding decides (so every text is what it was: tests/v103perftest.py) */
+#define P10 24
+static double p10(int e)
+{
+    static double kept[2 * P10 + 1];
+    if(e < -P10 || e > P10) return pow(10, e);
+    double *k = &kept[e + P10];
+    if(!*k) *k = pow(10, e);
+    return *k;
+}
+static int e10(double v)
+{
+    int b;
+    frexp(v, &b);                                   /* 2^(b-1) <= v < 2^b */
+    int e = ((b - 1) * 1233) >> 12;                 /* (log10 2: this or one more) */
+    if(e < -P10 || e >= P10) return (int)floor(log10(v));
+    if(v >= p10(e + 1)) e++;
+    if(v < p10(e) * (1 + 1e-9) || v > p10(e + 1) * (1 - 1e-9)) return (int)floor(log10(v));
+    return e;
+}
 void ev_num_text(double v, int sig, char neg, char *out, int size)
 {
     char buf[48];
@@ -2491,14 +2513,20 @@ void ev_num_text(double v, int sig, char neg, char *out, int size)
     if(isnan(v) || isinf(v)) { snprintf(out, size, "?"); return; }
     if(v == 0) { snprintf(out, size, "0"); return; }
     if(v < 0) { buf[n++] = neg; v = -v; }
-    int e = (int)floor(log10(v));
-    double scaled = v / pow(10, e - (sig - 1));
+    int e = e10(v);
+    double scaled = v / p10(e - (sig - 1));
     if(neg == '-' && sig < 10) scaled *= 1 + 1e-13;     /* EDXFIX9: a Working's 2.675 to 3 figures is 2.68 (Casio's own display: as measured) */
     long long m = (long long)(scaled + 0.5);
     long long lim = 1; for(int i = 0; i < sig; i++) lim *= 10;
     if(m >= lim) { m /= 10; e++; }
     char d[20];
-    for(int i = sig - 1; i >= 0; i--) { d[i] = '0' + m % 10; m /= 10; }
+    uint32_t part = (uint32_t)(m % 1000000000);     /* nine digits at a time */
+    m /= 1000000000;
+    for(int i = sig - 1, k = 0; i >= 0; i--) {
+        if(k++ == 9) { part = (uint32_t)(m % 1000000000); m /= 1000000000; k = 1; }
+        d[i] = '0' + part % 10;
+        part /= 10;
+    }
     int last = sig - 1;
     while(last > 0 && d[last] == '0') last--;
     if(e >= sig || e < -4) {
@@ -2515,8 +2543,9 @@ void ev_num_text(double v, int sig, char neg, char *out, int size)
         for(int i = 0; i < -e - 1; i++) buf[n++] = '0';
         for(int i = 0; i <= last; i++) buf[n++] = d[i];
     }
-    buf[n] = 0;
-    snprintf(out, size, "%s", buf);
+    if(n > size - 1) n = size - 1;
+    memcpy(out, buf, n);
+    out[n] = 0;
 }
 
 /* GT4: a value worked out inside the line being evaluated (a function
