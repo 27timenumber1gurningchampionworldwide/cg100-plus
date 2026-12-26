@@ -129,7 +129,9 @@ static void ch(char c) { if(tn + 1 < tsize) { to[tn++] = c; to[tn] = 0; } else t
 static void put(char const *s) { while(*s) ch(*s++); }
 
 /* Letters have names of their own in giac ("vva"): its own D, E, I ... are other things, and what Calculate asks it uses others again.
-   (No _ in them: laplace() can't have it.) */
+   (No _ in them: laplace() can't have it.) w_fresh: "vvak7": a name nothing was ever assumed about (cw_run.c). */
+int w_fresh;
+static void fresh(void) { char t[14]; if(w_fresh) { snprintf(t, sizeof t, "k%d", w_fresh); put(t); } }
 static void sym_out(int s)
 {
     if(for_cas) {
@@ -137,9 +139,9 @@ static void sym_out(int s)
         put(s == WS_X ? "x" : s == WS_THETA ? "theta" : s == WS_R ? "r" : s == WS_PI ? "pi" : s == WS_E ? "e" : s == WS_I ? "i" : s == WS_INF ? "inf" : "?");
         return;
     }
-    if(s < 26) { put("vv"); ch((char)('a' + s)); return; }
+    if(s < 26) { put("vv"); ch((char)('a' + s)); fresh(); return; }
     static char const *const names[WS_C0 - 26] = { "vvxx", "vvtt", "vvrr", "pi", "exp(1)", "i", "inf", "undef", "undef", "true", "false" };
-    if(s < WS_C0) { put(names[s - 26]); return; }
+    if(s < WS_C0) { put(names[s - 26]); if(s < 29) fresh(); return; }
     put(s < WS_N0 ? "vvq" : "vvm");                 /* (not c_0: giac would take it for the next of its own) */
     ch((char)('0' + (s < WS_N0 ? s - WS_C0 : s - WS_N0)));
 }
@@ -170,7 +172,15 @@ static void out(wx a)
     case W_ADD: ch('('); W_KIDS(m, a) { if(m != k && wn[m].op == W_NEG && for_cas) { ch('-'); out(wn[m].kid); continue; } if(m != k && wn[m].op != W_NEG) ch('+'); out(m); } ch(')'); break;       /* (Calculate reads x(-5) as a product) */
     case W_MUL: ch('('); row(a, "*"); ch(')'); break;
     case W_DIV: put("(("); out(k); put(")/("); out(wn[k].next); put("))"); break;
-    case W_NEG: if(for_cas) ch('('); ch('-'); out(k); if(for_cas) ch(')'); break;
+    case W_NEG: {                                   /* (-(-a): giac reads -- as a word of its own) */
+        bool two = !for_cas && (wn[k].op == W_NEG || (wn[k].op == W_NUM && w_name(k)[0] == '-'));
+        if(for_cas || two) ch('(');
+        ch('-');
+        if(two) ch('(');
+        out(k);
+        if(two) ch(')');
+        if(for_cas || two) ch(')');
+        break; }
     case W_POW:
         if(!for_cas && wn[k].op == W_SYM && wn[k].sub == WS_E) { put("exp("); out(wn[k].next); ch(')'); break; }
         ch('('); out(k); put(")^("); out(wn[k].next); ch(')');
@@ -194,7 +204,7 @@ static void out(wx a)
         }
         else if(!for_cas && !strcmp(n, "logb") && b) { put("(ln("); out(b); put(")/ln("); out(k); put("))"); }
         else if(for_cas && !strcmp(n, "log10")) { put("log("); out(k); ch(')'); }
-        else { if(!for_cas && !n[1]) { put("vv"); ch((char)(n[0] | 32)); } else put(n); ch('('); row(a, ","); ch(')'); }
+        else { if(!for_cas && !n[1]) { put("vv"); ch((char)(n[0] | 32)); fresh(); } else put(n); ch('('); row(a, ","); ch(')'); }
         break; }
     }
 }
@@ -289,6 +299,11 @@ static wx r_atom(void)
         int n = 0;
         while(az(*P) || dig(*P) || *P == '_') { if(n > 30) { bad = true; return 0; } t[n++] = *P++; }
         t[n] = 0;
+        if(n > 4 && t[0] == 'v' && t[1] == 'v' && dig(t[n - 1])) {      /* vvak7 is vva */
+            int k = n - 1;
+            while(dig(t[k])) k--;
+            if(k > 2 && t[k] == 'k') t[n = k] = 0;
+        }
         int s = name_sym(t), dash = 0;
         if(s >= 0) while(*P == '\'') { dash++; P++; }
         if(dash) { wx a = w_new(W_DASH, s, eat("(") ? r_args(")") : 0, 0); if(a) wn[a].val = (uint16_t)dash; return a; }
@@ -1034,6 +1049,16 @@ static void show(wx a, int lv)
         if(lv > LV_REL) chr(')');
         break; }
     case W_AND: {
+        /* 0<x is x>0 here */
+        static uint8_t const back[6] = { WR_EQ, WR_GT, WR_LT, WR_GE, WR_LE, WR_NE };
+        for(int i = 0; i < 2 && b && !wn[b].next; i++) {
+            wx r = i ? b : k, l = wn[r].kid, h = wn[l].next;
+            if(wn[r].op != W_REL || wn[l].op == W_SYM || wn[h].op != W_SYM || w_letters(l)) continue;
+            r = w_new(W_REL, back[wn[r].sub], w_copy(h), w_copy(l));
+            if(!r) break;
+            if(i) b = r;
+            else k = r;
+        }
         /* x>-2 and x<2 is -2<x<2 */
         if(b && !wn[b].next && wn[k].op == W_REL && wn[b].op == W_REL && w_same(wn[k].kid, wn[b].kid) && wn[wn[k].kid].op == W_SYM) {
             bool kl = wn[k].sub == WR_GT || wn[k].sub == WR_GE, bl = wn[b].sub == WR_GT || wn[b].sub == WR_GE;
@@ -1043,7 +1068,7 @@ static void show(wx a, int lv)
                 break;
             }
         }
-        W_KIDS(m, a) { if(m != k) str(" and "); show(m, LV_REL); }
+        W_KIDS(m, a) { if(m != wn[a].kid) str(" and "); show(m, LV_REL); }
         break; }
     case W_OR: W_KIDS(m, a) { if(m != k) str(" or "); show(m, LV_REL); } break;
     case W_STO: show(k, LV_SUM); str(":="); show(b, LV_SEQ); break;

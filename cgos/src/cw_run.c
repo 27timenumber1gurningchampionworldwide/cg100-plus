@@ -65,25 +65,40 @@ static bool trig_all, cplx_all;             /* giac was told to give every angle
 static int raw(char const *t)
 {
     char o[96];
-    return giac_run(t, o, sizeof o, 5000, 12);
+    int r = giac_run(t, o, sizeof o, 5000, 12);
+#ifdef M2_HOST
+    if(getenv("SIM_CASLOG")) fprintf(stderr, "TELL %s\t%d\t%s\n", t, r, o);
+#endif
+    return r;
 }
+/* giac keeps what it assumed on the way (x > 0 after an integral from 0 or from -inf), and an answer would hang on what was asked before
+   it. purge() doesn't always find it: its table is kept by the address of a name that may be gone. So after a question that can leave
+   something the letters get new names (w_fresh), and what is assumed is told about those. */
+static bool soiled;
+static int fresh;
 static void tell(void)
 {
-    if(cw_told && told_at == giac_starts()) { if(first_) raw("complex_mode:=0"); first_ = false; return; }
+    char t[48];
+    bool again = !cw_told || told_at != giac_starts();
+    if(again) {
+        if(raw("all_trig_solutions:=0")) return;
+        trig_all = cplx_all = false;
+    }
+    if(again || first_) raw("complex_mode:=0");
     first_ = false;
-    char t[48], l[12];
-    if(raw("all_trig_solutions:=0")) return;
-    raw("complex_mode:=0");
-    trig_all = cplx_all = false;
+    if(!again && !soiled) return;
+    soiled = false;
+    w_fresh = ++fresh;
     for(int i = 0; i < WS_LETTERS; i++) {
-        w_giac(w_sym(i), l, sizeof l);
-        if(cw_told || cw_assumed[i]) { snprintf(t, sizeof t, "purge(%s)", l); raw(t); }
         if(!cw_assumed[i]) continue;
         static char const *const how[] = { "", ">0", "<0", ">=0" };
+        char l[16];
+        w_giac(w_sym(i), l, sizeof l);
         if(cw_assumed[i] == AS_WHOLE) snprintf(t, sizeof t, "assume(%s,integer)", l);
         else snprintf(t, sizeof t, "assume(%s%s)", l, how[cw_assumed[i]]);
         raw(t);
     }
+    w_fresh = 0;
     cw_told = true;
     told_at = giac_starts();
 }
@@ -101,11 +116,18 @@ void cw_leave(void)
     if(trig_all) all_angles(false);
     into_c(false);
 }
+/* y(x), a function nobody defined: Calculate would read y times x */
+static bool own_name(wx a)
+{
+    if(wn[a].op == W_DASH || (wn[a].op == W_CALL && !w_name(a)[1])) return true;
+    W_KIDS(k, a) if(own_name(k)) return true;
+    return false;
+}
 /* CG100+'s own symbolic maths asked: only without giac */
 static wx ask_own(wx call)
 {
     static char const *const names[][2] = { { "canonical_form", "compsq" }, { "lncollect", "logcombine" }, { "normal", "together" } };
-    if(!cas_here()) { asked = GIAC_ABSENT; return 0; }
+    if(!cas_here() || own_name(call)) { asked = GIAC_ABSENT; return 0; }
     int n = w_cas(call, in_, IN);
     char *t = in_;
     if(n < 0) { asked = GIAC_MATH; return 0; }
@@ -120,7 +142,18 @@ static wx ask_own(wx call)
     int code = EV_SYNTAX;
     wx a = 0;
     if(e && n < 250 && cas_line(t, e, &code)) {
-        if(code == EV_OK && !cw_full) a = w_line(e, NULL);
+        char lin[40];
+        m2_to_linear(e, lin, sizeof lin);
+        int low = 0;
+        while(lin[low] >= 'a' && lin[low] <= 'z') low++;
+        if(code == EV_OK && !strncmp(lin, "True", 4)) a = w_sym(WS_TRUE);
+        else if(code == EV_OK && !cw_full && !(lin[0] >= 'A' && lin[0] <= 'Z' && lin[1] >= 'a' && lin[1] <= 'z' && lin[2] >= 'a' && lin[2] <= 'z')) a = w_line(e, NULL);
+        /* its constant, which the note says: C, of the letters not in the question */
+        if(a && w_is(call, "integrate") && !w_arg(call, 2) && !w_has(call, 2) && wn[a].op == W_ADD) {
+            wx r = w_new(W_ADD, 0, 0, 0);
+            W_KIDS(k, a) if(!issym(k, 2)) w_add(r, w_copy(k));
+            a = wn[r].kid && wn[wn[r].kid].next ? r : wn[r].kid;
+        }
         asked = a ? GIAC_OK : code == EV_STOP ? GIAC_BREAK : code == EV_MEMORY ? GIAC_MEMORY : GIAC_MATH;
         own_used = true;
         if(!a) snprintf(out_, OUT, "%s", ev_reason ? ev_reason : "");
@@ -136,7 +169,12 @@ static wx ask(wx call)
     if(dead() || !call) { asked = GIAC_BREAK; return 0; }
     if(!giac_on()) return ask_own(call);
     tell();
-    if(w_giac(call, in_, IN) < 0) { no(CW_LONG, NULL); asked = GIAC_LONG; return 0; }
+    w_fresh = fresh;
+    int long_ = w_giac(call, in_, IN);
+    w_fresh = 0;
+    if(long_ < 0) { no(CW_LONG, NULL); asked = GIAC_LONG; return 0; }
+    static char const tidy_ones[] = " simplify expand diff factor normal evalf subst det tcollect texpand partfrac ";
+    { char t[24]; snprintf(t, sizeof t, " %.20s ", w_name(call)); if(wn[call].op != W_CALL || !strstr(tidy_ones, t)) soiled = true; }
     asked = giac_run(in_, out_, OUT, LIMIT_MS, 12);
 #ifdef M2_HOST
     if(getenv("SIM_CASLOG")) fprintf(stderr, "GIAC %s\t%d\t%s\n", in_, asked, out_);
@@ -153,7 +191,7 @@ static wx ask(wx call)
 static wx failed(char const *why)
 {
     if(R->err) return 0;
-    if(asked == GIAC_ABSENT) return no(CW_ABSENT, NULL);
+    if(asked == GIAC_ABSENT || (!giac_on() && !strncmp(why, "No ", 3) && strncmp(why, "No value", 8) && strncmp(why, "No limit:", 9)) || (!giac_on() && strstr(why, "can't be solved"))) return no(CW_ABSENT, NULL);
     return math(why);
 }
 #define ASK1(name, a) ask(w_call(name, w_copy(a)))
@@ -844,7 +882,7 @@ static wx run_limit(wx c)
     }
     if(!r || nowhere(r)) return failed("No limit was found");
     if(w_has_call(r, "bounded_function")) return math("No limit: it keeps swinging");
-    if(w_has_call(r, "limit")) return math("No limit was found");
+    if(w_has_call(r, "limit")) return failed("No limit was found");
     /* walked up to */
     int seen = 0;
     for(int t = 0; t < 2; t++) {
@@ -884,7 +922,7 @@ static wx run_series(wx c)
     if(n && (!w_real(n, &k) || k != floor(k) || k < 0 || k > 20)) return math("The highest power: 0 to 20");
     wx r = ask3("series", f, rel(w_sym(v), WR_EQ, p), w_int((long)k));
     if(!r) return failed("No series was found there");
-    if(nowhere(r) || w_has(r, WS_OO)) return math("No series was found there");
+    if(nowhere(r) || w_has(r, WS_OO)) return failed("No series was found there");
     r = without(r, "order_size");
     /* the powers past the one asked for */
     if(wn[r].op == W_ADD) {
@@ -1043,12 +1081,19 @@ static wx no_rootof_(wx a)
     return keep;
 }
 /* where g is 0 along the real line, as its sign shows it: up to n of them, the nearest to 0 */
+static int kept(double *found, int k, int n, double m)
+{
+    int far = 0;
+    if(k < n) { found[k] = m; return k + 1; }
+    for(int j = 1; j < k; j++) if(fabs(found[j]) > fabs(found[far])) far = j;
+    if(fabs(m) < fabs(found[far])) found[far] = m;
+    return k;
+}
 static int scan(wx g, int v, double *found, int n)
 {
     enum { STEPS = 900 };
-    double was = 0, xw = 0;
-    int k = 0;
-    bool seen = false;
+    double was = 0, xw = 0, was2 = 0, xw2 = 0;
+    int k = 0, seen = 0;                                        /* seen: how many before this one have a value */
     F = g; V = v;
     for(int i = 0; i <= STEPS; i++) {
         double u = 2.0 * i / STEPS - 1 + .00031, x = 40 * sinh(4 * u) / sinh(4), y;
@@ -1058,14 +1103,34 @@ static int scan(wx g, int v, double *found, int n)
             double a = xw, b = x, ya = was, m = 0, ym;
             bool in = true;
             for(int j = 0; j < 80 && in; j++) { m = (a + b) / 2; in = at(m, &ym); if(!in) break; if((ym > 0) == (ya > 0) && ym) { a = m; ya = ym; } else b = m; }
-            if(in && at(m, &ym) && fabs(ym) < 1e-6 * (fabs(was) + fabs(y))) {
-                int at_ = k;
-                if(k == n) { for(int j = 0; j < k; j++) if(fabs(found[j]) > fabs(found[at_ == k ? 0 : at_])) at_ = j; if(at_ == k) at_ = 0; if(fabs(found[at_]) < fabs(m)) at_ = -1; }
-                else k++;
-                if(at_ >= 0) found[at_] = m;
+            if(in && at(m, &ym) && fabs(ym) < 1e-6 * (fabs(was) + fabs(y))) k = kept(found, k, n, m);
+        }
+        else if(ok && seen > 1 && (was2 > 0) == (was > 0) && (was > 0) == (y > 0) && fabs(was) <= fabs(was2) && fabs(was) <= fabs(y) && was2 && y) {     /* it only touches 0 */
+            double a = xw2, b = x, y1, y2;
+            bool in = true;
+            for(int j = 0; j < 90 && in; j++) {
+                double m1 = a + (b - a) * .381966, m2 = a + (b - a) * .618034;
+                in = at(m1, &y1) && at(m2, &y2);
+                if(in && fabs(y1) < fabs(y2)) b = m2;
+                else a = m1;
+            }
+            if(in && at((a + b) / 2, &y1) && fabs(y1) < 1e-13 * (1 + fabs(was2) + fabs(y))) {
+                double m = (a + b) / 2, d = 1e-4 * (1 + fabs(m));       /* the middle of two equal heights: nearer than its lowest place */
+                double l = m - 50 * d, r = m + 50 * d;
+                for(int j = 0; j < 50; j++) { double c = (l + r) / 2; if(!at(c - d, &y1) || !at(c + d, &y2)) break; if(fabs(y1) > fabs(y2)) l = c; else r = c; }
+                if(fabs((l + r) / 2 - m) < d) m = (l + r) / 2;
+                k = kept(found, k, n, m);
             }
         }
-        seen = ok; was = y; xw = x;
+        else if(i && ok != (seen > 0)) {                        /* where its values end */
+            double a = ok ? x : xw, b = ok ? xw : x, y1;
+            for(int j = 0; j < 90; j++) { double m = (a + b) / 2; if(at(m, &y1)) a = m; else b = m; }
+            double m = round(a * 720720) / 720720;
+            if(fabs(m - a) < 1e-9 * (1 + fabs(a)) && at(m, &y1) && fabs(y1) < 1e-12) k = kept(found, k, n, m);
+        }
+        seen = ok ? seen + 1 : 0;
+        was2 = was; xw2 = xw;
+        was = y; xw = x;
     }
     return k;
 }
@@ -1155,7 +1220,7 @@ static wx run_equation(wx e, int v, bool cplx)
     bool unsure = false, some = false, lost = false;
     W_KIDS(k, l) {
         wx q = wn[k].op == W_REL && wn[k].sub == WR_EQ && issym(wn[k].kid, v) ? wn[wn[k].kid].next : k;
-        if(issym(q, v)) {                           /* every x */
+        if(issym(q, v) || issym(q, WS_TRUE)) {      /* every x */
             letters_at(0);
             if(same(g, w_int(0)) == SAME) { char t[32]; snprintf(t, sizeof t, "True for every %s", v == WS_X ? "\x90" : "value"); return word(t); }
             continue;
@@ -2297,7 +2362,9 @@ static wx run_call(wx c)
     if(w_is(c, "simplify")) {
         wx f = w_arg(c, 0);
         if(!f || w_arg(c, 1)) return no(CW_SYNTAX, NULL);
-        wx r = checked(f, ASK1("simplify", f), true);
+        wx a = ASK1("simplify", f);
+        if(a && giac_on() && same(f, a) == DIFFER) { soiled = true; a = ASK1("simplify", f); }     /* (sqrt(x^2) came back as x: something was assumed) */
+        wx r = checked(f, a, true);
         return r && w_size(r) > w_size(w_tidy(f)) && !R->note[0] ? w_tidy(f) : r;
     }
     if(IS("diff")) return run_diff(c);
