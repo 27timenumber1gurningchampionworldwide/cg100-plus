@@ -12,7 +12,7 @@ LATE(name) has unpacked them, and the simulator, where they are always there, wo
              From every screen of one to every screen of another and back, all the text drawn on the way is the ordinary
              simulator's; and at each closing all of the memory is searched for pointers into the part that goes: only its own files may keep one.
 Prints 'passed N of M'."""
-import bisect, glob, os, re, shutil, subprocess, sys, tempfile
+import bisect, functools, glob, os, re, shutil, subprocess, sys, tempfile
 import scratch
 from concurrent.futures import ThreadPoolExecutor
 from sciplay import LET
@@ -41,6 +41,7 @@ KEEP = re.compile(r'part_keep_')        # (PART_KEEP: what the core's copies are
 obj = lambda f: '../sim/build/obj%s/%s.o' % ('py129', objpath(f)[6:-2]) if '/mpy129/' in f else '../sim/build/obj%s/%s.o' % ('py' if '/mpy/' in f else '', os.path.basename(f)[:-2])
 
 #--- 1. ways in
+@functools.lru_cache(None)
 def nm(o): return [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
 every = sorted(glob.glob('../sim/build/obj/*.o') + glob.glob('../sim/build/objpy/*.o') + glob.glob('../sim/build/objpy129/*.o'))
 for name, files in SRC.items():
@@ -270,6 +271,8 @@ try:
     B += ['POW NEXTTAB 2 POW 1 0 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
     B += [CSCI + ' DOWN DOWN OK OK TOOLS OK UP OK']        # (Computer Science: a trace table)
     B += ['EXP 2 1 EXE 2 EXE', 'COMMA 1 EXE']        # (Financial: a card; Geometry: a triangle's first corner)
+    B += ['SQRT DOWN DOWN OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
+    B += [W('CAS') + ' OK OK 2 XTT PLUS XTT EXE CATALOG 1 2 XTT PLUS 1 EXE', W('CAS') + ' OK OK SHIFT CATALOG DOWN FORMAT EXE']        # (CAS: a page's sums, the menus, the list)
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
     trips += ['%s HOME %s' % (a, b) for a in B for b in B if a != b]
@@ -317,7 +320,8 @@ try:
                 who = owner(int(at, 16)) if where == 'static' else 'heap'
                 if who not in mine[n] and not slots[0] <= int(at, 16) < slots[0] + 15 * 8: kept.setdefault((n, who), runs)
     check('parts: no pointer into a pack that goes is kept outside its files', not kept, kept)
-    check('parts: each took the place of the others', {(a, b) for n in sciences for a, b in ((n, 'solve'), ('solve', n))} | {('pyplus', 'solve'), ('solve', 'pyplus'), ('cas', 'chem'), ('furth', 'chem')} <= turns, turns)
+    pairs = {(a, b) for n in sciences for a, b in ((n, 'solve'), ('solve', n))} | {('pyplus', 'solve'), ('solve', 'pyplus'), ('cas', 'chem'), ('furth', 'chem')}
+    check('parts: each took the place of the others', pairs <= turns, ('never', pairs - turns))
     seen = set().union(*(b[2] for A, B in res + res3 for b in B))
     check('every pack was used by some of these', seen >= {n for n in SRC if n not in SCI or n in sciences}, seen)
 finally:
