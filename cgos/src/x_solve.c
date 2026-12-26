@@ -7,6 +7,7 @@
    worse than none. */
 #include "txtadd.h"
 #include "x_solve_in.h"
+#include "formio.h"
 #include "lang.h"
 #include <stdarg.h>
 #include "x_alg.h"
@@ -2775,6 +2776,26 @@ bool xs_carry_curve(void)
     for(int i = 0; i < ncy; i++) if(strcmp(cy[i].key, "curve")) m2_free(cy[i].e); else cy[k++] = cy[i];
     ncy = k;
     return k > 0;
+}
+/* V210FORMS: all of it put aside, and back, while another question is solved (x_eqx_io.inc) */
+typedef struct { int n; typeof(cy[0]) k[NCARRY]; } aside_t;
+void *xs_carry_aside(void)
+{
+    aside_t *p = malloc(sizeof *p);
+    if(!p) return NULL;
+    p->n = ncy;
+    memcpy(p->k, cy, sizeof cy);
+    ncy = 0;
+    return p;
+}
+void xs_carry_back(void *was)
+{
+    aside_t *p = was;
+    if(!p) return;
+    xs_carry_clear();
+    ncy = p->n;
+    memcpy(cy, p->k, sizeof cy);
+    free(p);
 }
 static int carry_at(char const *key) { for(int i = 0; i < ncy; i++) if(!strcmp(cy[i].key, key)) return i; return -1; }
 static void carry_e(char const *key, expr_t *e, bool given)      /* (takes e) */

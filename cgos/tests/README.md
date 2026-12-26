@@ -368,3 +368,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
 - `v200subjsearchtest.py`: the search inside a subject (CATALOG in its lists and pages): 20 words each of `v200subjsearch_words.py`, a word that only a
   note has, nothing found, the way back, the hint and TOOLS, notes in HOME's search, what a letter costs.
+- `v210formstest.py`: every form of every engine through `src/formio.h` (docs/FORMS.md) against its screen: answers, lines of Working, the words of a
+  refusal, the student's values untouched. The questions of the maths, Formula Solver, Computer Science and Discrete forms are in
+  `v210forms_cases.py`: **a new form needs a line there**. Usual values (`x_usual.c`) with many seeds. `--log FILE` reads what
+  `FORMIO_LOG=FILE tests/run.sh lettertest ...` wrote: any suite that fills in forms, compared the same way.

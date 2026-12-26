@@ -49,6 +49,7 @@ for name, files in SRC.items():
     check('%s: its files' % name, files and all(os.path.exists(o) for o in own), own)
     defined = {s[2]: s[1] for o in own for s in nm(o) if len(s) == 3 and s[1] in 'TRDB'}
     text = '\n'.join(open(f, encoding='latin1').read() for f in files)
+    text += ''.join('\n' + open('../src/' + i, encoding='latin1').read() for i in sorted(set(re.findall(r'\n#include "(\w+\.inc)"', text))) if os.path.exists('../src/' + i))     # (a file's own code kept beside it)
     used = {}
     for o in every:
         if os.path.normpath(o) in own: continue

@@ -2043,6 +2043,7 @@ static cx best_form(cx v)
 #include "gt.h"
 #include "board.h"
 #include "working.h"
+#include "formio.h"
 #include <stdio.h>
 
 extern bopti_image_t img_eq_execute;
@@ -3466,7 +3467,7 @@ static bool gw_num;                     /* EDXFIX3: a geometric series all in nu
 static void gp_search_work(int m);
 static void gp_n_work(double n);
 static bool gp_logs(void);
-static void show_work(void)
+static void make_work(void)            /* work_rows of the result, if it has none yet */
 {
     int fi = form - xf_forms;
     if(!sym_result && !work_n && (fi == XF_NORMAL1 || fi == XF_NORMAL2)) {
@@ -3486,8 +3487,6 @@ static void show_work(void)
     }
     join_extra();
     if(work_n) {
-        make_question();
-        snprintf(working_title, sizeof working_title, "Working: %s", form->title);
         expr_t **nr = sig_row && form->f == gp_f ? realloc(work_rows, (work_n + 1) * sizeof *nr) : NULL;
         if(nr) {                            /* cos(180n)=(-1)^n first */
             work_rows = nr;
@@ -3495,6 +3494,14 @@ static void show_work(void)
             nr[0] = sig_row;
             sig_row = NULL;
         }
+    }
+}
+static void show_work(void)
+{
+    make_work();
+    if(work_n) {
+        make_question();
+        snprintf(working_title, sizeof working_title, "Working: %s", form->title);
         working_view(work_q, work_rows, work_n);
     }
     else eq_error("No Working", NULL, draw_result);
@@ -3523,11 +3530,13 @@ static char const *const range_words[] = { "", "must be 0 or more", "must be mor
     "must be between 0 and 1", "must be 0 to 1", "must be between 0 and 180\x9c", "must be 0 to 2\xe6O", "must be 0 to 180\x9c" };
 
 /* UX5: an error says which field or equation, with the numbers */
+static int bad_row;                     /* the row a refusal is about (formio.h), -1 */
 static void why_message(int rc, int n)
 {
     char l2[96] = "", l3[96] = "";
     int f = form - xf_forms, maxw = 278;
     if(rc == XF_RANGE) {
+        bad_row = n;
         snprintf(l2, sizeof l2, "%s %s", fname(n), range_words[form->f[n].range]);
         eq_error("Range ERROR", l2, draw_form);
         return;
@@ -5324,7 +5333,8 @@ static bool enter(int first)
     typing_e = e;
     typing_c = &c;
     field_printed = true;               /* NOV0FIX1: printed notation (printed.c) */
-    if(first >= 0) {
+    if(FIO_ON) m2_insert_expr(&c, fio_typed);
+    else if(first >= 0) {
         field_type(&c, first, draw_typing);       /* UX8: the one field editor (catalog.h) */
         if(field_popup_key(first) && m2_empty(e)) { m2_free(e); field_printed = false; return false; }
     }
@@ -5347,8 +5357,7 @@ static bool enter(int first)
     }
     bool home = false;
     while(1) {
-        draw_form_with(e, &c);
-        dupdate();
+        if(!FIO_ON) { draw_form_with(e, &c); dupdate(); }
         int k = key_wait();
         if((k == K_EXE || k == K_OK) && line < 0) {      /* NOV2FIX2: the terms: a and d filled from them */
             if(ap_terms) m2_free(ap_terms);
@@ -5477,7 +5486,8 @@ static void pick_side(int i)
 /* One form until it is left. True: HOME */
 void xform_load(void), xform_save(void), xfb_load(void), xfb_save(void);     /* SAVE1: at the ends of this file and x_freebody.c */
 
-static bool run_form(int which)
+static bool on_show, result;            /* a form is on the screen; and its Result tab */
+static void set_form(int which)
 {
     form = &xf_forms[which];
     cv = val[which];
@@ -5492,8 +5502,20 @@ static bool run_form(int which)
     }
     line = TOP_ROW;                     /* NOV2FIX2: Arithmetic Series opens on "First terms=" */
     off = 0;
-    bool result = false;
+}
+static bool form_keys(void);
+static bool run_form(int which)
+{
+    set_form(which);
+    result = false;
     key_wait_release();
+    on_show = true;
+    bool const home = form_keys();
+    on_show = false;
+    return home;
+}
+static bool form_keys(void)
+{
     while(1) {
         if(result) draw_result();
         else draw_form();
@@ -5642,4 +5664,5 @@ void xform_load(void)
     free(v); free(e);
 }
 
+#include "x_formula_io.inc"
 #endif

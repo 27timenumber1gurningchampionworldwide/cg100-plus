@@ -17,6 +17,7 @@
 #include "undo.h"
 #include "subject.h"
 #include "sci.h"
+#include "formio.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -881,6 +882,7 @@ static bool execute(void)
     if(ok && lost) cs_note("(no room for the rest)");
     err_behind = NULL;
     mem_free();
+    if(FIO_ON) return ok && nl;         /* (formio.h: nothing is drawn) */
     if(ok) show_lines();
     key_wait_release();
     return ok && nl;
@@ -990,6 +992,7 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
 }
 
 /* a tool's screens; true: HOME */
+static int on_show;                     /* 1: a tool's rows are on the screen, 2: its result (formio.h) */
 static int go_line = -1;                /* V200SUBJSEARCH: the line of a page of facts to begin at */
 static bool run_form(void)
 {
@@ -1008,6 +1011,7 @@ static bool run_form(void)
         if(nodes != locked) { cs_lock(nodes); locked = nodes; }
         if(result) draw_result(); else draw_form();
         dupdate();
+        on_show = 1 + result;
         if(result) clip_offer_rows(nl, 0, clip_row);
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }
@@ -1097,6 +1101,7 @@ static bool run_form(void)
         char c = typed_char(k, mod, kind);
         if(c) add_text(i, (char[2]){ c, 0 });
     }
+    on_show = 0;
     if(locked) cs_lock(false);
     undo_grid_drop();
     lines_free();
@@ -1338,3 +1343,5 @@ bool cs_harness(void)
     exit(0);
 }
 #endif
+
+#include "cs_io.inc"

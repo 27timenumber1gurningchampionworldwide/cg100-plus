@@ -16,6 +16,7 @@
 #include "vars.h"
 #include "apps.h"
 #include "math2d.h"
+#include "formio.h"
 #include "boot.h"
 #include "owner.h"
 #include "theme.h"
@@ -1288,6 +1289,7 @@ static bool idle_step(void)
 int os_key_wait(void)
 {
     if(st_on) return st_key(-1);        /* V200SELFTEST */
+    if(fio_on) return fio_key();        /* V210FORMS: a form is filled in by formio.c */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t bt = cg_ms();

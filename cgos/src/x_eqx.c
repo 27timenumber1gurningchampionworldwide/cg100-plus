@@ -54,6 +54,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include "parts.h"
 #include <stddef.h>
 #include "txtadd.h"
+#include "formio.h"
 extern char working_title[48];
 
 #define VALUE_Y 48
@@ -2758,6 +2759,8 @@ static bool numeric_form(void)
    them (shown filled; AC or DEL clears). Fixed-Point's g(x) is another function (x=g(x)), so
    it keeps its own. Saved with the app state (SAVE1's records). */
 static expr_t *shared_fx[2];
+static bool io_fresh;                   /* V210FORMS (x_eqx_io.inc): the form is not the student's: nothing of it goes on to another */
+static int io_row, on_show;             /* ... how many forms are on the screen, one over the other */
 static bool shared_loaded;
 #define XQ_STATE 1
 static int family(int w)
@@ -2789,7 +2792,7 @@ static void shared_load(void)
 static void shared_put(int i)
 {
     int fam = family(which);
-    if(fam < 0 || i != 0 || form != &forms[which]) return;
+    if(fam < 0 || i != 0 || form != &forms[which] || io_fresh) return;
     m2_free(shared_fx[fam]);
     shared_fx[fam] = fv[0] ? m2_copy(fv[0], NULL, 0) : NULL;
     if(carry_live && xs_carry_find("curve")) {      /* V200AQAMATHS: f(x) cleared or typed again here: not the older curve in the next form */
@@ -5846,7 +5849,9 @@ static bool run_form1(int w);
 static bool run_form(int w)
 {
     undo_grid_drop();
+    on_show++;
     bool home = run_form1(w);
+    on_show--;
     undo_grid_drop();
     return home;
 }
@@ -6302,6 +6307,7 @@ bool xq_gt(int tool, int f, void (*behind)(void))
     return run_form(w);
 }
 
+#include "x_eqx_io.inc"
 
 #ifdef SIM_WRAP_TEXT
 /* V200LANGTEXT: every form's title, labels and choices that do not fit in the language, whatever a screen test opens

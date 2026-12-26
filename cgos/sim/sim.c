@@ -96,6 +96,7 @@ void sim_lang_miss(char const *s)
 #undef dimage           /* (V200LANG: os.h's, which draw the words of a picture again; here the real ones) */
 #undef dsubimage
 #include "math2d.h"
+#include "formio.h"
 #include "osfont.h"
 #include "eval.h"
 #include "fn_prep.h"
@@ -154,11 +155,13 @@ int sim_sprintf(char *out, char const *fmt, ...)
    \xNN), and "KEY name" when a key is taken: tests/titletest.py reads what a
    popup's title row says. (os_text is wrapped by the linker: build.sh.) */
 static int textlog;
+static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
 void sim_raw_log(int x, int y, int font, char const *str)
 {
-    if(!textlog) return;
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
+    forms_saw(str);
+    if(!textlog) return;
     fprintf(stderr, "TEXT %d %d ", x - OS_X, y - OS_Y);
     for(unsigned char const *p = (unsigned char const *)str; *p; p++)
         fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
@@ -1288,6 +1291,7 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
 }
 
 static void sim_work_log(void);
+static void forms_again(void);          /* V210FORMS: forms.inc */
 static void dump(void)
 {
     if(caret_restore) caret_restore();
@@ -1341,6 +1345,7 @@ static void dump(void)
             uint16_t c = fb[(y0 + y) * DWIDTH + x0 + x];
             putchar((c >> 11) << 3); putchar(((c >> 5) & 63) << 2); putchar((c & 31) << 3);
         }
+    forms_again();
     exit(0);
 }
 
@@ -1572,6 +1577,7 @@ extern void os_home_clear(void) __attribute__((weak));
 int key_wait(void)
 {
     if(&st_on && st_on) return st_key(-1);      /* V200SELFTEST */
+    if(FIO_ON) return fio_key();                /* V210FORMS: as keywait.c */
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
@@ -2037,6 +2043,7 @@ static void sim_selftest_start(void)
     st_host(st_from());
 }
 
+#include "forms.inc"        /* V210FORMS */
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2561,6 +2568,7 @@ int main(int argc, char **argv)
         ELOG(elog_start);       /* V101CRASH: as main.c */
         while(1) home_run();
     }
+    if(!strcmp(want, "forms") && home_run) { setjmp(restart); onb_first_start(); forms_run(); }      /* V210FORMS */
     if(!strcmp(want, "os") && home_run) {       /* PERF2: main.c's loop: HOME, the app picked, HOME again */
         cost_start();
         setjmp(restart);
