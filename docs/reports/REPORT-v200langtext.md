@@ -128,6 +128,7 @@ Fixed: "stretch" was two words in Spanish and Portuguese; Italian spoke to the r
 - Calculator build: 0 errors, no warnings in the lines of this job. In the emulator, with the language files on it: HOME and Help in all five languages; Tools, Solve a Question, a form and System > CG100+ in French and Dutch.
   That was an earlier build. A later one, before the subject search was merged, was looked at in French only: choosing the language, HOME, Tools, Solve a Question. The final build ran only in the emulator suites. Without the file (tried in French, Spanish and Dutch) one line names it.
 - On the public checks (no OS image), `v200langtest` has 12 passes instead of 16. Its pattern checks now use the simulator's real path, which needs Casio's tables. With the image all 9,798 pass.
+- The last full run of the suites this branch needs (26 Dec) had two below baseline: `opt1test` 399 of 406 and `v200edgestest` 762 of 764. Both came from `v200contrib`, which is in this branch, and are fixed there. After merging that fix these two and the language suites were run by name, not the full set: the landing does that.
 - **Not run:** a real calculator. What to look at there is in DEVICE-TODO.
 
 ## For Criftal
