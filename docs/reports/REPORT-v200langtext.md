@@ -114,17 +114,19 @@ Fixed: "stretch" was two words in Spanish and Portuguese; Italian spoke to the r
 
 | | Before | After |
 |---|---|---|
-| CGOS.g3a (limit 2 MiB) | 1,943,396 | 1,955,092 |
-| CGLANGFR.CGP | none | 636,256 |
-| CGLANGES.CGP | none | 625,704 |
-| CGLANGPT.CGP | none | 623,052 |
-| CGLANGIT.CGP | none | 620,376 |
-| CGLANGNL.CGP | none | 614,456 |
+| CGOS.g3a (limit 2 MiB) | 1,987,084 | 1,998,888 |
+| CGLANGFR.CGP | none | 636,568 |
+| CGLANGES.CGP | none | 625,912 |
+| CGLANGPT.CGP | none | 623,468 |
+| CGLANGIT.CGP | none | 620,644 |
+| CGLANGNL.CGP | none | 614,972 |
+
+"Before" is main with `v200subjsearch` on it, as it was landing; Contributors is in "After".
 
 ## What was run
 
 - Calculator build: 0 errors, no warnings in the lines of this job. In the emulator, with the language files on it: HOME and Help in all five languages; Tools, Solve a Question, a form and System > CG100+ in French and Dutch.
-  That was the build before the last merge of main. The final one was looked at in French only: choosing the language, HOME, Tools, Solve a Question. Without the file (tried in French, Spanish and Dutch) one line names it.
+  That was an earlier build. A later one, before the subject search was merged, was looked at in French only: choosing the language, HOME, Tools, Solve a Question. The final build ran only in the emulator suites. Without the file (tried in French, Spanish and Dutch) one line names it.
 - On the public checks (no OS image), `v200langtest` has 12 passes instead of 16. Its pattern checks now use the simulator's real path, which needs Casio's tables. With the image all 9,798 pass.
 - **Not run:** a real calculator. What to look at there is in DEVICE-TODO.
 
