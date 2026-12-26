@@ -452,6 +452,8 @@ CASES = [
  ('Gas Volume (24 dm3)', 'Mass of gas=8.80; Mr of gas=CO2', {'Moles of gas': '0.200 mol', 'Volume of gas': '4.80 dm3'}, dict(work=['=4.8=4.80 dm3'], unit='Mass of gas=0.00880 kg; Mr of gas=44.0')),
  ('Gas Volume (24 dm3)', 'Moles of gas=0.0500; Volume of 1 mol=24.5', {'Volume of gas': '1.23 dm3'}, dict(work=['=1.225=1.23 dm3'])),
  ('Gas Volume (24 dm3)', 'Volume of gas=480 cm3', {'Moles of gas': '0.0200 mol'}, dict(work=['=0.0200 mol'])),
+ ('Moles', 'Moles=0.0250; Such ions=6', {'Moles of the ion': '0.150 mol'}, dict(work=['=0.15=0.150 mol'])),
+ ('Reacting Mass, Yield', 'Moles of reactant=0.0250; Reactant in=1; Product in=6; Mr of product=CO2', {'Mass of product': '6.60 g'}, dict(work=['=6.6=6.60 g'])),
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',

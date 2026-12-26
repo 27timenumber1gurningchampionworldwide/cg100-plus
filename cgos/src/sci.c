@@ -495,7 +495,7 @@ static double value(int n)
     }
 }
 /* the figures a sum keeps: -641-150-736-1450-242+728 is -2491 though every value has 3; a product keeps the least */
-typedef struct { bool ex, sum; int sf, e;
+typedef struct { bool ex, sum; int sf, e, low;      /* low: sf before a count made the number longer (6 of 0.0250 is 0.1500: 3) */
     bool mr;                                /* exact, but a constant (a whole Mr), not a count */
 } fig_t;       /* ex: exact; sum: only added (or times a count); sf 0: not known; e: the
                                                            last figure's place (1450 g: units, though it may have 3 figures) */
@@ -516,7 +516,7 @@ static fig_t figures(int n)
         if(!b.ex) { if(!b.sf) return (fig_t){ 0 }; f = b.sum ? b.e : lead(y) - b.sf; }
         if(f > e) e = f;
         f = lead(value(n)) - e;
-        return (fig_t){ .sum = (a.ex || a.sum) && (b.ex || b.sum), .sf = f < 1 ? 1 : f, .e = e };
+        return (fig_t){ .sum = (a.ex || a.sum) && (b.ex || b.sum), .sf = f < 1 ? 1 : f, .e = e, .low = f < 1 ? 1 : f };
     }
     if(p->op == '*' || p->op == '/') {
         bool ca = a.ex, cb = b.ex;
@@ -524,7 +524,7 @@ static fig_t figures(int n)
         fig_t k = ca ? a : b;
         if(ca) a = b;
         if(c != floor(c) || c > 99 || (p->op == '/' && !cb) || ((ca || cb) && k.mr)) a.sum = false;       /* a constant, not a count */
-        if(!ca && !cb) a = (fig_t){ .sf = !a.sf || !b.sf ? 0 : a.sf < b.sf ? a.sf : b.sf };
+        if(!ca && !cb) a = (fig_t){ .sf = !a.sf || !b.sf ? 0 : min_i(a.sf, b.sf), .low = min_i(a.low, b.low) };
         if(a.sum && p->op == '/') a.e = lead(value(n)) - a.sf;           /* halved, it keeps its figures: 0.012/2 = 0.0060 */
         else if(a.sum) { int f = lead(value(n)) - a.e; a.sf = f < 1 ? 1 : f; }
         return a;
@@ -683,7 +683,7 @@ static void load(void)
         if((f->flags & SF_MR) && val[i] == floor(val[i]) && !strchr(S->txt[i], '.')) {       /* Mr 28 is 28.0 */
             if(!S->sf[i]) { fig[i].mr = true; continue; }
             fsf[i] = S->sf[i] < 3 ? 3 : S->sf[i];
-            fig[i] = (fig_t){ .sf = fsf[i] };
+            fig[i] = (fig_t){ .sf = fsf[i], .low = fsf[i] };
             continue;
         }
         if(!(f->flags & SF_EXACT) && S->sf[i]) {
@@ -694,7 +694,7 @@ static void load(void)
             else fsf[i] = (uint8_t)typed_sf(S->sf[i], S->v[i], S->txt[i]);
             int e = lead(val[i]) - fsf[i];
             if(e > 0 && !strchr(S->txt[i], 'E') && (!f->units || f->units[S->unit[i]].k == 1)) e = 0;
-            fig[i] = (fig_t){ .sum = true, .sf = fsf[i], .e = e };
+            fig[i] = (fig_t){ .sum = true, .sf = fsf[i], .e = e, .low = fsf[i] };
         }
     }
 }
@@ -832,7 +832,7 @@ static void convert_line(int i)                         /* a typed value in the 
     else sci_line("%s=%s %s=%s %s", sh, t, u->name, sci_n(val[i], -7), b->name ? b->name : "");
 }
 
-static int out_sf(int u)
+static int most_sf(int u)
 {
     int n = 99;
     if(fig[u].sum && fig[u].sf) return fig[u].sf > 7 ? 7 : fig[u].sf;
@@ -845,6 +845,18 @@ static double in_unit(int i)                            /* field i's value in th
 {
     sci_unit_t const *u = F->f[i].units ? &F->f[i].units[S->unit[i]] : NULL;
     return u ? (val[i] - u->a) / u->k : val[i];
+}
+static int out_sf(int u)
+{
+    int sf = most_sf(u), low = fig[u].low, n = 99;
+    double v = fabs(in_unit(u));
+    for(int i = 0; i < F->nf; i++) if((gdep[u] >> i & 1) && fsf[i]) n = min_i(n, fsf[i]);
+    if(low < n) low = n;                    /* (never fewer than the data have) */
+    if(low < 2) low = 2;
+    if(!fig[u].low || sf <= low || v == 0) return sf;
+    /* longer by a count (9 of 1.23 is 11.07), but not by 0s: 6 of 0.0250 is 0.150, as the data */
+    for(double x = round(v * pow(10, sf - lead(v))); sf > low && fmod(x, 10) == 0; sf--) x /= 10;
+    return sf;
 }
 static int ans_sf(int u)                                /* the figures field u is answered to */
 {

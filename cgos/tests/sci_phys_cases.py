@@ -481,6 +481,7 @@ c('Op-Amp', 'Amplifier=a current; Feedback=1.00 Mohm; Current=2.00 \xb5A', {'Out
 c('LC Filter, Q Factor', 'Peak=5.00 mV; Resonant=100; Bandwidth=5.00', {'Read its width at': a(5/sqrt(2), 3, 'mV'), 'Q factor': '20.0'}, work=['0.71 of the peak'])
 c('Pulses: Rate, Duty', 'On for=3.00 ms; Off for=2.00 ms', {'Duty cycle': '60.0 %', 'Frequency': '200 Hz'}, zero='On for=0; Off for=0', miss='On for=3', bad='On for=3; Off for=-1', unit='On for=0.00300 s; Off for=0.00200 s')
 c('Pulses: Rate, Duty', 'Pulses or=5; in time=4.00', {'Pulses in a minute': '75'})
+c('Pulses: Rate, Duty', 'Frequency=1.2', {'Pulses in a minute': '72'}, work=['=60x1.2=72 '])
 p('23-P1 2.3', 'Gradient of a Graph', 'x of point 1=0; y of point 1=0; x of point 2=5600; y of point 2=450; Speed there=450', {'Acceleration there': '36.2'})
 c('Stationary Waves', 'Node to next=0.0150; Frequency=1.00e10', {'Wave speed': '3.00e8 m s-1'})
 c('Test a Relationship', '', {}, table=[['1.00', '2.00'], ['2.00', '4.10']], work=['within 10 % of each'])
