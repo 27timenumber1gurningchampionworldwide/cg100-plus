@@ -147,6 +147,11 @@ static void lit_tile(int x, int y)
 static void draw_solve(int x, int y, bool selected)
 {
     dsubimage(x, y, &img_home_solve, 0, selected ? CELL_H : 0, CELL_W, CELL_H, DIMAGE_NONE);
+    if(lang_cur) {      /* V200LANGTEXT: the picture's own name is English */
+        char const *t = TR("Question");
+        os_fill(x, y + 44, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
+        os_text_raw(x + (CELL_W - os_text_raw_width(OSF_NARROW, t)) / 2, y + 45, OSF_NARROW, OS_BLACK, t);
+    }
     if(selected) lit_tile(x, y);
 }
 
@@ -518,7 +523,9 @@ static int home_pick(void)
         if(k == K_OK || k == K_EXE) {
             int it = cell_item(sel);
             if(IS_SUBJ(it)) {
+                catalog_home_exit = search_lit = -1;
                 subject_open(it - SUBJ_CELL);
+                if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;     /* V200SUBJSEARCH: its search went on everywhere */
                 link_watch(true);
                 key_wait_release();
                 was = -1;
@@ -562,7 +569,9 @@ static int home_pick(void)
                 if(subj_cell(a - APP_COUNT) >= 0) sel = subj_cell(a - APP_COUNT);
                 keep_visible();
                 draw();
+                catalog_home_exit = search_lit = -1;
                 subject_open(a - APP_COUNT);
+                if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;
                 link_watch(true);
                 key_wait_release();
                 was = -1;

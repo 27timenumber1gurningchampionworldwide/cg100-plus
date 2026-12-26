@@ -18,6 +18,7 @@
 #include "catalog.h"
 #include "eqapp.h"
 #include "undo.h"
+#include "subject.h"
 #include "eval.h"
 #include "letters.h"
 #include "printed.h"
@@ -577,6 +578,14 @@ static void val_text(int i, char *t, int size)       /* field i's value as a lin
         typed_text(S->txt[i], t, size);
     else num_text(val[i], 0, t, size);
 }
+/* V200LANGTEXT: field i as the Working writes it, its word in the language ("c(stock)"); in t: the lookup's own place is taken again soon */
+static char const *sh_of(int i, char *t, int size)
+{
+    char const *s = F->f[i].sh ? F->f[i].sh : F->f[i].name;
+    if(!lang_cur) return s;
+    snprintf(t, (size_t)size, "%s", TR(s));
+    return t;
+}
 static void tree(int n, bool num, int prec)
 {
     nd_t const *p = &nd[n];
@@ -584,8 +593,8 @@ static void tree(int n, bool num, int prec)
     if(p->op == 'n') { char t[24]; snprintf(t, sizeof t, "%.10g", p->v); tx(t); return; }
     if(p->op == 's') {
         int i = field_of(p->s);
-        if(!num) { tx(F->f[i].sh ? F->f[i].sh : F->f[i].name); return; }
-        char t[40];
+        char t[64];
+        if(!num) { tx(sh_of(i, t, sizeof t)); return; }
         val_text(i, t, sizeof t);
         bool wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X));
         if(wrap) tx("(");
@@ -799,7 +808,8 @@ static void convert_line(int i)                         /* a typed value in the 
     sci_field_t const *f = &F->f[i];
     if((conv_done >> i & 1) || !shown(i) || !given(i)) return;
     conv_done |= 1u << i;
-    char const *sh = f->sh ? f->sh : f->name;
+    char st[64];
+    char const *sh = sh_of(i, st, sizeof st);
     char t[40];
     if((f->flags & SF_MR) && isalpha((unsigned char)S->txt[i][0] == '(' ? 'A' : (unsigned char)S->txt[i][0])) {
         sci_mol_t m;
@@ -875,6 +885,8 @@ static void step_lines(int k, bool final)
     tree(t, false, 0);
     bool once = strlen(sh) == strlen(F->f[u].name);     /* ("Theoretical mass: theoretical mass=": once) */
     for(char const *a = sh, *b1 = F->f[u].name; once && *a; a++, b1++) once = tolower((unsigned char)*a) == tolower((unsigned char)*b1);
+    char st[64];
+    sh = sh_of(u, st, sizeof st);
     if(once) sci_line("%s=%s", sh, tb);
     else sci_line("%s: %s=%s", F->f[u].name, sh, tb);
     tn = 0;
@@ -1584,7 +1596,7 @@ static bool page_maths(char const *s) { return !rt_smooth() || (ls == &sci_gcse 
 static int page_put(int x, int y, uint16_t c, char const *s, bool bold)
 {
     if(page_maths(s)) return put_maths(x, y + 1 + rt_base() - 14, OSF_MENU, c, s, true);
-    return x + rt_text(FR_X + x, FR_Y + y + 1, c, TR(s), bold);
+    return x + rt_text(FR_X + x, FR_Y + y + 1, c, pg_rows ? TR(s) : s, bold);      /* (a note is in the language already) */
 }
 static int page_width(char const *s, bool bold) { return page_maths(s) ? maths_width(OSF_MENU, s) : rt_width(TR(s), bold); }
 
@@ -1647,24 +1659,53 @@ static void page_draw(void)
     read_bar(&pg, pg_top);
     rt_sign();
 }
-static bool read_page(char const *title, char const *const *page, char const *note)
+/* what is on the page, and its rows; at: a place in the note; its line */
+static int page_set(char const *title, char const *const *page, char const *note, int at)
+{
+    pg_title = title;
+    pg_rows = page;
+    pg_note = note;
+    pg_n = 0;
+    rt_page();
+    if(!page) return note_wrap(at);
+    while(page[pg_n]) pg_n++;
+    return 0;
+}
+static bool find_here(void);
+/* from: the line of its text (V200SUBJSEARCH) that is to be the first on show; 0: from its title on */
+static bool read_page(char const *title, char const *const *page, char const *note, int from)
 {
     bool keep = rr != NULL;
     rrow_t *rr0 = rr;
     int nrr0 = nrr, rtop0 = rtop, nrex0 = nrex;
-    pg_title = title;
-    pg_rows = page;
-    pg_note = note;
-    pg_n = pg_top = 0;
-    rt_page();
-    if(page) while(page[pg_n]) pg_n++;
-    else note_wrap(0);
+    char *own = lang_list(note);            /* V200LANGTEXT: whole, then wrapped */
+    if(own) note = own;
+    int start = 0;                          /* where that line begins in a note */
+    if(note) for(int k = from; k > 0 && note[start]; start++) k -= note[start] == '|';
+    pg_top = page_set(title, page, note, start);
+    if(from > 0) pg_top = page ? from + 1 : pg_top + 1; else pg_top = 0;
+    read_page_t const first = page_now();
+    if(pg_top > read_last(&first)) pg_top = read_last(&first);
     bool home = false;
     key_wait_release();
     while(1) {
         page_draw();
         dupdate();
         int k = key_wait();
+        if(k == K_CATALOG) {                /* (the result under it is worked out again, and other pages are read meanwhile) */
+            read_page_t const pg = page_now();
+            int const was = !pg_top ? 0 : note ? note_at(read_line(&pg, pg_top)) + 1 : pg_top;
+            note_free();
+            pg_title = pg_note = NULL;
+            pg_rows = NULL;
+            home = find_here();
+            rr0 = rr; nrr0 = nrr; rtop0 = rtop; nrex0 = nrex;
+            keep = rr != NULL;
+            if(home) { pg_n = 0; break; }
+            int const l = page_set(title, page, note, was - (was > 0));
+            pg_top = !was ? 0 : note ? l + 1 : was;
+            continue;
+        }
         if(k == K_HOME) { home = true; break; }
         if(k == K_BACK || k == K_AC || (note && (k == K_OK || k == K_EXE))) break;
         read_page_t const pg = page_now();
@@ -1677,6 +1718,7 @@ static bool read_page(char const *title, char const *const *page, char const *no
         else pg_top = read_key(&pg, k, pg_top);
     }
     note_free();
+    free(own);
     pg_title = pg_note = NULL;              /* (they are the subject's: tests/latetest.py) */
     pg_rows = NULL;
     if(keep) { rr = rr0; nrr = nrr0; rtop = rtop0; nrex = nrex0; }
@@ -2153,16 +2195,17 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
 
 static bool tools(bool result)              /* true: HOME */
 {
-    popitem_t p[3];
-    int act[3], n = 0;
+    popitem_t p[4];
+    int act[4], n = 0;
     if(result && F->graph) { p[n] = (popitem_t){ "Graph", NULL, 0 }; act[n++] = 2; }
     if(F->note) { p[n] = (popitem_t){ "Notes", NULL, 0 }; act[n++] = 1; }
     if(!result) { p[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 0; }
-    if(!n) return false;
+    p[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 3;       /* V200SUBJSEARCH: (CATALOG on a number's row is Casio's Catalog) */
     int r = popup_list("Tools", p, n, 0, result ? draw_result : draw_form);
     if(r < 0) return false;
     if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
-    if(act[r] == 1) return read_page(F->name, NULL, F->note);
+    if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
+    if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
     if(act[r] == 2) {
         F->graph();
         dupdate();
@@ -2193,7 +2236,7 @@ static bool run_form(sci_form_t const *f, int id)       /* id: its number in the
     static state_t *kept[SCI_MAX];
     F = f;
     if(f->page) back_in = false;
-    if(f->page) return read_page(f->name, f->page, NULL);
+    if(f->page) return read_page(f->name, f->page, NULL, 0);
     if(id < 0 || id >= SCI_MAX) return false;
     if(!kept[id]) {
         kept[id] = malloc(state_size());
@@ -2226,7 +2269,12 @@ static bool run_form(sci_form_t const *f, int id)       /* id: its number in the
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
-        if(k == K_TOOLS) { if(tools(result)) { home = true; break; } continue; }
+        int const here = result || it[line].t == I_EXEC || it[line].t == I_ACC || (it[line].t == I_FIELD && F->f[it[line].i].opts) ? K_CATALOG : -1;    /* (no value is typed there) */
+        if(k == K_TOOLS || k == here) {
+            if(k == here ? find_here() : tools(result)) { home = true; break; }
+            if(!result) items();
+            continue;
+        }
         if(result) {
             if(k == K_BACK || k == K_PREVTAB) result = false;
             else { read_page_t const pg = res_page(); rtop = read_key(&pg, k, rtop); }
@@ -2400,6 +2448,15 @@ static sci_group_t const *lg;
 static char const *group_name(int i, bool list) { return list ? ls->groups[i].list : ls->groups[i].name; }
 static char const *form_name(int i, bool list) { return list ? lg->forms[i].list : lg->forms[i].name; }
 #ifdef M2_HOST
+void sci_fit_all(void)
+{
+    LANG_OURS;
+    for(int k = 0; k < NSUBJ; k++) for(int g = 0; g < subj[k].s->ngroups; g++) {
+        sci_group_t const *p = &subj[k].s->groups[g];
+        menu_name_fit(p->name, p->list);
+        for(int j = 0; j < p->n; j++) menu_name_fit(p->forms[j].name, p->forms[j].list);
+    }
+}
 /* for tests/scitest.py: every form's fields, options and units, as the table has them */
 static void dump(void)
 {
@@ -2423,9 +2480,57 @@ static void dump(void)
 #endif
 /* a subject's screens are closed: its pack may go from the area now, so nothing here points into it any more */
 static bool closed(bool home) { F = NULL; ls = NULL; lg = NULL; ps = NULL; return home; }
+/* V200SUBJSEARCH: a topic found by the search: its list, over the results */
+static bool topic_open(int g)
+{
+    int const s = subject_of(ls);           /* (as find_here has it) */
+    int at = 0, top = 0;
+    LATE_TAKE(subj[s].pack);
+    if(!sci_open_now(s)) return false;
+    ls = subj[s].s;
+    while(1) {
+        sci_group_t const *const G = lg = &ls->groups[g];
+        menu_find = find_here;
+        int p = menu_list(lg->name, form_name, lg->n, &at, &top);
+        if(p < 0) return p == -2;
+        int id = first_id(s) + at;
+        for(int j = 0; j < g; j++) id += ls->groups[j].n;
+        if(run_form(&G->forms[at], id)) return true;
+    }
+}
+/* CATALOG in the subject's lists, its pages and forms. What is found opens over this screen with the same variables, so they are put back;
+   a result is worked out again */
+static bool find_here(void)
+{
+    int const s = subject_of(ls);
+    find_t *f = calloc(1, sizeof *f);
+    if(!f || s == NSUBJ) { free(f); return false; }
+    static uint8_t const sj[] = { SJ_CHEM, SJ_BIO, SJ_PHYS, SJ_GCSE };
+    f->subject = sj[s];
+    f->name = subjects[sj[s]].name;
+    f->first = first_id(s);
+    f->open = topic_open;
+    for(int g = 0; g < ls->ngroups; g++) find_topic(f, ls->groups[g].name, ls->groups[g].n);
+    sci_form_t const *F0 = F;
+    sci_group_t const *lg0 = lg;
+    state_t *S0 = S;
+    int const line0 = line, col0 = col, off0 = off, top0 = rtop;
+    bool const result = rr != NULL;
+    rows_free();
+    out_clear();
+    bool home = find_in_subject(f);
+    free(f);
+    LATE_TAKE(subj[s].pack);                /* (another part may have had its memory) */
+    if(!sci_open_now(s)) return true;
+    ls = subj[s].s; lg = lg0; F = F0; S = S0;
+    line = line0; col = col0; off = off0;
+    if(result && !home) { items(); execute(); line = line0; rtop = top0; }
+    return home;
+}
 bool sci_run(sci_subject_t const *which)
 {
     LATE(sci);
+    LANG_OURS;
 #ifdef M2_HOST
     if(getenv("SIM_SCIDUMP")) dump();
 #endif
@@ -2441,6 +2546,7 @@ bool sci_run(sci_subject_t const *which)
     ls = subj[s].s;
     while(1) {
         if(!in) {
+            menu_find = find_here;
             int p = menu_list(ls->name, group_name, ls->ngroups, &g, &gt);
             deep = 0;
             if(p < 0) return closed(p == -2);
@@ -2449,6 +2555,7 @@ bool sci_run(sci_subject_t const *which)
         while(1) {
             lg = &ls->groups[g];
             if(in < 2) {
+                menu_find = find_here;
                 int p = menu_list(lg->name, form_name, lg->n, &at, &top);
                 deep = 1;
                 if(p == -2) return closed(true);
@@ -2464,9 +2571,11 @@ bool sci_run(sci_subject_t const *which)
         in = 0;
     }
 }
-bool sci_open(int i)
+bool sci_open(int i) { LATE(sci); return sci_open_at(i, -1); }
+bool sci_open_at(int i, int from)
 {
     LATE(sci);
+    LANG_OURS;
     int s = 0, k = i;
     while(s < NSUBJ && k >= forms_of(s)->n) k -= forms_of(s++)->n;
     if(s == NSUBJ) return false;
@@ -2475,5 +2584,6 @@ bool sci_open(int i)
     ls = subj[s].s;
     sci_group_t const *G = ls->groups;
     while(k >= G->n) k -= G++->n;
-    return closed(run_form(&G->forms[k], i));
+    F = &G->forms[k];
+    return closed(from < 0 ? run_form(F, i) : read_page(F->name, F->page, F->page ? NULL : F->note, from));
 }

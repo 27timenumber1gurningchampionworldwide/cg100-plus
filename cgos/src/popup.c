@@ -712,6 +712,18 @@ void menu_number(int y, int h, int i, bool lit)
 }
 /* V200READING: a row's words (os.h, menu_list): the name, the shorter one, or the name on two small lines, broken at the space nearest its
    middle, as the OS breaks "Fundamental / Physical Constants" in a row twice as high */
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: a name that none of its forms gets on one line, in the language on show) */
+void menu_name_fit(char const *full, char const *list)
+{
+    int const room = 18 * 18;       /* (with Menu Numbers on) */
+    char const *s = lang_short(full);
+    int w = s ? os_text_raw_width(OSF_MATH, s) : 999, f = os_text_width(OSF_MATH, full);
+    if(list && f > room) f = os_text_width(OSF_MATH, list);
+    if(w < f) f = w;
+    if(f > room) fprintf(stderr, "FIT row %d|%s|\n", f - room, full);
+}
+#endif
 static void menu_words(int y, bool lit, char const *full, char const *list)
 {
     uint16_t c = lit ? OS_WHITE : OS_BLACK;
@@ -720,10 +732,12 @@ static void menu_words(int y, bool lit, char const *full, char const *list)
 #ifdef M2_HOST
     if(getenv("SIM_LONGNAME") && lit) { full = getenv("SIM_LONGNAME"); list = NULL; }     /* (v200readingtest: no name of ours is that long) */
 #endif
+    char const *const name = full;
     if(list && os_text_width(OSF_MATH, full) > room) full = list;
     if(os_text_width(OSF_MATH, full) <= room) { os_text(x, y, OSF_MATH, c, full); return; }
-    if(os_text_raw_width(OSF_MATH, full) <= room) { os_text_raw(x, y, OSF_MATH, c, full); return; }      /* (only the OS's words for it in this language are too long: English, as the names around it) */
-    char const *s = TR(full);
+    char const *s = lang_short(name);       /* (V200LANGTEXT: the name fits in English, its translation doesn't) */
+    if(s && os_text_raw_width(OSF_MATH, s) <= room) { os_text_raw(x, y, OSF_MATH, c, s); return; }
+    s = TR(full);
     char a[64];
     int n = (int)strlen(s), cut = 0;
     if(n > (int)sizeof a - 1) n = sizeof a - 1;
@@ -734,9 +748,21 @@ static void menu_words(int y, bool lit, char const *full, char const *list)
     os_text_raw(x, y + (cut ? 1 : 6), OSF_SMALL, c, a);
     if(cut) os_text_raw(x, y + 12, OSF_SMALL, c, a + cut + 1);
 }
+/* V200SUBJSEARCH: that CATALOG searches here, said as My files says it: grey, at the right of the title; beside a long one there is no room:
+   above it, in the status bar */
+static void find_hint(char const *title)
+{
+    char const *h = "[CATALOG]: Search";
+    int const x = at_right(376) - os_text_width(OSF_MENU, h);
+    bool const by = x > os_text_width(OSF_MATH, title) + 10;
+    os_text(FR_X + x, FR_Y + (by ? 27 : 3), OSF_MENU, by ? 0x8410 : OS_WHITE, h);
+}
+bool (*menu_find)(void);
 int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
 {
     enum { Y = 48, H = 24 };
+    bool (*const find)(void) = os_extras ? menu_find : NULL;
+    menu_find = NULL;
     int const vis = (FR_H - Y) / H;
     key_wait_release();
     while(1) {
@@ -745,6 +771,7 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
         bool sb = n > vis;
         os_clear();
         db_title(title);
+        if(find) find_hint(title);
         for(int r = *top, y = Y; r < n && page_row(y, H, Y, TO_PAGE); r++, y += H, page_row_end()) {
             bool lit = r == *at;
             if(lit) {
@@ -764,6 +791,7 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
         int k = key_wait();
         if(k == K_HOME) return -2;
         if(k == K_BACK) return -1;
+        if(k == K_CATALOG && find) { if(find()) return -2; key_wait_release(); continue; }
         if(k == K_UP || k == K_DOWN) *at = list_step(k, *at, n);
         *at = list_page(k, *at, *top, vis, n);
         int key = menu_num_key(k, n);
@@ -1229,7 +1257,9 @@ static char const *const *message_lines(char const *const *l)
     char all[192];
     int n = 0;
     for(int i = 0; i < 3; i++) if(l[i] && n < (int)sizeof all) n += snprintf(all + n, sizeof all - n, "%s%s", i ? "\n" : "", l[i]);
-    char const *t = l[1] ? lang_own(all, lang_cur) : NULL;
+    bool os = true;
+    for(int i = 0; i < 3; i++) if(l[i] && *l[i] && !lang_os_word(l[i])) os = false;
+    char const *t = l[1] && !os ? lang_own(all, lang_cur) : NULL;
     out[0] = t ? t : l[0] ? TR(l[0]) : NULL;
     for(int i = 1; i < 3; i++) out[i] = t || !l[i] ? NULL : TR(l[i]);
     return out;

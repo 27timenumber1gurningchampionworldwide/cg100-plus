@@ -40,18 +40,27 @@ bool keypad_type(cursor_t *c, int k);           /* gt_func.c */
 
 #include "sheet_codes.h"         /* the rows' templates and codes */
 #include "board.h"
+#include "catalog.h"
 
 /* The sheets' text is tools/sheets.c, kept deflated (sheets_packed.c). A row starts with its kind: '#' a heading, '='
    a line, 'a'.. a line that opens to[kind - 'a']. A tab starts a second column (the booklet's tables). */
 extern int const sheets_len, sheets_zlen;
 extern uint8_t const sheets_z[];
 static char *text_all;          /* all of it, while a page is open */
+char *sheets_text(int *len)                 /* (for the searches too, notefind.c: sheet after sheet, each ends with an empty row) */
+{
+    char *t = malloc(sheets_len);
+    *len = sheets_len;
+    if(t && zinflate_packed((uint8_t *)t, sheets_len, sheets_z, sheets_zlen) != sheets_len) { free(t); t = NULL; }
+    return t;
+}
 static char const *text_at;     /* where the page's begins in it */
 static char const *sheet_get(int n)
 {
+    int len;
     text_at = "";
-    text_all = malloc(sheets_len);
-    if(!text_all || zinflate_packed((uint8_t *)text_all, sheets_len, sheets_z, sheets_zlen) != sheets_len) return "";
+    text_all = sheets_text(&len);
+    if(!text_all) return "";
     char const *s = text_all;
     for(; n; n--) { while(*s) s += strlen(s) + 1; s++; }
     text_at = s;
@@ -135,12 +144,16 @@ static void page_free(void)
     ln = NULL;
 }
 
+/* V200LANGTEXT: the sheets are the British exam's: a line under the title says so in the language */
+static char const in_english[] = "These pages are in English, as in the exam";
 static void page_build(char const *s)
 {
     int cap = 0, row = 0;
     if(words) rt_page();
     wv_read = words && rt_smooth();
     bool lw = m2_lower;
+    int lang = lang_cur;
+    lang_cur = LANG_EN;                     /* (its words are the paper's: measured and drawn as they are) */
     m2_lower = false;                       /* (sin A, not sin a: the documents' capitals) */
     for(; *s; s += strlen(s) + 1, row++) {
         if(nln + 8 > cap) {
@@ -149,7 +162,10 @@ static void page_build(char const *s)
             if(!p) break;
             ln = p;
         }
-        if(!nln) ln[nln++] = (ln_t){ .row = -1, .h = 24, .kind = '#' };
+        if(!nln) {
+            ln[nln++] = (ln_t){ .row = -1, .h = 24, .kind = '#' };
+            if(lang) ln[nln++] = (ln_t){ .head = in_english, .row = row++, .h = wv_read ? rt_high() + 3 : 22, .kind = '#' };
+        }
         if(*s == '#') { ln[nln++] = (ln_t){ .head = s + 1, .row = row, .h = wv_read ? rt_high() + 3 : 22, .kind = '#' }; continue; }
         char const *end = s + strlen(s), *tab = memchr(s, '\t', end - s);
         if(nex + 2 > (int)(sizeof ex / sizeof *ex)) break;
@@ -167,6 +183,7 @@ static void page_build(char const *s)
     }
     wv_read = false;
     m2_lower = lw;
+    lang_cur = lang;
 }
 
 static int row_end(int i) { int r = ln[i].row; while(i < nln && ln[i].row == r) i++; return i; }
@@ -194,11 +211,18 @@ static void page_draw(void)
     m2_lower = false;
     m2_clip_get(&c0, &c1, &c2, &c3);
     m2_clip(BODY - 1, FR_H - 1);
+    int lang = lang_cur;
+    lang_cur = LANG_EN;
     for(int i = top; i < nln && (i < end || page_row(y, ln[i].h, LINE_Y, TO_PAGE)); page_row_end(), y += ln[i++].h) {
         ln_t const *l = &ln[i];
-        if(l->row < 0) { os_text(FR_X, FR_Y + y, OSF_MATH, 0x001f, page_title); continue; }
-        if(l->kind == '#' && wv_read) { rt_text(FR_X + 4, FR_Y + y + 1, 0x001f, TR(l->head), true); continue; }
-        if(l->kind == '#') { os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head); continue; }
+        if(l->row < 0) { lang_cur = lang; os_text(FR_X, FR_Y + y, OSF_MATH, 0x001f, page_title); lang_cur = LANG_EN; continue; }
+        if(l->kind == '#') {
+            if(l->head == in_english) lang_cur = lang;
+            if(wv_read) rt_text(FR_X + 4, FR_Y + y + 1, 0x001f, TR(l->head), true);
+            else os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head);
+            lang_cur = LANG_EN;
+            continue;
+        }
         bool lit = i >= sel && i < e;
         uint16_t fg = lit ? OS_WHITE : OS_BLACK;
         if(lit) {
@@ -213,6 +237,7 @@ static void page_draw(void)
     }
     m2_clip(c0, c1);
     m2_lower = lw;
+    lang_cur = lang;
     if(sb) {                                /* the scrollbar, as the Working viewer's */
         int track = FR_H - BODY - 2, t0 = BODY + track * top / nln, len = track * (end - top) / nln, x = FR_X + LIST_SB_X;
         if(len < 4) len = 4;
@@ -231,6 +256,8 @@ static int step(int i, int d)
     return i < 0 || i >= nln ? -1 : row_start(i);
 }
 
+static bool find_here(void);
+static int go_row = -1;                 /* V200SUBJSEARCH: the row a search opens a page at */
 static int left_sheet = -1;             /* V110AUDITMATHS: the page HOME left, its row and place (db_resume) */
 static bool page_run(int sheet, char const *title)
 {
@@ -242,13 +269,20 @@ static bool page_run(int sheet, char const *title)
     sel = nln ? step(0, 1) : 0;
     if(sel < 0) sel = 0;
     if(db_resume && sheet == left_sheet && s1 < nln) { sel = s1; top = t1; }
+    if(go_row >= 0) {
+        while(top < nln - 1 && ln[top].row < go_row) top++;
+        sel = ln[top].kind != '#' ? top : step(top, 1) >= 0 ? step(top, 1) : step(top, -1);       /* (a heading: the first row under it) */
+        if(sel < 0) sel = 0;
+        if(top == 1) top = 0;
+    }
+    go_row = -1;
     db_resume = false;
     left_sheet = -1;
     key_wait_release();
     while(nln) {
         /* the lit row in view, with its heading when it is the first under it, and the title over the first of those */
         int s0 = sel > 0 && ln[sel - 1].kind == '#' ? sel - 1 : sel;
-        if(s0 == 1) s0 = 0;
+        if(s0 == 1 + (lang_cur != LANG_EN)) s0 = 0;
         if(s0 < top) top = s0;
         while(top < sel && fits_to(top) < row_end(sel)) top++;
         page_title = title;
@@ -257,13 +291,21 @@ static bool page_run(int sheet, char const *title)
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }        /* (the lit row and the place are kept: left_sheet) */
         if(k == K_BACK) break;
-        if(words && rt_smooth() && (k == K_PLUS || k == K_MINUS || k == K_TOOLS)) {
-            if(!rt_tools(k, page_draw)) continue;
+        bool const find = k == K_CATALOG && os_extras;      /* (V200SUBJSEARCH: this page is built again after it) */
+        if(find || (words && rt_smooth() && (k == K_PLUS || k == K_MINUS || k == K_TOOLS))) {
             int const r = ln[sel].row, t = ln[top].row;
+            if(!find && !rt_tools(k, page_draw)) continue;
             page_free();
+            if(find) {
+                sheet_free();
+                home = find_here();
+                words = sheet == SH_LDS || sheet == SH_WORDS;
+                sheet_get(sheet);
+            }
             page_build(text_at);
             for(sel = 0; sel < nln - 1 && ln[sel].row != r; sel++) ;
             for(top = 0; top < sel && ln[top].row != t; top++) ;
+            if(home) break;
             continue;
         }
         int n = -1;
@@ -536,6 +578,7 @@ static bool circle_run(void)
         int k = key_wait();
         if(k == K_HOME) return true;
         if(k == K_BACK) return false;
+        if(k == K_CATALOG) { if(find_here()) return true; continue; }
         if(k == K_SHIFT) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }     /* (SHIFT 7: pi) */
         if(k == K_RIGHT || k == K_LEFT) {       /* the next angle of 30 or 45 degrees round */
             int d = k == K_RIGHT ? 1 : -1, n = (int)(d > 0 ? floor(deg + 1e-9) : ceil(deg - 1e-9));
@@ -610,6 +653,7 @@ static bool table_run(void)
         int k = key_wait();
         if(k == K_HOME) return true;
         if(k == K_BACK || k == K_EXE || k == K_OK || k == K_AC) return false;
+        if(k == K_CATALOG) { if(find_here()) return true; continue; }
         if(k == K_TOOLS && !board_gcse()) tools(true, table_draw);       /* (Degree or Radian: GCSE has no radians) */
     }
 }
@@ -688,7 +732,7 @@ static bool stat_open(int t)
         }
         dupdate();
         int k = key_wait();
-        if(k == K_HOME) { home = true; break; }
+        if(k == K_HOME || (k == K_CATALOG && find_here())) { home = true; break; }
         if(k == K_BACK) break;
         if(k == K_DOWN || k == K_UP) tp = list_step(k, tp, most + 1);      /* V200HOLD */
         if(k == K_PGDOWN) tp += vis;
@@ -724,6 +768,14 @@ static char const *run_name(int i, bool list)
     }
     return run_names[i];
 }
+#ifdef M2_HOST
+void learn_fit_all(void)
+{
+    char const *const *const t[] = { items, word_names, stat_names };
+    int const n[] = { 7, 2, 4 };
+    for(int k = 0; k < 3; k++) for(int i = 0; i < n[k]; i++) { run_names = t[k]; menu_name_fit(run_name(i, false), run_name(i, true)); }
+}
+#endif
 static bool list_run(char const *title, char const *const *names, int n, bool (*open)(int))
 {
     int at = list_at, top = 0;
@@ -731,6 +783,7 @@ static bool list_run(char const *title, char const *const *names, int n, bool (*
     db_resume = false;
     while(1) {
         run_names = names;
+        menu_find = find_here;
         int p = menu_list(title, run_name, n, &at, &top);
         if(p == -2) { list_at = at; return true; }
         if(p < 0) return false;
@@ -753,6 +806,40 @@ bool learn_open(int i)
               : i > 6 ? words_open(i - 7) : i == 6 ? list_run(items[6], word_names, 2, words_open)
               : i == 3 ? circle_run() : i == 4 ? table_run() : list_run(items[5], stat_names, 4, stat_open);
     left_item = home ? i : -1;
+    return home;
+}
+
+/* V200SUBJSEARCH: a row of Formulae found by the search of it: its name, NULL if this board's list has it not; its page from a line of it on */
+char const *learn_name(int i)
+{
+    board_t const *b = board();
+    for(int r = 0; r < b->nrow; r++) if(b->row[r] == (i > 6 ? 6 : i)) return i > 6 ? word_names[i - 7] : item_name(i);
+    return NULL;
+}
+bool learn_open_at(int i, int row)
+{
+    db_resume = false;
+    go_row = row;
+    bool home = learn_open(i);
+    go_row = -1;
+    return home;
+}
+/* CATALOG in any of its lists and pages. Another page may open from there: what this one needs is kept */
+static bool find_here(void)
+{
+    char *text = text_all;
+    char const *const *names = run_names;
+    char const *title = page_title;
+    double d = deg;
+    bool rad = in_rad;
+    find_t f = { .subject = FIND_LEARN, .name = board()->formulae };
+    text_all = NULL;
+    bool home = find_in_subject(&f);
+    text_all = text;
+    run_names = names;
+    page_title = title;
+    deg = d;
+    in_rad = rad;
     return home;
 }
 
