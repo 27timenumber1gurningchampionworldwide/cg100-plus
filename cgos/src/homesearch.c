@@ -4,6 +4,7 @@
 #include "homesearch.h"
 #include "board.h"
 #include "usblink.h"
+#include "casapp.h"
 #include "apps.h"
 #include "distmath.h"
 #include "stattests.h"
@@ -148,6 +149,7 @@ hs_row_t const hs_rows[] = {
     I_("2-Prop Z Interval", "confidence", SK_IP2),
 #undef T_
 #undef I_
+    { "CAS  App", "cas algebra symbolic giac laplace fourier", HS_CAS, HSF_KEYS, 0, 0 },      /* V210CAS: by one of these alone (catalog.c: not before "cas" is whole) */
 };
 int const hs_nrows = (int)(sizeof hs_rows / sizeof *hs_rows);
 
@@ -752,6 +754,7 @@ static int hs_open1(int r, void (*behind)(void))
         if(!PART_READY(apps, behind)) return HS_BACK;
         fin_preset(h->a); return home_open_app(14);
     case HS_LINK: return home_of(link_run(h->a));
+    case HS_CAS: return home_of(cas_app_open());
     case HS_HELP: help_run(); return home_of(os_key_last == K_HOME);
     }
     return HS_BACK;

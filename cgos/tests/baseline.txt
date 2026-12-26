@@ -86,7 +86,7 @@ theme2test 599 599
 basen1test 205 205
 apps1test 112 112
 gint1test 126 126
-opt1test 406 406
+opt1test 407 407
 batlogtest 105 105
 giac1test 131 131
 nb1test 57 57
@@ -249,6 +249,10 @@ v200realtest 46 46
 v200subjtest 369 369
 giacparttest 53 53
 v210cg50test 70 70
+v210doctest 87 87
+v210docemutest 7 7
+v210castest 485 485
+v210casemutest 20 20
 v200keyreptest 302 302
 v200catbacktest 149 149
 v200uxsearchtest 21 21
