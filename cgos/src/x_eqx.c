@@ -5841,7 +5841,7 @@ bool xq_row_says(char *t, int size)
 {
     if(!rows_lit) return false;
     char const *d = line >= form->nf ? "Execute" : NULL;
-    for(int i = line; i >= 0 && !d; i--) if((d = form->f[i].desc) && i < line && form->f[i + 1].kind == F_HEAD) return false;
+    for(int i = line; i >= 0 && !d; i--) if((d = form->f[i].desc) && i < line && (form->f[i + 1].kind == F_HEAD || form->f[i].kind == F_CHOICE)) return false;
     if(!d) return false;
     int n = 0;
     d = TR(d);

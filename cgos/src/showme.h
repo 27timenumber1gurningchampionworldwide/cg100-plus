@@ -29,9 +29,10 @@ extern bool show_due;                   /* one has ended: back to where it was o
 extern show_mark_t *show_mark;
 
 /* the end of s's first line. Half a letter can look like a new line (é is E6 0A) */
+static inline bool show_two(char const *s) { return ((uint8_t)*s == 0xe5 || (uint8_t)*s == 0xe6 || (uint8_t)*s == 0xe7 || *s == 0x7f) && s[1]; }
 static inline char const *show_break(char const *s)
 {
-    while(*s && *s != '\n') s += ((uint8_t)*s == 0xe5 || (uint8_t)*s == 0xe6 || (uint8_t)*s == 0xe7 || *s == 0x7f) && s[1] ? 2 : 1;
+    while(*s && *s != '\n') s += show_two(s) ? 2 : 1;
     return s;
 }
 

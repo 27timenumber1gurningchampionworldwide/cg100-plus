@@ -10,7 +10,9 @@
 6. mine     somebody's files, variables and history are the same after a lesson, and what was open is open again
     python3 tests/v210showtest.py [-v]
 Prints 'passed N of M'."""
-import json, os, re, subprocess, sys
+import io, json, os, re, subprocess, sys
+import numpy as np
+from PIL import Image
 import scratch
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -160,6 +162,11 @@ check('... AC: its page', all(x in texts(r[2]) for x in [*SP['ask'], 'Your Turn'
 check('... BACK: the form with what was typed', run(FORM + 'TOOLS DOWN OK OK PLAY=6 AC BACK')[1] == run(FORM + 'TOOLS BACK')[1] and 'Curve y=' in texts(run(FORM + 'TOOLS DOWN OK OK PLAY=6 AC BACK')[2]))
 r = run(FORM + 'TOOLS DOWN OK DOWN OK SIN')
 check('... Your Turn there: a wrong key does nothing', not pressed(r[2]) and 'Curve: its equation as printed' in bar(r[2]), bar(r[2]))
+def cut(i):
+    p = np.asarray(Image.open(io.BytesIO(run('PLAY=1 EXE', SIM_SHOW=str(i))[1])).convert('RGB'))
+    return p[2:22, 360:]                 # from just before the sign for "it stands still" on
+ends = list(ex.map(cut, range(len(HOME), len(LESSONS))))
+check('what a row takes: said in full words, and it stops before the sign beside it', all((e == ends[0]).all() for e in ends), [LESSONS[len(HOME) + i]['name'] for i, e in enumerate(ends) if (e != ends[0]).any()])
 for n, env in (('its part not there', dict(SIM_NOPART='show')), ('Edexcel\'s own form', dict(SIM_BOARD='1'))):
     t = texts(run((FORM if n[0] == 'i' else FIND('ladder') + 'OK ') + 'TOOLS', **env)[2])
     check('%s: no row of it' % n, 'Input Descriptions' in t and 'Show Me' not in t, t)

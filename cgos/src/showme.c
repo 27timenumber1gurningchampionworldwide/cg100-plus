@@ -118,6 +118,25 @@ static int cap_text(int x, int y, int code, char const *t, uint16_t ink)
     return os_text(x, y + 2, OSF_NARROW, ink, t) + 12;
 }
 
+/* a form's words where they don't fit: to the end of a sentence, or before a bracket or a comma outside one, or of a word */
+static char const *short_said(char const *s, int room)
+{
+    static char t[sizeof row_says];
+    int cut[3] = { 0, 0, 0 }, deep = 0, n = 0;
+    while(s[n] && n < (int)sizeof t - 3) {
+        char const *p = s + n;
+        t[n] = 0;
+        if(n && os_text_raw_width(OSF_NARROW, t) > room) break;
+        int const i = !strncmp(p, ". ", 2) || !strncmp(p, "; ", 2) ? 0 : !strncmp(p, " (", 2) || !strncmp(p, ", ", 2) ? 1 : 2;
+        if(!deep && (i < 2 || *p == ' ')) cut[i] = n;
+        if(*p == '(') deep++;
+        if(*p == ')' && deep) deep--;
+        for(int k = show_two(p) ? 2 : 1; k--; n++) t[n] = s[n];
+    }
+    t[cut[0] ? cut[0] : cut[1] ? cut[1] : cut[2] ? cut[2] : n] = 0;
+    return t;
+}
+
 static void bar(void)
 {
     drect(0, 0, DWIDTH - 1, BAR - 1, OS_BLACK);
@@ -141,6 +160,7 @@ static void bar(void)
     char const *t = said();
     if(!t) return;
     osfont_t f = x + os_text_raw_width(OSF_MENU, t) <= right ? OSF_MENU : OSF_NARROW;
+    if(f == OSF_NARROW && x + os_text_raw_width(f, t) > right) t = short_said(t, right - x);
     os_text_raw(x, f == OSF_MENU ? y + 1 : y + 2, f, OS_WHITE, t);
 }
 
