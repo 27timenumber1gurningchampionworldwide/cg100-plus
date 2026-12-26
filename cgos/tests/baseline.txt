@@ -218,7 +218,7 @@ v200cstest 1933 1933
 latecalltest 19 19
 partscachetest 53 53
 v200powertest 181 181
-v200crashtest 69 69
+v200crashtest 71 71
 v200kinfixtest 140 140
 memfilestest 262 262
 v200usbtest 163 163
