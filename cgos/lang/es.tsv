@@ -7930,6 +7930,7 @@ H: more than the start's height	H: más que la altura inicial
 H: the greatest height	H: la altura máxima
 H: the ones in the percentage	H: los del porcentaje
 H=%s m above where it lands	H=%s m sobre donde cae
+H=1.00794 here: type the question's Ar	Aquí H=1.00794: use la Ar de la pregunta
 H=value or the printed form	H=valor o la forma dada
 HA in the buffer	HA en el tampón
 HA left=%s-%s=%s mol, A⁻=%s mol	HA que queda=%s-%s=%s mol, A⁻=%s mol
@@ -10387,6 +10388,7 @@ More than n tries	Más de n intentos
 More than one case (this OR that)? Work out each case, then add them	¿Más de un caso (esto O aquello)? Calcule cada caso, luego súmelos
 More than one change: Repeated % Change	Más de un cambio: Cambios de % repetidos
 More than one end	Más de un final
+More than one fits: the closest is first	Encaja más de una: primero la más cercana
 More than one is unknown	Hay más de una incógnita
 More than one letter	Más de una letra
 More than one start	Más de un inicio

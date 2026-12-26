@@ -2604,11 +2604,40 @@ static bool absorbance(void)
 /* high-resolution mass spectra: every CHNO formula with that precise Mr */
 static sci_field_t const pre_f[] = {
     { 'M', "Precise Mr", "Mr", NULL, SF_POS },
-    { 'H', "Precise Ar of H", "H", NULL, SF_DEF | SF_EXACT | SF_POS, .def = 1.00794 },
+    { 'H', "Precise Ar of H", "H", NULL, SF_DEF | SF_EXACT | SF_POS, .def = 1.00783 },
     { 'C', "Precise Ar of C", "C", NULL, SF_DEF | SF_EXACT | SF_POS, .def = 12 },
     { 'N', "Precise Ar of N", "N", NULL, SF_DEF | SF_EXACT | SF_GE0, .def = 14.0031 },
     { 'O', "Precise Ar of O", "O", NULL, SF_DEF | SF_EXACT | SF_GE0, .def = 15.9949 },
 };
+/* how far an Ar on the form may be from the true mass: half its last place (0.00005 at most); usual: the row as it was */
+static double half_place(char sym, double usual)
+{
+    char const *dot = strchr(sci_typed(sym), '.');
+    int dp = dot ? (int)strspn(dot + 1, "0123456789") : 0;
+    return !sci_sf(sym) ? usual : dp > 4 ? 0.5 * pow(10, -dp) : 5e-5;
+}
+typedef struct { double d, h; short c, n, o, hn; } prec_t;
+/* those that fit go into b, the closest first; c0: without carbon (N2, H2O). How many fit */
+static int precise_with(prec_t *b, int nb, int found, double h, double dh, double low, bool c0)
+{
+    double M = sci_v('M'), c = sci_v('C'), nn = sci_v('N'), o = sci_v('O'), dn = half_place('N', 3e-5), don = half_place('O', 2e-5);
+    for(int C = !c0; c0 ? !C : C * c <= M + 1; C++) for(int N = 0; N * nn <= M + 0.01 && N <= (nn > 0 && sci_has('N') ? 6 : 0); N++) for(int O = 0; O <= (o > 0 && sci_has('O') ? 12 : 0); O++) {
+        double left = M - C * c - N * nn - O * o;
+        if(left < -0.01) break;
+        int H = (int)fmax(0, round(left / h));
+        /* each Ar is rounded, and that counts once for every atom */
+        prec_t f = { fabs(left - H * h), h, C, N, O, H };
+        if(f.d > fmax(low, 5e-5 + H * dh + N * dn + O * don) + 1e-9) continue;
+        if(H > 2 * C + 2 + N || ((H + N) % 2 && (C || H))) continue;      /* (NO and NO2 have an odd electron) */
+        int at = 0;
+        while(at < found && at < nb && (b[at].c != C || b[at].n != N || b[at].o != O || b[at].hn != H)) at++;
+        if(at < found && at < nb) continue;         /* (with the other H already) */
+        for(at = found < nb ? found : nb; at > 0 && b[at - 1].d > f.d; at--) if(at < nb) b[at] = b[at - 1];
+        if(at < nb) b[at] = f;
+        found++;
+    }
+    return found;
+}
 static bool precise(void)
 {
     double M = sci_v('M'), h = sci_v('H'), c = sci_v('C'), nn = sci_v('N'), o = sci_v('O');
@@ -2617,23 +2646,33 @@ static bool precise(void)
     char const *t = sci_typed('M'), *dot = strchr(t, '.');
     int dp = dot ? (int)strspn(dot + 1, "0123456789") : 0;
     if(dp < 3) return sci_fail("Mr must be precise", "At least 3 decimal places");
-    double tol = 1.5 * pow(10, -(dp > 4 ? 4 : dp));
+    double low = 1.5 * pow(10, -(dp > 4 ? 4 : dp));
+    /* The H of a molecular ion is 1H, 1.007825. Questions print 1.0078, 1.00783 or 1.00794 (hydrogen's Ar, with its 2H): the row left
+       as it is, all of them are tried */
+    bool usual = !sci_sf('H');
+    prec_t b[8];
     int found = 0;
-    for(int C = 1; C * c <= M + 1; C++) for(int N = 0; N * nn <= M && N <= (nn > 0 && sci_has('N') ? 6 : 0); N++) for(int O = 0; O <= (o > 0 && sci_has('O') ? 10 : 0); O++) {
-        double left = M - C * c - N * nn - O * o;
-        if(left < -tol) break;
-        int H = (int)round(left / h);
-        if(H > 2 * C + 2 + N || (H + N) % 2 || fabs(left - H * h) > tol) continue;
-        char f[48] = "", p[64];
-        put_formula(f, sizeof f, "C", C, false);
-        if(H) put_formula(f, sizeof f, "H", H, false);
-        if(N) put_formula(f, sizeof f, "N", N, false);
-        if(O) put_formula(f, sizeof f, "O", O, false);
-        sci_pretty(f, p, sizeof p);
-        sci_line("%s: %d" S_X "%.6g+%d" S_X "%.6g+%d" S_X "%.6g+%d" S_X "%.6g=%.4f", p, C, c, H, h, N, nn, O, o, C * c + H * h + N * nn + O * o);
-        if(found++ < 8) sci_ans_text("Molecular formula", p);
+    for(int c0 = 0; c0 <= (M < 64) && !found; c0++) {        /* (HNO3 is 63) */
+        found = precise_with(b, 8, 0, h, half_place('H', 3e-5), low, c0);
+        if(usual) found = precise_with(b, 8, found, 1.00794, 1e-5, low, c0);
     }
-    return found ? true : sci_fail("No formula fits", "Only C, H, N and O are tried; check the Ar used");
+    if(!found) return sci_fail("No formula fits", "Only C, H, N and O are tried; check the Ar used");
+    for(int i = 0; i < found && i < 8; i++) {
+        char f[48] = "", p[64];
+        prec_t const *q = &b[i];
+        bool n1 = !q->c && !q->o && q->hn >= q->n;          /* NH3, but HNO3 */
+        if(q->c) put_formula(f, sizeof f, "C", q->c, false);
+        if(n1) put_formula(f, sizeof f, "N", q->n, false);
+        if(q->hn) put_formula(f, sizeof f, "H", q->hn, false);
+        if(q->n && !n1) put_formula(f, sizeof f, "N", q->n, false);
+        if(q->o) put_formula(f, sizeof f, "O", q->o, false);
+        sci_pretty(f, p, sizeof p);
+        sci_line("%s: %d" S_X "%.6g+%d" S_X "%.6g+%d" S_X "%.6g+%d" S_X "%.6g=%.4f", p, q->c, c, q->hn, q->h, q->n, nn, q->o, o, q->c * c + q->hn * q->h + q->n * nn + q->o * o);
+        sci_ans_text("Molecular formula", p);
+    }
+    if(found > 1) sci_check("More than one fits: the closest is first");
+    if(b[0].hn && b[0].h != h) sci_check("H=1.00794 here: type the question's Ar");
+    return true;
 }
 
 static char const *const ir_p[] = { "#Bond\tWavenumber / cm" S_1, "N-H (amines)\t3300-3500", "O-H (alcohols)\t3230-3550", "C-H\t2850-3300",

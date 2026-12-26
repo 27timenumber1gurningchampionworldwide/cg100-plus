@@ -7869,6 +7869,7 @@ H: more than the start's height	H: meer dan de beginhoogte
 H: the greatest height	H: de grootste hoogte
 H: the ones in the percentage	H: die van het percentage
 H=%s m above where it lands	H=%s m boven de landing
+H=1.00794 here: type the question's Ar	Hier H=1.00794: typ de Ar van de vraag
 H=value or the printed form	H=waarde of de gegeven vorm
 HA in the buffer	HA in de buffer
 HA left=%s-%s=%s mol, A⁻=%s mol	HA over=%s-%s=%s mol, A⁻=%s mol
@@ -10309,6 +10310,7 @@ More than n tries	Meer dan n pogingen
 More than one case (this OR that)? Work out each case, then add them	Meer dan één geval (dit OF dat)? Bereken elk geval en tel op
 More than one change: Repeated % Change	Meer dan één verandering: Herhaalde %-verandering
 More than one end	Meer dan één einde
+More than one fits: the closest is first	Er past er meer dan één: de beste eerst
 More than one is unknown	Er is meer dan één onbekend
 More than one letter	Meer dan één letter
 More than one start	Meer dan één begin

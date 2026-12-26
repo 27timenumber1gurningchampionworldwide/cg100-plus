@@ -454,6 +454,22 @@ CASES = [
  ('Gas Volume (24 dm3)', 'Volume of gas=480 cm3', {'Moles of gas': '0.0200 mol'}, dict(work=['=0.0200 mol'])),
  ('Moles', 'Moles=0.0250; Such ions=6', {'Moles of the ion': '0.150 mol'}, dict(work=['=0.15=0.150 mol'])),
  ('Reacting Mass, Yield', 'Moles of reactant=0.0250; Reactant in=1; Product in=6; Mr of product=CO2', {'Mass of product': '6.60 g'}, dict(work=['=6.6=6.60 g'])),
+ ('Precise Mr', 'Precise Mr=74.0368', {'Molecular formula': 'C3H6O2'}, dict(work=['=74.0368'], zero='Precise Mr', miss='', bad='Precise Mr=-74.0368')),
+ ('Precise Mr', 'Precise Mr=74.0368; Precise Ar of H=1.0078', {'Molecular formula': 'C3H6O2'}, {}),        # six H, each 0.000025 out
+ ('Precise Mr', 'Precise Mr=74.0374; Precise Ar of H=1.00794', {'Molecular formula': 'C3H6O2'}, {}),       # 36+6.04764+31.9898
+ ('Precise Mr', 'Precise Mr=74.037', {'Molecular formula': 'C3H6O2'}, {}),
+ ('Precise Mr', 'Precise Mr=142.1722', {'Molecular formula': 'C10H22'}, {}),
+ ('Precise Mr', 'Precise Mr=123.0320', {'Molecular formula': 'C6H5NO2'}, {}),
+ ('Precise Mr', 'Precise Mr=151.0633; Precise Ar of H=1.0078; Precise Ar of N=14.003; Precise Ar of O=15.995', {'Molecular formula': 'C8H9NO2'}, {}),
+ ('Precise Mr', 'Precise Mr=180.0423', {'Molecular formula': 'C9H8O4'}, {}),
+ ('Precise Mr', 'Precise Mr=342.1186; Precise Ar of H=1.00794', {'Molecular formula': 'C12H22O11'}, {}),       # 144+22.17468+175.9439; eleven O
+ ('Precise Mr', 'Precise Mr=43.9898', {'Molecular formula': 'CO2'}, {}),
+ ('Precise Mr', 'Precise Mr=28.0061', {'Molecular formula': 'N2'}, dict(bad='Precise Mr=63.9619')),       # (sulfur dioxide)
+ ('Precise Mr', 'Precise Mr=27.9949', {'Molecular formula': 'CO'}, dict(bad='Precise Mr=64.0080')),       # (chloroethane)
+ ('Precise Mr', 'Precise Mr=17.0265', {'Molecular formula': 'NH3'}, dict(bad='Precise Mr=33.9877')),      # (hydrogen sulfide)
+ ('Precise Mr', 'Precise Mr=62.9956', {'Molecular formula': 'HNO3'}, dict(bad='Precise Mr=78.0236')),     # (a chloropropane)
+ ('Precise Mr', 'Precise Mr=60.0216; Precise Ar of O=15.9949', {'Molecular formula': 'C2H4O2'}, dict(work=['H=1.00794 here'])),
+ ('Precise Mr', 'Precise Mr=138.0652', {}, dict(work=['More than one fits', 'C3H10N2O4: ', 'C4H6N6: '])),        # 36+10.0794+28.0062+63.9796; 48+6.0470+84.0186=138.0656
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',

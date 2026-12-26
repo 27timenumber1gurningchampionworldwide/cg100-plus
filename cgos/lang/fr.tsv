@@ -7822,6 +7822,7 @@ H: more than the start's height	H : plus que la hauteur de départ
 H: the greatest height	H : la hauteur maximale
 H: the ones in the percentage	H : ceux du pourcentage
 H=%s m above where it lands	H=%s m au-dessus de l'arrivée
+H=1.00794 here: type the question's Ar	Ici H=1.00794 : tapez l'Ar de l'énoncé
 H=value or the printed form	H=valeur ou la forme donnée
 HA in the buffer	HA dans le tampon
 HA left=%s-%s=%s mol, A⁻=%s mol	HA restant=%s-%s=%s mol, A⁻=%s mol
@@ -10271,6 +10272,7 @@ More than n tries	Plus de n essais
 More than one case (this OR that)? Work out each case, then add them	Plus d'un cas (ceci OU cela) ? Calculez chaque cas, puis additionnez
 More than one change: Repeated % Change	Plus d'une variation : Variations en % répétées
 More than one end	Plus d'une arrivée
+More than one fits: the closest is first	Plusieurs : la plus proche d'abord
 More than one is unknown	Plus d'un est inconnu
 More than one letter	Plus d'une lettre
 More than one start	Plus d'un départ
