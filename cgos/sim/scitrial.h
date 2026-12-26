@@ -1,7 +1,7 @@
 /* The simulator's own subject: SIM_SCITRIAL=1 puts it in Chemistry's place. One of each kind of line that a board can have (src/sci.h, HOW TO ADD A
    BOARD), for tests/sciboardtest.py: what a course sees of it is known there, whatever the real subjects have. Included by sci.c */
-enum { TK_G = 1, TK_V };
-static sci_const_t const trial_k[] = { { TK_G, 0, 10 }, { TK_G, ON_OCR | ON_GOCR, 9.81 }, { TK_V, 0, 24 }, { TK_V, ON_EDX, 24.5 }, { TK_V, ON_GCSE, 25 },
+enum { TK_G = 1, TK_V, TK_W };
+static sci_const_t const trial_k[] = { { TK_G, 0, 10 }, { TK_G, ON_OCR | ON_GOCR, 9.81 }, { TK_V, 0, 24 }, { TK_V, ON_EDX, 24.5 }, { TK_V, ON_GCSE, 25 }, { TK_W, 0, 2 }, { TK_W, ON_EDX, NAN },
     { K_AR(29), ON_OCR, 64 }, { K_AR(17), ON_EDX | ON_OCR, 36 }, { K_LEAST, ON_EDX, 4 }, { K_WHOLE3, ON_OCR, 1 }, { 0 } };
 
 /* a name and its short one, the note, a constant, a unit, a default, a flag, a field's words, a row of one course */
@@ -41,7 +41,7 @@ static char const *const trial_page[] = { "#Bonds" FOR_OCR "#OCR's bonds", "C-H\
 static sci_field_t const trial_unit_f[] = { { 'a', "A mass", "a", trial_u, SF_POS }, { 'b', "Another", "b", trial_u, SF_POS, .unit = 1 }, { 'c', "Both", "c", trial_u, SF_POS } };
 static char const *const trial_unit_e[] = { "c=a+b", 0 };
 /* a value of the row's own, that the calc replaces by one worked out: the working writes that one */
-static sci_field_t const trial_set_f[] = { { 'w', "Constant", "w", SU_CONC, SF_DEF | SF_EXACT | SF_POS, .def = 2, .say = "w used: %s" }, { 'p', "Its power", "p", NULL, SF_EXACT }, { 'n', "How many", "n", NULL, SF_POS }, { 'z', "Product", "z", NULL, SF_POS } };
+static sci_field_t const trial_set_f[] = { { 'w', "Constant", "w", SU_CONC, SF_DEF | SF_EXACT | SF_POS, .k = TK_W, .say = "w used: %s" }, { 'p', "Its power", "p", NULL, SF_EXACT }, { 'n', "How many", "n", NULL, SF_POS }, { 'z', "Product", "z", NULL, SF_POS } };
 static char const *const trial_set_e[] = { "z=n*w", 0 };
 static bool trial_set(void) { if(sci_has('p')) sci_set('w', pow(10, sci_v('p'))); return sci_solve_eqs(); }
 static sci_field_t const trial_none[] = { { 0 } };

@@ -19,7 +19,7 @@ and each subject's own branch switches its boards on. `cgos/src/sci.h`, HOW TO A
 - AQA against main 8fc148bc, `aqa-same`: every form as it opens, 3416 filled-in cases with their results, 1595 words in the searches (Maths at AQA and at
   Edexcel, and in the subject), lists, tables, and the forms as data: 18533 comparisons of pixels and texts, 0 different. A simulator with one letter
   changed gives differences.
-- `scitest.py` 11374 of 11374 with the OS image; `sciboardtest.py` 214 of 214 (new). `scitabletest`, `v200subjtest`, `v200subjsearchtest`, `noparttest`,
+- `scitest.py` 11374 of 11374 with the OS image; `sciboardtest.py` 217 of 217 (new). `scitabletest`, `v200subjtest`, `v200subjsearchtest`, `noparttest`,
   `lettertest`, `edxsearchtest`, `v200langtest`, `v200langtexttest`, `critsubjectsfixtest`, `v200notefindtest`, `homesearchtest` are at their numbers in public.txt.
 - `latetest` found "pointers" that were small blocks already freed: the C library keeps those in a cache and doesn't overwrite them. The suite now runs its
   search for pointers without that cache.
