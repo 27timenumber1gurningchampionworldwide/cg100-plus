@@ -647,7 +647,7 @@ char const *fits_name(int fit)
 {
     static char const *const name[FIT_N] = {
         [FIT_WORK] = "Show Working", [FIT_FACTOR] = "Factorise", [FIT_EXPAND] = "Expand", [FIT_SOLVE0] = "Solve = 0", [FIT_SOLVE] = "Solve",
-        [FIT_TRIG] = "Trig Solve: From, To", [FIT_COMPSQ] = "Complete the Square", [FIT_DIFF] = "Differentiate", [FIT_INTEG] = "Integrate",
+        [FIT_TRIG] = "Trig Equation: From, To", [FIT_COMPSQ] = "Complete the Square", [FIT_DIFF] = "Differentiate", [FIT_INTEG] = "Integrate",
         [FIT_STATP] = "Stationary Points", [FIT_PARTF] = "Partial Fractions", [FIT_SIMPL] = "Simplify", [FIT_RFORM] = "R Form",
         [FIT_BINOM] = "Binomial Expansion", [FIT_LOGS] = "Combine Logs", [FIT_RATION] = "Rationalise", [FIT_SOLVEY] = "Solve for y",
         [FIT_IMPL] = "dy/dx", [FIT_CIRCLE] = "Centre and Radius", [FIT_DRAW] = "Draw", [FIT_PRIME] = "Prime Factors", [FIT_DECIMAL] = "Decimal", [FIT_EXACT] = "Exact Form",

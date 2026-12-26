@@ -46,8 +46,8 @@ D = lambda n: ' DOWN' * n
 
 # item 1: integrate(x sin 4x, x, 0, pi/2) typed as printed (SIN's bracket never closed)
 Q8 = '1 ' + S('integral') + ' EXE XTT SIN 4 XTT COMMA XTT COMMA 0 COMMA FRAC SHIFT 7 DOWN 2 RIGHT EXE'
-# NOV3FIX3: the "area" search opens Equation > Area (Curve, From, To, Line: x-axis), with the area lines under the answer
-Q8AREA = '1 ' + S('area') + ' EXE XTT SIN 4 XTT EXE 0 EXE FRAC SHIFT 7 DOWN 2 RIGHT EXE EXE EXE EXE'
+# NOV3FIX3: the "area" search opens Equation > Area (V210FIND: Curve, Line: x-axis, From, To), with the area lines under the answer
+Q8AREA = '1 ' + S('area') + ' EXE XTT SIN 4 XTT EXE EXE EXE 0 EXE FRAC SHIFT 7 DOWN 2 RIGHT EXE EXE'
 # item 2: Show That, Start = that integral (from the field's search), Target = -pi/8
 Q8ST = ('1 ' + S('show that') + ' EXE ' + S('integral') + ' EXE XTT SIN 4 XTT COMMA XTT COMMA 0 COMMA FRAC SHIFT 7 DOWN 2 RIGHT EXE '
         'MINUS FRAC SHIFT 7 DOWN 8 RIGHT EXE EXE')

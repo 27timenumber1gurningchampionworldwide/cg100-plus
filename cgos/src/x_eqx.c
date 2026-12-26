@@ -435,7 +435,7 @@ static form_t const sforms[XS_N] = {
         { "or where y=", F_NUM, D_NONE, 1, "Told y and not x: the point\nwhere the curve has this y", "(if no x)" } } },      /* V200AQAMATHS */
     [XS_AREA] = { "Area Between", "Area Between", 5, (field_t const[]){
         { "Curve y=", F_EXPR, D_NONE, 0, "Curve: its equation as printed", NULL },
-        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge", "x-axis|y=" },
+        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To", "x-axis|y=|Through curve at From and To" },
         { "Line y=", F_EXPR, D_NONE, 1, "Line y=: the line, e.g. 2x+1\n(for Line: y= only)", "(for Line: y=)" },
         { "From=", F_NUM, D_NONE, 1, "From, To: the x values at the\nends (empty: where they meet)", "(empty: where they meet)" },
         { "To=", F_NUM, D_NONE, 1, NULL, "(empty: where they meet)" } } },
@@ -2039,7 +2039,7 @@ static form_t const eforms[] = {
         YGIVEN } },
     [XS_AREA] = { "Area Between", "Area Between", 6, (field_t const[]){
         { "Curve y=", F_EXPR, D_NONE, 0, "Curve: its equation as printed", NULL },
-        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge", "x-axis|y=" },
+        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To", "x-axis|y=|Through curve at From and To" },
         { "Line y=", F_EXPR, D_NONE, 1, "Line y=: the line, e.g. 2x+1\n(for Line: y= only)", "(for Line: y=)" },
         { "Line 2 y=", F_EXPR, D_NONE, 1, "Line 2: when two lines and the\ncurve bound the region", "(empty: one line)" },
         { "From=", F_NUM, D_NONE, 1, "From, To: the x values at the\nends (empty: where they meet)", "(empty: where they meet)" },
@@ -2678,7 +2678,8 @@ static bool idle_row(int i)
     char const *t = xs_field_tag(solve_t, i, ch[which]), *own = form->f[i].tag;
     if(t && !strcmp(t, "(not used)")) return true;
     if(!own) return false;                      /* by the row's own words: the two boards' forms have them at different places */
-    if(!strcmp(own, "(Iteration only)") || !strcmp(own, "(for Line: y=)")) return !ch[which][i - 1];
+    if(!strcmp(own, "(for Line: y=)")) return ch[which][i - 1] != 1;      /* (V210FIND: nor Through curve) */
+    if(!strcmp(own, "(Iteration only)")) return !ch[which][i - 1];
     return (!strcmp(own, "(tow bar only)") && ch[which][0] != 2) || (!strcmp(own, "(slope only)") && ch[which][0] != 3);
 }
 static bool selectable(int i) { return i >= form->nf || (form->f[i].kind != F_HEAD && form->f[i].kind != F_GIVEN && !idle_row(i)); }
@@ -2906,9 +2907,9 @@ static expr_t *show(cx a)
     extern bool cas_show_paren;
     bool was_paren = cas_show_paren;
     if(which >= X_ISUB) cas_show_paren = true;     /* HOMES4: (2, 3), not braces */
-    cas_show_posfirst = which == X_SHOW || which == X_AREA || (which == X_SOLVE && solve_t >= XS_MDIM && solve_t <= XS_MSAY) || (which == X_SOLVE && solve_t == XS_RATES && board()->edx);     /* NOV3FIX3: Area=π-2 */
+    cas_show_posfirst = which == X_SHOW || which == X_AREA || (which == X_SOLVE && solve_t == XS_AREA) || (which == X_SOLVE && solve_t >= XS_MDIM && solve_t <= XS_MSAY) || (which == X_SOLVE && solve_t == XS_RATES && board()->edx);     /* NOV3FIX3: Area=π-2 */
     bool was_asis = cas_show_asis;
-    if(which == X_AREA) cas_show_asis = true;      /* NOV3FIX3: 32ln 2-33/2, as the Working ends (not over one denominator) */           /* PFIX1: Show That's lines lead with a positive term: 21-θ, 60/(r-r²) */
+    if(which == X_AREA || (which == X_SOLVE && solve_t == XS_AREA)) cas_show_asis = true;      /* NOV3FIX3: 32ln 2-33/2, as the Working ends (not over one denominator) */           /* PFIX1: Show That's lines lead with a positive term: 21-θ, 60/(r-r²) */
     cas_show_work = which == X_SHOW || which == X_VERIFY || which == X_INDUCT || which == X_TRANSF;
     extern bool cas_show_tidy;
     cas_show_tidy = true;                          /* UX9 */
@@ -3829,7 +3830,17 @@ static bool solve_execute(void)
         cursor_t c = { work_q, 0 };
         int k = 0;                          /* (the first given that is filled in) */
         while(k < form->nf && !fv[k]) k++;
-        if(k < form->nf) { m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name); m2_insert_expr(&c, fv[k]); }
+        if(solve_t == XS_SUVAT || solve_t == XS_TRIANGLE)       /* V210FIND: these name every value given, as the Formula Solver's did */
+            for(bool first = true; k < form->nf; k++) {
+                if(!fv[k]) continue;
+                if(!first) m2_insert_string(&c, ", ");
+                first = false;
+                m2_insert_string(&c, form->f[k].name);
+                m2_insert_expr(&c, fv[k]);
+                char const *u = unit_of(&form->f[k]);
+                if(u && !strcmp(u, DEG)) m2_insert_string(&c, DEG);
+            }
+        else if(k < form->nf) { m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name); m2_insert_expr(&c, fv[k]); }
         else m2_insert_string(&c, form->title);
     }
     return true;
@@ -5896,9 +5907,9 @@ bool xq_run(int k, void (*behind)(void))
 {
     LATE(solve);
     static int last_c, last_n, last_d;
-    if(k == 0) return run_form(X_TRIG);
+    if(k == 0) return xq_solve_only(XS_TRIG);     /* V210FIND: Solve a Question's form, which does all of it and shows a part (a) too: one Trig Equation, */
     if(k == 4) return run_form(X_LINES);           /* NOV2FIX3 */
-    if(k == 5) return run_form(X_AREA);            /* NOV3FIX3 */
+    if(k == 5) return xq_solve_only(XS_AREA);     /* one Area Between, */
     if(k == 1) return run_form(X_SIMULT);
     if(k == 2) {
         static popitem_t const it[2] = { { "Through 3 Points", NULL, 0 }, { "From its Equation", NULL, 0 } };
@@ -6047,30 +6058,15 @@ bool xq_lines_form(void)                /* NOV2FIX3: from search (closest, midpo
     return home;
 }
 
-bool xq_area_form(void)                 /* NOV3FIX3: from search (area, shaded, region, enclosed) */
-{
-    LATE(solve);
-    pasted = NULL;
-    bool home = run_form(X_AREA);
-    pasted = NULL;
-    return home;
-}
-
-bool xq_trig_form(void)                 /* NOV3FIX1: from search (solve, trig, interval, sin ...) */
-{
-    LATE(solve);
-    pasted = NULL;
-    bool home = run_form(X_TRIG);
-    pasted = NULL;
-    return home;
-}
-
+static expr_t const *fill_first;        /* what the first field of a question starts with */
 bool xq_trig_with(expr_t const *e)      /* V210FIND: from Calculate's TOOLS: this equation, From and To still to type */
 {
     LATE(solve);
-    for(int k = 0; k < MAXF; k++) { m2_free(fx[X_TRIG][k]); fx[X_TRIG][k] = NULL; }
-    fx[X_TRIG][0] = m2_copy(e, NULL, 0);
-    return xq_trig_form();
+    solve_t = -1;                       /* (the last question's fields are not this one's) */
+    fill_first = e;
+    bool const home = xq_solve_only(XS_TRIG);
+    fill_first = NULL;
+    return home;
 }
 
 /* V1SOLVE: Solve a Question. Its type picked by the question's words (catalog_solve_pick), then its setup;
@@ -6109,6 +6105,7 @@ static bool solve_form(int t)
             carried[k] = fx[X_SOLVE][k];
             if(t == XS_AREA && !strcmp(key, "line")) ch[X_SOLVE][1] = 1;      /* Line: y= */
         }
+        if(fill_first) { m2_free(fx[X_SOLVE][0]); fx[X_SOLVE][0] = m2_copy(fill_first, NULL, 0); carried[0] = NULL; }
     }
     pasted = NULL;
     bool home = run_form(X_SOLVE);

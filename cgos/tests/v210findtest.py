@@ -19,7 +19,7 @@ SYM = 'CATALOG UP EXE UP EXE'
 NAMED = {}
 for a, b in {'LT': SYM + ' DOWN' * 5 + ' EXE', 'GT': SYM + ' DOWN' * 6 + ' EXE', 'LB': 'CATALOG UP OK UP OK 3', 'RB': 'CATALOG UP OK UP OK 4', 'I': 'SHIFT 9'}.items(): NAMED[a] = b
 K['['], K[']'] = 'SHIFT 4', 'SHIFT 5'
-NAME = {'Fa': 'Factorise', 'Ex': 'Expand', 'S0': 'Solve = 0', 'So': 'Solve', 'Tr': 'Trig Solve: From, To', 'Cs': 'Complete the Square', 'Di': 'Differentiate', 'In': 'Integrate', 'Sp': 'Stationary Points', 'Pf': 'Partial Fractions', 'Si': 'Simplify', 'Rf': 'R Form', 'Bi': 'Binomial Expansion', 'Lo': 'Combine Logs', 'Ra': 'Rationalise', 'Sy': 'Solve for y', 'Im': 'dy/dx', 'Ci': 'Centre and Radius', 'Dr': 'Draw', 'Pr': 'Prime Factors', 'De': 'Decimal', 'Xf': 'Exact Form', 'Mi': 'Mixed Number', 'Sf': 'Standard Form', 'dt': 'Determinant', 'iv': 'Inverse', 'tp': 'Transpose', 'mg': 'Magnitude', 'uv': 'Unit Vector', 'me': 'Mean', 'sd': 'Standard Deviation', 'md': 'Median', 'su': 'Sum', 'mo': 'Modulus', 'ar': 'Argument', 'co': 'Conjugate', 'wk': 'Show Working'}
+NAME = {'Fa': 'Factorise', 'Ex': 'Expand', 'S0': 'Solve = 0', 'So': 'Solve', 'Tr': 'Trig Equation: From, To', 'Cs': 'Complete the Square', 'Di': 'Differentiate', 'In': 'Integrate', 'Sp': 'Stationary Points', 'Pf': 'Partial Fractions', 'Si': 'Simplify', 'Rf': 'R Form', 'Bi': 'Binomial Expansion', 'Lo': 'Combine Logs', 'Ra': 'Rationalise', 'Sy': 'Solve for y', 'Im': 'dy/dx', 'Ci': 'Centre and Radius', 'Dr': 'Draw', 'Pr': 'Prime Factors', 'De': 'Decimal', 'Xf': 'Exact Form', 'Mi': 'Mixed Number', 'Sf': 'Standard Form', 'dt': 'Determinant', 'iv': 'Inverse', 'tp': 'Transpose', 'mg': 'Magnitude', 'uv': 'Unit Vector', 'me': 'Mean', 'sd': 'Standard Deviation', 'md': 'Median', 'su': 'Sum', 'mo': 'Modulus', 'ar': 'Argument', 'co': 'Conjugate', 'wk': 'Show Working'}
 WORDS = {v: k for k, v in NAME.items()}
 # (typed, the rows; ';' at the end: it is an answer, TOOLS with the line empty; abi: Complex Mode a+bi)
 ROWS = [
@@ -258,5 +258,27 @@ if __name__ == '__main__':
         for k, d in (('sx)', 3), ('x²-4x-12', 4), ('2x+3=11', 1), ("x²+'Y²=25", 2), ("x²+'Y²=400", 2), ('3x+100', 3), ('/1_x(x+1)', 3)):
             seen = ink(play(k + '#' + '_' * d + ';')[3])
             check('Draw %s: seen on the graph' % k, seen > 180, seen)
+        # One entry for each job: the search from HOME lists it once, and Equation's row and the Formula Solver's are the same form
+        S = '{HOME}{CATALOG}'
+        def listed(q): return [x.split('  ')[0] for x in play1(S + '"%s"' % q)[1:]]
+        for q, name in (('area', 'Area Between'), ('area between', 'Area Between'), ('shaded region', 'Area Between'), ('trig', 'Trig Equation'),
+                        ('solve sin', 'Trig Equation'), ('trig equation', 'Trig Equation'), ('trigsolve', 'Trig Equation'),
+                        ('differential equation', 'Differential Equation'), ('separate variables', 'Differential Equation'),
+                        ('suvat', 'Constant Acceleration'), ('constant acceleration', 'Constant Acceleration')):
+            t = listed(q)
+            check('search %s: %s, once' % (q, name), t.count(name) == 1 and not {'Trig Solve', 'Area'} & set(t), t)
+        for k, name, field in (('{HOME}2___;', 'Trig Equation', 'Show it is:'), ('{HOME}2||;', 'Area Between', 'Line:'),
+                               ('{HOME}2#11', 'Constant Acceleration', 'Accuracy:'), ('{HOME}2#33', 'Triangle', 'C=')):
+            t = play1(k)
+            check('%s: the form of Solve a Question' % name, t[0] == name and field in t, t)
+        # what the old forms could do: the flat line through the curve, one end empty, ln 4 kept, roots in radians as numbers, every value given
+        A, T = S + '"area";', S + '"trig";'
+        for k, want in ((A + 'tx{SQUARE}~', 'Area Between'), (A + 't{SQUARE}x;;__;{MINUS}{SHIFT 7}/4>;{SHIFT 7}/4>;;', 'Rectangle: ('), (A + 'x;;__;0;1;;', 'Not one height at From and To'),
+                        (A + 'x;;__;;;;', 'Fill in From and To'), (A + 'x²;;_;x+2;_2;;', 'So From = -1'), (A + 'ex>;;_;6-ex/2>>;0;l4);;', '6ln(4)-5'),
+                        (A + '(2x-8)lx;;;1;4;;', '32ln(2)-(33)÷(2)'), (T + '5cx)=2;0;2{SHIFT 7};;;', '5.123905826'), (T + '2sx)=1;0;2{SHIFT 7};;;', '(5π)÷(6)'),
+                        ('{HOME}2#11;20;0;_9.8;;{NEXTTAB}#;', 'u=20, v=0, t=9'), ('{HOME}2#33;5;6;_50;{NEXTTAB}#;', 'b=5, c=6, B=50°')):
+            t = play1(k)
+            check('%s: %s' % (k.replace(S, ''), want), any(want in x for x in t), t)
+        check('Through curve: EXE goes past Line y=', '0' == (lambda t: t[t.index('From=') + 1])(play1(A + 'x;;__;0;')), '')
     print('passed %d of %d' % (good, total))
     sys.exit(good != total)

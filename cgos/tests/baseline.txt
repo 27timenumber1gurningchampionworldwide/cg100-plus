@@ -24,7 +24,7 @@ listtest 632 632
 cplxtest 2578 2578
 gt4test 109 109
 worktest 87 87
-tpl1test 144 144
+tpl1test 147 147
 gt5test 28 28
 statvartest 84 84
 notestest 97 97
@@ -264,4 +264,4 @@ critgraphfixtest 572 572
 v200eqfasttest 310 310
 v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
-v210findtest 791 791
+v210findtest 818 818

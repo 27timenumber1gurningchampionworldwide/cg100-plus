@@ -61,8 +61,8 @@ static char const *solve_text(int t, int k)
 char const *xq_solve_name(int t) { return solve_text(t, 0); }
 char const *xq_solve_title(int t) { return solve_text(t, 1); }
 
-static char const *const type_name[XQ_NTYPES] = { "Trig Solve", "Simultaneous (Curves)", "Circle", "Numerical Methods",
-    "Lines and Points", "Area", "Differential Equation" };     /* NOV3FIX3: Area */     /* NOV2FIX3: Lines and Points before DE (DE stays last: UP from Simultaneous) */
+static char const *const type_name[XQ_NTYPES] = { "Trig Equation", "Simultaneous (Curves)", "Circle", "Numerical Methods",
+    "Lines and Points", "Area Between", "Differential Equation" };     /* NOV3FIX3: Area */     /* NOV2FIX3: Lines and Points before DE (DE stays last: UP from Simultaneous) */
 char const *xq_type_name(int k) { return type_name[k]; }
 
 /* V110POLISH: their pictures, drawn as Casio's next to them (tools/mkxqicons.py: its letters, its blues, its

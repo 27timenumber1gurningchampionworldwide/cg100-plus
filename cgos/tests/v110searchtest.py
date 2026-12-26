@@ -77,7 +77,7 @@ Q = [
     ('simultaneous', None, 'Simultaneous  Equation', ['Number of Unknowns?']),
     ('polynomial', None, 'Polynomial  Equation', ['Degree of Polynomial?']),
     ('solver', None, 'Solver  Equation', ['Eq:']),
-    ('differential equation', None, 'Differential Equation  Equation', ['First Order', 'Second Order']),
+    ('differential equation', None, 'Differential Equation  Question', ['Rate:', 'When x=']),
     ('formula', None, 'Formula Solver  Equation TOOLS', ['Mechanics', 'Pure']),
     ('free body', None, 'Free Body  Formula Solver', ['+ Force']),
     ('r form', None, 'R Form  Calculate TOOLS', ['R Form', 'Best fit']),
@@ -89,7 +89,7 @@ Q = [
     ('conditional probability', None, 'Conditional Probability  Question', ['Two Events A, B']),
     ('integration by parts', None, 'By Parts  Integration', ['By Parts', 'u=']),
     ('binomial expansion', None, 'Binomial  Expansions', ['Binomial Expansion', 'Bracket=']),
-    ('area', None, 'Area  Equation', ['Curve y=']),
+    ('area', None, 'Area Between  Question', ['Curve y=']),
     ('stationary points', None, 'Stationary Points  Question', ['Stationary Points', 'Curve y=']),   # V200PAPERS: the question form before a command to type
     # V200AQAMATHS: the two tests that show the hypotheses, the p-value and the conclusion before Statistics' own menu
     ('hypothesis test', None, 'Binomial Hypothesis Test', ['Binomial Test', 'n=']),
@@ -123,10 +123,10 @@ Q = [
     # AQA's short forms
     ('sd', None, 'Mean, SD, quartiles  1-Variable', ['List 1']),
     ('hcf', None, 'GCD(,)  GCD', ['GCD(']),
-    ('sohcahtoa', None, 'Trig Solve  Equation', ['Trig Solve']),
+    ('sohcahtoa', None, 'Trig Equation  Question', ['Trig Equation']),
     ('pmf', None, 'Discrete  Distribution', ['Discrete (Table)']),
     ('mean', None, 'Mean, SD, quartiles  1-Variable', ['List 1']),
-    ('trigonometry', None, 'Trig Solve  Equation', ['Trig Solve']),
+    ('trigonometry', None, 'Trig Equation  Question', ['Trig Equation']),
     # misspelt
     ('iorn', None, 'Iron (Fe, 26)  Periodic Table', ['26 Fe']),
     ('stastics', None, 'Statistics', ['List 1']),

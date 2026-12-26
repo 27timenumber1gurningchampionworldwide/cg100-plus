@@ -652,11 +652,12 @@ static bool t_area(A, uint8_t const *ch)
         line("x is in radians", false);
     }
     if(line_y && !a[2][0]) return fail("Missing Value", "Fill in Line y=", 2);
-    if(!a[3][0] != !a[4][0]) return fail("Missing Value", "Fill in both From and To, or neither", a[3][0] ? 4 : 3);
+    if(ch[1] == 2 && !a[3][0]) return fail("Missing Value", "Fill in From and To", 3);
+    if(!line_y && !a[3][0] != !a[4][0]) return fail("Missing Value", "Fill in both From and To, or neither", a[3][0] ? 4 : 3);
     char lo[200], hi[200];
     snprintf(lo, sizeof lo, "%s", a[3]);
     snprintf(hi, sizeof hi, "%s", a[4]);
-    if(!a[3][0]) {
+    if(!a[3][0] && !a[4][0]) {
         char c[500];
         snprintf(c, sizeof c, "solve(%s=%s)", a[0], line_y ? a[2] : "0");
         if(!cmd(c, 0)) return false;
@@ -683,10 +684,15 @@ static bool t_area(A, uint8_t const *ch)
     }
     if(!cas_ready()) return false;
     bool ok = true;
-    cx f = parse(a[0], 0, &ok), g = line_y ? parse(a[2], 2, &ok) : 0, L = parse(lo, 3, &ok), H = parse(hi, 4, &ok);
+    cx f = parse(a[0], 0, &ok), g = line_y ? parse(a[2], 2, &ok) : 0;
+    cx L = lo[0] ? parse(lo, 3, &ok) : 0, H = hi[0] ? parse(hi, 4, &ok) : 0;        /* (V210FIND: one end empty, Line y=: cas_area_region finds where they meet) */
     if(!ok) return false;
+    int ln_l = 0, ln_h = 0, used = 0;                   /* ln 4 stays as typed (not 2ln 2): the answer 6ln 4 - 5 */
+    if(sscanf(lo, "ln(%d)%n", &ln_l, &used) == 1 && !lo[used] && ln_l > 1) L = c_fn_raw(F_LN, c_int(ln_l));
+    used = 0;
+    if(sscanf(hi, "ln(%d)%n", &ln_h, &used) == 1 && !hi[used] && ln_h > 1) H = c_fn_raw(F_LN, c_int(ln_h));
     cas_area_wanted = true;
-    cx r = cas_area_region(f, S_X, L, H, line_y ? 1 : 0, g);
+    cx r = cas_area_region(f, S_X, L, H, ch[1], g);
     cas_area_wanted = false;
     if(!r || cas_error) return fail("Math ERROR", cas_area_why ? cas_area_why : "No exact integral found", -1);
     head("Area: integrate");
@@ -710,10 +716,17 @@ static void roots_row(char const *l, char const *x, cx r)
     for(int i = 0; i < m; i++) {
         expr_t *v = m2_new(NULL, 0, false);
         if(!v) break;
-        cas_show(c_type(r) == C_LIST ? c_arg(r, i) : r, v);
+        cx ri = c_type(r) == C_LIST ? c_arg(r, i) : r;
+        cas_show(ri, v);
         char t1[120], t2[60];
         m2_to_linear(e, t1, sizeof t1);
         m2_to_linear(v, t2, sizeof t2);
+        if(strstr(t2, "sin") || strstr(t2, "cos") || strstr(t2, "tan")) {      /* V210FIND: 1.107148718, not (pi-arcsin(4/5))/2: what the range in radians asks for (the Working keeps the exact line) */
+            cx d = cas_to_decimal(ri);
+            expr_t *w = d && !cas_error ? m2_new(NULL, 0, false) : NULL;
+            cas_error = 0;
+            if(w) { m2_free(v); v = w; cas_show(d, v); m2_to_linear(v, t2, sizeof t2); }
+        }
         if(i && strlen(t1) + strlen(t2) + 2 > 18) {   /* a new row when the next would not fit: every root in view */
             m2_insert_string(&c, ",");
             S->shown(NULL, e);

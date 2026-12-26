@@ -66,7 +66,7 @@ inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 15 0 3
 latetest 2035 0 446
-lettertest 3264 542 233 image
+lettertest 3256 550 219 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
@@ -135,7 +135,7 @@ theme2test 396 60 34 image counter
 themetest 863 0 40
 titletest 40 0 2
 toktest 520 27 27 image
-tpl1test 95 49 2 image
+tpl1test 97 50 2 image
 unlztest 132 0 32
 ux2test 37 97 10 image
 ux6test 941 32 19 image
@@ -261,7 +261,7 @@ v200usbtest 0 158 0 emulator
 v200uxsearchtest 21 0 65
 v200uxtasktest 97 3 3 image
 v210cg50test 0 0 0 image loader emulator
-v210findtest 791 0 15
+v210findtest 818 0 17
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1
