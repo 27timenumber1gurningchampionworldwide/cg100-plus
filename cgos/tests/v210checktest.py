@@ -89,7 +89,7 @@ def run(k, vanilla=False):
     return p.returncode, ' | '.join(decode(m) for m in re.findall(r'^(?:TEXT|MATH|FIELD) -?\d+ -?\d+ (.*)$', part, re.M))
 flat = lambda s: re.sub(r'\s+', '', s)
 OPEN = '{CATALOG}"CHECK MY WORKING";'
-UP4 = '#||||'                                # Calculate's TOOLS, from the bottom: Help, Show That, R Form, this
+UP3 = '#|||'                                 # Calculate's TOOLS, from the bottom: Show That, R Form, this
 SCREENS = [
     ('the form', OPEN, ['Check My Working', 'Line 1:', 'Line 2:', 'Line 2 is:', 'The next line'], ['From=']),
     ('a lost root', OPEN + 'x²=5x;x=5;$', ["Doesn't follow", 'x=0 is lost: it fits only line 1', 'Divided by x, but x can be 0'], []),
@@ -105,12 +105,12 @@ SCREENS = [
     ('an inequality', OPEN + "3-x{CATALOG UP EXE UP EXE DOWN DOWN DOWN DOWN DOWN EXE}1;x{CATALOG UP EXE UP EXE DOWN DOWN DOWN DOWN DOWN EXE}2;$", ["Doesn't follow", 'Turn the sign round'], []),
     ('letters found, as Identity Check did', OPEN + "x²+8x+10;(x+'A)²+'B;$", ['An identity when', 'a=4', 'b=-6'], ["Doesn't"]),
     ('nothing typed', OPEN + '$', ['Missing Value'], []),
-    ('TOOLS has it', '1' + UP4, ['Check My Working', 'Show That', 'R Form'], []),
-    ('TOOLS: the last two lines are in it', '1x²=5x;x=5' + UP4 + ';', ['Line 1:', 'x²=5x', 'x=5'], ['?']),
-    ('TOOLS: and one EXE checks them', '1x²=5x;x=5' + UP4 + ';;', ["Doesn't follow", 'x=0 is lost'], []),
-    ('TOOLS: both calculated', '1x²=5x;x=5;' + UP4 + ';;', ["Doesn't follow", 'x=0 is lost'], []),
-    ('TOOLS: one line: the other is to type', '1(x+3)²' + UP4 + ';', ['(x+3)²', '?'], []),
-    ('TOOLS: a sum and an equation are no two lines', '12x+1;x=5' + UP4 + ';', ['x=5', '?'], ['2x+1']),
+    ('TOOLS has it', '1' + UP3, ['Check My Working', 'Show That', 'R Form'], []),
+    ('TOOLS: the last two lines are in it', '1x²=5x;x=5' + UP3 + ';', ['Line 1:', 'x²=5x', 'x=5'], ['?']),
+    ('TOOLS: and one EXE checks them', '1x²=5x;x=5' + UP3 + ';;', ["Doesn't follow", 'x=0 is lost'], []),
+    ('TOOLS: both calculated', '1x²=5x;x=5;' + UP3 + ';;', ["Doesn't follow", 'x=0 is lost'], []),
+    ('TOOLS: one line: the other is to type', '1(x+3)²' + UP3 + ';', ['(x+3)²', '?'], []),
+    ('TOOLS: a sum and an equation are no two lines', '12x+1;x=5' + UP3 + ';', ['x=5', '?'], ['2x+1']),
 ]
 for q in ('check my working', 'check working', 'does this follow', 'identity check', 'where is my mistake', 'verify', 'is my working correct'):
     SCREENS.append(('words: ' + q, '{CATALOG}"%s"' % q.upper(), ['Check My Working'], []))

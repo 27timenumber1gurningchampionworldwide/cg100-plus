@@ -242,7 +242,7 @@ if __name__ == '__main__':
         Q = 'x²-5x+6'
         # the usual rows: their number keys, one key up from the first new row is their last one, and their own title
         check('1 is still m×n', play1(Q + '#1') == play1('2x#1') or 'Dimension m×n' in play1(Q + '#1'), play1(Q + '#1')[-6:])
-        check('UP from the first: the last row', 'CG100+ Help' in play1(Q + '#|') and 'Tools' in play1(Q + '#|'), play1(Q + '#|'))
+        check('UP from the first: the last row', 'Show That' in play1(Q + '#|') and 'Tools' in play1(Q + '#|'), play1(Q + '#|'))
         check('DOWN to the usual ones: Tools', 'Tools' not in play1(Q + '#____') and 'Tools' in play1(Q + '#_____'))
         check('an empty line without an answer: the usual rows', 'Tools' in play1('#') and rows('') == [])
         # + off: Casio's own popup
