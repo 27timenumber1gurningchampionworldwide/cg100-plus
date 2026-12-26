@@ -61,7 +61,14 @@ The shades of the colour names and the numbers of the keys were read from NumWor
 
 ## Size
 
-Against main built the same way: the core 3,784 bytes more (1,940,168), CGPYTHON.CGP 6,312 more (215,224; NumWorks' two modules, numpy's words, the hooks), and CGNUMPY.CGP is 45,116. HOME and Calculate run none of it.
+Against main built the same way: the core 3,784 bytes more, CGPYTHON.CGP 6,312 more (NumWorks' two modules, numpy's words, the hooks), and CGNUMPY.CGP is 45,152. After the last merge of main (8317e3a4f) the core is 1,951,956. HOME and Calculate run none of it.
+
+## The last run
+
+**Full run not done, waits for 2.0.0** (note of 26 Dec). An earlier `run.sh --touched`, before the last merge of main, had four suites to mend: two printed their score in a form score.py can't read
+(v210numpytest, v210numpyemutest), critpythonfixtest counted CATALOG's lists from the end, and v200selftestemu's build with faults had no numpy in it. latetest never opened numpy either: now it does.
+After that merge and the four builds, 19 suites run by name are all at baseline: those four, latetest, partstest, noparttest, groupstest, packstest, opt1test, v200selftest, v200langtest,
+v200readingtest, critpythonemutest, py129test, py129libtest, py129safetest, pycmptest, v101pythontest. main has moved on since: merge it and build again before landing.
 
 ## What to know
 
