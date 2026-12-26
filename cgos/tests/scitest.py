@@ -72,7 +72,7 @@ if WANT: jobs = [j for j in jobs if j[0] == WANT and j[2] != 'AQA']
 if only: jobs = [j for j in jobs if only[0] in j[1][0] or only[0] in j[1][3].get('paper', '')]
 
 def tried(f, mine):                             # the options that cases use: {row: {option}}, and those that none does
-    seen = {i: set() for i, x in enumerate(f['f']) if x['opts']}
+    seen = {i: set() for i, x in enumerate(f['f']) if x['opts'] and not x['flags'] & sciplay.HIDE}      # (hidden: another board's)
     for c in mine:
         v = {}
         for a, b in values(c[1]):       # (the field that sciplay takes)
