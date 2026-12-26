@@ -88,6 +88,11 @@ got, lines, _, _ = play('Trial Set', [('Its power', '3'), ('How many', '2.00')],
 check('sci_set on a row with a value of its own: the working writes the new one', got == {'Product': '2000'} and any('=2.00x1000' in l for l in lines) and not any('used' in l for l in lines), '-> %s %s' % (got, lines))
 got, lines, _, _ = play('Trial Set', [('Constant', '5'), ('How many', '2.00')], subject='Chemistry')
 check('... and without it the typed one', float(got.get('Product', 0)) == 10 and any('=2.00x5' in l for l in lines) and 'w used: 5' in lines, '-> %s %s' % (got, lines))
+edx = lambda *v: play('Trial Set', v, subject='Chemistry', board='Edexcel')
+row = last(path(at['Edexcel']['Trial Set']), 'Edexcel')
+check("a constant that isn't on the board's sheet: its row starts empty", not any('nan' in t.lower() or re.fullmatch('2(\\.0*)?', t) for t in row), '-> %s' % row)
+check('... nothing is worked out without it', not edx(('How many', '2.00'))[0] and edx(('How many', '2.00'))[2], '-> %s' % (edx(('How many', '2.00')),))
+check('... and it is with it', float(edx(('Constant', '5'), ('How many', '2.00'))[0].get('Product', 0)) == 10, '-> %s' % (edx(('Constant', '5'), ('How many', '2.00')),))
 ten = [[str(i), '1'] for i in range(1, 11)]
 same('a table of 10 rows where it has 26', play('Trial Grid', (), ten, subject='Chemistry', board='OCR')[0], {'Lines': '10', 'Sum of x': '55'})
 same('... and of 5 where it has 5', play('Trial Grid', (), ten[:5], subject='Chemistry', board='Edexcel')[0], {'Rows': '5', 'Sum of x': '15'})

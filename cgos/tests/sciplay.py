@@ -125,7 +125,7 @@ def play(name, values=(), grid=None, acc=0, subject=None, run=True, start=None, 
     """the form's result: ({answer: 'value unit'}, [working], error text, keys)"""
     f = form(name, subject, board)
     keys = list(start) if start is not None else path(f)
-    opt = [int(x['d']) for x in f['f']]
+    opt = [int(x['d']) if x['opts'] else 0 for x in f['f']]
     line, gr = 0, 0
     let = []
     if f['grid']:
