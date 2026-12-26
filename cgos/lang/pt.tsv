@@ -2446,7 +2446,7 @@ A straight line in x and y	Uma reta em x e y
 A straight line in x and y, e.g. 5x+3y=15	Uma reta em x e y, p. ex. 5x+3y=15
 A straight line, gradient log b	Uma reta de declive log b
 A straight line, gradient n	Uma reta de declive n
-A stretch	Um esticamento
+A stretch	Uma dilatação
 A string goes slack when T=0	Uma corda fica frouxa quando T=0
 A string is accepted if the machine is in an accepting state (two circles) when the input ends	Uma cadeia é aceite se a máquina está num estado de aceitação (dois círculos) quando a entrada acaba
 A string is longer than the depth	Uma corda é maior do que a profundidade
@@ -10954,7 +10954,7 @@ No stationary points: a hyperbola in two pieces, one each side of the vertical a
 No steps for these numbers: the	Sem passos para estes números: os
 No straight line does this	Nenhuma reta faz isto
 No strategy is dominated	Nenhuma estratégia é dominada
-No stretch and translation\ntakes one to the other	Nenhum esticamento e translação\nleva de uma à outra
+No stretch and translation\ntakes one to the other	Nenhuma dilatação e translação\nleva de uma à outra
 No such angle: check the values	Não há tal ângulo: verifique os valores
 No such force: check Motion	Não há tal força: verifique Movimento
 No such line	Não há tal reta
@@ -14693,7 +14693,7 @@ Stratified: each group has the same share of the sample as of everyone; inside a
 Stratified: each group sampled in proportion to its size	Estratificada: cada grupo amostrado na proporção do seu tamanho
 Stratified: the same groups, but each in proportion to its size, and picked at random	Estratificada: os mesmos grupos, mas cada um em proporção ao tamanho, e tirados ao acaso
 Stress	Tensão (esforço)
-Stretch	Esticamento
+Stretch	Dilatação
 Stretch (x)	Dilatação (x)
 Stretch (x), Stretch (y)	Dilatação (x), dilatação (y)
 Stretch (x), Translation	Dilatação (x), translação
@@ -14702,17 +14702,17 @@ Stretch (y), Translation	Dilatação (y), translação
 Stretch along x	Dilatação segundo x
 Stretch along y	Dilatação segundo y
 Stretch parallel to the %s-axis,	Dilatação paralela ao eixo dos %s,
-Stretch parallel to the x-axis	Esticamento paralelo ao eixo x
+Stretch parallel to the x-axis	Dilatação paralela ao eixo x
 Stretch parallel to the x-axis, scale factor	Dilatação paralela ao eixo x, de fator
-Stretch parallel to the x-axis, scale factor %s	Esticamento paralelo ao eixo x, fator %s
-Stretch parallel to the y-axis	Esticamento paralelo ao eixo y
+Stretch parallel to the x-axis, scale factor %s	Dilatação paralela ao eixo x, fator %s
+Stretch parallel to the y-axis	Dilatação paralela ao eixo y
 Stretch parallel to the y-axis, scale factor	Dilatação paralela ao eixo y, de fator
-Stretch parallel to the y-axis, scale factor %s	Esticamento paralelo ao eixo y, fator %s
-Stretch, parallel to x	Esticamento, paralelo a x
-Stretch, parallel to y	Esticamento, paralelo a y
-Stretch, scale factor ⑥0, parallel to the x-axis (1÷b)	Esticamento de fator ⑥0, paralelo ao eixo x (1÷b)
-Stretch, scale factor ⑥0, parallel to the y-axis	Esticamento de fator ⑥0, paralelo ao eixo y
-Stretch: %s parallel to the x-axis, %s parallel to the y-axis	Esticamento: %s paralelo ao eixo x, %s paralelo ao eixo y
+Stretch parallel to the y-axis, scale factor %s	Dilatação paralela ao eixo y, fator %s
+Stretch, parallel to x	Dilatação, paralela a x
+Stretch, parallel to y	Dilatação, paralela a y
+Stretch, scale factor ⑥0, parallel to the x-axis (1÷b)	Dilatação de fator ⑥0, paralela ao eixo x (1÷b)
+Stretch, scale factor ⑥0, parallel to the y-axis	Dilatação de fator ⑥0, paralela ao eixo y
+Stretch: %s parallel to the x-axis, %s parallel to the y-axis	Dilatação: %s paralela ao eixo x, %s paralela ao eixo y
 String	Cadeia
 String %d: sin θ=%s÷%s, θ=%s° to the ceiling	Corda %d: sin θ=%s÷%s, θ=%s° com o teto
 String 1	Corda 1
@@ -15378,7 +15378,7 @@ The curve has the letter %s: type the x or y the question gives for the point	A 
 The curve has x>0 only, so %s of dy/dx is %s 0: dy/dx %s 0, never 0	A curva só tem x>0, logo %s de dy/dx é %s 0: dy/dx %s 0, nunca 0
 The curve is a U: above 0 outside the two values	A curva é um U: acima de 0 fora dos dois valores
 The curve is a U: below 0 between the two values	A curva é um U: abaixo de 0 entre os dois valores
-The curve is a power of x, so one stretch does it either way	A curva é uma potência de x, logo basta um esticamento em qualquer dos casos
+The curve is a power of x, so one stretch does it either way	A curva é uma potência de x, logo basta uma dilatação em qualquer dos casos
 The curve is undefined between the limits	A curva não está definida entre os limites
 The curve never has this gradient	A curva nunca tem este declive
 The curve never has this x\n(no real y)	A curva nunca tem este x\n(sem y real)
