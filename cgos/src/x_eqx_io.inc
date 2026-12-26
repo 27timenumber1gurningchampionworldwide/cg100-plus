@@ -2,6 +2,7 @@
    IO_X + a form's (X_TRIG ...). A field is a row of the form that can be filled in; a heading's words (Point A) go with the rows under it.
    Four kinds are filled in elsewhere on the calculator and here: the f(x) or matrix a tool was opened on is its first field; Transformation and
    the others that choose among Graph&Table's graphs need graphs there; a type of its own screens (Discrete: cs.c) is not here. */
+_Static_assert(256 + X_TRIG == FIO_X_TRIG && 256 + X_SIGN == FIO_X_SIGN && 256 + X_NEWTON == FIO_X_NEWTON && 256 + X_FIXED == FIO_X_FIXED && 256 + X_TRAP == FIO_X_TRAP, "formio.h");
 #define IO_X 256
 static struct {
     bool open, fresh;
@@ -24,6 +25,7 @@ static struct {
     void *carry;
 } *io;
 
+bool xq_usual_rows(int n) { return n >= IO_X || (n < XS_N && !(n < NEFORMS && sform(n) == &eforms[n]) && sform(n) != &gcse_vt); }     /* (its rows are those x_usual.c's string is for) */
 static bool io_graphs(int w) { return w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE; }
 static bool io_matrix(void) { return which == X_MDET || which == X_MINV; }
 static bool io_there(int n)

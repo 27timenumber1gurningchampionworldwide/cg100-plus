@@ -7,6 +7,7 @@
    worse than none. */
 #include "txtadd.h"
 #include "x_solve_in.h"
+#include "formio.h"
 #include <stdarg.h>
 #include "x_alg.h"
 #include "x_formula.h"

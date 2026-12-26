@@ -23,6 +23,8 @@ enum { FIO_SCI, FIO_EQX, FIO_FORMULA, FIO_CS, FIO_ENGINES };
 #define FIO_ID(engine, n) ((engine) << 12 | (n))        /* n: from 0 to fio_count(engine) - 1; the same on every calculator and board */
 #define FIO_ENGINE(id) ((id) >> 12)
 #define FIO_N(id) ((id) & 4095)
+/* In FIO_EQX: XS_... (x_solve.h) as they are; the Working tools' (x_eqx.c's X_...) from 256, of which other files name these */
+enum { FIO_X_TRIG = 256, FIO_X_SIGN = 260, FIO_X_NEWTON, FIO_X_FIXED, FIO_X_TRAP };
 
 enum { FIO_FRESH,       /* an empty form; what the student has typed in the form is not touched, and is there again after fio_close */
        FIO_MINE,        /* the student's own values: to read them, or to put a question there and show it (fio_show) */
@@ -95,9 +97,11 @@ bool fio_line(int i, fio_line_t *l);
 extern char fio_err[3][80];                     /* what the screen would say, up to three lines */
 extern int fio_err_field;                       /* the field it is about, or -1 */
 
-/* What is usual in a question (x_usual.c): the maths forms' ranges, and values from them. seed: the same one gives the same values.
-   For the form that is open; false: none are known for it, or none that fit were found */
+/* What is usual in a question (x_usual.c: 60 maths types). Puts such values into the form that is open, just opened as FIO_FRESH, and solves it.
+   seed: the same one gives the same values, seeds one after the other take the ways to ask it in turn. false: none are known for it, or none that
+   could be solved were found (fio_err) */
 bool fio_fill_usual(uint32_t seed);
+bool fio_usual_range(int id, int i, double *lo, double *hi);   /* (what fio_field gives as lo, hi; false: not known) */
 
 /* --- for the engines ------------------------------------------------------------------------------------ */
 enum { FIO_COUNT_, FIO_TITLE_, FIO_SHOW_, FIO_OPEN_, FIO_CLOSE_, FIO_FIELDS_, FIO_FIELD_, FIO_OPTION_, FIO_UNIT_, FIO_SET_, FIO_SET_UNIT_, FIO_GET_, FIO_SOLVE_,
@@ -106,6 +110,7 @@ enum { FIO_COUNT_, FIO_TITLE_, FIO_SHOW_, FIO_OPEN_, FIO_CLOSE_, FIO_FIELDS_, FI
 typedef struct fio_arg_t { int i, k; char *t; int size; char const *s; void *p; } fio_arg_t;
 int sci_io(int op, fio_arg_t *q);
 int xq_io(int op, fio_arg_t *q);
+bool xq_usual_rows(int n);                      /* false: the exam board has a form of its own for the type, with other rows (x_usual.c) */
 int xf_io(int op, fio_arg_t *q);
 int cs_io(int op, fio_arg_t *q);
 

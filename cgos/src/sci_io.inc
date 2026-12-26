@@ -177,6 +177,7 @@ static int io_open(int n, int how)      /* its number + 1; 0: not opened */
         io.s = subject_of(ls);
         io.fresh = false;
         io.open = true;
+        io.result = rr != NULL;
         n = first_id(io.s);
         for(sci_group_t const *G = ls->groups; F < G->forms || F >= G->forms + G->n; G++) n += G->n;
         for(sci_group_t const *G = ls->groups; ; G++) if(F >= G->forms && F < G->forms + G->n) return n + (int)(F - G->forms) + 1;
@@ -260,6 +261,7 @@ int sci_io(int op, fio_arg_t *q)
     LATE_TAKE(subj[io.s].pack);
     if(!sci_open_now(io.s)) return 0;
     if(op == FIO_FIELDS_) return io_fields();
+    if(here && !io.result && (op == FIO_ANSWERS_ || op == FIO_LINES_)) return 0;      /* (a refused solve leaves lines behind that the screen never shows) */
     if(op == FIO_ANSWERS_) return nans;
     if(op == FIO_ANSWER_) return io_answer(q->i, q->p);
     if(op == FIO_LINES_) return nln;

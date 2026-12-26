@@ -68,7 +68,9 @@ bool fio_field(int i, fio_field_t *f)
 {
     memset(f, 0, sizeof *f);
     f->lo = f->hi = NAN;
-    return i >= 0 && i < fio_fields() && ask(FIO_FIELD_, &(fio_arg_t){ .i = i, .p = f });
+    if(i < 0 || i >= fio_fields() || !ask(FIO_FIELD_, &(fio_arg_t){ .i = i, .p = f })) return false;
+    if(isnan(f->lo)) fio_usual_range(now_id, i, &f->lo, &f->hi);
+    return true;
 }
 static bool words(int op, int i, int k, char *t, int size)
 {
@@ -375,5 +377,3 @@ void fio_type_end(void)
     fio_typed = NULL;
     fio_text = NULL;
 }
-
-bool fio_fill_usual(uint32_t seed) { (void)seed; return false; }

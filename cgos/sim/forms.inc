@@ -76,7 +76,9 @@ static void forms_again(void)
             fio_field(i, &q);
             if((q.kind == FIO_CHOICE) != !pass) continue;
             for(int j = 0; j < q.units; j++) if(fio_unit(i, j, u, sizeof u) && !strcmp(u, units[i])) fio_set_unit(i, j);
-            if((vals[i][0] || q.filled) && q.shown && !fio_set(i, vals[i]))        /* (q.filled: it starts with a 0 or 9.8) */
+            char now[2000];
+            fio_get(i, now, sizeof now);            /* (it starts with a 0 or 9.8: one that was left so stays "taken", one emptied is emptied) */
+            if(strcmp(now, vals[i]) && q.shown && !fio_set(i, vals[i]))
                 fprintf(f, "REFUSED\t%d\t%s\t%s\n", i, vals[i], fio_err[0]);
         }
         if(!fio_solve()) fprintf(f, "ERR\t%s\t%s\t%s\t%d\t%s\n", fio_err[0], fio_err[1], fio_err[2], fio_err_field, forms_was_seen(fio_err[0]) && forms_was_seen(fio_err[1]) && forms_was_seen(fio_err[2]) ? "seen" : "UNSEEN");
@@ -86,7 +88,8 @@ static void forms_again(void)
     }
     fprintf(o, "@\t%d\t%d\t%s\t", FIO_ENGINE(id), FIO_N(id), title);
     for(int i = 1; i < sim_argc; i++) fprintf(o, " %s", sim_argv[i]);
-    fprintf(o, "\nHERE\n%sNEW\n%sAFTER\t%s\n", here[0], anew, strcmp(here[0], here[1]) ? "DIFFERENT" : "same");
+    bool const same = !strcmp(here[0], here[1]);
+    fprintf(o, "\nHERE\n%sNEW\n%sAFTER\t%s\n%s", here[0], anew, same ? "same" : "DIFFERENT", same ? "" : here[1]);
     fclose(o);
     FILE *f = fopen(path, "a");
     if(f) { setvbuf(f, NULL, _IONBF, 0); fwrite(out, 1, n, f); fclose(f); }

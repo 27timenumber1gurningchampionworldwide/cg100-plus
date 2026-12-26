@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """v210formstest: every form of every engine through src/formio.h (docs/FORMS.md), REPORT-v210forms.md.
-    tests/v210formstest.py [-v] [--only sci,...] [--sim PATH]
+    tests/v210formstest.py [-v] [--only sci,...] [--sim PATH] [--log FILE]
 A form filled in through the interface has to give what the same values typed on its screen give: the same answers, the same lines of
 Working, the same words when it refuses. sci: every case of the subjects' tests (sci_*_cases.py), and what each of them does with a 0, a
 value missing and an impossible one, typed key by key from HOME (sciplay.py) and through the interface.
+others: every form of the other three engines (v210forms_cases.py) with the same values in its own screen: that screen's result, read as it
+is shown, against the one a new form gives, the words of a refusal against those drawn, and the student's values after it as before.
+usual: values in the usual range for the 60 maths types (x_usual.c), from many seeds: each is solved, and some are compared with the screen.
+--log FILE: only reads what FORMIO_LOG=FILE (sim/forms.inc) wrote while other suites ran: every form they filled in with keys is compared the
+same way (FORMIO_LOG=/tmp/forms.txt tests/run.sh imp2test lettertest formtest; tests/v210formstest.py --log /tmp/forms.txt).
 Prints 'passed N of M'."""
-import glob, importlib, os, re, subprocess, sys
+import glob, importlib, math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -113,16 +118,27 @@ def sci_script(n, f, values, grid, acc, how=0):
     if acc: s.append(('set', base + sum(not x['flags'] & sciplay.HIDE for x in f['f']), '#%d' % acc))
     return s
 
-def sci():
+def sciplay_forms():
     F = list(sciplay.load().values())
     log = sciplay.sim(sciplay.HOME['Chemistry'], SIM_SCIDUMP='1')[1]        # (the units as the calculator has them)
     raw = [[u for u in l.split('\t')[8].split('|')] for l in log.split('\n') if l.startswith('SCIF\t')]
     for f in F:
         for x in f['f']: x['units_raw'] = raw.pop(0)
+    return F
+split = lambda s: [tuple(x.strip().split('=', 1)) for x in s.split(';') if x.strip()]
+def first_cases(F):
+    number, seen = {(f['subject'], f['name']): n for n, f in enumerate(F)}, set()
+    for p in sorted(glob.glob(HERE + '/sci_*_cases.py')):
+        m = importlib.import_module(os.path.basename(p)[:-3])
+        for form, vals, want, more in (c[:4] for c in m.CASES):
+            n = number[(m.SUBJECT, form)]
+            if n not in seen: yield n, F[n], split(vals), more.get('table')
+            seen.add(n)
+def sci():
+    F = sciplay_forms()
     names = {int(t[2]): plain(t[3]) for t in (l.split('\t') for l in forms([('list', 0)])) if t[0] == 'FORM'}
     check('sci: every form is listed, by its name', names == {n: f['name'] for n, f in enumerate(F) if not f['page']}, set(names.values()) ^ {f['name'] for f in F if not f['page']})
     number = {(f['subject'], f['name']): n for n, f in enumerate(F)}
-    split = lambda s: [tuple(x.strip().split('=', 1)) for x in s.split(';') if x.strip()]
     jobs = []
     for p in sorted(glob.glob(HERE + '/sci_*_cases.py')):
         m = importlib.import_module(os.path.basename(p)[:-3])
@@ -157,7 +173,111 @@ def sci():
             check(tag, mine == {a: bare(v) for a, v in ans.items()} and [bare(l) for _, l in g['lines']] == [bare(w) for w in work[:len(g['lines'])]] and all(re.fullmatch(r'\(-?\d.*\)|\(.*\)', w) for w in grey)
                   and bare(g['err']) == ('' if ans else bare(err)), '-> %s, on the screen %s' % (g, (ans, work, err)))
 
-for name, f in (('sci', sci),):
+# ---------------------------------------------------------------- the other three engines
+def compared(log):
+    """the blocks of a FORMIO_LOG file: (tag, what differs or '', was it solved on the screen, the block)"""
+    res = []
+    for b in re.split(r'^@\t', log, flags=re.M)[1:]:
+        m = re.match(r'(\d+)\t(\d+)\t([^\t]*)\t(.*)\nHERE\n(.*?)^NEW\n(.*?)^AFTER\t(\w+)', b, re.M | re.S)
+        tag = '%s/%s %s' % (m.group(1), m.group(2), plain(m.group(3)))
+        here = [l for l in m.group(5).split('\n') if l and l[:4] != 'GET\t']
+        new = [l for l in m.group(6).split('\n') if l]
+        keys, why = m.group(4).split(), ''
+        while keys and keys[-1] in ('DOWN', 'UP', 'BLINK'): keys.pop()
+        refused = [l for l in new if l[:4] == 'ERR\t']
+        if m.group(7) != 'same': why = 'the form on the screen is not as it was'
+        elif here: why = '' if here == new else 'here %s, new %s' % ([l for l in here if l not in new][:3], [l for l in new if l not in here][:3])
+        elif keys[-1:] == ['NEXTTAB']: why = '' if refused and refused[0].endswith('\tseen') else 'nothing on the screen, new: %s' % new[:3]     # (its message was drawn)
+        elif any(l.startswith(('REFUSED', 'NOT OPENED')) for l in new): why = str(new[:3])
+        res.append((tag, why, bool(here), b))
+    return res
+
+def on_screen(cases):
+    """each case put into the student's own form, which is opened and solved with keys: compared()'s first block, and what was refused"""
+    def one(c):
+        engine, n, board, values, graphs = c        # (values: or the calls that put them in)
+        with tempfile.NamedTemporaryFile(dir=scratch.DIR, suffix='.log') as f:
+            s = [('graph', i, g) for i, g in enumerate(graphs)] + [('open', engine, n, 1)] + (put(values) if isinstance(values, dict) else values) + [('show', engine, n, 'UP EXE' if engine == 3 else 'NEXTTAB')]
+            out = forms(s, SIM_BOARD=str(board), FORMIO_LOG=f.name)
+            r = compared(open(f.name, encoding='latin-1', newline='\n').read())
+        return (r or [('%d/%d' % (engine, n), 'no result', False, '')])[0], [l for l in out if l[:4] in ('ERR\t', 'EXIT')]
+    with ThreadPoolExecutor(JOBS) as ex: return list(ex.map(one, cases))
+def put(values): return [('set', i, v) for i, v in sorted(values.items(), key=lambda q: (q[1][:1] != '#', q[0]))]       # (choices first)
+
+def usual_sci():
+    """the subjects' forms: each one's first case, its numbers drawn again from the usual ranges (sci.h's lo, hi), six times"""
+    import random
+    F = sciplay_forms()
+    rnd, cases = random.Random(7), []
+    for n, f, values, t in first_cases(F):
+        board = 2 if f['subject'] == 'GCSE Maths' else 0
+        s = sci_script(n, f, values, t, 0, 1)[1:]
+        ranges = {}
+        for l in forms([('open', 0, n, 0)] + s + [('fields',)], SIM_BOARD=str(board)):
+            w = l.split('\t')
+            if w[0] == 'FIELD' and w[6] not in ('nan', '-nan'): ranges[int(w[1])] = float(w[6]), float(w[7])
+        for _ in range(6):
+            new = []
+            for c in s:
+                if c[0] == 'set' and c[1] in ranges and re.fullmatch(r'-?[\d.]+(E-?\d+)?', c[2]):
+                    lo, hi = ranges[c[1]]
+                    c = ('set', c[1], ('%.3g' % (lo * (hi / lo) ** rnd.random() if lo > 0 and hi / lo > 50 else lo + (hi - lo) * rnd.random())).replace('e+', 'E').replace('e', 'E'))
+                new.append(c)
+            if new != s: cases.append((0, n, board, new, []))
+    done = on_screen(cases)
+    for c, ((tag, why, ok, _), refused) in zip(cases, done): check('usual %s: %s' % (tag, c[3]), not why and not refused, why or refused)
+    check('usual: most of the subjects\' draws have an answer', sum(r[0][2] for r in done) > len(done) * 0.6, '%d of %d' % (sum(r[0][2] for r in done), len(done)))
+
+def others():
+    from v210forms_cases import CASES
+    cases = [c if len(c) > 4 else c + ([],) for c in CASES]
+    names = {}
+    for b in ('0', '1'):
+        for l in forms([('list', e) for e in (1, 2, 3)], SIM_BOARD=b):
+            t = l.split('\t')
+            if t[0] == 'FORM': names.setdefault((int(t[1]), int(t[2])), plain(t[3]))
+    check('others: forms are listed', len(names) > 300, len(names))
+    have = {c[:2] for c in cases}
+    for k in names: check('others: %d/%d %s is tried' % (k + (names[k],)), k in have, 'v210forms_cases.py has no line for it')
+    check('others: no line for a form that is not listed', have <= set(names), have - set(names))
+    solved = set()
+    for c, ((tag, why, ok, _), refused) in zip(cases, on_screen(cases)):
+        check('others %s: %s' % (tag, c[3]), not why and not refused and ok, why or refused or 'not solved')
+        if ok: solved.add(c[:2])
+
+def usual():
+    usual_sci()
+    types = list(range(55)) + [256, 260, 261, 262, 263]
+    seeds = range(24)
+    out = results(forms([l for n in types for s in seeds for l in (('echo', '@%d/%d' % (n, s)), ('open', 1, n, 0), ('fill', s), ('fields',), ('dump',), ('close',))]))
+    again = results(forms([l for n in types for l in (('echo', '@%d' % n), ('open', 1, n, 0), ('fill', 7), ('fields',), ('dump',), ('close',))]))
+    cases = []
+    for n in types:
+        ranged = 0
+        for s in seeds:
+            r = out['%d/%d' % (n, s)]
+            outside = []
+            for i, kind, name, unit, flags, lo, hi, size, hint, value, *_ in r['fields']:
+                try: lo, hi, v = float(lo), float(hi), float(value)
+                except ValueError: continue
+                if math.isnan(lo): continue
+                ranged += 1
+                if not lo - 1e-9 <= v <= hi + 1e-9: outside.append((name, value, lo, hi))
+            check('usual %d, seed %d: solved, in range' % (n, s), not r['refused'] and (r['ans'] or r['lines']) and not outside, (r['refused'], outside))
+            if s < 6: cases.append((1, n, 0, {int(f[0]): f[9] for f in r['fields'] if f[9] and int(f[1]) != 6} | {int(f[0]): '#%d' % f[10].split('|').index(f[9]) for f in r['fields'] if int(f[1]) == 6}, []))
+        check('usual %d: the same seed, the same values' % n, again[str(n)]['fields'] == out['%d/7' % n]['fields'] and again[str(n)]['ans'] == out['%d/7' % n]['ans'])
+        check('usual %d: the seeds differ' % n, len({str(out['%d/%d' % (n, s)]['fields']) for s in seeds}) > 3)
+    edx = results(forms([l for n in types for s in range(6) for l in (('echo', '@%d/%d' % (n, s)), ('open', 1, n, 0), ('fill', s), ('fields',), ('dump',), ('close',))], SIM_BOARD='1'))
+    for k, r in edx.items():        # (a type with a form of its own on Edexcel's board has none there, and says so without filling anything in)
+        check('usual on Edexcel %s: solved, or none known' % k, (r['ans'] or r['lines']) and not r['refused'] or r['refused'] in ([('fill', '')], [('open', ''), ('fill', '')]) and not any(f[4][1] == 'n' and f[9] for f in r['fields']), r['refused'])
+    check('usual on Edexcel: most types have them', sum(bool(r['ans'] or r['lines']) for r in edx.values()) > 180)
+    cases = [c for i, c in enumerate(cases) if c not in cases[:i]]
+    for c, ((tag, why, ok, _), refused) in zip(cases, on_screen(cases)): check('usual %s: %s' % (tag, c[3]), not why and not refused and ok, why or refused or 'not solved')
+
+if '--log' in A:
+    for tag, why, ok, b in compared(open(A[A.index('--log') + 1], encoding='latin-1', newline='\n').read()): check(tag, not why, why)
+    ONLY = ['-']
+for name, f in (('sci', sci), ('others', others), ('usual', usual)):
     if not ONLY or name in ONLY: f()
 print('passed %d of %d' % (passed, total))
 sys.exit(passed != total)

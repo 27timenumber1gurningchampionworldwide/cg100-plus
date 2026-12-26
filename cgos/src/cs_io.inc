@@ -178,7 +178,9 @@ static bool io_answer(int i, fio_answer_t *o)
     char num[40];
     snprintf(num, sizeof num, "%s%s", (uint8_t)*v == 0x87 ? "-" : "", (uint8_t)*v == 0x87 ? v + 1 : v);
     double const d = strtod(num, &e);
-    if(e > num && !*e && strspn(num, "-.0123456789") == strlen(num)) o->v = d;
+    /* (0101 or 1100: binary, as far as anyone can tell) */
+    int const n = (int)strlen(num);
+    if(e > num && !*e && strspn(num, "-.0123456789") == (size_t)n && !(num[0] == '0' && isdigit((unsigned char)num[1])) && !(n > 2 && strspn(num, "01.") == (size_t)n)) o->v = d;
     return true;
 }
 static bool io_line(int i, fio_line_t *l)
