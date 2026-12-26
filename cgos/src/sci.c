@@ -1589,6 +1589,8 @@ static bool read_page(char const *title, char const *const *page, char const *no
     if(page) while(page[n]) n++;
     static char *lines[24];
     int nl = 0;
+    char *own = lang_list(note);
+    if(own) note = own;
     if(note) {                              /* each sentence wrapped at its spaces */
         for(char const *p = note; *p && nl < 24; ) {
             char t[120];
@@ -1613,6 +1615,7 @@ static bool read_page(char const *title, char const *const *page, char const *no
         }
         n = nl;
     }
+    free(own);
     bool home = false;
     key_wait_release();
     while(1) {

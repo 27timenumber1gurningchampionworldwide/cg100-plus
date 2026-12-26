@@ -62,6 +62,9 @@ char const *lang_beside(char const *en, int step);
 char const *lang_after(char const *en, int step);      /* the text step after en's in the OS's table, in the language */
 char const *lang_english(void);                         /* the English of the text lang_after gave */
 char const *lang_break(char const *s);
+/* A list of texts with '|' between them (a form's notes), each in the language: from malloc, for the caller to free. NULL:
+   English, or no memory: s as it is */
+char *lang_list(char const *s);
 /* A translation has no line feeds where the English one has them: how many bytes of s go on a line w pixels wide (cut at
    a space), *next: where the next line begins. English texts: up to their line feed, as they were cut */
 int lang_line(char const *s, osfont_t font, int w, char const **next);

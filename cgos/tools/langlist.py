@@ -65,8 +65,27 @@ def macros():
     return _macros
 
 
+_near = {}
+
+
+def near(f):
+    """the files whose #defines count in f, the nearest first: its own, what it includes, what includes it (a part of a .c file)"""
+    if not _near:
+        inc = {g: re.findall(r'^#[ \t]*include[ \t]+"([^"]+)"', open(os.path.join(SRC, g), encoding='latin-1').read(), re.M)
+               for g in os.listdir(SRC) if g.endswith(('.c', '.h', '.inc'))}
+        for g in inc:
+            order, todo = [], [g]
+            while todo:
+                h = todo.pop(0)
+                if h not in inc or h in order: continue
+                order.append(h)
+                todo += inc[h] + ([p for p in sorted(inc) if h in inc[p]] if h == g and not h.endswith('.c') or h.endswith('.inc') else [])
+            _near[g] = order
+    return _near.get(f, [f])
+
+
 def macro(f, name, deep=0):
-    t = macros().get((f, name)) or macros().get(name)
+    t = next((macros()[g, name] for g in near(f) if (g, name) in macros()), None) or macros().get(name)
     if t is None or deep > 4: return None
     return ''.join(c_text(p) if p[0] == '"' else macro(f, p, deep + 1) or '' for p in re.findall(r'"(?:\\.|[^"\\])*"|\w+', t))
 
@@ -97,7 +116,7 @@ def literals(path):
                 found.append(last)
             continue
         if t[0].isalpha() or t[0] == '_':
-            v = macro(os.path.basename(path), t)
+            v = macro(os.path.basename(path), t) if prev != 'define' else None         # (its own #define: its text comes next)
             if v is not None:
                 if last is not None: last[1] += v; continue
                 if not src[m.end():m.end() + 40].lstrip(' \t').startswith('('):
@@ -128,9 +147,28 @@ def wanted(text, calls):
         return False
     if re.fullmatch(r'[a-z0-9_.%]+', t) or re.fullmatch(r'\S*\(\S*\)?', t):      # a name in code; a command: sin(, Int(
         return False
-    if re.search(r'[\x00-\x05\x0e-\x1a\x7f]', t) and not re.search(r'[A-Za-z]{4,} [A-Za-z]', t):      # maths
+    if re.search(r'[\x00-\x05\x0e\x0f\x13-\x1a\x7f]', t) and not re.search(r'[A-Za-z]{4,} [A-Za-z]', t):      # maths
         return False
     return bool(re.search(r'[A-Z]?[a-z]{2,}', t))
+
+
+def listed(text):
+    """the texts of a list "a|b|c" (a form's choices, a note's sentences); the bars of |x| are maths"""
+    out, cur, i = [], '', 0
+    while i < len(text):
+        c = text[i]
+        if c == '|':
+            end = text.find('|', i + 1)
+            if end > 0 and (cur[-1:] in (' ', '(', '=') if cur[-1:] not in ('', '+', '-') else end - i < 8 and not re.match(r'[A-Za-z(]', text[end + 1:])):
+                cur += text[i:end + 1]
+                i = end + 1
+                continue
+            out.append(cur)
+            cur = ''
+        else:
+            cur += c
+        i += 1
+    return out + [cur]
 
 
 def pattern(text):
@@ -166,10 +204,12 @@ def kind(text, calls, before, after):
     return 'row', '250'
 
 
-def words_only(f, line, p):
+def words_only(f, calls, p):
     """words that find something, never drawn: a language's own are in lang/words.tsv (langpack.py)"""
     if f in ('catalog.c', 'homesearch.c', 'settings.c') and re.fullmatch(r"[a-z0-9 +/'.()=^;:*-]+", p) and not re.match(r'(a|an|the|type|one) ', p) and ' or ' not in p:
         return True
+    if calls and calls[0][0].islower():         # (what a function is handed is drawn)
+        return False
     return re.fullmatch(r"[a-z0-9 +/'.:=^()-]+", p) and p.count(' ') >= 7 and not re.search(r' (is|are|has|have|needs?|must|do|does|there|fails|so|you) ', p + ' ')
 
 
@@ -246,10 +286,10 @@ def collect():
         lines = open(path, encoding='latin-1').read().split('\n')
         for line, text, calls, before in literals(path):
             pieces = [text]
-            if text.count('\n') >= 1 and max(map(len, text.split('\n'))) < 26 and 'popup_message' not in ''.join(calls[:1]):
+            if f == 'settings.c' and text.count('\n') >= 1 and max(map(len, text.split('\n'))) < 26 and 'popup_message' not in ''.join(calls[:1]):
                 pieces = text.split('\n')           # a setting's choices
-            elif text.count('|') and not re.search(r'\|[^|]{0,4}\||\|\w[^|]{0,8}\|(?=[<>= ])', text):        # (|x| is maths)
-                pieces = [p.strip('!') if f.startswith('sci_') else p for p in text.split('|')]            # a form's choices, a note's sentences
+            elif text.count('|'):
+                pieces = [p.strip('!') if f.startswith('sci_') else p for p in listed(text)]            # a form's choices, a note's sentences
             if '\0' in text and (f.startswith('sci_gcse') or f == 'homesearch.c'):
                 pieces = text.split('\0')          # g_fail: a refusal's two lines
             for p in pieces:
@@ -265,7 +305,7 @@ def collect():
                     p = p[1:]
                 if casio and (p.rstrip() in casio or composed(p, casio)):
                     continue
-                if not (calls and calls[0] in ('TR', 'snprintf')) and words_only(f, line, p):
+                if not (calls and calls[0] in ('TR', 'snprintf')) and words_only(f, calls, p):
                     continue
                 k, room = kind(p, calls, before, ' '.join(lines[line - 1:line + 1])[:240])
                 if k == 'search words' or re.fullmatch(r'[a-z0-9 ]+', p) and ' ' in p and f in ('homesearch.c', 'settings.c'):

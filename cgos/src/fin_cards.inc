@@ -491,7 +491,7 @@ static void c_answer_draw(void)
             if(i == w || q->kind != R_NUM || !fin_v[q->v]) continue;
             char one[64];
             c_value(q, t, 24);
-            snprintf(one, sizeof one, "%s %s%s", c_row[mode][i], t, c_percent(q->v) ? "%" : "");
+            snprintf(one, sizeof one, "%s %s%s", TR(c_row[mode][i]), t, c_percent(q->v) ? "%" : "");
             card_say(14, y, OSF_MENU, OS_BLACK, 0, one);
             y += 20;
             if(y > 136) break;

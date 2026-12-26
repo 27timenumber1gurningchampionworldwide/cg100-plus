@@ -2075,7 +2075,7 @@ static char const *const notes[XF_NFORMS] = {
     "The data are continuous, symmetrical and bell-shaped.|About 68% lie within \xe6\x4b\xb1\xe6\x51, 95% within \xe6\x4b\xb1" "2\xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
     "The data are continuous, symmetrical and bell-shaped.|Two statements give two equations in \xe6\x4b and \xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
     "l=a+(n-1)d.|S=n(2a+(n-1)d)/2=n(a+l)/2.|n must be a whole number: round up for \"least n\".",
-    "Term n=ar^(n-1).|Sum n=a(1-r^n)/(1-r).|S\x7f\x53=a/(1-r) only when |r|<1 (convergent).|n must be a whole number: round up for \"least n\".",
+    "Term n=ar^(n-1).|Sum n=a(1-r^n)/(1-r).|S\x7f\x53=a/(1-r) only when -1<r<1 (convergent).|n must be a whole number: round up for \"least n\".",
     "Sine rule: a/sin A=b/sin B=c/sin C.|Cosine rule: a\xe5\xc2=b\xe5\xc2+c\xe5\xc2-2bc cos A.|Area=(1/2)ab sin C.|Given two sides and a non-included angle there may be two triangles.",
     "\xe6\x47 is in radians.|Arc=r\xe6\x47, sector=(1/2)r\xe5\xc2\xe6\x47.|Segment=(1/2)r\xe5\xc2(\xe6\x47-sin \xe6\x47).",
     "The spheres are smooth: the impulse acts along the line of centres.|Angles are measured from the line of centres, in the direction from A to B (0 to 180).|w\xe5\xd1, w\xe5\xd2 are the velocities along the line of centres after.|Velocities perpendicular to the line of centres do not change.|Along it: momentum is conserved and Newton's law of restitution holds.|A sphere at rest after: w=0 (it has no direction then).",
@@ -2782,7 +2782,8 @@ static void free_results(void)
 /* the sentences word-wrapped to the screen, shown in the Working viewer */
 static void show_notes(void)
 {
-    char const *s = TR(notes[form - xf_forms]);
+    char *own = lang_list(notes[form - xf_forms]);
+    char const *s = own ? own : notes[form - xf_forms];
     expr_t *rows[40], *q = m2_new(NULL, 0, false);
     cursor_t qc = { q, 0 };
     m2_insert_string(&qc, form->title);
@@ -2897,7 +2898,8 @@ static int desc_add(int n, char const *name, char const *d, int len)
 /* Distribution's panel (Binomial > TOOLS > Input Descriptions): five lines over an OK row */
 static void input_descriptions(void)
 {
-    char const *d = descs[form - xf_forms] ? TR(descs[form - xf_forms]) : NULL;
+    char *own = lang_list(descs[form - xf_forms]);
+    char const *d = own ? own : descs[form - xf_forms];
     int n = 0;
     if(!(desc_text = malloc(DESC_ROWS * sizeof *desc_text))) return;
     if(form->f == ap_f) ap_ctr_name();          /* NOV4FIX3 */
@@ -2908,6 +2910,7 @@ static void input_descriptions(void)
         n = desc_add(n, form->f == ap_f ? ap_l[i] : form->f[i].name, d, len);     /* NOV4FIX3: the rows' names */
         d = e ? e + 1 : NULL;
     }
+    free(own);
     popup_lines(desc_line, n, 0, draw_form);
     free(desc_text);
 }

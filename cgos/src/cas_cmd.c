@@ -1539,7 +1539,7 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
                a label holds 71 characters, the rest goes in the row's text */
             char cc[TC_MAX], ln[2][TC_W];
             test_conclusion(cc, sizeof cc, br.reject, TC_PROP, tl == 1 ? '<' : tl == 2 ? '>' : '\x11', v[3]);
-            if(test_lines(cc, 71, ln, 2) == 2) cas_work_text(ln[0], ln[1], NULL, 0);
+            if(test_lines(TR(cc), 71, ln, 2) == 2) cas_work_text(ln[0], ln[1], NULL, 0);
             else cas_work(ln[0], 0);
             /* the answer line: p and the critical region */
             ev_num_text(br.p, 5, '-', a2, sizeof a2);

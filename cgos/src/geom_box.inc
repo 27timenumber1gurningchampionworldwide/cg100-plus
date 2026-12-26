@@ -158,8 +158,8 @@ static void b_live(void)
     b_num(hypot(X - x, Y - y), a, sizeof a);
     if(tool == T_LINE || tool == T_RAY) { if(X == x) return; b_num((Y - y) / (X - x), a, sizeof a); }
     if(tool >= T_TRI && tool <= T_SQ) { b_num(fabs(X - x), a, sizeof a); b_num(fabs(Y - y), b, sizeof b); snprintf(t, sizeof t, "%s \xA9 %s", a, b); }
-    else snprintf(t, sizeof t, "%s %s", tool == T_LINE || tool == T_RAY ? "Slope" : tool == T_CIRC || tool == T_ARC || tool == T_NGON ? "Radius"
-        : tool == T_SEMI ? "Diameter" : "Length", a);
+    else snprintf(t, sizeof t, "%s %s", TR(tool == T_LINE || tool == T_RAY ? "Slope" : tool == T_CIRC || tool == T_ARC || tool == T_NGON ? "Radius"
+        : tool == T_SEMI ? "Diameter" : "Length"), a);
     b_bubble(mx + 18, my - 6, t);
 }
 

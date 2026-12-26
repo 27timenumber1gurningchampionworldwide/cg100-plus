@@ -280,18 +280,20 @@ void cs_working(void) { put(L_BLUE, "Working"); }
 /* "label" then the bits right-aligned so that column c of every row is the same bit */
 void cs_row(char const *lab, char const *bitsx, int width)
 {
-    char t[CS_LW + 1];
-    int k = 0, n = (int)strlen(bitsx), lw = 9;
+    char t[2 * CS_LW + 2];
+    int k = 0, n = (int)strlen(bitsx), lw = lang_cur && 12 + width <= CS_LW ? 12 : 9;       /* (words of a language are longer) */
+    lab = TR(lab);
     if(lw + width > CS_LW) {            /* too wide: the label on a line of its own, the bits from the left */
         if(lab[0]) cs_say("%s", lab);
         lab = "";
         lw = 0;
         if(width > CS_LW) width = CS_LW;
     }
-    for(; lab[k] && k < lw - 1; k++) t[k] = lab[k];
-    while(k < lw) t[k++] = ' ';
-    for(int i = n; i < width && k < CS_LW; i++) t[k++] = ' ';
-    for(int i = 0; i < n && k < CS_LW; i++) t[k++] = bitsx[i];
+    while(lab[k] && k < CS_LW - 1 && cells(lab, k + 1) < lw) { t[k] = lab[k]; k++; }
+    int c = cells(t, k), two = k - c;           /* two: bytes that are no cell of their own (an accent's first) */
+    while(k < lw + two) t[k++] = ' ';
+    for(int i = n; i < width && k < CS_LW + two; i++) t[k++] = ' ';
+    for(int i = 0; i < n && k < CS_LW + two; i++) t[k++] = bitsx[i];
     t[k] = 0;
     cs_say("%s", t);
 }

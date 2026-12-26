@@ -1465,7 +1465,7 @@ static bool t_flin(A, uint8_t const *ch)
         }
         if(shown > 8 && n > 1) sy("... and so on: %d ways", shown);
         free(m);
-        sy("P(%s=%J) = %s%E", nm, x, n > 1 ? "their sum = " : "", pr);
+        sy(n > 1 ? "P(%s=%J) = their sum = %E" : "P(%s=%J) = %E", nm, x, pr);
         an("P(%s=%J)=%E", nm, x, pr);
         next_part();
     }

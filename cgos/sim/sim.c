@@ -72,9 +72,13 @@ void sim_lang_log(int x, int y, int font, char const *en, char const *t)
         fputc(k ? '\n' : '|', stderr);
     }
 }
-/* V200LANG: SIM_LANGMISS=<file>: each text drawn or measured that has no translation, once */
+/* V200LANG: SIM_LANGMISS=<file>: each text drawn or measured that has no translation, once.
+   V200LANGTEXT: SIM_LANGTRACE=<words>: who asks for the first one with these words in it (addresses, for addr2line) */
+#include <execinfo.h>
 void sim_lang_miss(char const *s)
 {
+    char const *who = getenv("SIM_LANGTRACE");
+    if(who && strstr(s, who)) { void *b[24]; fprintf(stderr, "LANGTRACE %s\n", s); backtrace_symbols_fd(b, backtrace(b, 24), 2); unsetenv("SIM_LANGTRACE"); }
     static FILE *f; static int on = -1;
     static char *seen[8192]; static int n;
     if(on < 0) { char const *p = getenv("SIM_LANGMISS"); on = p != NULL; if(p) f = fopen(p, "a"); }

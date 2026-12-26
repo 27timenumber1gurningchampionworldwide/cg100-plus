@@ -256,14 +256,17 @@ static char const *composed(char const *s)
 
 char const *lang_words(char const *s)
 {
-    int run = 0, most = 0;
+    int run = 0, most = 0, words = 0;
+    bool command = false;
     for(char const *p = s; *p; p++) {
         uint8_t c = (uint8_t)*p;
         if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && p[1]) { p++; run = 0; continue; }
         run = c >= 'a' && c <= 'z' ? run + 1 : 0;
         if(run > most) most = run;
-        if(c == '(' && p > s && p[-1] >= 'a' && p[-1] <= 'z') return s;      /* (a command) */
+        if(run > 3 && (p[1] == ' ' || p[1] == ':' || p[1] == ',' || !p[1]) && (p - s < run || p[-run] == ' ' || p[-run] == '(')) words++;
+        if(c == '(' && p > s && p[-1] >= 'a' && p[-1] <= 'z') command = true;
     }
+    if(command && !words) return s;             /* (solve(...); not "mean np = 1.2, variance np(1-p) = 0.72") */
     return most < 3 || (most == 3 && strlen(s) < 5) ? s : TR(s);
 }
 
@@ -336,6 +339,30 @@ char const *lang_break(char const *s)
         if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && s[1]) s++;
     }
     return NULL;
+}
+
+char *lang_list(char const *s)
+{
+    if(!lang_cur || !s) return NULL;
+    char *out = NULL, *part = malloc(strlen(s) + 1);
+    size_t len = 0;
+    for(bool last = !part; !last; ) {
+        size_t n = strcspn(s, "|");
+        memcpy(part, s, n);
+        part[n] = 0;
+        last = !s[n];
+        s += n + !last;
+        char const *t = TR(part);
+        size_t k = strlen(t);
+        char *more = realloc(out, len + k + 2);
+        if(!more) { free(out); out = NULL; break; }
+        out = more;
+        memcpy(out + len, t, k);
+        len += k;
+        out[len++] = last ? 0 : '|';
+    }
+    free(part);
+    return out;
 }
 
 int lang_line(char const *s, osfont_t font, int w, char const **next)
