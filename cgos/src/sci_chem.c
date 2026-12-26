@@ -13,7 +13,7 @@
 /* The data sheet (sci.h, HOW TO ADD A BOARD). First value: AQA's Data Booklet (7405) and the values its papers print; a board that has another gets
    a line of its own under it, with the sheet and the page. Its Ar: K_AR(29), only the elements that differ (sci_mr.c has AQA's) */
 enum { K_R = 1, K_L, K_VM, K_KW, K_SHC, K_h, K_c };
-#define FOR_TWO FOR_EDX FOR_OCR
+#define FOR_TWO FOR_EDX FOR_OCR ""        /* (the "": tools/langlist.py takes the macros that are texts) */
 #define ON_TWO (ON_EDX | ON_OCR)
 static sci_const_t const consts[] = {
     { K_R, 0, 8.31 }, { K_L, 0, 6.022e23 }, { K_VM, 0, 24 },               /* (dm3 of a gas at room temperature) */
@@ -3480,9 +3480,9 @@ static bool precise(void)
 
 /* The spectra tables. AQA: its Data Booklet. Edexcel: its booklet p2 (infrared; the higher number first, as printed) and p3. OCR A: its sheet p2 and p3.
    Edexcel and OCR draw the NMR ranges as boxes over a scale: the numbers here are the boxes' edges, measured in the pages at 300 dpi ("about") */
-#define A_ FOR_AQA
-#define E_ FOR_EDX
-#define O_ FOR_OCR
+#define A_ FOR_AQA ""
+#define E_ FOR_EDX ""
+#define O_ FOR_OCR ""
 static char const *const ir_p[] = { "#Bond\tWavenumber / cm" S_1, A_ "N-H (amines)\t3300-3500", A_ "O-H (alcohols)\t3230-3550", A_ "C-H\t2850-3300",
     A_ "O-H (acids)\t2500-3000", A_ "C\xe6\xb2N\t2220-2260", A_ "C=O\t1680-1750", A_ "C=C\t1620-1680", A_ "C-O\t1000-1300", A_ "C-C\t750-1100",
     E_ "C-H (alkane)\t2962-2853", E_ "C-H (alkene)\t3095-3010", E_ "C-H (alkyne)\t3300", E_ "C-H (arene)\t3030", E_ "C-H (aldehyde)\t2900-2820, 2775-2700",
