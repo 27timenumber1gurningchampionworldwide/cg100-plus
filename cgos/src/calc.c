@@ -1136,14 +1136,7 @@ static void error_popup(char const *msg)
     popup_dim();
     anim_shake();
     PANEL_BOX(ERR_X, ERR_Y, ERR_W, ERR_H);     /* V103THEME */
-    for(int r = 0; r < ERR_H; r++)
-        for(int c = 0; c < ERR_W; c++) {
-            int i = r * ERR_W + c;
-            PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            static uint16_t const col[4] = { 0, OS_WHITE, OS_BLACK, 0xf800 };
-            if(v) gint_vram[DWIDTH * (OS_Y + ERR_Y + r) + OS_X + ERR_X + c] = col[v];
-        }
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_sign);
     /* why (Settings > Error Reasons; a CG100+ command's own reason: always). A
        reason too wide for one row, or written with a line break, takes two rows
        beside the icon, and the title moves up */

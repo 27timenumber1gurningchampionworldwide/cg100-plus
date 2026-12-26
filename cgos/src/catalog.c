@@ -835,13 +835,7 @@ static void draw_list(list_t const *l, level_t const *v, char const **part, int 
     else os_clear();
     popup_dim();
     PANEL_BOX(POP_X, POP_Y, POP_W, POP_H);     /* V103THEME */
-    for(int r = 0; r < POP_H; r++)
-        for(int c = 0; c < POP_W; c++) {
-            int i = r * POP_W + c;
-            PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, POP_Y + r)
-            int p = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(p) px(POP_X + c, POP_Y + r, p == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(pop_panel, POP_W, 0, POP_H, OS_X + POP_X, OS_Y + POP_Y, &panel_plain);
     if(catalog_solid_edge) {
         /* BASEN1 (measured over Base-N's white screen): the panel's bottom right edge is solid
            black there (the panel image was cut over Calculate's black tab bar, where it shows none) */
@@ -935,13 +929,7 @@ static int badge_of(int key, bool alpha)
 static void panel(void)
 {
     PANEL_BOX(POP_X, POP_Y, POP_W, POP_H);     /* V103THEME */
-    for(int r = 0; r < POP_H; r++)
-        for(int c = 0; c < POP_W; c++) {
-            int i = r * POP_W + c;
-            PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, POP_Y + r)
-            int p = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(p) px(POP_X + c, POP_Y + r, p == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(pop_panel, POP_W, 0, POP_H, OS_X + POP_X, OS_Y + POP_Y, &panel_plain);
 }
 
 /* V110SEARCH: inlined everywhere (with HOME's callers too the compiler stopped: Calculate's search got 10% slower) */
