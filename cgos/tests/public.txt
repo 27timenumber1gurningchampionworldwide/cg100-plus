@@ -263,6 +263,11 @@ v200stoptest 230 17 11 image emulator
 v200subjsearchtest 287 0 14
 v200subjtest 367 2 12 counter
 v200syruptest 86 0 2
+v200subjtest 367 2 12 counter
+v200syruptest 86 0 2
+v200subjtest 367 2 13 counter
+v200subjsearchtest 287 0 14
+v200subjtest 367 2 12 counter
 v200teartest 0 235 0 image
 v200timetest 90 0 4
 v200triangletest 76 0 4
