@@ -30,10 +30,10 @@ and each subject's own branch switches its boards on. `cgos/src/sci.h`, HOW TO A
 | | main | now |
 |---|---|---|
 | CGOS.g3a | 2012072 | 2015432 |
-| CGCHEM.CGP | 65872 | 65924 |
-| CGBIO.CGP | 45068 | 45096 |
-| CGPHYS.CGP | 74320 | 74504 |
-| CGGCSE.CGP | 229412 | 229412 |
+| CGCHEM.CGP | 65872 | 65928 |
+| CGBIO.CGP | 45068 | 45092 |
+| CGPHYS.CGP | 74320 | 74508 |
+| CGGCSE.CGP | 229412 | 229416 |
 
 The core grew by 3.4 KB; the aim was 2 KB. The copy of a form is about 1 KB of it, names and lists by board 1 KB, the search in notes 0.4 KB.
 Static memory: 223 bytes.
