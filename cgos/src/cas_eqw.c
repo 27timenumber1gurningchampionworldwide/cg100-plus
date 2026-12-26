@@ -566,7 +566,9 @@ static cx m_exp(cx eq)
         }
         else {
             cx L1 = c_mul(e1, c_fn_raw(F_LN, b1)), L2 = c_fn(F_LN, r);
-            cas_work("Take ln of both sides:", EQ(L1, L2));
+            cx const pw = c_fn_raw(F_LN, c_raw(C_POW, (cx[]){ b1, e1 }, 2));        /* v210work: the law it rests on is a line of its own */
+            cas_work("Take ln of both sides:", EQ(pw, L2));
+            cas_work("The power comes to the front:", EQ(L1, L2));
             lin = c_sub(c_mul(e1, c_fn(F_LN, b1)), L2);
         }
         cx cf[3];

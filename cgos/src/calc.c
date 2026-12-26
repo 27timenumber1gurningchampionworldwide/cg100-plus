@@ -37,6 +37,8 @@
 #include "settings.h"
 #include "vars.h"
 #include "cas.h"
+#include "cas_steps.h"
+#include "parts.h"
 #include "fn_dist.h"
 #include "matrix.h"
 #include "matrix_ui.h"
@@ -742,6 +744,15 @@ static void as_drawn(expr_t *to, expr_t const *e)
 static wvline_t const *wv_rows;
 static int wv_high(int i) { return wv_h(&wv_rows[i]); }
 static struct { char const *title; read_page_t pg; int top, hx; } wv_v;     /* the page on show */
+/* v210work: "Why?": OK lights a line, UP and DOWN go to the next one there is a text for (cas_why.c), OK again shows it */
+#define WHY_HINT "OK: Why?"
+static struct { bool any; expr_t const *lit; } wv_why;
+static bool why_row(expr_t const *row, char *out)
+{
+    char t[200];
+    m2_to_linear(row, t, sizeof t);
+    return cas_why_of(t, out, CAS_WHY_MAX);
+}
 static void wv_page(void)
 {
     if(wv_read) rt_page();
@@ -751,6 +762,8 @@ static void wv_page(void)
     if(!wv_v.top) {
         os_text(FR_X + WV_LEFT, FR_Y + WV_TOP, OSF_MENU, 0x001f, wv_v.title);
         for(int x = WV_LEFT; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + WV_BODY - 3) + FR_X + x] = OS_BLACK;
+        int const hint = FR_W - 14 - os_text_width(OSF_MENU, WHY_HINT);
+        if(wv_why.any && WV_LEFT + os_text_width(OSF_MENU, wv_v.title) + 12 < hint) os_text(FR_X + hint, FR_Y + WV_TOP, OSF_MENU, 0x7bef, WHY_HINT);
     }
     int const y0 = read_y(&wv_v.pg, wv_v.top);
     int y = y0;
@@ -758,7 +771,14 @@ static void wv_page(void)
     for(int i = read_line(&wv_v.pg, wv_v.top); i < wv_v.pg.n; i++) {
         int h = wv_h(&wv_rows[i]);
         bool whole = y + h - 3 <= FR_H;
+        bool const lit = wv_why.lit && wv_rows[i].e == wv_why.lit && whole;
+        if(lit) {
+            drect(FR_X, FR_Y + y - 1, FR_X + WV_WIDTH, FR_Y + y + h - 2, OS_BLACK);
+            theme_sel_rect(FR_X, FR_Y + y - 1, FR_X + WV_WIDTH, FR_Y + y + h - 2);
+            wv_fg = OS_WHITE;
+        }
         if(whole || page_row(y, h, y0, TO_PAGE)) wv_draw_line(&wv_rows[i], y, wv_v.hx);      /* V200EDGES: the last one cut */
+        wv_fg = OS_BLACK;
         page_row_end();
         if(!whole) break;
         y += h;
@@ -766,6 +786,24 @@ static void wv_page(void)
     m2_clip(23, BOTTOM);
     read_bar(&wv_v.pg, wv_v.top);
     if(wv_read) rt_sign();
+}
+
+/* the next row there is a text for, from row at by step (1, -1); at itself when there is none */
+static int why_next(expr_t *const *work, int nwork, int at, int step)
+{
+    char t[CAS_WHY_MAX];
+    for(int i = at + step; i >= 0 && i < nwork; i += step) if(why_row(work[i], t)) return i;
+    return at;
+}
+/* its lines on the page, all of them if they fit */
+static void why_in_sight(expr_t const *e)
+{
+    int a = 0, b;
+    while(a < wv_v.pg.n && wv_rows[a].e != e) a++;
+    for(b = a; b < wv_v.pg.n && wv_rows[b].e == e; b++) ;
+    if(a == wv_v.pg.n) return;
+    while(wv_v.top < read_last(&wv_v.pg) && read_fits(&wv_v.pg, wv_v.top) < b) wv_v.top++;
+    while(wv_v.top > 0 && read_line(&wv_v.pg, wv_v.top) > a) wv_v.top--;
 }
 
 void working_view(expr_t const *q, expr_t *const *work, int nwork)
@@ -792,7 +830,9 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     wv_rows = L;
     wv_v.title = title;
     wv_v.top = wv_v.hx = 0;
-    int maxx = 0;
+    int maxx = 0, lit = -1;
+    wv_why.lit = NULL;
+    wv_why.any = os_extras && !notes && nwork > 0 && PART_QUIET(cas) && why_next(work, nwork, -1, 1) >= 0;
     expr_t const *at_e = NULL;              /* laid out again: what the first line on show began with */
     int at_i = 0;
     wv_names = os_extras && nwork > 0 ? malloc(nwork * sizeof *wv_names) : NULL;      /* V110DAILY */
@@ -816,7 +856,24 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
         dupdate();
         if(os_extras && wv_names) { wv_work = work; clip_offer_rows(nwork, nwork - 1, wv_clip_row); }
         int k = key_wait();             /* BAT1: was a 500 ms timer that only waited again */
-        if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) wv_v.top = read_key(&wv_v.pg, k, wv_v.top);
+        if(wv_why.any && (k == K_OK || (lit >= 0 && (k == K_UP || k == K_DOWN || k == K_BACK)))) {
+            char t[CAS_WHY_MAX];
+            if(k == K_BACK) lit = -1;
+            else if(lit >= 0 && k == K_OK) {
+                if(why_row(work[lit], t)) { popup_tip = true; popup_message3("Why?", t, NULL, wv_page); }
+            }
+            else if(lit >= 0) lit = why_next(work, nwork, lit, k == K_UP ? -1 : 1);
+            else {                      /* the first one on the page */
+                int const from = read_line(&wv_v.pg, wv_v.top);
+                int r = -1;
+                for(int i = 0; i < nwork; i++) if(L[from].e == sm[i + 1]) r = i - 1;
+                lit = why_next(work, nwork, r, 1);
+                if(lit < 0 || lit == r) lit = why_next(work, nwork, nwork, -1);
+            }
+            wv_why.lit = lit >= 0 ? sm[lit + 1] : NULL;
+            if(wv_why.lit) why_in_sight(wv_why.lit);
+        }
+        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) wv_v.top = read_key(&wv_v.pg, k, wv_v.top);
         else if(k == K_LEFT) { wv_v.hx -= 24; if(wv_v.hx < 0) wv_v.hx = 0; }
         else if(k == K_RIGHT) { wv_v.hx += 24; if(wv_v.hx > maxx) wv_v.hx = maxx; }
         else if(wv_read && (k == K_PLUS || k == K_MINUS || k == K_TOOLS)) {
@@ -826,6 +883,8 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
         else if(k != K_SHIFT && k != K_ALPHA) break;
     }
     wv_read = false;
+    wv_why.any = false;
+    wv_why.lit = NULL;
     for(int i = 0; i <= nwork; i++) if(sm[i]) m2_free(sm[i]);
     free(sm);
     free(L);

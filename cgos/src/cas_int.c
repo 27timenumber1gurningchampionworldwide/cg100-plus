@@ -11,6 +11,9 @@
 #include <string.h>
 #include <stdlib.h>
 
+#define INT_POWER "Add 1 to the power, divide by the new power"       /* v210work: the lines of an easy one */
+#define INT_TERM "\xe6\xbb"
+
 #define ZERO c_int(0)
 #define ONE c_int(1)
 #define TMP S_K3                   /* the substitution variable */
@@ -626,8 +629,9 @@ static cx by_parts(cx f, int s)
     cx vdu = c_mul(cas_diff(P, s), V), rest = integ(vdu, s);
     if(!rest) { wlog = me; return 0; }
     if(me) {
-        cas_work("By parts: u=", P); cas_work("dv/dx=", T); cas_work("v=", V);
-        cas_work("uv - \xe6\xbb" "" "v(du/dx)dx, with v(du/dx)=", vdu);
+        cas_work("By parts: u=", P); cas_work("dv/dx=", T); cas_work("du/dx=", cas_diff(P, s)); cas_work("v=", V);
+        cas_work_text("", c_type(P) == C_ADD ? "uv - \xe6\xbb" "v(du/dx)dx=(\x06" "0)\x06" "1-\xe6\xbb(\x06" "2)dx"
+                                             : "uv - \xe6\xbb" "v(du/dx)dx=\x06" "0\x06" "1-\xe6\xbb(\x06" "2)dx", (cx[]){ P, V, vdu }, 3);
     }
     return c_sub(c_mul(P, V), rest);
 }
@@ -655,10 +659,14 @@ static cx integ(cx f, int s)
     cx r = 0;
     do {
         sq_Q = 0;
+        /* (ln x: by parts with 1 as the other part, as it is taught) */
+        if(wlog && is_fn(f, F_LN) && c_type(c_arg(f, 0)) == C_SYM && (r = by_parts(f, s))) break;
         if((r = table(f, s))) {
             if(wlog) {
                 wlog = false;
                 if(sq_Q) cas_square_rows(sq_Q, sq_p, sq_X, sq_K, sq_root);     /* V110FMPURE */
+                else if(c_type(f) == C_SYM || (c_type(f) == C_POW && c_type(c_arg(f, 0)) == C_SYM && c_type(c_arg(f, 1)) == C_NUM && !c_is(c_arg(f, 1), -1)))
+                    cas_work(INT_POWER, 0);
                 else cas_work("Standard integral", 0);
                 if(trig_std && c_type(trig_arg) == C_SYM && c_kind(trig_arg) == s) {     /* V1TRIG: the result used, as the formula book prints it (of x itself) */
                     char t[80], nm[3] = "\x90";
@@ -677,11 +685,19 @@ static cx integ(cx f, int s)
             break;
         }
         if(c_type(f) == C_ADD) {
+            bool const me = wlog;
             if(wlog) { wlog = false; cas_work("Integrate term by term", 0); }
             int n = c_n(f);
             cx v[n];
             bool ok = true;
             for(int i = 0; i < n && ok; i++) ok = (v[i] = integ(c_arg(f, i), s)) != 0;
+            if(ok && me && depth == 1 && n <= 6)
+                for(int i = n - 1; i >= 0; i--) if(!cas_error) {
+                    char t[40];
+                    char const nm = s < 26 ? cas_letter(s) : 0;
+                    snprintf(t, sizeof t, INT_TERM "\x06" "0 d%s = \x06" "1", nm ? (char[]){ nm, 0 } : s == S_THETA ? "\xe6\x47" : "x");
+                    cas_work_text("", t, (cx[]){ c_arg(f, i), v[i] }, 2);
+                }
             if(ok) r = c_sum(v, n);
             break;
         }
@@ -1768,7 +1784,7 @@ static void area_trim_plain(int from)
 {
     for(int i = from; i < cas_work_n(); i++) {
         char const *l = cas_work_label(i);
-        if(cas_work_expr(i) || cas_work_txt(i)[0] || !(!strcmp(l, "Standard integral") || !strcmp(l, "Integrate term by term")
+        if(cas_work_expr(i) || (cas_work_txt(i)[0] && strncmp(cas_work_txt(i), INT_TERM, sizeof INT_TERM - 1)) || !(!*l || !strcmp(l, INT_POWER) || !strcmp(l, "Standard integral") || !strcmp(l, "Integrate term by term")
            || !strcmp(l, "Standard result") || !strcmp(l, "Standard integrals") || !strncmp(l, "Take out", 8))) return;
     }
     cas_work_trim(from);

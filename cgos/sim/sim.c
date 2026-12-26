@@ -2405,8 +2405,14 @@ int main(int argc, char **argv)
                 extern int cas_work_nrows;
                 for(int w = 0; w < cas_work_nrows; w++) {
                     char t[600] = "";
-                    if(cas_work_rows[w]) m2_to_linear(cas_work_rows[w], t, sizeof t);
+                    if(cas_work_rows[w]) (getenv("SIM_WORKASCII") ? m2_to_ascii : m2_to_linear)(cas_work_rows[w], t, sizeof t);     /* (as typed: v210worksweep.py puts it into verify() */
                     fprintf(stderr, "    | %s\n", t);
+                    if(getenv("SIM_WORKWHY")) {         /* v210work: and what OK says about each */
+                        extern bool cas_why_of(char const *line, char *out, int size);
+                        char y1[160];
+                        if(cas_work_rows[w]) m2_to_linear(cas_work_rows[w], t, sizeof t);
+                        if(cas_why_of(t, y1, sizeof y1)) fprintf(stderr, "    ? %s\n", y1);
+                    }
                 }
             }
             if(getenv("SIM_WORK"))              /* the Working lines too */
