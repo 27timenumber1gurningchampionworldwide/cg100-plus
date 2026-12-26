@@ -1155,3 +1155,14 @@ About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ
 LEFT/RIGHT: p, n
 First Law, W=pΔV
 Gradient, F against ΔL
+compares %d screens. It takes about %d minutes.
+All %d screens are as expected.
+%d of %d screens are as expected.
+Stopped with AC after %d of %d checks.
+Stopped by the USB cable after %d of %d checks.
+CG100+ ended after %d of %d checks.
+%d check needs a part that isn't installed.
+%d checks need a part that isn't installed.
+What was drawn is in Database, My files
+Perpendicular Line
+Probability: Both

@@ -154,6 +154,7 @@ def wanted(text, calls):
     if any(c in SILENT for c in calls[:2]):
         return False
     t = re.sub(r'\x1d(\d+)?\x1d', '', text)
+    if text.startswith('CGBUILD:'): return False
     if text in ('BbnRr', 'HOAThoax', 'abcdxyXY', 'mAanBbuRr'):          # sci_gcse_geo.inc: values by letter
         return False
     if not WORD.search(t) or re.search(r'\.(G3A|g3a|py|PY|CFG|VAR|TXT|CSV|csv|bin|png|BMP|LOG|USR|DAT|g3\w)\b|\\\\|/tmp|SIM_|0x', t):
@@ -294,7 +295,7 @@ def collect():
             continue
         out.setdefault(p, [k, '250' if k == 'row' else '-', sum(wide[ord(c)] if ord(c) < 128 else 10 for c in p) if wide else 0, []])[3].append('mkcatalog.py:1')
     for f in sorted(os.listdir(SRC)):
-        if not (f.endswith(('.c', '.inc')) or re.match(r'x_\w+\.h$', f)) or f.startswith('lang_') or SKIP.search(f):     # (x_solve_stats.h, x_ecalc.inc, sci_gcse_num.inc: parts of .c files)
+        if not (f.endswith(('.c', '.inc')) or re.match(r'x_\w+\.h$', f)) or f.startswith(('lang_', 'selftest_')) or SKIP.search(f):     # (x_solve_stats.h, x_ecalc.inc, sci_gcse_num.inc: parts of .c files)
             continue
         path = os.path.join(SRC, f)
         lines = open(path, encoding='latin-1').read().split('\n')

@@ -25,10 +25,13 @@
 #Big Data
 #Von Neumann, Harvard
 #WebSocket
+%d %s a part that isn't installed.\n
 %d MOD %d = %d
 %d min
+%d min %d s\nCG100+ %s %s\nOS %s\n--\n
 %d mod 10 = %d; (10 - %d) mod 10 = %d
 %d mod 11 = %d; (11 - %d) mod 11 = %d%s
+%d of %d screens are as expected.\n
 %dRatio %s
 %dd=⑥0
 %s = %sd
@@ -40,6 +43,7 @@
 %s Mbit/s
 %s \xe6\xb2 %s (mod %s)
 %s \xe6\xb2 %s \xe6\xb2 %s (mod %s)
+%s after %d of %d checks.\n
 %s cos %s°
 %s evidence to suggest\n%s correlation between\n___ and ___
 %s mod %s = %s
@@ -164,6 +168,7 @@ After: 2nd part
 After: v
 After: v = \x070, v.w = ⑥0
 Aijf
+All %d screens are as expected.\n
 All the groups: %s
 All three: %s
 Amount invested=%s-%s=%s
@@ -236,6 +241,7 @@ Bottom = ⑥0+
 Bottom: power
 Bottom: ⑥0→0
 C = cos\xe5\xca(⑥0) = ⑥1%s
+CG100+ ended
 Called With: numbers
 Capt%d
 Capt\\Capt%d.bmp
@@ -677,6 +683,7 @@ Segment = ⑥0 - ⑥1
 Segment = ⑥0 - ⑥1 = ⑥2
 Segment=%s
 Segment=(1/2)r²(θ-sin θ)
+Selftest %d\n
 Sell=[Cost
 Shorten one by: a number
 Show: %s
@@ -701,6 +708,8 @@ StatGraph%d
 Stationary points: %s=0
 Steps: 1 to 30
 Steps: a whole number
+Stopped by the USB cable
+Stopped with AC
 Substitution: U
 Subtract: %s = (%s+%s)×%s÷√n
 Subtract: %s=%sσ
@@ -849,6 +858,7 @@ Vout'
 Vpp
 W=Fs cos θ, P=Fv
 Wanted near point: %s
+What was drawn is in Database, My files.\n
 When x = ⑥0: dy/dx = ⑥1 = ⑥2
 When x = ⑥0: d²y/dx² = ⑥1
 Width = 2×%s×%s÷√n ≤ %s
@@ -889,12 +899,16 @@ atom economy percentage desired product waste sustainable
 b = Sxy÷Sxx = %s÷%s = %s
 b = r√(Syy÷Sxx) = %s×√(%s÷%s) = %s
 background=#081828
+battery %d, then %d; state %d\n
 bit s⁻¹
 bit/s
 brightness magnitude ratio brighter dimmer star intensity
 cdZ2
 cg-start
 cg-wake
+check needs
+check: result, screens, time, KB free before and after, errors, first wrong screen and its sum\n
+checks need
 circle circumference area radius diameter perimeter semicircle
 circle tangent equation radius centre origin x²+y² point on crosses axis gradient at
 cm³ min⁻¹
@@ -958,6 +972,7 @@ c² = a² + b² - 2ab cos C
 c² = ⑥0² + ⑥1² - 2×⑥0×⑥1×cos ⑥2%s
 dY%ddX
 ddf
+de Broglie
 det
 det %s = ⑥0(⑥1)-⑥2(⑥3)+⑥4(⑥5)
 det %s = ⑥0×⑥1-⑥2×⑥3 = ⑥4
@@ -1186,6 +1201,8 @@ tanα
 tanθ=%s÷%s, θ=%s°
 tanθ=%s÷%s, θ=%s° %s %si
 text=#e0f0ff
+the mark's room
+the mark's rows
 thermistor constant resistance temperature exponential ntc initial
 transf(f, g)
 u.v = ⑥0, cos θ = u.v÷(|u|
