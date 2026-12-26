@@ -43,7 +43,7 @@ static sci_unit_t const U_KW[] = { { "mol" S2 " dm\xe5\xcc\xe5\xc6", 1, 0 }, { 0
 static sci_unit_t const U_GAS24[] = { { "dm" S3 " mol" S_1, 1, 0 }, { 0 } };
 static sci_unit_t const U_EA[] = { { "J mol" S_1, 1, 0 }, { "kJ mol" S_1, 1e3, 0 }, { 0 } };
 static sci_unit_t const U_RATE[] = { { "mol dm" S_3 " s" S_1, 1, 0 }, { 0 } };
-static sci_unit_t const U_K[] = { { "s" S_1, 1, 0 }, { "mol" S_1 " dm" S3 " s" S_1, 1, 0 }, { "mol" S_2 " dm\xe5\xc6 s" S_1, 1, 0 },
+static sci_unit_t const U_K[] = { { "s" S_1, 1, 0 }, { "mol" S_1 " dm" S3 " s" S_1 FOR_TWO "dm" S3 " mol" S_1 " s" S_1, 1, 0 }, { "mol" S_2 " dm\xe5\xc6 s" S_1 FOR_TWO "dm\xe5\xc6 mol" S_2 " s" S_1, 1, 0 },
     { "mol dm" S_3 " s" S_1, 1, 0 }, { 0 } };
 static sci_unit_t const U_PCT[] = { { "%", 1, 0 }, { "(0 to 1)", 100, 0 }, { 0 } };
 static sci_unit_t const U_POWER[] = { { "W", 1, 0 }, { "kW", 1e3, 0 }, { "kJ s" S_1, 1e3, 0 }, { 0 } };
@@ -1500,13 +1500,15 @@ static sci_field_t const rate_f[] = {
     { 'c', "Order for C", NULL, NULL, 0, .opts = ORD, .def = 0 },
     { 'x', "New rate is x times", "times", NULL, SF_POS, .ph = "(only [A] changes)" },
 };
-/* k's unit for order n, as AQA writes it: mol-1 dm3 s-1 */
+/* (mol dm-3) to the power p: mol-1 dm3 for AQA; the positive power first, dm3 mol-1, for the others (OCR's Maths Handbook, M0.0; Edexcel 16.4) */
+static char const *conc_pow(int p) { return sci_unit_pow(p < 0 ? sci_own("mol dm" S_3 FOR_TWO "dm" S_3 " mol") : "mol dm" S_3, p); }
+/* k's unit for order n: mol-1 dm3 s-1 */
 static char const *k_unit(int n)
 {
     static char t[60];
     int p = 1 - n;
     if(p == 0) return "s" S_1;
-    snprintf(t, sizeof t, "%s %s s" S_1, sci_unit_pow("mol", p), sci_unit_pow("dm", -3 * p));
+    snprintf(t, sizeof t, "%s s" S_1, conc_pow(p));
     return t;
 }
 /* the figures of a rate or a k: the data's, but 1.35 from 250 x 0.30^2 x 0.06 is exact and stays 1.35 */
@@ -1663,10 +1665,11 @@ static bool orders(void)
     return true;
 }
 
+#define ARR_A "Arrhenius constant A" FOR_OCR "Pre-exponential factor"
 static sci_field_t const arr_f[] = {
     { 'k', "Rate constant k", "k", U_K, SF_POS },
     { 'l', "or ln k", "ln k", NULL, SF_IN },
-    { 'A', "Arrhenius constant A", "A", U_K, SF_POS, .lo = 1000, .hi = 1e30 },
+    { 'A', ARR_A, "A", U_K, SF_POS, .lo = 1000, .hi = 1e30 },
     { 'L', "or ln A", "ln A", NULL, SF_IN },
     { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
     { 'T', "Temperature", "T", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
@@ -1699,30 +1702,35 @@ static sci_field_t const lnk_f[] = {
     { 'G', "Gradient", "gradient", NULL, SF_HIDE },
     { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
     { 'C', "Intercept (ln A)", "ln A", NULL, 0 },
-    { 'A', "Arrhenius constant A", "A", U_K, SF_POS },
+    { 'A', ARR_A, "A", U_K, SF_POS },
     { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
 static char const *const lnk_e[] = { "X0:M=-E/R", "X1:G=(v-y)/(u-x)", "X1:G=-E/R", "X1:C=y-G*x", "A=exp(C)", 0 };
 
-static sci_grid_t const lnt_g = { 8, 2, { "T / K", "k" }, "nn" };
+/* The second column may be a rate, or the time a fixed change takes (rate as 1/t: Edexcel core practical 14, OCR 5.1.1(k)): the same gradient */
+static sci_grid_t const lnt_g = { 8, 2, { "T / K" FOR_TWO "Temperature", "k" FOR_TWO "k, rate or time" }, "nn" };
+static char const *const ln_name[] = { "ln k", "ln k", "ln(rate)", "ln(1/t)" };
 static sci_field_t const lnt_f[] = {
-    { 'X', "Second column is", NULL, NULL, 0, .opts = "k|ln k" },
+    { 'X', "Second column is", NULL, NULL, 0, .opts = "k|ln k" FOR_TWO "k|ln k|rate|time (rate is 1/t)" },
+    { 'D', FOR_TWO "Temperatures in", NULL, NULL, 0, .opts = "K|\x9c" "C" },
     { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
 static double lx[8], ly[8], lm, lc;
-static int lnn;
+static int lnn, lnw;
 static bool ln_table(void)
 {
+    int const X = lnw = sci_opt('X');
     double sx = 0, sy = 0, sxx = 0, sxy = 0;
     lnn = 0;
     for(int r = 0; r < 8; r++) {
         double T = sci_num(r, 0), k = sci_num(r, 1);
         if(isnan(T) || isnan(k)) continue;
-        if(T <= 0 || (!sci_opt('X') && k <= 0)) return sci_fail("Check the table:", "T and k must be more than 0");
+        if(sci_opt('D')) { sci_line("%s \x9c" "C=%s+273=%s K", sci_n(T, -7), sci_n(T, -7), sci_n(T + 273, -7)); T += 273; }
+        if(T <= 0 || (X != 1 && k <= 0)) return sci_fail("Check the table:", "T and k must be more than 0" FOR_TWO "The kelvin and the 2nd column must be more than 0");
         if(T < 150 || T > 5000) sci_check("Check the unit: T=%s K", sci_n(T, -7));
         lx[lnn] = 1 / T;
-        ly[lnn] = sci_opt('X') ? k : log(k);
-        sci_line("T=%s: " SFRAC("1", "T") "=%s, ln k=%s", sci_n(T, -7), sci_n(lx[lnn], 4), sci_n(ly[lnn], 4));
+        ly[lnn] = X == 1 ? k : X == 3 ? -log(k) : log(k);
+        sci_line("T=%s: " SFRAC("1", "T") "=%s, %s=%s", sci_n(T, -7), sci_n(lx[lnn], 4), ln_name[X], sci_n(ly[lnn], 4));
         sx += lx[lnn]; sy += ly[lnn]; sxx += lx[lnn] * lx[lnn]; sxy += lx[lnn] * ly[lnn];
         lnn++;
     }
@@ -1733,11 +1741,12 @@ static bool ln_table(void)
     double E = -lm * sci_v('R') / 1000;
     sci_line("Best straight line: gradient=%s, intercept=%s", sci_n(lm, 4), sci_n(lc, 4));
     sci_line("Gradient=-" SFRAC("Ea", "R") ", Ea=%s" S_X "%s=%s J mol" S_1, sci_n(-lm, 4), sci_n(sci_v('R'), 0), sci_n(E * 1000, -6));
-    sci_line("ln A=intercept, A=e" SPOW("", "%s") "=%s", sci_n(lc, 4), sci_n(exp(lc), 3));
-    if(E <= 0) return sci_fail("Check the table:", "Ea would be negative: k must rise with T");
+    if(X < 2) sci_line("ln A=intercept, A=e" SPOW("", "%s") "=%s", sci_n(lc, 4), sci_n(exp(lc), 3));
+    if(E <= 0) return sci_fail("Check the table:", "Ea would be negative: k must rise with T" FOR_TWO "Ea would be negative. If the 2nd column is a time, choose it");
     sci_ans("Activation energy Ea", E, "kJ mol" S_1, 3);
     sci_ans("Gradient", lm, "K", 3);
-    sci_ans("Arrhenius constant A", exp(lc), "(as k)", 2);
+    if(X < 2) sci_ans(ARR_A, exp(lc), "(as k)", 2);
+    else sci_check("%s is ln k and a constant: the gradient is the same, but A can't be found", ln_name[X]);
     return true;
 }
 static void ln_graph(void)
@@ -1748,18 +1757,26 @@ static void ln_graph(void)
     x0 -= a; x1 += a; y0 -= b; y1 += b;
     double r = pow(10, floor(log10(y1 - y0)) - 1), q = pow(10, floor(log10(x1 - x0)) - 1);
     y0 = floor(y0 / r) * r; y1 = ceil(y1 / r) * r; x0 = floor(x0 / q) * q; x1 = ceil(x1 / q) * q;
-    sci_axes(x0, x1, y0, y1, "1/T", "ln k");
+    sci_axes(x0, x1, y0, y1, "1/T", ln_name[lnw]);
     sci_plot(lx[0] < lx[lnn - 1] ? x0 : x0, lm * x0 + lc, x1, lm * x1 + lc, 0x001f);
     for(int i = 0; i < lnn; i++) sci_dot(lx[i], ly[i], 0xf800);
 }
 
+static char grad_un[2][24];
+static sci_unit_t const U_GRAD[] = { { grad_un[0], 1, 0 }, { grad_un[1], 1 / 60.0, 0 }, { 0 } };
+static void grad_sync(void)                     /* the rate's unit is that of what is plotted */
+{
+    static char const *const of[] = { "" FOR_TWO "mol dm" S_3 " ", "" FOR_TWO "cm" S3 " ", "" FOR_TWO "g ", "" };
+    for(int i = 0; i < 2; i++) snprintf(grad_un[i], sizeof grad_un[i], "%s%s", sci_own(of[sci_opt('W')]), i ? "min" S_1 : "s" S_1);
+}
 static sci_field_t const grad_f[] = {
+    { 'W', FOR_TWO "What is plotted", NULL, NULL, 0, .opts = "a concentration|a volume of gas (cm" S3 ")|a mass (g)|something else" },
     { 'a', "Time at point 1", "t\xe5\xd1", SU_TIME, SF_GE0 },
     { 'y', "Value at point 1", "y\xe5\xd1", NULL, 0 },
     { 'b', "Time at point 2", "t\xe5\xd2", SU_TIME, SF_GE0 },
     { 'z', "Value at point 2", "y\xe5\xd2", NULL, 0 },
     { 'G', "Gradient of tangent", "gradient", NULL, 0 },
-    { 'R', "Rate", "rate", U_PERS, SF_GE0 },
+    { 'R', "Rate", "rate", U_GRAD, SF_GE0 },
 };
 static char const *const grad_e[] = { "G=(z-y)/(b-a)", "R=abs(G)", 0 };
 static bool gradient(void)
@@ -1767,7 +1784,7 @@ static bool gradient(void)
     if(sci_has('a') && sci_has('b') && sci_v('a') == sci_v('b')) return sci_fail("Check the values:", "The two times are the same");
     if(sci_has('R')) return sci_fail("Clear Rate ([DEL])", "It is worked out from the two points");
     if(!sci_solve_eqs()) return false;
-    sci_line("Its units are the value's, per second (mol dm" S_3 " s" S_1 " for a concentration)");
+    if(!strchr(sci_unit('R'), ' ')) sci_line("Its units are the value's, per second (mol dm" S_3 " s" S_1 " for a concentration)");
     return true;
 }
 
@@ -1788,6 +1805,14 @@ static sci_field_t const kp_f[] = {
     { 'K', "Kp", "Kp", NULL, SF_POS },
     { 'Z', "Table in terms of x", NULL, NULL, 0, .opts = "No|x is the change|x mol of A at equil.|x mol of B at equil.|x mol of C at equil.|x mol of D at equil.|x mol of E at equil." },
 };
+static char const *pressure_of(int i)            /* "pA"; Edexcel and OCR print p(A) */
+{
+    static char t[2][8];
+    static int k;
+    k ^= 1;
+    snprintf(t[k], sizeof t[0], sci_own("p%c" FOR_TWO "p(%c)"), 'A' + i);
+    return t[k];
+}
 static double eq_quot(double const *q, int const *nu, double scale, int dn)
 {
     double k = 1;
@@ -1875,7 +1900,8 @@ static bool equilibrium(void)
         int g = abs(nu[i]);
         char pw[8] = "";
         if(g > 1) snprintf(pw, sizeof pw, "\xe5%c", 0xc0 + g);
-        snprintf(t + strlen(t), 80 - strlen(t), kp ? "%s(p%c)%s" : "%s[%c]%s", kp && t[0] ? S_X : "", L[i], pw);
+        if(kp) snprintf(t + strlen(t), 80 - strlen(t), sci_own("%s(%s)%s" FOR_TWO "%s%s%s"), t[0] ? S_X : "", pressure_of(i), pw);
+        else snprintf(t + strlen(t), 80 - strlen(t), "[%c]%s", L[i], pw);
     }
     if(sci_opt('Z')) return table_in_x(s, e, nu, sci_opt('Z'), u, top, bot, kp);
     for(int i = 0; i < 5; i++) if(nu[i] && !isnan(s[i]) && !isnan(e[i]) && startgiven) {
@@ -1929,11 +1955,12 @@ static bool equilibrium(void)
             for(int i = 0; i < 5; i++) if(nu[i] && i != last) { k *= pow(e[i] * scale, nu[i]); if(e[i] <= 0) return sci_fail("Check the table:", "Amounts must be more than 0"); }
             double c = pow(K / k, 1.0 / nu[last]);
             for(int i = 0; i < 5; i++) if(nu[i] && i != last) snprintf(p1 + strlen(p1), sizeof p1 - strlen(p1), "%s%c=%s", p1[0] ? ", " : "", L[i], sci_n(e[i] * scale, 0));
+            char lt[12];
+            snprintf(lt, sizeof lt, "%s", kp ? pressure_of(last) : (char[2]){ L[last], 0 });
             sci_line("%s=" SFRAC("%s", "%s"), Kn, top, bot);
             sci_line("%s (%s)", p1, cu);
             int g = abs(nu[last]);
             double cg = pow(c, g);
-            char const *w = kp ? "p" : "";
             if(g > 1) {
                 /* its power alone first, rearranged */
                 char num[80] = "", den[80] = "";
@@ -1945,9 +1972,9 @@ static bool equilibrium(void)
                 }
                 char *kt = prod ? num : den;
                 snprintf(kt + strlen(kt), 80 - strlen(kt), "%s%s", kt[0] ? S_X : "", sci_n(K, 0));
-                sci_line("(%s%c)\xe5%c=" SFRAC("%s", "%s") "=%s", w, L[last], 0xc0 + g, num, den[0] ? den : "1", sci_n(cg, -6));
+                sci_line("(%s)\xe5%c=" SFRAC("%s", "%s") "=%s", lt, 0xc0 + g, num, den[0] ? den : "1", sci_n(cg, -6));
             }
-            sci_line("%s%c=%s %s", w, L[last], sci_n(c, -7), cu);
+            sci_line("%s=%s %s", lt, sci_n(c, -7), cu);
             char nm[48];
             if(kp || !amounts) { snprintf(nm, sizeof nm, kp ? "Partial pressure of %c" : "Concentration of %c", L[last]); sci_ans(nm, c, cu, 0); }
             else {
@@ -2031,7 +2058,7 @@ static bool equilibrium(void)
         }
         scale = isnan(P) ? 1 : P / tot;
         if(!isnan(P)) for(int i = 0; i < 5; i++) if(nu[i]) {
-            sci_line("p%c=mole fraction" S_X "P=%s" S_X "%s=%s %s", L[i], sci_n(mf[i], 0), sci_n(P, 0), sci_n(e[i] * scale, -6), cu);
+            sci_line("%s=mole fraction" S_X "P=%s" S_X "%s=%s %s", pressure_of(i), sci_n(mf[i], 0), sci_n(P, 0), sci_n(e[i] * scale, -6), cu);
             snprintf(nm, sizeof nm, "Partial pressure of %c", L[i]);
             sci_ans(nm, e[i] * scale, cu, 0);
         }
@@ -2057,7 +2084,7 @@ static bool equilibrium(void)
         if(g > 1) snprintf(pw, sizeof pw, "\xe5%c", 0xc0 + g);
         snprintf(t + strlen(t), 140 - strlen(t), "%s%s%s%s%s", t[0] ? S_X : "", g > 1 || strstr(sci_n(e[i] * scale, 0), S_X) ? "(" : "", sci_n(e[i] * scale, 0), g > 1 || strstr(sci_n(e[i] * scale, 0), S_X) ? ")" : "", pw);
     }
-    char const *ku = sci_unit_pow(cu, dn);
+    char const *ku = kp ? sci_unit_pow(cu, dn) : conc_pow(dn);
     sci_line("%s=" SFRAC("%s", "%s"), Kn, top, bot);
     sci_line("  =" SFRAC("%s", "%s") "=%s %s", t2[0], t2[1], sci_n(Kq, -7), ku);
     if(!kp && dn == 0 && amounts && !sci_has('V')) sci_line("(the volume cancels)");
@@ -2068,7 +2095,7 @@ static bool equilibrium(void)
 
 static sci_field_t const krel_f[] = {
     { 'K', "K given", "K", NULL, SF_POS },
-    { 'U', "Its unit", NULL, NULL, 0, .opts = "none|Pa|kPa|mol dm" S_3 },
+    { 'U', "Its unit", NULL, NULL, 0, .opts = "none|Pa|kPa|mol dm" S_3 FOR_TWO "none|atm|kPa|mol dm" S_3 },
     { 'p', "to the power", "power", NULL, SF_DEF | SF_EXACT | SF_WHOLE, .def = 1, .when = 'U', .on = 14 },
     { 'D', "The new equation is", NULL, NULL, 0, .opts = "the same way round|reversed" },
     { 'n', "with its numbers " S_X, "n", NULL, SF_DEF | SF_EXACT | SF_POS, .def = 1 },
@@ -2076,16 +2103,17 @@ static sci_field_t const krel_f[] = {
 static bool k_related(void)
 {
     if(!sci_has('K') || !sci_has('n')) return sci_fail("Not enough values", "Fill in K and the multiple (0.5: halved)");
-    static char const *const un[] = { "", "Pa", "kPa", "mol dm" S_3 };
+    static char const *const un[] = { "", "Pa" FOR_TWO "atm", "kPa", "mol dm" S_3 };
     double n = sci_v('n'), f = sci_opt('D') ? -n : n, K = pow(sci_v('K'), f), pw = (sci_has('p') ? sci_v('p') : 1) * f;
     char u[60] = "";
     int o = sci_opt('U');
     if(sci_opt('D')) sci_line("Reversed: K becomes " SFRAC("1", "K"));
     if(n != 1) sci_line(n == 0.5 ? "Every number halved: K becomes \3K\2" : "Every number " S_X "%s: K becomes K\4%s\2", sci_n(n, 0), sci_n(n, 0));
     sci_line("New K=(%s)" SPOW("", "%s") "=%s", sci_n(sci_v('K'), 0), sci_n(f, 0), sci_n(K, -7));
-    if(o && pw == floor(pw)) snprintf(u, sizeof u, "%s", sci_unit_pow(un[o], (int)pw));
-    else if(o && o < 3 && 2 * pw == floor(2 * pw)) { snprintf(u, sizeof u, "%s", un[o]); char t[12]; snprintf(t, sizeof t, "%.0f/2", 2 * pw); for(char *c = t; *c; c++) { if(*c == '/') { strcat(u, "/"); continue; } char q[3] = { '\xe5', (char)(*c == '-' ? 0xcc : 0xc0 + *c - '0'), 0 }; strcat(u, q); } }
-    else if(o) snprintf(u, sizeof u, "(%s) to the %s", un[o], sci_n(pw, 0));
+    char const *uo = sci_own(un[o]);
+    if(o && pw == floor(pw)) snprintf(u, sizeof u, "%s", o == 3 ? conc_pow((int)pw) : sci_unit_pow(uo, (int)pw));
+    else if(o && o < 3 && 2 * pw == floor(2 * pw)) { snprintf(u, sizeof u, "%s", uo); char t[12]; snprintf(t, sizeof t, "%.0f/2", 2 * pw); for(char *c = t; *c; c++) { if(*c == '/') { strcat(u, "/"); continue; } char q[3] = { '\xe5', (char)(*c == '-' ? 0xcc : 0xc0 + *c - '0'), 0 }; strcat(u, q); } }
+    else if(o) snprintf(u, sizeof u, "(%s) to the %s", uo, sci_n(pw, 0));
     sci_line("Units: %s", u[0] ? u : "none");
     sci_ans("New K", K, u, 0);
     return true;
@@ -2877,18 +2905,19 @@ static sci_form_t const energ[] = {
 static sci_form_t const kinet[] = {
     SCI_FORM("Rate Equation", "rate constant equation new concentration k order units reaction initial units k overall order", rate_f, NULL, .calc = rate_eq, .note = "rate=k[A]\xe5\xc1[B]\xe5\xc2: set each order first.|The rate changes and one concentration does: call it A, with the one before.|The unit of k comes with the answer."),
     SCI_FORM("Orders from Rates", "order orders reaction initial rate rates experiment table deduce constant k initial rate method order respect", no_f, NULL, .calc = orders, .grid = &ord_g, .note = "One experiment in a row. Leave a column empty if it is not there.|One value may be empty in a row: it is found."),
-    SCI_FORM("Rate from a Graph", "initial rate reaction gradient tangent graph concentration time zero order curve rate from graph", grad_f, grad_e, .calc = gradient, .note = "Two points far apart on the tangent or the straight line."),
-    SCI_FORM("Arrhenius Equation", "arrhenius equation activation energy ea constant k rate temperature pre exponential factor ln", arr_f, arr_e, .note = "A has the unit of k: change it with LEFT and RIGHT."),
+    SCI_FORM("Rate from a Graph", "initial rate reaction gradient tangent graph concentration time zero order curve rate from graph", grad_f, grad_e, .calc = gradient, .sync = grad_sync, .note = "Two points far apart on the tangent or the straight line."),
+    SCI_FORM("Arrhenius Equation", "arrhenius equation activation energy ea constant k rate temperature pre exponential factor ln", arr_f, arr_e, .note = "A has the unit of k: change it with LEFT and RIGHT." FOR_OCR "A, the pre-exponential factor, has the unit of k: change it with LEFT and RIGHT."),
     SCI_FORM("Arrhenius: Two k", "arrhenius activation energy ea two temperatures rate constants", arr2_f, arr2_e, .calc = arr_two),
     SCI_FORM("ln k Graph: Gradient", "arrhenius ln k gradient graph activation energy intercept", lnk_f, lnk_e, .note = "ln k=-Ea/R" S_X "1/T+ln A: gradient -Ea/R, intercept ln A.|1/T in K\xe5\xcc\xe5\xc1.", .list = "ln k Gradient"),
-    SCI_FORM("ln k Graph: Data", "arrhenius ln k table plot graph activation energy", lnt_f, NULL, .calc = ln_table, .grid = &lnt_g, .graph = ln_graph),
+    SCI_FORM("ln k Graph: Data", "arrhenius ln k table plot graph activation energy" FOR_TWO "ln rate time clock reaction temperature experiment", lnt_f, NULL, .calc = ln_table, .grid = &lnt_g, .graph = ln_graph,
+        .note = "" FOR_TWO "ln k=-Ea/R" S_X "1/T+ln A: the gradient is -Ea/R.|A rate, or the time that the same change takes (1/t), gives the same gradient when the concentrations stay the same."),
 };
 static sci_form_t const equil[] = {
     SCI_FORM("Kc", "kc equilibrium homogeneous equilibrium constant concentration amount moles mixture units start initial terms x change", kc_f, NULL, .calc = equilibrium, .grid = &eq_g, .arg = 0,
         .note = "Number: the one in front in the equation; empty is 1.|Start and one equilibrium amount: the others are found.|A product with no start counts as 0.|A reactant's start empty: found from what was made of a product (its start 0).|Leave out water or a solid that is not in Kc."),
-    SCI_FORM("Kp", "kp equilibrium constant partial pressure mole fraction total pressure gas units start initial terms x", kp_f, NULL, .calc = equilibrium, .grid = &eq_g, .arg = 1,
+    SCI_FORM("Kp", "kp equilibrium constant partial pressure mole fraction total pressure gas units start initial terms x", kp_f, NULL, .calc = equilibrium, .grid = &eq_g, .arg = 1, SCI_BY({ 'U', ON_EDX, BY_DEF, 3 }),        /* (atm: Edexcel's topic 11) */
         .note = "Number: the one in front in the equation; empty is 1.|Start and one equilibrium amount: the others are found.|p=mole fraction" S_X "total pressure."),
-    SCI_FORM("K of Another Equation", "kc kp equilibrium constant reverse reversed halved equation new reverse equation reversed reaction", krel_f, NULL, .calc = k_related, .note = "Halved equation: 0.5.|Its unit: kPa\xe5\xcc\xe5\xc2 is kPa to the power -2.", .list = "K of New Equation"),
+    SCI_FORM("K of Another Equation", "kc kp equilibrium constant reverse reversed halved equation new reverse equation reversed reaction", krel_f, NULL, .calc = k_related, .note = "Halved equation: 0.5.|Its unit: kPa\xe5\xcc\xe5\xc2 is kPa to the power -2." FOR_TWO "Halved equation: 0.5.|Its unit: atm\xe5\xcc\xe5\xc2 is atm to the power -2.", .list = "K of New Equation"),
 };
 static sci_form_t const acids[] = {
     SCI_FORM("pH and " H_, "ph hydrogen ion concentration convert oh hydroxide", ph_f, ph_e),
