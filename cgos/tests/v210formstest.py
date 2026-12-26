@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 A = sys.argv[1:]
 V = '-v' in A
 if '--sim' in A: os.environ['COST_SIM'] = os.path.abspath(A[A.index('--sim') + 1])
+os.environ.pop('FORMIO_LOG', None)          # (set for a whole run of suites: not for this one's own)
 import scratch, sciplay
 from sciplay import plain
 SIM = sciplay.SIM
@@ -187,7 +188,7 @@ def compared(log):
         refused = [l for l in new if l[:4] == 'ERR\t']
         if m.group(7) != 'same': why = 'the form on the screen is not as it was'
         elif here: why = '' if here == new else 'here %s, new %s' % ([l for l in here if l not in new][:3], [l for l in new if l not in here][:3])
-        elif keys[-1:] == ['NEXTTAB']: why = '' if refused and refused[0].endswith('\tseen') else 'nothing on the screen, new: %s' % new[:3]     # (its message was drawn)
+        elif keys[-1:] == ['NEXTTAB']: why = '' if refused and any(l.endswith('\tseen') for l in new) else 'nothing on the screen, new: %s' % new[:3]     # (its message was drawn)
         elif any(l.startswith(('REFUSED', 'NOT OPENED')) for l in new): why = str(new[:3])
         res.append((tag, why, bool(here), b))
     return res
@@ -228,7 +229,13 @@ def usual_sci():
     for c, ((tag, why, ok, _), refused) in zip(cases, done): check('usual %s: %s' % (tag, c[3]), not why and not refused, why or refused)
     check('usual: most of the subjects\' draws have an answer', sum(r[0][2] for r in done) > len(done) * 0.6, '%d of %d' % (sum(r[0][2] for r in done), len(done)))
 
+TEXTS = {'2x^(2)-3x': '2x^(2)-3x', '(x+1)/(2)': '((x+1)/(2))', '2x^2': '2x^(2)', 'x^-1': 'x^(-1)', '1.5E-3': '(1.5*10^(~3))', 'pi/2': '((pi)/(2))', 'root(3,8)': 'root(3,8)', 'logb(2,8)': 'logb(2,8)',
+         'e^(2x)': 'e^(2x)', 'x<=3': 'x<=3', '2sin(3x)+1': '2sin(3x)+1', 'asinh(2)': 'sinh^(-1)(2)', '5\xe6\xf4\xe6\xf5\xe5\xc3-2': '(5*10^(3))-2', '2x)': '2x)', '/2': '/2', '2+': '2+',
+         'max(1,2)': '?', 'arcsin(x)': '?', '(x': '?', 'sin(x': '?', 'x^': '?', '2@': '?'}        # (?: no expression: never a wrong guess)
 def others():
+    got = [l[6:] for l in forms([('parse', t) for t in TEXTS]) if l.startswith('PARSE\t')]
+    for (t, want), g in zip(TEXTS.items(), got): check('others: the text %s' % t, g == want, g)
+    check('others: every text was read', len(got) == len(TEXTS))
     from v210forms_cases import CASES
     cases = [c if len(c) > 4 else c + ([],) for c in CASES]
     names = {}

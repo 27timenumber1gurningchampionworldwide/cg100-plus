@@ -284,6 +284,12 @@ static void strip(expr_t *e)
     m2_delete_range(e, e->n - 1, e->n);
     m2_delete_range(e, 0, 1);
 }
+/* the small raised digit or minus at s, or 0 */
+static int raised(char const *s)
+{
+    uint8_t const c = (uint8_t)s[0] == 0xe5 ? (uint8_t)s[1] : 0;
+    return c >= 0xc0 && c <= 0xc9 ? '0' + c - 0xc0 : c == 0xcc ? '-' : 0;
+}
 /* up to a bracket (or in a slot a comma) that isn't its own, or the end */
 static bool parse(char const **s, cursor_t *c, int deep, bool slot)
 {
@@ -294,7 +300,12 @@ static bool parse(char const **s, cursor_t *c, int deep, bool slot)
         char const ch = **s;
         if(ch == ',' && slot) return true;
         if(ch == ' ') { ++*s; continue; }
-        if((uint8_t)ch >= 0x7f) {               /* (Casio's own codes are taken as they are) */
+        if((uint8_t)ch == 0xe5 && raised(*s) && c->pos) {       /* small raised digits, as a line drawn flat has a power */
+            m2_insert_template(c, IT_POW);
+            for(int k; (k = raised(*s)) != 0; *s += 2) m2_insert_char(c, k == '-' ? 0x87 : (uint16_t)k);
+            m2_right(c);
+        }
+        else if((uint8_t)ch >= 0x7f) {          /* (Casio's own codes are taken as they are) */
             int const n = char_bytes(*s);
             m2_insert_char(c, n == 2 ? (uint16_t)((uint8_t)ch << 8 | (uint8_t)(*s)[1]) : (uint8_t)ch);
             *s += n;
