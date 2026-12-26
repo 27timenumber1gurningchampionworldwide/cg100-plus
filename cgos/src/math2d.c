@@ -15,6 +15,7 @@
 #include "printed.h"
 #include "os.h"
 #include "osfont.h"
+#include "lang.h"
 #include "caret.h"
 #include "catalog.h"
 #include "fn_prep.h"
@@ -463,6 +464,7 @@ void m2_insert_char(cursor_t *c, uint16_t code)
 
 void m2_insert_string(cursor_t *c, char const *s)
 {
+    if(lang_cur) s = lang_words(s);     /* (V200LANGTEXT: "No Solution", a Working line) */
     while(*s) {
         int len;
         math_cell((unsigned char const *)s, &len);
