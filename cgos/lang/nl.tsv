@@ -455,7 +455,7 @@
 %s and %s: ranks %s and %s, D=%s, D²=%s	%s en %s: rangnummers %s en %s, D=%s, D²=%s
 %s and its length	%s en de lengte ervan
 %s as a % of the total	%s als % van het totaal
-%s association	%s verband
+%s association	verband %s
 %s at %s towards %s	%s in %s naar %s
 %s at %s°: right %s, up %s	%s onder %s°: rechts %s, omhoog %s
 %s at equil.	%s bij evenw.
@@ -7676,6 +7676,7 @@ H0: X-Y mean	H0: gem. X-Y
 H0: its value if nothing has\nchanged (χ²: leave empty)	H0: de waarde als er niets\nveranderd is (χ²: leeg laten)
 H0: mean, median	H0: gem., med.
 H0: median = %s	H0: mediaan = %s
+H0: no association	H0: geen verband
 H0: the difference of the means	H0: het verschil van de gemiddelden
 H0: the value to test (pairs:\n0, no difference)	H0: de te toetsen waarde (paren:\n0, geen verschil)
 H0: the variance to test	H0: de te toetsen variantie
@@ -7694,6 +7695,9 @@ H1: <0 negative, >0 positive,\n≠0 any correlation	H1: <0 negatief, >0 positief
 H1: X is < lower, > higher,\n≠ different	H1: X is < lager, > hoger,\n≠ anders
 H1: X's mean	H1: gem. van X
 H1: X's mean is < less, > more,\n≠ different	H1: het gemiddelde van X is < kleiner,\n> groter, ≠ anders
+H1: a negative association	H1: een negatief verband
+H1: a positive association	H1: een positief verband
+H1: an association	H1: een verband
 H1: median ≠ %s	H1: mediaan ≠ %s
 H1: there is an association (or: it does not fit)	H1: er is een verband (of: het past niet)
 H: more than the start's height	H: meer dan de beginhoogte
@@ -12126,6 +12130,7 @@ Perimeter: every side of a triangle or trapezium. A semicircle counts all round,
 Perimeter: only when one r is a number times the other	Omtrek: alleen als de ene r een getal keer de andere is
 Perimeter: rectangle	Omtrek: rechthoek
 Perimeter: the sector's	Omtrek: die van de sector
+Perimeter=%s (one sector)	Omtrek=%s (één sector)
 Period	Periode
 Period %d	Periode %d
 Period %d (radians)	Periode %d (radialen)
@@ -14137,6 +14142,7 @@ Start speed	Beginsnelheid
 Start speed U	Beginsnelheid U
 Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Beginsnelheid: ⑥0 cos %s erlangs, ⑥0 sin %s ervandaan
 Start t	Begin-t
+Start using CG100+	Beginnen
 Start v	Begin-v
 Start v, Start s: to find c first	Begin-v, begin-s: om eerst c te vinden
 Start v, j	Begin-v, j

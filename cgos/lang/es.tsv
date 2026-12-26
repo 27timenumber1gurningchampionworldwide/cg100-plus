@@ -465,7 +465,7 @@
 %s and %s: ranks %s and %s, D=%s, D²=%s	%s y %s: rangos %s y %s, D=%s, D²=%s
 %s and its length	%s y su módulo
 %s as a % of the total	%s como % del total
-%s association	%s
+%s association	asociación %s
 %s at %s towards %s	%s en %s hacia %s
 %s at %s°: right %s, up %s	%s a %s°: derecha %s, arriba %s
 %s at equil.	%s en equil.
@@ -7736,6 +7736,7 @@ H0: X-Y mean	H0: media X-Y
 H0: its value if nothing has\nchanged (χ²: leave empty)	H0: su valor si nada ha\ncambiado (χ²: deje vacío)
 H0: mean, median	H0: media, med.
 H0: median = %s	H0: mediana = %s
+H0: no association	H0: ninguna asociación
 H0: the difference of the means	H0: la diferencia de las medias
 H0: the value to test (pairs:\n0, no difference)	H0: el valor que probar (pares:\n0, sin diferencia)
 H0: the variance to test	H0: la varianza que probar
@@ -7754,6 +7755,9 @@ H1: <0 negative, >0 positive,\n≠0 any correlation	H1: <0 negativa, >0 positiva
 H1: X is < lower, > higher,\n≠ different	H1: X es < menor, > mayor,\n≠ distinto
 H1: X's mean	H1: media de X
 H1: X's mean is < less, > more,\n≠ different	H1: la media de X es < menor, > mayor,\n≠ distinta
+H1: a negative association	H1: asociación negativa
+H1: a positive association	H1: asociación positiva
+H1: an association	H1: hay asociación
 H1: median ≠ %s	H1: mediana ≠ %s
 H1: there is an association (or: it does not fit)	H1: hay asociación (o: no se ajusta)
 H: more than the start's height	H: más que la altura inicial
@@ -12204,6 +12208,7 @@ Perimeter: every side of a triangle or trapezium. A semicircle counts all round,
 Perimeter: only when one r is a number times the other	Perímetro: solo si un r es un número por el otro
 Perimeter: rectangle	Perímetro: rectángulo
 Perimeter: the sector's	Perímetro: el del sector
+Perimeter=%s (one sector)	Perímetro=%s (un sector)
 Period	Período
 Period %d	Período %d
 Period %d (radians)	Período %d (radianes)
@@ -14230,6 +14235,7 @@ Start speed	Vel. inicial
 Start speed U	Velocidad inicial U
 Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Velocidad inicial: ⑥0 cos %s a lo largo, ⑥0 sin %s alejándose
 Start t	t inicial
+Start using CG100+	Empezar
 Start v	v inicial
 Start v, Start s: to find c first	v inicial, s inicial: para hallar antes c
 Start v, j	v inicial, j

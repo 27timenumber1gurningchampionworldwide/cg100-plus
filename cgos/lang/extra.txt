@@ -1131,3 +1131,9 @@ On average, ___ is lower in the first group than in the other: mean %s < %s.
 On average, ___ is higher in the first group than in the other: mean %s > %s.
 ___ varies less in the first group than in the other: SD %s < %s.
 ___ varies more in the first group than in the other: SD %s > %s.
+H0: no association
+H1: an association
+H1: a negative association
+H1: a positive association
+Perimeter=%s (one sector)
+Start using CG100+

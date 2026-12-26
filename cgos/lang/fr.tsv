@@ -462,7 +462,7 @@
 %s and %s: ranks %s and %s, D=%s, D²=%s	%s et %s : rangs %s et %s, D=%s, D²=%s
 %s and its length	%s et sa norme
 %s as a % of the total	%s en % du total
-%s association	%s
+%s association	lien %s
 %s at %s towards %s	%s en %s vers %s
 %s at %s°: right %s, up %s	%s à %s° : droite %s, haut %s
 %s at equil.	%s à l'équil.
@@ -7630,6 +7630,7 @@ H0: X-Y mean	H0: moy. X-Y
 H0: its value if nothing has\nchanged (χ²: leave empty)	H0 : sa valeur si rien n'a\nchangé (χ² : laissez vide)
 H0: mean, median	H0: moy., méd.
 H0: median = %s	H0 : médiane = %s
+H0: no association	H0 : aucun lien
 H0: the difference of the means	H0 : la différence des moyennes
 H0: the value to test (pairs:\n0, no difference)	H0 : la valeur à tester (paires :\n0, aucune différence)
 H0: the variance to test	H0 : la variance à tester
@@ -7648,6 +7649,9 @@ H1: <0 negative, >0 positive,\n≠0 any correlation	H1 : <0 négative, >0 positi
 H1: X is < lower, > higher,\n≠ different	H1 : X est < plus bas, > plus haut,\n≠ différent
 H1: X's mean	H1: moy. de X
 H1: X's mean is < less, > more,\n≠ different	H1 : la moyenne de X est < inférieure,\n> supérieure, ≠ différente
+H1: a negative association	H1 : un lien négatif
+H1: a positive association	H1 : un lien positif
+H1: an association	H1 : un lien
 H1: median ≠ %s	H1 : médiane ≠ %s
 H1: there is an association (or: it does not fit)	H1 : il y a un lien (ou : il ne convient pas)
 H: more than the start's height	H : plus que la hauteur de départ
@@ -12086,6 +12090,7 @@ Perimeter: every side of a triangle or trapezium. A semicircle counts all round,
 Perimeter: only when one r is a number times the other	Périmètre : seulement si un r est un nombre de fois l'autre
 Perimeter: rectangle	Périmètre : rectangle
 Perimeter: the sector's	Périmètre : celui du secteur
+Perimeter=%s (one sector)	Périmètre=%s (un secteur)
 Period	Période
 Period %d	Période %d
 Period %d (radians)	Période %d (radians)
@@ -14081,6 +14086,7 @@ Start speed	Vitesse init.
 Start speed U	Vitesse initiale U
 Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Vitesse initiale : ⑥0 cos %s le long, ⑥0 sin %s en s'éloignant
 Start t	t initial
+Start using CG100+	Commencer
 Start v	v initiale
 Start v, Start s: to find c first	v initiale, s initiale : pour trouver c d'abord
 Start v, j	v initiale, j

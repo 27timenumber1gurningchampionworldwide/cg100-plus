@@ -173,7 +173,8 @@ static void draw_choices(void)
         }
     }
     os_text(FR_X + 8, FR_Y + CH_Y0 + 24 * NCH + 1, OSF_MENU, BLUE, choice_hint[choice]);
-    button("Start", choice == NCH);
+    char const *go = lang_cur ? lang_own("Start using CG100+", lang_cur) : NULL;       /* V200LANGTEXT: to begin, not a table's first value */
+    button(go ? go : "Start", choice == NCH);
 }
 
 static char const *const titles[NPAGES] = {
