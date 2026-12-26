@@ -986,3 +986,39 @@ Insufficient evidence to suggest\na negative correlation between\n___ and ___
 Insufficient evidence to suggest\na positive correlation between\n___ and ___
 Insufficient evidence to suggest\na correlation between\n___ and ___
 [%s] = %s   (mass)
+It is
+It is a
+X is
+SD is
+G is at
+a is
+s is
+v is
+n to
+r to
+up to
+1st (A)
+2nd (B)
+3rd (C)
+No.
+To
+At
+Do
+Is
+(if no x)
+Wed Thu Fri Sat Sun Mon Tue
+Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+Third event
+Standard
+Circle: Equation
+Parametric: Cartesian
+Confidence Interval
+At A
+At B
+At C
+At D
+a random sample
+an outlier on a scatter diagram
+why not a test on r
+why the interval is valid
+Along \x7f\x50 (a floor)

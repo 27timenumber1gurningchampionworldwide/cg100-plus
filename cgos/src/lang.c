@@ -267,7 +267,7 @@ char const *lang_words(char const *s)
         if(c == '(' && p > s && p[-1] >= 'a' && p[-1] <= 'z') command = true;
     }
     if(command && !words) return s;             /* (solve(...); not "mean np = 1.2, variance np(1-p) = 0.72") */
-    return most < 3 || (most == 3 && strlen(s) < 5) ? s : TR(s);
+    return (most < 3 || (most == 3 && strlen(s) < 5)) && !(lang_cur && lang_joins(s)) ? s : TR(s);
 }
 
 char const *lang_os_word(char const *s) { int n = trimmed(s); return n ? in_table(s, n, 0) : NULL; }
@@ -330,6 +330,13 @@ char const *lang_decimal(void)
     return o;
 }
 
+char const *lang_fit(char const *s, osfont_t font, int w)
+{
+    if(!lang_cur || os_text_width(font, s) <= w) return s;
+    char const *t = lang_own(s, lang_cur);
+    return t && os_text_width(font, t) < os_text_width(font, s) ? t : s;
+}
+
 /* The end of s's first line, NULL: it has one. (Never strchr: e acute's second byte is a line feed's) */
 char const *lang_break(char const *s)
 {
@@ -363,6 +370,19 @@ char *lang_list(char const *s)
     }
     free(part);
     return out;
+}
+
+void lang_nth(char *out, int size, char const *words, int n)
+{
+    char const *s = TR(words);
+    while(n-- > 0 && *s) {
+        s += strcspn(s, " ");
+        s += *s == ' ';
+    }
+    int l = (int)strcspn(s, " ");
+    if(l > size - 1) l = size - 1;
+    memcpy(out, s, (size_t)l);
+    out[l] = 0;
 }
 
 int lang_line(char const *s, osfont_t font, int w, char const **next)
@@ -571,7 +591,7 @@ void lang_picture(int x, int y, bopti_image_t const *img, int left, int top, int
     if(img == &img_dist_status_full || img == &img_dist_status_res)
         lang_word(x + 39, y + BAR_Y + 1, -1, OSF_MENU, "[TOOLS][OK]: Edit/View Value", OS_BLACK, OS_WHITE);
     else if(img == &img_gt_status_trace) lang_word(x + 40, y + BAR_Y, -1, OSF_MENU, "[OK]: Show coordinates", OS_BLACK, OS_WHITE);
-    else if(img == &img_gt_status_select)
+    else if(img == &img_gt_status_select && w > 300)       /* (its first columns alone: another text follows, gt_status_prompt) */
         lang_word(x + 40, y + BAR_Y, -1, OSF_MENU, "[\xe6\x92]/[\xe6\x93]: Select graph", OS_BLACK, OS_WHITE);
     else if(img == &img_sheet_status && top == 46) lang_word(x + 39, y + BAR_Y + 1, -1, OSF_MENU, "[OK]: Paste", OS_BLACK, OS_WHITE);
     else if(lang_cur == LANG_FR && (img == &img_calc_status || img == &img_calc_status_deg || img == &img_calc_status_gra

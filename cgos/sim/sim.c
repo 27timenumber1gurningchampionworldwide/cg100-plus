@@ -169,9 +169,48 @@ void sim_raw_log(int x, int y, int font, char const *str)
 }
 #ifdef SIM_WRAP_TEXT      /* (build.sh; the harnesses that compile sim.c themselves leave it out) */
 int __real_os_text(int x, int y, osfont_t font, uint16_t color, char const *str);
+/* V200LANGTEXT: SIM_FITLOG=<file>: each text that does not fit where it is drawn, once: "EDGE x y font px|English|as drawn"
+   (it runs past the screen's side by px) or "INK ..." (drawn over px pixels that are there already: another text, a frame) */
+static void fit_log(int x, int y, osfont_t font, char const *en, char const *t)
+{
+    static FILE *f; static int on = -1;
+    static uint32_t seen[4096]; static int n;
+    if(on < 0) { char const *p = getenv("SIM_FITLOG"); on = p != NULL; if(p) f = fopen(p, "w"); }
+    if(!on || !f || !*t) return;
+    if(*t == LANG_MARK && strchr(t + 1, LANG_MARK)) t = strchr(t + 1, LANG_MARK) + 1;
+    int w = os_text_raw_width(font, t), end = x + w - (getenv("SIM_FULL") ? 396 : 390), ink = 0;
+    int h0 = 3, h1 = font == OSF_MATH ? 17 : 14;
+    int lx = x > 0 ? x : 0, rx = x + w - 2 < DWIDTH ? x + w - 2 : DWIDTH;
+    if(rx > lx && y + h0 >= 0 && y + h1 < DHEIGHT) {
+        uint16_t bg = gint_vram[(y + h0) * DWIDTH + lx];
+        int same = 0, all = 0;
+        for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) { all++; same += gint_vram[r * DWIDTH + c] == bg; }
+        if(same * 2 < all) { bg = gint_vram[(y + h0) * DWIDTH + rx - 1]; same = 0; for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) same += gint_vram[r * DWIDTH + c] == bg; }
+        ink = all - same;
+    }
+    for(int k = 0; k < 2; k++) {
+        int v = k ? ink : end;
+        if(v <= (k ? 0 : 1)) continue;
+        uint32_t h = 2166136261u + (uint32_t)k;
+        for(char const *p = en; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
+        int i = 0;
+        while(i < n && seen[i] != h) i++;
+        if(i < n || n >= 4096) continue;
+        seen[n++] = h;
+        fprintf(f, "%s %d %d %d %d", k ? "INK" : "EDGE", x - OS_X, y - OS_Y, font, v);
+        for(int q = 0; q < 2; q++) {
+            fputc('|', f);
+            for(unsigned char const *p = (unsigned char const *)(q ? t : en); *p; p++) fprintf(f, *p >= 0x20 && *p < 0x7f && *p != '\\' && *p != '|' ? "%c" : "\\x%02x", *p);
+        }
+        fputc('\n', f);
+        fflush(f);
+    }
+}
 int __wrap_os_text(int x, int y, osfont_t font, uint16_t color, char const *str)
 {
-    sim_raw_log(x, y, font, lang_cur ? lang_find(str) : str);
+    char const *shown = lang_cur ? lang_find(str) : str;
+    fit_log(x, y, font, str, shown);
+    sim_raw_log(x, y, font, shown);
     return __real_os_text(x, y, font, color, str);
 }
 /* V101SHEET: the Spreadsheet's cells in view (small maths font, drawn a glyph at a
@@ -2376,6 +2415,7 @@ int main(int argc, char **argv)
         return 0;
     }
     keys = argv + 1; nkeys = argc - 1;
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void); xq_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */

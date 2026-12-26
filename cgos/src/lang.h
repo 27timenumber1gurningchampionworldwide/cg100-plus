@@ -54,6 +54,7 @@ char const *lang_own(char const *en, int lang);
 bool lang_own_load(int l);              /* false: no file, or not a whole one */
 bool lang_own_there(void);
 void lang_own_forget(void);
+bool lang_joins(char const *s);         /* maths with "or", "so", "at" and the like in it, and no other word */
 char const *lang_os_word(char const *s);        /* the OS's word for s, NULL: it has none */
 
 /* A translated text of several lines: the OS's line before (-1) or after (1) en's own that English leaves empty, or NULL;
@@ -65,9 +66,13 @@ char const *lang_break(char const *s);
 /* A list of texts with '|' between them (a form's notes), each in the language: from malloc, for the caller to free. NULL:
    English, or no memory: s as it is */
 char *lang_list(char const *s);
+/* The nth of a text's words (0: the first): days and months, translated as one text because "Dec" is also Decimal */
+void lang_nth(char *out, int size, char const *words, int n);
 /* A translation has no line feeds where the English one has them: how many bytes of s go on a line w pixels wide (cut at
    a space), *next: where the next line begins. English texts: up to their line feed, as they were cut */
 int lang_line(char const *s, osfont_t font, int w, char const **next);
+/* s, or CG100+'s own shorter word for it where the OS's word is wider than w pixels (a form's title, a row's name) */
+char const *lang_fit(char const *s, osfont_t font, int w);
 char const *lang_decimal(void);         /* "Decimal" on FORMAT's row */
 
 /* Pictures with words in them (tab bars, the status bar, buttons, HOME): the words again, in the language */

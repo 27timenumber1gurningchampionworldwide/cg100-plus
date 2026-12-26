@@ -267,8 +267,6 @@ static void gline(int x0, int y0, int x1, int y1, uint16_t c)
     }
 }
 
-static char const *const months[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-
 /* "9 Dec 13:05" from the clock's seconds since 2000 */
 static void when(uint32_t t, char *out)
 {
@@ -288,7 +286,9 @@ static void when(uint32_t t, char *out)
         days -= n;
         m++;
     }
-    sprintf(out, "%d %s %02d:%02d", (int)days + 1, months[m], (int)(s / 3600), (int)(s / 60 % 60));
+    char mon[8];
+    lang_nth(mon, sizeof mon, "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", m);
+    sprintf(out, "%d %s %02d:%02d", (int)days + 1, mon, (int)(s / 3600), (int)(s / 60 % 60));
 }
 
 /* one decimal, no %.*s or %f width tricks (the calculator's printf) */

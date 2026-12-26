@@ -311,9 +311,77 @@ static char const *labelled(char const *en, int n, int lang)
     return NULL;
 }
 
+/* Maths with small words between its parts ("x = 2 or x = 5", "At t=0: x = 4", ", so B = -1"): there are as many of these
+   as there are answers, so the words are translated one by one, when there is no other word in the text */
+static char const *const joins[][LANG_COUNT] = {        /* (accents and the like as Casio codes them) */
+    { "or", "ou", "o", "ou", "o", "of" }, { "and", "et", "y", "e", "e", "en" },
+    { "so", "donc", "as\xe6\x0e que", "logo", "quindi", "dus" }, { "So", "Donc", "As\xe6\x0e que", "Logo", "Quindi", "Dus" },
+    { "at", "en", "en", "em", "in", "bij" }, { "At", "En", "En", "Em", "In", "Bij" },
+    { "as", "quand", "cuando", "quando", "quando", "als" }, { "As", "Quand", "Cuando", "Quando", "Quando", "Als" },
+    { "to", "\xe6\x01", "a", "a", "a", "tot" }, { "To", "\xe5\x01", "Hasta", "At\xe6\x0a", "A", "Tot" },
+    { "in", "dans", "en", "em", "in", "in" }, { "is", "est", "es", "\xe6\x0a", "\xe6\x09", "is" },
+    { "if", "si", "si", "se", "se", "als" }, { "for", "pour", "para", "para", "per", "voor" }, { "For", "Pour", "Para", "Para", "Per", "Voor" },
+    { "On", "Pour", "Para", "Para", "Per", "Voor" }, { "of", "de", "de", "de", "di", "van" },
+    { "by", "par", "por", "por", "per", "door" }, { "By", "Par", "Por", "Por", "Per", "Door" },
+    { "from", "de", "de", "de", "da", "van" }, { "with", "avec", "con", "com", "con", "met" }, { "but", "mais", "pero", "mas", "ma", "maar" },
+    { "then", "alors", "entonces", "ent\xe6\x04o", "allora", "dan" }, { "e.g.", "par ex.", "p. ej.", "p. ex.", "es.", "bijv." },
+};
+static bool letter(char c) { return (c | 32) >= 'a' && (c | 32) <= 'z'; }
+/* the join that s begins with (after prev), -1: none; *l: the letters there */
+static int join_at(char const *s, char prev, int *l)
+{
+    int n = 0;
+    while(letter(s[n])) n++;
+    if(!strncmp(s, "e.g.", 4)) n = 4;
+    *l = n;
+    if(n < 2 || n > 4 || (prev && !strchr(" ,:;(", prev)) || (s[n] && !strchr(" ,:;)=", s[n]))) return -1;
+    for(int i = 0; i < (int)(sizeof joins / sizeof *joins); i++) if((int)strlen(joins[i][0]) == n && !memcmp(joins[i][0], s, (size_t)n)) return i;
+    return -1;
+}
+static bool maths_name(char const *s, int n)
+{
+    static char const known[] = " sin cos tan sec cot csc cosec log exp sinh cosh tanh sech coth cosech arcsin arccos arctan arsinh arcosh artanh var cov geo max min det mod cis lim deg rad ";
+    char w[10] = " ";
+    if(n > 6) return false;
+    for(int i = 0; i < n; i++) w[i + 1] = (char)(s[i] | 32);
+    w[n + 1] = ' '; w[n + 2] = 0;
+    return strstr(known, w) != NULL;
+}
+bool lang_joins(char const *s)
+{
+    int any = 0, l;
+    for(int i = 0; s[i]; i += l ? l : 1) {
+        char c = s[i];
+        if((c == '\xe5' || c == '\xe6' || c == '\xe7' || c == '\xe8' || c == '\x7f') && s[i + 1]) { l = 2; continue; }
+        if(join_at(s + i, i ? s[i - 1] : 0, &l) >= 0) { any += i > 0 || s[l]; continue; }
+        if(l > 2 && !maths_name(s + i, l)) return false;
+        if(l == 2) for(char const *w = "it no do be an up my we "; *w; w += 3) if((s[i] | 32) == w[0] && (s[i + 1] | 32) == w[1]) return false;
+    }
+    return any > 0;
+}
+static char const *joined(char const *s, int lang)
+{
+    if(!lang_joins(s)) return NULL;
+    char *o = out();
+    int k = 0, l;
+    if(!o) return NULL;
+    for(int i = 0; s[i] && k < OUT - 16; i += l) {
+        char c = s[i];
+        int j = -1;
+        if((c == '\xe5' || c == '\xe6' || c == '\xe7' || c == '\xe8' || c == '\x7f') && s[i + 1]) l = 2;
+        else if((j = join_at(s + i, i ? s[i - 1] : 0, &l)) < 0 && !l) l = 1;
+        char const *t = j < 0 ? s + i : joins[j][lang];
+        int n = j < 0 ? l : (int)strlen(t);
+        if(k + n > OUT - 2) break;
+        memcpy(o + k, t, (size_t)n);
+        k += n;
+    }
+    o[k] = 0;
+    return o;
+}
+
 char const *lang_own(char const *en, int lang)
 {
-    (void)lang;
     if(!pack) return NULL;
     int n = (int)strlen(en);
     if(n < 2) return NULL;
@@ -333,6 +401,7 @@ char const *lang_own(char const *en, int lang)
     }
     if((t = pattern(en, n))) return t;
     if((t = labelled(en, n, lang))) return t;
+    if((t = joined(en, lang))) return t;
     missed[h & 255] = h;
     return NULL;
 }
