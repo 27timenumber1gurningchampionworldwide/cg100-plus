@@ -87,6 +87,7 @@ The first try cost 35 ms at every letter; now only places where a word can begin
 ## Found on the way
 
 - A list that ends in a two-high row drew its scroll bar below the panel. Only the new rows can do this. The redraw walks of `v200holdtest` found it; a subject's search is one of its lists now.
+- `latetest` had three failures behind a total above its baseline: `find_topic`, `find_in_subject` and `sci_open` did not first make sure their code's texts are unpacked. They do now, and its baseline is up to date.
 - Four older checks were changed: `searchtest` (STRONG also finds "a strong server"), `edxsearchtest` (AQA's lists are compared without note rows), `v110edexceltest` and `gcseboardtest` (the hint beside "Formulae", four frames).
 
 ## Not translated

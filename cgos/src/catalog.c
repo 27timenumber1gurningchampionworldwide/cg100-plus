@@ -4525,6 +4525,7 @@ again:
 
 void find_topic(find_t *f, char const *name, int rows)
 {
+    LATE(catalog);
     if(f->n == FIND_TOPICS) { f->end[f->n - 1] = (int16_t)(f->end[f->n - 1] + rows); return; }
     snprintf(f->topic[f->n], sizeof f->topic[0], "%s", name);
     f->end[f->n] = (int16_t)((f->n ? f->end[f->n - 1] : 0) + rows);
@@ -4534,6 +4535,7 @@ static struct { uint16_t *z; int n; } shot; /* the screen it was opened on, pack
 static void find_behind(void) { if(!shot.n || !keep_unpack(shot.z, shot.n, gint_vram, DWIDTH, DHEIGHT)) os_clear(); }
 bool find_in_subject(find_t const *f)
 {
+    LATE(catalog);
     enum { DEEP = 4, WORDS = 40000 };       /* (a search over a page a search opened, and so on) */
     static int deep;
     if(!os_extras || deep == DEEP) return false;

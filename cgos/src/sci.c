@@ -2493,7 +2493,7 @@ bool sci_run(sci_subject_t const *which)
         in = 0;
     }
 }
-bool sci_open(int i) { return sci_open_at(i, -1); }
+bool sci_open(int i) { LATE(sci); return sci_open_at(i, -1); }
 bool sci_open_at(int i, int from)
 {
     LATE(sci);
