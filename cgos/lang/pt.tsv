@@ -569,7 +569,7 @@
 %s is not a multiple of %s: not parallel	%s não é múltiplo de %s: não paralelos
 %s is not a multiple of %s: not parallel to %s	%s não é múltiplo de %s: não é paralelo a %s
 %s is not a prime number	%s não é um número primo
-%s is not a whole number: as a count from %s trials it is impossible	%s não é inteiro: como contagem em %s ensaios é impossível
+%s is not a whole number: as a count from %s trials it is impossible	%s não é inteiro: como contagem em %s tentativas é impossível
 %s is not at least %s, so the statement is false	%s não é pelo menos %s, logo a afirmação é falsa
 %s is not at most %s, so the statement is false	%s não é no máximo %s, logo a afirmação é falsa
 %s is not enough people for that time, so round up: %s	%s pessoas não chegam para esse tempo, logo arredonde para cima: %s
@@ -2132,7 +2132,7 @@ A fall: OK on Increase makes it Decrease	Uma queda: OK em Aumento muda-o para Di
 A few very tall plants would make it skewed, not symmetrical	Umas poucas plantas muito altas torná-lo-iam assimétrico
 A fibre: n where it starts is the core, the other side is the cladding	Uma fibra: o n onde começa é o núcleo, o outro lado é a bainha
 A first term has no value	Um primeiro termo não tem valor
-A fixed number of trials (n)	Um número fixo de provas (n)
+A fixed number of trials (n)	Um número fixo de tentativas (n)
 A flat region (lamina), or a\nsolid of revolution	Uma placa plana, ou um sólido de\nrevolução
 A flow that fits the lower capacities to begin with: %s	Um fluxo inicial que cumpre as capacidades inferiores: %s
 A folder can't go	Uma pasta não pode
@@ -2843,7 +2843,7 @@ After one time constant 37 % is left, or it is 63 % charged	Após uma constante 
 After payment %d	Após o pagamento %d
 After random fertilisation: (2ₙ)²	Após fecundação ao acaso: (2ₙ)²
 After that, ratio	Depois disso, razão
-After that: %s-%s=%s times in %s-%s=%s trials	Depois disso: %s-%s=%s vezes em %s-%s=%s ensaios
+After that: %s-%s=%s times in %s-%s=%s trials	Depois disso: %s-%s=%s vezes em %s-%s=%s tentativas
 After, away from it: -e×that = \x070	Depois, a afastar-se: -e×isso = \x070
 After, away from it: v-(along) = \x070	Depois, a afastar-se: v-(ao longo) = \x070
 After, to the horizontal: up to	Depois, com a horizontal: até
@@ -3882,8 +3882,8 @@ Before: %sx and %sx	Antes: %sx e %sx
 Before: 1st part	Antes: primeira parte
 Before: into it ⑥0, along it ⑥1	Antes: para ela ⑥0, ao longo ⑥1
 Before: n=%1, \xc2=%2, s=%3	Antes: n=%1, \xc2=%2, s=%3
-Before: the times and the trials	Antes: as vezes e os ensaios
-Before: trials	Antes: ensaios
+Before: the times and the trials	Antes: as vezes e as tentativas
+Before: trials	Antes: tentativas
 Before: y=%s	Antes: y=%s
 Beginning with no flow	Começa-se sem fluxo
 Beginning=Begin	Início
@@ -5860,8 +5860,8 @@ Each term from the one before	Cada termo a partir do anterior
 Each term is the one before ×%s: %s÷%s=%s	Cada termo é o anterior ×%s: %s÷%s=%s
 Each term is the two before it added	Cada termo é a soma dos dois anteriores
 Each time x goes up by 1, y is multiplied by %s: %s% %s	Cada vez que x sobe 1, y é multiplicado por %s: %s% %s
-Each trial has two outcomes: ___ or not	Cada prova tem dois resultados: ___ ou não
-Each trial has two outcomes: success or failure	Cada prova tem dois resultados: sucesso ou insucesso
+Each trial has two outcomes: ___ or not	Cada tentativa tem dois resultados: ___ ou não
+Each trial has two outcomes: success or failure	Cada tentativa tem dois resultados: sucesso ou insucesso
 Each try is independent of the others, and the probability of success is the same each time	Cada tentativa é independente das outras, e a probabilidade de sucesso é a mesma de cada vez
 Each value counted once	Cada valor contado uma vez
 Each x once	Cada x uma vez
@@ -6306,7 +6306,7 @@ Expected monetary value: %s	Valor monetário esperado: %s
 Expected next time	Esperado da próxima vez
 Expected not to	Espera-se que não
 Expected number	Número esperado
-Expected number = probability x trials	Número esperado = probabilidade x ensaios
+Expected number = probability x trials	Número esperado = probabilidade x tentativas
 Expected pay-off against each strategy	Ganho esperado contra cada estratégia
 Expected pay-off, both so: %s	Ganho esperado, ambos assim: %s
 Expected profit on %s	Lucro esperado para %s
@@ -6317,7 +6317,7 @@ Expected: as if it had separate double bonds, 3× cyclohexene	Esperado: como se 
 Expected: below	Esperados: em baixo
 Expected: the list with the expected frequencies	Esperado: a lista com as frequências esperadas
 Expected: the matrix the expected frequencies go to	Esperado: a matriz para onde vão as frequências esperadas
-Expected=probability×trials=%s×%s=%s	Esperado=probabilidade×ensaios=%s×%s=%s
+Expected=probability×trials=%s×%s=%s	Esperado=probabilidade×tentativas=%s×%s=%s
 Experiment %d: rate=%s	Experiência %d: velocidade=%s
 Experiments %d and %d: [%s] ×%s, rate ×%s	Experiências %d e %d: [%s] ×%s, velocidade ×%s
 Explain, Comment	Explicar, comentar
@@ -6720,8 +6720,8 @@ Fill in the median	Preencha a mediana
 Fill in the new number of people, or time	Preencha o novo número de pessoas, ou o tempo
 Fill in the number	Preencha o número
 Fill in the number of pairs	Preencha o número de pares
-Fill in the number of trials	Preencha o número de ensaios
-Fill in the number of trials in all	Preencha o número total de ensaios
+Fill in the number of trials	Preencha o número de tentativas
+Fill in the number of trials in all	Preencha o número total de tentativas
 Fill in the numbers	Preencha os números
 Fill in the numbers before x, y	Preencha os números antes de x, y
 Fill in the numbers in the equation	Preencha os números da equação
@@ -8199,7 +8199,7 @@ Hyperbola: what is known	Hipérbole: o que se sabe
 Hyperbolic Equation	Equação hiperbólica
 Hypotenuse	Hipotenusa
 Hypotheses	Hipóteses
-Hypothesis Test; level: Which Test?	Teste de hipóteses; nível: Que teste?
+Hypothesis Test; level: Which Test?	Teste de hipótese; nível: Que teste?
 H⁺ from each acid: %s (H₂SO₄ has 2)	H⁺ de cada ácido: %s (H₂SO₄ tem 2)
 H⁺ left=%s-%s=%s mol	H⁺ que resta=%s-%s=%s mol
 H⁺ per acid	H⁺ por ácido
@@ -9561,8 +9561,8 @@ Level: a percentage, e.g. 5	Nível: uma percentagem, p. ex. 5
 Level: e.g. 95	Nível: p. ex. 95
 Level: not in Spearman's tables	Nível: não está nas tabelas de Spearman
 Level: not in the Wilcoxon tables	Nível: não está nas tabelas de Wilcoxon
-Level: of the hypothesis test,\ne.g. 5	Nível: do teste de hipóteses,\np. ex. 5
-Level: of the hypothesis test\nof r, e.g. 5	Nível: do teste de hipóteses\nde r, p. ex. 5
+Level: of the hypothesis test,\ne.g. 5	Nível: do teste de hipótese,\np. ex. 5
+Level: of the hypothesis test\nof r, e.g. 5	Nível: do teste de hipótese\nde r, p. ex. 5
 Level: of the test, or an\ninterval's % below	Nível: o do teste, ou a\n% de um intervalo em baixo
 Level: the significance level, 0.05 for 5%	Nível: o nível de significância, 0.05 para 5%
 Level: the significance level,\ne.g. 5 for 5%	Nível: o nível de significância,\np. ex. 5 para 5%
@@ -10366,8 +10366,8 @@ More than the greatest possible: the claim can't be true	Mais do que o máximo p
 More than the length: safe to the top	Mais do que o comprimento: segura até ao topo
 More than: the total minus what you read at that value	Mais de: o total menos o que se lê nesse valor
 More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has	Mais módulos: statistics, fractions, datetime, time, itertools, json, re, cmath e outros. CATALOG lista o que cada um tem
-More trials give a better estimate of the probability	Mais ensaios dão uma estimativa melhor da probabilidade
-More trials give a better, more reliable estimate: use the results with the most trials	Mais ensaios dão uma estimativa melhor e mais fiável: use os resultados com mais ensaios
+More trials give a better estimate of the probability	Mais tentativas dão uma estimativa melhor da probabilidade
+More trials give a better, more reliable estimate: use the results with the most trials	Mais tentativas dão uma estimativa melhor e mais fiável: use os resultados com mais tentativas
 More values are needed	São precisos mais valores
 Most edges, simple: v(v - 1)/2 = %d (the complete graph)	Mais arestas, simples: v(v - 1)/2 = %d (o grafo completo)
 Most flux linkage	Fluxo ligado máximo
@@ -10681,7 +10681,7 @@ Next term: from the term U before\nit (U is ALPHA 1), e.g. KU-5	Termo seguinte: 
 Next term: in U, e.g. KU-5\n(U: ALPHA and 1)	Termo seguinte: em U, p. ex. KU-5\n(U: ALPHA e 1)
 Next terms are negative: an over-estimate	Os termos seguintes são negativos: por excesso
 Next terms are positive: an under-estimate	Os termos seguintes são positivos: por defeito
-Next time: trials	Próxima vez: ensaios
+Next time: trials	Próxima vez: tentativas
 Next two terms	Dois termos seguintes
 Next value	Valor seguinte
 Next: E(X) given, or Letters are	A seguir: E(X) dado, ou Letras são
@@ -11426,7 +11426,7 @@ Number of sides	Número de lados
 Number of terms: 1, 2, 3	Número de termos: 1, 2, 3
 Number of them	Quantos há
 Number of times	Número de vezes
-Number of trials	Número de ensaios
+Number of trials	Número de tentativas
 Number of turns	Número de voltas
 Number of type %s	Número do tipo %s
 Number of ways	Número de maneiras
@@ -11982,7 +11982,7 @@ Other θ	Outro θ
 Other: a second group, to\ncompare the two, in sentences	Outra: um segundo grupo, para\ncomparar os dois, com frases
 Other: x and y	Outra: x e y
 Otherwise it has an inverse	Caso contrário tem inversa
-Out of (trials)	Em (ensaios)
+Out of (trials)	Em (tentativas)
 Out of the bowl, not back into it	Fora da taça, sem voltar a cair nela
 Outcomes: %d×%d=%d	Resultados: %d×%d=%d
 Outer (g)	Exterior (g)
@@ -12888,7 +12888,7 @@ Put a letter in a bracket for the number to find	Ponha uma letra num parêntese 
 Put back	Reposição
 Put back each time	Reposta de cada vez
 Put back: P(both A) = P(A) × P(A)	Com reposição: P(dois A) = P(A) × P(A)
-Put back: Yes also for a large\nnumber, or independent tries	Reposição: Sim também para um número\ngrande, ou provas independentes
+Put back: Yes also for a large\nnumber, or independent tries	Reposição: Sim também para um número\ngrande, ou tentativas independentes
 Put back: the probabilities stay the same each time	Com reposição: as probabilidades são as mesmas de cada vez
 Put back: the same chances each time	Com reposição: as mesmas probabilidades de cada vez
 Put both in at xₙ and take yₙ\xe5\xdb₁ out	Ponha as duas em xₙ e isole yₙ\xe5\xdb₁
@@ -13368,9 +13368,9 @@ Relative error	Erro relativo
 Relative error %s = %s%	Erro relativo %s = %s%
 Relative error compares the error with the size of the number: 1 out in 10 matters more than 1 out in 1000000	O erro relativo compara o erro com o tamanho do número: falhar por 1 em 10 importa mais do que por 1 em 1000000
 Relative frequency	Frequência relativa
-Relative frequency = times it happened / trials	Frequência relativa = vezes que aconteceu / ensaios
-Relative frequency x trials is a count	Frequência relativa × ensaios é uma
-Relative frequency=①times it happened②trials②=①%s②%s②=%s	Frequência relativa=①vezes que ocorreu②ensaios②=①%s②%s②=%s
+Relative frequency = times it happened / trials	Frequência relativa = vezes que aconteceu / tentativas
+Relative frequency x trials is a count	Frequência relativa × tentativas é uma
+Relative frequency=①times it happened②trials②=①%s②%s②=%s	Frequência relativa=①vezes que ocorreu②tentativas②=①%s②%s②=%s
 Relative isotopic mass	Massa isotópica relativa
 Relative permittivity	Permitividade relativa
 Relative: %s in f(x), %s in x	Relativo: %s em f(x), %s em x
@@ -15492,7 +15492,7 @@ The first is	O primeiro é
 The first is put back; (1, 2) and (2, 1) are two outcomes	O primeiro é reposto; (1, 2) e (2, 1) são dois resultados
 The first item is the root	O primeiro elemento é a raiz
 The first n on a list: not random, may not be representative	Os n primeiros de uma lista: não é aleatório, pode não ser representativo
-The first n-1 trials hold r-1 successes, then a success	As primeiras n-1 provas têm r-1 sucessos, depois um sucesso
+The first n-1 trials hold r-1 successes, then a success	As primeiras n-1 tentativas têm r-1 sucessos, depois um sucesso
 The first one can't be done\nexactly	A primeira não se pode fazer\nexatamente
 The first one stands on the right: NM	A primeira fica à direita: NM
 The first power that is 1: the order is %s	A primeira potência que é 1: a ordem é %s
@@ -15774,7 +15774,7 @@ The number in front of each X:\n1/4,1/4,1/2 (a letter to find\ntoo)	O número an
 The number of seeds planted is fixed	O número de sementes plantadas é fixo
 The number of sides must be whole, 3 or more	O número de lados tem de ser inteiro, 3 ou mais
 The number of times	O número de vezes
-The number of trials is fixed at %1	O número de provas é fixo: %1
+The number of trials is fixed at %1	O número de tentativas é fixo: %1
 The number of tries	O número de tentativas
 The number the question gives	O número que a questão dá
 The number the set leaves out,\ne.g. 1	O número que o conjunto exclui,\np. ex. 1
@@ -15798,7 +15798,7 @@ The object is at the principal focus	O objeto está no foco
 The objects on it are particles: each weight acts at one point	Os objetos sobre ela são partículas: cada peso atua num ponto
 The observed numbers are all 0	Os números observados são todos 0
 The one H1 says is greater on top	Em cima a que H1 diz ser maior
-The one from the most trials: more	A de mais ensaios: com mais ensaios, mais
+The one from the most trials: more	A de mais tentativas: com mais tentativas, mais
 The one left	A que resta
 The one that reads as words is the message	A que se lê como palavras é a mensagem
 The one way of making the	A única forma de obter o
@@ -16297,8 +16297,8 @@ The total is the charge, %d	O total é a carga, %d
 The total, or row 1 minus row 2	O total, ou linha 1 menos linha 2
 The totals must be the same	Os totais têm de ser iguais
 The tree has	A árvore tem
-The trials are independent	As provas são independentes
-The trials are independent: one does not affect another	As provas são independentes: uma não influencia outra
+The trials are independent	As tentativas são independentes
+The trials are independent: one does not affect another	As tentativas são independentes: uma não influencia outra
 The triangle by its sides	O triângulo pelos lados
 The triangle's angle and area need the	O ângulo e a área do triângulo precisam do
 The true mean	A média verdadeira
@@ -17131,7 +17131,7 @@ Tree with n vertices	Árvore com n vértices
 Tree: connected, undirected, no cycles. Rooted: one node is the root	Árvore: conexa, não dirigida, sem ciclos. Com raiz: um nó é a raiz
 Trees	Árvores
 Trial: y = ⑥0	Tentativa: y = ⑥0
-Trials are repeated until the first success, and X is how many it takes	Repetem-se provas até ao primeiro sucesso, e X é quantas são precisas
+Trials are repeated until the first success, and X is how many it takes	Repetem-se tentativas até ao primeiro sucesso, e X é quantas são precisas
 Triangle ABC	Triângulo ABC
 Triangle From Vectors	Triângulo com vetores
 Triangle area	Área do triângulo
@@ -18521,7 +18521,7 @@ XOR: 1 where the bits differ. The same key on the result gives the text back	XOR
 XOR: a 1 in the mask flips (toggles) the bit, a 0 keeps it	XOR: um 1 na máscara inverte o bit, um 0 mantém-no
 X~B(%s, %s): a fixed number of tries, each one is a success or not, independent, with the same probability.	X~B(%s, %s): um número fixo de tentativas, cada uma sucesso ou não, independentes, com a mesma probabilidade.
 X~B(n, p), taken as Normal	X~B(n, p), tomada como normal
-X~B(n, p): n trials, p the\nprobability of each (empty: found\nfrom the mean, variance below)	X~B(n, p): n provas, p a\nprobabilidade de cada uma (vazio:\nacha-se pela média e variância)
+X~B(n, p): n trials, p the\nprobability of each (empty: found\nfrom the mean, variance below)	X~B(n, p): n tentativas, p a\nprobabilidade de cada uma (vazio:\nacha-se pela média e variância)
 X~Geo(%s), the try with the first success	X~Geo(%s), a tentativa do primeiro sucesso
 X~N(μ, σ²): σ² is the variance,\nSD σ=√(variance) (one empty:\nfound from Known x)	X~N(μ, σ²): σ² é a variância,\ndesvio padrão σ=√(variância) (um\nvazio: acha-se com x conhecido)
 X² = their sum = %s	X² = a sua soma = %s
@@ -19879,7 +19879,7 @@ is less than the number picked	é menos do que o número tirado
 is less than the one before it	é menor do que o anterior
 is less than the table adds up to	é menor do que a soma da tabela
 is less than were caught	é menos do que os apanhados
-is more than the number of trials	é mais do que o número de ensaios
+is more than the number of trials	é mais do que o número de tentativas
 is more than there are	é mais do que há
 is needed with an emf or a linkage at a moment	é necessário com uma FEM ou um fluxo total num instante
 is negative: check the tableau	é negativo: verifique o quadro
@@ -20303,17 +20303,17 @@ n: for the sum of n terms	n: para a soma de n termos
 n: how many are in the sample	n: quantos há na amostra
 n: how many in the sample	n: tamanho da amostra
 n: how many pairs	n: quantos pares
-n: how many tries	n: quantas provas
+n: how many tries	n: quantas tentativas
 n: how many values	n: quantos valores
 n: k goes from 0 to n,\ne.g. 5 or N	n: k vai de 0 a n,\np. ex. 5 ou N
 n: not always %s of them (not full)	n: nem sempre %s (não cheio)
-n: of B(n, p), the tries in\neach go	n: de B(n, p), as provas de\ncada vez
+n: of B(n, p), the tries in\neach go	n: de B(n, p), as tentativas de\ncada vez
 n: of mod n, or the polygon's\nsides; for pairs one for each\nplace: 2,4	n: de mod n, ou os lados do\npolígono; para pares um por cada\nposição: 2,4
 n: the number for each place,\ne.g. 3,4	n: o número para cada posição,\np. ex. 3,4
-n: the number of trials, Binomial's n	n: o número de provas, o n da binomial
+n: the number of trials, Binomial's n	n: o número de tentativas, o n da binomial
 n: the sample size	n: o tamanho da amostra
 n: the sample size (empty: the\ncritical value is given)	n: o tamanho da amostra (vazio:\no valor crítico é dado)
-n: the trial it happens on	n: a prova em que acontece
+n: the trial it happens on	n: a tentativa em que acontece
 n: tries, sample; Poisson: times\nas long; χ²: degrees of\nfreedom; or which success	n: tentativas, amostra; Poisson: vezes\nmais longo; χ²: graus de\nliberdade; ou qual sucesso
 n: two different whole numbers	n: dois inteiros diferentes
 n: which derivative, e.g. 5	n: que derivada, p. ex. 5
@@ -20651,7 +20651,7 @@ p: between 0 and 1	p: entre 0 e 1
 p: from 0 to 1	p: de 0 a 1
 p: not always %s, e.g. busy times	p: nem sempre %s, p. ex. horas de ponta
 p: the Binomial model's p	p: o p do modelo binomial
-p: the chance of a success\nin one trial	p: a probabilidade de sucesso\nnuma prova
+p: the chance of a success\nin one trial	p: a probabilidade de sucesso\nnuma tentativa
 p: the probability	p: a probabilidade
 p: the probability (proportion) of ___	p: a probabilidade (proporção) de ___
 p: the probability for each\ntry	p: a probabilidade em cada\ntentativa
@@ -20804,7 +20804,7 @@ r to	r até
 r to an even power\nis never negative	r elevado a potência par\nnunca é negativo
 r to: the number on top of the Σ	r até: o número por cima do Σ
 r-th Success	r-ésimo sucesso
-r-th Success on Trial n	r-ésimo sucesso na prova n
+r-th Success on Trial n	r-ésimo sucesso na tentativa n
 r-th term	termo de ordem r
 r: a turn of %s°C anticlockwise	r: uma rotação de %s°C anti-horária
 r: a turn of 360°C÷n, s: a reflection. rs: s first, then r	r: uma rotação de 360°C÷n, s: uma reflexão. rs: primeiro s, depois r
@@ -21357,7 +21357,7 @@ the sum\tadd them	a soma\tsomar
 the table	a tabela
 the term after the Σ, as printed (ALPHA 6 types r); its other letters are unknown constants	o termo depois do Σ, como está impresso (ALPHA 6 escreve r); as outras letras são constantes desconhecidas
 the term's number (40 for the 40th term; two terms: 7,12)	o número do termo (40 para o 40.°; dois termos: 7,12)
-the trial of the r-th	a prova do r-ésimo
+the trial of the r-th	a tentativa do r-ésimo
 the uniform model does not fit ___	o modelo uniforme não se ajusta a ___
 the uniform model fits	o modelo uniforme ajusta-se
 the upper limit: like 2	o limite superior: como 2
@@ -21473,8 +21473,8 @@ trap(f, from, to, strips); {y values}: strips one fewer	trap(f, de, até, faixas
 trapezium	trapézio
 travelling salesman, brute force	caixeiro-viajante, força bruta
 trend may not go on	tendência pode não continuar
-trials	ensaios
-trials: like 25	provas: como 25
+trials	tentativas
+trials: like 25	tentativas: como 25
 triangle	triângulo
 trigexact(cos x=5/6): sin, cos or tan of an acute x	trigexact(cos x=5/6): sin, cos ou tan de um x agudo
 trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lados a, b e o ângulo C entre eles

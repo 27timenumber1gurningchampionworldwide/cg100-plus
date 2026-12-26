@@ -13,10 +13,12 @@ How the calculator speaks: FR "Appuyez sur" / infinitives, ES "Pulse", PT "Prima
 | point of inflection | point d'inflexion | punto de inflexión | ponto de inflexão | punto di flesso | buigpunt |
 | integral, antiderivative | intégrale, primitive | integral, primitiva | integral, primitiva | integrale, primitiva | integraal, primitieve |
 | root | racine, solution | raíz | raiz, zero | radice | oplossing, nulpunt |
-| hypothesis test | test d'hypothèse | test de hipótesis | teste de hipóteses | test di ipotesi | hypothesetoets |
+| hypothesis test | test d'hypothèse | test de hipótesis | teste de hipótese | test di ipotesi | hypothesetest (t-toets) |
+| trial (of a binomial) | essai | intento | tentativa | prova | poging |
 | critical value / region | valeur / région critique | valor / región crítica | valor / região crítica | valore / regione critica | kritieke waarde / kritiek gebied |
 | significance level | seuil de signification | nivel de significación | nível de significância | livello di significatività | significantieniveau |
 | confidence interval | intervalle de confiance | intervalo de confianza | intervalo de confiança | intervallo di confidenza | betrouwbaarheidsinterval |
+| proof | démonstration | demostración | demonstração | dimostrazione | bewijs |
 | standard deviation | écart-type | desviación típica | desvio padrão | deviazione standard | standaardafwijking |
 | mean (of data / a distribution) | moyenne / espérance | media | média / valor médio | media | gemiddelde / verwachtingswaarde |
 | frequency | effectif | frecuencia | frequência | frequenza | frequentie |
@@ -38,3 +40,7 @@ How the calculator speaks: FR "Appuyez sur" / infinitives, ES "Pulse", PT "Prima
 | simplify | simplifier | simplificar | simplificar | semplificare | vereenvoudigen |
 
 British exam content stays English: the formula booklets, the exam boards' names, the large data set, and the words Solve a Question looks for.
+
+Where Casio's OS and Casio's manual differ, the OS wins: Spanish "desviación típica" and "test" (the manual has "desviación estándar" and "prueba"), French
+"graphe" (the manual: "graphique"). The manual's Portuguese is Brazil's; the OS's is Portugal's. There is no Italian manual. One exception: the OS calls the Slope
+of a regression "Inclinação" in Portuguese. A line's gradient is "declive" in Portugal's schools ("inclinação" is its angle), so our Workings say "declive".

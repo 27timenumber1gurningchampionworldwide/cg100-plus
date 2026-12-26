@@ -8134,7 +8134,7 @@ Hyperbola: what is known	Hyperbool: wat bekend is
 Hyperbolic Equation	Hyperbolische verg.
 Hypotenuse	Schuine zijde
 Hypotheses	Hypothesen
-Hypothesis Test; level: Which Test?	Hypothesetoets; niveau: Welke toets?
+Hypothesis Test; level: Which Test?	Hypothesetest; niveau: Welke toets?
 H⁺ from each acid: %s (H₂SO₄ has 2)	H⁺ van elk zuur: %s (H₂SO₄ heeft er 2)
 H⁺ left=%s-%s=%s mol	H⁺ over=%s-%s=%s mol
 H⁺ per acid	H⁺ per zuur
@@ -9489,8 +9489,8 @@ Level: a percentage, e.g. 5	Niveau: een percentage, bijv. 5
 Level: e.g. 95	Niveau: bijv. 95
 Level: not in Spearman's tables	Niveau: niet in de Spearman-tabellen
 Level: not in the Wilcoxon tables	Niveau: niet in de Wilcoxon-tabellen
-Level: of the hypothesis test,\ne.g. 5	Niveau: van de hypothesetoets,\nbijv. 5
-Level: of the hypothesis test\nof r, e.g. 5	Niveau: van de hypothesetoets\nvoor r, bijv. 5
+Level: of the hypothesis test,\ne.g. 5	Niveau: van de hypothesetest,\nbijv. 5
+Level: of the hypothesis test\nof r, e.g. 5	Niveau: van de hypothesetest\nvoor r, bijv. 5
 Level: of the test, or an\ninterval's % below	Niveau: van de toets, of het\n% van een interval hieronder
 Level: the significance level, 0.05 for 5%	Niveau: het significantieniveau, 0.05 voor 5%
 Level: the significance level,\ne.g. 5 for 5%	Niveau: het significantieniveau,\nbijv. 5 voor 5%
@@ -21308,7 +21308,7 @@ translation of ⑥0 up (y + ⑥0)	verschuiving ⑥0 omhoog (y + ⑥0)
 trap(f, from, to, strips); {y values}: strips one fewer	trap(f, van, tot, stroken); {y-waarden}: één strook minder
 travelling salesman, brute force	handelsreiziger, brute force
 trend may not go on	trend kan ophouden
-trials	proeven
+trials	pogingen
 trials: like 25	pogingen: zoals 25
 triangle	driehoek
 trigexact(cos x=5/6): sin, cos or tan of an acute x	trigexact(cos x=5/6): sin, cos of tan van een scherpe x

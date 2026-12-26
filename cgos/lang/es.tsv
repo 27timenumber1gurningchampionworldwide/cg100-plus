@@ -52,7 +52,7 @@
  (M is large)	 (M es grande)
  (Spearman's table)	 (tabla de Spearman)
  (a loop counts 2)	 (un lazo cuenta 2)
- (a paired t test, on the differences)	 (una prueba t pareada, con las diferencias)
+ (a paired t test, on the differences)	 (un test t pareado, con las diferencias)
  (accept)	 (acepta)
  (backwards: count it as a plus)	 (hacia atrás: cuente como más)
  (can leave out)	 (opcional)
@@ -570,7 +570,7 @@
 %s is not a multiple of %s: not parallel	%s no es múltiplo de %s: no son paralelos
 %s is not a multiple of %s: not parallel to %s	%s no es múltiplo de %s: no es paralelo a %s
 %s is not a prime number	%s no es un número primo
-%s is not a whole number: as a count from %s trials it is impossible	%s no es entero: como recuento de %s ensayos es imposible
+%s is not a whole number: as a count from %s trials it is impossible	%s no es entero: como recuento de %s intentos es imposible
 %s is not at least %s, so the statement is false	%s no es al menos %s, así que la afirmación es falsa
 %s is not at most %s, so the statement is false	%s no es como máximo %s, así que la afirmación es falsa
 %s is not enough people for that time, so round up: %s	%s personas no bastan para ese tiempo, así que redondee hacia arriba: %s
@@ -905,7 +905,7 @@
 (Earth: 9.81)	(Tierra: 9.81)
 (Equal values share the mean of their ranks. The formula is then only approximate.)	(Los valores iguales comparten la media de sus rangos. La fórmula es entonces solo aproximada.)
 (F is only as big as it needs to be)	(F es solo la necesaria)
-(H0 of the test for Normality: the Normal distribution fits the data)	(H0 de la prueba de normalidad: la distribución normal encaja con los datos)
+(H0 of the test for Normality: the Normal distribution fits the data)	(H0 del test de normalidad: la distribución normal encaja con los datos)
 (H0: the two populations are the same)	(H0: las dos poblaciones son iguales)
 (Hz = samples a second; resolution in bits a sample)	(Hz = muestras por segundo; resolución en bits por muestra)
 (It may still be wrong: there is a %s% chance of rejecting H0 when it is true)	(Aún puede ser erróneo: hay un %s% de probabilidad de rechazar H0 siendo cierta)
@@ -914,7 +914,7 @@
 (Its size: the direction isn't known)	(Su valor: no se conoce el sentido)
 (Line)	(Recta)
 (Not whole numbers: check the table)	(No son enteros: compruebe la tabla)
-(Nothing says it is Normal? Then a Wilcoxon test.)	(¿Nada dice que sea normal? Entonces una prueba de Wilcoxon.)
+(Nothing says it is Normal? Then a Wilcoxon test.)	(¿Nada dice que sea normal? Entonces un test de Wilcoxon.)
 (Ore's theorem doesn't show it: two that are not adjacent have degrees adding to less than %d)	(El teorema de Ore no lo muestra: dos no adyacentes tienen grados que suman menos de %d)
 (P and Q are the arbitrary constants, your A and B)	(P y Q son las constantes arbitrarias, sus A y B)
 (P orthogonal, D as above)	(P ortogonal, D como arriba)
@@ -1113,7 +1113,7 @@
 (empty: no end)	(vacío: sin extremo)
 (empty: no mod n)	(vacío: sin mod n)
 (empty: no sum)	(vacío: sin suma)
-(empty: no test)	(vacío: sin prueba)
+(empty: no test)	(vacío: sin test)
 (empty: no)	(vacío: no)
 (empty: none)	(vacío: ninguna)
 (empty: not asked)	(vacío: no se pide)
@@ -1612,7 +1612,7 @@
 0: they balance	0: se equilibran
 0: they do not meet at one point	0: no se cortan en un solo punto
 0: they touch, at one point only	0: se tocan, en un solo punto
-0: this test doesn't say. Near it	0: esta prueba no decide. Cerca de él
+0: this test doesn't say. Near it	0: este test no decide. Cerca de él
 0=%s²+2(−%s)s, s=%s m above the start	0=%s²+2(−%s)s, s=%s m sobre el inicio
 1 (certain)	1 (seguro)
 1 (no dimensions)	1 (sin dimensiones)
@@ -2032,7 +2032,7 @@ A Hamiltonian cycle: %s	Un ciclo hamiltoniano: %s
 A List (X:XS)	Una lista (X:XS)
 A List at Each Place	Una lista en cada lugar
 A Number N	Un número N
-A Wilcoxon test needs the data	Una prueba de Wilcoxon necesita los datos
+A Wilcoxon test needs the data	Un test de Wilcoxon necesita los datos
 A \\ B (difference)	A \\ B (diferencia)
 A ] is missing	Falta un ]
 A after	A después
@@ -2133,7 +2133,7 @@ A fall: OK on Increase makes it Decrease	Una caída: OK en Aumento lo cambia a D
 A few very tall plants would make it skewed, not symmetrical	Unas pocas plantas muy altas lo harían asimétrico
 A fibre: n where it starts is the core, the other side is the cladding	Una fibra: la n donde empieza es el núcleo, el otro lado es el revestimiento
 A first term has no value	Un primer término no tiene valor
-A fixed number of trials (n)	Un número fijo de pruebas (n)
+A fixed number of trials (n)	Un número fijo de intentos (n)
 A flat region (lamina), or a\nsolid of revolution	Una lámina plana, o un sólido de\nrevolución
 A flow that fits the lower capacities to begin with: %s	Un flujo inicial que cumple las capacidades inferiores: %s
 A folder can't go	Una carpeta no puede
@@ -2843,7 +2843,7 @@ After one time constant 37 % is left, or it is 63 % charged	Tras una constante d
 After payment %d	Tras el pago %d
 After random fertilisation: (2ₙ)²	Tras fecundación al azar: (2ₙ)²
 After that, ratio	Después, razón
-After that: %s-%s=%s times in %s-%s=%s trials	Después: %s-%s=%s veces en %s-%s=%s ensayos
+After that: %s-%s=%s times in %s-%s=%s trials	Después: %s-%s=%s veces en %s-%s=%s intentos
 After, away from it: -e×that = \x070	Después, alejándose: -e×eso = \x070
 After, away from it: v-(along) = \x070	Después, alejándose: v-(a lo largo) = \x070
 After, to the horizontal: up to	Después, con la horizontal: hasta
@@ -3491,7 +3491,7 @@ Ask	Preguntar
 Assembler: assembly to machine code, one to one. Compiler: all at once into object code that runs alone and fast and hides the source. Interpreter: a line at a time, source needed each run, slower, easier to find errors	Ensamblador: de ensamblador a máquina, uno a uno. Compilador: todo de una vez a código objeto, que corre solo y rápido y oculta el fuente. Intérprete: línea a línea, necesita el fuente cada vez, más lento, errores más fáciles de hallar
 Assembly Language	Lenguaje ensamblador
 Assembly Language (list)	Ensamblador
-Association: χ² Test	Asociación: prueba χ²
+Association: χ² Test	Asociación: test χ²
 Associative	Asociativo
 Associativity	Asociatividad
 Assume (say it in context)	Se supone (dígalo en contexto)
@@ -3884,8 +3884,8 @@ Before: %sx and %sx	Antes: %sx y %sx
 Before: 1st part	Antes: primera parte
 Before: into it ⑥0, along it ⑥1	Antes: hacia ella ⑥0, a lo largo ⑥1
 Before: n=%1, \xc2=%2, s=%3	Antes: n=%1, \xc2=%2, s=%3
-Before: the times and the trials	Antes: las veces y los ensayos
-Before: trials	Antes: ensayos
+Before: the times and the trials	Antes: las veces y los intentos
+Before: trials	Antes: intentos
 Before: y=%s	Antes: y=%s
 Beginning with no flow	Se empieza sin flujo
 Beginning=Begin	Inicio
@@ -3996,7 +3996,7 @@ Binomial Coefficient	Coef. del binomio
 Binomial Cumulative	Binomial acumulada
 Binomial Distribution	Distribución binomial
 Binomial Expansion	Desarrollo binomial
-Binomial Hypothesis Test	Prueba binomial
+Binomial Hypothesis Test	Test binomial
 Binomial Tables	Tablas binomiales
 Binomial Test	Test binomial
 Binomial Test  Statistics	Test binomial  Estadística
@@ -4080,7 +4080,7 @@ Both may depend on something else, such as ___, or it may be chance	Ambos pueden
 Both numbers of the ratio	Los dos números de la razón
 Both populations are Normal	Ambas poblaciones son normales
 Both populations are Normal with known variances, and the samples are random and independent	Ambas poblaciones son normales con varianzas conocidas, y las muestras son aleatorias e independientes
-Both populations are Normally distributed with equal variances (an F test can check that), and the samples are random and independent	Ambas poblaciones son normales con varianzas iguales (una prueba F lo puede comprobar), y las muestras son aleatorias e independientes
+Both populations are Normally distributed with equal variances (an F test can check that), and the samples are random and independent	Ambas poblaciones son normales con varianzas iguales (un test F lo puede comprobar), y las muestras son aleatorias e independientes
 Both populations are Normally distributed, and the samples are random and independent	Ambas poblaciones son normales, y las muestras son aleatorias e independientes
 Both positive: their sum and product are more than 0 too	Ambas positivas: su suma y su producto también son mayores que 0
 Both radii	Ambos son radios
@@ -4098,7 +4098,7 @@ Both unbiased, and T² has the smaller variance	Ambos insesgados, y T² tiene la
 Both unbiased, and T₁ has the smaller variance	Ambos insesgados, y T₁ tiene la varianza menor
 Both values in the same unit	Ambos valores en la misma unidad
 Both variables are random	Ambas variables son aleatorias
-Both variables must be random. If ___ is chosen (not random), it has no probability distribution, so no test on r	Ambas variables deben ser aleatorias. Si ___ se elige (no es aleatoria), no tiene distribución de probabilidad, así que no hay prueba sobre r
+Both variables must be random. If ___ is chosen (not random), it has no probability distribution, so no test on r	Ambas variables deben ser aleatorias. Si ___ se elige (no es aleatoria), no tiene distribución de probabilidad, así que no hay test sobre r
 Both ways	Ambos sentidos
 Both wholes (9 and 1), or neither	Ambos totales (9 y 1), o ninguno
 Both with N: 7N+4 and 5N+3\n(b: aN+b)	Ambos con N: 7N+4 y 5N+3\n(b: aN+b)
@@ -4382,7 +4382,7 @@ Carbon-13 NMR Table	Tabla de RMN carbono-13
 Cardiac Output	Gasto cardíaco
 Cardiac output	Gasto cardíaco
 Cards 1 to 9, total even: A how many are even, B how many are odd	Cartas del 1 al 9, total par: A cuántas son pares, B cuántas impares
-Careful: an expected number is under 5, so the test is not reliable	Cuidado: un número esperado es menor que 5, así que la prueba no es fiable
+Careful: an expected number is under 5, so the test is not reliable	Cuidado: un número esperado es menor que 5, así que el test no es fiable
 Carry	Acarreo
 Cars, first registered in 2002 or in 2016 only: no other year	Coches, matriculados por primera vez solo en 2002 o en 2016: ningún otro año
 Cartesian equation	Ecuación cartesiana
@@ -5048,8 +5048,8 @@ Corners: (0,0),(4,0),(4,3)\nin order round it	Vértices: (0,0),(4,0),(4,3)\nsigu
 Correlation	Correlación
 Correlation (PMCC)	Correlación (r)
 Correlation (pmcc)	Correlación (pmcc)
-Correlation Hypothesis Test	Prueba de correlación
-Correlation Test	Prueba de correlación
+Correlation Hypothesis Test	Test de correlación
+Correlation Test	Test de correlación
 Correlation coefficient (r)	Coeficiente de correlación (r)
 Correlation coefficient (rs)	Coeficiente de correlación (rs)
 Correlation coefficient r	Coeficiente de correlación r
@@ -5861,8 +5861,8 @@ Each term from the one before	Cada término a partir del anterior
 Each term is the one before ×%s: %s÷%s=%s	Cada término es el anterior ×%s: %s÷%s=%s
 Each term is the two before it added	Cada término es la suma de los dos anteriores
 Each time x goes up by 1, y is multiplied by %s: %s% %s	Cada vez que x sube 1, y se multiplica por %s: %s% %s
-Each trial has two outcomes: ___ or not	Cada prueba tiene dos resultados: ___ o no
-Each trial has two outcomes: success or failure	Cada ensayo tiene dos resultados: éxito o fracaso
+Each trial has two outcomes: ___ or not	Cada intento tiene dos resultados: ___ o no
+Each trial has two outcomes: success or failure	Cada intento tiene dos resultados: éxito o fracaso
 Each try is independent of the others, and the probability of success is the same each time	Cada intento es independiente de los demás, y la probabilidad de éxito es la misma cada vez
 Each value counted once	Cada valor contado una vez
 Each x once	Cada x una vez
@@ -6303,7 +6303,7 @@ Expected monetary value: %s	Valor monetario esperado: %s
 Expected next time	Esperado la próxima vez
 Expected not to	Se espera que no
 Expected number	Número esperado
-Expected number = probability x trials	Número esperado = probabilidad x ensayos
+Expected number = probability x trials	Número esperado = probabilidad x intentos
 Expected pay-off against each strategy	Pago esperado contra cada estrategia
 Expected pay-off, both so: %s	Pago esperado, ambos así: %s
 Expected profit on %s	Beneficio esperado para %s
@@ -6314,7 +6314,7 @@ Expected: as if it had separate double bonds, 3× cyclohexene	Esperado: como si 
 Expected: below	Esperados: abajo
 Expected: the list with the expected frequencies	Esperado: la lista con las frecuencias esperadas
 Expected: the matrix the expected frequencies go to	Esperado: la matriz adonde van las frecuencias esperadas
-Expected=probability×trials=%s×%s=%s	Esperado=probabilidad×ensayos=%s×%s=%s
+Expected=probability×trials=%s×%s=%s	Esperado=probabilidad×intentos=%s×%s=%s
 Experiment %d: rate=%s	Experimento %d: velocidad=%s
 Experiments %d and %d: [%s] ×%s, rate ×%s	Experimentos %d y %d: [%s] ×%s, velocidad ×%s
 Explain, Comment	Explicar, comentar
@@ -6716,8 +6716,8 @@ Fill in the median	Rellene la mediana
 Fill in the new number of people, or time	Rellene el nuevo número de personas, o el tiempo
 Fill in the number	Rellene el número
 Fill in the number of pairs	Rellene el número de pares
-Fill in the number of trials	Rellene el número de ensayos
-Fill in the number of trials in all	Rellene el número total de ensayos
+Fill in the number of trials	Rellene el número de intentos
+Fill in the number of trials in all	Rellene el número total de intentos
 Fill in the numbers	Rellene los números
 Fill in the numbers before x, y	Rellene los números delante de x, y
 Fill in the numbers in the equation	Rellene los números de la ecuación
@@ -7418,7 +7418,7 @@ Further: 3D Lines and Planes	Ampliación: rectas y planos en 3D
 Further: Another Collision	Ampliación: otro choque
 Further: Arc Length, Surface	Ampliación: longitud de arco, superficie
 Further: Argand Diagram, Loci	Ampliación: plano complejo, lugares
-Further: Association, χ² Test	Ampliación: asociación, prueba χ²
+Further: Association, χ² Test	Ampliación: asociación, test χ²
 Further: Binary Operation a*b	Ampliación: operación binaria a*b
 Further: Blocks, String and Pulley	Ampliación: bloques, cuerda y polea
 Further: Bounce, Wall or Floor	Ampliación: rebote, pared o suelo
@@ -7500,20 +7500,20 @@ Further: Simple Harmonic Motion	Ampliación: movimiento armónico simple
 Further: Simpson's Rule	Ampliación: regla de Simpson
 Further: Simulation, Estimate P	Ampliación: simulación, estimar P
 Further: Slide or Topple	Ampliación: deslizar o volcar
-Further: Spearman's Rank Test	Ampliación: prueba de rangos de Spearman
+Further: Spearman's Rank Test	Ampliación: test de rangos de Spearman
 Further: Springs and Damping	Ampliación: muelles y amortiguación
 Further: Springs, Elastic Strings	Ampliación: muelles, cuerdas elásticas
 Further: Sum of a Series	Ampliación: suma de una serie
 Further: Surface z=f(x,y)	Ampliación: superficie z=f(x,y)
 Further: Taylor Series	Ampliación: serie de Taylor
-Further: Test, Type I and II	Ampliación: prueba, errores tipo I y II
+Further: Test, Type I and II	Ampliación: test, errores tipo I y II
 Further: Three Planes	Ampliación: tres planos
 Further: Total of Normal Values	Ampliación: total de valores normales
 Further: Transformation to Matrix	Ampliación: transformación a matriz
 Further: Two Meet in the Air	Ampliación: encuentro en el aire
 Further: Uniform Distribution	Ampliación: distribución uniforme
 Further: Variable Force	Ampliación: fuerza variable
-Further: Variance, F Test	Ampliación: varianza, prueba F
+Further: Variance, F Test	Ampliación: varianza, test F
 Further: Vector Product u×v	Ampliación: producto vectorial u×v
 Further: Vertical Circle	Ampliación: círculo vertical
 Further: Work and Energy	Ampliación: trabajo y energía
@@ -7523,7 +7523,7 @@ Further: dy/dx by Differences	Ampliación: dy/dx por diferencias
 Further: pdf f(x), cdf F(x)	Ampliación: densidad f(x), acumulada F(x)
 Further: r and Regression Line	Ampliación: r y recta de regresión
 Further: sinh, cosh, tanh	Ampliación: sinh, cosh, tanh
-Further: t Test, Wilcoxon Test	Ampliación: prueba t, de Wilcoxon
+Further: t Test, Wilcoxon Test	Ampliación: test t, de Wilcoxon
 Further: t=tan(x/2) Substitution	Ampliación: sustitución t=tan(x/2)
 Further: w=f(z), w-Plane	Ampliación: w=f(z), plano w
 Furthest	El más lejano
@@ -8691,7 +8691,7 @@ Isosceles triangle	Triángulo isósceles
 Isotherm, Adiabat	Isoterma, adiab.
 It agrees with S%s to %d decimal place%s	Coincide con S%1 en los primeros %2 decimales
 It assumes that none were born, died, came or left, that marks stay on and that they mixed again	Supone que ninguno nació, murió, llegó ni se fue, que las marcas duran y que se volvieron a mezclar
-It avoids bias, and the theory (tests, intervals) needs it	Evita el sesgo, y la teoría (pruebas, intervalos) lo necesita
+It avoids bias, and the theory (tests, intervals) needs it	Evita el sesgo, y la teoría (tests, intervalos) lo necesita
 It can be %d: at %s=%d	Puede ser %d: en %s=%d
 It can't be 0	No puede ser 0
 It can't be 0 here; a nucleus is +	No puede ser 0 aquí; un núcleo es +
@@ -9556,9 +9556,9 @@ Level: a percentage, e.g. 5	Nivel: un porcentaje, p. ej. 5
 Level: e.g. 95	Nivel: p. ej. 95
 Level: not in Spearman's tables	Nivel: no está en las tablas de Spearman
 Level: not in the Wilcoxon tables	Nivel: no está en las tablas de Wilcoxon
-Level: of the hypothesis test,\ne.g. 5	Nivel: de la prueba de hipótesis,\np. ej. 5
-Level: of the hypothesis test\nof r, e.g. 5	Nivel: de la prueba de hipótesis\nde r, p. ej. 5
-Level: of the test, or an\ninterval's % below	Nivel: el de la prueba, o el\n% de un intervalo debajo
+Level: of the hypothesis test,\ne.g. 5	Nivel: del test de hipótesis,\np. ej. 5
+Level: of the hypothesis test\nof r, e.g. 5	Nivel: del test de hipótesis\nde r, p. ej. 5
+Level: of the test, or an\ninterval's % below	Nivel: el del test, o el\n% de un intervalo debajo
 Level: the significance level, 0.05 for 5%	Nivel: el nivel de significación, 0.05 para 5%
 Level: the significance level,\ne.g. 5 for 5%	Nivel: el nivel de significación,\np. ej. 5 para 5%
 Level: under 1, 0.05 for 5%	Nivel: menos de 1, 0.05 para 5%
@@ -10366,8 +10366,8 @@ More than the greatest possible: the claim can't be true	Más que el máximo pos
 More than the length: safe to the top	Más que la longitud: segura hasta arriba
 More than: the total minus what you read at that value	Más de: el total menos lo que lee en ese valor
 More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has	Más módulos: statistics, fractions, datetime, time, itertools, json, re, cmath y otros. CATALOG lista lo que tiene cada uno
-More trials give a better estimate of the probability	Más ensayos dan una mejor estimación de la probabilidad
-More trials give a better, more reliable estimate: use the results with the most trials	Más ensayos dan una estimación mejor y más fiable: use los resultados con más ensayos
+More trials give a better estimate of the probability	Más intentos dan una mejor estimación de la probabilidad
+More trials give a better, more reliable estimate: use the results with the most trials	Más intentos dan una estimación mejor y más fiable: use los resultados con más intentos
 More values are needed	Hacen falta más valores
 Most edges, simple: v(v - 1)/2 = %d (the complete graph)	Más aristas, simple: v(v - 1)/2 = %d (el grafo completo)
 Most flux linkage	Flujo concatenado máximo
@@ -10681,7 +10681,7 @@ Next term: from the term U before\nit (U is ALPHA 1), e.g. KU-5	Término siguien
 Next term: in U, e.g. KU-5\n(U: ALPHA and 1)	Término siguiente: en U, p. ej. KU-5\n(U: ALPHA y 1)
 Next terms are negative: an over-estimate	Los términos siguientes son negativos: por exceso
 Next terms are positive: an under-estimate	Los términos siguientes son positivos: por defecto
-Next time: trials	Próxima vez: ensayos
+Next time: trials	Próxima vez: intentos
 Next two terms	Dos términos siguientes
 Next value	Valor siguiente
 Next: E(X) given, or Letters are	Siguiente: E(X) dado, o Letras son
@@ -11080,15 +11080,15 @@ None through O when it is negative	Ninguna por O cuando es negativo
 None with k a whole number	Ninguno con k entero
 None: every degree is even, the graph is Eulerian	Ninguno: todos los grados son pares, el grafo es euleriano
 None: no pattern in the points	Ninguna: los puntos no siguen un patrón
-Normal (z) test	Prueba normal (z)
+Normal (z) test	Test normal (z)
 Normal (z): σ known or large	Normal (z): σ conocida
 Normal Approximation	Aproximación normal
 Normal Distribution	Distribución normal
-Normal Hypothesis Test	Prueba de la normal
+Normal Hypothesis Test	Test de la normal
 Normal N(0, 1), %s%, %s-tailed	Normal N(0, 1), %s%, colas: %s
 Normal Points	Normal hacia
 Normal Reaction	Reacción normal
-Normal Test: Mean	Prueba normal: media
+Normal Test: Mean	Test normal: media
 Normal Values Added	Suma de normales
 Normal approximation	Aproximación normal
 Normal contact force: F+mg = ⑥0	Fuerza normal de contacto: F+mg = ⑥0
@@ -11098,9 +11098,9 @@ Normal line r	Recta normal r
 Normal line: r = (⑥0, ⑥1, ⑥2)+λ(⑥3, ⑥4, ⑥5)	Recta normal: r = (⑥0, ⑥1, ⑥2)+λ(⑥3, ⑥4, ⑥5)
 Normal mean μ	Media normal μ
 Normal plot	Gráfica
-Normal population, σ not known: t test. A straight Normal probability plot and a p-value that is not low fit a Normal distribution	Población normal, σ desconocida: prueba t. Un gráfico de probabilidad normal recto y un valor p no bajo encajan con una distribución normal
+Normal population, σ not known: t test. A straight Normal probability plot and a p-value that is not low fit a Normal distribution	Población normal, σ desconocida: test t. Un gráfico de probabilidad normal recto y un valor p no bajo encajan con una distribución normal
 Normal probability plot: are\nits points nearly in a line?	Gráfica de probabilidad normal: ¿sus\npuntos están casi en línea?
-Normal test	Prueba normal
+Normal test	Test normal
 Normal's gradient ⑥0, so the tangent's is ⑥1	Pendiente de la normal ⑥0, así que la de la tangente es ⑥1
 Normal: (1,2,-1), or the\nplane's numbers	Normal: (1,2,-1), o los\nnúmeros del plano
 Normal: Find x	Normal: hallar x
@@ -11138,10 +11138,10 @@ Not Equal	No es igual
 Not Eulerian	No euleriano
 Not Eulerian (nor semi-)	No euleriano (ni semi-)
 Not Eulerian, not semi-Eulerian	Ni euleriano ni semieuleriano
-Not Normal (curved plot, low p-value): Wilcoxon test, on the median. The population should be symmetrical	No normal (gráfico curvo, valor p bajo): prueba de Wilcoxon, sobre la mediana. La población debe ser simétrica
+Not Normal (curved plot, low p-value): Wilcoxon test, on the median. The population should be symmetrical	No normal (gráfico curvo, valor p bajo): test de Wilcoxon, sobre la mediana. La población debe ser simétrica
 Not Normal: too few of them for the Central Limit Theorem.	No es normal: son muy pocos para el teorema central del límite.
 Not Normal: too few of them for the Central Limit Theorem.%s	No es normal: son muy pocos para el teorema central del límite.%s
-Not Normal? Use a Wilcoxon test (median)	¿No es normal? Use una prueba de Wilcoxon (mediana)
+Not Normal? Use a Wilcoxon test (median)	¿No es normal? Use un test de Wilcoxon (mediana)
 Not RPN: an operator	No es RPN: un operador
 Not RPN: more than one	No es RPN: más de un
 Not a Factor	No es un factor
@@ -11184,7 +11184,7 @@ Not an Identity	No es una identidad
 Not an Mr or a formula	No es un Mr ni una fórmula
 Not an eigenvector of M	No es un vector propio de M
 Not an ellipse, hyperbola\nor parabola	Ni elipse, ni hipérbola\nni parábola
-Not an ellipse? Use Spearman's rank test	¿No es una elipse? Use la prueba de rangos de Spearman
+Not an ellipse? Use Spearman's rank test	¿No es una elipse? Use el test de rangos de Spearman
 Not an identity	No es una identidad
 Not an inflection	No es inflexión
 Not arithmetic	No es aritmética
@@ -11197,7 +11197,7 @@ Not between -1 and 1: the sequence does not converge	No está entre -1 y 1: la s
 Not between them	No entre ellos
 Not bipartite: it has a cycle of odd length	No bipartito: tiene un ciclo de longitud impar
 Not both	No ambos
-Not both >5: use a binomial test instead	No ambos >5: use una prueba binomial
+Not both >5: use a binomial test instead	No ambos >5: use un test binomial
 Not both close, so B(%1, %2) may not be suitable	No ambos próximos, así que B(%1, %2) puede no ser adecuada
 Not charged at the start	Sin carga al inicio
 Not checked with numbers	No comprobado con números
@@ -11426,7 +11426,7 @@ Number of sides	Número de lados
 Number of terms: 1, 2, 3	Número de términos: 1, 2, 3
 Number of them	Cuántos hay
 Number of times	Número de veces
-Number of trials	Número de ensayos
+Number of trials	Número de intentos
 Number of turns	Número de vueltas
 Number of type %s	Número del tipo %s
 Number of ways	Número de formas
@@ -11593,8 +11593,8 @@ On the slope, m₁	En la pendiente, m₁
 On the slope: −μR−m₁g sin %s°=m₁a	En la pendiente: −μR−m₁g sin %s°=m₁a
 On the table, m₁	En la mesa, m₁
 On the table: −μm₁g=m₁a	En la mesa: −μm₁g=m₁a
-On this form: 2nd row > Z Test > 1-Sample Z Test	En esta pantalla: 2.a fila > Prueba Z > Prueba Z de 1 muestra
-On this form: Tools > Binomial Test	En esta pantalla: Herramientas > Prueba binomial
+On this form: 2nd row > Z Test > 1-Sample Z Test	En esta pantalla: 2.a fila > Test Z > Test Z de 1 muestra
+On this form: Tools > Binomial Test	En esta pantalla: Herramientas > Test binomial
 On this slope	En esta pendiente
 On try no	En intento n.°
 On try no.: it happens on\nexactly this try	En el intento n.°: ocurre\nexactamente en ese intento
@@ -11793,7 +11793,7 @@ Only a list can be stored in a list	En una lista solo se guarda una lista
 Only a mass or abundances can be unknown	Solo una masa o abundancias pueden ser incógnita
 Only a matrix or vector can be stored in Mat or Vct	En Mat o Vct solo se guarda una matriz o un vector
 Only a small sample of %1: hard to reach a conclusion	Solo una muestra pequeña de %1: es difícil concluir
-Only a statistical test (a t-test) can show whether it is significant	Solo una prueba estadística (una prueba t) puede mostrar si es significativa
+Only a statistical test (a t-test) can show whether it is significant	Solo un test estadístico (un test t) puede mostrar si es significativa
 Only an estimate: all %s in %s could be on one side of %s	Solo una estimación: los %s de %s podrían estar todos a un lado de %s
 Only brackets, powers and + - ×	Solo paréntesis, potencias y + - ×
 Only digits here	Solo cifras aquí
@@ -11833,7 +11833,7 @@ Only powers of x and numbers	Solo potencias de x y números
 Only powers with whole numbers	Solo potencias con números enteros
 Only real root	Única raíz real
 Only that coordinate changes sign	Solo esa coordenada cambia de signo
-Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Solo que los valores son independientes. Usa los signos, no el tamaño de las diferencias, así que es menos potente que una prueba de Wilcoxon
+Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Solo que los valores son independientes. Usa los signos, no el tamaño de las diferencias, así que es menos potente que un test de Wilcoxon
 Only the %s parts change:	Solo cambian las partes %s:
 Only the arc %s	Solo el arco %s
 Only the bars' areas are compared: the total of the class is not needed	Solo se comparan las áreas de las barras: no hace falta el total de la clase
@@ -11982,7 +11982,7 @@ Other θ	Otro θ
 Other: a second group, to\ncompare the two, in sentences	Otra: un segundo grupo, para\ncomparar ambos, con frases
 Other: x and y	Otra: x e y
 Otherwise it has an inverse	Si no, tiene inversa
-Out of (trials)	De (ensayos)
+Out of (trials)	De (intentos)
 Out of the bowl, not back into it	Fuera del cuenco, sin volver a caer en él
 Outcomes: %d×%d=%d	Resultados: %d×%d=%d
 Outer (g)	Exterior (g)
@@ -12232,7 +12232,7 @@ Pair k (adding mod %d) with k×%s:	Empareje k (suma mod %d) con k×%s:
 Pair k (adding mod %d) with the power k of %s:	Empareje k (suma mod %d) con la potencia k de %s:
 Pair production	Creación de pares
 Pair the terms	Agrupe los términos de dos en dos
-Paired t test	Prueba t pareada
+Paired t test	Test t pareado
 Paired: %s with %s, %s with %s	Por pares: %s con %s, %s con %s
 Paired: each ___ measured twice, so differences between ___ cancel out	Pareado: cada ___ se mide dos veces, así que las diferencias entre ___ se anulan
 Pairs (x,y), add mod each	Pares (x,y), suma mod
@@ -12793,16 +12793,16 @@ Proof	Demostración
 Proof by Induction	Inducción
 Proof by contradiction	Demostración por reducción al absurdo
 Proof by exhaustion: every case	Demostración por casos: todos los casos
-Proof from a few cases	Prueba con casos
+Proof from a few cases	Demostrar con casos
 Proof, Counter Example	Demostración, contraejemplo
-Proof: Divisible By	Prueba: divisible por
-Proof: Matrix Power	Prueba: matriz^n
-Proof: Odd, Even	Prueba: impar, par
-Proof: Sequence	Prueba: sucesión
-Proof: Sum to n	Prueba: suma
-Proof: Sums	Prueba: sumas
-Proof: Sums, No Solutions	Prueba: sumas, sin solución
-Proof: nth Derivative	Prueba: derivada n
+Proof: Divisible By	Demostrar: divisible
+Proof: Matrix Power	Demostrar: matriz^n
+Proof: Odd, Even	Demostrar: impar, par
+Proof: Sequence	Demostrar: sucesión
+Proof: Sum to n	Demostrar: suma
+Proof: Sums	Demostrar: sumas
+Proof: Sums, No Solutions	Demostrar: sumas, sin solución
+Proof: nth Derivative	Demostrar: derivada n
 Proof: write the sum twice	Demostración: escribir la suma dos veces
 Proper length	Longitud propia
 Proper time (moving)	Tiempo propio (móvil)
@@ -12891,7 +12891,7 @@ Put a letter in a bracket for the number to find	Ponga una letra en un paréntes
 Put back	Reposición
 Put back each time	Se devuelve cada vez
 Put back: P(both A) = P(A) × P(A)	Con reemplazo: P(dos A) = P(A) × P(A)
-Put back: Yes also for a large\nnumber, or independent tries	Reposición: Sí también para un número\ngrande, o ensayos independientes
+Put back: Yes also for a large\nnumber, or independent tries	Reposición: Sí también para un número\ngrande, o intentos independientes
 Put back: the probabilities stay the same each time	Con devolución: las probabilidades son las mismas cada vez
 Put back: the same chances each time	Se devuelve: las mismas probabilidades cada vez
 Put both in at xₙ and take yₙ\xe5\xdb₁ out	Ponga ambas en xₙ y despeje yₙ\xe5\xdb₁
@@ -13371,9 +13371,9 @@ Relative error	Error relativo
 Relative error %s = %s%	Error relativo %s = %s%
 Relative error compares the error with the size of the number: 1 out in 10 matters more than 1 out in 1000000	El error relativo compara el error con el tamaño del número: fallar por 1 en 10 importa más que por 1 en 1000000
 Relative frequency	Frecuencia relativa
-Relative frequency = times it happened / trials	Frecuencia relativa = veces que ocurrió / ensayos
-Relative frequency x trials is a count	Frecuencia relativa × ensayos es un
-Relative frequency=①times it happened②trials②=①%s②%s②=%s	Frecuencia relativa=①veces que ocurrió②ensayos②=①%s②%s②=%s
+Relative frequency = times it happened / trials	Frecuencia relativa = veces que ocurrió / intentos
+Relative frequency x trials is a count	Frecuencia relativa × intentos es un
+Relative frequency=①times it happened②trials②=①%s②%s②=%s	Frecuencia relativa=①veces que ocurrió②intentos②=①%s②%s②=%s
 Relative isotopic mass	Masa isotópica relativa
 Relative permittivity	Permitividad relativa
 Relative: %s in f(x), %s in x	Relativo: %s en f(x), %s en x
@@ -14025,7 +14025,7 @@ Sign bit 1 (negative), then %s in %d bits: %s	Bit de signo 1 (negativo), luego %
 Sign bit 1: negative. Magnitude = %s, so %s	Bit de signo 1: negativo. Magnitud = %s, así que %s
 Sign change and f continuous	Cambio de signo y f continua
 Sign is not fixed	El signo no es fijo
-Sign test	Prueba de los signos
+Sign test	Test de los signos
 Sign: as printed	Signo: como está impreso
 Significance level	Nivel de significación
 Significant at a lower level (1%, not 10%) is the stronger evidence: such a result is less likely to happen by chance when H0 is true	Significativo a un nivel menor (1%, no 10%) es la evidencia más fuerte: ese resultado es menos probable por azar cuando H0 es cierta
@@ -14221,13 +14221,13 @@ So some are in both: not mutually exclusive	Así que algunos están en ambas: no
 So the %s does not meet the curve again	Así que la %s no vuelve a cortar la curva
 So the area is in %d parts:	Así el área tiene %d partes:
 So the assumption is wrong: %s is %s	Así que lo supuesto es falso: %s es %s
-So the data are not a sample from a bivariate Normal population: no test on r	Así que los datos no son una muestra de una población normal bivariante: no hay prueba sobre r
+So the data are not a sample from a bivariate Normal population: no test on r	Así que los datos no son una muestra de una población normal bivariante: no hay test sobre r
 So the expansion can't be used for this integral	Así que el desarrollo no sirve para esta integral
 So the gradient	Así la pendiente
 So the gradient (the limit) is ⑥0 = ⑥1	Así que la pendiente (el límite) es ⑥0 = ⑥1
 So the greatest is %s, the least %s	Así el máximo es %s, el mínimo %s
 So the maximum flow ≤ %s	Así que el flujo máximo ≤ %s
-So the model may be suitable: the test does not prove it	Así que el modelo puede ser adecuado: la prueba no lo demuestra
+So the model may be suitable: the test does not prove it	Así que el modelo puede ser adecuado: el test no lo demuestra
 So the new equation is	Así la nueva ecuación es
 So the only value is z = ⑥0	Así que el único valor es z = ⑥0
 So the order of the transformations matters	Así que el orden de las transformaciones importa
@@ -14340,7 +14340,7 @@ South	Sur
 Spanning Tree	Árbol generador
 Spearman's Rank	Rangos de Spearman
 Spearman's Rank (list)	Rangos de Spearman
-Spearman's Rank Test	Prueba de Spearman
+Spearman's Rank Test	Test de Spearman
 Spearman's coefficient	Coeficiente de Spearman
 Spearman's rank needs 5 pairs or more	Spearman necesita 5 pares o más
 Spearman's tables: n from 4 to 60	Tablas de Spearman: n de 4 a 60
@@ -14591,9 +14591,9 @@ Stations that fit	Emisoras que caben
 Statistical Tables	Tablas estadísticas
 Statistical Tables  Formulae	Tablas estadísticas  Formulario
 Statistical Tables (list)	Tablas de estad.
-Statistical Tests	Pruebas estadísticas
-Statistical Tests (list)	Pruebas
-Statistical test	Prueba estadística
+Statistical Tests	Tests estadísticos
+Statistical Tests (list)	Tests
+Statistical test	Test estadístico
 Statistics Help	Ayuda estadística
 Statistics Help (list)	Ayuda estadística
 Statistics Settings	Configuración de Estadística
@@ -14741,8 +14741,8 @@ Strong negative correlation	Correlación negativa fuerte
 Strong positive correlation	Correlación positiva fuerte
 Strong: the points are close to a line	Fuerte: los puntos están cerca de una recta
 Student	Estudiante
-Student's t-test (paired)	Prueba t de Student (pareada)
-Student's t-test (unpaired)	Prueba t de Student (no pareada)
+Student's t-test (paired)	Test t de Student (pareado)
+Student's t-test (unpaired)	Test t de Student (no pareado)
 Style	Estilo
 Subgroups	Subgrupos
 Subject	Asignatura
@@ -14884,7 +14884,7 @@ T is smaller, so the total force is down, against its motion: it is slowing down
 T is the only force along the table, in the direction it moves: speeding up	T es la única fuerza a lo largo de la mesa, en el sentido del movimiento: acelera
 T is the smaller: T = %s	T es el menor: T = %s
 T is the tension (or the reaction inside a smooth bowl)	T es la tensión (o la reacción en un cuenco liso)
-T is the test statistic	T es el estadístico de prueba
+T is the test statistic	T es el estadístico del test
 T is the variable: dY/dT	T es la variable: dY/dT
 T sin %s = m×depth×tan %s×ω²	T sin %s = m×profundidad×tan %s×ω²
 T where it is just feasible	T en que apenas es viable
@@ -15079,13 +15079,13 @@ Test entry	Entrada de prueba
 Test event 1	Prueba 1
 Test event 2	Prueba 2
 Test events: a letter is still not\nknown. Give one more fact	Probar sucesos: aún no se conoce una\nletra. Dé un dato más
-Test of	Prueba
-Test of: one variance, or two\nto compare	Prueba de: una varianza, o dos que\ncomparar
-Test of: what H0 is about	Prueba de: de qué trata H0
-Test statistic	Estadístico de prueba
-Test, Type I and II	Prueba, error I y II
-Test: t when the variances are\nnot known but equal; pairs: use\nt Test, Wilcoxon Test	Prueba: t cuando las varianzas son\ndesconocidas pero iguales; pares:\nPrueba t, de Wilcoxon
-Test: the question's, or found\nfrom the plot and p-value below\n(neither given: t test)	Prueba: la de la pregunta, o según\nla gráfica y el valor p de abajo\n(si no hay: prueba t)
+Test of	Test
+Test of: one variance, or two\nto compare	Test de: una varianza, o dos que\ncomparar
+Test of: what H0 is about	Test de: de qué trata H0
+Test statistic	Estadístico del test
+Test, Type I and II	Test, error I y II
+Test: t when the variances are\nnot known but equal; pairs: use\nt Test, Wilcoxon Test	Test: t cuando las varianzas son\ndesconocidas pero iguales; pares:\nTest t, de Wilcoxon
+Test: the question's, or found\nfrom the plot and p-value below\n(neither given: t test)	Test: el de la pregunta, o según\nla gráfica y el valor p de abajo\n(si no hay: test t)
 Testing may destroy ___	La prueba puede destruir ___
 Testing the whole population takes too long or costs too much	Probar toda la población tarda demasiado o cuesta demasiado
 Tetrahedron	Tetraedro
@@ -15492,7 +15492,7 @@ The first is	El primero es
 The first is put back; (1, 2) and (2, 1) are two outcomes	El primero se devuelve; (1, 2) y (2, 1) son dos resultados
 The first item is the root	El primer elemento es la raíz
 The first n on a list: not random, may not be representative	Los n primeros de una lista: no es aleatorio, puede no ser representativo
-The first n-1 trials hold r-1 successes, then a success	Los primeros n-1 ensayos tienen r-1 éxitos, luego un éxito
+The first n-1 trials hold r-1 successes, then a success	Los primeros n-1 intentos tienen r-1 éxitos, luego un éxito
 The first one can't be done\nexactly	La primera no se puede hacer\nexactamente
 The first one stands on the right: NM	La primera va a la derecha: NM
 The first power that is 1: the order is %s	La primera potencia que es 1: el orden es %s
@@ -15774,7 +15774,7 @@ The number in front of each X:\n1/4,1/4,1/2 (a letter to find\ntoo)	El número d
 The number of seeds planted is fixed	El número de semillas plantadas es fijo
 The number of sides must be whole, 3 or more	El número de lados debe ser entero, 3 o más
 The number of times	El número de veces
-The number of trials is fixed at %1	El número de ensayos es fijo: %1
+The number of trials is fixed at %1	El número de intentos es fijo: %1
 The number of tries	El número de intentos
 The number the question gives	El número que da la pregunta
 The number the set leaves out,\ne.g. 1	El número que el conjunto excluye,\np. ej. 1
@@ -15798,7 +15798,7 @@ The object is at the principal focus	El objeto está en el foco
 The objects on it are particles: each weight acts at one point	Los objetos sobre ella son partículas: cada peso actúa en un punto
 The observed numbers are all 0	Los números observados son todos 0
 The one H1 says is greater on top	Arriba la que H1 dice que es mayor
-The one from the most trials: more	La de más ensayos: con más ensayos, más
+The one from the most trials: more	La de más intentos: con más intentos, más
 The one left	La que queda
 The one that reads as words is the message	La que se lee como palabras es el mensaje
 The one way of making the	La única forma de obtener el
@@ -15899,7 +15899,7 @@ The points are not roughly in an ellipse (curved, in groups or with an outlier),
 The points are on a line	Los puntos están alineados
 The points are on a line: no circle	Los puntos están alineados: no hay circunferencia
 The points on the scatter diagram are roughly in an ellipse	Los puntos del diagrama de dispersión forman más o menos una elipse
-The points on the scatter diagram should be roughly in an ellipse: then the population may be bivariate Normal, which the test needs	Los puntos del diagrama de dispersión deben formar más o menos una elipse: la población puede ser entonces normal bivariante, como pide la prueba
+The points on the scatter diagram should be roughly in an ellipse: then the population may be bivariate Normal, which the test needs	Los puntos del diagrama de dispersión deben formar más o menos una elipse: la población puede ser entonces normal bivariante, como pide el test
 The pooled estimate of variance	La estimación combinada de la varianza
 The population is smaller than a sample	La población es menor que una muestra
 The population of %s is Normally distributed, and the sample is random.	La población de %s es normal, y la muestra es aleatoria.
@@ -16120,7 +16120,7 @@ The scale factor and the centre (O is 0, 0)	El factor de escala y el centro (O e
 The scale goes up in unequal steps, or	La escala sube en pasos desiguales, o
 The scale is given as	La escala se da como
 The scale, and a length or an area	La escala, y una longitud o un área
-The scatter diagram is not roughly an ellipse, so the population may not be bivariate Normal, which a test on r (pmcc) needs. Spearman's uses only the ranks. The sample must be random	El diagrama de dispersión no es más o menos una elipse, así que la población puede no ser normal bivariante, como pide una prueba sobre r (pmcc). Spearman solo usa los rangos. La muestra debe ser aleatoria
+The scatter diagram is not roughly an ellipse, so the population may not be bivariate Normal, which a test on r (pmcc) needs. Spearman's uses only the ranks. The sample must be random	El diagrama de dispersión no es más o menos una elipse, así que la población puede no ser normal bivariante, como pide un test sobre r (pmcc). Spearman solo usa los rangos. La muestra debe ser aleatoria
 The secant method	El método de la secante
 The second	El segundo
 The second % is of the first part, not of the rest	El segundo % es de la primera parte, no del resto
@@ -16270,8 +16270,8 @@ The terms settle	Los términos se estabilizan
 The terms swing further and further apart: it diverges	Los términos oscilan cada vez más: diverge
 The terms with that angle put in	Los términos con ese ángulo
 The terms, one from the last	Los términos, cada uno del anterior
-The test	La prueba
-The test is on the differences: they are assumed to be Normal (t test)	La prueba es sobre las diferencias: se supone que son normales (prueba t)
+The test	El test
+The test is on the differences: they are assumed to be Normal (t test)	El test es sobre las diferencias: se supone que son normales (test t)
 The text is full	El texto está lleno
 The third from l²+m²+n² = 1	El tercero por l²+m²+n² = 1
 The third is %s, 1st : 2nd	Lo tercero es %s, 1.° : 2.°
@@ -16297,8 +16297,8 @@ The total is the charge, %d	El total es la carga, %d
 The total, or row 1 minus row 2	El total, o fila 1 menos fila 2
 The totals must be the same	Los totales deben ser iguales
 The tree has	El árbol tiene
-The trials are independent	Las pruebas son independientes
-The trials are independent: one does not affect another	Los ensayos son independientes: uno no influye en otro
+The trials are independent	Los intentos son independientes
+The trials are independent: one does not affect another	Los intentos son independientes: uno no influye en otro
 The triangle by its sides	El triángulo según sus lados
 The triangle's angle and area need the	El ángulo y el área del triángulo necesitan el
 The true mean	La media real
@@ -16391,7 +16391,7 @@ The values typed, %1 to %2	Los valores escritos, %1 a %2
 The values y can take	Los valores que puede tomar y
 The variance	La varianza
 The variance (an SD s: s²)	La varianza (una desv. típica s: s²)
-The variances may be taken as equal: a t test for two means with a pooled variance can be used	Las varianzas se pueden tomar como iguales: vale una prueba t de dos medias con varianza combinada
+The variances may be taken as equal: a t test for two means with a pooled variance can be used	Las varianzas se pueden tomar como iguales: vale un test t de dos medias con varianza combinada
 The vector CD is parallel to	El vector CD es paralelo a
 The vector is 0	El vector es 0
 The vector or the angles,\nnot both	El vector o los ángulos,\nno ambos
@@ -16584,7 +16584,7 @@ These two can't hold it still: which way does each one pull?	Estas dos no pueden
 These two don't give the rest	Estos dos no dan el resto
 These units do not give %s	Estas unidades no dan %s
 These values can't be right	Estos valores no pueden ser correctos
-These values do not make a binomial test	Estos valores no forman una prueba binomial
+These values do not make a binomial test	Estos valores no forman un test binomial
 These values don't fit together	Estos valores no encajan entre sí
 They	Ellos
 They add to -b÷a	Suman -b÷a
@@ -16929,8 +16929,8 @@ Too close to Background: adjusted	Muy parecido al Fondo: ajustado
 Too dilute for this	Demasiado diluida para esto
 Too far	Demasiado lejos
 Too fast for this	Demasiado rápido para esto
-Too few classes for this test	Muy pocas clases para esta prueba
-Too few for this test	Muy pocos para esta prueba
+Too few classes for this test	Muy pocas clases para este test
+Too few for this test	Muy pocos para este test
 Too few pairs	Muy pocos pares
 Too few terms to tell	Muy pocos términos para saberlo
 Too few values	Muy pocos valores
@@ -16981,7 +16981,7 @@ Too small: results vary a lot; a larger sample gives better estimates	Demasiado 
 Too weak or too dilute	Demasiado débil o diluido
 Tools > Comment	Herramientas > Comentar
 Tools > Sampling	Herramientas > Muestreo
-Tools > Which Test?	Herramientas > ¿Qué prueba?
+Tools > Which Test?	Herramientas > ¿Qué test?
 Top	Numerador
 Top - bottom	Superior - inferior
 Top 0: x = ⑥0	Numerador 0: x = ⑥0
@@ -17131,7 +17131,7 @@ Tree with n vertices	Árbol con n vértices
 Tree: connected, undirected, no cycles. Rooted: one node is the root	Árbol: conexo, no dirigido, sin ciclos. Con raíz: un nodo es la raíz
 Trees	Árboles
 Trial: y = ⑥0	Ensayo: y = ⑥0
-Trials are repeated until the first success, and X is how many it takes	Se repiten ensayos hasta el primer éxito, y X es cuántos hacen falta
+Trials are repeated until the first success, and X is how many it takes	Se repiten intentos hasta el primer éxito, y X es cuántos hacen falta
 Triangle ABC	Triángulo ABC
 Triangle From Vectors	Triángulo: vectores
 Triangle area	Área del triángulo
@@ -17709,12 +17709,12 @@ Use Kinetic Energy	Use Energía cinética
 Use Mv = λv, row by row	Use Mv = λv, fila a fila
 Use Sequence with Letters	Use Sucesión con letras
 Use Solve an Equation	Use Resolver una ecuación
-Use Spearman's rank test: it needs only the ranks	Use la prueba de rangos de Spearman: solo necesita los rangos
+Use Spearman's rank test: it needs only the ranks	Use el test de rangos de Spearman: solo necesita los rangos
 Use Straight Line	Use Recta
 Use Z for z and W for z* (X and Y are taken)	Use Z para z y W para z* (X e Y están ocupadas)
-Use a Normal test: σ is known, or the sample is large	Use una prueba normal: σ es conocida, o la muestra es grande
-Use a Wilcoxon test, on the median: a t test needs a Normal population	Use una prueba de Wilcoxon, sobre la mediana: una prueba t necesita una población normal
-Use a t test: it needs the population of %s to be Normal, and σ is not known%s.	Use una prueba t: necesita que la población de %s sea normal, y σ no se conoce%s.
+Use a Normal test: σ is known, or the sample is large	Use un test normal: σ es conocida, o la muestra es grande
+Use a Wilcoxon test, on the median: a t test needs a Normal population	Use un test de Wilcoxon, sobre la mediana: un test t necesita una población normal
+Use a t test: it needs the population of %s to be Normal, and σ is not known%s.	Use un test t: necesita que la población de %s sea normal, y σ no se conoce%s.
 Use another letter	Use otra letra
 Use cosec²=1+cot², cot=1/tan	Usar cosec²=1+cot², cot=1/tan
 Use cos²=1-sin²	Usar cos²=1-sin²
@@ -17843,7 +17843,7 @@ Variance = λ = %1, the same as the mean	Varianza = λ = %1, igual que la media
 Variance given	Varianza dada
 Variance of X	Varianza de X
 Variance of Y	Varianza de Y
-Variance, F Test	Varianza, prueba F
+Variance, F Test	Varianza, test F
 Variance: s², or σ² if known	Varianza: s², o σ² si se conoce
 Variance: σ²=%1 (÷n), s²=%2 (÷(n-1))	Varianza: σ²=%1 (÷n), s²=%2 (÷(n-1))
 Variation, Diversity	Variación, diversidad
@@ -18142,7 +18142,7 @@ When the %s is as asked	Cuando el %s es lo pedido
 When the i part is that	Cuando la componente i es esa
 When the j part is that	Cuando la componente j es esa
 When the letter comes twice: get both on one side, then take it out as a factor	Cuando la letra sale dos veces: póngalas en un lado, luego sáquela como factor
-When the question gives the value of the test	Cuando la pregunta da el valor de la prueba
+When the question gives the value of the test	Cuando la pregunta da el valor del test
 When the string goes slack	Cuándo se afloja la cuerda
 When the table gets full: rehash. Make a larger table, a new hash function, and put every key in again	Cuando la tabla se llena: rehash. Haga una tabla mayor, una función hash nueva, y vuelva a meter cada clave
 When the two models are equal	Cuándo son iguales los dos modelos
@@ -18202,7 +18202,7 @@ Where y is the value given	Donde y es el valor dado
 Where z is: x=2, |Z|=3	Dónde está z: x=2, |Z|=3
 Where θ can be	Dónde puede estar θ
 Whether one seed grows does not affect the others	Que una semilla germine no influye en las demás
-Which Test?	¿Qué prueba?
+Which Test?	¿Qué test?
 Which generation	Qué generación
 Which is better?	¿Cuál es mejor?
 Which is first	Cuál ocurre primero
@@ -18222,7 +18222,7 @@ Which register? R0 to R12	¿Qué registro? R0 a R12
 Which shape is ABCD?	¿Qué figura es ABCD?
 Which side	Qué lado
 Which symmetry each one is	Qué simetría es cada uno
-Which test?	¿Qué prueba?
+Which test?	¿Qué test?
 Which way it would move next: with\na push, choose it	Hacia dónde se movería: con un empuje,\nelíjalo
 Which way the wall or floor\nlies	Cómo está la pared o el\nsuelo
 Which way, and why	Hacia dónde, y por qué
@@ -18260,8 +18260,8 @@ Whole, different	Enteros, distintos
 Why Poisson?	¿Por qué Poisson?
 Why Spearman's?	¿Por qué Spearman?
 Why a claim may be wrong	Afirmación dudosa
-Why a test on r (pmcc)?	¿Por qué una prueba sobre r (pmcc)?
-Why a test on r?	¿Por qué una prueba sobre r?
+Why a test on r (pmcc)?	¿Por qué un test sobre r (pmcc)?
+Why a test on r?	¿Por qué un test sobre r?
 Why an inequality	Por qué una desigualdad
 Why binomial or Poisson?	¿Por qué binomial o Poisson?
 Why is the interval valid?	¿Por qué es válido el intervalo?
@@ -18269,12 +18269,12 @@ Why it can't be less: a cut	Por qué no puede ser menos: un corte
 Why it can't be more: a cut	Por qué no puede ser más: un corte
 Why it might not be true	Por qué podría no ser cierto
 Why it stays between -1 and 1	Por qué queda entre -1 y 1
-Why not a test on r (pmcc)?	¿Por qué no una prueba sobre r (pmcc)?
+Why not a test on r (pmcc)?	¿Por qué no un test sobre r (pmcc)?
 Why p1 + ... ≤ 1: probabilities can't add to more than 1 (at the best they add to 1). Why ≥ 0: a probability is never negative	Por qué p1 + ... ≤ 1: las probabilidades no pueden sumar más de 1 (en el óptimo suman 1). Por qué ≥ 0: una probabilidad nunca es negativa
 Why pairs?	¿Por qué pares?
 Why take a sample?	¿Por qué tomar una muestra?
 Why this model	Por qué este modelo
-Why this test of a mean?	¿Por qué esta prueba de una media?
+Why this test of a mean?	¿Por qué este test de una media?
 Why, and what can go wrong	Por qué, y qué puede fallar
 Why: %s rounded %s	Por qué: %s: redondeo %s
 Why: a crossing is as far from P	Por qué: un corte está tan lejos de P
@@ -18303,7 +18303,7 @@ Wien constant	Constante de Wien
 Wilcoxon rank-sum	Suma de rangos de Wilcoxon
 Wilcoxon table, n = %d, %s%, %s-tailed	Tabla de Wilcoxon, n = %d, %s%, colas: %s
 Wilcoxon tables: n from 5 to 50	Tablas de Wilcoxon: n de 5 a 50
-Wilcoxon test	Prueba de Wilcoxon
+Wilcoxon test	Test de Wilcoxon
 Window	Ventana
 Wires that share it	Hilos que la comparten
 With %d vertices: v - 1 = %d edges. One fewer and it is not connected, one more makes a cycle	Con %d vértices: v - 1 = %d aristas. Una menos y no es conexo, una más hace un ciclo
@@ -18515,7 +18515,7 @@ XOR: 1 where the bits differ. The same key on the result gives the text back	XOR
 XOR: a 1 in the mask flips (toggles) the bit, a 0 keeps it	XOR: un 1 en la máscara invierte el bit, un 0 lo conserva
 X~B(%s, %s): a fixed number of tries, each one is a success or not, independent, with the same probability.	X~B(%s, %s): un número fijo de intentos, cada uno éxito o no, independientes, con la misma probabilidad.
 X~B(n, p), taken as Normal	X~B(n, p), tomada como normal
-X~B(n, p): n trials, p the\nprobability of each (empty: found\nfrom the mean, variance below)	X~B(n, p): n ensayos, p la\nprobabilidad de cada uno (vacío: se\nhalla con la media y la varianza)
+X~B(n, p): n trials, p the\nprobability of each (empty: found\nfrom the mean, variance below)	X~B(n, p): n intentos, p la\nprobabilidad de cada uno (vacío: se\nhalla con la media y la varianza)
 X~Geo(%s), the try with the first success	X~Geo(%s), el intento del primer éxito
 X~N(μ, σ²): σ² is the variance,\nSD σ=√(variance) (one empty:\nfound from Known x)	X~N(μ, σ²): σ² es la varianza,\ndesv. típica σ=√(varianza) (uno\nvacío: se halla con x conocido)
 X² = their sum = %s	X² = su suma = %s
@@ -19873,7 +19873,7 @@ is less than the number picked	es menos que el número extraído
 is less than the one before it	es menor que el anterior
 is less than the table adds up to	es menor que la suma de la tabla
 is less than were caught	es menos que los capturados
-is more than the number of trials	es más que el número de ensayos
+is more than the number of trials	es más que el número de intentos
 is more than there are	es más de los que hay
 is needed with an emf or a linkage at a moment	es necesario con una FEM o un flujo total en un instante
 is negative: check the tableau	es negativo: compruebe la tabla
@@ -20298,17 +20298,17 @@ n: for the sum of n terms	n: para la suma de n términos
 n: how many are in the sample	n: cuántos hay en la muestra
 n: how many in the sample	n: tamaño de la muestra
 n: how many pairs	n: cuántos pares
-n: how many tries	n: cuántos ensayos
+n: how many tries	n: cuántos intentos
 n: how many values	n: cuántos valores
 n: k goes from 0 to n,\ne.g. 5 or N	n: k va de 0 a n,\np. ej. 5 o N
 n: not always %s of them (not full)	n: no siempre %s (no lleno)
-n: of B(n, p), the tries in\neach go	n: de B(n, p), los ensayos de\ncada vez
+n: of B(n, p), the tries in\neach go	n: de B(n, p), los intentos de\ncada vez
 n: of mod n, or the polygon's\nsides; for pairs one for each\nplace: 2,4	n: de mod n, o los lados del\npolígono; para pares uno por cada\nposición: 2,4
 n: the number for each place,\ne.g. 3,4	n: el número para cada posición,\np. ej. 3,4
-n: the number of trials, Binomial's n	n: el número de ensayos, el n de la binomial
+n: the number of trials, Binomial's n	n: el número de intentos, el n de la binomial
 n: the sample size	n: el tamaño de la muestra
 n: the sample size (empty: the\ncritical value is given)	n: el tamaño de la muestra (vacío:\nse da el valor crítico)
-n: the trial it happens on	n: el ensayo en que ocurre
+n: the trial it happens on	n: el intento en que ocurre
 n: tries, sample; Poisson: times\nas long; χ²: degrees of\nfreedom; or which success	n: intentos, muestra; Poisson: veces\nmás largo; χ²: grados de\nlibertad; o qué éxito
 n: two different whole numbers	n: dos enteros distintos
 n: which derivative, e.g. 5	n: qué derivada, p. ej. 5
@@ -20638,14 +20638,14 @@ p, q: divides by (px+q),\ne.g. p=2, q=-1 for (2x-1)	p, q: divide por (px+q),\np.
 p, q: in the next term\npuₙ+q (empty: to be found)	p, q: en el término siguiente\npuₙ+q (vacío: por hallar)
 p, tries until a success	p, hasta un éxito
 p-value	valor p
-p-value: of the test for\nNormality (Kolmogorov-Smirnov)	Valor p: de la prueba de normalidad\n(Kolmogorov-Smirnov)
+p-value: of the test for\nNormality (Kolmogorov-Smirnov)	Valor p: del test de normalidad\n(Kolmogorov-Smirnov)
 p0: the proportion before, in H₀, from 0 to 1	p0: la proporción de antes, en H₀, de 0 a 1
 p: 0 to 1, or the mean	p: de 0 a 1, o la media
 p: between 0 and 1	p: entre 0 y 1
 p: from 0 to 1	p: de 0 a 1
 p: not always %s, e.g. busy times	p: no siempre %s, p. ej. horas punta
 p: the Binomial model's p	p: el p del modelo binomial
-p: the chance of a success\nin one trial	p: la probabilidad de éxito\nen un ensayo
+p: the chance of a success\nin one trial	p: la probabilidad de éxito\nen un intento
 p: the probability	p: la probabilidad
 p: the probability (proportion) of ___	p: la probabilidad (proporción) de ___
 p: the probability for each\ntry	p: la probabilidad en cada\nintento
@@ -21004,7 +21004,7 @@ so the estimate is too big (an overestimate)	así que la estimación es demasiad
 so the estimate is too small (an underestimate)	así que la estimación es demasiado pequeña (por defecto)
 so the i part = the j part	así que la parte i = la parte j
 so the old x = ⑥0 and the old y = ⑥1	así que la x anterior = ⑥0 y la y anterior = ⑥1
-so the population may have a bivariate Normal distribution, which the test needs	así que la población puede tener una distribución normal bivariante, como pide la prueba
+so the population may have a bivariate Normal distribution, which the test needs	así que la población puede tener una distribución normal bivariante, como pide el test
 so the root is about	así la raíz es aprox.
 so the start is right too	así que el inicio también es correcto
 so they meet after ⑥0÷(⑥1) = ⑥2 s more	así que se encuentran tras otros ⑥0÷(⑥1) = ⑥2 s
@@ -21116,7 +21116,7 @@ s²: the unbiased estimate of\nthe variance (an SD s: s²)	s²: la estimación i
 t = %s: x = %s (positive)	t = %s: x = %s (positivo)
 t = ⑥0 after they collide	t = ⑥0 tras el choque
 t = ⑥0: before the start, not used	t = ⑥0: antes del inicio, no se usa
-t Test, Wilcoxon Test	Prueba t, de Wilcoxon
+t Test, Wilcoxon Test	Test t, de Wilcoxon
 t and correlation: two-tailed	t y correlación: de dos colas
 t distribution, n+m-2 = %s degrees of freedom, %s%, %s-tailed	Distribución t, n+m-2 = %s grados de libertad, %s%, colas: %s
 t distribution, n-1 = %s degrees of freedom, %s%, %s-tailed	Distribución t, n-1 = %s grados de libertad, %s%, colas: %s
@@ -21130,11 +21130,11 @@ t then	t entonces
 t, n-1 degrees of freedom	t, n-1 grados de libertad
 t, pooled variance	t, varianza conjunta
 t, u: numbers	t, u: números
-t-Test, Paired	Prueba t, pareada
-t-Test, Paired (list)	Prueba t, pareada
-t-Test, Unpaired	Prueba t, no pareada
-t-Test, Unpaired (list)	t no pareada
-t-test	prueba t
+t-Test, Paired	Test t, pareado
+t-Test, Paired (list)	Test t, pareado
+t-Test, Unpaired	Test t, no pareado
+t-Test, Unpaired (list)	Test t no pareado
+t-test	test t
 t: 0 or more	t: 0 o más
 t: any whole number	t: cualquier entero
 t: for the velocity and the\ndistance then	t: para la velocidad y la distancia\nentonces
@@ -21464,8 +21464,8 @@ trap(f, from, to, strips); {y values}: strips one fewer	trap(f, desde, hasta, fr
 trapezium	trapecio
 travelling salesman, brute force	viajante, fuerza bruta
 trend may not go on	tendencia puede no seguir
-trials	ensayos
-trials: like 25	ensayos: como 25
+trials	intentos
+trials: like 25	intentos: como 25
 triangle	triángulo
 trigexact(cos x=5/6): sin, cos or tan of an acute x	trigexact(cos x=5/6): sin, cos o tan de un x agudo
 trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lados a, b y el ángulo C entre ellos
@@ -21659,9 +21659,9 @@ whole area	área completa
 whole numbers	números enteros
 whole volume	volumen completo
 why a t test or Wilcoxon	por qué t o Wilcoxon
-why a test on r	por qué una prueba de r
+why a test on r	por qué un test de r
 why binomial or Poisson	¿binomial o Poisson?
-why not a test on r	por qué no una prueba de r
+why not a test on r	por qué no un test de r
 why pairs	por qué pares
 why take a sample	por qué una muestra
 why the interval is valid	por qué vale el intervalo
@@ -22131,7 +22131,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resuelve
 σ = standard deviation = √(2nd)	σ = desviación típica = √(segundo)
 σ is known%s: Normal distribution	σ es conocida%s: distribución normal
 σ is not known, n is small: t distribution, n-1 = %s degrees of freedom	σ no se conoce, n es pequeño: distribución t, n-1 = %s grados de libertad
-σ known, or a large sample: Normal test	σ conocida, o una muestra grande: prueba normal
+σ known, or a large sample: Normal test	σ conocida, o una muestra grande: test normal
 σ known: σ=%1	σ conocida: σ=%1
 σ unknown and n small: s is used, so t, not z	σ desconocida y n pequeño: se usa s, así que t, no z
 σ1: population 1's standard deviation	σ1: la desviación típica de la población 1
