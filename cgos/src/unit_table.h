@@ -1,6 +1,6 @@
 /* CG100+: every unit, once. unit.c (the core) takes the names from here, units.c (the part) the numbers.
        U(name, factor, over, m, kg, s, A, K, mol, flags, words)
-   name: Casio's own spelling where the Catalog has the unit (its characters: \xe6\x4b mu, \xe5\x57 Omega, \xe5\xc2 squared); 1 of it is
+   name: Casio's own spelling where the Catalog has the unit (its characters: \xe6\x4b mu, \xe5\x58 Omega, \xe5\xc2 squared); 1 of it is
    factor/over of the SI unit. An exact definition is written as its digits, so that the sums stay exact.
    Flags: UF_P takes prefixes (k, m, ...; on a unit like J/mol its first), UF_C / UF_F degrees with a zero of their own,
    UF_D a difference of temperatures, UF_X only read (Casio's own, or out of use): in no list of likely units.
@@ -9,7 +9,7 @@
 #define UNIT_TABLE_H
 #define SQ "\xe5\xc2"
 #define CB "\xe5\xc3"
-#define OHM "\xe5\x57"
+#define OHM "\xe5\x58"
 #define DG "\x9c"
 #define DOT_ "\xe6\xaa"
 #endif

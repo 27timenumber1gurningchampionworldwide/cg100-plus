@@ -168,7 +168,7 @@ def screen(keys, **env):
     return re.split(r'(?:^|\n)KEY ', p.stderr.decode('latin1'))[-1], p
 def show(t):
     t = re.sub(r'\\x([0-9a-f]{2})', lambda m: chr(int(m[1], 16)), t)
-    for a, b in ((b'\xe6\x9e', '>'), (b'\xe5\xc2', '^2'), (b'\xe5\xc3', '^3'), (b'\xe5\x57', 'ohm'), (b'\x9c', 'deg'), (b'\xe6\x4b', 'u-')): t = t.replace(a.decode('latin1'), b)
+    for a, b in ((b'\xe6\x9e', '>'), (b'\xe5\xc2', '^2'), (b'\xe5\xc3', '^3'), (b'\xe5\x58', 'ohm'), (b'\x9c', 'deg'), (b'\xe6\x4b', 'u-')): t = t.replace(a.decode('latin1'), b)
     return t
 
 
@@ -218,6 +218,8 @@ s = show(screen(['1', '5'] + TO, SIM_APP='os', SIM_STORE=store)[0])
 check('the list starts with the units used last', re.search(r'\[m\]\n(?:.*\n)*?.*\[degC\]\n(?:.*\n)*?.*Search', s), s[-500:])
 a = answers(['1', 'ALPHA', 'FRAC'] + K.line('>[K]') + ['EXE'], SIM_APP='os', SIM_STORE=store)
 check('B in kelvin after a restart', any('293.15[K]' in x for x in a), a)
+# the ohm's sign: Casio's own character for it (0xe557, next to it, is Psi)
+check('ohm is Omega in Casio\'s characters', '{ 0x3a9, 0xe558 }' in open(HERE + '/../src/chars_map.h').read() and 'OHM "\\xe5\\x58"' in open(HERE + '/../src/unit_table.h').read())
 # + off: as the OS (its frames were compared): a unit alone is a Syntax ERROR, a conversion a plain number
 off = units(['5[km]', '5[km]+3[m]', '5[km]>[m]', '5[km]>[m]^2', '5[km]>[kg]', '2+5[km]>[m]', '2/4[km]>[m]', '~5[degC]>[K]'], True)
 check('+ off', [r[0] for r in off] == ['Syntax ERROR', 'Syntax ERROR', '5000', '25000000', 'Conversion ERROR', '5002', '5e-04', '268.15'], off)

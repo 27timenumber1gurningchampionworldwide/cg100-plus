@@ -2271,7 +2271,7 @@ int main(int argc, char **argv)
     if(argc > 1 && !strcmp(argv[1], "--units")) {
         /* V210UNITS: lines with units, one after another as in Calculate (Ans and the letters stay): sim --units "5[km/h]*20[min]" ...
            ohm, u-, deg, ^2 in a name are its signs; |a|b| is a fraction, > the arrow, => a store. Prints: line, answer, number, reason, note */
-        static struct { char const *a, *c; } const sg[] = { { "ohm", "\xe5\x57" }, { "deg", "\x9c" }, { "u-", "\xe6\x4b" }, { "^2", "\xe5\xc2" }, { "^3", "\xe5\xc3" } };
+        static struct { char const *a, *c; } const sg[] = { { "ohm", "\xe5\x58" }, { "deg", "\x9c" }, { "u-", "\xe6\x4b" }, { "^2", "\xe5\xc2" }, { "^3", "\xe5\xc3" } };
         for(int i = 2; i < argc; i++) {
             expr_t *l = m2_new(NULL, 0, false), *res = m2_new(NULL, 0, false);
             cursor_t c = { l, 0 };
