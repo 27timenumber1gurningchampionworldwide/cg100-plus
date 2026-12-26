@@ -71,6 +71,21 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)
 if WANT: jobs = [j for j in jobs if j[0] == WANT and j[2] != 'AQA']
 if only: jobs = [j for j in jobs if only[0] in j[1][0] or only[0] in j[1][3].get('paper', '')]
 
+def tried(f, mine):                             # the options that cases use: {row: {option}}, and those that none does
+    seen = {i: set() for i, x in enumerate(f['f']) if x['opts']}
+    for c in mine:
+        v = {}
+        for a, b in values(c[1]):       # (the field that sciplay takes)
+            at = [i for i, x in enumerate(f['f']) if x['name'] == a] or [i for i, x in enumerate(f['f']) if x['name'].startswith(a)]
+            if not at: continue                 # (no such field here: the case itself says so)
+            o = f['f'][at[0]]['opts']
+            if o and b[0] == '#': b = ([w for w in o if w.startswith(b[1:])] or [o[int(b[1:]) - 1]])[0]     # (the key typed on it)
+            v[at[0]] = b
+        for i in seen:
+            o = f['f'][i]['opts']
+            seen[i].add(int(f['f'][i]['d']) if i not in v else ([q for q, w in enumerate(o) if w == v[i]] or [q for q, w in enumerate(o) if w.startswith(v[i])] or [-1])[0])
+    left = [(f['f'][i]['name'], o) for i in seen for q, o in enumerate(f['f'][i]['opts']) if q not in seen[i] and o != '(choose)']
+    return seen, left
 def rows_of(f):                                 # what a form asks and works with; its title, topic, words, note may differ without a case
     return f['f'], f['eq'], f['grid'], f['lines']
 def typed(name): return ' '.join(re.findall(r'[A-Za-z]{2,}', name.replace('D', '')))
@@ -91,9 +106,9 @@ def at_board(ex, subj, board):
         cases = [c for s, c, b in jobs if s == subj and b == board and c[0] == f['name']]
         check(name + ': title and row fit', len(f['name']) <= 21 and len(f['list'] or f['name']) <= 18, '-> %r, %r' % (f['name'], f['list']))
         if a:
-            check(name + ': another name, another short one', a['name'] == f['name'] or not a['list'] or a['list'] != f['list'], '-> %r %r' % (f['name'], f['list']))
+            check(name + ': another name, another short one', a['name'] == f['name'] or not a['list'] or f['list'] in ('', f['name']) or a['list'] != f['list'], '-> %r %r' % (f['name'], f['list']))
             n = [[len(x['opts'] or '') for x in q['f']] for q in (a, f)]
-            check(name + ': as many choices as AQA', n[0] == n[1], '-> %s' % n)
+            check(name + ': as many choices as AQA, or each one tried', n[0] == n[1] or cases and not tried(f, cases)[1], '-> %s, not tried %s' % (n, tried(f, cases)[1]))
         if f['page'] or cases: continue
         same = a and rows_of(a) == rows_of(f)
         check(name + ' has a case, or is as AQA has it', same)
@@ -141,18 +156,7 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
             check('%s > %s has a case' % (s, n), mine)
             if f['grid'] or any(not x['opts'] for x in f['f']): check('%s > %s has a refusal' % (s, n), any(k in c[3] for c in mine for k in ('zero', 'miss', 'bad')))
             if s not in every: continue
-            seen = {i: set() for i, x in enumerate(f['f']) if x['opts']}
-            for c in mine:
-                v = {}
-                for a, b in values(c[1]):       # (the field that sciplay takes)
-                    at = [i for i, x in enumerate(f['f']) if x['name'] == a] or [i for i, x in enumerate(f['f']) if x['name'].startswith(a)]
-                    o = f['f'][at[0]]['opts']
-                    if o and b[0] == '#': b = ([w for w in o if w.startswith(b[1:])] or [o[int(b[1:]) - 1]])[0]     # (the key typed on it)
-                    v[at[0]] = b
-                for i in seen:
-                    o = f['f'][i]['opts']
-                    seen[i].add(int(f['f'][i]['d']) if i not in v else ([q for q, w in enumerate(o) if w == v[i]] or [q for q, w in enumerate(o) if w.startswith(v[i])])[0])
-            left = [(f['f'][i]['name'], o) for i in seen for q, o in enumerate(f['f'][i]['opts']) if q not in seen[i] and o != '(choose)']
+            seen, left = tried(f, mine)
             if seen: check('%s > %s: every option tried' % (s, n), not left, '-> %s' % left)
         # the search: a form's name's words find it; nothing it found before moves
         def search(f, w=None, s=None):        # (GCSE Maths' forms: found with Exam Board: GCSE only)

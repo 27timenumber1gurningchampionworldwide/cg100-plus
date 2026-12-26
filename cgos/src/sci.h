@@ -61,7 +61,8 @@
         .list               where the name changes, this has to as well (a course with none: its name)
         a topic's name      SCI_GROUP("Fields" FOR_OCR "Gravitational Fields", fields)
         a field's name      FOR_EDX "Viscosity": a row only Edexcel has. For the others it is hidden: it counts as its .def, or as not known
-        .sh .ph .say .opts  as many choices as the others have, in the same order
+        .sh .ph .say .opts  as many choices as the others have, in the same order: sci_opt, .when and BY_DEF have their numbers (more or fewer only
+                            where the calc looks its option up by the words, or in a table by course: then a case for each)
         .note               the whole note
         a unit's name       { FOR_AQA FOR_OCR "u", 1.661e-27, 0 }, { FOR_EDX "u", 1.66e-27, 0 }: a list without the units that have none for the course;
                             .unit and BY_UNIT count in what is left
