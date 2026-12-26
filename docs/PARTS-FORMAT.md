@@ -110,7 +110,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGDOCS.CGP | Documents (experimental, off by default) | 40 | | | no | yes |
 | CGCAS.CGP | CAS (experimental, off by default) | 89 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
-| CGPRACT.CGP | Practise (HOME's search; TOOLS of a form) | 18 | | | no | yes |
+| CGPRACT.CGP | Practise (HOME's search; TOOLS of a form) | 32 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3061 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
 

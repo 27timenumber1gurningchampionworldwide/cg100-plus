@@ -12,7 +12,7 @@ def text(b):
             i += 2
             if c == 0xe5 and 0xc0 <= d <= 0xc9: o += '⁰¹²³⁴⁵⁶⁷⁸⁹'[d - 0xc0]
             elif c == 0xe5 and 0xd0 <= d <= 0xd9: o += '₀₁₂₃₄₅₆₇₈₉'[d - 0xd0]
-            elif c == 0xe5: o += {0xcc: '⁻', 0xcb: '⁺', 0x43: 'Δ', 0x58: 'Ω', 0xbe: '±', 0xde: 'ⁿ', 0x51: 'Σ'}.get(d, '<e5%02x>' % d)
+            elif c == 0xe5: o += {0xcc: '⁻', 0xca: '⁻¹', 0xcb: '⁺', 0x43: 'Δ', 0x58: 'Ω', 0xbe: '±', 0xde: 'ⁿ', 0x51: 'Σ'}.get(d, '<e5%02x>' % d)
             elif c == 0xe6: o += GREEK.get(d, '<e6%02x>' % d)
             else: o += '<%02x%02x>' % (c, d)
             continue

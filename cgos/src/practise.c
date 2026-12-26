@@ -251,6 +251,13 @@ static void small_letters(expr_t *e)            /* Y=2X: y=2x */
         if(it->b) small_letters(it->b);
     }
 }
+static void sized(expr_t *e)            /* small; with a fraction among other things in it as it is typed: a small one's bar isn't level with the + beside it */
+{
+    for(int i = 0; i < e->n; i++) if(e->it[i].kind == IT_FRAC && e->n > 1) return;
+    m2_set_small(e);
+}
+static int bar_down(expr_t const *e) { return e->n == 1 && e->it[0].kind == IT_FRAC ? 9 : 0; }      /* a fraction by itself in a sentence: its bar level with the words */
+
 /* A maths question's words, $maths$ between them, set in lines: whole words, with what is stuck to them */
 typedef struct { expr_t *e; int16_t x, w; uint16_t at; uint8_t len, line; } bit_t;       /* a piece: maths, or len letters of words from at */
 static bit_t bit[60];
@@ -263,7 +270,7 @@ static int bit_put(bit_t const *b, int x, int y, bool draw)     /* returns its w
     int w, up, down;
     bool const lower = m2_lower;
     m2_lower = false;                   /* (its letters are written as they are meant) */
-    if(b->e) { m2_measure(b->e, &w, &up, &down); if(draw) m2_draw_color(b->e, FR_X + x - 3, FR_Y + y - 4, OS_BLACK); }
+    if(b->e) { m2_measure(b->e, &w, &up, &down); if(draw) m2_draw_color(b->e, FR_X + x - 3, FR_Y + y - 4 + bar_down(b->e), OS_BLACK); }
     m2_lower = lower;
     if(b->e) return w;
     memcpy(t, words + b->at, b->len);
@@ -312,6 +319,8 @@ static int put_words(int y, bool draw)  /* from row y; the row after them */
         for(k = i; k < nbit && bit[k].line == bit[i].line; k++) if(bit[k].e) {
             int w, up, down;
             m2_measure(bit[k].e, &w, &up, &down);
+            up -= bar_down(bit[k].e);
+            down += bar_down(bit[k].e);
             if(up + 4 > top) top = up + 4;
             if(down - 4 > end) end = down - 4;
         }
@@ -437,7 +446,7 @@ static bool fill_maths(draw_t *d, way_t const *w)
     }
     if(!q.ans) return false;
     small_letters(q.ans);
-    m2_set_small(q.ans);
+    sized(q.ans);
     q.sf = 3;
     q.kind = PR_UNIT * (q.unit[0] != 0) | (q.how == 'n' ? PR_SF3 : PR_EXACT);
     return true;
@@ -780,6 +789,8 @@ static int high(expr_t const *e, int *down)             /* the rows e needs over
 {
     int w, up, d;
     m2_measure(e, &w, &up, &d);
+    up -= bar_down(e);
+    d += bar_down(e);
     int const over = up > 10 ? up - 2 : 0;
     *down = over + (d > 24 ? d : 24);
     return over;
@@ -791,7 +802,7 @@ static void draw_answer(int x, int y)
     bool const lower = m2_lower;
     x = put_label(x, y, EQ_BLUE);
     if(q.how) m2_lower = false;
-    x = put_expr(q.ans, x, y - 4, EQ_BLUE);
+    x = put_expr(q.ans, x, y - 4 + bar_down(q.ans), EQ_BLUE);
     m2_lower = lower;
     eq_put(x + 5, y, OSF_MENU, EQ_BLUE, q.unit);
 }
@@ -812,12 +823,13 @@ static void draw_verdict(void)
         bool const fits = said && h < 50 && w < FR_W - 160;
         if(!fits) over = 0;
         int x = eq_put(4, y + over, OSF_MENU, OS_BLACK, "Your answer") + 8;
-        if(fits) { x = put_expr(said, x, y + over - 4, OS_BLACK); eq_put(x + 5, y + over, OSF_MENU, OS_BLACK, q.unit); }
+        if(fits) { x = put_expr(said, x, y + over - 4 + bar_down(said), OS_BLACK); eq_put(x + 5, y + over, OSF_MENU, OS_BLACK, q.unit); }
         y += fits ? h : 24;
     }
-    if(why[0]) eq_put(4, y, OSF_MENU, OS_BLACK, why);
+    if(why[0]) { eq_put(4, y, OSF_MENU, OS_BLACK, why); y += 20; }
+    int const list = y + 2 > at_bottom(112) ? y + 2 : at_bottom(112);
     for(int i = 0; i < nchoice; i++) {
-        y = at_bottom(112) + 24 * i;
+        y = list + 24 * i;
         if(i == picked) eq_bar(0, y, list_end(false), y + 23, OS_BLACK);
         eq_put(18, y, OSF_MATH, i == picked ? OS_WHITE : OS_BLACK, choice[i]);
     }
@@ -997,7 +1009,7 @@ static int one(bool *right)
         if(rc != P_DONE) break;
         m2_free(said);
         said = m2_copy(te, NULL, 0);
-        if(said) m2_set_small(said);
+        if(said) sized(said);
         if(verdict == PR_RIGHT) *right = true;
         if(verdict == PR_RIGHT ? !missed : verdict == PR_NOT_YET && !missed) { due_result(*right); missed |= !*right; }
         rc = after(&missed);
