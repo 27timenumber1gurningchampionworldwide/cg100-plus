@@ -24,9 +24,9 @@ def last(keys, board='AQA', **env):
 def word(w): return ['CATALOG'] + ['DOT' if c == ' ' else LET[c] for c in w.upper()]
 
 # the lists, as the forms' own rows say and as they are drawn: (topic, its forms)
-LISTS = {'AQA': [('First T.', ['Trial W', 'Only AQA', 'Trial Gas']), ("AQA's Topic", ['AQA Alone']), ('Last Topic', ['Trial Table', 'Trial Grid', 'Trial Units', 'Trial for All'])],
-         'Edexcel': [('First T.', ['Trial W', 'Trial Gas', 'Not at AQA']), ('Last Topic', ['Trial Table', 'Trial Grid', 'Trial Units', 'Trial for All'])],
-         'OCR': [("OCR's T.", ['OCR W', 'Trial Gas', 'Not at AQA']), ('Last Topic', ['Trial Table', 'Trial Grid', 'Trial Units', 'Trial for All'])]}
+LISTS = {'AQA': [('First T.', ['Trial W', 'Only AQA', 'Trial Gas']), ("AQA's Topic", ['AQA Alone']), ('Last Topic', ['Trial Table', 'Trial Grid', 'Trial Units', 'Trial Set', 'Trial All'])],
+         'Edexcel': [('First T.', ['Trial W', 'Trial Gas', 'Not at AQA']), ('Last Topic', ['Trial Table', 'Trial Grid', 'Trial Units', 'Trial Set', 'Trial All'])],
+         'OCR': [("OCR's T.", ['OCR W', 'Trial Gas', 'Not at AQA']), ('Last Topic', ['Trial Table', 'Trial Grid', 'Trial Units', 'Trial Set', 'Trial All'])]}
 at = {b: {n: f for (s, n), f in load(b).items() if s == 'Chemistry'} for b in BOARDS}
 for b in BOARDS:
     same(b + ': its topics', [l or n for n, l in sciplay.SHEET[b]['Chemistry']['topics']], [t for t, _ in LISTS[b]])
@@ -84,6 +84,10 @@ for b, n, v, want, work in PLAY:
     others = {w for q, m, _, _, k in PLAY if m == n and q != b and isinstance(k, list) for w in k} - set(work)
     check('%s: %s, no other board\'s' % (b, n), not any(w in l for l in lines for w in others), '-> %s' % lines)
 same("figures: a whole number is 3 of them where the sheet's line says so", [play('Trial Gas', [('Amount', '13')], subject='Chemistry', board=b)[0].get('Volume') for b in ('AQA', 'OCR')], ['312 dm3', '312.0 dm3'])
+got, lines, _, _ = play('Trial Set', [('Its power', '3'), ('How many', '2.00')], subject='Chemistry')
+check('sci_set on a row with a value of its own: the working writes the new one', got == {'Product': '2000'} and any('=2.00x1000' in l for l in lines) and not any('used' in l for l in lines), '-> %s %s' % (got, lines))
+got, lines, _, _ = play('Trial Set', [('Constant', '5'), ('How many', '2.00')], subject='Chemistry')
+check('... and without it the typed one', float(got.get('Product', 0)) == 10 and any('=2.00x5' in l for l in lines) and 'w used: 5' in lines, '-> %s %s' % (got, lines))
 ten = [[str(i), '1'] for i in range(1, 11)]
 same('a table of 10 rows where it has 26', play('Trial Grid', (), ten, subject='Chemistry', board='OCR')[0], {'Lines': '10', 'Sum of x': '55'})
 same('... and of 5 where it has 5', play('Trial Grid', (), ten[:5], subject='Chemistry', board='Edexcel')[0], {'Rows': '5', 'Sum of x': '15'})

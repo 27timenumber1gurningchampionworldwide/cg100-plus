@@ -242,7 +242,7 @@ bool sci_rf(void), sci_uncertain(void);
 bool sci_has(char sym);                     /* given (typed, or a starting value) */
 double sci_v(char sym);                     /* its value in the equations' unit; NAN: not given (nor worked out) */
 double sci_peek(char sym);                  /* the same, not counted as used */
-void sci_set(char sym, double v);           /* worked out: sci_solve_eqs goes on from it */
+void sci_set(char sym, double v);           /* worked out: sci_solve_eqs goes on from it; a constant (SF_DEF) is then written with it, not as its row says */
 int sci_opt(char sym);                      /* a choice */
 extern int sci_table_sf;                    /* the figures of the next sci_ans(.., 0) come from: 1 the table alone, 2 its sum */
 int sci_sf(char sym);                       /* the significant figures it was typed with (0: empty) */

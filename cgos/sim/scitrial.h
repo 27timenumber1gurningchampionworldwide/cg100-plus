@@ -40,6 +40,10 @@ static char const *const trial_page[] = { "#Bonds" FOR_OCR "#OCR's bonds", "C-H\
 /* a table: its heads and its rows; units */
 static sci_field_t const trial_unit_f[] = { { 'a', "A mass", "a", trial_u, SF_POS }, { 'b', "Another", "b", trial_u, SF_POS, .unit = 1 }, { 'c', "Both", "c", trial_u, SF_POS } };
 static char const *const trial_unit_e[] = { "c=a+b", 0 };
+/* a value of the row's own, that the calc replaces by one worked out: the working writes that one */
+static sci_field_t const trial_set_f[] = { { 'w', "Constant", "w", SU_CONC, SF_DEF | SF_EXACT | SF_POS, .def = 2, .say = "w used: %s" }, { 'p', "Its power", "p", NULL, SF_EXACT }, { 'n', "How many", "n", NULL, SF_POS }, { 'z', "Product", "z", NULL, SF_POS } };
+static char const *const trial_set_e[] = { "z=n*w", 0 };
+static bool trial_set(void) { if(sci_has('p')) sci_set('w', pow(10, sci_v('p'))); return sci_solve_eqs(); }
 static sci_field_t const trial_none[] = { { 0 } };
 static sci_grid_t const trial_g = { 3, 2, { "x", "y" FOR_OCR "OCR's y" }, "nn", .down = 1 };
 static bool trial_table(void)
@@ -61,10 +65,11 @@ static sci_form_t const trial_a[] = {
 };
 static sci_form_t const trial_b[] = { SCI_FORM(FOR_AQA "AQA Alone", "zebra", trial_gas_f, trial_gas_e) };
 static sci_form_t const trial_c[] = {
-    { .name = "Trial Table", .keys = "zebra table", .page = trial_page },
-    SCI_FORM("Trial Grid", "zebra grid", trial_none, NULL, .calc = trial_table, .grid = &trial_g, SCI_BY({ '#', ON_EDX, BY_ROWS, 5 }, { '#', ON_OCR, BY_ROWS, 26 })),
-    SCI_FORM("Trial Units", "zebra units", trial_unit_f, trial_unit_e, SCI_BY({ 'a', ON_EDX, BY_UNIT, 2 })),
-    SCI_FORM("Trial for All" FOR_GAQA FOR_GEDX FOR_GOCR "GCSE at OCR", "zebra everybody", trial_gas_f, trial_gas_e),
+    { .name = "Trial Table" FOR_GCSE "Table at GCSE", .keys = "zebra table", .page = trial_page },
+    SCI_FORM("Trial Grid" FOR_GCSE "Grid at GCSE", "zebra grid", trial_none, NULL, .calc = trial_table, .grid = &trial_g, SCI_BY({ '#', ON_EDX, BY_ROWS, 5 }, { '#', ON_OCR, BY_ROWS, 26 })),
+    SCI_FORM("Trial Units" FOR_GCSE "Units at GCSE", "zebra units", trial_unit_f, trial_unit_e, SCI_BY({ 'a', ON_EDX, BY_UNIT, 2 })),
+    SCI_FORM("Trial Set" FOR_GCSE "Set at GCSE", "zebra set", trial_set_f, trial_set_e, .calc = trial_set),
+    SCI_FORM("Trial for Everyone, 1" FOR_GAQA FOR_GEDX FOR_GOCR "GCSE at OCR", "zebra everybody", trial_gas_f, trial_gas_e, .list = "Trial All" FOR_GCSE "All"),
 };
 static sci_group_t const trial_groups[] = {
     SCI_GROUP("First Topic" FOR_OCR "OCR's Topic", trial_a, .list = "First T." FOR_OCR "OCR's T."), SCI_GROUP("AQA's Topic", trial_b), SCI_GROUP("Last Topic", trial_c) };
