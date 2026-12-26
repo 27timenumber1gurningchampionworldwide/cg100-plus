@@ -67,12 +67,12 @@ w(O, f, "x of point 1=2.0; y of point 1=5.0; x of point 2=6.0; y of point 2=3.0;
 
 # What a gradient stands for: y=mx+c beside the law, one graph a case or more
 f = 'Graphs: Mechanics'
-w(B, f, 'Gradient=4.90', {'Acceleration (or g)': (2*4.9, 3, 'm s-2')}, unit='Gradient=490 cm s-2', zero='Gradient', miss='', bad='Gradient=-4.9')
+w(B, f, 'Gradient=4.90', {'Acceleration': (2*4.9, 3, 'm s-2')}, unit='Gradient=490 cm s-2', zero='Gradient', miss='', bad='Gradient=-4.9')
 w(B, f, 'Acceleration=9.81', {'Gradient': (9.81/2, 3, 'm s-2')})
-w(B, f, 'Graph=v2; Gradient=3.6', {'Acceleration (or g)': (3.6/2, 2, 'm s-2')}, unit='Graph=v2; Gradient=360 cm s-2')
-w(B, f, 'Graph=v2; Gradient=19.4', {'Acceleration (or g)': (19.4/2, 3, 'm s-2')})
+w(B, f, 'Graph=v2; Gradient=3.6', {'Acceleration': (3.6/2, 2, 'm s-2')}, unit='Graph=v2; Gradient=360 cm s-2')
+w(B, f, 'Graph=v2; Gradient=19.4', {'Acceleration': (19.4/2, 3, 'm s-2')})
 for b, n in ((E, 'Stiffness k'), (O, 'Force constant k')):
-    w(b, f, 'Graph=force; Gradient=0.245 N cm-1', {n: (.245/.01, 3, 'N m-1')}, unit='Graph=force; Gradient=24.5')
+    w(b, f, 'Graph=F against; Gradient=0.245 N cm-1', {n: (.245/.01, 3, 'N m-1')}, unit='Graph=F against; Gradient=24.5')
     w(b, f, 'Graph=T2 against m; Gradient=1.62', {n: ((2*pi)**2/1.62, 3, 'N m-1')}, unit='Graph=T2 against m; Gradient=0.00162 s2 g-1', zero='Graph=T2 against m; Gradient=0')
     w(b, f, 'Graph=T2 against m; %s=25.0' % n, {'Gradient': ((2*pi)**2/25, 3, 's2 kg-1')})
 w(B, f, 'Graph=stress; Gradient=118 GPa', {'Young modulus': (118e9, 3, 'Pa')}, unit='Graph=stress; Gradient=1.18e11 Pa')
@@ -94,8 +94,9 @@ w(B, f, 'Graph=f2; Gradient=245; Length=0.800', {'Mass per unit length': (1/(4*.
 w(B, f, 'Graph=f2; Mass per=2.00e-3; Length=1.25', {'Gradient': (1/(4*1.25**2*2e-3), 3, 'Hz2 N-1')})
 w(B, f, 'Graph=sin; Gradient=0.195; Lines=300', {'Wavelength': (.195*1e-3/300*1e9, 3, 'nm')}, unit='Graph=sin; Gradient=0.195; or slit=3.33333e-6 m', zero='Graph=sin; Gradient=0; Lines=300', bad='Graph=sin; Gradient=1.2; Lines=300')
 w(B, f, 'Graph=sin; Wavelength=650; or slit=2.00e-6', {'Gradient': (650e-9/2e-6, 3)})
-w(B, f, 'Graph=fringe; Gradient=2.50e-3; Slit separation=0.250', {'Wavelength': (2.5e-3*.25e-3*1e9, 3, 'nm')}, unit='Graph=fringe; Gradient=2.50 mm m-1; Slit separation=2.50e-4 m')
-w(B, f, 'Graph=fringe; Wavelength=589; Slit separation=0.500', {'Gradient': (589e-9/.5e-3, 3, 'm m-1')})
+for b, s in ((E, 'w'), (O, 'x')):
+    w(b, f, 'Graph=%s against D; Gradient=2.50e-3; Slit separation=0.250' % s, {'Wavelength': (2.5e-3*.25e-3*1e9, 3, 'nm')}, unit='Graph=%s against D; Gradient=2.50 mm m-1; Slit separation=2.50e-4 m' % s)
+    w(b, f, 'Graph=%s against D; Wavelength=589; Slit separation=0.500' % s, {'Gradient': (589e-9/.5e-3, 3, 'm m-1')})
 w(B, f, 'Graph=V; Gradient=1.24e-6', {'Planck constant h': (1.24e-6*e/c, 3, 'J s')}, unit='Graph=V; Gradient=1240 V nm')
 w(B, f, 'Graph=V; Gradient=1.18e-6', {'Planck constant h': (1.18e-6*e/c, 3, 'J s')})
 kf = {E: '1/2mv2', O: 'KE'}
@@ -112,8 +113,8 @@ w(B, f, 'Graph=ln A; Half-life=8.0 h', {'Decay constant': (log(2)/28800, 2, 's-1
 for b, n in ((E, 'Absorption'), (O, 'Attenuation')):
     w(b, f, 'Graph=ln (; Gradient=-52.0', {n + ' coeff. \xb5': (52, 3, 'm-1'), 'Thickness that halves it': (log(2)/52, 3, 'm')}, unit='Graph=ln (; Gradient=-0.520 cm-1')
     w(b, f, 'Graph=ln (; Thickness that=0.0120', {n + ' coeff. \xb5': (log(2)/.012, 3, 'm-1')})
-w(B, f, 'Graph=T2; Gradient=2.97e-19', {'Mass they go round': (4*pi**2/(G*2.97e-19), 3, 'kg')}, zero='Graph=T2; Gradient=0')
-w(B, f, 'Graph=T2; Mass they go round=5.97e24', {'Gradient': (4*pi**2/(G*5.97e24), 3, 's2 m-3')})
+w(B, f, 'Graph=T2; Gradient=2.97e-19', {'Central mass': (4*pi**2/(G*2.97e-19), 3, 'kg')}, zero='Graph=T2; Gradient=0')
+w(B, f, 'Graph=T2; Central mass=5.97e24', {'Gradient': (4*pi**2/(G*5.97e24), 3, 's2 m-3')})
 f = 'Base Units'
 w(B, f, '1st unit=V', {'Base units': 'kg m2 s-3 A-1', 'The same as': 'V'}, miss='')
 w(B, f, '1st unit=N; times the 2nd=m; 2nd, to the power=-2', {'Base units': 'kg m-1 s-2', 'The same as': 'Pa'}, bad='1st, to the power=2')
@@ -136,10 +137,10 @@ w(E, f, 'Accelerated=2500', {'de Broglie wavelength': (h/sqrt(2*me*e*2500), 3, '
 
 # --- Waves
 f = 'Stationary Waves'                                  # OCR: its tubes
-w(O, f, 'It is=a tube; Length=0.170; Wave speed=340', {'Wavelength': (.68, 3, 'm'), 'Frequency': (500, 3, 'Hz')}, unit='It is=a tube; Length=17.0 cm; Wave speed=0.340 km s-1', zero='It is=a tube; Length=0; Wave speed=340', miss='It is=a tube; Wave speed=340', bad='It is=a tube; Harmonic=2; Length=0.17')
-w(O, f, 'It is=a tube; Harmonic=3; Length=0.170; Wave speed=340', {'Frequency': (1500, 3, 'Hz'), 'Node to next node': (.34/3, 3, 'm')})
-w(O, f, 'It is=a tube; Harmonic=5; Frequency=850; Wave speed=340', {'Length': (5*.4/4, 3, 'm')})
-w(O, f, 'It is=a tube; Length=0.320; Frequency=265', {'Wave speed': (4*.32*265, 3, 'm s-1')})
+w(O, f, 'It is=tube; Length=0.170; Wave speed=340', {'Wavelength': (.68, 3, 'm'), 'Frequency': (500, 3, 'Hz')}, unit='It is=tube; Length=17.0 cm; Wave speed=0.340 km s-1', zero='It is=tube; Length=0; Wave speed=340', miss='It is=tube; Wave speed=340', bad='It is=tube; Harmonic=2; Length=0.17')
+w(O, f, 'It is=tube; Harmonic=3; Length=0.170; Wave speed=340', {'Frequency': (1500, 3, 'Hz'), 'Node to next node': (.34/3, 3, 'm')})
+w(O, f, 'It is=tube; Harmonic=5; Frequency=850; Wave speed=340', {'Length': (5*.4/4, 3, 'm')})
+w(O, f, 'It is=tube; Length=0.320; Frequency=265', {'Wave speed': (4*.32*265, 3, 'm s-1')})
 w(O, f, 'It is=one tube; Shortest=16.0 cm; Next=49.5 cm; Frequency=512', {'Wavelength': (.67, 3, 'm'), 'Wave speed': (512*.67, 3, 'm s-1'), 'End correction': ((49.5 - 48)/2, 2, 'cm')}, unit='It is=one tube; Shortest=0.160 m; Next=0.495 m; Frequency=0.512 kHz', miss='It is=one tube; Shortest=0.16', bad='It is=one tube; Shortest=0.5; Next=0.2; Frequency=512', zero='It is=one tube; Shortest=0; Next=0.5')
 w(O, f, 'It is=one tube; Shortest=19.0; Next=59.0; Wave speed=336', {'Wavelength': (.8, 3, 'm'), 'Frequency': (420, 3, 'Hz'), 'End correction': (1, 2, 'cm')})
 w(O, f, 'It is=one tube; Shortest=25.0; Frequency=330; Wave speed=343', {'Next that resonates': (25 + 34300/660, 3, 'cm')})
@@ -215,8 +216,8 @@ x = both(1, 6, 1, 30, -60)
 w(B, f, 'Known=both; Mass 1=1.00; Speed of 1 before=6.00; Mass 2=1.00; Direction of 1 after=30.0; Direction of 2 after=-60.0', {'Speed of 1 after': (x[0], 3, 'm s-1'), 'Speed of 2 after': (x[1], 3, 'm s-1')}, work=['elastic'], bad='Known=both; Mass 1=1; Speed of 1 before=6; Mass 2=1; Direction of 1 after=30; Direction of 2 after=60')
 x = both(.16, 2.4, .2, 25, -50)
 w(B, f, 'Known=both; Mass 1=0.160; Speed of 1 before=2.40; Mass 2=0.200; Direction of 1 after=25.0; Direction of 2 after=-50.0', {'Speed of 1 after': (x[0], 3, 'm s-1'), 'Speed of 2 after': (x[1], 3, 'm s-1')}, miss='Known=both; Mass 1=1; Speed of 1 before=6; Mass 2=1; Direction of 1 after=30')
-w(B, f, 'Known=that; Mass 1=900; Speed of 1 before=20.0; Mass 2=1200; Speed of 2 before=15.0; Direction of 2 before=90', {'Speed together': (sqrt(2)*18000/2100, 3, 'm s-1'), 'Direction': (45, 3, DG), 'Kinetic energy before': (450*400 + 600*225, 3, 'J'), 'Kinetic energy after': (18000**2/2100, 3, 'J')}, work=['inelastic'], zero='Known=that; Mass 1=1; Speed of 1 before=0; Mass 2=1')
-w(B, f, 'Known=that; Mass 1=2.0; Speed of 1 before=3.0; Mass 2=1.0; Speed of 2 before=6.0; Direction of 2 before=60', {'Speed together': (hypot(9, 6*sin(R(60)))/3, 2, 'm s-1'), 'Direction': (D(atan2(6*sin(R(60)), 9)), 2, DG)})
+w(B, f, 'Known=they; Mass 1=900; Speed of 1 before=20.0; Mass 2=1200; Speed of 2 before=15.0; Direction of 2 before=90', {'Speed together': (sqrt(2)*18000/2100, 3, 'm s-1'), 'Direction': (45, 3, DG), 'Kinetic energy before': (450*400 + 600*225, 3, 'J'), 'Kinetic energy after': (18000**2/2100, 3, 'J')}, work=['inelastic'], zero='Known=they; Mass 1=1; Speed of 1 before=0; Mass 2=1')
+w(B, f, 'Known=they; Mass 1=2.0; Speed of 1 before=3.0; Mass 2=1.0; Speed of 2 before=6.0; Direction of 2 before=60', {'Speed together': (hypot(9, 6*sin(R(60)))/3, 2, 'm s-1'), 'Direction': (D(atan2(6*sin(R(60)), 9)), 2, DG)})
 f = 'Stopping Distance'
 w(O, f, 'Speed=20.0; Reaction=0.70; Deceleration=6.0', {'Thinking distance': (14, 2, 'm'), 'Braking distance': (400/12, 2, 'm'), 'Stopping distance': (14 + 400/12, 2, 'm')}, unit='Speed=72.0 km h-1; Reaction=700 ms; Deceleration=6.0', zero='Speed', miss='Speed=20', bad='Speed=20; Reaction=0.7; Deceleration=-6')
 w(O, f, 'Speed=31.0; Reaction=0.65; or braking=6500; and mass=1200', {'Deceleration': (6500/1200, 3, 'm s-2'), 'Stopping distance': (31*.65 + 1200*31**2/13000, 2, 'm')})
@@ -241,9 +242,9 @@ w(B, f, 'It is=floating; Density of the fluid=1030; Mass=2.00e6', {'Volume under
 f = 'Viscosity, Stokes'
 w(E, f, 'Radius=1.50; Its speed=0.040; Viscosity=0.90', {'Viscous drag': (6*pi*.9*1.5e-3*.04, 2, 'N')}, unit='Radius=0.150 cm; Its speed=4.0 cm s-1; Viscosity=900 mPa s', zero='Radius', miss='Viscosity=1.5', bad='Radius=-1.5; Its speed=0.04; Viscosity=0.9')
 def stokes(d, S, F, v): r = d/2; W = 4/3*pi*r**3*g; return (W*S - W*F)/(6*pi*r*v)       # weight-upthrust=drag
-w(E, f, 'Find from=a ball; or its diameter=3.00; Density of the ball=7800; Density of the liquid=1260; or distance=0.500; in time=12.0', {'Viscosity': (stokes(3e-3, 7800, 1260, .5/12), 3, 'Pa s'), 'Its speed (terminal)': (.5/12, 3, 'm s-1')}, unit='Find from=a ball; or its diameter=0.300 cm; Density of the ball=7.800 g cm-3; Density of the liquid=1.260 g cm-3; or distance=50.0 cm; in time=12.0', miss='Find from=a ball; Its speed=1.5', bad='Find from=a ball; Radius=1.5; Density of the ball=900; Density of the liquid=1260; Its speed=0.04', work=['upthrust'])
-w(E, f, 'Find from=a ball; Radius=1.00; Density of the ball=2500; Density of the liquid=900; Viscosity=0.400', {'Its speed (terminal)': (2*.4*0 + 2e-6*1600*g/(9*.4), 3, 'm s-1')})
-w(E, f, 'Find from=a ball; Weight=6.0e-3; Upthrust=1.0e-3; Radius=2.5; Its speed=0.080', {'Viscous drag': (5e-3, 2, 'N'), 'Viscosity': (5e-3/(6*pi*2.5e-3*.08), 2, 'Pa s')})
+w(E, f, 'Find from=a falling; or its diameter=3.00; Density of the ball=7800; Density of the liquid=1260; or distance=0.500; in time=12.0', {'Viscosity': (stokes(3e-3, 7800, 1260, .5/12), 3, 'Pa s'), 'Its speed (terminal)': (.5/12, 3, 'm s-1')}, unit='Find from=a falling; or its diameter=0.300 cm; Density of the ball=7.800 g cm-3; Density of the liquid=1.260 g cm-3; or distance=50.0 cm; in time=12.0', miss='Find from=a falling; Its speed=1.5', bad='Find from=a falling; Radius=1.5; Density of the ball=900; Density of the liquid=1260; Its speed=0.04', work=['upthrust'])
+w(E, f, 'Find from=a falling; Radius=1.00; Density of the ball=2500; Density of the liquid=900; Viscosity=0.400', {'Its speed (terminal)': (2*.4*0 + 2e-6*1600*g/(9*.4), 3, 'm s-1')})
+w(E, f, 'Find from=a falling; Weight=6.0e-3; Upthrust=1.0e-3; Radius=2.5; Its speed=0.080', {'Viscous drag': (5e-3, 2, 'N'), 'Viscosity': (5e-3/(6*pi*2.5e-3*.08), 2, 'Pa s')})
 w(E, f, 'Viscous drag=2.4e-3; Radius=2.0; Viscosity=1.4', {'Its speed (terminal)': (2.4e-3/(6*pi*1.4*2e-3), 2, 'm s-1')})
 f = 'Young Modulus'
 w(O, f, 'Force (load)=600; Ultimate=400 MPa; Safety=2.0', {'Cross-section area': (3e-6, 3, 'm2'), 'Stress': (2e8, 3, 'Pa')})
@@ -273,16 +274,16 @@ w(B, f, 'Emf=1.5; Internal=0.50; External=2.5', {'Current': (.5, 2, 'A'), 'Termi
 w(B, f, 'Emf=9.0; Terminal=8.4; Current=0.40', {'Internal resistance': (1.5, 2, 'ohm'), 'External resistance': (21, 2, 'ohm')})
 w(B, f, 'Cells=equal, in series; How many=4; Emf of each=1.50; Resistance in each=0.250; External=5.00', {'Emf': (6, 3, 'V'), 'Current': (1, 3, 'A')})
 w(B, f, 'Cells=equal, in parallel; How many=2; Emf of each=1.50; Resistance in each=0.400; External=0.550', {'Internal resistance': (.2, 3, 'ohm'), 'Current': (2, 3, 'A')})
-w(B, f, 'Cells=two, the same; Emf=6.0; Internal=1.0; Emf of the second=3.0; Resistance in it=2.0; External=6.0', {'Current': (1, 2, 'A'), 'Terminal pd': (5, 2, 'V'), 'Terminal pd of the 2nd': (1, 2, 'V'), 'Power in R': (6, 2, 'W')}, miss='Cells=two, the same; Emf=6; Internal=1; External=6', zero='Cells=two, the same; Emf=0; Internal=1; Emf of the second=3; Resistance in it=2; External=6', bad='Cells=two, the same; Emf=6; Internal=-1; Emf of the second=3; Resistance in it=2; External=6')
-w(B, f, 'Cells=two, the same; Emf=4.50; Internal=0.500; Emf of the second=1.50; Resistance in it=0.700; Current=0.800', {'External resistance': (6/.8 - 1.2, 3, 'ohm')})
-w(B, f, 'Cells=two, against; Emf=12.0; Internal=0.500; Emf of the second=9.00; Resistance in it=1.00; External=4.50', {'Current': (.5, 3, 'A'), 'Terminal pd': (11.75, 3, 'V'), 'Terminal pd of the 2nd': (9.5, 3, 'V')}, bad='Cells=two, against; Emf=3; Internal=0.5; Emf of the second=9; Resistance in it=1; External=4', work=['charged'])
-w(B, f, 'Cells=two, against; Emf=14.4; Internal=0.200; Emf of the second=12.0; Resistance in it=0.100; Current=1.50', {'External resistance': (1.3, 3, 'ohm')})
+w(B, f, 'Cells=two, in series; Emf=6.0; Internal=1.0; Emf of the second=3.0; Resistance in it=2.0; External=6.0', {'Current': (1, 2, 'A'), 'Terminal pd': (5, 2, 'V'), 'Terminal pd of the 2nd': (1, 2, 'V'), 'Power in R': (6, 2, 'W')}, miss='Cells=two, in series; Emf=6; Internal=1; External=6', zero='Cells=two, in series; Emf=0; Internal=1; Emf of the second=3; Resistance in it=2; External=6', bad='Cells=two, in series; Emf=6; Internal=-1; Emf of the second=3; Resistance in it=2; External=6')
+w(B, f, 'Cells=two, in series; Emf=4.50; Internal=0.500; Emf of the second=1.50; Resistance in it=0.700; Current=0.800', {'External resistance': (6/.8 - 1.2, 3, 'ohm')})
+w(B, f, 'Cells=two, opposed; Emf=12.0; Internal=0.500; Emf of the second=9.00; Resistance in it=1.00; External=4.50', {'Current': (.5, 3, 'A'), 'Terminal pd': (11.75, 3, 'V'), 'Terminal pd of the 2nd': (9.5, 3, 'V')}, bad='Cells=two, opposed; Emf=3; Internal=0.5; Emf of the second=9; Resistance in it=1; External=4', work=['charged'])
+w(B, f, 'Cells=two, opposed; Emf=14.4; Internal=0.200; Emf of the second=12.0; Resistance in it=0.100; Current=1.50', {'External resistance': (1.3, 3, 'ohm')})
 def side(E1, r1, E2, r2, Rx):                           # Kirchhoff: V that makes the currents add up
     V = root(lambda V: (E1 - V)/r1 + (E2 - V)/r2 - V/Rx, -100, 100); return V, (E1 - V)/r1, (E2 - V)/r2, V/Rx
 x = side(12, 1, 9, 2, 6)
-w(B, f, 'Cells=two, side; Emf=12.0; Internal=1.00; Emf of the second=9.00; Resistance in it=2.00; External=6.00', {'Terminal pd': (x[0], 3, 'V'), 'Current from the first': (x[1], 3, 'A'), 'Current from the second': (x[2], 3, 'A'), 'Current in R': (x[3], 3, 'A')}, bad='Cells=two, side; Emf=12; Internal=0; Emf of the second=9; Resistance in it=2; External=6', miss='Cells=two, side; Emf=12; Internal=1; External=6')
+w(B, f, 'Cells=two, in par; Emf=12.0; Internal=1.00; Emf of the second=9.00; Resistance in it=2.00; External=6.00', {'Terminal pd': (x[0], 3, 'V'), 'Current from the first': (x[1], 3, 'A'), 'Current from the second': (x[2], 3, 'A'), 'Current in R': (x[3], 3, 'A')}, bad='Cells=two, in par; Emf=12; Internal=0; Emf of the second=9; Resistance in it=2; External=6', miss='Cells=two, in par; Emf=12; Internal=1; External=6')
 x = side(6, .5, 1.5, .5, 10)
-w(B, f, 'Cells=two, side; Emf=6.00; Internal=0.500; Emf of the second=1.50; Resistance in it=0.500; External=10.0', {'Terminal pd': (x[0], 3, 'V'), 'Current from the first': (x[1], 3, 'A'), 'Current from the second': (x[2], 3, 'A')}, work=['charges it'])
+w(B, f, 'Cells=two, in par; Emf=6.00; Internal=0.500; Emf of the second=1.50; Resistance in it=0.500; External=10.0', {'Terminal pd': (x[0], 3, 'V'), 'Current from the first': (x[1], 3, 'A'), 'Current from the second': (x[2], 3, 'A')}, work=['charges it'])
 f = 'Current, V, R, Power'
 w(O, f, 'Power=2.0 kW; Time=3.0 h; Price=27; Energy= kW h', {'Energy': (6, 2, 'kW h'), 'Cost': (1.62, 3, 'pounds')} )
 w(O, f, 'Energy=5.0 kW h; Cost=1.40', {'Price of 1 kW h': (28, 2, 'p')})
