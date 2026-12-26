@@ -63,12 +63,17 @@
         a field's name      FOR_EDX "Viscosity": a row only Edexcel has. For the others it is hidden: it counts as its .def, or as not known
         .sh .ph .say .opts  as many choices as the others have, in the same order
         .note               the whole note
+        a unit's name       { FOR_AQA FOR_OCR "u", 1.661e-27, 0 }, { FOR_EDX "u", 1.66e-27, 0 }: a list without the units that have none for the course;
+                            .unit and BY_UNIT count in what is left
         an equation         "D=M/V", FOR_OCR "P=F/A", 0: one more, only there. "R=a" FOR_OCR "R=b": another
         a page's line       FOR_AQA "O-H (acids)\t2500 to 3000", 0: so a page has each board's rows. The search inside pages sees the course's only
-        in a calc           sci_line, sci_check, sci_fail, sci_ans, sci_ans_text: sci_line(FOR_OCR "%s ...", t) writes nothing for the others
+        in a calc           sci_line, sci_check, sci_fail, sci_ans, sci_ans_text: sci_line(FOR_OCR "%s ...", t) writes nothing for the others.
+                            Only that text is looked at, not what goes in at its %s: a word from a table goes through sci_own(word)
+      A form in another topic for some courses: a row in each topic with the same fields and equations, each named for its own courses only.
    2. A NUMBER of a field for some courses: rows of the form, SCI_BY(...) (letter, courses, what, to what; ON_ is FOR_ for numbers, with |):
         SCI_FORM("Ideal Gas", ..., gas_f, gas_e, SCI_BY({ 'T', ON_OCR, BY_UNIT, 1 }, { 'n', ON_EDX | ON_OCR, BY_DEF, 2 }, { 'n', ON_EDX, BY_FLIP, SF_DEF }))
       BY_UNIT the unit it starts with, BY_DEF its .def (a choice: the option it starts on), BY_FLIP flags that are the other way.
+      The rows of the form's table: { '#', ON_EDX | ON_OCR, BY_ROWS, 26 } (SCI_ROWS at most; not with fixed rows. The calc's arrays need the room).
       Another method in a calc: a choice that is never shown, { 'Z', "Method", .flags = SF_HIDE, .opts = "a|b" }, { 'Z', ON_OCR, BY_DEF, 1 }: sci_opt('Z').
    3. THE DATA SHEET: the subject's table of constants (.k), one line each and one more where a sheet has another value:
         enum { K_R = 1, K_L };
@@ -181,7 +186,7 @@ typedef struct {
 } sci_grid_t;
 
 /* what a course has otherwise in a form's field */
-enum { BY_UNIT, BY_DEF, BY_FLIP };
+enum { BY_UNIT, BY_DEF, BY_FLIP, BY_ROWS };
 typedef struct { char sym; uint8_t on, what; double v; } sci_by_t;
 #define SCI_BY(...) .by = (sci_by_t const[]){ __VA_ARGS__, { 0 } }
 
@@ -267,6 +272,7 @@ bool sci_fail(char const *l1, char const *l2);      /* returns false */
 bool sci_failed(void);                      /* sci_fail was called */
 bool sci_solve_eqs(void);                   /* the form's equations, their lines and answers */
 extern int sci_arg;                         /* the form's .arg */
+char const *sci_own(char const *s);         /* what the course has of a text with marks, to go in at a %s ("" none); 4 at a time */
 double sci_k(int k);                        /* a constant of the subject's table, as the course's data sheet has it */
 /* v to sf significant figures (0: up to 5, no 0s at the end), as working writes it; the text stays for 8 calls */
 char const *sci_n(double v, int sf);

@@ -136,6 +136,19 @@ static char const *words_for(char const *s)
     t[o] = 0;
     return t;
 }
+char const *sci_own(char const *s)
+{
+    static char *t[4];
+    static uint8_t k;
+    int n;
+    s = text_part(s, &n);
+    if(!s[n]) return s;
+    k = (k + 1) & 3;
+    char *b = realloc(t[k], (size_t)n + 1);
+    if(!b) return "";
+    b[n] = 0;
+    return memcpy(t[k] = b, s, n);
+}
 double sci_k(int k)
 {
     double v = NAN;
@@ -181,6 +194,18 @@ static char const *const *v_lines(char const *const *l)
     *o = NULL;
     return t;
 }
+/* units: those with a name for the course */
+static sci_unit_t const *v_units(sci_unit_t const *u)
+{
+    int n = 0;
+    bool any = false;
+    while(u && u[n].name) any |= strchr(u[n++].name, MARK) != NULL;
+    sci_unit_t *t = any ? v_new((size_t)(n + 1) * sizeof *t) : NULL, *o = t;
+    if(!t) return u;
+    for(; u->name; u++) { *o = *u; o->name = v_text(u->name); if(*o->name) o++; }
+    o->name = NULL;
+    return t;
+}
 static void view_free(view_t *v)
 {
     for(void **p = v ? v->texts : NULL, **q; p; p = q) { q = *p; free(p); }
@@ -203,6 +228,7 @@ static view_t *view(sci_form_t const *f)
         v->f.grid = &v->grid;
         for(int i = 0; i < SCI_COLS; i++) v->grid.head[i] = v_text(v->grid.head[i]);
         v->grid.sides = v_text(v->grid.sides);
+        for(sci_by_t const *b = f->by; b && b->sym; b++) if(b->what == BY_ROWS && b->on & course) v->grid.rows = (uint8_t)b->v;
     }
     for(int i = 0; i < f->nf; i++) {
         sci_field_t *q = &v->field[i];
@@ -218,6 +244,9 @@ static view_t *view(sci_form_t const *f)
         }
         static uint8_t const at[] = { offsetof(sci_field_t, sh), offsetof(sci_field_t, opts), offsetof(sci_field_t, ph), offsetof(sci_field_t, say) };
         for(int j = 0; j < 4; j++) { char const **t = (char const **)((char *)q + at[j]); *t = v_some(*t); }
+        int same = 0;                       /* (the working asks whether two rows have the same list) */
+        while(f->f[same].units != q->units) same++;
+        q->units = same < i ? v->field[same].units : v_units(q->units);
         if(q->k) q->def = sci_k(q->k);
         for(sci_by_t const *b = f->by; b && b->sym; b++) if(b->sym == q->sym && b->on & course) {
             if(b->what == BY_UNIT) q->unit = (uint8_t)b->v;
@@ -2777,6 +2806,20 @@ static void dump(void)
                     fprintf(stderr, "SCIF\t%s\t%u\t%d\t%d\t%.12g\t%d\t%s\t", q->name, (unsigned)q->flags, w, q->on, q->def, q->unit, q->opts ? q->opts : "");
                     for(int u = 0; q->units && q->units[u].name; u++) fprintf(stderr, "%s%s", u ? "|" : "", q->units[u].name);
                     fputc('\n', stderr);
+                }
+                for(sci_by_t const *b = f->by; b && b->sym; b++) {      /* (a row that says nothing, or too much) */
+                    if(!(b->on & course)) continue;
+                    sci_field_t const *q = NULL;
+                    int nu = 0;
+                    for(int i = 0; i < f->nf; i++) if(f->f[i].sym == b->sym) q = &f->f[i];
+                    while(q && q->units && q->units[nu].name) nu++;
+                    if(b->what == BY_ROWS ? !f->grid || f->grid->names || b->v < 1 || b->v > SCI_ROWS : !q || (b->what == BY_UNIT && b->v >= nu) ||
+                        (b->what == BY_DEF && q->opts && b->v >= nopts(q->opts))) fprintf(stderr, "SCIBAD\tSCI_BY '%c'\n", b->sym);
+                }
+                for(int i = 0; i < f->nf; i++) {
+                    sci_field_t const *q = &f->f[i];
+                    if(q->k && isnan(q->def)) fprintf(stderr, "SCIBAD\t'%c': no such constant\n", q->sym);
+                    if(q->units) { int nu = 0; while(q->units[nu].name) nu++; if(q->unit >= nu) fprintf(stderr, "SCIBAD\t'%c': no such unit\n", q->sym); }
                 }
                 for(int i = 0; f->eq && f->eq[i]; i++) fprintf(stderr, "SCIE\t%s\n", f->eq[i]);
                 for(int i = 0; f->page && f->page[i]; i++) fprintf(stderr, "SCIP\t%s\n", f->page[i]);
