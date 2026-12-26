@@ -2,6 +2,7 @@
      transformation	     eenvoudige transformatie
     folder, then eject. Open My files	    "My files", werp uit. Open My files
     the "My files" folder	    de map "My files"
+  (nothing to simplify)	  (niets te vereenvoudigen)
   Venn symbols	  Vennsymbolen
  (+ and - in turn)	 (+ en - om en om)
  (Spearman's table)	 (tabel van Spearman)
@@ -9,6 +10,7 @@
  (backwards: count it as a plus)	 (achteruit: tel als plus)
  (can leave out)	 (optioneel)
  (constant speed)	 (constante snelheid)
+ (from the row to the column)	 (van de rij naar de kolom)
  (half the level: H1 is ≠)	 (de helft van het niveau: H1 is ≠)
  (left bit negative)	 (linkerbit negatief)
  (letters more than 0)	 (letters groter dan 0)
@@ -67,12 +69,59 @@
  square	 vierkant
  swap	 wissel
  when	 als
+ x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA counts 0 as a natural number	 x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA telt 0 als natuurlijk getal
  ≥ 0 (under a root)	 ≥ 0 (onder een wortel)
  ≥ 0 all the time: the extension never gets less	 ≥ 0 de hele tijd: de uitrekking wordt nooit kleiner
 "Given that" X is between these:\nof those only, how likely is\nFrom<X<To (or x) above	"Gegeven dat" X hiertussen ligt: hoe\nwaarschijnlijk is dan\nVan<X<Tot (of x) hierboven
 "Given that" X is one of these,\nboth ends included: given more\nthan 2 is from 3	"Gegeven dat" X een van deze is, grenzen\ninbegrepen: meer dan 2 is vanaf\n3
 # CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n
 # CG100+ themes. Colours: #rrggbb or r,g,b\n\n# CG100+ themes. Colours: #rrggbb or r,g,b\n\n	# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n# CG100+-thema's. Kleuren: #rrggbb of r,g,b\n\n
+#A design	#Een ontwerp
+#ASCII and Unicode	#ASCII en Unicode
+#Addressing	#Adressering
+#Analogue and digital	#Analoog en digitaal
+#Association	#Associatie
+#Barcode reader	#Barcodelezer
+#Bitmap and vector	#Bitmap en vector
+#Buses	#Bussen
+#Change	#Wijzigen
+#Class, object	#Klasse, object
+#Data structures	#Datastructuren
+#Decode, execute	#Decoderen, uitvoeren
+#Design	#Ontwerp
+#Digital camera	#Digitale camera
+#Edge-triggered D-type flip-flop: remembers 1 bit	#Flankgestuurde D-flipflop: onthoudt 1 bit
+#Encapsulation	#Inkapseling
+#Ethics and law	#Ethiek en wet
+#Fact-based model	#Op feiten gebaseerd model
+#Faster	#Sneller
+#Fetch	#Ophalen (fetch)
+#Fixed or floating point	#Vaste of drijvende komma
+#Full adder: adds 2 bits and a carry in	#Volledige opteller: 2 bits en een overdracht
+#Fully normalised	#Volledig genormaliseerd
+#Gates, as drawn	#Poorten, zoals getekend
+#Half adder: adds 2 bits	#Halve opteller: telt 2 bits op
+#Hard disk	#Harde schijf
+#Imperative	#Imperatief
+#Inheritance	#Overerving
+#Its parts	#De onderdelen
+#Keys	#Sleutels
+#Laser printer	#Laserprinter
+#Laws	#Wetten
+#Low-level language	#Lagere programmeertaal
+#Make a table	#Een tabel maken
+#Optical disk	#Optische schijf
+#Overlapping times: A starts before B ends AND A ends after B starts	#Overlappende tijden: A begint voor B eindigt AND A eindigt na het begin van B
+#Polymorphism	#Polymorfie
+#Read	#Lezen
+#Recursion	#Recursie
+#Solid-state disk	#Solid-state-schijf (SSD)
+#Stored program	#Opgeslagen programma
+#System software	#Systeemsoftware
+#TCP/IP layers|Application: chooses the protocol (HTTP, FTP, SMTP...). Transport: sets up an end-to-end connection, splits the data into segments, adds sequence and port numbers, asks again for lost ones. Network: adds IP addresses, routes. Link: adds MAC addresses, sends on the hardware|#Packet switching|Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones|#Router, gateway|A router joins networks: it reads the destination IP address, sends the packet on by the best way now and keeps its routing table up to date. A gateway joins networks that use different protocols and converts between them|#Protocols, ports|HTTP 80, HTTPS 443: web pages. FTP 20, 21: files. SSH 22: remote login. SMTP 25: sends email. POP3 110, IMAP 143: fetch email from the server|Well-known port: reserved for one service, so a client knows which one to ask for. Socket: an IP address and a port|#Topology|Star: a cable each to a central switch; one fails, the others go on; no collisions; if the switch fails, all stop. Logical bus: every device sees the data|#Client-server, peer-to-peer|Client-server: a central server holds files, accounts, security, backups. Peer-to-peer: all equal, share directly; cheap, simple, for a few|#Thin client, thick client|Thin: the server does the work; cheap clients, easy to update; needs a fast network and a strong server|#DHCP, NAT|DHCP gives out addresses from a pool, with mask, DNS server and gateway. A server needs an address that stays the same|Public address: unique in the world, reached from the Internet. Private: unique only inside its own network, not routed outside; many networks use the same ones|NAT, out: the router puts its public address and a new port in place of the private ones and notes both in a table. Back: it looks the port up in the table and sends the data to that private address|Port forwarding: requests from outside come to the router's public address; its table sends those for one port (80 for a web server) to one private address|#DNS|Turns a domain name into an IP address; a server that doesn't know asks another. A name is a hierarchy, read from the right: top level (uk, com), second level (co, org), organisation, host|Registries: register names, so that each is unique, and put them in the DNS|#WebSocket|A full-duplex connection between browser and server that stays open: both can send at any time|#IPv6|128 bits: IPv4's 32 give too few addresses. Enough for every device to have a public one	#TCP/IP-lagen|Applicatie: kiest het protocol (HTTP, FTP, SMTP...). Transport: legt een verbinding van eind tot eind, splitst de data in segmenten, voegt volgnummers en poortnummers toe, vraagt verloren segmenten opnieuw. Netwerk: voegt IP-adressen toe, routeert. Link: voegt MAC-adressen toe, verstuurt via de hardware|#Pakketschakeling|Elk pakket heeft bron- en doeladres, volgnummer, controlesom, levensduur (TTL). De ontvanger controleert en ordent ze, vraagt verloren pakketten opnieuw|#Router, gateway|Een router verbindt netwerken: die leest het doel-IP-adres, stuurt het pakket langs de beste weg van dat moment en houdt de routetabel bij. Een gateway verbindt netwerken met verschillende protocollen en zet om|#Protocollen, poorten|HTTP 80, HTTPS 443: webpagina's. FTP 20, 21: bestanden. SSH 22: inloggen op afstand. SMTP 25: verstuurt e-mail. POP3 110, IMAP 143: halen e-mail van de server|Bekende poort: gereserveerd voor één dienst, zodat een client weet welke te vragen. Socket: een IP-adres en een poort|#Topologie|Ster: elk een kabel naar een centrale switch; valt er één uit, dan gaan de andere door; geen botsingen; valt de switch uit, dan stopt alles. Logische bus: elk apparaat ziet de data|#Client-server, peer-to-peer|Client-server: een centrale server heeft bestanden, accounts, beveiliging, back-ups. Peer-to-peer: allemaal gelijk, delen direct; goedkoop, simpel, voor enkele|#Thin client, thick client|Thin: de server doet het werk; goedkope clients, makkelijk bij te werken; vraagt een snel netwerk en een sterke server|#DHCP, NAT|DHCP deelt adressen uit een voorraad uit, met masker, DNS-server en gateway. Een server heeft een vast adres nodig|Openbaar adres: uniek in de wereld, bereikbaar vanaf internet. Privé: alleen uniek in het eigen netwerk, niet naar buiten gerouteerd; veel netwerken gebruiken dezelfde|NAT, uit: de router zet zijn openbare adres en een nieuwe poort in plaats van de privé en noteert beide in een tabel. Terug: die zoekt de poort op en stuurt de data naar dat privéadres|Port forwarding: verzoeken van buiten komen op het openbare adres van de router; de tabel stuurt die voor één poort (80 voor een webserver) naar één privéadres|#DNS|Zet een domeinnaam om in een IP-adres; een server die het niet weet vraagt een andere. Een naam is een hiërarchie, van rechts gelezen: topniveau (uk, com), tweede niveau (co, org), organisatie, host|Registers: leggen namen vast, zodat elke uniek is, en zetten ze in de DNS|#WebSocket|Een full-duplexverbinding tussen browser en server die open blijft: beide kunnen altijd zenden|#IPv6|128 bits: de 32 van IPv4 geven te weinig adressen. Genoeg voor elk apparaat een openbaar adres
+#Translators	#Vertalers
+#Two clients at once	#Twee clients tegelijk
+#Two tables: always link them (key = foreign key)	#Twee tabellen: koppel ze altijd (sleutel = vreemde sleutel)
 % of KE lost	% kin. energie verloren
 %1 correlation	Correlatie: %1
 %1 is an outlier (%2)	%1 is een uitschieter (%2)
@@ -87,12 +136,14 @@
 %d KBytes Free	%d KB vrij
 %d above, %d below%s	%d erboven, %d eronder%s
 %d bit%s	%1 bit%2
+%d collision%s, load factor %s	%1 botsing(en), bezettingsgraad %3
 %d compared	%d vergeleken
 %d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d vergelijkingen. Mergesort: O(n log n), vraagt extra geheugen voor de lijsten
 %d digits	%d cijfers
 %d in all	%d in totaal
 %d is a factor: %s is not prime	%d is een factor: %s is niet priem
 %d is never the last digit, so none ends in %d	%d is nooit het laatste cijfer, dus geen eindigt op %d
+%d item%s looked at	%1 item%2 bekeken
 %d lines (first: %d) of	%d regels (eerste: %d) van
 %d loops: %d×⑥0 = ⑥1	%d lussen: %d×⑥0 = ⑥1
 %d moves: see below	%d stappen: zie hieronder
@@ -102,6 +153,7 @@
 %d of them: %s(%s)^%d×(%s)^%d = %s	%d ervan: %s(%s)^%d×(%s)^%d = %s
 %d passes, %d comparisons, %d swaps	%d rondes, %d vergelijkingen, %d wissels
 %d points, angle ⑥0 apart	%d punten, telkens hoek ⑥0 verder
+%d rows: %d digits, not %d	%d rijen: %d cijfers, niet %d
 %d selected	%d geselecteerd
 %d to %d (0: till AC)	%d tot %d (0: tot AC)
 %d triangles, each 	%d driehoeken, elk 
@@ -149,6 +201,7 @@
 %s = 0: %s = ⑥0. It is %s before and %s after	%s = 0: %s = ⑥0. Het is %s ervoor en %s erna
 %s = cos(angle with the %s-axis) = 	%s = cos(hoek met de %s-as) = 
 %s = size ÷ (%s)	%s = grootte ÷ (%s)
+%s = {%s}, %d item%s	%1 = {%2}, %3 element(en)
 %s = ⑥0 is the point itself	%s = ⑥0 is het punt zelf
 %s = ⑥0, from ⑥1 to ⑥2	%s = ⑥0, van ⑥1 tot ⑥2
 %s = ⑥0: dx/dt = 0 too, not stationary	%s = ⑥0: ook dx/dt = 0, niet stationair
@@ -218,6 +271,7 @@
 %s is less than	%s is kleiner dan
 %s is not %s, so the statement is false	%s is niet %s, dus de bewering is onjuist
 %s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s ligt niet in het interval (het ligt %s), dus het interval wijst erop dat %s niet klopt: het gemiddelde lijkt %s te zijn.
+%s is not reached	%s wordt niet bereikt
 %s is off the circle:	%s ligt niet op de cirkel:
 %s is outside %s to %s	%s ligt buiten %s tot %s
 %s is outside the data (%s to %s): extrapolation, not reliable.	%s ligt buiten de gegevens (%s tot %s): extrapolatie, niet betrouwbaar.
@@ -305,6 +359,7 @@
 %s: less than	%s: kleiner dan
 %s: mass %s at (%s)	%s: massa %s in (%s)
 %s: no overlap, mutually exclusive	%s: geen overlap, sluiten elkaar uit
+%s: no way there	%s: geen weg erheen
 %s: put the %s point	%s: zet het punt %s
 %s: reflection, line through %s	%s: spiegeling, lijn door %s
 %s: reflection, line through %s and %s	%s: spiegeling, lijn door %s en %s
@@ -371,6 +426,7 @@
 (A and B not included)	(A en B niet erbij)
 (A and B: constants, from the start values)	(A en B: constanten, uit de beginwaarden)
 (A more than them, D>0: %s)	(A meer dan zij, D>0: %s)
+(A set holds each item once: repeats dropped)	(Een verzameling heeft elk element één keer: dubbele weggelaten)
 (A-F: the top row of maths keys)	(A-F: de bovenste rij rekentoetsen)
 (ALPHA + key), e.g. 3T^2	(ALPHA + toets), bijv. 3T^2
 (ALPHA) for dy/dx: xD-2Y	(ALPHA) voor dy/dx: xD-2Y
@@ -480,6 +536,7 @@
 (empty: a table)	(leeg: een tafel)
 (empty: a's order only)	(leeg: alleen de orde van a)
 (empty: added up)	(leeg: opgeteld)
+(empty: all of them)	(leeg: allemaal)
 (empty: all real x)	(leeg: elke reële x)
 (empty: all the same)	(leeg: allemaal gelijk)
 (empty: all x)	(leeg: elke x)
@@ -812,6 +869,7 @@
 1-p=variance÷mean=%s÷%s=%s	1-p=variantie÷gemiddelde=%s÷%s=%s
 1-tailed	eenzijdig
 1-λ+λg'(x) there is %s: not between -1 and 1	1-λ+λg'(x) is daar %s: niet tussen -1 en 1
+1. MAR takes the PC's value	1. MAR krijgt de waarde van de PC
 1. Plug the USB cable into this	1. Sluit de USB-kabel hier aan
 1. Press HOME, then plug the USB	1. Druk op HOME en sluit USB aan
 1/0: undefined at this angle	1/0: niet gedefinieerd bij deze hoek
@@ -822,6 +880,7 @@
 19 letters or digits each	Elk 19 letters of cijfers
 1: the first in the list	1: de eerste in de lijst
 1: yes, %s \xe6\xb2 %s (mod %s)	1: ja, %s \xe6\xb2 %s (mod %s)
+1NF: no repeating groups, every attribute atomic. 2NF: nothing depends on part of a composite key. 3NF: nothing depends on an attribute that is not a key	1NF: geen herhalende groepen, elk attribuut atomair. 2NF: niets hangt af van een deel van een samengestelde sleutel. 3NF: niets hangt af van een attribuut dat geen sleutel is
 1st and 2nd	1e en 2e
 1st and 3rd	1e en 3e
 1st higher	1e hoger
@@ -845,6 +904,7 @@
 2-tailed	tweezijdig
 2. Choose USB Flash	2. Kies USB Flash
 2. On the computer, drag files into	2. Sleep op de computer bestanden naar
+2. The address bus carries it to memory, the data bus brings the instruction to the MBR; meanwhile PC goes up by 1	2. De adresbus brengt die naar het geheugen, de databus brengt de instructie naar het MBR; intussen gaat de PC 1 omhoog
 20 Sec	20 sec
 2AB,4BC: 2 N from A to B and\n4 N from B to C	2AB,4BC: 2 N van A naar B en\n4 N van B naar C
 2^%d = %s: enough for %s	2^%d = %s: genoeg voor %s
@@ -874,6 +934,7 @@
 3 times (a multiple of 3)	3 keer verstuurd (een veelvoud van 3)
 3 values or more	3 waarden of meer
 3-D: Line and Base	3D: lijn en grondvlak
+3. CIR takes the MBR's value	3. CIR krijgt de waarde van het MBR
 3. Drag files into the "My files"	3. Sleep bestanden naar de map
 3. Eject. The files are listed here	3. Werp uit. De bestanden staan dan hier
 3D Cone  3D Graph	3D-kegel  3D-grafiek
@@ -885,10 +946,12 @@
 3D Sphere  3D Graph	3D-bol  3D-grafiek
 3rd term	3e term
 4 sides	4 zijden
+4. The control unit decodes the CIR: opcode and operand	4. De besturingseenheid decodeert het CIR: opcode en operand
 4km>R²: the root is imaginary, \x7f\x50⑤	4km>R²: de wortel is imaginair, \x7f\x50⑤
 4u2 with a 2nd series	4u2 met een 2e reeks
 5 makes only: BMW, Ford, Toyota, Vauxhall, Volkswagen	Maar 5 merken: BMW, Ford, Toyota, Vauxhall, Volkswagen
 5% level: a 5% chance of rejecting H0 when it is true	Niveau 5%: 5% kans om H0 te verwerpen terwijl die waar is
+5. Data is fetched if it is needed, the ALU works, the result is stored, the status register is updated	5. Data wordt opgehaald als dat nodig is, de ALU werkt, het resultaat wordt opgeslagen, het statusregister bijgewerkt
 6 custom themes at most	maximaal 6 eigen thema's
 6 then the fraction key gives 6 over an empty box, as on Casio	6 en dan de breuktoets geeft 6 boven een leeg vakje, zoals bij Casio
 9.8 (g if m is a letter)|9.81|The letter g|10	9.8 (g als m een letter is)|9.81|De letter g|10
@@ -902,6 +965,7 @@
 : 0 on the bottom, the tangent is upright	: 0 in de noemer, de raaklijn is verticaal
 : any constant	: willekeurige constante
 : any constants	: willekeurige constanten
+: found	: gevonden
 : half of it at the top	: de helft ervan bovenaan
 : it stays at rest	: het blijft in rust
 : not possible	: niet mogelijk
@@ -955,8 +1019,11 @@
 >x, so only the + sign	>x, dus alleen het plusteken
 ? Find this	? Dit vinden
 A 2 by 2 table has 1 degree of freedom: take 0.5 from each |O-E|	Een 2×2-tabel heeft 1 vrijheidsgraad: trek 0.5 af van elke |O-E|
+A = B. Each is a subset of the other, not a proper subset	A = B. Elk is een deelverzameling van de ander, geen echte deelverzameling
 A Cell function takes a range of cells, such as A1:A5	Een Cell-functie werkt op een celbereik, zoals A1:A5
+A List at Each Place	Een lijst op elke plaats
 A Wilcoxon test needs the data	Een Wilcoxon-toets heeft de gegevens nodig
+A \\ B (difference)	A \\ B (verschil)
 A after	A erna
 A and B are not included	A en B horen er niet bij
 A and B are the same point	A en B zijn hetzelfde punt
@@ -969,6 +1036,8 @@ A before	A ervoor
 A better estimate	Een betere schatting
 A better mechanics model	Een beter mechanicamodel
 A blank is not always an error: some emissions were not recorded for every car	Een lege plek is niet altijd een fout: sommige uitstoot is niet voor elke auto genoteerd
+A bracket has nothing in it	Er staat niets tussen een paar haakjes
+A bracket is not closed	Een haakje is niet gesloten
 A bracket to a power, e.g. (1-5x)⁷	Haakjes tot een macht, bijv. (1-5x)⁷
 A change of sign	Een tekenwisseling
 A change of sign, so the root is %s to %d decimal places	Een tekenwisseling, dus de wortel is %s op %d decimalen
@@ -978,6 +1047,7 @@ A circle, centre ⑥0, radius ⑥1	Een cirkel, middelpunt ⑥0, straal ⑥1
 A circle, radius	Een cirkel, straal
 A circle, radius ⑥0	Een cirkel met straal ⑥0
 A circle: centre (⑥0, ⑥1), radius ⑥2	Een cirkel: middelpunt (⑥0, ⑥1), straal ⑥2
+A class is the pattern: attributes and methods. An object is one made from it (instantiation)	Een klasse is het patroon: attributen en methoden. Een object is er een van gemaakt (instantiatie)
 A coefficient must be real	Een coëfficiënt moet reëel zijn
 A column adds up to 0	Een kolom is samen 0
 A column number is a whole number	Een kolomnummer is een geheel getal
@@ -995,6 +1065,7 @@ A direction: is AB parallel to\nit? A letter in A or B is found	Een richting: is
 A disc has radius x: its volume is πx²δy	Een schijf heeft straal x: het volume is πx²δy
 A disc has radius y: its volume is πy²δx	Een schijf heeft straal y: het volume is πy²δx
 A does not fit in Bits	A past niet in Bits
+A drum is charged; a laser discharges it where the image goes; toner sticks there; it rolls onto charged paper; heat and pressure fuse it	Een trommel wordt geladen; een laser ontlaadt die waar het beeld komt; toner plakt daar; die rolt op geladen papier; hitte en druk smelten het vast
 A few very tall plants would make it skewed, not symmetrical	Een paar heel hoge planten zouden het scheef maken, niet symmetrisch
 A first term has no value	Een eerste term heeft geen waarde
 A fixed number of trials (n)	Een vast aantal pogingen (n)
@@ -1019,9 +1090,11 @@ A hits B	A raakt B
 A hits B. Then B hits a wall,\nor a third ball C	A raakt B. Dan raakt B een muur,\nof een derde bal C
 A hyperbola	Een hyperbool
 A hyperbola has e more than 1	Een hyperbool heeft e groter dan 1
+A is a proper subset of B: all of A is in B, and B has more	A is een echte deelverzameling van B: heel A zit in B, en B heeft meer
 A is at (0, 0), AB across, AD up	A ligt in (0, 0), AB horizontaal, AD verticaal
 A is on the line	A ligt op de lijn
 A is stationary	A is stationair
+A key is empty	Een sleutel is leeg
 A larger p needs fewer tries: P(X≤%s)	Een grotere p vraagt minder pogingen: P(X≤%s)
 A larger sample (or a lower level) makes the interval narrower	Een grotere steekproef (of een lager niveau) maakt het interval smaller
 A length, area or volume: above 0	Een lengte, oppervlakte of inhoud: boven 0
@@ -1064,6 +1137,7 @@ A number ending in 0, 2, 4, 6 or 8 is a multiple of 2, one ending in 5 is a mult
 A number has two decimal points	Een getal heeft twee decimaaltekens
 A number here has over 2700 digits	Een getal heeft hier meer dan 2700 cijfers
 A number is prime	Een getal is priem
+A number is pushed; an operator pops two (the second popped goes first) and pushes the result	Een getal gaat op de stapel; een operator haalt er twee af (de tweede komt eerst) en zet het resultaat terug
 A number of values for each\nmultiplier: 2,N-2	Een aantal waarden per\ncoëfficiënt: 2,N-2
 A number that divides both divides this too, so it divides %s	Een getal dat beide deelt, deelt dit ook, dus het deelt %s
 A number, a letter, or a sum such as p+0.1	Een getal, een letter, of een som zoals p+0.1
@@ -1118,6 +1192,7 @@ A random sample of ___	Een aselecte steekproef van ___
 A random sample of pairs	Een aselecte steekproef van paren
 A receiver works the same sum: a different digit = an error	De ontvanger doet dezelfde som: een ander cijfer = een fout
 A region can't be negative	Een gebied kan niet negatief zijn
+A relation for each thing that has details of its own, with its key. One-to-many: the key of the one goes in the many as a foreign key. Many-to-many: a relation in between with both keys, together its primary key	Een relatie voor elk ding met eigen gegevens, met een sleutel. Eén-op-veel: de sleutel van de één gaat als vreemde sleutel naar de veel. Veel-op-veel: een relatie ertussen met beide sleutels, samen de primaire sleutel
 A resistance or mass comes out\nbelow 0: check a and T	Een weerstand of massa komt\nonder 0 uit: controleer a en T
 A right angle: a semicircle on AB	Een rechte hoek: een halve cirkel op AB
 A rough table: the coefficient\nof friction	Een ruwe tafel: de\nwrijvingscoëfficiënt
@@ -1134,6 +1209,7 @@ A second string: its angle with\nthe vertical (level: 90)	Een tweede koord: de h
 A sheaf (one line)	Een waaier (één lijn)
 A sheaf (they share a line) needs ⑥0 = 0	Een waaier (een gemeenschappelijke lijn) vraagt ⑥0 = 0
 A sign: the sample's mean and variance are close	Een teken: gemiddelde en variantie van de steekproef liggen dicht bij elkaar
+A signal to the processor that something needs its attention now, so the program that is running is suspended	Een signaal aan de processor dat iets nu aandacht vraagt, dus het lopende programma wordt onderbroken
 A simple random sample of that size from each stratum	Uit elk stratum een enkelvoudige aselecte steekproef van die omvang
 A small change	Een kleine verandering
 A smaller p needs more tries: P(X≥%s)	Een kleinere p vraagt meer pogingen: P(X≥%s)
@@ -1161,7 +1237,9 @@ A string is longer than the depth	Een koord is langer dan de diepte
 A string is slack when x<0: no tension	Een koord is slap als x<0: geen spankracht
 A string stays taut	Een koord blijft strak
 A string: it stops before the string is slack, then goes back	Een koord: het stopt voor het koord slap is en gaat dan terug
+A subclass has all of its parent's attributes and methods, and can add or override them: is a	Een subklasse heeft alle attributen en methoden van de ouder, en kan er toevoegen of overschrijven: is een
 A subgroup of prime order is cyclic (any element but the identity has that order), so it is abelian	Een ondergroep van priemorde is cyclisch (elk element behalve de identiteit heeft die orde), dus abels
+A subroutine that calls itself, with a base case that stops it. Too deep: stack overflow	Een subroutine die zichzelf aanroept, met een basisgeval dat stopt. Te diep: stack overflow
 A suitable x	Een geschikte x
 A sum less the sum before is one term	Een som min de vorige som is één term
 A tangent meets it once: the discriminant is 0	Een raaklijn raakt één keer: de discriminant is 0
@@ -1190,9 +1268,11 @@ A value below %s or above %s is an outlier.	Een waarde onder %s of boven %s is e
 A value below 0: add 360	Waarde onder 0: tel 360 op
 A value below 0: add 400	Waarde onder 0: tel 400 op
 A value below 0: add a whole turn	Waarde onder 0: tel een hele draai op
+A value goes to the output. An operator waits on the stack until one that does not bind more tightly comes; ) empties the stack back to its (	Een waarde gaat naar de uitvoer. Een operator wacht op de stapel tot er een komt die niet meer voorrang heeft; ) leegt de stapel tot de bijbehorende (
 A value is out of range: check n, x, the s.d., p0, df or C-Level	Een waarde valt buiten het bereik: controleer n, x, de st.afw., p0, df of C-Level
 A value is outside the range this function takes	Een waarde valt buiten het bereik van deze functie
 A value is outside this distribution's range	Een waarde valt buiten het bereik van deze verdeling
+A value needs numbers	Een waarde vraagt getallen
 A value, or f's domain: 0<x<4	Een waarde, of het domein van f: 0<x<4
 A vector has one row or one column	Een vector heeft één rij of één kolom
 A vector of length k that way: k times it	Een vector van lengte k die kant op: k keer die
@@ -1209,8 +1289,11 @@ A whole number, 2 to 999	Een geheel getal, 2 tot 999
 A word, or a number	Een woord, of een getal
 A wrong argument gives Argument ERROR with what was expected	Een verkeerd argument geeft Argumentfout, met wat er werd verwacht
 A year other than 2002 or 2016, another make or another region is an error	Een ander jaar dan 2002 of 2016, een ander merk of een andere regio is een fout
+A × B (Cartesian product) = {%s}, %d × %d = %d pairs	A × B (cartesisch product) = {%s}, %d × %d = %d paren
 A ×10 exponent has at most 2 digits	Een exponent van ×10 heeft maximaal 2 cijfers
 A Σ with a 2nd series	Een Σ met een 2e reeks
+A ∩ B (intersection)	A ∩ B (doorsnede)
+A ∪ B (union)	A ∪ B (vereniging)
 A': not A;  P(A	A': niet A;  P(A
 A's angle	Hoek van A
 A's speed, or a letter: U	De snelheid van A, of een letter: U
@@ -1271,8 +1354,14 @@ AC: leave CG100+	AC: CG100+ afsluiten
 AC=k AB, the same k in every part	AC=k AB, dezelfde k in elk deel
 AC=⑥0 AB: parallel, and both from A	AC=⑥0 AB: evenwijdig, en beide vanuit A
 AD=⑥0 BC: parallel	AD=⑥0 BC: evenwijdig
+ADC: measures the signal at regular intervals (samples) and codes each measurement in binary. DAC: turns the codes back into a voltage	ADC: meet het signaal met vaste tussenpozen (monsters) en codeert elke meting binair. DAC: zet de codes weer om in een spanning
 AND Mask	AND-masker
+AND or OR, then NOT on it: one NAND or NOR gate does both	AND of OR, dan NOT erop: één NAND- of NOR-poort doet beide
 AND: a 0 in the mask clears the bit (0), a 1 keeps it	AND: een 0 in het masker wist de bit (0), een 1 houdt hem
+AND: flat back, round front. OR: curved back, pointed front. XOR: OR with a second curve behind. NOT: a triangle with a circle at its tip. NAND, NOR: AND, OR with that circle	AND: vlakke achterkant, ronde voorkant. OR: gebogen achterkant, spitse voorkant. XOR: OR met een tweede boog erachter. NOT: een driehoek met een cirkeltje aan de punt. NAND, NOR: AND, OR met dat cirkeltje
+ASC smallest first, DESC largest first. Text and dates in quotes. Ranges: AND, or BETWEEN 5 AND 9	ASC kleinste eerst, DESC grootste eerst. Tekst en datums tussen aanhalingstekens. Bereiken: AND, of BETWEEN 5 AND 9
+ASCII Codes Added, MOD Size	Som van ASCII, MOD grootte
+ASCII: 7 bits, 128 characters. Unicode: more bits, so every alphabet and symbol; larger files. The first 128 are the same	ASCII: 7 bits, 128 tekens. Unicode: meer bits, dus elk alfabet en symbool; grotere bestanden. De eerste 128 zijn gelijk
 Abelian	Abels
 Abelian? Cyclic?	Abels? Cyclisch?
 About	Over
@@ -1393,16 +1482,22 @@ Add: everything in the middle cancels	Tel op: alles in het midden valt weg
 Add: log A + log B = log(AB)	Tel op: log A + log B = log(AB)
 Add: the terms in the middle cancel	Tel op: de termen in het midden vallen weg
 Add: −%s=%sa, a=−%s m/s²	Tel op: −%s=%sa, a=−%s m/s²
+Added to a binary search tree: from the root, left if smaller, right if not, until there is a gap	Toegevoegd aan een binaire zoekboom: vanaf de wortel, links als kleiner, anders rechts, tot er een gat is
 Added together	Bij elkaar opgeteld
 Adding gives the same in either order, in each place: abelian	Optellen geeft in beide volgordes hetzelfde, op elke plaats: abels
 Adding is associative, in each place	Optellen is associatief, op elke plaats
+Adding moves (translates), multiplying by a scalar stretches (scales), the dot product gives the angle and, for bits, parity	Optellen verschuift, vermenigvuldigen met een scalair rekt uit (schaalt), het inproduct geeft de hoek en, voor bits, de pariteit
 Adding or subtracting a number doesn't change the spread: SD of %s = SD of %s = %s	Een getal optellen of aftrekken verandert de spreiding niet: st.afw. van %s = st.afw. van %s = %s
 Addition	Optelling
 Addition and subtraction laws	Som- en verschilregel
 Addition law	Somregel
 Address Lines	Adreslijnen
+Address bus: which memory location. Data bus: the data or instruction itself. Control bus: signals such as memory read, memory write, clock, interrupt	Adresbus: welke geheugenplaats. Databus: de data of instructie zelf. Besturingsbus: signalen zoals geheugen lezen, geheugen schrijven, klok, interrupt
 Addresses: 2^%d = %s	Adressen: 2^%d = %s
 Addressing mode %d bit%s: 2^%d = %s modes	Adresseringsmodus %1 bit%2: 2^%3 = %4 modi
+Adjacency Matrix, List	Buurmatrix, burenlijst
+Adjacency list	Burenlijst
+Adjacency matrix%s	Buurmatrix%s
 Advanced	Gevorderd
 Advanced adds	Gevorderd voegt toe
 Advantage: %1	Voordeel: %1
@@ -1436,6 +1531,7 @@ Air time: more than 0	Vluchttijd: meer dan 0
 Air time: until it lands	Vluchttijd: tot het neerkomt
 Algebraic Fractions	Algebraïsche breuken
 Algebraic Proof	Algebraïsch bewijs
+Algorithms	Algoritmen
 All %d of one kind	Alle %d van één soort
 All %d terms:	Alle %d termen:
 All Real Numbers	Alle reële getallen
@@ -1503,6 +1599,8 @@ Also new in 2.0.0	Ook nieuw in 2.0.0
 Also: y=%s×10^(%sx)	Ook: y=%s×10^(%sx)
 Always	Altijd
 Always %s	Altijd %s
+Always 0	Altijd 0
+Always 1	Altijd 1
 Always Even	Altijd even
 Always Odd	Altijd oneven
 Always True	Altijd waar
@@ -1530,6 +1628,7 @@ An element of a list is a number	Een element van een lijst is een getal
 An ellipse	Een ellips
 An ellipse has e less than 1	Een ellips heeft e kleiner dan 1
 An ellipse has no asymptotes	Een ellips heeft geen asymptoten
+An empty place, or all looked at: it is not there	Een lege plaats, of alles bekeken: die staat er niet
 An entry that is no element:\nnot closed, so not a group	Een vak is geen element:\nniet gesloten, dus geen groep
 An equation 3sin x+4cos x=2,\nan identity to prove, or a\nfunction to integrate	Een vergelijking 3sin x+4cos x=2,\neen identiteit om te bewijzen, of een\nfunctie om te integreren
 An equation cancels to 0 = 0	Een vergelijking wordt 0 = 0
@@ -1548,10 +1647,13 @@ An expected frequency is under 5: combine that row or column with the next one, 
 An identity when	Een identiteit als
 An invariant line through O: lengths on it are multiplied by ⑥0	Een invariante lijn door O: lengten erop worden vermenigvuldigd met ⑥0
 An item is empty	Een item is leeg
+An operator is missing	Er ontbreekt een operator
 An over-estimate	Een overschatting
 An overestimate	Te groot geschat
 An under-estimate	Een onderschatting
 An underestimate	Te klein geschat
+An update can be lost. Record locks: nobody else can change it until it is released (may deadlock)	Een update kan verloren gaan. Recordvergrendeling: niemand anders kan het wijzigen tot het vrijkomt (kans op deadlock)
+Analogue: changes continuously and can take any value. Digital: separate values only, with gaps between them	Analoog: verandert vloeiend en kan elke waarde hebben. Digitaal: alleen losse waarden, met gaten ertussen
 And the work done up to there	En de arbeid tot daar
 Angle	Hoek
 Angle %s: the cosine rule	Hoek %s: de cosinusregel
@@ -1643,6 +1745,7 @@ Arc, Sector (Degrees)	Boog, sector (graden)
 Arc=rθ, sector=(1/2)r²θ	Boog=rθ, sector=(1/2)r²θ
 Arctic	Arctisch
 Are A, B and C in one line?	Liggen A, B en C op één lijn?
+Are They Equal?	Zijn ze gelijk?
 Area	Oppervlakte
 Area (crosses at	Oppervlakte (snijdt bij
 Area (crosses the x-axis)	Oppervlakte (snijdt de x-as)
@@ -1688,6 +1791,7 @@ Arrange in a row	In een rij zetten
 Arrows and + -, or type its number: 0-9 A-F	Pijlen en + -, of typ het nummer: 0-9 A-F
 As %d-bit %s:	Met %d bits, %s:
 As V=24h: one letter, =, then the rest	Zoals V=24h: één letter, =, dan de rest
+As a circuit: a gate for each column, in this order, the last one goes to Q	Als schakeling: een poort per kolom, in deze volgorde, de laatste gaat naar Q
 As a decimal	Als decimaal getal
 As a probability	Als kans
 As close as possible to %s%	Zo dicht mogelijk bij %s%
@@ -1725,6 +1829,7 @@ As x gets large, y ∞ ⑥0	Als x groot wordt, y ∞ ⑥0
 As x increases, y tends to %1	Als x toeneemt, zal y meestal %1
 As x→0 the terms with x go to 0	Als x→0 gaan de termen met x naar 0
 Ask	Vragen
+Assembler: assembly to machine code, one to one. Compiler: all at once into object code that runs alone and fast and hides the source. Interpreter: a line at a time, source needed each run, slower, easier to find errors	Assembler: assembly naar machinecode, één op één. Compiler: alles ineens naar objectcode, die zelfstandig en snel draait en de bron verbergt. Interpreter: regel voor regel, bron telkens nodig, trager, fouten makkelijker te vinden
 Association: χ² Test	Verband: χ²-toets
 Associative	Associatief
 Associativity	Associativiteit
@@ -1775,6 +1880,7 @@ At a maximum or minimum d%s/d%s = 0	Bij een maximum of minimum is d%s/d%s = 0
 At an end of the range the two values of x are equal	Aan een rand van het bereik zijn de twee waarden van x gelijk
 At angle	Bij hoek
 At angle: from the downward\nvertical, where it is asked	Bij hoek: vanaf recht omlaag, waar\nernaar gevraagd wordt
+At each node: smaller goes left, larger goes right	Bij elke knoop: kleiner gaat links, groter gaat rechts
 At height	Op hoogte
 At height %s m: v²=u²+2as	Op hoogte %s m: v²=u²+2as
 At height: how fast it moves\nthere (empty: none)	Op hoogte: hoe snel het daar\ngaat (leeg: geen)
@@ -1786,15 +1892,19 @@ At least one each: %sC%s = %s	Elk minstens één: %sC%s = %s
 At least one of kind %d	Minstens één van soort %d
 At least one point	Minstens één punt
 At least two rows	Minstens twee rijen
+At most %d nodes	Hoogstens %d knopen
 At most %s%	Hooguit %s%
 At most %s% in each tail	Hooguit %s% in elke staart
 At most 12 corners	Hoogstens 12 hoekpunten
 At most 12 sides	Hoogstens 12 zijden
 At most 16 bits here	Hier hoogstens 16 bits
+At most 16 items in a set	Hoogstens 16 elementen per verzameling
 At most 24 elements	Hoogstens 24 elementen
 At most 24 items	Hoogstens 24 items
 At most 3 letters	Hoogstens 3 letters
 At most 4 letters	Hoogstens 4 letters
+At most 5 different letters	Hoogstens 5 verschillende letters
+At most 6 different letters	Hoogstens 6 verschillende letters
 At most 60 values	Hoogstens 60 waarden
 At most 64 bits here	Hier hoogstens 64 bits
 At most n tries	Hoogstens n pogingen
@@ -1868,6 +1978,7 @@ At y: the point's y (only when\ndy/dx is typed)	Bij y: de y van het punt (alleen
 At ⑥0 the two parts agree: ⑥1 = ⑥2	Bij ⑥0 zijn de twee delen gelijk: ⑥1 = ⑥2
 At: the moment asked	Op: het gevraagde moment
 Atomic mass constant	Atomaire massaconstante
+Attributes and methods together in one object, the inside hidden: private (-), public (+), protected (#)	Attributen en methoden samen in één object, de binnenkant verborgen: private (-), public (+), protected (#)
 Augment needs the same number of rows	Augment vraagt hetzelfde aantal rijen
 Automatic	Automatisch
 Auxiliary equation	Karakteristieke vergelijking
@@ -1892,6 +2003,7 @@ B has come back (⑥0)×(⑥1) = ⑥2	B is (⑥0)×(⑥1) = ⑥2 teruggekomen
 B hits C	B raakt C
 B hits the wall	B raakt de muur
 B is 0, so the product is 0	B is 0, dus het product is 0
+B is a proper subset of A: all of B is in A, and A has more	B is een echte deelverzameling van A: heel B zit in A, en A heeft meer
 B moves to A, and the line AB becomes the tangent at A	B gaat naar A, en de lijn AB wordt de raaklijn in A
 B never reaches C	B bereikt C nooit
 B or length	B of lengte
@@ -2006,6 +2118,8 @@ Between: or all the rest	Tussen: of alle andere
 Beyond 3σ, so Normal may not be suitable	Voorbij 3σ, dus normaal is misschien niet geschikt
 Bias	Onzuiverheid
 Biased or not	Zuiver of niet
+Big-O	Grote O
+Big-O, Complexity	Grote O, complexiteit
 Bigger IQR or range: more spread	Grotere spreidingsbreedte: meer spreiding
 Bigger SD/IQR (Q3-Q1): more spread	Grotere st.afw. of Q3-Q1: meer spreiding
 Bigger mean/Med: higher on average	Groter gem./Med: gemiddeld hoger
@@ -2037,6 +2151,7 @@ Binomial: Term in x^k	Binomium: term met x^k
 Biology	Biologie
 Bisection	Bisectie
 Bisector	Bissectrice
+Bitmap: a colour for each pixel. Vector: a list of objects with their properties (centre, radius, fill, line width...)	Bitmap: een kleur per pixel. Vector: een lijst objecten met hun eigenschappen (midden, straal, vulling, lijndikte...)
 Bits Needed	Benodigde bits
 Bits Received	Ontvangen bits
 Bits Received: binary digits	Ontvangen bits: binaire cijfers
@@ -2051,6 +2166,7 @@ Blueprint	Blauwdruk
 Body 1	Lichaam 1
 Body 2	Lichaam 2
 Bonds	Obligaties
+Boolean Algebra	Booleaanse algebra
 Both >5: the Normal approximation is fine	Beide >5: de normale benadering is goed
 Both Together	Beide samen
 Both are 0 at a stationary point	Beide zijn 0 in een stationair punt
@@ -2096,6 +2212,8 @@ Bracket: a bracket to a power	Haakjes: tot een macht
 Bracket: as printed, with its\npower, e.g. (1+3x)³	Haakjes: zoals gedrukt, met de\nmacht, bijv. (1+3x)³
 Bracket: as printed, with its\npower, e.g. (2x-3)⁷	Haakjes: zoals gedrukt, met de\nmacht, bijv. (2x-3)⁷
 Bracket: the one to a power,\ne.g. (1-5x)⁷ (k: ALPHA K)	Haakjes: die met de macht,\nbijv. (1-5x)⁷ (k: ALPHA K)
+Breadth-First	Breedte-eerst
+Breadth-first: every neighbour first, with a queue. Use: the shortest path in an unweighted graph	Breedte-eerst: eerst alle buren, met een wachtrij. Gebruik: het kortste pad in een ongewogen graaf
 Breaks at v	Breekt bij v
 Breaks at v: its speed then, more than 0	Breekt bij v: de snelheid dan, meer dan 0
 Breaks at v: only with m₁ going up	Breekt bij v: alleen als m₁ stijgt
@@ -2125,6 +2243,7 @@ By Substitution  Integration	Door substitutie  Integratie
 By differentiating	Door te differentiëren
 By exhaustion: every last digit 0 to 9	Alle gevallen: elk laatste cijfer 0 tot 9
 By exhaustion: every last digit it can have	Alle gevallen: elk mogelijk laatste cijfer
+By hand: put a bracket round every operation, then move each operator to its closing bracket	Met de hand: zet haakjes om elke bewerking en verplaats dan elke operator naar het sluithaakje
 By none of them: %s-%s = %s	Door geen ervan: %s-%s = %s
 By none: %s-%s=%s	Door geen: %s-%s=%s
 By numbers	Numeriek
@@ -2135,6 +2254,7 @@ By the Central Limit Theorem it is approximately Normal: N(%s, %s)	Volgens de ce
 By the Maclaurin series	Met de Maclaurin-reeks
 By the identities	Met de identiteiten
 By: the method the question\nasks for	Met: de methode die de vraag\nwil
+Bytecode: a compiler makes it, a virtual machine on each platform runs it, so it is portable	Bytecode: een compiler maakt het, een virtuele machine op elk platform voert het uit, dus het is overdraagbaar
 C acute	C scherp
 C before: u	C ervoor: u
 C has no regions: fill them in	C heeft geen gebieden: vul ze in
@@ -2169,6 +2289,7 @@ CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: gemiddeld 0.41 g/km in 
 CPU awake %s% of the time on battery	CPU %s% van de tijd actief op batterijen
 CPU awake: no data yet	CPU actief: nog geen gegevens
 CR: none	Kritiek gebied: geen
+CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: maken, lezen, wijzigen, wissen zijn INSERT, SELECT, UPDATE, DELETE in SQL en POST, GET, PUT, DELETE in HTTP (REST: elke bron heeft een eigen URL, en het verzoek gaat naar die URL). De server antwoordt met JSON of XML
 Calculate Settings	Instellingen Rekenen
 Calculate: commands	Rekenen: opdrachten
 Calculate: old lines	Rekenen: oude regels
@@ -2352,6 +2473,7 @@ Check: l²+m²+n² = 1	Controle: l²+m²+n² = 1
 Check: together %s = N(N+1)÷2	Controle: samen %s = N(N+1)÷2
 Check: verify that the median\nis this	Nagaan: controleren dat de mediaan\ndit is
 Check: ⑥0 = ⑥1⑥2	Controle: ⑥0 = ⑥1⑥2
+Checked for at the end of each cycle. The registers (volatile environment) are pushed on the stack, the service routine (ISR) runs, the registers are put back and the program goes on	Aan het eind van elke cyclus gecontroleerd. De registers (vluchtige omgeving) gaan op de stapel, de serviceroutine (ISR) draait, de registers worden teruggezet en het programma gaat verder
 Checking some cases proves it for those cases only, not for every number	Een paar gevallen nagaan bewijst het alleen voor die, niet voor elk getal
 Checksum	Controlesom
 Checksum %s	Controlesom %s
@@ -2427,6 +2549,7 @@ Collect the x terms	Neem de x-termen samen
 Collect ⑥0: ⑥0×(⑥1) = ⑥2	Verzamel ⑥0: ⑥0×(⑥1) = ⑥2
 Collect: (⑥0) sin ⑥2 = (⑥1) cos ⑥2	Verzamel: (⑥0) sin ⑥2 = (⑥1) cos ⑥2
 Collect: dy/dx = ⑥0	Neem samen: dy/dx = ⑥0
+Collision	Botsing
 Collision in a Line	Botsing op een lijn
 Collisions	Botsingen
 Colour Depth	Kleurdiepte
@@ -2442,11 +2565,13 @@ Colours: #rrggbb or r,g,b. 6 at most	Kleuren: #rrggbb of r,g,b. Maximaal 6
 Column Vectors	Kolomvectoren
 Column totals	Kolomtotalen
 Column totals: only if one person\ncan be in two rows: the totals the\nquestion gives	Kolomtotalen: alleen als iemand in\ntwee rijen kan staan: de totalen uit\nde vraag
+Columns	Kolommen
 Columns' event	Gebeurtenis kolom
 Columns' event: the same for a\ncolumn; more than one: 2,3	Gebeurtenis kolom: net zo voor een\nkolom; meer dan één: 2,3
 Combine Logs	Logaritmen samenvoegen
 Combine Two Ratios	Twee verhoudingen combineren
 Combine the logs	Neem de logs samen
+Combine: a	Combineer: a
 Combined Mean	Gecombineerd gemiddelde
 Comes to rest: 0	Komt tot stilstand: 0
 Coming down: t	Omlaag: t
@@ -2469,6 +2594,7 @@ Compare the r given with the critical value given: nothing to calculate	Vergelij
 Compare the two groups	Vergelijk de twee groepen
 Compare two groups	Twee groepen vergelijken
 Compare with half the level: %s	Vergelijk met de helft van het niveau: %s
+Compare with n	Vergelijk met n
 Compare with the critical value	Vergelijk met de kritieke waarde
 Compare with the level, %s	Vergelijk met het niveau, %s
 Compare with the level: %s	Vergelijk met het niveau: %s
@@ -2520,6 +2646,7 @@ Connected Particles: Pulley	Verbonden massa's: katrol
 Connected Rates	Gekoppeld
 Connected Rates of Change	Gekoppelde veranderingen
 Consecutive: two letters, e.g. a+b	Opeenvolgend: twee letters, bijv. a+b
+Consent and privacy, bias in algorithms, who can see it, how long it is kept, false conclusions, one country's data under another's law; Data Protection, Computer Misuse, Copyright, RIPA	Toestemming en privacy, vooroordeel in algoritmen, wie het kan zien, hoe lang het bewaard blijft, valse conclusies, data van het ene land onder de wet van een ander; Data Protection, Computer Misuse, Copyright, RIPA
 Constant acceleration	Constante versnelling
 Constant acceleration (constant forces): a straight line, because the acceleration is constant	Constante versnelling (constante krachten): een rechte lijn, want de versnelling is constant
 Constant acceleration or speed	Constante versnelling of snelheid
@@ -2544,6 +2671,7 @@ Continuous pdf	Kansdichtheid (X continu)
 Continuous pdf E, Var	Continue dichtheid: E, Var
 Contributions	Bijdragen
 Contributions (O-E)²÷E	Bijdragen (O-E)²÷E
+Control unit: fetches and decodes instructions, sends the signals that carry them out in order. ALU: sums, comparisons, logic. Clock: a signal that keeps everything in step	Besturingseenheid: haalt instructies op en decodeert ze, stuurt de signalen die ze op volgorde uitvoeren. ALU: sommen, vergelijkingen, logica. Klok: een signaal dat alles in de maat houdt
 Convergent (to %s)	Convergent (naar %s)
 Converges: only the value with -1<r<1	Convergeert: alleen de waarde met -1<r<1
 Convert a Number	Een getal omrekenen
@@ -2698,6 +2826,8 @@ Data	Gegevens
 Data (estimate)	Gegevens (geschat)
 Data Bits	Databits
 Data Bits: binary digits	Databits: binaire cijfers
+Data Structures	Datastructuren
+Data about the file: width, height, colour depth, date	Gegevens over het bestand: breedte, hoogte, kleurdiepte, datum
 Data from	Gegevens van
 Data from, to: the first and\nlast point on the diagram\n(is the estimate inside?)	Gegevens van, tot: het eerste en\nlaatste punt in het diagram\n(ligt de schatting erbinnen?)
 Data of Y	Gegevens van Y
@@ -2717,6 +2847,8 @@ Days and dates	Dagen en datums
 Days between	Dagen ertussen
 Days between dates, or a date later	Dagen tussen datums, of een latere datum
 Days to count	Te tellen dagen
+De Morgan: break the bar, AND becomes OR	De Morgan: breek de streep, AND wordt OR
+De Morgan: break the bar, OR becomes AND	De Morgan: breek de streep, OR wordt AND
 Decay or cooling	Verval of afkoeling
 Decimal places	Decimalen
 Decimal places kept	Decimalen die blijven
@@ -2742,6 +2874,8 @@ Density, Mass, Volume	Dichtheid, massa, volume
 Density: mass in a unit volume	Dichtheid: massa per volume-eenheid
 Density: when it is not uniform,\nas printed, e.g. K(1+x)	Dichtheid: als die niet uniform is,\nzoals gedrukt, bijv. K(1+x)
 Depth below top	Diepte onder top
+Depth-First	Diepte-eerst
+Depth-first: as far as it goes, then back, with a stack. Use: getting through a maze	Diepte-eerst: zo ver mogelijk, dan terug, met een stapel. Gebruik: door een doolhof komen
 Depth: how far below the ceiling\n(for Lengths)	Diepte: hoe ver onder het plafond\n(bij Lengten)
 Derivative	Afgeleide
 Derivative %d = ⑥0	Afgeleide %d = ⑥0
@@ -2790,11 +2924,14 @@ Differentiate x and y	Differentieer x en y
 Differentiate y	Differentieer y
 Digits 0-9 only	Alleen cijfers 0-9
 Digits, a letter for one that\nis not known: 52A4B	Cijfers, een letter voor een\nonbekend cijfer: 52A4B
+Dijkstra needs distances	Dijkstra heeft afstanden nodig
+Dijkstra, Shortest Path	Dijkstra, kortste pad
 Dim( needs Mat or Vct and a letter	Dim( vraagt Mat of Vct en een letter
 Dimensionally consistent	Klopt dimensioneel
 Dimensions of %s	Dimensies van %s
 Direct and Inverse	Recht en omgekeerd evenredig
 Direct: an address from 0 to %s	Direct: een adres van 0 tot %s
+Directed (arrows)	Gericht (pijlen)
 Direction %d: %s°C	Richting %d: %s°C
 Direction 1	Richting 1
 Direction 2	Richting 2
@@ -2856,6 +2993,7 @@ Distance: along its path (up or\ndown: the height)	Afstand: langs de baan (omhoo
 Distance: every area as a plus	Afstand: elke oppervlakte als plus
 Distribution > Normal > TOOLS: find x, P, mu or sigma	Verdeling > Normaal > TOOLS: x, P, μ of σ vinden
 Distribution Settings	Instellingen Verdeling
+Distributive law: X+Y④Z = (X+Y)④(X+Z)	Distributieve wet: X+Y④Z = (X+Y)④(X+Z)
 Diverges	Divergeert
 Divide	Deel
 Divide AB in m:n	AB verdelen in m:n
@@ -2896,6 +3034,7 @@ Divide: tan θ = ⑥0	Deel: tan θ = ⑥0
 Divide: y = ⑥0+	Deel uit: y = ⑥0+
 Divide: ω² = ⑥0	Deel: ω² = ⑥0
 Divided by	Gedeeld door
+Divided by 0	Gedeeld door 0
 Divided by n	Gedeeld door n
 Divides by 2^%d, rounding down: %s ÷ %s = %s	Deelt door 2^%d, naar beneden afgerond: %s ÷ %s = %s
 Divisibility Tests	Deelbaarheidsregels
@@ -2930,6 +3069,7 @@ Domain: the x it can take	Domein: de x die mogen
 Don't Save	Niet opslaan
 Done	Klaar
 Done [OK]	Klaar [OK]
+Double NOT: the two bars cancel	Dubbele NOT: de twee strepen heffen elkaar op
 Double angle	Dubbele hoek
 Double angle form of the answer	Antwoord met de dubbele hoek
 Double angles, then cos²=1-sin²	Dubbele hoeken, dan cos²=1-sin²
@@ -2977,6 +3117,7 @@ E(mean) = %s, Var(mean) = %s÷%s = %s	E(gemiddelde) = %s, Var(gemiddelde) = %s÷
 Each	Elk
 Each 1 in B adds A shifted left by its place	Elke 1 in B telt A op, naar links geschoven over zijn plaats
 Each 4 bits is one digit: %s	Elke 4 bits is één cijfer: %s
+Each Part, then Q	Elk deel, dan Q
 Each ___ independent, with the same P(___)	Elke ___ onafhankelijk, met dezelfde P(___)
 Each angle beside it	Elke hoek ernaast
 Each beside it: ①1②2③×(⑥0)²×(⑥1) = ⑥2	Elk ernaast: ①1②2③×(⑥0)²×(⑥1) = ⑥2
@@ -2986,6 +3127,7 @@ Each bracket: like 3x+2Y	Elk haakje: zoals 3x+2Y
 Each corner of the graph, commas\nbetween: its times, 0,5,12; its\nspeeds, 0,8,8	Elk hoekpunt van de grafiek, met komma's:\nde tijden, 0,5,12; de snelheden,\n0,8,8
 Each corner of the graph, commas\nbetween: its times, 0,5,12; its\nvelocities, 0,8,8	Elk hoekpunt van de grafiek, met\nkomma's: de tijden, 0,5,12; de\nsnelheden, 0,8,8
 Each denary digit in 4 bits: %s	Elk decimaal cijfer in 4 bits: %s
+Each fact holds one piece of information, with a timestamp, never changed or deleted. Graph schema: nodes, edges, properties	Elk feit bevat één gegeven, met een tijdstempel, nooit gewijzigd of gewist. Graafschema: knopen, kanten, eigenschappen
 Each force: its parts across and up	Elke kracht: de delen opzij en omhoog
 Each force×its distance from A	Elke kracht×de afstand tot A
 Each force×its distance from A at right angles	Elke kracht×de loodrechte afstand tot A
@@ -3017,6 +3159,7 @@ Each roll is a 6 or not a 6	Elke worp is een 6 of geen 6
 Each root has modulus	Elke wortel heeft modulus
 Each row as 1,2 or 1,2,3	Elke rij als 1,2 of 1,2,3
 Each row the same length	Elke rij even lang
+Each row with Q = 1 gives a term: the letter if it is 1, with a bar if it is 0	Elke rij met Q = 1 geeft een term: de letter als die 1 is, met een streep als die 0 is
 Each row, commas between:\n1,2 (empty: no more rows)Each row, commas between:\n1,2 (empty: no more rows)	Elke rij, met komma's:\n1,2 (leeg: geen rijen meer)Elke rij, met komma's:\n1,2 (leeg: geen rijen meer)
 Each row: an entry for each\nelement, commas between	Elke rij: een vak voor elk\nelement, met komma's
 Each seed grows or does not grow	Elk zaadje ontkiemt of ontkiemt niet
@@ -3040,6 +3183,7 @@ Edexcel: Booklet	Edexcel: boekje
 Edge	Rand
 Edge of the region: put y back for that height	Rand van het gebied: vul y in voor die hoogte
 Edge taken: the upright line x=%s	Rand genomen: de verticale lijn x=%s
+Edges	Kanten
 Edges in a Ratio	Ribben in een verhouding
 Edit Mat %s	Mat %s bewerken
 Edit Theme	Thema bewerken
@@ -3069,11 +3213,14 @@ Empty with a point below: the\nleast speed to reach it	Leeg met een punt hierond
 Empty: every angle, and which\npoints can be reached	Leeg: elke hoek, en welke punten\nbereikbaar zijn
 Empty: found.\nnot B: B', everything outside B	Leeg: berekend.\nniet B: B', alles buiten B
 Empty: type here	Leeg: typ hier
+Encapsulate what varies; favour composition over inheritance; program to interfaces, not implementation	Kapsel in wat varieert; verkies compositie boven overerving; programmeer naar interfaces, niet naar implementatie
+End	Einde
 End A on	Eind A op
 End amount	Eindbedrag
 End speed	Eindsnelheid
 End x	Eindpunt x
 End: its position vector after\nthe time	Eind: de plaatsvector na die\ntijd
+End: one of the nodes	Einde: een van de knopen
 Ends at	Eindigt in
 Ends at: a point, (3,8)	Eindigt in: een punt, (3,8)
 Ends at: the image, (3,8), to\nfind where the point was	Eindigt in: het beeld, (3,8), om\nte vinden waar het punt was
@@ -3213,6 +3360,7 @@ Every power → 0, so uₙ → 0	Elke macht → 0, dus uₙ → 0
 Every root found numerically, then checked exactly	Elke wortel numeriek gevonden, daarna exact gecontroleerd
 Every root in	Elke wortel in
 Every root in %s≤%s≤%s:	Alle wortels in %s≤%s≤%s:
+Every row gives %d	Elke rij geeft %d
 Every row needs the same number of entries	Elke rij moet evenveel elementen hebben
 Every term after the first is negative here, the ones left out too	Hier is elke term na de eerste negatief, ook de weggelaten termen
 Every term has the same dimensions, so the formula is dimensionally consistent	Elke term heeft dezelfde dimensies, dus de formule klopt dimensioneel
@@ -3263,6 +3411,7 @@ Exit CG100+?	CG100+ afsluiten?
 Expand	Uitwerken
 Expand Brackets	Haakjes wegwerken
 Expand along the top row	Ontwikkel naar de bovenste rij
+Expand the brackets	Werk de haakjes uit
 Expand the top	Werk de teller uit
 Expand what is left: ⑥0	Werk uit wat overblijft: ⑥0
 Expand, all on one side	Werk uit, alles naar één kant
@@ -3287,6 +3436,7 @@ Exponential, log y on x	Exponentieel, log y tegen x
 Express	Uitdrukken
 Express: sin³θ (in multiple\nangles) or sin 5θ (in powers)	Uitdrukken: sin³θ (in meervoudige\nhoeken) of sin 5θ (in machten)
 Expression	Expressie
+Expression from a Table	Expressie uit een tabel
 Expression, Number: the interval's ends	Uitdrukking, Getal: de uiteinden van het interval
 Expression, Number: the interval's two ends	Uitdrukking, Getal: de twee uiteinden van het interval
 Expression: a sin x+b cos x,\ne.g. 2sin x+5cos x	Expressie: a sin x+b cos x,\nbijv. 2sin x+5cos x
@@ -3556,6 +3706,8 @@ Find %s first: fill in the second values	Zoek eerst %s: vul de tweede waarden in
 Find %s from the area	Vind %s uit de oppervlakte
 Find %s when %s=	Vind %s als %s=
 Find %s, %s from the area	Vind %s, %s uit de oppervlakte
+Find %s:	Zoek %s:
+Find %s: %s: %s	Zoek %s: %s: %s
 Find %s: %s=%s, %s=%s	Zoek %s: %s=%s, %s=%s
 Find %s: area=total	Vind %s: oppervlakte=totaal
 Find E of	Vind E van
@@ -3612,6 +3764,7 @@ Find: what this part asks	Vind: wat dit onderdeel vraagt
 Find: with a letter left, its\ngreatest and least values	Vind: als er een letter overblijft,\nde grootste en kleinste waarde
 Find: ≤ at most, < fewer than,\n≥ at least, > more than	Vind: ≤ hooguit, < minder dan,\n≥ minstens, > meer dan
 Fine-structure constant	Fijnstructuurconstante
+Finite: its items can be counted off 0, 1, 2... to an end. Countably infinite: they can be counted off with no end, as N. The real numbers cannot be counted	Eindig: de elementen zijn af te tellen 0, 1, 2... tot een eind. Aftelbaar oneindig: af te tellen zonder eind, zoals N. De reële getallen zijn niet aftelbaar
 First %s %s: n=%s	Eerste %s %s: n=%s
 First %s %s: x=%d	Eerste %s %s: x=%d
 First 12 Digits	Eerste 12 cijfers
@@ -3660,6 +3813,7 @@ Flat ground: θ=0	Vlakke grond: θ=0
 Flaws to look for	Zwakke punten
 Flip	Omkeren
 Floating Point	Drijvende komma
+Floating: a much greater range in the same bits. Fixed: simpler, faster sums, the same precision all through. Normalised: the most precision for the bits, one form for each number	Drijvend: een veel groter bereik met evenveel bits. Vast: eenvoudigere, snellere sommen, overal even precies. Genormaliseerd: de meeste precisie voor de bits, één vorm per getal
 Floor angle	Hoek met de vloer
 Floor to wall	Vloer tot muur
 Flow in	Instroom
@@ -3834,6 +3988,7 @@ From O(0, 0)	Vanaf O(0, 0)
 From T	Van T
 From T, To T: the values of T\nat the ends	Van T, Tot T: de waarden van T\naan de uiteinden
 From a	Van a
+From a Truth Table	Uit een waarheidstabel
 From a rate: for Ae^(kx) or c+Ae^(-kx)	Uit een snelheid: voor Ae^(kx) of c+Ae^(-kx)
 From a to b: both included	Van a tot b: beide inbegrepen
 From and To	Van en Tot
@@ -3862,6 +4017,7 @@ From r	Vanaf r
 From r: the first r (empty: 1)	Vanaf r: de eerste r (leeg: 1)
 From rest	Vanuit rust
 From rest it starts at the origin (0,0); else at the starting speed	Vanuit rust begint die in de oorsprong (0,0); anders bij de beginsnelheid
+From steps to order: keep the fastest growing term, drop its multiplier. 3n²+5n+2 is O(n²)	Van stappen naar orde: houd de snelst groeiende term, zonder de coëfficiënt. 3n²+5n+2 is O(n²)
 From straight below O	Vanaf recht onder O
 From t=%s to %s: %s m%s	Van t=%s tot %s: %s m%s
 From the	Vanaf
@@ -4076,6 +4232,7 @@ GCSE Formulae  Database	GCSE-formuleblad  Database
 GCSE Maths	GCSE wiskunde
 GCSE: Formulae	GCSE: formules
 Gay Dark	Gay donker
+General purpose registers: very fast storage for the values instructions work on and their results; the programmer chooses what each is for	Algemene registers: zeer snelle opslag voor de waarden waar instructies mee werken en hun resultaten; de programmeur kiest waarvoor elk dient
 General solution	Algemene oplossing
 General term: %s	Algemene term: %s
 Generate random integers from 1 to %1 on a calculator	Maak met een rekenmachine toevallige gehele getallen van 1 tot %1
@@ -4195,6 +4352,8 @@ Graph&Table: type y<2x+1	Graf&Tabel: typ y<2x+1
 Graph: %s	Grafiek: %s
 Graph: the function f whose\ninverse is wanted	Grafiek: de functie f waarvan\nu de inverse wilt
 Graph: which function	Grafiek: welke functie
+Graphs	Grafen
+Graphs, Dijkstra	Grafen, Dijkstra
 Gravitational constant	Gravitatieconstante
 Greater Than (>)	Groter dan (>)
 Greater or Equal (≥)	Groter of gelijk (≥)
@@ -4310,8 +4469,11 @@ Hanging at rest	Hangend in rust
 Hanging from Two Strings	Hangend aan twee touwen
 Hanging mass	Hangende massa
 Hanging, m²	Hangend, m²
+Hard to make and enforce laws: technology changes faster than law, crimes come from other countries, culprits hide (proxies, encryption), evidence is hard to gather	Wetten zijn lastig te maken en te handhaven: techniek verandert sneller dan de wet, misdaad komt uit andere landen, daders verbergen zich (proxy's, versleuteling), bewijs is moeilijk te verzamelen
 Hard to read on this Background: adjusted	Slecht leesbaar op deze Achtergrond: aangepast
 Harmonic Form: Rcos, Rsin	Harmonische vorm: Rcos, Rsin
+Has a. Aggregation (empty diamond): the part lives on without the whole. Composition (black diamond): it does not	Heeft een. Aggregatie (open ruit): het deel leeft voort zonder het geheel. Compositie (zwarte ruit): niet
+Hash Table	Hashtabel
 Heavy damping (no oscillation)	Sterke demping (geen trilling)
 Heavy damping: it does not oscillate	Sterke demping: het trilt niet
 Height above the ground = ⑥0	Hoogte boven de grond = ⑥0
@@ -4426,6 +4588,7 @@ H₀:the model fits	H₀:het model past
 H₁: ρ<0 if it says negative (1-tailed), ρ>0 positive (1-tailed), ρ≠0 any correlation (2-tailed)	H₁: ρ<0 als er negatief staat (eenzijdig), ρ>0 positief (eenzijdig), ρ≠0 elke correlatie (tweezijdig)
 H₁:an association	H₁:wel verband
 H₁:it does not fit	H₁:het past niet
+I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	I/O-controller: tussen de processor en een apparaat. Die zet signalen om in een vorm die elk kan gebruiken, bewaart data tot die nodig is, en geeft één standaardmanier om aan te sluiten
 ISBN-10 Check Digit	Controlecijfer ISBN-10
 ISBN-13 Check Digit	Controlecijfer ISBN-13
 Identical: %s	Identiek: %s
@@ -4465,6 +4628,7 @@ If it is given: 3.1+0.7x	Als die gegeven is: 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Zo niet (of als we het niet weten), dan is het interval niet te vinden: de steekproef is te klein voor de centrale limietstelling
 If it runs at a constant speed: %s÷%s=%s m/s	Bij een constante snelheid: %s÷%s=%s m/s
 If not equal: not independent	Niet gelijk: niet onafhankelijk
+If not: the same data is stored more than once, which wastes space; one copy may be changed and not the other (inconsistent); something can't be added, or is lost, with another record	Zo niet: dezelfde data staat er vaker, dat kost ruimte; één kopie kan wijzigen en de andere niet (inconsistent); iets kan niet worden toegevoegd, of gaat verloren, met een ander record
 If r is negative	Als r negatief is
 If r is positive	Als r positief is
 If r=1, the sum is na	Als r=1, is de som na
@@ -4489,6 +4653,7 @@ Imaginary part of the top: ⑥0	Imaginair deel van de teller: ⑥0
 Imaginary parts	Imaginaire delen
 Imaginary parts: ⑥0 = 0	Imaginaire delen: ⑥0 = 0
 Immediate: a value from 0 to %s	Direct getal (immediate): een waarde van 0 tot %s
+Immediate: the operand is the value. Direct: the operand is the address of the value	Onmiddellijk: de operand is de waarde. Direct: de operand is het adres van de waarde
 Impact with a Wall	Botsing met een muur
 Impedance of vacuum	Impedantie van vacuüm
 Implicit Curve	Impliciete kromme
@@ -4553,6 +4718,7 @@ In payment %d	In betaling %d
 In rad/s (turns a second × 2π)	In rad/s (omwentelingen per s × 2π)
 In reality some energy is lost on the way, so it needs more speed at the start than the model gives	In het echt gaat onderweg energie verloren, dus de beginsnelheid moet groter zijn dan het model zegt
 In set notation	In verzamelingnotatie
+In short: every attribute depends on the key, the whole key and nothing but the key	Kortom: elk attribuut hangt af van de sleutel, de hele sleutel en niets dan de sleutel
 In terms of t (x,θ,T key); with\ni, j vectors, the i part	Uitgedrukt in t (toets x,θ,T); bij\nvectoren i, j de i-component
 In terms of them	Uitgedrukt daarin
 In the critical region: reject H0	In het kritieke gebied: verwerp H0
@@ -4611,6 +4777,7 @@ Inequality	Ongelijkheid
 Inextensible string	Onrekbaar koord
 Infinitely Many Solutions	Oneindig veel oplossingen
 Infinitely many primes	Oneindig veel priemgetallen
+Infix to RPN	Infix naar RPN
 Inflection	Buigpunt
 Inflection %s=	Buigpunt %s=
 Inner	Binnen
@@ -4618,6 +4785,8 @@ Inner (f)	Binnenste (f)
 Inner loop (r<0)	Binnenste lus (r<0)
 Inner, f: the one done first,\nput in place of x in g	Binnenste, f: die komt als eerste,\nop de plaats van x in g
 Input value must be a matrix\nor vector	Invoerwaarde moet een\nmatrix of vector zijn
+Inputs	Ingangen
+Inputs: data and clock. On the clock's edge the output takes the value of the data input, and keeps it until the next edge	Ingangen: data en klok. Op de klokflank neemt de uitgang de waarde van de data-ingang over en houdt die tot de volgende flank
 Insert Line	Regel invoegen
 Inside	Binnen
 Inside a bowl or cone	In een kom of kegel
@@ -4811,6 +4980,7 @@ It is a factor	Het is een factor
 It is a factor, so f=0	Het is een factor, dus f=0
 It is a particle: its size does not matter and it does not spin	Het is een puntmassa: de grootte telt niet en het tolt niet
 It is a particle: its size does not matter, it does not turn or tip over	Het is een puntmassa: de grootte telt niet, het draait of kantelt niet
+It is a point on the line between u and v	Het is een punt op de lijn tussen u en v
 It is a rectangle	Het is een rechthoek
 It is a rhombus	Het is een ruit
 It is a sample (3827 cars), not all the cars in the UK	Het is een steekproef (3827 auto's), niet alle auto's in het VK
@@ -4949,6 +5119,7 @@ It would reach the fixed end	Het zou het vaste punt bereiken
 It would slide down without F	Zonder F zou het omlaag glijden
 It would slide up without F	Zonder F zou het omhoog glijden
 It's from another version of CG100+	Hoort bij een andere versie van CG100+
+Items Added in Order	Items op volgorde toegevoegd
 Iterate	Itereer
 Iterate x=g(x)	Itereer x=g(x)
 Iteration Limit	Iteratielimiet
@@ -5032,6 +5203,7 @@ Its tension	De spankracht
 Its top end is moved	Het boveneinde beweegt
 Its total probability is not 1	De totale kans is niet 1
 Its two ends: (0,0),(4,3)	De twee uiteinden: (0,0),(4,3)
+Its value	De waarde
 Its value empty	Waarde ervan leeg
 Its value from the series	De waarde uit de reeks
 Its value then	De waarde dan
@@ -5039,6 +5211,7 @@ Its value: when the question\ngives it, to find a letter	De waarde: als de vraag
 Its values were chosen by the experimenter, so it has no probability distribution	De waarden zijn door de onderzoeker gekozen, dus er is geen kansverdeling
 Its variance	De variantie ervan
 Its weight acts at its middle (its centre of symmetry)	Het gewicht werkt in het midden (het symmetriecentrum)
+JSON: easier to read, shorter, quicker to parse, easier to make. XML: more flexible	JSON: makkelijker te lezen, korter, sneller te verwerken, makkelijker te maken. XML: flexibeler
 Join or take away the integrals	Voeg de integralen samen of trek ze af
 Joined Shapes	Samengestelde figuren
 Joined: v	Samen: v
@@ -5058,9 +5231,14 @@ KE gained = elastic energy lost - PE gained	Kin. en. gewonnen = elastische energ
 KE gained = elastic energy lost - work against friction	Kin. en. gewonnen = elastische energie verloren - arbeid tegen de wrijving
 Keep the one the question allows (a whole number, positive)	Houd wat de vraag toelaat (een geheel getal, positief)
 Keeping the carry: %s (%s)	Met de overdracht erbij: %s (%s)
+Key	Sleutel
+Key MOD Size	Sleutel MOD grootte
 Key Points	Kernpunten
 Key Points  Graph Solve	Kernpunten  Grafiek oplosser
+Key of two fields: PRIMARY KEY (A, B) as a last line	Sleutel van twee velden: PRIMARY KEY (A, B) als laatste regel
+Keys	Sleutels
 Keys that matter	Belangrijke toetsen
+Keys: at most 24	Sleutels: hoogstens 24
 Kind %d: 	Soort %d: 
 Kind asked	Gevraagde soort
 Kind asked: 1 is the first\nin the list	Gevraagde soort: 1 is de eerste\nin de lijst
@@ -5154,6 +5332,7 @@ Leaves at θ	Verlaat bij θ
 Leaves at ω	Komt los bij ω
 Leaves out	Zonder
 Leaves: cos θ	Verlaat: cos θ
+Left	Links
 Left outside: 2π-θ = %s	Blijft buiten: 2π-θ = %s
 Left over on a straight line	Wat overblijft op een rechte lijn
 Left over: ⑥0	Blijft over: ⑥0
@@ -5231,6 +5410,7 @@ Letters too: M, 2M, KM	Ook letters: M, 2M, KM
 Letters too: M, 2M. Not given:\nleave both empty	Ook letters: M, 2M. Niet gegeven:\nlaat beide leeg
 Letters too: U	Ook letters: U
 Letters, numbers and lines	Letters, getallen en lijnen
+Letters, numbers, brackets	Letters, getallen, haakjes
 Letters: Z and W, with U for z*\nand V for w*	Letters: Z en W, met U voor z*\nen V voor w*
 Letters: only with real roots	Letters: alleen bij reële wortels
 Letters: the question's d?/d?	Letters: de d?/d? in de vraag
@@ -5253,7 +5433,9 @@ Level=%s	Niveau=%s
 Licence	Licentie
 Light	Licht
 Light damping (it oscillates)	Zwakke demping (het trilt)
+Light is reflected more by white than by black; a photodiode turns it into a voltage, then a digital signal	Wit weerkaatst meer licht dan zwart; een fotodiode maakt er een spanning van, dan een digitaal signaal
 Light string or rod	Koord of staaf zonder massa
+Light through the lens falls on a sensor of photosites (CCD or CMOS); each gives a voltage; an ADC makes it a number; red, green and blue filters (Bayer) give colour	Licht valt door de lens op een sensor met fotosites (CCD of CMOS); elk geeft een spanning; een ADC maakt er een getal van; rode, groene en blauwe filters (Bayer) geven kleur
 Limit	Limiet
 Limit %s	Limiet %s
 Limit (gradient)	Limiet (helling)
@@ -5352,6 +5534,7 @@ Load 1 weight	Gewicht last 1
 Load 2 at	Last 2 bij
 Load 2 mass	Massa last 2
 Load 2 weight	Gewicht last 2
+Load factor = keys ÷ places = %d ÷ %d = %s	Bezettingsgraad = sleutels ÷ plaatsen = %d ÷ %d = %s
 Load from A	Last vanaf A
 Load from A: where it pushes	Last vanaf A: waar die duwt
 Load from A: where the load is	Last vanaf A: waar de last is
@@ -5388,6 +5571,7 @@ Loss %	Verlies %
 Loss % is of the kinetic energy before	Verlies % is van de kinetische energie ervoor
 Loss as a percentage	Verlies als percentage
 Low	Laag
+Low is past High: it is not there	Laag is voorbij Hoog: het staat er niet
 Lower %1 is %2σ below μ	Ondergrens %1 ligt %2σ onder μ
 Lower T\xf7e	Onderste T\xf7e
 Lower case: add 32 (%s = %d)	Kleine letter: tel 32 op (%s = %d)
@@ -5422,6 +5606,9 @@ MN = NM: they commute	MN = NM: ze commuteren
 MN and NM are not equal	MN en NM zijn niet gelijk
 M\xe5\xcaN: ## = #, then divide by det M	M\xe5\xcaN: ## = #, deel dan door det M
 M^(⑥0) = U D^(⑥0) U\xe5\xca, as each U\xe5\xcaU	M^(⑥0) = U D^(⑥0) U\xe5\xca, want elke U\xe5\xcaU
+Machine code instructions in main memory are fetched and executed one after another by a processor	Machinecode-instructies in het hoofdgeheugen worden een voor een opgehaald en uitgevoerd door een processor
+Machine code, assembly: controls registers and memory directly, small and fast (it may need fewer instructions than a compiler makes); hard to write, one kind of processor. High-level: like English, one statement is many instructions, portable	Machinecode, assembly: stuurt registers en geheugen direct aan, klein en snel (soms minder instructies dan een compiler maakt); lastig te schrijven, één soort processor. Hoger: lijkt op Engels, één opdracht is veel instructies, overdraagbaar
+Machine learning finds the patterns	Machine learning vindt de patronen
 Maclaurin Series	Maclaurinreeks
 Made for AQA	Gemaakt voor AQA
 Magnetic constant	Magnetische constante
@@ -5469,6 +5656,7 @@ Matrix N (empty: none)	Matrix N (leeg: geen)
 Matrix N: for MN and NM, or\na shape: (0,0),(1,0),(1,1)	Matrix N: voor MN en NM, of\neen figuur: (0,0),(1,0),(1,1)
 Matrix row 1	Matrix rij 1
 Matrix row 2	Matrix rij 2
+Matrix: quick to see if an edge is there, but room for every pair. List: only the edges there are, better for a sparse graph (few edges)	Matrix: snel te zien of er een kant is, maar plaats nodig voor elk paar. Lijst: alleen de kanten die er zijn, beter voor een ijle graaf (weinig kanten)
 Matrix: the transformation of\nthe curve, its rows: 2,0	Matrix: de transformatie van\nde kromme, de rijen: 2,0
 Mat→List needs a matrix	Mat→List vraagt een matrix
 Mat→List(matrix, column)	Mat→List(matrix, kolom)
@@ -5576,6 +5764,8 @@ Merge Sort	Mergesort
 Merge pairs: take the smaller front item each time	Voeg paren samen: neem telkens het kleinste voorste item
 Method: the formula printed:\ny+hf(x,y), or that once and\nthen yₙ\xe5\xdc₁+2hf(x,y)	Methode: de gedrukte formule:\ny+hf(x,y), of die één keer en\ndan yₙ\xe5\xdc₁+2hf(x,y)
 Method: the one the question\nnames	Methode: die de vraag\nnoemt
+Mid	Midden
+Mid = (Low + High) DIV 2. Each step halves what is left: O(log n), at most %d for %d items	Midden = (Laag + Hoog) DIV 2. Elke stap halveert wat over is: O(log n), hoogstens %d voor %d items
 Mid-ordinate rule	Middelpuntregel
 Mid-point rule: M%s = h(%s) = %s	Middelpuntsregel: M%s = h(%s) = %s
 Mid-point: differences	Middelpunt: verschillen
@@ -5650,8 +5840,11 @@ Money in and out	Geld in en uit
 Money may be paid in or taken out	Er kan geld worden gestort of opgenomen
 Money paid out is negative	Betaald geld is negatief
 Months in year 1	Maanden in jaar 1
+More	Meer
 More control: solve( , trigsolve( and simult( in the Catalog	Meer opties: solve( , trigsolve( en simult( in de Catalogus
+More cores (if the program can be split), more cache (recent data and instructions kept close, fewer slow reads of main memory), faster clock, longer word, wider address bus (more memory) or data bus (more bits at a time)	Meer kernen (als het programma te splitsen is), meer cache (recente data en instructies dichtbij, minder trage geheugentoegang), snellere klok, langer woord, bredere adresbus (meer geheugen) of databus (meer bits tegelijk)
 More energy is lost than it has	Meer energie verloren dan het heeft
+More keys than places	Meer sleutels dan plaatsen
 More letters than facts	Meer letters dan gegevens
 More mantissa bits: more precision; more exponent bits: more range	Meer mantissebits: meer precisie; meer exponentbits: groter bereik
 More rows (repeats) make the estimate more reliable	Meer rijen (herhalingen) maken de schatting betrouwbaarder
@@ -5749,7 +5942,9 @@ N m, clockwise	N m, rechtsom
 N odd, N = 2M + 1: %s	N oneven, N = 2M + 1: %s
 N(%s, %s): mean %s, variance %s	N(%s, %s): gemiddelde %s, variantie %s
 N(μ, σ²): μ = mean, σ² = variance	N(μ, σ²): μ = gemiddelde, σ² = variantie
+NAND flash: floating-gate transistors trap electrons to hold bits, read and written in pages, erased in blocks; a controller spreads the wear. Fast, low power, silent, no moving parts, dearer	NAND-flash: transistors met zwevende gate vangen elektronen om bits te bewaren, per pagina gelezen en geschreven, per blok gewist; een controller spreidt de slijtage. Snel, zuinig, stil, geen bewegende delen, duurder
 NB(%s, %s): mean r÷p = %s, variance r(1-p)÷p² = %s	NB(%s, %s): gemiddelde r÷p = %s, variantie r(1-p)÷p² = %s
+NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: beide gelijk, X④Y+①X②④①Y②
 NOT the printed form	NIET de gedrukte vorm
 NOT the printed form, the sign differs	NIET de gedrukte vorm, het teken verschilt
 NOT valid: outside	NIET geldig: erbuiten
@@ -5786,8 +5981,12 @@ Negative: no real roots, so det is never 0	Negatief: geen reële wortels, dus de
 Negative: orientation reversed (a reflection)	Negatief: oriëntatie omgekeerd (een spiegeling)
 Negative: the region is below the x-axis, so Area	Negatief: het gebied ligt onder de x-as, dus Oppervlakte
 Negative: they do not meet	Negatief: ze snijden niet
+Neighbours	Buren
+Neighbours are taken in alphabetical order (another order is as right, if the question gives none)	Buren in alfabetische volgorde (een andere volgorde is even goed, als de vraag er geen geeft)
+Neighbours, distance	Buren, afstand
 Neither below 0: t = 0 to %s, %s solution%s	Geen onder 0: t = 0 tot %1, oplossingen: %2%3
 Neither increasing nor decreasing	Niet stijgend en niet dalend
+Neither is a subset of the other	Geen van beide is een deelverzameling van de ander
 Neither takes over when	Geen overheerst als
 Neutron magnetic moment	Magnetisch moment neutron
 Neutron mass	Massa van het neutron
@@ -5832,6 +6031,7 @@ Newton's needs equal steps in x:\nuse Lagrange's	Newton heeft gelijke stappen in
 Newton's: x in equal steps	Newton: x in gelijke stappen
 Newton-Raphson  Equation	Newton-Raphson  Vergelijking
 Next	Volgende
+Next Free Place	Volgende vrije plaats
 Next [OK]	Volgende [OK]
 Next page	Volgende pagina
 Next part	Volgend deel
@@ -6095,6 +6295,7 @@ No values found for the letters	Geen waarden gevonden voor de letters
 No values make probabilities	Geen waarden geven kansen
 No values of the letters fit	Geen waarden van de letters passen
 No values of x	Geen waarden van x
+No way from %s to %s	Geen weg van %s naar %s
 No whole n gives this sum	Geen gehele n geeft deze som
 No whole n gives this term	Geen gehele n geeft deze term
 No whole number does it	Geen geheel getal doet dit
@@ -6111,7 +6312,9 @@ No y= form to put it in	Geen vorm y= om het in te vullen
 No, because	Nee, want
 No: it can't reach that far	Nee: zo ver kan het niet komen
 No: it cannot be	Nee: dat kan niet
+No: they are not equal	Nee: ze zijn niet gelijk
 No: they don't meet again	Nee: ze treffen elkaar niet weer
+Node	Knoop
 None	Geen
 None empty: %s	Geen leeg: %s
 None fits: no solution	Geen voldoet: geen oplossing
@@ -6181,6 +6384,8 @@ Not Equal	Niet gelijk
 Not Normal (curved plot, low p-value): Wilcoxon test, on the median. The population should be symmetrical	Niet normaal (kromme plot, lage p-waarde): Wilcoxon-toets, op de mediaan. De populatie moet symmetrisch zijn
 Not Normal: too few of them for the Central Limit Theorem.%s	Niet normaal: te weinig voor de centrale limietstelling.%s
 Not Normal? Use a Wilcoxon test (median)	Niet normaal? Gebruik een wilcoxontoets (mediaan)
+Not RPN: an operator	Geen RPN: een operator
+Not RPN: more than one	Geen RPN: meer dan één
 Not a Factor	Geen factor
 Not a census: it would take too long and cost too much	Geen volledige telling: te veel tijd en te duur
 Not a census: testing destroys the ___, none left to sell	Geen volledige telling: testen vernielt de ___, er blijft niets over om te verkopen
@@ -6362,6 +6567,7 @@ Numbers with commas	Getallen met komma's ertussen
 Numbers without x	Getallen zonder x
 Numbers: ⑥0(⑥1) = 0	Getallen: ⑥0(⑥1) = 0
 Numerical Methods	Numerieke methoden
+Nyquist: sample at least twice the highest frequency, or the sound can't be rebuilt	Nyquist: bemonster met minstens tweemaal de hoogste frequentie, anders is het geluid niet te herstellen
 O above floor	O boven de vloer
 O is in the region: least |z| = 0	O ligt in het gebied: kleinste |z| = 0
 O is r sin θ = ⑥0 across from there	O ligt daar r sin θ = ⑥0 opzij vandaan
@@ -6480,6 +6686,7 @@ One logarithm, ln(a): a	Eén logaritme, ln(a): a
 One loop	Eén lus
 One mark each: give the one the question asks about	Elk één punt: geef die waar de vraag om vraagt
 One mean and variance for all,\nor one for each multiplier	Eén gemiddelde en variantie voor\nalle, of één per coëfficiënt
+One method name, done in the way of each object's class	Eén methodenaam, uitgevoerd op de manier van de klasse van elk object
 One midpoint for each class	Eén klassenmidden per klasse
 One more address line: twice the memory. A wider data bus: more bits moved at a time, not more memory	Eén adreslijn meer: twee keer zoveel geheugen. Een bredere databus: meer bits tegelijk, niet meer geheugen
 One more bit: twice as many values	Eén bit meer: twee keer zoveel waarden
@@ -6510,6 +6717,7 @@ One roll does not affect the next	Een worp beïnvloedt de volgende niet
 One row, when one person can be\nin two rows	Eén rij, als iemand in twee\nrijen kan zitten
 One solution: x = %s, y = %s	Eén oplossing: x = %s, y = %s
 One speed for each time	Eén snelheid voor elke tijd
+One spiral track of pits and lands. A low-power laser is focused on it by a lens; lands reflect it back, the edge of a pit scatters it; a sensor (photodiode) picks up what comes back: a change is 1, no change 0	Eén spiraalspoor van putjes en vlakken. Een lens richt er een zwakke laser op; vlakken kaatsen die terug, de rand van een putje verstrooit die; een sensor (fotodiode) vangt op wat terugkomt: een verandering is 1, geen verandering 0
 One start value: y or dy/dx	Eén beginwaarde: y of dy/dx
 One step sooner (ratio %s) it gives %s	Een stap eerder (verhouding %s) geeft het %s
 One step sooner the same gives %s	Een stap eerder geeft hetzelfde %s
@@ -6523,6 +6731,7 @@ One x is: 10 when x is in	Eén x is: 10 als x staat in
 One x is: more than 0	Eén x is: meer dan 0
 Only	Alleen
 Only A: a, both: b, only B: c, neither: d	Alleen A: a, beide: b, alleen B: c, geen: d
+Only Q	Alleen Q
 Only a list can be stored in a list	In een lijst kan alleen een lijst
 Only a matrix or vector can be stored in Mat or Vct	In Mat of Vct kan alleen een matrix of vector
 Only a small sample of %1: hard to reach a conclusion	Slechts een kleine steekproef van %1: moeilijk te concluderen
@@ -6558,6 +6767,8 @@ Open it	Openen
 Open that one	Die openen
 Operand Bits	Operandbits
 Operand: %s values or addresses	Operand: %s waarden of adressen
+Operating system (hides the hardware's complexity; shares out processor time, memory, input and output), utilities (backup, compression, defragmenter), libraries, translators	Besturingssysteem (verbergt de complexiteit van de hardware; verdeelt processortijd, geheugen, invoer en uitvoer), hulpprogramma's (back-up, compressie, defragmentatie), bibliotheken, vertalers
+Operators	Operatoren
 Opportunity: the ___ available at the time	Gemakssteekproef: de ___ die dan beschikbaar zijn
 Opposite directions: on the line AB, between A and B	Tegengestelde richtingen: op de lijn AB, tussen A en B
 Or another letter with its own\ndimensions in M, L, T: I=ML²	Of een andere letter met eigen\ndimensies in M, L, T: I=ML²
@@ -6574,6 +6785,7 @@ Order %d: %s	Orde %d: %s
 Order %s	Orde %s
 Order about %s	Orde ongeveer %s
 Order of each element	Orde van elk element
+Order: %s	Volgorde: %s
 Ordinary Number	Gewoon getal
 Ordinates	y-waarden
 Ordinates: %d, Strips: %d	y-waarden: %d, Stroken: %d
@@ -6613,6 +6825,7 @@ Outliers, 2 standard deviations	Uitschieters, 2 standaardafwijkingen
 Outliers: %s	Uitschieters: %s
 Outliers: %s. The other values are between %s and %s.	Uitschieters: %s. De andere waarden liggen tussen %s en %s.
 Outline	Omtrek
+Output	Uitvoer
 Outside	Buiten
 Outside a cone	Buiten een kegel
 Outside a cone: a string from its\ntop. Ring: threaded on a string	Buiten een kegel: een koord vanaf de\ntop. Ring: aan een koord geregen
@@ -6797,6 +7010,7 @@ Parallelogram Corner	Hoekpunt parallellogram
 Parallelogram on u and v: |u×v| = ⑥0	Parallellogram op u en v: |u×v| = ⑥0
 Parallelogram with sides AB, AC: twice it	Parallellogram met zijden AB, AC: het dubbele
 Parallelogram: 4th Corner	Parallellogram: 4e hoekpunt
+Parameters pass data in; local variables exist only while it runs. A stack frame holds the return address, parameters and local variables	Parameters geven data door; lokale variabelen bestaan alleen zolang die draait. Een stackframe bevat het terugkeeradres, de parameters en de lokale variabelen
 Parametric Area	Parametrische oppervlakte
 Parametric Curve	Parametrische kromme
 Parametric dy/dx	Parametrische dy/dx
@@ -6831,6 +7045,7 @@ Parts, twice	Partieel, twee keer
 Pass	Ronde
 Paste Here	Hier plakken
 Path	Baan
+Path to %s: %s	Pad naar %s: %s
 Path: take t out	Baan: werk t weg
 Pay / get	Betalen / krijgen
 Payments made	Gedane betalingen
@@ -6880,6 +7095,7 @@ Picked	Getrokken
 Picked at Random	Willekeurig trekken
 Picked: how many are taken	Getrokken: hoeveel u er neemt
 Picking Counters	Fiches trekken
+Place	Plaats
 Place values: ..., 4, 2, 1 . 0.5, 0.25, 0.125, ...%s	Plaatswaarden: ..., 4, 2, 1 . 0.5, 0.25, 0.125, ...%s
 Places	Plaatsen
 Places: 0 to the number	Plaatsen: 0 tot het aantal
@@ -6895,6 +7111,7 @@ Plane: in x, Y, Z, e.g	Vlak: in x, Y, Z, bijv
 Planes %d and %d are parallel	De vlakken %d en %d zijn evenwijdig
 Planes: as printed, in x, Y, Z,\nletters too: Kx+Y+2Z=3	Vlakken: zoals gedrukt, in x, Y, Z,\nook met letters: Kx+Y+2Z=3
 Plans, Elevations	Aanzichten
+Platters spin; an arm moves the head to the track; magnetised spots are 0s and 1s, in tracks and sectors. Large, cheap for each byte, moving parts	Platen draaien; een arm brengt de kop naar het spoor; gemagnetiseerde plekken zijn nullen en enen, in sporen en sectoren. Groot, goedkoop per byte, bewegende delen
 Plug in the USB cable	Sluit de USB-kabel aan
 Plugged in	Aangesloten
 Plugged in. Press EXE to start	Aangesloten. Druk op EXE om te beginnen
@@ -7010,6 +7227,7 @@ Powers of x: mod up to 2000	Machten van x: mod tot 2000
 Powers such as 8^n and n² only	Alleen machten als 8^n en n²
 Powers: match M, L and T	Machten: stel M, L en T gelijk
 Practise on Casio's own apps	Oefen met de apps van Casio zelf
+Pre-order: node, left, right (copying a tree). In-order: left, node, right (a search tree's items in order). Post-order: left, right, node (RPN from an expression, emptying a tree)	Pre-order: knoop, links, rechts (een boom kopiëren). In-order: links, knoop, rechts (de items van een zoekboom op volgorde). Post-order: links, rechts, knoop (RPN uit een expressie, een boom legen)
 Precision: steps of %s	Precisie: stappen van %s
 Precision: steps of %s (1 ÷ 2^%d)	Precisie: stappen van %s (1 ÷ 2^%d)
 Predict only for x from %1 to %2; outside is extrapolation, unreliable	Voorspel alleen voor x van %1 tot %2; daarbuiten is extrapolatie, onbetrouwbaar
@@ -7021,6 +7239,7 @@ Price when new	Nieuwprijs
 Price with interest	Prijs met rente
 Prices may go up or down for another reason (inflation, demand)	Prijzen kunnen door iets anders stijgen of dalen (inflatie, vraag)
 Primary	Primair
+Primary: identifies each record. Composite: more than one attribute. Foreign: the primary key of another relation, makes the link	Primair: identificeert elk record. Samengesteld: meer dan één attribuut. Vreemd: de primaire sleutel van een andere relatie, legt de koppeling
 Prime factors: %s	Priemfactoren: %s
 Principal value	Hoofdwaarde
 Printed Result (T=...)	Gedrukt resultaat (T=...)
@@ -7176,6 +7395,7 @@ Put ⑥0 in place of n	Zet ⑥0 in plaats van n
 Pythagoras in the base	Pythagoras in het grondvlak
 P④T③MP = D, the λs in the same order	P④T③MP = D, de λ's in dezelfde volgorde
 P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, dus P\xe5\xca is P④T③: rijen en kolommen verwisseld
+Q Column	Kolom Q
 Q above P	Q boven P
 Q after	Q erna
 Q before	Q ervoor
@@ -7186,6 +7406,8 @@ Q3-Med > Med-Q1: positive skew	Q3-Med > Med-Q1: rechtsscheef
 Q3-Med=%1 < Med-Q1=%2: negative skew	Q3-Med=%1 < Med-Q1=%2: scheef naar links
 Q3-Med=%1 > Med-Q1=%2: positive skew	Q3-Med=%1 > Med-Q1=%2: scheef naar rechts
 Q3-Med=%1, Med-Q1=%2: roughly symmetrical	Q3-Med=%1, Med-Q1=%2: ongeveer symmetrisch
+Q: 0s and 1s	Q: nullen en enen
+Q: one digit for each row	Q: één cijfer per rij
 Q: time to the ground	Q: tijd tot de grond
 Quadratic	Kwadratisch
 Quadratic Graph	Kwadratische grafiek
@@ -7199,6 +7421,7 @@ Quartiles: F = 0.25 at %s, F = 0.75 at %s; interquartile range %s	Kwartielen: F 
 Quaternion group Q\xe5\xd8	Quaternionengroep Q\xe5\xd8
 Question	Opgave
 Question on HOME	Opgave op HOME
+Queue	Wachtrij
 Quota, opportunity, cluster	Quota, gemak, cluster
 Quota: 2 years and 5 makes give 10 groups. For 200 cars: 200÷10=20 from each group	Quota: 2 jaren en 5 merken geven 10 groepen. Voor 200 auto's: 200÷10=20 uit elke groep
 Quota: an interviewer picks ___ until each group's quota is filled	Quota: een interviewer kiest ___ tot het quotum van elke groep vol is
@@ -7224,6 +7447,8 @@ RMS Value	Effectieve waarde (RMS)
 RMS Value of f	Effectieve waarde van f
 RMS value	Effectieve waarde
 RMS=√(mean of f²), mean=(∫f²dx)/(b-a)	RMS=√(gem. van f²), gem.=(∫f²dx)/(b-a)
+RPN has no brackets	RPN heeft geen haakjes
+RPN to Infix	RPN naar infix
 RSS = Syy(1-r²), so Syy = %s÷(1-%s²) = %s	RSS = Syy(1-r²), dus Syy = %s÷(1-%s²) = %s
 RSS = Syy-Sxy²÷Sxx, so Sxx = %s²÷(%s-%s) = %s	RSS = Syy-Sxy²÷Sxx, dus Sxx = %s²÷(%s-%s) = %s
 RSS = Syy-Sxy²÷Sxx, so Syy = %s+%s²÷%s = %s	RSS = Syy-Sxy²÷Sxx, dus Syy = %s+%s²÷%s = %s
@@ -7334,6 +7559,7 @@ Recursion Settings	Instellingen Recursie
 Redo	Opnieuw
 Reduced Planck constant	Gereduceerde constante van Planck
 Reduction Formula	Reductieformule
+Referential integrity: a foreign key must match a record that exists, so a record can't be deleted while others point to it	Referentiële integriteit: een vreemde sleutel moet bij een bestaand record horen, dus een record waarnaar andere verwijzen kan niet weg
 Refine the model	Verbeter het model
 Refine, improve a model	Een model verfijnen, verbeteren
 Reflect	Spiegelen
@@ -7447,6 +7673,8 @@ Resultant force then: F=ma, so mass×%s N	Resulterende kracht dan: F=ma, dus mas
 Resultant: add the forces	Resultante: tel de krachten op
 Resultant: resolve both ways	Resultante: ontbind in beide richtingen
 Results may not be independent (e.g. the same teaching)	De resultaten zijn misschien niet onafhankelijk (bijv. dezelfde lessen)
+Reverse Polish	Omgekeerd Pools
+Reverse Polish (RPN)	Omgekeerd Pools (RPN)
 Rhombus or square: AC, BD	Ruit of vierkant: AC, BD
 Rhombus: its two diagonals.\nRectangle: its two sides	Ruit: de twee diagonalen.\nRechthoek: de twee zijden
 Right (a minus: left)	Rechts (min: links)
@@ -7528,6 +7756,7 @@ Rows in all	Rijen in totaal
 Rows in all: how many times it\nwas simulated, e.g. 100	Rijen in totaal: hoe vaak er is\ngesimuleerd, bijv. 100
 Rows' event	Gebeurtenis rij
 Rows' event: a letter for the row\nasked about, e.g. G, and which\nrow it is	Gebeurtenis rij: een letter voor de\ngevraagde rij, bijv. G, en welke\nrij het is
+Rows, - for a Gap	Rijen, - voor een gat
 Rows×columns: degrees of freedom = (rows-1)×(columns-1), one row or column less if an expected frequency under 5 is joined to another	Rijen×kolommen: vrijheidsgraden = (rijen-1)×(kolommen-1), een rij of kolom minder als een verwachte frequentie onder 5 wordt samengevoegd
 Rslt %d	Res %d
 Rule: an equation in x and y	Regel: een vergelijking in x en y
@@ -7607,6 +7836,7 @@ Sampling: Methods	Steekproeven: methoden
 Save Theme?	Thema opslaan?
 Save as	Opslaan als
 Save as CSV  My files	Opslaan als CSV  My files
+Saved because the ISR uses the same registers, and would overwrite them	Bewaard omdat de ISR dezelfde registers gebruikt en ze zou overschrijven
 Saved by the OS	Opgeslagen door OS
 Savings or loans, interest on interest	Sparen of lenen, rente op rente
 Savings, interest, prices	Sparen, rente, prijzen
@@ -7618,11 +7848,14 @@ Say what ___ and the groups are, in the question's words	Zeg wat ___ en de groep
 Say what more of the letters are	Zeg van meer letters wat ze zijn
 Say which way: r>0, more ___ goes with more ___; r<0, more ___ goes with less ___	Zeg welke kant op: r>0, meer ___ gaat samen met meer ___; r<0, meer ___ gaat samen met minder ___
 Say why: 'reduces bias' alone is not enough	Zeg waarom: alleen 'vermindert vertekening' is niet genoeg
+Scalar	Scalair
+Scalar: one number	Scalair: één getal
 Screen Receiver  Link	Screen Receiver  Verbinden
 Screen Receiver is on	Screen Receiver staat aan
 Screen Receiver: connected	Screen Receiver: verbonden
 Screen Receiver: waiting	Screen Receiver: wacht
 Scroll: use the arrows	Scrollen: met de pijlen
+Search a List	In een lijst zoeken
 Search my files for %s	%s zoeken in mijn bestanden
 Search my files for this	Dit zoeken in mijn bestanden
 Searched 0 to 2π: for more use From, To	Gezocht van 0 tot 2π: voor meer Van, Tot
@@ -7680,6 +7913,7 @@ Sequence u(n+1): Find k	Rij u(n+1): vind k
 Sequence with Letters	Rij met letters
 Sequence: Terms in k	Rij: termen in k
 Sequence: p and q, Limit, Sum Sₙ	Rij: p en q, limiet, som Sₙ
+Serialisation: one after another. Timestamp ordering: each transaction gets a timestamp, each record keeps the times of its last read and write, and a transaction that would break the order is stopped. Commitment ordering: by dependency and time	Serialisatie: een voor een. Tijdstempelvolgorde: elke transactie krijgt een tijdstempel, elk record houdt de tijd van de laatste lees- en schrijfactie bij, en een transactie die de volgorde zou breken stopt. Commitvolgorde: op afhankelijkheid en tijd
 Series	Reeks
 Series (Maclaurin)	Reeksen (Maclaurin)
 Series C+\x7f\x50S	Reeks C+\x7f\x50S
@@ -7695,12 +7929,14 @@ Series of sin u	Reeks van sin u
 Series of sinh u	Reeks van sinh u
 Series of tan¹ u	Reeks van tan¹ u
 Series: Known Results	Reeksen: bekende resultaten
+Set comprehension: {x	Verzameling met voorwaarde: {x
 Set it	Instellen
 Set moving from rest	In beweging gezet uit rust
 Set moving: let go from this far\nbeyond its rest position	In beweging: losgelaten zo ver voorbij\nde rustpositie
 Set notation	Verzamelingnotatie
 Set-up	Opstelling
 Set-up: as in the diagram	Opstelling: zoals in de figuur
+Sets	Verzamelingen
 Settings >	Instellingen >
 Settings: Calculate's and System's	Instellingen: van Rekenen en Systeem
 Setup tab: 1Var Freq > List > 2	Tab Configuratie: 1Var Freq > Lijst > 2
@@ -7732,6 +7968,7 @@ Shear, y-axis fixed	Afschuiving, y-as vast
 Shear, y-axis fixed, (1, 0) goes to (1, %s)	Afschuiving, y-as vast, (1, 0) gaat naar (1, %s)
 Shifts and Masks	Schuiven en maskers
 Shortest distance	Kortste afstand
+Shortest from %s:	Kortste vanaf %s:
 Shortest length	Kortste lengte
 Show	Toon
 Show Expected & Cells	Verwacht en cellen tonen
@@ -7785,6 +8022,7 @@ Simple harmonic motion	Harmonische beweging
 Simple interest	Enkelvoudige rente
 Simple random: every sample of size n is equally likely	Enkelvoudig aselect: elke steekproef van omvang n is even waarschijnlijk
 Simple random: number the cars from 1, get random numbers, ignore repeats, take those cars	Enkelvoudig aselect: nummer de auto's vanaf 1, trek toevalsgetallen, sla dubbele over, neem die auto's
+Simplified	Vereenvoudigd
 Simplify a Ratio	Verhouding vereenvoudigen
 Simpson's differences go down by 1÷16 each time: %s + %s÷15 = %s	De verschillen bij Simpson worden steeds door 16 gedeeld: %s + %s÷15 = %s
 Simpson's rule	Regel van Simpson
@@ -7983,6 +8221,7 @@ Solve with Y for %s, x for %s	Los op met Y voor %s, x voor %s
 Solve: 7x=3 for 7x\xe6\xb23 (mod n);\nx²=4 too	Oplossen: 7x=3 voor 7x\xe6\xb23 (mod n);\nook x²=4
 SolveN cannot be used inside SolveN	SolveN kan niet binnen SolveN
 Solved: P(A)=%s, P(B)=%s, P(A∩B)=%s	Opgelost: P(A)=%s, P(B)=%s, P(A∩B)=%s
+Some edges have a distance	Sommige kanten hebben een afstand
 Some elements have no inverse: not a group unless they are left out	Sommige elementen hebben geen inverse: geen groep tenzij u ze weglaat
 Some hours are busier, so the average rate changes	Sommige uren zijn drukker, dus het gemiddelde verandert
 Some values are missing (not recorded), so ___ does not use every car	Sommige waarden ontbreken (niet genoteerd), dus ___ gebruikt niet elke auto
@@ -7990,7 +8229,10 @@ Some way out: a fair model only	Vrij ver ernaast: slechts een redelijk model
 Someone runs from rest to\ncatch it: when they set off	Iemand rent vanuit rust om het\nte vangen: wanneer die vertrekt
 Someone throwing at a target gets better with practice, so p changes	Wie op een doel gooit wordt beter door oefening, dus p verandert
 Something is in the wrong place	Er staat iets op de verkeerde plaats
+Something is missing	Er ontbreekt iets
+Something is missing at the end	Aan het eind ontbreekt iets
 Sort	Sorteren
+Sort a List	Een lijst sorteren
 Sound File Size	Grootte geluidsbestand
 Spearman's Rank Test	Rangtoets van Spearman
 Spearman's coefficient	Coëfficiënt van Spearman
@@ -8045,6 +8287,7 @@ Split where the inside of |..| is 0: x	Splits waar de binnenkant van |..| 0 is: 
 Split ⑥0 as ⑥1×⑥2	Splits ⑥0 in ⑥1×⑥2
 Split: between a and b	Splitsing: tussen a en b
 Split: values	Splitsen: waarden
+Spread over many servers, so the processing is too: functional programming fits (immutable data, no state, higher-order functions), as the order doesn't matter	Verspreid over veel servers, dus de verwerking ook: functioneel programmeren past (onveranderlijke data, geen toestand, hogere-ordefuncties), want de volgorde telt niet
 Spread: 1st %s	Spreiding: 1e %s
 Spreadsheet Settings	Instellingen Spreadsheet
 Spring or elastic: a bigger load	Veer of elastiek: een grotere last
@@ -8064,6 +8307,7 @@ Square: w(⑥0)² = (⑥1)²	Kwadrateer: w(⑥0)² = (⑥1)²
 Square: ⑥0 = ⑥1	Kwadrateer: ⑥0 = ⑥1
 Squared: ⑥0	Gekwadrateerd: ⑥0
 Squares	Hokjes
+Stack	Stapel
 Stage %d	Fase %d
 Stage %d: 	Fase %d: 
 Standard Form	Wetenschappelijke notatie
@@ -8080,6 +8324,7 @@ Standard results	Bekende resultaten
 Standard results for the sums of r, r², r³	Standaardresultaten voor de sommen van r, r², r³
 Standard: a proof to know. For a\nprime, or an interval's ends, use\nExpression and Number	Standaard: een bewijs om te kennen.\nVoor een priemgetal, of de grenzen van\neen interval: Expressie en Getal
 Standardise	Standaardiseren
+Start	Begin
 Start [OK]	Beginnen [OK]
 Start amount	Beginbedrag
 Start and % change	Begin en verandering %
@@ -8115,6 +8360,7 @@ Start y	Begin-y
 Start-up	Opstarten
 Start-up Animation	Opstartanimatie
 Start: its position vector, as\nprinted, e.g. 3i+4j or (3,4)	Begin: de plaatsvector zoals\ngedrukt, bijv. 3i+4j of (3,4)
+Start: one of the nodes	Begin: een van de knopen
 Start: the first value	Begin: de eerste waarde
 Start: the values given at a\ntime (a letter if not given)	Begin: de gegeven waarden op een\ntijd (een letter als niet gegeven)
 Start: the values given at a\ntime (empty: t=0)	Begin: de waarden op een gegeven\ntijdstip (leeg: t=0)
@@ -8127,6 +8373,7 @@ Starts at (0,0)	Begint in (0,0)
 Starts at (empty: general)	Begint bij (leeg: algemeen)
 Starts at: the first bar's left\nedge, then each bar's height\nand right edge	Begint bij: de linkerrand van de eerste\nstaaf, dan van elke staaf de hoogte en de\nrechterrand
 Starts from	Begint bij
+Static: fixed size, memory may be wasted. Dynamic: grows on the heap, needs pointers. Stack: last in, first out. Queue: first in, first out; circular: the pointers wrap round, no shuffling	Statisch: vaste grootte, kan geheugen verspillen. Dynamisch: groeit op de heap, vraagt pointers. Stapel: laatste erin, eerste eruit. Wachtrij: eerste erin, eerste eruit; circulair: de pointers gaan rond, geen verschuiven
 Stationary	Stationair
 Stationary Points	Stationaire punten
 Stationary at	Stationair bij
@@ -8153,6 +8400,7 @@ Statistics' last data	Laatste gegevens van Statistiek
 Statistics, List Editor: TOOLS >	Statistiek, lijsteditor: TOOLS >
 Statistics, Setup tab: top row >	Statistiek, tab Configuratie: bovenste rij >
 Statistics: data in List 1, Results	Statistiek: gegevens in Lijst 1, Resultaten
+Status register: a bit for each fact about the last result (zero, negative, carry, overflow); branches look at them	Statusregister: een bit voor elk feit over het laatste resultaat (nul, negatief, overdracht, overflow); sprongen kijken ernaar
 Stays at	Blijft op
 Steady speed: no acceleration	Constante snelheid: geen versnelling
 Step Fails	Stap mislukt
@@ -8188,6 +8436,7 @@ Stored As	Opgeslagen als
 Stored As: the value stored	Opgeslagen als: de opgeslagen waarde
 Stored exactly: %s	Exact opgeslagen: %s
 Stored value: %s (nearest that fits)	Opgeslagen waarde: %s (dichtstbij die past)
+Stores event messages, not sound: note on, note off, pitch, velocity (loudness), channel, instrument. Smaller files, notes easy to edit, instrument easy to change, no quality lost; but no voices, and it sounds different on other devices	Bewaart gebeurtenissen, geen geluid: note on, note off, toonhoogte, velocity (volume), kanaal, instrument. Kleinere bestanden, noten makkelijk te bewerken, ander instrument zo gekozen, geen kwaliteitsverlies; maar geen stemmen, en het klinkt anders op andere apparaten
 Straight Line	Rechte lijn
 Straight above and below it: y = \xb1⑥0	Recht boven en onder: y = \xb1⑥0
 Straight above and below it: y = ⑥0\xb1⑥1	Recht boven en onder: y = ⑥0\xb1⑥1
@@ -8361,6 +8610,7 @@ TOOLS: Working	TOOLS: Uitwerking
 TOOLS: WorkingTOOLS: Working	TOOLS: UitwerkingTOOLS: Uitwerking
 TOOLS: show cells	TOOLS: cellen tonen
 Table End must be > Start	Tabeleinde moet > begin zijn
+Table Size	Tabelgrootte
 Table Start %d is before %s	Tabelbegin %d ligt voor %s
 Table typed in	Getypte tabel
 Table: turn row %d off	Tabel: zet rij %d uit
@@ -8393,6 +8643,7 @@ Take out a wrong value (clean the data) before finding a mean	Haal een foute waa
 Take out factors by rows and columns	Haal factoren eruit via rijen en kolommen
 Take out the factor	Haal de factor buiten haakjes
 Take out the number	Haal het getal ervoor
+Take out what both have (distributive law)	Haal buiten haakjes wat beide hebben (distributieve wet)
 Take out ⑥0: ∫⑥1 dx	Haal ⑥0 ervoor: ∫⑥1 dx
 Take the imag. part	Neem het imaginaire deel
 Take the real part	Neem het reële deel
@@ -8505,6 +8756,7 @@ The %s others in a row: %s!÷(%s) = %s	De andere %s op een rij: %s!÷(%s) = %s
 The %s parts do not change	De %s-delen veranderen niet
 The %swhole numbers that make every probability more than 0, and the total 1:	De %s gehele getallen waarbij elke kans meer dan 0 is, en het totaal 1:
 The 3rd set has no numbers	De 3e verzameling heeft geen getallen
+The Halting problem (will this program stop for this input?) is non-computable: no algorithm can answer it for every program	Het stopprobleem (stopt dit programma bij deze invoer?) is onberekenbaar: geen algoritme kan het voor elk programma beantwoorden
 The Lists are not the same length	De lijsten zijn niet even lang
 The Maclaurin series from it	De Maclaurinreeks daaruit
 The Normal probability plot is not close to a straight line, which does not fit a Normal distribution	De normale waarschijnlijkheidsplot lijkt niet op een rechte lijn: dat past niet bij een normale verdeling
@@ -8642,6 +8894,7 @@ The differences to come are d×r, d×r², ...: they add up to dr÷(1-r)	De volge
 The digit's code is not its value: '%s' = %d	De code van het cijfer is niet de waarde ervan: '%s' = %d
 The dimensions are not the same, so the formula is not dimensionally consistent	De dimensies zijn niet gelijk, dus de formule klopt dimensioneel niet
 The directions are multiples: parallel	De richtingen zijn veelvouden: evenwijdig
+The disk spins faster when the head is near the middle, so the track passes at the same speed. Slower and holds less than SSD or the cloud, easily scratched	De schijf draait sneller als de kop dicht bij het midden is, zodat het spoor even snel langskomt. Trager en minder ruimte dan SSD of cloud, snel bekrast
 The distance	De afstand
 The distance between them then	De afstand ertussen is dan
 The distance, if given: finds a\nletter in the lists above	De afstand, als gegeven: vindt een letter\nin de lijsten hierboven
@@ -8680,6 +8933,7 @@ The expansion of (1+x)^n is valid only for |x|<1 (n not a positive integer)	De o
 The exponent would be %s: underflow	De exponent zou %s zijn: underflow
 The expression in the statement,\ne.g. n²+n, or a÷b+b÷a	De expressie in de bewering,\nbijv. n²+n, of a÷b+b÷a
 The expression is too large to work on	De expressie is te groot
+The expression is too long	De expressie is te lang
 The fact: both numbers	Het gegeven: beide getallen
 The facts	De feiten
 The facts are not	De gegevens zijn niet
@@ -8688,6 +8942,7 @@ The facts don't give	De gegevens geven niet
 The fewer of the two: P(X≤%d) = %s	Het kleinste aantal van de twee: P(X≤%d) = %s
 The first area is outer + inner	De eerste oppervlakte is buiten + binnen
 The first coefficient is 0	De eerste coëfficiënt is 0
+The first item is the root	Het eerste item is de wortel
 The first n on a list: not random, may not be representative	De eerste n van een lijst: niet aselect, misschien niet representatief
 The first n-1 trials hold r-1 successes, then a success	De eerste n-1 pogingen hebben r-1 successen, dan een succes
 The first one can't be done\nexactly	De eerste is niet exact\nuit te rekenen
@@ -8756,6 +9011,7 @@ The inverse undoes f: solve f(x)=the value	De inverse maakt f ongedaan: los f(x)
 The iterates grow: it diverges	De waarden groeien: het divergeert
 The kth derivative = ⑥0	De k-de afgeleide = ⑥0
 The kth term = ⑥0	De k-de term = ⑥0
+The lack of structure is the hardest part: it doesn't fit rows and columns, so relational databases don't suit	Het gebrek aan structuur is het lastigst: het past niet in rijen en kolommen, dus relationele databases voldoen niet
 The lamina's corners A, B, C, D\nin order round it	De hoekpunten A, B, C, D van de plaat,\nop volgorde rondom
 The largest angle is opposite the longest side, ⑥0	De grootste hoek ligt tegenover de langste zijde, ⑥0
 The largest part is ⑥0	Het grootste deel is ⑥0
@@ -8765,6 +9021,8 @@ The last digit of the answer comes only from the last digit put in	Het laatste c
 The last digit: 10; the last\ntwo digits: 100	Het laatste cijfer: 10; de laatste\ntwee: 100
 The last remainder that is not 0 (here %s itself) is the highest common factor	De laatste rest die niet 0 is (hier %s zelf) is de grootste gemene deler
 The last remainder that is not 0: %s	De laatste rest die niet 0 is: %s
+The last two columns are the same in every row	De laatste twee kolommen zijn in elke rij gelijk
+The last two columns differ	De laatste twee kolommen verschillen
 The laws of logs	De rekenregels voor logaritmen
 The least and greatest x	De kleinste en de grootste x
 The least angle, about to slip: F=μR	De kleinste hoek, glijdt bijna: F=μR
@@ -8813,6 +9071,7 @@ The lines and the curve enclose no region here	Lijnen en kromme sluiten hier gee
 The lines are parallel	De lijnen zijn evenwijdig
 The lines do not meet	De lijnen snijden elkaar niet
 The lines meet at	De lijnen snijden in
+The list ends: it is not there	De lijst is op: die staat er niet
 The list has no element with that number	De lijst heeft geen element met dat nummer
 The list needs two elements or more	De lijst moet twee of meer elementen hebben
 The lists (or the matrix) are not the sizes this needs	De lijsten (of de matrix) hebben niet de juiste afmetingen
@@ -8982,6 +9241,7 @@ The probability of ___ is the same each time	De kans op ___ is elke keer gelijk
 The probability of a 6 is the same every roll	De kans op een 6 is bij elke worp gelijk
 The probability of growing is the same for every seed	De kans op ontkiemen is voor elk zaadje gelijk
 The probability of success is the same every time: p = %1	De kans op succes is steeds gelijk: p = %1
+The program says how, step by step. Object-oriented: classes, with inheritance, encapsulation, polymorphism. Functional: functions applied to arguments, no changing state	Het programma zegt hoe, stap voor stap. Objectgericht: klassen, met overerving, inkapseling, polymorfie. Functioneel: functies toegepast op argumenten, geen veranderende toestand
 The pull along the ground: %s = %s N	De trekkracht langs de grond: %s = %s N
 The pull ends (its string breaks): D=0	Het trekken stopt (het koord breekt): D=0
 The pull is not more than the greatest friction	De trekkracht is niet meer dan de grootste wrijving
@@ -9017,6 +9277,7 @@ The ratio goes to 1÷4: second order, halving h divides the error by 4	De verhou
 The ratio is about %s, constant: first order convergence	De verhouding is ongeveer %s, constant: eerste-ordeconvergentie
 The ratios %s, %s go to 0: faster than first order	De verhoudingen %s, %s gaan naar 0: sneller dan eerste orde
 The ratios %s, %s go to 0: faster than first order (order about 1.62)	De verhoudingen %s, %s gaan naar 0: sneller dan eerste orde (orde ongeveer 1.62)
+The reader sends a radio signal; its energy powers a passive tag's coil; the chip sends its data back. No line of sight, many at once, can be written; dearer, privacy	De lezer zendt een radiosignaal; de energie voedt de spoel van een passieve tag; de chip stuurt de data terug. Geen zichtlijn nodig, veel tegelijk, beschrijfbaar; duurder, privacy
 The region's end	De grens van het gebied
 The region's upper end	De bovengrens van het gebied
 The regions	De gebieden
@@ -9106,6 +9367,7 @@ The series at x = ⑥0: ⑥1	De reeks bij x = ⑥0: ⑥1
 The series gives	De reeks geeft
 The sets added, less the pairs (counted twice): the missing one, %s, is %s	De verzamelingen opgeteld, min de paren (dubbel geteld): de ontbrekende, %s, is %s
 The shape it goes to: its sides	Het beeld van de figuur: de zijden
+The shortest with the same truth table	De kortste met dezelfde waarheidstabel
 The side with %s is even, the side with %s is odd	De kant met %s is even, de kant met %s is oneven
 The sign	Het teken
 The size is too small	De grootte is te klein
@@ -9343,6 +9605,8 @@ There are not that many elements to pick	Zoveel elementen zijn er niet om te tre
 There are such numbers	Zulke getallen bestaan
 There f''(x) = %s < 0, so f has its maximum: the mode	Daar is f''(x) = %s < 0, dus f heeft er het maximum: de modus
 There is %s evidence at the %s% level to suggest that %s	Er is %s bewijs op het niveau van %s% dat erop wijst dat %s
+There is a ) too many	Er is een ) te veel
+There is a bracket too many	Er is een haakje te veel
 There is a π in k or α, so the angle is in radians	Er staat π in k of α, dus de hoek is in radialen
 There is also friction, along the surface	Er is ook wrijving, langs het oppervlak
 There is no 0th root	Een 0e-machtswortel bestaat niet
@@ -9433,6 +9697,7 @@ This function works on a list	Deze functie werkt op een lijst
 This has no solution: no stationary point here	Geen oplossing: hier geen stationair punt
 This holds for every point: no single points	Dit geldt voor elk punt: geen losse punten
 This is %s, and %s=%d is not %s: what the question says is not always true	Dit is %s, en %s=%d is niet %s: wat de vraag zegt is niet altijd waar
+This is %s③%s	Dit is %s③%s
 This is a contradiction	Dit is een tegenspraak
 This is a contradiction: the list had every prime	Dit is een tegenspraak: de lijst bevatte alle priemgetallen
 This is a contradiction: x is irrational	Dit is een tegenspraak: x is irrationaal
@@ -9443,6 +9708,7 @@ This is not 0, so ⑥0 is not a factor. The remainder is ⑥1	Dit is niet 0, dus
 This is not true: they do not meet again	Dit is niet waar: ze treffen elkaar niet weer
 This is the printed form	Dit is de gedrukte vorm
 This is true: they meet again	Dit is waar: ze treffen elkaar weer
+This is ①%s③%s②: 1 when they are the same	Dit is ①%s③%s②: 1 als ze gelijk zijn
 This letter is not in it	Deze letter staat er niet in
 This list is empty	Deze lijst is leeg
 This loader can't start CG100+	Deze loader kan CG100+ niet starten
@@ -9555,6 +9821,7 @@ To: where the range ends\n(° in Degree, rad in Radian)	Tot: waar het interval e
 To=: it has no value for	Tot=: geen waarde voor
 Together they cover ⑥0 m: ⑥1t = ⑥0, t = ⑥2	Samen leggen ze ⑥0 m af: ⑥1t = ⑥0, t = ⑥2
 Together: count them as one	Samen: tel ze als één
+Token	Teken
 Told y and not x: the point\nwhere the curve has this y	Wel y, geen x: het punt\nwaar de kromme deze y heeft
 Too	Te
 Too Many Values	Te veel waarden
@@ -9565,7 +9832,9 @@ Too few terms to tell	Te weinig termen om iets te zeggen
 Too few values	Te weinig waarden
 Too large to work on	Te groot om mee te rekenen
 Too long to open here	Te lang om hier te openen
+Too many	Te veel
 Too many cases to write	Te veel gevallen om uit te schrijven
+Too many items	Te veel items
 Too many letters for two factors	Te veel letters voor twee factoren
 Too many letters: two equations find two	Te veel letters: twee vergelijkingen geven er twee
 Too many parts	Te veel delen
@@ -9643,6 +9912,7 @@ Towards the centre: weight's part-R = mv²÷r	Naar het midden: deel van het gewi
 Towards the wall is +, so B now has minus that speed	Naar de muur toe is +, dus B heeft nu min die snelheid
 Towards the wall|Away from the wall|Up|Down|At right angles to it	Naar de muur|Van de muur af|Omhoog|Omlaag|Loodrecht erop
 Trace stops on roots, turning points, intercepts, crossings and asymptotes as it passes them, and names them	Traceren stopt bij nulpunten, toppen, snijpunten met de assen, snijpunten en asymptoten, en noemt ze
+Tractable: polynomial time or better. Intractable: no polynomial time solution is known, so use a heuristic	Handelbaar: polynomiale tijd of beter. Onhandelbaar: geen oplossing in polynomiale tijd bekend, dus gebruik een heuristiek
 Trajectory	Baan
 Transformation	Transformatie
 Transformation Matrix	Transformatiematrix
@@ -9659,7 +9929,10 @@ Trapezium rule: T₁ = %s÷2×(f(%s)+f(%s)) = %s	Trapeziumregel: T₁ = %s÷2×(
 Trapezium rule: over, under	Trapeziumregel: te groot, te klein
 Trapezium rule: too big, small?	Trapeziumregel: te groot, klein?
 Trapezium: differences	Trapezium: verschillen
+Tree	Boom
 Tree Diagram	Boomdiagram
+Tree: connected, undirected, no cycles. Rooted: one node is the root	Boom: samenhangend, ongericht, zonder cycli. Geworteld: één knoop is de wortel
+Trees	Bomen
 Trial: y = ⑥0	Probeer: y = ⑥0
 Trials are repeated until the first success, and X is how many it takes	Er wordt herhaald tot het eerste succes; X is hoeveel pogingen dat kost
 Triangle ABC	Driehoek ABC
@@ -9700,6 +9973,7 @@ True value: the exact one	Echte waarde: de exacte
 True value: what it really is,\nfor Type II and the power	Echte waarde: wat het werkelijk is,\nvoor type II en het onderscheidend\nvermogen
 True whatever the letter is	Waar, wat de letter ook is
 True%s: they are three terms of %s sequence	Waar%s: het zijn drie termen van %s rij
+Truth Table	Waarheidstabel
 Try %s = 1, 2, 3, ...	Probeer %s = 1, 2, 3, ...
 Try %s=%s	Probeer %s=%s
 Try %s=%s, %s=%s	Probeer %s=%s, %s=%s
@@ -9758,6 +10032,7 @@ Two independent random samples of ___	Twee onafhankelijke aselecte steekproeven 
 Two letters in the brackets	Twee letters tussen de haakjes
 Two letters need E(X) too	Bij twee letters is ook E(X) nodig
 Two letters to find: fill in\nboth facts (the start: time 0)	Twee letters te vinden: vul beide\ngegevens in (begin: tijd 0)
+Two letters, then the distance	Twee letters, dan de afstand
 Two letters: a second equation is needed	Twee letters: er is een tweede vergelijking nodig
 Two letters: can't solve this.\nTo prove one: Show That	Twee letters: niet op te lossen.\nBewijzen: Toon aan
 Two letters: fill in E(X)	Twee letters: vul E(X) in
@@ -9774,6 +10049,7 @@ Two of the terms next to	Twee termen naast
 Two of them only	Alleen twee ervan
 Two of them: a line and a plane,\na point and a line	Twee ervan: een lijn en een\nvlak, een punt en een lijn
 Two of these rows (a parabola:\none). x²/a²+y²/b²=1:\na, b go with x, y	Twee van deze rijen (parabool:\néén). x²/a²+y²/b²=1:\na, b horen bij x, y
+Two operators together	Twee operatoren naast elkaar
 Two or three of Sxx, Syy, Sxy,\nthe line, RSS and r	Twee of drie van Sxx, Syy, Sxy,\nde lijn, RSS en r
 Two places need different multiples: never	Twee plaatsen vragen verschillende veelvouden: nooit
 Two places: only with d²y/dx²	Twee plaatsen: alleen met d²y/dx²
@@ -9786,6 +10062,7 @@ Two real roots	Twee reële wortels
 Two rows or more	Twee rijen of meer
 Two sides equal: isosceles	Twee zijden gelijk: gelijkbenig
 Two sides the same length	Twee zijden even lang
+Two signs next to each other	Twee tekens naast elkaar
 Two spheres. Line of centres:\nalong \x7f\x50, or choose along j	Twee bollen. Lijn door de centra:\nlangs \x7f\x50, of kies langs j
 Two statements give two equations in μ and σ	Twee gegevens geven twee vergelijkingen in μ en σ
 Two strings, A above C	Twee koorden, A boven C
@@ -9820,6 +10097,7 @@ Type a word to search	Typ een woord om te zoeken
 Type a y= function first	Typ eerst een functie y=
 Type an Equation	Een vergelijking typen
 Type an equation and press EXE: x^2-5x+6=0 gives {2,3}	Typ een vergelijking en druk op EXE: x^2-5x+6=0 geeft {2,3}
+Type both expressions	Typ beide expressies
 Type both values: (2,2.6)	Typ beide waarden: (2,2.6)
 Type both with < or >	Typ beide met < of >
 Type each point as (x,y)	Typ elk punt als (x,y)
@@ -9837,9 +10115,11 @@ Type r with ALPHA 6	Typ r met ALPHA 6
 Type the curve as printed	Typ de kromme zoals gedrukt
 Type the curve without y	Typ de kromme zonder y
 Type the data, or n and its\nmean and SD (or its sums)	Typ de gegevens, of n en het\ngemiddelde en de st.afw. (of sommen)
+Type the expression	Typ de expressie
 Type the first 12 digits	Typ de eerste 12 cijfers
 Type the first 9 digits	Typ de eerste 9 cijfers
 Type the inequality by itself, then EXE	Typ alleen de ongelijkheid, dan EXE
+Type the keys	Typ de sleutels
 Type the letter to find	Typ de letter die u zoekt
 Type the line as printed	Typ de lijn zoals gedrukt
 Type the list	Typ de lijst
@@ -9849,6 +10129,7 @@ Type the stratum sizes	Typ de omvang van de strata
 Type two equations	Typ twee vergelijkingen
 Type up to 6 terms	Typ hooguit 6 termen
 Type x in terms of Y: x	Typ x uitgedrukt in Y: x
+Type × before a bracket	Typ × voor een haakje
 Type: as the question says	Soort: zoals de vraag zegt
 Typed In	Getypt in
 Typed are	Getypt zijn
@@ -9891,6 +10172,7 @@ Under the curve: two angles	Onder de kromme: twee hoeken
 Under-damped	Zwak gedempt
 Underflow: too small for %d exponent bits	Underflow: te klein voor %d exponentbits
 Underline	Onderstreept
+Undirected	Ongericht
 Undo	Ongedaan maken
 Undo ln	Werk ln weg
 Undo the coding on each: median of %s = %s, IQR of %s = %s	Maak de codering ongedaan: mediaan van %s = %s, kwartielafstand van %s = %s
@@ -10029,6 +10311,7 @@ Valid while	Geldig zolang
 Valid: it is inside	Geldig: het ligt erbinnen
 Value	Waarde
 Value %d of the letter	Waarde %d van de letter
+Value %s	Waarde %s
 Value - %s	Waarde - %s
 Value at %s=	Waarde bij %s=
 Value at t	Waarde op t
@@ -10037,6 +10320,7 @@ Value at time	Waarde op tijd
 Value at x	Waarde bij x
 Value at: a number	Waarde bij: een getal
 Value at: y there, with the\nstart values filled in	Waarde bij: y daar, met de\nbeginwaarden ingevuld
+Value of an RPN	Waarde van een RPN
 Value today	Huidige waarde
 Value unchanged: %s	Waarde onveranderd: %s
 Value-%s:	Waarde-%s:
@@ -10077,11 +10361,14 @@ Vector and line: the angle	Vector en lijn: de hoek
 Vector and plane: the angle	Vector en vlak: de hoek
 Vector u (with a letter)	Vector u (met een letter)
 Vector: (2,-1,3), for a line its\ndirection	Vector: (2,-1,3), bij een lijn de\nrichting
+Vector: scales with no loss of quality, usually smaller, objects edited one by one. Bitmap: right for photos	Vector: schaalt zonder kwaliteitsverlies, meestal kleiner, objecten los te bewerken. Bitmap: goed voor foto's
+Vectors	Vectoren
 Vectors A, B, C	Vectoren A, B, C
 Vectors A, B, C, D	Vectoren A, B, C, D
 Vectors AB and AC	Vectoren AB en AC
 Vectors AB and BC	Vectoren AB en BC
 Vectors in a and b	Vectoren in a en b
+Vectors, Dot Product	Vectoren, inproduct
 Vectors: Points A, B, C	Vectoren: punten A, B, C
 Velocities after	Snelheidsvectoren erna
 Velocities perpendicular to the line of centres do not change	Snelheden loodrecht op de lijn door de centra veranderen niet
@@ -10114,6 +10401,8 @@ Vertically: T cos θ = mg	Verticaal: T cos θ = mg
 Vertically: up = down	Verticaal: omhoog = omlaag
 Very fast: ratio near 0	Heel snel: verhouding bijna 0
 Very weak	Zeer zwakke
+Visit	Bezoek
+Visited	Bezocht
 Volume about x-axis	Inhoud om de x-as
 Volume about y-axis	Inhoud om de y-as
 Volume and moment	Volume en moment
@@ -10122,8 +10411,10 @@ Volume at start: the liquid\nin the tank when T=0	Beginvolume: de vloeistof\nin 
 Volume at time T	Volume op tijdstip T
 Volume of revolution	Omwentelingsvolume
 Volume scale factor ⑥0	Volumefactor ⑥0
+Volume: too big for one server. Velocity: streams in and must be answered fast. Variety: structured, unstructured, text, video	Volume: te groot voor één server. Velocity: stroomt binnen en vraagt snel antwoord. Variety: gestructureerd, ongestructureerd, tekst, video
 Von Klitzing constant	Constante van Von Klitzing
 Von Klitzing constant (1990)	Constante van Von Klitzing (1990)
+Von Neumann: one memory and bus for instructions and data. Harvard: separate ones, so both are fetched at once, may differ in word length, and a program can't be overwritten; used in embedded systems and signal processors	Von Neumann: één geheugen en bus voor instructies en data. Harvard: gescheiden, dus beide tegelijk op te halen, mogen in woordlengte verschillen, en een programma kan niet worden overschreven; in embedded systemen en signaalprocessors
 W = the total	W = het totaal
 W is the smaller: W = %s	W is de kleinste: W = %s
 W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W is geheel, dus tel 0.5 op: z = (%s+0.5-%s)÷√%s = %s
@@ -10207,6 +10498,7 @@ When the %s is as asked	Als %s is zoals gevraagd
 When the i part is that	Als de i-component dat is
 When the j part is that	Als de j-component dat is
 When the string goes slack	Wanneer het koord slap wordt
+When the table gets full: rehash. Make a larger table, a new hash function, and put every key in again	Als de tabel vol raakt: rehashen. Maak een grotere tabel, een nieuwe hashfunctie, en zet elke sleutel er opnieuw in
 When the two models are equal	Wanneer de twee modellen gelijk zijn
 When there is no data: the rank\nsum of the smaller sample; or\nhow many are above	Zonder gegevens: de rangsom van de\nkleinste steekproef; of hoeveel er\nboven liggen
 When to Use	Wanneer te gebruiken
@@ -10327,6 +10619,7 @@ Wilcoxon tables: n from 5 to 50	Wilcoxon-tabellen: n van 5 tot 50
 Wilcoxon test	Wilcoxontoets
 Window	Venster
 With %s %s:	Met %s %s:
+With %s: 1 is %d, 2 is %d	Met %s: 1 is %d, 2 is %d
 With %s>0 it is wrong: %s would be	Met %s>0 klopt het niet: %s zou zijn
 With Across and Up, leave t,\nR, H and V empty: all are found	Met Horizontaal en Verticaal: laat t,\nR, H en V leeg, alles wordt gevonden
 With Letters	Met letters
@@ -10495,6 +10788,7 @@ Yes: A and B meet again	Ja: A en B treffen elkaar weer
 Yes: it can reach that far	Ja: zo ver kan het komen
 Yes: n = %s is large, so by the Central Limit Theorem the sample mean is nearly Normal, whatever the population is.	Ja: n = %s is groot, dus volgens de centrale limietstelling is het steekproefgemiddelde bijna normaal verdeeld, wat de populatie ook is.
 Yes: the population of ___ is Normal%s.	Ja: de populatie van ___ is normaal verdeeld%s.
+Yes: they are equal	Ja: ze zijn gelijk
 You divided by zero	Er is door nul gedeeld
 Your Own	Eigen
 Your Own File	Eigen bestand
@@ -10509,6 +10803,7 @@ Zoom Box: the other corner	Zoomkader: de andere hoek
 Zoom box	Zoomkader
 Zoom in	Inzoomen
 Zoom out	Uitzoomen
+[ ]: visited, its distance is final. 8(B): 8, coming from B. Next is always the unvisited node with the smallest distance	[ ]: bezocht, de afstand staat vast. 8(B): 8, komend van B. De volgende is altijd de onbezochte knoop met de kleinste afstand
 [%s] = LT①-1③   (speed)	[%s] = LT①-1③   (snelheid)
 [%s] from %s to %s	[%s] van %s tot %s
 [.]: a space between two words	[.]: een spatie tussen twee woorden
@@ -10566,7 +10861,9 @@ a U shape, lowest at (0, 1), the y-axis its mirror line	een U-vorm, laagst in (0
 a and b are the same log	a en b zijn dezelfde log
 a and d	a en d
 a below b	a kleiner dan b
+a comma between numbers: 3,4,+	een komma tussen getallen: 3,4,+
 a contradiction, so the assumption is false	tegenspraak, dus de aanname is onwaar
+a convex combination	een convexe combinatie
 a corner	een hoekpunt
 a cubic or quartic	derde- of vierdegraads
 a f(x+c)+d with c	a f(x+c)+d met c
@@ -10683,6 +10980,7 @@ an association	een verband
 an equation	een vergelijking
 an expression	een expressie
 an infinite end	een oneindige grens
+and + - × ÷ ^ only	en alleen + - × ÷ ^
 and 0 after that	en daarna 0
 and My files: your own notes and PDFs	en My files: uw eigen notities en pdf's
 and Sum Sₙ	en Som Sₙ
@@ -10704,6 +11002,7 @@ and on the surface: ⑥0 = 0	en op het oppervlak: ⑥0 = 0
 and r² = %s is %s, so the estimate is %s.	en r² = %s is %s, dus de schatting is %s.
 and sin ⑥1 = 2 sin ⑥0 cos ⑥0	en sin ⑥1 = 2 sin ⑥0 cos ⑥0
 and so on: it closes on where they meet	enzovoort: het nadert hun snijpunt
+and some have none	en andere niet
 and the resistance: -⑥0v	en de weerstand: -⑥0v
 and the values asked: x = %s	en de gevraagde waarden: x = %s
 and the x the question gives	en de x die de vraag geeft
@@ -10739,6 +11038,7 @@ are the terms	zijn de termen
 area	oppervlakte
 area of the segment, between the chord and the arc	oppervlakte van het segment, tussen koorde en boog
 arg of the centre = ⑥0	arg van het middelpunt = ⑥0
+array item, hash table	array-item, hashtabel
 as ___ increases, ___ decreases	als ___ toeneemt, neemt ___ af
 as ___ increases, ___ increases	als ___ toeneemt, neemt ___ toe
 as the derivative of %s	als afgeleide van %s
@@ -10750,6 +11050,7 @@ at height	op hoogte
 at least 1)	minstens 1)
 at most	maximaal
 at one point	in één punt
+at the end	aan het eind
 at: a point like (4,0)	bij: een punt zoals (4,0)
 at: like y=0 (meets the x-axis),\nT=2, or a point (4,0)	bij: zoals y=0 (snijdt de x-as),\nT=2, of een punt (4,0)
 ax+by: the other side of an\nequation to solve in whole\nnumbers	ax+by: de andere kant van een\nvergelijking op te lossen in\ngehele getallen
@@ -10771,6 +11072,7 @@ bc and ad are integers and ad≠0, so x is rational	bc en ad zijn geheel en ad�
 bc-ad and bd are integers and bd≠0, so x is rational	bc-ad en bd zijn geheel en bd≠0, dus x is rationaal
 before	voor
 before - after = ⑥0 = ⑥1	voor - na = ⑥0 = ⑥1
+before a )	voor een )
 before the start (t<0)	voor het begin (t<0)
 below AB	onder AB
 below the horizontal by	onder de horizontaal met
@@ -10779,13 +11081,17 @@ below, e.g. (x+1)/(x²-4)	in de noemer, bijv. (x+1)/(x²-4)
 between -1 and 1	tussen -1 en 1
 between 0 and 1 fits	tussen 0 en 1 past
 between ___ and ___ (the two things in the table)	tussen ___ en ___ (de twee dingen in de tabel)
+between two values	tussen twee waarden
 between, or n and s²	komma's, of n en s²
 biased if the list has a pattern	vertekend als de lijst een patroon heeft
+binary search, tree search	binair zoeken, in een boom
 binomtest needs x, n, p, level and H1	binomtest vraagt x, n, p, het niveau en H1
 binterm((ax^m+bx^k)^n, power of x[, coefficient])	binterm((ax^m+bx^k)^n, macht van x[, coëfficiënt])
+both 0 or more	beide 0 of meer
 both pairs parallel	beide paren evenwijdig
 both pairs parallel, sides equal	beide paren evenwijdig, zijden gelijk
 bracket	haakjes
+bubble sort, 2 nested loops	bubblesort, 2 geneste lussen
 but	maar
 but e*a = ⑥0 is not a	maar e*a = ⑥0 is niet a
 but no sum is equal to it	maar geen is eraan gelijk
@@ -10823,8 +11129,11 @@ coefficient	coëfficiënt
 coefficient of friction; 0: smooth	wrijvingscoëfficiënt; 0: glad
 coefficient of restitution, 0 to 1	restitutiecoëfficiënt, 0 tot 1
 coefficient of x²	coëfficiënt van x²
+collision: %d is full, the next free place is %d	botsing: %d is vol, de volgende vrije plaats is %d
+collision: added to the list at %d	botsing: toegevoegd aan de lijst bij %d
 comes down	daalt
 command	opdracht
+commas between	met komma's ertussen
 compose(outer g, inner f)	compose(buitenste g, binnenste f)
 concentration of nitrate	nitraatconcentratie
 consistent with the data coming from a Normal distribution	past bij gegevens uit een normale verdeling
@@ -10960,6 +11269,7 @@ e, A and B	e, A en B
 e, B and C	e, B en C
 e, the wall	e, de muur
 e.g. (1/2)^r cos(rθ)	bijv. (1/2)^r cos(rθ)
+e.g. 3,-1,2 (at most 8)	bijv. 3,-1,2 (hoogstens 8)
 e.g. 72,101,108 (at most 40)	bijv. 72,101,108 (hoogstens 40)
 e.g. cos(x)^N	bijv. cos(x)^N
 e.g. p=2, q=-1 for (2x-1)	bijv. p=2, q=-1 voor (2x-1)
@@ -11183,6 +11493,7 @@ has a mean (Poisson)	heeft een gemiddelde (Poisson)
 height and mass	lengte en massa
 height gained; - if it goes down	gewonnen hoogte; - als het omlaag gaat
 higher and lower: a saddle point	hoger en lager: een zadelpunt
+higher: Low=Mid+1	hoger: Laag=Mid+1
 highest at (0, 1), the y-axis its mirror line, asymptote y=0	hoogst in (0, 1), de y-as is symmetrieas, asymptoot y=0
 highest power (1 to 8)	hoogste macht (1 tot 8)
 horizontal (empty: 0)	horizontaal (leeg: 0)
@@ -11203,6 +11514,7 @@ in N: like (N+1)³-N³	in N: zoals (N+1)³-N³
 in R: like R(R+1)	in R: zoals R(R+1)
 in X and Y	in X en Y
 in Z; W stands for z*	in Z; W staat voor z*
+in a table	in een tabel
 in base	in grondtal
 in degrees, at	in graden, bij
 in denary	decimaal
@@ -11211,6 +11523,7 @@ in radians, at	in radialen, bij
 in row %d	in rij %d
 in the middle is I	in het midden is I
 in the population, between ___ and ___	in de populatie, tussen ___ en ___
+in the table	in de tabel
 in this list first	eerst in deze lijst
 in to find the rest)	dan in om de rest te vinden)
 in {System}; search finds them by name	in {Systeem}; zoeken vindt ze op naam
@@ -11347,6 +11660,7 @@ line v = %s	lijn v = %s
 linear correlation	lineaire correlatie
 linear in a and d	lineair in a en d
 linear in the letters	lineair in de letters
+linear search, tree traversal	lineair zoeken, boom doorlopen
 linmodel(1: y=ax^n or 2: y=ab^x, (x,y), (x,y))	linmodel(1: y=ax^n of 2: y=ab^x, (x,y), (x,y))
 list	lijst
 ln and log of a negative number are not real	ln en log van een negatief getal zijn niet reëel
@@ -11360,10 +11674,12 @@ log of a product: add. Of a quotient: subtract	log van een product: optellen. Va
 log of zero or a negative number	log van nul of een negatief getal
 log(⑥0) = 1, base ⑥1	log(⑥0) = 1, grondtal ⑥1
 long. Rename it on a computer	lang. Hernoem het op een computer
+look at %s	kijk naar %s
 lost = ⑥0	verlies = ⑥0
 low (below 0.05)	laag (onder 0.05)
 low, so not reliable	laag, dus niet betrouwbaar
 lower	onder
+lower: High=Mid-1	lager: Hoog=Mid-1
 m = ⑥0 (twice)	m = ⑥0 (twee keer)
 m is negative: check the values	m is negatief: controleer de waarden
 m or its weight: not both	m of het gewicht: niet beide
@@ -11432,6 +11748,7 @@ n = ⑥0: sum = ⑥1	n = ⑥0: som = ⑥1
 n and the sums, or the data	n en de sommen, of de gegevens
 n equilateral triangle	gelijkzijdige driehoek
 n from: a whole number	n van: een geheel getal
+n full adders in a row, each carry out into the next carry in, add two n-bit numbers	n volledige optellers op rij, elke uitgaande overdracht gaat in de volgende, tellen twee n-bitgetallen op
 n is at right angles to the plane, so sin θ goes with the dot product	n staat loodrecht op het vlak, dus sin θ hoort bij het inproduct
 n is in CATALOG > Recursion	n staat in CATALOG > Recursie
 n is large and p is small, so Poisson is a good model too	n is groot en p is klein, dus Poisson is ook een goed model
@@ -11515,6 +11832,7 @@ none (a corner), %s	geen (een knik), %s
 none: no x is rare enough	geen: geen enkele x is zeldzaam genoeg
 not	niet
 not Normal, n large	niet normaal, n groot
+not a convex combination	geen convexe combinatie
 not a group	geen groep
 not a list in brackets	geen lijst tussen haakjes
 not a picture file	geen afbeeldingsbestand
@@ -11530,11 +11848,13 @@ not equal, so not independent	niet gelijk, dus niet onafhankelijk
 not found	niet gevonden
 not in	niet in
 not independent	niet onafhankelijk
+not letters	geen letters
 not low (above 0.05)	niet laag (boven 0.05)
 not random; the interviewer may bring bias	niet aselect; de interviewer kan vertekenen
 not reliable	niet betrouwbaar
 not suitable	niet geschikt
 not the difference between two terms	niet het verschil tussen twee termen
+not there	staat er niet
 not valid there	daar niet geldig
 not very close to 1	niet heel dicht bij 1
 not very close to 1, so only moderately reliable	niet heel dicht bij 1, dus maar matig betrouwbaar
@@ -11550,6 +11870,7 @@ nth derivative: the formula to\nprove, in N (ALPHA 8) and x	n-de afgeleide: de f
 nth term doesn't fit	De n-de term past niet
 nth term: n: whole numbers	n-de term: n: gehele getallen
 nth term: the formula to	n-de term: de formule om te
+number is left on the stack	getal blijft op de stapel
 number of terms, or the term's number (2 for the 2nd term)	aantal termen, of het rangnummer (2 voor de 2e term)
 number term	constante term
 numbers	getallen
@@ -11561,6 +11882,7 @@ one at angle ⑥0, one at ⑥1	één onder hoek ⑥0, één onder ⑥1
 one doesn't affect the next	de een beïnvloedt de volgende niet
 one entry per command	één invoer per opdracht
 one is a multiple of the other, so the ratios are equal	de een is een veelvoud van de ander, dus de verhoudingen zijn gelijk
+one is negative	één is negatief
 one item, times it	één ding, vermenigvuldigd
 one sample t	t één steekproef
 one variance (χ²)	één variantie (χ²)
@@ -11571,11 +11893,13 @@ open() reads and writes your own files. The os module lists, renames and deletes
 or %s=180°C-%s=%s°C (two triangles)	of %s=180°C-%s=%s°C (twee driehoeken)
 or A and B swapped	of A en B verwisseld
 or Z=3 (a contour)	of Z=3 (een hoogtelijn)
+or choose ASCII Codes for words	of kies Som van ASCII voor woorden
 or dy/dx: in x and Y (ALPHA -)	of dy/dx: in x en Y (ALPHA -)
 or gradient	of helling
 or has letters the calculator	of met letters die de rekenmachine
 or its y values	of de y-waarden zelf
 or mean	of gemiddelde
+or one at the start	of een aan het begin
 or ordinates	of y-waarden
 or parabola	of parabool
 or polar r	of polaire r
@@ -11637,10 +11961,12 @@ page table cut short	paginatabel afgekapt
 parallel to the %s-axis, scale factor %s	evenwijdig aan de %s-as, factor %s
 paramdiff(x in T, y in T[, at])	paramdiff(x in T, y in T[, bij])
 parea(x in T, y in T, from, to)	parea(x in T, y in T, van, tot)
+part is left	er blijft een deel over
 pdf	dichtheid
 pdf f(x), cdf F(x)	Dichtheid f(x), verdeling F(x)
 percentage of the chemical	percentage van de stof
 period: time for one oscillation	trillingstijd: tijd van één trilling
+place %d holds %s	plaats %d bevat %s
 place and distance	plaats en afstand
 places	decimalen
 plane 2	vlak 2
@@ -11977,6 +12303,7 @@ the number of terms	het aantal termen
 the number on top of the Σ	het getal boven de Σ
 the number under the Σ (empty: 1)	het getal onder de Σ (leeg: 1)
 the one given to find k	de gegeven coëfficiënt om k te vinden
+the ones above have two each	die erboven hebben er elk al twee
 the origin	de oorsprong
 the other side	de andere zijde
 the other side: like 8	de andere zijde: zoals 8
@@ -11999,6 +12326,7 @@ the right end: like 2	het rechtereind: zoals 2
 the same as (MN)\xe5\xca above	gelijk aan (MN)\xe5\xca hierboven
 the same as Auto Power Off	gelijk aan Autom uitzetten
 the same equation	dezelfde vergelijking
+the same number of parts	evenveel kentallen
 the same: true for n=1	gelijk: waar voor n=1
 the series	de reeks
 the side opposite the angle wanted	de zijde tegenover de gevraagde hoek
@@ -12073,6 +12401,7 @@ translation of ⑥0 to the left (x - ⑥0)	verschuiving ⑥0 naar links (x - ⑥
 translation of ⑥0 to the right (x + ⑥0)	verschuiving ⑥0 naar rechts (x + ⑥0)
 translation of ⑥0 up (y + ⑥0)	verschuiving ⑥0 omhoog (y + ⑥0)
 trap(f, from, to, strips); {y values}: strips one fewer	trap(f, van, tot, stroken); {y-waarden}: één strook minder
+travelling salesman, brute force	handelsreiziger, brute kracht
 trend may not go on	trend kan ophouden
 trials: like 25	pogingen: zoals 25
 trigexact(cos x=5/6): sin, cos or tan of an acute x	trigexact(cos x=5/6): sin, cos of tan van een scherpe x
@@ -12080,6 +12409,7 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): zijden
 turning point	top
 two commas together	twee komma's naast elkaar
 two different real roots	twee verschillende reële wortels
+two letters, then the distance	twee letters, dan de afstand
 two pieces, asymptotes x=0 and y=0	twee takken, asymptoten x=0 en y=0
 two pieces, asymptotes x=0, y=1 and y=-1	twee takken, asymptoten x=0, y=1 en y=-1
 two variances (F)	twee varianties (F)
@@ -12091,6 +12421,7 @@ typed with Y: like xY/(4-x²)	getypt met Y: zoals xY/(4-x²)
 typed with Y: like x²+xY+Y²=7	getypt met Y: zoals x²+xY+Y²=7
 t④x③ goes with p④x③: the binomial expansion of (⑥0+⑥1t)④⑥2③	t④x③ hoort bij p④x③: de binomiale ontwikkeling van (⑥0+⑥1t)④⑥2③
 u = ⑥0 rejected (⑥1 > 0)	u = ⑥0 verworpen (⑥1 > 0)
+u and v need	u en v hebben nodig:
 u differentiated r times	u r keer gedifferentieerd
 u has a number that is not 0: it can't be 0	u heeft een getal dat niet 0 is: het kan niet 0 zijn
 u has no value at a limit	u heeft bij een grens geen waarde
@@ -12102,6 +12433,8 @@ u, v: y is u×v. The power of\nx is best as v:\nu=e^(3x), v=x²	u, v: y is u×v.
 u1: the first term	u1: de eerste term
 u: e\xe5\xca..., sin, cos, ln or 1/(ax+b),\nor give n a number	u: e\xe5\xca..., sin, cos, ln of 1/(ax+b),\nof geef n een getal
 u: its parts with a letter,\ne.g. x=2, y=K (ALPHA K)	u: componenten met een letter,\nbijv. x=2, y=K (ALPHA K)
+u: its parts with commas	u: de kentallen met komma's
+u: numbers with commas	u: getallen met komma's
 u: the part to differentiate\n(empty: chosen for you)	u: het deel om te differentiëren\n(leeg: automatisch gekozen)
 u: the start velocity	u: de beginsnelheid
 u: the substitution given,\ne.g. x²+1	u: de gegeven substitutie,\nbijv. x²+1
@@ -12125,6 +12458,7 @@ uₙ oscillates	uₙ slingert
 uₙ oscillates and diverges	uₙ slingert en divergeert
 uₙ typed as U (ALPHA 1)	uₙ typt u als U (ALPHA 1)
 uₙ: CATALOG > Recursion	uₙ: CATALOG > Recursie
+u④v = 0: at right angles	u④v = 0: loodrecht
 v (velocity)	v (snelheid)
 v = \x070, speed = ⑥0	v = \x070, grootte = ⑥0
 v = ku, a place at a time	v = ku, plaats voor plaats
@@ -12135,6 +12469,8 @@ v then	v dan
 v there	v daar
 v%d: %s and %s give the same λ:	v%d: %s en %s geven dezelfde λ:
 v: 0 when it is let go	v: 0 bij het loslaten
+v: its parts with commas	v: de kentallen met komma's
+v: numbers with commas	v: getallen met komma's
 v: the vector u is parallel to	v: de vector waaraan u evenwijdig is
 v=\xb1%s m/s up; still %s m/s across	v=\xb1%s m/s omhoog; nog steeds %s m/s horizontaal
 v=ds/dt: differentiate	v=ds/dt: differentiëren
@@ -12210,11 +12546,13 @@ wind and spin; the ball is a particle, so	wind en draaiing; de bal is een puntma
 with	met
 with a	met a
 with a letter like K	met een letter zoals K
+with commas: 27,18,29	met komma's: 27,18,29
 with commas: 7,3,9,1	met komma's: 7,3,9,1
 with numbers	met getallen
 with sin cos tan of kx	met sin cos tan van kx
 with u	met u
 with w = ⑥0	met w = ⑥0
+without two numbers before it	zonder twee getallen ervoor
 words (e.g. %s):	van de vraag (bijv. %s):
 work done by a driving force, such as an engine	arbeid van een aandrijfkracht, zoals een motor
 working hours	werkende uren
