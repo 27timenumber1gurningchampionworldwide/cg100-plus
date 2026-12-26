@@ -444,6 +444,14 @@ CASES = [
  ('Rate Equation', 'Concentration of A=0.200; Order for A=2; New rate=4.00', {'New concentration of A': '0.400 mol dm-3'}, dict(miss='Order for A=2; New rate=4.00')),
  ('Calorimetry q=mcDT', 'or its volume=0.025; Change=6.0', {}, dict(work=['Check the unit: or its volume=0.025 cm3. Is it in dm3'])),
  ('Arrhenius Equation', 'Rate constant k=1.20e5; Arrhenius constant A=3.00e11; Activation energy Ea=52000', {}, dict(work=['Check the unit: Activation', 'Is it in J mol-1?'])),
+ # --- 2.1, wrong answers and refusals mended. True masses for the precise Mr: 1H 1.00782503, 12C 12, 14N 14.0030740, 16O 15.9949146 (AME tables), added up
+ # by a script of their own. Figures: "work" has the unit behind the number, so that a 0 too many fails (an answer is compared as a number)
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.0100', {'Volume of gas': '0.240 dm3'}, dict(work=['=0.24=0.240 dm3'], zero='Moles of gas', miss='Mr of gas=44.0', bad='Moles=-0.0100')),
+ ('Gas Volume (24 dm3)', 'Moles of gas=1.25', {'Volume of gas': '30.0 dm3'}, dict(work=['=30=30.0 dm3'])),
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.55', {'Volume of gas': '13 dm3'}, dict(work=['=13.2=13 dm3', '(13.2)'])),       # two figures given
+ ('Gas Volume (24 dm3)', 'Mass of gas=8.80; Mr of gas=CO2', {'Moles of gas': '0.200 mol', 'Volume of gas': '4.80 dm3'}, dict(work=['=4.8=4.80 dm3'], unit='Mass of gas=0.00880 kg; Mr of gas=44.0')),
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.0500; Volume of 1 mol=24.5', {'Volume of gas': '1.23 dm3'}, dict(work=['=1.225=1.23 dm3'])),
+ ('Gas Volume (24 dm3)', 'Volume of gas=480 cm3', {'Moles of gas': '0.0200 mol'}, dict(work=['=0.0200 mol'])),
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',
