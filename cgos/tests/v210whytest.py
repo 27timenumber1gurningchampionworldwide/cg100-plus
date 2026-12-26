@@ -74,5 +74,5 @@ check('DOWN at the last line stays', last(Q + '{OK}{DOWN}{DOWN}{DOWN}')[3] == do
 check('UP goes back', last(Q + '{OK}{DOWN}{UP}')[3] == lit[3])
 v = last(Q, vanilla=True)
 check('the + off: no such words', 'Why' not in v[1], v[1])
-print('%d of %d ok' % (good, total))
+print('passed %d of %d' % (good, total))
 sys.exit(good != total)

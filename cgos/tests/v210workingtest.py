@@ -32,6 +32,6 @@ def main():
                 for i in range(max(len(want), len(got))):
                     w, g = want[i] if i < len(want) else '-', got[i] if i < len(got) else '-'
                     if norm(w) != norm(g): print('     want %s\n     got  %s' % (w, g))
-    print('%d of %d ok' % (good, len(jobs)))
+    print('passed %d of %d' % (good, len(jobs)))
     return good != len(jobs)
 if __name__ == '__main__': sys.exit(main())

@@ -7,6 +7,7 @@ import os, random, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '.')
+sys.path.append(os.path.expanduser('~/dev/cg100/venv/lib/python3.12/site-packages'))
 import sympy as sp
 from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication
 from v210worklib import run, readable
@@ -307,7 +308,7 @@ def main():
     for i, w in sorted(bad.items()):
         print('FAIL %s\n     %s\n     %s' % (J[i][1] if i >= 0 else '', w, ' | '.join(res[i][1]) if i >= 0 else ''))
     print('%d lines checked, %d of them by cas_verify' % (lines, yes))
-    print('%d of %d ok' % (len(J) - len(bad), len(J)))
+    print('passed %d of %d' % (len(J) - len(bad), len(J)))
     return bool(bad)
 def ans_ascii(a):
     a = re.sub('[⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '^(' + ''.join(str('⁰¹²³⁴⁵⁶⁷⁸⁹'.index(c)) for c in m.group()) + ')', a)
