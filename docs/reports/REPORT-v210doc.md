@@ -46,7 +46,7 @@ The ideas are Kin1009's and good: maths templates inside a page, pictures and ca
 - Calculate's TOOLS has one row more. The 24 recorded screens of opt1test with that menu open have a shorter scroll bar; without the part they are the same as main's, pixel for pixel.
 - My files' TOOLS has New Document as a fourth row: two recorded pictures, one list.
 - latetest found that the name box kept a pointer into the part after it had gone. It forgets now (`popup_filename_done`).
-- partstest looked up gint's memory table by a name that a text table has too: it takes the right one.
+- partstest looked up gint's memory table by a name that a text table has too, and read past its end: it takes the right one, all of it and no more.
 - sizes.txt: 43 KB for the new part, about 2 KB in the core.
 
 ## Not done
