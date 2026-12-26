@@ -27,8 +27,8 @@ if need:
 A.build()
 def sym(n):
     try: return A.sym(n, ELF)
-    except KeyError: return next(v for k, v in A._sym[ELF].items() if k.startswith(n + '.'))       # (link-time optimised: name.lto_priv.0)
-FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP'}
+    except KeyError: return next(v for k, v in sorted(A._sym[ELF].items(), key=lambda x: 'lto_priv' not in x[0]) if k.startswith(n + '.'))       # (link-time optimised: name.lto_priv.0)
+FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP', 'units': 'CGUNITS.CGP'}
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     h = re.sub(r'/\*.*?\*/', '', open(os.path.join(CG, 'src', 'settings.h')).read(), flags=re.S)
     return re.findall(r'SI_\w+', re.search(r'enum \{([^}]*SI_ANGLE.*?)\}', h, re.S).group(1)).index(n)
@@ -65,8 +65,9 @@ OPEN = {'python': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],
         'gcse': ['poke=%x:02' % (sym('set_v') + setting('SI_SUBJ') + 6)] + word('TAGGED') + ['press=OK', 'wait=2500'],       # (GCSE Maths is taken, with AQA)
         'cs': word('TURING') + ['press=OK', 'wait=2500'],
         'disc': word('KRUSKAL') + ['press=OK', 'wait=2500'],
-        'apps': ['press=COMMA', 'wait=2500']}
-PACK = {'python': 'pyplus', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'apps': 'apps'}
+        'apps': ['press=COMMA', 'wait=2500'],
+        'units': ['press=1', 'wait=1500', 'press=SHIFT', 'wait=600', 'press=VARIABLE', 'wait=1500']}
+PACK = {'python': 'pyplus', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'apps': 'apps', 'units': 'units'}
 DONE = ['peek=%x:4' % sym('late_%s_done' % n) for n, _ in packs]
 WHYS = ['peek=%x:%d' % (sym('part_failed'), len(packs))]
 def peeks(o): return [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
@@ -120,7 +121,7 @@ def run_other(name, which):
 for a in ((), (False,), (True, False), (False, False)): state(*a)
 names = ['there', 'missing', 'other', 'damaged'] + ([] if GIAC else ['short', 'empty'])
 jobs = [('py', n, p, 'right') for n in names for p in ((1,) if GIAC and n != 'there' else (1, 0))] + [('py', 'there', p, 'wrong') for p in (1, 0)]
-jobs += [('of', n, w) for n in names for w in ('maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'apps') if n != 'missing']
+jobs += [('of', n, w) for n in names for w in ('maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'apps', 'units') if n != 'missing']
 ex = ThreadPoolExecutor(int(os.environ.get('CG_PARTS_JOBS', '4')))
 for job, (v, o) in zip(jobs, ex.map(lambda a: (run_python if a[0] == 'py' else run_other)(*a[1:]), jobs)):
     kind, name, arg, *script = job
@@ -210,7 +211,7 @@ check('one after the other: each opens, closing what it needs the memory of', le
 #--- no memory: what is open and not in use is closed; too little even then is said, and all goes on once there is memory again
 o = A.drv('load=' + state(), 'peek=%x:64' % sym('arenas'))
 ptrs = struct.unpack('>16I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', o, re.M).group(1).replace(' ', '')))
-ptrs = [p for p in ptrs if p]
+ptrs = [p for p in ptrs if not p & 3 and p >> 24 in (0x08, 0x8c)]        # (the table is shorter than 16: what lies after it is no address)
 o = A.drv('load=' + state(), *['peek=%x:20' % p for p in ptrs])
 arenas = [struct.unpack('>5I', bytes.fromhex(x.replace(' ', ''))) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
 o = A.drv('load=' + state(), *['peek=%x:4' % a[4] for a in arenas])

@@ -170,7 +170,7 @@ static char const *name_of(uint16_t c, char *t, int size)
 /* a unit in words: "km/h", "kg m^2/s^3" is [kg][m]2/[s]3 */
 static void ut_name(unit_t const *u, char *t, int size)
 {
-    int n = 0, below = 0;
+    int n = 0;
     t[0] = 0;
     for(int pass = 0; pass < 2; pass++)
         for(int i = 0; i < u->n; i++) {
@@ -178,7 +178,6 @@ static void ut_name(unit_t const *u, char *t, int size)
             int e = u->e[i];
             if((e < 0) != pass) continue;
             char const *sep = pass ? "/" : n ? " " : "";
-            if(pass) below++;
             if(abs(e) == 1) n += snprintf(t + n, size - n, "%s%s", sep, name_of(u->c[i], a, sizeof a));
             else n += snprintf(t + n, size - n, "%s%s\xe5%c", sep, name_of(u->c[i], a, sizeof a), 0xc0 + abs(e) % 10);
             if(n >= size) { t[size - 1] = 0; return; }

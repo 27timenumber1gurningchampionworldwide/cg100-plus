@@ -44,7 +44,6 @@ void unit_ans_of(expr_t const *res);        /* Ans is this answer again */
 void unit_load(void);       /* the kept units, read once */
 extern uint16_t unit_recent[UNIT_RECENT];   /* the ones typed last (kept with the letters' units) */
 void unit_used(uint16_t code);
-void unit_forget(void);                     /* every letter deleted */
 
 /* The part, units.c. Dispatched by matrix.c and eval.c when a value is a quantity */
 enum { UQ_ADD, UQ_MUL, UQ_DIV, UQ_POW, UQ_NEG, UQ_SQRT, UQ_ABS, UQ_BAD };

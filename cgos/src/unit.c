@@ -214,7 +214,6 @@ void unit_plain(void)
     if(unit_kept >> UNIT_ANS & 1) unit_keep(UNIT_ANS, NULL);
 }
 
-void unit_forget(void) { while(unit_kept) unit_keep(31 - __builtin_clz(unit_kept), NULL); }
 
 void unit_ans_of(expr_t const *res)
 {

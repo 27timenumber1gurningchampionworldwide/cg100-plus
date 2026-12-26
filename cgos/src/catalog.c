@@ -1149,6 +1149,7 @@ static int words_score(int (*one)(int, char const *), int i, char const *q)
    Solver, Calculate's TOOLS forms), types a hint's keys (cot x = 1/tan x: no key), or says where the screen is.
    G3a: SC_TOPIC says where (or gives the fact) like SC_SAY, but is listed with the screens that open, ahead of
    typed commands found only by a keyword (PLAN rule 2: SIGNIFICAN finds Hypothesis Test before binomtest()) */
+enum { SAY_UNITS = 1 };                     /* V210UNITS: a note that goes with its part (installed()) */
 enum { SC_FORM, SC_CALC, SC_TYPE, SC_SAY, SC_EQN, SC_APP, SC_LINES, SC_TRIG, SC_AREA, SC_TOPIC, SC_SOLVE, SC_TOUR, SC_LEARN };   /* V110LEARN: SC_LEARN Database > Formulae (a: its row) */   /* V1ONB: SC_TOUR the welcome tour */     /* V1SOLVE: SC_SOLVE Solve a Question */     /* NOV3FIX3: SC_AREA Area */     /* NOV3FIX1: SC_TRIG Trig Solve */     /* NOV0FIX2: SC_EQN Numerical Methods' screen a, SC_APP Recursion; NOV2FIX3: SC_LINES Lines and Points */
 typedef struct { char const *label, *keys; int kind, a, b; char const *l2, *l3; } cat_screen_t;
 static cat_screen_t const screens[] = {
@@ -1400,7 +1401,7 @@ static cat_screen_t const screens[] = {
       "Lists, matrices, sheets, tables:", "TOOLS > CSV > Save As > My files" },
     { "Open a CSV  My files", "csv open load import file files computer", SC_SAY, 0, 0,
       "Database > My files opens it;", "TOOLS > CSV > Load reads it in" },
-    { "Units  Calculate", "unit units", SC_SAY, 0, 0,
+    { "Units  Calculate", "unit units", SC_SAY, SAY_UNITS, 0,
       "In Calculate: SHIFT VARIABLE,", "5 [km/h] \xa9 20 [min]" },
     /* V110EDEXCEL: the booklet's tables: last, only with a board that prints them (NSCREENS) */
     { "Statistical Tables  Formulae", "tables table percentage cumulative|statistical statistics points normal binomial pmcc correlation critical values value random numbers distribution",
@@ -3474,8 +3475,8 @@ static int row_width(int item, char const *t) { return os_text_width(OSF_MENU, l
 /* V200CORE: the rows that open Question's solver, the formula forms and Financial's calculations go when those are not installed (parts.h) */
 static int installed(uint16_t *found, int n)
 {
-    bool const q = PART_THERE(solve), fin = PART_THERE(apps);
-    if(!os_extras || (q && fin)) return n;
+    bool const q = PART_THERE(solve), fin = PART_THERE(apps), un = PART_THERE(units);
+    if(!os_extras || (q && fin && un)) return n;
     int k = 0;
     for(int i = 0; i < n; i++) {
         int it = found[i], s = it - SCREEN0, r = it - HROW0;
@@ -3483,6 +3484,7 @@ static int installed(uint16_t *found, int n)
         if(s >= 0 && s < NSCREENS) { int d = screens[s].kind; gone = d == SC_FORM || d == SC_CALC || d == SC_EQN || d == SC_LINES || d == SC_TRIG || d == SC_AREA || d == SC_SOLVE; }
         else if(r >= 0 && r < hs_nrows) { int d = hs_rows[r].kind; gone = d == HS_XDIST || d == HS_XEQ || d == HS_FORM || d == HS_FMENU || d == HS_FREEBODY || d == HS_CALCF; }
         gone = (gone && !q) || (r >= 0 && r < hs_nrows && hs_rows[r].kind == HS_FIN && !fin);
+        if(s >= 0 && s < NSCREENS && screens[s].kind == SC_SAY && screens[s].a == SAY_UNITS) gone = !un;
         if(!gone) found[k++] = (uint16_t)it;
     }
     return k;

@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2035 2035
+latetest 2049 2049
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -211,9 +211,9 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 243 243
+partstest 261 261
 partsgiactest 165 165
-noparttest 96 96
+noparttest 100 100
 v200cstest 1933 1933
 latecalltest 15 15
 partscachetest 53 53
@@ -260,3 +260,5 @@ critpythonemutest 88 88
 v200hometiletest 115 115
 v200charstest 134 134
 critgraphfixtest 572 572
+v210unitstest 685 685
+v210unitsemutest 23 23

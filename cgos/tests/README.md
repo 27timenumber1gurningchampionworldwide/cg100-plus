@@ -84,6 +84,9 @@
   `SIM_LANG=en|fr|es|it|pt|nl`: CG100+ in that language; `SIM_OSLANG=..`: the language the OS is in;
   `SIM_LANGMISS=file`: every text drawn with no translation is added to the file.
 
+- v210unitstest.py (V210UNITS): units in Calculate. Every factor against scipy.constants and pint (`v210units_ref/factors.txt`), + off against the
+  OS's own (`casio.txt`), 300 random sums worked out a second time in Python, written cases (`cases.txt`: line, answer, reason), exam questions by keys.
+  `sim --units "5[km/h]*20[min]" ...` works out lines without keys. v210unitsemutest.py: the same screens on the calculator's build, in the emulator.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and
   its key count (KEYS in the table: a change that needs more keys fails); then that job's fixes. Prints the keys of all 30.
 - v200aqafmtest.py (V200AQAFM): Further Maths for AQA 7367. 30 typical questions from HOME with their key counts (a change that needs

@@ -13,9 +13,9 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2 = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, UNITS = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'units'
 FURTH = 'furth'
-ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2))
+ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2, UNITS))
 def run(keys, no='', board=0, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_BOARD=str(board), **env)
@@ -106,6 +106,15 @@ for k, name in (('EXP', 'Financial'), ('COMMA', 'Geometry')):
 a, b = run(find('DAYS')), run(find('DAYS'), APP2)
 check("Financial's calculations: in the search with it, not without", any('Days and Dates' in x for x in a['t'][1:]) and b['rc'] == 0 and not any('Days and Dates' in x for x in b['t'][1:]), j(b))
 check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME 5', 'HOME 4', 'HOME SQRT', 'HOME COS')))
+
+#--- Units in Calculate (V210UNITS)
+r = run('HOME 1 5 SHIFT VARIABLE', UNITS)
+check('Units not installed: said', "Can't open Units" in r['t'] and "It isn't installed" in r['t'], j(r))
+a, b = run('HOME 1 TOOLS UP UP UP UP UP UP'), run('HOME 1 TOOLS UP UP UP UP UP UP', UNITS)
+check("... not in Calculate's Tools", 'Units' in a['t'] and 'Units' not in b['t'], j(a) + ' / ' + j(b))
+a, b = run(find('UNITS')), run(find('UNITS'), UNITS)
+check('... nor in the search', any(x.startswith('Units') for x in a['t'][1:]) and not any(x.startswith('Units') for x in b['t'][1:]), j(a) + ' / ' + j(b))
+check('... sums are as with it', run('HOME 1 5 MUL 2 0 EXE', UNITS)['img'] == run('HOME 1 5 MUL 2 0 EXE')['img'])
 
 #--- none of them: the + off is Casio's OS as before; every app opens
 WALK = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME SQRT', 'HOME 2', 'HOME 5']
