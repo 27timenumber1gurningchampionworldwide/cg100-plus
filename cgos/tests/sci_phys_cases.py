@@ -595,6 +595,28 @@ c('Test a Relationship', 'Is it=y^2', {'The readings': 'fit', 'Least k': '4.00'}
 c('Gas Before and After', 'The same=volume; Pressure before=1.50e5; Temperature before=300; Pressure after=1.07e5', {'Change of temperature': '-86 K'})
 c('Energy Levels', 'Levels=4', {'Different photons': '6'}, zero='Levels', bad='Levels=2.5')
 c('Induced EMF', 'Number of turns=50; Diameter=0.040; Flux density at start=0.30; Flux density at end=0; Time=0.20', {'Induced emf': a(50*pi*.02**2*.3/.2, 2, 'V')}, zero='Diameter', miss='Diameter=0.04; Flux density at start=0.3; Time=0.2')
+# --- Edexcel and OCR A. Their own cases, with their values worked out, are in v210phys_check.py. And where a form differs from AQA's only in its
+# name and letters, AQA's cases again (what they expect is worked out above); the lines of the working have the board's letters and are left out.
+import v210phys_check
+CASES += v210phys_check.CASES
+AGAIN = """% Uncertainty; Combine Uncertainties; Area Under a Graph; Change, %, Ratio; Proportional, Powers; Test a Relationship; Exponential, Log-Log
+Photons; Photoelectric Effect; Energy Levels; Wave Speed and Phase; Double Slit; Two Sources: Path; Diffraction Grating; Refraction, Critical; Speed in a Material
+Components; Resultant of Forces; Moments; Beam on Two Supports; Constant Acceleration; Projectile Motion; Newton's Second Law; Momentum, Collisions; Impulse and Force
+Kinetic Energy; Energy Conservation; Work and Efficiency; Density; Pressure; Two Wires, One Bar; Current, V, R, Power; Resistivity; Resistors Together; Potential Divider
+Thermistor: B, R, T; EMF: Two Readings; Resistor for an LED; Circular Motion; Banked, Vertical; SHM; Heating, Melting; Mixing Hot and Cold; Gas Before and After
+Moving in a Field; Two Orbits Compared; Zero Field Point; Point Charges; Closest Approach; Capacitor Discharge; Force on a Wire; Velocity Selector; Flux and Linkage
+Induced EMF; Rotating Coil; Half-Life and Decay; E=mc2"""
+for _b, _more in (('Edexcel', "Stationary Waves; Springs: Hooke's Law; Young Modulus; Pendulum and Spring; Charge in a Field; AC: rms, Oscilloscope; Doppler, Red Shift"),
+                  ('OCR', """Mean of Readings; Gradient of a Graph; de Broglie Wavelength; Ideal Gas; Speed of Molecules; Uniform Field; Deflected by Plates; Capacitor: Q, V, E; Plate Capacitor
+Transformer; Power Lines; Parallax; Ultrasound Reflection; Ultrasound Scan; X-ray Tube""")):
+    _again = (AGAIN + '; ' + _more).replace('\n', '; ').split('; ')
+    for _f, _v, _want, _m in [x for x in CASES if x[0] in _again and 'board' not in x[3]]:
+        _more = {k: v for k, v in _m.items() if k not in ('paper', 'work') and 'Earths' not in str(v)}
+        if any('Check the' in x for x in _m.get('work', [])): _more['work'] = ['Check the']
+        CASES.append(('Standing Waves' if _b == 'Edexcel' and _f == 'Stationary Waves' else _f, _v, _want, dict(_more, board=_b)))
+BOARD_WORDS = {
+    'Edexcel': {'stokes law': 'Viscosity, Stokes', 'terminal velocity': 'Viscosity, Stokes', 'upthrust': 'Upthrust, Floating', 'archimedes': 'Upthrust, Floating', 'drift velocity': 'Drift Velocity', 'number density': 'Drift Velocity', 'standing wave': 'Standing Waves', 'black body': 'Black Body Radiation', 'background radiation': 'Background Count', 'trigonometric parallax': 'Parallax', 'power of a lens': 'Lens Equation', 'converging lens': 'Lens Equation', 'thin lenses': 'Lenses in Contact', 'pulse echo': 'Pulse-Echo', 'intensity of radiation': 'Intensity', 'inverse square': 'Intensity', 'mass deficit': 'Binding Energy', 'potentiometer': 'Potentiometer Wire', 'kirchhoff': 'EMF, Internal R', 'base units': 'Base Units', 'gradient': 'Gradient of a Graph', 'half thickness': 'Gamma Absorption', 'recoil angle': 'Collisions in 2D', 'boltzmann': 'Ideal Gas', 'fusion': 'Energy of a Reaction', 'pair production': 'Annihilation, Pairs'},
+    'OCR': {'stopping distance': 'Stopping Distance', 'thinking distance': 'Stopping Distance', 'capacitors in series': 'Capacitors Together', 'mean drift velocity': 'Drift Velocity', 'upthrust': 'Upthrust, Floating', 'closed tube': 'Stationary Waves', 'end correction': 'Stationary Waves', 'oscilloscope': 'Oscilloscope', 'time base': 'Oscilloscope', 'attenuation': 'X-ray Attenuation', 'doppler ultrasound': 'Ultrasound Doppler', 'acoustic impedance': 'Ultrasound Reflection', 'intensity': 'Intensity', 'kilowatt hour cost': 'Current, V, R, Power', 'force constant': "Springs: Hooke's Law", 'ultimate tensile strength': 'Young Modulus', 'luminosity': 'Star: Wien and Stefan', 'mass defect': 'Binding Energy', 'base units': 'Base Units', 'kirchhoff': 'EMF, Internal R', 'background count': 'Background Count', 'fission': 'Energy of a Reaction', 'two dimensions': 'Collisions in 2D', 'parsec': 'Parallax'}}
 WORDS = {'mev': 'Kinetic Energy', 'kilowatt hour': 'Current, V, R, Power', 'mica': 'Capacitor: Q, V, E', 'core cladding': 'Refraction, Critical', 'spacecraft': 'Moving in a Field', 'oven': 'Speed of Molecules', 'deceleration': 'Constant Acceleration',
  'electrostatic': 'Point Charges', 'efficient': 'Work and Efficiency', 'tritium': 'Activity', 'pellet': 'E=mc2', 'supernova': 'Magnitude, Distance', 'mosfet': 'Current, V, R, Power', 'protractor': '% Uncertainty', 'moment of inertia': 'Rotational Energy',
  'stationary waves': 'Stationary Waves', 'de broglie': 'de Broglie Wavelength', 'duty cycle': 'Pulses: Rate, Duty', 'parallax': 'Parallax', 'light intensity': 'Inverse Square Law', 'count rate': 'Count Rate, Dead Time', 'dead time': 'Count Rate, Dead Time',
