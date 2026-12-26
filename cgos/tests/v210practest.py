@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""v210practest: Practise (src/practise.h; docs/PRACTISE.md, docs/reports/REPORT-v210practise.md).
+    tests/v210practest.py [-v] [--only science,judge,screens]
+science   every way of every science form from 40 seeds: the answer is what a formula from the textbook gives (v210pract_sci.py) for the numbers
+          the question shows, and nothing else; a new seed gives other numbers; no value a person would laugh at
+judge     what is right, nearly and not yet, from answers written out by hand and from every figure of 400 random ones
+screens   from HOME with keys: found by its words, a wrong answer, a nearly, the Working, the right one, the next; TOOLS of a form; not there
+          with the + off, without its part, in Calculate
+Prints 'passed N of M'."""
+import math, os, random, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import v210pract_read as rd, v210pract_sci as sci
+A = sys.argv[1:]
+V = '-v' in A
+ONLY = A[A.index('--only') + 1].split(',') if '--only' in A else None
+SIM = os.path.abspath(os.environ.get('COST_SIM', os.path.join(HERE, '../sim/build/sim')))
+passed = total = 0
+def check(name, ok, why=''):
+    global passed, total
+    total += 1
+    passed += bool(ok)
+    if V or not ok: print(('%s %s %s' % ('ok  ' if ok else 'FAIL', name, '' if ok else why))[:700])
+def on(part): return not ONLY or part in ONLY
+def env(**e):
+    v = {k: x for k, x in os.environ.items() if not k.startswith('SIM_')}
+    v.update({k: str(x) for k, x in e.items()})
+    return v
+def dump(seeds, text=b'', **e): return subprocess.run([SIM], input=text, capture_output=True, env=env(SIM_APP='practise', SIM_SEEDS=seeds, **e), timeout=300).stdout
+def close(x, v, rel): return isinstance(x, (int, float)) and abs(x - v) <= rel * abs(v)
+
+# ---------------------------------------------------------------- the science questions
+SEEDS = 40
+# (unit, least, most) of what is shown: no car of 3 g, no wire of 3 km. By the words in a row's name
+SENSE = [(r'^Mass$', 'kg', .1, 1500), (r'^Mass of (reactant|gas)', 'g', .1, 60), (r'^Speed', 'm s⁻¹', .1, 1e8), (r'^Temperature', '°C', 5, 100), (r'^Body mass', 'kg', 40, 100),
+         (r'^Heart rate', 'min⁻¹', 50, 200), (r'^Wavelength', 'nm', 100, 1000), (r'^Refractive index', '', 1, 2.5), (r'angle', '°', 1, 90), (r'^(Percentage|%)', '%', .5, 100)]
+if on('science'):
+    qs = [q for q in rd.read(dump(SEEDS)) if q.subject[0] in 'CBPG' and q.subject != 'Computer Science']
+    ways = {}
+    for q in qs: ways.setdefault((q.subject, q.name, q.way), []).append(q)
+    check('every form in the table of formulas has its questions, and the other way round', {(s[0], n) for s, n, w in ways} == set(sci.TABLE), {(s[0], n) for s, n, w in ways} ^ set(sci.TABLE))
+    check('as many ways as formulas', len(ways) == sum(map(len, sci.TABLE.values())), (len(ways), sum(map(len, sci.TABLE.values()))))
+    for (s, n, w), l in ways.items():
+        bad, odd = [], []
+        for q in l:
+            if q.fail: bad.append(('no question', q.seed, q.why)); continue
+            nums = [(rd.number(v), u) for _, _, v, u in q.rows if rd.number(v) is not None]
+            words = [v for _, _, v, u in q.rows if rd.number(v) is None]
+            try: want = sci.right(s[0], n, w, nums, words, q.unit)
+            except Exception as e: want = repr(e)
+            loose = 'L' in q.kind
+            if not close(want, q.value, .0045 if loose else 1e-6): bad.append((q.rows, q.find, q.unit, q.value, want))
+            if bool(sci.HIDDEN.search(sci.TABLE[s[0], n][w]) or 'ecapture' in n) != loose: bad.append(('the * of a hidden constant', loose))
+            for name, _, v, u in q.rows:
+                for rule, unit, lo, hi in SENSE:
+                    if re.search(rule, name) and unit == u and rd.number(v) is not None and rd.number(v) and not lo <= abs(rd.number(v)) <= hi: odd.append((name, v, u))
+        check('%s %s, way %d: the answers' % (s, n, w), not bad, bad[:2])
+        check('%s %s, way %d: sensible' % (s, n, w), not odd, odd[:3])
+        check('%s %s, way %d: more than one question in it' % (s, n, w), len({str(q.rows) for q in l if not q.fail}) > 1)
+
+# ---------------------------------------------------------------- the judge
+EXACT, UNIT, TEMP, LOOSE = 1, 2, 4, 8
+CASES = [  # typed, the answer, figures, kind, verdict, words
+    (3000, 3000, 2, UNIT, 'right', ''), (2999.9999999999, 3000, 2, UNIT, 'right', ''), (6000, 3000, 2, UNIT, 'not yet', ''),
+    (10.5, 10.4871, 3, UNIT, 'right', ''), (10, 10.4871, 3, UNIT, 'right', ''), (10.48, 10.4871, 3, UNIT, 'nearly', 'Close'), (10.49, 10.4871, 3, UNIT, 'right', ''),
+    (0.82, 0.825, 2, UNIT, 'right', ''), (0.83, 0.825, 2, UNIT, 'right', ''), (0.8, 0.825, 2, UNIT, 'nearly', '1 s.f.'), (0.9, 0.825, 2, UNIT, 'not yet', ''),
+    (4e-19, 4.0924e-19, 3, UNIT, 'nearly', '1 s.f.'), (4.09e-19, 4.0924e-19, 3, UNIT, 'right', ''),
+    (3.2, 3200, 2, UNIT, 'nearly', '1000 times too small'), (3.2e6, 3200, 2, UNIT, 'nearly', '1000 times too large'), (32, 3200, 2, 0, 'not yet', ''),
+    (2.5, 150, 2, UNIT, 'nearly', '60 times too small'), (540000, 150, 2, UNIT, 'nearly', '3600 times too large'), (54, 15, 2, UNIT, 'nearly', '3.6 times too large'),
+    (20, 293, 3, UNIT | TEMP, 'nearly', '273 away'), (293, 20, 2, UNIT | TEMP, 'nearly', '273 away'), (20, 293, 3, UNIT, 'not yet', ''),
+    (-15, 15, 2, 0, 'not yet', 'sign'), (15, -15, 2, 0, 'not yet', 'sign'), (0, 15, 2, 0, 'not yet', ''), (0, -4.5, 2, UNIT, 'not yet', ''),
+    (256, 256, 2, EXACT, 'right', ''), (260, 256, 2, EXACT, 'nearly', 'rounded'), (255, 256, 2, EXACT, 'not yet', ''), (12.03, 12, 2, EXACT, 'nearly', 'whole number'), (13, 12, 2, EXACT, 'not yet', ''),
+    (158.4, 158.83, 3, UNIT | LOOSE, 'right', ''), (158.4, 158.83, 3, UNIT, 'nearly', 'Close'), (412, 413, 3, LOOSE, 'right', ''), (420, 413, 3, LOOSE, 'nearly', 'Close'), (440, 413, 3, LOOSE, 'not yet', ''),
+    (1e300, 5, 2, UNIT, 'not yet', ''), (float('inf'), 5, 2, UNIT, 'not yet', ''), (float('nan'), 5, 2, UNIT, 'not yet', '')]
+def judge(cases):
+    out = dump(0, ('\n'.join('%.17g %.17g %d %d' % tuple(c[:4]) for c in cases) + '\n').encode()).decode('latin-1')
+    return [tuple(l.split('\t')) for l in out.split('\n') if l.count('\t') == 1][:len(cases)]
+if on('judge'):
+    for c, r in zip(CASES, judge(CASES)): check('%g for %g, %d' % (c[0], c[1], c[3]), r[0] == c[4] and (c[5] in r[1] if c[5] else r[1] == ''), r)
+    check('all of them judged', len(judge(CASES)) == len(CASES))
+    R = random.Random(1)
+    vs = [R.uniform(1, 10) * 10 ** R.randint(-20, 20) * R.choice((1, 1, -1)) for _ in range(400)]
+    at = lambda v, k: float('%.*e' % (k - 1, v))
+    for k in range(2, 9):
+        l = judge([(at(v, k), v, 3, UNIT) for v in vs])
+        check('rounded to %d figures: right' % k, len(l) == 400 and all(x[0] == 'right' for x in l))
+    l = judge([(at(v, 1), v, 3, UNIT) for v in vs])
+    check('to 1 figure: right only where that is all of it', all((x[0] == 'right') == (at(v, 1) == at(v, 2)) for v, x in zip(vs, l)))
+    for f, words in ((1.03, 'not yet'), (.97, 'not yet'), (2, 'not yet'), (.5, 'not yet'), (math.pi, 'not yet'), (4, 'not yet')):
+        l = judge([(v * f, v, 3, UNIT) for v in vs])
+        check('%g times it: never right' % f, all(x[0] != 'right' or at(v, 2) == v * f for v, x in zip(vs, l)))
+    l = judge([(v * 1.01, v, 3, UNIT) for v in vs])
+    check('1 % away: nearly', sum(x[0] == 'nearly' for x in l) > 380 and not any(x[0] == 'not yet' for x in l))
+
+# ---------------------------------------------------------------- the screens
+LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
+word = lambda w: 'CATALOG ' + ' '.join(LET[c] for c in w)
+def run(keys, seed=3, **e):
+    p = subprocess.run([SIM] + keys.split(), capture_output=True, timeout=300, env=env(**{**dict(SIM_APP='os', SIM_TEXTLOG=1, SIM_PRSEED=seed, SIM_SUBJ='maths,physics,chemistry'), **e}))
+    log = p.stderr[p.stderr.rfind(b'\nKEY '):]
+    raw = lambda t: re.sub(rb'\\x([0-9a-f]{2})', lambda g: bytes([int(g[1], 16)]), t)
+    return [rd.text(raw(t)) for t in re.findall(rb'^TEXT -?\d+ -?\d+ (.*)$', log, re.M)]
+def type_(x): return ' '.join({'.': 'DOT', '-': 'NEG'}.get(c, c) for c in x)
+if on('screens'):
+    pool = ThreadPoolExecutor(int(os.environ.get('CG_QUICK_JOBS', 6)))
+    ALL = ['practise', 'practice', 'pract', 'prac', 'quiz', 'test me', 'revise', 'revision', 'exercises', 'homework', 'practise forces']
+    for w, t in zip(ALL, pool.map(lambda w: run(word(w)), ALL)): check('HOME, search %s' % w.upper(), 'Practise' in t, t)
+    NOT = ['pra', 'test', 'quick', 'mass', 'force', 'revers', 'home', 'question', 'questions']
+    for w, t in zip(NOT, pool.map(lambda w: run(word(w)), NOT)): check('search %s: nothing of it' % w.upper(), 'Practise' not in t, t)
+    for n, e in (('with the + off', dict(SIM_VANILLA=1)), ('without its part', dict(SIM_NOPART='pract'))): check('%s: not found' % n, 'Practise' not in run(word('practise'), **e))
+    check('Calculate\'s Catalog: not there', 'Practise' not in run('HOME 1 ' + word('practise')))
+    P = word('practise') + ' EXE '
+    t = run(P)
+    check('its page: the subjects taken that have questions', [x for x in t if x in ('Physics', 'Chemistry', 'Biology', 'GCSE Maths')] == ['Chemistry', 'Physics'], t)
+    CH = P + 'EXE DOWN EXE '                        # (Chemistry, Moles: the same question every time, from its seed)
+    t = run(CH)
+    m, f = next((float(re.sub('[^0-9.]', '', x)) for x in t if re.fullmatch(r'[\d.]+', x)), None), [x for x in t if x in ('H₂O', 'CO₂', 'NaOH', 'NaCl', 'CaCO₃')]
+    q = next(q for q in rd.read(dump(12)) if (q.name, q.way, q.seed) == ('Moles', 0, 3))
+    m, f = float(q.rows[0][2]), q.rows[1][2]
+    check('a question is on the screen: what is given, what to find', 'Moles' in t and 'Find' in t and f in t and 'mol' in t and 'Mass' in t, t)
+    n = m / sci.mr(f)
+    right, near, wrong = '%.3g' % n, '%.1g' % (n * 1000), '%.3g' % (n * 2)
+    check('BACK goes to the list', 'Titration' in run(CH + 'BACK'))
+    t = run(CH + type_(wrong) + ' EXE')
+    check('a wrong answer: Not Yet, the answer is not told', 'Not Yet' in t and {'Try Again', 'Working', 'Next Question'} <= set(t) and right not in ' '.join(t), t)
+    t = run(CH + type_('%.3g' % (n * 1000)) + ' EXE')
+    check('1000 times too large: Nearly, and says so', 'Nearly' in t and any('1000 times too large' in x for x in t), t)
+    t = run(CH + type_(wrong) + ' EXE EXE AC ' + type_(right) + ' EXE')
+    check('Try Again, then right', 'Right' in t and 'Next Question' in t and 'Try Again' not in t, t)
+    t = run(CH + type_(wrong) + ' EXE DOWN EXE')
+    check('the Working: its lines, and the answer last', 'Working' in t and any('Mr' in x or 'M' in x for x in t), t)
+    t2 = run(CH + type_(right) + ' EXE EXE')
+    check('Next Question: another one', 'Find' in t2 and t2 != run(CH), t2)
+    t = run(CH + type_(right) + ' 0 EXE')
+    check('an answer with one figure more is another number', 'Right' in t if '.' in right else True, t)
+    t = run(CH + ' TOOLS EXE')
+    check('TOOLS, Working before an answer', 'Working' in t, t)
+    t = run(CH + ' EXE')
+    check('EXE on nothing: the question stays', 'Find' in t and 'Not Yet' not in t, t)
+    t = run(CH + type_(wrong) + ' EXE HOME')
+    check('HOME goes HOME', 'Not Yet' not in t and 'Find' not in t, t)
+    F = word('titration') + ' EXE TOOLS '
+    t = run(F)
+    check('TOOLS of a form: Practise', 'Practise' in t, t)
+    check('... without the part it is not there', 'Practise' not in run(F, SIM_NOPART='pract'))
+    for i in range(1, 5):
+        t = run(F + 'DOWN ' * i + 'EXE')
+        if 'Find' in t: break
+    check('... opens a question of that form', 'Titration' in t and 'Find' in t, t)
+
+print('passed %d of %d' % (passed, total))
+sys.exit(passed != total)

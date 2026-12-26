@@ -44,6 +44,8 @@ static void io_field(int i, fio_field_t *f)
     f->needed = q->flags & SF_ASK;
     f->filled = !isnan(S->v[i]) && !(q->opts && f->needed && !S->v[i]);
     io_put(f->name, sizeof f->name, fname(i));
+    f->sym = q->sym;
+    io_put(f->sh, sizeof f->sh, q->sh);
     io_put(f->hint, sizeof f->hint, q->ph);
     if(q->opts) { f->options = (uint8_t)nopts(q->opts); return; }
     if(!q->units) { if(q->lo != q->hi) { f->lo = (double)q->lo; f->hi = (double)q->hi; } }

@@ -121,6 +121,7 @@
 2nd time: v
 30 Min
 5 Min
+<[0..2]>Z=[6..20];A={2*@2+@1};?'Neutrons'
 <digit>::=0
 = %s × %d = %s bit/s
 = 2-2cos ⑥0 (cos²+sin² = 1)
@@ -140,6 +141,8 @@ A and B: %s, P(%s)=%s
 A and B: whole numbers
 A before: u
 A probability: 0 to 1
+A=[238,232,226];Z=[&92,90,88];a=[2..4];b=[1..3];?'Protons Z'
+A=[238,234,230,226];Z=[&92,92,90,88];a=[1..3];?'Nucleons A'
 AA: p²N=%s, Aa: 2pqN=%s, aa: q²N=%s
 AB = r÷tan %s+r÷tan %s, r = ⑥0
 ABCri
@@ -183,6 +186,7 @@ Any order: %s
 ApabC
 Arc = rθ = ⑥0
 Arc = rθ = ⑥0×⑥1 = ⑥2
+Arc, Sector
 Arcs: %s
 Area = %s
 Area = ab sin C÷2
@@ -200,6 +204,7 @@ Area=(1/2)ab sin C
 Area=1÷2×%s sin %s
 Area=1÷2×%s sin %s, so %s=%s
 Area=∫y (dx/dt) dt, y dx/dt
+Arg
 At least one: b²-4ac≥0
 At rest: 0
 At rest: F≤μR
@@ -266,6 +271,7 @@ Complementary function: ⑥0
 Complete the square: ⑥0
 Conditional: P(A
 Conditional: P(A given B)
+Conjg
 Consecutive: %s=%s+1
 Copy to Document
 Corner: x
@@ -372,6 +378,7 @@ First: %s
 For large x: y→0
 Formulae: Edexcel
 Formulae: GCSE
+Frac
 Français
 Friction = μR = ⑥0
 Friction F=μR
@@ -384,6 +391,7 @@ From rest: 0
 From x = %s, y = %s:
 From: a letter
 Front, m₁: −%s−T=%sa
+G=#0;N=[25000,50000];R~2=[1.5..6:0.5];?'On the map'
 Gay
 Gbit/s
 General solution: CF+PI
@@ -428,6 +436,7 @@ Impulse: on B, in N s
 Inflection: %s, %s
 Init All Atomic\n     Weight Data?
 Inputs: at most 20
+Int
 Int/
 Integral = ⑥0
 Integral = ⑥0 + c
@@ -438,6 +447,7 @@ Interest=%s×%s=%s
 Interest=P×[r
 Interquartile range=%s-%s=%s
 Intersection=Intsect
+Intg
 Italiano
 Its length = ⑥0
 Its new duration: a number
@@ -580,6 +590,7 @@ Point: y
 PointOfPressure
 Points: (0,0),(1,0),(1,1)
 Points: (x,y)
+Pol
 Português
 Positive: an increase
 Power of x: a whole number
@@ -636,6 +647,7 @@ Real area=%s×%s=%s %s
 Real length=%s×%s=%s %s
 Real roots: b²-4ac ≥ 0
 Real value: a number
+Rec
 Rejected: %s < 0
 Rejected: %s = 0
 Rejected: %s > 1
@@ -648,6 +660,8 @@ Reset OK?\nSettings
 Reset OK?\nStorage Memory
 Residual=%s
 Right side = ⑥0
+Rnd
+RndFix
 Rod's weight: in N
 R×cos (θ-(3π)\xbb2)=P
 R×cos (θ-π)=P
@@ -851,10 +865,12 @@ Work done against friction = Fd = ⑥0
 Work done by it = Pd = ⑥0
 Work done by it = Pd cos α = ⑥0
 Working: %s
+X.=#1;N=[300..600:50];L=[470..690:20];?'Highest order'
 Xst
 X~Geo(%s): %s×P(X=x)
 Year 1=%s×[%s
 Yst
+Z=[11,12,13,17,8,16];A=[&23,24,27,35,16,32];C=[&1,2,3,-1,-2,-2];?'Electrons'
 Zst
 [%s]\nAlready Exists\nOverwrite OK?
 \xc2 = Σx ÷ n,  σ = √(Sxx ÷ n)
@@ -986,6 +1002,7 @@ function functions f(x) g(x) fg gf fg(x) gf(x) composite inverse f-1 f⁻¹ solv
 g dm⁻³, ppm, %
 g min⁻¹
 g mol⁻¹
+g=[20..60];h=[30..80];r=[10..40];?'Allele A, p'
 gas volume molar 24 room temperature rtp
 giac: %s
 github.com/PointOfPressure/cg100-plus
@@ -994,6 +1011,7 @@ github.com/PointOfPressure/khicas-cg100
 gold nuclear radius nucleus density nucleon number
 grad g
 gradient = ⑥0
+greater than, exceeds
 handshaking lemma complete graph kn km,n k6 bipartite tree degree sequence number of edges hamiltonian cycles
 hcNer
 hess law enthalpy change combustion cycle reaction
@@ -1069,6 +1087,7 @@ p-value=2×%s=%s
 pH=-log[H⁺]=%s
 passes through point points find value of k a b c p r w exponential graph sketch y=ab④x② k④x② x²+c equation form constants lies on check substitute
 ph hydrogen ion concentration convert oh hydroxide
+practise\x00practice\x00practising\x00quiz\x00quizzes\x00test me\x00revise\x00revision\x00revising\x00exercises\x00homework\x00
 pressure force area depth liquid column
 primary=#103050
 probability tree diagram branch branches independent events first second both happen at least one neither exactly one win wins lose late rain given that conditional complete the tree replaces passes fails
@@ -1190,6 +1209,7 @@ the mark's rows
 thermistor constant resistance temperature exponential ntc initial
 transf(f, g)
 u.v = ⑥0, cos θ = u.v÷(|u|
+u=[2..9];v=[20..60:5];t=[4..12];?'Average acceleration'
 v - %sd + %sd = 2
 vnwmsMcugAOh
 vplane(P, Q, R)

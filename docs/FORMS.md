@@ -16,7 +16,7 @@ What works with forms (practice, showing, checking, sending) uses `src/formio.h`
     fio_answer_t a;
     fio_line_t l;
     if(fio_open(FIO_ID(FIO_EQX, XS_SUVAT), FIO_FRESH)) {
-        for(int i = 0; fio_field(i, &f); i++) ...               /* name, unit, kind, shown, needed, usual range lo to hi */
+        for(int i = 0; fio_field(i, &f); i++) ...               /* name, unit, kind, shown, needed, usual range lo to hi, its letter (sciences) */
         if(fio_set(1, "4") && fio_set(3, "2") && fio_set(4, "5") && fio_solve()) {
             for(int i = 0; fio_answer(i, &a); i++) ...          /* a.name, a.text, a.unit, a.v (NAN: no number), a.e to draw */
             for(int i = 0; fio_line(i, &l); i++) ...            /* the Working, l.kind: a line, a heading, a note, a table row */

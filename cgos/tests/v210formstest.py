@@ -8,7 +8,7 @@ others: every form of the other three engines (v210forms_cases.py) with the same
 is shown, against the one a new form gives, the words of a refusal against those drawn, and the student's values after it as before.
 usual: values in the usual range for the 60 maths types (x_usual.c), from many seeds: each is solved, and some are compared with the screen.
 --log FILE: only reads what FORMIO_LOG=FILE (sim/forms.inc) wrote while other suites ran: every form they filled in with keys is compared the
-same way (FORMIO_LOG=/tmp/forms.txt tests/run.sh imp2test lettertest formtest; tests/v210formstest.py --log /tmp/forms.txt).
+same way (FORMIO_LOG=$PWD/out/forms.txt tests/run.sh imp2test lettertest formtest; tests/v210formstest.py --log out/forms.txt).
 Prints 'passed N of M'."""
 import glob, importlib, math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor

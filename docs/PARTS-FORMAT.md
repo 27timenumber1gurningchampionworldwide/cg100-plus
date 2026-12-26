@@ -110,6 +110,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGDOCS.CGP | Documents (experimental, off by default) | 40 | | | no | yes |
 | CGCAS.CGP | CAS (experimental, off by default) | 89 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
+| CGPRACT.CGP | Practise (HOME's search; TOOLS of a form) | 18 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3061 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
 
@@ -151,6 +152,7 @@ are still in the language, and choosing it in System > Language says which file 
 - 26 Dec (v200selftest): CGTEST.CGP is new, the self-test. It writes CG100T.LOG, text in the form of CG100P.LOG (first line "CG100T.LOG 1").
 - 24 Dec 22:15: "how it is packed" is 2 since the parts are packed with CG100+'s own method (they were LZ4, 1). The number for giac's part below is not settled:
   the job that brings it wrote 2 for "not packed" before this. An installer doesn't need the number: the CRCs are over the bytes as they are in the file.
+- 26 Dec (v210practise, for 2.1): CGPRACT.CGP is new: Practise. It is no use without a subject's part, and needs none of them to be there.
 - 26 Dec (v200oneask): with CGSUBJ.TXT there CG100+ doesn't ask "What do you study?" any more (it showed the page, ticked). Its first line alone is an answer: none.
 
 ## CGGIAC.CGP: giac, a part with a mark of its own
