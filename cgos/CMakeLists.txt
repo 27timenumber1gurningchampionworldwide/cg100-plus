@@ -11,7 +11,7 @@ file(GLOB CGOS_MPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy/*.c" "${CM
 file(GLOB CGOS_MPY129 CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/py/*.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/extmod/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/shared/*/*.c")
 set(CGOS_PYPLUS pyplus=mpy129/*.c.obj)      # (LATE, below)
-list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S")
+list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
 cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020
   ICON_UNS assets/icon-uns.png ICON_SEL assets/icon-sel.png
   # V110FIN, V110G3D: the text of these files, and of every file that is link-time optimised (all but a few, below), is
@@ -33,6 +33,13 @@ cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020
 target_link_options(cgos PRIVATE -Wl,--wrap=dupdate -Wl,--wrap=cg_update_rect)
 # V101CRASH: a crash and abort() leave a record for CG100P.LOG, and the crash screen is CG100+'s own (src/elog.c)
 target_link_options(cgos PRIVATE -Wl,--wrap=cu_panic_show -Wl,--wrap=abort)
+# V103PERF: double's x, /, +, - and comparisons go to src/softdf.S first; what it leaves goes on to libgcc's
+foreach(f mul div add sub)
+  target_link_options(cgos PRIVATE -Wl,--wrap=__${f}df3)
+endforeach()
+foreach(f eq ne lt le gt ge)
+  target_link_options(cgos PRIVATE -Wl,--wrap=__${f}df2)
+endforeach()
 set_source_files_properties(${CGOS_MPY} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy;-DNDEBUG;-w;-fno-merge-constants")
 if(CGOS_MPY129)
   set_source_files_properties(${CGOS_MPY129} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy129;-DNDEBUG;-w;-fno-merge-constants")
@@ -51,7 +58,7 @@ endif()
 # V110FMMECH: and catalog, the search's text: with it a key pressed at once after a long off was heard 20 ms later (v200snaptest)
 # V110PYTHON: not the interpreter (mpy/): it keeps its own flags, and its stack switch is no code to move about
 set(CGOS_OWN ${CGOS_SOURCES})
-list(REMOVE_ITEM CGOS_OWN ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S")
+list(REMOVE_ITEM CGOS_OWN ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
 foreach(f ${CGOS_OWN})
   get_filename_component(n "${f}" NAME_WE)
   if(NOT n MATCHES "^(g3d_draw|cudb_img|fxdraw|theme|inflate|keywait|boot)$")

@@ -1817,8 +1817,8 @@ static value_t const *eq_full(eq_t const *a, value_t *room)
 __attribute__((optimize("O2")))
 static int ec_quick(ec_line_t const *l, double *out)
 {
-    value_t x[EC_DEPTH], y[3];
-    eq_t st[EC_DEPTH + 1], *t = st - 1;         /* t: the top */
+    value_t x[EC_DEPTH + 2], y[3];
+    eq_t st[EC_DEPTH + 2], *t = st;             /* t: the top (st[0]: nothing) */
     if(l->decimal) saw_decimal = true;
     if(l->exact) saw_exact = true;
     for(int i = 0; i < l->n; i++) {
@@ -1882,7 +1882,7 @@ static int ec_quick(ec_line_t const *l, double *out)
         if(ovf || v->kind || v->im) return -1;
         *t = (eq_t){ v->d, v->exact ? v : NULL };
     }
-    *out = st[0].d;
+    *out = st[1].d;
     return 1;
 }
 
