@@ -1356,7 +1356,7 @@ static cat_screen_t const screens[] = {
       "Database > My files opens it;", "TOOLS > CSV > Load reads it in" },
     /* V210WORK: an answer's lines and why each is allowed. Not "show" (Show That) */
     { WORKING_ROW, "working workings steps why", SC_SAY, 0, 0,
-      "TOOLS on an answer: Show Working", "OK on a line there says why" },
+      "Press TOOLS on an answer.", "OK on a line there says why" },
     /* V110EDEXCEL: the booklet's tables: last, only with a board that prints them (NSCREENS) */
     { "Statistical Tables  Formulae", "tables table percentage cumulative|statistical statistics points normal binomial pmcc correlation critical values value random numbers distribution",
       SC_LEARN, 6, 0, 0, 0 },

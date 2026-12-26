@@ -5,6 +5,7 @@ Every line of every sum in v210working_table.txt has a text (or is in NONE, with
 keys, from HOME: OK lights a line, UP and DOWN move it, OK shows the text, BACK takes the light off, EXE closes, all as it was
 for who never presses OK and with the + off.    tests/v210whytest.py [-v]"""
 import os, re, sys
+import scratch
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 for k in [k for k in os.environ if k.startswith('SIM_')]: del os.environ[k]
