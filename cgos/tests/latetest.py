@@ -287,7 +287,7 @@ try:
     def text(e): return [l for l in e.split('\n') if not l.startswith('LATE ')]
     def both(j):
         more = dict(j[1], SIM_TEXTLOG='1')
-        return shot('../sim/build/sim', j[0], **more), shot(tmp + '/sim', j[0], LATE_LOOK='1', **more)
+        return shot('../sim/build/sim', j[0], **more), shot(tmp + '/sim', j[0], LATE_LOOK='1', GLIBC_TUNABLES='glibc.malloc.tcache_count=0', **more)       # (small blocks are overwritten too when freed: not in its cache)
     trips = [((t,), {}) for t in trips] + [((t,), {'SIM_LANG': 'fr'}) for t in trips[::9]] + [((a + ' PAUSE=3000', b + ' HOME ' + a), {}) for x, y in ((A, B), (B, A)) for a in x for b in y[:3]]
     for n in sciences:
         if n in MORE: trips += [((t,), e) for a in A + B for m, e in MORE[n] for t in ('%s HOME %s HOME %s' % (a, m, a), '%s HOME %s HOME %s' % (m, a, m))]

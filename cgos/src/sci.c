@@ -105,14 +105,15 @@ static char const *text_for(char const *s, char *b, int size)
     b[n] = 0;
     return b;
 }
-/* a form's or a topic's name in a list; "": the course hasn't got it */
-static char const *name_for(char const *s, bool form)
+/* does the course list the form that is called this */
+static bool has_name(char const *s) { int n; text_part(s, &n); return n && (course < ON_GAQA || own_mark); }
+/* a name in a list, for 4 calls */
+static char const *name_for(char const *s)
 {
     static char t[4][44];
     static uint8_t k;
     k = (k + 1) & 3;
-    s = text_for(s, t[k], sizeof t[k]);
-    return form && course >= ON_GAQA && !own_mark ? "" : s;
+    return text_for(s, t[k], sizeof t[k]);
 }
 /* the search words: everybody's, then the course's */
 static char const *words_for(char const *s)
@@ -778,7 +779,8 @@ static int turn(int from, int cur, char s)
 static char tb[240];
 static int tn;
 static void tx(char const *s) { while(*s && tn < (int)sizeof tb - 2) tb[tn++] = *s++; tb[tn] = 0; }
-static bool given(int i) { return !isnan(S->v[i]); }
+static uint32_t changed;                 /* bit i: a constant of the form that sci_set gave another value than its row says */
+static bool given(int i) { return !isnan(S->v[i]) && !(changed >> i & 1); }
 static void val_text(int i, char *t, int size)       /* field i's value as a line puts it in */
 {
     sci_unit_t const *u = F->f[i].units ? &F->f[i].units[S->unit[i]] : NULL;
@@ -874,7 +876,7 @@ static uint32_t conv_done;                              /* the values whose conv
 
 static void load(void)
 {
-    real = seen = conv_done = three = soft_used = 0;
+    real = seen = conv_done = three = soft_used = changed = 0;
     nstep = 0;
     for(int i = 0; i < F->nf; i++) {
         sci_field_t const *f = &F->f[i];
@@ -909,7 +911,7 @@ static void load(void)
 bool sci_has(char sym) { int i = field_of(sym); return i >= 0 && !isnan(val[i]); }
 double sci_v(char sym) { int i = field_of(sym); if(i < 0) return NAN; seen |= 1u << i; return val[i]; }
 double sci_peek(char sym) { int i = field_of(sym); return i < 0 ? NAN : val[i]; }
-void sci_set(char sym, double v) { int i = field_of(sym); if(i >= 0) { val[i] = v; real |= 1u << i; } }
+void sci_set(char sym, double v) { int i = field_of(sym); if(i >= 0) { val[i] = v; real |= 1u << i; if(F->f[i].flags & SF_DEF) changed |= 1u << i; } }
 int sci_opt(char sym) { int i = field_of(sym); return i < 0 ? 0 : (int)S->v[i]; }
 char const *sci_unit(char sym) { int i = field_of(sym); return i < 0 || !F->f[i].units ? "" : F->f[i].units[S->unit[i]].name; }
 int sci_sf(char sym) { int i = field_of(sym); return i < 0 || isnan(S->v[i]) ? 0 : S->sf[i]; }
@@ -2676,7 +2678,7 @@ sci_row_t const *sci_form(int k, sci_subject_t const **s)
         static sci_row_t own;
         uint8_t const was = course;         /* (a form of another subject may be open) */
         course = course_of(i);
-        own.name = name_for(r->name, true);
+        own.name = has_name(r->name) ? name_for(r->name) : "";
         own.keys = *own.name ? words_for(r->keys) : "";
         course = was;
         return &own;
@@ -2732,19 +2734,19 @@ static void look_at(int s)
 }
 static sci_group_t const *lg;
 /* the i'th topic that the course has, or form of the topic: its place in the table; past the last: ~ how many there are */
-static bool listed(sci_group_t const *g) { for(int j = 0; j < g->n; j++) if(*name_for(g->forms[j].name, true)) return true; return false; }
+static bool listed(sci_group_t const *g) { for(int j = 0; j < g->n; j++) if(has_name(g->forms[j].name)) return true; return false; }
 static int nth(int i, bool topics)
 {
     int const n = topics ? ls->ngroups : lg->n;
     int k = 0;
-    for(int j = 0; j < n; j++) if(topics ? listed(&ls->groups[j]) : *name_for(lg->forms[j].name, true)) if(k++ == i) return j;
+    for(int j = 0; j < n; j++) if(topics ? listed(&ls->groups[j]) : has_name(lg->forms[j].name)) if(k++ == i) return j;
     return ~k;
 }
 #define HOW_MANY(topics) (~nth(255, topics))
 static char const *row_name(char const *name, char const *l, bool list)
 {
     if(list) name = l ? l : "";
-    name = name_for(name, false);
+    name = name_for(name);
     return list && !*name ? NULL : name;
 }
 static char const *group_name(int i, bool list) { sci_group_t const *g = &ls->groups[nth(i, true)]; return row_name(g->name, g->list, list); }
@@ -2753,7 +2755,7 @@ static char const *form_name(int i, bool list) { sci_form_t const *f = &lg->form
 static int forms_list(int *at, int *top)
 {
     char title[44];
-    snprintf(title, sizeof title, "%s", name_for(lg->name, false));
+    snprintf(title, sizeof title, "%s", name_for(lg->name));
     menu_find = find_here;
     return menu_list(title, form_name, HOW_MANY(false), at, top);
 }
@@ -2773,7 +2775,7 @@ void sci_fit_all(void)
         look_at(k);
         for(int g = 0; g < ls->ngroups; g++) {
             lg = &ls->groups[g];
-            if(listed(lg)) menu_name_fit(name_for(lg->name, false), row_name(NULL, lg->list, true));
+            if(listed(lg)) menu_name_fit(name_for(lg->name), row_name(NULL, lg->list, true));
             for(int j = 0; j < HOW_MANY(false); j++) menu_name_fit(form_name(j, false), form_name(j, true));
         }
     }
@@ -2790,13 +2792,13 @@ static void dump(void)
         for(int g = 0, G = 0; g < ls->ngroups; g++) {
             lg = &ls->groups[g];
             if(!listed(lg)) { id += lg->n; continue; }
-            fprintf(stderr, "SCIT\t%s\t%s\n", name_for(lg->name, false), lg->list ? name_for(lg->list, false) : "");
+            fprintf(stderr, "SCIT\t%s\t%s\n", name_for(lg->name), lg->list ? name_for(lg->list) : "");
             for(int j = 0, J = 0; j < lg->n; j++, id++) {
-                if(!*name_for(lg->forms[j].name, true)) continue;
+                if(!has_name(lg->forms[j].name)) continue;
                 view_t *const v = view(&lg->forms[j]);
                 sci_form_t const *f = &v->f;
                 fprintf(stderr, "SCI\t%s\t%d\t%d\t%s\t%s\t%d\t%d\t%s\t%s\n", ls->name, G, J++, f->name, words_for(lg->forms[j].keys), f->page != NULL, id,
-                        lg->forms[j].list ? name_for(lg->forms[j].list, false) : "", f->note ? f->note : "");
+                        lg->forms[j].list ? name_for(lg->forms[j].list) : "", f->note ? f->note : "");
                 if(f->grid) fprintf(stderr, "SCIG\t%d\t%s\t%d\t%s\t%c\n", f->grid->rows, f->grid->kind, f->grid->names != NULL, f->grid->sides ? f->grid->sides : "", f->grid->more ? f->grid->more : f->grid->down ? '+' : '-');
                 for(int i = 0; i < f->nf; i++) {
                     sci_field_t const *q = &f->f[i];
@@ -2859,7 +2861,7 @@ static bool find_here(void)
     f->name = subjects[subj[s].sj].name;
     f->first = first_id(s);
     f->open = topic_open;
-    for(int g = 0; g < ls->ngroups; g++) find_topic(f, listed(&ls->groups[g]) ? name_for(ls->groups[g].name, false) : "", ls->groups[g].n);
+    for(int g = 0; g < ls->ngroups; g++) find_topic(f, listed(&ls->groups[g]) ? name_for(ls->groups[g].name) : "", ls->groups[g].n);
     sci_form_t const *F0 = F;
     sci_group_t const *lg0 = lg;
     state_t *S0 = S;
