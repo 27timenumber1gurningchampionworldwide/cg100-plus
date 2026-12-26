@@ -936,12 +936,14 @@ static void panel(void)
 }
 
 /* V110SEARCH: inlined everywhere (with HOME's callers too the compiler stopped: Calculate's search got 10% slower) */
-static inline __attribute__((always_inline)) bool word_char(int c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); }
+static uint8_t const word_chars[256] = { ['a' ... 'z'] = 1, ['A' ... 'Z'] = 1, ['0' ... '9'] = 1 };     /* (V103PERF: asked for every letter of every name) */
+static inline __attribute__((always_inline)) bool word_char(int c) { return word_chars[(uint8_t)c]; }
 
 static inline __attribute__((always_inline)) int lower(int c) { return c >= 'A' && c <= 'Z' ? c + 32 : c; }
+__attribute__((optimize("O2")))
 static bool same(char const *a, char const *b, int n)
 {
-    for(int i = 0; i < n; i++) if(lower(a[i]) != lower(b[i])) return false;
+    for(int i = 0; i < n; i++) if(a[i] != b[i] && lower(a[i]) != lower(b[i])) return false;
     return true;
 }
 
@@ -965,6 +967,7 @@ static int stem_len(char const *w, int n)
 /* OPT1: the query's words, split and checked against the filler list once per query (words_score was
    asked for every item and screen, and split the query twice each time). V110FMMECH: and each one's length and stem */
 static struct { char q[80]; int n; char w[40][32]; int8_t len[40], stem[40]; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
+__attribute__((optimize("O2")))
 static int find_in(char const *s, int n, char const *q, bool kw)
 {
     uintptr_t at = ((uintptr_t)q - (uintptr_t)wq.w) / 32;
@@ -3683,6 +3686,7 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
    count above only whole, or from their fifth letter: SEC is no "second".) From three letters on; with two, or with several
    words, only where nothing else was found */
 #define BEGIN_SCI (3 * NSCI)                /* the most of the subjects' forms added */
+__attribute__((optimize("O2")))
 static bool begins(char const *s, char const *w, int n)     /* w, small letters, begins a word of s */
 {
     int const w0 = *w;
