@@ -16,6 +16,7 @@
 #include "sci.h"
 #include "subject.h"
 #include "batlog.h"
+#include "vars.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdio.h>
@@ -876,7 +877,8 @@ static bool working(void)               /* true: HOME */
 }
 
 /* What next, after a verdict or the Working: P_... (P_DONE: try again) */
-static int after(void)
+static void due_result(bool right);
+static int after(bool *missed)
 {
     nchoice = picked = 0;
     choice[nchoice++] = verdict == PR_RIGHT ? "Next Question" : "Try Again";
@@ -891,28 +893,114 @@ static int after(void)
         if(k == K_BACK) return verdict == PR_RIGHT ? P_BACK : P_DONE;
         if(k == K_UP || k == K_DOWN) picked = list_step(k, picked, nchoice);
         if(k != K_EXE && k != K_OK) continue;
-        if(choice[picked][0] == 'W') { if(working()) return P_HOME; continue; }
+        if(choice[picked][0] == 'W') {
+            if(verdict != PR_RIGHT && !*missed) { char keep[80]; strcpy(keep, why); due_result(false); strcpy(why, keep); *missed = true; }
+            if(working()) return P_HOME;
+            continue;
+        }
         return choice[picked][0] == 'N' ? P_NEXT : P_DONE;
     }
+}
+
+//--- Due today -----------------------------------------------------------------------------------------------------
+/* What was wrong comes back with new numbers after 1, 3 and 7 days (dates, not hours); wrong again: from the start. A record of CG100P.VAR */
+
+#define DUES 64
+static struct { uint32_t key; uint16_t day; uint8_t stage; } due[DUES];
+static int ndue;
+static bool due_new;                    /* not in the file yet */
+static uint8_t const wait_days[3] = { 1, 3, 7 };
+static int today(void) { return (int)(os_rtc_s() / 86400u); }
+static bool is_due(int i) { return today() >= due[i].day || due[i].day > today() + 7; }      /* (or the clock was set back) */
+static uint32_t due_key(int s, int r, int way)          /* by the name: a form added later moves nothing */
+{
+    char t[80];
+    if(s < NSCI) snprintf(t, sizeof t, "%d %d %s", s, way, sets[s].r[r].name);
+    else snprintf(t, sizeof t, "m %d %d", way, type_at(s, r));
+    uint32_t h = 2166136261u;
+    for(char const *p = t; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
+    return h;
+}
+static void due_load(void)
+{
+    vread_t v;
+    ndue = 0;
+    if(!vr_begin(&v, VA_APP_PRACT, 1)) return;
+    int const n = vr_u8(&v);
+    for(int i = 0; i < n && i < DUES; i++) {
+        due[i].key = (uint32_t)vr_i32(&v);
+        due[i].day = (uint16_t)vr_u16(&v);
+        due[i].stage = (uint8_t)vr_u8(&v);
+        if(due[i].stage > 2) return;
+    }
+    if(vr_done(&v)) ndue = n;
+}
+static void due_save(void)
+{
+    vpack_t w;
+    vp_begin(&w, 1);
+    vp_u8(&w, ndue);
+    for(int i = 0; i < ndue; i++) { vp_i32(&w, (int32_t)due[i].key); vp_u16(&w, due[i].day); vp_u8(&w, due[i].stage); }
+    vp_end(&w, VA_APP_PRACT);
+    due_new = true;
+}
+static void due_result(bool right)      /* the question in q: right without help, or not. Says when it comes back in why, if that is empty */
+{
+    uint32_t const key = due_key(q.s, q.r, q.way);
+    int i = 0, days = 1;
+    due_load();
+    while(i < ndue && due[i].key != key) i++;
+    if(right) {
+        if(i == ndue || !is_due(i)) return;
+        if(++due[i].stage == 3) { due[i] = due[--ndue]; days = 0; }
+        else days = wait_days[due[i].stage];
+    }
+    else {
+        if(i == DUES) for(int j = i = 0; j < DUES; j++) if(due[j].day > due[i].day) i = j;     /* (full: the one that is furthest off goes) */
+        if(i == ndue) ndue++;
+        due[i].key = key;
+        due[i].stage = 0;
+    }
+    if(days) due[i].day = (uint16_t)(today() + days);
+    due_save();
+    if(why[0]) return;
+    if(!days) snprintf(why, sizeof why, "Learnt: it was right three times");
+    else if(days == 1) snprintf(why, sizeof why, "It comes back tomorrow");
+    else snprintf(why, sizeof why, "It comes back in %d days", days);
+}
+static bool due_find(uint32_t key, int *s, int *r, int *way)    /* false: no such question here (its subject isn't taken, another exam board) */
+{
+    for(*s = 0; *s < NSETS; ++*s) if(subject_on(subject_of(*s))) for(*r = 0; *r < forms_in(*s); ++*r) for(*way = ways_of(*s, *r) - 1; *way >= 0; --*way)
+        if(due_key(*s, *r, *way) == key) return id_of(*s, *r) >= 0;
+    return false;
+}
+static int due_now(uint32_t *key)       /* those of today */
+{
+    int n = 0, s, r, way;
+    due_load();
+    for(int i = 0; i < ndue; i++) if(is_due(i) && due_find(due[i].key, &s, &r, &way)) key[n++] = due[i].key;
+    return n;
 }
 
 /* The question in q until it is over: P_BACK, P_HOME, P_NEXT; *right: at the first or a later try, without the Working before it */
 static int one(bool *right)
 {
     int rc = P_NEXT;
+    bool missed = false;
     *right = false;
     te = m2_new(NULL, 0, false);
     if(!te) return P_BACK;
     tc = (cursor_t){ te, 0 };
     while(1) {
         rc = type_answer();
-        if(rc == P_WORKING) { if(working()) { rc = P_HOME; break; } continue; }
+        if(rc == P_WORKING) { if(!missed) due_result(false); missed = true; if(working()) { rc = P_HOME; break; } continue; }
         if(rc != P_DONE) break;
         m2_free(said);
         said = m2_copy(te, NULL, 0);
         if(said) m2_set_small(said);
         if(verdict == PR_RIGHT) *right = true;
-        rc = after();
+        if(verdict == PR_RIGHT ? !missed : verdict == PR_NOT_YET && !missed) { due_result(*right); missed |= !*right; }
+        rc = after(&missed);
         if(rc != P_DONE) break;
     }
     m2_free(te);
@@ -998,20 +1086,56 @@ static bool topics(int s)               /* a subject's forms; true: HOME */
 }
 static int first_of(int s) { for(int r = 0; r < forms_in(s); r++) if(id_of(s, r) >= 0) return r; return -1; }
 static uint8_t page_set[NSETS];
-static char const *page_name(int i, bool list) { (void)list; return subjects[subject_of(page_set[i])].name; }
-bool practise_page(void)
+static int page_due;                    /* how many are due: a row for them, the first */
+static bool due_run(void)               /* true: HOME */
 {
-    LATE(pract);
+    uint32_t key[DUES];
+    int const n = due_now(key);
+    int rc = P_NEXT, s, r, way;
+    bool right;
+    for(int i = 0; i < n && rc == P_NEXT; i++) {
+        if(!due_find(key[i], &s, &r, &way)) continue;
+        if(!ask(s, r, way, new_seed(), false)) { eq_error("Memory ERROR", NULL, eq_blank); break; }
+        rc = one(&right);
+    }
+    q_free();
+    if(rc == P_NEXT && !due_now(key)) popup_message("That was all for today", NULL, eq_blank);
+    return rc == P_HOME;
+}
+static char const *page_name(int i, bool list)
+{
+    static char t[24];
+    (void)list;
+    snprintf(t, sizeof t, "Due Today (%d)", page_due);
+    return page_due && !i ? t : subjects[subject_of(page_set[i - (page_due > 0)])].name;
+}
+static bool page(void)
+{
     static uint8_t const order[NSETS] = { S_MATHS, S_FM, S_PHYS, S_CHEM, S_BIO, S_GCSE };
     int at = 0, top = 0;
     while(1) {
         int n = 0;
         for(int i = 0; i < NSETS; i++) if(subject_on(subject_of(order[i])) && first_of(order[i]) >= 0) page_set[n++] = order[i];
         if(!n) { popup_message("Tick a subject first:", "System > CG100+ > My Subjects", eq_blank); return false; }
-        int const i = menu_list("Practise", page_name, n, &at, &top);
+        uint32_t key[DUES];
+        page_due = due_now(key);
+        int i = menu_list("Practise", page_name, n + (page_due > 0), &at, &top);
         if(i < 0) return popup_exit_key == K_HOME;
-        if(topics(page_set[i])) return true;
+        if(page_due && !i--) {
+            if(due_run()) return true;
+            at = top = 0;
+        }
+        else if(topics(page_set[i])) return true;
     }
+}
+
+bool practise_page(void)
+{
+    LATE(pract);
+    bool const home = page();
+    if(due_new) vars_save_if_dirty();   /* (HOME is no app: nothing else writes it when this page is left) */
+    due_new = false;
+    return home;
 }
 
 #ifdef M2_HOST

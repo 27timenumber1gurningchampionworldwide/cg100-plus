@@ -67,3 +67,11 @@ Then the words as a pattern with SymPy or a formula in `cgos/tests/v210pract_mat
 
 `judge_maths()` does the same for maths: several answers in any order, functions by their value at eight places, and then the form asked: "Equal: it factorises further",
 "Right, but add + c", "That is rounded: give it exactly" are Nearly.
+
+## Due today
+
+A question that was answered wrong, or whose Working was opened before the answer, comes back with new numbers the next day; right then, after three
+days; right again, after seven; right a third time, it is gone. Wrong again starts from one day. Nearly changes nothing. They are the first row of the
+Practise page, "Due Today (3)", only while there are any. What is kept is one line per kind of question (at most 64), in the file CG100P.VAR (record
+`VA_APP_PRACT`): which question, its date and how often it was right. Dates come from the clock, which runs while the calculator is off; if the clock was
+set back, everything is due. Reset > Main Memory forgets them.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v210practest: Practise (src/practise.h; docs/PRACTISE.md, docs/reports/REPORT-v210practise.md).
-    tests/v210practest.py [-v] [--only science,maths,judge,screens]
+    tests/v210practest.py [-v] [--only science,maths,judge,screens,due]
 science   every way of every science form from 40 seeds: the answer is what a formula from the textbook gives (v210pract_sci.py) for the numbers
           the question shows, and nothing else; a new seed gives other numbers; no value a person would laugh at
 maths     every way of every maths type from 24 seeds: the answer, and the way it is shown, is what SymPy or a formula gives for the question's words
@@ -8,8 +8,9 @@ maths     every way of every maths type from 24 seeds: the answer, and the way i
 judge     what is right, nearly and not yet, from answers written out by hand and from every figure of 400 random ones
 screens   from HOME with keys: found by its words, a wrong answer, a nearly, the Working, the right one, the next; TOOLS of a form; not there
           with the + off, without its part, in Calculate
+due       what was wrong comes back after 1, 3 and 7 days, with other numbers; wrong again from the start; the clock set back; what is kept in the file
 Prints 'passed N of M'."""
-import math, os, random, re, subprocess, sys
+import math, os, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -294,6 +295,56 @@ if on('screens'):
     check('a type without questions: no Practise', 'Practise' not in t and 'Input Descriptions' in t, t)
     t = run(word('practise') + ' EXE', SIM_SUBJ='further,maths,gcse')
     check('its page: Further Maths too', [x for x in t if 'Maths' in x] == ['A-level Maths', 'Further Maths', 'GCSE Maths'], t)
+
+# ---------------------------------------------------------------- due today
+if on('due'):
+    DAY0 = 9839 * 86400 + 20 * 3600         # (an evening: days are dates)
+    st = tempfile.mkdtemp(prefix='v210pract_')
+    qs = {q.seed: q for q in rd.maths(dump(12)) if (q.type, q.way) == (0, 0)}
+    PG = word('practise') + ' EXE '
+    def day(d, keys='', seed=3, **e): return run(PG + keys, seed=seed, SIM_STORE=st, SIM_RTC=DAY0 + d * 86400, **e)
+    row = lambda t: next((x for x in t if x.startswith('Due Today')), None)
+    right = lambda s: type_(str(int(qs[s].want))) + ' EXE '
+    wrong_ = lambda s: type_(str(int(qs[s].want) + 1)) + ' EXE '
+    first = 'EXE DOWN EXE '
+    t = day(0, first + right(3) + 'EXE BACK BACK BACK')
+    check('all right: nothing is due, nothing is kept', row(day(5)) is None and not os.path.exists(st + '/CG100P.VAR'))
+    t = day(0, first + wrong_(3))
+    check('wrong: it says when it comes back', 'It comes back tomorrow' in t, t)
+    t = day(0, first + wrong_(3) + 'EXE AC ' + right(3) + 'BACK BACK BACK')
+    check('the same evening: not due', row(day(0)) is None)
+    check('four hours and a midnight later: due', row(run(PG, SIM_STORE=st, SIM_RTC=DAY0 + 4 * 3600 + 1)) == 'Due Today (1)')
+    check('the next day: due, the first row', day(1)[:3][-1] == 'Due Today (1)' or day(1).index('Due Today (1)') < day(1).index('A-level Maths'), day(1))
+    check('a week on, not opened: still due', row(day(8)) == 'Due Today (1)')
+    check('the clock set back a month: due, not lost', row(day(-30)) == 'Due Today (1)')
+    check('its subject not taken: not offered', row(day(1, SIM_SUBJ='physics')) is None)
+    t = day(1, 'EXE', seed=5)
+    check('it opens a question of the same kind, other numbers', qs[5].name in t and qs[5].ask != qs[3].ask, t)
+    t = day(1, 'EXE ' + right(5), seed=5)
+    day(1, 'EXE ' + right(5) + 'PAUSE=5000', seed=5)
+    check('right: three days', 'It comes back in 3 days' in t, t)
+    check('... and then only', row(day(3)) is None and row(day(4)) == 'Due Today (1)')
+    keep = open(st + '/CG100P.VAR', 'rb').read()
+    def put(b):
+        for f in os.listdir(st):
+            if f.startswith('CG100P.VA'): open(os.path.join(st, f), 'wb').write(b)
+    t = day(4, 'EXE ' + wrong_(5) + 'BACK BACK BACK', seed=5)
+    check('wrong again: from the start, tomorrow', row(day(4)) is None and row(day(5)) == 'Due Today (1)')
+    put(keep)
+    t = day(4, 'EXE ' + right(6) + 'EXE', seed=6)
+    day(4, 'EXE ' + right(6) + 'EXE EXE BACK', seed=6)
+    check('all of today done: it says so', any('all for today' in x for x in t), t)
+    check('right twice: seven days', row(day(10)) is None and row(day(11)) == 'Due Today (1)')
+    t = day(11, 'EXE ' + right(7), seed=7)
+    day(11, 'EXE ' + right(7) + 'PAUSE=5000', seed=7)
+    check('right three times: learnt, gone', any(x.startswith('Learnt') for x in t) and row(day(60)) is None, t)
+    t = day(20, first + 'TOOLS EXE BACK ' + right(3) + 'BACK BACK BACK')
+    check('the Working before the answer counts as not known', row(day(21)) == 'Due Today (1)')
+    t = day(21, 'EXE TOOLS DOWN EXE PAUSE=5000', seed=5)
+    check('Next Question without an answer: it stays due', row(day(21)) == 'Due Today (1)', t)
+    t = day(21, 'DOWN ' + first + wrong_(8) + 'BACK BACK BACK', seed=8)
+    check('the same kind wrong elsewhere: one entry, not two', row(day(22)) == 'Due Today (1)')
+    shutil.rmtree(st)
 
 print('passed %d of %d' % (passed, total))
 sys.exit(passed != total)
