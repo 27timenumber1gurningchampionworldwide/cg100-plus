@@ -674,7 +674,7 @@ static void find_status(void)
     db_status(t);
 }
 /* TOOLS, and the keys that go from place to place: 1 the next, -1 the one before, 2 a new word is in w, 0 neither */
-static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *more, int *picked)
+static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *more, bool last, int *picked)
 {
     *picked = 0;
     if(fnd.n && (k == K_OK || k == K_EXE || k == K_NEXTTAB)) return 1;
@@ -682,14 +682,16 @@ static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *mo
     if(k != K_TOOLS) return 0;
     popitem_t it[4];
     int n = 0;
-    if(more) it[n++] = *more;               /* (first, where it was before there was a Find) */
+    if(more && !last) it[n++] = *more;               /* (first, where it was before there was a Find) */
     int const f = n;
     it[n++] = (popitem_t){ "Find", NULL, 0 };
     if(fnd.n > 1) { it[n++] = (popitem_t){ "Find Next", NULL, 0 }; it[n++] = (popitem_t){ "Find Previous", NULL, 0 }; }
+    if(more && last) it[n++] = *more;
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
     int r = popup_list("Tools", it, n, 0, behind);
     popup_whole_frame = whole;
+    if(more && last && r == n - 1) { *picked = 1; return 0; }
     if(r >= 0 && r < f) *picked = 1;
     if(r < f) return 0;
     if(r > f) return r == f + 1 ? 1 : -1;
@@ -1010,8 +1012,11 @@ static bool note_find(char const *w, int type, bool all, int from, void (*behind
 /* V210DOC: a line that is worked out ("= ") makes a note a live document: doc.c shows it, and changes any .md */
 static bool is_live(void)
 {
+    bool eq = false, was = false;           /* an = in this line, in the one before: "y = (x+1)^2", "= x^2+2x+1" is a note's own working */
     for(int i = 0; i + 1 < nn; i++) {
-        if(nb[i] == '=' && nb[i + 1] == ' ' && (!i || nb[i - 1] == '\n' || (i == 3 && (uint8_t)nb[0] == 0xef))) return true;
+        if(nb[i] == '\n') { was = eq; eq = false; }
+        if(!was && nb[i] == '=' && nb[i + 1] == ' ' && (!i || nb[i - 1] == '\n' || (i == 3 && (uint8_t)nb[0] == 0xef))) return true;
+        if(nb[i] == '=') eq = true;
         if(nb[i] == ']' && nb[i + 1] == '(') return true;       /* (and so does a link or a picture) */
     }
     return false;
@@ -1053,7 +1058,7 @@ static bool view_note_once(cudb_entry_t const *e)
         note_scroll = scroll;
         char w[24];
         static popitem_t const change = { "Edit", NULL, 0 };
-        int more, f = find_key(k, w, draw_note_again, edit ? &change : NULL, &more);
+        int more, f = find_key(k, w, draw_note_again, edit ? &change : NULL, true, &more);
         if(more && (!md || PART_READY(docs, draw_note_again))) {
             int at = 0;
             for(int r = 0; r < nvrows && vrows[r].y <= scroll; r++) if(vrows[r].na) at = atoms[vrows[r].a0].at;
@@ -1293,7 +1298,7 @@ static void view_table(cudb_entry_t const *e)
         if(k == K_HOME || k == K_BACK || k == K_AC) break;
         char word_[24];
         popitem_t const send = { "Send to List", NULL, 0 };
-        int more, g = find_key(k, word_, draw_table, t->rows > f ? &send : NULL, &more);
+        int more, g = find_key(k, word_, draw_table, t->rows > f ? &send : NULL, false, &more);
         if(g == 2) {
             if(!table_find(word_, true, tv.cr, tv.cc, draw_table)) continue;
         }

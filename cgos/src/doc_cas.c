@@ -14,7 +14,7 @@ bool dcas_begin(char *why)
     snprintf(why, 72, "Needs A-level Maths (CGMATHS.CGP)");
     return false;
 }
-bool dcas_assume(expr_t const *e, char *why) { (void)e; snprintf(why, 72, "This engine can't assume anything"); return false; }
+bool dcas_assume(expr_t const *e, char *why) { (void)e; snprintf(why, 72, "This can't be assumed here"); return false; }
 
 int dcas_call(expr_t const *e, int i, bool *letters)
 {

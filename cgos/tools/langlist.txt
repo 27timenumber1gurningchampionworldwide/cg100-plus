@@ -17,7 +17,7 @@ Working	wraps	222	cas_cmd.c:388	Less than 0: no real roots
 Working	wraps	365	cas_cmd.c:463 cas_trig.c:888	A product is 0 when one of its factors is 0
 Working	wraps	172	cas_cmd.c:537	Power and add laws:
 Working	wraps	200	cas_cmd.c:539 cas_eqw.c:435	Same log both sides, so
-Working	wraps	98	cas_cmd.c:574 cas_eqw.c:202 cas_eqw.c:839	No solution
+Working	wraps	98	cas_cmd.c:574 cas_eqw.c:202 cas_eqw.c:839 +3	No solution
 Working	wraps	102	cas_cmd.c:831 cas_tools.c:1292 cas_tools.c:1327 +12	As required
 Working	wraps	244	cas_cmd.c:833	The derivative is \x060, not \x061
 Working	wraps	222	cas_cmd.c:833	The integral is \x060, not \x061
@@ -52,7 +52,7 @@ Working	wraps	228	cas_cmd.c:2003	From the values as x grows
 Working	wraps	351	cas_cmd.c:2010	From the values close to it on both sides
 Working	wraps	186	cas_cmd.c:2037	The inverse undoes f:
 Working	wraps	232	cas_cmd.c:2037	x = f\xe5\xca(\x060) means f(x) = \x060
-Working	wraps	47	cas_cmd.c:2038 cas_trig.c:1087 cas_trig.c:1389 +2	Solve
+Working	wraps	47	cas_cmd.c:2038 cas_trig.c:1087 cas_trig.c:1389 +3	Solve
 Working	wraps	293	cas_cmd.c:2044	More than one: f's domain decides
 Working	wraps	223	cas_cmd.c:2056	No surd left in the bottom
 Working	wraps	416	cas_cmd.c:2090	f is not continuous between them: no conclusion
@@ -266,7 +266,7 @@ Working	wraps	69	cas_tools.c:2679	Undo ln:
 Working	wraps	137	cas_tools.c:2695	Root on its own:
 Working	wraps	507	cas_tools.c:2719	Rejected (outside the domain: a log or root of a negative):
 Working	wraps	401	cas_tools.c:2720	Rejected (does not fit the original equation):
-Working	wraps	151	cas_tools.c:2750	Angles in radians
+Working	wraps	151	cas_tools.c:2750 doc.c:381	Angles in radians
 Working	wraps	144	cas_tools.c:2766	So the gradient=
 Working	wraps	103	cas_tools.c:2781	Divide by h:
 Working	wraps	164	cas_tools.c:2784	As h\xe6\x9e0: gradient=
@@ -572,13 +572,13 @@ Working	wraps	116	cas_wk1.c:543	Gradient: n =
 Working	wraps	260	cas_wk1.c:544 cas_wk1.c:551	Intercept: log a = , so a = 10 = 
 Working	wraps	267	cas_wk1.c:549	y = abx, so log y = log a + x log b
 Working	wraps	253	cas_wk1.c:550	Gradient: log b = , so b = 10 = 
-Working	wraps	107	cudb.c:991 cudb.c:1186 cudb.c:1327 +2	File missing
-Working	wraps	109	cudb.c:1073	Not a number
-Working	wraps	113	cudb.c:1187 cudb.c:1331 cudb.c:1333 +4	File damaged
-Working	wraps	65	cudb.c:1187	no rows
-Working	wraps	152	cudb.c:1331 cudb_parse.c:834	not a picture file
-Working	wraps	177	cudb.c:1337 cudb_parse.c:839	page table cut short
-Working	wraps	190	cudb.c:1563	Needs a newer CG100+
+Working	wraps	107	cudb.c:1039 cudb.c:1250 cudb.c:1391 +3	File missing
+Working	wraps	109	cudb.c:1137	Not a number
+Working	wraps	113	cudb.c:1251 cudb.c:1395 cudb.c:1397 +4	File damaged
+Working	wraps	65	cudb.c:1251	no rows
+Working	wraps	152	cudb.c:1395 cudb_parse.c:834	not a picture file
+Working	wraps	177	cudb.c:1401 cudb_parse.c:839	page table cut short
+Working	wraps	190	cudb.c:1627	Needs a newer CG100+
 Working	wraps	190	cudb_parse.c:835	needs a newer CG100+
 Working	wraps	103	cudb_parse.c:835	bad version
 Working	wraps	131	cudb_parse.c:836	file over 16 MB
@@ -587,6 +587,20 @@ Working	wraps	184	cudb_parse.c:846	page outside the file
 Working	wraps	118	cudb_parse.c:850	bad page size
 Working	wraps	126	cudb_parse.c:851	page over 1 MB
 Working	wraps	126	cudb_parse.c:852	page cut short
+Working	wraps	175	doc.c:728 doc.c:1499	The document is full
+Working	wraps	144	doc.c:728 doc.c:762 doc.c:1499 +2	(64 KB at most).
+Working	wraps	173	doc.c:808 doc.c:1047 doc.c:1466 +1	This line is too long
+Working	wraps	153	doc.c:938	No headings here:
+Working	wraps	222	doc.c:938	a line that starts with #.
+Working	wraps	137	doc.c:1001	No such heading
+Working	wraps	230	doc.c:1009	Only documents in My files
+Working	wraps	220	doc.c:1009	can be opened from here.
+Working	wraps	248	doc.c:1010	Only documents (.md) can be
+Working	wraps	161	doc.c:1010	opened from here.
+Working	wraps	157	doc.c:1011	No such document:
+Working	wraps	226	doc.c:1073	Up and Down move the line,
+Working	wraps	176	doc.c:1073	EXE leaves it there.
+Working	wraps	197	doc.c:1106	No pictures in My files
 Working	wraps	126	explorer.c:105	Protected file
 Working	wraps	154	explorer.c:105	CG100+ needs it.
 Working	wraps	182	explorer.c:386 explorer.c:416 explorer.c:451 +4	The path is too long.
@@ -608,10 +622,9 @@ Working	wraps	165	explorer.c:536	Not enough storage
 Working	wraps	94	explorer.c:544	Not pasted
 Working	wraps	209	explorer.c:545	Copied, but the original
 Working	wraps	182	explorer.c:545	couldn't be deleted.
-Working	wraps	130	explorer.c:605 textedit.c:630	Not a text file:
+Working	wraps	130	explorer.c:605 textedit.c:657	Not a text file:
 Working	wraps	212	explorer.c:605	it can't be opened here.
 Working	wraps	182	explorer.c:606	Too long to open here
-Working	wraps	144	explorer.c:606 textedit.c:240	(64 KB at most).
 Working	wraps	212	geom_box.inc:326	Point at something first
 Working	wraps	69	gt_exact.c:264	Equal y:
 Working	wraps	197	gt_exact.c:299	d\xe5\xc2y/dx\xe5\xc2<0: maximum
@@ -1295,8 +1308,8 @@ help	wraps	735	cs_theory.c:264	A language is regular if a regular expression, or
 help	wraps	1297	cs_theory.c:435	A rule that uses its own name is recursive: that is how BNF says any number of times. It can count matching brackets, which no regular expression can
 help	wraps	551	cs_theory.c:490	With - the two ways differ: from the right it is a - (b - (c - %d))
 help	wraps	893	cs_theory.c:522	map, filter and fold are higher-order functions: they take a function as an argument (or give one back)
-help	wraps	2294	cudb.c:1904	# Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
-help	wraps	837	cudb.c:1907	Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n,,,,,,\x0d\n1e5,-2.5e-3,x\x0d\n
+help	wraps	2294	cudb.c:1968	# Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
+help	wraps	837	cudb.c:1971	Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n,,,,,,\x0d\n1e5,-2.5e-3,x\x0d\n
 help	wraps	629	cudb_parse.c:52	AAAAAAACEEEEIIIIDNOOOOO*OUUUUYTsaaaaaaaceeeeiiiidnooooo/ouuuuyty
 help	wraps	771	dm_flow.c:213	(%s carried %s: none of it can go another way, the other arcs of the minimum cut are full)
 help	wraps	885	dm_flow.c:311	The flow is at least this (lower capacities out, less upper capacities back), and it is %s: the minimum
@@ -1369,6 +1382,16 @@ help	wraps	588	dm_path.c:239	None makes the project shorter: another critical pa
 help	wraps	862	dm_path.c:398	Found by taking those that must start first, first. For %d workers %s is the best of the ways tried
 help	wraps	794	dm_simplex.c:78	Pivot column %s: the most negative in the %s row. Pivot row R%d: the least ratio. Pivot %s
 help	wraps	721	dm_simplex.c:120	I = 0: a feasible solution. Second stage: without row I and the artificial variables
+help	wraps	51	doc.c:583	solve 
+help	wraps	66	doc.c:583	assume 
+help	wraps	54	doc.c:583	graph 
+help	wraps	51	doc.c:584	table 
+help	wraps	36	doc.c:591 doc_calc.c:194	 for 
+help	wraps	48	doc.c:594 doc_calc.c:183	 from 
+help	wraps	48	doc.c:595 doc_calc.c:186	 step 
+help	wraps	4336	doc.c:1375	# Motion: suvat\nA car speeds up steadily on a straight road.\nPress left and right on a slider to change it.\n= U = 5 from 0 to 30 step 1\n= A = 2 from -5 to 5 step 0.5\n= T = 4 from 0 to 20 step 1\n## Final speed\n= V = U + A*T\n## Distance\n= S = U*T + 1/2*A*T^2\nCheck: $v^2 = u^2 + 2as$ gives the same speed.\n= V^2 = U^2 + 2*A*S\n## Speed against time\nThe area under the line is the distance.\n= graph U + A*x from 0 to 20\n## When has it gone 100 m?\n= solve 100 = U*z + 1/2*A*z^2 for z from 0 to 1000\n
+help	wraps	6090	doc.c:1393	# Hypothesis test: binomial\nA coin lands on heads 15 times in 20 throws. Is it biased towards heads? Test at the 5%svel.\n## 1. What is known\nThrows, chance of heads, heads seen, level:\n= N = 20\n= P = 0.5\n= x = 15\n= S = 0.05\n## 2. Hypotheses\nLet p be the probability of heads.\n**H0:** p = 0.5\n**H1:** p > 0.5 (one tail)\n## 3. The probability\nIf H0 is true, the number of heads X is B(n, p). At least x heads is 1 - P(X <= x-1):\n= Q = 1 - BinomialCD(x-1,N,P) to 3 sf\n## 4. Compare and conclude\n= if Q < S: Reject H0. There is enough evidence at this level that the coin is biased towards heads. | Do not reject H0. There is not enough evidence at this level that the coin is biased towards heads.\n
+help	wraps	4608	doc.c:1411	# Titration\n25.0 cm^3 of sodium hydroxide is neutralised by sulfuric acid.\nH2SO4 + 2NaOH: 1 mole of acid needs 2 moles of alkali.\n## 1. Titres (cm^3)\nWrite in your own concordant results.\n= A = 23.45\n= B = 23.55\nMean titre:\n= T = (A+B)/2 to 2 dp\n## 2. Moles of acid\nIts concentration (mol/dm^3), then times the volume in dm^3:\n= C = 0.1\n= N = C*T/1000 to 3 sf\n## 3. Moles of alkali\nTwice as many:\n= M = 2*N to 3 sf\n## 4. Concentration of alkali\nMoles / volume in dm^3, in mol/dm^3:\n= V = 25\n= K = M/(V/1000) to 3 sf\n
 help	wraps	155	fin_work.c:98	k=%s times a year
 help	wraps	370	fin_work.c:99	Interest once a year? Set P/Y and C/Y to 1.
 help	wraps	216	fin_work.c:124	%s[%s|%s] payments=%s
@@ -2706,7 +2729,7 @@ help	wraps	781	x_statnotes.c:249	r < -(critical value) for : <0, r > critical va
 help	wraps	763	x_statnotes.c:252	: <0 if it says negative (1-tailed), >0 positive (1-tailed), 0 any correlation (2-tailed)
 help	wraps	961	x_statnotes.c:255	Reject : Sufficient evidence at the __%svel to suggest a negative (positive) correlation between ___ and ___
 help	wraps	1035	x_statnotes.c:256	Do not reject : Insufficient evidence at the __%svel to suggest a negative (positive) correlation between ___ and ___
-line, maths font	19 characters	77	cudb.c:374	My files:
+line, maths font	19 characters	77	cudb.c:394	My files:
 line, maths font	19 characters	123	dyna.c:125	Variable    :%s
 line, maths font	19 characters	88	explorer.c:563	Other File
 line, maths font	19 characters	71	gt_func.c:1136	%d:Line
@@ -2719,25 +2742,30 @@ line, maths font	19 characters	147	x_formula.c:2608	Solution %d / %d
 line, maths font	19 characters	162	x_formula.c:2667 x_formula.c:4179	No sum to infinity:
 line, maths font	19 characters	99	x_formula.c:2669	it diverges
 message	wraps	234	apps.c:24	Coming in a future update.
-message	wraps	243	calc.c:3333	No working for this answer.
-message	wraps	243	calc.c:3333	solve(), diff() ... have it.
+message	wraps	243	calc.c:3344	No working for this answer.
+message	wraps	243	calc.c:3344	solve(), diff() ... have it.
 message	wraps	283	catalog.c:3964	Bigger IQR or range: more spread
-message	wraps	214	cudb.c:190	to look inside the files.
-message	wraps	83	cudb.c:680 textedit.c:525	Not found
-message	wraps	190	cudb.c:1424	Words in pictures and
-message	wraps	159	cudb.c:1424	PDF pages can't be
-message	wraps	196	cudb.c:1424	searched, only titles.
-message	wraps	209	cudb.c:1474	Can't open this picture:
-message	wraps	266	cudb.c:1474	convert it with Casio Unlocked
-message	wraps	192	cudb.c:1552	PDFs need converting:
-message	wraps	254	cudb.c:1552	add them with Casio Unlocked
-message	wraps	247	cudb.c:1553	Can't open this kind of file.
-message	wraps	229	cudb.c:1554	Can't open: its name is too
-message	wraps	259	cudb.c:1554	long. Rename it on a computer
-message	wraps	221	cudb.c:1554	(40 characters at most).
-message	wraps	208	cudb.c:1555	Can't open: its name has
-message	wraps	256	cudb.c:1555	letters the calculator lacks.
-message	wraps	218	cudb.c:1555	Rename it on a computer.
+message	wraps	214	cudb.c:210	to look inside the files.
+message	wraps	83	cudb.c:707 doc.c:963 textedit.c:530	Not found
+message	wraps	190	cudb.c:1488	Words in pictures and
+message	wraps	159	cudb.c:1488	PDF pages can't be
+message	wraps	196	cudb.c:1488	searched, only titles.
+message	wraps	209	cudb.c:1538	Can't open this picture:
+message	wraps	266	cudb.c:1538	convert it with Casio Unlocked
+message	wraps	192	cudb.c:1616	PDFs need converting:
+message	wraps	254	cudb.c:1616	add them with Casio Unlocked
+message	wraps	247	cudb.c:1617	Can't open this kind of file.
+message	wraps	229	cudb.c:1618	Can't open: its name is too
+message	wraps	259	cudb.c:1618	long. Rename it on a computer
+message	wraps	221	cudb.c:1618	(40 characters at most).
+message	wraps	208	cudb.c:1619	Can't open: its name has
+message	wraps	256	cudb.c:1619	letters the calculator lacks.
+message	wraps	218	cudb.c:1619	Rename it on a computer.
+message	wraps	136	doc.c:762	Too long to edit
+message	wraps	168	doc.c:765 textedit.c:664	Can't read this file
+message	wraps	223	doc.c:1446 doc.c:1493	There is one of that name:
+message	wraps	144	doc.c:1446 doc.c:1493	choose another.
+message	wraps	200	doc.c:1449 doc.c:1518	Not saved: storage full
 message	wraps	270	explorer.c:377	Can't open: its name is too long
 message	wraps	250	explorer.c:377	or has letters the calculator
 message	wraps	281	explorer.c:377	lacks. Rename it on a computer.
@@ -2765,9 +2793,9 @@ message	wraps	213	mytheme.c:224 mytheme.c:603	storage can't be written
 message	wraps	217	mytheme.c:548	6 custom themes at most:
 message	wraps	140	mytheme.c:548	delete one first
 message	wraps	184	mytheme.c:603	Can't save the theme:
-message	wraps	84	python.c:534 python.c:535 textedit.c:407	Not saved
-message	wraps	167	python.c:535 textedit.c:407	Storage full, or the
-message	wraps	150	python.c:535 textedit.c:407	name is too long.
+message	wraps	84	python.c:534 python.c:535 textedit.c:412	Not saved
+message	wraps	167	python.c:535 textedit.c:412	Storage full, or the
+message	wraps	150	python.c:535 textedit.c:412	name is too long.
 message	wraps	140	python.c:940	Needs OS 02.20
 message	wraps	164	sci.c:1901	The power is empty
 message	wraps	251	sci.c:1901	Type it first: a whole number
@@ -2807,8 +2835,7 @@ message	wraps	568	sysapp.c:1453	Copy your animation, POWEROFF.CGA, to the My fil
 message	wraps	554	sysapp.c:1454	Copy your animation, STARTUP.CGA, to the My files folder first.
 message	wraps	231	sysapp.c:1454	Your Screen needs no file.
 message	wraps	131	textedit.c:240	The text is full
-message	wraps	166	textedit.c:630	it can't be edited.
-message	wraps	168	textedit.c:637	Can't read this file
+message	wraps	166	textedit.c:657	it can't be edited.
 message	wraps	190	usblink.c:64 usblink.c:118 usblink.c:178 +1	Not on this OS version
 message	wraps	178	usblink.c:64 usblink.c:216	Plug in the USB cable
 message	wraps	216	usblink.c:65 usblink.c:119 usblink.c:178 +1	(02.00 and 02.20 only)
@@ -2845,7 +2872,11 @@ message	wraps	157	x_freebody.c:2492	No more equations
 message	wraps	126	x_statnotes.c:721	Too few values
 message	wraps	198	x_statnotes.c:944	Type the stratum sizes
 message	wraps	146	x_statnotes.c:944	in this list first
-popup title	300	105	cudb.c:1058 cudb.c:1236	Send to List
+popup title	300	105	cudb.c:1122 cudb.c:1300	Send to List
+popup title	300	79	doc.c:940 doc.c:1166	Headings
+popup title	300	48	doc.c:995	Links
+popup title	300	61	doc.c:1061 doc.c:1166 fin.c:896 +8	Answer
+popup title	300	66	doc.c:1108 doc.c:1119	Picture
 popup title	300	71	explorer.c:436 explorer.c:614	New File
 popup title	300	202	g3d_graph.c:900	\xe6\x9e > Draw Cross Section
 popup title	300	259	gt_graph.c:3090	\xe6\x9e > Pre-set Windows > Square
@@ -3353,31 +3384,32 @@ row	250	129	board.c:19 board.c:23	Formulae: GCSE
 row	250	131	board.c:19 board.c:19	Formulae Sheet
 row	250	87	board.c:19 board.c:23	Must Know
 row	250	75	board.c:23 board.c:23	Exam Aid
-row	250	132	calc.c:99 equation.c:1075 equation.c:1076 +4	TOOLS: Working
-row	250	105	calc.c:659 fin_work.c:204 gt_exact.c:326 +2	Working: %s
-row	250	127	calc.c:660	Working: solve
-row	250	69	calc.c:661 cs.c:278 dm_more.c:502 +3	Working
-row	250	43	calc.c:2169 calc.c:2183	with 
-row	250	78	calc.c:2177	its value
-row	250	39	calc.c:2186 numineq.c:234 numineq.c:239 +9	 and 
-row	250	111	calc.c:2189	 from memory
-row	250	105	calc.c:2322 calc.c:2329	Tangent: %s
-row	250	190	calc.c:2382 cas_cmd.c:1184	\xe6O inside %s: radians
-row	250	86	calc.c:2519	%d digits
-row	250	308	calc.c:2640	A number here has over 2700 digits
-row	250	194	calc.c:2641	Ans is 10^100 or more
-row	250	165	calc.c:2661	The line is too long
-row	250	310	calc.c:2663	A \xa910 exponent has at most 2 digits
-row	250	115	calc.c:3290 calc.c:3440 equation.c:1376 +7	Show Working
-row	250	179	calc.c:3294 x_eqx.c:6125	Integration Methods
-row	250	99	calc.c:3294 x_eqx.c:6125	Expansions
-row	250	143	calc.c:3294 catalog.c:1366 onboard.c:180 +2	Solve a Question
-row	250	55	calc.c:3295 x_eqx.c:355 x_eqx.c:355	R Form
-row	250	85	calc.c:3295 catalog.c:1863 catalog.c:1866 +6	Show That
-row	250	131	calc.c:3295 x_eqx.c:366 x_eqx.c:6149	Complex Series
-row	250	108	calc.c:3295 home.c:533 sysapp.c:1146	CG100+ Help
-row	250	125	calc.c:3471 sci_gcse_num.inc:2510	Standard Form
-row	250	144	calc.c:3471	Ordinary Number
+row	250	132	calc.c:101 equation.c:1075 equation.c:1076 +4	TOOLS: Working
+row	250	105	calc.c:661 fin_work.c:204 gt_exact.c:326 +2	Working: %s
+row	250	127	calc.c:662	Working: solve
+row	250	69	calc.c:663 cs.c:278 dm_more.c:502 +3	Working
+row	250	43	calc.c:2171 calc.c:2185	with 
+row	250	78	calc.c:2179	its value
+row	250	39	calc.c:2188 numineq.c:234 numineq.c:239 +9	 and 
+row	250	111	calc.c:2191	 from memory
+row	250	105	calc.c:2324 calc.c:2331	Tangent: %s
+row	250	190	calc.c:2384 cas_cmd.c:1184	\xe6O inside %s: radians
+row	250	86	calc.c:2521	%d digits
+row	250	308	calc.c:2642	A number here has over 2700 digits
+row	250	194	calc.c:2643	Ans is 10^100 or more
+row	250	165	calc.c:2663	The line is too long
+row	250	310	calc.c:2665	A \xa910 exponent has at most 2 digits
+row	250	115	calc.c:3292 calc.c:3451 equation.c:1376 +7	Show Working
+row	250	179	calc.c:3296 x_eqx.c:6125	Integration Methods
+row	250	99	calc.c:3296 x_eqx.c:6125	Expansions
+row	250	143	calc.c:3296 catalog.c:1366 onboard.c:180 +2	Solve a Question
+row	250	55	calc.c:3297 x_eqx.c:355 x_eqx.c:355	R Form
+row	250	85	calc.c:3297 catalog.c:1863 catalog.c:1866 +6	Show That
+row	250	131	calc.c:3297 x_eqx.c:366 x_eqx.c:6149	Complex Series
+row	250	108	calc.c:3297 home.c:533 sysapp.c:1146	CG100+ Help
+row	250	149	calc.c:3298 doc.c:1481	Copy to Document
+row	250	125	calc.c:3482 sci_gcse_num.inc:2510	Standard Form
+row	250	144	calc.c:3482	Ordinary Number
 row	250	161	capture.c:104	Capt\\Capt%d.bmp
 row	250	66	capture.c:114	Capt%d
 row	250	73	capture.c:115	Not Capt
@@ -4631,7 +4663,7 @@ row	250	194	catalog.c:3495	Search my files for %s
 row	250	206	catalog.c:3496	Search my files for this
 row	250	132	catalog.c:3499	Other subjects
 row	250	242	catalog.c:3501	%s (%s, %d)  Periodic Table
-row	250	70	catalog.c:3504 cudb.c:374 database.c:170	My files
+row	250	70	catalog.c:3504 cudb.c:394 database.c:170 +1	My files
 row	250	60	catalog.c:3505	Add-in
 row	250	89	catalog.c:3520	Question: 
 row	250	127	catalog.c:3529	type its words
@@ -5087,7 +5119,7 @@ row	250	327	cs_net.c:70	Network ID: %d bits. Host ID: %d bits
 row	250	181	cs_net.c:73	Hosts: 2^%d - 2 = %s
 row	250	122	cs_net.c:74 sci_gcse_stat.inc:1479 sci_gcse_stat.inc:1496 +1	From %s to %s
 row	250	200	cs_net.c:75	Broadcast address: %s
-row	250	39	cs_net.c:85 cudb.c:662 dm_flow.c:190 +18	Find
+row	250	39	cs_net.c:85 cudb.c:687 dm_flow.c:190 +19	Find
 row	250	202	cs_net.c:85	Bit Rate from Baud Rate
 row	250	161	cs_net.c:85	Time to Send a File
 row	250	208	cs_net.c:85	Fastest Bit Rate Needed
@@ -5130,7 +5162,7 @@ row	250	408	cs_net.c:164	Each letter goes on %d; past Z it goes on from A
 row	250	386	cs_net.c:165	In code: ((code - 65 - key + 26) MOD 26) + 65
 row	250	344	cs_net.c:165	In code: ((code - 65 + key) MOD 26) + 65
 row	250	61	cs_net.c:169	Text Is
-row	250	67	cs_net.c:169 cs_net.c:169 sci_gcse_geo.inc:1027 +3	Letters
+row	250	67	cs_net.c:169 cs_net.c:169 doc.c:1151 +5	Letters
 row	250	57	cs_net.c:169 cs_net.c:169 cs_prog.c:154 +3	Binary
 row	250	37	cs_net.c:169	Key:
 row	250	52	cs_net.c:169	Key Is
@@ -5206,8 +5238,8 @@ row	250	279	cs_prog.c:293	 (no HALT: it stopped at the end)
 row	250	123	cs_prog.c:297 cs_prog.c:743	At the end: %s
 row	250	129	cs_prog.c:298	Memory %d: %s
 row	250	118	cs_prog.c:326 cs_prog.c:630	Too much text
-row	250	39	cs_prog.c:337	True
-row	250	47	cs_prog.c:337	False
+row	250	39	cs_prog.c:337 doc.c:420 doc.c:475	True
+row	250	47	cs_prog.c:337 doc.c:420 doc.c:475	False
 row	250	221	cs_prog.c:348	Too many different names
 row	250	399	cs_prog.c:371	It goes on calling itself: check where it stops
 row	250	221	cs_prog.c:404	F(N-1): F needs a bracket
@@ -5380,50 +5412,51 @@ row	250	131	cs_theory.c:531	* (0 or more)\x09*
 row	250	131	cs_theory.c:531	+ (1 or more)\x09+
 row	250	144	cs_theory.c:534 cs_theory.c:534	Map, Filter, Fold
 row	250	195	cs_theory.c:537	Theory of Computation
-row	250	220	cudb.c:213	%d of %d files  [AC]: stop
-row	250	106	cudb.c:373	My files: %s
-row	250	187	cudb.c:383	Type a word to search
-row	250	294	cudb.c:387	These files need a newer CG100+.
-row	250	113	cudb.c:393	No files yet.
-row	250	287	cudb.c:394	Put notes, tables and pictures in
-row	250	296	cudb.c:395	the "My files" folder: connect the
-row	250	332	cudb.c:396	cable, choose USB Flash, drag them in.
-row	250	329	cudb.c:397	Tables saved in an app come here too.
-row	250	126	cudb.c:398	[OK]: Add files
-row	250	145	cudb.c:426	No file has this.
-row	250	338	cudb.c:427	PDFs and pictures: only by their title.
-row	250	269	cudb.c:441	[.]: a space between two words
-row	250	80	cudb.c:487 cudb.c:1503	Add files
-row	250	81	cudb.c:644	[OK]:Next
-row	250	82	cudb.c:663 textedit.c:531	Find Next
-row	250	120	cudb.c:663	Find Previous
-row	250	46	cudb.c:672 textedit.c:516 x_eqx.c:296 +10	Find:
-row	250	147	cudb.c:841 cudb.c:935	(cut: over 64 KB)
-row	250	53	cudb.c:1055	List 1
-row	250	53	cudb.c:1055	List 2
-row	250	53	cudb.c:1055	List 3
-row	250	53	cudb.c:1055	List 4
-row	250	53	cudb.c:1055	List 5
-row	250	53	cudb.c:1055	List 6
-row	250	83	cudb.c:1072	in row %d
-row	250	102	cudb.c:1083	%d numbers
-row	250	214	cudb.c:1273	page %d outside the file
-row	250	107	cudb.c:1275 cudb.c:1287	page %d: %s
-row	250	160	cudb.c:1278	not enough memory
-row	250	156	cudb.c:1286	page %d cut short
-row	250	266	cudb.c:1505	1. Plug the USB cable into this
-row	250	254	cudb.c:1506	    calculator and a computer.
-row	250	306	cudb.c:1507	2. On the computer, drag files into
-row	250	211	cudb.c:1508	    the "My files" folder.
-row	250	317	cudb.c:1509	3. Eject. The files are listed here.
-row	250	282	cudb.c:1512	1. Press HOME, then plug the USB
-row	250	216	cudb.c:1513	    cable into a computer.
-row	250	185	cudb.c:1514	2. Choose USB Flash.
-row	250	283	cudb.c:1515	3. Drag files into the "My files"
-row	250	317	cudb.c:1516	    folder, then eject. Open My files.
-row	250	220	cudb.c:1521	Waiting for the cable...
-row	250	263	cudb.c:1522	Plugged in. Press EXE to start
-row	250	319	cudb.c:2134	abc.Z9 _-.txtmdcsvpngjpegbmppdf
+row	250	220	cudb.c:233	%d of %d files  [AC]: stop
+row	250	106	cudb.c:393	My files: %s
+row	250	187	cudb.c:403	Type a word to search
+row	250	294	cudb.c:407	These files need a newer CG100+.
+row	250	113	cudb.c:413	No files yet.
+row	250	287	cudb.c:414	Put notes, tables and pictures in
+row	250	296	cudb.c:415	the "My files" folder: connect the
+row	250	332	cudb.c:416	cable, choose USB Flash, drag them in.
+row	250	329	cudb.c:417	Tables saved in an app come here too.
+row	250	126	cudb.c:418	[OK]: Add files
+row	250	145	cudb.c:446	No file has this.
+row	250	338	cudb.c:447	PDFs and pictures: only by their title.
+row	250	269	cudb.c:461	[.]: a space between two words
+row	250	80	cudb.c:507 cudb.c:1567	Add files
+row	250	117	cudb.c:508 doc.c:1457 doc.c:1471	New Document
+row	250	81	cudb.c:669	[OK]:Next
+row	250	82	cudb.c:688 textedit.c:536	Find Next
+row	250	120	cudb.c:688	Find Previous
+row	250	46	cudb.c:699 doc.c:949 textedit.c:521 +11	Find:
+row	250	147	cudb.c:868 cudb.c:962	(cut: over 64 KB)
+row	250	53	cudb.c:1119	List 1
+row	250	53	cudb.c:1119	List 2
+row	250	53	cudb.c:1119	List 3
+row	250	53	cudb.c:1119	List 4
+row	250	53	cudb.c:1119	List 5
+row	250	53	cudb.c:1119	List 6
+row	250	83	cudb.c:1136	in row %d
+row	250	102	cudb.c:1147	%d numbers
+row	250	214	cudb.c:1337	page %d outside the file
+row	250	107	cudb.c:1339 cudb.c:1351	page %d: %s
+row	250	160	cudb.c:1342	not enough memory
+row	250	156	cudb.c:1350	page %d cut short
+row	250	266	cudb.c:1569	1. Plug the USB cable into this
+row	250	254	cudb.c:1570	    calculator and a computer.
+row	250	306	cudb.c:1571	2. On the computer, drag files into
+row	250	211	cudb.c:1572	    the "My files" folder.
+row	250	317	cudb.c:1573	3. Eject. The files are listed here.
+row	250	282	cudb.c:1576	1. Press HOME, then plug the USB
+row	250	216	cudb.c:1577	    cable into a computer.
+row	250	185	cudb.c:1578	2. Choose USB Flash.
+row	250	283	cudb.c:1579	3. Drag files into the "My files"
+row	250	317	cudb.c:1580	    folder, then eject. Open My files.
+row	250	220	cudb.c:1585	Waiting for the cable...
+row	250	263	cudb.c:1586	Plugged in. Press EXE to start
+row	250	319	cudb.c:2198	abc.Z9 _-.txtmdcsvpngjpegbmppdf
 row	250	35	cudb_parse.c:860	row 
 row	250	149	cudb_parse.c:864	 outside the data
 row	250	97	cudb_parse.c:930	Thumbs.db
@@ -6111,6 +6144,93 @@ row	250	168	dm_simplex.c:79	new R%d = R%d / %s
 row	250	171	dm_simplex.c:92	R1 - (%s) x new R%d
 row	250	98	dm_simplex.c:109	Tableau %d
 row	250	131	dm_simplex.c:109	Initial tableau
+row	250	231	doc.c:227	No such picture in My files
+row	250	72	doc.c:227	Stopped
+row	250	209	doc.c:227	This picture is damaged
+row	250	202	doc.c:227	Can't open this picture
+row	250	76	doc.c:371 x_fdrv.c:169	and more
+row	250	153	doc.c:381	Angles in degrees
+row	250	178	doc.c:382	Letters stay letters
+row	250	62	doc.c:392	Assume
+row	250	39	doc.c:538	  Rad
+row	250	92	doc.c:538	  Not saved
+row	250	298	doc.c:541	Empty. Type a sum, or press TOOLS
+row	250	96	doc.c:601	 as decimal
+row	250	41	doc.c:1028 sci_gcse_stat.inc:1198 sci_gcse_stat.inc:1255 +4	From
+row	250	88	doc.c:1054 settings.c:139 sysapp.c:1161	Automatic
+row	250	67	doc.c:1054 sci_gcse_num.inc:2162	Decimal
+row	250	51	doc.c:1119	Maths
+row	250	97	doc.c:1123	= solve x=0
+row	250	187	doc.c:1124	= graph x from -5 to 5
+row	250	234	doc.c:1125	= table x from 0 to 5 step 1
+row	250	144	doc.c:1126	= if 1=1: Yes | No
+row	250	82	doc.c:1137	= radians
+row	250	84	doc.c:1137	= degrees
+row	250	158	doc.c:1150	Stand for numbers
+row	250	157	doc.c:1150	Stay letters (CAS)
+row	250	78	doc.c:1155 doc.c:1456 doc.c:1460	= letters
+row	250	145	doc.c:1161	Delete this line?
+row	250	121	doc.c:1166	From, To, Step
+row	250	105	doc.c:1166	Edit as Text
+row	250	84	doc.c:1166	Move Line
+row	250	41	doc.c:1166 geom_box.inc:377 textedit.c:535	Undo
+row	250	55	doc.c:1175	Slider
+row	250	65	doc.c:1317	Go back
+row	250	50	doc.c:1317	Leave
+row	250	212	doc.c:1319	Not saved: storage full.
+row	250	193	doc.c:1319	Leave without saving?
+row	250	47	doc.c:1454	Blank
+row	250	140	doc.c:1454	Example: Motion
+row	250	222	doc.c:1454	Example: Hypothesis Test
+row	250	164	doc.c:1454	Example: Titration
+row	250	74	doc.c:1454	CAS Page
+row	250	60	doc.c:1517	Copied
+row	250	168	doc_calc.c:158 doc_calc.c:510	Nothing to work out
+row	250	372	doc_calc.c:171	After if: a comparison, a colon, what to say
+row	250	293	doc_calc.c:187	After from: a number, to, a number
+row	250	293	doc_calc.c:191	Can't read the numbers after from
+row	250	178	doc_calc.c:199	After for: one letter
+row	250	201	doc_calc.c:203 doc_calc.c:598 doc_cas.c:74	Can't read this formula
+row	250	132	doc_calc.c:215	Nothing after =
+row	250	205	doc_calc.c:217	An equation needs one =
+row	250	333	doc_calc.c:223	After if: a comparison such as p<0.05
+row	250	197	doc_calc.c:233	Four functions at most
+row	250	323	doc_calc.c:339	Too many functions inside each other
+row	250	270	doc_calc.c:342 doc_calc.c:512 doc_calc.c:678 +3	Too long with everything put in
+row	250	234	doc_calc.c:343 doc_cas.c:43	A matrix can't be used here
+row	250	341	doc_calc.c:398	Lists and app values can't be used here
+row	250	242	doc_calc.c:399	To give a letter a value: A=5
+row	250	338	doc_calc.c:408	Too involved: work out the inside first
+row	250	303	doc_calc.c:417	Too involved: use x along the graph
+row	250	208	doc_calc.c:423	%s( isn't defined above
+row	250	206	doc_calc.c:427	No answer above for Ans
+row	250	177	doc_calc.c:427 doc_calc.c:507	%s has no value here
+row	250	311	doc_calc.c:431	%s is a function: it needs a bracket
+row	250	286	doc_calc.c:437	%s needs a number in its bracket
+row	250	232	doc_calc.c:445	%s has more than one value
+row	250	181	doc_calc.c:445	%s has no answer yet
+row	250	239	doc_calc.c:453	Too many letters in one line
+row	250	188	doc_calc.c:532	from .. to: no number
+row	250	242	doc_calc.c:614	The answer isn't one number
+row	250	257	doc_calc.c:633	from has to be smaller than to
+row	250	226	doc_calc.c:634	step has to be more than 0
+row	250	155	doc_calc.c:660	There may be more
+row	250	117	doc_calc.c:660	From 0 to 2\xe6O
+row	250	120	doc_calc.c:660	From 0 to 360
+row	250	308	doc_calc.c:667 doc_cas.c:14	Needs A-level Maths (CGMATHS.CGP)
+row	250	171	doc_calc.c:695 doc_cas.c:74 doc_cas.c:99 +6	Can't solve this one
+row	250	292	doc_calc.c:702	The answer has other letters in it
+row	250	262	doc_calc.c:728 doc_calc.c:792	No solution between these two
+row	250	248	doc_calc.c:754	Which letter? End with: for x
+row	250	211	doc_calc.c:768 doc_calc.c:1084	Stopped: not worked out
+row	250	198	doc_calc.c:768 doc_cas.c:74 x_alg.c:984	Can't work this one out
+row	250	189	doc_calc.c:805	This can't be assumed
+row	250	300	doc_calc.c:882	Nothing to draw between these two
+row	250	249	doc_calc.c:903	Over 100 rows: a larger step
+row	250	272	doc_calc.c:936	Only where letters stay letters
+row	250	80	doc_calc.c:1012	Circular:
+row	250	55	doc_calc.c:1017	 needs
+row	250	296	doc_cas.c:17	This engine can't assume anything
 row	250	142	equation.c:929	(repeated, \xa9%d)
 row	250	196	equation.c:1213	Working: Simultaneous
 row	250	174	equation.c:1213	Working: Polynomial
@@ -6157,7 +6277,6 @@ row	250	92	explorer.c:614	Paste Here
 row	250	93	explorer.c:614	New Folder
 row	250	97	fin.c:79	Dirty Price
 row	250	134	fin.c:409	Iteration Limit
-row	250	61	fin.c:896 fin_cards.inc:225 fin_cards.inc:226 +6	Answer
 row	250	137	fin_cards.inc:10	Simple interest
 row	250	163	fin_cards.inc:10	Compound interest
 row	250	82	fin_cards.inc:10	Cash flow
@@ -6359,7 +6478,6 @@ row	250	90	geom_box.inc:376	Pick texts
 row	250	74	geom_box.inc:376	Add text
 row	250	64	geom_box.inc:377	Save as
 row	250	94	geom_box.inc:377	Delete file
-row	250	41	geom_box.inc:377 textedit.c:530	Undo
 row	250	84	geom_box.inc:378	Select all
 row	250	100	geom_box.inc:378	Select none
 row	250	104	geom_box.inc:378	Whole shape
@@ -8485,7 +8603,6 @@ row	250	526	sci_gcse_alg.inc:574	Formula: %s=\x01-b\xe5\xbe\x03b\x042\x02-4ac\x0
 row	250	232	sci_gcse_alg.inc:596 sci_gcse_alg.inc:1177 sci_gcse_alg.inc:1184 +2	Multiply both sides by %s:
 row	250	367	sci_gcse_alg.inc:605	Both sides are the same: true for every %s
 row	250	308	sci_gcse_alg.inc:606	But not where you would divide by 0
-row	250	171	sci_gcse_alg.inc:624 sci_gcse_alg.inc:682 sci_gcse_alg.inc:697 +3	Can't solve this one
 row	250	314	sci_gcse_alg.inc:624	Change the Subject may rearrange it
 row	250	242	sci_gcse_alg.inc:626	Tried values close in on %s:
 row	250	275	sci_gcse_alg.inc:630	%s is left: no value of %s works
@@ -10663,7 +10780,6 @@ row	250	282	sci_gcse_num.inc:2153	Type a fraction, a decimal or a %
 row	250	76	sci_gcse_num.inc:2160 sci_gcse_num.inc:2240	Fraction
 row	250	151	sci_gcse_num.inc:2161	%s%d and %d/%d
 row	250	117	sci_gcse_num.inc:2161	Mixed number
-row	250	67	sci_gcse_num.inc:2162	Decimal
 row	250	224	sci_gcse_num.inc:2165	Percentage: %s100=%s %
 row	250	162	sci_gcse_num.inc:2167 sci_gcse_num.inc:2168	Reciprocal (1 \xb9 it)
 row	250	360	sci_gcse_num.inc:2169	Reciprocal: the fraction upside down, %s
@@ -11102,7 +11218,6 @@ row	250	293	sci_gcse_stat.inc:1154	%s: how manymean is not the total
 row	250	287	sci_gcse_stat.inc:1157	Together is not the groups added
 row	250	192	sci_gcse_stat.inc:1168	Clear the one you want
 row	250	249	sci_gcse_stat.inc:1196	Fill in where each class ends
-row	250	41	sci_gcse_stat.inc:1198 sci_gcse_stat.inc:1255 sci_gcse_stat.inc:1337 +3	From
 row	250	303	sci_gcse_stat.inc:1198	Fill in where the first class starts
 row	250	199	sci_gcse_stat.inc:1199	must be more than From
 row	250	172	sci_gcse_stat.inc:1200	The classes overlap
@@ -12942,7 +13057,6 @@ row	250	178	settings.c:137	Work Out Again=Redo
 row	250	102	settings.c:138 settings.c:879 sysapp.c:1131	Graph Lines
 row	250	61	settings.c:138 sysapp.c:1160	Smooth
 row	250	115	settings.c:139 settings.c:884 sysapp.c:1132	Behind Menus
-row	250	88	settings.c:139 sysapp.c:1161	Automatic
 row	250	59	settings.c:139 sysapp.c:1161	Darken
 row	250	104	settings.c:139 sysapp.c:1161	Darken More
 row	250	94	settings.c:140 settings.c:888 sysapp.c:1144	Key Repeat
@@ -13192,12 +13306,12 @@ row	250	192	sysapp.c:1468	Fade and Pulse are off
 row	250	31	textedit.c:269	Abc
 row	250	171	textedit.c:284	[OK]:Copy  [DEL]:Cut
 row	250	146	textedit.c:318	Empty: type here
-row	250	41	textedit.c:530	Redo
-row	250	99	textedit.c:530	Select Text
-row	250	94	textedit.c:531	Go to Start
-row	250	78	textedit.c:531	Go to End
-row	250	63	textedit.c:658	Open it
-row	250	134	textedit.c:662	Text not saved:
+row	250	41	textedit.c:535	Redo
+row	250	99	textedit.c:535	Select Text
+row	250	94	textedit.c:536	Go to Start
+row	250	78	textedit.c:536	Go to End
+row	250	63	textedit.c:685	Open it
+row	250	134	textedit.c:689	Text not saved:
 row	250	47	theme.c:43	Light
 row	250	39	theme.c:44	Dark
 row	250	130	theme.c:45	Casio Unlocked
@@ -13375,7 +13489,6 @@ row	250	34	x_alg.c:973	but
 row	250	456	x_alg.c:978	Can't work this one out:\nthe letter comes in squared
 row	250	288	x_alg.c:980	Can't make the letter the subject
 row	250	463	x_alg.c:982	Count where the horizontal line y=k meets this graph:
-row	250	198	x_alg.c:984	Can't work this one out
 row	250	64	x_alg.c:986	%s for:
 row	250	205	x_alg.c:1036	-1<r<1, so it converges
 row	250	145	x_alg.c:1039	Sum to infinity= 
@@ -16675,7 +16788,6 @@ row	250	213	x_fdrv.c:104	Different whole numbers
 row	250	156	x_fdrv.c:158	Prime factors: %s
 row	250	429	x_fdrv.c:159	%s %swhole numbers above 1 that multiply to %s:
 row	250	89	x_fdrv.c:159 x_fdrv.c:161	different 
-row	250	76	x_fdrv.c:169	and more
 row	250	116	x_fdrv.c:169	... and more
 row	250	460	x_fdrv.c:170	More than one way: the question's other facts choose
 row	250	296	x_fdrv.c:170	The question's other facts choose
@@ -18673,3 +18785,4 @@ small print	-	246	sysapp.c:783	Installed, and ready to use.
 small print	-	300	sysapp.c:785	Install CG100+ again to repair it.
 status bar	339	95	dblearn.c:408 dblearn.c:562 dblearn.c:674	Unit Circle
 status bar	339	110	dblearn.c:533 dblearn.c:561 dblearn.c:562 +1	Exact Values
+status bar	339	166	doc.c:1076	Move: Up, Down, EXE

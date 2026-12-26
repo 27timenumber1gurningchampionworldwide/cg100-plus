@@ -3,6 +3,9 @@
 A document is an ordinary note: a `.md` file in **Database > My files** (docs/cudb.md has what Markdown looks like there). A line that starts
 with `= ` is a formula. CG100+ shows it as maths and works it out; change a number and every line that needs it follows.
 
+A note whose `= ` lines all stand right under a line with an = in it (`y = (x+1)^2`, then `= x^2+2x+1`) is somebody's own working: it opens as a
+note, and TOOLS, Edit makes it a document.
+
 Answers are not in the file. A line nobody changed stays byte for byte as it was, so a file can go to a computer, be edited there in any
 text editor, and come back. Without the part `CGDOCS.CGP` My files shows the same file as text.
 
