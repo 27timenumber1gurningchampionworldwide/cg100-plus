@@ -102,6 +102,10 @@
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210workingtest.py (V210WORK): the sums of v210working_table.txt (GCSE and A-level, everyday ones) and the lines a teacher wants for each, in order;
+  v210whytest.py: which "Why?" a line gets, that none gets another's, that each text fits and can be drawn; v210matrixtest.py: Rref(, Ref(, Det( and
+  a matrix's inverse from the screen, each row operation done again in fractions; v210worksweep.py [seed]: 675 random sums, every line against the
+  one before it, by the calculator's own verify( ) and by SymPy. v210shots.py DIR makes the report's pictures
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)

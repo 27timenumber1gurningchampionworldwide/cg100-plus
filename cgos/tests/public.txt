@@ -151,7 +151,7 @@ v101darktest 0 16 0 image emulator
 v101filestest 102 10 10 image
 v101geom3test 25 0 3
 v101geomtest 10 649 31 image
-v101indextest 451 98 9 image
+v101indextest 451 98 8 image
 v101insttest 2 2 0 image installer
 v101listtest 45 0 1
 v101mergetest 241 212 5 image giac
@@ -266,6 +266,10 @@ v200usbtest 0 158 0 emulator
 v200uxsearchtest 21 0 65
 v200uxtasktest 97 3 3 image
 v210cg50test 0 0 0 image loader emulator
+v210matrixtest 90 0 5
+v210whytest 239 0 2
+v210workingtest 47 0 1
+v210worksweep 675 0 18
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1
