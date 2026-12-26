@@ -112,7 +112,7 @@ puttest 23 0 5
 pwr1test 14 2 1 image loader
 py129libtest 93 0 3
 py129safetest 69 0 4
-py129test 122 27 19 image
+py129test 122 27 26 image
 pycmptest 797 0 3
 recurtest 2413 49 157 image
 rigtest 31 0 22
@@ -261,6 +261,8 @@ v200usbtest 0 158 0 emulator
 v200uxsearchtest 21 0 65
 v200uxtasktest 97 3 3 image
 v210cg50test 0 0 0 image loader emulator
+v210numpyemutest 0 0 0 image
+v210numpytest 0 0 3 image
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

@@ -27,7 +27,7 @@ CATALOG > numpy lists 86 words. TOOLS on a word shows what it does and an exampl
 | ulab, which NumWorks uses | about 16,000 lines to keep up with MicroPython 1.29; its arrays print and convert differently from numpy, so a school's script gives other text. Its size here was **not** measured |
 | numpy in Python (`pylib/`) | smallest, but 10,000 sines in a Python loop already take 2.1 s against 1.4 s, and a 50 by 50 system would take far longer |
 
-A part that is only used from inside another one is new (`PART_INSIDE`, [ARCHITECTURE.md](../ARCHITECTURE.md)): numpy calls about 150 functions of the interpreter, and a stub for each would have been in the core.
+A part that is only used from inside another one is new (`PART_INSIDE`, [ARCHITECTURE.md](../ARCHITECTURE.md)): numpy uses 76 of the interpreter's functions and tables, and a stub for each function would have been in the core.
 
 **How it was checked:**
 
@@ -61,7 +61,7 @@ The shades of the colour names and the numbers of the keys were read from NumWor
 
 ## Size
 
-The core is about 2 KB bigger than without this, CGPYTHON.CGP 3.4 KB for NumWorks' two modules, and CGNUMPY.CGP is 45 KB. HOME and Calculate run none of it.
+Against main built the same way: the core 3,784 bytes more (1,940,168), CGPYTHON.CGP 6,312 more (215,224; NumWorks' two modules, numpy's words, the hooks), and CGNUMPY.CGP is 45,116. HOME and Calculate run none of it.
 
 ## What to know
 
