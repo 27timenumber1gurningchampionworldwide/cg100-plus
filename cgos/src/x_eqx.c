@@ -55,6 +55,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include <stddef.h>
 #include "txtadd.h"
 #include "formio.h"
+#include "practise.h"
 extern char working_title[48];
 
 #define VALUE_Y 48
@@ -5855,6 +5856,14 @@ static bool run_form(int w)
     undo_grid_drop();
     return home;
 }
+/* V210PRACT: Practise has questions on this type */
+static bool practised(void)
+{
+    static uint16_t const on[] = { PRACTISE_TYPES };
+    if(!os_extras || which != X_SOLVE || !PART_THERE(pract) || !xq_usual_rows(solve_t)) return false;
+    for(unsigned i = 0; i < sizeof on / sizeof *on; i++) if(on[i] == solve_t) return true;
+    return false;
+}
 static bool run_form1(int w)
 {
     bool undo_due = false;
@@ -5880,14 +5889,17 @@ static bool run_form1(int w)
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
         if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
-            popitem_t it[2] = { { "Input Descriptions", NULL, 0 } };
+            popitem_t it[3] = { { "Input Descriptions", NULL, 0 } };
             int n = 1;
+            int const practise = practised() ? 1 : 0;                       /* V210PRACT */
+            if(practise) it[n++] = (popitem_t){ "Practise", NULL, 0 };
             if(is_de()) it[n++] = (popitem_t){ "Form a DE", NULL, 0 };
             if(which == X_DTABLE) it[n++] = (popitem_t){ "Fill From Lists", NULL, 0 };
             if(which == X_TRANSF) it[n++] = (popitem_t){ "Swap From/To", NULL, 0 };    /* UX7 */
             int r = popup_list("Tools", it, n, 0, draw_setup);
             if(r == 0) descriptions();
-            else if(r == 1 && which == X_TRANSF) { uint8_t t = ch[which][0]; ch[which][0] = ch[which][1]; ch[which][1] = t; }
+            else if(practise && r == 1) { if(practise_form(FIO_ID(FIO_EQX, solve_t))) return true; }
+            else if((r -= practise) == 1 && which == X_TRANSF) { uint8_t t = ch[which][0]; ch[which][0] = ch[which][1]; ch[which][1] = t; }
             else if(r == 1 && is_de()) { if(form_a_de()) return true; }
             else if(r == 1) fill_from_lists();
             continue;

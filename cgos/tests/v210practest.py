@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
 """v210practest: Practise (src/practise.h; docs/PRACTISE.md, docs/reports/REPORT-v210practise.md).
-    tests/v210practest.py [-v] [--only science,judge,screens]
+    tests/v210practest.py [-v] [--only science,maths,judge,screens]
 science   every way of every science form from 40 seeds: the answer is what a formula from the textbook gives (v210pract_sci.py) for the numbers
           the question shows, and nothing else; a new seed gives other numbers; no value a person would laugh at
+maths     every way of every maths type from 24 seeds: the answer, and the way it is shown, is what SymPy or a formula gives for the question's words
+          (v210pract_maths.py); it is judged right as shown, and wrong with 1 added, the other sign or one part missing
 judge     what is right, nearly and not yet, from answers written out by hand and from every figure of 400 random ones
 screens   from HOME with keys: found by its words, a wrong answer, a nearly, the Working, the right one, the next; TOOLS of a form; not there
           with the + off, without its part, in Calculate
 Prints 'passed N of M'."""
 import math, os, random, re, subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import v210pract_read as rd, v210pract_sci as sci
+sys.path.insert(0, os.path.expanduser('~/dev/cg100/venv/lib/python3.12/site-packages'))
+try: import sympy
+except ImportError:
+    py = os.path.expanduser('~/dev/cg100/venv/bin/python3')
+    if os.path.exists(py) and sys.executable != py: os.execv(py, [py] + sys.argv)
+    raise
+import v210pract_read as rd, v210pract_sci as sci, v210pract_maths as mt
 A = sys.argv[1:]
 V = '-v' in A
 ONLY = A[A.index('--only') + 1].split(',') if '--only' in A else None
@@ -59,6 +67,43 @@ if on('science'):
         check('%s %s, way %d: sensible' % (s, n, w), not odd, odd[:3])
         check('%s %s, way %d: more than one question in it' % (s, n, w), len({str(q.rows) for q in l if not q.fail}) > 1)
 
+# ---------------------------------------------------------------- the maths questions
+def judged(cases):
+    """(the answer's letter, the answer, what is typed): the verdict and its words"""
+    out = dump(0, ''.join('%s\t%s\t%s\n' % c for c in cases).encode('latin-1')).decode('latin-1')
+    return [tuple(l.split('\t')) for l in out.split('\n') if l.count('\t') == 1][:len(cases)]
+def wrong(a):
+    q, t = a
+    try: return mt.wrong(q, t)
+    except Exception as e: return repr(e)
+if on('maths'):
+    qs = rd.maths(dump(24))
+    ways = {}
+    for q in qs: ways.setdefault((q.type, q.way), {})[q.seed if q.fail else q.ask] = q
+    check('66 ways or more of 35 types or more', len(ways) >= 66 and len({t for t, w in ways}) >= 35, len(ways))
+    good = [q for l in ways.values() for q in l.values() if not q.fail]
+    with ProcessPoolExecutor(int(os.environ.get('CG_QUICK_JOBS', 6))) as ex:
+        res = dict(zip(map(id, good), ex.map(wrong, [(q, q.want) for q in good], chunksize=20)))
+        s = [q for q in good if q.how != 'n']
+        shown = dict(zip(map(id, s), ex.map(wrong, [(q, q.answer) for q in s], chunksize=20)))
+    typed = dict(zip(map(id, good), judged([(q.how, q.want, re.sub('(?<![a-z])[tnc](?![a-z])', lambda m: m[0].upper(), q.answer)) for q in good])))
+    off = [(q, x) for q in good for x in (['%s,%s' % (p[0] + '+1', ','.join(p[1:])) if p[1:] else p[0] + '+1' for p in [mt.split(q.want)]] if q.how in 'neoz' else [q.want + '+x', '~(' + q.want + ')'])]
+    miss = {}
+    for (q, x), r in zip(off, judged([(q.how, q.want, x) for q, x in off])):
+        if r[0] == 'right': miss.setdefault((q.type, q.way), (q.want, x))
+    used = set()
+    for (ty, w), l in ways.items():
+        qs = list(l.values())
+        n = '%d %s, way %d' % (ty, next((q.name for q in qs if not q.fail), '?'), w)
+        bad = [(q.why if q.fail else (q.ask, q.want, res[id(q)])) for q in qs if q.fail or res[id(q)]]
+        check(n + ': the answers', not bad, bad[:2])
+        bad = [(q.ask, q.answer, shown.get(id(q)), typed[id(q)]) for q in qs if not q.fail and (shown.get(id(q)) or typed[id(q)] != ('right', ''))]
+        check(n + ': as they are shown, and typed so', not bad, bad[:2])
+        check(n + ': another answer is not right', (ty, w) not in miss, miss.get((ty, w)))
+        check(n + ': three questions or more, on the screen\'s rows', len(qs) >= 3 and all(q.end <= 156 for q in qs if not q.fail), (len(qs), max((q.end for q in qs if not q.fail), default=0)))
+        used |= {mt.which(q)[0] for q in qs if not q.fail and mt.which(q)}
+    check('every pattern of v210pract_maths.py is some question', len(used) == len(mt.WAYS), set(range(len(mt.WAYS))) - used)
+
 # ---------------------------------------------------------------- the judge
 EXACT, UNIT, TEMP, LOOSE = 1, 2, 4, 8
 CASES = [  # typed, the answer, figures, kind, verdict, words
@@ -76,7 +121,81 @@ CASES = [  # typed, the answer, figures, kind, verdict, words
 def judge(cases):
     out = dump(0, ('\n'.join('%.17g %.17g %d %d' % tuple(c[:4]) for c in cases) + '\n').encode()).decode('latin-1')
     return [tuple(l.split('\t')) for l in out.split('\n') if l.count('\t') == 1][:len(cases)]
+# the answer's letter (practise_maths.inc), the answer, what is typed, the verdict, its words
+TYPED = [
+    ('n', '14.4775,165.522', '14.5,166', 'right', ''),
+    ('n', '14.4775,165.522', '166,14.5', 'right', ''),
+    ('n', '14.4775,165.522', '14.5', 'nearly', 'Right so far: there are 2 answers'),
+    ('n', '14.4775,165.522', '14,166', 'nearly', 'Right to 2 s.f.: give 3'),
+    ('n', '14.4775,165.522', 'x=14.5,x=166', 'right', ''),
+    ('n', '14.4775,165.522', '14.5,166,200', 'not yet', 'One of them is right'),
+    ('e', '-1,4', '4,-1', 'right', ''),
+    ('e', '6.333333333', '((19)/(3))', 'right', ''),
+    ('e', '6.333333333', '6.33', 'nearly', 'That is rounded: give it exactly'),
+    ('o', '2,-1', '(2,-1)', 'right', ''),
+    ('o', '2,-1', '-1,2', 'nearly', 'Right numbers, wrong order'),
+    ('f', '9x-3', 'y=9x-3', 'right', ''),
+    ('f', '9x-3', '3(3x-1)', 'right', ''),
+    ('f', '9x-3', '9x+3', 'not yet', ''),
+    ('z', '22+4i', '4i+22', 'right', ''),
+    ('z', '((3+11i)/(5))', '((3)/(5))+((11)/(5))i', 'right', ''),
+    ('z', '22+4i', '22-4i', 'not yet', ''),
+    ('p', '1+24x+240x^(2)', '1+24x+240x^(2)', 'right', ''),
+    ('p', '1+24x+240x^(2)', '1+24x+240x^(2)+1280x^(3)', 'nearly', 'Right, with more terms than asked'),
+    ('p', '1+24x+240x^(2)', '1+24x(1+10x)', 'nearly', 'Equal: now multiply it out'),
+    ('p', '1+24x+240x^(2)', '1+24x', 'not yet', ''),
+    ('k', '(x-3)(x+3)(x-7)', '(x+3)(x-3)(x-7)', 'right', ''),
+    ('k', '(x-3)(x+3)(x-7)', '(x^(2)-9)(x-7)', 'nearly', 'Equal: it factorises further'),
+    ('k', '(x-3)(x+3)(x-7)', 'x^(3)-7x^(2)-9x+63', 'nearly', 'Equal: now factorise it'),
+    ('s', '((5)/(x-3))+((4)/(x+2))', '((4)/(x+2))+((5)/(x-3))', 'right', ''),
+    ('s', '((5)/(x-3))+((4)/(x+2))', '((9x-2)/((x-3)(x+2)))', 'nearly', 'Equal: now split it into fractions'),
+    ('+', '((xe^(3x))/(3))-((e^(3x))/(9))', '((xe^(3x))/(3))-((e^(3x))/(9))+C', 'right', ''),
+    ('+', '((xe^(3x))/(3))-((e^(3x))/(9))', '((xe^(3x))/(3))-((e^(3x))/(9))', 'nearly', 'Right, but add + c'),
+    ('+', '((xe^(3x))/(3))-((e^(3x))/(9))', '((e^(3x)(3x-1))/(9))+C', 'right', ''),
+    ('+', '((xe^(3x))/(3))-((e^(3x))/(9))', '((xe^(3x))/(3))+C', 'not yet', ''),
+    ('f', '6N-2', '6N-2', 'right', ''),
+    ('f', '6N-2', '6x-2', 'not yet', ''),
+    ('f', '6N-2', '6N-', 'error', ''),
+    ('e', '16', 'K', 'error', ''),
+    ('e', 'sqrt(74)', 'sqrt(74)', 'right', ''),
+    ('e', '((51)/(2))pi', '25.5pi', 'right', ''),
+    ('e', '((51)/(2))pi', '80.1', 'nearly', 'That is rounded: give it exactly'),
+    ('e', '10,-10', '10', 'nearly', 'Right so far: there are 2 answers'),
+    ('n', '11.9159', '11.9', 'right', ''),
+    ('n', '11.9159', '12', 'nearly', 'Right to 2 s.f.: give 3'),
+    ('n', '11.9159', '11.92', 'right', ''),
+    ('n', '11.9159', '11.8', 'nearly', 'Close, but not close enough'),
+    ('e', '12', '12.0000001', 'nearly', 'That is rounded: give all of it'),
+    ('e', '-12', '12', 'not yet', 'The right size: look at its sign'),
+    ('e', '0.5', '((2)/(4))', 'right', ''),
+    ('e', '5,5', '5', 'nearly', 'Right so far: there are 2 answers'),
+    ('e', '-1,4', '-1,-1', 'not yet', 'One of them is right'),
+    ('n', '0.4', '0.4', 'right', ''),
+    ('n', '0.7', '0.70', 'right', ''),
+    ('n', '36', '36', 'right', ''),
+    ('f', '9x-3', 'Y', 'not yet', ''),
+    ('f', '9x-3', '9N-3', 'not yet', ''),
+    ('f', '((2T+4)/(3T^(2)))', '((2)/(3T))+((4)/(3T^(2)))', 'right', ''),
+    ('k', '(x-3)(x+3)(x-7)', '(3-x)(x+3)(7-x)', 'right', ''),
+    ('k', '(x-3)(x+3)(x-7)', 'x^(2)(x-7)-9(x-7)', 'nearly', 'Equal: now factorise it'),
+    ('s', '((5)/(x-3))+((4)/(x+2))', '5(x-3)^(-1)+4(x+2)^(-1)', 'right', ''),
+    ('p', '1+24x+240x^(2)', '240x^(2)+24x+1', 'right', ''),
+    ('p', '1+24x+240x^(2)', '(1+4x)^(6)', 'not yet', ''),
+    ('p', '6x-18x^(2)', '6x-18x^(2)+72x^(3)', 'nearly', 'Right, with more terms than asked'),
+    ('+', '((sin(4x))/(16))-((xcos(4x))/(4))', '((sin(4x))/(16))-((xcos(4x))/(4))+C', 'right', ''),
+    ('+', '((sin(4x))/(16))-((xcos(4x))/(4))', '((sin(4x))/(16))-((xcos(4x))/(4))+5', 'nearly', 'Right, but add + c'),
+    ('z', '7-i', '7-i', 'right', ''),
+    ('z', '7-i', '7', 'not yet', ''),
+    ('e', 'sqrt(74)', '74^(((1)/(2)))', 'right', ''),
+    ('e', 'sqrt(74)', '8.602325267', 'nearly', 'That is rounded: give it exactly'),
+    ('e', '0.2746530722', '((ln(3))/(4))', 'right', ''),
+    ('e', '0.2746530722', '0.2746530722', 'nearly', 'That is rounded: give it exactly'),
+    ('e', '2.5', '2.5', 'right', ''),
+    ('f', '9x-3', '9x-3+0x', 'right', ''),
+    ('e', '6.333333333', '6.333333333', 'nearly', 'That is rounded: give it exactly'),
+]
 if on('judge'):
+    for c, r in zip(TYPED, judged([c[:3] for c in TYPED])): check('%s: %s for %s' % c[:3], r == c[3:], r)
     for c, r in zip(CASES, judge(CASES)): check('%g for %g, %d' % (c[0], c[1], c[3]), r[0] == c[4] and (c[5] in r[1] if c[5] else r[1] == ''), r)
     check('all of them judged', len(judge(CASES)) == len(CASES))
     R = random.Random(1)
@@ -101,7 +220,7 @@ def run(keys, seed=3, **e):
     log = p.stderr[p.stderr.rfind(b'\nKEY '):]
     raw = lambda t: re.sub(rb'\\x([0-9a-f]{2})', lambda g: bytes([int(g[1], 16)]), t)
     return [rd.text(raw(t)) for t in re.findall(rb'^TEXT -?\d+ -?\d+ (.*)$', log, re.M)]
-def type_(x): return ' '.join({'.': 'DOT', '-': 'NEG'}.get(c, c) for c in x)
+def type_(x): return ' '.join({'.': 'DOT', '-': 'MINUS'}.get(c, c) for c in x)
 if on('screens'):
     pool = ThreadPoolExecutor(int(os.environ.get('CG_QUICK_JOBS', 6)))
     ALL = ['practise', 'practice', 'pract', 'prac', 'quiz', 'test me', 'revise', 'revision', 'exercises', 'homework', 'practise forces']
@@ -112,10 +231,9 @@ if on('screens'):
     check('Calculate\'s Catalog: not there', 'Practise' not in run('HOME 1 ' + word('practise')))
     P = word('practise') + ' EXE '
     t = run(P)
-    check('its page: the subjects taken that have questions', [x for x in t if x in ('Physics', 'Chemistry', 'Biology', 'GCSE Maths')] == ['Chemistry', 'Physics'], t)
-    CH = P + 'EXE DOWN EXE '                        # (Chemistry, Moles: the same question every time, from its seed)
+    check('its page: the subjects taken that have questions', [x for x in t if x in ('Physics', 'Chemistry', 'Biology', 'GCSE Maths', 'A-level Maths')] == ['A-level Maths', 'Physics', 'Chemistry'], t)
+    CH = P + 'DOWN DOWN EXE DOWN EXE '                        # (Chemistry, Moles: the same question every time, from its seed)
     t = run(CH)
-    m, f = next((float(re.sub('[^0-9.]', '', x)) for x in t if re.fullmatch(r'[\d.]+', x)), None), [x for x in t if x in ('H₂O', 'CO₂', 'NaOH', 'NaCl', 'CaCO₃')]
     q = next(q for q in rd.read(dump(12)) if (q.name, q.way, q.seed) == ('Moles', 0, 3))
     m, f = float(q.rows[0][2]), q.rows[1][2]
     check('a question is on the screen: what is given, what to find', 'Moles' in t and 'Find' in t and f in t and 'mol' in t and 'Mass' in t, t)
@@ -127,13 +245,13 @@ if on('screens'):
     t = run(CH + type_('%.3g' % (n * 1000)) + ' EXE')
     check('1000 times too large: Nearly, and says so', 'Nearly' in t and any('1000 times too large' in x for x in t), t)
     t = run(CH + type_(wrong) + ' EXE EXE AC ' + type_(right) + ' EXE')
-    check('Try Again, then right', 'Right' in t and 'Next Question' in t and 'Try Again' not in t, t)
+    check('Try Again, then right', 'Correct' in t and 'Next Question' in t and 'Try Again' not in t, t)
     t = run(CH + type_(wrong) + ' EXE DOWN EXE')
     check('the Working: its lines, and the answer last', 'Working' in t and any('Mr' in x or 'M' in x for x in t), t)
     t2 = run(CH + type_(right) + ' EXE EXE')
     check('Next Question: another one', 'Find' in t2 and t2 != run(CH), t2)
     t = run(CH + type_(right) + ' 0 EXE')
-    check('an answer with one figure more is another number', 'Right' in t if '.' in right else True, t)
+    check('an answer with one figure more is another number', 'Correct' in t if '.' in right else True, t)
     t = run(CH + ' TOOLS EXE')
     check('TOOLS, Working before an answer', 'Working' in t, t)
     t = run(CH + ' EXE')
@@ -148,6 +266,34 @@ if on('screens'):
         t = run(F + 'DOWN ' * i + 'EXE')
         if 'Find' in t: break
     check('... opens a question of that form', 'Titration' in t and 'Find' in t, t)
+    # maths: the first type's first way, as the dump has it
+    q = next(q for q in rd.maths(dump(4)) if (q.type, q.way, q.seed) == (0, 0, 3))
+    MA = P + 'EXE DOWN EXE '
+    t = run(MA)
+    check('maths: the question, its words and its maths', q.name in t and 'Find' in t and 'value' in t and 'Your answer' in t, t)
+    v = int(q.want)
+    t = run(MA + type_(str(v)) + ' EXE')
+    check('... the answer: Correct', 'Correct' in t and 'Next Question' in t, t)
+    t = run(MA + type_(str(v)) + ' DOT 0 0 3 EXE')
+    check('... rounded: Nearly', 'Nearly' in t and any('rounded' in x or 'whole number' in x for x in t), t)
+    t = run(MA + type_(str(v + 1)) + ' EXE DOWN EXE')
+    check('... its Working', 'Working' in t and len(t) > 6, t)
+    t = run(MA + 'ALPHA XTT EXE')
+    check('... a letter for a number: what is wrong is said, no verdict', 'Not Yet' not in t and 'Correct' not in t, t)
+    SV = word('suvat') + ' EXE '
+    t = run(SV + '5 EXE TOOLS')
+    check('Solve a Question, TOOLS of a type: Practise', 'Practise' in t, t)
+    check('... not with the + off', 'Practise' not in run(SV + '5 EXE TOOLS', SIM_VANILLA=1))
+    check('... without the part it is not there', 'Practise' not in run(SV + 'TOOLS', SIM_NOPART='pract'))
+    t = run(SV + '5 EXE TOOLS DOWN EXE')
+    check('... opens a question of the type', 'car' in t and 'v =' in t, t)
+    t2 = run(SV + '5 EXE')
+    t = run(SV + '5 EXE TOOLS DOWN EXE 5 EXE DOWN EXE BACK BACK BACK')
+    check('... and what was typed in the form is still there after it', t == t2, (t, t2))
+    t = run(word('spearman') + ' EXE TOOLS')
+    check('a type without questions: no Practise', 'Practise' not in t and 'Input Descriptions' in t, t)
+    t = run(word('practise') + ' EXE', SIM_SUBJ='further,maths,gcse')
+    check('its page: Further Maths too', [x for x in t if 'Maths' in x] == ['A-level Maths', 'Further Maths', 'GCSE Maths'], t)
 
 print('passed %d of %d' % (passed, total))
 sys.exit(passed != total)

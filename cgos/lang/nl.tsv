@@ -22240,14 +22240,13 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, dus het glijdt eerst, zonder te kantelen
 Practise	Oefenen
 That is rounded: give all of it	Dat is afgerond: geef alles
-Right to 1 s.f.: give %d	Goed in 1 cijfer: geef er %d
 The right size: look at its sign	De grootte klopt: kijk naar het teken
 %s times too large: check the units	%s keer te groot: kijk naar de eenheden
 %s times too small: check the units	%s keer te klein: kijk naar de eenheden
 273 away: kelvin or degrees C?	273 ernaast: kelvin of graden C?
 Close, but not close enough	Dichtbij, maar niet dicht genoeg
 Your answer	Jouw antwoord
-Right	Goed
+Correct	Goed
 Nearly	Bijna
 Not Yet	Nog niet
 Try Again	Opnieuw
@@ -22260,3 +22259,14 @@ Fill in the matrix	Vul de matrix in
 No sum to infinity: it diverges	Geen som tot oneindig: divergeert
 Not on the form now	Nu niet op het formulier
 The rows have no gap	De rijen hebben geen gat
+That is rounded: give it exactly	Dat is afgerond: geef het exact
+Right to %d s.f.: give %d	Goed in %d cijfers: geef er %d
+Right, with more terms than asked	Goed, met meer termen dan gevraagd
+Right, but add + c	Goed, maar zet er + c bij
+Equal: now factorise it	Gelijk: ontbind het nu
+Equal: it factorises further	Gelijk: het kan verder ontbonden
+Equal: now split it into fractions	Gelijk: splits het nu in breuken
+Equal: now multiply it out	Gelijk: werk nu de haakjes weg
+Right numbers, wrong order	Goede getallen, verkeerde volgorde
+Right so far: there are %d answers	Goed tot nu toe: er zijn %d antwoorden
+One of them is right	Eén ervan is goed

@@ -32,4 +32,14 @@ class Q:
         self.rows = [r.split('\v') for r in f[4].split('\f') if r]
         self.find, self.symbol = f[5].split('\v')
         self.answer, self.unit, self.value, self.figures, self.kind = f[6], f[7], float(f[8]), int(re.match(r'\d+', f[9])[0]), f[9].lstrip('0123456789')
-def read(out): return [Q(l) for l in out.split(b'\n') if l.count(b'\t') > 3]
+class M:
+    """one maths question: subject, type (XS_...), way, seed, name; ask (its words, $maths$ between), how (the answer's letter), want, answer (as shown), label, unit, lines, end (its last row)"""
+    def __init__(self, line):
+        f = [text(x) for x in line.split(b'\t')]
+        self.subject, self.type, self.way, self.seed = f[0], int(f[1]), int(f[2]), int(f[3])
+        self.fail = f[4] == 'FAIL'
+        if self.fail: self.why = ' '.join(f[5:]); return
+        self.name, self.ask, self.how, self.want, self.answer, self.label, self.unit, self.lines, self.end = f[4:11] + [int(f[11]), int(f[12])]
+is_maths = lambda l: l.split(b'\t')[1].isdigit()
+def read(out): return [Q(l) for l in out.split(b'\n') if l.count(b'\t') > 3 and not is_maths(l)]
+def maths(out): return [M(l) for l in out.split(b'\n') if l.count(b'\t') > 3 and is_maths(l)]

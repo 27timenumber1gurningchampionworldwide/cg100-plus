@@ -47,7 +47,7 @@ static bool fill_text(draw_t *d, char const *s, char const *end, char *t, int si
             v = lo + step * next(d, (uint32_t)((hi - lo) / step + 1.5));
             if(d->n < 12) d->v[d->n++] = v;
         }
-        else if(*s == '@') { v = d->v[s[1] - '1']; e = s + 2; }
+        else if(*s == '@' && s[1] >= '1' && s[1] <= '9') {      /* (alpha's code ends in @) */ v = d->v[s[1] - '1']; e = s + 2; }
         else if(*s == '{') {
             char w[160];
             int k = 0;

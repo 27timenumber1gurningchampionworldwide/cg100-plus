@@ -22439,14 +22439,13 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve risolve 
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, quindi scivola prima, senza ribaltarsi
 Practise	Esercitarsi
 That is rounded: give all of it	È arrotondato: scrivilo tutto
-Right to 1 s.f.: give %d	Giusto con 1 c.s.: danne %d
 The right size: look at its sign	Il valore è giusto: guarda il segno
 %s times too large: check the units	%s volte troppo grande: controlla le unità
 %s times too small: check the units	%s volte troppo piccolo: controlla le unità
 273 away: kelvin or degrees C?	Differisce di 273: kelvin o gradi C?
 Close, but not close enough	Vicino, ma non abbastanza
 Your answer	La tua risposta
-Right	Giusto
+Correct	Giusto
 Nearly	Quasi
 Not Yet	Non ancora
 Try Again	Riprova
@@ -22459,3 +22458,14 @@ Fill in the matrix	Compila la matrice
 No sum to infinity: it diverges	Nessuna somma infinita: diverge
 Not on the form now	Ora non è nel modulo
 The rows have no gap	Le righe non hanno vuoti
+That is rounded: give it exactly	È arrotondato: scrivilo esatto
+Right to %d s.f.: give %d	Giusto con %d c.s.: danne %d
+Right, with more terms than asked	Giusto, con più termini del richiesto
+Right, but add + c	Giusto, ma aggiungi + c
+Equal: now factorise it	Uguale: ora scomponilo
+Equal: it factorises further	Uguale: si scompone ancora
+Equal: now split it into fractions	Uguale: ora dividilo in frazioni
+Equal: now multiply it out	Uguale: ora svolgi i prodotti
+Right numbers, wrong order	Numeri giusti, ordine sbagliato
+Right so far: there are %d answers	Giusto fin qui: ci sono %d risposte
+One of them is right	Una di queste è giusta

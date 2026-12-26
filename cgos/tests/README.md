@@ -372,5 +372,5 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   refusal, the student's values untouched. The questions of the maths, Formula Solver, Computer Science and Discrete forms are in
   `v210forms_cases.py`: **a new form needs a line there**. Usual values (`x_usual.c`) with many seeds. `--log FILE` reads what
   `FORMIO_LOG=FILE tests/run.sh lettertest ...` wrote: any suite that fills in forms, compared the same way.
-- `v210practest.py`: Practise (docs/PRACTISE.md): every way of every question from 40 seeds against a formula of the test's own that sees only what the question
+- `v210practest.py`: Practise (docs/PRACTISE.md): maths questions against SymPy from their words alone (v210pract_maths.py); every way of every science question from 40 seeds against a formula of the test's own that sees only what the question
   shows (`v210pract_sci.py`: **a new question needs one there**), the judge, the screens. `v210pract_read.py` reads what `SIM_APP=practise SIM_SEEDS=n` prints.

@@ -22201,14 +22201,13 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, donc il glisse d'abord, sans basculer
 Practise	S'entraîner
 That is rounded: give all of it	C'est arrondi : donne-le en entier
-Right to 1 s.f.: give %d	Juste à 1 c.s. : donne-en %d
 The right size: look at its sign	La bonne taille : regarde le signe
 %s times too large: check the units	%s fois trop grand : vérifie les unités
 %s times too small: check the units	%s fois trop petit : vérifie les unités
 273 away: kelvin or degrees C?	Écart de 273 : kelvins ou degrés C ?
 Close, but not close enough	Proche, mais pas assez
 Your answer	Ta réponse
-Right	Juste
+Correct	Juste
 Nearly	Presque
 Not Yet	Pas encore
 Try Again	Réessayer
@@ -22221,3 +22220,14 @@ Fill in the matrix	Remplis la matrice
 No sum to infinity: it diverges	Pas de somme infinie : elle diverge
 Not on the form now	Pas sur le formulaire maintenant
 The rows have no gap	Les lignes n'ont pas de trou
+That is rounded: give it exactly	C'est arrondi : donne-le exact
+Right to %d s.f.: give %d	Juste à %d c.s. : donne-en %d
+Right, with more terms than asked	Juste, avec plus de termes que demandé
+Right, but add + c	Juste, mais ajoute + c
+Equal: now factorise it	Égal : factorise maintenant
+Equal: it factorises further	Égal : ça se factorise encore
+Equal: now split it into fractions	Égal : sépare en fractions
+Equal: now multiply it out	Égal : développe maintenant
+Right numbers, wrong order	Bons nombres, mauvais ordre
+Right so far: there are %d answers	Juste jusqu'ici : il y a %d réponses
+One of them is right	L'une d'elles est juste

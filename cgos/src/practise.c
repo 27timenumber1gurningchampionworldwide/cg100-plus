@@ -7,6 +7,7 @@
 #include "eqapp.h"
 #include "working.h"
 #include "formio.h"
+#include "x_solve.h"
 #include "printed.h"
 #include "catalog.h"
 #include "letters.h"
@@ -34,6 +35,7 @@
      *                   last: it takes a constant that the question doesn't show, or counts animals: 0.5 % away is right too */
 typedef struct { char const *name, *ways, *list; } recipe_t;        /* (list: a shorter name for its row, where the name is too long for the big letters) */
 #include "practise_sci.inc"
+#include "practise_maths.inc"
 #include "draw.inc"
 
 /* (the core has their names: a form's TOOLS asks them, sci.c, without opening this part) */
@@ -43,23 +45,39 @@ KEEP(pr_bio);
 KEEP(pr_phys);
 KEEP(pr_gcse);
 
-enum { S_CHEM, S_BIO, S_PHYS, S_GCSE, NSETS };
-static struct { recipe_t const *r; int n; sci_subject_t const *s; uint8_t sj; } const sets[NSETS] = {
+enum { S_CHEM, S_BIO, S_PHYS, S_GCSE, NSCI, S_MATHS = NSCI, S_FM, NSETS };
+static struct { recipe_t const *r; int n; sci_subject_t const *s; uint8_t sj; } const sets[NSCI] = {
     { pr_chem, sizeof pr_chem / sizeof *pr_chem, &sci_chem, SJ_CHEM },
     { pr_bio, sizeof pr_bio / sizeof *pr_bio, &sci_bio, SJ_BIO },
     { pr_phys, sizeof pr_phys / sizeof *pr_phys, &sci_phys, SJ_PHYS },
     { pr_gcse, sizeof pr_gcse / sizeof *pr_gcse, &sci_gcse, SJ_GCSE },
 };
+static int subject_of(int s) { return s == S_MATHS ? SJ_MATHS : s == S_FM ? SJ_FURTHER : sets[s].sj; }
+/* the maths types, in the lists' order (practise.h) */
+static uint16_t const types[] = { PRACTISE_TYPES };
+#define NTYPES ((int)(sizeof types / sizeof *types))
+static int types_of(int s) { int n = 0; while(n < NTYPES && types[n] < XS_FZ) n++; return s == S_MATHS ? n : NTYPES - n; }
+static int type_at(int s, int r) { return types[s == S_MATHS ? r : r + types_of(S_MATHS)]; }
+static way_t const *way_at(int type, int *n)        /* the type's first way, and how many it has */
+{
+    int k = 0;
+    while(ways[k].id != type) k++;
+    for(*n = 0; k + *n < (int)(sizeof ways / sizeof *ways) && ways[k + *n].id == type; ++*n) { }
+    return ways + k;
+}
+static int forms_in(int s) { return s < NSCI ? sets[s].n : types_of(s); }
 /* the forms of set s: first to end - 1 */
 static void ids_of(int s, int *first, int *end)
 {
     *first = sci_first(sets[s].s);
     *end = sci_count();
-    for(int k = 0; k < NSETS; k++) { int const f = sci_first(sets[k].s); if(f > *first && f < *end) *end = f; }
+    for(int k = 0; k < NSCI; k++) { int const f = sci_first(sets[k].s); if(f > *first && f < *end) *end = f; }
 }
 static int id_of(int s, int r)          /* its form, -1: none has the name */
 {
     int a, b;
+    char t[48];
+    if(s >= NSCI) return xq_usual_rows(type_at(s, r)) && fio_title(FIO_ID(FIO_EQX, type_at(s, r)), t, sizeof t) ? FIO_ID(FIO_EQX, type_at(s, r)) : -1;
     ids_of(s, &a, &b);
     for(int i = a; i < b; i++) if(!strcmp(sci_form(i, NULL)->name, sets[s].r[r].name)) return FIO_ID(FIO_SCI, i);
     return -1;
@@ -67,8 +85,9 @@ static int id_of(int s, int r)          /* its form, -1: none has the name */
 static bool recipe_of(int id, int *s, int *r)
 {
     int a, b;
+    if(FIO_ENGINE(id) == FIO_EQX) for(*s = NSCI; *s < NSETS; ++*s) for(*r = 0; *r < types_of(*s); ++*r) if(type_at(*s, *r) == FIO_N(id)) return true;
     if(FIO_ENGINE(id) != FIO_SCI) return false;
-    for(*s = 0; *s < NSETS; ++*s) {
+    for(*s = 0; *s < NSCI; ++*s) {
         ids_of(*s, &a, &b);
         if(FIO_N(id) < a || FIO_N(id) >= b) continue;
         char const *name = sci_form(FIO_N(id), NULL)->name;
@@ -77,7 +96,13 @@ static bool recipe_of(int id, int *s, int *r)
     }
     return false;
 }
-static int ways_of(recipe_t const *r) { int n = 1; for(char const *p = r->ways; *p; p++) n += *p == '|'; return n; }
+static int ways_of(int s, int r)
+{
+    int n = 1;
+    if(s >= NSCI) way_at(type_at(s, r), &n);
+    else for(char const *p = sets[s].r[r].ways; *p; p++) n += *p == '|';
+    return n;
+}
 
 #define ROWS 6
 typedef struct {
@@ -92,7 +117,12 @@ typedef struct {
     double v;
     int sf;                             /* the figures it is given to */
     uint8_t kind;                       /* PR_EXACT ... */
+    /* a maths question */
+    char how;                           /* its answer's letter (practise_maths.inc); 0: a science question */
+    char want[200];                     /* the answer, as text */
+    char const *label;
 } question_t;
+static void bits_free(void);
 static question_t q;
 static expr_t *lines[80];               /* its Working */
 static uint8_t head[80];
@@ -102,6 +132,7 @@ static void q_free(void)
 {
     for(int i = 0; i < ROWS; i++) m2_free(q.row[i].e);
     m2_free(q.ans);
+    bits_free();
     memset(&q, 0, sizeof q);
 }
 static void lines_free(void) { while(nlines) m2_free(lines[--nlines]); }
@@ -200,32 +231,247 @@ static bool fill(draw_t *d, char const *w, char const *end)
     return false;
 }
 
+/* The maths questions */
+static void as_fraction(double v, char *t, int size)            /* 6.333333333: 19/3; t stays what it is if there is none */
+{
+    for(int d = 1; d < 1000; d++) {
+        double const n = v * d;
+        if(fabs(n) > 1e7 || fabs(n - round(n)) > 1e-9 * (1 + fabs(n))) continue;
+        snprintf(t, size, d == 1 ? "%s%.0f" : "%s((%.0f)/(%d))", n < 0 ? "~" : "", fabs(round(n)), d);
+        return;
+    }
+}
+static void small_letters(expr_t *e)            /* Y=2X: y=2x */
+{
+    for(int i = 0; i < e->n; i++) {
+        item_t *const it = &e->it[i];
+        if(it->kind == IT_CHAR) { if(it->code >= 'A' && it->code <= 'Z') it->code += 32; continue; }
+        if(it->a) small_letters(it->a);
+        if(it->b) small_letters(it->b);
+    }
+}
+/* A maths question's words, $maths$ between them, set in lines: whole words, with what is stuck to them */
+typedef struct { expr_t *e; int16_t x, w; uint16_t at; uint8_t len, line; } bit_t;       /* a piece: maths, or len letters of words from at */
+static bit_t bit[60];
+static int nbit;
+static char words[320];
+static void bits_free(void) { while(nbit) m2_free(bit[--nbit].e); }
+static int bit_put(bit_t const *b, int x, int y, bool draw)     /* returns its width */
+{
+    char t[64];
+    int w, up, down;
+    bool const lower = m2_lower;
+    m2_lower = false;                   /* (its letters are written as they are meant) */
+    if(b->e) { m2_measure(b->e, &w, &up, &down); if(draw) m2_draw_color(b->e, FR_X + x - 3, FR_Y + y - 4, OS_BLACK); }
+    m2_lower = lower;
+    if(b->e) return w;
+    memcpy(t, words + b->at, b->len);
+    t[b->len] = 0;
+    if(draw) os_text_raw(FR_X + x, FR_Y + y, OSF_MENU, OS_BLACK, t);
+    return os_text_raw_width(OSF_MENU, t);
+}
+static bool set_words(void)             /* words in pieces; false: some maths can't be read */
+{
+    int x = 4, line = 0;
+    char m[160];
+    bits_free();
+    for(char const *p = words; *p; ) {
+        int const first = nbit;
+        int w = 0;
+        while(*p == ' ') p++;
+        while(*p && *p != ' ' && nbit < 60) {
+            bit_t *const b = &bit[nbit];
+            int n = (int)strcspn(p + (*p == '$'), *p == '$' ? "$" : " $");
+            *b = (bit_t){ .at = (uint16_t)(p - words), .len = (uint8_t)n };
+            if(*p == '$') {
+                if(n >= (int)sizeof m) return false;
+                memcpy(m, p + 1, n);
+                m[n] = 0;
+                if(!(b->e = fio_expr(m))) return false;
+                small_letters(b->e);
+                m2_set_small(b->e);
+                n += 2;
+            }
+            nbit++;
+            p += n;
+            b->w = (int16_t)bit_put(b, 0, 0, false);
+            w += b->w + (b->e != NULL);
+        }
+        if(nbit == 60) return false;
+        if(x > 4 && x + w > FR_W - 8) { x = 4; line++; }
+        for(int i = first; i < nbit; i++) { bit[i].x = (int16_t)x; bit[i].line = (uint8_t)line; x += bit[i].w + (bit[i].e != NULL); }
+        x += 6;
+    }
+    return true;
+}
+static int put_words(int y, bool draw)  /* from row y; the row after them */
+{
+    for(int i = 0; i < nbit; ) {
+        int top = 0, end = 18, k;
+        for(k = i; k < nbit && bit[k].line == bit[i].line; k++) if(bit[k].e) {
+            int w, up, down;
+            m2_measure(bit[k].e, &w, &up, &down);
+            if(up + 4 > top) top = up + 4;
+            if(down - 4 > end) end = down - 4;
+        }
+        if(top > 12) y += top - 4;           /* (a fraction, not a small power) */
+        for(; i < k; i++) if(draw) bit_put(&bit[i], bit[i].x, y, true);
+        y += end + 3;
+    }
+    return y;
+}
+/* the form's answers called name (its beginning; "": the first), with the unnamed rows under it if it ends with *, into q.want */
+static bool named(char const *name)
+{
+    fio_answer_t a;
+    int const n = (int)strcspn(name, "*");
+    char t[200];
+    bool in = false;
+    q.want[0] = 0;
+    for(int i = 0; fio_answer(i, &a); i++) {
+        char const *p = a.name;
+        if(p[0] == '(' && p[1] && p[2] == ')') p += 3 + (p[3] == ' ');
+        if(in ? p[0] || !name[n] : strncmp(p, name, n) != 0) { if(in) break; continue; }
+        if(!a.e) return false;
+        m2_to_ascii(a.e, t, sizeof t);
+        size_t const end = strlen(t);
+        if(end && t[end - 1] == ',') t[end - 1] = 0;
+        if(!isnan(a.v) && !strchr(t, ',')) snprintf(t, sizeof t, "%.12g", a.v);
+        for(char *g; (g = strstr(t, "`dg")) != NULL; ) memmove(g, g + 3, strlen(g + 3) + 1);       /* (its degree signs) */
+        if(q.how != 'n' && !strchr(t, '.')) m2_to_ascii(a.e, t, sizeof t);
+        if(strlen(q.want) + strlen(t) + 2 > sizeof q.want) return false;
+        if(in) strcat(q.want, ",");
+        else if(!name[n]) q.ans = m2_copy(a.e, NULL, 0);
+        strcat(q.want, t);
+        in = true;
+    }
+    return in;
+}
+static int split(char *t, char **part, int max)         /* 2,3 or (2,3) or x=2,x=3: its parts; more than max: max + 1 */
+{
+    int depth = 0, n = 0, len = (int)strlen(t);
+    if(t[0] == '(') {
+        int k = 0;
+        bool comma = false;
+        do { depth += t[k] == '(' ? 1 : t[k] == ')' ? -1 : 0; comma |= t[k] == ',' && depth == 1; k++; } while(depth && k < len);
+        if(k == len && comma) { t[len - 1] = 0; t++; }
+    }
+    part[n++] = t;
+    for(depth = 0; *t; t++) {
+        depth += *t == '(' || *t == '[' ? 1 : *t == ')' || *t == ']' ? -1 : 0;
+        if(!depth && *t == '=') part[n - 1] = t + 1;
+        if(depth || *t != ',') continue;
+        *t = 0;
+        if(n == max) return max + 1;
+        part[n++] = t + 1;
+    }
+    return n;
+}
+static int number_of(char const *t, bool complex, double *re, double *im)       /* EV_OK, or its error */
+{
+    value_t const keep = ev_ans;
+    int const was = ev_complex;
+    if(complex) ev_complex = 1;
+    expr_t *res = m2_new(NULL, 0, false);
+    int r = ev_line(t, res);
+    m2_free(res);
+    *re = ev_ans.d;
+    *im = ev_ans.im;
+    if(r == EV_OK && ev_ans.kind) r = EV_SYNTAX;
+    if(r == EV_OK && ev_ans.im && !complex) r = EV_NONREAL;
+    if(r == EV_OK && (!isfinite(*re) || !isfinite(*im))) r = EV_MATH;
+    ev_ans = keep;
+    ev_complex = was;
+    return r;
+}
+static bool fill_maths(draw_t *d, way_t const *w)
+{
+    char f[10][100], t[320], o[300];
+    char const *p = w->set;
+    d->n = 0;
+    memset(f, 0, sizeof f);
+    if(*p == '<') { char const *e = strchr(p, '>'); if(!fill_text(d, p + 1, e, t, sizeof t)) return false; p = e + 1; }
+    for(int i = 0; i < 10; i++) {
+        char const *e = p + strcspn(p, ";");
+        if(!fill_text(d, p, e, f[i], sizeof f[0]) || (f[i][0] && !fio_set(i, f[i]))) return false;
+        if(!*e) break;
+        p = e + 1;
+    }
+    if(!fio_solve()) return false;
+    int n = 0;
+    for(p = w->ask; *p && n < 198; p++) {
+        if(*p != '%') { t[n++] = *p; continue; }
+        n += snprintf(t + n, 100, "%s", f[*++p - '0']);
+    }
+    t[n] = 0;
+    if(!fill_text(d, t, t + n, words, sizeof words) || !set_words()) return false;
+    q.how = w->ans[0];
+    q.label = w->label;
+    strcpy(q.unit, w->unit);
+    p = w->ans + 2;
+    if(*p == '#') { if(!named(p + 1)) return false; }
+    else if(!fill_text(d, p, p + strlen(p), q.want, sizeof q.want)) return false;
+    if(q.how == 'n') {
+        char *part[8];
+        double im;
+        snprintf(t, sizeof t, "%s", q.want);
+        n = split(t, part, 8);
+        o[0] = 0;
+        for(int i = 0; i < n && i < 8; i++) {
+            if(number_of(part[i], false, &q.v, &im) != EV_OK || !q.v) return false;
+            if(i) strcat(o, ",");
+            ev_num_text(q.v, 3, '~', o + strlen(o), 24);
+        }
+        m2_free(q.ans);
+        q.ans = fio_expr(o);
+    }
+    else {                              /* a decimal is shown as a fraction */
+        double v;
+        if(q.ans) m2_to_ascii(q.ans, t, sizeof t);
+        else strcpy(t, q.want);
+        if(q.how == 'e' && !t[strspn(t, "~-.0123456789")] && strchr(t, '.') && ev_value(q.want, &v)) as_fraction(v, t, sizeof t);
+        if(q.how == '+' && strlen(t) < sizeof t - 3) strcat(t, "+C");
+        m2_free(q.ans);
+        q.ans = fio_expr(t);
+    }
+    if(!q.ans) return false;
+    small_letters(q.ans);
+    m2_set_small(q.ans);
+    q.sf = 3;
+    q.kind = PR_UNIT * (q.unit[0] != 0) | (q.how == 'n' ? PR_SF3 : PR_EXACT);
+    return true;
+}
+
 /* The question of recipe r of set s, way, seed: always the same one. working: its lines too (the form has to write them) */
 static bool ask(int s, int r, int way, uint32_t seed, bool working)
 {
-    recipe_t const *const c = &sets[s].r[r];
-    int const id = id_of(s, r);
-    char const *w = c->ways;
+    int const id = id_of(s, r), angle = ev_angle;
+    char const *w = s < NSCI ? sets[s].r[r].ways : NULL, *end = w;
     draw_t d = { .seed = seed + 40503u + 977u * (uint32_t)way };
     bool ok = false;
     for(int k = 0; k < 3; k++) d.seed = (d.seed ^ d.seed >> 15) * 2654435761u;
-    for(int k = way; k; k--) w = strchr(w, '|') + 1;
-    char const *const end = w + strcspn(w, "|");
+    if(w) {
+        for(int k = way; k; k--) w = strchr(w, '|') + 1;
+        end = w + strcspn(w, "|");
+    }
+    ev_angle = ANGLE_DEG;               /* (the questions say degrees or radians, whatever the setting is) */
     for(int tries = 0; !ok && tries < 12; tries++) {
         q_free();
-        if(id < 0 || !fio_open(id, FIO_FRESH)) return false;
-        ok = fill(&d, w, end);
+        if(id < 0 || !fio_open(id, FIO_FRESH)) break;
+        int n;
+        ok = w ? fill(&d, w, end) : fill_maths(&d, way_at(type_at(s, r), &n) + way);
         if(!ok) fio_close();
     }
-    if(!ok) return false;
+    if(!ok) { ev_angle = angle; return false; }
     q.s = s; q.r = r; q.way = way; q.id = id; q.seed = seed;
-    fio_casio(c->name, q.title, sizeof q.title);
+    fio_title(id, q.title, sizeof q.title);
     if(working) {
         fio_line_t l;
         lines_free();
         for(int i = 0; i < 78 && fio_line(i, &l); i++) if(l.e && (lines[nlines] = m2_copy(l.e, NULL, 0)) != NULL) head[nlines++] = l.kind;
     }
     fio_close();
+    ev_angle = angle;
     return true;
 }
 
@@ -250,14 +496,15 @@ pr_verdict_t practise_judge(double x, double v, int n, int kind, char *why, int 
     static struct { double k; char const *t; } const times[] = { { 60, "60" }, { 3600, "3600" }, { 3.6, "3.6" } };
     why[0] = 0;
     if(!isfinite(x)) return PR_NOT_YET;
+    if(!v) return fabs(x) < 1e-9 ? PR_RIGHT : PR_NOT_YET;
     int const k = x ? right_to(x, v) : 0;
-    if(k == 99 || (!exact && k >= 2) || ((kind & PR_LOOSE) && fabs(x - v) <= 0.005 * fabs(v))) return PR_RIGHT;
-    if(exact ? k >= 2 : k == 1 && fabs(x - v) <= 0.05 * fabs(v)) {
-        if(exact) snprintf(why, size, "That is rounded: give all of it");
-        else snprintf(why, size, "Right to 1 s.f.: give %d", n);
+    if(k == 99 || (!exact && k >= (kind & PR_SF3 ? 3 : 2)) || ((kind & PR_LOOSE) && fabs(x - v) <= 0.005 * fabs(v))) return PR_RIGHT;
+    if(exact ? k >= 2 : (k == 1 && fabs(x - v) <= 0.05 * fabs(v)) || k == 2) {
+        if(exact) snprintf(why, size, v == round(v) ? "That is rounded: give all of it" : "That is rounded: give it exactly");
+        else snprintf(why, size, "Right to %d s.f.: give %d", k, n);
         return PR_NEARLY;
     }
-    if(exact && fabs(x - v) < 0.5 && fabs(x - v) <= 0.003 * fabs(v)) { snprintf(why, size, "It is a whole number"); return PR_NEARLY; }
+    if(exact && v == round(v) && fabs(x - v) < 0.5 && fabs(x - v) <= 0.003 * fabs(v)) { snprintf(why, size, "It is a whole number"); return PR_NEARLY; }
     if(x && right_to(-x, v) >= 2) { snprintf(why, size, "The right size: look at its sign"); return PR_NOT_YET; }
     if((kind & PR_UNIT) && x) {
         for(int p = -12; p <= 12; p++) if(p && right_to(x / pow(10, p), v) >= 2) {
@@ -273,6 +520,139 @@ pr_verdict_t practise_judge(double x, double v, int n, int kind, char *why, int 
         if((kind & PR_TEMP) && fabs(fabs(x - v) - 273) < 0.6) { snprintf(why, size, "273 away: kelvin or degrees C?"); return PR_NEARLY; }
     }
     if(!exact && fabs(x - v) <= 0.02 * fabs(v)) { snprintf(why, size, "Close, but not close enough"); return PR_NEARLY; }
+    return PR_NOT_YET;
+}
+
+/* The maths answers: t, what was typed, against q.want. *err: it can't be worked out (an EV_... error, or -1: a letter where a number goes) */
+static int terms(char const *t)                 /* of a sum */
+{
+    int n = 1, depth = 0;
+    for(char const *p = t; *p; p++) {
+        depth += *p == '(' ? 1 : *p == ')' ? -1 : 0;
+        if(!depth && p > t && (*p == '+' || *p == '-') && !strchr("*/^E", p[-1])) n++;
+    }
+    return n;
+}
+static int brackets(char const *t, bool sums)   /* the brackets on the outside (not an index); sums: all those with x and a + or - in them */
+{
+    int n = 0;
+    for(char const *p = t; *p; p++) if(*p == '(') {
+        int depth = 0;
+        bool x = false, sum = false;
+        char const *e = p;
+        do { depth += *e == '(' ? 1 : *e == ')' ? -1 : 0; x |= *e == 'x'; sum |= depth == 1 && e > p + 1 && (*e == '+' || *e == '-'); e++; } while(depth && *e);
+        bool const index = p > t && p[-1] == '^';
+        n += !index && (!sums || (x && sum));
+        if(!sums) p = e - 1;
+    }
+    return n;
+}
+enum { SAME_NOT, SAME, SAME_BUT_C, SAME_LONGER };
+static int same(char const *a, char const *b, char how)         /* a and b as functions of every letter in them */
+{
+    static double const at[] = { 0.31, 0.72, 1.33, 1.94, 2.65, 3.46, -0.57, -1.78 };
+    value_t *was = malloc(sizeof ev_vars);
+    int seen = 0, r = SAME;
+    int const angle = ev_angle;
+    double c = NAN;
+    if(!was) return SAME_NOT;
+    memcpy(was, ev_vars, sizeof ev_vars);
+    ev_angle = ANGLE_RAD;
+    for(int p = 0; p < 8 && r != SAME_NOT; p++) {
+        double x, y;
+        for(int i = 0; i < 29; i++) ev_vars[i] = ev_real(i == 2 && how == '+' ? 0 : at[p] * (1 + 0.07 * (28 - i)));
+        if(!ev_value(b, &y) || !isfinite(y)) continue;
+        if(!ev_value(a, &x) || !isfinite(x)) { r = SAME_NOT; break; }
+        seen++;
+        if(fabs(x - y) <= 1e-8 * (fabs(x) + fabs(y) + 1e-3)) { if(r == SAME_BUT_C && fabs(c) > 1e-6) r = SAME_NOT; c = 0; continue; }
+        if(how != '+' || (!isnan(c) && fabs(x - y - c) > 1e-7 * (fabs(x) + fabs(y) + 1))) r = SAME_NOT;
+        else { r = SAME_BUT_C; c = x - y; }
+    }
+    if(r == SAME_NOT && how == 'p') {           /* the same up to x squared */
+        double x, y;
+        double const s = 1e-5;
+        ev_vars[26] = ev_real(s);
+        if(ev_value(a, &x) && ev_value(b, &y) && fabs(x - y) < 0.2 * s * s) r = SAME_LONGER;
+    }
+    memcpy(ev_vars, was, sizeof ev_vars);
+    free(was);
+    ev_angle = angle;
+    return seen >= 3 || r == SAME_LONGER ? r : SAME_NOT;
+}
+static pr_verdict_t judge_maths(char const *typed, char *say, int size, int *err)
+{
+    static char t[2][200];
+    char *a[9], *b[9];
+    *err = EV_OK;
+    say[0] = 0;
+    snprintf(t[0], sizeof t[0], "%s", typed);
+    snprintf(t[1], sizeof t[1], "%s", q.want);
+    if(strchr("fpks+", q.how)) {
+        char const *const f = strchr(t[0], '=') ? strchr(t[0], '=') + 1 : t[0];
+        value_t was[29];
+        expr_t *res = m2_new(NULL, 0, false);
+        value_t const keep = ev_ans;
+        memcpy(was, ev_vars, sizeof was);
+        for(int i = 0; i < 29; i++) ev_vars[i] = ev_real(1.37 + 0.1 * i);
+        *err = ev_line(f, res);                 /* (only whether it can be read) */
+        if(*err != EV_SYNTAX) *err = EV_OK;
+        memcpy(ev_vars, was, sizeof was);
+        ev_ans = keep;
+        m2_free(res);
+        if(*err) return PR_NOT_YET;
+        int const r = same(f, t[1], q.how), n = brackets(t[1], false);
+        if(r == SAME_NOT || (r == SAME_LONGER && brackets(f, true))) return PR_NOT_YET;      /* (the question typed again) */
+        if(r == SAME_LONGER) snprintf(say, size, "Right, with more terms than asked");
+        else if(q.how == '+' && !strchr(f, 'C')) snprintf(say, size, "Right, but add + c");
+        else if(q.how == 'k' && terms(f) > 1) snprintf(say, size, "Equal: now factorise it");
+        else if(q.how == 'k' && brackets(f, false) < n) snprintf(say, size, "Equal: it factorises further");
+        else if(q.how == 's' && terms(f) < terms(t[1])) snprintf(say, size, "Equal: now split it into fractions");
+        else if(q.how == 'p' && brackets(f, true)) snprintf(say, size, "Equal: now multiply it out");
+        else return PR_RIGHT;
+        return PR_NEARLY;
+    }
+    int const n = split(t[0], a, 8), m = split(t[1], b, 8);
+    double x[8], y[8], im[8], jm[8];
+    bool decimal = false;                       /* all the digits of a root, where the root is asked for */
+    for(int i = 0; i < n && i < 8 && (q.how == 'e' || q.how == 'o'); i++) decimal |= strlen(a[i]) > 9 && strchr(a[i], '.') && !a[i][strspn(a[i], "~-.0123456789")];
+    for(int i = 0; i < n && i < 8; i++) {
+        double v;
+        lt_begin();
+        if(q.how != 'z' && lt_value(a[i], &v) == LT_LETTER) { *err = -1; return PR_NOT_YET; }
+        if((*err = number_of(a[i], q.how == 'z', &x[i], &im[i])) != EV_OK) return PR_NOT_YET;
+    }
+    for(int i = 0; i < m; i++) if(number_of(b[i], q.how == 'z', &y[i], &jm[i]) != EV_OK) return PR_NOT_YET;
+    if(q.how == 'z') return n == 1 && fabs(x[0] - y[0]) < 1e-9 && fabs(im[0] - jm[0]) < 1e-9 ? PR_RIGHT : PR_NOT_YET;
+    if(n == 1 && m == 1) {
+        pr_verdict_t const r = practise_judge(x[0], y[0], q.sf, q.kind, say, size);
+        if(r != PR_RIGHT || !decimal) return r;
+        snprintf(say, size, "That is rounded: give it exactly");
+        return PR_NEARLY;
+    }
+    /* several: each typed one is one of them, none twice */
+    int taken = 0, right = 0, worst = PR_RIGHT;
+    bool order = true;
+    char one[80];
+    for(int i = 0; i < n && i < 8; i++) {
+        int best = PR_NOT_YET, at = -1;
+        for(int j = 0; j < m; j++) if(!(taken >> j & 1)) {
+            int const r = practise_judge(x[i], y[j], q.sf, q.kind, one, sizeof one);
+            if(r < best) { best = r; at = j; if(one[0]) snprintf(say, size, "%s", one); }
+        }
+        if(at >= 0) taken |= 1 << at;
+        right += best == PR_RIGHT;
+        if(at != i) order = false;
+        if(best > worst) worst = best;
+    }
+    if(worst == PR_NEARLY && n == m) return PR_NEARLY;
+    say[0] = 0;
+    if(worst == PR_RIGHT && n == m) {
+        if(!decimal && (q.how != 'o' || order)) return PR_RIGHT;
+        snprintf(say, size, decimal ? "That is rounded: give it exactly" : "Right numbers, wrong order");
+        return PR_NEARLY;
+    }
+    if(worst == PR_RIGHT && n < m) { snprintf(say, size, "Right so far: there are %d answers", m); return PR_NEARLY; }
+    if(right) snprintf(say, size, "One of them is right");
     return PR_NOT_YET;
 }
 
@@ -309,15 +689,21 @@ static int asked(int y)                 /* what is given and what to find, from 
     put_name(x, y + 2, q.find, q.sh);
     return y + step + 2;
 }
+static int put_label(int x, int y, uint16_t c)          /* what stands before the answer */
+{
+    if(q.how) return q.label[0] ? eq_put(x, y, OSF_MENU, c, q.label) + 5 : x;
+    if(q.sh[0]) { x = eq_put(x, y, OSF_MENU, c, q.sh); x = eq_put(x, y, OSF_MENU, c, " = "); }
+    return x;
+}
 static void draw_ask(void)
 {
     eq_blank();
     eq_title(q.title);
-    asked(q.n > 5 ? TOP - 3 : TOP);
+    if(q.how) put_words(TOP + 2, true);
+    else asked(q.n > 5 ? TOP - 3 : TOP);
     int const y = at_bottom(164), ux = at_right(376) - os_text_width(OSF_MENU, q.unit);
     eq_bar(0, y - 4, FR_W - 1, y - 4, GREY);
-    int x = 4;
-    if(q.sh[0]) { x = eq_put(x, y + 4, OSF_MENU, OS_BLACK, q.sh); x = eq_put(x, y + 4, OSF_MENU, OS_BLACK, " = "); }
+    int const x = put_label(4, y + 4, OS_BLACK);
     eq_put(ux, y + 4, OSF_MENU, OS_BLACK, q.unit);
     if(m2_empty(te)) eq_put(x + 16, y + 4, OSF_MENU, GREY, "Your answer");
     int w, up, down;
@@ -325,29 +711,39 @@ static void draw_ask(void)
     field_line(te, &tc, x, ux - 6, up + down > 24 ? y - 2 + up : y, up + down > 24 ? y - 2 : y - up, FR_H - 1);
 }
 
-/* what is typed as a number; false: a message was shown */
-static bool typed_value(double *v)
+static pr_verdict_t verdict;
+static char why[80];
+/* what is typed gets its verdict; false: it can't be worked out, a message was shown */
+static bool judged(void)
 {
-    char a[160];
-    double lv;
+    char a[200];
+    double lv, v;
+    int r;
     pn_close(te);
     m2_to_ascii(te, a, sizeof a);
+    if(q.how) {
+        verdict = judge_maths(a, why, sizeof why, &r);
+        if(r == -1) eq_error(LT_TITLE, LT_WHY, draw_ask);
+        else if(r != EV_OK) eq_error(ev_message(r), NULL, draw_ask);
+        return r == EV_OK;
+    }
     lt_begin();
     if(lt_value(a, &lv) == LT_LETTER) { eq_error(LT_TITLE, LT_WHY, draw_ask); return false; }
     value_t const keep = ev_ans;
     expr_t *res = m2_new(NULL, 0, false);
-    int r = ev_line(a, res);
+    r = ev_line(a, res);
     m2_free(res);
-    *v = ev_ans.d;
+    v = ev_ans.d;
     if(r == EV_OK && (ev_ans.im || ev_ans.kind)) r = ev_ans.im ? EV_NONREAL : EV_SYNTAX;
     ev_ans = keep;
-    if(r == EV_OK && !isfinite(*v)) r = EV_MATH;
+    if(r == EV_OK && !isfinite(v)) r = EV_MATH;
     if(r != EV_OK) { eq_error(ev_message(r), NULL, draw_ask); return false; }
+    verdict = practise_judge(v, q.v, q.sf, q.kind, why, sizeof why);
     return true;
 }
 
 enum { P_BACK, P_HOME, P_DONE, P_WORKING, P_NEXT };
-static int type_answer(double *v)
+static int type_answer(void)
 {
     int rc;
     key_wait_release();
@@ -367,7 +763,7 @@ static int type_answer(double *v)
             break;
         }
         if(k != K_EXE && k != K_OK) { field_type(&tc, k, draw_ask); continue; }
-        if(m2_empty(te) || !typed_value(v)) continue;
+        if(m2_empty(te) || !judged()) continue;
         rc = P_DONE;
         break;
     }
@@ -377,27 +773,46 @@ static int type_answer(double *v)
 
 //--- The verdict, the Working -------------------------------------------------------------------------------------
 
-static pr_verdict_t verdict;
-static char why[80];
 static char const *choice[3];
 static int nchoice, picked;
+static int high(expr_t const *e, int *down)             /* the rows e needs over a line's usual ones; *down: the line's height with them */
+{
+    int w, up, d;
+    m2_measure(e, &w, &up, &d);
+    int const over = up > 10 ? up - 2 : 0;
+    *down = over + (d > 24 ? d : 24);
+    return over;
+}
 static void draw_answer(int x, int y)
 {
-    if(q.sh[0]) { x = eq_put(x, y, OSF_MENU, EQ_BLUE, q.sh); x = eq_put(x, y, OSF_MENU, EQ_BLUE, " = "); }
+    int h;
+    y += high(q.ans, &h);
+    bool const lower = m2_lower;
+    x = put_label(x, y, EQ_BLUE);
+    if(q.how) m2_lower = false;
     x = put_expr(q.ans, x, y - 4, EQ_BLUE);
+    m2_lower = lower;
     eq_put(x + 5, y, OSF_MENU, EQ_BLUE, q.unit);
 }
 static void draw_verdict(void)
 {
     eq_blank();
-    eq_title(verdict == PR_RIGHT ? "Right" : verdict == PR_NEARLY ? "Nearly" : "Not Yet");
+    eq_title(verdict == PR_RIGHT ? "Correct" : verdict == PR_NEARLY ? "Nearly" : "Not Yet");
     int y = TOP + 2;
-    if(verdict == PR_RIGHT) { draw_answer(4, y); y += 24; }
+    if(verdict == PR_RIGHT) {
+        int h;
+        high(q.ans, &h);
+        draw_answer(4, y);
+        y += h;
+    }
     else {
-        int x = eq_put(4, y, OSF_MENU, OS_BLACK, "Your answer") + 8, w, up, down;
+        int w, up, down, h = 24, over = said ? high(said, &h) : 0;
         if(said) m2_measure(said, &w, &up, &down);
-        if(said && up + down <= 24 && x + w < FR_W - 60) { x = put_expr(said, x, y - 4, OS_BLACK); eq_put(x + 5, y, OSF_MENU, OS_BLACK, q.unit); }
-        y += 24;
+        bool const fits = said && h < 50 && w < FR_W - 160;
+        if(!fits) over = 0;
+        int x = eq_put(4, y + over, OSF_MENU, OS_BLACK, "Your answer") + 8;
+        if(fits) { x = put_expr(said, x, y + over - 4, OS_BLACK); eq_put(x + 5, y + over, OSF_MENU, OS_BLACK, q.unit); }
+        y += fits ? h : 24;
     }
     if(why[0]) eq_put(4, y, OSF_MENU, OS_BLACK, why);
     for(int i = 0; i < nchoice; i++) {
@@ -440,7 +855,9 @@ static bool working(void)               /* true: HOME */
         int const n = wv_wrap(lines[i], L, 0, 8, FR_W - 20);
         for(int j = 0; j < n && nwr < 238; j++) wr[nwr++] = (wrow_t){ 0, (uint8_t)wv_line_h(&L[j]), L[j] };
     }
-    wr[nwr++] = (wrow_t){ .what = 2, .h = 26 };
+    int h;
+    high(q.ans, &h);
+    wr[nwr++] = (wrow_t){ .what = 2, .h = (uint8_t)(h + 2) };
     key_wait_release();
     while(1) {
         draw_working();
@@ -483,19 +900,17 @@ static int after(void)
 static int one(bool *right)
 {
     int rc = P_NEXT;
-    double x;
     *right = false;
     te = m2_new(NULL, 0, false);
     if(!te) return P_BACK;
     tc = (cursor_t){ te, 0 };
     while(1) {
-        rc = type_answer(&x);
+        rc = type_answer();
         if(rc == P_WORKING) { if(working()) { rc = P_HOME; break; } continue; }
         if(rc != P_DONE) break;
         m2_free(said);
         said = m2_copy(te, NULL, 0);
         if(said) m2_set_small(said);
-        verdict = practise_judge(x, q.v, q.sf, q.kind, why, sizeof why);
         if(verdict == PR_RIGHT) *right = true;
         rc = after();
         if(rc != P_DONE) break;
@@ -528,7 +943,7 @@ bool practise_form(int id)
     int s, r, way = 0, rc = P_NEXT;
     bool right;
     if(!recipe_of(id, &s, &r)) return false;
-    int const n = ways_of(&sets[s].r[r]);
+    int const n = ways_of(s, r);
     while(rc == P_NEXT) {
         if(!ask(s, r, way, new_seed(), false)) { eq_error("Memory ERROR", NULL, eq_blank); break; }
         rc = one(&right);
@@ -546,7 +961,12 @@ static int nlist;
 static char const *list_name(int i, bool list)
 {
     if(!i) return "Mixed";
-    recipe_t const *const c = &sets[list_set].r[list_r[i - 1]];
+    int const r = list_r[i - 1];
+    if(list_set >= NSCI) {
+        static char t[48];
+        return fio_title(id_of(list_set, r), t, sizeof t) ? t : "";
+    }
+    recipe_t const *const c = &sets[list_set].r[r];
     return list && c->list ? c->list : c->name;
 }
 static bool mixed(int s)                /* any form of the subject, harder after each right one */
@@ -555,7 +975,7 @@ static bool mixed(int s)                /* any form of the subject, harder after
     bool right;
     while(rc == P_NEXT) {
         uint32_t const seed = new_seed();
-        int const r = list_r[(seed * 2654435761u >> 8) % (uint32_t)nlist], n = ways_of(&sets[s].r[r]);
+        int const r = list_r[(seed * 2654435761u >> 8) % (uint32_t)nlist], n = ways_of(s, r);
         if(!ask(s, r, level < n ? level : n - 1, seed, false)) { eq_error("Memory ERROR", NULL, eq_blank); break; }
         rc = one(&right);
         if(right && level < 2) level++;
@@ -568,23 +988,25 @@ static bool topics(int s)               /* a subject's forms; true: HOME */
     int at = 0, top = 0;
     list_set = s;
     nlist = 0;
-    for(int r = 0; r < sets[s].n && nlist < 127; r++) if(id_of(s, r) >= 0) list_r[nlist++] = (uint8_t)r;
+    for(int r = 0; r < forms_in(s) && nlist < 127; r++) if(id_of(s, r) >= 0) list_r[nlist++] = (uint8_t)r;
     while(1) {
         list_set = s;
-        int const i = menu_list(subjects[sets[s].sj].name, list_name, nlist + 1, &at, &top);
+        int const i = menu_list(subjects[subject_of(s)].name, list_name, nlist + 1, &at, &top);
         if(i < 0) return popup_exit_key == K_HOME;
         if(i ? practise_form(id_of(s, list_r[i - 1])) : mixed(s)) return true;
     }
 }
+static int first_of(int s) { for(int r = 0; r < forms_in(s); r++) if(id_of(s, r) >= 0) return r; return -1; }
 static uint8_t page_set[NSETS];
-static char const *page_name(int i, bool list) { (void)list; return subjects[sets[page_set[i]].sj].name; }
+static char const *page_name(int i, bool list) { (void)list; return subjects[subject_of(page_set[i])].name; }
 bool practise_page(void)
 {
     LATE(pract);
+    static uint8_t const order[NSETS] = { S_MATHS, S_FM, S_PHYS, S_CHEM, S_BIO, S_GCSE };
     int at = 0, top = 0;
     while(1) {
         int n = 0;
-        for(int s = 0; s < NSETS; s++) if(subject_on(sets[s].sj) && id_of(s, 0) >= 0) page_set[n++] = (uint8_t)s;
+        for(int i = 0; i < NSETS; i++) if(subject_on(subject_of(order[i])) && first_of(order[i]) >= 0) page_set[n++] = order[i];
         if(!n) { popup_message("Tick a subject first:", "System > CG100+ > My Subjects", eq_blank); return false; }
         int const i = menu_list("Practise", page_name, n, &at, &top);
         if(i < 0) return popup_exit_key == K_HOME;
@@ -594,16 +1016,54 @@ bool practise_page(void)
 
 #ifdef M2_HOST
 /* Every way of every recipe, for tests/v210practest.py and for the list a person reads: tabs between, on stdout */
+static void dump_maths(int s, int r, int w, int k)
+{
+    char a[200];
+    int const type = type_at(s, r);
+    printf("%s\t%d\t%d\t%d\t", subjects[subject_of(s)].name, type, w, k);
+    if(!ask(s, r, w, (uint32_t)k, false)) {
+        int n;
+        fio_answer_t f;
+        draw_t d = { .seed = 7 };
+        printf("FAIL\t%d\t%s\t%s", id_of(s, r), fio_err[0], fio_err[1]);
+        q_free();
+        if(id_of(s, r) >= 0 && fio_open(id_of(s, r), FIO_FRESH)) {
+            bool const ok = fill_maths(&d, way_at(type, &n) + w);
+            printf("\t%d %s %s want=%s", ok, fio_err[0], fio_err[1], q.want);
+            for(int i = 0; fio_answer(i, &f); i++) printf("\t[%s=%s %s]", f.name, f.text, f.unit);
+            fio_close();
+        }
+        printf("\n");
+        return;
+    }
+    m2_to_ascii(q.ans, a, sizeof a);
+    int const h = put_words(TOP + 2, false);
+    printf("%s\t%s\t%c\t%s\t%s\t%s\t%s\t%d\t%d\n", q.title, words, q.how, q.want, a, q.label, q.unit, bit[nbit - 1].line + 1, h);
+}
 void practise_dump(int seeds)
 {
-    char t[200];
+    char t[600];
     double x, v;
     int n, kind;
-    while(!seeds && scanf("%lf %lf %d %d", &x, &v, &n, &kind) == 4) {
+    while(!seeds && fgets(t, sizeof t, stdin)) {
+        char *a = strchr(t, '\t'), *b = a ? strchr(a + 1, '\t') : NULL;
+        if(b) {                         /* (a maths answer: its letter, the answer, what is typed) */
+            t[strcspn(t, "\n")] = 0;
+            *b = 0;
+            q.how = t[0];
+            strcpy(q.want, a + 1);
+            q.sf = 3;
+            q.kind = q.how == 'n' ? PR_SF3 : PR_EXACT;
+            int const r = judge_maths(b + 1, why, sizeof why, &n);
+            printf("%s\t%s\n", n != EV_OK ? "error" : r == PR_RIGHT ? "right" : r == PR_NEARLY ? "nearly" : "not yet", why);
+            continue;
+        }
+        if(sscanf(t, "%lf %lf %d %d", &x, &v, &n, &kind) != 4) continue;
         int const r = practise_judge(x, v, n, kind, why, sizeof why);
         printf("%s\t%s\n", r == PR_RIGHT ? "right" : r == PR_NEARLY ? "nearly" : "not yet", why);
     }
-    for(int s = 0; s < NSETS; s++) for(int r = 0; r < sets[s].n; r++) for(int w = 0; w < ways_of(&sets[s].r[r]); w++) for(int k = 0; k < seeds; k++) {
+    for(int s = NSCI; s < NSETS; s++) for(int r = 0; r < forms_in(s); r++) for(int w = 0; w < ways_of(s, r); w++) for(int k = 0; k < seeds; k++) dump_maths(s, r, w, k);
+    for(int s = 0; s < NSCI; s++) for(int r = 0; r < sets[s].n; r++) for(int w = 0; w < ways_of(s, r); w++) for(int k = 0; k < seeds; k++) {
         printf("%s\t%s\t%d\t%d\t", sci_first(sets[s].s) >= 0 ? subjects[sets[s].sj].name : "", sets[s].r[r].name, w, k);
         if(!ask(s, r, w, (uint32_t)k, false)) { printf("FAIL\t%d\t%s\t%s", id_of(s, r), fio_err[0], fio_err[1]); if(id_of(s, r) >= 0 && fio_open(id_of(s, r), FIO_FRESH)) { draw_t d = { .seed = 7 }; char const *p = sets[s].r[r].ways; for(int i = w; i; i--) p = strchr(p, '|') + 1; q_free(); fill(&d, p, p + strcspn(p, "|")); printf("\t%s\t%s\tfind %s\tn=%d", fio_err[0], fio_err[1], q.find, q.n); fio_answer_t a; for(int i = 0; fio_answer(i, &a); i++) printf("\t[%s=%s %s]", a.name, a.text, a.unit); fio_close(); } printf("\n"); continue; }
         for(int i = 0; i < q.n; i++) {
