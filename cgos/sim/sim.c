@@ -59,6 +59,7 @@ void sim_lang_miss(char const *s)
 #undef dimage           /* (V200LANG: os.h's, which draw the words of a picture again; here the real ones) */
 #undef dsubimage
 #include "math2d.h"
+#include "formio.h"
 #include "osfont.h"
 #include "eval.h"
 #include "fn_prep.h"
@@ -1493,6 +1494,7 @@ extern void os_home_clear(void) __attribute__((weak));
 int key_wait(void)
 {
     if(&st_on && st_on) return st_key(-1);      /* V200SELFTEST */
+    if(FIO_ON) return fio_key();                /* V210FORMS: as keywait.c */
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
@@ -1957,6 +1959,7 @@ static void sim_selftest_start(void)
     st_host(st_from());
 }
 
+#include "forms.inc"        /* V210FORMS */
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2461,6 +2464,7 @@ int main(int argc, char **argv)
         ELOG(elog_start);       /* V101CRASH: as main.c */
         while(1) home_run();
     }
+    if(!strcmp(want, "forms") && home_run) { setjmp(restart); onb_first_start(); forms_run(); }      /* V210FORMS */
     if(!strcmp(want, "os") && home_run) {       /* PERF2: main.c's loop: HOME, the app picked, HOME again */
         cost_start();
         setjmp(restart);
