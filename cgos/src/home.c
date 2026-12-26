@@ -28,6 +28,7 @@
 #include "osfont.h"
 #include "website.h"
 #include "settings.h"     /* V102: SI_HOMEQ */
+#include "casapp.h"       /* V210CAS */
 #include "apps.h"
 #include "vars.h"
 #include "elog.h"
@@ -41,7 +42,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_subj;
+extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_subj;
 #include "x_eqx.h"
 #include "subject.h"
 #include "database.h"
@@ -104,12 +105,17 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 }
 /* V200KINFIX: + on, Link (usblink.c) after them: no badge, as every key has its app */
 #define LINK_CELL (-2)
+/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS on HOME, Off by default) */
+#define CAS_CELL (-3)
+static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 static int cell_item(int c)
 {
     if(solve_n() && c == SOLVE_AT) return SOLVE_CELL;
     if(solve_n() && c > SOLVE_AT) c--;
     if(c < APPS) return place_app(c);
     if((c -= APPS) < ntaken) return SUBJ_CELL + taken[c];
+    if(cas_n() && c == ntaken) return CAS_CELL;
+    c -= cas_n();
     if(os_extras && c == ntaken) return LINK_CELL;
     return c - ntaken - os_extras + APP_COUNT;      /* an add-in */
 }
@@ -124,7 +130,7 @@ static int subj_cell(int s)             /* -1: it has none */
     for(int i = 0; i < ntaken; i++) if(taken[i] == s) return solve_n() + APPS + i;
     return -1;
 }
-#define CELLS (APPS + ntaken + os_extras + nadd + solve_n())
+#define CELLS (APPS + ntaken + cas_n() + os_extras + nadd + solve_n())
 #define TOTAL_ROWS ((CELLS + COLS - 1) / COLS)
 #define MAX_SCROLL (TOTAL_ROWS - ROWS)
 
@@ -157,17 +163,19 @@ static void cell_text(int x, int y, bool selected, char const *t)
 }
 
 /* V200KINFIX: its icon (tools/mklink.py), drawn as Casio's: assets/home_link.png, unselected over selected */
-static void draw_link(int x, int y, bool selected)
+static void draw_own(int x, int y, bool selected, bopti_image_t const *img, char const *name)
 {
     assets_unpack_rest();
-    if(selected) dsubimage(x, y, &img_home_link, 0, CELL_H, CELL_W, CELL_H, DIMAGE_NONE);
+    if(selected) dsubimage(x, y, img, 0, CELL_H, CELL_W, CELL_H, DIMAGE_NONE);
     else {      /* (speed: the picture is only here, the rest is the page) */
         os_fill(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
-        dsubimage(x + 14, y + 8, &img_home_link, 14, 8, 64, 32, DIMAGE_NONE);
+        dsubimage(x + 14, y + 8, img, 14, 8, 64, 32, DIMAGE_NONE);
     }
     if(selected) lit_tile(x, y);
-    cell_text(x, y, false, "Link");
+    cell_text(x, y, false, name);
 }
+static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, "Link"); }
+static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, "CAS"); }     /* tools/mkcas.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -320,6 +328,7 @@ static void draw_screen(void)
         int it = cell_item(i);
         if(it == SOLVE_CELL) { draw_solve(x, y, i == sel); continue; }
         if(it == LINK_CELL) { draw_link(x, y, i == sel); continue; }
+        if(it == CAS_CELL) { draw_cas(x, y, i == sel); continue; }
         if(IS_SUBJ(it)) { draw_subject(it - SUBJ_CELL, x, y, i == sel); continue; }
         if(it >= APP_COUNT) { draw_addin(it - APP_COUNT, x, y, i == sel); continue; }
         draw_cell(it, x, y, i == sel);
@@ -353,6 +362,7 @@ static void cells(int was)
         int it = cell_item(i);
         if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
         else if(it == LINK_CELL) draw_link(x, y, i == sel);
+        else if(it == CAS_CELL) draw_cas(x, y, i == sel);
         else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
         else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
         else draw_cell(it, x, y, i == sel);
@@ -435,9 +445,37 @@ static void subject_open(int s)
     vars_app_leave();
     hs_files_forget();
 }
+/* V210CAS: the CAS app over HOME or its search. For what asks which app is open it is Database, as a subject is; HOME: true */
+void cas_app_here(bool on)
+{
+    os_cur_app = on ? 11 : -1;
+    os_cur_subject = on ? CAS_PLACE : -1;
+}
+bool cas_app_open(void)
+{
+    if(!PART_READY(casapp, draw_screen) || !python_leave(draw_screen)) return false;
+    cas_app_here(true);
+    ELOG(elog_app, "CAS");
+    memory_app_opened(11);
+    parts_look_again();
+    os_key_last = -1;
+    bool home = cas_app_run(draw_screen);
+    cas_app_here(false);
+    os_home_clear();
+    ELOG(elog_app, NULL);
+    os_last_app = 11;
+    vars_app_leave();
+    hs_files_forget();
+    return home;
+}
 /* ... after an off in it (main.c) */
 void home_resume_subject(int s)
 {
+    if(s == CAS_PLACE) {                    /* V210CAS */
+        for(int i = 0; i < CELLS; i++) if(cell_item(i) == CAS_CELL) sel = i;
+        cas_app_open();
+        return;
+    }
     taken_update(true);
     if(subj_cell(s) < 0) return;
     sel = subj_cell(s);
@@ -493,6 +531,14 @@ static int home_pick(void)
         if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
             if(python_leave(draw_screen)) link_run(-1);
             link_watch(true);
+            was = -1;
+            continue;
+        }
+
+        if((k == K_OK || k == K_EXE) && cell_item(sel) == CAS_CELL) {
+            cas_app_open();
+            link_watch(true);
+            key_wait_release();
             was = -1;
             continue;
         }

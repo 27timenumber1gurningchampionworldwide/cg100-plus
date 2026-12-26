@@ -1880,6 +1880,7 @@ static int sim_key(void)
 
 /* V110FMPURE: --solve's rows as text */
 #include "x_solve.h"
+#include "simdoc.h"
 static void solve_line(expr_t *e, bool blue)
 {
     char t[900] = "";
@@ -2027,6 +2028,7 @@ int main(int argc, char **argv)
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
+    if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = 1;       /* V210CAS */
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
@@ -2370,6 +2372,11 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 2 && !strncmp(argv[1], "--doc", 5) && dc_read) return doc_cli(argc, argv);     /* V210DOC: simdoc.h */
+    if(argc > 2 && !strcmp(argv[1], "--cw")) {              /* V210CAS: lines for the CAS app, from a file (cw_type.c) */
+        extern int cw_batch(char const *path);
+        return cw_batch(argv[2]);
+    }
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
            (one result per line, as Calculate would show them; errors as text) */
@@ -2478,6 +2485,13 @@ int main(int argc, char **argv)
             if(resume >= 0) { home_select(resume); resume = -1; }
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
+    }
+    extern bool cas_app_open(void) __attribute__((weak));
+    if(!strcmp(want, "cas") && cas_app_open) {      /* V210CAS: the CAS app, over and over */
+        cost_start();
+        setjmp(restart);
+        ELOG(elog_start);
+        while(1) { vars_save_if_dirty(); cas_app_open(); }
     }
     /* V200SUBJ: SIM_APP=biology, chemistry, physics, computing, gcse: that subject's own screens, over and over */
     for(int i = 0; i < NSJ; i++) if(!strcmp(want, subjects[i].key)) {

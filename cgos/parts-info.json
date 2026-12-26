@@ -133,6 +133,23 @@
    "default": true,
    "required": false,
    "needs": []
+  },
+  "CGDOCS.CGP": {
+   "title": "Documents",
+   "about": "My files: notes with sums, equations, graphs and tables that work themselves out again when a number changes",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
+  "CGCAS.CGP": {
+   "title": "CAS",
+   "about": "CAS pages: sums with letters by task, exact answers, Show Working. More with CGGIAC.CGP",
+   "default": false,
+   "required": false,
+   "needs": [
+    "CGDOCS.CGP",
+    "CGMATHS.CGP"
+   ]
   }
  },
  "in_place": {

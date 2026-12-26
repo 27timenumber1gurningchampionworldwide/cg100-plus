@@ -1147,6 +1147,7 @@ static cgrow_t const cg_all[] = {
     { "Menu Numbers", PG_CG, CK_TOG, SI_MENUNUM },              /* V200MENUNUM (popup.c, menu_number) */
     { "Welcome Tour", PG_CG, CK_PAGE, CG_TOUR },                /* V200UX: they were found by search, or a key, alone */
     { "CG100+ Help", PG_CG, CK_PAGE, CG_HELP },
+    { "CAS on HOME", PG_CG, CK_TOG, SI_CASHOME },               /* V210CAS (cw_doc.c) */
     { "Level", PG_CG, CK_LIST, SI_LEVEL },
     { NULL, PG_CG, CK_LINE, 0 },        /* what Advanced adds (advanced.c): only when it adds something */
 };

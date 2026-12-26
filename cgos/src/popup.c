@@ -1633,6 +1633,7 @@ static void fn_panel(char const *title, char const *label, char const *name, int
     os_text_raw(OS_X + fn_x, OS_Y + FN_Y + dy, OSF_MATH, OS_BLACK, part);
     for(int x = fn_x; x <= 326; x++) { px(x, 144 + dy, OS_BLACK); px(x, 145 + dy, OS_BLACK); }
 }
+void popup_filename_done(void) { fn_label = fn_title = NULL; fn_behind = NULL; }     /* V210DOC: they were a part's, which may go now */
 void popup_filename_again(void)
 {
     if(fn_behind) fn_behind();

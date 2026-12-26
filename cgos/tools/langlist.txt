@@ -4,7 +4,7 @@ Working	wraps	57	cas_alg.c:1014 cas_cmd.c:351 cas_eqw.c:656 +1	Let U =
 Working	wraps	145	cas_alg.c:1015 cas_cmd.c:352 cas_eqw.c:678 +1	A quadratic in U:
 Working	wraps	93	cas_alg.c:1017 cas_cmd.c:354 cas_cmd.c:382 +11	Factorise:
 Working	wraps	112	cas_alg.c:1020	Then each U =
-Working	wraps	233	cas_alg.c:1359 cas_tools.c:542 cas_tools.c:2046	Multiply top and bottom by
+Working	wraps	233	cas_alg.c:1369 cas_tools.c:542 cas_tools.c:2046	Multiply top and bottom by
 Working	wraps	119	cas_cmd.c:270 cas_cmd.c:326	Chain rule: u=
 Working	wraps	234	cas_cmd.c:286	Differentiate term by term
 Working	wraps	148	cas_cmd.c:302	Quotient rule: u=
@@ -17,7 +17,7 @@ Working	wraps	222	cas_cmd.c:388	Less than 0: no real roots
 Working	wraps	365	cas_cmd.c:463 cas_trig.c:888	A product is 0 when one of its factors is 0
 Working	wraps	172	cas_cmd.c:537	Power and add laws:
 Working	wraps	200	cas_cmd.c:539 cas_eqw.c:435	Same log both sides, so
-Working	wraps	98	cas_cmd.c:574 cas_eqw.c:202 cas_eqw.c:839	No solution
+Working	wraps	98	cas_cmd.c:574 cas_eqw.c:202 cas_eqw.c:839 +3	No solution
 Working	wraps	102	cas_cmd.c:831 cas_tools.c:1292 cas_tools.c:1327 +12	As required
 Working	wraps	244	cas_cmd.c:833	The derivative is \x060, not \x061
 Working	wraps	222	cas_cmd.c:833	The integral is \x060, not \x061
@@ -52,7 +52,7 @@ Working	wraps	228	cas_cmd.c:2003	From the values as x grows
 Working	wraps	351	cas_cmd.c:2010	From the values close to it on both sides
 Working	wraps	186	cas_cmd.c:2037	The inverse undoes f:
 Working	wraps	232	cas_cmd.c:2037	x = f\xe5\xca(\x060) means f(x) = \x060
-Working	wraps	47	cas_cmd.c:2038 cas_trig.c:1087 cas_trig.c:1389 +3	Solve
+Working	wraps	47	cas_cmd.c:2038 cas_trig.c:1087 cas_trig.c:1389 +5	Solve
 Working	wraps	293	cas_cmd.c:2044	More than one: f's domain decides
 Working	wraps	223	cas_cmd.c:2056	No surd left in the bottom
 Working	wraps	416	cas_cmd.c:2090	f is not continuous between them: no conclusion
@@ -146,7 +146,7 @@ Working	wraps	129	cas_series.c:385	To first order:
 Working	wraps	145	cas_series.c:386	To second order:
 Working	wraps	174	cas_series.c:531	Take out the factor:
 Working	wraps	245	cas_series.c:611	\x060 (higher powers left out):
-Working	wraps	62	cas_series.c:665 fits.c:649 x_solve.c:1295 +1	Expand
+Working	wraps	62	cas_series.c:665 cw_names.c:157 fits.c:649 +2	Expand
 Working	wraps	483	cas_series.c:694	n is not a positive whole number, so the terms never end
 Working	wraps	97	cas_series.c:695	Valid while
 Working	wraps	110	cas_series.c:813 cas_series.c:872 cas_series.c:873 +1	Coefficient:
@@ -266,7 +266,7 @@ Working	wraps	69	cas_tools.c:2679	Undo ln:
 Working	wraps	137	cas_tools.c:2695	Root on its own:
 Working	wraps	507	cas_tools.c:2719	Rejected (outside the domain: a log or root of a negative):
 Working	wraps	401	cas_tools.c:2720	Rejected (does not fit the original equation):
-Working	wraps	151	cas_tools.c:2750	Angles in radians
+Working	wraps	151	cas_tools.c:2750 doc.c:387	Angles in radians
 Working	wraps	144	cas_tools.c:2766	So the gradient=
 Working	wraps	103	cas_tools.c:2781	Divide by h:
 Working	wraps	164	cas_tools.c:2784	As h\xe6\x9e0: gradient=
@@ -301,7 +301,7 @@ Working	wraps	296	cas_tools.c:3915	The probabilities do not add to 1:
 Working	wraps	157	cas_tools.c:3964	The total is not 1:
 Working	wraps	160	cas_tools.c:3979	Median: F(m)=1/2:
 Working	wraps	215	cas_tools.c:4029	Expand along the top row
-Working	wraps	40	cas_tools.c:4031 cas_tools.c:4054 x_eqx.c:5000	det=
+Working	wraps	40	cas_tools.c:4031 cas_tools.c:4054 cw_steps.c:185 +3	det=
 Working	wraps	294	cas_tools.c:4038	Singular (no inverse) when det=0:
 Working	wraps	239	cas_tools.c:4039	Otherwise it has an inverse
 Working	wraps	238	cas_tools.c:4043 cas_tools.c:4055	det=0: singular, no inverse
@@ -572,13 +572,13 @@ Working	wraps	116	cas_wk1.c:543	Gradient: n =
 Working	wraps	260	cas_wk1.c:544 cas_wk1.c:551	Intercept: log a = , so a = 10 = 
 Working	wraps	267	cas_wk1.c:549	y = abx, so log y = log a + x log b
 Working	wraps	253	cas_wk1.c:550	Gradient: log b = , so b = 10 = 
-Working	wraps	107	cudb.c:1049 cudb.c:1245 cudb.c:1387 +2	File missing
-Working	wraps	109	cudb.c:1132	Not a number
-Working	wraps	113	cudb.c:1246 cudb.c:1391 cudb.c:1393 +4	File damaged
-Working	wraps	65	cudb.c:1246	no rows
-Working	wraps	152	cudb.c:1391 cudb_parse.c:916	not a picture file
-Working	wraps	177	cudb.c:1397 cudb_parse.c:921	page table cut short
-Working	wraps	190	cudb.c:1625	Needs a newer CG100+
+Working	wraps	107	cudb.c:1097 cudb.c:1309 cudb.c:1451 +3	File missing
+Working	wraps	109	cudb.c:1196	Not a number
+Working	wraps	113	cudb.c:1310 cudb.c:1455 cudb.c:1457 +4	File damaged
+Working	wraps	65	cudb.c:1310	no rows
+Working	wraps	152	cudb.c:1455 cudb_parse.c:916	not a picture file
+Working	wraps	177	cudb.c:1461 cudb_parse.c:921	page table cut short
+Working	wraps	190	cudb.c:1689	Needs a newer CG100+
 Working	wraps	190	cudb_parse.c:917	needs a newer CG100+
 Working	wraps	103	cudb_parse.c:917	bad version
 Working	wraps	131	cudb_parse.c:918	file over 16 MB
@@ -587,6 +587,40 @@ Working	wraps	184	cudb_parse.c:928	page outside the file
 Working	wraps	118	cudb_parse.c:932	bad page size
 Working	wraps	126	cudb_parse.c:933	page over 1 MB
 Working	wraps	126	cudb_parse.c:934	page cut short
+Working	wraps	210	cw_run.c:760 cw_run.c:778 cw_run.c:987 +5	No exact form: a decimal
+Working	wraps	168	cw_run.c:787 cw_run.c:2219	For letters above 0
+Working	wraps	146	cw_run.c:818	+ c, any constant
+Working	wraps	170	cw_run.c:1203 cw_run.c:2130	n: any whole number
+Working	wraps	220	cw_run.c:1262	Decimals, the 8 nearest 0
+Working	wraps	227	cw_run.c:1277	Decimals, the nearest to 0
+Working	wraps	289	cw_run.c:1285 cw_run.c:1381	Not for every value of the letters
+Working	wraps	205	cw_run.c:1313	Decimals: no exact form
+Working	wraps	243	cw_run.c:1390	There may be more solutions
+Working	wraps	242	cw_run.c:1392	The other letters: any value
+Working	wraps	355	cw_run.c:1437	A decimal, the solution nearest the start
+Working	wraps	143	cw_run.c:1505 cw_run.c:1551	c: any constants
+Working	wraps	228	cw_run.c:1734	The integral of f\xa9e^(-iwt)
+Working	wraps	206	cw_run.c:1838	No exact form: decimals
+Working	wraps	332	cw_run.c:1892	value: its vector, or any multiple of it
+Working	wraps	259	cw_run.c:1942 cw_run.c:2033	For most values of the letters
+Working	wraps	299	cw_run.c:2142	Prime by a test that is almost sure
+Working	wraps	263	cw_run.c:2245	No factors with whole numbers
+Working	wraps	304	cw_run.c:2314	Angles in radians. In degrees: 30\x8c
+Working	wraps	175	doc.c:739 doc.c:1589	The document is full
+Working	wraps	144	doc.c:739 doc.c:773 doc.c:1589 +2	(64 KB at most).
+Working	wraps	173	doc.c:819 doc.c:1086 doc.c:1556 +1	This line is too long
+Working	wraps	260	doc.c:858	Assume needs a line of its own
+Working	wraps	153	doc.c:977	No headings here:
+Working	wraps	222	doc.c:977	a line that starts with #.
+Working	wraps	137	doc.c:1040	No such heading
+Working	wraps	230	doc.c:1048	Only documents in My files
+Working	wraps	220	doc.c:1048	can be opened from here.
+Working	wraps	248	doc.c:1049	Only documents (.md) can be
+Working	wraps	161	doc.c:1049	opened from here.
+Working	wraps	157	doc.c:1050	No such document:
+Working	wraps	226	doc.c:1124	Up and Down move the line,
+Working	wraps	176	doc.c:1124	EXE leaves it there.
+Working	wraps	197	doc.c:1157	No pictures in My files
 Working	wraps	126	explorer.c:106	Protected file
 Working	wraps	154	explorer.c:106	CG100+ needs it.
 Working	wraps	182	explorer.c:387 explorer.c:417 explorer.c:452 +4	The path is too long.
@@ -608,10 +642,9 @@ Working	wraps	165	explorer.c:537	Not enough storage
 Working	wraps	94	explorer.c:545	Not pasted
 Working	wraps	209	explorer.c:546	Copied, but the original
 Working	wraps	182	explorer.c:546	couldn't be deleted.
-Working	wraps	130	explorer.c:606 textedit.c:632	Not a text file:
+Working	wraps	130	explorer.c:606 textedit.c:659	Not a text file:
 Working	wraps	212	explorer.c:606	it can't be opened here.
 Working	wraps	182	explorer.c:607	Too long to open here
-Working	wraps	144	explorer.c:607 textedit.c:245	(64 KB at most).
 Working	wraps	212	geom_box.inc:326	Point at something first
 Working	wraps	69	gt_exact.c:264	Equal y:
 Working	wraps	197	gt_exact.c:299	d\xe5\xc2y/dx\xe5\xc2<0: maximum
@@ -1295,8 +1328,14 @@ help	wraps	735	cs_theory.c:264	A language is regular if a regular expression, or
 help	wraps	1297	cs_theory.c:435	A rule that uses its own name is recursive: that is how BNF says any number of times. It can count matching brackets, which no regular expression can
 help	wraps	551	cs_theory.c:490	With - the two ways differ: from the right it is a - (b - (c - %d))
 help	wraps	893	cs_theory.c:522	map, filter and fold are higher-order functions: they take a function as an argument (or give one back)
-help	wraps	2294	cudb.c:2033	# Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
-help	wraps	837	cudb.c:2036	Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n,,,,,,\x0d\n1e5,-2.5e-3,x\x0d\n
+help	wraps	2294	cudb.c:2097	# Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
+help	wraps	837	cudb.c:2100	Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n,,,,,,\x0d\n1e5,-2.5e-3,x\x0d\n
+help	wraps	20302	cw_names.c:231	 Ci Ei Si LambertW Kronecker about acosh acot acsc asec asinh atan2 atanh augment basis betad betad_cdf betad_icdf binomial binomial_cdf binomial_icdf blockmatrix canonical_form cauchyd cauchyd_cdf cauchyd_icdf changebase chisquared chisquared_cdf chisquared_icdf coeffs col companion concat cond conique cosh cot csc content convert correlation count covariance czeros delcols delrows diag dim divis divisors divmod e2r egv egvl eigenvals eigenvects equal2diff erfc euler_mac_laurin eval even exbisector exp2pow expexpand expln2trig exponential_regression exponentiald exponentiald_cdf exponentiald_icdf factor_xn factors fcoeff fisherd fisherd_cdf fisherd_icdf float2rational flatten fourier_an fourier_bn fourier_cn frac frobenius_norm froot function_diff gammad gammad_cdf gammad_icdf gauss gbasis genpoly geometric geometric_cdf geometric_icdf getDenom getNum gramschmidt greduce hadamard has hessenberg ibasis ibpdv ibpu icontent id igamma_exp igcd iegcd indets iquorem iratrecon irem is_cycle is_permu is_polynomial kernel l1norm l2norm lcoeff ldegree left length lgcd lhs linear_regression linfnorm linspace list2mat lll lncollect logarithmic_regression lower lvar mat2list matpow member mid mods mult_c_conjugate mult_conjugate multinomial negbinomial negbinomial_cdf negbinomial_icdf newton nop nops normal normald normald_cdf normald_icdf normalize nprimes nrows ncols odd order_size pcar pcoeff peval pmin poisson poisson_cdf poisson_icdf polar2rectangular polygamma polynomial_regression potential power_regression powermod primpart ptayl q2a quorem r2e ranm rat_jordan ratnormal rectangular2polar residue reverse_rsolve revlist rhs roots row rotate rownorm colnorm maxnorm sec select shift similarity sin2costan sincos sinh snedecord snedecord_cdf snedecord_icdf split sq studentd studentd_cdf studentd_icdf sturm sturmseq suppress surd sylvester tabvar tan2sincos tan2cossin2 tan2sincos2 tanh taylor tcoeff tcollectsin total_degree tran trigexpand trigsimplify trunc tsimplify unapply uniformd uniformd_cdf uniformd_icdf valuation vpotential weibulld weibulld_cdf weibulld_icdf when zeros a2q acos2asin acos2atan asin2acos asin2atan atan2acos atan2asin atrig2ln cos2sintan halftan_hyp2exp rassembler_trigo 
+help	wraps	514	cw_names.c:267	 sin cos tan asin acos atan ln log10 exp sqrt root logb surd 
+help	wraps	683	cw_run.c:166	 simplify expand diff factor normal evalf subst det tcollect texpand partfrac 
+help	wraps	1928	cw_run.c:2344	 sin cos tan asin acos atan ln log10 log exp sqrt root logb surd abs floor ceil sign re im conj arg sinh cosh tanh asinh acosh atanh sec csc cot erf Gamma Heaviside Si Ci Ei LambertW comb perm factorial round piecewise when 
+help	wraps	996	cw_run.c:2374	 det inverse transpose rref rank trace eigenvalues eigenvectors diagonalise jordan lu qr charpoly dot cross norm 
+help	wraps	850	cw_run.c:2375	 isprime ifactor nextprime prevprime gcd lcm mod iquo powmod invmod egcd idivis euler ichinrem 
 help	wraps	771	dm_flow.c:213	(%s carried %s: none of it can go another way, the other arcs of the minimum cut are full)
 help	wraps	885	dm_flow.c:311	The flow is at least this (lower capacities out, less upper capacities back), and it is %s: the minimum
 help	wraps	839	dm_flow.c:312	The flow equals the value of a cut, so by the maximum flow-minimum cut theorem it is the maximum
@@ -1368,6 +1407,15 @@ help	wraps	588	dm_path.c:239	None makes the project shorter: another critical pa
 help	wraps	862	dm_path.c:398	Found by taking those that must start first, first. For %d workers %s is the best of the ways tried
 help	wraps	794	dm_simplex.c:78	Pivot column %s: the most negative in the %s row. Pivot row R%d: the least ratio. Pivot %s
 help	wraps	721	dm_simplex.c:120	I = 0: a feasible solution. Second stage: without row I and the artificial variables
+help	wraps	51	doc.c:594	solve 
+help	wraps	66	doc.c:594	assume 
+help	wraps	54	doc.c:594	graph 
+help	wraps	51	doc.c:595	table 
+help	wraps	48	doc.c:605 doc_calc.c:183	 from 
+help	wraps	48	doc.c:606 doc_calc.c:186	 step 
+help	wraps	4336	doc.c:1465	# Motion: suvat\nA car speeds up steadily on a straight road.\nPress left and right on a slider to change it.\n= U = 5 from 0 to 30 step 1\n= A = 2 from -5 to 5 step 0.5\n= T = 4 from 0 to 20 step 1\n## Final speed\n= V = U + A*T\n## Distance\n= S = U*T + 1/2*A*T^2\nCheck: $v^2 = u^2 + 2as$ gives the same speed.\n= V^2 = U^2 + 2*A*S\n## Speed against time\nThe area under the line is the distance.\n= graph U + A*x from 0 to 20\n## When has it gone 100 m?\n= solve 100 = U*z + 1/2*A*z^2 for z from 0 to 1000\n
+help	wraps	6090	doc.c:1483	# Hypothesis test: binomial\nA coin lands on heads 15 times in 20 throws. Is it biased towards heads? Test at the 5%svel.\n## 1. What is known\nThrows, chance of heads, heads seen, level:\n= N = 20\n= P = 0.5\n= x = 15\n= S = 0.05\n## 2. Hypotheses\nLet p be the probability of heads.\n**H0:** p = 0.5\n**H1:** p > 0.5 (one tail)\n## 3. The probability\nIf H0 is true, the number of heads X is B(n, p). At least x heads is 1 - P(X <= x-1):\n= Q = 1 - BinomialCD(x-1,N,P) to 3 sf\n## 4. Compare and conclude\n= if Q < S: Reject H0. There is enough evidence at this level that the coin is biased towards heads. | Do not reject H0. There is not enough evidence at this level that the coin is biased towards heads.\n
+help	wraps	4608	doc.c:1501	# Titration\n25.0 cm^3 of sodium hydroxide is neutralised by sulfuric acid.\nH2SO4 + 2NaOH: 1 mole of acid needs 2 moles of alkali.\n## 1. Titres (cm^3)\nWrite in your own concordant results.\n= A = 23.45\n= B = 23.55\nMean titre:\n= T = (A+B)/2 to 2 dp\n## 2. Moles of acid\nIts concentration (mol/dm^3), then times the volume in dm^3:\n= C = 0.1\n= N = C*T/1000 to 3 sf\n## 3. Moles of alkali\nTwice as many:\n= M = 2*N to 3 sf\n## 4. Concentration of alkali\nMoles / volume in dm^3, in mol/dm^3:\n= V = 25\n= K = M/(V/1000) to 3 sf\n
 help	wraps	155	fin_work.c:98	k=%s times a year
 help	wraps	370	fin_work.c:99	Interest once a year? Set P/Y and C/Y to 1.
 help	wraps	216	fin_work.c:124	%s[%s|%s] payments=%s
@@ -1414,7 +1462,7 @@ help	wraps	1096	help.c:140	More to import: statistics, fractions, datetime, time
 help	wraps	581	help.c:142	AC stops a script. After an error, Editor opens at the line it is in.
 help	wraps	618	help.c:144	Each is typed as shown. What comes after "if you like" can be left out.
 help	wraps	1446	help.c:172	Function tab, header, Setup > Type > Equation: type any equation in x and Y, like x^2+Y^2=9 or cos(x)=sin(x), and it is drawn. TOOLS > Solve gives its exact solutions.
-help	wraps	9292	homesearch.c:163	Speed of light\x00c light velocity vacuum\x00Magnetic constant\x00mu0 permeability vacuum\x00Electric constant\x00epsilon0 permittivity vacuum\x00Impedance of vacuum\x00z0\x00Gravitational constant\x00g newton\x00Planck constant\x00h\x00Reduced Planck constant\x00hbar\x00Planck mass\x00\x00Planck length\x00\x00Planck time\x00\x00Elementary charge\x00e charge electron proton\x00Magnetic flux quantum\x00flux\x00Conductance quantum\x00\x00Josephson constant\x00\x00Von Klitzing constant\x00\x00Bohr magneton\x00\x00Nuclear magneton\x00\x00Fine-structure constant\x00alpha\x00Rydberg constant\x00\x00Bohr radius\x00\x00Electron mass\x00\x00Electron magnetic moment\x00\x00Muon mass\x00\x00Muon magnetic moment\x00\x00Tau mass\x00\x00Proton mass\x00\x00Proton magnetic moment\x00\x00Neutron mass\x00\x00Neutron magnetic moment\x00\x00Avogadro constant\x00na mole\x00Atomic mass constant\x00u amu unified\x00Faraday constant\x00\x00Molar gas constant\x00r gas ideal\x00Boltzmann constant\x00k\x00Molar volume of ideal gas\x00volume molar\x00Stefan-Boltzmann constant\x00sigma radiation\x00Josephson constant (1990)\x00\x00Von Klitzing constant (1990)\x00\x00Standard gravity\x00g gravity acceleration free fall\x00
+help	wraps	9292	homesearch.c:165	Speed of light\x00c light velocity vacuum\x00Magnetic constant\x00mu0 permeability vacuum\x00Electric constant\x00epsilon0 permittivity vacuum\x00Impedance of vacuum\x00z0\x00Gravitational constant\x00g newton\x00Planck constant\x00h\x00Reduced Planck constant\x00hbar\x00Planck mass\x00\x00Planck length\x00\x00Planck time\x00\x00Elementary charge\x00e charge electron proton\x00Magnetic flux quantum\x00flux\x00Conductance quantum\x00\x00Josephson constant\x00\x00Von Klitzing constant\x00\x00Bohr magneton\x00\x00Nuclear magneton\x00\x00Fine-structure constant\x00alpha\x00Rydberg constant\x00\x00Bohr radius\x00\x00Electron mass\x00\x00Electron magnetic moment\x00\x00Muon mass\x00\x00Muon magnetic moment\x00\x00Tau mass\x00\x00Proton mass\x00\x00Proton magnetic moment\x00\x00Neutron mass\x00\x00Neutron magnetic moment\x00\x00Avogadro constant\x00na mole\x00Atomic mass constant\x00u amu unified\x00Faraday constant\x00\x00Molar gas constant\x00r gas ideal\x00Boltzmann constant\x00k\x00Molar volume of ideal gas\x00volume molar\x00Stefan-Boltzmann constant\x00sigma radiation\x00Josephson constant (1990)\x00\x00Von Klitzing constant (1990)\x00\x00Standard gravity\x00g gravity acceleration free fall\x00
 help	wraps	524	matrix.c:125	\xa9: the columns of the first must equal the rows of the second
 help	wraps	153	onboard.c:198	[HOME]\x09Every app
 help	wraps	367	onboard.c:199	[CATALOG]\x09On HOME: search, like {tangent}
@@ -2706,7 +2754,7 @@ help	wraps	781	x_statnotes.c:249	r < -(critical value) for : <0, r > critical va
 help	wraps	763	x_statnotes.c:252	: <0 if it says negative (1-tailed), >0 positive (1-tailed), 0 any correlation (2-tailed)
 help	wraps	961	x_statnotes.c:255	Reject : Sufficient evidence at the __%svel to suggest a negative (positive) correlation between ___ and ___
 help	wraps	1035	x_statnotes.c:256	Do not reject : Insufficient evidence at the __%svel to suggest a negative (positive) correlation between ___ and ___
-line, maths font	19 characters	77	cudb.c:385	My files:
+line, maths font	19 characters	77	cudb.c:405	My files:
 line, maths font	19 characters	123	dyna.c:125	Variable    :%s
 line, maths font	19 characters	88	explorer.c:564	Other File
 line, maths font	19 characters	71	gt_func.c:1136	%d:Line
@@ -2720,27 +2768,33 @@ line, maths font	19 characters	147	x_formula.c:2613	Solution %d / %d
 line, maths font	19 characters	162	x_formula.c:2672 x_formula.c:4184	No sum to infinity:
 line, maths font	19 characters	99	x_formula.c:2674	it diverges
 message	wraps	234	apps.c:24	Coming in a future update.
-message	wraps	181	calc.c:3399	Graph&Table is full.
-message	wraps	237	calc.c:3399	Delete a graph there first.
-message	wraps	243	calc.c:3590	No working for this answer.
-message	wraps	243	calc.c:3590	solve(), diff() ... have it.
+message	wraps	181	calc.c:3401	Graph&Table is full.
+message	wraps	237	calc.c:3401	Delete a graph there first.
+message	wraps	243	calc.c:3601	No working for this answer.
+message	wraps	243	calc.c:3601	solve(), diff() ... have it.
 message	wraps	283	catalog.c:4016	Bigger IQR or range: more spread
-message	wraps	214	cudb.c:201	to look inside the files.
-message	wraps	83	cudb.c:707 textedit.c:527	Not found
-message	wraps	190	cudb.c:1484	Words in pictures and
-message	wraps	159	cudb.c:1484	PDF pages can't be
-message	wraps	196	cudb.c:1484	searched, only titles.
-message	wraps	209	cudb.c:1534	Can't open this picture:
-message	wraps	266	cudb.c:1534	convert it with Casio Unlocked
-message	wraps	192	cudb.c:1614	PDFs need converting:
-message	wraps	254	cudb.c:1614	add them with Casio Unlocked
-message	wraps	247	cudb.c:1615	Can't open this kind of file.
-message	wraps	229	cudb.c:1616	Can't open: its name is too
-message	wraps	259	cudb.c:1616	long. Rename it on a computer
-message	wraps	221	cudb.c:1616	(40 characters at most).
-message	wraps	208	cudb.c:1617	Can't open: its name has
-message	wraps	256	cudb.c:1617	letters the calculator lacks.
-message	wraps	218	cudb.c:1617	Rename it on a computer.
+message	wraps	214	cudb.c:221	to look inside the files.
+message	wraps	83	cudb.c:734 doc.c:1002 textedit.c:532	Not found
+message	wraps	190	cudb.c:1548	Words in pictures and
+message	wraps	159	cudb.c:1548	PDF pages can't be
+message	wraps	196	cudb.c:1548	searched, only titles.
+message	wraps	209	cudb.c:1598	Can't open this picture:
+message	wraps	266	cudb.c:1598	convert it with Casio Unlocked
+message	wraps	192	cudb.c:1678	PDFs need converting:
+message	wraps	254	cudb.c:1678	add them with Casio Unlocked
+message	wraps	247	cudb.c:1679	Can't open this kind of file.
+message	wraps	229	cudb.c:1680	Can't open: its name is too
+message	wraps	259	cudb.c:1680	long. Rename it on a computer
+message	wraps	221	cudb.c:1680	(40 characters at most).
+message	wraps	208	cudb.c:1681	Can't open: its name has
+message	wraps	256	cudb.c:1681	letters the calculator lacks.
+message	wraps	218	cudb.c:1681	Rename it on a computer.
+message	wraps	200	cw_doc.c:167 doc.c:1539 doc.c:1608	Not saved: storage full
+message	wraps	136	doc.c:773	Too long to edit
+message	wraps	168	doc.c:776 textedit.c:666	Can't read this file
+message	wraps	200	doc.c:1202	No Working for this one
+message	wraps	223	doc.c:1536 doc.c:1583	There is one of that name:
+message	wraps	144	doc.c:1536 doc.c:1583	choose another.
 message	wraps	270	explorer.c:378	Can't open: its name is too long
 message	wraps	250	explorer.c:378	or has letters the calculator
 message	wraps	281	explorer.c:378	lacks. Rename it on a computer.
@@ -2768,9 +2822,9 @@ message	wraps	213	mytheme.c:224 mytheme.c:603	storage can't be written
 message	wraps	217	mytheme.c:548	6 custom themes at most:
 message	wraps	140	mytheme.c:548	delete one first
 message	wraps	184	mytheme.c:603	Can't save the theme:
-message	wraps	84	python.c:536 python.c:537 textedit.c:412	Not saved
-message	wraps	167	python.c:537 textedit.c:412	Storage full, or the
-message	wraps	150	python.c:537 textedit.c:412	name is too long.
+message	wraps	84	python.c:536 python.c:537 textedit.c:417	Not saved
+message	wraps	167	python.c:537 textedit.c:417	Storage full, or the
+message	wraps	150	python.c:537 textedit.c:417	name is too long.
 message	wraps	140	python.c:942	Needs OS 02.20
 message	wraps	164	sci.c:1889	The power is empty
 message	wraps	251	sci.c:1889	Type it first: a whole number
@@ -2807,13 +2861,12 @@ message	wraps	255	sysapp.c:859	this OS version are not known
 message	wraps	253	sysapp.c:984	The name could not be saved.
 message	wraps	167	sysapp.c:1101	Storage is reset by
 message	wraps	207	sysapp.c:1101	the OS's own System app
-message	wraps	295	sysapp.c:1377	while Power Mode is Battery Saver
-message	wraps	568	sysapp.c:1458	Copy your animation, POWEROFF.CGA, to the My files folder first.
-message	wraps	554	sysapp.c:1459	Copy your animation, STARTUP.CGA, to the My files folder first.
-message	wraps	231	sysapp.c:1459	Your Screen needs no file.
+message	wraps	295	sysapp.c:1378	while Power Mode is Battery Saver
+message	wraps	568	sysapp.c:1459	Copy your animation, POWEROFF.CGA, to the My files folder first.
+message	wraps	554	sysapp.c:1460	Copy your animation, STARTUP.CGA, to the My files folder first.
+message	wraps	231	sysapp.c:1460	Your Screen needs no file.
 message	wraps	131	textedit.c:245	The text is full
-message	wraps	166	textedit.c:632	it can't be edited.
-message	wraps	168	textedit.c:639	Can't read this file
+message	wraps	166	textedit.c:659	it can't be edited.
 message	wraps	190	usblink.c:64 usblink.c:118 usblink.c:178 +1	Not on this OS version
 message	wraps	178	usblink.c:64 usblink.c:216	Plug in the USB cable
 message	wraps	216	usblink.c:65 usblink.c:119 usblink.c:178 +1	(02.00 and 02.20 only)
@@ -2850,7 +2903,11 @@ message	wraps	157	x_freebody.c:2494	No more equations
 message	wraps	126	x_statnotes.c:721	Too few values
 message	wraps	198	x_statnotes.c:944	Type the stratum sizes
 message	wraps	146	x_statnotes.c:944	in this list first
-popup title	300	105	cudb.c:1117 cudb.c:1296	Send to List
+popup title	300	105	cudb.c:1181 cudb.c:1360	Send to List
+popup title	300	79	doc.c:979 doc.c:1249	Headings
+popup title	300	48	doc.c:1034	Links
+popup title	300	61	doc.c:1100 doc.c:1249 fin.c:896 +8	Answer
+popup title	300	66	doc.c:1159 doc.c:1172 doc.c:1178	Picture
 popup title	300	71	explorer.c:437 explorer.c:615	New File
 popup title	300	202	g3d_graph.c:900	\xe6\x9e > Draw Cross Section
 popup title	300	259	gt_graph.c:3417	\xe6\x9e > Pre-set Windows > Square
@@ -3358,31 +3415,32 @@ row	250	129	board.c:19 board.c:23	Formulae: GCSE
 row	250	131	board.c:19 board.c:19	Formulae Sheet
 row	250	87	board.c:19 board.c:23	Must Know
 row	250	75	board.c:23 board.c:23	Exam Aid
-row	250	132	calc.c:100 equation.c:1080 equation.c:1081 +4	TOOLS: Working
-row	250	105	calc.c:660 fin_work.c:204 gt_exact.c:326 +2	Working: %s
-row	250	127	calc.c:661	Working: solve
-row	250	69	calc.c:662 cs.c:279 dm_more.c:502 +3	Working
-row	250	43	calc.c:2203 calc.c:2217	with 
-row	250	78	calc.c:2211	its value
-row	250	39	calc.c:2220 numineq.c:234 numineq.c:239 +9	 and 
-row	250	111	calc.c:2223	 from memory
-row	250	105	calc.c:2356 calc.c:2363	Tangent: %s
-row	250	190	calc.c:2416 cas_cmd.c:1184	\xe6O inside %s: radians
-row	250	86	calc.c:2553	%d digits
-row	250	308	calc.c:2674	A number here has over 2700 digits
-row	250	194	calc.c:2675	Ans is 10^100 or more
-row	250	165	calc.c:2695	The line is too long
-row	250	310	calc.c:2697	A \xa910 exponent has at most 2 digits
-row	250	115	calc.c:3526 calc.c:3697 equation.c:1381 +8	Show Working
-row	250	179	calc.c:3530 x_eqx.c:6195	Integration Methods
-row	250	99	calc.c:3530 x_eqx.c:6195	Expansions
-row	250	143	calc.c:3530 catalog.c:1325 onboard.c:180 +2	Solve a Question
-row	250	55	calc.c:3531 fits.c:651 x_eqx.c:356 +1	R Form
-row	250	85	calc.c:3531 catalog.c:1827 catalog.c:1830 +6	Show That
-row	250	131	calc.c:3531 x_eqx.c:367 x_eqx.c:6219	Complex Series
-row	250	108	calc.c:3531 home.c:533 sysapp.c:1149	CG100+ Help
-row	250	125	calc.c:3709 fits.c:654 sci_gcse_num.inc:2510	Standard Form
-row	250	144	calc.c:3709	Ordinary Number
+row	250	132	calc.c:102 equation.c:1080 equation.c:1081 +4	TOOLS: Working
+row	250	105	calc.c:662 fin_work.c:204 gt_exact.c:326 +2	Working: %s
+row	250	127	calc.c:663	Working: solve
+row	250	69	calc.c:664 cs.c:279 dm_more.c:502 +3	Working
+row	250	43	calc.c:2205 calc.c:2219	with 
+row	250	78	calc.c:2213	its value
+row	250	39	calc.c:2222 cw_tree.c:191 cw_tree.c:1093 +11	 and 
+row	250	111	calc.c:2225	 from memory
+row	250	105	calc.c:2358 calc.c:2365	Tangent: %s
+row	250	190	calc.c:2418 cas_cmd.c:1184	\xe6O inside %s: radians
+row	250	86	calc.c:2555	%d digits
+row	250	308	calc.c:2676	A number here has over 2700 digits
+row	250	194	calc.c:2677	Ans is 10^100 or more
+row	250	165	calc.c:2697	The line is too long
+row	250	310	calc.c:2699	A \xa910 exponent has at most 2 digits
+row	250	115	calc.c:3528 calc.c:3708 doc.c:1249 +9	Show Working
+row	250	179	calc.c:3532 x_eqx.c:6195	Integration Methods
+row	250	99	calc.c:3532 x_eqx.c:6195	Expansions
+row	250	143	calc.c:3532 catalog.c:1325 onboard.c:180 +2	Solve a Question
+row	250	55	calc.c:3533 fits.c:651 x_eqx.c:356 +1	R Form
+row	250	85	calc.c:3533 catalog.c:1827 catalog.c:1830 +6	Show That
+row	250	131	calc.c:3533 x_eqx.c:367 x_eqx.c:6219	Complex Series
+row	250	108	calc.c:3533 home.c:579 sysapp.c:1149	CG100+ Help
+row	250	149	calc.c:3534 doc.c:1571	Copy to Document
+row	250	125	calc.c:3720 fits.c:654 sci_gcse_num.inc:2510	Standard Form
+row	250	144	calc.c:3720	Ordinary Number
 row	250	161	capture.c:104	Capt\\Capt%d.bmp
 row	250	66	capture.c:114	Capt%d
 row	250	73	capture.c:115	Not Capt
@@ -3437,7 +3495,7 @@ row	250	74	cas_cmd.c:992	giac: %s
 row	250	85	cas_cmd.c:992	no answer
 row	250	329	cas_cmd.c:997 cas_cmd.c:1172	Not enough memory for symbolic maths
 row	250	280	cas_cmd.c:1043 x_eqx.c:3290	Type a number, not the letter %s
-row	250	153	cas_cmd.c:1081 sci_gcse_alg.inc:1317	True for every %s
+row	250	153	cas_cmd.c:1081 cw_run.c:1223 sci_gcse_alg.inc:1317	True for every %s
 row	250	257	cas_cmd.c:1084 cas_cmd.c:1313	Where both sides have a value
 row	250	470	cas_cmd.c:1106	True for a range of x, not for\nevery x: draw both sides
 row	250	250	cas_cmd.c:1126	< or > can't be inside a power
@@ -3985,7 +4043,7 @@ row	250	230	catalog.c:1109	Lines and Points  Equation
 row	250	200	catalog.c:1114	Area Between  Question
 row	250	292	catalog.c:1116	Arithmetic Series  Formula Solver
 row	250	285	catalog.c:1118	Geometric Series  Formula Solver
-row	250	182	catalog.c:1120 homesearch.c:651	Binomial  Expansions
+row	250	182	catalog.c:1120 homesearch.c:653	Binomial  Expansions
 row	250	214	catalog.c:1121	Small Angles  Expansions
 row	250	205	catalog.c:1123	Trig Equation  Question
 row	250	188	catalog.c:1125	Sign Change  Equation
@@ -4008,7 +4066,7 @@ row	250	209	catalog.c:1143	Graph Solve > Key Points
 row	250	92	catalog.c:1145	Undo, Redo
 row	250	267	catalog.c:1145	In any editor: SHIFT BACK Undo,
 row	250	118	catalog.c:1145	SHIFT OK Redo
-row	250	105	catalog.c:1146 home.c:533	Recent Apps
+row	250	105	catalog.c:1146 home.c:579	Recent Apps
 row	250	180	catalog.c:1146	On HOME: HOME again,
 row	250	130	catalog.c:1147	Copy an Answer
 row	250	253	catalog.c:1147	On an answer or line: SHIFT 0,
@@ -4022,25 +4080,25 @@ row	250	158	catalog.c:1154	cosech()  1\xb9sinh x
 row	250	138	catalog.c:1155	coth()  1\xb9tanh x
 row	250	276	catalog.c:1161	Statistics, Setup tab: top row >
 row	250	309	catalog.c:1161	Hypothesis Test; level: Which Test?
-row	250	271	catalog.c:1166 homesearch.c:108	Mean, SD, quartiles  1-Variable
+row	250	271	catalog.c:1166 homesearch.c:109	Mean, SD, quartiles  1-Variable
 row	250	306	catalog.c:1167	Statistics: data in List 1, Results:
 row	250	268	catalog.c:1167	TOOLS > Comment;  IQR = Q3 - Q1
 row	250	340	catalog.c:1172	N(\xe6K, \xe6Q\xe5\xc2): \xe6K = mean, \xe6Q\xe5\xc2 = variance,
 row	250	286	catalog.c:1172	\xe6Q = standard deviation = \x86(2nd)
 row	250	156	catalog.c:1182	=, \x11: Normal TOOLS
 row	250	285	catalog.c:1183	Find \xe6K and \xe6Q; Find x, P, \xe6K or \xe6Q
-row	250	162	catalog.c:1187 homesearch.c:647	Mean, SD from sums
+row	250	162	catalog.c:1187 homesearch.c:649	Mean, SD from sums
 row	250	224	catalog.c:1188	\xc2 = \xe5Qx \xb9 n,  \xe6Q = \x86(Sxx \xb9 n)
 row	250	326	catalog.c:1188	Sxx = \xe5Q(x-\xc2)\xe5\xc2 or \xe5Qx\xe5\xc2 - (\xe5Qx)\xe5\xc2 \xb9 n
 row	250	266	catalog.c:1204	x out of n. Its TOOLS menu has:
 row	250	288	catalog.c:1204	Mean and Variance, When to Use It
-row	250	196	catalog.c:1212 homesearch.c:106 homesearch.c:646	Discrete  Distribution
+row	250	196	catalog.c:1212 homesearch.c:107 homesearch.c:648	Discrete  Distribution
 row	250	258	catalog.c:1213	Its 9th row, Discrete (Table):
 row	250	302	catalog.c:1213	x and P(X=x) (letters: k, or c and k)
-row	250	154	catalog.c:1214 homesearch.c:652	Sampling methods
+row	250	154	catalog.c:1214 homesearch.c:654	Sampling methods
 row	250	277	catalog.c:1215	Statistics, List Editor: TOOLS >
 row	250	202	catalog.c:1215	Sampling (the last row)
-row	250	178	catalog.c:1222 homesearch.c:645	Correlation r (pmcc)
+row	250	178	catalog.c:1222 homesearch.c:647	Correlation r (pmcc)
 row	250	310	catalog.c:1223	r is -1 to 1 only; r>0: rise, r<0: fall
 row	250	333	catalog.c:1223	Near 1, -1: strong (line); 0: scattered
 row	250	164	catalog.c:1226	Mutually exclusive
@@ -4068,13 +4126,13 @@ row	250	275	catalog.c:1276	Same type: P(both A) + P(both B)
 row	250	273	catalog.c:1276	Put back: P(both A) = P(A) \xa9 P(A)
 row	250	259	catalog.c:1284	2+ picks without replacement
 row	250	307	catalog.c:1285	Different ones, a of n are A: P(all A)
-row	250	186	catalog.c:1291 homesearch.c:646	\xe6\xc4 \xe6\xc3 ' |  Venn symbols
+row	250	186	catalog.c:1291 homesearch.c:648	\xe6\xc4 \xe6\xc3 ' |  Venn symbols
 row	250	283	catalog.c:1292	A\xe6\xc4B: A and B (both);  A\xe6\xc3B: A or B
 row	250	250	catalog.c:1292	A': not A;  P(A|B): P(A given B)
 row	250	180	catalog.c:1298	\xe6\xc3: P(A or B), neither
 row	250	284	catalog.c:1299	P(A or B) = P(A) + P(B) - P(A and B)
 row	250	295	catalog.c:1299	P(A or B) = 1 - P(A' and B'): neither
-row	250	294	catalog.c:1304 homesearch.c:109	1-Variable: frequencies in List 2
+row	250	294	catalog.c:1304 homesearch.c:110	1-Variable: frequencies in List 2
 row	250	269	catalog.c:1305	Setup tab: 1Var Freq > List > 2,
 row	250	296	catalog.c:1305	then Results tab: TOOLS > Comment
 row	250	319	catalog.c:1312	Probabilities (table, Venn) add to 1,
@@ -4129,7 +4187,7 @@ row	250	144	catalog.c:1813 catalog.c:2385 catalog.c:2482 +5	Lines and Points
 row	250	115	catalog.c:1823 catalog.c:2264	Correlation r
 row	250	76	catalog.c:1824 catalog.c:2421 catalog.c:2472 +6	Discrete
 row	250	78	catalog.c:1826 catalog.c:2471 stat.c:917 +1	Sampling
-row	250	107	catalog.c:1829 catalog.c:2497 homesearch.c:642 +3	Small Angles
+row	250	107	catalog.c:1829 catalog.c:2497 homesearch.c:644 +3	Small Angles
 row	250	151	catalog.c:2015 catalog.c:2286	consecutive term
 row	250	102	catalog.c:2016	image point
 row	250	81	catalog.c:2017	log terms
@@ -4357,7 +4415,7 @@ row	250	143	catalog.c:2324 catalog.c:2510	tangent parallel
 row	250	149	catalog.c:2325	tangent gradient
 row	250	128	catalog.c:2326	length tangent
 row	250	146	catalog.c:2327	triangular prism
-row	250	118	catalog.c:2328 homesearch.c:228	turning point
+row	250	118	catalog.c:2328 homesearch.c:230	turning point
 row	250	175	catalog.c:2329	hyperbolic identity
 row	250	86	catalog.c:2332	prove odd
 row	250	94	catalog.c:2333	prove even
@@ -4630,7 +4688,7 @@ row	250	88	catalog.c:2749	fifth time
 row	250	145	catalog.c:2749	probability plot
 row	250	167	catalog.c:2752	recurrence general
 row	250	135	catalog.c:2754	highest common
-row	250	105	catalog.c:2938 catalog.c:3856 settings.c:875 +2	My Subjects
+row	250	105	catalog.c:2938 catalog.c:3856 settings.c:876 +2	My Subjects
 row	250	91	catalog.c:3321	least most
 row	250	133	catalog.c:3389	3d dimensional
 row	250	88	catalog.c:3473	Constants
@@ -4638,13 +4696,13 @@ row	250	194	catalog.c:3480	Search my files for %s
 row	250	206	catalog.c:3481	Search my files for this
 row	250	132	catalog.c:3484	Other subjects
 row	250	242	catalog.c:3486	%s (%s, %d)  Periodic Table
-row	250	70	catalog.c:3489 cudb.c:385 database.c:170 +2	My files
+row	250	70	catalog.c:3489 cudb.c:405 cw_doc.c:159 +4	My files
 row	250	60	catalog.c:3490	Add-in
 row	250	89	catalog.c:3505	Question: 
 row	250	127	catalog.c:3514	type its words
 row	250	183	catalog.c:3514	type a name or a word
 row	250	111	catalog.c:3543	%s  Question
-row	250	75	catalog.c:3624	No Match
+row	250	75	catalog.c:3624 cw_menu.c:214	No Match
 row	250	61	catalog.c:4066	\xe5Q  sum
 row	250	100	catalog.c:4066	|\x90|  modulus
 row	250	127	catalog.c:4066	>  greater than
@@ -5094,7 +5152,7 @@ row	250	327	cs_net.c:70	Network ID: %d bits. Host ID: %d bits
 row	250	181	cs_net.c:73	Hosts: 2^%d - 2 = %s
 row	250	122	cs_net.c:74 sci_gcse_stat.inc:1479 sci_gcse_stat.inc:1496 +1	From %s to %s
 row	250	200	cs_net.c:75	Broadcast address: %s
-row	250	39	cs_net.c:85 cudb.c:689 dm_flow.c:190 +18	Find
+row	250	39	cs_net.c:85 cudb.c:714 dm_flow.c:190 +19	Find
 row	250	202	cs_net.c:85	Bit Rate from Baud Rate
 row	250	161	cs_net.c:85	Time to Send a File
 row	250	208	cs_net.c:85	Fastest Bit Rate Needed
@@ -5137,7 +5195,7 @@ row	250	408	cs_net.c:164	Each letter goes on %d; past Z it goes on from A
 row	250	386	cs_net.c:165	In code: ((code - 65 - key + 26) MOD 26) + 65
 row	250	344	cs_net.c:165	In code: ((code - 65 + key) MOD 26) + 65
 row	250	61	cs_net.c:169	Text Is
-row	250	67	cs_net.c:169 cs_net.c:169 sci_gcse_geo.inc:1027 +3	Letters
+row	250	67	cs_net.c:169 cs_net.c:169 doc.c:1234 +5	Letters
 row	250	57	cs_net.c:169 cs_net.c:169 cs_prog.c:154 +3	Binary
 row	250	37	cs_net.c:169	Key:
 row	250	52	cs_net.c:169	Key Is
@@ -5214,8 +5272,8 @@ row	250	279	cs_prog.c:293	 (no HALT: it stopped at the end)
 row	250	123	cs_prog.c:297 cs_prog.c:743	At the end: %s
 row	250	129	cs_prog.c:298	Memory %d: %s
 row	250	118	cs_prog.c:326 cs_prog.c:630	Too much text
-row	250	39	cs_prog.c:337	True
-row	250	47	cs_prog.c:337	False
+row	250	39	cs_prog.c:337 cw_run.c:2301 doc.c:431 +1	True
+row	250	47	cs_prog.c:337 cw_run.c:2301 doc.c:431 +1	False
 row	250	221	cs_prog.c:348	Too many different names
 row	250	399	cs_prog.c:371	It goes on calling itself: check where it stops
 row	250	221	cs_prog.c:404	F(N-1): F needs a bracket
@@ -5389,56 +5447,326 @@ row	250	131	cs_theory.c:531	+ (1 or more)\x09+
 row	250	144	cs_theory.c:534 cs_theory.c:534	Map, Filter, Fold
 row	250	195	cs_theory.c:537	Theory of Computation
 row	250	172	cs_theory.c:537	Computation Theory
-row	250	220	cudb.c:224	%d of %d files  [AC]: stop
-row	250	365	cudb.c:377	There are more files than this list shows.
-row	250	106	cudb.c:384	My files: %s
-row	250	187	cudb.c:394	Type a word to search
-row	250	294	cudb.c:398	These files need a newer CG100+.
-row	250	113	cudb.c:404	No files yet.
-row	250	287	cudb.c:405	Put notes, tables and pictures in
-row	250	296	cudb.c:406	the "My files" folder: connect the
-row	250	332	cudb.c:407	cable, choose USB Flash, drag them in.
-row	250	329	cudb.c:408	Tables saved in an app come here too.
-row	250	126	cudb.c:409	[OK]: Add files
-row	250	145	cudb.c:444	No file has this.
-row	250	338	cudb.c:445	PDFs and pictures: only by their title.
-row	250	269	cudb.c:460	[.]: a space between two words
-row	250	80	cudb.c:520 cudb.c:1563	Add files
-row	250	81	cudb.c:671	[OK]:Next
-row	250	82	cudb.c:690 textedit.c:533	Find Next
-row	250	120	cudb.c:690	Find Previous
-row	250	46	cudb.c:699 textedit.c:520 x_eqx.c:297 +10	Find:
-row	250	147	cudb.c:898 cudb.c:992	(cut: over 64 KB)
-row	250	171	cudb.c:995	This note is empty.
-row	250	53	cudb.c:1114	List 1
-row	250	53	cudb.c:1114	List 2
-row	250	53	cudb.c:1114	List 3
-row	250	53	cudb.c:1114	List 4
-row	250	53	cudb.c:1114	List 5
-row	250	53	cudb.c:1114	List 6
-row	250	83	cudb.c:1131	in row %d
-row	250	102	cudb.c:1142	%d numbers
-row	250	214	cudb.c:1333	page %d outside the file
-row	250	107	cudb.c:1335 cudb.c:1347	page %d: %s
-row	250	160	cudb.c:1338	not enough memory
-row	250	156	cudb.c:1346	page %d cut short
-row	250	266	cudb.c:1565	1. Plug the USB cable into this
-row	250	254	cudb.c:1566	    calculator and a computer.
-row	250	306	cudb.c:1567	2. On the computer, drag files into
-row	250	211	cudb.c:1568	    the "My files" folder.
-row	250	317	cudb.c:1569	3. Eject. The files are listed here.
-row	250	282	cudb.c:1572	1. Press HOME, then plug the USB
-row	250	216	cudb.c:1573	    cable into a computer.
-row	250	185	cudb.c:1574	2. Choose USB Flash.
-row	250	283	cudb.c:1575	3. Drag files into the "My files"
-row	250	317	cudb.c:1576	    folder, then eject. Open My files.
-row	250	363	cudb.c:1582	Convert PDFs on a PC with Casio Unlocked.
-row	250	220	cudb.c:1583	Waiting for the cable...
-row	250	263	cudb.c:1584	Plugged in. Press EXE to start
-row	250	319	cudb.c:2263	abc.Z9 _-.txtmdcsvpngjpegbmppdf
+row	250	220	cudb.c:244	%d of %d files  [AC]: stop
+row	250	365	cudb.c:397	There are more files than this list shows.
+row	250	106	cudb.c:404	My files: %s
+row	250	187	cudb.c:414	Type a word to search
+row	250	294	cudb.c:418	These files need a newer CG100+.
+row	250	113	cudb.c:424	No files yet.
+row	250	287	cudb.c:425	Put notes, tables and pictures in
+row	250	296	cudb.c:426	the "My files" folder: connect the
+row	250	332	cudb.c:427	cable, choose USB Flash, drag them in.
+row	250	329	cudb.c:428	Tables saved in an app come here too.
+row	250	126	cudb.c:429	[OK]: Add files
+row	250	145	cudb.c:464	No file has this.
+row	250	338	cudb.c:465	PDFs and pictures: only by their title.
+row	250	269	cudb.c:480	[.]: a space between two words
+row	250	80	cudb.c:540 cudb.c:1627	Add files
+row	250	117	cudb.c:541 doc.c:1547 doc.c:1561	New Document
+row	250	81	cudb.c:696	[OK]:Next
+row	250	82	cudb.c:715 textedit.c:538	Find Next
+row	250	120	cudb.c:715	Find Previous
+row	250	46	cudb.c:726 doc.c:988 textedit.c:525 +11	Find:
+row	250	147	cudb.c:925 cudb.c:1019	(cut: over 64 KB)
+row	250	171	cudb.c:1022	This note is empty.
+row	250	53	cudb.c:1178	List 1
+row	250	53	cudb.c:1178	List 2
+row	250	53	cudb.c:1178	List 3
+row	250	53	cudb.c:1178	List 4
+row	250	53	cudb.c:1178	List 5
+row	250	53	cudb.c:1178	List 6
+row	250	83	cudb.c:1195	in row %d
+row	250	102	cudb.c:1206	%d numbers
+row	250	214	cudb.c:1397	page %d outside the file
+row	250	107	cudb.c:1399 cudb.c:1411	page %d: %s
+row	250	160	cudb.c:1402	not enough memory
+row	250	156	cudb.c:1410	page %d cut short
+row	250	266	cudb.c:1629	1. Plug the USB cable into this
+row	250	254	cudb.c:1630	    calculator and a computer.
+row	250	306	cudb.c:1631	2. On the computer, drag files into
+row	250	211	cudb.c:1632	    the "My files" folder.
+row	250	317	cudb.c:1633	3. Eject. The files are listed here.
+row	250	282	cudb.c:1636	1. Press HOME, then plug the USB
+row	250	216	cudb.c:1637	    cable into a computer.
+row	250	185	cudb.c:1638	2. Choose USB Flash.
+row	250	283	cudb.c:1639	3. Drag files into the "My files"
+row	250	317	cudb.c:1640	    folder, then eject. Open My files.
+row	250	363	cudb.c:1646	Convert PDFs on a PC with Casio Unlocked.
+row	250	220	cudb.c:1647	Waiting for the cable...
+row	250	263	cudb.c:1648	Plugged in. Press EXE to start
+row	250	319	cudb.c:2327	abc.Z9 _-.txtmdcsvpngjpegbmppdf
 row	250	35	cudb_parse.c:942	row 
 row	250	149	cudb_parse.c:946	 outside the data
 row	250	97	cudb_parse.c:1012	Thumbs.db
+row	250	270	cw_doc.c:25 doc_calc.c:342 doc_calc.c:519 +4	Too long with everything put in
+row	250	203	cw_doc.c:26	There is no command %s
+row	250	201	cw_doc.c:27 cw_doc.c:37 doc_calc.c:203 +2	Can't read this formula
+row	250	414	cw_doc.c:30	Assume needs a line of its own: CATALOG, Assume
+row	250	242	cw_doc.c:31 doc_calc.c:406	To give a letter a value: A=5
+row	250	294	cw_doc.c:37	Needs giac: CGGIAC.CGP isn't here
+row	250	267	cw_doc.c:37	Not enough memory for this one
+row	250	211	cw_doc.c:38 doc_calc.c:775 doc_calc.c:1122	Stopped: not worked out
+row	250	261	cw_doc.c:38 cw_doc.c:65	The answer has too many parts
+row	250	284	cw_doc.c:38	Stopped after a minute: too hard
+row	250	139	cw_doc.c:39 cw_run.c:762 cw_run.c:988 +21	No answer found
+row	250	518	cw_doc.c:122	 desolve laplace ilaplace fourier ifourier ztrans invztrans 
+row	250	78	cw_doc.c:160 doc.c:1238 doc.c:1546 +1	= letters
+row	250	104	cw_doc.c:164 cw_doc.c:196	\\CAS %d.md
+row	250	74	cw_doc.c:164 cw_doc.c:196	\\CAS.md
+row	250	120	cw_doc.c:177	CAS %d.md%s
+row	250	84	cw_doc.c:185	\\CAS*.md
+row	250	76	cw_doc.c:201	New Page
+row	250	326	cw_menu.c:55	Limits left empty: the integral itself
+row	250	387	cw_menu.c:55	Another letter than x: integrate(sum,letter)
+row	250	402	cw_menu.c:56	x=x: the derivative. A number there: its value
+row	250	339	cw_menu.c:56	Another letter than x: diff(sum,letter)
+row	250	106	cw_menu.c:86	Example: %s
+row	250	113	cw_menu.c:143	All Commands
+row	250	95	cw_menu.c:210	Search: %s
+row	250	253	cw_menu.c:211	Search: type a name or a word
+row	250	90	cw_menu.c:223	giac's own
+row	250	338	cw_menu.c:242	OK: type it      FORMAT: type the example
+row	250	93	cw_menu.c:246	OK: type it
+row	250	340	cw_menu.c:246	One of giac's own commands: its answer
+row	250	317	cw_menu.c:247	is shown, but not checked by CG100+
+row	250	103	cw_names.c:10	(sum) with i
+row	250	146	cw_names.c:12	(fraction) with i
+row	250	167	cw_names.c:13	(sum), one fraction
+row	250	200	cw_names.c:18	(top,bottom), quotient
+row	250	212	cw_names.c:19	(top,bottom), remainder
+row	250	242	cw_names.c:24	(fraction), whole part first
+row	250	189	cw_names.c:26	(sum), angles split up
+row	250	259	cw_names.c:27	(sum), powers of sin to angles
+row	250	270	cw_names.c:28	(sum), sin and cos put together
+row	250	125	cw_names.c:29	(sum) with cos
+row	250	123	cw_names.c:30	(sum) with sin
+row	250	124	cw_names.c:31	(sum) with tan
+row	250	171	cw_names.c:32	(sum) with tan(x/2)
+row	250	105	cw_names.c:33 cw_names.c:35	(sum) with e
+row	250	192	cw_names.c:34	(sum) with sin and cos
+row	250	119	cw_names.c:36	(sum), one log
+row	250	169	cw_names.c:37	(sum), logs split up
+row	250	194	cw_names.c:38	(sum), powers split up
+row	250	158	cw_names.c:39	(sum), powers as e
+row	250	118	cw_names.c:44	(x list,y list)
+row	250	178	cw_names.c:45	(x list,y list,letter)
+row	250	131	cw_names.c:46 cw_names.c:47 cw_names.c:48 +2	(n), polynomial
+row	250	215	cw_names.c:52	(equation,letter), with i
+row	250	199	cw_names.c:56	(polynomial), decimals
+row	250	352	cw_names.c:57	(polynomial,letter,from,to), roots there
+row	250	39	cw_names.c:70	fMin
+row	250	262	cw_names.c:70	(sum,letter), where it is least
+row	250	41	cw_names.c:71	fMax
+row	250	257	cw_names.c:71	(sum,letter), where it is most
+row	250	54	cw_names.c:72 cw_run.c:1653 cw_tree.c:1246	Gamma
+row	250	204	cw_names.c:75 cw_names.c:76 cw_names.c:78 +1	(sum,letter,new letter)
+row	250	212	cw_names.c:79	(term,letter,new letter)
+row	250	190	cw_names.c:84	(matrix), row reduced
+row	250	175	cw_names.c:88	(matrix), in columns
+row	250	143	cw_names.c:89	(matrix), P and D
+row	250	142	cw_names.c:90	(matrix), P and J
+row	250	163	cw_names.c:91	(matrix), P, L and U
+row	250	144	cw_names.c:92	(matrix), Q and R
+row	250	171	cw_names.c:94	(matrix), its kernel
+row	250	171	cw_names.c:98	(vector), its length
+row	250	162	cw_names.c:100	(matrix), decimals
+row	250	138	cw_names.c:103	(size), identity
+row	250	202	cw_names.c:104	(a,m), remainder near 0
+row	250	152	cw_names.c:109	(n), the nth prime
+row	250	143	cw_names.c:112	(a,m), remainder
+row	250	155	cw_names.c:113	(a,b), whole times
+row	250	194	cw_names.c:116	(a,b), extended Euclid
+row	250	164	cw_names.c:117	(number), divisors
+row	250	183	cw_names.c:118	(number), Euler's phi
+row	250	255	cw_names.c:125	(number), continued fraction
+row	250	183	cw_names.c:126	(decimal), a fraction
+row	250	152	cw_names.c:128 cw_names.c:129 cw_names.c:130 +1	(complex number)
+row	250	121	cw_names.c:132	(sum), as a+bi
+row	250	110	cw_names.c:133	(value), size
+row	250	87	cw_names.c:141 cw_tree.c:1247	Heaviside
+row	250	166	cw_names.c:141	(value), a step at 0
+row	250	212	cw_names.c:142	(test,value,other value)
+row	250	99	cw_names.c:150	(letter > 0)
+row	250	67	cw_names.c:154 sci_gcse_alg.inc:3939	Algebra
+row	250	74	cw_names.c:154	Calculus
+row	250	201	cw_names.c:154	Differential Equations
+row	250	99	cw_names.c:154	Transforms
+row	250	185	cw_names.c:154	Matrices and Vectors
+row	250	125	cw_names.c:154	Whole Numbers
+row	250	158	cw_names.c:154	Define and Assume
+row	250	86	cw_names.c:158 fits.c:649 homesearch.c:664 +2	Factorise
+row	250	143	cw_names.c:159	Factorise over C
+row	250	153	cw_names.c:160 fits.c:651 x_eqx.c:447 +3	Partial Fractions
+row	250	116	cw_names.c:161	Put a Value In
+row	250	128	cw_names.c:162	Collect Powers
+row	250	176	cw_names.c:163 fits.c:650	Complete the Square
+row	250	111	cw_names.c:164	One Fraction
+row	250	165	cw_names.c:165	Divide Polynomials
+row	250	131	cw_names.c:166	Split Up Angles
+row	250	145	cw_names.c:167	Powers to Angles
+row	250	65	cw_names.c:168	One Log
+row	250	93	cw_names.c:170 homesearch.c:665 sci_gcse_alg.inc:1628 +4	Inequality
+row	250	170	cw_names.c:171	Equations Together
+row	250	135	cw_names.c:172	Equation over C
+row	250	104	cw_names.c:173	Near a Value
+row	250	159	cw_names.c:175	Second Derivative
+row	250	161	cw_names.c:176	Partial Derivative
+row	250	73	cw_names.c:177 x_eqx.c:979	Integral
+row	250	142	cw_names.c:178	Integral From To
+row	250	47	cw_names.c:180 x_eqx.c:1015	Limit
+row	250	147	cw_names.c:181	Limit From Above
+row	250	145	cw_names.c:182	Limit From Below
+row	250	69	cw_names.c:185	Product
+row	250	100	cw_names.c:186 x_eqx.c:251 x_eqx.c:5927	First Order
+row	250	115	cw_names.c:187 x_eqx.c:256 x_eqx.c:5927	Second Order
+row	250	151	cw_names.c:188	With Start Values
+row	250	160	cw_names.c:189	Recurrence u(n+1)
+row	250	68	cw_names.c:190	Laplace
+row	250	139	cw_names.c:191	Inverse Laplace
+row	250	127	cw_names.c:192	Fourier Series
+row	250	159	cw_names.c:193	Fourier Transform
+row	250	103	cw_names.c:194	Z Transform
+row	250	81	cw_names.c:195	Inverse Z
+row	250	90	cw_names.c:199 fits.c:654	Transpose
+row	250	154	cw_names.c:200	Row Reduce (rref)
+row	250	40	cw_names.c:201	Rank
+row	250	105	cw_names.c:202 x_eqx.c:989	Eigenvalues
+row	250	116	cw_names.c:203	Eigenvectors
+row	250	103	cw_names.c:204	Diagonalise
+row	250	104	cw_names.c:205	Jordan Form
+row	250	158	cw_names.c:210	Length of a Vector
+row	250	101	cw_names.c:211	Is It Prime?
+row	250	121	cw_names.c:212 fits.c:653	Prime Factors
+row	250	92	cw_names.c:213	Next Prime
+row	250	197	cw_names.c:214	Highest Common Factor
+row	250	207	cw_names.c:215	Lowest Common Multiple
+row	250	141	cw_names.c:216	Extended Euclid
+row	250	90	cw_names.c:217	Remainder
+row	250	151	cw_names.c:218	Power, Remainder
+row	250	147	cw_names.c:219	Inverse modulo m
+row	250	75	cw_names.c:220	Divisors
+row	250	94	cw_names.c:221	Euler's Phi
+row	250	138	cw_names.c:222	A Letter's Value
+row	250	91	cw_names.c:223	A Function
+row	250	129	cw_names.c:225	n Whole Number
+row	250	199	cw_run.c:35	Not checked by CG100+
+row	250	195	cw_run.c:84 cw_run.c:100	all_trig_solutions:=1
+row	250	195	cw_run.c:84 cw_run.c:100	all_trig_solutions:=0
+row	250	153	cw_run.c:84 cw_run.c:104	complex_mode:=1
+row	250	153	cw_run.c:84 cw_run.c:104	complex_mode:=0
+row	250	63	cw_run.c:555	Only if 
+row	250	220	cw_run.c:557	Only where no bottom is 0
+row	250	268	cw_run.c:580	Say which letter: ,x) at the end
+row	250	280	cw_run.c:582	A letter belongs there, such as x
+row	250	259	cw_run.c:638	An equation has no derivative
+row	250	258	cw_run.c:641	Say which letter: diff(...,x)
+row	250	372	cw_run.c:647	diff(sum,letter) or diff(sum,letter,times)
+row	250	116	cw_run.c:650	1 to 13 times
+row	250	209	cw_run.c:653	No derivative was found
+row	250	333	cw_run.c:655 cw_run.c:779 cw_run.c:811 +22	No answer that passed CG100+'s check
+row	250	190	cw_run.c:670	Such as ([x\xe5\xc2,y],[x,y])
+row	250	170	cw_run.c:670	Such as (x\xe5\xc2y,[x,y])
+row	250	274	cw_run.c:744	The limits must be real numbers
+row	250	270	cw_run.c:747 cw_run.c:754 cw_run.c:761 +1	No value: the integral diverges
+row	250	256	cw_run.c:748	Undefined between the limits
+row	250	323	cw_run.c:762	No answer found. Assume letters > 0?
+row	250	235	cw_run.c:801	Integrate one sum at a time
+row	250	240	cw_run.c:805	No exact integral was found
+row	250	301	cw_run.c:857	The side is 1 (above) or -1 (below)
+row	250	79	cw_run.c:868	No limit: 
+row	250	55	cw_run.c:875	 above
+row	250	64	cw_run.c:875	 below, 
+row	250	256	cw_run.c:877	No limit: the two sides differ
+row	250	158	cw_run.c:881 cw_run.c:883	No limit was found
+row	250	233	cw_run.c:882	No limit: it keeps swinging
+row	250	231	cw_run.c:920	The highest power: 0 to 20
+row	250	223	cw_run.c:922 cw_run.c:923	No series was found there
+row	250	295	cw_run.c:949	Up to power %d; more terms follow
+row	250	298	cw_run.c:974	From and to must be whole numbers
+row	250	229	cw_run.c:980 cw_run.c:986 cw_run.c:988	No value: the sum diverges
+row	250	272	cw_run.c:1210	The letter isn't in the equation
+row	250	285	cw_run.c:1280	It can't be solved for that letter
+row	250	108	cw_run.c:1281	No solutions
+row	250	148	cw_run.c:1281	No real solutions
+row	250	207	cw_run.c:1282 cw_run.c:1389	No solutions were found
+row	250	293	cw_run.c:1308	An inequality with one letter only
+row	250	153	cw_run.c:1311 cw_run.c:1313	It can't be solved
+row	250	91	cw_run.c:1329	Never true
+row	250	101	cw_run.c:1330 sci_gcse_alg.inc:2944	Always true
+row	250	119	cw_run.c:1354	1 to 8 letters
+row	250	232	cw_run.c:1355	Letters belong there: [x,y]
+row	250	178	cw_run.c:1357	Equations only, here
+row	250	186	cw_run.c:1360 cw_run.c:1389	These can't be solved
+row	250	320	cw_run.c:1410	An inequality has real solutions only
+row	250	306	cw_run.c:1422	Numbers for the other letters first
+row	250	283	cw_run.c:1434	No solution was found near there
+row	250	317	cw_run.c:1473	Write y' for dy/d\x90, y'' for the second
+row	250	191	cw_run.c:1474	Up to the fourth order
+row	250	188	cw_run.c:1479 cw_run.c:1488	No solution was found
+row	250	348	cw_run.c:1504	No solution of the form y=... was found
+row	250	181	cw_run.c:1531 cw_run.c:1533	No formula was found
+row	250	286	cw_run.c:1534	The start values look like u(0)=1
+row	250	192	cw_run.c:1561	A letter belongs there
+row	250	300	cw_run.c:1562	The new letter must be another one
+row	250	283	cw_run.c:1634	Say which letter: ,t,s) at the end
+row	250	202	cw_run.c:1658 cw_run.c:1676 cw_run.c:1711 +1	No transform was found
+row	250	33	cw_run.c:1663	For 
+row	250	283	cw_run.c:1671	Say which letter: ,n,z) at the end
+row	250	285	cw_run.c:1698	Say which letter: ,t,w) at the end
+row	250	302	cw_run.c:1743	fseries(sum,letter,from,to,1 to 8)
+row	250	259	cw_run.c:1770	Up to n=%d; more terms follow
+row	250	228	cw_run.c:1830 cw_run.c:1840	No eigenvalues were found
+row	250	289	cw_run.c:1833 cw_run.c:1859	No exact form for its eigenvalues
+row	250	293	cw_run.c:1876	This matrix can't be diagonalised
+row	250	278	cw_run.c:1910	A matrix belongs there: CATALOG
+row	250	266	cw_run.c:1916	Two vectors of the same length
+row	250	228	cw_run.c:1917	A vector looks like [1,2,3]
+row	250	247	cw_run.c:1919	Vectors with 3 numbers each
+row	250	200	cw_run.c:1937	A matrix of up to 6 by 6
+row	250	284	cw_run.c:1945	It needs as many rows as columns
+row	250	279	cw_run.c:1950	No inverse: its determinant is 0
+row	250	290	cw_run.c:2106	Too many numbers in the brackets
+row	250	239	cw_run.c:2108 cw_run.c:2133	Whole numbers belong there
+row	250	303	cw_run.c:2125 cw_run.c:2127	No number leaves these remainders
+row	250	49	cw_run.c:2144 sci_gcse_num.inc:2244 x_eqx.c:757	Prime
+row	250	83	cw_run.c:2144	Not prime
+row	250	224	cw_run.c:2150	No prime is smaller than 2
+row	250	196	cw_run.c:2161	Whole numbers above 0
+row	250	277	cw_run.c:2180	The last number must be above 0
+row	250	275	cw_run.c:2187	Two whole numbers belong there
+row	250	302	cw_run.c:2188	The second number must be above 0
+row	250	269	cw_run.c:2199	No inverse: they share a factor
+row	250	224	cw_run.c:2206	Too long a number for this
+row	250	289	cw_run.c:2253	Take everything to one side first
+row	250	141	cw_run.c:2267	Undefined there
+row	250	332	cw_run.c:2282	Polynomials in one letter belong there
+row	250	94	cw_run.c:2288	Remainder 
+row	250	300	cw_run.c:2303	Say for which letter: solve(...,a)
+row	250	511	cw_run.c:2376	 factor subst compsq together logcombine polydiv quo rem 
+row	250	349	cw_run.c:2376	 grad divergence curl laplacian hessian 
+row	250	165	cw_run.c:2387	giac left it as it is
+row	250	247	cw_run.c:2408	A word can't be used in a sum
+row	250	73	cw_run.c:2428	Assumed
+row	250	210	cw_steps.c:146	Swap Row %d and Row %d
+row	250	152	cw_steps.c:154	Divide Row %d by 
+row	250	169	cw_steps.c:154	Multiply Row %d by 
+row	250	95	cw_steps.c:163	Row %d %s 
+row	250	62	cw_steps.c:167 sci_gcse_stat.inc:1678 sci_gcse_stat.inc:1698 +2	Row %d
+row	250	102	cw_steps.c:183	det=ad-bc=
+row	250	249	cw_steps.c:192	Along the top row, signs + - +
+row	250	229	cw_steps.c:198	Without row 1, column %d: 
+row	250	218	cw_steps.c:270	Each part from the table:
+row	250	56	cw_steps.c:294 cw_steps.c:299	 gives 
+row	250	43	cw_steps.c:298	With 
+row	250	36	cw_steps.c:298 doc.c:602 doc_calc.c:194	 for 
+row	250	60	cw_steps.c:311	Added:
+row	250	185	cw_steps.c:335	It is reduced already
+row	250	356	cw_steps.c:348	Swap a and d, change the signs of b and c:
+row	250	126	cw_steps.c:352	Divide by det, 
+row	250	201	cw_steps.c:360	The identity beside it:
+row	250	246	cw_steps.c:363	The inverse is the right half
+row	250	39	cw_tree.c:1248	Zeta
+row	250	83	cw_tree.c:1257 cw_tree.c:1269	LambertW
 row	250	85	dblearn.c:475	Same, 0<2
 row	250	109	dblearn.c:475	Same, 0<360
 row	250	92	dblearn.c:498	A: all are +
@@ -5458,8 +5786,8 @@ row	250	162	dblearn.c:685	A-level: Must Know
 row	250	129	dblearn.c:685	GCSE: Formulae
 row	250	162	dblearn.c:686	Statistical Tables
 row	250	135	dblearn.c:686	Statistics Help
-row	250	125	dblearn.c:687 homesearch.c:644 x_eqx.c:866	Large Data Set
-row	250	171	dblearn.c:687 dblearn.c:695 homesearch.c:644	Statistics in Words
+row	250	125	dblearn.c:687 homesearch.c:646 x_eqx.c:866	Large Data Set
+row	250	171	dblearn.c:687 dblearn.c:695 homesearch.c:646	Statistics in Words
 row	250	137	dblearn.c:695	Binomial Tables
 row	250	126	dblearn.c:695	Stats in Words
 row	250	136	dbtable.c:323	[OK]:Jump to %s
@@ -6131,6 +6459,91 @@ row	250	168	dm_simplex.c:79	new R%d = R%d / %s
 row	250	171	dm_simplex.c:92	R1 - (%s) x new R%d
 row	250	98	dm_simplex.c:109	Tableau %d
 row	250	131	dm_simplex.c:109	Initial tableau
+row	250	231	doc.c:233	No such picture in My files
+row	250	72	doc.c:233	Stopped
+row	250	209	doc.c:233	This picture is damaged
+row	250	202	doc.c:233	Can't open this picture
+row	250	76	doc.c:377 x_fdrv.c:169	and more
+row	250	153	doc.c:387	Angles in degrees
+row	250	178	doc.c:390	Letters stay letters
+row	250	258	doc.c:391	CATALOG has the sums, by task
+row	250	62	doc.c:403	Assume
+row	250	39	doc.c:549	  Rad
+row	250	92	doc.c:549	  Not saved
+row	250	298	doc.c:552	Empty. Type a sum, or press TOOLS
+row	250	96	doc.c:612	 as decimal
+row	250	41	doc.c:1067 sci_gcse_stat.inc:1198 sci_gcse_stat.inc:1255 +4	From
+row	250	88	doc.c:1093 settings.c:142 sysapp.c:1165	Automatic
+row	250	67	doc.c:1093 fits.c:653 sci_gcse_num.inc:2162	Decimal
+row	250	120	doc.c:1172	Maths by Task
+row	250	51	doc.c:1178	Maths
+row	250	97	doc.c:1185	= solve x=0
+row	250	187	doc.c:1186	= graph x from -5 to 5
+row	250	234	doc.c:1187	= table x from 0 to 5 step 1
+row	250	144	doc.c:1188	= if 1=1: Yes | No
+row	250	60	doc.c:1213 doc.c:1607	Copied
+row	250	82	doc.c:1220	= radians
+row	250	84	doc.c:1220	= degrees
+row	250	158	doc.c:1233	Stand for numbers
+row	250	157	doc.c:1233	Stay letters (CAS)
+row	250	145	doc.c:1244	Delete this line?
+row	250	106	doc.c:1249	Copy Answer
+row	250	121	doc.c:1249	From, To, Step
+row	250	105	doc.c:1249	Edit as Text
+row	250	84	doc.c:1249	Move Line
+row	250	41	doc.c:1249 geom_box.inc:377 textedit.c:537	Undo
+row	250	55	doc.c:1259	Slider
+row	250	65	doc.c:1403	Go back
+row	250	50	doc.c:1403	Leave
+row	250	212	doc.c:1405	Not saved: storage full.
+row	250	193	doc.c:1405	Leave without saving?
+row	250	47	doc.c:1544	Blank
+row	250	140	doc.c:1544	Example: Motion
+row	250	222	doc.c:1544	Example: Hypothesis Test
+row	250	164	doc.c:1544	Example: Titration
+row	250	74	doc.c:1544	CAS Page
+row	250	168	doc_calc.c:158 doc_calc.c:517	Nothing to work out
+row	250	372	doc_calc.c:171	After if: a comparison, a colon, what to say
+row	250	293	doc_calc.c:187	After from: a number, to, a number
+row	250	293	doc_calc.c:191	Can't read the numbers after from
+row	250	178	doc_calc.c:199	After for: one letter
+row	250	132	doc_calc.c:215	Nothing after =
+row	250	205	doc_calc.c:217	An equation needs one =
+row	250	333	doc_calc.c:223	After if: a comparison such as p<0.05
+row	250	197	doc_calc.c:233	Four functions at most
+row	250	323	doc_calc.c:339	Too many functions inside each other
+row	250	234	doc_calc.c:343 doc_cas.c:91	A matrix can't be used here
+row	250	341	doc_calc.c:405	Lists and app values can't be used here
+row	250	338	doc_calc.c:415	Too involved: work out the inside first
+row	250	303	doc_calc.c:424	Too involved: use x along the graph
+row	250	208	doc_calc.c:430	%s( isn't defined above
+row	250	206	doc_calc.c:434	No answer above for Ans
+row	250	177	doc_calc.c:434 doc_calc.c:514	%s has no value here
+row	250	311	doc_calc.c:438	%s is a function: it needs a bracket
+row	250	286	doc_calc.c:444	%s needs a number in its bracket
+row	250	232	doc_calc.c:452	%s has more than one value
+row	250	181	doc_calc.c:452	%s has no answer yet
+row	250	239	doc_calc.c:460	Too many letters in one line
+row	250	188	doc_calc.c:539	from .. to: no number
+row	250	242	doc_calc.c:621	The answer isn't one number
+row	250	257	doc_calc.c:640	from has to be smaller than to
+row	250	226	doc_calc.c:641	step has to be more than 0
+row	250	155	doc_calc.c:667	There may be more
+row	250	117	doc_calc.c:667	From 0 to 2\xe6O
+row	250	120	doc_calc.c:667	From 0 to 360
+row	250	308	doc_calc.c:674 doc_cas.c:23	Needs A-level Maths (CGMATHS.CGP)
+row	250	171	doc_calc.c:702 doc_cas.c:124 doc_cas.c:149 +6	Can't solve this one
+row	250	292	doc_calc.c:709	The answer has other letters in it
+row	250	262	doc_calc.c:735 doc_calc.c:799	No solution between these two
+row	250	248	doc_calc.c:761	Which letter? End with: for x
+row	250	198	doc_calc.c:775 doc_cas.c:124 x_alg.c:984	Can't work this one out
+row	250	189	doc_calc.c:843	This can't be assumed
+row	250	300	doc_calc.c:920	Nothing to draw between these two
+row	250	249	doc_calc.c:941	Over 100 rows: a larger step
+row	250	272	doc_calc.c:974	Only where letters stay letters
+row	250	80	doc_calc.c:1050	Circular:
+row	250	55	doc_calc.c:1055	 needs
+row	250	290	doc_cas.c:29	Assume needs CGCAS.CGP and giac
 row	250	142	equation.c:934	(repeated, \xa9%d)
 row	250	196	equation.c:1218	Working: Simultaneous
 row	250	174	equation.c:1218	Working: Polynomial
@@ -6177,7 +6590,6 @@ row	250	92	explorer.c:615	Paste Here
 row	250	93	explorer.c:615	New Folder
 row	250	97	fin.c:79	Dirty Price
 row	250	134	fin.c:409	Iteration Limit
-row	250	61	fin.c:896 fin_cards.inc:225 fin_cards.inc:226 +6	Answer
 row	250	137	fin_cards.inc:10	Simple interest
 row	250	163	fin_cards.inc:10	Compound interest
 row	250	82	fin_cards.inc:10	Cash flow
@@ -6281,24 +6693,18 @@ row	250	34	fin_work.c:176	Sell
 row	250	59	fin_work.c:177	Margin
 row	250	83	fin_work.c:183 sci_gcse_num.inc:311	Each year
 row	250	55	fin_work.c:184	Year 1
-row	250	86	fits.c:649 homesearch.c:662 sci_gcse_alg.inc:3883 +1	Factorise
 row	250	77	fits.c:649	Solve = 0
 row	250	201	fits.c:650	Trig Equation: From, To
-row	250	176	fits.c:650	Complete the Square
 row	250	121	fits.c:650 x_ecalc.inc:227 x_solve.c:369 +1	Differentiate
 row	250	85	fits.c:650 x_ecalc.inc:942 x_ecalc.inc:1392 +4	Integrate
 row	250	156	fits.c:651 x_eqx.c:427 x_eqx.c:427 +2	Stationary Points
-row	250	153	fits.c:651 x_eqx.c:447 x_eqx.c:447 +2	Partial Fractions
 row	250	168	fits.c:652 x_eqx.c:337 x_eqx.c:453 +3	Binomial Expansion
 row	250	115	fits.c:652	Combine Logs
 row	250	102	fits.c:652	Rationalise
 row	250	93	fits.c:652	Solve for y
 row	250	156	fits.c:653	Centre and Radius
-row	250	121	fits.c:653	Prime Factors
-row	250	67	fits.c:653 sci_gcse_num.inc:2162	Decimal
 row	250	94	fits.c:653	Exact Form
 row	250	117	fits.c:654	Mixed Number
-row	250	90	fits.c:654	Transpose
 row	250	90	fits.c:655 fits.c:655 sci_phys.c:2487	Magnitude
 row	250	169	fits.c:655	Standard Deviation
 row	250	70	fits.c:656	Modulus
@@ -6306,7 +6712,7 @@ row	250	88	fits.c:656	Conjugate
 row	250	71	fits.c:667	StdDev_
 row	250	407	fn_cplx.c:29	r and the angle of r<theta must be real numbers
 row	250	75	fn_cplx.c:243	?r?theta
-row	250	36	fn_cplx.c:245 math2d.c:1831	`ang
+row	250	36	fn_cplx.c:245 math2d.c:1832	`ang
 row	250	382	fn_dist.c:33	A value is outside this distribution's range
 row	250	292	fn_dist.c:34 fn_prob.c:14	This value must be a whole number
 row	250	334	fn_dist.c:35	Lower is above Upper, or n or M above N
@@ -6402,7 +6808,6 @@ row	250	90	geom_box.inc:376	Pick texts
 row	250	74	geom_box.inc:376	Add text
 row	250	64	geom_box.inc:377	Save as
 row	250	94	geom_box.inc:377	Delete file
-row	250	41	geom_box.inc:377 textedit.c:532	Undo
 row	250	84	geom_box.inc:378	Select all
 row	250	100	geom_box.inc:378	Select none
 row	250	104	geom_box.inc:378	Whole shape
@@ -6410,7 +6815,7 @@ row	250	74	geom_box.inc:378	Clear all
 row	250	46	geom_box.inc:396	Build
 row	250	51	geom_box.inc:397	Use it
 row	250	84	geom_box.inc:397	Next page
-row	250	91	gt_func.c:965 homesearch.c:643	Key Points
+row	250	91	gt_func.c:965 homesearch.c:645	Key Points
 row	250	116	gt_graph.c:4529	Crosses at x=
 row	250	187	gt_graph.c:5404	(asymptote at x = %s)
 row	250	98	gt_graph.c:5613	Drawn with 
@@ -6468,115 +6873,115 @@ row	250	397	help.c:136	On HOME, HOME again lists the apps used last.
 row	250	70	help.c:137	#Python
 row	250	380	help.c:141	print(f"{x:.2f}") shows x to two decimals.
 row	250	130	help.c:143	#The commands
-row	250	38	home.c:169 homesearch.c:119 usblink.c:214	Link
-row	250	59	home.c:230	Recent
-row	250	107	home.c:532	Exit CG100+
-row	250	114	home.c:532 sysapp.c:1148	Welcome Tour
-row	250	116	home.c:572	Exit CG100+?
-row	250	158	homesearch.c:63	My files  Database
-row	250	281	homesearch.c:70	Simultaneous (Curves)  Equation
-row	250	219	homesearch.c:73	Binomial Test  Statistics
-row	250	270	homesearch.c:80	Formula Solver  Equation TOOLS
-row	250	220	homesearch.c:81	Free Body  Formula Solver
-row	250	356	homesearch.c:82	Normal: Find x, P, \xe6K or \xe6Q  Formula Solver
-row	250	328	homesearch.c:84	Normal: Find \xe6K and \xe6Q  Formula Solver
-row	250	202	homesearch.c:87	R Form  Calculate TOOLS
-row	250	222	homesearch.c:88	Identity Check  Show That
-row	250	260	homesearch.c:89	CG100+ Help  System > CG100+
-row	250	216	homesearch.c:95	Loan Payments  Financial
-row	250	212	homesearch.c:96	Convert Rates  Financial
-row	250	224	homesearch.c:97	Cost and Profit  Financial
-row	250	219	homesearch.c:99	Days and Dates  Financial
-row	250	142	homesearch.c:101	Bonds  Financial
-row	250	148	homesearch.c:112	3D Line  3D Graph
-row	250	157	homesearch.c:113	3D Plane  3D Graph
-row	250	170	homesearch.c:114	3D Sphere  3D Graph
-row	250	185	homesearch.c:115	3D Cylinder  3D Graph
-row	250	150	homesearch.c:116	3D Cone  3D Graph
-row	250	127	homesearch.c:120	USB Flash  Link
-row	250	186	homesearch.c:121	Screen Receiver  Link
-row	250	132	homesearch.c:123	OS Update  Link
-row	250	183	homesearch.c:124	When plugged in  Link
-row	250	214	homesearch.c:126	Exit CG100+  HOME TOOLS
-row	250	101	homesearch.c:129 homesearch.c:130	  Statistics
-row	250	222	homesearch.c:131	\xe6V\xe5\xc2 Goodness of Fit Test
-row	250	305	homesearch.c:625	hs_board_words: the lines' boards
-row	250	195	homesearch.c:642 x_eqx.c:153 x_names.c:64	Simultaneous (Curves)
-row	250	167	homesearch.c:647	Population (census
-row	250	125	homesearch.c:648	Loan Payments
-row	250	142	homesearch.c:651 x_eqx.c:174 x_eqx.c:174 +5	Newton-Raphson
-row	250	166	homesearch.c:652	Mean, SD, quartiles
-row	250	162	homesearch.c:654 sci_bio.c:1906 sci_gcse_num.inc:610	Percentage Change
-row	250	186	homesearch.c:654 sci_gcse_num.inc:612	Percentage of Amount
-row	250	160	homesearch.c:655 sci_gcse_num.inc:614	Repeated %shange
-row	250	136	homesearch.c:655 sci_bio.c:1915 sci_gcse_num.inc:1157	Share in a Ratio
-row	250	140	homesearch.c:656 sci_gcse_num.inc:1159	Simplify a Ratio
-row	250	168	homesearch.c:656 sci_gcse_num.inc:1161	Combine Two Ratios
-row	250	186	homesearch.c:657 sci_gcse_num.inc:1165	Fractions, then Ratio
-row	250	162	homesearch.c:657 sci_gcse_num.inc:1416	Direct and Inverse
-row	250	73	homesearch.c:658 sci_gcse_num.inc:1420	Best Buy
-row	250	189	homesearch.c:658 sci_gcse_num.inc:1801	Speed, Distance, Time
-row	250	188	homesearch.c:659 sci_gcse_num.inc:1803	Density, Mass, Volume
-row	250	124	homesearch.c:659 sci_gcse_num.inc:2504	Error Interval
-row	250	186	homesearch.c:660 sci_gcse_num.inc:2508	Estimate by Rounding
-row	250	178	homesearch.c:660 sci_gcse_num.inc:2512	Fraction, Decimal, %
-row	250	105	homesearch.c:661 sci_gcse_num.inc:2514	Put in Order
-row	250	170	homesearch.c:661 sci_gcse_num.inc:2518	HCF and LCM, Primes
-row	250	191	homesearch.c:661 sci_gcse_num.inc:2520	Product Rule Counting
-row	250	144	homesearch.c:662 sci_gcse_alg.inc:3881	Expand Brackets
-row	250	175	homesearch.c:662 sci_gcse_alg.inc:3885	Algebraic Fractions
-row	250	166	homesearch.c:663 sci_gcse_alg.inc:3887	Change the Subject
-row	250	93	homesearch.c:663 sci_gcse_alg.inc:1628 sci_gcse_alg.inc:1643 +3	Inequality
-row	250	180	homesearch.c:663 sci_gcse_alg.inc:3895	Inequalities: Region
-row	250	189	homesearch.c:664 sci_gcse_alg.inc:3897	Identity: Find a and b
-row	250	118	homesearch.c:664 sci_gcse_alg.inc:3901	Shapes with x
-row	250	103	homesearch.c:664 sci_gcse_alg.inc:3903	Total with x
-row	250	137	homesearch.c:665 sci_gcse_alg.inc:3905	Algebraic Proof
-row	250	149	homesearch.c:665 sci_gcse_alg.inc:3910	Functions f, g, fg
-row	250	196	homesearch.c:666 sci_gcse_alg.inc:3912	nth Term of a Sequence
-row	250	195	homesearch.c:666 sci_gcse_alg.inc:3914	Sequence with Letters
-row	250	166	homesearch.c:667 sci_gcse_alg.inc:3918	Root and Rearrange
-row	250	161	homesearch.c:667 sci_gcse_alg.inc:3920	Special Sequences
-row	250	117	homesearch.c:668 sci_gcse_alg.inc:3923	Straight Line
-row	250	133	homesearch.c:668 sci_gcse_alg.inc:3925	Circle, Tangent
-row	250	142	homesearch.c:668 sci_gcse_alg.inc:3927	Quadratic Graph
-row	250	110	homesearch.c:669 sci_gcse_alg.inc:3929	Move a Graph
-row	250	186	homesearch.c:669 sci_gcse_alg.inc:3931	Curve: Gradient, Area
-row	250	115	homesearch.c:669 sci_gcse_alg.inc:3935	Graph Shapes
-row	250	151	homesearch.c:670 sci_gcse_alg.inc:3936	What Graphs Mean
-row	250	193	homesearch.c:670 sci_gcse_geo.inc:2380	Right-Angled Triangle
-row	250	79	homesearch.c:670 sci_gcse_geo.inc:2384	Sine Rule
-row	250	154	homesearch.c:671 sci_gcse_geo.inc:2386	Area: 1/2 ab sin C
-row	250	162	homesearch.c:671 sci_gcse_geo.inc:2391	Congruent, Similar
-row	250	114	homesearch.c:671 sci_gcse_geo.inc:2394	Angles with x
-row	250	121	homesearch.c:672 sci_gcse_geo.inc:2396	Angle Reasons
-row	250	180	homesearch.c:672 sci_gcse_geo.inc:2398	Circle Theorem Angle
-row	250	139	homesearch.c:673 sci_gcse_geo.inc:2400	Circle Theorems
-row	250	119	homesearch.c:673 sci_gcse_geo.inc:2405	Prism, Cuboid
-row	250	138	homesearch.c:674 sci_gcse_geo.inc:2412	Edges in a Ratio
-row	250	151	homesearch.c:674 sci_gcse_geo.inc:2414	Plans, Elevations
-row	250	131	homesearch.c:675 sci_gcse_geo.inc:2417	Area of a Shape
-row	250	186	homesearch.c:675 sci_gcse_geo.inc:2421	Arc, Sector (Degrees)
-row	250	129	homesearch.c:676 sci_gcse_geo.inc:2422	Similar Shapes
-row	250	107	homesearch.c:676 sci_gcse_geo.inc:1873 sci_gcse_geo.inc:2428 +1	Enlargement
-row	250	157	homesearch.c:676 sci_gcse_geo.inc:2432	Describe the Move
-row	250	131	homesearch.c:677 sci_gcse_geo.inc:2434	Column Vectors
-row	250	154	homesearch.c:677 sci_gcse_geo.inc:2436	Vectors in a and b
-row	250	127	homesearch.c:677 sci_gcse_geo.inc:2438	Ratio on a Line
-row	250	148	homesearch.c:678 sci_gcse_stat.inc:1907	Picking Counters
-row	250	112	homesearch.c:678 sci_gcse_stat.inc:1909	Tree Diagram
-row	250	155	homesearch.c:678 sci_gcse_stat.inc:1911	Probability Table
-row	250	168	homesearch.c:679 sci_gcse_stat.inc:1913	Relative Frequency
-row	250	168	homesearch.c:679 sci_gcse_stat.inc:1923	Averages and Range
-row	250	183	homesearch.c:680 sci_gcse_stat.inc:1927	Mean of Grouped Data
-row	250	128	homesearch.c:680 sci_gcse_stat.inc:1925	Combined Mean
-row	250	197	homesearch.c:682 sci_gcse_stat.inc:1945	Samples and Estimates
-row	250	146	homesearch.c:682 sci_gcse_stat.inc:1919	Pairs of Numbers
-row	250	123	homesearch.c:683 sci_gcse_geo.inc:2418	Joined Shapes
-row	250	160	homesearch.c:683 sci_gcse_geo.inc:2387	3-D: Line and Base
-row	250	196	homesearch.c:684	hs_board_rows: codes
-row	250	77	keywait.c:298	cg-start
-row	250	72	keywait.c:312	cg-wake
+row	250	38	home.c:177 homesearch.c:120 usblink.c:214	Link
+row	250	59	home.c:238	Recent
+row	250	107	home.c:578	Exit CG100+
+row	250	114	home.c:578 sysapp.c:1148	Welcome Tour
+row	250	116	home.c:618	Exit CG100+?
+row	250	158	homesearch.c:64	My files  Database
+row	250	281	homesearch.c:71	Simultaneous (Curves)  Equation
+row	250	219	homesearch.c:74	Binomial Test  Statistics
+row	250	270	homesearch.c:81	Formula Solver  Equation TOOLS
+row	250	220	homesearch.c:82	Free Body  Formula Solver
+row	250	356	homesearch.c:83	Normal: Find x, P, \xe6K or \xe6Q  Formula Solver
+row	250	328	homesearch.c:85	Normal: Find \xe6K and \xe6Q  Formula Solver
+row	250	202	homesearch.c:88	R Form  Calculate TOOLS
+row	250	222	homesearch.c:89	Identity Check  Show That
+row	250	260	homesearch.c:90	CG100+ Help  System > CG100+
+row	250	216	homesearch.c:96	Loan Payments  Financial
+row	250	212	homesearch.c:97	Convert Rates  Financial
+row	250	224	homesearch.c:98	Cost and Profit  Financial
+row	250	219	homesearch.c:100	Days and Dates  Financial
+row	250	142	homesearch.c:102	Bonds  Financial
+row	250	148	homesearch.c:113	3D Line  3D Graph
+row	250	157	homesearch.c:114	3D Plane  3D Graph
+row	250	170	homesearch.c:115	3D Sphere  3D Graph
+row	250	185	homesearch.c:116	3D Cylinder  3D Graph
+row	250	150	homesearch.c:117	3D Cone  3D Graph
+row	250	127	homesearch.c:121	USB Flash  Link
+row	250	186	homesearch.c:122	Screen Receiver  Link
+row	250	132	homesearch.c:124	OS Update  Link
+row	250	183	homesearch.c:125	When plugged in  Link
+row	250	214	homesearch.c:127	Exit CG100+  HOME TOOLS
+row	250	101	homesearch.c:130 homesearch.c:131	  Statistics
+row	250	222	homesearch.c:132	\xe6V\xe5\xc2 Goodness of Fit Test
+row	250	70	homesearch.c:150	CAS  App
+row	250	305	homesearch.c:627	hs_board_words: the lines' boards
+row	250	195	homesearch.c:644 x_eqx.c:153 x_names.c:64	Simultaneous (Curves)
+row	250	167	homesearch.c:649	Population (census
+row	250	125	homesearch.c:650	Loan Payments
+row	250	142	homesearch.c:653 x_eqx.c:174 x_eqx.c:174 +5	Newton-Raphson
+row	250	166	homesearch.c:654	Mean, SD, quartiles
+row	250	162	homesearch.c:656 sci_bio.c:1906 sci_gcse_num.inc:610	Percentage Change
+row	250	186	homesearch.c:656 sci_gcse_num.inc:612	Percentage of Amount
+row	250	160	homesearch.c:657 sci_gcse_num.inc:614	Repeated %shange
+row	250	136	homesearch.c:657 sci_bio.c:1915 sci_gcse_num.inc:1157	Share in a Ratio
+row	250	140	homesearch.c:658 sci_gcse_num.inc:1159	Simplify a Ratio
+row	250	168	homesearch.c:658 sci_gcse_num.inc:1161	Combine Two Ratios
+row	250	186	homesearch.c:659 sci_gcse_num.inc:1165	Fractions, then Ratio
+row	250	162	homesearch.c:659 sci_gcse_num.inc:1416	Direct and Inverse
+row	250	73	homesearch.c:660 sci_gcse_num.inc:1420	Best Buy
+row	250	189	homesearch.c:660 sci_gcse_num.inc:1801	Speed, Distance, Time
+row	250	188	homesearch.c:661 sci_gcse_num.inc:1803	Density, Mass, Volume
+row	250	124	homesearch.c:661 sci_gcse_num.inc:2504	Error Interval
+row	250	186	homesearch.c:662 sci_gcse_num.inc:2508	Estimate by Rounding
+row	250	178	homesearch.c:662 sci_gcse_num.inc:2512	Fraction, Decimal, %
+row	250	105	homesearch.c:663 sci_gcse_num.inc:2514	Put in Order
+row	250	170	homesearch.c:663 sci_gcse_num.inc:2518	HCF and LCM, Primes
+row	250	191	homesearch.c:663 sci_gcse_num.inc:2520	Product Rule Counting
+row	250	144	homesearch.c:664 sci_gcse_alg.inc:3881	Expand Brackets
+row	250	175	homesearch.c:664 sci_gcse_alg.inc:3885	Algebraic Fractions
+row	250	166	homesearch.c:665 sci_gcse_alg.inc:3887	Change the Subject
+row	250	180	homesearch.c:665 sci_gcse_alg.inc:3895	Inequalities: Region
+row	250	189	homesearch.c:666 sci_gcse_alg.inc:3897	Identity: Find a and b
+row	250	118	homesearch.c:666 sci_gcse_alg.inc:3901	Shapes with x
+row	250	103	homesearch.c:666 sci_gcse_alg.inc:3903	Total with x
+row	250	137	homesearch.c:667 sci_gcse_alg.inc:3905	Algebraic Proof
+row	250	149	homesearch.c:667 sci_gcse_alg.inc:3910	Functions f, g, fg
+row	250	196	homesearch.c:668 sci_gcse_alg.inc:3912	nth Term of a Sequence
+row	250	195	homesearch.c:668 sci_gcse_alg.inc:3914	Sequence with Letters
+row	250	166	homesearch.c:669 sci_gcse_alg.inc:3918	Root and Rearrange
+row	250	161	homesearch.c:669 sci_gcse_alg.inc:3920	Special Sequences
+row	250	117	homesearch.c:670 sci_gcse_alg.inc:3923	Straight Line
+row	250	133	homesearch.c:670 sci_gcse_alg.inc:3925	Circle, Tangent
+row	250	142	homesearch.c:670 sci_gcse_alg.inc:3927	Quadratic Graph
+row	250	110	homesearch.c:671 sci_gcse_alg.inc:3929	Move a Graph
+row	250	186	homesearch.c:671 sci_gcse_alg.inc:3931	Curve: Gradient, Area
+row	250	115	homesearch.c:671 sci_gcse_alg.inc:3935	Graph Shapes
+row	250	151	homesearch.c:672 sci_gcse_alg.inc:3936	What Graphs Mean
+row	250	193	homesearch.c:672 sci_gcse_geo.inc:2380	Right-Angled Triangle
+row	250	79	homesearch.c:672 sci_gcse_geo.inc:2384	Sine Rule
+row	250	154	homesearch.c:673 sci_gcse_geo.inc:2386	Area: 1/2 ab sin C
+row	250	162	homesearch.c:673 sci_gcse_geo.inc:2391	Congruent, Similar
+row	250	114	homesearch.c:673 sci_gcse_geo.inc:2394	Angles with x
+row	250	121	homesearch.c:674 sci_gcse_geo.inc:2396	Angle Reasons
+row	250	180	homesearch.c:674 sci_gcse_geo.inc:2398	Circle Theorem Angle
+row	250	139	homesearch.c:675 sci_gcse_geo.inc:2400	Circle Theorems
+row	250	119	homesearch.c:675 sci_gcse_geo.inc:2405	Prism, Cuboid
+row	250	138	homesearch.c:676 sci_gcse_geo.inc:2412	Edges in a Ratio
+row	250	151	homesearch.c:676 sci_gcse_geo.inc:2414	Plans, Elevations
+row	250	131	homesearch.c:677 sci_gcse_geo.inc:2417	Area of a Shape
+row	250	186	homesearch.c:677 sci_gcse_geo.inc:2421	Arc, Sector (Degrees)
+row	250	129	homesearch.c:678 sci_gcse_geo.inc:2422	Similar Shapes
+row	250	107	homesearch.c:678 sci_gcse_geo.inc:1873 sci_gcse_geo.inc:2428 +1	Enlargement
+row	250	157	homesearch.c:678 sci_gcse_geo.inc:2432	Describe the Move
+row	250	131	homesearch.c:679 sci_gcse_geo.inc:2434	Column Vectors
+row	250	154	homesearch.c:679 sci_gcse_geo.inc:2436	Vectors in a and b
+row	250	127	homesearch.c:679 sci_gcse_geo.inc:2438	Ratio on a Line
+row	250	148	homesearch.c:680 sci_gcse_stat.inc:1907	Picking Counters
+row	250	112	homesearch.c:680 sci_gcse_stat.inc:1909	Tree Diagram
+row	250	155	homesearch.c:680 sci_gcse_stat.inc:1911	Probability Table
+row	250	168	homesearch.c:681 sci_gcse_stat.inc:1913	Relative Frequency
+row	250	168	homesearch.c:681 sci_gcse_stat.inc:1923	Averages and Range
+row	250	183	homesearch.c:682 sci_gcse_stat.inc:1927	Mean of Grouped Data
+row	250	128	homesearch.c:682 sci_gcse_stat.inc:1925	Combined Mean
+row	250	197	homesearch.c:684 sci_gcse_stat.inc:1945	Samples and Estimates
+row	250	146	homesearch.c:684 sci_gcse_stat.inc:1919	Pairs of Numbers
+row	250	123	homesearch.c:685 sci_gcse_geo.inc:2418	Joined Shapes
+row	250	160	homesearch.c:685 sci_gcse_geo.inc:2387	3-D: Line and Base
+row	250	196	homesearch.c:686	hs_board_rows: codes
+row	250	77	keywait.c:299	cg-start
+row	250	72	keywait.c:313	cg-wake
 row	250	275	letters.c:9	Type a number here, not a letter
 row	250	282	matrix.c:99	+ and - need two of the same size
 row	250	385	matrix.c:312	Powers and the inverse need a square matrix
@@ -6641,10 +7046,10 @@ row	250	58	offstyle.c:230	No file
 row	250	101	offstyle.c:230	File too big
 row	250	193	offstyle.c:230	Longer than 2 seconds
 row	250	52	onboard.c:127 settings.c:104 settings.c:108 +8	Theme
-row	250	97	onboard.c:127 settings.c:845 sysapp.c:1126	Full Screen
-row	250	98	onboard.c:127 settings.c:106 settings.c:847	Power Mode
-row	250	139	onboard.c:127 settings.c:105 settings.c:848	Start in CG100+
-row	250	149	onboard.c:127 settings.c:118 settings.c:857 +1	Question on HOME
+row	250	97	onboard.c:127 settings.c:846 sysapp.c:1126	Full Screen
+row	250	98	onboard.c:127 settings.c:106 settings.c:848	Power Mode
+row	250	139	onboard.c:127 settings.c:105 settings.c:849	Start in CG100+
+row	250	149	onboard.c:127 settings.c:118 settings.c:858 +1	Question on HOME
 row	250	353	onboard.c:129	Colours of every screen: Light is Casio's
 row	250	345	onboard.c:130	On: the whole panel; Off: Casio's border
 row	250	350	onboard.c:131	Fast: quicker answers, more battery use
@@ -8567,7 +8972,6 @@ row	250	526	sci_gcse_alg.inc:574	Formula: %s=\x01-b\xe5\xbe\x03b\x042\x02-4ac\x0
 row	250	232	sci_gcse_alg.inc:596 sci_gcse_alg.inc:1177 sci_gcse_alg.inc:1184 +2	Multiply both sides by %s:
 row	250	367	sci_gcse_alg.inc:605	Both sides are the same: true for every %s
 row	250	308	sci_gcse_alg.inc:606	But not where you would divide by 0
-row	250	171	sci_gcse_alg.inc:624 sci_gcse_alg.inc:682 sci_gcse_alg.inc:697 +3	Can't solve this one
 row	250	314	sci_gcse_alg.inc:624	Change the Subject may rearrange it
 row	250	242	sci_gcse_alg.inc:626	Tried values close in on %s:
 row	250	275	sci_gcse_alg.inc:630	%s is left: no value of %s works
@@ -8973,7 +9377,6 @@ row	250	174	sci_gcse_alg.inc:2928 sci_gcse_alg.inc:2929 sci_gcse_alg.inc:3004	Ca
 row	250	183	sci_gcse_alg.inc:2929	The power is too high
 row	250	111	sci_gcse_alg.inc:2932 x_eqx.c:755	a multiple of
 row	250	250	sci_gcse_alg.inc:2943	%s gives %s, which is not %s
-row	250	101	sci_gcse_alg.inc:2944	Always true
 row	250	158	sci_gcse_alg.inc:2945	One that breaks it
 row	250	71	sci_gcse_alg.inc:2955	=%sd%s
 row	250	180	sci_gcse_alg.inc:2956	%s is a whole number
@@ -9356,7 +9759,6 @@ row	250	126	sci_gcse_alg.inc:3932	Gradient, Area
 row	250	172	sci_gcse_alg.inc:3933	Letters from Points
 row	250	143	sci_gcse_alg.inc:3934	Find the Letters
 row	250	145	sci_gcse_alg.inc:3937	Inequality Signs
-row	250	67	sci_gcse_alg.inc:3939	Algebra
 row	250	146	sci_gcse_alg.inc:3939	Equations, Proof
 row	250	188	sci_gcse_alg.inc:3939	Functions, Sequences
 row	250	136	sci_gcse_alg.inc:3939	Sequences, f(x)
@@ -10795,7 +11197,6 @@ row	250	136	sci_gcse_num.inc:2222	Too many digits
 row	250	216	sci_gcse_num.inc:2222	At most 9 after the point
 row	250	114	sci_gcse_num.inc:2225	can't all be 0
 row	250	393	sci_gcse_num.inc:2234	%sx-%sx=%s-%s: the recurring parts cancel
-row	250	49	sci_gcse_num.inc:2244 x_eqx.c:757	Prime
 row	250	109	sci_gcse_num.inc:2249	HCF, if given
 row	250	111	sci_gcse_num.inc:2250	LCM, if given
 row	250	223	sci_gcse_num.inc:2282	Fill in the prime's powers
@@ -11218,7 +11619,6 @@ row	250	293	sci_gcse_stat.inc:1154	%s: how manymean is not the total
 row	250	287	sci_gcse_stat.inc:1157	Together is not the groups added
 row	250	192	sci_gcse_stat.inc:1168	Clear the one you want
 row	250	249	sci_gcse_stat.inc:1196	Fill in where each class ends
-row	250	41	sci_gcse_stat.inc:1198 sci_gcse_stat.inc:1255 sci_gcse_stat.inc:1337 +3	From
 row	250	303	sci_gcse_stat.inc:1198	Fill in where the first class starts
 row	250	199	sci_gcse_stat.inc:1199	must be more than From
 row	250	172	sci_gcse_stat.inc:1200	The classes overlap
@@ -11332,7 +11732,6 @@ row	250	266	sci_gcse_stat.inc:1652	They add up to more than 360 \x9c
 row	250	277	sci_gcse_stat.inc:1655	The rest: 360-%[a]=%[360-a] \x9c
 row	250	283	sci_gcse_stat.inc:1660	Row 1 must have the bigger angle
 row	250	206	sci_gcse_stat.inc:1667	Total=%[s], each angle=
-row	250	62	sci_gcse_stat.inc:1678 sci_gcse_stat.inc:1698 stattests.c:1070 +1	Row %d
 row	250	507	sci_gcse_stat.inc:1681	Percentages: for the numbers type the total or one of them
 row	250	288	sci_gcse_stat.inc:1684	Type the total, or a row with both
 row	250	240	sci_gcse_stat.inc:1689	The rest: %[h]-%[s]=%[h-s]
@@ -13060,7 +13459,7 @@ row	250	105	sci_phys.c:2535	Engineering
 row	250	128	sci_phys.c:2535	Turning Points
 row	250	103	sci_phys.c:2535	Electronics
 row	250	135	selftest.c:41	the mark's rows
-row	250	84	selftest.c:526 selftest.c:559 settings.c:895 +1	Self-test
+row	250	84	selftest.c:526 selftest.c:559 settings.c:897 +1	Self-test
 row	250	113	selftest.c:532	Hold AC: Stop
 row	250	289	selftest.c:627	Its screens are for OS 02.20 and
 row	250	297	selftest.c:627	02.00: not for this calculator's.
@@ -13087,100 +13486,100 @@ row	250	105	selftest.c:700	checks need
 row	250	364	selftest.c:701	What was drawn is in Database, My files.\n
 row	250	104	selftest.c:702	%d min %d s
 row	250	277	selftest.c:703	battery %d, then %d; state %d\n
-row	250	165	settings.c:61 settings.c:852	Unlimited Integers
-row	250	121	settings.c:62 settings.c:853	Error Reasons
-row	250	119	settings.c:63 settings.c:851	Exact ln and e
+row	250	165	settings.c:61 settings.c:853	Unlimited Integers
+row	250	121	settings.c:62 settings.c:854	Error Reasons
+row	250	119	settings.c:63 settings.c:852	Exact ln and e
 row	250	144	settings.c:86	Beginning=Begin
 row	250	141	settings.c:88	Annually=Annual
 row	250	174	settings.c:88	Semi-annually=Semi
 row	250	120	settings.c:106 sysapp.c:446	Battery Saver
-row	250	162	settings.c:107 settings.c:850	Lowercase Letters
+row	250	162	settings.c:107 settings.c:851	Lowercase Letters
 row	250	139	settings.c:108	Power-off Style
 row	250	48	settings.c:108 settings.c:128 settings.c:129 +7	Casio
-row	250	102	settings.c:108 settings.c:126 sysapp.c:1158 +1	Your Screen
-row	250	67	settings.c:108 sysapp.c:1158	Minimal
-row	250	76	settings.c:108 settings.c:126 sysapp.c:1158 +1	Your Own
-row	250	69	settings.c:113 sysapp.c:1156	Student
-row	250	82	settings.c:113 sysapp.c:1156	Advanced
-row	250	97	settings.c:114 settings.c:899	giac Digits
-row	250	140	settings.c:115 settings.c:849 sysapp.c:562	Battery Warning
+row	250	102	settings.c:108 settings.c:126 sysapp.c:1159 +1	Your Screen
+row	250	67	settings.c:108 sysapp.c:1159	Minimal
+row	250	76	settings.c:108 settings.c:126 sysapp.c:1159 +1	Your Own
+row	250	69	settings.c:113 sysapp.c:1157	Student
+row	250	82	settings.c:113 sysapp.c:1157	Advanced
+row	250	97	settings.c:114 settings.c:901	giac Digits
+row	250	140	settings.c:115 settings.c:850 sysapp.c:562	Battery Warning
 row	250	71	settings.c:116	Welcome
-row	250	106	settings.c:117 settings.c:855	Answer Form
+row	250	106	settings.c:117 settings.c:856	Answer Form
 row	250	49	settings.c:117	Index
-row	250	156	settings.c:119 settings.c:861 sysapp.c:1132	Colour-blind Safe
-row	250	92	settings.c:120 settings.c:859 sysapp.c:1131	Large Text
-row	250	171	settings.c:121 settings.c:863 sysapp.c:1135	Opening Animations
-row	250	46	settings.c:121 sysapp.c:1161	Slide
+row	250	156	settings.c:119 settings.c:862 sysapp.c:1132	Colour-blind Safe
+row	250	92	settings.c:120 settings.c:860 sysapp.c:1131	Large Text
+row	250	171	settings.c:121 settings.c:864 sysapp.c:1135	Opening Animations
+row	250	46	settings.c:121 sysapp.c:1162	Slide
 row	250	41	settings.c:121 settings.c:125 settings.c:126 +5	Fade
-row	250	40	settings.c:121 sysapp.c:1161	Push
-row	250	166	settings.c:122 settings.c:864 sysapp.c:1136	Selector Animation
-row	250	118	settings.c:123 settings.c:877 sysapp.c:1147	Menu Numbers
-row	250	143	settings.c:124 settings.c:865 sysapp.c:1137	Animation Speed
-row	250	68	settings.c:124 sysapp.c:1162	Relaxed
+row	250	40	settings.c:121 sysapp.c:1162	Push
+row	250	166	settings.c:122 settings.c:865 sysapp.c:1136	Selector Animation
+row	250	118	settings.c:123 settings.c:878 sysapp.c:1147	Menu Numbers
+row	250	143	settings.c:124 settings.c:866 sysapp.c:1137	Animation Speed
+row	250	68	settings.c:124 sysapp.c:1163	Relaxed
 row	250	150	settings.c:125	Power-off Effect
-row	250	67	settings.c:125 sysapp.c:1160	Shutter
-row	250	75	settings.c:125 sysapp.c:1160	Dissolve
-row	250	54	settings.c:125 sysapp.c:1160	Glitch
-row	250	48	settings.c:125 sysapp.c:1160	Rings
-row	250	78	settings.c:126 settings.c:866 sysapp.c:1129	Start-up
-row	250	123	settings.c:127 settings.c:869 sysapp.c:1139	Smooth Cursor
-row	250	63	settings.c:127 sysapp.c:1166	Medium
-row	250	45	settings.c:128 settings.c:870 sysapp.c:1140	Blink
-row	250	47	settings.c:128 sysapp.c:1167	Pulse
-row	250	47	settings.c:129 sysapp.c:1168	Block
-row	250	65	settings.c:129 sysapp.c:1168	Outline
-row	250	85	settings.c:129 sysapp.c:1168	Underline
-row	250	96	settings.c:130 settings.c:873	Exam Board
+row	250	67	settings.c:125 sysapp.c:1161	Shutter
+row	250	75	settings.c:125 sysapp.c:1161	Dissolve
+row	250	54	settings.c:125 sysapp.c:1161	Glitch
+row	250	48	settings.c:125 sysapp.c:1161	Rings
+row	250	78	settings.c:126 settings.c:867 sysapp.c:1129	Start-up
+row	250	123	settings.c:127 settings.c:870 sysapp.c:1139	Smooth Cursor
+row	250	63	settings.c:127 sysapp.c:1167	Medium
+row	250	45	settings.c:128 settings.c:871 sysapp.c:1140	Blink
+row	250	47	settings.c:128 sysapp.c:1168	Pulse
+row	250	47	settings.c:129 sysapp.c:1169	Block
+row	250	65	settings.c:129 sysapp.c:1169	Outline
+row	250	85	settings.c:129 sysapp.c:1169	Underline
+row	250	96	settings.c:130 settings.c:874	Exam Board
 row	250	69	settings.c:131	Subject
 row	250	165	settings.c:132	Subjects answered
 row	250	134	settings.c:135	Saved by the OS
 row	250	117	settings.c:138	Casio's times
-row	250	144	settings.c:139 settings.c:874	Old Calculations
+row	250	144	settings.c:139 settings.c:875	Old Calculations
 row	250	178	settings.c:139	Work Out Again=Redo
-row	250	102	settings.c:140 settings.c:867 sysapp.c:1133	Graph Lines
-row	250	61	settings.c:140 sysapp.c:1163	Smooth
-row	250	115	settings.c:141 settings.c:872 sysapp.c:1134	Behind Menus
-row	250	88	settings.c:141 sysapp.c:1164	Automatic
-row	250	59	settings.c:141 sysapp.c:1164	Darken
-row	250	104	settings.c:141 sysapp.c:1164	Darken More
-row	250	94	settings.c:142 settings.c:876 sysapp.c:1146	Key Repeat
-row	250	93	settings.c:621	Settings > 
-row	250	87	settings.c:645	Sci2: 1.2
-row	250	99	settings.c:645	Sci3: 1.23
-row	250	111	settings.c:646	Sci4: 1.234
-row	250	123	settings.c:646	Sci5: 1.2345
-row	250	135	settings.c:646	Sci6: 1.23456
-row	250	147	settings.c:646	Sci7: 1.234567
-row	250	159	settings.c:647	Sci8: 1.2345678
-row	250	171	settings.c:647	Sci9: 1.23456789
-row	250	195	settings.c:647	Sci10: 1.234567890
-row	250	163	settings.c:794 settings.c:797 settings.c:850 +6	Calculate Settings
-row	250	158	settings.c:794	Equation Settings
-row	250	192	settings.c:794	Distribution Settings
-row	250	173	settings.c:795	Statistics Settings
-row	250	190	settings.c:795	Graph&Table Settings
-row	250	155	settings.c:795	Num Ineq Settings
-row	250	167	settings.c:795	Recursion Settings
-row	250	192	settings.c:795	Conic Graphs Settings
-row	250	156	settings.c:796	3D Graph Settings
-row	250	174	settings.c:796	Dyna Graph Settings
-row	250	190	settings.c:796	Spreadsheet Settings
-row	250	163	settings.c:796	Financial Settings
-row	250	160	settings.c:796	Geometry Settings
-row	250	154	settings.c:797	Prob Sim Settings
-row	250	89	settings.c:846 sysapp.c:1128 sysapp.c:1154	Power-off
-row	250	144	settings.c:857 settings.c:873 settings.c:875 +3	System > CG100+
-row	250	138	settings.c:869 settings.c:870 settings.c:871	Cursor Settings
-row	250	101	settings.c:887 sysapp.c:562	Battery Log
-row	250	88	settings.c:888 sysapp.c:314	New Theme
-row	250	58	settings.c:889 sysapp.c:1138 sysapp.c:1154	Cursor
-row	250	46	settings.c:890 sysapp.c:1142	Style
-row	250	169	settings.c:890 settings.c:891	Power-off Settings
-row	250	57	settings.c:891 sysapp.c:1143	Effect
-row	250	68	settings.c:892 sysapp.c:728 sysapp.c:813	Licence
-row	250	99	settings.c:893 sysapp.c:749 sysapp.c:813	Supporters
-row	250	104	settings.c:894 sysapp.c:779 sysapp.c:813	Exact Maths
-row	250	295	settings.c:1080	0123456789NormFixSc/Ea+bI<Tt
+row	250	102	settings.c:140 settings.c:868 sysapp.c:1133	Graph Lines
+row	250	61	settings.c:140 sysapp.c:1164	Smooth
+row	250	101	settings.c:141 settings.c:879 sysapp.c:1150	CAS on HOME
+row	250	115	settings.c:142 settings.c:873 sysapp.c:1134	Behind Menus
+row	250	59	settings.c:142 sysapp.c:1165	Darken
+row	250	104	settings.c:142 sysapp.c:1165	Darken More
+row	250	94	settings.c:143 settings.c:877 sysapp.c:1146	Key Repeat
+row	250	93	settings.c:622	Settings > 
+row	250	87	settings.c:646	Sci2: 1.2
+row	250	99	settings.c:646	Sci3: 1.23
+row	250	111	settings.c:647	Sci4: 1.234
+row	250	123	settings.c:647	Sci5: 1.2345
+row	250	135	settings.c:647	Sci6: 1.23456
+row	250	147	settings.c:647	Sci7: 1.234567
+row	250	159	settings.c:648	Sci8: 1.2345678
+row	250	171	settings.c:648	Sci9: 1.23456789
+row	250	195	settings.c:648	Sci10: 1.234567890
+row	250	163	settings.c:795 settings.c:798 settings.c:851 +6	Calculate Settings
+row	250	158	settings.c:795	Equation Settings
+row	250	192	settings.c:795	Distribution Settings
+row	250	173	settings.c:796	Statistics Settings
+row	250	190	settings.c:796	Graph&Table Settings
+row	250	155	settings.c:796	Num Ineq Settings
+row	250	167	settings.c:796	Recursion Settings
+row	250	192	settings.c:796	Conic Graphs Settings
+row	250	156	settings.c:797	3D Graph Settings
+row	250	174	settings.c:797	Dyna Graph Settings
+row	250	190	settings.c:797	Spreadsheet Settings
+row	250	163	settings.c:797	Financial Settings
+row	250	160	settings.c:797	Geometry Settings
+row	250	154	settings.c:798	Prob Sim Settings
+row	250	89	settings.c:847 sysapp.c:1128 sysapp.c:1155	Power-off
+row	250	144	settings.c:858 settings.c:874 settings.c:876 +4	System > CG100+
+row	250	138	settings.c:870 settings.c:871 settings.c:872	Cursor Settings
+row	250	101	settings.c:889 sysapp.c:562	Battery Log
+row	250	88	settings.c:890 sysapp.c:314	New Theme
+row	250	58	settings.c:891 sysapp.c:1138 sysapp.c:1155	Cursor
+row	250	46	settings.c:892 sysapp.c:1142	Style
+row	250	169	settings.c:892 settings.c:893	Power-off Settings
+row	250	57	settings.c:893 sysapp.c:1143	Effect
+row	250	68	settings.c:894 sysapp.c:728 sysapp.c:813	Licence
+row	250	99	settings.c:895 sysapp.c:749 sysapp.c:813	Supporters
+row	250	104	settings.c:896 sysapp.c:779 sysapp.c:813	Exact Maths
+row	250	295	settings.c:1082	0123456789NormFixSc/Ea+bI<Tt
 row	250	82	sheet_calc.c:720	%sd\xbb%sd
 row	250	100	solver.c:345	Lft-Rgt=0: 
 row	250	164	solver.c:364	Root found: %s=%s
@@ -13371,32 +13770,32 @@ row	250	72	sysapp.c:828	Italiano
 row	250	99	sysapp.c:828	Portugu\xe6\x0bs
 row	250	98	sysapp.c:828	Nederlands
 row	250	229	sysapp.c:905	are allowed for sub name .
-row	250	115	sysapp.c:1172	Your Own File
-row	250	168	sysapp.c:1173	Solid (least power)
-row	250	146	sysapp.c:1178	Power-off Style:
-row	250	157	sysapp.c:1178	Power-off Effect:
-row	250	178	sysapp.c:1179	Opening Animations:
-row	250	150	sysapp.c:1179	Animation Speed:
-row	250	176	sysapp.c:1180	Start-up Animation:
-row	250	109	sysapp.c:1181	Graph Lines:
-row	250	130	sysapp.c:1182	Smooth Cursor:
-row	250	52	sysapp.c:1182	Blink:
-row	250	58	sysapp.c:1182 x_eqx.c:638 x_eqx.c:1680 +1	Shape:
-row	250	122	sysapp.c:1183	Behind Menus:
-row	250	253	sysapp.c:1214	The calculator's own screen.
-row	250	220	sysapp.c:1423	Selector Animation is off
-row	250	236	sysapp.c:1471	Opening Animations are off
-row	250	177	sysapp.c:1473	Smooth Cursor is off
-row	250	192	sysapp.c:1473	Fade and Pulse are off
+row	250	115	sysapp.c:1173	Your Own File
+row	250	168	sysapp.c:1174	Solid (least power)
+row	250	146	sysapp.c:1179	Power-off Style:
+row	250	157	sysapp.c:1179	Power-off Effect:
+row	250	178	sysapp.c:1180	Opening Animations:
+row	250	150	sysapp.c:1180	Animation Speed:
+row	250	176	sysapp.c:1181	Start-up Animation:
+row	250	109	sysapp.c:1182	Graph Lines:
+row	250	130	sysapp.c:1183	Smooth Cursor:
+row	250	52	sysapp.c:1183	Blink:
+row	250	58	sysapp.c:1183 x_eqx.c:638 x_eqx.c:1680 +1	Shape:
+row	250	122	sysapp.c:1184	Behind Menus:
+row	250	253	sysapp.c:1215	The calculator's own screen.
+row	250	220	sysapp.c:1424	Selector Animation is off
+row	250	236	sysapp.c:1472	Opening Animations are off
+row	250	177	sysapp.c:1474	Smooth Cursor is off
+row	250	192	sysapp.c:1474	Fade and Pulse are off
 row	250	31	textedit.c:274	Abc
 row	250	171	textedit.c:289	[OK]:Copy  [DEL]:Cut
 row	250	146	textedit.c:323	Empty: type here
-row	250	41	textedit.c:532	Redo
-row	250	99	textedit.c:532	Select Text
-row	250	94	textedit.c:533	Go to Start
-row	250	78	textedit.c:533	Go to End
-row	250	63	textedit.c:660	Open it
-row	250	134	textedit.c:664	Text not saved:
+row	250	41	textedit.c:537	Redo
+row	250	99	textedit.c:537	Select Text
+row	250	94	textedit.c:538	Go to Start
+row	250	78	textedit.c:538	Go to End
+row	250	63	textedit.c:687	Open it
+row	250	134	textedit.c:691	Text not saved:
 row	250	47	theme.c:44	Light
 row	250	39	theme.c:45	Dark
 row	250	130	theme.c:46	Casio Unlocked
@@ -13574,7 +13973,6 @@ row	250	34	x_alg.c:973	but
 row	250	456	x_alg.c:978	Can't work this one out:\nthe letter comes in squared
 row	250	288	x_alg.c:980	Can't make the letter the subject
 row	250	463	x_alg.c:982	Count where the horizontal line y=k meets this graph:
-row	250	198	x_alg.c:984	Can't work this one out
 row	250	64	x_alg.c:986	%s for:
 row	250	205	x_alg.c:1036	-1<r<1, so it converges
 row	250	145	x_alg.c:1039	Sum to infinity= 
@@ -14360,14 +14758,12 @@ row	250	109	x_eqx.c:245	New Roots +k
 row	250	421	x_eqx.c:246	k: each new root is an old\none plus k: +k, +k, ...
 row	250	110	x_eqx.c:247	New Roots 1/
 row	250	89	x_eqx.c:248	New Roots 
-row	250	100	x_eqx.c:251 x_eqx.c:5927	First Order
 row	250	124	x_eqx.c:251	First Order DE
 row	250	419	x_eqx.c:252	dy/dx: what it equals, in x\nand Y, e.g. xY or x+Y
 row	250	229	x_eqx.c:253	Starts at (empty: general)
 row	250	444	x_eqx.c:254	x, y: a point the curve goes\nthrough, e.g. x=0, y=2
 row	250	205	x_eqx.c:255 x_eqx.c:264 x_eqx.c:270	Both empty: the general
 row	250	219	x_eqx.c:255	solution, with a constant
-row	250	115	x_eqx.c:256 x_eqx.c:5927	Second Order
 row	250	139	x_eqx.c:256	Second Order DE
 row	250	238	x_eqx.c:258	a: the number in front of y''
 row	250	233	x_eqx.c:259	b: the number in front of y'
@@ -15188,7 +15584,6 @@ row	250	206	x_eqx.c:977	Values at t: x and y then
 row	250	272	x_eqx.c:978	Further: Integral, Mean, Volume
 row	250	83	x_eqx.c:978	Integrals
 row	250	250	x_eqx.c:979 x_eqx.c:1037 x_eqx.c:1090	Find: what the question asks
-row	250	73	x_eqx.c:979	Integral
 row	250	93	x_eqx.c:979	Mean value
 row	250	175	x_eqx.c:979	Volume about x-axis
 row	250	175	x_eqx.c:979	Volume about y-axis
@@ -15204,7 +15599,6 @@ row	250	256	x_eqx.c:986	Further: Hyperbolic Equation
 row	250	178	x_eqx.c:986	Hyperbolic Equation
 row	250	527	x_eqx.c:987	Equation: as printed (cosh:\nCATALOG); an identity is proved
 row	250	265	x_eqx.c:989	Further: Eigenvalues, M=UDU\xe5\xca
-row	250	105	x_eqx.c:989	Eigenvalues
 row	250	118	x_eqx.c:994	In front of M=
 row	250	487	x_eqx.c:994	In front of M: a fraction the\nquestion writes there, 1/5
 row	250	271	x_eqx.c:995	Eigenvectors, if they are given
@@ -15241,7 +15635,6 @@ row	250	200	x_eqx.c:1011	M: the matrix of a first
 row	250	175	x_eqx.c:1011	transformation, 1,2
 row	250	71	x_eqx.c:1014	Ends at:
 row	250	468	x_eqx.c:1014	Ends at: the image, (3,8), to\nfind where the point was
-row	250	47	x_eqx.c:1015	Limit
 row	250	324	x_eqx.c:1016	By: the method the question\nasks for
 row	250	163	x_eqx.c:1016	Series (Maclaurin)
 row	250	379	x_eqx.c:1017	f(x): what the limit is of,\ne.g. (1-cos x)/x
@@ -16875,7 +17268,6 @@ row	250	213	x_fdrv.c:104	Different whole numbers
 row	250	156	x_fdrv.c:158	Prime factors: %s
 row	250	429	x_fdrv.c:159	%s %swhole numbers above 1 that multiply to %s:
 row	250	89	x_fdrv.c:159 x_fdrv.c:161	different 
-row	250	76	x_fdrv.c:169	and more
 row	250	116	x_fdrv.c:169	... and more
 row	250	460	x_fdrv.c:170	More than one way: the question's other facts choose
 row	250	296	x_fdrv.c:170	The question's other facts choose
@@ -17988,7 +18380,7 @@ row	250	227	x_statnotes.c:1046	Proportion or probability
 row	250	120	x_statnotes.c:1046	Mean (Normal)
 row	250	165	x_statnotes.c:1047 x_statnotes.c:1049	Correlation (pmcc)
 search words	-	180	binomtest.c:74	standard deviations
-search words	-	170	binomtest.c:74 homesearch.c:227 homesearch.c:227 +1	standard deviation
+search words	-	170	binomtest.c:74 homesearch.c:229 homesearch.c:229 +1	standard deviation
 search words	-	203	binomtest.c:75	there is an association
 search words	-	231	binomtest.c:75	the means are not all equal
 search words	-	1806	catalog.c:1109	midpoint mid point points coordinates closest nearest y x axis axes intercept intercepts intersect intersects intersection meet meets perpendicular bisector distance line lines parallel gradient straight
@@ -18410,57 +18802,58 @@ search words	-	1526	dm_net.c:657	travelling salesman salesperson tsp upper bound
 search words	-	764	dm_net.c:658	dijkstra shortest path route quickest floyd warshall complete table of least distances
 search words	-	1547	dm_path.c:404	critical path analysis activity network precedence table predecessors earliest start latest finish float gantt cascade diagram minimum completion time duration project delay
 search words	-	897	dm_path.c:405	resource histogram levelling resource levelled workers available gantt schedule project critical path
-search words	-	745	homesearch.c:37	calculator arithmetic compute fraction percentage index indices surd standard form
-search words	-	569	homesearch.c:38	simultaneous polynomial quadratic cubic quartic roots unknowns
-search words	-	246	homesearch.c:39	probability binomial normal
-search words	-	1137	homesearch.c:40	stats data list regression scatter correlation mean median mode average quartile frequency histogram boxplot cumulative sample
-search words	-	504	homesearch.c:42	plot plotting sketch draw function curve trace asymptote
-search words	-	208	homesearch.c:43	inequality inequalities
-search words	-	259	homesearch.c:44	recurrence sequence nth term
-search words	-	650	homesearch.c:45	conic conics parabola hyperbola ellipse focus foci directrix eccentricity
-search words	-	360	homesearch.c:46	3d three dimensional dimensions surface
-search words	-	352	homesearch.c:47	dynamic vary varying family coefficient
-search words	-	138	homesearch.c:48	cell sheet excel
-search words	-	251	homesearch.c:49	periodic elements constants
-search words	-	498	homesearch.c:50	program programs programming code coding script turtle
-search words	-	555	homesearch.c:51	base binary hexadecimal hex octal denary bits twos complement
-search words	-	1558	homesearch.c:53	construct construction constructions compass ruler bisector perpendicular midpoint locus polygon transformation transformations reflection rotation enlargement translation
-search words	-	499	homesearch.c:55	probability simulation dice die coin spinner card marble
-search words	-	357	homesearch.c:56	storage backup rename delete free space
-search words	-	201	homesearch.c:57	settings setup version
-search words	-	268	homesearch.c:61	element chemistry atomic atom
-search words	-	151	homesearch.c:62	constant physics
-search words	-	400	homesearch.c:63	note document picture photo pdf own revision
-search words	-	140	homesearch.c:67	linear unknowns
-search words	-	264	homesearch.c:68	quadratic cubic quartic roots
-search words	-	160	homesearch.c:69	rearrange subject
-search words	-	211	homesearch.c:70	intersection curve meet
-search words	-	351	homesearch.c:73	hypothesis significance critical region
-search words	-	323	homesearch.c:74	normal mean hypothesis significance
-search words	-	291	homesearch.c:75	line best fit least squares linear
-search words	-	368	homesearch.c:81	diagram force resolve resolving resultant
-search words	-	363	homesearch.c:82	unknown inverse mean standard deviation
-search words	-	292	homesearch.c:84	unknown mean standard deviation
-search words	-	237	homesearch.c:87	rsin rcos harmonic express
-search words	-	224	homesearch.c:89	help command manual keys
-search words	-	723	homesearch.c:92	savings investment invest invested loan mortgage repayment annuity growth decay
-search words	-	354	homesearch.c:93	savings investment invest invested loan
-search words	-	525	homesearch.c:95	amortization amortisation loan mortgage repayment balance
-search words	-	404	homesearch.c:96	convert conversion apr aer effective interest
-search words	-	318	homesearch.c:97	cost price sell selling profit margin
-search words	-	210	homesearch.c:98	depreciate depreciates
-search words	-	401	homesearch.c:99	days between dates date calendar calculation
-search words	-	396	homesearch.c:100	npv irr net present value payback investment
-search words	-	262	homesearch.c:101	bond yield coupon calculation
-search words	-	422	homesearch.c:119	usb cable connect connection transfer computer
-search words	-	421	homesearch.c:120	usb cable connect drive transfer computer files
-search words	-	393	homesearch.c:121	usb cable connect computer projector mirror
-search words	-	225	homesearch.c:126	exit quit leave close stop
-search words	-	113	homesearch.c:131	chi goodness
-search words	-	248	homesearch.c:132	chi association contingency
-search words	-	129	homesearch.c:133	anova analysis
-search words	-	133	homesearch.c:134 homesearch.c:135	student sample
-search words	-	171	homesearch.c:142 homesearch.c:144	confidence student
+search words	-	745	homesearch.c:38	calculator arithmetic compute fraction percentage index indices surd standard form
+search words	-	569	homesearch.c:39	simultaneous polynomial quadratic cubic quartic roots unknowns
+search words	-	246	homesearch.c:40	probability binomial normal
+search words	-	1137	homesearch.c:41	stats data list regression scatter correlation mean median mode average quartile frequency histogram boxplot cumulative sample
+search words	-	504	homesearch.c:43	plot plotting sketch draw function curve trace asymptote
+search words	-	208	homesearch.c:44	inequality inequalities
+search words	-	259	homesearch.c:45	recurrence sequence nth term
+search words	-	650	homesearch.c:46	conic conics parabola hyperbola ellipse focus foci directrix eccentricity
+search words	-	360	homesearch.c:47	3d three dimensional dimensions surface
+search words	-	352	homesearch.c:48	dynamic vary varying family coefficient
+search words	-	138	homesearch.c:49	cell sheet excel
+search words	-	251	homesearch.c:50	periodic elements constants
+search words	-	498	homesearch.c:51	program programs programming code coding script turtle
+search words	-	555	homesearch.c:52	base binary hexadecimal hex octal denary bits twos complement
+search words	-	1558	homesearch.c:54	construct construction constructions compass ruler bisector perpendicular midpoint locus polygon transformation transformations reflection rotation enlargement translation
+search words	-	499	homesearch.c:56	probability simulation dice die coin spinner card marble
+search words	-	357	homesearch.c:57	storage backup rename delete free space
+search words	-	201	homesearch.c:58	settings setup version
+search words	-	268	homesearch.c:62	element chemistry atomic atom
+search words	-	151	homesearch.c:63	constant physics
+search words	-	400	homesearch.c:64	note document picture photo pdf own revision
+search words	-	140	homesearch.c:68	linear unknowns
+search words	-	264	homesearch.c:69	quadratic cubic quartic roots
+search words	-	160	homesearch.c:70	rearrange subject
+search words	-	211	homesearch.c:71	intersection curve meet
+search words	-	351	homesearch.c:74	hypothesis significance critical region
+search words	-	323	homesearch.c:75	normal mean hypothesis significance
+search words	-	291	homesearch.c:76	line best fit least squares linear
+search words	-	368	homesearch.c:82	diagram force resolve resolving resultant
+search words	-	363	homesearch.c:83	unknown inverse mean standard deviation
+search words	-	292	homesearch.c:85	unknown mean standard deviation
+search words	-	237	homesearch.c:88	rsin rcos harmonic express
+search words	-	224	homesearch.c:90	help command manual keys
+search words	-	723	homesearch.c:93	savings investment invest invested loan mortgage repayment annuity growth decay
+search words	-	354	homesearch.c:94	savings investment invest invested loan
+search words	-	525	homesearch.c:96	amortization amortisation loan mortgage repayment balance
+search words	-	404	homesearch.c:97	convert conversion apr aer effective interest
+search words	-	318	homesearch.c:98	cost price sell selling profit margin
+search words	-	210	homesearch.c:99	depreciate depreciates
+search words	-	401	homesearch.c:100	days between dates date calendar calculation
+search words	-	396	homesearch.c:101	npv irr net present value payback investment
+search words	-	262	homesearch.c:102	bond yield coupon calculation
+search words	-	422	homesearch.c:120	usb cable connect connection transfer computer
+search words	-	421	homesearch.c:121	usb cable connect drive transfer computer files
+search words	-	393	homesearch.c:122	usb cable connect computer projector mirror
+search words	-	225	homesearch.c:127	exit quit leave close stop
+search words	-	113	homesearch.c:132	chi goodness
+search words	-	248	homesearch.c:133	chi association contingency
+search words	-	129	homesearch.c:134	anova analysis
+search words	-	133	homesearch.c:135 homesearch.c:136	student sample
+search words	-	171	homesearch.c:143 homesearch.c:145	confidence student
+search words	-	363	homesearch.c:150	cas algebra symbolic giac laplace fourier
 search words	-	74	popup.c:1289	does not
 search words	-	170	sci.c:2288	2nd value measured
 search words	-	111	sci_bio.c:75	per 10 years
@@ -18693,101 +19086,102 @@ search words	-	91	sci_phys.c:2323	duty cycle
 search words	-	105	selftest.c:673	as expected
 search words	-	131	selftest.c:673	another screen
 search words	-	161	selftest.c:673	an error was noted
-search words	-	583	settings.c:800	degree degrees radian radians gradian gradians deg rad unit units
-search words	-	533	settings.c:802	geometry angle angles degree degrees radian radians deg rad
-search words	-	351	settings.c:803	geometry angle unit units degree symbol
-search words	-	508	settings.c:804	geometry length unit units cm mm metre metres inch inches
-search words	-	328	settings.c:805	geometry grid gridlines dots squared
-search words	-	230	settings.c:806	geometry grid spacing gap
-search words	-	217	settings.c:807	geometry axes axis scale
-search words	-	212	settings.c:808	complex imaginary polar
-search words	-	659	settings.c:809	fix sci norm decimal places significant figures sf dp digits rounding round
-search words	-	303	settings.c:810	mixed improper fraction fractions
-search words	-	225	settings.c:811	cancel fraction fractions
-search words	-	211	settings.c:812	pi root roots surd surds
-search words	-	294	settings.c:813	ten times exponent standard form
-search words	-	200	settings.c:814	option numbers badges
-search words	-	123	settings.c:817	gradient dydx
-search words	-	236	settings.c:819	colour color colours colors
-search words	-	218	settings.c:820	line thickness thick thin
-search words	-	107	settings.c:821	view window
-search words	-	154	settings.c:822	connect plot dots
-search words	-	86	settings.c:823	sigma sum
-search words	-	107	settings.c:824	units length
-search words	-	402	settings.c:831	brightness bright brighter dim dimmer screen
-search words	-	330	settings.c:832	sleep turn switch off minutes timeout
-search words	-	298	settings.c:833	dims dim dimming timeout seconds
-search words	-	442	settings.c:834	battery batteries alkaline nimh rechargeable type
-search words	-	179	settings.c:835	csv comma semicolon
-search words	-	203	settings.c:836	csv comma period point
-search words	-	337	settings.c:838	screenshot screen capture bitmap bmp
-search words	-	219	settings.c:840	uk us usa portugal region
-search words	-	214	settings.c:841	name owner organization
-search words	-	338	settings.c:842	factory default defaults clear restore
-search words	-	922	settings.c:844	themes colour colours color colors dark light look appearance oled black night amoled custom personalise
-search words	-	272	settings.c:845	fullscreen border bigger frame
-search words	-	685	settings.c:846	power off poweroff animation animations effect effects screen shutdown boot
-search words	-	550	settings.c:847	speed fast faster slow slower battery saver clock performance
-search words	-	263	settings.c:848	startup autostart launch boot
-search words	-	406	settings.c:849	low battery batteries flat replace alert power
-search words	-	385	settings.c:850	small capital capitals uppercase case alpha
-search words	-	256	settings.c:851	log logs logarithm logarithms
-search words	-	379	settings.c:852	big large integer digits long whole numbers
-search words	-	252	settings.c:853	error errors reason why math
-search words	-	487	settings.c:855	index indices negative fraction fractions tower towers
-search words	-	122	settings.c:857	home icon cell
-search words	-	877	settings.c:859	big bigger larger font size text letters read reading see eyesight vision zoom magnify accessibility
-search words	-	1374	settings.c:861	colour color colours colors blind colourblind colorblind blindness graph graphs red green daltonism deuteranopia protanopia tritanopia lines accessibility
-search words	-	655	settings.c:863	menu animation animate slide transition transitions motion effect effects
-search words	-	347	settings.c:864	menu animations glide gliding highlight
-search words	-	194	settings.c:865	animations transition
-search words	-	777	settings.c:866	startup animation animations transition effect effects boot last screen none off resume
-search words	-	500	settings.c:867	smooth smoother thin thinner line jagged edges antialias
-search words	-	417	settings.c:869	caret smooth typing glide animation animations
-search words	-	396	settings.c:870	cursor caret blinking fade pulse solid typing
-search words	-	456	settings.c:871	cursor caret block outline underline thin bar typing
-search words	-	631	settings.c:872	dim dimmed darken dark darker shadow background grid dots menu popup
-search words	-	551	settings.c:873	exam board aqa edexcel pearson specification gcse 8300 1ma1
-search words	-	400	settings.c:874	copy history redo repeat rerun again work out
-search words	-	315	settings.c:875	subject study studying take ocr mei
-search words	-	493	settings.c:876	repeat keys hold held holding keep typing type keyboard
-search words	-	891	settings.c:877	number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts
-search words	-	62	settings.c:878	cg plus
-search words	-	407	settings.c:895	selftest faulty broken diagnostic diagnostics
-search words	-	379	settings.c:897	student advanced university research tube
-search words	-	405	settings.c:899	giac digits decimal places precision accuracy
-search words	-	403	settings.c:909	conic graphs show v-win view window settings
-search words	-	277	settings.c:909	conic graphs coord coordinates
-search words	-	154	settings.c:910	conic graphs grid
-search words	-	198	settings.c:910	conic graphs axes axis
-search words	-	220	settings.c:910	conic graphs label labels
-search words	-	240	settings.c:911	conic graphs show equation
-search words	-	302	settings.c:911	conic graphs plot line color colour
-search words	-	214	settings.c:912	conic graphs sketch line
-search words	-	202	settings.c:912	conic graphs draw type
-search words	-	270	settings.c:914	dyna graph looping loop repeat
-search words	-	193	settings.c:914	dyna graph locus trail
-search words	-	253	settings.c:914	dyna graph processing speed
-search words	-	386	settings.c:915	dyna graph show v-win view window settings
-search words	-	137	settings.c:915	dyna graph grid
-search words	-	181	settings.c:915	dyna graph axes axis
-search words	-	203	settings.c:916	dyna graph label labels
-search words	-	223	settings.c:916	dyna graph show equation
-search words	-	285	settings.c:916	dyna graph plot line color colour
-search words	-	185	settings.c:917	dyna graph draw type
-search words	-	674	settings.c:919	financial payment point beginning begin end compound interest amortization
-search words	-	339	settings.c:920	financial number of days year 365 360
-search words	-	434	settings.c:920	financial interest paid annual annually semi bond
-search words	-	478	settings.c:922	3d dimensional graph show v-win view window settings
-search words	-	273	settings.c:922	3d dimensional graph axes axis
-search words	-	321	settings.c:922	3d dimensional graph box cube frame
-search words	-	295	settings.c:923	3d dimensional graph label labels
-search words	-	377	settings.c:923	3d dimensional graph plot line color colour
-search words	-	87	settings.c:1030	dark mode
-search words	-	91	settings.c:1030	light mode
-search words	-	94	settings.c:1030	night mode
-search words	-	115	settings.c:1030	initialize all
-search words	-	113	settings.c:1031	cursor shape
+search words	-	583	settings.c:801	degree degrees radian radians gradian gradians deg rad unit units
+search words	-	533	settings.c:803	geometry angle angles degree degrees radian radians deg rad
+search words	-	351	settings.c:804	geometry angle unit units degree symbol
+search words	-	508	settings.c:805	geometry length unit units cm mm metre metres inch inches
+search words	-	328	settings.c:806	geometry grid gridlines dots squared
+search words	-	230	settings.c:807	geometry grid spacing gap
+search words	-	217	settings.c:808	geometry axes axis scale
+search words	-	212	settings.c:809	complex imaginary polar
+search words	-	659	settings.c:810	fix sci norm decimal places significant figures sf dp digits rounding round
+search words	-	303	settings.c:811	mixed improper fraction fractions
+search words	-	225	settings.c:812	cancel fraction fractions
+search words	-	211	settings.c:813	pi root roots surd surds
+search words	-	294	settings.c:814	ten times exponent standard form
+search words	-	200	settings.c:815	option numbers badges
+search words	-	123	settings.c:818	gradient dydx
+search words	-	236	settings.c:820	colour color colours colors
+search words	-	218	settings.c:821	line thickness thick thin
+search words	-	107	settings.c:822	view window
+search words	-	154	settings.c:823	connect plot dots
+search words	-	86	settings.c:824	sigma sum
+search words	-	107	settings.c:825	units length
+search words	-	402	settings.c:832	brightness bright brighter dim dimmer screen
+search words	-	330	settings.c:833	sleep turn switch off minutes timeout
+search words	-	298	settings.c:834	dims dim dimming timeout seconds
+search words	-	442	settings.c:835	battery batteries alkaline nimh rechargeable type
+search words	-	179	settings.c:836	csv comma semicolon
+search words	-	203	settings.c:837	csv comma period point
+search words	-	337	settings.c:839	screenshot screen capture bitmap bmp
+search words	-	219	settings.c:841	uk us usa portugal region
+search words	-	214	settings.c:842	name owner organization
+search words	-	338	settings.c:843	factory default defaults clear restore
+search words	-	922	settings.c:845	themes colour colours color colors dark light look appearance oled black night amoled custom personalise
+search words	-	272	settings.c:846	fullscreen border bigger frame
+search words	-	685	settings.c:847	power off poweroff animation animations effect effects screen shutdown boot
+search words	-	550	settings.c:848	speed fast faster slow slower battery saver clock performance
+search words	-	263	settings.c:849	startup autostart launch boot
+search words	-	406	settings.c:850	low battery batteries flat replace alert power
+search words	-	385	settings.c:851	small capital capitals uppercase case alpha
+search words	-	256	settings.c:852	log logs logarithm logarithms
+search words	-	379	settings.c:853	big large integer digits long whole numbers
+search words	-	252	settings.c:854	error errors reason why math
+search words	-	487	settings.c:856	index indices negative fraction fractions tower towers
+search words	-	122	settings.c:858	home icon cell
+search words	-	877	settings.c:860	big bigger larger font size text letters read reading see eyesight vision zoom magnify accessibility
+search words	-	1374	settings.c:862	colour color colours colors blind colourblind colorblind blindness graph graphs red green daltonism deuteranopia protanopia tritanopia lines accessibility
+search words	-	655	settings.c:864	menu animation animate slide transition transitions motion effect effects
+search words	-	347	settings.c:865	menu animations glide gliding highlight
+search words	-	194	settings.c:866	animations transition
+search words	-	777	settings.c:867	startup animation animations transition effect effects boot last screen none off resume
+search words	-	500	settings.c:868	smooth smoother thin thinner line jagged edges antialias
+search words	-	417	settings.c:870	caret smooth typing glide animation animations
+search words	-	396	settings.c:871	cursor caret blinking fade pulse solid typing
+search words	-	456	settings.c:872	cursor caret block outline underline thin bar typing
+search words	-	631	settings.c:873	dim dimmed darken dark darker shadow background grid dots menu popup
+search words	-	551	settings.c:874	exam board aqa edexcel pearson specification gcse 8300 1ma1
+search words	-	400	settings.c:875	copy history redo repeat rerun again work out
+search words	-	315	settings.c:876	subject study studying take ocr mei
+search words	-	493	settings.c:877	repeat keys hold held holding keep typing type keyboard
+search words	-	891	settings.c:878	number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts
+search words	-	72	settings.c:879	cas icon
+search words	-	62	settings.c:880	cg plus
+search words	-	407	settings.c:897	selftest faulty broken diagnostic diagnostics
+search words	-	379	settings.c:899	student advanced university research tube
+search words	-	405	settings.c:901	giac digits decimal places precision accuracy
+search words	-	403	settings.c:911	conic graphs show v-win view window settings
+search words	-	277	settings.c:911	conic graphs coord coordinates
+search words	-	154	settings.c:912	conic graphs grid
+search words	-	198	settings.c:912	conic graphs axes axis
+search words	-	220	settings.c:912	conic graphs label labels
+search words	-	240	settings.c:913	conic graphs show equation
+search words	-	302	settings.c:913	conic graphs plot line color colour
+search words	-	214	settings.c:914	conic graphs sketch line
+search words	-	202	settings.c:914	conic graphs draw type
+search words	-	270	settings.c:916	dyna graph looping loop repeat
+search words	-	193	settings.c:916	dyna graph locus trail
+search words	-	253	settings.c:916	dyna graph processing speed
+search words	-	386	settings.c:917	dyna graph show v-win view window settings
+search words	-	137	settings.c:917	dyna graph grid
+search words	-	181	settings.c:917	dyna graph axes axis
+search words	-	203	settings.c:918	dyna graph label labels
+search words	-	223	settings.c:918	dyna graph show equation
+search words	-	285	settings.c:918	dyna graph plot line color colour
+search words	-	185	settings.c:919	dyna graph draw type
+search words	-	674	settings.c:921	financial payment point beginning begin end compound interest amortization
+search words	-	339	settings.c:922	financial number of days year 365 360
+search words	-	434	settings.c:922	financial interest paid annual annually semi bond
+search words	-	478	settings.c:924	3d dimensional graph show v-win view window settings
+search words	-	273	settings.c:924	3d dimensional graph axes axis
+search words	-	321	settings.c:924	3d dimensional graph box cube frame
+search words	-	295	settings.c:925	3d dimensional graph label labels
+search words	-	377	settings.c:925	3d dimensional graph plot line color colour
+search words	-	87	settings.c:1032	dark mode
+search words	-	91	settings.c:1032	light mode
+search words	-	94	settings.c:1032	night mode
+search words	-	115	settings.c:1032	initialize all
+search words	-	113	settings.c:1033	cursor shape
 search words	-	316	subject.c:37	maths math mathematics alevel level
 search words	-	341	subject.c:38	further maths mathematics alevel level
 search words	-	99	subject.c:39	biology bio
@@ -18865,6 +19259,7 @@ search words	-	209	x_formula.c:3521	must be between 0 and 1
 search words	-	121	x_formula.c:3521	must be 0 to 1
 search words	-	88	x_mech.c:1653	velocity v
 search words	-	127	x_mech.c:1653	acceleration a
+small print	-	81	cw_menu.c:240	Example: 
 small print	-	65	fin_cards.inc:189 fin_cards.inc:215 fin_cards.inc:444	you pay
 small print	-	63	fin_cards.inc:189 fin_cards.inc:215 fin_cards.inc:444	you get
 small print	-	44	mytheme.c:267	Title
@@ -18880,3 +19275,4 @@ small print	-	246	sysapp.c:784	Installed, and ready to use.
 small print	-	300	sysapp.c:786	Install CG100+ again to repair it.
 status bar	339	95	dblearn.c:413 dblearn.c:573 dblearn.c:685	Unit Circle
 status bar	339	110	dblearn.c:544 dblearn.c:572 dblearn.c:573 +1	Exact Values
+status bar	339	166	doc.c:1127	Move: Up, Down, EXE

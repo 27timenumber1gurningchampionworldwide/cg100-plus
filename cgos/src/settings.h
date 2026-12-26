@@ -158,6 +158,8 @@ enum {
     /* V200MENUNUM: System > CG100+ > Menu Numbers (0 Off, the default; 1 On): the numbers beside the rows of the full-screen menus (os.h,
        menu_nums); Casio's Show Option Numbers is for its pop-up lists alone. + on only. Appended: older files load as Off */
     SI_MENUNUM,
+    /* V210CAS: CAS on HOME (casapp.h): Off is the default. System > CG100+. + on only. Appended */
+    SI_CASHOME,
     SI_COUNT
 };
 
