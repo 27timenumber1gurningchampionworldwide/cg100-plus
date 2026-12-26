@@ -220,6 +220,54 @@ static int const badge_keys[APP_COUNT] = {
     K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
 };
 
+/* V201HOMEKEYS (Sayer, 26 Dec: "the letters only go up to L"): + on, the letters go on in CG100+'s own cells after Casio's (the
+   subjects, CAS, Link) and the add-ins, by place: ALPHA and the letter opens one (M is on the 7, which opens place 7 without it).
+   An add-in's own picture gets no badge */
+static uint8_t const letter_keys[26] = { K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
+    K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0 };
+static int letter_cell(int k)           /* the cell after Casio's that ALPHA and this key open; -1: none */
+{
+    for(int l = 0; l < 26; l++)
+        if(letter_keys[l] == k) return 9 + l >= APPS && 9 + l + solve_n() < CELLS ? 9 + l + solve_n() : -1;
+    return -1;
+}
+/* cell c's badge, drawn as Casio's are (measured: a 12 x 13 box at 72, 7, its corners rounded, a letter of 7 x 9 in it) */
+static void draw_letter(int c, int x, int y, bool selected)
+{
+    static uint8_t const marks[14][9] = {
+        { 0x63, 0x77, 0x7f, 0x7f, 0x6b, 0x63, 0x63, 0x63, 0x63 },   /* M */
+        { 0x63, 0x73, 0x73, 0x7b, 0x6b, 0x6f, 0x67, 0x67, 0x63 },   /* N */
+        { 0x1c, 0x3e, 0x63, 0x63, 0x63, 0x63, 0x63, 0x3e, 0x1c },   /* O */
+        { 0x3e, 0x3f, 0x33, 0x33, 0x3f, 0x3e, 0x30, 0x30, 0x30 },   /* P */
+        { 0x1c, 0x3e, 0x63, 0x63, 0x63, 0x6b, 0x6f, 0x3e, 0x1b },   /* Q */
+        { 0x3e, 0x3f, 0x33, 0x33, 0x3f, 0x3e, 0x36, 0x33, 0x33 },   /* R */
+        { 0x1e, 0x3f, 0x30, 0x38, 0x1e, 0x07, 0x03, 0x3f, 0x3e },   /* S */
+        { 0x3f, 0x3f, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c },   /* T */
+        { 0x63, 0x63, 0x63, 0x63, 0x63, 0x63, 0x63, 0x3e, 0x1c },   /* U */
+        { 0x63, 0x63, 0x63, 0x36, 0x36, 0x36, 0x1c, 0x1c, 0x1c },   /* V */
+        { 0x63, 0x63, 0x63, 0x6b, 0x6b, 0x7f, 0x7f, 0x77, 0x22 },   /* W */
+        { 0x63, 0x63, 0x36, 0x1c, 0x1c, 0x1c, 0x36, 0x63, 0x63 },   /* X */
+        { 0x33, 0x33, 0x33, 0x1e, 0x1e, 0x0c, 0x0c, 0x0c, 0x0c },   /* Y */
+        { 0x3f, 0x3f, 0x03, 0x06, 0x0c, 0x18, 0x30, 0x3f, 0x3f },   /* Z */
+    };
+    int l = c - solve_n() - 9;
+    if(l < 11 || l > 25) return;
+    int bg = selected ? OS_WHITE : OS_BLACK, fg = selected ? OS_BLACK : OS_WHITE;
+    /* a row's solid pixels, and the grey one at each end that is not a whole one (r 2 and 10: at the right end only) */
+    static uint8_t const row[13][2] = { { 2, 8 }, { 1, 9 }, { 0, 10 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 10 },
+        { 1, 9 }, { 2, 8 } };
+    for(int r = 0; r < 13; r++) {
+        int a = x + 72 + row[r][0], b = x + 72 + row[r][1], yy = y + 7 + r;
+        int grey = r == 1 || r == 11 ? (selected ? C_RGB(15, 15, 15) : C_RGB(17, 17, 17)) : selected ? C_RGB(10, 10, 10) : C_RGB(21, 21, 21);
+        drect(a, yy, b, yy, bg);
+        if(row[r][0]) dpixel(a - 1, yy, grey);
+        if(row[r][1] < 11) dpixel(b + 1, yy, grey);
+    }
+    for(int r = 0; r < 9; r++)
+        for(int i = 0; i < 7; i++)
+            if(l == 11 ? (r < 7 ? i == 1 || i == 2 : i > 0 && i < 6) : marks[l - 12][r] >> (6 - i) & 1) dpixel(x + 74 + i, y + 9 + r, fg);
+}
+
 static int sel = 0, scroll = 0;
 
 /* V110DAILY: HOME pressed on HOME (+ on; nothing on the OS) shows "Recent", the apps opened last, the one just
@@ -314,6 +362,18 @@ static void country_check(void)
     shown = country_cur;
 }
 
+static void draw_item(int i, int x, int y)
+{
+    int it = cell_item(i);
+    if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
+    else if(it == LINK_CELL) draw_link(x, y, i == sel);
+    else if(it == CAS_CELL) draw_cas(x, y, i == sel);
+    else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
+    else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
+    else draw_cell(it, x, y, i == sel);
+    if(it < 0 && it != SOLVE_CELL) draw_letter(i, x, y, i == sel);
+}
+
 static void draw_screen(void)
 {
     theme_blend_tidy();         /* V200SMOOTH */
@@ -330,13 +390,7 @@ static void draw_screen(void)
         int col = i % COLS, row = i / COLS - scroll;
         int x = FR_X + CELL_W * col + FR_DR * col / (COLS - 1);
         int y = FR_Y + 24 + CELL_H * row + FR_DB * row / (ROWS - 1);
-        int it = cell_item(i);
-        if(it == SOLVE_CELL) { draw_solve(x, y, i == sel); continue; }
-        if(it == LINK_CELL) { draw_link(x, y, i == sel); continue; }
-        if(it == CAS_CELL) { draw_cas(x, y, i == sel); continue; }
-        if(IS_SUBJ(it)) { draw_subject(it - SUBJ_CELL, x, y, i == sel); continue; }
-        if(it >= APP_COUNT) { draw_addin(it - APP_COUNT, x, y, i == sel); continue; }
-        draw_cell(it, x, y, i == sel);
+        draw_item(i, x, y);
     }
 
     /* Track 190 rows from y = 24; the thumb covers the visible share. */
@@ -364,13 +418,7 @@ static void cells(int was)
         int i = n ? sel : was, col = i % COLS, row = i / COLS - scroll;
         int x = FR_X + CELL_W * col + FR_DR * col / (COLS - 1);
         int y = FR_Y + 24 + CELL_H * row + FR_DB * row / (ROWS - 1);
-        int it = cell_item(i);
-        if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
-        else if(it == LINK_CELL) draw_link(x, y, i == sel);
-        else if(it == CAS_CELL) draw_cas(x, y, i == sel);
-        else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
-        else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
-        else draw_cell(it, x, y, i == sel);
+        draw_item(i, x, y);
     }
     dupdate();
 }
@@ -508,6 +556,7 @@ static int home_pick(void)
     keep_visible();
     hs_files_forget();          /* V110SEARCH: after an app, the search reads My files again */
     link_watch(true);
+    bool alpha = false;         /* ALPHA was the last key */
     while(1) {
         cas_free();
         if(set_full_waits && !cg_screen_on()) { link_full_back(); was = -1; }      /* V200CASIOLINK */
@@ -532,6 +581,20 @@ static int home_pick(void)
             if(python_leave(draw_screen)) link_box(draw_screen);
             was = -1;
             continue;
+        }
+        if(k == K_ALPHA && os_extras) { alpha = !alpha; was = sel; continue; }
+        if(alpha) {                 /* V201HOMEKEYS: as OK on that cell */
+            int c = letter_cell(k);
+            alpha = false;
+            if(c >= 0) {
+                sel = c;
+                keep_visible();
+                draw();
+                k = K_OK;
+            }
+            /* (a letter no cell has: nothing opens; A to L are Casio's cells, with ALPHA or without) */
+            else for(int l = 12; l < 26; l++) if(letter_keys[l] == k) k = K_ALPHA;
+            if(k == K_ALPHA) { was = sel; continue; }
         }
         if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
             if(python_leave(draw_screen)) link_run(-1);
