@@ -30,6 +30,7 @@ if not os.path.exists(SIMG):
     print('v210castest: no %s (cgos/sim/build.sh with SIM_GIAC and libgiac-dev)' % SIMG)
     print('passed 0 of 1')
     sys.exit(1)
+sys.path.append(os.path.expanduser('~/dev/cg100/venv/lib/python3.12/site-packages'))     # (SymPy, where the system's Python has none)
 import mpmath as mp
 import sympy as sp
 
@@ -167,7 +168,7 @@ SUMS = {'Algebra': [
     ("desolve(y''+2y'+y=0,x,y)", DE, (lambda f: f.diff(x, 2) + 2 * f.diff(x) + f, 2)), ("desolve(y'+y=x)", DE, (lambda f: f.diff(x) + f - x, 1)), ("desolve(y'''=y,x,y)", DE, (lambda f: f.diff(x, 3) - f, 3)),
     ('rsolve(u(n+1)=3u(n)+n,u(n),u(0)=1)', V, (5 * 3**n - 2 * n - 1) / 4), ('rsolve(u(n+1)=2u(n),u(n),u(0)=3)', V, 3 * 2**n)],
   'Transforms': [
-    ('laplace(t^2exp(-at),t,s)', V, 2 / (s + a)**3), ('laplace(sin(at),t,s)', V, a / (s**2 + a**2)), ('laplace(sqrt(t),t,s)', V, sp.sqrt(pi) / 2 / s**sp.Rational(3, 2)), ('laplace(Heaviside(t-2),t,s)', V, sp.exp(-2 * s) / s), ('laplace(1,t,s)', V, 1 / s),
+    ('laplace(t^2exp(-at),t,s)', V, 2 / (s + a)**3), ('laplace(sin(at),t,s)', V, a / (s**2 + a**2)), ('laplace(sqrt(t),t,s)', V, sp.sqrt(pi) / 2 / s**sp.Rational(3, 2)), ('laplace(Heaviside(t-2),t,s)', V, sp.exp(-2 * s) / s), ('laplace(1,t,s)', V, 1 / s), ('laplace(exp(12t),t,s)', V, 1 / (s - 12)), ('laplace(t^5,t,s)', V, 120 / s**6), ('laplace(exp(2t)cos(5t),t,s)', V, (s - 2) / ((s - 2)**2 + 25)), ('laplace(cosh(3t),t,s)', V, s / (s**2 - 9)),
     ('ilaplace(1/(s^2+2s+5),s,t)', V, sp.exp(-t) * sp.sin(2 * t) / 2), ('ilaplace(1/s^3,s,t)', V, t**2 / 2), ('ilaplace(s/((s+1)(s^2+4)),s,t)', V, sp.cos(2 * t) / 5 + 2 * sp.sin(2 * t) / 5 - sp.exp(-t) / 5), ('ilaplace(exp(-2s)/s,s,t)', V, sp.Heaviside(t - 2)),
     ('fourier(exp(-t^2),t,w)', V, sp.sqrt(pi) * sp.exp(-w**2 / 4)), ('fourier(exp(-at^2),t,w)', V, sp.sqrt(pi / a) * sp.exp(-w**2 / 4 / a)),
     ('fseries(x^2,x,-pi,pi,3)', V, pi**2 / 3 - 4 * sp.cos(x) + sp.cos(2 * x) - 4 * sp.cos(3 * x) / 9), ('fseries(x,x,-pi,pi,2)', V, 2 * sp.sin(x) - sp.sin(2 * x)), ('fseries(abs(x),x,-pi,pi,3)', V, pi / 2 - 4 * sp.cos(x) / pi - 4 * sp.cos(3 * x) / 9 / pi),
@@ -185,7 +186,7 @@ NONE = [('integrate(1/x,x,-1,1)', 'diverges'), ('integrate(1/x,x,1,inf)', 'diver
     ('integrate(1/(1+cos(x)),x,0,2pi)', 'diverges'), ('integrate(sin(x),x,0,inf)', 'No answer'), ('integrate(exp(-ax),x,0,inf)', 'Assume'), ('integrate(x^x,x)', 'No exact integral'),
     ('limit(abs(x)/x,x,0)', '-1 below, 1 above'), ('limit(1/x,x,0)', 'below'), ('limit(sin(1/x),x,0)', 'swinging'), ('limit(sin(x),x,inf)', 'swinging'), ('limit(tan(x),x,pi/2)', 'No limit'), ('limit(1/(1+exp(1/x)),x,0)', '1 below, 0 above'),
     ('sum(1/k,k,1,inf)', 'diverges'), ('sum((-1)^k,k,0,inf)', 'diverges'), ('sum(sin(k),k,1,inf)', 'diverges'), ('1/0', 'Undefined'), ('0/0', 'Undefined'), ('inf-inf', 'Undefined'), ('subst(1/x,x=0)', 'Undefined'), ('inverse([[1,2],[2,4]])', 'determinant is 0'),
-    ('diagonalise([[2,1],[0,2]])', "can't be diagonalised"), ('invmod(2,4)', 'share a factor'), ('laplace(exp(t^2),t,s)', 'No '), ('laplace(1/t,t,s)', 'No '), ('solve(ax>b,x)', 'one letter'), ("desolve(y'=sin(xy),x,y)", 'No solution')]
+    ('diagonalise([[2,1],[0,2]])', "can't be diagonalised"), ('invmod(2,4)', 'share a factor'), ('laplace(exp(t^2),t,s)', 'No '), ('laplace(1/t,t,s)', 'No '), ('laplace(exp(t^2/9),t,s)', 'No '), ('laplace(exp(t^2/50),t,s)', 'No '), ('fourier(exp(t),t,w)', 'No '), ('solve(ax>b,x)', 'one letter'), ("desolve(y'=sin(xy),x,y)", 'No solution')]
 
 
 def shown_no(e): return e[0] != 'OK' and e[1] or ''

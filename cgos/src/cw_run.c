@@ -59,7 +59,6 @@ static wx row_of(int op, int n, ...)
 uint8_t cw_assumed[WS_LETTERS];
 bool cw_told;
 static uint32_t told_at;
-static bool first_;                         /* the first question of a line */
 static bool trig_all, cplx_all;             /* giac was told to give every angle, to go into C: put back */
 
 static int raw(char const *t)
@@ -72,22 +71,17 @@ static int raw(char const *t)
     return r;
 }
 /* giac keeps what it assumed on the way (x > 0 after an integral from 0 or from -inf), and an answer would hang on what was asked before
-   it. purge() doesn't always find it: its table is kept by the address of a name that may be gone. So after a question that can leave
-   something the letters get new names (w_fresh), and what is assumed is told about those. */
+   it. purge() doesn't always find it, and other names don't help: its table is kept by the address of a name, and a new name can get the
+   address of one that is gone. So after a question that can leave something giac starts again, which takes it 4 ms; as at every line,
+   for Calculate asks it too. */
 static bool soiled;
 static void tell(void)
 {
     char t[48];
-    bool again = !cw_told || told_at != giac_starts();
-    if(again) {
-        if(raw("all_trig_solutions:=0")) return;
-        trig_all = cplx_all = false;
-    }
-    if(again || first_) raw("complex_mode:=0");
-    first_ = false;
-    if(!again && !soiled) return;
+    if(cw_told && !soiled && told_at == giac_starts()) return;
+    giac_close();
     soiled = false;
-    w_fresh = ++giac_names;
+    if(raw(trig_all ? "all_trig_solutions:=1" : "all_trig_solutions:=0") || raw(cplx_all ? "complex_mode:=1" : "complex_mode:=0")) return;
     for(int i = 0; i < WS_LETTERS; i++) {
         if(!cw_assumed[i]) continue;
         static char const *const how[] = { "", ">0", "<0", ">=0" };
@@ -97,7 +91,6 @@ static void tell(void)
         else snprintf(t, sizeof t, "assume(%s%s)", l, how[cw_assumed[i]]);
         raw(t);
     }
-    w_fresh = 0;
     cw_told = true;
     told_at = giac_starts();
 }
@@ -111,9 +104,8 @@ static bool all_angles(bool on)
 static void into_c(bool on) { if(on != cplx_all && !raw(on ? "complex_mode:=1" : "complex_mode:=0")) cplx_all = on; }
 void cw_leave(void)
 {
-    if((!trig_all && !cplx_all) || !giac_on()) return;
-    if(trig_all) all_angles(false);
-    into_c(false);
+    if(cw_told) giac_close();
+    cw_told = false;
 }
 /* y(x), a function nobody defined: Calculate would read y times x */
 static bool own_name(wx a)
@@ -169,9 +161,7 @@ static wx ask(wx call)
     if(dead() || !call) { asked = GIAC_BREAK; return 0; }
     if(!giac_on()) return ask_own(call);
     tell();
-    w_fresh = giac_names;
     int long_ = w_giac(call, in_, IN);
-    w_fresh = 0;
     if(long_ < 0) { no(CW_LONG, NULL); asked = GIAC_LONG; return 0; }
     static char const tidy_ones[] = " simplify expand diff factor normal evalf subst det tcollect texpand partfrac ";
     { char t[24]; snprintf(t, sizeof t, " %.20s ", w_name(call)); if(wn[call].op != W_CALL || !strstr(tidy_ones, t)) soiled = true; }
@@ -183,7 +173,7 @@ static wx ask(wx call)
     if(only_shorter && (asked == GIAC_MEMORY || asked == GIAC_LONG)) return 0;
     if(asked == GIAC_MEMORY) { no(CW_MEMORY, NULL); return 0; }
     if(asked == GIAC_LONG) { no(CW_SLOW, NULL); return 0; }
-    if(asked) { raw("complex_mode:=0"); return 0; }     /* (an error can leave it in C) */
+    if(asked) { soiled = true; return 0; }  /* (an error can leave it in C) */
     wx a = w_read(out_);
     if(!a && !cw_full) asked = GIAC_MATH;
     return a;
@@ -1574,15 +1564,58 @@ static int other_letter(wx c, int i, int usual, wx f, int v)
 }
 static wx kernel(wx f, int s, int t) { return w_new(W_MUL, 0, w_copy(f), w_new(W_POW, 0, w_sym(WS_E), w_new(W_NEG, 0, w_new(W_MUL, 0, w_sym(s), w_sym(t)), 0))); }
 /* f(t) against its transform G(s), added up at a few s. 1 fits, 0 doesn't, -1 can't be told */
+/* for what is smooth from a to b, in 200 places instead of thousands: two ways of cutting it have to agree */
+static bool smooth(wx f, int v, double a, double b, double *val)
+{
+    static double const at8[4] = { .1834346424956498, .5255324099163290, .7966664774136267, .9602898564975363 },
+                        w8[4] = { .3626837833783620, .3137066458778873, .2223810344533745, .1012285362903763 };
+    double sum[2] = { 0, 0 }, y;
+    F = f; V = v;
+    for(int k = 0; k < 2; k++) {
+        int const n = k ? 15 : 10;
+        double const half = (b - a) / 2 / n;
+        for(int i = 0; i < n; i++) for(int j = 0; j < 8; j++) {
+            if(!at(a + half * (2 * i + 1 + (j & 1 ? at8[j / 2] : -at8[j / 2])), &y)) return false;
+            sum[k] += w8[j / 2] * half * y;
+        }
+        if(work_stop()) return false;
+    }
+    *val = sum[1];
+    return fabs(sum[1] - sum[0]) < 1e-9 * (fabs(sum[1]) + 1e-3);
+}
+/* over the whole line, for what is gone soon on both sides; it may have a corner at 0 */
+static bool smooth_line(wx f, int v, double *val)
+{
+    double y, l = 6, a, b;
+    F = f; V = v;
+    for(int far = 0; far < 3; l *= 2) {
+        far = 0;
+        for(int i = 0; i < 3; i++) far += at(l * (1 + .13 * i), &y) && fabs(y) < 1e-9 && at(-l * (1 + .13 * i), &y) && fabs(y) < 1e-9;
+        if(l > 40) return false;
+    }
+    l /= 2;
+    if(!smooth(f, v, -l, 0, &a) || !smooth(f, v, 0, l, &b)) return false;
+    *val = a + b;
+    return true;
+}
 static int laplace_fits(wx f, int t, wx G, int s)
 {
+    /* e^(t^2) and its like outgrow every e^(s t), however late: what they have is a formula, but no integral */
+    double r[2] = { 0, 0 }, u;
+    seed = 600; letters_at(1);
+    F = f; V = t;
+    for(int i = 0; i < 4; i++) r[i / 2] = fmax(r[i / 2], !at((i / 2 ? 25 : 7) * (1 + .04 * (i & 1)), &u) ? i / 2 ? 1e3 : 0 : log(fmax(fabs(u), 1)) / (i / 2 ? 25 : 7));
+    if(r[1] > 1.5 * r[0] + .2) return 0;
     wx k = kernel(f, s, t);
     int good = 0, never = 0;
     for(int i = 0; i < 5 && good < 2; i++) {
         double at_ = i == 0 ? 3.3 : i == 1 ? 4.7 : i == 2 ? 7.1 : i == 3 ? 2.6 : 11.9, want, got, size;
         seed = 600 + (uint32_t)i; letters_at(1);
         cw_env[s].re = at_;
-        int q = quad(k, t, 0, INFINITY, &want);
+        double far = 36 / at_, y;
+        F = k; V = t;                           /* (e^(t^2) looks small for a while) */
+        bool gone = at(2 * far, &y) && fabs(y) < 1e-12 && at(5 * far, &y) && fabs(y) < 1e-12 && at(2000 * far, &y) && fabs(y) < 1e-12;
+        int q = gone && smooth(k, t, 0, far, &want) ? Q_OK : quad(k, t, 0, INFINITY, &want);
         if(q != Q_OK) { if(dead()) return -1; never += q == Q_DIVERGES; continue; }
         cw_env[s].re = at_;
         got = w_term(G, &size);
@@ -1601,6 +1634,13 @@ static wx run_laplace(wx c, bool back)
     if(v < 0) return R->err ? 0 : math("Say which letter: ,t,s) at the end");
     int s = other_letter(c, 2, back ? 19 : 18, f, v);
     if(s < 0) return 0;
+    if(!back && giac_on() && !cw_assumed[s]) {      /* (it guesses otherwise whether e^(-s t) goes away, now one way, now the other) */
+        char l[16], t[32];
+        tell();
+        w_giac(w_sym(s), l, sizeof l);
+        snprintf(t, sizeof t, "assume(%s>0)", l);
+        raw(t);
+    }
     wx r = ask3(back ? "ilaplace" : "laplace", f, w_sym(v), w_sym(s));
     if(R->err) return 0;
     if(!back && (!r || isnum(r, 0) || w_has_call(r, "limit") || w_has_call(r, "integrate"))) {      /* a power of t: its formula */
@@ -1685,7 +1725,7 @@ static wx run_fourier(wx c)
         double re, im;
         cz g;
         seed = 800 + (uint32_t)i; letters_at(0);
-        if(quad(cosine, v, -INFINITY, INFINITY, &re) != Q_OK || quad(sine, v, -INFINITY, INFINITY, &im) != Q_OK) { if(dead()) return 0; continue; }
+        if((!smooth_line(cosine, v, &re) && quad(cosine, v, -INFINITY, INFINITY, &re) != Q_OK) || (!smooth_line(sine, v, &im) && quad(sine, v, -INFINITY, INFINITY, &im) != Q_OK)) { if(dead()) return 0; continue; }
         if(!w_eval(r, &g)) continue;
         if(hypot(g.re - re, g.im + im) > 2e-6 * (1 + hypot(re, im))) return math("No answer that passed CG100+'s check");
         good++;
@@ -1703,7 +1743,13 @@ static wx run_fseries(wx c)
     if(!f || !a || !b || (n && (!w_real(n, &k) || k != floor(k) || k < 1 || k > 8))) return math("fseries(sum,letter,from,to,1 to 8)");
     wx T = nicer(minus(b, a)), sum = w_new(W_ADD, 0, 0, 0);
     if(!T) return 0;
-    wx mid = run_definite(f, v, a, b);
+    /* round 0 an even one has no sines, an odd one nothing else */
+    int side = 0;
+    if(same(a, w_new(W_NEG, 0, w_copy(b), 0)) == SAME) {
+        wx g = w_put(f, v, w_new(W_NEG, 0, w_sym(v), 0));
+        side = same(f, g) == SAME ? 1 : same(w_new(W_NEG, 0, w_copy(f), 0), g) == SAME ? 2 : 0;
+    }
+    wx mid = side == 2 ? w_int(0) : run_definite(f, v, a, b);
     if(!mid) return 0;
     mid = nicer(w_new(W_DIV, 0, mid, w_copy(T)));
     if(!mid) return 0;
@@ -1712,6 +1758,7 @@ static wx run_fseries(wx c)
         wx ang = nicer(w_new(W_DIV, 0, w_new(W_MUL, 0, w_new(W_MUL, 0, w_int(2 * i), w_sym(WS_PI)), w_sym(v)), w_copy(T)));
         if(!ang) return 0;
         for(int s = 0; s < 2; s++) {
+            if(side == (s ? 1 : 2)) continue;
             wx t = w_call(s ? "sin" : "cos", w_copy(ang)), q = run_definite(w_new(W_MUL, 0, w_copy(f), w_copy(t)), v, a, b);
             if(!q) return 0;
             q = nicer(w_new(W_DIV, 0, w_new(W_MUL, 0, w_int(2), q), w_copy(T)));
@@ -2386,7 +2433,7 @@ void cw_work(wx a, expr_t const *typed, cw_out_t *r)
     memset(r, 0, sizeof *r);
     R = r;
     own_used = false;
-    first_ = true;
+    trig_all = cplx_all = false;
     in_ = part_malloc(IN + OUT);
     if(!in_) { r->err = CW_MEMORY; return; }
     out_ = in_ + IN;

@@ -49,7 +49,6 @@ wx w_put(wx a, int sym, wx with);           /* a copy of a with the letter repla
 #define W_KIDS(k, a) for(wx k = wn[a].kid; k; k = wn[k].next)
 
 /*--- text ---*/
-extern int w_fresh;                         /* above 0: w_giac() writes the letters with this behind them */
 int w_giac(wx a, char *out, int size);      /* in giac's syntax; -1: it doesn't fit */
 int w_cas(wx a, char *out, int size);       /* in Calculate's (cas_line) */
 wx w_read(char const *t);                   /* giac's text; 0: it can't be read */

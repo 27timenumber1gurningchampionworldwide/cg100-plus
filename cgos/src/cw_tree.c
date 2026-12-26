@@ -129,9 +129,7 @@ static void ch(char c) { if(tn + 1 < tsize) { to[tn++] = c; to[tn] = 0; } else t
 static void put(char const *s) { while(*s) ch(*s++); }
 
 /* Letters have names of their own in giac ("vva"): its own D, E, I ... are other things, and what Calculate asks it uses others again.
-   (No _ in them: laplace() can't have it.) w_fresh: "vvak7": a name nothing was ever assumed about (cw_run.c). */
-int w_fresh;
-static void fresh(void) { char t[14]; if(w_fresh) { snprintf(t, sizeof t, "k%d", w_fresh); put(t); } }
+   (No _ in them: laplace() can't have it.) */
 static void sym_out(int s)
 {
     if(for_cas) {
@@ -139,9 +137,9 @@ static void sym_out(int s)
         put(s == WS_X ? "x" : s == WS_THETA ? "theta" : s == WS_R ? "r" : s == WS_PI ? "pi" : s == WS_E ? "e" : s == WS_I ? "i" : s == WS_INF ? "inf" : "?");
         return;
     }
-    if(s < 26) { put("vv"); ch((char)('a' + s)); fresh(); return; }
+    if(s < 26) { put("vv"); ch((char)('a' + s)); return; }
     static char const *const names[WS_C0 - 26] = { "vvxx", "vvtt", "vvrr", "pi", "exp(1)", "i", "inf", "undef", "undef", "true", "false" };
-    if(s < WS_C0) { put(names[s - 26]); if(s < 29) fresh(); return; }
+    if(s < WS_C0) { put(names[s - 26]); return; }
     put(s < WS_N0 ? "vvq" : "vvm");                 /* (not c_0: giac would take it for the next of its own) */
     ch((char)('0' + (s < WS_N0 ? s - WS_C0 : s - WS_N0)));
 }
@@ -204,7 +202,7 @@ static void out(wx a)
         }
         else if(!for_cas && !strcmp(n, "logb") && b) { put("(ln("); out(b); put(")/ln("); out(k); put("))"); }
         else if(for_cas && !strcmp(n, "log10")) { put("log("); out(k); ch(')'); }
-        else { if(!for_cas && !n[1]) { put("vv"); ch((char)(n[0] | 32)); fresh(); } else put(n); ch('('); row(a, ","); ch(')'); }
+        else { if(!for_cas && !n[1]) { put("vv"); ch((char)(n[0] | 32)); } else put(n); ch('('); row(a, ","); ch(')'); }
         break; }
     }
 }
@@ -299,11 +297,6 @@ static wx r_atom(void)
         int n = 0;
         while(az(*P) || dig(*P) || *P == '_') { if(n > 30) { bad = true; return 0; } t[n++] = *P++; }
         t[n] = 0;
-        if(n > 4 && t[0] == 'v' && t[1] == 'v' && dig(t[n - 1])) {      /* vvak7 is vva */
-            int k = n - 1;
-            while(dig(t[k])) k--;
-            if(k > 2 && t[k] == 'k') t[n = k] = 0;
-        }
         int s = name_sym(t), dash = 0;
         if(s >= 0) while(*P == '\'') { dash++; P++; }
         if(dash) { wx a = w_new(W_DASH, s, eat("(") ? r_args(")") : 0, 0); if(a) wn[a].val = (uint16_t)dash; return a; }
@@ -311,7 +304,7 @@ static wx r_atom(void)
         if(eat("(")) {
             wx a = r_args(")");
             if(s >= 0) { char u[2] = { (char)('A' + s), 0 }; if(s >= 26) { bad = true; return 0; } return w_call(u, a); }
-            if(!strcmp(t, "exp") && a && !wn[a].next) return w_new(W_POW, 0, w_sym(WS_E), a);
+            if(!strcmp(t, "exp") && a && !wn[a].next) return wn[a].op == W_NUM && w_same(a, w_int(1)) ? w_sym(WS_E) : w_new(W_POW, 0, w_sym(WS_E), a);
             return w_call(t, a);
         }
         if(s >= 0) return w_sym(s);

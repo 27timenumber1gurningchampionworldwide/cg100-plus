@@ -136,7 +136,7 @@
   },
   "CGCAS.CGP": {
    "title": "CAS",
-   "about": "The CAS app: a worksheet for exact maths with letters. With giac (CGGIAC.CGP) all of it, without it what Calculate can do",
+   "about": "CAS pages: sums with letters by task, exact answers, Show Working. More with CGGIAC.CGP",
    "default": false,
    "required": false,
    "needs": [

@@ -6,7 +6,6 @@
 #include "parts.h"
 #include "os.h"
 #include <string.h>
-uint16_t giac_names;
 
 #if !defined M2_HOST && defined CG_COLD
 #include "cg.h"
@@ -315,15 +314,19 @@ int giac_state(void)
 #else       /* the simulator: giac is linked into it (sim-giac, CG_GIAC) or it is not there. SIM_NOPART=giac: not there, as parts.c's others */
 void giac_new_files(void) { }
 void giac_halt(void) { }
-uint32_t giac_starts(void) { return 1; }
 #if defined CG_GIAC && CG_GIAC
 bool giac_used(void) { return true; }
 #include "giac_cg.h"
+static uint32_t starts;
+static bool started;
+uint32_t giac_starts(void) { return starts; }
+void giac_close(void) { extern void giac_cg_again(void); if(started) giac_cg_again(); started = false; }
 bool giac_on(void) { return part_open_(NULL, "giac") == PART_OK; }
 int giac_state(void) { return part_open_(NULL, "giac"); }
 int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
 {
     if(!giac_on()) return GIAC_ABSENT;
+    if(!started) { started = true; starts++; }
     if(digits) giac_cg_digits(digits);
     giac_cg_limit_ms(ms);
     int r = giac_cg_eval(in, out, size, 0);
@@ -331,6 +334,8 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
     return r;
 }
 #else
+uint32_t giac_starts(void) { return 0; }
+void giac_close(void) { }
 bool giac_used(void) { return false; }
 bool giac_on(void) { return false; }
 int giac_state(void) { int why = part_open_(NULL, "giac"); return why ? why : PART_MISSING; }

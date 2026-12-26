@@ -26,6 +26,8 @@ extern "C" int giac_cg_init(void)
     }
     return 1;
 }
+// giac as it starts on the calculator, nothing left of what it was asked
+extern "C" void giac_cg_again(void) { delete ctx; ctx = NULL; }
 extern "C" void giac_cg_limit_ms(unsigned ms) { lim_ms = ms; }
 
 // V210CAS: the limit, in time of this process so that a busy PC doesn't change an answer: a sixth of what the calculator is given.

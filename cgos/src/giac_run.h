@@ -18,7 +18,6 @@ void giac_halt(void);
 bool giac_used(void);                       /* it was asked since CG100+ started (the error log) */
 uint32_t giac_starts(void);                 /* V210CAS: how often it was started: another number, and what it was told is forgotten */
 
-extern uint16_t giac_names;                 /* V210CAS: how many sets of new letters it was given (cw_run.c). Here, as giac may outlive the part that asks */
 
 /* for parts.c */
 uint32_t giac_held(void);                   /* the bytes of the heap it has now */
