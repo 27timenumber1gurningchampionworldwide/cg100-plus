@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2386 2386
+latetest 2390 2390
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -217,6 +217,7 @@ noparttest 99 99
 v200cstest 1933 1933
 latecalltest 22 22
 partscachetest 53 53
+v201cachetest 8 8
 v200powertest 181 181
 v200crashtest 71 71
 v200kinfixtest 140 140
@@ -233,8 +234,8 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 94 94
-v200carettest 327 327
+groupstest 95 95
+v200carettest 331 331
 v200caretemutest 14 14
 v200dimtest 1520 1520
 menunumtest 608 608
@@ -286,3 +287,4 @@ v200subjsearchtest 287 287
 v210formstest 7434 7434
 v210showtest 530 530
 v210showemu 56 56
+v201homekeystest 25 25
