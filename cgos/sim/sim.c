@@ -2157,6 +2157,23 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 1 && !strcmp(argv[1], "--check")) {            /* V210CHECK: each line of stdin: line 1 | line 2 | step | from | to | deg; one line out: verdict, slip, why */
+#include "chk.h"
+        char line[900];
+        while(fgets(line, sizeof line, stdin)) {
+            char *f[6] = { "", "", "0", "", "", "" };
+            line[strcspn(line, "\n")] = 0;
+            int n = 0;
+            for(char *p = line; p && n < 6; n++) { f[n] = p; p = strchr(p, '|'); if(p) *p++ = 0; }
+            ev_angle = !strcmp(f[5], "deg") ? ANGLE_DEG : ANGLE_RAD;
+            chk_t r;
+            chk_lines(f[0], f[1], atoi(f[2]), f[3], f[4], &r);
+            printf("%d %d", r.verdict, r.slip);
+            for(int i = 0; i < r.n; i++) printf("|%s", r.t[i]);
+            printf("\n");
+        }
+        return 0;
+    }
     if(argc > 4 && !strcmp(argv[1], "--cimg")) {             /* V101FILES: a picture file decoded */
         int cudb_cimg_file(char const *path, int w, int h);
         return cudb_cimg_file(argv[2], atoi(argv[3]), atoi(argv[4]));

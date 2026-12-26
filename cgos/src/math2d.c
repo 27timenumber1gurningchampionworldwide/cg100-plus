@@ -1835,6 +1835,7 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
         { 0x10, "<=" }, { 0x11, "<>" }, { 0x12, ">=" },      /* WA1: not-equal "<>": "3! = 4" is "3!=4" */
         { 0x9C, "`dg" }, { 0xAC, "`rd" }, { 0xBC, "`gr" },          /* CX1: the angle marks (fn_cplx.c) */
         { 0xBB, "/" },                       /* the linear fraction mark (matrix_ui.c) */
+        { 0xE5BE, "`pm" },                   /* V210CHECK: x=±3 (chk.c); a Syntax ERROR to everything else, as "?" was */
         /* typed from the Catalog */
         { 0xB5, "10" }, { 0xE5B1, "nPr" }, { 0x1C, "nCr" },
     };
