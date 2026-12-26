@@ -4,7 +4,7 @@
 - Search for "binomial probability" and choose Show Me: the calculator presses the keys itself, slowly, on the real screens, with a picture of each key. Then "Your Turn": the same with your keys.
 - Ten lessons on CASIO's own screens, and an example for each of the 166 question types.
 - A lesson is a text file. How to write one: [LESSONS.md](../LESSONS.md). Every build plays all 176 and stops if one doesn't get to its answer.
-- For release 2.1. The core is 14 KB larger, and the new part CGSHOW.CGP is 19 KB. **The installer must send that part.**
+- For release 2.1. The core is 8 KB larger, and the new part CGSHOW.CGP is 19 KB. **The installer must send that part.**
 - **Full run not done, waits for 2.0.0.** The suites of what changed ran by name: the last section.
 
 ![](../shots/v210show/amber.png)
@@ -84,12 +84,13 @@ The texts are lines in `cgos/lang/`, in the form v200langtext made, which is on 
 
 ## Tests and notes
 
-- After the last merge of main, by name, all at their baseline: v210showtest 530, v210showemu 56, v200selftest 420, v200selftestemu 94, latetest 2081, partstest 299, searchtest 692, homesearchtest 48, v200subjsearchtest 287, opt1test 406,
-  noparttest 96, v200langtest 9797, themetest 1163, v1solvetest 127, v110searchtest 368, solveidtest 132, v200uxsearchtest 21, v200uxtasktest 100, crithomefixtest 233, v200stoptest 314, v103powertest 43, v101crashtest 54, groupstest 86, boot1test 63, boot2test 72, batlogtest 105, gcseboardtest 284, lettertest 3806, v110merge2test 56, v110polishtest 1919, pwr1test 130, clk1test 84,
-  v1smalltest 47, v200animtest 204, v200snaptest 52, sizetest 4.
+- On the last merge of main, by name, all at their baseline: v210showtest 530, v210showemu 56, v200langtest 9798, v200langtexttest 161, latetest 2081, partstest 314, searchtest 692, homesearchtest 48, gcseboardtest 284,
+  v200selftest 420, v200selftestemu 94, sizetest 4, noparttest 96, opt1test 406, batlogtest 105, boot1test 63, v103powertest 43, v200subjsearchtest 287, crithomefixtest 233, v110searchtest 368, v200uxtasktest 100, v101crashtest 54,
+  v200stoptest 314, partscachetest 53.
+- On the merge before it, not again since: themetest, v1solvetest, solveidtest, v200uxsearchtest, groupstest, lettertest, boot2test, pwr1test, clk1test, v110merge2test, v110polishtest, v1smalltest, v200animtest, v200snaptest.
 - `boot1test` reads `main.c`'s text for one check. That line now asks "the self-test or a lesson", so the check allows both ways to write it.
 - All four builds are made without errors. The other suites have not run on this branch.
-- `sizes.txt` was raised. 
+- `sizes.txt` was raised: main itself was above it already.
 - Inbox note of 26 December, 16:15, no full runs before 2.0.0: done so.
 - Real calculator: six lines in the maintainer's list. The first is whether the speed can be followed on the real screen.
 - Other repos: no branches.
