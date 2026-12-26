@@ -1,6 +1,7 @@
 /* CG100+ (V210DE): Slope Field: the numerical methods of A-level Further Maths as a table (de.h): Euler, improved Euler, the
    midpoint formula, Runge-Kutta 4, and the second derivative formula for a second order equation. A step the user chooses,
-   beside each value the exact one and the error where there is an exact solution, and OK on a row shows how it was got. */
+   beside each value the exact one and the error where there is an exact solution. OK on a row opens Solve a Question's Euler's Method with
+   all of it filled in, up to that row: the Working is there. */
 #include "de.h"
 #include "catalog.h"
 #include "conic.h"
@@ -10,6 +11,9 @@
 #include "os.h"
 #include "osfont.h"
 #include "theme.h"
+#include "vars.h"
+#include "x_eqx.h"
+#include "x_solve.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -18,7 +22,6 @@
 
 #define MAX 400
 #define ROWS 5
-#define TIMES "\xA9"
 
 int de_method_on;
 double de_h = 0.1;
@@ -87,106 +90,43 @@ static void draw(void)
     eq_bar(LIST_SB_X - 1, a0, LIST_SB_X + 1, a1, OS_BLACK);
 }
 
-//--- the Working of one row ------------------------------------------------------------------
+//--- the Working of one row: Solve a Question's "Euler's Method" has it --------------------
 
-static expr_t *wrows[12];
-static int nw;
-static void line(char const *t)
+/* the letters' values in their places: that form reads x, Y and D only */
+static void put_values(expr_t *e, uint32_t letters)
 {
-    expr_t *e = nw < 12 ? m2_new(NULL, 0, false) : NULL;
-    if(!e) return;
-    cursor_t c = { e, 0 };
-    m2_insert_string(&c, t);
-    wrows[nw++] = e;
+    for(int i = 0; i < e->n; i++) {
+        item_t *it = &e->it[i];
+        expr_t *sub[4] = { it->a, it->b, it->c, it->d };
+        for(int q = 0; q < 4; q++) if(sub[q]) put_values(sub[q], letters);
+        int v = it->code - 'A';
+        if(it->kind != IT_CHAR || v < 0 || v > 25 || !(letters >> v & 1)) continue;
+        char a[40], t[44];
+        de_plain(vars_alpha_d(v), a, sizeof a);
+        snprintf(t, sizeof t, "(%s)", a);
+        m2_delete_range(e, i, i + 1);
+        cursor_t c = { e, i };
+        m2_insert_string(&c, t);
+        i = c.pos - 1;
+    }
 }
-typedef char num_t[28];
-static char const *num(double v, num_t t)
+static expr_t *plain(double v)
 {
-    ev_num_text(fabs(v) < 1e-14 ? 0 : v, 8, (char)0x87, t, sizeof(num_t));
-    return t;
-}
-/* the same in brackets if it is negative: 2-(-3) */
-static char const *in(double v, num_t t)
-{
-    num_t u;
-    if(!(v < 0)) return num(v, t);
-    snprintf(t, sizeof(num_t), "(%s)", num(v, u));
-    return t;
-}
-/* the step's number, small and low */
-static char const *sub(int n, num_t t)
-{
-    num_t d;
-    int k = 0;
-    snprintf(d, sizeof d, "%d", n);
-    for(int i = 0; d[i]; i++) { t[k++] = (char)0xe5; t[k++] = (char)(0xd0 + d[i] - '0'); }
-    t[k] = 0;
-    return t;
+    char t[40];
+    expr_t *e = m2_new(NULL, 0, false);
+    de_plain(v, t, sizeof t);
+    if(e) de_text(t, e);
+    return e;
 }
 static void working(void)
 {
+    static uint8_t const at[5] = { 0, 3, 1, 4, 2 };          /* where that form has the method */
     if(!row) { popup_message("This is the start", "Choose a row below", draw); return; }
-    int i = row - 1, m = de_method_on;
-    double k[4], *v = malloc((row + 1) * sizeof *v);
-    if(!v) return;
-    de_table(&de_sys, m, x0, y[0], d0, de_h, row, v, k);
-    double x = x_at(i), a = v[i], b = v[row], h = de_h;
-    free(v);
-    if(!isfinite(b)) { popup_message("No value here", NULL, draw); return; }
-    num_t r, n, p, xx, aa, hh, t1, t2, t3, t4;
-    char s[200];
-    sub(i, r); sub(i + 1, n); sub(i - 1, p); num(x, xx); num(a, aa); num(h, hh);
-    nw = 0;
-    #define L(...) do { snprintf(s, sizeof s, __VA_ARGS__); line(s); } while(0)
-    L("x%s=%s, y%s=%s, h=%s", r, xx, r, aa, hh);
-    if(m == DE_EULER || (m == DE_MID && !i)) {
-        if(m == DE_MID) L("The first step is Euler's.");
-        L("y%s=y%s+h" TIMES "f(x%s, y%s)", n, r, r, r);
-        L("f(%s, %s)=%s", xx, aa, num(k[0] / h, t1));
-        L("y%s=%s+%s" TIMES "%s", n, aa, hh, in(k[0] / h, t2));
-    }
-    else if(m == DE_MID) {
-        L("y%s=y%s+2h" TIMES "f(x%s, y%s)", n, p, r, r);
-        L("f(%s, %s)=%s", xx, aa, num(k[0] / h, t1));
-        L("y%s=%s+2" TIMES "%s" TIMES "%s", n, num(y[i - 1], t2), hh, in(k[0] / h, t3));
-    }
-    else if(m == DE_HEUN) {
-        L("k\xe5\xd1=h" TIMES "f(x%s, y%s)=%s" TIMES "%s=%s", r, r, hh, in(k[0] / h, t1), num(k[0], t2));
-        L("k\xe5\xd2=h" TIMES "f(x%s+h, y%s+k\xe5\xd1)", r, r);
-        L("=%s" TIMES "f(%s, %s)=%s", hh, num(x + h, t1), num(a + k[0], t2), num(k[1], t3));
-        L("y%s=y%s+(k\xe5\xd1+k\xe5\xd2)\xB9" "2", n, r);
-        L("y%s=%s+(%s+%s)\xB9" "2", n, aa, num(k[0], t1), in(k[1], t2));
-    }
-    else if(m == DE_RK4) {
-        L("k\xe5\xd1=h" TIMES "f(x%s, y%s)=%s", r, r, num(k[0], t1));
-        L("k\xe5\xd2=h" TIMES "f(%s, %s)=%s", num(x + h / 2, t1), num(a + k[0] / 2, t2), num(k[1], t3));
-        L("k\xe5\xd3=h" TIMES "f(%s, %s)=%s", num(x + h / 2, t1), num(a + k[1] / 2, t2), num(k[2], t3));
-        L("k\xe5\xd4=h" TIMES "f(%s, %s)=%s", num(x + h, t1), num(a + k[2], t2), num(k[3], t3));
-        L("y%s=y%s+(k\xe5\xd1+2k\xe5\xd2+2k\xe5\xd3+k\xe5\xd4)\xB9" "6", n, r);
-    }
-    else if(!i) {
-        L("At the start dy/dx=%s and", num(d0, t1));
-        L("d\xe5\xc2y/dx\xe5\xc2=%s", num(k[0], t2));
-        L("y\xe5\xd1=y\xe5\xd0+h" TIMES "dy/dx+h\xe5\xc2\xB9" "2" TIMES "d\xe5\xc2y/dx\xe5\xc2");
-        L("y\xe5\xd1=%s+%s" TIMES "%s+%s" TIMES "%s", aa, hh, in(d0, t1), num(h * h / 2, t3), in(k[0], t4));
-    }
-    else {
-        L("d\xe5\xc2y/dx\xe5\xc2=(y%s-2y%s+y%s)\xB9" "h\xe5\xc2", n, r, p);
-        L("y%s=2y%s-y%s+h\xe5\xc2" TIMES "d\xe5\xc2y/dx\xe5\xc2", n, r, p);
-        if(de_sys.f[1].uses & 4) { L("with dy/dx=(y%s-y%s)\xB9" "2h, solved for y%s:", n, p, n); L("dy/dx=%s", num((b - y[i - 1]) / (2 * h), t1)); }
-        L("d\xe5\xc2y/dx\xe5\xc2=%s", num(k[0], t1));
-        L("y%s=2" TIMES "%s-%s+%s" TIMES "%s", n, in(a, t1), in(y[i - 1], t2), num(h * h, t3), in(k[0], t4));
-    }
-    L("y%s=%s", n, num(b, t1));
-    #undef L
-    expr_t *e = m2_new(NULL, 0, false);
-    if(e) {
-        cursor_t c = { e, 0 };
-        m2_insert_string(&c, de_sys.kind ? "d\xe5\xc2y/dx\xe5\xc2=" : "dy/dx=");
-        m2_insert_expr(&c, de_in[de_sys.kind].eq[0]);
-        shown_letters(e);               /* as the Setup tab shows it */
-    }
-    de_rows_view(name[m], e, wrows, nw);
+    expr_t *e[7] = { NULL, m2_copy(de_in[de_sys.kind].eq[0], NULL, 0), plain(x0), plain(y[0]), plain(de_h), plain(x_at(row)), de_sys.kind ? plain(d0) : NULL };
+    uint32_t all = 0;
+    for(int i = 0; i < de_sys.n; i++) all |= de_sys.f[i].letters;
+    if(e[1]) put_values(e[1], all);
+    if(xq_solve_with(XS_FEUL, at[de_method_on], e, 7)) de_home = true;
 }
 
 //--- the screen ------------------------------------------------------------------------------

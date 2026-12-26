@@ -11,8 +11,8 @@ against the time and in the phase plane. Everything here was run in the simulato
 ## Where it is
 
 - **Equation > Differential Equation > Slope Field, Phase Plane** ([menu](../shots/v210de/menu.png)), under the three forms that were there.
-- **HOME's search:** slope field, tangent field, direction field, phase plane, predator prey, epidemic, heun, runge kutta and others.
-  "Euler's method" still gives Solve a Question's form first.
+- **HOME's search:** slope field, tangent field, direction field, phase plane, predator prey, epidemic, ap calculus and others.
+  "Euler's method" gives Solve a Question's form.
 - Neither is there with the + off, or when the part isn't installed.
 
 Three ways were weighed:
@@ -48,13 +48,16 @@ The axes, View Window, Zoom, Pan, smooth lines, readouts and the sliders are Gra
 - First order, second order that is linear with constant coefficients, and two linear equations. The last two only from x=0 or T=0.
 - **Checked:** the tests' own closed forms are put back into the equations, then compared with the screens.
 
-## 3. The numerical methods as a table
+## 3. The numerical methods
 
-- Euler, improved Euler (Heun), the midpoint formula as AQA and Edexcel print it (y₂=y₀+2hf₁, first step by Euler), Runge-Kutta 4, and for second
-  order the second derivative formula. Step h is the user's; [the table](../shots/v210de/table.png) has the exact value and the error beside
-  each y where there is an exact solution, and ERROR beyond a pole.
-- OK on a row shows [how it was got](../shots/v210de/step.png).
-- With dy/dx in a second order equation, the central difference is put in for it and the step is solved for the new y. The Working says so.
+- Solve a Question's **Further: Euler's Method** already had the methods with their Working (Euler, mid-point, second order, modified Euler,
+  Runge-Kutta). This job had first written a Working of its own; it was taken out again.
+- **What was missing, and is new:** [a table](../shots/v210de/table.png) from the graph (TOOLS > Numerical Table) with every step's y beside the exact
+  value and the error, and the step h to change. ERROR beyond a pole.
+- OK on a row opens that form [filled in](../shots/v210de/step.png) up to that row, for the Working. BACK is the table again.
+- The table works its rows out itself (about 40 lines in `de_num.c`), as the form gives one answer for one x with symbolic maths and would be asked 400 times.
+  The tests hold the two together.
+- "heun" now finds the form.
 - **Checked:** each method against a few lines of Python of its own, and exact fractions.
 
 ## 4. Second order and systems
@@ -102,9 +105,10 @@ so it takes about as long as the first one.
 
 ## Tests
 
-- New: `v210detest`, 131 checks: the numbers (the solver under the address and undefined-behaviour sanitizers) and the screens by the keys from HOME.
+- New: `v210detest`, 137 checks: the numbers (the solver under the address and undefined-behaviour sanitizers) and the screens by the keys from HOME.
 - Added to: `noparttest` (without the part), `partstest` (its file on the emulated calculator), `latetest` (no pointer into it is left outside).
 
 ## Notes acted on
 
-None: there was no inbox file for this job.
+- 25 Dec 12:15: the methods are on main already, link to them and add only what is missing: done, section 3. AP Calculus' words: "ap calculus" finds Slope Field.
+- 25 Dec 12:19: this is for 2.1. The branch `v210de` stays as it is until 2.0.0 is cut.

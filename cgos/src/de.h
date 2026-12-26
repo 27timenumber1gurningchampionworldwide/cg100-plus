@@ -71,6 +71,7 @@ extern int de_kind;                     /* DE_FIRST ... */
 extern de_in_t de_in[4];                /* each kind keeps its own */
 static inline int de_width(int kind) { return kind == DE_THREE ? 3 : 2; }        /* the numbers of a starting point */
 bool de_text(char const *ascii, expr_t *e);         /* a number or a formula written with the keys' letters */
+void de_plain(double v, char *t, int size);          /* never with an exponent: the symbolic maths reads e as a number */
 void de_num_text(double v, char *out, int size);    /* six figures: what the curves are good for */
 void de_pack(void);                     /* the record (VA_APP_DIFF) */
 bool de_ready(void (*behind)(void));    /* read into numbers; false: it has said why not */

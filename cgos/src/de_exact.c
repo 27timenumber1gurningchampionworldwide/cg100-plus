@@ -20,8 +20,7 @@ static bool explicit;
 
 void de_ex_drop(void) { if(de_ex >= 0) gt_data_key++; de_ex = -1; }
 
-/* v as the command's text: never with an exponent (e is a number there) */
-static void number(double v, char *t, int size)
+void de_plain(double v, char *t, int size)
 {
     snprintf(t, size, "%.12f", v);
     int n = strlen(t);
@@ -36,7 +35,7 @@ static bool filled(expr_t const *e, uint32_t letters, char *out, int size)
     int n = 0;
     for(int i = 0; a[i]; i++) {
         int k = a[i] - 'A', len;
-        if(k >= 0 && k < 26 && letters >> k & 1 && strncmp(a + i, "Ans", 3) && strncmp(a + i, "Abs(", 4)) { v[0] = '('; number(vars_alpha_d(k), v + 1, 32); strcat(v, ")"); }
+        if(k >= 0 && k < 26 && letters >> k & 1 && strncmp(a + i, "Ans", 3) && strncmp(a + i, "Abs(", 4)) { v[0] = '('; de_plain(vars_alpha_d(k), v + 1, 32); strcat(v, ")"); }
         else { v[0] = a[i]; v[1] = 0; }
         len = strlen(v);
         if(n + len + 1 > size) return false;

@@ -82,14 +82,15 @@ XMY, YY = 'XTT MINUS ALPHA MINUS', 'ALPHA MINUS SQUARE'         # x-y, y^2
 JOBS = {
     'trace': first(XMY, 0, 1) + 'TOOLS 1 2 EXE', 'exact': first(XMY, 0, 1) + 'TOOLS 3', 'euler': first(XMY, 0, 1) + 'TOOLS 4',
     'heun': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 2', 'mid': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 3', 'rk4': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 4',
-    'step': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 2 DOT 2 5 EXE', 'working': first(XMY, 0, 1) + 'TOOLS 4 DOWN DOWN OK',
+    'step': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 2 DOT 2 5 EXE', 'working': first(XMY, 0, 1) + 'TOOLS 4 DOWN DOWN DOWN OK', 'worked': first(XMY, 0, 1) + 'TOOLS 4 DOWN DOWN DOWN OK NEXTTAB',
+    'worked mid': first(XMY, 0, 1) + 'TOOLS 4 TOOLS 3 3 DOWN DOWN DOWN DOWN OK NEXTTAB', 'worked second': example(4) + 'TOOLS 5 DOWN DOWN DOWN OK NEXTTAB',
     'pole': first(YY, 0, 1), 'poletable': first(YY, 0, 1) + 'TOOLS 4' + ' DOWN' * 12, 'none': first('SIN XTT SQUARE PLUS ALPHA MINUS SQUARE RPAR', 0, 1) + 'TOOLS 3',
     'damped': example(4) + 'TOOLS 5', 'phase4': example(4) + 'TOOLS 3 TOOLS', 'prey': example(7) + 'TOOLS 5', 'coupled': example(9) + 'TOOLS 6',
     'coupledpoint': example(9) + 'TOOLS 5', 'modify': example(6) + 'TOOLS 3 RIGHT RIGHT', 'modifytools': example(6) + 'TOOLS 3 TOOLS',
     'epidemic': example(10) + 'TOOLS', 'empty': OPEN + 'NEXTTAB', 'syntax': first('XTT PLUS MUL 2', 0, 1), 'cooling': example(2) + 'TOOLS 6',
 }
 SEARCH = {'slope field': 'Slope Field  Equation', 'tangent field': 'Slope Field  Equation', 'direction field': 'Slope Field  Equation', 'phase plane': 'Phase Plane  Equation',
-    'predator prey': 'Phase Plane  Equation', 'epidemic': 'Examples  Slope Field', 'heun': 'Numerical Methods  Slope Field', 'runge kutta': 'Numerical Methods  Slope Field',
+    'predator prey': 'Phase Plane  Equation', 'epidemic': 'Examples  Slope Field', 'heun': "Further: Euler's Method  Question", 'ap calculus': 'Slope Field  Equation',
     "euler's method": "Further: Euler's Method  Question", 'differential equation': 'Differential Equation  Equation'}
 JOBS.update({'find ' + w: find(w) for w in SEARCH})
 JOBS['open'] = find('slope field') + 'OK'
@@ -141,8 +142,9 @@ check('trace: x, y and the slope', all(w in R['trace']['t'] for w in ('x=2', 'y=
 check('the exact solution comes with its Working', R['exact']['t'][0] == 'Working: Exact Solution' and 'Integrating factor' in words2('exact'), words2('exact'))
 check('one it can\'t solve says so', 'No exact solution' in words2('none'), words2('none'))
 s = lambda n: '\xe5' + chr(0xd0 + n)
-t = ''.join(R['working']['t'])          # (its digits were logged one by one)
-check('the Working of a step', t.startswith("Working: Euler's Method") and 'f(0.1, 0.9)=-0.8' in t and '=0.9+0.1\xa9(-0.8)' in t and t.endswith('=0.82'), t)
+check('OK on a row: Solve a Question\'s form with all of it filled in', all(w in R['working']['t'] for w in ("Euler's Method", 'Euler', 'Find y at x=')), words2('working'))
+for n, w in (('worked', method('euler', .1, 3)), ('worked mid', method('mid', .1, 4))):
+    check('... its answer is the row\'s (%s)' % n, '%.6g' % w[-1] in ''.join(R[n]['t']), words2(n))
 check('a pole is named', 'Goes to infinity near x=1' in R['pole']['t'], words2('pole'))
 t = R['poletable']['t']
 check('... and beyond it the table has no exact values', t.count('ERROR') >= 1 and t[t.index('1.1') + 2] == 'ERROR' and '-10' not in t, words2('poletable'))
@@ -154,6 +156,7 @@ check('damped: by substitution', all(abs((D(x + 1e-4) - 2 * D(x) + D(x - 1e-4)) 
 y = [1, 1 + .1 ** 2 / 2 * -4]           # the first step: y+hy'+h^2/2 y''
 for i in range(5): y.append((2 * y[-1] - y[-2] + .2 * .1 * y[-2] - .04 * y[-1]) / (1 + .02))         # (y+ -2y+y-)/h^2 = -0.4(y+ -y-)/2h-4y
 rows_are('damped', .1, y, D)
+check('... OK on a row: its answer is the row\'s', '%.10g' % y[3] in ''.join(R['worked second']['t']), words2('worked second'))
 check('predator and prey: (c/d, a/b) is a centre', all(x in R['prey']['t'] for x in ('Centre', 'x=3', 'y=2')) and 'Eigenvalues 0.866025i, -0.866025i' in words2('prey'), words2('prey'))
 check('coupled: a stable spiral', all(x in R['coupledpoint']['t'] for x in ('Stable Spiral', 'x=0', 'y=0')) and '-0.5+2i' in words2('coupledpoint'), words2('coupledpoint'))
 check('... solved with its Working', R['coupled']['t'][0] == 'Working: Exact Solution' and 'cos' in words2('coupled'), words2('coupled'))
