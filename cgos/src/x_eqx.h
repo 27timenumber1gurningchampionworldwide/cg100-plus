@@ -5,7 +5,7 @@
 
 #include <stdbool.h>
 
-#define XQ_NTYPES 7         /* Trig Solve, Simultaneous (Curves), Circle, Numerical Methods, Lines and Points (NOV2FIX3), Area (NOV3FIX3), Differential Equation */
+#define XQ_NTYPES 7         /* Trig Solve, Simultaneous (Any), Circle, Numerical Methods, Lines and Points (NOV2FIX3), Area (NOV3FIX3), Differential Equation */
 
 char const *xq_type_name(int k);
 /* the type's picture at the right of its row (x, y: the row's corner) */

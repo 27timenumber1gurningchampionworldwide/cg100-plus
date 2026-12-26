@@ -68,7 +68,7 @@ hs_row_t const hs_rows[] = {
     { "Simultaneous  Equation", "linear unknowns", HS_EQN, 0, 0, 0 },
     { "Polynomial  Equation", "quadratic cubic quartic roots", HS_EQN, 0, 1, 0 },
     { "Solver  Equation", "rearrange subject", HS_EQN, 0, 2, 0 },
-    { "Simultaneous (Curves)  Equation", "intersection curve meet", HS_XEQ, 0, 1, 0 },
+    { "Simultaneous (Any)  Equation", "intersection curve curves meet", HS_XEQ, 0, 1, 0 },
     { "Differential Equation  Equation", "separable separate variables", HS_XEQ, 0, 6, 0 },
 
     /* Statistics: the tests AQA asks for, and the regression line y = a + bx */
@@ -641,7 +641,7 @@ char const *const hs_board_label[] = {
     [L_NPROOF - HS_LABEL] = "nproof()", [L_LINES - HS_LABEL] = "Lines and Points",
     [L_ARITH - HS_LABEL] = "Arithmetic Series", [L_GEOM - HS_LABEL] = "Geometric Series",
     [L_TRAP - HS_LABEL] = "Trapezium Rule", [L_POLY - HS_LABEL] = "Polynomial",
-    [L_CURVES - HS_LABEL] = "Simultaneous (Curves)", [L_SMALL - HS_LABEL] = "Small Angles",
+    [L_CURVES - HS_LABEL] = "Simultaneous (Any)", [L_SMALL - HS_LABEL] = "Small Angles",
     [L_GRAPH - HS_LABEL] = "Graph&Table", [L_KEYPTS - HS_LABEL] = "Key Points",
     [L_LDS - HS_LABEL] = "Large Data Set", [L_WORDS - HS_LABEL] = "Statistics in Words",
     [L_PMCC - HS_LABEL] = "Correlation r (pmcc)", [L_REGR - HS_LABEL] = "Regression",

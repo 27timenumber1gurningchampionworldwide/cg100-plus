@@ -1,5 +1,5 @@
 type list: Trig Solve lit 10353c143076075f
-type list: last row lit a648d9658f6c1309
+type list: last row lit 8ccd4a7ebbc8c9a9
 trig setup, Radian (0 to 2pi) fd70cd219d6fa979
 trig setup, Degree (0 to 360) 12c8e0e008a8c985
 trig typing 567f08cb7c921028
@@ -18,11 +18,11 @@ trig result tools b13d4261e3929e22
 trig working 8211bb90b5fff924
 trig missing equation c1c8fa05c2c9d03f
 trig syntax error 66f04680cd4df2a4
-simultaneous setup e6d313af4d6c29fc
-simultaneous descriptions e8d8d613f42c5eac
-simultaneous line and circle b21b157dc73ccd16
-simultaneous surds e2743a7f1dba3f0e
-simultaneous surds, FORMAT dab07150922c98c7
+simultaneous setup a2dbf5f05619d26a
+simultaneous descriptions 7a3cbf7dcd6e17d6
+simultaneous line and circle f04ae0257f7c1c7b
+simultaneous surds 70167ec83e950898
+simultaneous surds, FORMAT 31a032a528f52483
 circle popup b9f1bd6cbfa5d18c
 circle 3 points setup 82285e3da112475a
 circle 3 points descriptions 5d8d00558d308d1b

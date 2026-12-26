@@ -170,7 +170,7 @@ TI = 'TOOLS DOWN DOWN DOWN DOWN DOWN EXE '
 TE = 'TOOLS DOWN DOWN DOWN DOWN DOWN DOWN EXE '
 SCREENS = [
     ('Trig Solve', TS + 'SIN XTT RPAR EXE UP ', 'equation', 3),
-    ('Simultaneous (Curves)', 'DOWN DOWN DOWN DOWN EXE ', 'equation', 3),
+    ('Simultaneous (Any)', 'DOWN DOWN DOWN DOWN EXE ', 'equation', 3),
     ('Circle 3 points', 'DOWN DOWN DOWN DOWN DOWN EXE EXE ', 'equation', 6),
     ('Sign Change', NM + '1 ', 'equation', 3),
     ('Newton-Raphson', NM + '2 ', 'equation', 5),      # NOV1FIX2: EXE on Start as opens its list, EXE picks

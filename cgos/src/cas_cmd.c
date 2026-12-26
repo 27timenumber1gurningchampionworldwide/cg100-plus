@@ -640,7 +640,7 @@ static int spelled(char const *p, char const **to)
     return 0;
 }
 
-static void args_fix(char const *in, char *o, int size)
+void cas_args_fix(char const *in, char *o, int size)
 {
     struct { short at; bool call; short commas; } st[24];
     int d = 0, n = 0;
@@ -2856,7 +2856,7 @@ static bool cas_line_main(char const *ascii, expr_t *out, int *code)
     for(unsigned i = 0; i < sizeof cmds / sizeof *cmds; i++) {
         size_t n = strlen(cmds[i].name);
         if(strncmp(ascii, cmds[i].name, n)) continue;
-        args_fix(ascii, fixed, sizeof fixed);
+        cas_args_fix(ascii, fixed, sizeof fixed);
         h = cat_help_by_name(cmds[i].name);
         if(h >= 0 && !args_check(h, cmds[i].name, fixed + n)) {
             *code = EV_ARG;
