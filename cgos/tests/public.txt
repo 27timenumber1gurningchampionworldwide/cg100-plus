@@ -123,6 +123,7 @@ searchtest 691 1 17 image
 seriestest 372 0 24
 sertest 16 0 75
 settingstest 54 11 3 image
+simanytest 350 0 11
 simtest 0 0 0 image
 sizetest 4 0 8
 solveidtest 132 0 9
