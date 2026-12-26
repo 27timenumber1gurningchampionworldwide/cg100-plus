@@ -21,6 +21,7 @@
 #include "osfont.h"
 #include "matrix.h"
 #include "fn_list.h"
+#include "unit.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -508,6 +509,8 @@ value_t ev_real(double d) { return inexact(d); }
 value_t ev_frac(int64_t num, int64_t den) { return rational(num, den); }
 value_t ev_fail(int code, char const *reason) { if(!err) { err = code; ev_reason = reason; } return inexact(0); }
 bool ev_whole(value_t v, int64_t *n) { int64_t d; return is_rational(v, n, &d) && d == 1; }
+/* V210UNITS: before arithmetic outside a line: the last one's error stands until the next */
+void ev_clear(void) { err = EV_OK; ovf = false; }
 int ev_error(void) { return err; }
 value_t ev_add(value_t a, value_t b) { return v_add(a, b); }
 value_t ev_sub(value_t a, value_t b) { return v_sub(a, b); }
@@ -981,7 +984,7 @@ static value_t primary(void)
         if(err) return inexact(0);              /* CX1: the first error stands (OS: ln(√(-2)) is Non-Real ERROR) */
         if(!err && lst_any(a, fns[i].nargs)) return lst_each(fn_at, a, fns[i].nargs, ev_again);    /* LST1 */
         if(fns[i].fn == 13 && a[0].kind) return mat_abs(a[0]);
-        for(int k = 0; k < fns[i].nargs; k++) if(a[k].kind) return mat_bad();
+        for(int k = 0; k < fns[i].nargs; k++) if(a[k].kind) return a[k].kind == EVK_QTY && fns[i].fn == 7 ? uq_op(UQ_SQRT, a[k], a[k]) : mat_bad();
         return fn_apply(fns[i].fn, a);
     }
     int xi = ext_find(X_FN, 0);
@@ -1052,12 +1055,12 @@ static value_t postfix(void)
     while(*p == '!') {                          /* WA1: always n! ("3! = 4"); not-equal is "<>" (math2d.c) */
         p++;
         if(v.kind == EVK_LIST) { v = lst_postfix(fact_of, v); continue; }      /* LST1 */
-        v = fact_of(v);
+        v = v.kind == EVK_QTY ? mat_bad() : fact_of(v);
     }
     for(int xi; !err && (xi = ext_find(X_POSTFIX, 0)) >= 0; ) {
         p += ext[xi].len;
         if(v.kind == EVK_LIST) { v = lst_postfix((value_t (*)(value_t))ext[xi].fn, v); continue; }     /* LST1 */
-        v = ((value_t (*)(value_t))ext[xi].fn)(v);
+        v = v.kind == EVK_QTY ? mat_bad() : ((value_t (*)(value_t))ext[xi].fn)(v);
     }
     if(!strncmp(p, "deg", 3)) {
         p += 3;
@@ -1136,7 +1139,7 @@ static value_t infix_level(int level, value_t (*next)(void))
         value_t b = next();
         if(err) break;
         if(v.kind == EVK_LIST || b.kind == EVK_LIST) { v = lst_infix((value_t (*)(value_t, value_t))ext[xi].fn, v, b); continue; }     /* LST1 */
-        if(v.kind || b.kind) return mat_bad();
+        if(v.kind || b.kind) { if(level != 15 || !unit_busy) return mat_bad(); if(strcmp(ext[xi].name, "`to")) return mat_bad(); v = uq_to(v, b); continue; }
         v = ((value_t (*)(value_t, value_t))ext[xi].fn)(v, b);
     }
     ERR_AT(false);
@@ -1157,7 +1160,7 @@ static value_t term(void)
             value_t b = level9();
             if(!err && (v.kind == EVK_LIST || b.kind == EVK_LIST)) v = lst_infix((value_t (*)(value_t, value_t))ext[xi].fn, v, b);     /* LST1 */
             else
-            if(!err) v = ((value_t (*)(value_t, value_t))ext[xi].fn)(v, b);
+            if(!err) v = v.kind == EVK_QTY || b.kind == EVK_QTY ? mat_bad() : ((value_t (*)(value_t, value_t))ext[xi].fn)(v, b);
         }
         else break;
     }
@@ -1339,6 +1342,7 @@ char const *ev_message(int code)
     case EV_NEEDLIST: return "Input value must be a list";
     case EV_POLAR:   return "Invalid Polar Form";                   /* CX1 */
     case EV_STACK:   return "Stack ERROR";                          /* GT4 */
+    case EV_CONV:    return "Conversion ERROR";                     /* V210UNITS */
     case EV_STOP:    return "Break";                                /* V200STOP */
     default:         return "Math ERROR";
     }
@@ -1382,6 +1386,7 @@ int ev_line(char const *ascii, expr_t *out)
     }
     if(!err && *p) err = EV_SYNTAX, ev_reason = "Something is in the wrong place";
     ERR_AT(false);
+    if(!err && v.kind == EVK_QTY) { uq_finish(v, out); return err; }     /* V210UNITS */
     if(!err && v.kind) {                 /* a matrix: Mat Ans, not Ans */
         mat_finish(v);
         mat_show(v, 0, out);

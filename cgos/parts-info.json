@@ -126,6 +126,13 @@
    "default": true,
    "required": false,
    "needs": []
+  },
+  "CGUNITS.CGP": {
+   "title": "Units",
+   "about": "Units in Calculate: 5 km/h × 20 min = 1.67 km, any unit into another, the physical constants with theirs",
+   "default": true,
+   "required": false,
+   "needs": []
   }
  },
  "in_place": {

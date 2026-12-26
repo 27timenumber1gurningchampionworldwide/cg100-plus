@@ -119,6 +119,13 @@ static void load(void)
 static void changed(void) { pack(); vars_touch(); }
 void db_load(void) { load(); vars_app_hook(pack); }
 void db_changed(void) { changed(); }
+/* V210UNITS: its digits, all of them ("6.62607015e-34") */
+void db_const_digits(int i, char *out, int size)
+{
+    load();
+    if(value && edited[i / 8] >> (i % 8) & 1) snprintf(out, size, "%.15g", value[i]);
+    else snprintf(out, size, "%s", defaults[i]);
+}
 
 /* the value as the list shows it (Casio text, the maths font's ᴇ) */
 void db_value_text(double x, char *out, int size)

@@ -28,6 +28,7 @@ bool db_const_run(void);
    "Store Alpha Mem." dialog over behind (the letter, or 0) */
 void db_load(void);
 void db_changed(void);
+void db_const_digits(int i, char *out, int size);     /* V210UNITS */
 void db_badge_at(int x, int y);
 char db_letter_of(int k);
 char db_ask_letter(void (*behind)(void));

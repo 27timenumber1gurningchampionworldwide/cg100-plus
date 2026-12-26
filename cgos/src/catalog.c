@@ -24,6 +24,7 @@
 #include "subject.h"
 #include "fn_dist.h"
 #include "fn_stat.h"     /* ST3 */
+#include "unit.h"        /* V210UNITS */
 #include "eval.h"        /* UX6: ev_angle for the trig hints */
 #include <stdio.h>
 #include <stdlib.h>
@@ -110,6 +111,7 @@ static int tok_item(uint16_t code)
 
 void cat_token_text(uint16_t code, char *out, int size)
 {
+    if(code >= UNIT_TOK && code < UNIT_END) { unit_text(code, out, size); return; }        /* V210UNITS */
     LATE(catalog);
     int i = tok_item(code), open, n = 0;
     out[0] = 0;
@@ -126,9 +128,11 @@ void cat_token_text(uint16_t code, char *out, int size)
 
 void cat_token_ascii(uint16_t code, char *out, int size)
 {
+    if(code >= UNIT_TOK && code < UNIT_END) { unit_ascii(code, NULL, out, size); return; }
     LATE(catalog);
     char name[32];
     cat_token_text(code, name, sizeof name);
+    if(name[0] == '[' || !strcmp(name, "\xe6\x9e")) { unit_ascii(code, name, out, size); return; }
     char const *own = dist_token_ascii(name);   /* P( Q( R( p xInv ...: fn_dist.c */
     if(!own) { int it = tok_item(code); if(it >= 0 && it < CAT_ITEMS) own = stat_token_ascii(item_label(it)); }   /* ST3: x-bar, minX, a (Regression) ...: fn_stat.c */
     if(own) { snprintf(out, size, "%s", own); return; }
@@ -1384,6 +1388,8 @@ static cat_screen_t const screens[] = {
       "Lists, matrices, sheets, tables:", "TOOLS > CSV > Save As > My files" },
     { "Open a CSV  My files", "csv open load import file files computer", SC_SAY, 0, 0,
       "Database > My files opens it;", "TOOLS > CSV > Load reads it in" },
+    { "Units  Calculate", "unit units", SC_SAY, 0, 0,
+      "In Calculate: SHIFT VARIABLE,", "5 [km/h] \xa9 20 [min]" },
     /* V110EDEXCEL: the booklet's tables: last, only with a board that prints them (NSCREENS) */
     { "Statistical Tables  Formulae", "tables table percentage cumulative|statistical statistics points normal binomial pmcc correlation critical values value random numbers distribution",
       SC_LEARN, 6, 0, 0, 0 },

@@ -7,7 +7,8 @@
 #pragma once
 #include "eval.h"
 
-enum { EVK_NUM, EVK_MAT, EVK_VCT, EVK_LIST /* Dim's answer */ };
+enum { EVK_NUM, EVK_MAT, EVK_VCT, EVK_LIST /* Dim's answer */,
+       EVK_QTY /* V210UNITS: a number with a unit (unit.h): no obj */ };
 
 #define MAT_MAX 1024        /* elements in one value (about 128 KB) */
 /* An answer with more rows or columns than this, or larger than the screen,

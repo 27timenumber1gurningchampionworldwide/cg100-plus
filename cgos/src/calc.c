@@ -34,6 +34,8 @@
 #include "err_assets.h"
 #include "eval.h"
 #include "bigint.h"
+#include "unit.h"          /* V210UNITS */
+#include "parts.h"
 #include "settings.h"
 #include "vars.h"
 #include "cas.h"
@@ -462,7 +464,7 @@ static bool wv_plain;                     /* UX9: the Result tab: its text as on
 /* the menu font's text for one character item (a token: its letters) */
 static void wv_char(uint16_t code, char *t)
 {
-    if(code >= TOK_BASE) { snprintf(t, 24, "%s", m2_token_text(code)); return; }
+    if(code >= TOK_BASE || (code >= 0xD000 && code < 0xE000)) { snprintf(t, 24, "%s", m2_token_text(code)); return; }     /* V210UNITS: and a unit's */
     if((code == 0x87 && !wv_plain) || code == 0x99) code = '-';    /* minus and the answer's negative sign: the menu font has only '-' (UX9: the Result tab's text keeps 0x87, as its rows always drew it) */
     if(code < 0x100) { t[0] = (char)code; t[1] = 0; }
     else { t[0] = (char)(code >> 8); t[1] = (char)code; t[2] = 0; }
@@ -1845,6 +1847,32 @@ static void bracket_fracs(expr_t *e)
     }
 }
 
+/* V210UNITS (measured, OS 02.20): 2÷4[km]▸[m] is written 2÷(4[km]▸[m]), as it is read; + on 25[g]÷40[g/mol] too, the ▸ outside */
+static void bracket_units(expr_t *e)
+{
+    for(int i = 0; i < e->n; i++) {
+        item_t *it = &e->it[i];
+        if(it->a) bracket_units(it->a);
+        if(it->b) bracket_units(it->b);
+        if(it->kind != IT_CHAR || it->code != 0xB9) continue;
+        int depth = 0, j = i + 1;
+        bool unit = false;
+        for(; j < e->n; j++) {
+            int c = e->it[j].kind == IT_CHAR ? e->it[j].code : 0;
+            if(c == '(') depth++;
+            if(c == ')' && --depth < 0) break;
+            if(depth) continue;
+            if(c == '+' || c == '-' || c == 0xA9 || c == 0xB9 || c == '=' || c == ',' || c == 0xE691 || (os_extras && c == 0xE69E)) break;
+            if(c && unit_token(c)) { if(j == i + 1) break; unit = true; }
+        }
+        if(!unit) continue;
+        cursor_t at = { e, j };
+        m2_insert_char(&at, ')');
+        at.pos = i + 1;
+        m2_insert_char(&at, '(');
+    }
+}
+
 /* A ×10 exponent with more than two digits is a Syntax ERROR */
 static bool exp10_too_long(expr_t const *e)
 {
@@ -2492,6 +2520,7 @@ static void big_format(entry_t *h)
 static void ans_of(entry_t const *h)
 {
     ev_ans = h->val;
+    unit_ans_of(h->res);                    /* V210UNITS */
     char *t = h->big ? big_digits(h) : NULL;
     if(t) bi_set_ans(t);
     else bi_drop();
@@ -2506,7 +2535,13 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
     bracket_exp10(e_line);
     bracket_fracs(e_line);
     if(e_line->n != n0 && active) { cur.e = e_line; cur.pos = e_line->n; }
+    unit_line = false;
     m2_to_ascii(e_line, ascii, sizeof ascii);
+    if(unit_line) {
+        int n1 = e_line->n;
+        bracket_units(e_line);
+        if(e_line->n != n1 && active) { cur.e = e_line; cur.pos = e_line->n; }
+    }
     cas_area_wanted = os_extras && catalog_area_pick;       /* NOV1FIX3: the area lines only when the "area" search led here */
     if(os_extras && cas_is_command(ascii)) {
         /* NOV1FIX3: a CG+ command's arguments in printed notation, as in CG+ fields: a function's bracket left
@@ -2528,21 +2563,24 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
     cas_ans_keep();
     ev_stored = -1;
     work_begin();
-    bool symbolic = !long_exp && cas_line(ascii, res, &e);     /* expand(, factor(, solve(, diff( ...: cas_cmd.c */
-    if(!long_exp && !symbolic && os_extras) {
+    /* V210UNITS: a line with a unit in it (or, below, a letter that has one) is worked out by units.c, and by nothing else */
+    bool units = unit_line && !cut && unit_wanted(ascii);
+    bool symbolic = !long_exp && !units && cas_line(ascii, res, &e);     /* expand(, factor(, solve(, diff( ...: cas_cmd.c */
+    if(!long_exp && !symbolic && !units && os_extras) {
         char cmd[sizeof ascii + 16];
         if(ineq_solve_cmd(ascii, cmd, sizeof cmd)) { m2_clear(res); symbolic = cas_line(cmd, res, &e); }
     }
-    if(!long_exp && !symbolic && os_extras && solvable_line(ascii)) {
+    if(!long_exp && !symbolic && !units && os_extras && solvable_line(ascii)) {
         /* CG100+: an equation with EXE alone is solved, as solve( would */
         char eq[sizeof ascii + 8];
         snprintf(eq, sizeof eq, "solve(%s)", ascii);
         m2_clear(res);
         symbolic = cas_line(eq, res, &e);
     }
+    if(!long_exp && !symbolic && !units) units = unit_wanted(ascii);
     bi_out_t big = { 0 };
     bool big_ok = false;
-    if(set_bigint && os_extras && (!long_exp || cut) && !symbolic) {
+    if(set_bigint && os_extras && (!long_exp || cut) && !symbolic && !units) {
         /* before the evaluator: Ans is still the last answer. A long answer copied into the line is read whole */
         enum { LONG = 3 * BI_DIGITS };
         char *a = cut ? malloc(LONG) : ascii;
@@ -2551,17 +2589,20 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
         if(cut) { free(a); if(big_ok) e = EV_MATH; }
     }
     if(!long_exp && !symbolic) {
-        e = ev_line(ascii, res);
+        if(!units) e = ev_line(ascii, res);
+        else if(PART_QUIET(units)) { e = units_eval(ascii, res); if(e && ev_reason && os_extras) cas_reason_show = true; }
+        else if(os_extras) { ev_reason = "Units aren't installed"; cas_reason_show = true; }
     }
+    if(!units && !e) unit_plain();
     {   /* NOV4FIX2: FMin(f,0,350,,) says why (+ on) */
         extern char const fn_commas_why[];
         if(!symbolic && e == EV_SYNTAX && ev_reason == fn_commas_why) cas_reason_show = true;
     }
-    bool by_ev = !long_exp && !symbolic;        /* HIST1: the error, if any, is ev_line's own */
+    bool by_ev = !long_exp && !symbolic && !units;        /* HIST1: the error, if any, is ev_line's own */
     value_t matval;                         /* a matrix, list or "Done" answer */
     bool matres = !long_exp && !symbolic && !e && mat_take_result(&matval);
     bool big_shown = false, big_gone = false;   /* the answer is big.num; it is not, and Ans is another */
-    if(set_bigint && os_extras && !symbolic && !matres && (e == EV_OK || e == EV_MATH)) {
+    if(set_bigint && os_extras && !symbolic && !units && !matres && (e == EV_OK || e == EV_MATH)) {
         /* as Casio's answer, unless that is an error, a rounded one or off */
         bool off = big_ok && (e == EV_MATH || fabs(big.d - ev_ans.d) > 1e-12 * fabs(big.d));
         big_shown = big_ok && big.num && (off || big.digits > 10);
@@ -2616,12 +2657,13 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
     {
         /* is the result shown as a decimal? (it has no fraction, root or π) */
         bool dec = true;
-        for(int k = 0; k < res->n; k++)
+        for(int k = 0; k < res->n && !(units && res->it[k].kind == IT_CHAR && unit_token(res->it[k].code)); k++)
             if(res->it[k].kind != IT_CHAR || res->it[k].code == 0xE64F) dec = false;
         h->exact = NULL;
         h->big = big_shown;
         double xv;
         if(big_shown) dec = false;
+        else if(units) ;
         else if(!symbolic && !matres && !h->val.kind && exact_calc(ascii, res, ev_ans.d, &xv)) {
             /* EX1: ∫, d/dx, d²/dx² worked exactly by the CAS; FORMAT: the decimal of the exact value */
             h->exact = m2_copy(res, NULL, 0);
@@ -2645,15 +2687,17 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
         if(h->note_blue) strcpy(h->note, EV_CALC_NOTE);
         if(symbolic && !strcmp(h->note, EV_CALC_NOTE)) h->note_blue = true;       /* UX7: ∫, d/dx, Σ worked in radians under Deg / Gra */
         if(big_shown) big_note(h);
+        if(units && os_extras) { strcpy(h->note, units_note()); h->note_blue = h->note[0] != 0; }      /* (48 bytes both) */
         h->area[0] = h->area_dec[0] = 0;          /* PFIX3 */
         h->area_alt = false;
         if(symbolic && os_extras) { strcpy(h->area, cas_area_note); strcpy(h->area_dec, cas_area_note_dec); }
         h->work = symbolic ? cas_work_rows : NULL;
         h->nwork = symbolic ? cas_work_nrows : 0;
-        if(!symbolic && !matres && e == EV_OK && os_extras) integ_area(h, ascii);  /* PFIX3: the ∫ template's area note */
-        if(!symbolic && !matres && e == EV_OK && os_extras && !h->area[0]) deriv_tangent(h, ascii);  /* PFIX4: the d/dx template's tangent; WK1: d2/dx2's Working */
+        if(units) { if(os_extras) h->nwork = units_work(h->res, &h->work); }
+        else if(!symbolic && !matres && e == EV_OK && os_extras) integ_area(h, ascii);  /* PFIX3: the ∫ template's area note */
+        if(!symbolic && !matres && !units && e == EV_OK && os_extras && !h->area[0]) deriv_tangent(h, ascii);  /* PFIX4: the d/dx template's tangent; WK1: d2/dx2's Working */
         if(!symbolic && matres && e == EV_OK && os_extras) fmin_working(h, ascii);     /* NOV4FIX2 */
-        if(!symbolic && e == EV_OK && os_extras) solved_with(h, ascii);
+        if(!symbolic && !units && e == EV_OK && os_extras) solved_with(h, ascii);
         cas_work_rows = NULL;
         cas_work_nrows = 0;
     }
@@ -2672,6 +2716,13 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
     if(matwin) *matwin = matres && (matval.kind == EVK_MAT || matval.kind == EVK_VCT) && res->it[0].kind != IT_GRID;
     if(matwin && matres && lst_big(&matval)) *matwin = true;     /* LST1: "List Result" */
     return 0;
+}
+
+/* V210UNITS: the list of units, one typed at the cursor; true: HOME was pressed in it */
+static bool units_open(void)
+{
+    sel = -1;
+    return PART_READY(units, draw_behind) && units_pick(&cur, ans_fresh && m2_empty(line), draw_behind);
 }
 
 static void execute(void)
@@ -3188,6 +3239,12 @@ os_next_t calc_run(void)
             }
             continue;
         }
+        if(k == K_VARIABLE && (mod == MOD_SHIFT || mod == MOD_ALOCK_SHIFT) && os_extras) {
+            /* V210UNITS: SHIFT VARIABLE (nothing on the OS): the units */
+            mod = mod == MOD_ALOCK_SHIFT ? MOD_ALOCK : MOD_NONE;
+            if(units_open()) { mod = MOD_NONE; hist_save(); return GO_HOME; }
+            continue;
+        }
         if(k == K_TOOLS && mod == MOD_SHIFT) {
             mod = MOD_NONE;
             if(os_extras) help_run();           /* CG100+: SHIFT TOOLS (nothing on the OS) opens the Help page */
@@ -3201,16 +3258,21 @@ os_next_t calc_run(void)
                 /* V1SOLVE: Solve a Question (x_eqx.c) after Expansions: every other item keeps its place from the
                    top (DOWN x5 Integration Methods) and from the bottom (UP UP Show That) */
                 { "Integration Methods", NULL, 0 }, { "Expansions", NULL, 0 }, { "Solve a Question", NULL, 0 },
-                { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 } };
+                { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 },
+                { "Units", NULL, 0 } };       /* V210UNITS: shown after Solve a Question */
             /* HOMES4: Complex Series in a+bi only; c is the item's index in items[] */
-            popitem_t it[12];
-            int n = 0, id[12];
-            for(int i = 0; i < 12 && os_extras; i++) if(i != 10 || ev_complex == 1) { id[n] = i; it[n++] = items[i]; }
+            popitem_t it[13];
+            int n = 0, id[13];
+            for(int i = 0; i < 12 && os_extras; i++) {
+                if(i != 10 || ev_complex == 1) { id[n] = i; it[n++] = items[i]; }
+                if(i == 7 && PART_THERE(units)) { id[n] = 12; it[n++] = items[12]; }
+            }
             /* NOV1FIX1: the answer the grey row "TOOLS: Working" is under: the list opens on Show Working */
             int at = os_extras && nhist > 0 && hist[menu_entry()].nwork > 0 ? 4 : 0;
             int c = os_extras ? calc_popup_at("Tools", it, n, at) : calc_popup("Tools", items, 4);
             if(c >= 0 && os_extras) c = id[c];
             if(c == 11 && os_extras) { help_run(); continue; }
+            if(c == 12) { if(units_open()) { mod = MOD_NONE; hist_save(); return GO_HOME; } continue; }
             if(c == 7 && os_extras) {
                 if(xq_solve(draw_behind)) { mod = MOD_NONE; hist_save(); return GO_HOME; }
                 continue;
@@ -3337,6 +3399,13 @@ os_next_t calc_run(void)
             bool fmt_menu = format_menu != fmt_shift;
             /* FORMAT (Toggle): standard form <-> decimal, on the selected or last result */
             entry_t *h = &hist[menu_entry()];
+            if(os_extras && !h->val.kind && unit_tail(h->res, NULL)) {      /* V210UNITS */
+                if(PART_READY(units, draw_behind)) {
+                    units_format(h->expr, h->res, &h->val, &h->decimal, draw_behind);
+                    if(h == &hist[nhist - 1]) ans_of(h);
+                }
+                continue;
+            }
             if(h->symbolic) {
                 /* UX4: exact <-> decimal on every kind of answer (lists, x= answers, labelled points, ...);
                    the Working is TOOLS > Show Working. With SETTINGS > FORMAT key: Menu, the menu has
