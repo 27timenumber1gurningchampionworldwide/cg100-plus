@@ -78,7 +78,7 @@ nb1test 57 0 2
 noexamtest 7 0 1
 noparttest 99 0 6
 normgttest 44 1 2 image
-notestest 30 0 1
+notestest 94 3 4 image
 nov0fix1test 37 0 1
 nov0fix2test 125 11 3 image
 nov0fix3test 31 7 1 image
@@ -277,6 +277,7 @@ v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
+v210notestest 30 0 1
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1
