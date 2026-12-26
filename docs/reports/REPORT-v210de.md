@@ -25,7 +25,7 @@ Three ways were weighed:
 
 An icon can be added later without changing anything else.
 
-It is a part, `CGDIFF.CGP` (36,176 bytes). The core grew by **1,328 bytes** (1,855,516 to 1,856,844, both built from the same commit of main).
+It is a part, `CGDIFF.CGP` (34,436 bytes). The core grew by **1,328 bytes** (1,855,516 to 1,856,844, both built from the same commit of main).
 The axes, View Window, Zoom, Pan, smooth lines, readouts and the sliders are Graph&Table's own code, by its hooks.
 
 ## 1. First order: the field, curves, Trace

@@ -37,6 +37,7 @@
 #include "popup_panel.h"
 #include "onboard.h"         /* V1ONB: the welcome tour */
 #include "database.h"        /* V110LEARN: Formulae */
+#include "de.h"
 #include "homesearch.h"      /* V110SEARCH: HOME's own rows */
 #include "cudb.h"            /* V200CHARS: a title in plain letters */
 #include "country.h"         /* V200COUNTRY: the lists' order */
@@ -2011,6 +2012,9 @@ static __attribute__((noinline)) void home_scores(char const *q)
     hn = nk = 0;
     home_add(hrow_score1, HROW0, 0, hs_nrows, 256, q);
     for(int j = 0; j < hn; j++) if((hs_rows[hid(j) - HROW0].flags & HSF_KEYS) && !query_has(q, hs_rows[hid(j) - HROW0].keys)) hsc[j] = 255;
+    /* V210DE: Slope Field: not under "direction" or "fields" alone (forces, the electric field) */
+    for(int j = 0; j < hn; j++) if(hs_rows[hid(j) - HROW0].kind == HS_DIFF && hs_rows[hid(j) - HROW0].a == DEW_FIRST
+        && !query_has(q, "slope tangent isocline calculus") && !(query_has(q, "direction") && query_has(q, "field"))) hsc[j] = 255;
     home_add(solve_score1, SOLVE0, 0, xs_shown(), XS_N, q);
     home_add(addin_score1, ADDIN0, 0, home_addins ? home_addins() : 0, 16, q);
     home_add(elem_score1, ELEM0, 1, hs_elements() + 1, 119, q);
