@@ -27,7 +27,7 @@ if need:
 A.build()
 def sym(n):
     try: return A.sym(n, ELF)
-    except KeyError: return next(v for k, v in sorted(A._sym[ELF].items(), key=lambda x: 'lto_priv' not in x[0]) if k.startswith(n + '.'))       # (link-time optimised: name.lto_priv.0)
+    except KeyError: return max(v for k, v in A._sym[ELF].items() if k.startswith(n + '.'))       # (link-time optimised: name.lto_priv.0)
 FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP', 'units': 'CGUNITS.CGP'}
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     h = re.sub(r'/\*.*?\*/', '', open(os.path.join(CG, 'src', 'settings.h')).read(), flags=re.S)
@@ -209,9 +209,9 @@ check('two files open at once', len(got) == 4 and {'pyplus', 'chem'} <= got[2] a
 check('one after the other: each opens, closing what it needs the memory of', len(got) == 4 and 'solve' in got[0] and 'pyplus' in got[1] and 'solve' in got[3], got)
 
 #--- no memory: what is open and not in use is closed; too little even then is said, and all goes on once there is memory again
-o = A.drv('load=' + state(), 'peek=%x:64' % sym('arenas'))
-ptrs = struct.unpack('>16I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', o, re.M).group(1).replace(' ', '')))
-ptrs = [p for p in ptrs if not p & 3 and p >> 24 in (0x08, 0x8c)]        # (the table is shorter than 16: what lies after it is no address)
+o = A.drv('load=' + state(), 'peek=%x:32' % sym('arenas'))
+ptrs = struct.unpack('>8I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', o, re.M).group(1).replace(' ', '')))
+ptrs = [p for p in ptrs if p]
 o = A.drv('load=' + state(), *['peek=%x:20' % p for p in ptrs])
 arenas = [struct.unpack('>5I', bytes.fromhex(x.replace(' ', ''))) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
 o = A.drv('load=' + state(), *['peek=%x:4' % a[4] for a in arenas])

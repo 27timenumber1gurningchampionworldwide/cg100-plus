@@ -1,3 +1,3 @@
 # bytes of the normal build: CGOS.g3a, and with its parts (tests/sizetest.py; --update writes this)
-core 1924044
-together 4256692
+core 1943892
+together 4278940

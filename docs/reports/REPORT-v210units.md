@@ -65,8 +65,10 @@ imaginary part. `unit.c` (core) knows names and what a line needs; `units.c` is 
 | 300 random sums | worked out a second time in Python: value, unit, refusals | all |
 | 11 exam questions by keys from HOME, 10 of them sums | written answers | all |
 | 11 screens on the calculator's build | the simulator's, in the emulator | the same pixels |
-| cost of 579 keys (costtest) | main at the start of this job | sum 0.2 % lower, no key more than 0.5 % up |
+| cost of 579 keys (costtest) | main's own build | the sum up to 0.3 % up; graph keys up to 2 % (below) |
 
+- The cost: a row for ▸ in the table that every typed character is looked up in cost graphs about 0.3 %; it is out of the table now. What is left on graph keys is where
+  the constants lie in the simulator's memory: main itself costs 1.5 to 1.8 % more on the same keys with 160 bytes of unused text in it. Against that, 0.2 %.
 - Not the same to 1 in 10⁹: mmHg is the conventional 133.322387415 Pa (scipy has the torr, 1.4 in 10⁷ away); the tropical and sidereal year depend on the epoch (1 in 10⁸).
 - With no reference in either library: cal₁₅, kcal₁₅, cal/s. They are from their definitions.
 - Suites: `v210unitstest` (686), `v210unitsemutest` (23); new cases in noparttest, partstest and latetest.
@@ -76,8 +78,7 @@ code off, and the test had the same wrong code; seen in the pictures, and now co
 
 Changed in others' suites:
 - `opt1test` recorded again: 24 pictures are Calculate's Tools with a shorter scroll bar, 9 are search lists with the row "Units  Calculate" more. Of 29,055 search lists
-  679 have that row more or a new number for the rows behind it; no other row moved.
-- `partstest` read 16 pointers from a shorter table and stopped with a Python error once the layout moved. It skips what is no address.
+  679 have that row more, late in the list; no other row moved.
 - `sizes.txt`: the new part.
 
 ## Pictures

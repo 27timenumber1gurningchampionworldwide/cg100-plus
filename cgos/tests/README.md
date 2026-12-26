@@ -105,6 +105,9 @@
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
+  calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
+  knows such add-ins (`CU_MPM50`)
 - v200crashtest.py (V200CRASH): every crash the crash hunt found, once more on the memory-checked simulator (`sim/build-hunt`,
   built by the suite: gcc's address and undefined-behaviour checks), and what the screen says now on the ordinary one.
 - crashhunt.py (not in run.sh): the hunt itself, one command, about 25 minutes: `python3 cgos/tests/crashhunt.py`. The tour of
@@ -339,3 +342,10 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
 - `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Supporters (every name, scrolling, + off).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
+
+### v200eqfast
+
+- `v200eqfasttest.py`: Equation rows, 150 pictures the same dot by dot as before they were made quick (`v200eqfast_ref.txt`); an arrow's quick picture
+  settles to the exact one; the loading bar on a heavy graph of each kind (never backwards, full at the end), never on a quick one.
+- `v200eqfastemutest.py`: the same on the emulated calculator: milliseconds for a drawing, an arrow, a held arrow; the bar, a key and AC half way, what the
+  bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
