@@ -674,7 +674,10 @@ static void inner_rows(cx f, int s)
     char t[60], nm[3] = "x";
     if(s == S_THETA) strcpy(nm, "\xe6\x47");
     else if(s < 26) nm[0] = cas_letter(s);
-    snprintf(t, sizeof t, "divide by \x06" "0, the number in front of %s", nm);
+    int64_t p, q;
+    bool const neg = c_rational(a, &p, &q) && p < 0;
+    if(neg) a = c_neg(a);
+    snprintf(t, sizeof t, "divide by %s\x06" "0, the number in front of %s", neg ? "-" : "", nm);
     cas_work_text(INT_INNER, t, &a, 1);
 }
 

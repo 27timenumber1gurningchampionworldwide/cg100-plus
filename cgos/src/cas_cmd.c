@@ -275,6 +275,19 @@ static bool recip_chain(cx a, int v)
     return true;
 }
 
+/* "du/dx=" in the letter there is: du/dθ= */
+static void rate(char const *what, int v, cx e)
+{
+    char t[48], nm[4] = "x";
+    int k = 0;
+    if(v == S_THETA) strcpy(nm, "\xe6G"); else if(v < 26) nm[0] = cas_letter(v);
+    for(char const *p = what; *p && k < (int)sizeof t - 3; p++) {
+        if(*p != '@') { t[k++] = *p; continue; }
+        for(char const *q = nm; *q; q++) t[k++] = *q;
+    }
+    t[k] = 0;
+    cas_work(t, e);
+}
 /* a number, k x^n, k sin x, k e^x...: its derivative is one step */
 static bool plain_term(cx t, int v)
 {
@@ -322,8 +335,8 @@ static void log_diff(cx a, int v)
         }
         if(quot && nf >= 1) {
             cas_work("Quotient rule: u=", u); cas_work("v=", w);
-            cas_work("du/dx=", cas_diff(u, v)); cas_work("dv/dx=", cas_diff(w, v));
-            cas_work("(v du/dx - u dv/dx)/v\xe5\xc2" "", 0);
+            rate("du/d@=", v, cas_diff(u, v)); rate("dv/d@=", v, cas_diff(w, v));
+            rate("(v du/d@ - u dv/d@)/v\xe5\xc2", v, 0);
             cas_steps_product(u, w, v, true);
             return;
         }
@@ -331,12 +344,15 @@ static void log_diff(cx a, int v)
             cx first = 0, rest = c_int(1);
             for(int i = 0; i < c_n(a); i++) { cx t = c_arg(a, i); if(c_free_of(t, v)) continue; if(!first) first = t; else rest = c_mul(rest, t); }
             cas_work("Product rule: u=", first); cas_work("v=", rest);
-            cas_work("du/dx=", cas_diff(first, v)); cas_work("dv/dx=", cas_diff(rest, v));
-            cas_work("u dv/dx + v du/dx", 0);
+            rate("du/d@=", v, cas_diff(first, v)); rate("dv/d@=", v, cas_diff(rest, v));
+            rate("u dv/d@ + v du/d@", v, 0);
             cas_steps_product(first, rest, v, false);
             return;
         }
-        if(!c_is(k, 1) && nf == 1) { log_diff(u, v); return; }
+        if(!c_is(k, 1) && nf == 1) {
+            if(plain_term(u, v) && c_type(u) == C_POW && c_free_of(c_arg(u, 1), v)) cas_steps_power(a, v); else log_diff(u, v);     /* 2x^(5/2): the 2 with it */
+            return;
+        }
     }
     if(cas_work_recip && recip_chain(a, v)) return;     /* V1TRIG */
     cx inner = 0, cc[2];
@@ -348,14 +364,14 @@ static void log_diff(cx a, int v)
     if(inner && !(c_type(inner) == C_SYM && c_kind(inner) == v)) {
         linear_arg = cas_poly(inner, v, cc, 1) == 1;
         cas_work("Chain rule: u=", inner);
-        cas_work("du/dx=", cas_diff(inner, v));
+        rate("du/d@=", v, cas_diff(inner, v));
         int const nw = cas_work_n();
         int64_t np;
         if(!linear_arg && c_type(a) == C_POW && c_integer(c_arg(a, 1), &np) && np < 0) chain_power(a, inner, v);     /* NOV2FIX2 (v210work: the others as every chain) */
         if(cas_work_n() == nw) cas_steps_chain(a, inner, v);
         return;
     }
-    if(c_type(a) == C_POW || c_type(a) == C_SYM) { cas_steps_power(a, v); return; }
+    if(c_type(a) == C_SYM || (c_type(a) == C_POW && c_free_of(c_arg(a, 1), v))) { cas_steps_power(a, v); return; }
     cas_work("Standard result", 0);
 }
 

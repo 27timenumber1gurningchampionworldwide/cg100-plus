@@ -842,6 +842,7 @@ static void show(cx a)
         show(c_arg(a, 1));
         break;
     case C_LIST:
+        if(cas_show_grid && put_grid(a)) break;
         if(cas_show_paren) {
             /* HOMES2: a vector (1, 2, 3); solutions k=2, k=-2 without brackets */
             bool rels = true;
@@ -851,7 +852,6 @@ static void show(cx a)
             if(!rels) str(")");
             break;
         }
-        if(cas_show_grid && put_grid(a)) break;
         str("{");
         for(int i = 0; i < c_n(a); i++) { if(i) str(","); show(c_arg(a, i)); }
         str("}");

@@ -2910,13 +2910,14 @@ static expr_t *show(cx a)
     bool was_asis = cas_show_asis;
     if(which == X_AREA) cas_show_asis = true;      /* NOV3FIX3: 32ln 2-33/2, as the Working ends (not over one denominator) */           /* PFIX1: Show That's lines lead with a positive term: 21-θ, 60/(r-r²) */
     cas_show_work = which == X_SHOW || which == X_VERIFY || which == X_INDUCT || which == X_TRANSF;
-    extern bool cas_show_tidy;
+    extern bool cas_show_tidy, cas_show_grid;
+    if(which == X_MINV && c_type(a) == C_LIST) cas_show_grid = cas_show_work = true;       /* v210work: rows drawn as a matrix */
     cas_show_tidy = true;                          /* UX9 */
     if(de_small()) cas_row_lower = cas_work_lower = cas_work_consts = true;
     if(show_taught >= 0) cas_work_row_expr(show_taught, e);
     else { cas_float_text = fix_text; cas_show(a, e); cas_float_text = NULL; }
     cas_row_lower = cas_work_lower = cas_work_consts = false;
-    cas_show_posfirst = cas_show_work = cas_show_tidy = false;
+    cas_show_posfirst = cas_show_work = cas_show_tidy = cas_show_grid = false;
     cas_show_asis = was_asis;
     cas_show_paren = was_paren;
     cas_show_ascending = false;
