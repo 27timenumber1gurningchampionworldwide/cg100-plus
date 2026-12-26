@@ -99,14 +99,14 @@ Fixed: "stretch" was two words in Spanish and Portuguese; Italian spoke to the r
 |---|---|---|
 | CGOS.g3a (limit 2 MiB) | 1,942,348 | 1,947,604 |
 | CGLANGFR.CGP | none | 634,520 |
-| CGLANGES.CGP | none | 624,112 |
-| CGLANGPT.CGP | none | 620,900 |
+| CGLANGES.CGP | none | 623,956 |
+| CGLANGPT.CGP | none | 620,932 |
 | CGLANGIT.CGP | none | 618,696 |
 | CGLANGNL.CGP | none | 612,648 |
 
 ## What was run
 
-- Calculator build: 0 errors. That build in the emulator: Spanish without its file; French and Dutch HOME, Tools, Solve a Question, a form, Help, System > CG100+. Spanish, Portuguese and Italian were seen with their file in the simulator only.
+- Calculator build: 0 errors. That build in the emulator, with the language files on it: HOME and Help in all five languages; Tools, Solve a Question, a form and System > CG100+ in French and Dutch. Without the file (tried in French, Spanish and Dutch) one line names it.
 - On the public checks (no OS image), `v200langtest` has 12 passes instead of 16. Its pattern checks now use the simulator's real path, which needs Casio's tables. With the image all 9,798 pass.
 - **Not run:** a real calculator. What to look at there is in DEVICE-TODO.
 
