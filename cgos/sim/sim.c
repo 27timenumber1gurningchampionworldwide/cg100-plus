@@ -2139,11 +2139,15 @@ int main(int argc, char **argv)
         char line[300];
         while(fgets(line, sizeof line, stdin)) {
             line[strcspn(line, "\n")] = 0;
-            for(int ang = 0; ang < 2; ang++) {
-                ev_angle = ang ? ANGLE_DEG : ANGLE_RAD;
+            for(int ang = 0; ang < (argc > 2 ? 8 : 2); ang++) {
+                /* V103PERF: --value all: also in gradians, in Complex Mode, and with A exact (1/3, pi: ev_quick's exact parts) */
+                ev_angle = ang == 7 ? ANGLE_GRA : ang & 1 ? ANGLE_DEG : ANGLE_RAD;
+                ev_complex = ang >= 4;
                 for(unsigned i = 0; i < sizeof xs / sizeof *xs; i++) {
                     ev_vars[26].d = xs[i]; ev_vars[26].exact = false; ev_vars[26].n = 0; ev_vars[26].im = 0;
                     ev_vars[0].d = xs[i] / 2; ev_vars[0].exact = false; ev_vars[0].n = 0; ev_vars[0].im = 0;
+                    if(ang == 2 || ang == 3 || ang == 6) ev_vars[0] = ev_frac((int)i - 3, 3), ev_vars[26] = i % 3 ? ev_vars[26] : ev_frac((int)i - 20, 6);
+                    else if(ang > 3) ev_vars[0] = ev_sqrt(ev_frac(i, 2));
                     double r = 0;
                     extern char const *ev_reason;
                     ev_reason = NULL;

@@ -1803,6 +1803,89 @@ static bool ec_run(ec_line_t const *l, value_t *out)
     return true;
 }
 
+/* V103PERF: the same steps for a graph's or a table's point, where x and all that comes of it is a plain decimal: such a value
+   is its double (v NULL) and is not carried about as a value_t; what is still exact (2 in 2x, pi/3) goes through the same
+   functions as in ec_run. The arithmetic is theirs, term for term, so the bits are too (tests/opt1test.py, v103perftest.py).
+   1: *out is the value; 0: an error was met; -1: not for this (complex, a list, an overflow in an exact part): ec_run */
+typedef struct { double d; value_t const *v; } eq_t;
+static value_t const *eq_full(eq_t const *a, value_t *room)
+{
+    if(a->v) return a->v;
+    *room = inexact(a->d);
+    return room;
+}
+__attribute__((optimize("O2")))
+static int ec_quick(ec_line_t const *l, double *out)
+{
+    value_t x[EC_DEPTH], y[3];
+    eq_t st[EC_DEPTH + 1], *t = st - 1;         /* t: the top */
+    if(l->decimal) saw_decimal = true;
+    if(l->exact) saw_exact = true;
+    for(int i = 0; i < l->n; i++) {
+        int a = l->s[i].a, k = l->s[i].k;
+        value_t const *v;
+        if(k == EC_CONST || k == EC_VAR) {
+            v = k == EC_VAR ? &ev_vars[a] : &l->c[a];
+            if(v->kind || v->im) return -1;
+            *++t = (eq_t){ v->d, v->exact ? v : NULL };
+            continue;
+        }
+        if(k == EC_NEG) {
+            if(!t->v) { t->d = -t->d; continue; }
+            x[t - st] = v_neg(*t->v);
+        }
+        else if(k == EC_FN) {
+            int n = l->s[i].b;
+            t -= n - 1;
+            if(n == 1 && !t->v) {
+                double d = t->d, r = ev_angle == ANGLE_DEG ? d * M_PI / 180 : ev_angle == ANGLE_GRA ? d * M_PI / 200 : d;
+                switch(a) {                     /* as fn_apply() */
+                case 4: t->d = sin(r); continue;
+                case 5: t->d = cos(r); continue;
+                case 7: if(d < 0) return ev_complex ? -1 : 0; saw_exact = true; t->d = sqrt(d); continue;
+                case 8: if(d <= 0) return ev_complex ? -1 : 0; t->d = log(d); continue;
+                case 9: if(d <= 0) return ev_complex ? -1 : 0; t->d = log10(d); continue;
+                case 13: if(d < 0) t->d = -d; continue;
+                }
+            }
+            for(int j = 0; j < n; j++) y[j] = *eq_full(&t[j], &y[j]);
+            x[t - st] = fn_apply(a, y);
+        }
+        else {
+            eq_t const *b = t--;
+            if(!t->v || !b->v) {
+                double p = t->d, q = b->d;
+                if(k == EC_ADD) p = p + q;
+                else if(k == EC_SUB) p = p + -q;
+                else if(k == EC_MUL) p = p * q;
+                else if(k == EC_DIV) {
+                    if(b->v ? b->v->n == 0 : q == 0) return 0;
+                    p = p / q;
+                }
+                else {
+                    bool zero = t->v ? t->v->n == 0 : p == 0;
+                    if(p < 0 && q != floor(q)) goto full;
+                    double d = pow(p, q);
+                    if((fabs(d) >= 1e100 && isfinite(p) && isfinite(q)) || (zero && q <= 0)) return 0;
+                    p = d;
+                }
+                *t = (eq_t){ p, NULL };
+                continue;
+            }
+        full:;
+            value_t const *p = eq_full(t, &y[0]), *q = eq_full(b, &y[1]);
+            x[t - st] = k == EC_ADD ? v_add(*p, *q) : k == EC_SUB ? v_sub(*p, *q) : k == EC_MUL ? v_mul(*p, *q) :
+                        k == EC_DIV ? v_div(*p, *q) : v_pow(*p, *q);
+        }
+        if(err) return 0;
+        v = &x[t - st];
+        if(ovf || v->kind || v->im) return -1;
+        *t = (eq_t){ v->d, v->exact ? v : NULL };
+    }
+    *out = st[0].d;
+    return 1;
+}
+
 /* V110IMPLICIT: a line's values over a box of x and Y (Graph&Table's Equation rows): interval arithmetic on
    the line cache's steps above. Every value the line takes in the box is in lo..hi (the range may be wider than
    the true one, never narrower). Returns -1: the line is not one the cache takes (use ev_value); 0: no value
@@ -2366,7 +2449,11 @@ bool ev_value(char const *ascii, double *out)
     ev_busy++;
     value_t v; v.dec = 0;
     char const *sr = ev_reason;
-    if(!l || !ec_run(l, &v)) {
+    int q = l ? ec_quick(l, &v.d) : 0;      /* V103PERF */
+    if(q > 0) v.im = 0, v.kind = 0;
+    else if(q < 0) ovf = false, err = EV_OK, ev_reason = sr;
+    if(q > 0) p += strlen(p);
+    else if(!l || !q || !ec_run(l, &v)) {
         if(l) { ovf = false; err = EV_OK; saw_decimal = saw_exact = false; ev_reason = sr; }   /* an error: the reading's own */
         v = expr();
     }
