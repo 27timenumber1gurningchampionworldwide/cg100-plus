@@ -281,7 +281,7 @@ def keep_names(raw):
                 while a and long(a): l.append(text(long(a))); a += 4
                 return b'\n'.join(l)
             b = b''.join((lines if j else text)(long(r + o)) + b'\0' for r in rows for j, o in enumerate((t0, t1)[:nt]))
-            long_texts[k[11:]] = (len(b), lzpack(b))
+            long_texts[k[11:]] = (len(b), deflate.pack(b))       # (a quarter smaller than lzpack: they are in the core, and unpacked while nobody waits)
             continue
         keeps[k[11:]] = (len(rows), [text(long(r + o)) for r in rows for o in (t0, t1)[:nt]], at(t, n * size) if bare else None, {i * size + o: i * nt + j for i in range(n) for j, o in enumerate((t0, t1)[:nt])})
 

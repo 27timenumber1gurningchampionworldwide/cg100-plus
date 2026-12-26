@@ -19,14 +19,25 @@ static char const *text_of(int s)
            : s == NS_GCSE ? PART_TEXTS(sci_gcse_notes, l) : s == NS_CS ? PART_TEXTS(cs_facts_notes, l) : sheets_text(l);
     return all[s];
 }
-void notes_free(void) { for(int s = 0; s < NSRC; s++) { free(all[s]); all[s] = NULL; } }
+bool note_ready(uint32_t src)
+{
+    for(int s = 0; s < NSRC; s++) if(src >> s & 1 && !all[s]) return text_of(s) != NULL;
+    return false;
+}
 
 //--- The words -----------------------------------------------------------------------------------------------------
 
 #define NW 8
 static struct { char w[NW][32]; int8_t len[NW], stem[NW]; int n; uint32_t first; } wd;
+/* Where in a text a word of the search begins, a bit for every 64 bytes: only the lines there are looked at (scan) */
+static uint32_t (*marks)[32], *near;        /* (a text is less than 64 KB) */
+static uint32_t marked;                     /* the texts whose marks are of these words, or of what these began as */
 void note_words(char const (*w)[32], int8_t const *stem, int n)
 {
+    /* a word more letters of which are typed begins nowhere else than before (but for its other forms): the marks stay */
+    bool longer = n == wd.n;
+    for(int j = 0; longer && j < n; j++) longer = !strcmp(wd.w[j], w[j]) || (wd.len[j] > 2 && !strncmp(wd.w[j], w[j], (size_t)wd.len[j]) && (stem[j] >= 4 ? stem[j] : 99) >= wd.len[j]);
+    if(!longer) marked = 0;
     wd.n = n < NW ? n : NW;
     wd.first = 0;
     for(int j = 0; j < wd.n; j++) {
@@ -53,6 +64,42 @@ static int is_word(char const *p, char const *e, int j, int *n)
     *n = wd.stem[j];
     for(k = wd.stem[j]; p + k < e && letter(p[k]); ) k++;
     return k <= l + 4;
+}
+/* HOME's search goes through all 60 KB: this is its one loop over them */
+static char const *near_of;
+static bool scan(int src)                   /* false: there is no such text */
+{
+    char const *const s = text_of(src);
+    if(!s || (!marks && !(marks = malloc(NSRC * sizeof *marks)))) return false;
+    near = marks[src];
+    near_of = s;
+    if(marked >> src & 1) return true;
+    marked |= 1u << src;
+    uint8_t cls[256];                       /* 1 a letter, 3 one that a word begins with, 2 a sign's first byte */
+    for(int c = 0; c < 256; c++) cls[c] = (uint8_t)(two_bytes((uint8_t)c) ? 2 : c > 127 || !letter(c) ? 0 : wd.first >> (c & 31) & 1 ? 3 : 1);
+    memset(near, 0, sizeof *marks);
+    int n;
+    if(src == NS_SHEETS) cls[0] = 4;        /* (after an end there is what kind of row it is, no word) */
+    for(char const *p = s + (src == NS_SHEETS), *e = s + all_len[src]; p < e; ) {
+        int const c = cls[(uint8_t)*p];
+        if(!c) { p++; continue; }
+        if(!(c & 1)) { p += c == 2 || (p + 1 < e && p[1]) ? 2 : 1; continue; }
+        if(c == 3) for(int j = 0; j < wd.n; j++) if(is_word(p, e, j, &n)) { int const b = (int)(p - s) >> 6 & 1023; near[b >> 5] |= 1u << (b & 31); break; }
+        do p++; while(cls[(uint8_t)*p] & 1);
+    }
+    return true;
+}
+void notes_free(void)
+{
+    for(int s = 0; s < NSRC; s++) { free(all[s]); all[s] = NULL; }
+    free(marks);
+    marks = NULL;
+    marked = 0;
+}
+static bool any_near(char const *s, char const *e)
+{
+    for(int b = (int)(s - near_of) >> 6, l = (int)(e - near_of) >> 6; b <= l; b++) if(near[b >> 5 & 31] >> (b & 31) & 1) return true;
+    return false;
 }
 /* the words a line has, a bit each; *score: how well */
 static int line_has(char const *p, char const *e, int *score)
@@ -101,10 +148,11 @@ static int bits(int m) { int n = 0; for(; m; m &= m - 1) n++; return n; }
 static void look(note_hit_t h, char const *s, char sep, bool empty, int need)
 {
     int has = 0, best = -1, line = 0;
+    if(!any_near(s, s + strlen(s))) return;
     while(*s) {
         char const *e = strchr(s, sep);
         if(!e) e = s + strlen(s);
-        int v, m = line_has(s, e, &v);
+        int v = 0, m = any_near(s, e) ? line_has(s, e, &v) : 0;
         has |= m;
         v += 32 * bits(m);
         if(m && v > best) { best = v; h.line = (int16_t)line; h.s = s; h.len = (uint16_t)(e - s); }
@@ -118,13 +166,13 @@ static void look(note_hit_t h, char const *s, char sep, bool empty, int need)
 /* a sheet of formulae: each of its lines is a formula of its own, and its heading says what it is about */
 static void look_sheet(int sheet, int item, int need)
 {
+    if(!scan(NS_SHEETS)) return;
     char const *s = text_of(NS_SHEETS);
-    if(!s) return;
     for(; sheet; sheet--) { while(*s) s += strlen(s) + 1; s++; }
     int head = 0, hv = 0, v;
     for(int line = 0; *s; line++, s += strlen(s) + 1) {
         char const *e = s + strlen(s);
-        int m = line_has(s + 1, e, &v), both = m;
+        int m = (v = 0, any_near(s, e)) ? line_has(s + 1, e, &v) : 0, both = m;
         if(*s == '#') { head = m; hv = v; }
         else {
             /* (under a heading that has them all already, its lines would only say it again) */
@@ -140,8 +188,8 @@ static void look_sheet(int sheet, int item, int need)
 static void look_all(uint32_t src, int need)
 {
     for(int i = NS_CHEM; i <= NS_GCSE; i++) if(src >> i & 1) {
+        if(!scan(i)) continue;
         char const *s = text_of(i);
-        if(!s) continue;
         sci_subject_t const *const sj = i == NS_CHEM ? &sci_chem : i == NS_BIO ? &sci_bio : i == NS_PHYS ? &sci_phys : &sci_gcse;
         note_hit_t h = { .id = (int16_t)sci_first(sj), .src = (uint8_t)i };
         for(char const *end = s + all_len[i]; s < end; h.id++) for(int page = 0; page < 2; page++, s += strlen(s) + 1) {
@@ -149,8 +197,8 @@ static void look_all(uint32_t src, int need)
             if(*s) look(h, s, page ? '\n' : '|', true, need);
         }
     }
-    char const *s = src >> NS_CS & 1 ? text_of(NS_CS) : NULL;
-    if(s) {
+    if(src >> NS_CS & 1 && scan(NS_CS)) {
+        char const *s = text_of(NS_CS);
         note_hit_t h = { .src = NS_CS, .page = true };
         for(char const *end = s + all_len[NS_CS]; s < end; h.id++, s += strlen(s) + 1) look(h, s, '|', false, need);
     }
@@ -244,7 +292,12 @@ void note_line(note_hit_t const *h, char *to, int size, int room)
             for(from = m; from > 0; ) {
                 int b = from - 1;
                 while(b > 0 && t[b - 1] != ' ') b--;
-                if(os_text_raw_width(OSF_MENU, t + b) > room / 2) break;
+                if(os_text_raw_width(OSF_MENU, t + b) > room / 2) {        /* (no nearer than that, but when all that follows is in view) */
+                    t[end] = was;
+                    bool const all = os_text_raw_width(OSF_MENU, t + b) + 12 <= room;
+                    t[end] = 0;
+                    if(!all) break;
+                }
                 from = b;
             }
         t[end] = was;

@@ -54,5 +54,6 @@ WORDS = {
 'statistics help': ('os', 'HOME SQRT DOWN DOWN DOWN EXE UP EXE', {'SIM_SUBJ': 'maths=edexcel', 'SIM_BOARD': '1'}, [
     ('heathrow', 'Large Data Set'), ('beaufort', 'Large Data Set'), ('extrapolation', 'Statistics in Words'), ('correlation', 'Statistics in Words'), ('gust', 'Large Data Set'), ('oktas', 'Large Data Set'), ('pressure', 'Large Data Set'), ('leuchars', 'Large Data Set'),
     ('jacksonville', 'Large Data Set'), ('trace', 'Large Data Set'), ('rainfall', 'Large Data Set'), ('sunshine', 'Large Data Set'), ('binomial model', 'Statistics in Words'), ('normal model', 'Statistics in Words'),
-    ('independent trials', 'Statistics in Words'), ('outside the data', 'Statistics in Words'), ('consistent', 'Statistics in Words'), ('gradient', 'Statistics in Words'), ('suitable', 'Statistics in Words')]),
+    ('independent trials', 'Statistics in Words'), ('outside the data', 'Statistics in Words'), ('consistent', 'Statistics in Words'), ('gradient', 'Statistics in Words'), ('suitable', 'Statistics in Words'),
+    ('daily mean', 'Large Data Set')]),
 }

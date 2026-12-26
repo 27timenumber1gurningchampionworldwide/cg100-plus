@@ -1,6 +1,7 @@
 /* V200CORE: opening and closing the parts (parts.h) */
 #include "parts.h"
 #include "unlz.h"
+#include "inflate.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -117,7 +118,7 @@ char *part_texts(part_kept_t const *k, int *len)
 {
     uint8_t const *z = k->raw;              /* (coldlink.py: how many packed bytes, the bytes) */
     char *o = part_malloc((size_t)k->n + 1);
-    *len = o && unlz((uint8_t *)o, z + 4, z[0] << 24 | z[1] << 16 | z[2] << 8 | z[3]) == k->n ? k->n : 0;
+    *len = o && zinflate_packed((uint8_t *)o, k->n, z + 4, z[0] << 24 | z[1] << 16 | z[2] << 8 | z[3]) == k->n ? k->n : 0;
     return o;
 }
 extern part_t const part_list[];

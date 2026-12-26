@@ -3539,6 +3539,7 @@ static void search_title(char const *q)
         pre = lp;
     }
     snprintf(t, sizeof t, "%s%s", pre, *q ? q : solve_pick ? TR("type its words") : TR("type a name or a word"));
+    if(scope && !*q && os_text_raw_width(OSF_MENU, t) > 290) snprintf(t, sizeof t, "%s%s", pre, TR("type a word"));
     /* NOV0FIX2: a long query scrolls: its end stays in view, the front replaced by dots */
     for(char const *s = q; *s && os_text_raw_width(OSF_MENU, t) > 290; ) snprintf(t, sizeof t, "%s" DOTS "%s", pre, ++s);
     bool maths = false;                     /* V110SEARCH: ALPHA's keys typed maths (x²+y²): its letters as typed */
@@ -3683,6 +3684,7 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
     int y0 = n ? 68 + 126 * top / n : 0, y1 = n ? 68 + 126 * (top + POP_ROWS) / n - 1 : 0;
     /* Casio's longest list (47 rows, the Catalog's) has a thumb of 13 rows; hundreds of rows found made it a dot */
     if(n > 47) { y0 = 68 + (126 - 13) * top / (n - POP_ROWS); y1 = y0 + 12; }
+    if(y1 > 195) { y0 -= y1 - 195; y1 = 195; }        /* V200SUBJSEARCH: (a list that ends in a row two places high can be a place past its end) */
     win_end(n > POP_ROWS, y0, y1);
 }
 
@@ -4177,7 +4179,9 @@ static void search_log(char const *q, int n)
     fputc('\n', stderr);
     for(int i = 0; i < n; i++) if(found[i] >= NOTE0 && found[i] < NOTE0 + NNOTES) {      /* "NOTE id|page or notes|name|the line" */
         note_hit_t const *h = &notes[found[i] - NOTE0];
-        fprintf(stderr, "NOTE %d|%s|%s|%.*s\n", found[i], h->page ? "page" : "notes", h->src == NS_SHEETS ? learn_name(h->id) : sci_name(note_row(h), &(char const *){ 0 }), (int)h->len, h->s);
+        fprintf(stderr, "NOTE %d|%s|%s|", found[i], h->page ? "page" : "notes", h->src == NS_SHEETS ? learn_name(h->id) : sci_name(note_row(h), &(char const *){ 0 }));
+        fwrite(h->s, 1, h->len, stderr);
+        fputc('\n', stderr);
     }
     for(int t = 0; scope && t < scope->n; t++) fprintf(stderr, "TOPIC %d|%s\n", TOPIC0 + t, scope->topic[t]);
 }
@@ -4424,6 +4428,7 @@ again:
         int mod = home ? shift ? 1 : amode == 2 ? 2 : 0 : 0;
         if(mod != home_mod) { home_mod = mod; cat_under = true; }
         if(!fresh) draw_search(q, found, n, sel, top);
+        if(home && !sc && nq > 1 && !fresh && os_extras) while(!search_ahead() && note_ready(note_sources())) {}     /* V200SUBJSEARCH */
         int k = key_wait(), l = letter_of(k);
         if(home) {
             if(os_type_again()) amode = amode_was;

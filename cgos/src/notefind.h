@@ -25,4 +25,6 @@ int note_find(uint32_t src, note_hit_t *out, int max, bool loose);
 void note_line(note_hit_t const *h, char *out, int size, int room);
 /* the next of the words in t from i on (-1: none) and where it ends */
 int note_mark(char const *t, int i, int *end);
+/* one text more unpacked (4 to 20 ms): false when these are all there. HOME's search does it after a frame, while no key waits */
+bool note_ready(uint32_t src);
 void notes_free(void);

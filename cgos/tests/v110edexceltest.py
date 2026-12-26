@@ -140,9 +140,9 @@ DB = dict(SIM_APP='db')
 FORM = 'DOWN DOWN DOWN EXE'          # (the sciences are below it)
 words = lambda r: [t for t in r['texts'] if not t.isdigit()]         # (without the rows' numbers)
 r = run(FORM, 1, **DB)
-check('Formulae with Edexcel', words(r)[-8:] == ['Formulae: Edexcel', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values', 'Statistical Tables', 'Statistics Help'], r['texts'])
+check('Formulae with Edexcel', words(r)[-9:] == ['Formulae: Edexcel', '[CATALOG]: Search', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values', 'Statistical Tables', 'Statistics Help'], r['texts'])
 r = run(FORM, 0, **DB)
-check('Formulae with AQA', words(r)[-6:] == ['Formulae', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values'], r['texts'])
+check('Formulae with AQA', words(r)[-7:] == ['Formulae', '[CATALOG]: Search', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values'], r['texts'])
 def pieces(keys, board):
     r = run(keys + ' DOWN' * 110, board, **DB)
     out = []
