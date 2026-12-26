@@ -129,7 +129,10 @@ def names():
     if _names is None:
         r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
         _names = {'form': {}, 'solve': {}}
-        for l in r.stdout.decode('utf-8', 'replace').split('\n'):
+        sys.path.insert(0, HERE)
+        import langpack
+        for l in r.stdout.split(b'\n'):        # (the calculator's own signs as people type them)
+            l = '\t'.join(langpack.readable(x) for x in l.split(b'\t'))
             k, _, n = l.partition(' ')
             if k in _names:
                 n, *rows = n.split('\t')
@@ -177,14 +180,18 @@ def link_wrong(note, target):
     return None
 
 
+# signs over a letter, which the letters of a page don't have (between $ signs they do)
+LOST = {'\u0304': 'its bar', '\u0305': 'its bar', '\u0307': 'its dot', '\u0308': 'its dots', 'ẋ': 'its dot', 'ẏ': 'its dot', 'ẍ': 'its dots', 'ÿ': 'its dots', 'ȳ': 'its bar'}
+
+
 def strange(text):
     """characters the calculator has no picture for"""
-    cs = sorted(set(c for c in text if ord(c) > 126))
+    cs = sorted(set(c for c in text if ord(c) > 126 and c not in LOST))
     if not cs:
         return []
     r = subprocess.run([SIM, '--cudb-chars'], input=('\n'.join(cs) + '\n').encode(), capture_output=True, timeout=60)
     rows = r.stdout.decode('latin-1').split('\n')
-    return [c for c, l in zip(cs, rows) if l.split('|')[0] in ('3f', 'd8', '')]          # (d8: Casio's box for what it has no picture for)
+    return [c for c, l in zip(cs, rows) if l.split('|')[0] in ('3f', 'd8', '') or c == 'ᶿ']          # (d8: Casio's box for what it has no picture for)
 
 
 def words(text):
@@ -197,12 +204,21 @@ def check(path, args):
     n = Note(path)
     out = [path]
     if n.title:
+        fence = False
         for i, r in enumerate(n.lines):
-            for m in re.finditer(r'^\[[^\]]*\]\(([^)]*)\)\s*$', r):
+            if r.startswith('```'):
+                fence = not fence
+            if fence:
+                continue
+            for c, name in LOST.items():
+                if c in re.sub(r'\$[^$]*\$', '', r):
+                    n.bad(n.first + i, 'the calculator shows this letter without %s: write it as maths, $bar(x)$ $dot(x)$ $ddot(x)$' % name)
+                    break
+            for m in re.finditer(r'^\[[^\]]*\]\((.*)\)\s*$', r):
                 w = link_wrong(n, m[1])
                 if w:
                     (n.warn if w.startswith('WARNING') else n.wrong).append('line %d: %s' % (n.first + i + 1, w.replace('WARNING ', '')))
-            if re.search(r'\]\([a-z]+:', r) and not re.match(r'^\[[^\]]*\]\([^)]*\)\s*$', r):
+            if re.search(r'\]\([a-z]+:', r) and not re.match(r'^\[[^\]]*\]\(.*\)\s*$', r):
                 n.bad(n.first + i, 'a link stands on a line of its own')
             if r.count('**') % 2:
                 n.bad(n.first + i, 'an odd number of **')
@@ -256,9 +272,10 @@ def pages(n, board, text, at, args, out):
         return
     if heads and heads[0] > view * 1.35:
         n.warn.append('the short answer is %.1f screens: about one is right' % (heads[0] / view))
-    for _, y, h, s in blocks:
-        if h > view:
-            n.warn.append('a drawing or table %d high does not fit on a screen (%d)' % (h, view))
+    for row, y, h, s in blocks:
+        k = line_of_row(r, row, line_of)
+        if h > view and k and n.lines[k - 1 - n.first].startswith('```fig'):
+            n.warn.append('a drawing %d high does not fit on a screen (%d)' % (h, view))
     out.append('  %s%d words, %.1f screens, %d drawings and tables' % (board + ': ' if board else '', words(text), high / view, len(blocks)))
     if args.no_picture:
         return

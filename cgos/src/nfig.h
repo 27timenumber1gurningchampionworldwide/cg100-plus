@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 typedef struct nfig nfig_t;
-enum { NF_FIG, NF_TABLE };
+enum { NF_FIG, NF_TABLE, NF_CODE };         /* (code: lines as they are, all letters as wide as each other) */
 /* the block's text (n bytes, without its fences) in a page w wide; arg: what follows the fence's word. NULL: no memory */
 nfig_t *nfig_open(int kind, char const *arg, int narg, char const *s, int n, int w);
 void nfig_close(nfig_t *f);

@@ -227,7 +227,7 @@ void ln_to8(int x, int y)
         if(b < k1) k1 = b;
     }
     if(k0 < k1) {
-        if(k0 > 0) { flush(); pen(lx + (int)((int64_t)d[0] * k0 >> 16), ly + (int)((int64_t)d[1] * k0 >> 16)); }
+        if(!in0) { flush(); pen(lx + (int)((int64_t)d[0] * k0 >> 16), ly + (int)((int64_t)d[1] * k0 >> 16)); }
         along(lx + (int)((int64_t)d[0] * k1 >> 16) - L.x0 * 256, ly + (int)((int64_t)d[1] * k1 >> 16) - L.y0 * 256);
     }
     if(!in1) flush();

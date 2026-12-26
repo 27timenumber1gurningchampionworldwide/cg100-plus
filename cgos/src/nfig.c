@@ -111,7 +111,7 @@ static uint16_t ink(int i) { return theme_cur ? cols[i].c : cols[i].light; }
 static uint16_t tint(int i, int k) { return theme_blend(cols[i].c, OS_WHITE, k); }
 
 /* what stands at a line's end, or anywhere in it: a colour, a line's kind, a fill, where a text stands to its place */
-static struct { uint16_t c; int fill; bool full, bold, set; char side; int wide, dash; } st;
+static struct { uint16_t c; int fill; bool full, bold, set, mono; char side; int wide, dash; } st;
 static bool style_word(char const *w)
 {
     int const n = (int)strlen(w);
@@ -119,9 +119,10 @@ static bool style_word(char const *w)
     if(i >= 0) { st.c = ink(i); st.set = true; return true; }
     if(!strncmp(w, "fill:", 5) && (i = colour_of(w + 5, n - 5)) >= 0) { st.fill = i; return true; }
     if(!strncmp(w, "full:", 5) && (i = colour_of(w + 5, n - 5)) >= 0) { st.fill = i; st.full = true; return true; }
-    static char const *const words[] = { "thick", "thin", "dash", "dot", "bold", "l", "c", "r" };
-    for(i = 0; i < 8 && strcmp(w, words[i]); i++) { }
-    if(i == 8) return false;
+    static char const *const words[] = { "thick", "thin", "dash", "dot", "bold", "l", "c", "r", "mono" };
+    for(i = 0; i < 9 && strcmp(w, words[i]); i++) { }
+    if(i == 9) return false;
+    if(i == 8) { st.mono = true; return true; }
     if(i == 0) st.wide = 760; else if(i == 1) st.wide = 282; else if(i < 4) st.dash = i - 1; else if(i == 4) st.bold = true; else st.side = *w;
     return true;
 }
@@ -234,13 +235,24 @@ static int places(int from, float *x, float *y, int max)
 //--- Words in it ----------------------------------------------------------------------------------------------------------------
 
 static void casio(char const *s, char *t, int size) { cudb_text(s, (int)strlen(s), t, size); }
+#define MONO_W 9                            /* letters all as wide as each other: the small maths font (on the panel) */
+#define MONO_H 17
+static int mono_len(char const *t) { int n = 0; for(; *t; t += cudb_char_len(t)) n++; return n; }
+static void mono(int x, int y, char const *t, uint16_t c)
+{
+    for(; *t; t += cudb_char_len(t), x += MONO_W) {
+        uint16_t const code = cudb_char_len(t) == 2 ? (uint16_t)((uint8_t)t[0] << 8 | (uint8_t)t[1]) : (uint8_t)*t;
+        if(code != ' ') m2_small_char(x - FR_X, y - FR_Y, code, c);
+    }
+}
 static int text_px(double x, double y, char const *utf, char side, uint16_t c, bool bold)      /* y: its middle */
 {
     char t[160];
     casio(utf, t, sizeof t);
-    int const w = rt_label_width(t, bold), at = (int)floor(x + .5) - (side == 'c' ? w / 2 : side == 'r' ? w : 0);
+    int const w = st.mono ? mono_len(t) * MONO_W : rt_label_width(t, bold), at = (int)floor(x + .5) - (side == 'c' ? w / 2 : side == 'r' ? w : 0);
     if(at < ox - 2 || at + w > ox + fw + 2) wrong("a text outside the drawing", utf);
-    rt_label(at, (int)floor(y + .5) - RT_LABEL_H / 2, c, t, bold);
+    if(st.mono) mono(at, (int)floor(y + .5) - MONO_H / 2, t, c);
+    else rt_label(at, (int)floor(y + .5) - RT_LABEL_H / 2, c, t, bold);
     return w;
 }
 
@@ -491,6 +503,7 @@ static int letter_of(char const *w) { return w[0] >= 'A' && w[0] <= 'Z' && (!w[1
 //--- Words that wrap (captions, a table's cells) ----------------------------------------------------------------------------------
 
 /* utf (n bytes) in lines at most w wide, ** for bold; drawn from (x, y) down, or (y < 0) only counted. The count */
+static void cell_text(char const *s, int n, char *t, int size);
 static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold0, bool draw)
 {
     int lines = 1, at = 0, i = 0;
@@ -503,7 +516,7 @@ static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold
         while(e < n && s[e] == ' ') e++;
         if(j > i) {
             char t[100];
-            cudb_text(s + i, j - i, t, sizeof t);
+            cell_text(s + i, j - i, t, sizeof t);
             int const ww = rt_width(t, bold);
             if(at && at + ww > w) { lines++; at = 0; }
             if(draw) rt_text(x + at, y + (lines - 1) * rt_high(), c, t, bold);
@@ -518,6 +531,26 @@ static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold
 //--- Reading a block ----------------------------------------------------------------------------------------------------------------
 
 static char const *line_end(char const *p) { char const *e = strchr(p, '\n'); return e ? e : p + strlen(p); }
+#define BAR '\x01'                          /* (\| in a cell, once it is read) */
+static void cell_text(char const *s, int n, char *t, int size)
+{
+    char b[160];
+    if(n > 159) n = 159;
+    for(int i = 0; i < n; i++) b[i] = s[i] == BAR ? '|' : s[i];
+    cudb_text(b, n, t, size);
+}
+/* a cell that is one formula: $...$. Free it */
+static expr_t *cell_math(char const *s, int n, int *w, int *up, int *down)
+{
+    char b[160];
+    if(n < 3 || n > 159 || *s != '$' || s[n - 1] != '$' || memchr(s + 1, '$', (size_t)n - 2)) return NULL;
+    for(int i = 0; i < n; i++) b[i] = s[i] == BAR ? '|' : s[i];
+    expr_t *x = cudb_math(b + 1, n - 2);
+    if(!x) return NULL;
+    m2_set_small(x);
+    m2_measure(x, w, up, down);
+    return x;
+}
 static char const *cell(char const *p, char const *e, int *n)       /* the cell at p (behind its |), trimmed; *n: its bytes, -1: none */
 {
     char const *q = p;
@@ -539,11 +572,14 @@ static void table_size(nfig_t *f)
             if(n < 0) break;
             if(c >= f->ncol) f->ncol = (uint8_t)(c + 1);
             char t[160];
-            cudb_text(s, n, t, sizeof t);
-            int const w = rt_width(t, !r) + 12;
+            int mw, mu, md;
+            expr_t *x = cell_math(s, n, &mw, &mu, &md);
+            cell_text(s, n, t, sizeof t);
+            int const w = (x ? mw : rt_width(t, !r)) + 12;
             if(w > most[c]) most[c] = w;
-            for(int i = 0, k = 0; i <= n; i++) if(i == n || s[i] == ' ') {      /* its longest word */
-                cudb_text(s + k, i - k, t, sizeof t);
+            if(x) { if(w > least[c]) least[c] = w; m2_free(x); }
+            else for(int i = 0, k = 0; i <= n; i++) if(i == n || s[i] == ' ') {      /* its longest word */
+                cell_text(s + k, i - k, t, sizeof t);
                 int const l = rt_width(t, true) + 12;
                 if(l > least[c]) least[c] = l;
                 k = i + 1;
@@ -563,17 +599,20 @@ static void table_size(nfig_t *f)
     f->h = 1;
     for(int r = 0; r < f->n; r++) {
         char const *e = line_end(f->ln[r].p), *p = strchr(f->ln[r].p, '|') + 1;
-        int high = 1;
+        int high = rt_high();
         for(int c = 0, n; c < f->ncol; c++) {
             char const *s = cell(p, e, &n);
             if(n < 0) break;
-            int const l = wrap(s, n, 0, 0, f->colw[c] - 10, 0, !r, false);
+            int mw, mu, md;
+            expr_t *x = cell_math(s, n, &mw, &mu, &md);
+            int const l = x ? mu + md + 2 : wrap(s, n, 0, 0, f->colw[c] - 10, 0, !r, false) * rt_high();
+            if(x) m2_free(x);
             if(l > high) high = l;
             p = s + n;
             while(*p != '|') p++;
             p++;
         }
-        f->rowh[r] = (int16_t)(high * rt_high() + 4);
+        f->rowh[r] = (int16_t)(high + 4);
         f->h += f->rowh[r];
     }
     f->h += 6;
@@ -599,7 +638,16 @@ nfig_t *nfig_open(int kind, char const *arg, int narg, char const *s, int n, int
     if(!f->s || !f->ln || (kind == NF_TABLE && !f->rowh)) { nfig_close(f); return NULL; }
     memcpy(f->s, s, (size_t)n);
     f->s[n] = 0;
-    for(char *q = f->s; *q; q++) if(*q == '\r') *q = ' ';
+    for(char *q = f->s, *o = q; ; q++) {
+        if(kind == NF_TABLE && *q == '\\' && q[1] == '|') { *o++ = BAR; q++; continue; }
+        *o++ = *q == '\r' ? ' ' : *q;
+        if(!*q) break;
+    }
+    if(kind == NF_CODE) {
+        for(char *p = f->s; *p; ) { char const *e = line_end(p); f->ln[f->n++].p = p; p = (char *)(*e ? e + 1 : e); }
+        f->h = (int16_t)(f->n * MONO_H + 8);
+        return f;
+    }
     int s0 = 0, s1 = 255;
     for(char *p = f->s; *p; ) {
         char const *e = line_end(p);
@@ -651,7 +699,7 @@ void nfig_close(nfig_t *f)
     free(f);
 }
 #define SLH 20                              /* a slider's row */
-int nfig_high(nfig_t const *f) { return f->kind == NF_TABLE ? f->h : f->h + f->nsl * SLH + f->capn * rt_high() + (f->steps > 1 && !f->capn ? 0 : 0) + 4; }
+int nfig_high(nfig_t const *f) { return f->kind != NF_FIG ? f->h : f->h + f->nsl * SLH + f->capn * rt_high() + (f->steps > 1 && !f->capn ? 0 : 0) + 4; }
 bool nfig_lights(nfig_t const *f) { return f->steps > 1 || f->nsl || f->clock < 26 || (f->cover && f->nlab); }
 
 //--- Showing it -----------------------------------------------------------------------------------------------------------------------
@@ -670,7 +718,13 @@ static void draw_table(nfig_t *f, int x, int y)
             char const *s = cell(p, e, &n);
             if(n < 0) break;
             if(c) drect(cx, y, cx, y + h, line);
-            wrap(s, n, cx + 6, y + 3, f->colw[c] - 10, OS_BLACK, !r || (!c && f->ncol > 2), true);
+            int mw, mu, md;
+            expr_t *m = cell_math(s, n, &mw, &mu, &md);
+            if(m) { m2_draw(m, cx + 6 - FR_X, y + 3 + mu + (h - 6 - mu - md) / 2 - FR_Y, NULL); m2_free(m); }
+            else {
+                if(memchr(s, '$', (size_t)n)) { char w[60]; int k = n > 59 ? 59 : n; memcpy(w, s, (size_t)k); w[k] = 0; wrong("maths in a table: a cell that is one formula, $...$", w); }
+                wrap(s, n, cx + 6, y + 3, f->colw[c] - 10, OS_BLACK, !r || (!c && f->ncol > 2), true);
+            }
             cx += f->colw[c];
             p = s + n;
             while(*p != '|') p++;
@@ -679,6 +733,19 @@ static void draw_table(nfig_t *f, int x, int y)
         y += h;
     }
     drect(x, y, x + tw, y, line);
+}
+static void draw_code(nfig_t *f, int x, int y)
+{
+    drect(x, y, x + f->w - 1, y + f->h - 5, tint(7, 3));
+    drect(x, y, x + 1, y + f->h - 5, ink(7));
+    for(int r = 0; r < f->n; r++) {
+        char const *s = f->ln[r].p;
+        int n = (int)(line_end(s) - s);
+        char t[200];
+        cudb_text(s, n > 180 ? 180 : n, t, sizeof t);
+        if(mono_len(t) * MONO_W + 8 > f->w) { char w[60]; int const k = n > 59 ? 59 : n; memcpy(w, s, (size_t)k); w[k] = 0; wrong("a line of code over 39 characters", w); }
+        mono(x + 7, y + 2 + r * MONO_H, t, OS_BLACK);
+    }
 }
 /* < 2 of 6 >, or a triangle and two bars: what the keys do to it now */
 static void tri(int x, int y, int d, uint16_t c) { for(int i = 0; i < 5; i++) drect(x + d * i, y - 4 + i, x + d * i, y + 4 - i, c); }
@@ -705,6 +772,7 @@ void nfig_draw(nfig_t *f, int x, int y, bool lit)
     LATE(nview);
     rt_page();
     if(f->kind == NF_TABLE) { draw_table(f, x, y); return; }
+    if(f->kind == NF_CODE) { draw_code(f, x, y); return; }
     rt_label_page();
     value_t was[27];
     memcpy(was, ev_vars, sizeof was);

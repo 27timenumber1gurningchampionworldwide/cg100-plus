@@ -127,3 +127,26 @@ cap C is nearest (2). Through it B is 3, less than 4.
 |---|---|
 | one division | two divisions |
 | two cells, the same | four cells, all **different** |
+
+## Code
+```code
+FOR i ← 0 TO LEN(a) - 1
+  IF a[i] > max THEN
+    max ← a[i]
+  ENDIF
+ENDFOR
+```
+
+## Maths
+A matrix times a column: $[[1,2],[0,3]][[x],[y]]=[[x+2y],[3y]]$, its determinant $det([[a,b],[c,d]])=ad-bc$.
+$bar(A·B)=bar(A)+bar(B)$, $bar(x)=sum(x_i,i,1,n)/n$, $ddot(x)=-ω^2x$, $vec(r)=vec(a)+λvec(b)$, $u_(n+1)=2u_n$
+$$lim(h→0,(f(x+h)-f(x))/h)=f'(x)$$ given
+$$P(A|B)=P(A∩B)/P(B)$$ learn
+
+| f(x) | f'(x) |
+|---|---|
+| $sin(kx)$ | $kcos(kx)$ |
+| $tan(x)$ | $1/cos(x)^2$ |
+| P(A\|B) | not a formula |
+
+|x| = 2 at the start of a line is words, not a table.

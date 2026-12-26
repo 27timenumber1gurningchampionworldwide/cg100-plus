@@ -85,15 +85,35 @@ An empty line is a small gap. Every line of the file is a line on the page, whic
 
 **Characters.** Write Greek, ², ₂, ⁻¹, ×, ÷, ±, √, ≤, →, ⇌, °, Δ as they are: H₂SO₄, m s⁻¹, 10⁻³. The check names one the calculator doesn't have.
 
-**Maths** between $ signs is drawn large, as Calculate does: use it for fractions, roots, integrals and sums. x² + 3x − 4 = 0 is better as plain text. Inside
-it: / makes a fraction (put brackets round what is above and below), ^ a power, sqrt( ) or √( ), int(f,a,b,x), sum(f,n,a,b), abs( ), and Greek letters as
-they are or by name (theta, pi). A formula wider than the page is reported: write it as two.
+**Maths** between $ signs: use it for fractions, roots, integrals, sums, matrices and anything with a bar. In a line of words it is drawn small, on a line of
+its own ($$) large; a formula too wide for the page is drawn small too, and reported if that isn't enough. x² + 3x − 4 = 0 is fine as plain text.
 
-**Tables.** The first row is the heading. Up to 6 columns; 2 or 3 read best. A cell goes on in the next row by itself.
+| Written between $ signs | Drawn |
+|---|---|
+| (a+b)/(2c) | A fraction. Brackets round what is above and below |
+| x^2, e^(-kt), u_n, u_(n+1) | Raised, lowered |
+| sqrt(x), √(x), root(3,x) | Roots |
+| int(f(x),a,b,x), sum(x_i,i,1,n) | An integral, a sum, with their ends |
+| lim(h→0, f(h)) | lim, with h→0 under it |
+| [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers |
+| det([[a,b],[c,d]]) | The same between bars |
+| bar(x), bar(A·B) | A line over it: a mean, NOT |
+| vec(a) | A line under it: a vector, as written by hand |
+| dot(x), ddot(x) | One dot, two dots over it |
+| abs(x), P(A\|B), f'(x), (a, b) | As they are written |
+| theta, pi, ω, λ, ·, ⊕, ∩, ≤, → | Greek by name or as it is, and signs |
+
+Outside $ signs a letter can't have a bar or dots; the check says so.
+
+**Tables.** A row begins and ends with |. The first row is the heading. Up to 6 columns; 2 or 3 read best. A cell goes on in the next row by itself. A cell can be
+one whole formula: $1/cos(x)^2$. For a | inside a cell write \|.
 
     | Mitosis | Meiosis |
     |---|---|
     | two cells, the same | four cells, all **different** |
+
+**Code.** Between a line ```code and a line ```: pseudo-code, a program, SQL, assembly language. The letters are all as wide as each other, spaces stay, and
+nothing in it means anything else. Up to 39 characters a line.
 
 ## Boards
 
@@ -116,7 +136,7 @@ A link stands on a line of its own and becomes a row to choose:
 | [Damping](note:3.6.1.4) | Another topic of the subject, by its number |
 | [Resonance](note:3.6.1.4#Resonance) | One section of it: the words of its heading |
 | [Vectors](note:maths/J1) | A topic of another subject: its folder, a stroke, its number |
-| [SHM: put numbers in](form:SHM) | A subject's form, by the name it has on the calculator |
+| [SHM: put numbers in](form:SHM) | A subject's form, by the name it has on the calculator. Also Computer Science's tools and Discrete's topics |
 | [This one in the form](form:SHM;Amplitude=0.05;Period=0.80) | The form with numbers filled in: a row's name = what is typed, in the unit the row starts with |
 | [Solve one](solve:Binomial Hypothesis Test) | A type of Solve a Question, by its name |
 | [Practise](practise:SHM) | Questions of this kind |
@@ -140,7 +160,7 @@ One thing a line. Words in "quotes" may have spaces and any character. A # start
 with pi, sqrt( ), sin( ) cos( ) tan( ) (radians), exp is e^( ), ln( ), int( ) (whole part), abs( ).
 
 **How it looks**: anywhere behind the first word, as many as needed:
-black blue red green purple teal yellow grey white; fill:blue (a light tint), full:blue (the colour itself); thick, thin, dash, dot; bold; l c r (the text begins,
+black blue red green purple teal yellow grey white; fill:blue (a light tint), full:blue (the colour itself); thick, thin, dash, dot; bold; mono (letters as wide as each other); l c r (the text begins,
 is centred or ends at its place). Only these colours: they are right in every theme.
 
 ### Shapes

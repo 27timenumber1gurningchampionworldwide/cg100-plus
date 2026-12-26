@@ -60,11 +60,16 @@ for name, body, says in (
         ('a word the drawing doesn\'t know', FIG % 'cricle 1 2 3', 'line 7: not known'), ('a sum it can\'t work out', FIG % 'dot 3*Q( 5', "can't work out"),
         ('a text outside', FIG % 'text 350 20 "far too long for this"', 'outside the drawing'), ('no such node', FIG % 'node A 9 9\nedge A B', 'no such node'),
         ('a drawing left open', '```fig 60\nline 1 1 2 2', 'without its closing'), ('maths', '$a=($', "maths can't be read"), ('wide maths', '$' + '+'.join('abcdefgh' * 6) + '$', 'wider than the page'),
+        ('maths outside $', 'the mean x\u0304', 'without its bar'), ('maths in a cell', '| a | b |\n| of $x$ | c |', 'a cell that is one formula'), ('a long line of code', '```code\n' + 'x' * 45 + '\n```', 'over 39'),
         ('a character', 'one \u4e2d two', 'no character'), ('a form', '[x](form:SHMM)', 'there is "SHM"'), ('a form\'s row', '[x](form:SHM;Amplitud=1)', 'has no row'),
         ('a kind of link', '[x](web:SHM)', 'a link goes to'), ('a link in a line', 'see [x](form:SHM) now', 'line of its own'), ('a board', '@ wjec\na', 'no board'), ('bold', 'a **b c', 'odd number')):
     t = wrong(body)
     check('3. ' + name, says in t, t or 'nothing found')
 check('3. nothing wrong', not wrong('All is well. $a=F/m$'), wrong('All is well. $a=F/m$'))
+for good in ('[[1,2],[3,4]][[x],[y]]', 'det([[a,b],[c,d]])=ad-bc', 'bar(A·B)=bar(A)+bar(B)', 'ẍ=-ω^2x', 'x\u0304=5', 'u_(n+1)=2u_n', 'P(A|B)', "f'(x)", 'lim(h→0,f(h))', 'vec(r)=vec(a)', '(4-2cos(θ))/(5-4cos(θ))', '(1, 2)', 'A⊕B'):
+    t = wrong('$%s$' % good)
+    check('3. maths ' + good, not t, t)
+check('3. words with bars', not wrong('|x| = 2\n|z − a| = r'))
 check('3. the head', 'no ref' in wrong('a', 'group: g\n\n# T\n') and 'only ref:' in wrong('a', 'ref: 1\ngroup: g\nhello\n\n# T\n'))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
 os.mkdir(p)
