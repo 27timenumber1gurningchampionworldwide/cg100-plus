@@ -262,7 +262,7 @@ def measured():
             for i, d in enumerate(f.result()):              # (without the cursor's blinks, every half second after the key)
                 sent = d['bursts'] or [d['first']]
                 last = [x for x, y in zip(sent, [-1e9] + sent) if not 485 < x - y < 515][-1]
-                blink = d['busy'] > last + 400 and (d['busy'] - last + 15) % 500 < 30
+                blink = d['busy'] > last + 400 and ((d['busy'] - last + 15) % 500 < 30 or 995 < d['busy'] < 1010)       # (the clock's second)
                 r['%s | %d %s' % (n, i + 1, d['key'])] = [d['first'], last, last if blink else d['busy']]
         for n, f in b:
             for d in f.result(): r['%s | held %s' % (n, d['key'])] = [d['mean'], d['awake']]

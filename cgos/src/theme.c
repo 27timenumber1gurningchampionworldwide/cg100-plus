@@ -653,13 +653,20 @@ static uint32_t cache[2944];            /* (colour << 16) | mapped */
 /* V103THEME2: an empty entry holds a colour whose hash is not its slot's (cache_clear), so it never
    matches (no "used" flags: 3.5 KB of static RAM for the giac build, whose RAM is all but full) */
 #define CHASH(c) (((c) ^ ((c) >> 9) ^ ((c) >> 4)) & (CACHE - 1))
+/* V103PERF: ... and two pixels next to each other on the page: a smooth letter has another pair at each of its edges, and the same ones all
+   over the screen. Emptied with the cache, and when a colour is given another meaning (cache_put) */
+#define PAIRS 256
+#define PHASH(w) ((w) * 0x9e3779b1u >> 24)
+static uint32_t pairs[PAIRS][2];
+static bool pairs_ok;
 static void cache_clear(void)
 {
+    pairs_ok = false;
     memset(cache, 0, sizeof cache);
     for(int k = 0; k < CACHES; k++) cache[cbase[k]] = 1u << 16;     /* (CHASH(0) is 0) */
     blend_again();
 }
-static void cache_put(uint16_t c, uint16_t v) { cache[CHASH(c) & cmask[0]] = (uint32_t)c << 16 | v; }
+static void cache_put(uint16_t c, uint16_t v) { pairs_ok = false; cache[CHASH(c) & cmask[0]] = (uint32_t)c << 16 | v; }
 
 /* THEME2: the frame as last sent (theme_present): each row's VRAM sum and what
    else its mapping depended on, so only the rows that changed are mapped again */
@@ -1509,6 +1516,25 @@ static bool dim_row(dimmer_t *t, u32p const *m, u32p *b, u32p *d, int n)
     t->last = last; t->val = val;
     return diff != 0;
 }
+/* ... where the row was shown without a popup over it: it is mapped again whatever behind had */
+__attribute__((optimize("O2"), noinline))
+static void dim_new(dimmer_t *t, u32p const *m, u32p *b, u32p *d, int n)
+{
+    uint32_t const tag = (uint32_t)TH_T_DIM << 16 | TH_T_DIM;
+    u32p const *end = m + n;
+    uint32_t last = t->last, val = t->val;
+    do {
+        uint32_t w = *m++;
+        if(w != last) { last = w; val = dim_other(t, w); }
+        *b++ = val; *d++ = tag;
+        while(end - m >= 4 && m[0] == last && m[1] == last && m[2] == last && m[3] == last) {
+            b[0] = val; b[1] = val; b[2] = val; b[3] = val;
+            d[0] = tag; d[1] = tag; d[2] = tag; d[3] = tag;
+            m += 4; b += 4; d += 4;
+        }
+    } while(m < end);
+    t->last = last; t->val = val;
+}
 #ifdef M2_HOST
 static void casio_row(uint16_t const *s, int y)
 {
@@ -1566,7 +1592,10 @@ void theme_popup_dim(void)
         casio_row(s, y);
 #endif
         if(!over) {                     /* no popup behind this one */
-            if(dim_row(&dimmer, (u32p const *)(m + FR_X), (u32p *)(b + FR_X), (u32p *)(row + FR_X), FR_W >> 2)) row_ok[y] = false;
+            u32p const *m2 = (u32p const *)(m + FR_X);
+            u32p *b2 = (u32p *)(b + FR_X), *d2 = (u32p *)(row + FR_X);
+            if(row_tag[y]) { if(dim_row(&dimmer, m2, b2, d2, FR_W >> 2)) row_ok[y] = false; }
+            else { dim_new(&dimmer, m2, b2, d2, FR_W >> 1); row_ok[y] = false; }
             continue;
         }
         over = false;
@@ -1999,6 +2028,46 @@ static void behind_row(uint16_t *dst, uint16_t const *src, int x0, int y)
     }
 }
 
+/* (none of the tags: those change what comes after them) */
+TH_INL bool tag_colour(uint16_t c) { return behind_px(c) || sel_px(c) || c == TH_T_BLK || c == TH_T_BLK_INK; }
+__attribute__((optimize("O2"), noinline))
+static bool pair_new(uint32_t *q, uint32_t w)
+{
+    uint16_t const a = w >> 16, b = w & 0xffff;
+    if(tag_colour(a) || tag_colour(b)) return false;
+    q[0] = w;
+    q[1] = (uint32_t)lookup(a, 0) << 16 | lookup(b, 0);
+    return true;
+}
+
+__attribute__((optimize("O2"), noinline))
+static int map_pairs(uint16_t *dst, uint16_t const *src, int i, int e)
+{
+    u32a const *s = (u32a const *)(src + i), *end = (u32a const *)(src + (e & ~1));
+    u32a *d = (u32a *)(dst + i);
+    if(!pairs_ok) {
+        memset(pairs, 0, sizeof pairs);         /* (as in cache_clear: an empty one holds a pair that isn't its own) */
+        pairs[0][0] = 1;
+        pairs_ok = true;
+    }
+    if(s >= end) return i;
+    uint32_t last = ~*s, val = 0;
+    do {
+        uint32_t w = *s++;
+        if(w != last) {
+            uint32_t *q = pairs[PHASH(w)];
+            if(q[0] != w && !pair_new(q, w)) { s--; break; }
+            last = w; val = q[1];
+        }
+        *d++ = val;
+        while(end - s >= 4 && s[0] == last && s[1] == last && s[2] == last && s[3] == last) {
+            d[0] = val; d[1] = val; d[2] = val; d[3] = val;
+            s += 4; d += 4;
+        }
+    } while(s < end);
+    return (int)((uint16_t const *)s - src);
+}
+
 /* One stretch of a row on one surface (bar: 0 the page, 1 a bar, TH_ON_TAB the
    active tab): each colour through the cache; two equal pixels in a row
    (most of a frame) are one 32-bit read and one write */
@@ -2008,6 +2077,14 @@ static void map_span(uint16_t *dst, uint16_t const *src, int i, int e, int bar, 
     uint16_t last = (uint16_t)~src[i], val = 0;
     uint32_t last2 = ((uint32_t)last << 16) | last, val2 = 0;     /* (no pair is two of a colour not its first's) */
     int on = bar;
+    if(wide && !bar && !lit) {
+        /* V103PERF: the plain page, most rows: by pairs as far as there are no tags */
+        if(i & 1 && !tag_colour(src[i])) { dst[i] = lookup(src[i], 0); i++; }
+        if(!(i & 1)) i = map_pairs(dst, src, i, e);
+        if(i >= e) return;
+        last = (uint16_t)~src[i];
+        last2 = ((uint32_t)last << 16) | last;
+    }
     while(i < e) {
         if(wide && !(i & 1) && i + 1 < e && *(u32a const *)(src + i) == last2) {
             /* a run of pairs: one compare and one write each (V103PERF: four pairs a turn while there are) */
