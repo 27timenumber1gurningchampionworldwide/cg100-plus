@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2035 2035
+latetest 2127 2127
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -211,11 +211,11 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 243 243
+partstest 261 261
 partsgiactest 165 165
-noparttest 96 96
+noparttest 99 99
 v200cstest 1933 1933
-latecalltest 15 15
+latecalltest 16 16
 partscachetest 53 53
 v200powertest 139 139
 v200crashtest 69 69
@@ -233,7 +233,7 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 81 81
+groupstest 83 83
 v200carettest 307 307
 v200caretemutest 14 14
 v200dimtest 1210 1210
@@ -248,7 +248,7 @@ v200animalltest 67 67
 v200realtest 46 46
 v200subjtest 369 369
 giacparttest 53 53
-v210doctest 86 86
+v210doctest 87 87
 v210docemutest 7 7
 v200keyreptest 302 302
 v200catbacktest 149 149
@@ -260,4 +260,5 @@ critdatafixtest 84 84
 critpythonfixtest 33 33
 critpythonemutest 88 88
 v200hometiletest 115 115
+v200charstest 134 134
 critgraphfixtest 572 572

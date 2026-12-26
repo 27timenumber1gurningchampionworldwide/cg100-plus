@@ -20,6 +20,9 @@ For 2.1. Nothing here was run on a real calculator: the simulator and the emulat
 **A wrong answer found and mended on the way:** `solve sin(x)=0.5 from 0 to 720` listed 30 and 150 only, the first turn. It lists every root between the two numbers now.
 Without from and to the page says which turn it looked at, and with more than eight answers that there are more.
 
+**Two things the suites showed and that are mended:** TOOLS in an open note had Edit in Find's place, now it is the last row. And an old note with
+its own working (`y = (x+1)^2`, under it `= x^2+2x+1`) would have opened as a document full of red lines; it stays a note.
+
 Pictures: [Amber](../shots/v210doc/amber.png), [Femboy Dark](../shots/v210doc/femboy-dark.png), [OLED](../shots/v210doc/oled.png).
 
 ## The ways weighed
@@ -38,12 +41,21 @@ A part of its own (`CGDOCS.CGP`, about 40 KB). The core grew by the wrappers for
 I read `eact.c` and `g4e.c` and did not run them. Built new, no code taken: lines there don't depend on each other, the file is binary, and it is an app beside My files.
 The ideas are Kin1009's and good: maths templates inside a page, pictures and captures in it, going on after a damaged page, saving when the calculator pauses.
 
+## What other suites had to learn
+
+- Calculate's TOOLS has one row more. The 24 recorded screens of opt1test with that menu open have a shorter scroll bar; without the part they are the same as main's, pixel for pixel.
+- My files' TOOLS has New Document as a fourth row: two recorded pictures, one list.
+- latetest found that the name box kept a pointer into the part after it had gone. It forgets now (`popup_filename_done`).
+- partstest looked up gint's memory table by a name that a text table has too: it takes the right one.
+- sizes.txt: 43 KB for the new part, about 2 KB in the core.
+
 ## Not done
 
 - **CASIO's `.g3e`** isn't read. The public descriptions cover the older G1E and G2E and list differences for the fx-CG; I found no full one and no file free to test with. My files says it can't open that kind.
 - **Folders:** My files has none, so documents have none.
 - `= assume x > 0` is read and passed on, but CG100+'s own engine can't assume: the line says so. It waits for v210cas's engine, as do matrices on a CAS page.
 - A CAS page shows no Working yet.
+- The new texts are in `langlist.txt` for a translator; until then documents are in English in the other languages.
 - On a CAS page a function uses the values given above its own line, not later ones: `f(x) = x^2 + a`, then `a = 3`, leaves a in f(2).
 
 ## Notes of the inbox
