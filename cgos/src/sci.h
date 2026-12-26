@@ -61,7 +61,8 @@
         .list               where the name changes, this has to as well (a course with none: its name)
         a topic's name      SCI_GROUP("Fields" FOR_OCR "Gravitational Fields", fields)
         a field's name      FOR_EDX "Viscosity": a row only Edexcel has. For the others it is hidden: it counts as its .def, or as not known
-        .sh .ph .say .opts  as many choices as the others have, in the same order
+        .sh .ph .say .opts  as many choices as the others have, in the same order: sci_opt, .when and BY_DEF have their numbers (more or fewer only
+                            where the calc looks its option up by the words, or in a table by course: then a case for each)
         .note               the whole note
         a unit's name       { FOR_AQA FOR_OCR "u", 1.661e-27, 0 }, { FOR_EDX "u", 1.66e-27, 0 }: a list without the units that have none for the course;
                             .unit and BY_UNIT count in what is left
@@ -242,7 +243,7 @@ bool sci_rf(void), sci_uncertain(void);
 bool sci_has(char sym);                     /* given (typed, or a starting value) */
 double sci_v(char sym);                     /* its value in the equations' unit; NAN: not given (nor worked out) */
 double sci_peek(char sym);                  /* the same, not counted as used */
-void sci_set(char sym, double v);           /* worked out: sci_solve_eqs goes on from it */
+void sci_set(char sym, double v);           /* worked out: sci_solve_eqs goes on from it; a constant (SF_DEF) is then written with it, not as its row says */
 int sci_opt(char sym);                      /* a choice */
 extern int sci_table_sf;                    /* the figures of the next sci_ans(.., 0) come from: 1 the table alone, 2 its sum */
 int sci_sf(char sym);                       /* the significant figures it was typed with (0: empty) */

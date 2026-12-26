@@ -30,6 +30,11 @@ their own in it, its part, its icon, what opens it, the words that find it. The 
 HOME's icons, the searches and every place that asks for a board (`cgos/src/board.h`) read them there. A part on the calculator is what *can* be used,
 a tick is what somebody *wants* to see: what isn't ticked is in no list, and at the end of a search under "Other subjects".
 
+**A science at another exam board** (`cgos/src/sci.h`, HOW TO ADD A BOARD) is the same forms and the same part, never a copy: what the board has otherwise stands beside
+the common text, number or constant in the subject's own file. A course is a level at a board; six fit in the mark, so GCSE sciences can use the same tables. The engine
+(`cgos/src/sci.c`) makes a copy of a form as its course has it when it is opened, and lists, titles and searches ask for the course's names. A form's number doesn't
+depend on the board. `tests/sciboardtest.py` tries each kind of line on forms that only the simulator has; `tests/scitest.py -b Chemistry` the real ones at each board.
+
 **The self-test** (`selftest.c`; its checks: `selftest_checks.inc`, a name and the keys each, `@` where a screen is compared). Every check is a fresh start of
 CG100+ whose files are all in memory. The build works out what each screen should be with its own simulator (`tools/selftest-sums.py`), so a changed
 screen needs nothing done. A new app gets a check: `tests/v200selftest.py` counts the parts. Look at a check's screens with
