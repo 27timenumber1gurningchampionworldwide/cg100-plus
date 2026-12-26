@@ -8,7 +8,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 |---|---|---|
 | `CGOS.g3a` | the core | |
 | `CGMATHS.CGP` | A-level Maths: the symbolic maths (exact answers, equations, the Working), Solve a Question, the formula forms | |
-| `CGPYTHON.CGP` | Python: Casio's MicroPython 1.9.4, and 1.29 with the extras on | |
+| `CGPYTHON.CGP` | Python: MicroPython 1.29, and Casio's 1.9.4 with the + off (only the tests have it off) | |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
 | `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
 | `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
