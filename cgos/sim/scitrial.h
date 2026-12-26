@@ -53,7 +53,7 @@ static bool trial_table(void)
     return true;
 }
 static sci_form_t const trial_a[] = {
-    SCI_FORM("Trial Weight" FOR_OCR "Weight at OCR", "zebra mass" FOR_OCR "yellow" FOR_EDX FOR_OCR "walrus", trial_weight_f, trial_weight_e, .list = "Trial W" FOR_OCR "OCR W",
+    SCI_FORM("Trial Weight" FOR_OCR "Weight of a Body, OCR", "zebra mass" FOR_OCR "yellow" FOR_EDX FOR_OCR "walrus", trial_weight_f, trial_weight_e, .list = "Trial W" FOR_OCR "OCR W",
              .note = "Everybody's giraffe.|Second." FOR_OCR "OCR's hippo.", SCI_BY({ 'm', ON_OCR, BY_UNIT, 1 }, { 'k', ON_EDX | ON_OCR, BY_DEF, 1 }, { 'x', ON_EDX, BY_FLIP, SF_WHOLE })),
     SCI_FORM(FOR_AQA "Only AQA", "zebra quokka", trial_gas_f, trial_gas_e, .note = "A lemur of AQA."),
     SCI_FORM("Trial Gas", "zebra gas", trial_gas_f, trial_gas_e, .calc = trial_gas, SCI_BY({ 'Z', ON_OCR, BY_DEF, 1 })),
