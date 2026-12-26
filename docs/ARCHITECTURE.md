@@ -9,6 +9,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGOS.g3a` | the core | |
 | `CGMATHS.CGP` | A-level Maths: the symbolic maths (exact answers, equations, the Working), Solve a Question, the formula forms | |
 | `CGPYTHON.CGP` | Python: Casio's MicroPython 1.9.4, and 1.29 with the extras on | |
+| `CGNUMPY.CGP` | numpy for scripts of the + 's Python (1.29): opened by their `import numpy`, held until the script ends | `CGPYTHON.CGP` |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
 | `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
 | `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
@@ -51,7 +52,10 @@ A part has no limit but the storage. If the core is at its limit, something in i
 
 ## Which parts belong together
 
-A part may call another one's functions; then it needs that file.
+A part may call another one's functions; then it needs that file. One that is only ever used from inside another (numpy, from the interpreter of
+Python 1.29) is named in `CMakeLists.txt` as `PART_INSIDE numpy=pyplus`: it uses that one's functions, constants and variables directly, with no
+stub in the core for each, and anybody else who calls it is an error when the add-in is linked. The core opens it, once, and holds it (`PART_HOLD`)
+until the script ends.
 
 | | calls | without it |
 |---|---|---|

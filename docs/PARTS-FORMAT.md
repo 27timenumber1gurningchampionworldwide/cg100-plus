@@ -105,6 +105,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGCS.CGP | Computer Science | 96 | | computing | no | yes |
 | CGGCSE.CGP | GCSE Maths | 224 | CGMATHS.CGP | gcse | no | yes |
 | CGPYTHON.CGP | Python | 203 | | | no | yes |
+| CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 124 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3061 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 All of it without giac: 4.1 MB. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.

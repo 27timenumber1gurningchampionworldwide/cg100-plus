@@ -13,7 +13,7 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2 = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2 = 'cas,solve,formula', 'python,pyplus,numpy', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps'
 FURTH = 'furth'
 ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2))
 def run(keys, no='', board=0, **env):

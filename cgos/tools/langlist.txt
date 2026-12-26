@@ -1410,7 +1410,7 @@ help	wraps	587	help.c:134	SHIFT BACK undoes the last change in an editor. SHIFT 
 help	wraps	604	help.c:135	On a result, SHIFT 0 then Copy. Then (SHIFT .) pastes it into any app.
 help	wraps	838	help.c:138	It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did.
 help	wraps	1136	help.c:139	open() reads and writes your own files. The os module lists, renames and deletes them. CG100+'s and Casio's files are protected.
-help	wraps	1096	help.c:140	More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has.
+help	wraps	1159	help.c:140	More to import: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy and others. CATALOG lists what each one has.
 help	wraps	581	help.c:142	AC stops a script. After an error, Editor opens at the line it is in.
 help	wraps	618	help.c:144	Each is typed as shown. What comes after "if you like" can be left out.
 help	wraps	1446	help.c:172	Function tab, header, Setup > Type > Equation: type any equation in x and Y, like x^2+Y^2=9 or cos(x)=sin(x), and it is drawn. TOOLS > Solve gives its exact solutions.
@@ -2768,7 +2768,7 @@ message	wraps	184	mytheme.c:603	Can't save the theme:
 message	wraps	84	python.c:537 python.c:538 textedit.c:412	Not saved
 message	wraps	167	python.c:538 textedit.c:412	Storage full, or the
 message	wraps	150	python.c:538 textedit.c:412	name is too long.
-message	wraps	140	python.c:943	Needs OS 02.20
+message	wraps	140	python.c:962	Needs OS 02.20
 message	wraps	164	sci.c:1902	The power is empty
 message	wraps	251	sci.c:1902	Type it first: a whole number
 message	wraps	241	sci.c:1903	The power is a whole number
@@ -6668,16 +6668,16 @@ row	250	81	probsim.c:1808	%d Heads
 row	250	62	probsim.c:1810	Sum %d
 row	250	88	probsim.c:1811	Sector %d
 row	250	70	probsim.c:1812	Type %s
+row	250	108	py_np.c:85 python.c:1001	Catalog > %s
 row	250	272	python.c:51	abcdefghijklmnopqrstuvwxyz "
 row	250	271	python.c:137	LMNOPQRSTUVWXYZabcdefghijkl
-row	250	149	python.c:979	Catalog > All > %s
-row	250	108	python.c:981	Catalog > %s
-row	250	194	python.c:1373	MicroPython v1.29.0
-row	250	182	python.c:1373	MicroPython v1.9.4
-row	250	180	python.c:1376	* SHELL Initialized *
-row	250	69	python.c:1386	from %s
-row	250	77	python.c:1389	 import *
-row	250	133	python.c:1399	File "%s", line 
+row	250	149	python.c:999	Catalog > All > %s
+row	250	194	python.c:1408	MicroPython v1.29.0
+row	250	182	python.c:1408	MicroPython v1.9.4
+row	250	180	python.c:1411	* SHELL Initialized *
+row	250	69	python.c:1421	from %s
+row	250	77	python.c:1424	 import *
+row	250	133	python.c:1434	File "%s", line 
 row	250	243	recur.c:179	Table Start %d is before %s
 row	250	217	recur.c:183 recur.c:613	Table End must be > Start
 row	250	290	recur.c:194	A formula uses an empty sequence

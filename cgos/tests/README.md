@@ -346,3 +346,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   settles to the exact one; the loading bar on a heavy graph of each kind (never backwards, full at the end), never on a quick one.
 - `v200eqfastemutest.py`: the same on the emulated calculator: milliseconds for a drawing, an arrow, a held arrow; the bar, a key and AC half way, what the
   bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
+- `v210numpytest.py`: numpy for the + 's Python (V210NUMPY): 631 lines (`v210numpy/cases.txt`) and 11 programs give the text the real numpy gives
+  (`real.txt`, `realprograms.txt`: recorded with `--record PYTHON`, a Python that has numpy), but for the lines of `known.txt`, each looked at;
+  CATALOG's words and their examples, AC, memory, no part installed, pyplot with arrays the same dot by dot as with lists.
+- `v210numpyemutest.py`: the same lines on the emulated calculator, how long a 50 by 50 system and a plot of 1000 points take, AC, 100,000 numbers.

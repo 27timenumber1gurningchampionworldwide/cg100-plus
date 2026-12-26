@@ -82,7 +82,7 @@ PROGRAMS = {
 if part('language') or part('files'):
     with tempfile.TemporaryDirectory() as d:
         exe = d + '/py'
-        src = [f for g in ('*.c', 'py/*.c', 'extmod/*.c', 'shared/*/*.c') for f in glob.glob('../mpy129/' + g)] + ['../mpy/py/formatfloat.c', '../src/inflate.c']   # (decimals print as 1.9.4's do)
+        src = [f for g in ('*.c', 'py/*.c', 'extmod/*.c', 'shared/*/*.c') for f in glob.glob('../mpy129/' + g)] + glob.glob('../numpy/*.c') + ['../mpy/py/formatfloat.c', '../src/inflate.c']   # (decimals print as 1.9.4's do)
         objs = [d + '/%d.o' % i for i in range(len(src) + 1)]
         host = ['-D_DARWIN_C_SOURCE'] if sys.platform == 'darwin' else []
         def cc(a): return subprocess.run(['gcc', '-w', '-O1', '-DM2_HOST', '-DNDEBUG', '-I../mpy' if a[0].startswith('../mpy/') else '-I../mpy129'] + host + ['-c', a[0], '-o', a[1]], capture_output=True, text=True)
@@ -312,7 +312,7 @@ if part('off'):
     check('off: no list of the + in the Catalog', not re.search(r'TEXT \d+ \d+ (os|time)\n', r.log) and 'Built-in' in r.log, r.log[-300:])
     SRC = open('../src/py_text.c').read()
     MODS = {(m or k): w.split() for k, m, w in re.findall(r'\{ PW_(\w+)(?: \| PW_ALL)?, (?:NULL|"(\w+)"), "([^"]*)" \}', SRC)}
-    r = Run('', keys='CATALOG' + ' DOWN' * 28)
+    r = Run('', keys='CATALOG' + ' DOWN' * 29)
     check('on: every module is there', len(MODS) == 22 and all(re.search(r'TEXT \d+ \d+ %s\n' % n.lower(), r.log) for n in MODS), r.log[-300:])
     def words(keys, n):                 # the words of a Catalog list, all the way down
         return set(re.findall(r'TEXT \d+ \d+ (\S.*)\n', Run('', keys=keys + ' DOWN' * n).log))
@@ -343,7 +343,7 @@ if part('off'):
 if part('builds'):
     cm = open('../CMakeLists.txt').read()
     check('builds: CMakeLists has both', 'mpy/py/*.c' in cm and 'mpy129/py/*.c' in cm)
-    check('builds: the test build copies it', re.search(r'for d in .*mpy129', open('../../tools/build-codemap-test.sh').read()))
+    check('builds: the test build copies it', re.search(r'for d in .*mpy129 numpy;', open('../../tools/build-codemap-test.sh').read()))
     check('builds: its licence', 'The MIT License' in open('../mpy129/LICENSE').read())
     if os.path.exists('../CGOS.g3a'):
         b = open('../CGOS.g3a', 'rb').read()

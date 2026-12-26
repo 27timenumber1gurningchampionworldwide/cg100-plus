@@ -28,7 +28,7 @@ A.build()
 def sym(n):
     try: return A.sym(n, ELF)
     except KeyError: return max(v for k, v in A._sym[ELF].items() if k.startswith(n + '.'))       # (link-time optimised: name.lto_priv.0)
-FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP'}
+FILE = {'python': 'CGPYTHON.CGP', 'numpy': 'CGNUMPY.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP'}
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     h = re.sub(r'/\*.*?\*/', '', open(os.path.join(CG, 'src', 'settings.h')).read(), flags=re.S)
     return re.findall(r'SI_\w+', re.search(r'enum \{([^}]*SI_ANGLE.*?)\}', h, re.S).group(1)).index(n)
@@ -57,6 +57,7 @@ LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'XTT FRAC SQRT POW SQUARE EXP COMMA
 word = lambda w: ['press=CATALOG', 'wait=900'] + [x for c in w for x in ('press=' + LET[c], 'wait=900')]
 # how each file is opened from HOME, and a pack that is open then
 OPEN = {'python': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],
+        'numpy': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],       # (with the script that imports it, below)
         'maths': word('TANGENT') + ['press=OK', 'wait=3500'],
         'sciences': word('TITRATION') + ['press=OK', 'wait=2500'],
         'further': word('EIGENV') + ['press=OK', 'wait=3500'],
@@ -66,7 +67,7 @@ OPEN = {'python': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],
         'cs': word('TURING') + ['press=OK', 'wait=2500'],
         'disc': word('KRUSKAL') + ['press=OK', 'wait=2500'],
         'apps': ['press=COMMA', 'wait=2500']}
-PACK = {'python': 'pyplus', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'apps': 'apps'}
+PACK = {'python': 'pyplus', 'numpy': 'numpy', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'apps': 'apps'}
 DONE = ['peek=%x:4' % sym('late_%s_done' % n) for n, _ in packs]
 WHYS = ['peek=%x:%d' % (sym('part_failed'), len(packs))]
 def peeks(o): return [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
@@ -77,6 +78,8 @@ def opened(v): return {n for (n, _), x in zip(packs, v) if x}
 def why(v, n): return v >> 8 * (len(packs) - 1 - [p for p, _ in packs].index(n)) & 255
 # (how the test knows that a script ran, and ran right: 'right' ends in an error if the sum is wrong, 'wrong' if it is right)
 SCRIPTS = {k: os.path.join(A.WORK, 'job_%s.py' % k) for k in ('right', 'wrong')}
+NUMPY = os.path.join(A.WORK, 'job_numpy.py')
+open(NUMPY, 'w').write('import numpy as np\nprint(np.arange(9).sum())\ninput()\n')          # (it waits: the part is held until the script ends)
 for k, f in SCRIPTS.items(): open(f, 'w').write('n=0\nfor i in range(300): n+=i*i\nprint(n)\nif n%s8955050: 1/0\n' % ('!=' if k == 'right' else '=='))
 def other(good):
     b = bytearray(good)
@@ -115,12 +118,12 @@ def run_python(name, plus, script='right'):
               *OPEN['python'], *DONE, 'peek=%x:1' % sym('mpy_ok'), *WHYS, 'shot=' + shot)
     return peeks(o), o
 def run_other(name, which):
-    o = A.drv(*with_(name, which), *OPEN[which], *DONE, *WHYS, 'shot=%s/s_%s_%s.png' % (A.WORK, name, which))
+    o = A.drv(*with_(name, which, [(NUMPY, 'module.py')] if which == 'numpy' else ()), *OPEN[which], *DONE, *WHYS, 'shot=%s/s_%s_%s.png' % (A.WORK, name, which))
     return peeks(o), o
 for a in ((), (False,), (True, False), (False, False)): state(*a)
 names = ['there', 'missing', 'other', 'damaged'] + ([] if GIAC else ['short', 'empty'])
 jobs = [('py', n, p, 'right') for n in names for p in ((1,) if GIAC and n != 'there' else (1, 0))] + [('py', 'there', p, 'wrong') for p in (1, 0)]
-jobs += [('of', n, w) for n in names for w in ('maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'apps') if n != 'missing']
+jobs += [('of', n, w) for n in names for w in ('numpy', 'maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'apps') if n != 'missing']
 ex = ThreadPoolExecutor(int(os.environ.get('CG_PARTS_JOBS', '4')))
 for job, (v, o) in zip(jobs, ex.map(lambda a: (run_python if a[0] == 'py' else run_other)(*a[1:]), jobs)):
     kind, name, arg, *script = job
