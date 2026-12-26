@@ -1,4 +1,4 @@
-title: Turning Points
+title: Maximum and Minimum
 find: turning points, turning point, maximum, minimum, stationary points
 ask: Find the turning points of
 ask: y = x³ - 3x.

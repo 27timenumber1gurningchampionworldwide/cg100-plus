@@ -27,7 +27,7 @@ SKIP = re.compile(r'(packed_assets|sheets_packed|offhook_bin|probsim_anim_data|c
                   r'lang|lang_own|inflate|rawpack|elog|tlog|rigcfg|giac_fb|py_run|py_text|art)\.c$')
 SILENT = {'strcmp', 'strncmp', 'strstr', 'strchr', 'strrchr', 'strspn', 'strcspn', 'memcmp', 'strcasecmp', 'getenv', 'ELOG', 'elog',
           'fopen', 'file_size', 'file_read', 'file_write', 'fprintf', 'printf', 'section', '__attribute__', '__asm__', 'asm', 'COST', 'cg_screen_stop',
-          'starts', 'is_word', 'cg_file_read', 'cg_file_write', 'cg_file_size', 'syntax_at', 'has', 'eat', 'eats', 'word_is'}
+          'starts', 'is_word', 'cg_file_read', 'cg_file_write', 'cg_file_size', 'syntax_at', 'has', 'eat', 'eats', 'word_is', 'NO_WORDS'}
 TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_]\w*|\n|[^\s]', re.S)
 ESC = {'n': '\n', 't': '\t', '\\': '\\', '"': '"', "'": "'", '0': '\0', 'r': '\r'}
 
@@ -181,7 +181,7 @@ def collect():
         lines = open(path, encoding='latin-1').read().split('\n')
         for line, text, calls, before in literals(path):
             pieces = [text]
-            if text.count('\n') >= 1 and max(map(len, text.split('\n'))) < 26 and 'popup_message' not in ''.join(calls[:1]):
+            if text.count('\n') >= 1 and f != 'showme_lessons.inc' and max(map(len, text.split('\n'))) < 26 and 'popup_message' not in ''.join(calls[:1]):
                 pieces = text.split('\n')           # a setting's choices
             elif text.count('|') and (f in ('x_eqx.c', 'x_eqx_stats.h', 'x_basen.c', 'x_solve.c') or re.match(r'cs(_\w+)?\.c$', f)):
                 pieces = text.split('|')            # a form's choices

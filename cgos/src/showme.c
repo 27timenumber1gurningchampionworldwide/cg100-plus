@@ -470,11 +470,11 @@ static void draw_page(void)
     char const *p = TR(lesson_ask(page_of));
     for(int i = 0; *p; i++) {
         char t[64];
-        int n = (int)strcspn(p, "\n");
+        int const len = (int)(show_break(p) - p), n = len < (int)sizeof t ? len : (int)sizeof t - 1;
         memcpy(t, p, (size_t)n);
         t[n] = 0;
         os_text(FR_X + 8, FR_Y + 50 + 18 * i, OSF_MENU, OS_BLACK, t);
-        p += n + (p[n] == '\n');
+        p += len + (p[len] == '\n');
     }
     for(int i = 0; i < 2; i++) {
         int y = FR_Y + ROW_Y + 24 * i;

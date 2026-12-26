@@ -2,6 +2,7 @@
 """The lessons of Show Me (docs/LESSONS.md): cgos/lessons/*.txt -> src/showme_lessons.inc and src/showme_forms.inc.
 
     mklessons.py            writes both; a mistake in a lesson is said with its file and line, and nothing is written
+    mklessons.py --json     prints all of them, keys worked out, for another player (the browser version)
     mklessons.py --check    only says whether they are what the lessons give (tests/v210showtest.py)
 
 read() is the format's reader: the tests use it too, and so can the browser version."""
@@ -174,14 +175,14 @@ def made():
         return ' '.join((('{%d} ' % says.setdefault(t, len(says)) if t else '') + k).strip() for k, t in l['steps'])
     rows = [(l, keys(l)) for l in ls]
     top = '/* Made by tools/mklessons.py from cgos/lessons/: change those (docs/LESSONS.md) */\n'
-    out = top + 'static lesson_t const show_lessons[] = {\n'
+    out = top + '#define NO_WORDS(t) t              /* not for the translators (tools/langlist.py): keys, words to search by, an exam question */\n' + 'static lesson_t const show_lessons[] = {\n'
     for l, k in rows:
         if not l['form']:
-            out += '    { %s, "%s",\n        %s,\n        %s },\n' % (literal(casio(l['title'])), l['find'], literal(b'\n'.join(map(casio, l['ask']))), literal(k.encode()))
+            out += '    { %s, NO_WORDS("%s"),\n        %s,\n        NO_WORDS(%s) },\n' % (literal(casio(l['title'])), l['find'], literal(b'\n'.join(map(casio, l['ask']))), literal(k.encode()))
     out += '};\nstatic form_lesson_t const show_form_lessons[] = {      /* (showme_forms.inc: whose) */\n' + ('' if any(l['form'] for l in ls) else '    { NULL, NULL },\n')
     for l, k in rows:
         if l['form']:
-            out += '    { %s,\n        %s },\n' % (literal(b'\n'.join(map(casio, l['ask']))), literal(k.encode()))
+            out += '    { NO_WORDS(%s),\n        NO_WORDS(%s) },\n' % (literal(b'\n'.join(map(casio, l['ask']))), literal(k.encode()))
     out += '};\nstatic char const *const show_says[] = {\n' + ''.join('    %s,\n' % literal(casio(t)) for t in says) + '};\n'
     forms = [l['form'] for l, _ in rows if l['form']]
     if len(set(forms)) != len(forms):
@@ -195,6 +196,11 @@ def main():
         new = made()
     except Wrong as w:
         sys.exit(str(w))
+    if '--json' in sys.argv:
+        import json
+        app = lambda k: re.sub(r'^#(\d+)', lambda m: 'HOME:' + apps()[int(m[1])].replace(' ', '-'), k)
+        print(json.dumps([dict(l, steps=[(app(k), t) for k, t in l['steps']], keys=[]) for l in lessons()], ensure_ascii=False, indent=1))
+        return
     bad = []
     for f, t in new.items():
         p = os.path.join(SRC, f)

@@ -18902,3 +18902,70 @@ small print	-	246	sysapp.c:815	Installed, and ready to use.
 small print	-	300	sysapp.c:817	Install CG100+ again to repair it.
 status bar	339	95	dblearn.c:438 dblearn.c:598 dblearn.c:710	Unit Circle
 status bar	339	110	dblearn.c:569 dblearn.c:597 dblearn.c:598 +1	Exact Values
+help	wraps	504	showme_lessons.inc:20	x: 1, 2, 3, 4   y: 3, 5, 6, 9.\nFind the regression line and r.
+message	wraps	260	showme.c:506	Too much is typed in this form
+message	wraps	254	showme.c:506	to keep it. Clear some first.
+row	250	68	catalog.c:3467 catalog.c:3468 showme.c:485 +2	Show Me
+row	250	82	showme.c:368 showme.c:373 showme.c:485	Your Turn
+row	250	50	showme.c:490	Pause
+row	250	438	showme_lessons.inc:5	X has the distribution B(10, 0.5).\nFind P(X = 3).
+row	250	481	showme_lessons.inc:8	X has the distribution N(100, 15\xe5\xc2).\nFind P(X < 110).
+row	250	132	showme_lessons.inc:10	Table of Values
+row	250	411	showme_lessons.inc:11	Complete a table of values for\ny = x\xe5\xc2 - 2x - 3.
+row	250	176	showme_lessons.inc:13	Polynomial Equation
+row	250	205	showme_lessons.inc:14	Solve 2x\xe5\xc2 - 5x - 3 = 0.
+row	250	281	showme_lessons.inc:17	Solve 2x + 3y = 12\nand x - y = 1.
+row	250	139	showme_lessons.inc:19	Regression Line
+row	250	156	showme_lessons.inc:22	Multiply Matrices
+row	250	326	showme_lessons.inc:23	A = [1 2; 3 4], B = [2 0; 1 3].\nFind AB.
+row	250	151	showme_lessons.inc:25	Definite Integral
+row	250	380	showme_lessons.inc:26	Find the integral of x\xe5\xc2\nfrom x = 0 to x = 3.
+row	250	185	showme_lessons.inc:28	Maximum and Minimum
+row	250	348	showme_lessons.inc:29	Find the turning points of\ny = x\xe5\xc3 - 3x.
+row	250	222	showme_lessons.inc:32	Work out (2 + 3i)(1 - 2i).
+row	250	158	showme_lessons.inc:370	Open Distribution
+row	250	208	showme_lessons.inc:372	Tail: X = for "exactly 3"
+row	250	167	showme_lessons.inc:374	Numtrial: 10 trials
+row	250	205	showme_lessons.inc:375	p: the probability, 0.5
+row	250	204	showme_lessons.inc:379	Tail stays X\x10: less than
+row	250	152	showme_lessons.inc:381	\xe6K: the mean, 100
+row	250	143	showme_lessons.inc:382	\xe6Q: 15, not 15\xe5\xc2
+row	250	156	showme_lessons.inc:384	Open Graph&Table
+row	250	154	showme_lessons.inc:385	Type the function
+row	250	119	showme_lessons.inc:386	Store it as y1
+row	250	158	showme_lessons.inc:388	Go down for more x
+row	250	159	showme_lessons.inc:389	Each row: x, then y
+row	250	124	showme_lessons.inc:390	Open Equation
+row	250	161	showme_lessons.inc:392	Highest power is 2
+row	250	196	showme_lessons.inc:393	The number with x\xe5\xc2: 2
+row	250	186	showme_lessons.inc:394	The number with x: -5
+row	250	180	showme_lessons.inc:395	The number alone: -3
+row	250	168	showme_lessons.inc:399	2 unknowns: x and y
+row	250	119	showme_lessons.inc:402	x = 3 and y = 2
+row	250	139	showme_lessons.inc:403	Open Statistics
+row	250	168	showme_lessons.inc:404	List 1: the x values
+row	250	100	showme_lessons.inc:405	Go to List 2
+row	250	168	showme_lessons.inc:406	List 2: the y values
+row	250	219	showme_lessons.inc:408	Linear Regression (ax+b)
+row	250	129	showme_lessons.inc:410	Open Calculate
+row	250	126	showme_lessons.inc:411	The Matrix tab
+row	250	208	showme_lessons.inc:412	Mat A: 2 rows, 2 columns
+row	250	111	showme_lessons.inc:413	A, row by row
+row	250	45	showme_lessons.inc:414	Mat B
+row	250	152	showme_lessons.inc:415	2 rows, 2 columns
+row	250	111	showme_lessons.inc:416	B, row by row
+row	250	168	showme_lessons.inc:417	Back to Calculation
+row	250	45	showme_lessons.inc:418	Mat A
+row	250	95	showme_lessons.inc:420	Work it out
+row	250	181	showme_lessons.inc:422	The list of functions
+row	250	103	showme_lessons.inc:424	Integration
+row	250	194	showme_lessons.inc:425	What to integrate: x\xe5\xc2
+row	250	57	showme_lessons.inc:426	From 0
+row	250	145	showme_lessons.inc:428	The integral is 9
+row	250	161	showme_lessons.inc:433	Maximum at (-1, 2)
+row	250	194	showme_lessons.inc:434	Back, then Graph Solve
+row	250	159	showme_lessons.inc:436	Minimum at (1, -2)
+row	250	167	showme_lessons.inc:437	Complex Mode: a+bi
+row	250	127	showme_lessons.inc:438	Close Settings
+row	250	167	showme_lessons.inc:439	(2+3i): i is SHIFT 9
+row	250	159	showme_lessons.inc:441	The answer is 8 - i

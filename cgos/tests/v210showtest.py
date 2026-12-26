@@ -10,7 +10,7 @@
 6. mine     somebody's files, variables and history are the same after a lesson, and what was open is open again
     python3 tests/v210showtest.py [-v]
 Prints 'passed N of M'."""
-import os, re, subprocess, sys
+import json, os, re, subprocess, sys
 import scratch
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +57,8 @@ for f, t in new.items(): check('%s is what the lessons give' % f, open('../src/'
 WAYS = [('United Kingdom', {}), ('International', dict(SIM_COUNTRY='int')), ('United States', dict(SIM_COUNTRY='us')), ('French', dict(SIM_LANG='fr')), ('Full Screen', dict(SIM_FULL='1')), ('Amber', dict(SIM_THEME='Amber'))]
 jobs = [(n, i, l, env) for i, l in enumerate(LESSONS) for n, env in WAYS if not l['form'] or n in ('United Kingdom', 'French')]
 for (n, i, l, env), w in zip(jobs, ex.map(lambda j: LC.wrong(SIM, j[1], j[2], **j[3]), jobs)): check('%s, %s: it gets to its answer' % (l['name'], n), not w, w)
+js = json.loads(subprocess.run([sys.executable, '../tools/mklessons.py', '--json'], capture_output=True, text=True).stdout or '[]')
+check('--json: every lesson, its keys as a player elsewhere reads them', len(js) == len(LESSONS) and js[0]['steps'][0] == ['HOME:Distribution', 'Open Distribution'], js[:1])
 d = scratch.path('bad')
 os.makedirs(d)
 GOOD = 'title: T\nfind: t\nask: A.\nsee: 3\n\n1 2 EXE | One\n| Two\n'
@@ -85,7 +87,15 @@ t = texts(run(FIND('show me') + 'OK')[2])
 check('the list has them', t[0] == 'Show Me' and t[1:4] == [l['title'] for l in HOME[:3]], t)
 t = texts(run(FIND('binomial probability') + 'DOWN OK')[2])
 check('the page: the question, Show Me, Your Turn, the keys', all(x in t for x in [LESSONS[0]['title'], *LESSONS[0]['ask'], 'Show Me', 'Your Turn', 'Pause', 'Step', 'Speed', 'End']), t)
-check('... BACK is the search again', 'Show Me: Binomial Probability' in texts(run(FIND('binomial probability') + 'DOWN OK BACK')[2]))
+check('... BACK is the search again', 'Show Me: Binomial Distribution' in texts(run(FIND('binomial probability') + 'DOWN OK BACK')[2]))
+
+for lang in ('fr', 'es', 'pt', 'it', 'nl'):
+    r = run(FIND('binomial probability') + 'DOWN OK', SIM_LANG=lang)[1]
+    check('the page in %s: other words, as wide as it needs' % lang, r != run(FIND('binomial probability') + 'DOWN OK')[1] and len(r) > 100000)
+en = [s for l in HOME for _, s in l['steps']]
+for lang in ('fr', 'nl'):
+    got = [bar(play_) for play_ in ex.map(lambda i: run('PLAY=3 EXE', SIM_SHOW=str(i), SIM_LANG=lang)[2], range(len(HOME)))]
+    check('what is said in %s is in that language' % lang, not any(s in b for b in got for s in en if re.search('[a-z]{3}', s) and ' ' in s), got)
 
 # 3 ------------------------------------------------------------------------------------------------------------------------------
 say = [s for _, s in LESSONS[0]['steps']]

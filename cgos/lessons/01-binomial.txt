@@ -1,4 +1,4 @@
-title: Binomial Probability
+title: Binomial Distribution
 find: binomial probability, binomial distribution, binompdf, exactly, trials
 ask: X has the distribution B(10, 0.5).
 ask: Find P(X = 3).

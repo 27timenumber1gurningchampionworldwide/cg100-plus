@@ -5844,10 +5844,17 @@ bool xq_row_says(char *t, int size)
     for(int i = line; i >= 0 && !d; i--) if((d = form->f[i].desc) && i < line && form->f[i + 1].kind == F_HEAD) return false;
     if(!d) return false;
     int n = 0;
-    for(d = TR(d); *d && n < size - 1; d++) {
-        if(!strncmp(d, ",\n", 2) && !strchr(d + 2, '\n')) break;         /* ("..., / e.g. ...") */
+    d = TR(d);
+    for(char const *e = show_break(d); n < size - 2; d++) {
+        if(d == e) {                    /* a line's end: a space */
+            if(!*d) break;
+            e = show_break(d + 1);
+            t[n++] = ' ';
+            continue;
+        }
+        if(!strncmp(d, ",\n", 2) && d + 1 == e && !*show_break(d + 2)) break;         /* ("..., / e.g. ...") */
         if(!strncmp(d, ", e.g.", 6)) break;
-        t[n++] = *d == '\n' ? ' ' : *d;
+        t[n++] = *d;
     }
     t[n] = 0;
     return true;

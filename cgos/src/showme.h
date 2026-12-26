@@ -28,6 +28,13 @@ extern bool show_on ST_WEAK;            /* a lesson runs: what is drawn goes to 
 extern bool show_due;                   /* one has ended: back to where it was opened */
 extern show_mark_t *show_mark;
 
+/* the end of s's first line. Half a letter can look like a new line (é is E6 0A) */
+static inline char const *show_break(char const *s)
+{
+    while(*s && *s != '\n') s += ((uint8_t)*s == 0xe5 || (uint8_t)*s == 0xe6 || (uint8_t)*s == 0xe7 || *s == 0x7f) && s[1] ? 2 : 1;
+    return s;
+}
+
 /* strun.c */
 void show_boot(void);                   /* main.c, before anything reads a file */
 void show_look(void) ST_WEAK;           /* after st_settings(): the student's theme and language */

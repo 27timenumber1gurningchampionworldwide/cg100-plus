@@ -1,4 +1,4 @@
-title: Normal Probability
+title: Normal Distribution
 find: normal probability, normal distribution, normcdf, less than
 ask: X has the distribution N(100, 15²).
 ask: Find P(X < 110).
