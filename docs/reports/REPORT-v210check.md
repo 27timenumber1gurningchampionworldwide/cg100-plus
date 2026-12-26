@@ -99,4 +99,6 @@ is from the three branches this one stands on.
 Its own files: chk.c, chk.h, the four v210check files in tests. Small hooks: catalog.c (two rows), calc.c (one row), x_eqx.c (the form), doc.c and doc_calc.c (the page).
 Recorded search lists and TOOLS screens will differ again after a merge.
 
-There were no inbox notes.
+**Full run not done, waits for 2.0.0.** The inbox note of 26 December keeps the test queue for that release. A `run.sh --touched` had been queued before the note was read; it was
+stopped before it gave any result. The suites of what changed were run by name and are at baseline. main has moved since the last merge (the languages, the search inside a
+subject); that is not merged here, so the branch needs a merge, new builds and the full run when it lands.
