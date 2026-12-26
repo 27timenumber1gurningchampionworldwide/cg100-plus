@@ -13,7 +13,7 @@ real calculator**.
 3. **20 question parts, typed in Calculate as printed: 9 of 49 marks before, 32 now.** How, and what it does not say, is in part 3.
 
 **A better path for next time:** the list stops at one letter. e^(kx) and x³+3px²+q get no rows, and an inverse function has none either: that is
-7 of the 17 marks still lost below. "Differentiate by x, k is a number" would be the next thing to build here.
+10 of the 17 marks still lost below. "Differentiate by x, k is a number" would be the next thing to build here.
 
 ## 1. The rows that fit (Calculate, TOOLS)
 
@@ -55,7 +55,7 @@ called.
   changed because the program's was the better one: (x-2)(x-3), (2+3x)⁵, √1+x, (1-2x)^½, x ln x, √x, x√x, √12 and five equations "= 0". Two lines
   were added later, from the question parts below.
 - Every row offered was run. Where it can be, the answer is checked by putting numbers in: the derivative against the slope, the roots in the equation.
-- One line of x²-5x+6, TOOLS costs the calculator about what TOOLS cost before (costtest). One key got dearer: DOWN from the last fitting row to the first usual
+- costtest: TOOLS after an answer costs no more than its old baseline. One key got dearer: DOWN from the last fitting row to the first usual
   one, 640,000 instructions where a plain DOWN is 145,000, because the heading changes and the list is drawn again.
 - The address and undefined-behaviour checkers were clean on this part's code. They were not run again on part 2.
 
