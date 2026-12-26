@@ -659,7 +659,7 @@ static void turn_note(live_t *l, bool all_in)
     if(!l->nres || l->note[0]) return;
     snprintf(l->note, sizeof l->note, "%s", !all_in ? "There may be more" : dd->rad ? "From 0 to 2\xe6\x4f" : "From 0 to 360");
 }
-static bool in_turn(double v) { return v > -1e-9 && v < (dd->rad ? 2 * M_PI : 360) + 1e-9; }
+static bool in_turn(double v) { return v > -1e-9 && v < (dd->rad ? 6.283185307179586 : 360) + 1e-9; }
 
 static void do_solve(live_t *l, int i)
 {

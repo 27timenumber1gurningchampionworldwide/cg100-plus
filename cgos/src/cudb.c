@@ -525,7 +525,7 @@ static void tools(void)
     if(r == 3 && PART_READY(docs, redraw_list)) {
         int made = doc_new(redraw_list);
         if(made == 2) go_home = true;
-        if(made) { read_index(); filter(); }
+        if(made) { read_index(false); filter(); }
     }
 }
 
