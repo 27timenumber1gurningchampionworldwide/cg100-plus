@@ -123,6 +123,7 @@
  ≠ 0 (on the bottom)	 ≠ 0 (au dénominateur)
  ≥ 0 (under a root)	 ≥ 0 (sous une racine)
 !%s h is %s. For hours and minutes type 5+20/60	!%s h, c'est %s. Pour des heures et minutes tapez 5+20/60
+!%s is taken as +%d	!%s compte pour +%d
 !%s is taken as %d	!%s compte pour %d
 !%s is taken as the radius. If it is the diameter, type half of it	!%s est pris comme rayon. Si c'est le diamètre, tapez-en la moitié
 !%s taken as %s %	!%s pris comme %s %
@@ -603,6 +604,7 @@
 %s is outside the data (%s to %s): extrapolation, not reliable.	%s est hors des données (%s à %s) : extrapolation, pas fiable.
 %s is prime	%s est premier
 %s is prime and doesn't divide %s, so by Fermat's little theorem	%s est premier et ne divise pas %s, donc par le petit théorème de Fermat
+%s is taken as +%d	%s compte pour +%d
 %s is taken as %d	%s est pris comme %d
 %s is taken as %d. If the value is m/z of MH⁺, choose it	%s est pris comme %d. Si la valeur est m/z de MH⁺, choisissez-le
 %s is taken as 0 at the start	%s est pris à 0 au départ

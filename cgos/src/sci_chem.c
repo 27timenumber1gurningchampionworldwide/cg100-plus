@@ -2876,7 +2876,7 @@ static int ion_charge(char const *s, sci_mol_t const *m, bool pos)
         else if(z == 17 || z == 35 || z == 53) q = -1;
     }
     else for(int i = 0; i < N_(known); i++) if(!strcmp(s, known[i].f)) q = known[i].q;
-    if(q) { char p[40]; sci_pretty(s, p, sizeof p); sci_check("!%s is taken as %+d", p, q); }
+    if(q) { char p[40]; sci_pretty(s, p, sizeof p); sci_check(q > 0 ? "!%s is taken as +%d" : "!%s is taken as %d", p, q); }
     return q;
 }
 /* the ion n times, with brackets where it has more than one atom: "(SO4)3" */

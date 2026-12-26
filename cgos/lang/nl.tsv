@@ -125,6 +125,7 @@
  ≠ 0 (on the bottom)	 ≠ 0 (in de noemer)
  ≥ 0 (under a root)	 ≥ 0 (onder een wortel)
 !%s h is %s. For hours and minutes type 5+20/60	!%s h is %s. Typ voor uren en minuten 5+20/60
+!%s is taken as +%d	!%s telt als +%d
 !%s is taken as %d	!%s telt als %d
 !%s is taken as the radius. If it is the diameter, type half of it	!%s geldt als de straal. Is het de diameter, typ dan de helft
 !%s taken as %s %	!%s genomen als %s %
@@ -593,6 +594,7 @@
 %s is outside the data (%s to %s): extrapolation, not reliable.	%s ligt buiten de gegevens (%s tot %s): extrapolatie, niet betrouwbaar.
 %s is prime	%s is priem
 %s is prime and doesn't divide %s, so by Fermat's little theorem	%s is priem en deelt %s niet, dus volgens de kleine stelling van Fermat
+%s is taken as +%d	%s telt als +%d
 %s is taken as %d	%s wordt genomen als %d
 %s is taken as %d. If the value is m/z of MH⁺, choose it	%s wordt genomen als %d. Is de waarde m/z van MH⁺, kies dat dan
 %s is taken as 0 at the start	%s geldt als 0 aan het begin
