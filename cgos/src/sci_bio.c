@@ -1496,9 +1496,10 @@ static char const *const kgrow_e[] = { "k=(ln(N)-ln(A))/t" FOR_EDX "k=(log(N)-lo
 static bool kgrow(void)                     /* AQA: natural logs (June 2021 paper 3, question 4) */
 {
     double T = sci_v('T');
-    if(sci_has('T') && !sci_has('k')) { sci_line("k=" SFRAC("1", "T") "=" SFRAC("1", "%s") "=%s %s", sci_n(T, 0), sci_n(1 / T, 0), un[1]); sci_set('k', 1 / T); }
+    if(sci_has('T') && !sci_has('k')) { sci_line("k=" SFRAC("1", "T") "=" SFRAC("1", "%s") "=%s %s", sci_n(T, 0), sci_n(1 / T, 0), un[1]); sci_set('k', 1 / T); sci_ans_in('k', "Growth rate constant", 1 / T); }
     sci_check(FOR_AQA "!k=(ln N-ln N0)/t. With log\xe5\xd1\xe5\xd0 and 0.301 instead k is 1.44 times this");
-    if(!sci_solve_eqs()) return false;
+    bool alone = *sci_own(FOR_EDX "T") && sci_has('k') && !sci_has('A') && !sci_has('N') && !sci_has('a') && !sci_has('b') && !sci_has('t');     /* k from T, T from k */
+    if(!alone && !sci_solve_eqs()) return false;
     double k = sci_v('k');
     if(!sci_has('T')) {
         if(k > 0) { sci_line(FOR_EDX "Generation time T=" SFRAC("1", "k") "=" SFRAC("1", "%s") "=%s %s", sci_n(k, 0), sci_n(1 / k, 0), un[0]); sci_ans_in('T', FOR_EDX "Generation time", 1 / k); }
