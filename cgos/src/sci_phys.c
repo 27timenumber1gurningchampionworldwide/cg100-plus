@@ -1,6 +1,6 @@
-/* CG100+: Physics on HOME: AQA A-level Physics 7408's calculations, its five options too (sci.h says how the forms work;
-   the specification's sections and the form for each are in docs/reports/REPORT-sci-phys.md). Constants are those of AQA's
-   Data and Formulae Booklet: c 3.00e8, h 6.63e-34, e 1.60e-19, G 6.67e-11, g 9.81, k 1.38e-23, R 8.31, NA 6.02e23 ...
+/* CG100+: Physics on HOME: AQA A-level Physics 7408's calculations, its five options too, Edexcel's (9PH0) and OCR A's (H556). sci.h says how the
+   forms work and what a mark FOR_ does; the specifications' sections and the form for each are in docs/reports/REPORT-sci-phys.md and
+   REPORT-v210phys.md. Constants are those of each board's own data sheet (consts, below).
    Angles are worked in degrees here whatever the calculator is set to; the row's unit can be rad. */
 #include "sci.h"
 #include <math.h>
@@ -11,15 +11,30 @@
 #define CONST SF_HIDE | SF_DEF | SF_EXACT | SF_3       /* a constant: off the form, in the working */
 #define EXACT SF_HIDE | SF_DEF | SF_EXACT       /* one of more than 3 figures */
 #define GIVEN SF_DEF | SF_EXACT | SF_POS        /* one that is on the form, to change */
-/* The data sheet (sci.h, HOW TO ADD A BOARD). First value: AQA's Data and Formulae Booklet (7408), pages 1 and 2; a board whose sheet has another
-   gets a line of its own under it, with the sheet and the page */
-enum { K_c = 1, K_h, K_e, K_G, K_eps, K_g, K_me, K_mn, K_R, K_NA, K_k, K_SB, K_WIEN, K_mpu, K_mnu, K_meu, K_MEV };
+#define FOR_EO FOR_EDX FOR_OCR
+#define FOR_AO FOR_AQA FOR_OCR
+#define FOR_AE FOR_AQA FOR_EDX
+#define ON_EO (ON_EDX | ON_OCR)
+/* The data sheets (sci.h, HOW TO ADD A BOARD). First value: AQA's Data and Formulae Booklet (7408), pages 1 and 2; a board whose sheet has another
+   gets a line of its own under it, with the sheet and the page:
+     Edexcel: List of data, formulae and relationships, P57019RRA, Issue 3 (November 2022), page 3; Wien's constant page 6
+     OCR A: Data, Formulae and Relationships Booklet CST992 (2025), page 2; the conversions page 3
+   NAN: not on that sheet. What a question must give then is a row that starts empty, never a number of ours. */
+enum { K_c = 1, K_h, K_e, K_G, K_eps, K_g, K_me, K_mn, K_R, K_NA, K_k, K_SB, K_WIEN, K_mpu, K_mnu, K_meu, K_MEV, K_mp, K_mnk, K_ma, K_u, K_ke, K_RES };
+#define U_AQA 1.661e-27                         /* 1 u in kg: AQA's; OCR's page 3 has the same */
+#define U_EDX 1.66e-27                          /* Edexcel's, page 3 */
 static sci_const_t const consts[] = {
+    { K_mp, 0, 1.673e-27 }, { K_mp, ON_EDX, 1.67e-27 }, { K_mnk, 0, 1.675e-27 }, { K_mnk, ON_EDX, NAN },      /* proton, neutron, alpha (kg) */
+    { K_ma, 0, 6.64e-27 }, { K_ma, ON_OCR, 6.646e-27 }, { K_ma, ON_EDX, 4 * U_EDX },                       /* (not on Edexcel's list: 4 u) */
+    { K_u, 0, U_AQA }, { K_u, ON_EDX, U_EDX }, { K_ke, 0, NAN }, { K_ke, ON_EDX, 8.99e9 },                 /* (Coulomb law constant) */
     { K_c, 0, 3e8 }, { K_h, 0, 6.63e-34 }, { K_e, 0, 1.6e-19 }, { K_G, 0, 6.67e-11 }, { K_eps, 0, 8.85e-12 }, { K_g, 0, 9.81 },
     { K_me, 0, 9.11e-31 }, { K_mn, 0, 1.67e-27 },                          /* an electron, a nucleon (kg) */
     { K_R, 0, 8.31 }, { K_NA, 0, 6.02e23 }, { K_k, 0, 1.38e-23 }, { K_SB, 0, 5.67e-8 }, { K_WIEN, 0, 2.9e-3 },
+    { K_R, ON_EDX, NAN }, { K_NA, ON_EDX, NAN }, { K_WIEN, ON_EDX, 2.898e-3 }, { K_WIEN, ON_OCR, NAN },     /* (OCR: only that it goes as 1/T) */
     { K_mpu, 0, 1.00728 }, { K_mnu, 0, 1.00867 }, { K_meu, 0, 5.5e-4 },    /* proton, neutron, electron (u) */
-    { K_MEV, 0, 931.5 },                                                   /* MeV for 1 u */
+    { K_MEV, 0, 931.5 }, { K_MEV, ON_EDX, U_EDX * 9e16 / 1.6e-13 }, { K_MEV, ON_OCR, U_AQA * 9e16 / 1.6e-13 },     /* MeV for 1 u; the others over kg and c2 */
+    /* one reading's uncertainty, in resolutions, when the readings are all alike: Edexcel's specification (Issue 3), Appendix 10, page 108: half */
+    { K_RES, 0, 1 }, { K_RES, ON_EDX, .5 },
     { 0 } };
 #define COUNT SF_SOFT | SF_EXACT | SF_POS | SF_WHOLE     /* how many: empty is .def, and it can be what is asked */
 #define DG "\x9c"
@@ -50,8 +65,9 @@ static sci_const_t const consts[] = {
 #define SAY_g .say = "g used: %s N kg" S_1 " (Earth: 9.81)"
 #define C_g { 'g', "g", "g", U_g, GIVEN | SF_3, .k = K_g, SAY_g }
 
-static sci_unit_t const U_T[] = { { "s", 1, 0 }, { "ms", 1e-3, 0 }, { mu_ "s", 1e-6, 0 }, { "ns", 1e-9, 0 }, { "min", 60, 0 }, { "h", 3600, 0 }, { "days", 86400, 0 }, { "years", 31557600, 0 }, { 0 } };
-static sci_unit_t const U_V[] = { { "m s" S_1, 1, 0 }, { "km h" S_1, 1 / 3.6, 0 }, { "km s" S_1, 1e3, 0 }, { "mm s" S_1, 1e-3, 0 }, { "c", 3e8, 0 }, { "cm s" S_1, 1e-2, 0 }, { 0 } };
+static sci_unit_t const U_T[] = { { "s", 1, 0 }, { "ms", 1e-3, 0 }, { mu_ "s", 1e-6, 0 }, { "ns", 1e-9, 0 }, { "min", 60, 0 }, { "h", 3600, 0 }, { "days", 86400, 0 }, { FOR_AE "years", 31557600, 0 }, { FOR_OCR "years", 3.16e7, 0 }, { 0 } };
+static sci_unit_t const U_V[] = { { "m s" S_1, 1, 0 }, { "km h" S_1, 1 / 3.6, 0 }, { "km s" S_1, 1e3, 0 }, { "mm s" S_1, 1e-3, 0 }, { "c", 3e8, 0 }, { "cm s" S_1, 1e-2, 0 }, { FOR_EO "mph", 0.44704, 0 }, { 0 } };
+static sci_unit_t const U_V2[] = { { "m" S2 " s" S_2, 1, 0 }, { 0 } };
 static sci_unit_t const U_a[] = { { "m s" S_2, 1, 0 }, { 0 } };
 static sci_unit_t const U_g[] = { { "N kg" S_1, 1, 0 }, { 0 } };
 static sci_unit_t const U_JS[] = { { "J s", 1, 0 }, { 0 } };
@@ -70,12 +86,12 @@ static sci_unit_t const U_RS[] = { { "rev s" S_1, 1, 0 }, { "rev min" S_1, 1 / 6
 static sci_unit_t const U_PH[] = { { DG, 1, 0 }, { "rad", 180 / 3.14159265358979324, 0 }, { pi_ " rad", 180, 0 }, { 0 } };
 static sci_unit_t const U_W_[] = { { "N", 1, 0 }, { "kN", 1e3, 0 }, { "kg", 9.81, 0 }, { 0 } };         /* a weight, or the mass that has it */
 static sci_unit_t const U_CR[] = { { "s" S_1, 1, 0 }, { "min" S_1, 1 / 60.0, 0 }, { "h" S_1, 1 / 3600.0, 0 }, { 0 } };
-static sci_unit_t const U_W[] = { { "W", 1, 0 }, { "mW", 1e-3, 0 }, { "kW", 1e3, 0 }, { "MW", 1e6, 0 }, { "GW", 1e9, 0 }, { mu_ "W", 1e-6, 0 }, { 0 } };
+static sci_unit_t const U_W[] = { { "W", 1, 0 }, { "mW", 1e-3, 0 }, { "kW", 1e3, 0 }, { "MW", 1e6, 0 }, { "GW", 1e9, 0 }, { mu_ "W", 1e-6, 0 }, { FOR_OCR "TW", 1e12, 0 }, { 0 } };
 static sci_unit_t const U_DEG[] = { { DG, 1, 0 }, { "rad", 180 / 3.14159265358979324, 0 }, { 0 } };
 static sci_unit_t const U_RAD[] = { { "rad", 1, 0 }, { DG, 3.14159265358979324 / 180, 0 }, { "rev", 6.28318530717958648, 0 }, { 0 } };
 static sci_unit_t const U_OM[] = { { "rad s" S_1, 1, 0 }, { "rev s" S_1, 6.28318530717958648, 0 }, { "rev min" S_1, 6.28318530717958648 / 60, 0 }, { 0 } };
 static sci_unit_t const U_AL[] = { { "rad s" S_2, 1, 0 }, { 0 } };
-static sci_unit_t const U_F_[] = { { "Hz", 1, 0 }, { "kHz", 1e3, 0 }, { "MHz", 1e6, 0 }, { "GHz", 1e9, 0 }, { "rev min" S_1, 1 / 60.0, 0 }, { "min" S_1, 1 / 60.0, 0 }, { 0 } };
+static sci_unit_t const U_F_[] = { { "Hz", 1, 0 }, { "kHz", 1e3, 0 }, { "MHz", 1e6, 0 }, { "GHz", 1e9, 0 }, { "rev min" S_1, 1 / 60.0, 0 }, { "min" S_1, 1 / 60.0, 0 }, { FOR_OCR "THz", 1e12, 0 }, { 0 } };
 static sci_unit_t const U_VT[] = { { "V", 1, 0 }, { "mV", 1e-3, 0 }, { "kV", 1e3, 0 }, { "MV", 1e6, 0 }, { mu_ "V", 1e-6, 0 }, { 0 } };
 static sci_unit_t const U_A[] = { { "A", 1, 0 }, { "mA", 1e-3, 0 }, { mu_ "A", 1e-6, 0 }, { "nA", 1e-9, 0 }, { "kA", 1e3, 0 }, { 0 } };
 static sci_unit_t const U_O[] = { { OM_, 1, 0 }, { "k" OM_, 1e3, 0 }, { "M" OM_, 1e6, 0 }, { "m" OM_, 1e-3, 0 }, { 0 } };
@@ -93,7 +109,8 @@ static sci_unit_t const U_NM[] = { { "N m", 1, 0 }, { "kN m", 1e3, 0 }, { 0 } };
 static sci_unit_t const U_NS[] = { { "N s", 1, 0 }, { 0 } };
 static sci_unit_t const U_P[] = { { "kg m s" S_1, 1, 0 }, { 0 } };
 static sci_unit_t const U_MU[] = { { "kg m" S_1, 1, 0 }, { "g m" S_1, 1e-3, 0 }, { 0 } };
-static sci_unit_t const U_MK[] = { { "kg", 1, 0 }, { "u", 1.661e-27, 0 }, { "g", 1e-3, 0 }, { "mg", 1e-6, 0 }, { "tonnes", 1e3, 0 }, { 0 } };
+static sci_unit_t const U_MK[] = { { "kg", 1, 0 }, { FOR_AO "u", U_AQA, 0 }, { FOR_EDX "u", U_EDX, 0 }, { "g", 1e-3, 0 }, { "mg", 1e-6, 0 }, { "tonnes", 1e3, 0 },
+    { FOR_EDX "MeV/c" S2, 1.6e-13 / 9e16, 0 }, { FOR_EDX "GeV/c" S2, 1.6e-10 / 9e16, 0 }, { 0 } };
 static sci_unit_t const U_u[] = { { "u", 1, 0 }, { "kg", 1 / 1.661e-27, 0 }, { 0 } };
 static sci_unit_t const U_MEV[] = { { "MeV", 1, 0 }, { "J", 1 / 1.6e-13, 0 }, { "keV", 1e-3, 0 }, { "GeV", 1e3, 0 }, { 0 } };
 static sci_unit_t const U_RO[] = { { OM_ " m", 1, 0 }, { 0 } };
@@ -106,14 +123,15 @@ static sci_unit_t const U_MR[] = { { "kg s" S_1, 1, 0 }, { "g s" S_1, 1e-3, 0 },
 static sci_unit_t const U_MM[] = { { "kg mol" S_1, 1, 0 }, { "g mol" S_1, 1e-3, 0 }, { 0 } };
 static sci_unit_t const U_VG[] = { { "J kg" S_1, 1, 0 }, { "MJ kg" S_1, 1e6, 0 }, { 0 } };
 static sci_unit_t const U_EF[] = { { "V m" S_1, 1, 0 }, { "N C" S_1, 1, 0 }, { "kV m" S_1, 1e3, 0 }, { 0 } };
-static sci_unit_t const U_PS[] = { { "s" S_1, 1, 0 }, { "min" S_1, 1 / 60.0, 0 }, { "h" S_1, 1 / 3600.0, 0 }, { "day" S_1, 1 / 86400.0, 0 }, { "year" S_1, 1 / 31557600.0, 0 }, { 0 } };
+static sci_unit_t const U_PS[] = { { "s" S_1, 1, 0 }, { "min" S_1, 1 / 60.0, 0 }, { "h" S_1, 1 / 3600.0, 0 }, { "day" S_1, 1 / 86400.0, 0 }, { FOR_AE "year" S_1, 1 / 31557600.0, 0 }, { FOR_OCR "year" S_1, 1 / 3.16e7, 0 }, { 0 } };
 static sci_unit_t const U_BQ[] = { { "Bq", 1, 0 }, { "kBq", 1e3, 0 }, { "MBq", 1e6, 0 }, { "GBq", 1e9, 0 }, { 0 } };
 static sci_unit_t const U_FM[] = { { "m", 1, 0 }, { "fm", 1e-15, 0 }, { 0 } };
-static sci_unit_t const U_AS[] = { { "m", 1, 0 }, { "km", 1e3, 0 }, { "AU", 1.5e11, 0 }, { "ly", 9.46e15, 0 }, { "pc", 3.08e16, 0 }, { "Mpc", 3.08e22, 0 }, { 0 } };
+static sci_unit_t const U_AS[] = { { "m", 1, 0 }, { "km", 1e3, 0 }, { "AU", 1.5e11, 0 }, { FOR_AE "ly", 9.46e15, 0 }, { FOR_AE "pc", 3.08e16, 0 }, { FOR_AE "Mpc", 3.08e22, 0 },
+    { FOR_OCR "ly", 9.5e15, 0 }, { FOR_OCR "pc", 3.1e16, 0 }, { FOR_OCR "Mpc", 3.1e22, 0 }, { 0 } };
 static sci_unit_t const U_NU[] = { { "m", 1, 0 }, { "km", 1e3, 0 }, { "mm", 1e-3, 0 }, { "cm", 1e-2, 0 }, { 0 } };        /* between charges, or planets */
-static sci_unit_t const U_PSC[] = { { "pc", 1, 0 }, { "ly", 9.46 / 30.8, 0 }, { "kpc", 1e3, 0 }, { "Mpc", 1e6, 0 }, { "m", 1 / 3.08e16, 0 }, { 0 } };
-static sci_unit_t const U_MS[] = { { "kg", 1, 0 }, { "Suns", 1.99e30, 0 }, { "Earths", 5.97e24, 0 }, { 0 } };
-static sci_unit_t const U_HU[] = { { "km s" S_1 " Mpc" S_1, 1e3 / 3.08e22, 0 }, { "s" S_1, 1, 0 }, { 0 } };
+static sci_unit_t const U_PSC[] = { { "pc", 1, 0 }, { FOR_AE "ly", 9.46 / 30.8, 0 }, { FOR_OCR "ly", 9.5 / 31, 0 }, { "kpc", 1e3, 0 }, { "Mpc", 1e6, 0 }, { FOR_AE "m", 1 / 3.08e16, 0 }, { FOR_OCR "m", 1 / 3.1e16, 0 }, { 0 } };
+static sci_unit_t const U_MS[] = { { "kg", 1, 0 }, { FOR_AQA "Suns", 1.99e30, 0 }, { FOR_AQA "Earths", 5.97e24, 0 }, { 0 } };
+static sci_unit_t const U_HU[] = { { FOR_AE "km s" S_1 " Mpc" S_1, 1e3 / 3.08e22, 0 }, { FOR_OCR "km s" S_1 " Mpc" S_1, 1e3 / 3.1e22, 0 }, { "s" S_1, 1, 0 }, { 0 } };
 static sci_unit_t const U_IN[] = { { "W m" S_2, 1, 0 }, { "mW m" S_2, 1e-3, 0 }, { 0 } };
 static sci_unit_t const U_DI[] = { { "D", 1, 0 }, { 0 } };
 static sci_unit_t const U_DB[] = { { "dB", 1, 0 }, { 0 } };
@@ -144,13 +162,16 @@ static bool charge_size(char f)
 /* the particle's charge and mass, unless it is "Another" (then its rows are on the form) */
 static void particle(void)
 {
-    static struct { char const *n; double q, m; } const p[] = { { "Electron", 1.6e-19, 9.11e-31 }, { "Proton", 1.6e-19, 1.673e-27 }, { "Alpha", 3.2e-19, 6.64e-27 }, { "Neutron", 0, 1.675e-27 } };
+    static struct { char const *n; uint8_t m, z; } const p[] = { { "Electron", K_me, 1 }, { "Proton", K_mp, 1 }, { "Alpha", K_ma, 2 }, { "Neutron", K_mnk, 0 } };
     int i = sci_opt('X');
     if(i >= (sci_arg == 1 ? 4 : 3)) return;
-    sci_set('m', p[i].m);
-    if(i < 3) sci_set('q', p[i].q);
-    if(i < 3) sci_check("%s: m=%s kg, charge %s C", p[i].n, sci_n(p[i].m, 0), sci_n(p[i].q, 3));
-    else sci_check("%s: m=%s kg", p[i].n, sci_n(p[i].m, 0));
+    double m = sci_k(p[i].m), q = p[i].z * sci_k(K_e);
+    if(isnan(m)) m = sci_v('N');            /* (a neutron's isn't on Edexcel's list: a row asks for it) */
+    sci_set('m', m);
+    if(i < 3) sci_set('q', q);
+    if(i < 3) sci_check("%s: m=%s kg, charge %s C", p[i].n, sci_n(m, 0), sci_n(q, 3));
+    else if(!isnan(m)) sci_check("%s: m=%s kg", p[i].n, sci_n(m, 0));
+    if(i == 2) sci_check(FOR_EDX "(An alpha particle: 4 u, 4" S_X "1.66" S_X "10\xe5\xcc\xe5\xc2\xe5\xc7 kg)");
 }
 #define PARTICLE "Electron|Proton|Alpha particle|Another"
 #define PARTICLE_N "Electron|Proton|Alpha particle|Neutron|Another"
@@ -161,7 +182,7 @@ static bool too_fast(char v)                /* sci_fail when a speed worked out 
 {
     double x = sci_v(v);
     if(!sci_has(v) || x < LIGHT) return false;
-    sci_fail("Faster than light", "Check the units (J or eV?). Near the speed of light use Relativity");
+    sci_fail("Faster than light", "Check the units (J or eV?). Near the speed of light use Relativity" FOR_EO "Check the units (J or eV?)");
     return true;
 }
 /* a wave's speed: that of light is the most (measured values may come out a little over it) */
@@ -571,19 +592,26 @@ static char const *const level_e[] = { "N=n*(n-1)/2", "E=A-B", "E=h*f", "f=c/L",
 
 static sci_field_t const dbr_f[] = {
     { 'X', "Particle", NULL, NULL, 0, .opts = PARTICLE_N },
-    { 'm', "Mass", "m", U_MK, SF_POS, .when = 'X', .on = 16 }, { 'q', "Charge", "Q", U_Q, 0, 5, .lo = -1e-6f, .hi = 1e-6f, .when = 'X', .on = 16 },
+    { 'm', "Mass", "m", U_MK, SF_POS, .when = 'X', .on = 16 }, { 'N', FOR_EDX "Mass of the neutron", "m", U_MK, SF_POS | SF_IN, .when = 'X', .on = 8, .ph = "(from the question)" }, { 'q', "Charge", "Q", U_Q, 0, 5, .lo = -1e-6f, .hi = 1e-6f, .when = 'X', .on = 16 },
     { 'V', "Accelerated through", "V", U_VT, SF_POS, .lo = 0.001f, .hi = 1e7f, .when = 'X', .on = 23 }, { 'K', "Kinetic energy", "Ek", U_EV, SF_POS }, { 'v', "Speed", "v", U_V, SF_POS },
     { 'p', "Momentum", "p", U_P, SF_POS }, { 'L', "de Broglie wavelength", la_, SU_LEN, SF_POS }, { 'h', "Planck constant", "h", U_JS, GIVEN | SF_3, .k = K_h },
 };
 static char const *const dbr_e[] = { "K=q*V", "K=m*v^2/2", "p=m*v", "L=h/p", 0 };
 static sci_field_t const pair_f[] = {
     { 'X', "It is", NULL, NULL, 0, .opts = "Annihilation|Pair production" },
+    { 'm', FOR_EO "Mass of each particle", "m", U_MK, SF_DEF | SF_POS, .k = K_me, .say = "Mass taken: %s (the electron's is 9.11E-31 kg)" },
     { 'r', "Rest energy of each", "E" s0_, U_MEV, SF_DEF | SF_POS, .def = 0.510999 },
     { 'K', "KE of each particle", "Ek", U_MEV, SF_SOFT | SF_GE0, .def = 0, .ph = "(empty: 0)", .say = "The particles taken at rest" },
     { 'E', "Energy of a photon", "E", U_MEV, SF_POS }, { 'f', "Its frequency", "f", U_F_, SF_POS }, { 'L', "Its wavelength", la_, SU_LEN, SF_POS },
-    { 'h', "Planck constant", "h", NULL, CONST, .def = 6.63e-34 / 1.6e-13 }, C_C,
+    { 'h', "Planck constant", "h", NULL, CONST, .def = 6.63e-34 / 1.6e-13 }, C_C, { 'j', "1 MeV", "1.60" S_X "10\xe5\xcc\xe5\xc1\xe5\xc3", NULL, CONST, .def = 1.6e-13 },
 };
-static char const *const pair_e[] = { "X0:E=r+K", "X1:E=2*(r+K)", "E=h*f", "f=c/L", 0 };
+/* (Edexcel and OCR: over the mass and c2, the rest energy in MeV is on neither sheet) */
+static bool pairs(void)
+{
+    if(sci_sf('r') && sci_v('m') == sci_k(K_me)) sci_set('m', NAN);        /* the rest energy was typed: not the electron's mass too */
+    return sci_solve_eqs();
+}
+static char const *const pair_e[] = { FOR_EO "r=m*c^2/j", "X0:E=r+K", "X1:E=2*(r+K)", "E=h*f", "f=c/L", 0 };
 
 //--- Waves and optics (3.3) ---------------------------------------------------------------------------
 
@@ -1419,11 +1447,13 @@ static bool mix_heat(void)
 }
 
 static sci_field_t const gas_f[] = {
-    { 'p', "Pressure", "p", SU_PRES, SF_POS, .lo = 200, .hi = 1e10f }, { 'V', "Volume", "V", U_VO, SF_POS, .hi = 200 }, { 'T', "Temperature", "T", SU_TEMP, SF_POS }, { 'n', "Moles", "n", SU_MOL, SF_POS },
-    { 'N', "Number of molecules", "N", NULL, SF_POS }, { 'm', "Mass of gas", "m", SU_KG, SF_POS }, { 'M', "Molar mass", "M", U_MM, SF_POS, .lo = 9e-4f, .hi = 1 }, { 'D', "Density", rh_, U_D, SF_POS }, { 'P', "Then p changes to", "p" s2_, SU_PRES, SF_POS | SF_IN }, { 'l', "Moles let in or out", D_ "n", SU_MOL, SF_POS }, { 'k', "Mass let in or out", D_ "m", SU_KG, SF_POS },
-    { 'R', "Gas constant", "R", NULL, CONST, .k = K_R }, { 'A', "Avogadro constant", "NA", NULL, CONST, .k = K_NA },
+    { 'p', "Pressure", "p", SU_PRES, SF_POS, .lo = 200, .hi = 1e10f }, { 'V', "Volume", "V", U_VO, SF_POS, .hi = 200 }, { 'T', "Temperature", "T", SU_TEMP, SF_POS }, { 'n', FOR_AO "Moles", "n", SU_MOL, SF_POS },
+    { 'N', "Number of molecules", "N", NULL, SF_POS }, { 'u', FOR_EDX "Mass of a molecule", "m(molecule)", U_MK, SF_POS }, { 'm', "Mass of gas", "m", SU_KG, SF_POS }, { 'M', FOR_AO "Molar mass", "M", U_MM, SF_POS, .lo = 9e-4f, .hi = 1 }, { 'D', "Density", rh_, U_D, SF_POS },
+    { 'P', FOR_AO "Then p changes to", "p" s2_, SU_PRES, SF_POS | SF_IN }, { 'l', FOR_AO "Moles let in or out", D_ "n", SU_MOL, SF_POS }, { 'k', FOR_AO "Mass let in or out", D_ "m", SU_KG, SF_POS },
+    { 'R', "Gas constant", "R", NULL, CONST, .k = K_R }, { 'A', "Avogadro constant", "NA", NULL, CONST, .k = K_NA }, { 'B', "Boltzmann constant", "k", NULL, CONST, .k = K_k },
 };
-static char const *const gas_e[] = { "n=N/A", "n=m/M", "D=m/V", "p*V=n*R*T", "p*M=D*R*T", "l=abs(P-p)*V/(R*T)", "M=k/l", 0 };
+/* Edexcel's list has neither R nor the Avogadro constant: the number of molecules and k alone */
+static char const *const gas_e[] = { FOR_EDX "p*V=N*B*T", FOR_EDX "m=N*u", FOR_AQA "n=N/A", FOR_AO "n=m/M", "D=m/V", FOR_AO "p*V=n*R*T", FOR_OCR "p*V=N*B*T", FOR_OCR "n=N/A", FOR_AO "p*M=D*R*T", FOR_AO "l=abs(P-p)*V/(R*T)", FOR_AO "M=k/l", 0 };
 
 static sci_field_t const gas2_f[] = {
     { 'X', "The same", NULL, NULL, 0, .opts = "mass of gas only|temperature|pressure|volume" },
@@ -1434,12 +1464,13 @@ static sci_field_t const gas2_f[] = {
 static char const *const gas2_e[] = { "X0:p*V/T=P*W/U", "X1:p*V=P*W", "X2:V/T=W/U", "X3:p/T=P/U", "X0:D=U-T", "X2:D=U-T", "X3:D=U-T", 0 };
 
 static sci_field_t const kin_f[] = {
-    { 'T', "Temperature", "T", SU_TEMP, SF_POS }, { 'E', "Mean KE of a molecule", "Ek", U_EV, SF_POS }, { 'M', "Molar mass", "M", U_MM, SF_POS, .lo = 9e-4f, .hi = 1 }, { 'm', "Mass of a molecule", "m", U_MK, SF_POS },
-    { 'c', "rms speed", "c(rms)", U_V, SF_POS, .lo = 1, .hi = 1e7f }, { 'p', "Pressure", "p", SU_PRES, SF_POS }, { 'D', "Density", rh_, U_D, SF_POS }, { 'V', "Volume", "V", U_VO, SF_POS },
-    { 'N', "Number of molecules", "N", NULL, SF_POS }, { 'n', "Moles", "n", SU_MOL, SF_POS }, { 'U', "Internal energy", "U", U_J, SF_POS },
+    { 'T', "Temperature", "T", SU_TEMP, SF_POS }, { 'E', "Mean KE of a molecule", "Ek", U_EV, SF_POS }, { 'M', FOR_AO "Molar mass", "M", U_MM, SF_POS, .lo = 9e-4f, .hi = 1 }, { 'm', "Mass of a molecule", "m", U_MK, SF_POS },
+    { 's', FOR_EO "Mean square speed", "mean c" S2, U_V2, SF_POS, .lo = 1, .hi = 1e14f }, { 'c', "rms speed", "c(rms)", U_V, SF_POS, .lo = 1, .hi = 1e7f }, { 'p', "Pressure", "p", SU_PRES, SF_POS }, { 'D', "Density", rh_, U_D, SF_POS }, { 'V', "Volume", "V", U_VO, SF_POS },
+    { 'N', "Number of molecules", "N", NULL, SF_POS }, { 'n', FOR_AO "Moles", "n", SU_MOL, SF_POS }, { 'U', "Internal energy", "U", U_J, SF_POS },
     { 'k', "Boltzmann constant", "k", NULL, CONST, .k = K_k }, { 'A', "Avogadro constant", "NA", NULL, CONST, .k = K_NA },
 };
-static char const *const kin_e[] = { "m=M/A", "n=N/A", "E=3*k*T/2", "E=m*c^2/2", "p=D*c^2/3", "p*V=2*N*E/3", "U=N*E", 0 };
+static char const *const kin_e[] = { FOR_AO "m=M/A", FOR_AO "n=N/A", "E=3*k*T/2", FOR_AQA "E=m*c^2/2", FOR_AQA "p=D*c^2/3",
+    FOR_EO "E=m*s/2", FOR_EO "p*V=N*m*s/3", FOR_EO "p=D*s/3", FOR_EO "c=sqrt(s)", "p*V=2*N*E/3", "U=N*E", 0 };
 
 //--- Gravitational and electric fields (3.7.1 to 3.7.3) ---------------------------------------------------
 
@@ -1485,7 +1516,7 @@ static bool with_body(void)
     if(sci_has('h') && sci_has('r') && sci_v('r') < sci_v('R') * 0.999) return sci_fail("Check the values:", "That is inside the planet: below its surface");
     return true;
 }
-#define BODY { 'X', "Planet or star", NULL, NULL, 0, .opts = "another|the Earth|the Sun" }, { 'M', "Its mass", "M", U_MS, SF_POS, .when = 'X', .on = 1 }, { 'R', "Its radius", "R", U_AS, SF_POS, .when = 'X', .on = 1, .lo = 5e4f, .hi = 1e13f }, \
+#define BODY { 'X', FOR_AQA "Planet or star", NULL, NULL, 0, .opts = "another|the Earth|the Sun" }, { 'M', "Its mass", "M", U_MS, SF_POS, .when = 'X', .on = 1 }, { 'R', "Its radius", "R", U_AS, SF_POS, .when = 'X', .on = 1, .lo = 5e4f, .hi = 1e13f }, \
     { 'h', "Height above surface", "h", U_AS, SF_GE0, .ph = "(or empty)" }
 static sci_field_t const grav_f[] = {
     BODY, { 'r', "Distance from centre", "r", U_AS, SF_POS, .lo = 5e4f, .hi = 1e28f }, { 'g', "Field strength g", "g", U_g, SF_POS }, { 'V', "Potential V", "V", U_VG },
@@ -1575,10 +1606,11 @@ static bool null_point(void)
 
 static sci_field_t const coul_f[] = {
     { 'Q', "Charge 1", "Q" s1_, U_Q, 0, 3, .lo = -1, .hi = 1 }, { 'q', "Charge 2", "Q" s2_, U_Q, 0, 3, .ph = "(or empty)", .lo = -1, .hi = 1 }, { 'r', "Distance between", "r", SU_LEN, SF_POS },
-    { 'F', "Force", "F", U_F }, { 'E', "Field of charge 1", "E", U_EF }, { 'V', "Potential of charge 1", "V", U_VT }, { 'W', "Potential energy", "Ep", U_EV }, { 'C', "Capacitance, sphere", "C", U_C, SF_POS, .ph = "(r: its radius)" },
-    { 'm', "Mass of 1", "m" s1_, U_MK, SF_POS | SF_IN, 1, .ph = "(for gravity too)" }, { 'M', "Mass of 2", "m" s2_, U_MK, SF_POS | SF_IN, 1 }, { 'f', "Gravity between them", "F(grav)", U_F, SF_POS }, { 'R', "Electric / gravity", "ratio", NULL, SF_POS }, C_G, C_Z,
+    { 'F', "Force", "F", U_F }, { 'E', "Field of charge 1", "E", U_EF }, { 'V', "Potential of charge 1", "V", U_VT }, { 'W', "Potential energy", "Ep", U_EV }, { 'C', FOR_AO "Capacitance, sphere", "C", U_C, SF_POS, .ph = "(r: its radius)" },
+    { 'm', "Mass of 1", "m" s1_, U_MK, SF_POS | SF_IN, 1, .ph = "(for gravity too)" }, { 'M', "Mass of 2", "m" s2_, U_MK, SF_POS | SF_IN, 1 }, { 'f', "Gravity between them", "F(grav)", U_F, SF_POS }, { 'R', "Electric / gravity", "ratio", NULL, SF_POS }, C_G, C_Z, { 'K', "Coulomb law constant", "k", NULL, CONST, .k = K_ke },
 };
-static char const *const coul_e[] = { "F=Q*q/(4*pi*z*r^2)", "E=Q/(4*pi*z*r^2)", "V=Q/(4*pi*z*r)", "F=q*E", "W=q*V", "C=Q/V", "C=4*pi*z*r", "f=G*m*M/r^2", "R=abs(Q*q)/(4*pi*z*G*m*M)", 0 };
+/* (Edexcel's list has the force with 1/4 pi eps0, the field and the potential with k) */
+static char const *const coul_e[] = { "F=Q*q/(4*pi*z*r^2)", "E=Q/(4*pi*z*r^2)" FOR_EDX "E=K*Q/r^2", "V=Q/(4*pi*z*r)" FOR_EDX "V=K*Q/r", "F=q*E", "W=q*V", FOR_AO "C=Q/V", FOR_AO "C=4*pi*z*r", "f=G*m*M/r^2", "R=abs(Q*q)/(4*pi*z*G*m*M)", 0 };
 static bool coulomb(void)
 {
     if((sci_has('Q') && sci_v('Q') == 0) || (sci_has('q') && sci_v('q') == 0)) return sci_fail("Check the charges:", "A charge of 0 has no field and no force");
@@ -1789,9 +1821,9 @@ static bool half_life(void)
 
 static sci_field_t const act_f[] = {
     { 'A', "Activity", "A", U_BQ, SF_POS }, { 'N', "Number of nuclei", "N", NULL, SF_POS }, { 'l', "Decay constant", la_, U_PS, SF_POS }, { 'T', "Half-life", "T\xe5\xc1/\xe5\xd2", U_T, SF_POS },
-    { 'm', "Mass of the isotope", "m", SU_KG, SF_POS, 1 }, { 'M', "Its molar mass", "M", U_MM, SF_POS, 1, .lo = 9e-4f, .hi = 0.4f }, { 'E', "Energy of a decay", "E", U_EV, SF_POS, 3, .hi = 1e-10f }, { 'P', "Power of the source", "P", U_W, SF_POS }, { 'L', "Avogadro constant", "NA", NULL, CONST, .k = K_NA },
+    { 'm', "Mass of the isotope", "m", SU_KG, SF_POS, 1 }, { 'M', FOR_AO "Its molar mass", "M", U_MM, SF_POS, 1, .lo = 9e-4f, .hi = 0.4f }, { 'a', FOR_EDX "Its nucleon number", "A(nucleons)", NULL, SF_POS | SF_WHOLE | SF_EXACT }, { 'E', "Energy of a decay", "E", U_EV, SF_POS, 3, .hi = 1e-10f }, { 'P', "Power of the source", "P", U_W, SF_POS }, { 'L', "Avogadro constant", "NA", NULL, CONST, .k = K_NA }, { 'u', "1 u", "u", U_MK, CONST, .k = K_u },
 };
-static char const *const act_e[] = { "T=ln(2)/l", "N=m*L/M", "A=l*N", "P=A*E", 0 };
+static char const *const act_e[] = { "T=ln(2)/l", FOR_AO "N=m*L/M", FOR_EDX "N=m/(a*u)", "A=l*N", "P=A*E", 0 };
 
 static sci_field_t const inv_f[] = {
     { 'X', "Find from", NULL, NULL, 0, .opts = "two distances|power of the source" }, { 'P', "Power (or number sent)", "P", U_W, SF_POS, .when = 'X', .on = 2 },
@@ -1823,24 +1855,34 @@ static bool binding(void)
 {
     if(sci_has('A') && sci_has('Z') && sci_v('Z') > sci_v('A')) return sci_fail("Check the values:", "Z can't be more than A");
     if(!sci_solve_eqs()) return false;
-    if(sci_has('B') && sci_v('B') > 9.5) return sci_fail("Check the values:", "No nucleus has over 9 MeV a nucleon");
+    if(sci_has('B') && sci_v('B') > (sci_arg ? 9.5 * 1.6e-13 : 9.5)) return sci_fail("Check the values:", "No nucleus has over 9 MeV a nucleon");
     return true;
 }
 
+/* Edexcel and OCR have no 931.5 and no masses in u on their sheets: the masses as the question gives them (OCR's sheet has them in kg), then E=mc2 */
+static sci_field_t const bindk_f[] = {
+    { 'Z', "Protons Z", "Z", NULL, SF_POS | SF_WHOLE | SF_EXACT }, { 'A', "Nucleons A", "A", NULL, SF_POS | SF_WHOLE | SF_EXACT }, { 'X', "The mass is of", NULL, NULL, SF_ASK, .opts = "(choose)|the nucleus|the whole atom" }, { 'M', "Mass", "M", U_MK, SF_POS, 1, .lo = 1.5e-27f, .hi = 7e-25f },
+    { 'p', "Mass of a proton", "mp", U_MK, SF_POS, 1, .k = K_mp, .ph = "(from the question)", .lo = 1.6e-27f, .hi = 1.8e-27f }, { 'n', "Mass of a neutron", "mn", U_MK, SF_POS, 1, .k = K_mnk, .ph = "(from the question)", .lo = 1.6e-27f, .hi = 1.8e-27f }, { 'e', "Mass of an electron", "me", U_MK, SF_DEF | SF_POS, .k = K_me, .when = 'X', .on = 4 },
+    { 'D', "Mass defect" FOR_EDX "Mass deficit", D_ "m", U_MK, SF_POS }, { 'E', "Binding energy", D_ "E", U_EV, SF_POS, 3 }, { 'B', "Per nucleon", D_ "E/A", U_EV, SF_POS, 3 }, C_C,
+};
+static char const *const bindk_e[] = { "X1:D=Z*p+(A-Z)*n-M", "X2:D=Z*(p+e)+(A-Z)*n-M", "E=D*c^2", "B=E/A", 0 };
 static sci_grid_t const reac_g = { 8, 3, { "Side", "How many", "Mass / BE" }, "sxn", .sides = "Before|After" };
 static sci_field_t const reac_f[] = {
-    { 'X', "The table has", NULL, NULL, 0, .opts = "masses in u|masses in kg|binding energies, MeV" }, { 'E', "Energy released", "E", U_MEV, 0, .ph = "(to find a mass)" },
+    { 'X', "The table has", NULL, NULL, 0, .opts = "masses in u|masses in kg|binding energies, MeV" FOR_EO "masses in u|masses in kg|binding energies, MeV|BE per nucleon, MeV|masses in MeV/c" S2 }, { 'E', "Energy released", "E", U_MEV, 0, .ph = "(to find a mass)" },
 };
 static bool reaction(void)
 {
-    static char const *const un[] = { "u", "kg", "MeV" };
+    static char const *const un[] = { "u", "kg", "MeV", "MeV", "MeV/c" S2 };
     double sum[2] = { 0, 0 }, nm = 1;
     char t[2][150] = { "", "" };
     int x = sci_opt('X'), side = 0, miss = -1, n = 0, seen[2] = { 0, 0 };
+    bool const be = x == 2 || x == 3;       /* binding energies: what they add up to is not there any more */
+    if(x == 3) sci_check("How many: the nucleons in it, 235 for U-235");
     for(int r = 0; r < 8; r++) {
         if(sci_cell(r, 0)[0]) side = sci_cell(r, 0)[0] == '1';
         double k = sci_num(r, 1), m = sci_num(r, 2);
         if(isnan(k) && isnan(m)) continue;
+        if(isnan(k) && x == 3) return sci_fail("Not enough values", "How many: fill in the nucleon number of each");
         if(isnan(k)) k = 1;
         if(k <= 0 || k != floor(k)) return sci_fail("How many", "must be a whole number, 1 or more");
         n++; seen[side]++;
@@ -1849,7 +1891,7 @@ static bool reaction(void)
             miss = side; nm = k;
             continue;
         }
-        if(m < 0 || (m == 0 && x < 2)) return sci_fail("Mass", "must be more than 0");
+        if(m < 0 || (m == 0 && !be && x != 4)) return sci_fail("Mass", "must be more than 0");
         sum[side] += k * m;
         if(k == 1) snprintf(t[side] + strlen(t[side]), sizeof t[0] - strlen(t[side]), "%s%s", t[side][0] ? "+" : "", sci_n(m, -8));
         else snprintf(t[side] + strlen(t[side]), sizeof t[0] - strlen(t[side]), "%s%.0f" S_X "%s", t[side][0] ? "+" : "", k, sci_n(m, -8));
@@ -1858,21 +1900,27 @@ static bool reaction(void)
     if(miss < 0 && sci_has('E')) return sci_fail("Nothing to find", "Clear Energy released, or a mass");
     if(miss >= 0 && !sci_has('E')) return sci_fail("Not enough values", "Fill in the energy released, or every mass");
     for(int s = 0; s < 2; s++) if(t[s][0]) sci_line("%s: %s=%s %s", s ? "After" : "Before", t[s], sci_n(sum[s], -8), un[x]);
-    double conv = x == 0 ? 931.5 : x == 1 ? 9e16 / 1.6e-13 : 1;     /* MeV for one of them */
+    double conv = x == 0 ? sci_k(K_MEV) : x == 1 ? 9e16 / 1.6e-13 : 1;     /* MeV for one of them */
     if(miss >= 0) {
-        double d = sci_v('E') / conv, m = ((miss ? sum[0] - sum[1] : sum[1] - sum[0]) + (x == 2 ? (miss ? 1 : -1) * d : (miss ? -1 : 1) * d)) / nm;
+        double d = sci_v('E') / conv, m = ((miss ? sum[0] - sum[1] : sum[1] - sum[0]) + (be ? (miss ? 1 : -1) * d : (miss ? -1 : 1) * d)) / nm;
         sci_conv("E");
-        if(x < 2) sci_line(D_ "m=%s %s", sci_n(d, 0), un[x]);
+        if(!be) sci_line(D_ "m=%s %s", sci_n(d, 0), un[x]);
         if(m <= 0) return sci_fail("Check the values:", "The missing one would be 0 or less");
         sci_line("The missing one=%s %s", sci_n(m, -7), un[x]);
-        sci_ans(x == 2 ? "Binding energy" : "Mass", m, un[x], 6);
+        sci_ans(be ? "Binding energy" : "Mass", m, un[x], 6);
         return true;
     }
-    double d = x == 2 ? sum[1] - sum[0] : sum[0] - sum[1], E = d * conv;
+    double d = be ? sum[1] - sum[0] : sum[0] - sum[1], E = d * conv;
     if(fabs(d) < 1e-9 * (sum[0] + sum[1])) return sci_fail("No energy is released", "Both sides add up to the same");
-    if(x == 2) sci_line("Energy=binding energy after-before=%s MeV", sci_n(E, 0));
+    if(be) sci_line("Energy=binding energy after-before=%s MeV", sci_n(E, 0));
     else if(x == 1) sci_line(D_ "m=%s kg; E=" D_ "mc\4" "2\2=%s J", sci_n(d, 0), sci_n(d * 9e16, 0));
-    else sci_line(D_ "m=%s u; E=%s" S_X "931.5=%s MeV", sci_n(d, 0), sci_n(d, 0), sci_n(E, 0));
+    else if(x == 4) sci_line(D_ "m=%s MeV/c" S2 "; E=" D_ "mc" S2 "=%s MeV", sci_n(d, 0), sci_n(E, 0));
+    else {
+        sci_line(FOR_AQA D_ "m=%s u; E=%s" S_X "931.5=%s MeV", sci_n(d, 0), sci_n(d, 0), sci_n(E, 0));
+        sci_line(FOR_EO D_ "m=%s u=%s" S_X "%s=%s kg", sci_n(d, 0), sci_n(d, 0), sci_n(sci_k(K_u), 0), sci_n(d * sci_k(K_u), 0));
+        sci_line(FOR_OCR D_ "E=" D_ "mc\4" "2\2=%s J" FOR_EDX D_ "E=c\4" "2\2" D_ "m=%s J", sci_n(d * sci_k(K_u) * 9e16, 0));
+        sci_line(FOR_EO "=" SFRAC("%s", "1.60" S_X "10\xe5\xcc\xe5\xc1\xe5\xc3") "=%s MeV", sci_n(d * sci_k(K_u) * 9e16, 0), sci_n(E, 0));
+    }
     if(E < 0) sci_line("Negative: it needs this energy, it doesn't release it");
     if(x == 1) sci_line("=" SFRAC("%s", "1.60" S_X "10\xe5\xcc\xe5\xc1\xe5\xc3") "=%s MeV", sci_n(d * 9e16, 0), sci_n(E, 0));
     sci_ans(E < 0 ? "Energy needed" : "Energy released", fabs(E), "MeV", 3);
@@ -1946,7 +1994,7 @@ static char const *const brig_e[] = { "R=2.51^(a-b)", 0 };
 
 static sci_field_t const star_f[] = {
     { 'L', "Peak wavelength", la_ "(max)", SU_LEN, SF_POS, 4, .lo = 1e-12f, .hi = 1 }, { 'T', "Surface temperature", "T", SU_TEMP, SF_POS, .lo = 100, .hi = 1e9f }, { 'r', "Radius", "r", U_AS, SF_POS, .lo = 5e3f, .hi = 1e13f }, { 'A', "Surface area", "A", U_AR, SF_POS | SF_STEP }, { 'P', "Power output", "P", U_W, SF_POS },
-    { 'd', "Distance from Earth", "d", U_AS, SF_POS, .lo = 1e7f, .hi = 1e28f }, { 'I', "Intensity at Earth", "I", U_IN, SF_POS }, { 's', "Stefan constant", si_, NULL, CONST, .k = K_SB }, { 'w', "Wien constant", "0.0029", NULL, CONST, .k = K_WIEN },
+    { 'd', "Distance from Earth", "d", U_AS, SF_POS, .lo = 1e7f, .hi = 1e28f }, { 'I', "Intensity at Earth", "I", U_IN, SF_POS }, { 's', "Stefan constant", si_, NULL, CONST, .k = K_SB }, { 'w', "Wien constant" FOR_OCR "Wien constant, m K", "0.0029" FOR_EDX "0.002898" FOR_OCR "b", NULL, CONST, .k = K_WIEN, .ph = "(from the question)" },
 };
 static char const *const star_e[] = { "L*T=w", "A=4*pi*r^2", "P=s*A*T^4", "I=P/(4*pi*d^2)", 0 };
 static sci_field_t const star2_f[] = {
@@ -1971,7 +2019,7 @@ static bool doppler(void)
     return true;
 }
 static sci_field_t const hubb_f[] = {
-    { 'z', "Red shift z", "z", NULL, SF_POS | SF_IN }, { 'v', "Speed away", "v", U_V, SF_POS, 2, .lo = 1e3f, .hi = 1e9f }, { 'd', "Distance", "d", U_AS, SF_POS, 5, .lo = 1e16f, .hi = 1e28f }, { 'H', "Hubble constant H", "H", U_HU, SF_DEF | SF_POS, .def = 65, .say = "Hubble constant used: %s" }, { 't', "Age of the Universe", "1/H", U_T, SF_POS, 7 }, C_C,
+    { 'z', "Red shift z", "z", NULL, SF_POS | SF_IN }, { 'v', "Speed away", "v", U_V, SF_POS, 2, .lo = 1e3f, .hi = 1e9f }, { 'd', "Distance", "d", U_AS, SF_POS, 5, .lo = 1e16f, .hi = 1e28f }, { 'H', "Hubble constant H", "H", U_HU, SF_DEF | SF_POS, .def = 65, .say = "Hubble constant used: %s", .ph = "(from the question)" }, { 't', "Age of the Universe", "1/H", U_T, SF_POS, 7 }, C_C,
 };
 static char const *const hubb_e[] = { "v=z*c", "v=H*d", "t=1/H", 0 };
 static bool hubble(void)
@@ -2393,13 +2441,14 @@ static sci_form_t const measure[] = {
     SCI_FORM("Exponential, Log-Log", "log graph logarithmic graph exponential log ln logarithm intercept power law line collisions lux number log log graph", expo_f, expo_e, .note = "ln y=ln A+kx, or log y=log A+k log x: k is the gradient.", .list = "Log Graphs"),
 };
 static sci_form_t const quantum[] = {
-    SCI_FORM("Specific Charge", "specific charge nucleus ion mass ratio particle", spec_f, spec_e, .calc = specific, .note = "An ion held still: QE=mg, so E=g/(specific charge). + charge: the field is up; - charge: down.|Specific charge=charge/mass."),
+    SCI_FORM(FOR_AQA "Specific Charge", "specific charge nucleus ion mass ratio particle", spec_f, spec_e, .calc = specific, .note = "An ion held still: QE=mg, so E=g/(specific charge). + charge: the field is up; - charge: down.|Specific charge=charge/mass."),
     SCI_FORM("Nuclide After Decays", "electron capture decay alpha beta emission emitted nuclide nucleus equation proton nucleon number neutrons capture isotope alpha decay beta decay", decay_f, NULL, .calc = decays, .list = "Alpha, Beta Decay"),
     SCI_FORM("Photons", "photon energy planck constant light emitting diode planck led mev light photon photons energy frequency wavelength planck momentum power number laser light emitted second photon momentum photons per second", phot_f, phot_e, .note = "To find h: clear it ([DEL]). An LED: eV=hc/" la_ ".|E=hf=hc/" la_ ", p=h/" la_ "."),
     SCI_FORM("Photoelectric Effect", "photoelectric effect work function threshold frequency stopping potential photoelectrons kinetic energy maximum metal surface maximum kinetic energy", pe_f, pe_e, .calc = photoelectric, .note = "hf=" ph_ "+Ek(max).", .list = "Photoelectric"),
     SCI_FORM("Energy Levels", "gamma excited states mev energy level levels transition excitation ionisation photon spectrum spectral line emitted electron atom ground state fluorescent tube discrete energy levels", level_f, level_e, .note = "Levels are negative: -3.4 eV. Ionisation: the higher one is 0."),
     SCI_FORM("de Broglie Wavelength", "de broglie wavelength electron diffraction momentum particle matter wave accelerated microscope wave particle duality", dbr_f, dbr_e, .calc = slow_eqs, .arg = 1, .note = "Diffraction needs a wavelength near the size of the gap. An atom is about 0.1 nm wide, 1" S_X "10\xe5\xcc\xe5\xc1\xe5\xc0 m.|To find h: clear it ([DEL]).", .list = "de Broglie"),
-    SCI_FORM("Annihilation, Pairs", "mev annihilation pair production positron electron photon gamma rest energy antiparticle", pair_f, pair_e, .note = "Rest energies: electron 0.510999, proton 938.257, muon 105.659 MeV.", .list = "Annihilation"),
+    SCI_FORM("Annihilation, Pairs", "mev annihilation pair production positron electron photon gamma rest energy antiparticle", pair_f, pair_e, .calc = pairs, .note = "Rest energies: electron 0.510999, proton 938.257, muon 105.659 MeV." FOR_EO "The two photons go opposite ways: the momentum before was 0.|Another particle: change the mass, or clear it and fill in the rest energy.", .list = "Annihilation",
+        SCI_BY({ 'r', ON_EO, BY_FLIP, SF_DEF })),
 };
 static sci_form_t const waves[] = {
     SCI_FORM("Wave Speed and Phase", "period frequency wavelength transverse longitudinal progressive waves ship moving pulse complete waves ultrasound wave speed frequency wavelength period phase difference sound water travels", wave_f, wave_e, .calc = wave, .note = "One wavelength is 360" DG " or 2" pi_ " rad.", .list = "Wave Speed, Phase"),
@@ -2450,7 +2499,7 @@ static sci_form_t const circular[] = {
 static sci_form_t const thermal[] = {
     SCI_FORM("Heating, Melting", "temperature rise internal energy oven dehumidifier condenses specific heat capacity latent heat fusion vaporisation temperature energy melting boiling heater power steam ice water", heat_f, heat_e, .calc = heating, .note = "Mass each second: for a continuous flow."),
     SCI_FORM("Mixing Hot and Cold", "mixing mixture final temperature specific heat capacity block water hot cold thermal equilibrium", mixh_f, mixh_e, .calc = mix_heat, .list = "Mix Hot and Cold"),
-    SCI_FORM("Ideal Gas", "boltzmann constant avogadro molar mass molecular mass number molecules ideal gas law pressure volume temperature moles molecules density pv nrt nkt boltzmann molar", gas_f, gas_e, .note = "Gas let in or out, same volume and temperature: fill in both pressures; the change of mass gives the molar mass."),
+    SCI_FORM("Ideal Gas", "boltzmann constant avogadro molar mass molecular mass number molecules ideal gas law pressure volume temperature moles molecules density pv nrt nkt boltzmann molar", gas_f, gas_e, .note = "Gas let in or out, same volume and temperature: fill in both pressures; the change of mass gives the molar mass." FOR_EDX "pV=NkT, T in kelvin.|Its mass: the number of molecules times the mass of one." FOR_OCR "pV=nRT=NkT, so k=R/NA.|Gas let in or out, same volume and temperature: fill in both pressures; the change of mass gives the molar mass."),
     SCI_FORM("Gas Before and After", "absolute zero gas law boyle charles pressure volume temperature before after compressed expands heated charles law pressure law", gas2_f, gas2_e, .note = "The same gas, none lost.", .list = "Gas: Before, After"),
     SCI_FORM("Speed of Molecules", "oven hot kinetic theory rms root mean square speed molecules atoms mean kinetic energy internal temperature gas crms brownian motion average molecular", kin_f, kin_e, .note = "Ek=3kT/2: the same for every gas at one temperature."),
 };
@@ -2467,7 +2516,7 @@ static sci_form_t const fields[] = {
 };
 static sci_form_t const capac[] = {
     SCI_FORM("Capacitor: Q, V, E", "mica dielectric inserted isolated disconnected difference capacitor capacitance charge voltage energy stored constant current", cap_f, cap_e),
-    SCI_FORM("Plate Capacitor", "dielectric constant mica plates variable semicircular parallel plate capacitor dielectric relative permittivity area separation", plate_f, plate_e),
+    SCI_FORM(FOR_AO "Plate Capacitor", "dielectric constant mica plates variable semicircular parallel plate capacitor dielectric relative permittivity area separation", plate_f, plate_e),
     SCI_FORM("Capacitor Discharge", "capacitor discharge charging time constant resistor exponential rc decay half halve", rc_f, rc_e, .calc = rc_curve, .note = "After one time constant 37 % is left, or it is 63 % charged.", .list = "RC Discharge"),
 };
 static sci_form_t const magnet[] = {
@@ -2478,66 +2527,69 @@ static sci_form_t const magnet[] = {
     SCI_FORM("Induced EMF", "rod falls earth search coil gradient induced emf induction faraday lenz law rate change flux coil moving wire conductor wing electromagnetic induction", far_f, far_e, .calc = induced, .note = "Turned over: the flux changes from B to -B."),
     SCI_FORM("Rotating Coil", "rotating coil generator alternator emf peak frequency flux linkage dynamo", coil_f, coil_e, .calc = coil, .note = ep_ "=BAN" om_ " sin " om_ "t. The emf is 0 when the linkage is greatest."),
     SCI_FORM("AC: rms, Oscilloscope", "mains phase difference two signals ac alternating rms root mean square peak voltage current oscilloscope time base gain division trace power", ac_f, ac_e, .calc = ac, .list = "AC, Oscilloscope"),
-    SCI_FORM("Transformer", "turns ratio eddy mains transformer turns primary secondary voltage current efficiency step step up transformer transformer efficiency", tran_f, tran_e),
-    SCI_FORM("Power Lines", "transmission power line grid cable loss efficiency transformers current power loss transmission electrical power", line_f, line_e, .calc = power_line, .note = "Delivered=(sent-lost)" S_X "each efficiency."),
+    SCI_FORM(FOR_AO "Transformer", "turns ratio eddy mains transformer turns primary secondary voltage current efficiency step step up transformer transformer efficiency", tran_f, tran_e),
+    SCI_FORM(FOR_AO "Power Lines", "transmission power line grid cable loss efficiency transformers current power loss transmission electrical power", line_f, line_e, .calc = power_line, .note = "Delivered=(sent-lost)" S_X "each efficiency."),
 };
+#define BIND_KEYS "atomic mass unit mev binding energy mass defect difference nucleon nucleus per"
 static sci_form_t const nuclear[] = {
     SCI_FORM("Half-Life and Decay", "carbon dating tritium count particles gradient percent radioactive decay half life constant exponential nuclei remaining activity mass time dating radioactive dating", half_f, half_e, .calc = half_life, .note = "Take the background off a count rate first.", .list = "Half-Life, Decay"),
-    SCI_FORM("Activity", "tritium pellet particles activity becquerel nuclei decay constant half life mass source power sample", act_f, act_e, .note = "A=" la_ "N, N=m" S_X "NA/M."),
+    SCI_FORM("Activity", "tritium pellet particles activity becquerel nuclei decay constant half life mass source power sample", act_f, act_e, .note = "A=" la_ "N, N=m" S_X "NA/M." FOR_EDX "A=" la_ "N. One nucleus has the mass A" S_X "u, u=1.66" S_X "10\xe5\xcc\xe5\xc2\xe5\xc7 kg: N=m/(Au)."),
     SCI_FORM("Count Rate, Dead Time", "background radiation count rate counts counter background corrected geiger detector dead time radioactive source minutes background count corrected count rate", count_f, count_e, .calc = counts, .note = "Several runs: add the counts (90+117+102) and the times.|Dead time: after each count the detector misses what comes.", .list = "Count Rate"),
     SCI_FORM("Inverse Square Law", "intensity gamma radiation light lamp photons area lux inverse square law gamma intensity distance source count rate sound background", inv_f, inv_e, .calc = inverse_sq),
-    SCI_FORM("Nuclear Radius", "gold nuclear radius nucleus density nucleon number", nrad_f, nrad_e, .note = "R=R" s0_ "A^(1/3)."),
-    SCI_FORM("Binding Energy", "atomic mass unit mev binding energy mass defect difference nucleon nucleus per", bind_f, bind_e, .calc = binding, .note = "1 u is 931.5 MeV."),
-    SCI_FORM("Energy of a Reaction", "mev tritium deuterium helium energy released fission fusion reaction mass difference defect decay nuclear", reac_f, NULL, .calc = reaction, .grid = &reac_g, .note = "OK on Side changes it. One kind of particle in a row.|Don't mix masses of nuclei and of atoms.|Binding energies: of the whole nucleus; a free neutron or proton is 0.", .list = "Reaction Energy"),
+    SCI_FORM(FOR_AO "Nuclear Radius", "gold nuclear radius nucleus density nucleon number", nrad_f, nrad_e, .note = "R=R" s0_ "A^(1/3)."),
+    SCI_FORM(FOR_AQA "Binding Energy", BIND_KEYS, bind_f, bind_e, .calc = binding, .note = "1 u is 931.5 MeV."),
+    SCI_FORM(FOR_EO "Binding Energy", BIND_KEYS FOR_EDX "deficit", bindk_f, bindk_e, .calc = binding, .arg = 1, .note = "Each mass in u or in kg: LEFT and RIGHT on its row.|" D_ "E=" D_ "mc" S2 "." FOR_EDX "Each mass in u or in kg: LEFT and RIGHT on its row.|" D_ "E=c" S2 D_ "m. The list's proton, 1.67" S_X "10\xe5\xcc\xe5\xc2\xe5\xc7 kg, has too few figures for this.",
+        SCI_BY({ 'p', ON_OCR, BY_FLIP, SF_DEF }, { 'n', ON_OCR, BY_FLIP, SF_DEF }, { 'p', ON_OCR, BY_UNIT, 0 }, { 'n', ON_OCR, BY_UNIT, 0 })),
+    SCI_FORM("Energy of a Reaction", "mev tritium deuterium helium energy released fission fusion reaction mass difference defect decay nuclear", reac_f, NULL, .calc = reaction, .grid = &reac_g, .note = "OK on Side changes it. One kind of particle in a row.|Don't mix masses of nuclei and of atoms.|Binding energies: of the whole nucleus; a free neutron or proton is 0." FOR_EO "OK on Side changes it. One kind of particle in a row.|Don't mix masses of nuclei and of atoms.|Binding energies: of the whole nucleus; a free neutron or proton is 0.|Read from a graph per nucleon: choose BE per nucleon.", .list = "Reaction Energy"),
     SCI_FORM("E=mc\xe5\xc2", "kw h kwh kilowatt wood pellets pellet burnt burning lost mev mass energy equivalence einstein power reactor fuel sun converted fission events second mass lost", emc_f, emc_e),
 };
 static sci_form_t const astro[] = {
-    SCI_FORM("Telescope", "planet image unaided telescope refracting astronomical magnification angular focal length objective eyepiece normal adjustment lens", tele_f, tele_e),
-    SCI_FORM("Telescope Resolution", "rayleigh criterion resolution resolve angular minimum collecting power aperture diameter telescope cassegrain minimum angular resolution resolving power", reso_f, reso_e, .note = "Collecting power goes as diameter\xe5\xc2.", .list = "Resolution"),
-    SCI_FORM("Magnitude, Distance", "supernova type 1a naked eye galaxy brightest apparent absolute magnitude distance parsec star light year standard candle hipparcos scale", magn_f, NULL, .calc = magnitude, .note = "Brighter stars have lower magnitudes.", .list = "Magnitude"),
+    SCI_FORM(FOR_AQA "Telescope", "planet image unaided telescope refracting astronomical magnification angular focal length objective eyepiece normal adjustment lens", tele_f, tele_e),
+    SCI_FORM(FOR_AQA "Telescope Resolution", "rayleigh criterion resolution resolve angular minimum collecting power aperture diameter telescope cassegrain minimum angular resolution resolving power", reso_f, reso_e, .note = "Collecting power goes as diameter\xe5\xc2.", .list = "Resolution"),
+    SCI_FORM(FOR_AQA "Magnitude, Distance", "supernova type 1a naked eye galaxy brightest apparent absolute magnitude distance parsec star light year standard candle hipparcos scale", magn_f, NULL, .calc = magnitude, .note = "Brighter stars have lower magnitudes.", .list = "Magnitude"),
     SCI_FORM("Parallax", "parallax parsec angle distance star months orbit arc second astronomical unit", para_f, para_e, .note = "The Earth's distance from the Sun is the base: 1 pc has 1 second of arc.|In 6 months the star's direction changes by twice the parallax."),
-    SCI_FORM("Brightness of Stars", "brightness magnitude ratio brighter dimmer star intensity", brig_f, brig_e, .list = "Star Brightness"),
-    SCI_FORM("Star: Wien and Stefan", "wien stefan law star black body temperature power output luminosity radius peak wavelength power output star wien displacement law", star_f, star_e, .list = "Wien and Stefan"),
+    SCI_FORM(FOR_AQA "Brightness of Stars", "brightness magnitude ratio brighter dimmer star intensity", brig_f, brig_e, .list = "Star Brightness"),
+    SCI_FORM("Star: Wien and Stefan", "wien stefan law star black body temperature power output luminosity radius peak wavelength power output star wien displacement law", star_f, star_e, .list = "Wien and Stefan", SCI_BY({ 'w', ON_OCR, BY_FLIP, SF_HIDE | SF_DEF })),
     SCI_FORM("Two Stars Compared", "planet orbit intensity same stefan compare stars ratio power radius temperature sun", star2_f, star2_e),
     SCI_FORM("Doppler, Red Shift", "doppler effect red blue shift wavelength spectral line speed galaxy recession", dopp_f, dopp_e, .calc = doppler),
-    SCI_FORM("Hubble's Law", "supernova hubble law constant galaxy distance recession speed age universe quasar red shift big bang expansion universe", hubb_f, hubb_e, .calc = hubble),
-    SCI_FORM("Binary Star's Orbit", "binary stars orbital speed doppler eclipsing exoplanet radial velocity", bina_f, bina_e, .list = "Binary Star"),
-    SCI_FORM("Black Hole", "light escape black hole schwarzschild event horizon radius density mass", hole_f, hole_e),
+    SCI_FORM("Hubble's Law", "supernova hubble law constant galaxy distance recession speed age universe quasar red shift big bang expansion universe", hubb_f, hubb_e, .calc = hubble, SCI_BY({ 'H', ON_EO, BY_FLIP, SF_DEF })),
+    SCI_FORM(FOR_AQA "Binary Star's Orbit", "binary stars orbital speed doppler eclipsing exoplanet radial velocity", bina_f, bina_e, .list = "Binary Star"),
+    SCI_FORM(FOR_AO "Black Hole", "light escape black hole schwarzschild event horizon radius density mass", hole_f, hole_e),
 };
 static sci_form_t const medic[] = {
     SCI_FORM("Lens Equation", "magnification real image lens equation focal length power dioptre object image distance magnification converging diverging", lens_f, lens_e, .calc = lens),
-    SCI_FORM("Glasses for an Eye", "spectacles diopters myopia hypermetropia far near point correcting lens defect eye sight power spectacles", eye_f, eye_e, .calc = eye),
-    SCI_FORM("Sound Level in dB", "dba scale intensity level decibel decibels sound threshold hearing loudness db", db_f, db_e, .note = "10 times the intensity is 10 dB more."),
-    SCI_FORM("Ultrasound Reflection", "ultrasound acoustic impedance reflected transmitted intensity boundary tissue gel intensity reflection coefficient", refl_f, refl_e, .calc = reflect, .list = "Acoustic Impedance"),
+    SCI_FORM(FOR_AQA "Glasses for an Eye", "spectacles diopters myopia hypermetropia far near point correcting lens defect eye sight power spectacles", eye_f, eye_e, .calc = eye),
+    SCI_FORM(FOR_AQA "Sound Level in dB", "dba scale intensity level decibel decibels sound threshold hearing loudness db", db_f, db_e, .note = "10 times the intensity is 10 dB more."),
+    SCI_FORM(FOR_AO "Ultrasound Reflection", "ultrasound acoustic impedance reflected transmitted intensity boundary tissue gel intensity reflection coefficient", refl_f, refl_e, .calc = reflect, .list = "Acoustic Impedance"),
     SCI_FORM("Ultrasound Scan", "ultrasound scan pulse echo depth time resolution wavelength", scan_f, scan_e),
     SCI_FORM("X-ray Absorption", "xray ray absorption attenuation coefficient linear mass half value thickness", xatt_f, xatt_e, .calc = attenuate),
-    SCI_FORM("X-ray Tube", "xray ray tube maximum photon energy minimum wavelength anode voltage", tube_f, tube_e),
-    SCI_FORM("Effective Half-Life", "effective biological physical half life tracer", teff_f, teff_e, .calc = effective, .list = "Half-Life in Body"),
+    SCI_FORM(FOR_AO "X-ray Tube", "xray ray tube maximum photon energy minimum wavelength anode voltage", tube_f, tube_e),
+    SCI_FORM(FOR_AQA "Effective Half-Life", "effective biological physical half life tracer", teff_f, teff_e, .calc = effective, .list = "Half-Life in Body"),
 };
 static sci_form_t const engin[] = {
-    SCI_FORM("Angular Acceleration", "angular velocity displacement deceleration speed friction yo-yo stops angular acceleration rotational motion flywheel revolutions torque moment inertia uniform angular displacement", spin_f, suvat_e, .calc = suvat, .arg = 1, .list = "Angular Motion"),
-    SCI_FORM("Rotational Energy", "angular momentum speed gymnast rotational kinetic energy flywheel moment inertia angular momentum torque work power changes skater retracted arms energy stored flywheel rotational dynamics", spine_f, spine_e, .calc = spins),
-    SCI_FORM("Falling and Spinning", "yo-yo yoyo falling rolling rolls slope spinning rotational linear kinetic energy cylinder string unwinds axle moment inertia", roll_f, roll_e, .calc = rolls, .list = "Falling, Spinning"),
-    SCI_FORM("Angular Impulse", "speed angular impulse momentum change torque time", aimp_f, aimp_e),
-    SCI_FORM("Moment of Inertia", "moment inertia point masses sum axis", iner_f, NULL, .calc = inertia, .grid = &iner_g),
-    SCI_FORM("Joined Flywheels", "speed gymnast conservation angular momentum clutch shafts flywheels skater common speed", clut_f, clut_e, .note = "One that turns the other way is negative."),
-    SCI_FORM("First Law, W=p" D_ "V", "law pv thermodynamics internal energy work done gas heating constant pressure expansion isobaric", first_f, first_e),
-    SCI_FORM("Adiabatic, Isothermal", "adiabatic change adiabatic isothermal compression ratio expansion gamma gas pressure volume", adia_f, adia_e, .note = ga_ ": 1.4 for air, 1.67 for helium and argon.|T is in kelvin in the working.", .list = "Isotherm, Adiabat"),
-    SCI_FORM("Engine Power", "biogas crankshaft indicator diagram stirling engine indicated brake friction input power calorific value fuel flow thermal mechanical overall efficiency cylinder four stroke brake power friction power", engi_f, engi_e, .calc = engine, .note = "A four-stroke engine has one cycle in two turns; a two-stroke or a Stirling engine one in each.|Area of the loop: Area Under a Graph."),
-    SCI_FORM("Heat Engine, COP", "reverse ideal heat engine efficiency maximum theoretical cop coefficient performance refrigerator pump second law second law thermodynamics", eff_f, eff_e, .calc = efficiency),
+    SCI_FORM(FOR_AQA "Angular Acceleration", "angular velocity displacement deceleration speed friction yo-yo stops angular acceleration rotational motion flywheel revolutions torque moment inertia uniform angular displacement", spin_f, suvat_e, .calc = suvat, .arg = 1, .list = "Angular Motion"),
+    SCI_FORM(FOR_AQA "Rotational Energy", "angular momentum speed gymnast rotational kinetic energy flywheel moment inertia angular momentum torque work power changes skater retracted arms energy stored flywheel rotational dynamics", spine_f, spine_e, .calc = spins),
+    SCI_FORM(FOR_AQA "Falling and Spinning", "yo-yo yoyo falling rolling rolls slope spinning rotational linear kinetic energy cylinder string unwinds axle moment inertia", roll_f, roll_e, .calc = rolls, .list = "Falling, Spinning"),
+    SCI_FORM(FOR_AQA "Angular Impulse", "speed angular impulse momentum change torque time", aimp_f, aimp_e),
+    SCI_FORM(FOR_AQA "Moment of Inertia", "moment inertia point masses sum axis", iner_f, NULL, .calc = inertia, .grid = &iner_g),
+    SCI_FORM(FOR_AQA "Joined Flywheels", "speed gymnast conservation angular momentum clutch shafts flywheels skater common speed", clut_f, clut_e, .note = "One that turns the other way is negative."),
+    SCI_FORM(FOR_AQA "First Law, W=p" D_ "V", "law pv thermodynamics internal energy work done gas heating constant pressure expansion isobaric", first_f, first_e),
+    SCI_FORM(FOR_AQA "Adiabatic, Isothermal", "adiabatic change adiabatic isothermal compression ratio expansion gamma gas pressure volume", adia_f, adia_e, .note = ga_ ": 1.4 for air, 1.67 for helium and argon.|T is in kelvin in the working.", .list = "Isotherm, Adiabat"),
+    SCI_FORM(FOR_AQA "Engine Power", "biogas crankshaft indicator diagram stirling engine indicated brake friction input power calorific value fuel flow thermal mechanical overall efficiency cylinder four stroke brake power friction power", engi_f, engi_e, .calc = engine, .note = "A four-stroke engine has one cycle in two turns; a two-stroke or a Stirling engine one in each.|Area of the loop: Area Under a Graph."),
+    SCI_FORM(FOR_AQA "Heat Engine, COP", "reverse ideal heat engine efficiency maximum theoretical cop coefficient performance refrigerator pump second law second law thermodynamics", eff_f, eff_e, .calc = efficiency),
 };
 static sci_form_t const turning[] = {
-    SCI_FORM("Electron's e/m", "specific charge electron thomson cathode rays fine beam thermionic emission", em_f, em_e, .calc = e_over_m),
-    SCI_FORM("Millikan's Oil Drop", "millikan oil drop droplet charge stokes law viscosity terminal speed radius viscous drag quantisation", mill_f, mill_e, .calc = millikan, .list = "Millikan Oil Drop"),
-    SCI_FORM("Relativity", "muon decay bertozzi detectors beam halflife special relativity time dilation length contraction muon proper rest energy kinetic relativistic mass", rela_f, rela_e, .calc = relativity, .note = "Proper time: on the moving clock. Proper length: at rest with the object."),
-    SCI_FORM("Speed of Light", "fizeau maxwell permeability permittivity electromagnetic waves theory speed light toothed wheel mirror free space", fize_f, fize_e, .calc = light),
+    SCI_FORM(FOR_AQA "Electron's e/m", "specific charge electron thomson cathode rays fine beam thermionic emission", em_f, em_e, .calc = e_over_m),
+    SCI_FORM(FOR_AQA "Millikan's Oil Drop", "millikan oil drop droplet charge stokes law viscosity terminal speed radius viscous drag quantisation", mill_f, mill_e, .calc = millikan, .list = "Millikan Oil Drop"),
+    SCI_FORM(FOR_AQA "Relativity", "muon decay bertozzi detectors beam halflife special relativity time dilation length contraction muon proper rest energy kinetic relativistic mass", rela_f, rela_e, .calc = relativity, .note = "Proper time: on the moving clock. Proper length: at rest with the object."),
+    SCI_FORM(FOR_AQA "Speed of Light", "fizeau maxwell permeability permittivity electromagnetic waves theory speed light toothed wheel mirror free space", fize_f, fize_e, .calc = light),
 };
 static sci_form_t const electro[] = {
-    SCI_FORM("Op-Amp", "gain bandwidth voltage gain feedback resistor photodiode operational amplifier op amp opamp inverting non summing difference gain feedback comparator output open loop product", amp_f, amp_e, .calc = op_amp),
-    SCI_FORM("Pulses: Rate, Duty", "pulse pulses duty cycle mark space heart rate beats minute ecg astable clock square wave frequency period on off clock frequency mark space ratio", puls_f, puls_e, .note = "Duty cycle: the time on, in % of the period.|Read the times from the trace: divisions" S_X "time base."),
-    SCI_FORM("LC Filter, Q Factor", "inductance resonant resonance frequency lc filter tuned circuit inductor capacitor bandwidth q factor radio", lc_f, lc_e, .calc = tuned, .note = "fB is the width at half the greatest energy: 0.71 of the greatest voltage.", .list = "LC Filter, Q"),
-    SCI_FORM("Digital Sampling", "kilobytes bytes text message characters transmit sampling rate bits quantisation levels pcm bit rate digital audio file size channels pulse code modulation bits per sample digital signal", pcm_f, pcm_e, .calc = pcm),
-    SCI_FORM("AM and FM Bandwidth", "carrier wave bandwidth am fm amplitude frequency modulation carrier stations deviation", mod_f, mod_e, .calc = bandwidth, .list = "AM, FM Bandwidth"),
+    SCI_FORM(FOR_AQA "Op-Amp", "gain bandwidth voltage gain feedback resistor photodiode operational amplifier op amp opamp inverting non summing difference gain feedback comparator output open loop product", amp_f, amp_e, .calc = op_amp),
+    SCI_FORM(FOR_AQA "Pulses: Rate, Duty", "pulse pulses duty cycle mark space heart rate beats minute ecg astable clock square wave frequency period on off clock frequency mark space ratio", puls_f, puls_e, .note = "Duty cycle: the time on, in % of the period.|Read the times from the trace: divisions" S_X "time base."),
+    SCI_FORM(FOR_AQA "LC Filter, Q Factor", "inductance resonant resonance frequency lc filter tuned circuit inductor capacitor bandwidth q factor radio", lc_f, lc_e, .calc = tuned, .note = "fB is the width at half the greatest energy: 0.71 of the greatest voltage.", .list = "LC Filter, Q"),
+    SCI_FORM(FOR_AQA "Digital Sampling", "kilobytes bytes text message characters transmit sampling rate bits quantisation levels pcm bit rate digital audio file size channels pulse code modulation bits per sample digital signal", pcm_f, pcm_e, .calc = pcm),
+    SCI_FORM(FOR_AQA "AM and FM Bandwidth", "carrier wave bandwidth am fm amplitude frequency modulation carrier stations deviation", mod_f, mod_e, .calc = bandwidth, .list = "AM, FM Bandwidth"),
 };
 static sci_group_t const groups[] = {
     SCI_GROUP("Measurements", measure), SCI_GROUP("Particles and Quantum", quantum, .list = "Particles, Quantum"), SCI_GROUP("Waves and Optics", waves), SCI_GROUP("Mechanics", mechan), SCI_GROUP("Materials", mater), SCI_GROUP("Electricity", elect),
