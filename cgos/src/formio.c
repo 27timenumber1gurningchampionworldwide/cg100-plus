@@ -14,7 +14,7 @@ expr_t *fio_typed;
 char const *fio_text;
 char fio_err[3][80];
 int fio_err_field = -1;
-static int now = -1;                    /* the engine that has a form open */
+static int now = -1, now_id = -1;       /* the engine that has a form open, and the form */
 static bool only_read;                  /* FIO_HERE */
 static bool solved;                     /* the answers are of the values as they are now: after a refusal there are none, whatever an engine had begun */
 static uint8_t keys_given;
@@ -26,7 +26,7 @@ static int call(int engine, int op, fio_arg_t *q)
     bool const was = fio_on;
     fio_on = op != FIO_SHOW_;
     keys_given = 0;
-    int r = engine == FIO_SCI ? sci_io(op, q) : 0;
+    int r = engine == FIO_SCI ? sci_io(op, q) : engine == FIO_EQX ? xq_io(op, q) : engine == FIO_FORMULA ? xf_io(op, q) : engine == FIO_CS ? cs_io(op, q) : 0;
     fio_on = was;
     return r;
 }
@@ -44,8 +44,11 @@ bool fio_open(int id, int how)
 {
     fio_close();
     no_error();
-    if(id < 0 || FIO_ENGINE(id) >= FIO_ENGINES || !call(FIO_ENGINE(id), FIO_OPEN_, &(fio_arg_t){ .i = FIO_N(id), .k = how })) return false;
+    if(id < 0 || FIO_ENGINE(id) >= FIO_ENGINES) return false;
+    int const n = call(FIO_ENGINE(id), FIO_OPEN_, &(fio_arg_t){ .i = FIO_N(id), .k = how });
+    if(!n) return false;
     now = FIO_ENGINE(id);
+    now_id = FIO_ID(now, n - 1);
     solved = only_read = how == FIO_HERE;
     return true;
 }
@@ -53,8 +56,10 @@ void fio_close(void)
 {
     int const e = now;
     now = -1;
+    fio_keep(NULL);
     if(e >= 0) call(e, FIO_CLOSE_, NULL);
 }
+int fio_id(void) { return now < 0 ? -1 : now_id; }
 static int ask(int op, fio_arg_t *q) { return now < 0 ? 0 : call(now, op, q); }
 static int change(int op, fio_arg_t *q) { no_error(); solved = only_read; return now < 0 || only_read ? 0 : call(now, op, q); }
 
@@ -129,6 +134,56 @@ int fio_pick(char const *text, int n, char const *(*word)(int k))
     return -1;
 }
 
+static expr_t *kept;
+expr_t const *fio_keep(expr_t *e) { m2_free(kept); return kept = e; }
+
+/* a row that is one line, "E(X)=2.1" or "(b) a=1.2 m/s": where its value starts, after the one = that is in no bracket; 0: it has none, or more */
+static int split(expr_t const *e)
+{
+    int at = 0, deep = 0;
+    for(int i = 0; i < e->n; i++) {
+        if(e->it[i].kind != IT_CHAR) continue;
+        int const c = e->it[i].code;
+        if(m2_opens(c)) deep++;
+        else if(c == ')') deep--;
+        else if(!deep && (c == '<' || c == '>' || c == 0x10 || c == 0x12)) return 0;
+        else if(c == '=' && !deep) { if(at) return 0; at = i + 1; }
+    }
+    return at < e->n ? at : 0;
+}
+static double value_of(expr_t const *e)
+{
+    char t[200];
+    double v;
+    m2_to_ascii(e, t, sizeof t);
+    return !m2_ascii_cut && !ev_letters(t) && !strpbrk(t, "=,?") && ev_value(t, &v) ? v : NAN;
+}
+/* named: it has its name already, e is the value alone; else its name is looked for in it */
+void fio_row(fio_answer_t *o, expr_t const *e, expr_t const *dec, bool named)
+{
+    int const at = named ? 0 : split(e);
+    if(at) {
+        char t[96];
+        expr_t *n = m2_copy_range(e, 0, at);
+        if(n) { m2_to_linear(n, t, sizeof t); fio_casio(t, o->name, sizeof o->name); }
+        m2_free(n);
+        e = fio_keep(m2_copy_range(e, at, e->n));
+        if(!e) return;
+    }
+    o->e = e;
+    m2_to_linear(e, o->text, sizeof o->text);
+    if(named || at) o->v = value_of(dec && !at ? dec : e);
+    if(at && isnan(o->v)) {                     /* a number and its unit, 1.2 m/s */
+        int const n = (int)strspn(o->text, "\x87-0123456789.");
+        if(n && o->text[n] == ' ' && !strpbrk(o->text + n, "=,")) {
+            fio_casio(o->text + n + 1, o->unit, sizeof o->unit);
+            o->text[n] = 0;
+            if((uint8_t)o->text[0] == 0x87) o->text[0] = '-';
+            o->v = strtod(o->text, NULL);
+        }
+    }
+}
+
 //--- A value's text as an expression: m2_to_ascii the other way round ---------------------------------------
 
 static bool parse(char const **s, cursor_t *c, int deep, bool slot);
@@ -172,8 +227,24 @@ static bool letters(char const **s, cursor_t *c, int deep)
         }
         return true;
     }
-    static char const *const not_typed[] = { "sec(", "cosec(", "cot(", "sinh(", "cosh(", "tanh(", "exp(", "max(", "min(" };
-    for(unsigned k = 0; k < sizeof not_typed / sizeof *not_typed; k++) if(!strncmp(*s, not_typed[k], strlen(not_typed[k]))) return false;     /* (never a product of letters) */
+    /* (typed from CATALOG letter by letter, and never a product of them) */
+    static char const *const name[] = { "sinh", "cosh", "tanh", "sech", "cosech", "coth", "sec", "cosec", "cot", "Conjg", "Arg", "Abs", "ReP", "ImP", "Intg", "Int", "Frac", "RndFix", "Rnd", "Not", "Pol", "Rec" };
+    static char const *const none[] = { "exp(", "max(", "min(", "arc", "arsinh(", "arcosh(", "artanh(" };
+    bool const inv = !strncmp(*s, "asinh(", 6) || !strncmp(*s, "acosh(", 6) || !strncmp(*s, "atanh(", 6);
+    for(unsigned k = 0; k < sizeof name / sizeof *name; k++) {
+        int n = (int)strlen(name[k]);
+        char const *p = *s + inv;
+        if(strncmp(p, name[k], n)) continue;
+        if(!inv && !strncmp(p + n, "^(-1)(", 6)) { m2_insert_string(c, name[k]); m2_insert_string(c, "\xe5\xca("); n += 5; }      /* (as m2_to_ascii writes it) */
+        else if(inv || !strncmp(p + n, "\xe5\xca(", 3)) { p += inv ? 0 : 2; m2_insert_string(c, name[k]); m2_insert_string(c, "\xe5\xca("); }
+        else if(p[n] == '(') { m2_insert_string(c, name[k]); m2_insert_char(c, '('); }
+        else continue;
+        *s = p + n + 1;
+        if(!inside(s, c, deep, ')', false)) return false;
+        m2_insert_char(c, ')');
+        return true;
+    }
+    for(unsigned k = 0; k < sizeof none / sizeof *none; k++) if(!strncmp(*s, none[k], strlen(none[k]))) return false;
     char const l = *(*s)++;
     m2_insert_char(c, l == 'x' ? 0x90 : l == 'e' ? 'e' : l == 'i' ? 0x7F50 : (uint16_t)toupper((unsigned char)l));
     return true;
@@ -241,10 +312,18 @@ static bool parse(char const **s, cursor_t *c, int deep, bool slot)
         }
         else if(ch == '/') {
             expr_t *const line = c->e;
+            int const pos = c->pos;
             m2_insert_capture(c, IT_FRAC);
             if(c->e == line) return false;
             item_t const *it = &c->e->parent->it[c->e->parent_item];
-            if(m2_empty(it->a)) return false;
+            if(m2_empty(it->a)) {               /* nothing to divide: the sign alone, as its key types it */
+                m2_delete_range(line, c->e->parent_item, c->e->parent_item + 1);
+                c->e = line;
+                c->pos = pos;
+                m2_insert_char(c, 0xb9);
+                ++*s;
+                continue;
+            }
             strip(it->a);
             ++*s;
             if(!operand(s, c, deep)) return false;
@@ -274,7 +353,10 @@ expr_t *fio_expr(char const *text)
     expr_t *e = m2_new(NULL, 0, false);
     if(!e) return NULL;
     cursor_t c = { e, 0 };
-    if(parse(&text, &c, 0, false) && !*text) return e;
+    while(parse(&text, &c, 0, false)) {
+        if(!*text) return e;
+        m2_insert_char(&c, *text++);            /* (a ) without its (, as it was typed) */
+    }
     m2_free(e);
     return NULL;
 }

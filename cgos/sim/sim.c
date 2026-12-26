@@ -118,11 +118,13 @@ int sim_sprintf(char *out, char const *fmt, ...)
    \xNN), and "KEY name" when a key is taken: tests/titletest.py reads what a
    popup's title row says. (os_text is wrapped by the linker: build.sh.) */
 static int textlog;
+static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
 void sim_raw_log(int x, int y, int font, char const *str)
 {
-    if(!textlog) return;
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
+    forms_saw(str);
+    if(!textlog) return;
     fprintf(stderr, "TEXT %d %d ", x - OS_X, y - OS_Y);
     for(unsigned char const *p = (unsigned char const *)str; *p; p++)
         fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
@@ -1210,6 +1212,7 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
 }
 
 static void sim_work_log(void);
+static void forms_again(void);          /* V210FORMS: forms.inc */
 static void dump(void)
 {
     if(caret_restore) caret_restore();
@@ -1263,6 +1266,7 @@ static void dump(void)
             uint16_t c = fb[(y0 + y) * DWIDTH + x0 + x];
             putchar((c >> 11) << 3); putchar(((c >> 5) & 63) << 2); putchar((c & 31) << 3);
         }
+    forms_again();
     exit(0);
 }
 

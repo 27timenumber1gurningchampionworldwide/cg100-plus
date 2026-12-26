@@ -169,14 +169,17 @@ static sci_form_t const *io_find(int n, int *s)
     while(n >= G->n) n -= G++->n;
     return &G->forms[n];
 }
-static bool io_open(int n, int how)
+static int io_open(int n, int how)      /* its number + 1; 0: not opened */
 {
     int s;
     if(how == FIO_HERE) {
-        if(!F || !S || F->page) return false;
+        if(!F || !S || F->page) return 0;
         io.s = subject_of(ls);
         io.fresh = false;
-        return io.open = true;
+        io.open = true;
+        n = first_id(io.s);
+        for(sci_group_t const *G = ls->groups; F < G->forms || F >= G->forms + G->n; G++) n += G->n;
+        for(sci_group_t const *G = ls->groups; ; G++) if(F >= G->forms && F < G->forms + G->n) return n + (int)(F - G->forms) + 1;
     }
     sci_form_t const *f = io_find(n, &s);
     if(!f || f->page) return false;             /* (a page is a table to read: it has nothing to fill in) */
@@ -199,7 +202,8 @@ static bool io_open(int n, int how)
     line = col = off = 0;
     if(F->sync) F->sync();
     io.fresh = how == FIO_FRESH;
-    return io.open = true;
+    io.open = true;
+    return n + 1;
 }
 static void io_close(bool here)
 {

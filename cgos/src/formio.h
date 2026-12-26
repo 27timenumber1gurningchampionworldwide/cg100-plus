@@ -44,6 +44,7 @@ typedef struct {
     uint8_t options, units;     /* how many; units: 0 when it has none, or only one (unit has it) */
     uint8_t rows, cols;         /* a table's: the most rows, the columns now */
     char name[48], unit[32];    /* as drawn (Casio's codes); the unit picked now */
+    char head[48];              /* the heading its row is under (Point A); "" none */
     char hint[48];              /* the grey text of an empty row */
     double lo, hi;              /* what is usual in a question, in the unit picked; NAN: not known */
 } fio_field_t;
@@ -51,6 +52,7 @@ typedef struct {
 typedef struct {
     char name[48], unit[32];
     char text[128];             /* on one line, as drawn */
+    uint8_t set;                /* which solution it belongs to, from 1, when there are several (Solution 1 / 2); 0: only one */
     double v;                   /* its value; NAN: it is no number, or a text */
     expr_t const *e;            /* as drawn, for m2_draw, m2_copy, m2_to_ascii; NULL: only text. Good until the next call */
 } fio_answer_t;
@@ -71,6 +73,7 @@ bool fio_show(int id);                          /* the form's own screen, with t
 /* A form */
 bool fio_open(int id, int how);                 /* false: it can't be opened (fio_err says why) */
 void fio_close(void);
+int fio_id(void);                               /* the form that is open (FIO_HERE: which one it is); -1: none */
 int fio_fields(void);
 bool fio_field(int i, fio_field_t *f);          /* false: there is no field i */
 bool fio_option(int i, int k, char *t, int size);
@@ -99,7 +102,8 @@ bool fio_fill_usual(uint32_t seed);
 /* --- for the engines ------------------------------------------------------------------------------------ */
 enum { FIO_COUNT_, FIO_TITLE_, FIO_SHOW_, FIO_OPEN_, FIO_CLOSE_, FIO_FIELDS_, FIO_FIELD_, FIO_OPTION_, FIO_UNIT_, FIO_SET_, FIO_SET_UNIT_, FIO_GET_, FIO_SOLVE_,
        FIO_ANSWERS_, FIO_ANSWER_, FIO_LINES_, FIO_LINE_ };
-typedef struct { int i, k; char *t; int size; char const *s; void *p; } fio_arg_t;
+/* FIO_OPEN_ gives the form's number + 1, or 0 */
+typedef struct fio_arg_t { int i, k; char *t; int size; char const *s; void *p; } fio_arg_t;
 int sci_io(int op, fio_arg_t *q);
 int xq_io(int op, fio_arg_t *q);
 int xf_io(int op, fio_arg_t *q);
@@ -117,9 +121,11 @@ extern expr_t *fio_typed FIO_WEAK;              /* what an editor starts with; N
 extern char const *fio_text FIO_WEAK;           /* the same as it was given */
 int fio_key(void) FIO_WEAK;                     /* EXE, then BACK as often as anyone asks: an editor that refused is left */
 void fio_said(char const *l1, char const *l2, char const *l3) FIO_WEAK;
-bool fio_type(char const *text);                /* sets the two above; false: it is no expression (fio_err says so) */
-void fio_type_end(void);
-expr_t *fio_expr(char const *text);             /* that text as an expression; NULL: it is none */
-int fio_pick(char const *text, int n, char const *(*word)(int k));      /* the option it names; -1: none (fio_err) */
-void fio_casio(char const *t, char *out, int size);     /* a coded line cut to fit, never in the middle of a character */
+bool fio_type(char const *text) FIO_WEAK;       /* sets the two above; false: it is no expression (fio_err says so) */
+void fio_type_end(void) FIO_WEAK;
+expr_t *fio_expr(char const *text) FIO_WEAK;    /* that text as an expression; NULL: it is none */
+int fio_pick(char const *text, int n, char const *(*word)(int k)) FIO_WEAK;     /* the option it names; -1: none (fio_err) */
+void fio_casio(char const *t, char *out, int size) FIO_WEAK;    /* a coded line cut to fit, never in the middle of a character */
+expr_t const *fio_keep(expr_t *e) FIO_WEAK;     /* e, freed when the next one is kept: what an answer or a line points to */
+void fio_row(fio_answer_t *o, expr_t const *e, expr_t const *dec, bool named) FIO_WEAK;     /* an answer from a row as it is drawn (dec: the same as a decimal) */
 #endif
