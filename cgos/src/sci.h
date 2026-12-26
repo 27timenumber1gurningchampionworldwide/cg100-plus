@@ -57,6 +57,7 @@
         a form's name       a course it has no name for doesn't list it, in no list and no search. The first text is the A-levels': a GCSE lists
                             a form only by its mark. A topic with no form of the course isn't shown
         .keys               the words before the first mark are everybody's, a mark's are more of them: "burette acid" FOR_OCR "back titration"
+        a table's heads and sides (not the names of fixed rows)
         .list               where the name changes, this has to as well (a course with none: its name)
         a topic's name      SCI_GROUP("Fields" FOR_OCR "Gravitational Fields", fields)
         a field's name      FOR_EDX "Viscosity": a row only Edexcel has. For the others it is hidden: it counts as its .def, or as not known
@@ -74,8 +75,9 @@
         static sci_const_t const consts[] = { { K_R, 0, 8.31 }, { K_R, ON_OCR, 8.314 }, { K_L, 0, 6.022e23 }, { 0 } };
       (courses 0: all; the last line that fits counts; say which sheet and page in a comment.) A field takes it with .k = K_R in place of .def, in the
       unit the row starts with, a calc with sci_k(K_R).
-      Its periodic table (.ar): only the elements with another Ar than sci_mr.c's: { 29, ON_OCR, 635 } (Z, courses, Ar x 10).
-      Its rounding (.rule): { ON_ALEVEL, .whole3 = true, .least = 2 }, { 0 }: the first line that fits; none: 2 figures at least.
+      Its periodic table: only the elements with another Ar than sci_mr.c's, as lines of the same table: { K_AR(29), ON_OCR, 63.6 }.
+      Its rounding too: { K_LEAST, ON_GCSE, 3 } the fewest figures of an answer (no line: 2), { K_WHOLE3, ON_ALEVEL, 1 } a whole number typed (64 beats,
+      4700 cm3) counts as at least 3 figures.
    4. Offer it: the board's bit in subject.c's row. Until then: SIM_NEWBOARDS=1 SIM_SUBJ=chemistry=ocr in the simulator.
    5. Its cases: board='OCR' (or a list) in a case's dict. scitest.py asks for one for each form whose rows, units, constants or equations are not AQA's.
    What was typed in the forms is forgotten when the board changes.
@@ -207,16 +209,13 @@ typedef struct sci_form {
 typedef struct { char const *name; sci_form_t const *forms; uint8_t n; char const *list; } sci_group_t;       /* (list: as a form's) */
 #define SCI_GROUP(n, a, ...) { n, a, sizeof a / sizeof *a, __VA_ARGS__ }
 typedef struct { uint8_t k, on; double v; } sci_const_t;     /* a constant's number (from 1), its courses (0: all), its value */
-typedef struct { uint8_t z, on; uint16_t a; } sci_ar_t;      /* an element, the courses, its Ar x 10 */
-typedef struct { uint8_t on; bool whole3; uint8_t least; } sci_rule_t;       /* rounding: a whole number typed (64 beats, 4700 cm3) counts as at least
-                                                                                3 figures; the fewest figures of an answer */
+enum { K_WHOLE3 = 126, K_LEAST = 127 };                      /* (the subject's own: 1 to 125) */
+#define K_AR(z) (128 + (z))
 typedef struct {
     char const *name;
     sci_group_t const *groups;
     uint8_t ngroups;                /* 0: not listed yet */
-    sci_rule_t const *rule;         /* these three end with { 0 }; NULL: as said above */
-    sci_const_t const *k;
-    sci_ar_t const *ar;
+    sci_const_t const *k;           /* the data sheets, ends with { 0 } */
 } sci_subject_t;
 extern sci_subject_t const sci_gcse, sci_chem, sci_bio, sci_phys;
 /* at the end of a subject's file: its forms' names and key words stay in the core (parts.h), and its notes and tables, packed, for the searches
@@ -286,7 +285,6 @@ void sci_note_at(double x, double y, char const *s);
 typedef struct { uint8_t z[SCI_MAXEL]; double n[SCI_MAXEL]; int nel, charge; } sci_mol_t;
 bool sci_formula(char const *s, sci_mol_t *m);      /* "CuSO4.5H2O", "MnO4^-"; false: not a formula */
 double sci_ar(int z);                       /* the course's periodic table, 1 decimal place */
-int sci_ar_other(int z);                    /* ... x 10 where it is not AQA's; 0 */
 char const *sci_el(int z);
 double sci_mr(sci_mol_t const *m);
 void sci_mr_sum(sci_mol_t const *m, char *out, int size);   /* "23.0+16.0+1.0" */
@@ -303,7 +301,6 @@ bool sci_run(sci_subject_t const *s);       /* its lists; true: HOME was pressed
 int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
 sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't */
-uint32_t sci_courses(void);                 /* changes when a subject's board does */
 char *sci_notes(int s, int *len);           /* notefind.c: PART_TEXTS of the notes and pages, as the course has them (NS_CHEM ...) */
 bool sci_open(int i);                       /* form i of that list; true: HOME */
 bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the table it is, from that line on */

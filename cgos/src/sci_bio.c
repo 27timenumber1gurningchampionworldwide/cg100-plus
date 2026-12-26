@@ -13,7 +13,7 @@
 
 #define N_(x) (int)(sizeof x / sizeof *x)
 enum { K_SHC = 1 };                         /* the data sheet's (sci.h, HOW TO ADD A BOARD) */
-static sci_const_t const consts[] = { { K_SHC, 0, 4.18 }, { 0 } };
+static sci_const_t const consts[] = { { K_SHC, 0, 4.18 }, { K_WHOLE3, ON_ALEVEL, 1 }, { 0 } };
 #define MU "\xe6\x4b"
 #define PI_ "\xe6\x4f"
 #define PSI "\xe6\x57"
@@ -1925,6 +1925,5 @@ static sci_group_t const groups[] = {
     SCI_GROUP("Energy Transfers", enrg), SCI_GROUP("Nerves and Responses", resp, .list = "Responses, Nerves"), SCI_GROUP("Genetics, Populations", gene_l, .list = "Genes, Populations"), SCI_GROUP("Gene Technology", gtech), SCI_GROUP("Statistical Tests", stats),
     SCI_GROUP("Percentages, Graphs", maths, .list = "Maths Skills"),
 };
-static sci_rule_t const rules[] = { { ON_ALEVEL, .whole3 = true, .least = 2 }, { 0 } };
-sci_subject_t const sci_bio = { "Biology", groups, N_(groups), .rule = rules, .k = consts };
+sci_subject_t const sci_bio = { "Biology", groups, N_(groups), .k = consts };
 SCI_KEEP(sci_bio);

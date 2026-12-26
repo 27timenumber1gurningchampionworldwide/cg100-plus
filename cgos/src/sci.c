@@ -67,20 +67,30 @@ static sci_subject_t const *ls;             /* the subject that is open */
 static uint8_t course = ON_AQA;             /* its course, an ON_ bit */
 static bool own_mark;                       /* the last text_part had a mark of the course */
 
+/* the next part of a text, *n letters; *p goes to the one behind it. mine: it is the course's, or has no mark */
+static char const *part(char const **p, int *n, bool *mine)
+{
+    char const *a = *p;
+    *mine = *a != MARK;
+    for(; *a == MARK; a += 2) *mine |= (a[1] & course) != 0;
+    *n = (int)strcspn(a, "\036");
+    *p = a + *n;
+    return a;
+}
 /* what the course has of a text: where it is, *n its length */
 static char const *text_part(char const *s, int *n)
 {
-    char const *best = s, *p = s + strcspn(s, "\036");
-    *n = (int)(p - s);
+    char const *best = "";
+    *n = 0;
     own_mark = false;
-    while(*p) {
-        bool mine = false;
-        for(; *p == MARK && p[1]; p += 2) mine |= p[1] & course;
-        int const l = (int)strcspn(p, "\036");
-        if(mine && l) { best = p; *n = l; }
-        own_mark |= mine;
-        p += l + (!l && *p);                /* (a mark cut short: past it) */
-    }
+    do {
+        int l;
+        bool const marked = *s == MARK;
+        bool mine;
+        char const *a = part(&s, &l, &mine);
+        if(mine && l) { best = a; *n = l; }
+        own_mark |= mine && marked;
+    } while(*s);
     return best;
 }
 /* the same as a string: in b, when another course's comes behind it */
@@ -109,41 +119,30 @@ static char const *words_for(char const *s)
 {
     static char *t;
     static int size;
-    char const *p = strchr(s, MARK);
-    if(!p) return s;
+    if(!strchr(s, MARK)) return s;
     int const l = (int)strlen(s) + 1;
-    if(l > size) { free(t); t = malloc(size = l + 64); }
+    if(l > size) { free(t); t = malloc(size = l); }
     if(!t) { size = 0; return ""; }
-    int o = (int)(p - s);
-    memcpy(t, s, o);
-    while(*p) {
-        bool mine = false;
-        for(; *p == MARK && p[1]; p += 2) mine |= p[1] & course;
-        int const n = (int)strcspn(p, "\036");
-        if(mine && n) { if(o) t[o++] = ' '; memcpy(t + o, p, n); o += n; }
-        p += n + (!n && *p);
-    }
+    int o = 0;
+    do {
+        int n;
+        bool mine;
+        char const *a = part(&s, &n, &mine);
+        if(!mine) continue;
+        if(o) t[o++] = ' ';
+        memcpy(t + o, a, n);
+        o += n;
+    } while(*s);
     t[o] = 0;
     return t;
 }
 double sci_k(int k)
 {
     double v = NAN;
-    for(sci_const_t const *c = ls->k; c && c->k; c++) if(c->k == k && (!c->on || c->on & course)) v = c->v;
+    for(sci_const_t const *c = ls ? ls->k : NULL; c && c->k; c++) if(c->k == k && (!c->on || c->on & course)) v = c->v;
     return v;
 }
-int sci_ar_other(int z)
-{
-    int a = 0;
-    for(sci_ar_t const *r = ls ? ls->ar : NULL; r && r->z; r++) if(r->z == z && r->on & course) a = r->a;
-    return a;
-}
-static sci_rule_t const *rule(void)
-{
-    static sci_rule_t const usual = { 0, false, 2 };
-    for(sci_rule_t const *r = ls->rule; r && r->on; r++) if(r->on & course) return r;
-    return &usual;
-}
+static int least(void) { return (int)fmax(2, sci_k(K_LEAST)); }        /* figures of an answer (no line: 2) */
 
 /* A form as the course has it: a copy with that course's texts, constants and starting values. Only the lines somebody reads are copied, and
    only where they have a mark; it lives as long as the form is on the screen */
@@ -170,18 +169,16 @@ static char const *v_text(char const *s)
     return t;
 }
 static char const *v_some(char const *s) { s = v_text(s); return s && *s ? s : NULL; }
-/* n lines, or up to the 0 (n < 0): those without a text for the course are left out */
-static char const *const *v_lines(char const *const *l, int n)
+/* equations, a page: the lines without a text for the course are left out */
+static char const *const *v_lines(char const *const *l)
 {
-    bool any = false;
-    int k = 0, o = 0;
+    int k = 0;
     if(!l) return NULL;
-    for(; n < 0 ? l[k] != NULL : k < n; k++) any |= strchr(l[k], MARK) != NULL;
-    if(!any) return l;
-    char const **t = v_new((size_t)(k + 1) * sizeof *t);
+    while(l[k]) k++;
+    char const **t = v_new((size_t)(k + 1) * sizeof *t), **o = t;
     if(!t) return l;
-    for(int i = 0; i < k; i++) { char const *a = v_text(l[i]); if(*a || !*l[i] || n >= 0) t[o++] = a; }
-    t[o] = NULL;
+    for(; *l; l++) { *o = v_text(*l); if(**o || !**l) o++; }
+    *o = NULL;
     return t;
 }
 static void view_free(view_t *v)
@@ -199,13 +196,12 @@ static view_t *view(sci_form_t const *f)
     v->f.f = v->field;
     v->f.name = v_text(f->name);
     v->f.note = v_some(f->note);
-    v->f.eq = v_lines(f->eq, -1);
-    v->f.page = v_lines(f->page, -1);
+    v->f.eq = v_lines(f->eq);
+    v->f.page = v_lines(f->page);
     if(f->grid) {
         v->grid = *f->grid;
         v->f.grid = &v->grid;
         for(int i = 0; i < SCI_COLS; i++) v->grid.head[i] = v_text(v->grid.head[i]);
-        v->grid.names = v_lines(v->grid.names, v->grid.rows);
         v->grid.sides = v_text(v->grid.sides);
     }
     for(int i = 0; i < f->nf; i++) {
@@ -220,10 +216,8 @@ static view_t *view(sci_form_t const *f)
                 q->flags |= SF_HIDE;
             }
         }
-        q->sh = v_some(q->sh);
-        q->opts = v_some(q->opts);
-        q->ph = v_some(q->ph);
-        q->say = v_some(q->say);
+        static uint8_t const at[] = { offsetof(sci_field_t, sh), offsetof(sci_field_t, opts), offsetof(sci_field_t, ph), offsetof(sci_field_t, say) };
+        for(int j = 0; j < 4; j++) { char const **t = (char const **)((char *)q + at[j]); *t = v_some(*t); }
         if(q->k) q->def = sci_k(q->k);
         for(sci_by_t const *b = f->by; b && b->sym; b++) if(b->sym == q->sym && b->on & course) {
             if(b->what == BY_UNIT) q->unit = (uint8_t)b->v;
@@ -524,7 +518,7 @@ void sci_ans_text(char const *name, char const *text)
     nans++;
 }
 /* the figures of a value as typed; a whole number has 3 at least where the subject says so (73.4 from 4700/64, not 73) */
-static bool whole3(void) { return rule()->whole3; }
+static bool whole3(void) { return sci_k(K_WHOLE3) == 1; }
 static int typed_sf(int n, double v, char const *txt)
 {
     return !n || n >= 3 || v != floor(v) || strpbrk(txt, ".E") || !whole3() ? n : 3;
@@ -546,8 +540,8 @@ static int least_sf(void)
             if(p > e) e = p;
         }
     if(sci_table_sf == 2) n = lead(sum) - e;            /* 46+46+33.3=125, not 130 */
-    int const least = rule()->least;
-    return n == 99 ? 3 : n < least ? least : n > 5 ? 5 : n;
+    int const m = least();
+    return n == 99 ? 3 : n < m ? m : n > 5 ? 5 : n;
 }
 /* The figures of an answer, for all three subjects (AQA's rule: those of the value with the fewest; one figure isn't enough).
    Noughts at the end of a whole number count (500: 3); a sum goes by its last place, but has 2 figures, unless one says it all
@@ -1023,8 +1017,8 @@ static int out_sf(int u)
     if(fig[u].sum && fig[u].sf) return fig[u].sf > 7 ? 7 : fig[u].sf;
     for(int i = 0; i < F->nf; i++) if((gdep[u] >> i & 1) && fsf[i] && fsf[i] < n) n = fsf[i];
     if(n != 99 && fig[u].sf > n) n = fig[u].sf;
-    int const most = three >> u & 1 ? 3 : 5, least = rule()->least;
-    return n == 99 ? 3 : n < least ? least : n > most ? most : n;
+    int const most = three >> u & 1 ? 3 : 5, m = least();
+    return n == 99 ? 3 : n < m ? m : n > most ? most : n;
 }
 static double in_unit(int i)                            /* field i's value in the unit picked */
 {
@@ -2599,22 +2593,16 @@ bool sci_rf(void)
 #if defined CG_COLD || defined CG_LATE_TEST
 extern late_t const late_chem, late_bio, late_phys, late_gcse;
 #endif
-/* sj: the subject of subject.h that opens it, whose board its course has; gcse: the course's level. (A GCSE of the same part: a row more, at the
-   end, with the same tables, its own sj and gcse: its forms have numbers of their own then) */
-static struct { sci_subject_t const *s; late_t const *pack; uint8_t sj; bool gcse; } const subj[] = {
-    { &sci_chem, LATE_PACK(chem), SJ_CHEM }, { &sci_bio, LATE_PACK(bio), SJ_BIO }, { &sci_phys, LATE_PACK(phys), SJ_PHYS },
-    { &sci_gcse, LATE_PACK(gcse), SJ_GCSE } };      /* (GCSE Maths: its forms are the same for both boards, none has a mark) */
+/* sj: the subject of subject.h that opens it; aqa: the course that it is with AQA. (A GCSE of the same part: a row more at the end with the same
+   tables, its own sj, and ON_GAQA: its forms have numbers of their own then) */
+static struct { sci_subject_t const *s; late_t const *pack; uint8_t sj, aqa; } const subj[] = {
+    { &sci_chem, LATE_PACK(chem), SJ_CHEM, ON_AQA }, { &sci_bio, LATE_PACK(bio), SJ_BIO, ON_AQA }, { &sci_phys, LATE_PACK(phys), SJ_PHYS, ON_AQA },
+    { &sci_gcse, LATE_PACK(gcse), SJ_GCSE, ON_AQA } };      /* (GCSE Maths: its forms are the same for both boards, none has a mark) */
 #define NSUBJ ((int)(sizeof subj / sizeof *subj))
 static uint8_t course_of(int s)
 {
     int const b = subject_board(subj[s].sj);
-    return (uint8_t)(ON_AQA << ((b <= BD_OCR ? b : BD_AQA) + (subj[s].gcse ? 3 : 0)));
-}
-uint32_t sci_courses(void)
-{
-    uint32_t c = 0;
-    for(int s = 0; s < NSUBJ; s++) c = c << 6 | course_of(s);
-    return c;
+    return (uint8_t)(subj[s].aqa << (b <= BD_OCR ? b : BD_AQA));
 }
 #ifdef M2_HOST
 #include "scitrial.h"                       /* SIM_SCITRIAL=1: forms with one of each kind of line, in Chemistry's place (tests/sciboardtest.py) */
@@ -2680,25 +2668,24 @@ char *sci_notes(int s, int *len)
     if(!t) return NULL;
     char *p = t, *o = t, *const end = t + *len;
     uint8_t const was = course;
+    course = course_of(s);
     for(int k = first_id(s); p < end; k++) {
         bool const on = *sci_form(k, NULL)->name;
-        course = course_of(s);
         for(int page = 0; page < 2; page++) {
-            char *const from = o, *const e = p + strlen(p);
-            while(p < e) {                  /* a page's lines, or the whole note */
-                char *q = page ? strchr(p, '\n') : NULL;
-                if(!q) q = e;
-                *q = 0;
+            bool any = false, more = true;
+            while(more) {                   /* a page's lines; a note is one */
+                int const l = (int)strcspn(p, "\n");
+                more = p[l];
+                p[l] = 0;
                 int n;
                 char const *const a = text_part(p, &n);
-                if(on && (n || !*p)) { if(o > from) *o++ = '\n'; memmove(o, a, n); o += n; }
-                p = q + 1;
+                if(on && (n || !l)) { if(any) *o++ = '\n'; any = true; memmove(o, a, n); o += n; }
+                p += l + 1;
             }
-            p = e + 1;
             *o++ = 0;
         }
-        course = was;
     }
+    course = was;
     *len = (int)(o - t);
     return t;
 }
@@ -2725,9 +2712,14 @@ static int nth(int i, bool topics)
     return ~k;
 }
 #define HOW_MANY(topics) (~nth(255, topics))
-static char const *short_for(char const *s) { s = s ? name_for(s, false) : NULL; return s && *s ? s : NULL; }
-static char const *group_name(int i, bool list) { sci_group_t const *g = &ls->groups[nth(i, true)]; return list ? short_for(g->list) : name_for(g->name, false); }
-static char const *form_name(int i, bool list) { sci_form_t const *f = &lg->forms[nth(i, false)]; return list ? short_for(f->list) : name_for(f->name, true); }
+static char const *row_name(char const *name, char const *l, bool list)
+{
+    if(list) name = l ? l : "";
+    name = name_for(name, false);
+    return list && !*name ? NULL : name;
+}
+static char const *group_name(int i, bool list) { sci_group_t const *g = &ls->groups[nth(i, true)]; return row_name(g->name, g->list, list); }
+static char const *form_name(int i, bool list) { sci_form_t const *f = &lg->forms[nth(i, false)]; return row_name(f->name, f->list, list); }
 /* a topic's forms; -2: HOME, -1: BACK */
 static int forms_list(int *at, int *top)
 {
@@ -2752,7 +2744,7 @@ void sci_fit_all(void)
         look_at(k);
         for(int g = 0; g < ls->ngroups; g++) {
             lg = &ls->groups[g];
-            if(listed(lg)) menu_name_fit(name_for(lg->name, false), short_for(lg->list));
+            if(listed(lg)) menu_name_fit(name_for(lg->name, false), row_name(NULL, lg->list, true));
             for(int j = 0; j < HOW_MANY(false); j++) menu_name_fit(form_name(j, false), form_name(j, true));
         }
     }
@@ -2769,13 +2761,13 @@ static void dump(void)
         for(int g = 0, G = 0; g < ls->ngroups; g++) {
             lg = &ls->groups[g];
             if(!listed(lg)) { id += lg->n; continue; }
-            fprintf(stderr, "SCIT\t%s\t%s\n", name_for(lg->name, false), short_for(lg->list) ? short_for(lg->list) : "");
+            fprintf(stderr, "SCIT\t%s\t%s\n", name_for(lg->name, false), lg->list ? name_for(lg->list, false) : "");
             for(int j = 0, J = 0; j < lg->n; j++, id++) {
                 if(!*name_for(lg->forms[j].name, true)) continue;
                 view_t *const v = view(&lg->forms[j]);
                 sci_form_t const *f = &v->f;
                 fprintf(stderr, "SCI\t%s\t%d\t%d\t%s\t%s\t%d\t%d\t%s\t%s\n", ls->name, G, J++, f->name, words_for(lg->forms[j].keys), f->page != NULL, id,
-                        short_for(lg->forms[j].list) ? short_for(lg->forms[j].list) : "", f->note ? f->note : "");
+                        lg->forms[j].list ? name_for(lg->forms[j].list, false) : "", f->note ? f->note : "");
                 if(f->grid) fprintf(stderr, "SCIG\t%d\t%s\t%d\t%s\t%c\n", f->grid->rows, f->grid->kind, f->grid->names != NULL, f->grid->sides ? f->grid->sides : "", f->grid->more ? f->grid->more : f->grid->down ? '+' : '-');
                 for(int i = 0; i < f->nf; i++) {
                     sci_field_t const *q = &f->f[i];

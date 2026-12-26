@@ -2968,13 +2968,13 @@ static int sci_read;                        /* counts that: what was kept of the
 static void sci_rows_same(void)             /* a part put there since: its rows have their names now */
 {
     static int was = -1;
-    static uint32_t courses;                /* ... or another exam board: other forms, names and words */
-    int now = cs_count();
-    for(int s = 0; s < NSJ; s++) now = now << 1 | subjects[s].there();
-    if(now == was && sci_courses() == courses) return;
+    static int boards;                      /* ... or another exam board: other forms, names and words */
+    int now = cs_count(), bd = 0;
+    for(int s = 0; s < NSJ; s++) { now = now << 1 | subjects[s].there(); bd = bd << 3 | subject_board(s); }
+    if(now == was && bd == boards) return;
     if(was < 0) has = malloc(sizeof *has);
     was = now;
-    courses = sci_courses();
+    boards = bd;
     sci_read++;
     if(!has) return;
     memset(has, 0, sizeof *has);

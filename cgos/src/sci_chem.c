@@ -11,7 +11,7 @@
 
 #define N_(x) (int)(sizeof x / sizeof *x)
 /* The data sheet (sci.h, HOW TO ADD A BOARD). First value: AQA's Data Booklet (7405) and the values its papers print; a board that has another gets
-   a line of its own under it, with the sheet and the page. Its Ar: .ar, only the elements that differ (sci_mr.c has AQA's) */
+   a line of its own under it, with the sheet and the page. Its Ar: K_AR(29), only the elements that differ (sci_mr.c has AQA's) */
 enum { K_R = 1, K_L, K_VM, K_KW, K_SHC, K_h, K_c };
 static sci_const_t const consts[] = {
     { K_R, 0, 8.31 }, { K_L, 0, 6.022e23 }, { K_VM, 0, 24 },               /* (dm3 of a gas at room temperature) */

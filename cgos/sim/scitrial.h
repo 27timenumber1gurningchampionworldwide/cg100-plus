@@ -1,9 +1,8 @@
 /* The simulator's own subject: SIM_SCITRIAL=1 puts it in Chemistry's place. One of each kind of line that a board can have (src/sci.h, HOW TO ADD A
    BOARD), for tests/sciboardtest.py: what a course sees of it is known there, whatever the real subjects have. Included by sci.c */
 enum { TK_G = 1, TK_V };
-static sci_const_t const trial_k[] = { { TK_G, 0, 10 }, { TK_G, ON_OCR | ON_GOCR, 9.81 }, { TK_V, 0, 24 }, { TK_V, ON_EDX, 24.5 }, { TK_V, ON_GCSE, 25 }, { 0 } };
-static sci_ar_t const trial_ar[] = { { 29, ON_OCR, 640 }, { 17, ON_EDX | ON_OCR, 360 }, { 0 } };
-static sci_rule_t const trial_rule[] = { { ON_EDX, .least = 4 }, { ON_OCR, .whole3 = true, .least = 2 }, { 0 } };
+static sci_const_t const trial_k[] = { { TK_G, 0, 10 }, { TK_G, ON_OCR | ON_GOCR, 9.81 }, { TK_V, 0, 24 }, { TK_V, ON_EDX, 24.5 }, { TK_V, ON_GCSE, 25 },
+    { K_AR(29), ON_OCR, 64 }, { K_AR(17), ON_EDX | ON_OCR, 36 }, { K_LEAST, ON_EDX, 4 }, { K_WHOLE3, ON_OCR, 1 }, { 0 } };
 
 /* a name and its short one, the note, a constant, a unit, a default, a flag, a field's words, a row of one course */
 static sci_field_t const trial_weight_f[] = {
@@ -49,5 +48,5 @@ static sci_form_t const trial_c[] = {
 };
 static sci_group_t const trial_groups[] = {
     SCI_GROUP("First Topic" FOR_OCR "OCR's Topic", trial_a, .list = "First T." FOR_OCR "OCR's T."), SCI_GROUP("AQA's Topic", trial_b), SCI_GROUP("Last Topic", trial_c) };
-static sci_subject_t const sci_trial = { "Chemistry", trial_groups, sizeof trial_groups / sizeof *trial_groups, .rule = trial_rule, .k = trial_k, .ar = trial_ar };
+static sci_subject_t const sci_trial = { "Chemistry", trial_groups, sizeof trial_groups / sizeof *trial_groups, .k = trial_k };
 SCI_KEEP(sci_trial);

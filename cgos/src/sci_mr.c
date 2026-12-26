@@ -1,5 +1,5 @@
 /* CG100+: chemical formulae for the science forms (sci.h): reading them, Mr with AQA's relative atomic masses
-   (the periodic table of the 7405 Data Booklet, 1 decimal place); another board's that differ: the subject's .ar. */
+   (the periodic table of the 7405 Data Booklet, 1 decimal place); another board's that differ: the subject's .k (K_AR). */
 #include "sci.h"
 #include <math.h>
 #include <stdio.h>
@@ -21,7 +21,7 @@ static struct { char s[3]; uint16_t a; } const el[] = {
     { "Pu", 2440 }, { "Am", 2430 },
 };
 #define NEL (int)(sizeof el / sizeof *el)
-static int ar10(int z) { int const a = sci_ar_other(z); return a ? a : el[z].a; }
+static int ar10(int z) { double const a = sci_k(K_AR(z)); return isnan(a) ? el[z].a : (int)(a * 10 + .5); }
 double sci_ar(int z) { return z > 0 && z < NEL ? ar10(z) / 10.0 : NAN; }
 char const *sci_el(int z) { return z > 0 && z < NEL ? el[z].s : ""; }
 
