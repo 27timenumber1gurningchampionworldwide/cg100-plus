@@ -112,12 +112,13 @@ with tempfile.TemporaryDirectory() as st:
     os.mkdir(st + '/My files')
     open(st + '/My files/Sums.md', 'w').write('# Sums\n\n= u = 5\n= 2u\n')
     L = 'HOME SQRT DOWN DOWN OK '
-    a, b = run(L + 'TOOLS', SIM_STORE=st), run(L + 'TOOLS', DOCS, SIM_STORE=st)
+    CAS = dict(SIM_CASHOME='1')             # (the documents are a part of CAS (Experimental), which is off by default)
+    a, b = run(L + 'TOOLS', SIM_STORE=st, **CAS), run(L + 'TOOLS', DOCS, SIM_STORE=st, **CAS)
     check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
-    a, b = run(L + 'OK', SIM_STORE=st), run(L + 'OK', DOCS, SIM_STORE=st)
+    a, b = run(L + 'OK', SIM_STORE=st, **CAS), run(L + 'OK', DOCS, SIM_STORE=st, **CAS)
     check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
     down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
-    a, b = run(down), run(down, DOCS)
+    a, b = run(down, **CAS), run(down, DOCS, **CAS)
     check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
 
 #--- none of them: the + off is Casio's OS as before; every app opens

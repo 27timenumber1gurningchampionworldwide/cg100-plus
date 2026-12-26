@@ -23,7 +23,7 @@ A.build()
 put = os.path.join(A.WORK, 'big.md')
 big = ''.join('= A%d = %s\nWords about it.\n' % (i, 'A%d+1' % (i - 1) if i else '1') for i in range(100))
 open(put, 'w').write(big)
-st = A.installed('doc', {'SI_CASHOME': 1}, files=((put, 'My files\\BIG.md'),))
+st = A.installed('doc', {'CASHOME': 1}, files=((put, 'My files\\BIG.md'),))
 keys = lambda s, w=700: [x for k in s.split() for x in ('press=' + k, 'wait=%d' % w)]
 up = '%x' % A.sym('__wrap_dupdate'.lstrip('_'))
 

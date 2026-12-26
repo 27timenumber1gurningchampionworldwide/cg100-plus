@@ -66,6 +66,7 @@ New in 2.0.0 so far:
 - Geometry with a toolbox of pictures, Financial with a card for each calculation, and numbers on the full-screen menus that open their rows.
 - Implicit graphs and inequalities, sliders for letters in graphs, and a Trace that stops at the points that matter.
 - The unit circle, formula booklet and exact values in Database.
+- CAS (experimental, off by default: System > CG100+): algebra with letters, worked out line by line on a page of its own.
 - Python is MicroPython 1.29, with files, statistics, fractions, json and more: [what it can do](docs/PYTHON.md).
 - Undo and redo, use any answer in another app, and carry on where you left off.
 - Your own themes, made on the calculator or [as a file](docs/THEMES.md).

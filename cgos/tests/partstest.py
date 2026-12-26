@@ -30,8 +30,8 @@ def sym(n):
     except KeyError: return min((not k.startswith(n + '.lto_priv'), v) for k, v in A._sym[ELF].items() if k.startswith(n + '.'))[1]      # (link-time optimised: name.lto_priv.0, before a function's own static name.2)
 FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP'}
 def setting(n):                         # its number in set_v (settings.h's list, in order)
-    h = re.sub(r'/\*.*?\*/', '', open(os.path.join(CG, 'src', 'settings.h')).read(), flags=re.S)
-    return re.findall(r'SI_\w+', re.search(r'enum \{([^}]*SI_ANGLE.*?)\}', h, re.S).group(1)).index(n)
+    import onbcfg
+    return onbcfg.settings().index(n)
 data = lambda f: open(os.path.join(DIR, f), 'rb').read()
 
 #--- the files as the format says (docs/ARCHITECTURE.md)
