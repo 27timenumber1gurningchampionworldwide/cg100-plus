@@ -42,6 +42,18 @@ SCREENS = {
     'Database': ('SQRT', 'DOWN DOWN UP OK BACK DOWN OK DOWN DOWN BACK'),
     'Periodic Table': ('SQRT OK', 'RIGHT RIGHT DOWN OK BACK PLUS'),
     'Formulae': ('SQRT DOWN DOWN DOWN OK', 'OK DOWN PGDOWN OK DOWN BACK'),
+    'Notes': ('3 OK TOOLS', '2 DOWN DOWN UP PGDOWN PLUS BACK'),
+    'Sliders': ('5 ALPHA XTT LPAR XTT PLUS ALPHA SQRT RPAR SQUARE PLUS ALPHA POW EXE NEXTTAB OK TOOLS', '4 RIGHT RIGHT LEFT DOWN RIGHT 2 EXE BACK'),
+    'Circle': ('5 XTT SQUARE PLUS ALPHA MINUS SQUARE SHIFT LPAR 9 EXE NEXTTAB', 'OK RIGHT UP PLUS'),
+    'Question solver': ('SHIFT CATALOG S U V A T', 'EXE DOWN 0 EXE DOWN 9 EXE 2 EXE NEXTTAB DOWN DOWN PGDOWN PREVTAB'),
+    'Question solver, stats': ('SHIFT CATALOG H Y P O T H E S I S', 'EXE DOWN DOWN DOWN UP'),
+    'Must Know': ('SHIFT CATALOG L E A R N', 'EXE DOWN DOWN PGDOWN UP'),
+    'CG100+ settings': ('TAN UP', 'OK DOWN OK OK DOWN DOWN'),
+    'My files': ('SQRT DOWN DOWN', 'OK DOWN DOWN UP UP'),
+    'My files, table': ('SQRT DOWN DOWN OK', 'OK DOWN DOWN RIGHT PGDOWN BACK'),
+    'My files, text': ('SQRT DOWN DOWN OK DOWN', 'OK DOWN DOWN PGDOWN PLUS BACK'),
+    'My files, picture': ('SQRT DOWN DOWN OK DOWN DOWN', 'OK PLUS RIGHT RIGHT MINUS BACK'),
+    'Undo': ('1 1 2 3 PLUS 4', 'AC SHIFT BACK'),
     'Conic Graphs': ('8 EXE', 'DOWN DOWN OK'),
     'Memory': ('COS', 'DOWN NEXTTAB PREVTAB'),
     'Apps, one': ('', '1 HOME 2 HOME 3 HOME 4 HOME 5 HOME 6 HOME 7 HOME 8 HOME 1 HOME 2 HOME 5 HOME'),
@@ -66,9 +78,14 @@ HELD = {
     'Financial': ('EXP', 'DOWN RIGHT'),
     'Geometry': ('COMMA', 'RIGHT LEFT'),
     'Prob Sim': ('SIN', 'DOWN UP'),
+    'My files, table': ('SQRT DOWN DOWN OK OK', 'DOWN UP RIGHT PGDOWN'),
+    'My files, text': ('SQRT DOWN DOWN OK DOWN OK', 'DOWN UP PGDOWN'),
+    'Must Know': ('SHIFT CATALOG L E A R N EXE', 'DOWN UP PGDOWN'),
+    'Sliders': ('5 ALPHA XTT LPAR XTT PLUS ALPHA SQRT RPAR SQUARE PLUS ALPHA POW EXE NEXTTAB OK TOOLS 4', 'RIGHT LEFT'),
     'Conic Graphs': ('8 EXE', 'DOWN UP'),
     'Spreadsheet': ('FRAC', 'DOWN RIGHT UP'),
     'Statistics': ('4 ' + NUMS, 'DOWN UP RIGHT'),
+    'Notes': ('3 OK TOOLS 2 PLUS', 'DOWN UP PGDOWN'),
     'Table': ('5 ' + F3 + ' NEXTTAB EXE NEXTTAB', 'DOWN UP'),
     'Graph': ('5 ' + F3 + ' NEXTTAB EXE', 'RIGHT'),
     'Trace': ('5 ' + F3 + ' NEXTTAB EXE TOOLS 3', 'RIGHT LEFT'),
@@ -82,8 +99,22 @@ def build():
     emustore.link('v103perf_emu', A.WORK + '/perf')
 
 
-def state(name, g3a=None):
-    return A.installed(TAG + name, SETS[name], g3a)
+def samples():
+    """files for My files: a text, a table and a picture, the same ones each time"""
+    from PIL import Image
+    d = A.WORK + '/samples'
+    if not os.path.exists(d + '/P.PNG'):
+        os.makedirs(d, exist_ok=True)
+        open(d + '/N.TXT', 'w').write(''.join('%d. A line of notes that is longer than the screen is wide, so it goes over to the next.\n\n' % i for i in range(1, 400)))
+        open(d + '/D.CSV', 'w').write('Name,Height,Mass,Age,Score\n' + ''.join('P%d,%d,%.1f,%d,%d\n' % (i, 140 + i * 7 % 50, 40 + i * 13 % 47 + .5, 11 + i % 8, i * 37 % 101) for i in range(1, 500)))
+        im = Image.new('RGB', (900, 640))
+        im.putdata([(x * 255 // 900, y * 255 // 640, (x ^ y) & 255) for y in range(640) for x in range(900)])
+        im.save(d + '/P.PNG')
+    return [(d + '/' + a, 'My files\\' + b) for a, b in (('N.TXT', 'NOTES.TXT'), ('D.CSV', 'DATA.CSV'), ('P.PNG', 'PIC.PNG'))]
+
+
+def state(name, g3a=None, screen=''):
+    return A.installed(TAG + name + ('-files' if 'files' in screen else ''), SETS[name], g3a, samples() if 'files' in screen else ())
 
 
 TAG = ''
@@ -118,7 +149,7 @@ def parse(o):
 def keys(name, st='still', g3a=None, ms=1200):
     """[{key, first, last, busy, awake ...}] for the keys of that screen"""
     before, meas = SCREENS[name]
-    o = run(state(st, g3a), 'wait=300', *[x for k in before.split() for x in tap(k)], 'wait=1500',
+    o = run(state(st, g3a, name), 'wait=300', *[x for k in before.split() for x in tap(k)], 'wait=1500',
             *['key=%s:70:%d' % (LETTERS.get(k, k), ms) for k in meas.split()])
     r = parse(o)
     if len(r) != len(meas.split()) or 'FAULT' in o: print(name, 'FAILED', o[-300:])
@@ -131,7 +162,7 @@ def held(name, st='still', g3a=None, ms=2500):
     release the last one came, ms of work a step"""
     before, meas = HELD[name]
     r = []
-    s0 = state(st, g3a)
+    s0 = state(st, g3a, name)
     t = '%s/%sheld-%s-%s' % (A.WORK, TAG, re.sub(r'\W', '', name), st)
     o = run(s0, 'wait=300', *[x for k in before.split() for x in tap(k)], 'wait=1500', 'panel=%s-0.png' % t,
             *[x for i, k in enumerate(meas.split()) for x in ('key=%s:%d:%d' % (LETTERS.get(k, k), ms, ms + 900), 'panel=%s-%d.png' % (t, i + 1))])
@@ -149,7 +180,7 @@ def panels(name, st='still', g3a=None, ms=1200):
     from PIL import Image
     before, meas = SCREENS[name]
     t = '%s/%s%s-%s' % (A.WORK, TAG, re.sub(r'\W', '', name), st)
-    o = run(state(st, g3a), 'wait=300', *[x for k in before.split() for x in tap(k)], 'wait=1500',
+    o = run(state(st, g3a, name), 'wait=300', *[x for k in before.split() for x in tap(k)], 'wait=1500',
             *[x for i, k in enumerate(meas.split()) for x in tap(k, ms) + ['panel=%s-%d.png' % (t, i)]])
     if 'FAULT' in o: print(name, 'FAILED', o[-300:])
     return [Image.open('%s-%d.png' % (t, i)).convert('RGB').tobytes() for i in range(len(meas.split()))]
@@ -170,7 +201,7 @@ def profile(name, which, st='still', every=10, g3a=None, ms=1200):
     """(samples, by themselves, with what they call, callers: Counters by function) of one key"""
     before, meas = SCREENS[name]
     m = meas.split()
-    o = run(state(st, g3a), 'wait=300', *[x for k in before.split() + m[:which] for x in tap(k)], 'wait=1500', 'prof=%d' % every,
+    o = run(state(st, g3a, name), 'wait=300', *[x for k in before.split() + m[:which] for x in tap(k)], 'wait=1500', 'prof=%d' % every,
             'key=%s:70:%d' % (LETTERS.get(m[which], m[which]), ms))
     return stacks(o)
 
@@ -193,6 +224,22 @@ def stacks(o):
     return n, own, incl, pairs
 
 
+SLOW3 = 'SIN 9 0 XTT RPAR POW 3 RIGHT EXE COS 9 0 XTT SQUARE RPAR EXE XTT SIN 9 9 XTT RPAR EXE'
+
+
+def bar_gone():
+    """Trace goes to the next curve, its key points take long and none is at the cursor: the panel then, and with no loading bar at all"""
+    from PIL import Image
+    r = []
+    for no in (0, 1):
+        f = '%s/bar-%d.png' % (A.WORK, no)
+        o = run(state('still'), 'wait=300', 'poke=%x:%02x' % (A.sym('work_no_bar'), no), *[x for k in ('5 ' + SLOW3 + ' NEXTTAB EXE TOOLS 3 RIGHT').split() for x in tap(k)],
+                'wait=3000', *tap('DOWN'), 'wait=900', 'panel=' + f[:-4] + '-on.png', 'wait=4000', 'panel=' + f)
+        if 'FAULT' in o: return False, False
+        r += [Image.open(f[:-4] + '-on.png').convert('RGB').tobytes(), Image.open(f).convert('RGB').tobytes()]
+    return r[0] != r[2], r[1] == r[3]
+
+
 TIMES = os.path.join(HERE, 'v103perftest.txt')
 DARK = ['HOME', 'Graph', 'Periodic Table', 'Statistics']         # (of HELD: a theme's own cost)
 
@@ -200,12 +247,17 @@ DARK = ['HOME', 'Graph', 'Periodic Table', 'Statistics']         # (of HELD: a t
 def measured():
     """{line's name: [ms ...]}: a screen's keys (first change, last change, end of the work), a held key (between two steps, work a step)"""
     for s in ('still', 'dark'): state(s)
+    state('still', screen='files')
     r = {}
     with ThreadPoolExecutor(8) as ex:
         a = [('%s | %s' % ('key', s), ex.submit(keys, s)) for s in SCREENS]
         b = [('%s | %s' % (t, s), ex.submit(held, s, t)) for t, l in (('still', HELD), ('dark', DARK)) for s in l]
         for n, f in a:
-            for i, d in enumerate(f.result()): r['%s | %d %s' % (n, i + 1, d['key'])] = [d['first'], d['last'], d['busy']]
+            for i, d in enumerate(f.result()):              # (without the cursor's blinks, every half second after the key)
+                sent = d['bursts'] or [d['first']]
+                last = [x for x, y in zip(sent, [-1e9] + sent) if not 485 < x - y < 515][-1]
+                blink = d['busy'] > last + 400 and (d['busy'] - last + 15) % 500 < 30
+                r['%s | %d %s' % (n, i + 1, d['key'])] = [d['first'], last, last if blink else d['busy']]
         for n, f in b:
             for d in f.result(): r['%s | held %s' % (n, d['key'])] = [d['mean'], d['awake']]
     return r

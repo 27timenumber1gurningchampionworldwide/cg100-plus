@@ -327,6 +327,7 @@ work_span_t work_part(int from, int to, int of);
 void work_whole(work_span_t was);
 bool work_bar_in(uint16_t *frame);     /* theme.c: a frame is sent with the bar in it, then as it was, and the bar goes */
 void work_bar_out(uint16_t *frame, bool in);
+void work_bar_rest(void);               /* keywait.c: a wait for a key begins: a full bar that no frame took away goes */
 bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px);     /* px: DWIDTH a row, the panel's own colours */
 uint16_t const *theme_panel_now(void);          /* the frame on the panel, NULL: not kept */
 uint16_t theme_bar_accent(uint16_t on);

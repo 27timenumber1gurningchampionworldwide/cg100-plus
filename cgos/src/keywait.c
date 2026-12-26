@@ -1235,6 +1235,7 @@ static bool wait_start(void)    /* true: an off the app had taken the SHIFT of *
     key_del_repeats = key_accel = os_extras;        /* KEYS1 (lib/keys.c) */
     type_repeats();
     os_wait_begin();
+    work_bar_rest();
     uint32_t now = cg_ms();
     if((int)(now - wait_end) > BUSY_MS && !(os_extras && ran_out)) key_at = now;
     if(work_dim && !ran_out) { undim_count(); dimmed = false; os_hw_dim(false); }      /* the answer is there */
