@@ -79,14 +79,14 @@
    3. THE DATA SHEET: the subject's table of constants (.k), one line each and one more where a sheet has another value:
         enum { K_R = 1, K_L };
         static sci_const_t const consts[] = { { K_R, 0, 8.31 }, { K_R, ON_OCR, 8.314 }, { K_L, 0, 6.022e23 }, { 0 } };
-      (courses 0: all; the last line that fits counts; say which sheet and page in a comment. NAN: not on that sheet, the row starts empty.) A field takes it with .k = K_R in place of .def, in the
-      unit the row starts with, a calc with sci_k(K_R).
+      (courses 0: all; the last line that fits counts; say which sheet and page in a comment. NAN: not on that sheet, the row starts
+      empty.) A field takes it with .k = K_R in place of .def, in the unit the row starts with, a calc with sci_k(K_R).
       Its periodic table: only the elements with another Ar than sci_mr.c's, as lines of the same table: { K_AR(29), ON_OCR, 63.6 }.
       Its rounding too: { K_LEAST, ON_GCSE, 3 } the fewest figures of an answer (no line: 2), { K_WHOLE3, ON_ALEVEL, 1 } a whole number typed (64 beats,
       4700 cm3) counts as at least 3 figures.
    4. Offer it: the board's bit in subject.c's row. Until then: SIM_NEWBOARDS=1 SIM_SUBJ=chemistry=ocr in the simulator.
    5. Its cases: board='OCR' (or a list) in a case's dict. scitest.py asks for one for each form whose rows, units, constants or equations are not AQA's.
-   What was typed in the forms is forgotten when the board changes.
+   A form that was filled in at another board starts afresh when it is opened.
 
    HOW TO ADD A SUBJECT
    Fill the subject's own file (sci_bio.c, sci_phys.c have an empty one ready): groups of forms in a sci_subject_t.

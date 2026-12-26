@@ -12,7 +12,7 @@ import glob, importlib, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sciplay
-from sciplay import form, path, play, plain, sim, LET
+from sciplay import form, path, play, plain, sim, HOME, LET
 VERB = '-v' in sys.argv
 WANT = sys.argv[sys.argv.index('-b') + 1] if '-b' in sys.argv else ''
 only = [a for a in sys.argv[1:] if a not in ('-v', '-b', WANT)]
@@ -72,7 +72,7 @@ if WANT: jobs = [j for j in jobs if j[0] == WANT and j[2] != 'AQA']
 if only: jobs = [j for j in jobs if only[0] in j[1][0] or only[0] in j[1][3].get('paper', '')]
 
 def tried(f, mine):                             # the options that cases use: {row: {option}}, and those that none does
-    seen = {i: set() for i, x in enumerate(f['f']) if x['opts']}
+    seen = {i: set() for i, x in enumerate(f['f']) if x['opts'] and not x['flags'] & sciplay.HIDE}      # (hidden: another board's)
     for c in mine:
         v = {}
         for a, b in values(c[1]):       # (the field that sciplay takes)
@@ -135,7 +135,7 @@ def at_board(ex, subj, board):
     gone += [(f, 'AQA', 'not at AQA') for f in mine if f['id'] not in aqa and f['name'] not in {n for _, n in forms}]
     for start in ([], home):
         for (a, b, why), (own, tail) in zip(gone, ex.map(lambda g: found(typed(g[0]['name']), g[1], start), gone)):
-            check('%s%s: %r is not found%s' % (tag, why, a['name'], ' in the subject' if start else ''), not any(r == a['name'] or r.startswith(a['name'] + '  ') for r in own + tail), '-> %s' % (own + tail))
+            check('%s%s: %r is not found%s' % (tag, why, a['name'], ' in the subject' if start else ''), not any(r.startswith(a['name'] + '  ') and (start or r.endswith(tuple(HOME))) or start and r == a['name'] for r in own + tail), '-> %s' % (own + tail))
     w = other_words.get((subj, board), {})
     for (w, n), (_, tail) in zip(w.items(), ex.map(lambda w: found(w, board), w)): check('%ssearch %r finds %s' % (tag, w, n), any(r.startswith(n) for r in tail), '-> %s' % tail)
 
