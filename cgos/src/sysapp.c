@@ -31,6 +31,7 @@
 #include "offstyle.h"
 #include "selftest.h"
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 
 #define BATT_ASK_H 159          /* measured (bat2_ref/bat_confirm.png) */
@@ -1161,6 +1162,16 @@ static cgrow_t const cg_all[] = {
     { NULL, PG_CG, CK_LINE, 0 },        /* what Advanced adds (advanced.c): only when it adds something */
 };
 #define CG_ALL (int)(sizeof cg_all / sizeof *cg_all)
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: a row's name against its switch or its chevron, in the language on show) */
+void cg_fit_all(void)
+{
+    for(int i = 0; i < CG_ALL; i++) if(cg_all[i].name) {
+        int w = 8 + os_text_width(OSF_MATH, cg_all[i].name), room = cg_all[i].kind == CK_TOG || cg_all[i].kind == CK_FULL ? 336 : 350;
+        if(w > room) fprintf(stderr, "FIT setting %d|%s|\n", w - room, cg_all[i].name);
+    }
+}
+#endif
 static char const *const cg_titles[4] = { "Display Settings", "CG100+", "Power-off", "Cursor" };
 static int cg_pg;
 static char const *const level_names[2] = { "Student", "Advanced" };

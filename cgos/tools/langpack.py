@@ -11,7 +11,8 @@ translated itself (a file's name).
 The file: a part file's header and row (docs/PARTS-FORMAT.md; mark CGLANG_1), then from byte 128, big-endian:
     sum of all that follows, language, exact texts, patterns, of these without an end or a beginning to know them by, blocks;
     which lengths (3 to 40) the patterns' beginnings have, two words, and their ends, two words; zeros up to 64;
-    the exact texts' hashes in order; their places; the patterns' hashes; their places; the blocks' places in the file; the blocks.
+    the exact texts' hashes in order; their places; the patterns' hashes; their places; their pairs
+    of letters, two words each; the blocks' places in the file; the blocks.
 A place is block << 13 | byte. A block is 4 KB of texts, packed as the parts are (lib/host/lzpack.c). lang_own.c reads it."""
 import os, re, struct, subprocess, sys, tempfile, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -116,6 +117,14 @@ def h32(b, h=2166136261):
     return h
 
 
+def pairs(en):
+    """which pairs of letters a pattern's own words have, 64 bits (lang_own.c, pairs_of)"""
+    m = 0
+    for w in HOLE.split(en):
+        for a, b in zip(w, w[1:]): m |= 1 << (a * 31 + b & 63)
+    return m & 0xffffffff, m >> 32
+
+
 _packer = None
 def pack_block(raw):
     global _packer
@@ -141,8 +150,13 @@ def search_words(lang):
 
 def build(lang):
     rows = table(lang)
+    # lang/first.txt: the names that a search asks for at every letter typed lie side by side, in a few blocks. A name that is not in it
+    # only takes longer (tests/v200langtexttest.py measures a letter)
+    f = os.path.join(LANG, 'first.txt')
+    first = {bare(casio(l.rstrip('\n'))) for l in open(f, encoding='utf-8')} if os.path.exists(f) else set()
+    rows.sort(key=lambda r: r[0] not in first)
     rows += search_words(lang)
-    blocks, cur, exact, pats = [], b'', [], []
+    blocks, cur, exact, pats, masks = [], b'', [], [], {}
     for en, tr in rows:
         wrong = holes_wrong(en, tr)
         if wrong: sys.exit('%s.tsv: %s: %r' % (lang, wrong, readable(en)))
@@ -157,6 +171,7 @@ def build(lang):
         if a >= 3: pats.append((0, h32(en[:min(a, LONGEST)]), -lit, loc, min(a, LONGEST)))
         elif z >= 3: pats.append((0, h32(en[::-1][:min(z, LONGEST)], 0x9E3779B9), -lit, loc, -min(z, LONGEST)))
         else: pats.append((1, 0, -lit, loc, 0))
+        masks[loc] = pairs(en)
     if cur: blocks.append(cur)
     exact.sort(); pats.sort()
     if len({h for h, _ in exact}) != len(exact): sys.exit('%s: two texts with one hash' % lang)
@@ -167,6 +182,7 @@ def build(lang):
     n = len(exact)
     body = struct.pack('>%dI' % n, *[h for h, _ in exact]) + struct.pack('>%dI' % n, *[l for _, l in exact])
     body += struct.pack('>%dI' % len(pats), *[p[1] for p in pats]) + struct.pack('>%dI' % len(pats), *[p[3] for p in pats])
+    body += b''.join(struct.pack('>2I', *masks[p[3]]) for p in pats)
     at = 128 + 64 + len(body) + 4 * (len(blocks) + 1)
     places = [at]
     for p in packed: places.append(places[-1] + len(p))

@@ -2,6 +2,7 @@
 """V200LANGTEXT: CG100+'s own words in French, Spanish, Portuguese, Italian and Dutch (lang/*.tsv).
     tests/v200langtexttest.py [-v]          COST_SIM=path: another build      ROUTES=n: every n-th screen route (3)
 1. every form of Solve a Question, every row of the search and every name in a subject's lists, for both boards: nothing cut (SIM_FITALL);
+   the tour's rows and System > CG100+'s names too;
 2. routes of crashhunt's through all the apps, half of them in Full Screen: no text over another one or off the screen where
    the English one is not (SIM_FITLOG), and no English sentence left (SIM_LANGMISS) but those in LEFT_OK;
 3. every pattern of the tables, its holes filled with numbers: each number is in the translation, and nothing of the pattern;
@@ -9,6 +10,8 @@
 5. the conclusions a student copies, word for word; the word each language uses for a few terms;
 6. the words people type find what the English ones do;
 7. the exam's sheets stay in English, and a line in the language says so; a language whose file is missing says so.
+8. what a few common keys cost in the languages;
+9. HOME's Question cell is named in the language; the tour's rows keep an e with a grave (its second byte is a tab's).
 Prints 'passed N of M'."""
 import collections, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -194,4 +197,18 @@ for l in LANGS:
 none = tempfile.mkdtemp()
 log = run('TAN DOWN DOWN OK OK DOWN DOWN OK', SIM_LANGDIR=none, SIM_TEXTLOG='1')[1]
 check('a language without its file: says which one is missing', 'CGLANG' not in log and TEXT(log))
+
+# 8. speed: a language may not cost much more than English (Help took ten seconds, a letter in the search eight times English's:
+#    each text unpacked a hundred blocks of the file). This PC's instructions, as in costtest.py
+for what, keys, at, most in (('Help', '1 SHIFT TOOLS', 'TOOLS', 20e6), ('a letter in the search', 'CATALOG XTT SQUARE', 'SQUARE', 15e6),
+                             ('Solve a Question', '1 TOOLS 8', '8', 15e6), ('a key in its form', '1 TOOLS 8 OK XTT', 'XTT', 8e6)):
+    c = {l: [int(x) for x in re.findall(r'^COST %s (\d+)' % at, run(keys, SIM_COST='1', **({'SIM_LANG': l} if l != 'en' else {}))[1], re.M)][-1:] for l in ['en'] + LANGS}
+    check('%s: not slow in any language' % what, {l: v for l, v in c.items() if not v or v[0] > most}, c)
+
+# 9. HOME's cell, the tour
+for l, name in zip(LANGS, ('Exercice', 'Ejercicio', 'Exerc\\xe6\\x0ecio', 'Esercizio', 'Opgave')):
+    got = TEXT(run('HOME', SIM_LANG=l, SIM_HOMEQ='1', SIM_TEXTLOG='1')[1])
+    check("%s: HOME's Question cell" % l, name not in got and got)
+got = TEXT(run('OK OK OK', SIM_LANG='fr', SIM_ONBOARD='1', SIM_TEXTLOG='1')[1])
+check('fr: the tour keeps its accents', not any(t.endswith('th\\xe6\\x09mes, animations') for t in got) and got)
 print('passed %d of %d' % (passed, total))

@@ -4243,7 +4243,7 @@ CG100+ needs it	CG100+ lo necesita
 CG100+ only adds to them	CG100+ solo añade cosas
 CG100+ presses its own keys in every app, and	CG100+ pulsa sus propias teclas en cada app y
 CG100+ subjects	Asignaturas de CG100+
-CG100+'s settings are with Casio's own	Los ajustes de CG100+ están con los de Casio
+CG100+'s settings are with Casio's own	Ajustes de CG100+: con los de Casio
 CG100P.THM is too big	CG100P.THM es demasiado grande
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n en un triéster: el resto tiene los tres CH₃, y Número de (CH₂)n es 3
 CMP and the branches change no register: nothing is written for them	CMP y los saltos no cambian registros: no se escribe nada para ellos
@@ -9208,7 +9208,7 @@ Key Is	La clave es
 Key MOD Size	Clave MOD tamaño
 Key Points	Puntos clave
 Key Points  Graph Solve	Puntos clave  Resolución gráfica
-Key Repeat	Repetición de teclas
+Key Repeat	Repetir teclas
 Key of two fields: PRIMARY KEY (A, B) as a last line	Clave de dos campos: PRIMARY KEY (A, B) como última línea
 Key: how many places	Clave: cuántos lugares
 Keys	Claves
@@ -9358,7 +9358,7 @@ Least |z|	|z| mínimo
 Least μ	μ mínimo
 Least: R = ⑥0	Mínima: R = ⑥0
 Least: ⑥0-⑥1 = ⑥2	Mínimo: ⑥0-⑥1 = ⑥2
-Leave CG100+, start it on Casio's HOME	Salga de CG100+ e inícielo en HOME de Casio
+Leave CG100+, start it on Casio's HOME	Salga de CG100+, ábralo en HOME de Casio
 Leave P(second) if not empty when the first makes no difference (independent)	Deje vacío P(2.°) si no cuando el primero no influye (independientes)
 Leave T or a empty	Deje T o a vacío
 Leave a row empty	Deje una fila vacía
@@ -11598,7 +11598,7 @@ On this form: Tools > Binomial Test	En esta pantalla: Herramientas > Prueba bino
 On this slope	En esta pendiente
 On try no	En intento n.°
 On try no.: it happens on\nexactly this try	En el intento n.°: ocurre\nexactamente en ese intento
-On: Solve a Question on HOME, key [0]	On: Resolver un ejercicio en HOME, tecla [0]
+On: Solve a Question on HOME, key [0]	On: Resolver un ejercicio, HOME, [0]
 On: the calculator switches on in CG100+	On: la calculadora se enciende en CG100+
 On: the whole panel; Off: Casio's border	On: toda la pantalla; Off: el marco de Casio
 Once	Una vez
@@ -13837,7 +13837,7 @@ Select all	Seleccionar todo
 Select none	No seleccionar nada
 Select the ___ with those numbers	Elija los ___ con esos números
 Selected	Seleccionado
-Selector Animation	Animac. del selector
+Selector Animation	Animar selector
 Selector Animation is off	La animación del selector está desactivada
 Self-test	Autotest
 Sell	Venta
@@ -18234,7 +18234,7 @@ Whole amount (100 %)	Cantidad total (100 %)
 Whole band available	Banda total disponible
 Whole bits: %s	Bits enteros: %s
 Whole circles	Círculos enteros
-Whole exam questions, part by part	Ejercicios de examen, apartado a apartado
+Whole exam questions, part by part	Ejercicios de examen, parte por parte
 Whole group the sample is from	Todo el grupo del que sale la muestra
 Whole number	Entero
 Whole number\tn	Entero\tn
@@ -18594,7 +18594,7 @@ Zoom out	Alejar
 [.]: a space between two words	[.]: un espacio entre dos palabras
 [A] doesn't change the rate	[A] no cambia la velocidad
 [BACK] Skip	[BACK] Omitir
-[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tEn HOME: buscar, como {tangente}
+[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tEn HOME: buscar {tangente}
 [DEL] on a field: make it unknown	[DEL] en un campo: hacerlo incógnita
 [DEL]: make unknown	[DEL]: hacer incógnita
 [F(x)] from ⑥0 to ⑥1 = ⑥2	[F(x)] de ⑥0 a ⑥1 = ⑥2
@@ -18613,7 +18613,7 @@ Zoom out	Alejar
 [SHIFT] [ALPHA]\tThe words above the keys	[SHIFT] [ALPHA]\tLo escrito sobre las teclas
 [SHIFT] [TOOLS]\tHelp, in Calculate	[SHIFT] [TOOLS]\tAyuda, en Calcular
 [TOOLS]:Paste Here	[TOOLS]:Pegar aquí
-[TOOLS]\tOn an answer: Show Working	[TOOLS]\tEn una respuesta: Ver los pasos
+[TOOLS]\tOn an answer: Show Working	[TOOLS]\tUn resultado: Ver los pasos
 [UP] Change	[UP] Cambiar
 [pivots], (in place)	[pivotes], (en su sitio)
 [⑥0] from ⑥1 to ⑥2 = ⑥3	[⑥0] de ⑥1 a ⑥2 = ⑥3
@@ -19477,7 +19477,7 @@ even	par
 even less	aún menos
 every	cada
 every %s	todo %s
-every answer, with the Working to write	cada respuesta, con los pasos que escribir
+every answer, with the Working to write	cada respuesta, con los pasos a escribir
 evidence that ___ (the claim)	evidencia de que ___ (la afirmación)
 evidence that the data do not come from a Normal distribution	indicio de que los datos no vienen de una distribución normal
 exact	exacto

@@ -27,6 +27,7 @@
 #include "oshook.h"
 #include "onboard.h"
 #include "usblink.h"
+#include <stdio.h>
 #include <string.h>
 
 extern bopti_image_t img_sys_status;
@@ -69,9 +70,15 @@ static int keycap(int x, int y, char const *name, bool draw)
 
 /* one row of the menu font: [KEY] a key cap, {words} in blue, a tab the second column; the rest
    black. draw false: only the width. Returns the x after it */
+#ifdef M2_HOST
+static bool fit_on;     /* (onb_fit_all) */
+#endif
 static int rich(int x, int y, char const *s, bool draw)
 {
     s = TR(s);              /* V200LANG: the whole row, its keys and headings marked in it */
+#ifdef M2_HOST
+    char const *const all = s;
+#endif
     char buf[64];
     while(*s) {
         if(*s == '\t') { if(x < TAB_X) x = TAB_X; s++; continue; }
@@ -90,7 +97,8 @@ static int rich(int x, int y, char const *s, bool draw)
             s = e + 1;
             continue;
         }
-        int n = (int)strcspn(s, "[{\t");
+        int n = 0;              /* (V200LANGTEXT: over Casio's two-byte codes: an e with a grave ends in the byte of a tab) */
+        while(s[n] && s[n] != '[' && s[n] != '{' && s[n] != '\t') n += (((uint8_t)s[n] >= 0xe5 && (uint8_t)s[n] <= 0xe8) || s[n] == 0x7f) && s[n + 1] ? 2 : 1;
         if(!n) n = 1;                   /* a lone [ or { */
         if(n > (int)sizeof buf - 1) n = sizeof buf - 1;
         memcpy(buf, s, n);
@@ -99,6 +107,9 @@ static int rich(int x, int y, char const *s, bool draw)
         x += os_text_raw_width(OSF_MENU, buf);
         s += n;
     }
+#ifdef M2_HOST
+    if(draw && fit_on && x > at_right(380)) fprintf(stderr, "FIT tour %d|%s|\n", x - at_right(380), all);
+#endif
     return x;
 }
 
@@ -266,6 +277,28 @@ static void draw(void)
         x += w + 6;
     }
 }
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: every page's rows, in the language on show) */
+void onb_fit_all(void)
+{
+    fit_on = true;
+    for(page = 0; page < NPAGES; page++) {
+        int w = os_text_width(OSF_MATH, titles[page]);
+        if(w > 380) fprintf(stderr, "FIT tour title %d|%s|\n", w - 380, titles[page]);
+        for(choice = subject_lit = 0; choice <= NCH; choice++, subject_lit = choice) draw();
+    }
+    for(int i = 0; i < NCH; i++) {
+        int w = 8 + os_text_width(OSF_MATH, choice_names[i]);
+        if(w > 336) fprintf(stderr, "FIT tour choice %d|%s|\n", w - 336, choice_names[i]);
+    }
+    for(int i = 0; i <= NCH; i++) {
+        int w = 8 + os_text_width(OSF_MENU, choice_hint[i]);
+        if(w > 380) fprintf(stderr, "FIT tour hint %d|%s|\n", w - 380, choice_hint[i]);
+    }
+    page = choice = subject_lit = 0;
+    fit_on = false;
+}
+#endif
 
 static void draw_behind(void) { draw(); }
 

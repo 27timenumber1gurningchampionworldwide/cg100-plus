@@ -47,7 +47,6 @@ static void push(char const *t, int style)
 /* a line of words, cut where the screen ends; the rest goes on indented rows */
 static void add(char const *s, int style)
 {
-    s = TR(s);
     char buf[64] = "";
     int n = 0, first = 1;
     while(*s) {
@@ -184,7 +183,7 @@ static void build(void)
             }
             continue;
         }
-        if(*s == '#') { add(s + 1, H_HEAD); continue; }
+        if(*s == '#') { add(TR(s + 1), H_HEAD); continue; }
         body(s);
     }
 }

@@ -3748,7 +3748,7 @@ Back to %s: ①%s②%s②×100=%s % of the new amount	Retour à %s : ①%s②%s�
 Back to x	Retour à x
 Back to y	Retour à y
 Back where it started: areas cancel	De retour au départ : les aires s'annulent
-Back: [TOOLS] on Casio's HOME, then [EXE]	Retour : [TOOLS] sur le HOME de Casio, puis [EXE]
+Back: [TOOLS] on Casio's HOME, then [EXE]	Retour : [TOOLS] sur HOME de Casio, [EXE]
 Background counts	Coups du bruit de fond
 Background in counts	Bruit de fond compté
 Background rate	Taux du bruit de fond
@@ -4191,7 +4191,7 @@ CG100+ needs it	CG100+ en a besoin
 CG100+ only adds to them	CG100+ ne fait qu'y ajouter
 CG100+ presses its own keys in every app, and	CG100+ appuie lui-même sur ses touches et
 CG100+ subjects	Matières de CG100+
-CG100+'s settings are with Casio's own	Les réglages de CG100+ sont avec ceux de Casio
+CG100+'s settings are with Casio's own	Réglages de CG100+ : avec ceux de Casio
 CG100P.THM is too big	CG100P.THM est trop gros
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n dans un triester : le reste contient les trois CH₃, et Nombre de (CH₂)n est 3
 CMP and the branches change no register: nothing is written for them	CMP et les branchements ne changent aucun registre : on n'écrit rien pour eux
@@ -4341,8 +4341,8 @@ Case	Cas
 Case %d: %s	Cas %d : %s
 Cash flow	Flux de trésorerie
 Casio's apps look and work as Casio's	Les applis Casio restent celles de Casio
-Casio's calculator, plus tools for	La calculatrice Casio, avec des outils pour
-Casio's keys and menus work as always	Touches et menus Casio marchent comme avant
+Casio's calculator, plus tools for	La calculatrice Casio et des outils pour
+Casio's keys and menus work as always	Touches et menus Casio restent les mêmes
 Casio's own screens	Les écrans de Casio
 Casio's times	Durées de Casio
 Catalog > %s	Catalogue > %s
@@ -4417,7 +4417,7 @@ Change the Subject	Isoler une variable
 Change the Subject (list)	Isoler
 Change the Subject may rearrange it	Isoler une variable peut la réarranger
 Change the formula so that there is no such subtraction, or keep more figures	Transformez la formule pour éviter cette soustraction, ou gardez plus de chiffres
-Change these any time in System	Modifiables à tout moment dans Paramètres
+Change these any time in System	À changer quand vous voulez : Paramètres
 Change to Radian	Passer en radians
 Change to base	Passer en base
 Change, %, Ratio	Variation, %, rapport
@@ -9254,7 +9254,7 @@ Least |z|	|z| minimal
 Least μ	μ minimal
 Least: R = ⑥0	Minimum : R = ⑥0
 Least: ⑥0-⑥1 = ⑥2	Minimal : ⑥0-⑥1 = ⑥2
-Leave CG100+, start it on Casio's HOME	Quittez CG100+, lancez-le sur le HOME de Casio
+Leave CG100+, start it on Casio's HOME	Quittez CG100+, ouvrez-le du HOME Casio
 Leave P(second) if not empty when the first makes no difference (independent)	Laissez P(2e) si non vide quand le premier ne change rien (indépendants)
 Leave T or a empty	Laissez T ou a vide
 Leave a row empty	Laissez une ligne vide
@@ -13686,7 +13686,7 @@ Select all	Tout sélectionner
 Select none	Ne rien sélectionner
 Select the ___ with those numbers	Prenez les ___ qui ont ces numéros
 Selected	Sélectionné
-Selector Animation	Animation sélecteur
+Selector Animation	Animer sélecteur
 Selector Animation is off	L'animation du sélecteur est désactivée
 Self-test	Autotest
 Sell	Vente
@@ -18071,7 +18071,7 @@ Whole amount (100 %)	Montant entier (100 %)
 Whole band available	Bande totale disponible
 Whole bits: %s	Bits entiers : %s
 Whole circles	Cercles entiers
-Whole exam questions, part by part	Exercices d'examen, question par question
+Whole exam questions, part by part	Exercices d'examen, partie par partie
 Whole group the sample is from	Tout le groupe d'où vient l'échantillon
 Whole number	Entier
 Whole number\tn	Entier\tn
@@ -18431,7 +18431,7 @@ Zoom out	Zoom arrière
 [.]: a space between two words	[.] : une espace entre deux mots
 [A] doesn't change the rate	[A] ne change pas la vitesse
 [BACK] Skip	[BACK] Passer
-[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tSur HOME : chercher, ex. {tangente}
+[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tSur HOME : chercher {tangente}
 [DEL] on a field: make it unknown	[DEL] sur un champ : le rendre inconnu
 [DEL]: make unknown	[DEL] : rendre inconnu
 [F(x)] from ⑥0 to ⑥1 = ⑥2	[F(x)] de ⑥0 à ⑥1 = ⑥2
@@ -18447,10 +18447,10 @@ Zoom out	Zoom arrière
 [OK]:Copy  [DEL]:Cut	[OK]:Copier  [DEL]:Couper
 [OK]:Jump to %s	[OK]:Aller à %s
 [OK]:Next	[OK]:Suivant
-[SHIFT] [ALPHA]\tThe words above the keys	[SHIFT] [ALPHA]\tLes mots au-dessus des touches
+[SHIFT] [ALPHA]\tThe words above the keys	[SHIFT] [ALPHA]\tLes mots sur les touches
 [SHIFT] [TOOLS]\tHelp, in Calculate	[SHIFT] [TOOLS]\tAide, dans Calculs
 [TOOLS]:Paste Here	[TOOLS]:Coller ici
-[TOOLS]\tOn an answer: Show Working	[TOOLS]\tSur une réponse : Voir les étapes
+[TOOLS]\tOn an answer: Show Working	[TOOLS]\tRéponse : Voir les étapes
 [UP] Change	[UP] Changer
 [pivots], (in place)	[pivots], (en place)
 [⑥0] from ⑥1 to ⑥2 = ⑥3	[⑥0] de ⑥1 à ⑥2 = ⑥3
@@ -21803,7 +21803,7 @@ z=%s is very far out: check it is the sample's mean, not its total	z=%s est trè
 z=%s? Check mean	z=%s ? Voir la moyenne
 z=v/c works only when v is much less than c	z=v/c ne vaut que si v est bien plus petit que c
 zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout en z et z*.\nPour une puissance de z = w : EXE, a+bi
-{Database}: Periodic Table, Constants	{Phys-Chimie} : tableau périodique, constantes
+{Database}: Periodic Table, Constants	{Phys-Chimie} : éléments, constantes
 {Display Settings}: themes, animations	{Réglages Affichage} : thèmes, animations
 {Power Mode}: Battery Saver, Normal, Fast	{Mode énergie} : économie, normal, rapide
 |\x90|  modulus	|\x90|  valeur absolue

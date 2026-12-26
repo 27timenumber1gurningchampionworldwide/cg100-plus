@@ -1591,7 +1591,7 @@ static bool read_page(char const *title, char const *const *page, char const *no
             bool dot = p == note || p[-1] == '|';
             while(p[o] && p[o] != '|' && o < 110) {
                 t[o] = p[o]; t[o + 1] = 0;
-                if(os_text_width(OSF_MENU, t) > FR_W - 30) break;
+                if(os_text_raw_width(OSF_MENU, t) > FR_W - 30) break;     /* (raw: the note is in its language already) */
                 if(p[o] == ' ') sp = o;
                 o++;
             }

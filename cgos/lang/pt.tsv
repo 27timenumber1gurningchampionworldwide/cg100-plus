@@ -3797,7 +3797,7 @@ Back to %s: ①%s②%s②×100=%s % of the new amount	Voltar a %s: ①%s②%s②
 Back to x	De volta a x
 Back to y	De volta a y
 Back where it started: areas cancel	De volta ao início: as áreas cancelam
-Back: [TOOLS] on Casio's HOME, then [EXE]	Voltar: [TOOLS] no HOME da Casio, depois [EXE]
+Back: [TOOLS] on Casio's HOME, then [EXE]	Voltar: [TOOLS] no HOME da Casio e [EXE]
 Background counts	Contagens de fundo
 Background in counts	Fundo nas contagens
 Background rate	Taxa de fundo
@@ -4241,7 +4241,7 @@ CG100+ needs it	O CG100+ precisa dele
 CG100+ only adds to them	O CG100+ só acrescenta
 CG100+ presses its own keys in every app, and	O CG100+ prime as suas teclas em cada app e
 CG100+ subjects	Disciplinas do CG100+
-CG100+'s settings are with Casio's own	As definições do CG100+ estão com as da Casio
+CG100+'s settings are with Casio's own	Definições do CG100+: com as da Casio
 CG100P.THM is too big	CG100P.THM é demasiado grande
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n num triéster: o resto tem os três CH₃, e Número de (CH₂)n é 3
 CMP and the branches change no register: nothing is written for them	CMP e os saltos não mudam registos: nada se escreve para eles
@@ -4392,7 +4392,7 @@ Case %d: %s	Caso %d: %s
 Cash flow	Fluxo de caixa
 Casio's apps look and work as Casio's	As aplicações Casio são como na Casio
 Casio's calculator, plus tools for	A calculadora Casio, com ferramentas para
-Casio's keys and menus work as always	Teclas e menus Casio funcionam como sempre
+Casio's keys and menus work as always	Teclas e menus Casio como sempre
 Casio's own screens	Os ecrãs da Casio
 Casio's times	Tempos da Casio
 Catalog > %s	Catálogo > %s
@@ -9212,7 +9212,7 @@ Key Is	A chave é
 Key MOD Size	Chave MOD tamanho
 Key Points	Pontos-chave
 Key Points  Graph Solve	Pontos-chave  Analisar gráfico
-Key Repeat	Repetição de teclas
+Key Repeat	Repetir teclas
 Key of two fields: PRIMARY KEY (A, B) as a last line	Chave de dois campos: PRIMARY KEY (A, B) como última linha
 Key: how many places	Chave: quantos lugares
 Keys	Chaves
@@ -9363,7 +9363,7 @@ Least |z|	|z| mínimo
 Least μ	μ mínimo
 Least: R = ⑥0	Mínima: R = ⑥0
 Least: ⑥0-⑥1 = ⑥2	Mínimo: ⑥0-⑥1 = ⑥2
-Leave CG100+, start it on Casio's HOME	Saia do CG100+ e inicie-o no HOME da Casio
+Leave CG100+, start it on Casio's HOME	Saia do CG100+, abra-o no HOME da Casio
 Leave P(second) if not empty when the first makes no difference (independent)	Deixe P(2.°) se não vazio quando o primeiro não influi (independentes)
 Leave T or a empty	Deixe T ou a vazio
 Leave a row empty	Deixe uma linha vazia
@@ -13836,7 +13836,7 @@ Select all	Selecionar tudo
 Select none	Não selecionar nada
 Select the ___ with those numbers	Escolha os ___ com esses números
 Selected	Selecionado
-Selector Animation	Animação do seletor
+Selector Animation	Animar seletor
 Selector Animation is off	A animação do seletor está desativada
 Self-test	Autoteste
 Sell	Venda
@@ -18600,7 +18600,7 @@ Zoom out	Reduzir
 [.]: a space between two words	[.]: um espaço entre duas palavras
 [A] doesn't change the rate	[A] não muda a velocidade
 [BACK] Skip	[BACK] Ignorar
-[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tNo HOME: pesquisar, ex. {tangente}
+[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tNo HOME: procurar {tangente}
 [DEL] on a field: make it unknown	[DEL] num campo: torná-lo incógnita
 [DEL]: make unknown	[DEL]: incógnita
 [F(x)] from ⑥0 to ⑥1 = ⑥2	[F(x)] de ⑥0 a ⑥1 = ⑥2

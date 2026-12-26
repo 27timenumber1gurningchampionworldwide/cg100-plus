@@ -18,7 +18,7 @@
 
 enum { AT = 128, HEAD = 64, BLOCK = 4096, KEPT = 8, LONGEST = 40, OUT = 640, HOLES = 8 };
 static uint8_t *pack;                   /* the file */
-static uint32_t const *xhash, *xloc, *phash, *ploc, *blk;
+static uint32_t const *xhash, *xloc, *phash, *ploc, *pmask, *blk;
 static int nx, np, nmid, nblk;
 static uint32_t lens[4];                /* which lengths the patterns' beginnings have, and their ends */
 static struct { uint8_t *t; int no; uint32_t used; } kept[KEPT];
@@ -85,7 +85,7 @@ bool lang_own_load(int l)
     nx = (int)be(d + 8); np = (int)be(d + 12); nmid = (int)be(d + 16); nblk = (int)be(d + 20);
     for(int i = 0; i < 4; i++) lens[i] = be(d + 24 + 4 * i);
     xhash = (uint32_t const *)(void const *)(d + HEAD);
-    xloc = xhash + nx; phash = xloc + nx; ploc = phash + np; blk = ploc + np;
+    xloc = xhash + nx; phash = xloc + nx; ploc = phash + np; pmask = ploc + np; blk = pmask + 2 * np;
     return true;
 }
 bool lang_own_there(void) { return pack != NULL; }
@@ -239,6 +239,18 @@ static bool small(char const *s)
 
 static bool inner;              /* in a hole: its own holes go in as they are */
 static char const *pattern(char const *s, int n), *joined(char const *s, int lang);
+/* Two letters that stand side by side are one of 64 bits: a pattern with a pair that s has not is not unpacked. Without it
+   each text that is in no table cost a hundred blocks, a tenth of a second and more on the calculator */
+static uint32_t pairs[2];
+static void pairs_of(char const *s, int n)
+{
+    pairs[0] = pairs[1] = 0;
+    for(int i = 0; i + 1 < n; i++) {
+        int b = ((uint8_t)s[i] * 31 + (uint8_t)s[i + 1]) & 63;
+        pairs[b >> 5] |= 1u << (b & 31);
+    }
+}
+static bool may(int i) { return !(be(pmask + 2 * i) & ~pairs[0]) && !(be(pmask + 2 * i + 1) & ~pairs[1]); }
 static char const *fill(int i, char const *s, int n)
 {
     char const *p = text_at(be(ploc + i)), *at[HOLES + 1];
@@ -287,23 +299,36 @@ static char const *pattern(char const *s, int n)
 {
     uint32_t h[LONGEST + 1];
     int m = n < LONGEST ? n : LONGEST;
+    pairs_of(s, n);
     for(int back = 0; back < 2; back++) {
         h[0] = back ? 0x9E3779B9u : SEED;
         for(int i = 0; i < m; i++) h[i + 1] = step(h[i], back ? s[n - 1 - i] : s[i]);
         for(int l = m; l >= 3; l--) {
             if(!(lens[2 * back + (l >> 5)] >> (l & 31) & 1)) continue;
             for(int i = find(phash, np - nmid, h[l]); i >= 0 && i < np - nmid && be(phash + i) == h[l]; i++) {
-                char const *t = fill(i, s, n);
+                char const *t = may(i) ? fill(i, s, n) : NULL;
                 if(t) return t;
+                pairs_of(s, n);         /* (fill() asks for a hole's words, which have their own) */
             }
         }
     }
-    for(int i = np - nmid; i < np; i++) { char const *t = fill(i, s, n); if(t) return t; }
+    for(int i = np - nmid; i < np; i++) if(may(i)) { char const *t = fill(i, s, n); if(t) return t; pairs_of(s, n); }
     return NULL;
 }
 
-/* What was not found is asked for at every drawing: its hash is kept */
-static uint32_t missed[256];
+/* A screen asks for the same texts at every drawing: what was found is kept (NULL: nothing was), a text a hash */
+enum { ASKED = 256 };
+static struct { uint32_t h; char *t; } *asked;
+static char const *keep(uint32_t h, char const *t)
+{
+    if(!asked) return t;
+    free(asked[h & (ASKED - 1)].t);
+    char *c = t ? malloc(strlen(t) + 1) : NULL;
+    asked[h & (ASKED - 1)].h = t && !c ? 0 : h;
+    if(c) strcpy(c, t);
+    asked[h & (ASKED - 1)].t = c;
+    return t;
+}
 
 /* What stands before a text of ours and is not part of it: "(a) ", "2. ", "1: ", a list's mark */
 static int before(char const *s)
@@ -437,23 +462,26 @@ char const *lang_own(char const *en, int lang)
     if(n < 2) return NULL;
     uint32_t h = SEED;
     for(int i = 0; i < n; i++) h = step(h, en[i]);
-    if(missed[h & 255] == h) return NULL;
+    if(!asked) asked = calloc(ASKED, sizeof *asked);
     char *o = out();
     if(!o) return NULL;
-    if(whole(en, n, o, OUT) >= 0) return o;
+    if(asked && asked[h & (ASKED - 1)].h == h) {
+        char const *t = asked[h & (ASKED - 1)].t;
+        if(!t) return NULL;
+        strcpy(o, t);           /* (its own place: the kept one may go while the caller still draws it) */
+        return o;
+    }
+    if(whole(en, n, o, OUT) >= 0) return keep(h, o);
     char const *t;
     int k = before(en);
     if(k && en[k] && ((t = lang_os_word(en + k)) || (t = lang_own(en + k, lang)))) {
         o = out();
         snprintf(o, OUT, "%s", en);
         snprintf(o + k, (size_t)(OUT - k), "%s", t);
-        return o;
+        return keep(h, o);
     }
-    if((t = pattern(en, n))) return t;
-    if((t = labelled(en, n, lang))) return t;
-    if((t = joined(en, lang))) return t;
-    missed[h & 255] = h;
-    return NULL;
+    if((t = pattern(en, n)) || (t = labelled(en, n, lang)) || (t = joined(en, lang))) return keep(h, t);
+    return keep(h, NULL);
 }
 char const *lang_short(char const *en)
 {
@@ -461,4 +489,9 @@ char const *lang_short(char const *en)
     int n = snprintf(key, sizeof key, "%s (list)", en);
     return pack && lang_cur != LANG_EN && n < (int)sizeof key && (o = out()) && whole(key, n, o, OUT) >= 0 ? o : NULL;
 }
-void lang_own_forget(void) { memset(missed, 0, sizeof missed); }
+void lang_own_forget(void)
+{
+    for(int i = 0; asked && i < ASKED; i++) free(asked[i].t);
+    free(asked);
+    asked = NULL;
+}
