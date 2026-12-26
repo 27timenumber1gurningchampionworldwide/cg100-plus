@@ -192,8 +192,8 @@ if 'setting' in PARTS:
         cfg = os.path.join(d, 'CG100P.CFG')
         sim('os', CG + ' OK HOME IDLE', SIM_STORE=d)
         check('setting: written', os.path.exists(cfg))
-        b = bytearray(open(cfg, 'rb').read()); n = b[123]
-        check('setting: On, the last value of the file', b[96 + n - 1] == 1, list(b[96:124]))
+        b = bytearray(open(cfg, 'rb').read()); n = b[123] - 1       # (CAS on HOME is behind it)
+        check('setting: On, where it has its place in the file', b[96 + n - 1] == 1, list(b[96:124]))
         on = pic('os', 'HOME SQRT', **ON); off = pic('os', 'HOME SQRT')
         check('setting: On is kept', same(pic('os', 'HOME SQRT', SIM_STORE=d), on) and not same(on, off))
         b[96 + n - 1] = 0; b[123] = n - 1                          # as 2.0.0 before this wrote it

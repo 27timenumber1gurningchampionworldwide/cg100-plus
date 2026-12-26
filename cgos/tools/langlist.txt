@@ -3420,7 +3420,7 @@ row	250	127	calc.c:662	Working: solve
 row	250	69	calc.c:663 cs.c:279 dm_more.c:502 +3	Working
 row	250	43	calc.c:2204 calc.c:2218	with 
 row	250	78	calc.c:2212	its value
-row	250	39	calc.c:2221 cw_tree.c:191 cw_tree.c:1084 +11	 and 
+row	250	39	calc.c:2221 cw_tree.c:191 cw_tree.c:1093 +11	 and 
 row	250	111	calc.c:2224	 from memory
 row	250	105	calc.c:2357 calc.c:2364	Tangent: %s
 row	250	190	calc.c:2417 cas_cmd.c:1184	\xe6O inside %s: radians
@@ -5555,7 +5555,7 @@ row	250	39	cw_names.c:70	fMin
 row	250	262	cw_names.c:70	(sum,letter), where it is least
 row	250	41	cw_names.c:71	fMax
 row	250	257	cw_names.c:71	(sum,letter), where it is most
-row	250	54	cw_names.c:72 cw_run.c:1653 cw_tree.c:1237	Gamma
+row	250	54	cw_names.c:72 cw_run.c:1653 cw_tree.c:1246	Gamma
 row	250	204	cw_names.c:75 cw_names.c:76 cw_names.c:78 +1	(sum,letter,new letter)
 row	250	212	cw_names.c:79	(term,letter,new letter)
 row	250	190	cw_names.c:84	(matrix), row reduced
@@ -5580,7 +5580,7 @@ row	250	183	cw_names.c:126	(decimal), a fraction
 row	250	152	cw_names.c:128 cw_names.c:129 cw_names.c:130 +1	(complex number)
 row	250	121	cw_names.c:132	(sum), as a+bi
 row	250	110	cw_names.c:133	(value), size
-row	250	87	cw_names.c:141 cw_tree.c:1238	Heaviside
+row	250	87	cw_names.c:141 cw_tree.c:1247	Heaviside
 row	250	166	cw_names.c:141	(value), a step at 0
 row	250	212	cw_names.c:142	(test,value,other value)
 row	250	99	cw_names.c:150	(letter > 0)
@@ -5762,8 +5762,8 @@ row	250	356	cw_steps.c:348	Swap a and d, change the signs of b and c:
 row	250	126	cw_steps.c:352	Divide by det, 
 row	250	201	cw_steps.c:360	The identity beside it:
 row	250	246	cw_steps.c:363	The inverse is the right half
-row	250	39	cw_tree.c:1239	Zeta
-row	250	83	cw_tree.c:1248 cw_tree.c:1260	LambertW
+row	250	39	cw_tree.c:1248	Zeta
+row	250	83	cw_tree.c:1257 cw_tree.c:1269	LambertW
 row	250	85	dblearn.c:475	Same, 0<2
 row	250	109	dblearn.c:475	Same, 0<360
 row	250	92	dblearn.c:498	A: all are +
@@ -6692,7 +6692,7 @@ row	250	83	fin_work.c:183 sci_gcse_num.inc:311	Each year
 row	250	55	fin_work.c:184	Year 1
 row	250	407	fn_cplx.c:29	r and the angle of r<theta must be real numbers
 row	250	75	fn_cplx.c:243	?r?theta
-row	250	36	fn_cplx.c:245 math2d.c:1831	`ang
+row	250	36	fn_cplx.c:245 math2d.c:1832	`ang
 row	250	382	fn_dist.c:33	A value is outside this distribution's range
 row	250	292	fn_dist.c:34 fn_prob.c:14	This value must be a whole number
 row	250	334	fn_dist.c:35	Lower is above Upper, or n or M above N

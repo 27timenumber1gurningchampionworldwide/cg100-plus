@@ -1468,7 +1468,7 @@ static wx run_desolve(wx c)
         else w_add(es, w_copy(k));
     }
     int s = dash_letter(es, &order);
-    if(y < 0) y = s;
+    if(y < 0) { y = s; if(v == y) v = -1; }         /* desolve(y'=2y,y): the one letter named is the function */
     if(v < 0) v = WS_X;
     if(y < 0 || y > 25 || !order) return math("Write y' for dy/d\x90, y'' for the second");
     if(order > 4) return math("Up to the fourth order");

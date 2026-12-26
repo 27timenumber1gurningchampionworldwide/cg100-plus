@@ -991,10 +991,19 @@ static void boxed(wx a, int lv, bool brackets) { if(brackets) chr('('); show(a, 
 static bool pow_like(wx a) { return wn[a].op == W_POW || wn[a].op == W_DIV || wn[a].op == W_FACT; }
 static void args_show(wx a) { bool first = true; W_KIDS(k, a) { if(!first) chr(','); first = false; show(k, LV_REL); } }
 /* a factor after the one before it: does it need a x between */
+static int letter_of(wx a) { wx f = wn[a].op == W_POW ? wn[a].kid : a; return wn[f].op == W_SYM ? wn[f].sub : -1; }
 static void product(wx a)
 {
-    wx was = 0;
-    W_KIDS(k, a) {
+    wx was = 0, all[24];
+    int n = w_count(a);
+    bool const few = n <= 24;
+    n = 0;
+    if(few) {                                       /* ax, not xa */
+        W_KIDS(k, a) all[n++] = k;
+        for(int i = 1; i < n; i++) for(int j = i; j > 0 && letter_of(all[j - 1]) == WS_X && letter_of(all[j]) >= 0 && letter_of(all[j]) < 26; j--) { wx t = all[j]; all[j] = all[j - 1]; all[j - 1] = t; }
+    }
+    int i = 0;
+    for(wx k = few ? all[0] : wn[a].kid; k; k = !few ? wn[k].next : ++i < n ? all[i] : 0) {
         if(was) {
             wx f = k;
             while(wn[f].op == W_POW || wn[f].op == W_FACT) f = wn[f].kid;

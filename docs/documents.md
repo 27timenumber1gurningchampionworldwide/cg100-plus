@@ -60,7 +60,7 @@ With the line `= letters` (TOOLS, Letters) the page is exact. A letter without a
 
 ## The engine of a CAS page (for whoever works on it)
 
-`cgos/src/doc_cas.h` is all of it, four functions. The page has the lines, names, functions, their order, circles, Ans, history, undo and saving.
+`cgos/src/doc_cas.h` is all of it. The page has the lines, names, functions, their order, circles, Ans, history, undo and saving.
 The engine gets **one finished formula at a time**: values and functions are put in already, the letters left have no value. It keeps nothing
 between two calls except what is assumed.
 
@@ -71,12 +71,27 @@ between two calls except what is assumed.
 | `dcas_work` | one formula, or an equation and its letter: up to 8 answers in 2D maths, a line under them, or why there is none |
 | `dcas_call` | where a command's name starts in a formula, and whether its second argument names a letter (then a value isn't put in for it) |
 
-`doc_cas.c` is the engine there is now: CG100+'s own symbolic maths, so a CAS page works without giac. To put another in its place (v210cas's `cw_*.c`):
+Three more came with the part `CGCAS.CGP`: `dcas_working` (Show Working), `dcas_decimal` (FORMAT) and `dcas_name` (a command's name in the file's text).
 
-1. Write the same functions over it. `dcas_work`: `w_line`, `cw_work`, `w_show`. `dcas_assume`: its assumptions. `dcas_begin`: `cw_forget_all`.
-   `cw_define` isn't needed: names are the page's. `dcas_call`: `cw_known` and the flag CM_VAR.
-2. Matrices arrive with their entries put in. `doc_cas.c` refuses them, another engine needn't.
-3. Its menus by task type into the line's cursor: a row in `insert()` of `doc.c`, and the key it has while a line is typed.
-4. The HOME icon opens `doc_new_cas(behind)`, or `doc_open(path, 0)` for the last page.
+**Who answers.** `doc_cas.c` picks:
+
+1. With `CGCAS.CGP` and `CGGIAC.CGP`: giac, by way of `cw_*.c`.
+2. With `CGCAS.CGP` alone: CG100+'s own symbolic maths for a sum or an equation, the part's own answers for a command, then the other of the two. What
+   nobody can do says `Needs giac: CGGIAC.CGP isn't here`.
+3. With neither: CG100+'s own symbolic maths, as it was. A matrix is refused.
+
+**The part** (`casapp.h` is what it offers): `cw_tree.c` reads a formula into a tree, writes it for giac, reads giac's answer back, and shows it as 2D maths. `cw_run.c`
+asks giac and **checks every answer with numbers of its own**: a root is put into its equation, an integral is differentiated, a transform is compared with a
+quick quadrature, an ODE's solution is put into the ODE. An answer that fails is not shown: the line says why there is none. `cw_names.c` has the commands, their arguments
+and examples and the menus' rows; `cw_menu.c` the menus and the list; `cw_steps.c` Working for matrices and Laplace; `cw_doc.c` HOME's icon and the page's calls.
+
+- A new command: a row in `cw_cmds` (with an example) and, if it belongs in a menu, one in `cw_items`; flags: `CM_VAR`, `CM_EQ`, `CM_FORM`, `CM_OWN` (`cw.h`). Then a sum of it in `v210castest.py`
+  whose answer comes from SymPy.
+- A new Working: in `cw_steps.c`, and only shown when its last line is the answer the page has. The test works each line out again.
+
+**giac's memory of assumptions.** giac keeps what is assumed of a letter by the address of its name, so an old assumption can come back for another letter. A question that this could lead
+astray starts giac afresh (4 ms) and tells it what is assumed; when a page is done giac is closed, so Calculate starts clean.
+
+**Stopping.** AC ends any sum. giac also ends at 8 seconds for making an answer look nicer (the plain one is shown), at a minute for the sum itself, and when it goes too deep.
 
 A page of a further kind ("check my lines") is the same: a line that switches it, like `= letters`, and its own function in `work_out()` of `doc_calc.c`.

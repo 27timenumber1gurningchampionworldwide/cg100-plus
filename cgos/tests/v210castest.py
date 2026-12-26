@@ -32,6 +32,7 @@ if not os.path.exists(SIMG):
     sys.exit(1)
 sys.path.append(os.path.expanduser('~/dev/cg100/venv/lib/python3.12/site-packages'))     # (SymPy, where the system's Python has none)
 import mpmath as mp
+import scratch
 from sciplay import LET
 import sympy as sp
 
@@ -166,7 +167,7 @@ SUMS = {'Algebra': [
     ("desolve(y''+4y=0,x,y)", DE, (lambda f: f.diff(x, 2) + 4 * f, 2)), ("desolve([y''+4y=0,y(0)=1,y'(0)=0],x,y)", V, sp.cos(2 * x)), ("desolve(y''-3y'+2y=exp(x),x,y)", DE, (lambda f: f.diff(x, 2) - 3 * f.diff(x) + 2 * f - sp.exp(x), 2)),
     ("desolve(y'=ky,t,y)", DE, (lambda f: f.diff(t) - k * f, 1)), ("desolve(y'=x/y,x,y)", DE, (lambda f: f.diff(x) - x / f, 1)), ("desolve(y'=y^2,x,y)", DE, (lambda f: f.diff(x) - f**2, 1)),
     ("desolve([y'=y(1-y),y(0)=1/2],x,y)", V, 1 / (1 + sp.exp(-x))), ("desolve(xy'+y=x^2,x,y)", DE, (lambda f: x * f.diff(x) + f - x**2, 1)), ("desolve(y''+2y'+5y=sin(x),x,y)", DE, (lambda f: f.diff(x, 2) + 2 * f.diff(x) + 5 * f - sp.sin(x), 2)),
-    ("desolve(y''+2y'+y=0,x,y)", DE, (lambda f: f.diff(x, 2) + 2 * f.diff(x) + f, 2)), ("desolve(y'+y=x)", DE, (lambda f: f.diff(x) + f - x, 1)), ("desolve(y'''=y,x,y)", DE, (lambda f: f.diff(x, 3) - f, 3)),
+    ("desolve(y''+2y'+y=0,x,y)", DE, (lambda f: f.diff(x, 2) + 2 * f.diff(x) + f, 2)), ("desolve(y'+y=x)", DE, (lambda f: f.diff(x) + f - x, 1)), ("desolve(y'=2y,y)", DE, (lambda f: f.diff(x) - 2 * f, 1)), ("desolve(y'''=y,x,y)", DE, (lambda f: f.diff(x, 3) - f, 3)),
     ('rsolve(u(n+1)=3u(n)+n,u(n),u(0)=1)', V, (5 * 3**n - 2 * n - 1) / 4), ('rsolve(u(n+1)=2u(n),u(n),u(0)=3)', V, 3 * 2**n)],
   'Transforms': [
     ('laplace(t^2exp(-at),t,s)', V, 2 / (s + a)**3), ('laplace(sin(at),t,s)', V, a / (s**2 + a**2)), ('laplace(sqrt(t),t,s)', V, sp.sqrt(pi) / 2 / s**sp.Rational(3, 2)), ('laplace(Heaviside(t-2),t,s)', V, sp.exp(-2 * s) / s), ('laplace(1,t,s)', V, 1 / s), ('laplace(exp(12t),t,s)', V, 1 / (s - 12)), ('laplace(t^5,t,s)', V, 120 / s**6), ('laplace(exp(2t)cos(5t),t,s)', V, (s - 2) / ((s - 2)**2 + 25)), ('laplace(cosh(3t),t,s)', V, s / (s**2 - 9)),
@@ -525,6 +526,8 @@ def screens():
     check('FORMAT: the decimal of a line', '0.333333' in s_[-1], s_[-1])
     s_, _ = keys(CAS + 'OK 1 FRAC 3 EXE UP FORMAT FORMAT', store())
     check('... and back', '0.333333' not in s_[-1], s_[-1])
+    s_, _ = keys(CAS + 'OK DOWN OK', store(CAS='= letters\n= eigenvalues([[2,1],[1,2]])\n= factor(x^3-A^3)\n'))
+    check('ax, not xa', re.search(r'\\x90\\xe5\\xc2\+a\\x90\+a', s_[-1]), s_[-1])
     one = store(CAS='= letters\n= integrate(x*exp(x),x)\n')
     s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS DOWN OK', one)
     check('TOOLS: Show Working', 'Working' in s_[-1] and len(re.findall('^MATH', s_[-1], re.M)) >= 2, s_[-1])
