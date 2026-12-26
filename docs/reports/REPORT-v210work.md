@@ -88,7 +88,8 @@ fractions as (a)÷(b).
 
 ## Size
 
-CGOS.g3a is about 1,945,000 bytes (the limit is 2,097,152). The steps and the reasons are in CGMATHS.CGP.
+CGOS.g3a is 1,989,340 bytes with main merged (the limit is 2,097,152). The steps and the reasons are in CGMATHS.CGP, 920,200 bytes. All
+files together are 28,468 bytes over `sizes.txt`, inside the 1 % it allows, so it was not written again.
 
 ## Merging later
 
