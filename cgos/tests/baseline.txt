@@ -211,8 +211,8 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 281 281
-partsgiactest 191 191
+partstest 296 296
+partsgiactest 206 206
 noparttest 96 96
 v200cstest 1933 1933
 latecalltest 19 19
@@ -263,12 +263,12 @@ v200charstest 134 134
 critgraphfixtest 572 572
 v200selftest 417 417
 v200selftestemu 94 94
-v200fonttest 169 169
+v200fonttest 189 189
 v200eqfasttest 310 310
 v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
 v200readingtest 1209 1209
-v200langtexttest 141 141
+v200langtexttest 161 161
 v200onbtest 385 385
 v200pridetest 297 297
 v200subjsearchtest 287 287

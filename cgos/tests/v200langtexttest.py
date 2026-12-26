@@ -13,10 +13,12 @@
 8. what a few common keys cost in the languages;
 9. HOME's Question cell is named in the language; the tour's rows keep an e with a grave (its second byte is a tab's).
 10. a word that is another one in Casio's table ("Weight" an atomic mass, "Period" a full stop) in the sciences and Graph; the words in a
-   Working's symbols ("c(stock)"); no text put together from a translated half and an English one.
+   Working's symbols ("c(stock)"); no text put together from a translated half and an English one;
+11. the search inside a subject, the line it finds in a page, and Contributors.
 Prints 'passed N of M'."""
-import collections, os, re, subprocess, sys, tempfile
+import collections, io, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
+from PIL import Image
 import scratch
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -238,4 +240,14 @@ for l in LANGS:
         t = P.readable(x)
         if t != en and set(re.findall('[A-Za-z]+', t)) & ENG & set(re.findall('[A-Za-z]+', en)) - ({'of'} if l == 'nl' else set()): bad.append((en, t))
     check('%s: nothing half in English' % l, bad)
+
+# 11. the search inside a subject, a line found in its pages, Contributors
+kt = lambda w: ' '.join(KEY[c] for c in w)
+words("a subject's own search, nothing found", 'CATALOG ' + kt('ZZZ'), (('Chercher partout',), ('Buscar en todo',), ('Pesquisar em tudo',), ('Cerca ovunque',), ('Overal zoeken',)), SIM_APP='biology')
+words("a line of a subject's page", 'CATALOG ' + kt('POLYMORPHISM'), (('Programmation, objets',), ('Polimorfismo',), ('Polimorfismo',), ('Polimorfismo',), ('Polymorfie',)), SIM_APP='computing')
+for l in LANGS:
+    got = TEXT(run('CATALOG ' + kt('CACHE'), SIM_APP='computing', SIM_LANG=l, SIM_TEXTLOG='1')[1])
+    check('%s: the line found is not in English' % l, any('recent data' in t or 'more ' in t for t in got) and got)
+    png = [Image.open(io.BytesIO(run('TAN DOWN OK TOOLS DOWN DOWN EXE', SIM_LANG=l)[0])).convert('L').crop((380, 48, 384, 216)).getextrema()]
+    check('%s: Contributors ends inside the screen' % l, png[0][0] < 200 and png)
 print('passed %d of %d' % (passed, total))

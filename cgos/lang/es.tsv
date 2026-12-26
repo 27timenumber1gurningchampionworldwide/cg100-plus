@@ -395,6 +395,7 @@
 %d:Line	%d:Línea
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, así que las raíces son:
 %s  Question	%s  Ejercicio
+%s  Topic	%s  Tema
 %s %d: all small, so about as many as expected.	%s %d: todas pequeñas, así que más o menos lo esperado.
 %s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: la mayor en %s %d, %s. Menos de lo esperado ahí (%s, no %s).
 %s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: la mayor en %s %d, %s. Más de lo esperado ahí (%s, no %s).
@@ -2021,6 +2022,7 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG y la lista
 >1, not possible	>1, imposible
 ? Find this	? Hallar esto
+[CATALOG]: Search	[CATALOG]: Buscar
 A (reactant)	A (reactivo)
 A 0 for each: %s	Un 0 para cada uno: %s
 A 1 in 10 (tenfold) dilution is 10, a half (doubling) dilution is 2	Una dilución 1 en 10 es 10, una a la mitad es 2
@@ -3958,6 +3960,7 @@ Between, sold for	Entre, venta
 Between: 0 or more, a then b	Entre: 0 o más, a y luego b
 Between: or all the rest	Entre: o todo el resto
 Beyond 3σ, so Normal may not be suitable	Más allá de 3σ, así que la normal puede no ser adecuada
+Bi Dark	Bi oscuro
 Bias	Sesgo
 Biased or not	Sesgado o no
 Big Data, Ethics	Big Data, ética
@@ -4263,6 +4266,7 @@ CPU awake: no data yet	CPU activa: aún sin datos
 CR (return)	CR (retorno)
 CR: none	RC: ninguna
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: crear, leer, actualizar, borrar son INSERT, SELECT, UPDATE, DELETE en SQL y POST, GET, PUT, DELETE en HTTP (REST: cada recurso tiene su URL, y la petición va a esa URL). El servidor responde con JSON o XML
+CS	Inf.
 C\tco-interior angles add up to 180°	C\tángulos conjugados: suman 180°
 Caesar Cipher	Cifrado César
 Caesar: only 25 keys, so try them all. Any substitution cipher: a letter always turns into the same letter, so how often each one comes gives it away (frequency analysis)	César: solo 25 claves, así que pruébelas todas. Cualquier cifrado por sustitución: una letra siempre da la misma letra, así que su frecuencia la delata (análisis de frecuencias)
@@ -5006,6 +5010,7 @@ Continuous pdf E, Var	Densidad continua: E, Var
 Contribution (O-E)²/E	Contribución (O-E)²/E
 Contributions	Contribuciones
 Contributions (O-E)²÷E	Contribuciones (O-E)²÷E
+Contributors	Colaboradores
 Control unit: fetches and decodes instructions, sends the signals that carry them out in order. ALU: sums, comparisons, logic. Clock: a signal that keeps everything in step	Unidad de control: capta y decodifica instrucciones, envía las señales que las ejecutan en orden. ALU: cuentas, comparaciones, lógica. Reloj: una señal que lo mantiene todo sincronizado
 Control's reading	Lectura del control
 Convergent (to %s)	Convergente (a %s)
@@ -9488,6 +9493,8 @@ Lens Equation	Ecuación de la lente
 Lens Equation (list)	Ec. de la lente
 Lens to image	De la lente a la imagen
 Lens to object	De la lente al objeto
+Lesbian	Lesbiana
+Lesbian Dark	Lesbiana oscuro
 Less Than (<)	Menor que (<)
 Less heat is given out than expected: the real one is more stable	Se libera menos calor del esperado: el real es más estable
 Less mass or more volume: the density is less	Menos masa o más volumen: la densidad es menor
@@ -9851,6 +9858,7 @@ Magnitude 6 or less: the naked eye can see it	Magnitud 6 o menos: se ve a simple
 Magnitude over 6: too dim for the naked eye	Magnitud más de 6: demasiado débil a simple vista
 Magnitude, Distance	Magnitud, distancia
 Magnitude, Unit Vector	Módulo, vec. unitario
+Maintainer	Responsable del proyecto
 Majority Vote	Voto por mayoría
 Make %s the subject:	Despejar %s:
 Make it the subject	Despejarla
@@ -11108,6 +11116,8 @@ Node limits: no such node	Límites: no hay tal nodo
 Node to next node	De un nodo al siguiente
 Node to node is half a wavelength	De nodo a nodo hay media longitud de onda
 Non-metal ions in it	Iones no metálicos en ella
+Nonbinary	No binario
+Nonbinary Dark	No binario oscuro
 None	Ninguno
 None are within 0.10 cm³ of each other	Ninguno está a 0.10 cm³ o menos de otro
 None empty: %s	Ninguno vacío: %s
@@ -12785,6 +12795,8 @@ Price of one	Precio de uno
 Price when new	Precio nuevo
 Price with interest	Precio con interés
 Prices may go up or down for another reason (inflation, demand)	Los precios pueden subir o bajar por otro motivo (inflación, demanda)
+Pride	Orgullo
+Pride Dark	Orgullo oscuro
 Prim: each time the %s arc from a joined node to a new one	Prim: cada vez la arista %s de un nodo unido a uno nuevo
 Prim: from a node	Prim: desde un nodo
 Primary	Primario
@@ -13025,6 +13037,7 @@ Pythagoras in the base	Pitágoras en la base
 Pythagoras in the side face	Pitágoras en la cara lateral
 Pythagoras in the upright triangle	Pitágoras en el triángulo vertical
 Pythagoras, half the base	Pitágoras, la mitad de la base
+Python 1.29, file tools	Python 1.29, archivos
 P④T③MP = D, the λs in the same order	P④T③MP = D, los λ en el mismo orden
 P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, así que P\xe5\xca es P④T③: filas y columnas intercambiadas
 Q Column	Columna Q
@@ -13837,6 +13850,7 @@ Screen Receiver: waiting	Screen Receiver: esperando
 Scroll: use the arrows	Desplazar: use las flechas
 Search a List	Buscar en una lista
 Search a List (list)	Buscar en lista
+Search everywhere	Buscar en todo
 Search my files for %s	Buscar %s en mis archivos
 Search my files for this	Buscar esto en mis archivos
 Searched 0 to 2π: for more use From, To	Buscado de 0 a 2π: para más, Desde y Hasta
@@ -13950,6 +13964,7 @@ Series of sinh u	Serie de sinh u
 Series of tan¹ u	Serie de tan¹ u
 Series resistor R	Resistencia en serie R
 Series: Known Results	Series: resultados conocidos
+Server boost, early testing	Boost, primeras pruebas
 Set 1	Grupo 1
 Set 2	Grupo 2
 Set 2 is empty	El grupo 2 está vacío
@@ -14122,6 +14137,7 @@ Simpson: differences	Simpson: diferencias
 Simulation	Simulación
 Simulation data is cleared	Se borran los datos de la simulación
 Simulation data is cleared\nContinue?	Se borran los datos de la simulación\n¿Continuar?
+Simulator	Simulador
 Simultaneous (Curves)	Sistema (curvas)
 Simultaneous (Curves)  Equation	Sistema (curvas)  Ecuación
 Simultaneous Curves	Curvas simultáneas
@@ -14814,6 +14830,7 @@ Style	Estilo
 Subgroups	Subgrupos
 Subject	Asignatura
 Subjects answered	Asignaturas elegidas
+Subjects, GCSE, statistics	GCSE, ciencias, estadística
 Subnet mask %s:	Máscara de subred %s:
 Substitute	Sustituir
 Substituting gives a value	Al sustituir se obtiene un valor
@@ -14904,7 +14921,6 @@ Support 2	Apoyo 2
 Support 2 at	Apoyo 2 en
 Support 2 from right	Apoyo 2 desde la derecha
 Support 2 is the one on the right	El apoyo 2 es el de la derecha
-Supporters	Colaboradores
 Surface	Superficie
 Surface Area: Volume	Superficie: volumen
 Surface area	Superficie
@@ -15167,7 +15183,7 @@ Text Is	El texto es
 Text Size	Tamaño del texto
 Text not saved	Texto no guardado
 Text: at most 24 characters	Texto: como máximo 24 caracteres
-Thank you for boosting Casio Unlocked	Gracias por apoyar a Casio Unlocked
+Thanks to	Gracias a
 That amount	Esa cantidad
 That angle does not solve it\n(degrees: SETTINGS)	Ese ángulo no la cumple\n(grados: SETTINGS)
 That angle does not solve it\n(radians: SETTINGS)	Ese ángulo no la cumple\n(radianes: SETTINGS)
@@ -16510,6 +16526,7 @@ Their sum	Su suma
 Their values at the start	Sus valores al inicio
 Their volume	Su volumen
 Theme	Tema
+Theme > LGBTQ+	Tema > LGBTQ+
 Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Tema > Tema nuevo: sus propios colores. TOOLS allí edita o copia un tema, o explica cómo compartirlo como archivo
 Theme Files	Archivos de temas
 Theme Name	Nombre del tema
@@ -21592,6 +21609,7 @@ total cells	células en total
 total length	longitud total
 total mass	masa total
 total volume	volumen total
+Trans Dark	Trans oscuro
 transferred	transferida
 translation of ⑥0 down (y - ⑥0)	traslación de ⑥0 hacia abajo (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	traslación de ⑥0 a la izquierda (x - ⑥0)
@@ -21626,6 +21644,7 @@ two's complement	complemento a dos
 type 1	tipo 1
 type 2	tipo 2
 type a name or a word	escriba una palabra
+type a word	escriba una palabra
 type error	tipo de error
 type i	tipo i
 type ii	tipo ii

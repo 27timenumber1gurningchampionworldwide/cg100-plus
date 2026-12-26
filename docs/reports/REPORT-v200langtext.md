@@ -27,7 +27,7 @@ HOME and the welcome tour. In all pictures: Français, Español, Português, Ita
 
 - Sources: `cgos/lang/`. One word per idea in each language: `GLOSSARY.md`.
 - British exam content stays English, with one line on the page that says so: the formula booklets, Must Know, the Large Data Set, the names AQA and Edexcel, and the English words Solve a Question looks for.
-- Decimal point, key names, "My files" and theme names stay as they are.
+- Decimal point, key names, "My files" and themes named after people or products (Femboy, Gay, Trans, Solarized) stay as they are; the other themes are translated.
 
 ![](../shots/v200langtext/solve.png)
 ![](../shots/v200langtext/subjects.png)
@@ -35,6 +35,9 @@ HOME and the welcome tour. In all pictures: Français, Español, Português, Ita
 
 **Checked:** `v200langtest` fails if a text of the sources has no translation. `v200langtexttest` fills every pattern with numbers and finds each number again in the translation, compares the conclusions a student copies word for word, and searches with
 20 words such as "dérivée" and "steekproef".
+
+**After the last merges:** the search inside a subject, the LGBTQ+ themes and Version > TOOLS > Contributors came from main and are translated too. A line found inside a page was shown in English under its translated name; it is shown as the page has it now.
+**Still open:** the words inside those pages are searched in English only. "cache" finds the page in every language, "polimorfismo" does not. Names, topics and the listed key words are found in the language.
 
 ### Which source settled what
 
@@ -64,7 +67,7 @@ HOME and the welcome tour. In all pictures: Français, Español, Português, Ita
 ![](../shots/v200langtext/oled.png)
 ![](../shots/v200langtext/tour.png)
 
-**Checked:** the new suite `v200langtexttest` (141 checks) goes through every form, search row, list name, tour row, part of Help and row of System > CG100+ for both boards, and through every third route of crashhunt's (half of them in Full Screen) in all five languages. It fails on text that
+**Checked:** the new suite `v200langtexttest` (161 checks) goes through every form, search row, list name, tour row, part of Help and row of System > CG100+ for both boards, and through every third route of crashhunt's (half of them in Full Screen) in all five languages. It fails on text that
 is cut or over other text, a missing character, or an English line. Before the end I also ran the overlap check over all the routes, in the normal frame and in Full Screen: only long pages that go on below the edge, as in English.
 Themes change colours, not places, so OLED was looked at in pictures and not measured.
 
@@ -134,7 +137,7 @@ Fixed: "stretch" was two words in Spanish and Portuguese; Italian spoke to the r
 
 ## Notes
 
-- Inbox: no notes came.
+- Inbox: two notes, both followed. Contributors is translated and the old Supporters texts are gone. `v200subjsearch` is merged with the four places taken from the worked-out merge.
 - Other repositories: no branches, no changes. The installer has to learn to send `CGLANGxx.CGP`; docs/PARTS-FORMAT.md says how. Its mark is `CGLANG_1`, not the build's set id, so it must not be deleted as "another build's file".
 
 ## The 30 least certain lines of each language

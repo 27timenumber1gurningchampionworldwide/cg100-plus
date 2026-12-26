@@ -548,6 +548,12 @@ Outside: %s-%s = %s
 Outside: 1-%s = %s
 Outside=%s
 OverheatedSyrup
+Bi
+Trans
+bash-zip
+Kin1009
+Criftal
+PointOfPressure
 P - mg sin θ
 P = Fv cos %s = ⑥0×⑥1 cos %s = ⑥2
 P cos α - mg sin θ

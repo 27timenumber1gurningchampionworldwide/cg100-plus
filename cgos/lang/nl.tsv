@@ -385,6 +385,7 @@
 %d:Line	%d:Lijn
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, dus de wortels zijn:
 %s  Question	%s  Opgave
+%s  Topic	%s  Onderwerp
 %s %d: all small, so about as many as expected.	%s %d: allemaal klein, dus ongeveer zoveel als verwacht.
 %s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: grootste in %s %d, %s. Daar minder dan verwacht (%s, niet %s).
 %s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: grootste in %s %d, %s. Daar meer dan verwacht (%s, niet %s).
@@ -1994,6 +1995,7 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, dan de lijst
 >1, not possible	>1, niet mogelijk
 ? Find this	? Dit vinden
+[CATALOG]: Search	[CATALOG]: Zoeken
 A (reactant)	A (beginstof)
 A 0 for each: %s	Een 0 voor elk: %s
 A 1 in 10 (tenfold) dilution is 10, a half (doubling) dilution is 2	Een verdunning 1 op 10 is 10, een halvering is 2
@@ -3920,6 +3922,7 @@ Between, sold for	Verkocht tussen
 Between: 0 or more, a then b	Tussen: 0 of meer, a dan b
 Between: or all the rest	Tussen: of alle andere
 Beyond 3σ, so Normal may not be suitable	Voorbij 3σ, dus normaal is misschien niet geschikt
+Bi Dark	Bi donker
 Bias	Onzuiverheid
 Biased or not	Zuiver of niet
 Big Data, Ethics	Big Data, ethiek
@@ -4221,6 +4224,7 @@ CPU awake %s of the time on	CPU %s van de tijd actief
 CPU awake: no data yet	CPU actief: nog geen gegevens
 CR: none	Kritiek gebied: geen
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: maken, lezen, wijzigen, wissen zijn INSERT, SELECT, UPDATE, DELETE in SQL en POST, GET, PUT, DELETE in HTTP (REST: elke bron heeft een eigen URL, en het verzoek gaat naar die URL). De server antwoordt met JSON of XML
+CS	Inf.
 C\tco-interior angles add up to 180°	C\tU-hoeken zijn samen 180°
 Caesar Cipher	Caesarcijfer
 Caesar: only 25 keys, so try them all. Any substitution cipher: a letter always turns into the same letter, so how often each one comes gives it away (frequency analysis)	Caesar: maar 25 sleutels, dus probeer ze alle. Elke substitutie: een letter wordt altijd dezelfde letter, dus hoe vaak die voorkomt verraadt het (frequentieanalyse)
@@ -4960,6 +4964,7 @@ Continuous pdf E, Var	Continue dichtheid: E, Var
 Contribution (O-E)²/E	Bijdrage (O-E)²/E
 Contributions	Bijdragen
 Contributions (O-E)²÷E	Bijdragen (O-E)²÷E
+Contributors	Bijdragers
 Control unit: fetches and decodes instructions, sends the signals that carry them out in order. ALU: sums, comparisons, logic. Clock: a signal that keeps everything in step	Besturingseenheid: haalt instructies op en decodeert ze, stuurt de signalen die ze op volgorde uitvoeren. ALU: sommen, vergelijkingen, logica. Klok: een signaal dat alles in de maat houdt
 Control's reading	Aflezing van de controle
 Convergent (to %s)	Convergent (naar %s)
@@ -9423,6 +9428,8 @@ Lens Equation	Lenzenformule
 Lens Equation (list)	Lenzenformule
 Lens to image	Lens tot beeld
 Lens to object	Lens tot voorwerp
+Lesbian	Lesbisch
+Lesbian Dark	Lesbisch donker
 Less Than (<)	Kleiner dan (<)
 Less heat is given out than expected: the real one is more stable	Er komt minder warmte vrij dan verwacht: het echte is stabieler
 Less mass or more volume: the density is less	Minder massa of meer volume: de dichtheid is lager
@@ -9783,6 +9790,7 @@ Magnitude 6 or less: the naked eye can see it	Magnitude 6 of minder: met het blo
 Magnitude over 6: too dim for the naked eye	Magnitude boven 6: te zwak voor het blote oog
 Magnitude, Distance	Magnitude, afstand
 Magnitude, Unit Vector	Lengte, eenheidsvect.
+Maintainer	Projectbeheerder
 Majority Vote	Meerderheidsstem
 Make %s the subject:	Maak %s vrij:
 Make it the subject	Maak die vrij
@@ -11025,6 +11033,8 @@ Node limits: no such node	Knooplimieten: geen zo'n knoop
 Node to next node	Van knoop tot knoop
 Node to node is half a wavelength	Van knoop tot knoop is een halve golflengte
 Non-metal ions in it	Niet-metaalionen erin
+Nonbinary	Non-binair
+Nonbinary Dark	Non-binair donker
 None	Geen
 None are within 0.10 cm³ of each other	Geen twee liggen binnen 0.10 cm³ van elkaar
 None empty: %s	Geen leeg: %s
@@ -12702,6 +12712,8 @@ Price of one	Prijs per stuk
 Price when new	Nieuwprijs
 Price with interest	Prijs met rente
 Prices may go up or down for another reason (inflation, demand)	Prijzen kunnen door iets anders stijgen of dalen (inflatie, vraag)
+Pride	Pride
+Pride Dark	Pride donker
 Prim: each time the %s arc from a joined node to a new one	Prim: telkens de %s kant van een verbonden knoop naar een nieuwe
 Prim: from a node	Prim: vanaf een knoop
 Primary	Primair
@@ -12936,6 +12948,7 @@ Pythagoras in the base	Pythagoras in het grondvlak
 Pythagoras in the side face	Pythagoras in het zijvlak
 Pythagoras in the upright triangle	Pythagoras in de staande driehoek
 Pythagoras, half the base	Pythagoras, halve basis
+Python 1.29, file tools	Python 1.29, bestandsbeheer
 P④T③MP = D, the λs in the same order	P④T③MP = D, de λ's in dezelfde volgorde
 P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, dus P\xe5\xca is P④T③: rijen en kolommen verwisseld
 Q Column	Kolom Q
@@ -13738,6 +13751,7 @@ Screen Receiver: waiting	Screen Receiver: wacht
 Scroll: use the arrows	Scrollen: met de pijlen
 Search a List	In een lijst zoeken
 Search a List (list)	Zoeken in lijst
+Search everywhere	Overal zoeken
 Search my files for %s	%s zoeken in mijn bestanden
 Search my files for this	Dit zoeken in mijn bestanden
 Searched 0 to 2π: for more use From, To	Gezocht van 0 tot 2π: voor meer Van, Tot
@@ -13852,6 +13866,7 @@ Series of sinh u	Reeks van sinh u
 Series of tan¹ u	Reeks van tan¹ u
 Series resistor R	Serieweerstand R
 Series: Known Results	Reeksen: bekende resultaten
+Server boost, early testing	Serverboost, eerste tests
 Set 1	Reeks 1
 Set 2	Reeks 2
 Set 2 is empty	Reeks 2 is leeg
@@ -14024,6 +14039,7 @@ Simpson: differences	Simpson: verschillen
 Simulation	Simulatie
 Simulation data is cleared	De simulatiegegevens worden gewist
 Simulation data is cleared\nContinue?	De simulatiegegevens worden gewist\nDoorgaan?
+Simulator	Simulator
 Simultaneous (Curves)	Stelsel (krommen)
 Simultaneous (Curves)  Equation	Stelsel (krommen)  Vergelijking
 Simultaneous Curves	Snijdende krommen
@@ -14712,6 +14728,7 @@ Style	Stijl
 Subgroups	Ondergroepen
 Subject	Vak
 Subjects answered	Vakken gekozen
+Subjects, GCSE, statistics	Vakken, GCSE, statistiek
 Subnet mask %s:	Subnetmasker %s:
 Substitute	Vul in
 Substituting gives a value	Invullen geeft een waarde
@@ -15051,7 +15068,7 @@ Text Is	Tekst is
 Text Size	Tekstgrootte
 Text not saved	Tekst niet opgeslagen
 Text: at most 24 characters	Tekst: hoogstens 24 tekens
-Thank you for boosting Casio Unlocked	Bedankt voor het boosten
+Thanks to	Met dank aan
 That amount	Die hoeveelheid
 That angle does not solve it\n(degrees: SETTINGS)	Die hoek voldoet niet\n(graden: SETTINGS)
 That angle does not solve it\n(radians: SETTINGS)	Die hoek voldoet niet\n(radialen: SETTINGS)
@@ -16394,6 +16411,7 @@ Their sum	Hun som
 Their values at the start	Hun waarden aan het begin
 Their volume	Volume ervan
 Theme	Thema
+Theme > LGBTQ+	Thema > LGBTQ+
 Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Thema > Nieuw thema: uw eigen kleuren. TOOLS bewerkt of kopieert daar een thema, of zegt hoe u het als bestand deelt
 Theme Files	Themabestanden
 Theme Name	Themanaam
@@ -21429,6 +21447,7 @@ total cells	totaal aantal cellen
 total length	totale lengte
 total mass	totale massa
 total volume	totaal volume
+Trans Dark	Trans donker
 transferred	overgedragen
 translation of ⑥0 down (y - ⑥0)	verschuiving ⑥0 omlaag (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	verschuiving ⑥0 naar links (x - ⑥0)
@@ -21459,6 +21478,7 @@ two pieces, asymptotes x=0 and y=0	twee takken, asymptoten x=0 en y=0
 two pieces, asymptotes x=0, y=1 and y=-1	twee takken, asymptoten x=0, y=1 en y=-1
 two variances (F)	twee varianties (F)
 type a name or a word	typ een naam of een woord
+type a word	typ een woord
 type error	type fout
 type its words	typ de woorden ervan
 type one more value	typ nog een waarde

@@ -389,6 +389,7 @@
 %d:Line	%d:Ligne
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, donc les racines sont :
 %s  Question	%s  Exercice
+%s  Topic	%s  Thème
 %s %d: all small, so about as many as expected.	%s %d : toutes petites, donc à peu près autant que prévu.
 %s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d : maximum en %s %d, %s. Moins que prévu ici (%s, pas %s).
 %s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d : maximum en %s %d, %s. Plus que prévu ici (%s, pas %s).
@@ -2005,6 +2006,7 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x| : SHIFT CATALOG, puis la liste
 >1, not possible	>1, impossible
 ? Find this	? À trouver
+[CATALOG]: Search	[CATALOG] : Chercher
 A (reactant)	A (réactif)
 A 0 for each: %s	Un 0 pour chacun : %s
 A 1 in 10 (tenfold) dilution is 10, a half (doubling) dilution is 2	Une dilution au 1/10 vaut 10, une dilution de moitié vaut 2
@@ -3907,6 +3909,7 @@ Between, sold for	Entre, vendu
 Between: 0 or more, a then b	Entre : 0 ou plus, a puis b
 Between: or all the rest	Entre : ou tout le reste
 Beyond 3σ, so Normal may not be suitable	Au-delà de 3σ, donc une loi normale peut ne pas convenir
+Bi Dark	Bi sombre
 Bias	Biais
 Biased or not	Biaisé ou non
 Big Data, Ethics	Big Data, éthique
@@ -4211,6 +4214,7 @@ CPU awake: no data yet	CPU active : pas encore de données
 CR (return)	CR (retour chariot)
 CR: none	RC : aucune
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD : créer, lire, modifier, supprimer sont INSERT, SELECT, UPDATE, DELETE en SQL et POST, GET, PUT, DELETE en HTTP (REST : chaque ressource a son URL, et la requête va à cette URL). Le serveur répond en JSON ou XML
+CS	Info.
 C\tco-interior angles add up to 180°	C\tangles co-intérieurs : somme 180°
 Caesar Cipher	Chiffre de César
 Caesar: only 25 keys, so try them all. Any substitution cipher: a letter always turns into the same letter, so how often each one comes gives it away (frequency analysis)	César : 25 clés seulement, donc essayez-les toutes. Toute substitution : une lettre devient toujours la même lettre, donc la fréquence de chacune la trahit (analyse de fréquences)
@@ -4932,6 +4936,7 @@ Continuity correction: P(X≤a) becomes P(Y<a+0.5), and P(X≥a) becomes P(Y>a-0
 Continuous and the sign changes	Continue et le signe change
 Continuous pdf	Densité (X continue)
 Continuous pdf E, Var	Densité continue : E, Var
+Contributors	Contributeurs
 Control unit: fetches and decodes instructions, sends the signals that carry them out in order. ALU: sums, comparisons, logic. Clock: a signal that keeps everything in step	Unité de contrôle : charge et décode les instructions, envoie les signaux qui les exécutent dans l'ordre. UAL (ALU) : calculs, comparaisons, logique. Horloge : un signal qui synchronise le tout
 Control's reading	Lecture du témoin
 Convergent (to %s)	Convergente (vers %s)
@@ -9384,6 +9389,8 @@ Lens Equation	Relation de conjugaison
 Lens Equation (list)	Conjugaison
 Lens to image	De la lentille à l'image
 Lens to object	De la lentille à l'objet
+Lesbian	Lesbienne
+Lesbian Dark	Lesbienne sombre
 Less Than (<)	Inférieur à (<)
 Less heat is given out than expected: the real one is more stable	Moins de chaleur dégagée que prévu : le vrai est plus stable
 Less mass or more volume: the density is less	Moins de masse ou plus de volume : la masse volumique baisse
@@ -9744,6 +9751,7 @@ Magnitude 6 or less: the naked eye can see it	Magnitude 6 ou moins : visible à 
 Magnitude over 6: too dim for the naked eye	Magnitude supérieure à 6 : trop faible pour l'œil nu
 Magnitude, Distance	Magnitude, distance
 Magnitude, Unit Vector	Norme, vect. unitaire
+Maintainer	Responsable du projet
 Majority Vote	Vote majoritaire
 Make %s the subject:	Isoler %s :
 Make it the subject	L'isoler
@@ -10987,6 +10995,8 @@ Node limits: no such node	Limites : pas un tel sommet
 Node to next node	D'un nœud au suivant
 Node to node is half a wavelength	D'un nœud à l'autre : une demi-longueur d'onde
 Non-metal ions in it	Ions non-métal dedans
+Nonbinary	Non binaire
+Nonbinary Dark	Non binaire sombre
 None	Aucun
 None are within 0.10 cm³ of each other	Aucun n'est à 0.10 cm³ près d'un autre
 None empty: %s	Aucun vide : %s
@@ -12644,6 +12654,8 @@ Price of one	Prix d'un seul
 Price when new	Prix à neuf
 Price with interest	Prix avec intérêts
 Prices may go up or down for another reason (inflation, demand)	Les prix peuvent monter ou baisser pour une autre raison (inflation, demande)
+Pride	Fierté
+Pride Dark	Fierté sombre
 Prim: each time the %s arc from a joined node to a new one	Prim : à chaque fois l'arête %s d'un sommet relié à un nouveau
 Prim: from a node	Prim : depuis un sommet
 Primary	Primaire
@@ -12878,6 +12890,7 @@ Pythagoras in the base	Pythagore dans la base
 Pythagoras in the side face	Pythagore dans la face latérale
 Pythagoras in the upright triangle	Pythagore dans le triangle vertical
 Pythagoras, half the base	Pythagore, moitié de la base
+Python 1.29, file tools	Python 1.29, fichiers
 P④T③MP = D, the λs in the same order	P④T③MP = D, les λ dans le même ordre
 P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, donc P\xe5\xca est P④T③ : lignes et colonnes échangées
 Q Column	Colonne Q
@@ -13686,6 +13699,7 @@ Screen Receiver: waiting	Screen Receiver : en attente
 Scroll: use the arrows	Défiler : avec les flèches
 Search a List	Chercher dans une liste
 Search a List (list)	Chercher (liste)
+Search everywhere	Chercher partout
 Search my files for %s	Chercher %s dans mes fichiers
 Search my files for this	Chercher ceci dans mes fichiers
 Searched 0 to 2π: for more use From, To	Cherché de 0 à 2π : pour plus, De et À
@@ -13800,6 +13814,7 @@ Series of sinh u	Série de sinh u
 Series of tan¹ u	Série de tan¹ u
 Series resistor R	Résistance en série R
 Series: Known Results	Séries : résultats connus
+Server boost, early testing	Boost, premiers tests
 Set 1	Série 1
 Set 2	Série 2
 Set 2 is empty	La série 2 est vide
@@ -13971,6 +13986,7 @@ Simpson, Mid-ordinate	Simpson, point milieu
 Simpson: differences	Simpson : écarts
 Simulation data is cleared	Les données de simulation sont effacées
 Simulation data is cleared\nContinue?	Les données de simulation sont effacées\nContinuer ?
+Simulator	Simulateur
 Simultaneous (Curves)	Système (courbes)
 Simultaneous (Curves)  Equation	Système (courbes)  Équations
 Simultaneous Curves	Courbes simultanées
@@ -14660,6 +14676,7 @@ Student's t-test (unpaired)	Test t de Student (non apparié)
 Subgroups	Sous-groupes
 Subject	Matière
 Subjects answered	Matières choisies
+Subjects, GCSE, statistics	Matières, GCSE, stats
 Subnet mask %s:	Masque de sous-réseau %s :
 Substitute	Remplacer
 Substituting gives a value	En remplaçant, on obtient une valeur
@@ -14749,7 +14766,6 @@ Support 2	Appui 2
 Support 2 at	Appui 2 à
 Support 2 from right	Appui 2 depuis la droite
 Support 2 is the one on the right	L'appui 2 est celui de droite
-Supporters	Soutiens
 Surface Area: Volume	Surface : volume
 Surface area	Surface
 Surface area about x-axis	Aire autour de x
@@ -15008,7 +15024,7 @@ Text Is	Le texte est
 Text Size	Taille du texte
 Text not saved	Texte non enregistré
 Text: at most 24 characters	Texte : au plus 24 caractères
-Thank you for boosting Casio Unlocked	Merci de booster Casio Unlocked
+Thanks to	Merci à
 That amount	Cette quantité
 That angle does not solve it\n(degrees: SETTINGS)	Cet angle ne la vérifie pas\n(degrés : SETTINGS)
 That angle does not solve it\n(radians: SETTINGS)	Cet angle ne la vérifie pas\n(radians : SETTINGS)
@@ -16351,6 +16367,7 @@ Their sum	Leur somme
 Their values at the start	Leurs valeurs au départ
 Their volume	Leur volume
 Theme	Thème
+Theme > LGBTQ+	Thème > LGBTQ+
 Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file	Thème > Nouveau thème : vos propres couleurs. TOOLS y modifie ou copie un thème, ou dit comment le partager en fichier
 Theme Files	Fichiers de thèmes
 Theme Name	Nom du thème
@@ -21384,6 +21401,7 @@ total cells	total des cellules
 total length	longueur totale
 total mass	masse totale
 total volume	volume total
+Trans Dark	Trans sombre
 transferred	transféré
 translation of ⑥0 down (y - ⑥0)	translation de ⑥0 vers le bas (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	translation de ⑥0 vers la gauche (x - ⑥0)
@@ -21415,6 +21433,7 @@ two pieces, asymptotes x=0, y=1 and y=-1	deux branches, asymptotes x=0, y=1 et y
 two variances (F)	deux variances (F)
 two's complement	complément à deux
 type a name or a word	taper un nom ou un mot
+type a word	taper un mot
 type error	type d'erreur
 type its words	taper ses mots
 type one more value	tapez une valeur de plus
