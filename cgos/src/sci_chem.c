@@ -13,9 +13,20 @@
 /* The data sheet (sci.h, HOW TO ADD A BOARD). First value: AQA's Data Booklet (7405) and the values its papers print; a board that has another gets
    a line of its own under it, with the sheet and the page. Its Ar: K_AR(29), only the elements that differ (sci_mr.c has AQA's) */
 enum { K_R = 1, K_L, K_VM, K_KW, K_SHC, K_h, K_c };
+#define FOR_TWO FOR_EDX FOR_OCR
+#define ON_TWO (ON_EDX | ON_OCR)
 static sci_const_t const consts[] = {
     { K_R, 0, 8.31 }, { K_L, 0, 6.022e23 }, { K_VM, 0, 24 },               /* (dm3 of a gas at room temperature) */
-    { K_KW, 0, 1e-14 }, { K_SHC, 0, 4.18 }, { K_h, 0, 6.63e-34 }, { K_c, 0, 3e8 }, { 0 } };
+    { K_KW, 0, 1e-14 }, { K_SHC, 0, 4.18 }, { K_h, 0, 6.63e-34 }, { K_c, 0, 3e8 },
+    /* Edexcel 9CH0: Data Booklet, issue 2 (summer 2017), p1 (its R, molar volume and Kw are AQA's); water 4.18: specification, issue 3, p94.
+       OCR A H432: Data Sheet for Chemistry A (2020), p2 (its molar volume, Kw and 4.18 are AQA's) */
+    { K_L, ON_TWO, 6.02e23 }, { K_R, ON_OCR, 8.314 },
+    /* The periodic tables, read from the pages' pictures: Edexcel's booklet p6 (whole numbers from Ce on; [98] ... the longest-lived isotope),
+       OCR's sheet p4 (it prints none for Tc, Po to Ac, Pa and from Np on: AQA's stay) */
+    { K_AR(42), ON_TWO, 95.9 }, { K_AR(43), ON_EDX, 98 }, { K_AR(58), ON_EDX, 140 }, { K_AR(59), ON_EDX, 141 }, { K_AR(60), ON_EDX, 144 },
+    { K_AR(61), ON_EDX, 147 }, { K_AR(61), ON_OCR, 144.9 }, { K_AR(62), ON_EDX, 150 }, { K_AR(64), ON_EDX, 157 }, { K_AR(64), ON_OCR, 157.2 },
+    { K_AR(65), ON_EDX, 159 }, { K_AR(66), ON_EDX, 163 }, { K_AR(67), ON_EDX, 165 }, { K_AR(68), ON_EDX, 167 }, { K_AR(69), ON_EDX, 169 },
+    { K_AR(92), ON_OCR, 238.1 }, { K_AR(94), ON_EDX, 242 }, { 0 } };
 #define RATIO SF_EXACT | SF_POS | SF_ASK      /* a number of the question's equation */
 #define IONS SF_DEF | SF_EXACT | SF_POS       /* H+ in an acid: starts at 1, and the result says so */
 #define H_ "[H\xe5\xcb]"
@@ -451,8 +462,8 @@ static bool empirical(void)
 /* molecular formula from the empirical one and Mr, or a mass spectrum's peak */
 static sci_field_t const molec_f[] = {
     { 'E', "Empirical formula", "Mr(empirical)", NULL, SF_POS | SF_MR },
-    { 'M', "Mr, or m/z of the peak", "Mr", NULL, SF_POS },
-    { 'I', "The value is", NULL, NULL, 0, .opts = "Mr, or m/z of M\xe5\xcb|m/z of MH\xe5\xcb (electrospray)" },
+    { 'M', "Mr, or m/z of the peak" FOR_TWO "Mr, or m/z of M\xe5\xcb", "Mr", NULL, SF_POS },
+    { 'I', FOR_AQA "The value is", NULL, NULL, 0, .opts = "Mr, or m/z of M\xe5\xcb|m/z of MH\xe5\xcb (electrospray)" },
 };
 static bool molecular(void)
 {
@@ -470,7 +481,7 @@ static bool molecular(void)
     int w = (int)round(t);
     sci_line(SFRAC("%s", "%.1f") "=%s", sci_n(M, -7), sci_mr(&m), sci_n(t, 3));
     if(w < 1 || fabs(t - w) > 0.05 * w) return sci_fail("Mr doesn't fit", "It is not a whole number of empirical formulae");
-    if(fabs(M - w * sci_mr(&m)) > 0.6) sci_check(sci_opt('I') ? "%s is taken as %d" : "%s is taken as %d. If the value is m/z of MH\xe5\xcb, choose it", sci_n(t, 3), w);
+    if(fabs(M - w * sci_mr(&m)) > 0.6) sci_check(sci_opt('I') ? "%s is taken as %d" : "%s is taken as %d. If the value is m/z of MH\xe5\xcb, choose it" FOR_TWO "%s is taken as %d", sci_n(t, 3), w);
     for(int i = 0; i < m.nel; i++) put_formula(f, sizeof f, sci_el(m.z[i]), (int)m.n[i] * w, false);
     sci_pretty(f, p, sizeof p);
     sci_ans_text("Molecular formula", p);
@@ -2642,13 +2653,37 @@ static bool precise(void)
     return found ? true : sci_fail("No formula fits", "Only C, H, N and O are tried; check the Ar used");
 }
 
-static char const *const ir_p[] = { "#Bond\tWavenumber / cm" S_1, "N-H (amines)\t3300-3500", "O-H (alcohols)\t3230-3550", "C-H\t2850-3300",
-    "O-H (acids)\t2500-3000", "C\xe6\xb2N\t2220-2260", "C=O\t1680-1750", "C=C\t1620-1680", "C-O\t1000-1300", "C-C\t750-1100", 0 };
-static char const *const h1_p[] = { "#Type of proton\t\xe6\x43 / ppm", "ROH\t0.5-5.0", "RCH\xe5\xd3\t0.7-1.2", "RNH\xe5\xd2\t1.0-4.5", "R\xe5\xd2" "CH\xe5\xd2\t1.2-1.4", "R\xe5\xd3" "CH\t1.4-1.6",
-    "R-CO-CH (next to C=O)\t2.1-2.6", "R-O-CH (alcohol, ether)\t3.1-3.9", "RCH\xe5\xd2" "Cl or Br\t3.1-4.2", "R-COO-CH (ester)\t3.7-4.1", "RCH=CH (alkene)\t4.5-6.0",
-    "RCHO (aldehyde)\t9.0-10.0", "RCOOH (acid)\t10.0-12.0", 0 };
-static char const *const c13_p[] = { "#Type of carbon\t\xe6\x43 / ppm", "C-C\t5-40", "R-C-Cl or Br\t10-70", "R-CO-C (next to C=O)\t20-50", "R-C-N\t25-60", "C-O (alcohol, ether, ester)\t50-90",
-    "C=C\t90-150", "R-C\xe6\xb2N\t110-125", "Benzene ring\t110-160", "R-CO- (ester or acid)\t160-185", "R-CO- (aldehyde, ketone)\t190-220", 0 };
+/* The spectra tables. AQA: its Data Booklet. Edexcel: its booklet p2 (infrared; the higher number first, as printed) and p3. OCR A: its sheet p2 and p3.
+   Edexcel and OCR draw the NMR ranges as boxes over a scale: the numbers here are the boxes' edges, measured in the pages at 300 dpi ("about") */
+#define A_ FOR_AQA
+#define E_ FOR_EDX
+#define O_ FOR_OCR
+static char const *const ir_p[] = { "#Bond\tWavenumber / cm" S_1, A_ "N-H (amines)\t3300-3500", A_ "O-H (alcohols)\t3230-3550", A_ "C-H\t2850-3300",
+    A_ "O-H (acids)\t2500-3000", A_ "C\xe6\xb2N\t2220-2260", A_ "C=O\t1680-1750", A_ "C=C\t1620-1680", A_ "C-O\t1000-1300", A_ "C-C\t750-1100",
+    E_ "C-H (alkane)\t2962-2853", E_ "C-H (alkene)\t3095-3010", E_ "C-H (alkyne)\t3300", E_ "C-H (arene)\t3030", E_ "C-H (aldehyde)\t2900-2820, 2775-2700",
+    E_ "C-H bending, alkane\t1485-1365", E_ "Arene, 5 H side by side\t750 and 700", E_ "Arene, 4 H side by side\t750", E_ "Arene, 3 H side by side\t780",
+    E_ "Arene, 2 H side by side\t830", E_ "Arene, 1 H by itself\t880", E_ "N-H (amine)\t3500-3300", E_ "N-H (amide)\t3500-3140", E_ "O-H (alcohol, phenol)\t3750-3200",
+    E_ "O-H (carboxylic acid)\t3300-2500", E_ "C=C (alkene)\t1669-1645", E_ "C=C (arene)\t1600, 1580, 1500, 1450", E_ "C=O (aldehyde)\t1740-1720",
+    E_ "C=O (alkyl ketone)\t1720-1700", E_ "C=O (aryl ketone)\t1700-1680", E_ "C=O (alkyl acid)\t1725-1700", E_ "C=O (aryl acid)\t1700-1680",
+    E_ "C=O (acid anhydride)\t1850-1800, 1790-1740", E_ "C=O (acyl chloride)\t1795", E_ "C=O (acyl bromide)\t1810", E_ "C=O (ester)\t1750-1735",
+    E_ "C=O (amide)\t1700-1630", E_ "C\xe6\xb2N\t2260-2215", E_ "C\xe6\xb2" "C\t2260-2100",
+    O_ "C-C\t750-1100", O_ "C-X (Cl, Br, I)\t500-800", O_ "C-F\t1000-1350", O_ "C-O (alcohols, esters, acids)\t1000-1300", O_ "C=C (alkenes)\t1620-1680",
+    O_ "C=O (every kind)\t1630-1820", O_ "C=C (arenes), several\t1450-1650", O_ "C\xe6\xb2N\t2220-2260", O_ "C-H\t2850-3100", O_ "O-H (acids), broad\t2500-3300",
+    O_ "N-H (amines, amides)\t3300-3500", O_ "O-H (alcohols, phenols)\t3200-3600", 0 };
+static char const *const h1_p[] = { "#Type of proton\t\xe6\x43 / ppm" FOR_TWO "#Type of proton\tabout \xe6\x43 / ppm", A_ "ROH\t0.5-5.0", A_ "RCH\xe5\xd3\t0.7-1.2", A_ "RNH\xe5\xd2\t1.0-4.5", A_ "R\xe5\xd2" "CH\xe5\xd2\t1.2-1.4", A_ "R\xe5\xd3" "CH\t1.4-1.6",
+    A_ "R-CO-CH (next to C=O)\t2.1-2.6", A_ "R-O-CH (alcohol, ether)\t3.1-3.9", A_ "RCH\xe5\xd2" "Cl or Br\t3.1-4.2", A_ "R-COO-CH (ester)\t3.7-4.1", A_ "RCH=CH (alkene)\t4.5-6.0",
+    A_ "RCHO (aldehyde)\t9.0-10.0", A_ "RCOOH (acid)\t10.0-12.0",
+    E_ "H-C-C (alkane)\t0-1.7", E_ "C-N-H (amine)\t0.3-2.8", E_ "H-C-C=C (by alkene, arene)\t1.5-2.8", E_ "H-C-C=O\t1.6-2.8", E_ "O-H (alcohol)\t1.9-3.9",
+    E_ "H-C-halogen\t1.9-4.2", E_ "H-C-N (amine, amide)\t2.5-3.5", E_ "H-C-O (alcohol, ether, ester)\t2.9-4.2", E_ "N-H on a benzene ring\t3.1-4.8",
+    E_ "O-H of a phenol\t3.9-7.5", E_ "H-C=C (alkene)\t4.4-6.3", E_ "CON-H (amide)\t5.1-8.8", E_ "H on a benzene ring\t6.5-8.3", E_ "CHO (aldehyde)\t9.0-10.0",
+    E_ "COO-H (acid)\t10.0-12.0", E_ "Propanone\t2.10", E_ "CH\xe5\xd3OH\t3.39", E_ "Ethene\t5.28", E_ "Benzene\t7.27",
+    O_ "HC-R\t0.5-1.9", O_ "HC-(benzene ring)\t2.0-3.0", O_ "HC-C=O\t2.0-3.0", O_ "HC-N\t2.0-3.0", O_ "HC-O\t3.0-4.3", O_ "HC-Cl, HC-Br\t3.0-4.3", O_ "C=CH (alkene)\t4.5-6.0",
+    O_ "H on a benzene ring\t6.2-8.0", O_ "CHO (aldehyde)\t9.0-10.0", O_ "COOH (acid)\t10.1-12.0", O_ "O-H, N-H (broad, not split)\t0.7-12.0", 0 };
+static char const *const c13_p[] = { "#Type of carbon\t\xe6\x43 / ppm" FOR_TWO "#Type of carbon\tabout \xe6\x43 / ppm", A_ "C-C\t5-40", A_ "R-C-Cl or Br\t10-70", A_ "R-CO-C (next to C=O)\t20-50", A_ "R-C-N\t25-60", A_ "C-O (alcohol, ether, ester)\t50-90",
+    A_ "C=C\t90-150", A_ "R-C\xe6\xb2N\t110-125", A_ "Benzene ring\t110-160", A_ "R-CO- (ester or acid)\t160-185", A_ "R-CO- (aldehyde, ketone)\t190-220",
+    E_ "C-C\t4-56", E_ "C-Cl, C-Br\t31-72", E_ "C-N\t36-61", E_ "C-OH\t56-72", E_ "Benzene ring\t109-162", E_ "C=C\t117-142", E_ "C=O (acid, ester, amide)\t165-185",
+    E_ "C=O (aldehyde, ketone)\t195-223",
+    O_ "C-C\t0-50", O_ "C-Cl, C-Br\t20-50", O_ "C-N\t30-70", O_ "C-O\t50-90", O_ "C=C\t110-160", O_ "Benzene ring\t110-160", O_ "C=O (every kind)\t160-220", 0 };
 
 static sci_field_t const no_f[1];
 
@@ -2693,9 +2728,9 @@ static sci_form_t const amount[] = {
 static sci_form_t const atomic[] = {
     SCI_FORM("Relative Atomic Mass", "relative atomic mass isotope isotopes isotopic abundance ar mass spectrum percentage", iso_f, NULL, .calc = isotopes, .grid = &iso_g,
         .note = "A mass or an abundance can be the unknown when Ar is given.|Percentages: two abundances can be unknown with Ar.|One in %, the others in a ratio: Percentages, and the ratio in its own column.", .list = "Ar from Isotopes"),
-    SCI_FORM("Time of Flight", "time flight tof mass spectrometer kinetic energy ion tube detector speed velocity ke", tof_f, tof_e, .note = "KE=mv" S2 "/2 with m in kg, v=d/t.|Mass of one ion=Mr/1000/L."),
+    SCI_FORM(FOR_AQA "Time of Flight", "time flight tof mass spectrometer kinetic energy ion tube detector speed velocity ke", tof_f, tof_e, .note = "KE=mv" S2 "/2 with m in kg, v=d/t.|Mass of one ion=Mr/1000/L."),
     SCI_FORM("Protons and Electrons", "protons neutrons electrons number particles ion atomic mass fundamental atomic number", ions_f, NULL, .calc = particles, .list = "Protons, Electrons"),
-    SCI_FORM("Precise Mr", "precise mr high resolution mass spectrometry molecular formula", pre_f, NULL, .calc = precise, .note = "Finds every formula of C, H, N and O with this Mr.|Use the precise Ar the question gives."),
+    SCI_FORM(FOR_AQA FOR_EDX "Precise Mr", "precise mr high resolution mass spectrometry molecular formula", pre_f, NULL, .calc = precise, .note = "Finds every formula of C, H, N and O with this Mr.|Use the precise Ar the question gives."),
 };
 static sci_form_t const energ[] = {
     SCI_FORM("Calorimetry q=mc" S_DELTA "T", "calorimetry enthalpy change combustion neutralisation solution heat temperature rise q mc specific capacity calorimeter bomb energy released vaporisation boiling boil melting melt heater electrical power kw time supplied spirit burner molar heat change temperature change", cal_f, cal_e, .calc = calorimetry,
@@ -2749,7 +2784,7 @@ static sci_form_t const redox[] = {
     SCI_FORM("Oxidation State", "oxidation state number states redox complex ions ligand ammonia cyanide transition metal", ox_f, NULL, .calc = oxidation, .note = "Complexes: Cr(NH3)6^3+. NH\xe5\xd3, H\xe5\xd2O and CO count 0, Cl and CN -1.|A charge: ^ then 2- (Cr\xe5\xd2O\xe5\xd7\xe5\xc2\xe5\xcc is Cr2O7^2-)."),
 };
 static sci_form_t const analys[] = {
-    SCI_FORM("Colour: " S_DELTA "E=hf", "colour light absorbed wavelength frequency energy planck transition d electrons excited visible", colour_f, colour_e),
+    SCI_FORM(FOR_AQA "Colour: " S_DELTA "E=hf", "colour light absorbed wavelength frequency energy planck transition d electrons excited visible", colour_f, colour_e),
     SCI_FORM("Conc. from Absorbance", "colorimeter colorimetry absorbance calibration curve line graph concentration coloured colour", absb_f, absb_e, .calc = absorbance, .note = "Two points far apart on the calibration line, 0 and 0 if it goes through the origin.", .list = "Absorbance, Conc."),
     SCI_FORM("Rf Value", "rf chromatography tlc retention solvent front spot thin layer", sci_rf_f, sci_rf_e, .calc = sci_rf),
     { .name = "Infrared Table", .keys = "infrared ir spectrum spectroscopy wavenumber absorption bond data", .page = ir_p },
