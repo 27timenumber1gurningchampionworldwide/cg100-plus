@@ -25,7 +25,9 @@ Three ways were weighed:
 
 An icon can be added later without changing anything else.
 
-It is a part, `CGDIFF.CGP` (34,436 bytes). The core grew by **1,328 bytes** (1,855,516 to 1,856,844, both built from the same commit of main).
+It is a part, `CGDIFF.CGP` (34,428 bytes). The core grew by **1,328 bytes** (1,855,516 to 1,856,844, the branch at 25 Dec and
+the main it was made from; a later merge doesn't change what it adds). `sizes.txt` was written again for it: all files together went over the 1 % it allows, by this
+part and CGTEST.CGP (15 KB) which is new on main.
 The axes, View Window, Zoom, Pan, smooth lines, readouts and the sliders are Graph&Table's own code, by its hooks.
 
 ## 1. First order: the field, curves, Trace
@@ -106,6 +108,7 @@ so it takes about as long as the first one.
 ## Tests
 
 - New: `v210detest`, 137 checks: the numbers (the solver under the address and undefined-behaviour sanitizers) and the screens by the keys from HOME.
+- The frame of the Differential Equation popup was recorded again: it has a fourth row.
 - Added to: `noparttest` (without the part), `partstest` (its file on the emulated calculator), `latetest` (no pointer into it is left outside).
 
 ## Notes acted on
