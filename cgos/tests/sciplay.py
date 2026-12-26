@@ -6,7 +6,7 @@
 A field is named by its first letters; its value may have a unit (typed as on the form: mol dm-3), a formula, or an option's
 first letters; empty clears it. -s 3 sets Accuracy's 3rd choice, -o FILE a picture of the result. -b OCR (first): the sciences at that exam board,
 offered or not (src/sci.h, HOW TO ADD A BOARD); the names are that board's then."""
-import os, re, subprocess, sys
+import os, re, subprocess, sys, threading
 import scratch
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = os.environ.get('COST_SIM', HERE + '/../sim/build/sim')
@@ -39,11 +39,15 @@ def sim(keys, board='AQA', **env):
     return p, p.stderr.decode('latin-1')
 
 LOADED = {}
+LOADING = threading.Lock()                       # (scitest's threads ask at once: they wait for a whole list)
 SHEET = {}                                      # board -> {subject: dict(k={constant: value}, topics=[(name, its name in the list)], bad=[])}
 def load(board='AQA'):
     """the forms that the board lists, by (subject, name)"""
-    if board in LOADED: return LOADED[board]
-    FORMS, sheet = LOADED.setdefault(board, {}), SHEET.setdefault(board, {})
+    with LOADING:
+        if board not in LOADED: LOADED[board] = read_dump(board)
+    return LOADED[board]
+def read_dump(board):
+    FORMS, sheet = {}, SHEET.setdefault(board, {})
     f = None
     names = []
     for l in sim(HOME['Chemistry'], board, SIM_SCIDUMP='1')[1].split('\n'):
@@ -125,7 +129,7 @@ def play(name, values=(), grid=None, acc=0, subject=None, run=True, start=None, 
     """the form's result: ({answer: 'value unit'}, [working], error text, keys)"""
     f = form(name, subject, board)
     keys = list(start) if start is not None else path(f)
-    opt = [int(x['d']) for x in f['f']]
+    opt = [int(x['d']) if x['opts'] else 0 for x in f['f']]
     line, gr = 0, 0
     let = []
     if f['grid']:

@@ -354,7 +354,7 @@ static void state_new(void)
         sci_field_t const *f = &F->f[i];
         S->unit[i] = f->unit;
         S->v[i] = f->opts || (f->flags & SF_DEF) ? f->def : NAN;
-        if(!f->opts && (f->flags & SF_DEF)) {
+        if(!f->opts && !isnan(S->v[i])) {      /* (NAN: a constant that isn't on the course's sheet) */
             double d = f->def, m = d;
             int e = d ? (int)floor(log10(fabs(d)) + 1e-9) : 0;
             if(d && (e < -3 || e > 5)) { m = d / pow(10, e); snprintf(S->txt[i], SCI_TXT, m == 1 ? "%.2fE%d" : "%.6gE%d", m, e); }
@@ -2820,7 +2820,9 @@ static void dump(void)
                 }
                 for(int i = 0; i < f->nf; i++) {
                     sci_field_t const *q = &f->f[i];
-                    if(q->k && isnan(q->def)) fprintf(stderr, "SCIBAD\t'%c': no such constant\n", q->sym);
+                    sci_const_t const *c = ls->k;
+                    while(c && c->k && (c->k != q->k || (c->on && !(c->on & course)))) c++;
+                    if(q->k && (!c || !c->k)) fprintf(stderr, "SCIBAD\t'%c': no such constant\n", q->sym);
                     if(q->units) { int nu = 0; while(q->units[nu].name) nu++; if(q->unit >= nu) fprintf(stderr, "SCIBAD\t'%c': no such unit\n", q->sym); }
                 }
                 for(int i = 0; f->eq && f->eq[i]; i++) fprintf(stderr, "SCIE\t%s\n", f->eq[i]);
