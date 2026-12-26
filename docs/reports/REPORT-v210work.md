@@ -102,4 +102,23 @@ that build the CAS by themselves.
 - The Working in other languages: the texts are listed, not translated.
 - A matrix sum longer than one command (Det(A)×2) has no Working.
 
-No branches in other repositories. No inbox notes came.
+No branches in other repositories.
+
+## The last run
+
+Full run not done, waits for 2.0.0.
+
+The run of the touched suites on this tree (main merged, `v200subjsearch` in it) has every suite at its baseline but one: v200animtest, 199 of 204.
+Five of its checks, one for each animation style, time a list's next row in the emulator: a step comes 17 ms after the one before, 16.7
+are allowed. It repeats. It is where the code lies in the file, not what this branch does:
+
+- this branch on main before `v200subjsearch`: 204 of 204; main with it, without this branch: 204 of 204
+- this tree with 4,096 unused bytes added to calc.c: all 38 of the emulator's checks pass, these five too
+
+The baseline was not lowered and no padding is left in. Whatever lands next moves the code again: look at this suite when the branch is
+merged.
+
+## Inbox
+
+- 26 Dec 16:15 and 17:45, no `run.sh --touched` until 2.0.0 is out: read too late, at 17:52. Two such runs went on after the first note
+  (until 17:07, and 17:17 to 17:52). After that only v200animtest was run, by name.
