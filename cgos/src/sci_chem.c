@@ -1762,7 +1762,7 @@ static void ln_graph(void)
     for(int i = 0; i < lnn; i++) sci_dot(lx[i], ly[i], 0xf800);
 }
 
-static char grad_un[2][24];
+static char grad_un[2][24] = { "s" S_1, "min" S_1 };
 static sci_unit_t const U_GRAD[] = { { grad_un[0], 1, 0 }, { grad_un[1], 1 / 60.0, 0 }, { 0 } };
 static void grad_sync(void)                     /* the rate's unit is that of what is plotted */
 {
@@ -2121,17 +2121,20 @@ static bool k_related(void)
 
 //--- Redox and electrode potentials (3.1.7, 3.1.11) ------------------------------------------------------------------
 
+#define EMF_ "EMF of the cell" FOR_EDX "Standard emf" FOR_OCR "Standard cell potential"
 static sci_field_t const emf_f[] = {
-    { 'R', "E of right electrode", "E(right)", SU_VOLT, 0, .ph = "(reduced, + side)", .lo = -7, .hi = 7 },
-    { 'L', "E of left electrode", "E(left)", SU_VOLT, 0, .ph = "(oxidised, - side)", .lo = -7, .hi = 7 },
-    { 'E', "EMF of the cell", "EMF", SU_VOLT, 0, .lo = -7, .hi = 7 },
+    { 'R', "E of right electrode" FOR_OCR "E of + electrode", "E(right)" FOR_OCR "E(+)", SU_VOLT, 0, .ph = "(reduced, + side)" FOR_OCR "(reduced)", .lo = -7, .hi = 7 },
+    { 'L', "E of left electrode" FOR_OCR "E of - electrode", "E(left)" FOR_OCR "E(-)", SU_VOLT, 0, .ph = "(oxidised, - side)" FOR_OCR "(oxidised)", .lo = -7, .hi = 7 },
+    { 'E', EMF_, "EMF" FOR_TWO "E(cell)", SU_VOLT, 0, .lo = -7, .hi = 7 },
 };
 static char const *const emf_e[] = { "E=R-L", 0 };
 static bool emf(void)
 {
     if(!sci_solve_eqs()) return false;
     double E = sci_v('E');
-    sci_line(E > 0 ? "EMF is positive: the reaction is feasible this way round" : "EMF is not positive: not feasible this way round");
+    sci_line(E > 0 ? "EMF is positive: the reaction is feasible this way round" FOR_TWO "E(cell) is positive: the reaction is feasible this way round"
+                   : "EMF is not positive: not feasible this way round" FOR_TWO "E(cell) is not positive: not feasible this way round");
+    if(E > 0) sci_line(FOR_EDX "So " S_DELTA "Stotal is positive and ln K too: E(cell) is proportional to both");       /* (Edexcel 14.11) */
     return true;
 }
 
@@ -2269,14 +2272,14 @@ static bool cell_from(void)
     put_cell(t, sizeof t, sp, n);
     if(PT(r->rd) && PT(r->ox)) strcat(t, "|Pt(s)");
 #undef PT
-    sci_check("Cell: %s", t);
-    sci_ans("EMF of the cell", emf, "V", -2);
+    sci_check(FOR_AQA "Cell: %s" FOR_EDX "Cell diagram: %s", t);       /* (OCR's course has no cell diagrams) */
+    sci_ans(EMF_, emf, "V", -2);
     sci_pretty(l->rd, p, sizeof p);
     sci_ans_text("Oxidised, at the -", p);
     sci_pretty(r->ox, p, sizeof p);
     sci_ans_text("Reduced, at the +", p);
-    sci_line("The more positive E is reduced: it is on the right, the + electrode");
-    sci_line("EMF=E(right)-E(left)=%s-(%s)=%s V", sci_n(E[R], -7), sci_n(E[!R], -7), sci_n(emf, -7));
+    sci_line("The more positive E is reduced: it is on the right, the + electrode" FOR_OCR "The more positive E is reduced: it is the + electrode");
+    sci_line("EMF=E(right)-E(left)=%s-(%s)=%s V" FOR_EDX "E(cell)=E(right)-E(left)=%s-(%s)=%s V" FOR_OCR "E(cell)=E(+)-E(-)=%s-(%s)=%s V", sci_n(E[R], -7), sci_n(E[!R], -7), sci_n(emf, -7));
     if(!eq) { sci_check("Something else takes part too: add it, the equations are not written"); return true; }
     term_t a[8] = { { 0 } }, b[8] = { { 0 } }, c[8] = { { 0 } };
     put_half(a, l, -1, true);
@@ -2292,6 +2295,8 @@ static bool cell_from(void)
     return true;
 }
 
+#define OX_OF "Oxidation state of %s" FOR_TWO "Oxidation number of %s"
+static void ox_total(int charge) { if(charge) sci_line("The total is the charge, %+d", charge); else sci_line("The total is the charge, +0" FOR_TWO "The total is the charge, 0"); }
 static sci_field_t const ox_f[] = { { 'F', "Formula", "Mr", NULL, SF_MR, .ph = "eg MnO\xe5\xd4^-" } };
 /* oxidation states by the rules: F -1, group 1 +1, group 2 +2, Al +3, H +1 (-1 with metals only), O -2 (peroxides -1), Cl, Br, I -1
    unless with O or F; the one left over makes the total the charge */
@@ -2354,12 +2359,12 @@ static bool ox_complex(char const *s, int charge)
     ox_part(s, e ? e : s + strlen(s), 1);
     if(oxg.bad || !oxg.z) return sci_fail("More than one is unknown", "The rules don't fix this formula");
     double x = (charge - oxg.sum) / oxg.nm;
-    sci_line("The total is the charge, %+d", charge);
+    ox_total(charge);
     if(oxg.nm == 1) sci_line("%s=%+d-(%+.0f)=%+.0f", sci_el(oxg.z), charge, oxg.sum, x);
     else sci_line("%s=" SFRAC("%+d-(%+.0f)", "%s") "=%s", sci_el(oxg.z), charge, oxg.sum, sci_n(oxg.nm, 0), sci_n(x, 3));
-    if(x < 0 || x > 8 || fabs(x - round(x)) > 1e-6) return sci_fail("Check the formula:", "The metal would not have a usual state");
+    if(x < 0 || x > 8 || fabs(x - round(x)) > 1e-6) return sci_fail("Check the formula:", "The metal would not have a usual state" FOR_TWO "The metal would not have a usual number");
     char p[40], t[12];
-    snprintf(p, sizeof p, "Oxidation state of %s", sci_el(oxg.z));
+    snprintf(p, sizeof p, sci_own(OX_OF), sci_el(oxg.z));
     snprintf(t, sizeof t, x ? "%+.0f" : "%.0f", x);
     sci_ans_text(p, t);
     return true;
@@ -2369,7 +2374,7 @@ static bool oxidation(void)
     sci_mol_t m;
     char const *s = sci_typed('F');
     if(!sci_has('F') || !sci_formula(s, &m) || !m.nel) return sci_fail("Type a formula", "eg H2SO4 or Cr2O7^2-");
-    if(strstr(s, "NH4") && m.nel > 2) for(int i = 0; i < m.nel; i++) if(m.z[i] == 7 && (m.n[i] > 2 || strstr(s, "NO"))) return sci_fail("N is in two different states", "Do NH4^+ and the other ion by themselves");
+    if(strstr(s, "NH4") && m.nel > 2) for(int i = 0; i < m.nel; i++) if(m.z[i] == 7 && (m.n[i] > 2 || strstr(s, "NO"))) return sci_fail("N is in two different states" FOR_TWO "N has two different numbers", "Do NH4^+ and the other ion by themselves");
     int st[SCI_MAXEL], known[SCI_MAXEL], left = 0, u = -1;
     double sum = 0;
     bool metal = false, only_metal = true, hasO = false, hasF = false;
@@ -2398,16 +2403,16 @@ static bool oxidation(void)
     if(left) {
         x = (m.charge - sum) / m.n[u];
         for(int i = 0; i < m.nel; i++) if(known[i]) sci_line("%s is %+d: %s" S_X "(%+d)=%+.0f", sci_el(m.z[i]), st[i], sci_n(m.n[i], 0), st[i], st[i] * m.n[i]);
-        sci_line("The total is the charge, %+d", m.charge);
+        ox_total(m.charge);
         if(m.n[u] == 1) sci_line("%s=%+d-(%+.0f)=%+.0f", sci_el(m.z[u]), m.charge, sum, x);
         else sci_line("%s=" SFRAC("%+d-(%+.0f)", "%s") "=%s", sci_el(m.z[u]), m.charge, sum, sci_n(m.n[u], 0), sci_n(x, 3));
-        if(fabs(x - round(x)) > 1e-6) sci_line("Not whole: the atoms of %s are not all in the same state", sci_el(m.z[u]));
-        if(fabs(x) > 8) return sci_fail("Check the formula:", "No oxidation state is above 8");
+        if(fabs(x - round(x)) > 1e-6) sci_line("Not whole: the atoms of %s are not all in the same state" FOR_TWO "Not whole: the atoms of %s don't all have the same number", sci_el(m.z[u]));
+        if(fabs(x) > 8) return sci_fail("Check the formula:", "No oxidation state is above 8" FOR_TWO "No oxidation number is above 8");
     }
     else for(int i = 0; i < m.nel; i++) sci_line("%s is %+d", sci_el(m.z[i]), st[i]);
     for(int i = 0; i < m.nel; i++) {
         double v = known[i] ? st[i] : x;
-        snprintf(p, sizeof p, "Oxidation state of %s", sci_el(m.z[i]));
+        snprintf(p, sizeof p, sci_own(OX_OF), sci_el(m.z[i]));
         if(v == 0) strcpy(t, "0"); else if(fabs(v - round(v)) < 1e-6) snprintf(t, sizeof t, "%+.0f", v); else snprintf(t, sizeof t, "%+.2f", v);
         sci_ans_text(p, t);
     }
@@ -2419,20 +2424,44 @@ static bool oxidation(void)
 #define PH_F(s) { s, "pH", "pH", NULL, SF_DP2, .lo = -1.5, .hi = 15.5 }
 #define KW_F { 'W', "Kw", "Kw", U_KW, SF_DEF | SF_EXACT | SF_POS, .k = K_KW, .lo = 1e-17, .hi = 1e-11 }
 
+/* pKw is Edexcel's (12.10) */
+#define PKW_F(f) { 'w', FOR_EDX "pKw", "pKw", NULL, SF_DP2 | (f), .lo = 11, .hi = 17 }
 static sci_field_t const ph_f[] = {
     PH_F('P'),
     { 'H', H_, H_, SU_CONC, SF_POS },
     { 'O', OH_, OH_, SU_CONC, SF_POS },
     KW_F,
+    PKW_F(SF_STEP),
 };
-static char const *const ph_e[] = { "H=10^(-P)", "H=W/O", 0 };
+static char const *const ph_e[] = { "H=10^(-P)", "H=W/O", FOR_EDX "W=10^(-w)", 0 };
+/* a pKw takes the place of the Kw the row starts with */
+static bool chem_pkw(char f)
+{
+    if(!sci_has(f)) return true;
+    if(sci_sf('W')) return sci_fail("Fill in only one:", "Kw, or pKw");
+    sci_set('W', pow(10, -sci_v(f)));
+    sci_line("Kw=10\4-pKw\2=10\4-%s\2=%s mol" S2 " dm\xe5\xcc\xe5\xc6", sci_n(sci_v(f), -7), sci_n(sci_v('W'), 4));
+    return true;
+}
+static bool ph_only(void)
+{
+    if(*sci_own("" FOR_EDX "y") && !sci_has('w') && !sci_has('P') && !sci_has('H') && !sci_has('O')) {
+        if(!sci_sf('W')) return sci_fail("Not enough values", "Fill in one more value");
+        double W = sci_v('W');
+        sci_line("pKw=-log(Kw)=-log(%s)=%s", sci_n(W, 0), sci_n(-log10(W), 5));
+        sci_ans("pKw", -log10(W), "", -2);
+        return true;
+    }
+    return chem_pkw('w') && sci_solve_eqs();
+}
 
 static sci_field_t const water_f[] = {
     PH_F('P'),
     { 'H', H_ " (=" OH_ ")", H_, SU_CONC, SF_POS },
     { 'W', "Kw", "Kw", U_KW, SF_POS, .lo = 1e-17, .hi = 1e-11 },
+    PKW_F(0),
 };
-static char const *const water_e[] = { "H=10^(-P)", "W=H^2", 0 };
+static char const *const water_e[] = { "H=10^(-P)", FOR_EDX "W=10^(-w)", "W=H^2", 0 };
 static bool pure_water(void)
 {
     sci_line("Kw=" H_ OH_ "; in pure water " H_ "=" OH_ ", so Kw=" H_ S2);
@@ -2446,7 +2475,7 @@ static void kw_check(void) { if(sci_has('W') && sci_v('W') == sci_k(K_KW) && !sc
 /* under 10^-6 mol dm-3 the water's own ions count: these forms would say an acid of pH 8 */
 static bool strong_ph(void)
 {
-    if(!sci_solve_eqs()) return false;
+    if(!chem_pkw('x') || !sci_solve_eqs()) return false;
     if(sci_v(sci_arg ? 'O' : 'H') < 1e-6) return sci_fail("Too dilute for this", "The water's own H\xe5\xcb and OH\xe5\xcc count too");
     if(sci_arg) kw_check();
     return true;
@@ -2473,6 +2502,7 @@ static sci_field_t const base_f[] = {
     KW_F,
     { 'H', H_, H_, SU_CONC, SF_POS | SF_STEP },
     PH_F('P'),
+    { 'x', FOR_EDX "pKw", "pKw", NULL, SF_DP2 | SF_IN, .lo = 11, .hi = 17 },
 };
 static char const *const base_e[] = { "c=o*v/w", "O=b*c", "H=W/O", "H=10^(-P)", 0 };
 
@@ -2488,7 +2518,15 @@ static sci_field_t const weak_f[] = {
     { 'c', "Concentration [HA]", "[HA]", SU_CONC, SF_POS },
     { 'H', H_, H_, SU_CONC, SF_POS | SF_STEP },
     PH_F('P'),
+    { 'Z', FOR_TWO "Method", .flags = SF_HIDE, .opts = "exact over 10 %|the approximation" },
 };
+/* Edexcel (12.8) and OCR (5.1.3(e)) teach the approximation, [HA] stays what it was, and ask where it breaks down: their answer is the
+   approximation's, with what it is without it when that shows. s: the part of the acid that splits up */
+static void weak_exact(char const *w, double v, char const *u, double s)
+{
+    sci_check(s >= 0.05 ? "!Without the approximation %s=%s%s. It is poor here: %s %% of the acid splits up" : "Without the approximation %s=%s%s (%s %% of the acid splits up)",
+              w, v < 0.1 ? sci_n(v, 3) : v < 1 ? sci_n(v, 2) : sci_n(v, v < 10 ? 3 : 4), u, sci_n(100 * s, 2));
+}
 static char const *const weak_e[] = { "K=10^(-k)", 0 };
 static bool weak(void)
 {
@@ -2517,8 +2555,11 @@ static bool weak(void)
         H = sqrt(K * c);
         if(H < 1e-6) return sci_fail("Too weak or too dilute", "The water's own H\xe5\xcb counts too");
         sci_line(H_ "=\3Ka" S_X "[HA]\2=\3%s" S_X "%s\2=%s", sci_n(K, 0), sci_n(c, 0), sci_n(H, 0));
-        if(H > 0.1 * c) {                       /* too much of it splits up for [HA] to stay the same */
-            double x = (-K + sqrt(K * K + 4 * K * c)) / 2;
+        double x = (-K + sqrt(K * K + 4 * K * c)) / 2;
+        if(sci_opt('Z') && H < c) {
+            if(round(-100 * log10(x)) != round(-100 * log10(H))) weak_exact("pH", round(-100 * log10(x)) / 100, "", x / c);
+        }
+        else if(H > 0.1 * c) {                  /* too much of it splits up for [HA] to stay the same */
             sci_line("That is over 10%% of [HA]: use [HA]-" H_ ", " H_ S2 "+%s" H_ "-%s=0, " H_ "=%s", sci_n(K, 0), sci_n(K * c, 0), sci_n(x, 0));
             H = x;
         }
@@ -2529,7 +2570,9 @@ static bool weak(void)
     }
     if(isnan(K)) {
         if(H >= c) return sci_fail("Check the values:", H_ " is more than the acid there is");
-        if(H > 0.1 * c) {
+        bool z = sci_opt('Z');
+        if(z && H >= 0.05 * c) weak_exact("Ka", H * H / (c - H), " mol dm" S_3, H / c);
+        if(!z && H > 0.1 * c) {
             sci_line("At equilibrium [HA]=%s-%s=%s", sci_n(c, 0), sci_n(H, 0), sci_n(c - H, 0));
             K = H * H / (c - H);
             sci_line("Ka=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(c - H, 0), sci_n(K, -6));
@@ -2540,7 +2583,8 @@ static bool weak(void)
         return true;
     }
     c = H * H / K;
-    if(H > 0.1 * c) return sci_fail("Check the values:", "Too much of the acid splits up for [HA] to stay the same");
+    if(H > (sci_opt('Z') ? 1 : 0.1) * c) return sci_fail("Check the values:", "Too much of the acid splits up for [HA] to stay the same");
+    if(sci_opt('Z') && H >= 0.05 * c) weak_exact("[HA]", c + H, " mol dm" S_3, H / (c + H));
     sci_line("[HA]=" SFRAC(H_ S2, "Ka") "=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(K, 0), sci_n(c, -6));
     sci_ans("Concentration [HA]", c, "mol dm" S_3, 0);
     return true;
@@ -2567,12 +2611,36 @@ static sci_field_t const buf_f[] = {
     { 'y', "A\xe5\xcc in the buffer", "A\xe5\xcc", SU_MOL, SF_POS | SF_HIDE },
     { 'H', H_, H_, SU_CONC, SF_POS | SF_STEP },
     PH_F('P'),
+    { 'T', FOR_TWO "Total volume wanted", "V", SU_VOL, SF_POS | SF_IN, .ph = "(both volumes asked)" },
+    { 'Z', FOR_TWO "Method", .flags = SF_HIDE, .opts = "amounts|the ratio too" },
 };
 static char const *const buf_e[] = { "n=a*v", "s=b*w", "s=m/M", "O=c*u", "O=g/A", "K=10^(-k)", "x=n-O+h", "y=s+O-h", "H=10^(-P)", "H=K*x/y", 0 };
+/* Ka and the pH fix [A-]/[HA]; with a total volume, how much of the two solutions to mix (OCR 5.1.3(j), Edexcel 12.21) */
+static bool buffer_ratio(void)
+{
+    double K = sci_has('K') ? sci_v('K') : pow(10, -sci_v('k')), H = sci_has('H') ? sci_v('H') : pow(10, -sci_v('P')), r = K / H, T = sci_v('T'), a = 1, b = 1;
+    if(!sci_has('K')) sci_line("Ka=10\4-pKa\2=10\4-%s\2=%s mol dm" S_3, sci_n(sci_v('k'), -7), sci_n(K, 4));
+    if(!sci_has('H')) sci_line(H_ "=10\4-pH\2=10\4-%s\2=%s mol dm" S_3, sci_n(sci_v('P'), -7), sci_n(H, 4));
+    sci_line(SFRAC("[A\xe5\xcc]", "[HA]") "=" SFRAC("Ka", H_) "=" SFRAC("%s", "%s") "=%s", sci_n(K, 4), sci_n(H, 4), sci_n(r, 4));
+    if(!sci_has('T')) { sci_ans("[A\xe5\xcc]/[HA]", r, "", 0); return true; }
+    if(sci_has('a') != sci_has('b')) return sci_fail("Not enough values", "Fill in both concentrations (or neither: they are equal)");
+    if(sci_has('a')) { a = sci_v('a'); b = sci_v('b'); }
+    else sci_check("!Taken: the acid and the salt solution have the same concentration");
+    double q = r * a / b, V = T / (1 + q);      /* salt : acid by volume */
+    if(a != b) sci_line("Moles=c" S_X "V: volumes, salt to acid=%s" S_X SFRAC("%s", "%s") "=%s", sci_n(r, 4), sci_n(a, 0), sci_n(b, 0), sci_n(q, 4));
+    sci_line("Volume of acid=" SFRAC("%s", "1+%s") "=%s dm" S3, sci_n(T, 0), sci_n(q, 4), sci_n(V, -6));
+    sci_line("Volume of salt solution=%s-%s=%s dm" S3, sci_n(T, 0), sci_n(V, 4), sci_n(T - V, -6));
+    sci_ans_in('T', "Volume of acid", V);
+    sci_ans_in('T', "Volume of salt solution", T - V);
+    sci_ans("[A\xe5\xcc]/[HA]", r, "", 0);
+    return true;
+}
 static bool buffer(void)
 {
     bool vol = false;
     for(char const *s = "vnwmsMcugAOh"; *s; s++) vol |= sci_has(*s);
+    if(sci_opt('Z') && !vol && (sci_has('T') || (!sci_has('a') && !sci_has('b'))) && (sci_has('K') || sci_has('k')) && (sci_has('H') || sci_has('P'))) return buffer_ratio();
+    if(sci_has('T')) return sci_fail(vol ? "Clear Total volume wanted" : "Not enough values", vol ? "It is for two solutions of which no volume is known" : "Total volume wanted: fill in Ka or pKa, and the pH");
     if(!vol && (sci_has('a') || sci_has('b'))) {        /* no volumes at all: 1 dm3 of the buffer */
         sci_set('v', 1); sci_set('w', 1);
         sci_check("No volumes: both concentrations are those in the buffer itself");
@@ -2635,6 +2703,8 @@ static sci_field_t const curve_f[] = {
     { 'b', "Conc. of base", "c(base)", SU_CONC, SF_POS },
     { 'q', "OH\xe5\xcc per base (M(OH)\xe5\xd2 2)", "OH\xe5\xcc per base", NULL, IONS, .def = 1, .when = 'B', .on = 1, .say = "OH\xe5\xcc from each base: %s (Ba(OH)\xe5\xd2 has 2)" },
     { 'w', "Volume added", "V(added)", SU_VOL, SF_GE0, .ph = "(empty: the main points)" },
+    { 'i', FOR_TWO "Indicator changes at pH", "from", NULL, SF_IN, .ph = "(if one is given)", .lo = 0, .hi = 14 },
+    { 'j', FOR_TWO "to pH", "to", NULL, SF_IN, .lo = 0, .hi = 14 },
     KW_F,
 };
 static struct { bool wa, wb; double a, v, K, b, W, Ve; } cu;
@@ -2648,6 +2718,36 @@ static double curve_ph(double w)
         if(q > 0) lo = p; else hi = p;
     }
     return (lo + hi) / 2;
+}
+/* Which indicator. Edexcel's booklet has a table (issue 2, p4; from the picture), OCR's questions print theirs */
+static struct { float a, b; char const *name; } const chem_inds[] = { { 1.2f, 2.8f, "thymol blue" }, { 3.2f, 4.2f, "screened methyl orange" }, { 3.2f, 4.4f, "methyl orange" },
+    { 2.8f, 4.6f, "bromophenol blue" }, { 3.8f, 5.4f, "bromocresol green" }, { 4.2f, 6.3f, "methyl red" }, { 5, 8, "litmus" }, { 6, 7.6f, "bromothymol blue" },
+    { 6.8f, 8.4f, "phenol red" }, { 8.2f, 10, "phenolphthalein" } };
+/* the steep part: what 2 % of the volume makes on either side; the indicator has to change inside it */
+static bool chem_indicator(double pe)
+{
+    if(!*sci_own("" FOR_TWO "y")) return true;
+    double lo = curve_ph(cu.Ve * 0.98), hi = curve_ph(cu.Ve * 1.02), i = sci_v('i'), j = sci_v('j');
+    if(sci_has('i') != sci_has('j')) return sci_fail("Not enough values", "The indicator: fill in both ends of its pH range");
+    if(i >= j) return sci_fail("Check the indicator:", "Its range goes from the lower pH to the higher one");
+    if(cu.wa && cu.wb) {
+        sci_line("A weak acid and a weak base: no steep part, no indicator suits");
+        if(sci_has('i')) sci_ans_text("The indicator", "doesn't suit");
+        return true;
+    }
+    sci_line("Steep part (2%% of the volume either side): pH %.1f to %.1f", lo, hi);
+    if(sci_has('i')) {
+        bool ok = i >= lo - 0.05 && j <= hi + 0.05;
+        sci_line(ok ? "pH %s to %s is inside it: a drop changes the colour" : "pH %s to %s is not all inside it: the colour changes too slowly, or at the wrong volume", sci_n(i, 0), sci_n(j, 0));
+        sci_ans_text("The indicator", ok ? "suits" : "doesn't suit");
+        return true;
+    }
+    char t[200] = "";
+    int o = 0;
+    for(int k = 0; k < N_(chem_inds); k++) if(chem_inds[k].a >= lo - 0.05 && chem_inds[k].b <= hi + 0.05) o = txt_add(t, sizeof t, o, "%s%s", o ? ", " : "", chem_inds[k].name);
+    sci_line(FOR_EDX "Suit (data booklet): %s", o ? t : "none of the list");
+    if(hi > 9.95 || lo < 3.25) sci_line(FOR_OCR "%s", hi > 9.95 && lo < 3.25 ? "Phenolphthalein and methyl orange both suit" : hi > 9.95 ? "Phenolphthalein suits, methyl orange doesn't" : "Methyl orange suits, phenolphthalein doesn't");
+    return true;
 }
 static bool curve(void)
 {
@@ -2674,7 +2774,8 @@ static bool curve(void)
             sci_line("Half-equivalence (%s cm" S3 "): [HA]=[A\xe5\xcc], pH=pKa=%s", sci_n(cu.Ve * 500, 0), sci_n(-log10(cu.K), 4));
         }
         double pe = curve_ph(cu.Ve);
-        sci_line("pH at equivalence is %s: %s", pe > 7.3 ? "above 7" : pe < 6.7 ? "below 7" : "7",
+        if(!chem_indicator(pe)) return false;
+        sci_line("pH at equivalence is %s: %s" FOR_TWO "pH at equivalence is %s", pe > 7.3 ? "above 7" : pe < 6.7 ? "below 7" : "7",
                  cu.wa && cu.wb ? "no steep part, no indicator suits" : cu.wa ? "phenolphthalein suits, not methyl orange" : cu.wb ? "methyl orange suits, not phenolphthalein" : "either indicator suits");
         sci_line("TOOLS: Graph draws the curve");
         return true;
@@ -2746,18 +2847,18 @@ static char const *const colour_e[] = { "f=c/w", "E=h*f", "M=E*L/1000", 0 };
 /* a colorimeter's calibration line: two points read from it, then the sample */
 static sci_field_t const absb_f[] = {
     { 'a', "Conc. at point 1", "c\xe5\xd1", SU_CONC, SF_GE0 },
-    { 'y', "Absorbance at point 1", "A\xe5\xd1", NULL, SF_GE0 },
+    { 'y', "Absorbance at point 1" FOR_OCR "Reading at point 1", "A\xe5\xd1" FOR_OCR "y\xe5\xd1", NULL, SF_GE0, .ph = "" FOR_OCR "(absorbance, peak)" },
     { 'b', "Conc. at point 2", "c\xe5\xd2", SU_CONC, SF_GE0 },
-    { 'z', "Absorbance at point 2", "A\xe5\xd2", NULL, SF_GE0 },
+    { 'z', "Absorbance at point 2" FOR_OCR "Reading at point 2", "A\xe5\xd2" FOR_OCR "y\xe5\xd2", NULL, SF_GE0 },
     { 'G', "Gradient of the line", "gradient", NULL, SF_STEP },
-    { 'A', "Absorbance, sample", "A", NULL, SF_GE0 },
+    { 'A', "Absorbance, sample" FOR_OCR "Reading, sample", "A" FOR_OCR "y", NULL, SF_GE0 },
     { 'c', "Conc. of the sample", "c", SU_CONC, SF_GE0 },
 };
 static char const *const absb_e[] = { "G=(z-y)/(b-a)", "c=a+(A-y)/G", 0 };
 static bool absorbance(void)
 {
     if(sci_has('a') && sci_has('b') && sci_v('a') == sci_v('b')) return sci_fail("Check the values:", "The two concentrations are the same");
-    if(sci_has('y') && sci_has('z') && sci_v('y') == sci_v('z')) return sci_fail("Check the values:", "The two absorbances are the same");
+    if(sci_has('y') && sci_has('z') && sci_v('y') == sci_v('z')) return sci_fail("Check the values:", "The two absorbances are the same" FOR_OCR "The two readings are the same");
     if(!sci_solve_eqs()) return false;
     double A = sci_v('A'), y = sci_v('y'), z = sci_v('z');
     if(A > fmax(y, z) || A < fmin(y, z)) sci_check("The sample is outside the two points: the line may bend there");
@@ -2920,25 +3021,31 @@ static sci_form_t const equil[] = {
     SCI_FORM("K of Another Equation", "kc kp equilibrium constant reverse reversed halved equation new reverse equation reversed reaction", krel_f, NULL, .calc = k_related, .note = "Halved equation: 0.5.|Its unit: kPa\xe5\xcc\xe5\xc2 is kPa to the power -2." FOR_TWO "Halved equation: 0.5.|Its unit: atm\xe5\xcc\xe5\xc2 is atm to the power -2.", .list = "K of New Equation"),
 };
 static sci_form_t const acids[] = {
-    SCI_FORM("pH and " H_, "ph hydrogen ion concentration convert oh hydroxide", ph_f, ph_e),
+    SCI_FORM("pH and " H_, "ph hydrogen ion concentration convert oh hydroxide" FOR_EDX "pkw", ph_f, ph_e, .calc = ph_only),
     SCI_FORM("pH of a Strong Acid", "ph strong acid hydrochloric sulfuric nitric diprotic concentration dilute", strong_f, strong_e, .calc = strong_ph, .arg = 0, .list = "pH of Strong Acid"),
-    SCI_FORM("pH of a Strong Base", "ph strong base alkali sodium hydroxide kw oh barium strontium", base_f, base_e, .calc = strong_ph, .arg = 1, .note = "Kw is 1.00" S_X "10\xe5\xcc\xe5\xc1\xe5\xc4 at 25 \x9c" "C: type the question's own if it gives one.", .list = "pH of Strong Base"),
-    SCI_FORM("Kw of Pure Water", "kw ionic product water neutral ph temperature", water_f, water_e, .calc = pure_water, .note = "In pure water " H_ "=" OH_ "."),
-    SCI_FORM("Weak Acid: Ka, pH", "weak acid ka pka ph dissociation constant ethanoic propanoic concentration dilute", weak_f, weak_e, .calc = weak, .note = "Half-equivalence of a titration: pH=pKa."),
-    SCI_FORM("Buffer", "buffer solution ph weak acid salt sodium ethanoate added potassium hydroxide acidic", buf_f, buf_e, .calc = buffer,
-        .note = "OH\xe5\xcc added turns HA into A\xe5\xcc; H\xe5\xcb added turns A\xe5\xcc into HA.|A buffer made from the acid and NaOH: leave the salt empty.|To find a mass of salt: fill in the pH and Mr of salt."),
+    SCI_FORM("pH of a Strong Base", "ph strong base alkali sodium hydroxide kw oh barium strontium" FOR_EDX "pkw", base_f, base_e, .calc = strong_ph, .arg = 1, .note = "Kw is 1.00" S_X "10\xe5\xcc\xe5\xc1\xe5\xc4 at 25 \x9c" "C: type the question's own if it gives one.", .list = "pH of Strong Base"),
+    SCI_FORM("Kw of Pure Water", "kw ionic product water neutral ph temperature" FOR_EDX "pkw", water_f, water_e, .calc = pure_water, .note = "In pure water " H_ "=" OH_ "."),
+    SCI_FORM("Weak Acid: Ka, pH", "weak acid ka pka ph dissociation constant ethanoic propanoic concentration dilute" FOR_TWO "approximation", weak_f, weak_e, .calc = weak, SCI_BY({ 'Z', ON_TWO, BY_DEF, 1 }), .note = "Half-equivalence of a titration: pH=pKa."
+            FOR_TWO H_ "=[A\xe5\xcc], and [HA] stays what it was at the start: so Ka=" H_ "\xe5\xc2/[HA].|That is good when little of the acid splits up. The result says when it is not.|Half-equivalence of a titration: pH=pKa."),
+    SCI_FORM("Buffer", "buffer solution ph weak acid salt sodium ethanoate added potassium hydroxide acidic", buf_f, buf_e, .calc = buffer, SCI_BY({ 'Z', ON_TWO, BY_DEF, 1 }),
+        .note = "OH\xe5\xcc added turns HA into A\xe5\xcc; H\xe5\xcb added turns A\xe5\xcc into HA.|A buffer made from the acid and NaOH: leave the salt empty.|To find a mass of salt: fill in the pH and Mr of salt."
+            FOR_TWO "OH\xe5\xcc added turns HA into A\xe5\xcc; H\xe5\xcb added turns A\xe5\xcc into HA.|A buffer made from the acid and NaOH: leave the salt empty.|To find a mass of salt: fill in the pH and Mr of salt.|Only Ka and the pH: the ratio [A\xe5\xcc]/[HA]. With Total volume wanted: how much of the two solutions to mix."),
     SCI_FORM("Strong Acid + Base", "ph mixture mixing strong acid base alkali excess neutralisation added", mix_f, NULL, .calc = mixture),
     SCI_FORM("Titration Curve", "titration ph curve end point equivalence indicator half graph weak strong", curve_f, NULL, .calc = curve, .graph = curve_graph),
 };
 static sci_form_t const redox[] = {
-    SCI_FORM("Cell EMF", "emf cell electrode potential standard ecell electrochemical voltage half cell potential", emf_f, emf_e, .calc = emf, .note = "EMF=E(right)-E(left). The more positive electrode is reduced."),
+    SCI_FORM("Cell EMF" FOR_EDX "Standard Emf of a Cell" FOR_OCR "Cell Potential", "emf cell electrode potential standard ecell electrochemical voltage half cell potential", emf_f, emf_e, .calc = emf, .note = "EMF=E(right)-E(left). The more positive electrode is reduced."
+            FOR_EDX "E(cell)=E(right)-E(left). The more positive electrode is reduced." FOR_OCR "E(cell)=E(positive electrode)-E(negative electrode). The more positive one is reduced.", .list = "Cell EMF" FOR_EDX "Standard Emf" FOR_OCR "Cell Potential"),
     SCI_FORM("Cell from Half-Cells", "cell representation notation conventional half cells emf electrode potentials reacts reduced oxidised oxidising reducing agent feasible equation overall species fuel", no_f, NULL, .calc = cell_from, .grid = &hc_g,
-        .note = "One half-equation in a row, without the electrons, H\xe5\xcb and H\xe5\xd2O (they are added, as in acid): Fe^3+ and Fe^2+, or Cr2O7^2- and Cr^3+.|The more positive E goes on the right and is reduced.|A phase boundary is |, the salt bridge ||. Pt where there is no metal.", .list = "Cell: Half-Cells"),
-    SCI_FORM("Oxidation State", "oxidation state number states redox complex ions ligand ammonia cyanide transition metal", ox_f, NULL, .calc = oxidation, .note = "Complexes: Cr(NH3)6^3+. NH\xe5\xd3, H\xe5\xd2O and CO count 0, Cl and CN -1.|A charge: ^ then 2- (Cr\xe5\xd2O\xe5\xd7\xe5\xc2\xe5\xcc is Cr2O7^2-)."),
+        .note = "One half-equation in a row, without the electrons, H\xe5\xcb and H\xe5\xd2O (they are added, as in acid): Fe^3+ and Fe^2+, or Cr2O7^2- and Cr^3+.|The more positive E goes on the right and is reduced.|A phase boundary is |, the salt bridge ||. Pt where there is no metal."
+            FOR_OCR "One half-equation in a row, without the electrons, H\xe5\xcb and H\xe5\xd2O (they are added, as in acid): Fe^3+ and Fe^2+, or Cr2O7^2- and Cr^3+.|The more positive E is reduced, at the + electrode.", .list = "Cell: Half-Cells"),
+    SCI_FORM("Oxidation State" FOR_TWO "Oxidation Number", "oxidation state number states redox complex ions ligand ammonia cyanide transition metal", ox_f, NULL, .calc = oxidation, .note = "Complexes: Cr(NH3)6^3+. NH\xe5\xd3, H\xe5\xd2O and CO count 0, Cl and CN -1.|A charge: ^ then 2- (Cr\xe5\xd2O\xe5\xd7\xe5\xc2\xe5\xcc is Cr2O7^2-)."),
 };
 static sci_form_t const analys[] = {
     SCI_FORM(FOR_AQA "Colour: " S_DELTA "E=hf", "colour light absorbed wavelength frequency energy planck transition d electrons excited visible", colour_f, colour_e),
-    SCI_FORM("Conc. from Absorbance", "colorimeter colorimetry absorbance calibration curve line graph concentration coloured colour", absb_f, absb_e, .calc = absorbance, .note = "Two points far apart on the calibration line, 0 and 0 if it goes through the origin.", .list = "Absorbance, Conc."),
+    SCI_FORM("Conc. from Absorbance" FOR_OCR "Calibration Curve", "colorimeter colorimetry absorbance calibration curve line graph concentration coloured colour" FOR_OCR "peak integration gas chromatogram external standard", absb_f, absb_e, .calc = absorbance,
+        .note = "Two points far apart on the calibration line, 0 and 0 if it goes through the origin." FOR_OCR "Reading: what is on the y-axis, the absorbance of a colorimeter or the peak integration value of a gas chromatogram.|Two points far apart on the calibration line, 0 and 0 if it goes through the origin.",
+        .list = "Absorbance, Conc." FOR_OCR "Calibration Curve"),
     SCI_FORM("Rf Value", "rf chromatography tlc retention solvent front spot thin layer", sci_rf_f, sci_rf_e, .calc = sci_rf),
     { .name = "Infrared Table", .keys = "infrared ir spectrum spectroscopy wavenumber absorption bond data", .page = ir_p },
     { .name = "Proton NMR Table", .keys = "nmr proton hydrogen chemical shift spectrum data ppm", .page = h1_p },
