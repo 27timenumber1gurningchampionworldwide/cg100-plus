@@ -249,6 +249,7 @@ v200realtest 46 46
 v200subjtest 369 369
 giacparttest 53 53
 v210detest 137 137
+v210cg50test 70 70
 v200keyreptest 302 302
 v200catbacktest 149 149
 v200uxsearchtest 21 21
@@ -263,3 +264,4 @@ v200charstest 134 134
 critgraphfixtest 572 572
 v200eqfasttest 310 310
 v200eqfastemutest 118 118
+critsubjectsfixtest 75 75
