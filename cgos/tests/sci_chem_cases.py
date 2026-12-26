@@ -650,6 +650,16 @@ WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calori
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',
  'colorimeter': 'Conc. from', 'mean titre': 'Mean Titre', 'relative atomic mass': 'Relative Atomic', 'limiting reagent': 'Limiting', 'percentage by mass': 'Mr from', 'equilibrium constant': 'Kc', 'rate constant': 'Rate Equation', 'minimum temperature': 'Gibbs', 'ph': 'pH',
  'ph of water': 'Kw', 'standard electrode potential': 'Cell EMF', 'mean bond enthalpy': 'Bond', 'enthalpies of formation': 'Hess', 'relative molecular mass': 'Mr from', 'gradient': 'Rate from', 'ionic product': 'Kw', 'mass number': 'Protons'}
+# ... and the words of the other boards' questions: each finds this tool there
+_BOTH = {'half life': 'Half-Life', 'half lives': 'Half-Life', 'concentration time graph': 'Conc.-Time', 'continuous monitoring': 'Conc.-Time', 'rate concentration graph': 'Rate-Conc.',
+ 'clock': 'ln k Graph: Data', 'order of reaction': 'Orders from', 'rate constant': 'Rate Equation', 'ln k': 'ln k Graph: Gradient', 'pre exponential': 'Arrhenius Eq', 'cooling curve': 'Temp.-Time',
+ 'extrapolate': 'Temp.-Time', 'enthalpy of neutralisation': 'Calorimetry', 'peak area': 'NMR Peak', 'integration': 'NMR Peak', 'splitting': 'NMR Peak', 'ionic formula': 'Formula from Ions',
+ 'successive ionisation': 'Ionisation', 'oxidation number': 'Oxidation Number', 'oxidation state': 'Oxidation Number', 'rtp': 'Gas Volume', 'atom economy': 'Atom Economy',
+ 'percentage error': '% Uncertainty', 'kw': 'Kw of', 'indicator': 'Titration Curve', 'electron configuration': 'Protons'}
+BOARD_WORDS = {'Edexcel': {**_BOTH, 'total entropy': 'Total Entropy', 'surroundings': 'Total Entropy', 'feasible': 'Gibbs', 'lattice energy': 'Born-Haber', 'emf': 'Standard Emf', 'electrode potential': 'Standard Emf',
+ 'diatomic': 'Mass Spec', 'mass spectrum': 'Mass Spec', 'pkw': 'Kw of', 'equilibrium': 'DG and K'},
+ 'OCR': {**_BOTH, 'lattice enthalpy': 'Born-Haber', 'cell potential': 'Cell Potential', 'electrode potential': 'Cell Potential', 'gas chromatography': 'Gas Chrom', 'retention time': 'Gas Chrom',
+ 'peak area': 'NMR Peak', 'calibration': 'Calibration', 'colorimeter': 'Calibration'}}
 # the specification's calculation terms: each is among the first three science rows of HOME's search
 TERMS = '''Moles: mole, amount of substance, avogadro constant, concentration, number of particles, solubility, moles of ions, number of atoms, number of molecules, molar mass, mass of solute, mol dm
 Reacting Mass, Yield: percentage yield, reacting mass, theoretical yield, mass of product, theoretical mass, stoichiometry, yield
