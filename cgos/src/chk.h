@@ -8,7 +8,7 @@ struct expr;
 
 enum { CK_FOLLOWS, CK_NOT, CK_CANT };
 enum { CK_STEP, CK_DERIV, CK_INTEG };                       /* line 2 is: worked out from line 1, its derivative, its integral */
-enum { CS_NONE, CS_LOST, CS_PM, CS_NOC, CS_SIGN, CS_FLIP, CS_ADDED, CS_ROUND };      /* the slip that has a name */
+enum { SLIP_NONE, SLIP_LOST, SLIP_PM, SLIP_NOC, SLIP_SIGN, SLIP_FLIP, SLIP_ADDED, SLIP_ROUND };      /* the slip that has a name */
 #define CK_ROWS 5
 typedef struct {
     uint8_t verdict, slip, n;

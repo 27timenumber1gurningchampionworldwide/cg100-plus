@@ -137,6 +137,8 @@ SCREENS = [
     ('show that not equal', TS + 'XTT SQUARE PLUS 2 XTT EXE XTT LPAR XTT PLUS 3 RPAR EXE NEXTTAB', C),
     ('check my working setup', CK, C),
     ('check my working, an identity', IDENT + 'NEXTTAB', C),
+    ('check my working, a lost root', CK + 'XTT SQUARE SHIFT LPAR 5 XTT EXE XTT SHIFT LPAR 5 EXE NEXTTAB', C),
+    ('check my working, a sign', CK + '3 MINUS LPAR XTT MINUS 2 RPAR EXE 3 MINUS XTT MINUS 2 EXE NEXTTAB', C),
     ('ok pastes the expansion', BIN + 'NEXTTAB OK', C),
     ('ok pastes the decimal', SUBD + 'NEXTTAB FORMAT OK', C),
     ('a+bi tools', CPL + 'TOOLS UP', C),
@@ -219,6 +221,8 @@ TEXTS = {
     'show that not equal': ['True only for some x', 'Solution: x=0'],     # NOV1FIX3: not an identity: solved as an equation
     'check my working setup': ['Line 1:', 'Line 2:', 'Line 2 is:'],
     'check my working, an identity': ['The same for every x'],
+    'check my working, a lost root': ['is lost: it fits only line 1', 'Divided by x, but x can be 0'],
+    'check my working, a sign': ['A sign: '],
     'a+bi tools': ['Complex Series', 'Show That'],
     'complex series popup': ['Geometric', 'With nCr'],
     'complex series setup': ['Term=', 'From k=', 'To k='],

@@ -66,6 +66,8 @@ show that shown, down 0fc5104b6ed6a52a
 show that not equal 3bd71d596214edbe
 check my working setup 0de0da5b1379eccc
 check my working, an identity 10b79cd610d8f100
+check my working, a lost root 8ae5c5d8001d243d
+check my working, a sign 4f5d0ad7b1d6339e
 ok pastes the expansion 4f17a335fcd854b7
 ok pastes the decimal 8de235f8c8dc0aa1
 a+bi tools 1b4297f8d4ce36b2

@@ -1201,7 +1201,7 @@ static bool sign_slip(int first, int last, bool (*again)(void))
         if(piece(B.s, nd[k].at, nd[k].end, t, sizeof t)) snprintf(u, sizeof u, "A sign: %s%s should be %s%s", was, t, op == N_NEG ? "" : right, t);
         else snprintf(u, sizeof u, "One sign is wrong: with the other one it follows");
         say(u);
-        res->slip = CS_SIGN;
+        res->slip = SLIP_SIGN;
         return true;
     }
     return false;
@@ -1218,7 +1218,7 @@ static bool whole_sign(int16_t *side, bool (*again)(void))      /* the other sig
     nn = n0;
     if(!ok) return false;
     say("A sign: with the other sign for all of it, it follows");
-    res->slip = CS_SIGN;
+    res->slip = SLIP_SIGN;
     return true;
 }
 static int16_t whole;
@@ -1239,11 +1239,11 @@ static void expressions(int a, int b, char const *lhs)
             ev_num_text(p.a.v, 10, '\x87', v, sizeof v);
             snprintf(t, sizeof t, "Rounded: line 1 is %s", v);
             say(t);
-            done(CK_FOLLOWS, CS_ROUND);
+            done(CK_FOLLOWS, SLIP_ROUND);
             return;
         }
         if((A.dec || B.dec) && !(dp && !A.dec) && fabs(p.a.v - p.b.v) < 0.01 * m) {
-            done(CK_CANT, CS_ROUND);
+            done(CK_CANT, SLIP_ROUND);
             two_values(&p, lhs);
             say("Close: is a number in it rounded?");
             return;
@@ -1263,7 +1263,7 @@ static void expressions(int a, int b, char const *lhs)
     if((deriv2 || by_slope) && !(deriv1)) {
         /* an integral: is there a + c? A letter line 1 hasn't, or both still have an integral in them */
         if((deriv2 || (A.indef && !B.indef)) && !(nd[b].has & ~nd[a].has) && !B.indef) {
-            done(CK_NOT, CS_NOC);
+            done(CK_NOT, SLIP_NOC);
             say("No +c: an integral without limits needs one");
             say("The rest of line 2 is right");
             return;
@@ -1295,7 +1295,6 @@ static void expressions(int a, int b, char const *lhs)
 
 static double range_lo, range_hi;       /* the question's range; the same: none given */
 static int solve_s;
-static bool one_letter_only;
 static double const give[6][4] = { { 3, 2, 5, 7 }, { 5, 4, 3, 2 }, { 0.5, 6, 1.5, 11 }, { -2, 3, -5, 4 }, { 7, -3, 2, -1.5 }, { -4, -0.5, -3, -6 } };
 static void give_values(uint32_t rest, int i)               /* the i-th set of values for the letters that aren't to be found */
 {
@@ -1391,11 +1390,11 @@ static void tell(sets_t *o, char const *others)
             name_of(s, nm);
             snprintf(t, sizeof t, "Rounded: %s%s=%s", o->nlost > 1 ? "the first is " : "", nm, v);
             say(t);
-            done(o->open ? CK_CANT : CK_FOLLOWS, CS_ROUND);
+            done(o->open ? CK_CANT : CK_FOLLOWS, SLIP_ROUND);
             return;
         }
         for(int i = 0; i < o->nlost; i++) for(int k = 0; k < o->nadd; k++) if(A.dec && fabs(o->lost[i] - o->add[k]) < 0.01 * fabs(o->lost[i])) {
-            done(CK_CANT, CS_ROUND);
+            done(CK_CANT, SLIP_ROUND);
             list_of(&o->lost[i], 1, l, sizeof l);
             snprintf(t, sizeof t, "Line 1 gives %s", l);
             say(t);
@@ -1422,7 +1421,7 @@ static void tell(sets_t *o, char const *others)
         for(int i = 0; i < B.n; i++) B.rel[i].kind = (uint8_t)flipped(B.rel[i].kind);
         bool turned = again_sets() || (multiple(&A, &B) == 1 && A.rel[0].kind == B.rel[0].kind);
         for(int i = 0; i < B.n; i++) B.rel[i].kind = (uint8_t)flipped(B.rel[i].kind);
-        if(turned) { say("Turn the sign round: \xa9 or \xb9 by a negative number does that"); res->slip = CS_FLIP; }
+        if(turned) { say("Turn the sign round: \xa9 or \xb9 by a negative number does that"); res->slip = SLIP_FLIP; }
         else {
             /* < for <=: only the ends differ */
             bool ends = true;
@@ -1434,7 +1433,7 @@ static void tell(sets_t *o, char const *others)
     }
 wrong:
     if(o->nlost && !(o->nadd && !o->nboth && ans)) {
-        done(CK_NOT, CS_LOST);
+        done(CK_NOT, SLIP_LOST);
         list_of(o->lost, o->nlost, l, sizeof l);
         snprintf(t, sizeof t, "%s%s%s %s lost: %s only line 1", others, others[0] ? ": " : "", l, o->nlost > 1 ? "are" : "is", o->nlost > 1 ? "they fit" : "it fits");
         say(t);
@@ -1458,7 +1457,7 @@ wrong:
             if(opp) pm = true;
         }
         if(!o->nadd && !o->nboth && !pm) { say("Line 2 has no real solution"); res->slip = 0; if(!sign_slip(b0, b1, again_sets) && B.n == 1) whole_sign(&B.rel[0].r, again_sets); }
-        else if(pm && !o->nadd) { say("Both signs are needed: \xe5\xbe"); res->slip = CS_PM; }
+        else if(pm && !o->nadd) { say("Both signs are needed: \xe5\xbe"); res->slip = SLIP_PM; }
         else if(!o->nadd && !o->lost_nv && divided_by(o, l, sizeof l)) {
             if(l[0]) snprintf(t, sizeof t, "Divided by %s, but %s can be 0", l, l);
             say(l[0] ? t : "Divided by something that can be 0");
@@ -1478,7 +1477,7 @@ wrong:
             if(!sign_slip(b0, b1, again_sets) && B.n == 1) whole_sign(&B.rel[0].r, again_sets);
             return;
         }
-        done(CK_FOLLOWS, CS_ADDED);
+        done(CK_FOLLOWS, SLIP_ADDED);
         snprintf(t, sizeof t, "%s%s%s %s added: %s only line 2", others, others[0] ? ": " : "", l, o->nadd > 1 ? "are" : "is", o->nadd > 1 ? "they fit" : "it fits");
         say(t);
         say("Try each answer in line 1 at the end");
@@ -1512,7 +1511,7 @@ static bool points(uint32_t has)
             num_t l = ev(A.rel[i].l), r = ev(A.rel[i].r);
             if(l.ok) size = fabs(l.v);
             if(r.ok && fabs(r.v) > size) size = fabs(r.v);
-            if(B.dec && f.ok && fabs(f.v) < 0.02 * size) { done(CK_CANT, CS_ROUND); say("Close: is a number in it rounded?"); return true; }
+            if(B.dec && f.ok && fabs(f.v) < 0.02 * size) { done(CK_CANT, SLIP_ROUND); say("Close: is a number in it rounded?"); return true; }
             done(CK_NOT, 0);
             places(has, p, sizeof p);
             snprintf(t, sizeof t, A.n > 1 ? "%s doesn't fit equation %d of line 1" : "%s doesn't fit line 1", p, i + 1);
@@ -1567,7 +1566,7 @@ static void statements(void)
     bool const eq = A.rel[0].kind == R_EQ && B.rel[0].kind == R_EQ;
     bool const every1 = always(&A), every2 = always(&B);
     if(every1 || every2) {                                  /* x+1=1+x, 0=0 */
-        done(every2 ? CK_FOLLOWS : CK_NOT, every1 == every2 ? 0 : every2 ? CS_ADDED : 0);
+        done(every2 ? CK_FOLLOWS : CK_NOT, every1 == every2 ? 0 : every2 ? SLIP_ADDED : 0);
         say(every1 == every2 ? "Both lines are always true" : every2 ? "But line 2 is always true: it no longer says which value" : "Line 1 is always true, line 2 isn't");
         return;
     }
@@ -1660,7 +1659,7 @@ static void statements(void)
         snprintf(with, sizeof with, "With %s", added_at);
         if(same < 3) { done(CK_CANT, 0); say("Too few values to compare"); return; }
         if(added.nboth) { tell(&added, with); return; }
-        done(CK_FOLLOWS, CS_ADDED);
+        done(CK_FOLLOWS, SLIP_ADDED);
         say("Every value that fits line 1 fits line 2");
         char t[112];
         snprintf(t, sizeof t, "%s only line 2 can be true", with);
@@ -1745,7 +1744,7 @@ static void check(char const *l1, char const *l2, int step, char const *lo, char
         if(a < 0 && is_formula(&A)) a = A.rel[0].r;
         if(b < 0 && is_formula(&B)) b = B.rel[0].r;
         if(a < 0 || b < 0) { say(a < 0 ? "Line 1: a function, or y= and one" : "Line 2: a function, or y= and one"); return; }
-        if(A.indef) { say("Line 1 is an integral already: choose Worked out from line 1"); return; }
+        if(A.indef) { say("Line 1 is an integral already: choose The next line"); return; }
         deriv1 = step == CK_DERIV;
         deriv2 = !deriv1;
         uint32_t const h = nd[deriv1 ? a : a].has ? nd[a].has : nd[b].has;

@@ -6,10 +6,12 @@
 1. v210check_pairs.txt: pairs of lines, half of them wrong the ways students go wrong. Not one wrong verdict; how many "Can't tell"; the slip
    it names is the one that was made. (v210check_truth.py works the file's verdicts out apart from the program.)
 2. lines it can't be sure about, or that mustn't get a verdict;
-3. the screens, from HOME by the words a student types and from Calculate's TOOLS; nothing of it with the + off.
+3. the screens, from HOME by the words a student types and from Calculate's TOOLS; nothing of it with the + off;
+4. several lines, a page of My files: the first wrong one is marked, what squaring added may be left out, the pairs of 1. again, its menus.
 Keys: v200aqamathstest.py's compact ones (; EXE, _ DOWN, | UP, > RIGHT, = is =, # TOOLS, $ the next tab, ' ALPHA)."""
-import os, re, subprocess, sys
+import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
+import scratch                              # (its temporary folders go when it ends)
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = open('v200aqamathstest.py').read()
 exec(src[src.index('LET = dict'):src.index('def run(')])
@@ -120,5 +122,105 @@ for (name, k, has, hasnt), (rc, t) in zip(SCREENS, res):
     check(name, rc == 0 and all(flat(h) in f for h in has) and not any(flat(h) in f for h in hasnt), (rc, t[-400:]))
 rc, t = run('1x²#', vanilla=True)
 check('+ off: not in TOOLS', rc == 0 and 'Check' not in t, t[-200:])
-print('v210checktest: %d/%d' % (passed, total))
+
+# 4. several lines: a page of My files that checks its lines (= check; docs/documents.md)
+TMP = tempfile.mkdtemp()
+def page(text, *changes):
+    """{line (from 1): (mark, what it says)} of the page; of each state after a change (line, text), what is different"""
+    f = os.path.join(TMP, 'p.md')
+    open(f, 'w', encoding='utf-8').write(text)
+    p = subprocess.run([SIM, '--doc', f, *[str(x) for c in changes for x in c]], capture_output=True, timeout=300)
+    out = []
+    for body in re.split(r'^worked out .*\n', p.stdout.decode('latin-1').replace('\x87', '-'), flags=re.M)[1:]:
+        out.append({int(m[1]): (m[2], m[3]) for m in re.finditer(r'^(\d+) step \S* (-|follows|after|cant|not|first)(?!\S)(.*)$', body, re.M)})
+    return out if changes else out[0]
+marks = lambda d: ' '.join(d[i][0] for i in sorted(d))
+SQ_ = '= sqrt(x+7)=x-5\n= x+7=(x-5)^2\n'
+PAGES = [       # (name, the lines, their marks, {line: what it says})
+    ('all right', '= 2x+3=11\n= 2x=8\n= x=4', '- follows follows', {}),
+    ('the first wrong one, the ones after it', '= 2x+3=11\n= 2x=14\n= x=7\n= x=8', '- first after not', {3: 'x=4 is lost: it fits only the line above'}),
+    ('a heading: a new question', '= 2x=8\n= x=5\n## b\n= 3x=9\n= x=4', '- first - first', {}),
+    ('words between two lines are only words', '= 2x=8\nHalf of each side\n\n= x=4', '- follows', {}),
+    ('a letter with a value is a letter all the same', '= x=3\n= x+1=4\n= x=3', '- follows follows', {}),
+    ('what squaring added may be left out', SQ_ + '= x=2,x=9\n= x=9\n= x=9', '- follows follows follows follows', {3: 'x=2 is added', 5: 'Right to leave out what was added'}),
+    ('... at once too', SQ_ + '= x=9', '- follows follows', {4: 'Right to leave out'}),
+    ('... not the right one', SQ_ + '= x=2,x=9\n= x=2', '- follows follows first', {5: 'x=9 is lost'}),
+    ('... still there at the end: said', SQ_ + '= x=2,x=9', '- follows follows', {4: 'try each answer'}),
+    ('... an answer lost elsewhere is no such thing', SQ_ + '= x=9\n# b\n= x^2=81\n= x=9', '- follows follows - first', {7: 'x=-9 is lost'}),
+    ('or, as it is written', '= x^2=5x\n= x=0 or x=5', '- follows', {}),
+    ('sin: the range of the line above', '= 2sin(x)=1 from 0 to 360\n= sin(x)=0.5\n= x=30,x=150', '- follows follows', {}),
+    ('sin: an answer lost', '= 2sin(x)=1 from 0 to 360\n= sin(x)=0.5\n= x=30', '- follows first', {4: 'x=150'}),
+    ('sin: no range', '= 2sin(x)=1\n= x=30', '- cant', {3: 'From, To'}),
+    ('radians', '= radians\n= 2sin(x)=1 from 0 to 2pi\n= x=pi/6,x=5pi/6', '- follows', {}),
+    ('a derivative, its derivative', '= y=x^3-4x\n= derivative: 3x^2-4\n= derivative: 6x', '- follows follows', {}),
+    ('an integral with no +c', '= 6x\n= integral: 3x^2\n= integral: x^3', '- first first'.replace('first first', 'first not'), {3: 'No +c'}),
+    ('a sign', '= 3-(x-2)\n= 3-x-2', '- first', {3: 'A sign'}),
+    ('an inequality turned the wrong way', '= -2x<6\n= x<-3', '- first', {3: 'Turn the sign round'}),
+    ('a line that is not read: the next one has no verdict', '= x=2)(\n= x=2\n= x=2', 'cant follows', {3: "The line above can't be read"}),
+    ('a derivative of nothing', '= derivative: 2x', 'cant', {2: 'no line above'}),
+]
+for name, text, want_, says in PAGES:
+    d = page('= check\n' + text + '\n')
+    check('page: ' + name, marks(d) == want_ and all(s in d.get(i, ('', ''))[1] for i, s in says.items()), d)
+d = page('= check\n= 2x=8\n= x=5\n= x=5\n', (3, '= x=4'), (4, '= x=4'), (1, '= letters'), (1, '= check'))
+check('page: a line changed: it and the next', marks(d[1]) == 'follows first' and marks(d[2]) == 'follows', d)
+check('page: another kind of page and back', not d[3] and marks(d[4]) == '- follows follows', d)
+d = page('= x^2=9\n= derivative: 2x\n')
+check('page: only where = check says so', not d, d)
+# the pairs again, on pages: the same verdicts (those whose text a file can have)
+same = other = 0
+for unit in ('deg', ''):
+    use = [(w, g) for w, g in zip(want, got) if (w[6] if len(w) > 6 else '') == unit and not w[2].startswith('=')]
+    text = '= check\n' + '= radians\n' * (not unit)
+    at = []
+    for w, g in use:
+        st, lo, hi = (w[3:6] + [''] * 3)[:3]
+        text += '# q\n= %s%s\n= %s%s\n' % (w[1], ' from %s to %s' % (lo, hi) if lo else '', ['', 'derivative: ', 'integral: '][int(st or 0)], w[2])
+        at.append(text.count('\n'))
+    d = page(text)
+    for (w, g), i in zip(use, at):
+        if i not in d or "can't be read" in d[i][1]: continue
+        ok = {'follows': 0, 'first': 1, 'cant': 2}.get(d[i][0]) == g[0]
+        same += ok
+        other += not ok
+        if not ok: print('OTHER ON A PAGE', w, g, d[i])
+print('%d pairs on a page too' % (same + other))
+check('page: the pairs have the same verdicts', same > 380 and not other, (same, other))
+
+def on_page(k, text=None, **more):
+    """keys from HOME with one file in My files: (code, what the last screen says, the files after)"""
+    d = tempfile.mkdtemp(dir=TMP)
+    os.mkdir(d + '/My files')
+    if text is not None: open(d + '/My files/A.md', 'w').write(text)
+    e = {a: b for a, b in os.environ.items() if not a.startswith('SIM_')}
+    e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_FIELDLOG='1', SIM_SLOW='1', SIM_STORE=d, **more)
+    p = subprocess.run([SIM] + k.split(), capture_output=True, timeout=240, env=e)
+    part = re.split(r'\n(?=KEY )', p.stderr.decode('latin-1'))[-1]
+    return p.returncode, flat(' | '.join(decode(m) for m in re.findall(r'^(?:TEXT|MATH|FIELD) -?\d+ -?\d+ (.*)$', part, re.M))), {n: open(d + '/My files/' + n).read() for n in os.listdir(d + '/My files')}
+MANY = keys('{CATALOG}"CHECK MANY"').strip() + ' '
+T3 = keys('2x+3=11;2x=14;x=7;') + ' '
+FILE = 'SQRT DOWN DOWN OK OK '                 # HOME > Database > My files, its one file
+Q1 = '= check\n= 2sin(x)=1\n= x=30,x=150\n'
+UI = [      # (name, keys, file, on the screen, not on it, in a file afterwards)
+    ('found by its words', MANY, None, ['Check Many Lines', 'My Files'], [], ''),
+    ('a new one: what to do', MANY + 'EXE EXE', None, ['WORKING', 'Checks each line with the one above', 'Type your first line, then EXE'], [], '= check'),
+    ('typed: the first wrong line', MANY + 'EXE EXE ' + T3, None, ["Doesn't follow", 'x=4 is lost: it fits only the line above', 'Follows, from a wrong line', 'The first wrong line is marked'], [], ''),
+    ('... kept', MANY + 'EXE EXE ' + T3 + 'BACK BACK', None, [], [], '= check\n= 2x + 3 = 11\n= 2x = 14\n= x = 7'),
+    ('mended: all of it follows', MANY + 'EXE EXE ' + T3 + 'BACK UP OK DEL DEL 8 EXE DOWN OK DEL 4 EXE', None, ['Every line follows'], ["Doesn't"], ''),
+    ('New Document has it', 'SQRT DOWN DOWN OK TOOLS 4 UP', '= 1', ['Check My Working'], [], ''),
+    ('Insert', FILE + 'TOOLS 1', Q1, ['Next Line', 'Derivative', 'Integral', 'New Question'], ['Equation'], ''),
+    ('a new question', FILE + 'DOWN DOWN TOOLS 1 4 1 EXE BACK BACK', Q1, [], [], '## Question 2\n= 1'),
+    ('From, To', FILE + 'DOWN TOOLS 3 EXE EXE', Q1, ['0 to 360', 'Every line follows'], ["Can't tell"], ''),
+    ('... in the file', FILE + 'DOWN TOOLS 3 EXE EXE BACK', Q1, [], [], '= 2sin(x) = 1 from 0 to 360\n'),
+    ('This Line Is', FILE + 'DOWN DOWN TOOLS 2 2 BACK', '= check\n= y=x^2\n= 2x\n', [], [], '= derivative: 2x\n'),
+    ('Page: the third kind', FILE + 'TOOLS UP OK 3', '= x^2=4\n= x=2\n', ["Doesn't follow", 'Both signs are needed'], [], ''),
+    ('Page: and back', FILE + 'TOOLS UP OK 1 BACK', Q1, [], [], '= 2sin(x)=1\n= x=30,x=150\n'),
+    ('without A-level Maths: said', FILE, Q1, ['CGMATHS.CGP', "Can't tell"], ['Doesn'], ''),
+]
+def ui(u): return on_page(u[1], u[2], **({'SIM_NOPART': 'check'} if 'without' in u[0] else {}))
+with ThreadPoolExecutor(8) as ex: res = list(ex.map(ui, UI))
+for (name, k, text, has, hasnt, kept), (rc, t, files) in zip(UI, res):
+    check('page: ' + name, rc == 0 and all(flat(h) in t for h in has) and not any(flat(h) in t for h in hasnt) and (not kept or any(kept in f for f in files.values())), (rc, t[-400:], files))
+shutil.rmtree(TMP)
+print('v210checktest: passed %d of %d' % (passed, total))
 sys.exit(passed != total)

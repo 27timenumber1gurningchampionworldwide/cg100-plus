@@ -283,6 +283,9 @@ try:
          'HOME 4 ' + X + 'TOOLS UP OK DOWN DOWN OK 5 EXE', 'HOME 4 TOOLS UP OK UP OK', 'HOME 4 NEXTTAB OK DOWN DOWN OK TOOLS DOWN OK DOWN DOWN OK']
     trips += [t for n in N for x in A[:2] + B[1:3] for t in ('%s HOME %s HOME %s' % (n, x, n), '%s %s HOME %s' % (x, n, x), '%s CATALOG BACK DOWN HOME %s' % (n, x))]
     trips += ['%s %s DOWN BACK BACK' % (n, i) for n in N for i in IN]
+    # Check My Working (a pack of its own beside the forms that show it)
+    V = W('CHECK MY WORKING') + ' OK XTT SQUARE EXE XTT EXE NEXTTAB'
+    trips += [t % ((V, x, V) if t[0] == '%' else (x, V)) for x in A[:3] + B[:3] for t in ('%s HOME %s HOME %s', 'HOME %s HOME %s')]
     def text(e): return [l for l in e.split('\n') if not l.startswith('LATE ')]
     def both(j):
         more = dict(j[1], SIM_TEXTLOG='1')

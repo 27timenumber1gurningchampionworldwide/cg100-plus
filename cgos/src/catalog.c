@@ -41,6 +41,7 @@
 #include "cudb.h"            /* V200CHARS: a title in plain letters */
 #include "country.h"         /* V200COUNTRY: the lists' order */
 #include "cs.h"              /* Computer Science */
+#include "doc.h"             /* V210CHECK: doc_new_check */
 #include "sci.h"             /* Database's sciences */
 #include <string.h>
 #include <ctype.h>
@@ -1356,6 +1357,7 @@ static cat_screen_t const screens[] = {
       "Database > My files opens it;", "TOOLS > CSV > Load reads it in" },
     /* V210CHECK (it was Identity Check, in Show That's list) */
     { "Check My Working  TOOLS", "check working verify mistake wrong identity identities follow follows|right correct line lines step steps", SC_CALC, 2, 1, 0, 0 },
+    { "Check Many Lines  My Files", "check working lines steps mistake mistakes several many|line step right wrong correct follow follows", SC_CALC, 3, 0, 0, 0 },      /* doc.c */
     /* V110EDEXCEL: the booklet's tables: last, only with a board that prints them (NSCREENS) */
     { "Statistical Tables  Formulae", "tables table percentage cumulative|statistical statistics points normal binomial pmcc correlation critical values value random numbers distribution",
       SC_LEARN, 6, 0, 0, 0 },
@@ -1452,6 +1454,7 @@ static int search_score1(int i, char const *q)
 static bool query_has(char const *q, char const *words);
 static int screen_score(int s, char const *q)
 {
+    if(screens[s].kind == SC_CALC && screens[s].a == 3 && !(PART_THERE(docs) && PART_THERE(check))) return 255;
     int r = words_score(screen_score1, s, q);
     /* V110LEARN: Database > Formulae's rows: every word one of its keys, and one a lead word (before the |) */
     if(screens[s].kind == SC_LEARN && r != 255) {
@@ -4027,6 +4030,7 @@ static bool lead_byte(unsigned char c) { return c == 0x7f || c == 0xe5 || c == 0
    (V110SEARCH: shared by HOME's search, where Calculate then opens) */
 static bool calc_form(int a, int b, cursor_t *c, bool *typed)
 {
+    if(a == 3) return doc_new_check(catalog_behind) == 2;       /* V210CHECK: a page of My files that checks its lines */
     expr_t *p = NULL;
     bool home = xq_calc_form(a, b, &p);
     if(p) { m2_insert_expr(c, p); m2_free(p); *typed = true; }
