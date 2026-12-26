@@ -556,13 +556,15 @@ bool cudb_run(void)
     ent = malloc(CUDB_LIST * sizeof *ent);
     shown = malloc(CUDB_LIST * sizeof *shown);
     if(!ent || !shown) { free(ent); free(shown); ent = NULL; shown = NULL; return false; }
-    /* V101FILES: the folder is there to be found on a computer */
-    file_mkdir(MYF_DIR);
     sel = top = 0;
     from_home = open_word[0] != 0;
     strcpy(word, open_word);
     open_word[0] = 0;
     read_index(false);
+    /* V101FILES: the folder is there to be found on a computer. (V103PERF: with a file in it, it is: asking the OS takes 50 ms) */
+    bool there = false;
+    for(int i = 0; i < nent; i++) there |= ent[i].where == 1;
+    if(!there) file_mkdir(MYF_DIR);
     if(from_home) draw_list();              /* (what a long search is said over) */
     filter();
     if(from_home && !word[0]) t = "";       /* stopped: HOME's search again */
