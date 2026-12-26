@@ -56,13 +56,16 @@ typedef struct {
     char const *words;          /* OK on a typed row: what to pick from, split by | ("shown\ttyped" types another text than it shows; \x1f is a | to type) */
     char const *xtt, *frac;     /* what the x and the fraction key type in CF_WORD and CF_PROG */
     char const *hint;           /* under the title's right end */
+    char const *list;           /* a shorter name for its row, where the name is too long for the big letters: 18 at most */
+    char const *page;           /* cs_facts.c's: the text run writes */
 } cs_tool_t;
-typedef struct { char const *name; int n; cs_tool_t const *t; } cs_topic_t;
+typedef struct { char const *name; int n; cs_tool_t const *t; char const *list; } cs_topic_t;
 
 /* What a run function reads: row i as typed, the choice of row i, the lines of the CF_PROG row */
 char const *cs_txt(int i);
 int cs_opt(int i);
 int cs_nlines(void);
+char const *cs_page(void);                              /* the tool's .page */
 char const *cs_line(int k);
 bool cs_int(char const *s, long *v);                    /* a whole number, all of s */
 int cs_list(char const *s, char (*out)[20], int max);   /* "7, 3,12" to its items; -1: too many, or one too long */
@@ -85,7 +88,7 @@ void cs_say(char const *fmt, ...) __attribute__((format(printf, 1, 2)));
 void cs_note(char const *fmt, ...) __attribute__((format(printf, 1, 2)));      /* blue */
 void cs_answer(char const *fmt, ...) __attribute__((format(printf, 1, 2)));
 void cs_working(void);
-void cs_put(int kind, char const *s);                   /* one line as it is, not wrapped: 0 black, 1 blue, 2 answer */
+void cs_put(int kind, char const *s);                   /* one line as it is: 0 a letter a cell and not wrapped (code, columns of digits), 1 blue, 2 answer */
 void cs_row(char const *lab, char const *bits, int width);
 bool cs_err(char const *l1, char const *l2);            /* returns false */
 /* A table with its lines drawn: the heads, then every cell from left to right; cs_tab_end sets the widths and writes it */
@@ -106,6 +109,9 @@ char const *cs_rname(cs_sheet_t const *s, int r);
 char const *cs_cname(cs_sheet_t const *s, int c);
 void cs_sheet_fill(cs_sheet_t const *s, char const *v, int n);      /* "A:B:5/A:C:7"; a grid may begin with its names: "=A:B:C/" or "=A:B|X:Y/"; n < 0: emptied */
 void cs_sheet_text(cs_sheet_t const *s, char *out, int size);
+int cs_sheet_bytes(cs_sheet_t const *s);                    /* all of a table as bytes, for Undo */
+void cs_sheet_save(cs_sheet_t const *s, uint8_t *to);
+void cs_sheet_load(cs_sheet_t const *s, uint8_t const *from);
 void cs_lock(bool on);                                      /* letters without ALPHA, or not */
 bool cs_sheet_edit(cs_sheet_t const *s);                    /* true: HOME */
 char cs_typed_char(int k, int mod, int kind);
@@ -140,6 +146,8 @@ bool cs_term(char const *q);                              /* HOME's search: word
 bool cs_run(void);                                      /* its icon on HOME; true: HOME was pressed */
 bool cs_open_any(int i);                                /* (core) HOME's search: the i-th of all the tools, Discrete's behind Computer Science's */
 bool cs_open_tool(int i);                               /* the i-th of Computer Science's */
+bool cs_open_at(int i, int line);                       /* V200SUBJSEARCH: a page of facts, from that line of its text on */
+int cs_facts_first(void);                               /* (core) the number of the first of those */
 bool cs_numbers(void (*behind)(void));                  /* Base-N > TOOLS: the number tools as a popup */
 bool cs_harness(void);                                  /* tests: SIM_CSTOOL="name" or "name;value;value..." */
 #endif

@@ -155,6 +155,18 @@ enum {
     /* V200ONEASK: 1: "What do you study?" is answered, in the installer (CGSUBJ.TXT) or here: the welcome tour doesn't ask it again. Not a row. Appended:
        older files load as 0, not answered */
     SI_SUBJASKED,
+    /* V200MENUNUM: System > CG100+ > Menu Numbers (0 Off, the default; 1 On): the numbers beside the rows of the full-screen menus (os.h,
+       menu_nums); Casio's Show Option Numbers is for its pop-up lists alone. + on only. Appended: older files load as Off */
+    SI_MENUNUM,
+    /* V200FONT: Display Settings > Smooth Text (1 On, the default; 0 Casio's letters) and the size [+] and [-] choose on the pages that are read
+       (RT_* in readtext.h; Normal; not a row). + on only. Appended: a file without them starts as a new one */
+    SI_SMOOTHTEXT, SI_TEXTSIZE,
+    /* V200ONB: System > CG100+ > CG100+ Help (0 Off, the default, for everybody; 1 On): the pages about CG100+ (help.c), in Calculate's and HOME's
+       TOOLS, SHIFT TOOLS and the search. + on only. Appended: older files load as Off */
+    SI_HELP,
+    /* V210CAS: CAS on HOME (casapp.h), with the documents it is made of (doc.h, DOCS_ON): Off is the default, and then nothing of either is
+       to be seen (Sayer, 26 Dec: in 2.0.0, "mark it as experimental"). System > CG100+. + on only. Appended */
+    SI_CASHOME,
     SI_COUNT
 };
 
@@ -241,7 +253,7 @@ void settings_run_at(uint8_t const *items, int n, int sel, void (*draw_behind)(v
    app's Settings list with the row lit, or the System page with its row lit) and returns true
    when it was left with HOME */
 enum { SP_BACKLIGHT, SP_POWER, SP_BATTERY, SP_CSV, SP_CAPTURE, SP_LANGUAGE, SP_COUNTRY, SP_USER, SP_RESET, SP_CG, SP_DISPLAY,
-       SP_VERSION, SP_THEME, SP_CURSOR, SP_OFF, SP_CALC };    /* SP_CALC: no page of System's: Calculate's Settings, on a row of CG100+'s */
+       SP_TEST, SP_VERSION, SP_THEME, SP_CURSOR, SP_OFF, SP_CALC };    /* SP_CALC: no page of System's: Calculate's Settings, on a row of CG100+'s */
 #define CG_FULL 254          /* Display Settings' Full Screen row (not in set_v: os_full_screen) */
 #define CG_TOUR 253          /* V200UX: CG100+'s Welcome Tour and CG100+ Help rows */
 #define CG_HELP 252
@@ -254,9 +266,11 @@ char const *settings_search_keys(int i);
 bool settings_search_named(int i, bool (*is)(char const *name));  /* is() of a name row i has: a System page or a row on one */
 bool settings_search_page(int i);          /* a row found by its own name only: under everything, till that is typed */
 bool settings_search_geo(int i);
+int settings_search_pride0(void);           /* V200PRIDE: the row of the Theme picker's section LGBTQ+; its themes' after it, the last ones */
 int settings_search_geo0(void);             /* the first Geometry row */            /* V110GEOM: a Geometry row (found by its words, GEOMETRY typed) */
 bool settings_search_open(int i, void (*draw_behind)(void));
 extern uint8_t settings_default_angle;     /* GT5: the angle with no saved settings: 0 Degree */
 extern uint8_t settings_default_full;      /* V110FIXES: Full Screen with no CG100P.CFG: 1 On (the simulator: only SIM_FULLDEF=1) */
+extern uint8_t settings_default_start;     /* V200ONB: Start in CG100+ with no settings file yet: 1 On (the simulator: only SIM_STARTDEF=1) */
 extern uint8_t settings_default_anim;      /* V200ANIM: Opening and Selector Animations with no saved value: 1 Slide, On (the simulator: only SIM_ANIMDEF=1) */
 extern uint8_t settings_default_lower;     /* EZ3: Lowercase Letters with no saved value: 1 On (the suites' SIM_LOWER=0: Off) */

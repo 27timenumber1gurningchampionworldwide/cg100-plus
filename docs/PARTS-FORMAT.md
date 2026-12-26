@@ -106,9 +106,21 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGGCSE.CGP | GCSE Maths | 224 | CGMATHS.CGP | gcse | no | yes |
 | CGPYTHON.CGP | Python | 203 | | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 124 | | | no | yes |
+| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 123 | | | no | yes |
+| CGDOCS.CGP | Documents (experimental, off by default) | 40 | | | no | yes |
+| CGCAS.CGP | CAS (experimental, off by default) | 89 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
+| CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3061 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
-All of it without giac: 4.1 MB. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+| CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
+
+All of it without giac and languages: 4.2 MB. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
+
+## CGLANGxx.CGP: a language
+One file per language (FR, ES, PT, IT, NL), the header and one row as above with the mark `CGLANG_1` where a part has its set id: words have no
+addresses in them, so a file fits every build and nothing is deleted or refused because its mark is not "CGSET:"'s. What follows byte 128:
+`cgos/tools/langpack.py`. Send the one the person's calculator is set to (more do no harm). Without it CG100+'s own words are in English, Casio's
+are still in the language, and choosing it in System > Language says which file is missing.
 
 ## What may be missing
 - Any .CGP may be missing: CG100+ starts, hides what needs it or says in one line that it isn't installed.
@@ -136,6 +148,7 @@ There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone
 - 24 Dec 15:20 (v200giac): CGGIAC.CGP is new, and the giac build is gone. The section below; nothing else in the format changed.
 - 24 Dec 20:35 (v200subj): the sciences are three files (CGBIO, CGCHEM, CGPHYS; CGSCI.CGP is gone), Further Maths is one of its own (CGFURTH), CGAPPS.CGP is
   Geometry and Financial. parts.json says subject, level and boards. CGSUBJ.TXT, the installer's answers, is new. The part files' format did not change.
+- 26 Dec (v200selftest): CGTEST.CGP is new, the self-test. It writes CG100T.LOG, text in the form of CG100P.LOG (first line "CG100T.LOG 1").
 - 24 Dec 22:15: "how it is packed" is 2 since the parts are packed with CG100+'s own method (they were LZ4, 1). The number for giac's part below is not settled:
   the job that brings it wrote 2 for "not packed" before this. An installer doesn't need the number: the CRCs are over the bytes as they are in the file.
 - 26 Dec (v200oneask): with CGSUBJ.TXT there CG100+ doesn't ask "What do you study?" any more (it showed the page, ticked). Its first line alone is an answer: none.
@@ -151,3 +164,4 @@ There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone
 - Order of an update: as every other .CGP, before the core. For whoever comes from the giac build: the old core still starts with the new parts beside it (it says that
   they are of another version), as before.
 - Room: from the giac build it needs none more: 7.5 MB before and after.
+- 26 Dec 07:00 (v200font): CGFONT.CGP is new, no subject's, ticked by default. Without it those pages are in Casio's letters. The format did not change.

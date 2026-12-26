@@ -364,8 +364,8 @@ static void place_table(uint64_t v, int n, int mode)
             else { i64_text(pv, t); snprintf(row1 + strlen(row1), 6, "%4s", t); }
             snprintf(row2 + strlen(row2), 6, "%4c", (int)('0' + ((v >> (n - 1 - i)) & 1)));
         }
-        cs_say("%s", row1);
-        cs_say("%s", row2);
+        cs_put(0, row1);
+        cs_put(0, row2);
     }
 }
 
@@ -423,6 +423,9 @@ static bool run_convert(void)
         int64_t lo = mode == 1 ? 0 : mode == 0 ? -(int64_t)(1ull << (n - 1)) : -((int64_t)(1ull << (n - 1)) - 1);
         int64_t hi = mode == 1 ? (int64_t)((1ull << n) - 1) : (int64_t)(1ull << (n - 1)) - 1;
         i64_text(x, s);
+        /* CRITSUBJECTSFIX: 200 is 11001000, 8 bits: only as two's complement it doesn't fit, and that is said beside it */
+        bool plain = mode == 0 && x > hi && x <= (int64_t)((1ull << n) - 1);
+        if(plain) { mode = 1; lo = 0; hi = x; }
         if(x < lo || x > hi) {
             cs_answer("%s does not fit in %d bits", s, n);
             range_line(n, mode);
@@ -433,6 +436,7 @@ static bool run_convert(void)
         hex(v, n, h);
         cs_answer("%s = %s", s, b);
         cs_answer("Hex: %s", h);
+        if(plain) cs_say("In %d-bit two's complement it does not fit: that ends at %lld", n, (long long)((1ull << (n - 1)) - 1));
         cs_working();
         if(x < 0 && mode == 0) {
             char p[48], f[48];
@@ -585,15 +589,17 @@ static bool run_arith(void)
         over = sa1 == sb1 && sr1 != sa1;
     }
     bits(r, n, sr);
-    if(over) cs_answer("A %c B = %s", op ? '-' : '+', sr);
-    else cs_answer("A %c B = %s (%s)", op ? '-' : '+', sr, d3);
-    if(over && mode == 1 && op == 0 && !cs_txt(4)[0]) {
+    bool whole = over && mode == 1 && op == 0 && !cs_txt(4)[0];         /* CRITSUBJECTSFIX: no Bits given: the whole sum, nothing is lost */
+    if(whole) {
         char full[48];
         bits(sum, n + 1, full);
         i64_text((int64_t)sum, d3);
-        cs_answer("Keeping the carry: %s (%s)", full, d3);
+        cs_answer("A + B = %s (%s)", full, d3);
+        cs_answer("Kept in %d bits: %s, overflow", n, sr);
     }
-    if(over) {
+    else if(over) cs_answer("A %c B = %s", op ? '-' : '+', sr);
+    else cs_answer("A %c B = %s (%s)", op ? '-' : '+', sr, d3);
+    if(over && !whole) {
         if(mode == 1 && op == 1) cs_answer("Not possible: A < B (negative)");
         else if(mode == 1) cs_answer("Overflow: the carry out needs bit %d", n + 1);
         else cs_answer("Overflow: the sign bit is wrong");
@@ -627,6 +633,7 @@ static bool run_arith(void)
     }
     if(cout) {
         if(op == 1 || mode == 0) cs_note("The carry out of the left bit is discarded");
+        else if(whole) cs_note("The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow", n);
         else cs_note("The carry out of the left bit is lost: overflow");
     }
     if(mode == 0) {
@@ -754,7 +761,11 @@ static bool run_float(void)
     if(mode != 1) {
         uint64_t m, e;
         int mb, eb;
-        if(!read_bin(cs_txt(1), &m, &mb) || mb < 2 || mb > 24) return cs_err("Mantissa: 2 to 24 binary digits", "(two's complement)");
+        char mt[CS_VLEN];                       /* CRITSUBJECTSFIX: with its point too, as the working writes it: 0.1101000 */
+        strip(cs_txt(1), mt);
+        if(mt[0] && mt[1] == '.') memmove(mt + 1, mt + 2, strlen(mt + 1));
+        else if(strchr(mt, '.')) return cs_err("Mantissa: its point goes", "after the first digit");
+        if(!read_bin(mt, &m, &mb) || mb < 2 || mb > 24) return cs_err("Mantissa: 2 to 24 binary digits", "(two's complement)");
         if(!read_bin(cs_txt(2), &e, &eb) || eb < 2 || eb > 8) return cs_err("Exponent: 2 to 8 binary digits", "(two's complement)");
         int64_t mi = value_of(m, mb, 0), ei = value_of(e, eb, 0);
         mant_text(m, mb, ms);
@@ -1501,15 +1512,15 @@ static bool run_bits(void)
 }
 
 static cs_tool_t const tools[] = {
-    [T_CONVERT] = { "Binary, Denary, Hex", "Convert a Number", "number base bases convert conversion decimal hexadecimal two's twos complement sign magnitude unsigned signed", N_(f_convert), f_convert, run_convert },
+    [T_CONVERT] = { "Binary, Denary, Hex", "Convert a Number", "number base bases convert conversion decimal hexadecimal two's twos complement sign magnitude unsigned signed", N_(f_convert), f_convert, run_convert, .list = "Binary, Hex" },
     [T_ARITH] = { "Binary +, -, \xa9", "Binary Arithmetic", "binary addition subtraction multiplication add subtract multiply two's twos complement carry overflow", N_(f_arith), f_arith, run_arith },
     [T_FLOAT] = { "Floating Point", "Floating Point", "mantissa exponent normalise normalised normalized normalisation underflow overflow absolute relative rounding error precision range", N_(f_float), f_float, run_float, s_float },
     [T_FIXED] = { "Fixed Point", "Fixed Point", "binary fraction point", N_(f_fixed), f_fixed, run_fixed, s_fixed },
     [T_SHIFT] = { "Shifts and Masks", "Shifts and Masks", "bitwise logical arithmetic circular shift mask and or xor", N_(f_shift), f_shift, run_shift, s_shift },
     [T_SIZE] = { "File Size, Units", "File Size and Units", "sound image bitmap sample sampling rate resolution colour depth colours pixels storage kibibyte mebibyte gibibyte kilobyte megabyte gigabyte bytes duration recording", N_(f_size), f_size, run_size, s_size, l_size },
-    [T_CHECK] = { "Parity, Checksum, Digits", "Error Checking", "parity bit majority voting check digit checksum bcd isbn error detection correction", N_(f_check), f_check, run_check, s_check, l_check },
-    [T_CHAR] = { "Character Codes (ASCII)", "Character Codes", "ascii unicode character code", N_(f_char), f_char, run_char, s_char },
-    [T_BITS] = { "Bits, Buses, Opcodes", "Bits, Buses, Opcodes", "address bus data bus width word length opcode operand instruction addressable memory locations how many bits values", N_(f_bits), f_bits, run_bits, s_bits, l_bits },
+    [T_CHECK] = { "Parity, Checksum, Digits", "Error Checking", "parity bit majority voting check digit checksum bcd isbn error detection correction", N_(f_check), f_check, run_check, s_check, l_check, .list = "Parity, Checksum" },
+    [T_CHAR] = { "Character Codes (ASCII)", "Character Codes", "ascii unicode character code", N_(f_char), f_char, run_char, s_char, .list = "Character Codes" },
+    [T_BITS] = { "Bits, Buses, Opcodes", "Bits, Buses, Opcodes", "address bus data bus width word length opcode operand instruction addressable memory locations how many bits values", N_(f_bits), f_bits, run_bits, s_bits, l_bits, .list = "Buses, Opcodes" },
 };
-cs_topic_t const cs_basen = { "Binary, Files, Bits", N_(tools), tools };
+cs_topic_t const cs_basen = { "Binary, Files, Bits", N_(tools), tools, .list = "Binary, Files" };
 CS_KEEP(cs_basen);

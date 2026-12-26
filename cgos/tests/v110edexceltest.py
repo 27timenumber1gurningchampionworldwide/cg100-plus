@@ -125,7 +125,7 @@ check('OK, OK: AQA', len(cfg) > 12 + BOARD and cfg[12 + BOARD] == 0, len(cfg))
 r, cfg, _ = stored(Q + ['OK', 'DOWN', 'OK'] + ON, SIM_ONBOARD='1')
 check('OK, DOWN, OK: Edexcel, kept', len(cfg) > 12 + BOARD and cfg[12 + BOARD] == 1, len(cfg))
 r = run(Q + ['UP', 'OK'], None, SIM_ONBOARD='1')
-check('Next goes on to the first choices', 'Your first choices' in r['texts'], joined(r))
+check('Next goes on to the first choices', 'Make it yours' in r['texts'], joined(r))
 r, cfg, _ = stored('BACK', SIM_ONBOARD='1')
 check('BACK on page 1: AQA', cfg and cfg[12 + BOARD] == 0)
 
@@ -140,9 +140,9 @@ DB = dict(SIM_APP='db')
 FORM = 'DOWN DOWN DOWN EXE'          # (the sciences are below it)
 words = lambda r: [t for t in r['texts'] if not t.isdigit()]         # (without the rows' numbers)
 r = run(FORM, 1, **DB)
-check('Formulae with Edexcel', words(r)[-8:] == ['Formulae: Edexcel', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values', 'Statistical Tables', 'Statistics Help'], r['texts'])
+check('Formulae with Edexcel', words(r)[-9:] == ['Formulae: Edexcel', '[CATALOG]: Search', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values', 'Statistical Tables', 'Statistics Help'], r['texts'])
 r = run(FORM, 0, **DB)
-check('Formulae with AQA', words(r)[-6:] == ['Formulae', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values'], r['texts'])
+check('Formulae with AQA', words(r)[-7:] == ['Formulae', '[CATALOG]: Search', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values'], r['texts'])
 def pieces(keys, board):
     r = run(keys + ' DOWN' * 110, board, **DB)
     out = []
@@ -222,12 +222,12 @@ check('random numbers: all 20 rows of 20', got == want['D'], (len(got), got[:1])
 r = run(['HOME', 'CATALOG'] + word('percentage points') + ['EXE'], 1)
 check('HOME search PERCENTAGE POINTS opens the tables', 'Statistical Tables' in r['texts'], joined(r))
 r = run(FORM + ' EXE' + ' RIGHT' * 14 + ' EXE BACK', 1, **DB)
-check('a table opened from the booklet, BACK: the booklet', 'Edexcel: Booklet' in r['texts'], joined(r))
+check('a table opened from the booklet, BACK: the booklet, where it was', 'Statistical tables' in r['texts'], joined(r))
 
 #--- 5. the words ----------------------------------------------------------------------------------------------------
 def all_text(keys, board, **env): return ' '.join(t for f in run(keys, board, **env)['frames'] for x, y, t in f)
 SWEEP = [('Formulae', FORM + ' EXE' + ' RIGHT' * 18 + ' BACK DOWN EXE BACK DOWN EXE BACK DOWN EXE BACK DOWN EXE BACK DOWN EXE', DB),
-         ('Help', 'EXE SHIFT TOOLS' + ' PGDOWN' * 40, {}), ('the types', ' '.join(['HOME', 'CATALOG'] + word('question') + ['EXE'] + ['PGDOWN'] * 40), {}),
+         ('Help', 'EXE SHIFT TOOLS OK' + ' PGDOWN PGDOWN PGDOWN RIGHT' * 13 + ' PGDOWN' * 20, {'SIM_HELP': '1'}), ('the types', ' '.join(['HOME', 'CATALOG'] + word('question') + ['EXE'] + ['PGDOWN'] * 40), {}),
          ('search', ' '.join(['HOME', 'CATALOG'] + word('formulae')), {})]
 for n, k, env in SWEEP:
     e, q = all_text(k, 1, **env), all_text(k, 0, **env)

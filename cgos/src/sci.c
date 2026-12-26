@@ -13,9 +13,12 @@
 #include "theme.h"
 #include "math2d.h"
 #include "working.h"
+#include "readtext.h"
 #include "database.h"
 #include "catalog.h"
 #include "eqapp.h"
+#include "undo.h"
+#include "subject.h"
 #include "eval.h"
 #include "letters.h"
 #include "printed.h"
@@ -575,6 +578,14 @@ static void val_text(int i, char *t, int size)       /* field i's value as a lin
         typed_text(S->txt[i], t, size);
     else num_text(val[i], 0, t, size);
 }
+/* V200LANGTEXT: field i as the Working writes it, its word in the language ("c(stock)"); in t: the lookup's own place is taken again soon */
+static char const *sh_of(int i, char *t, int size)
+{
+    char const *s = F->f[i].sh ? F->f[i].sh : F->f[i].name;
+    if(!lang_cur) return s;
+    snprintf(t, (size_t)size, "%s", TR(s));
+    return t;
+}
 static void tree(int n, bool num, int prec)
 {
     nd_t const *p = &nd[n];
@@ -582,8 +593,8 @@ static void tree(int n, bool num, int prec)
     if(p->op == 'n') { char t[24]; snprintf(t, sizeof t, "%.10g", p->v); tx(t); return; }
     if(p->op == 's') {
         int i = field_of(p->s);
-        if(!num) { tx(F->f[i].sh ? F->f[i].sh : F->f[i].name); return; }
-        char t[40];
+        char t[64];
+        if(!num) { tx(sh_of(i, t, sizeof t)); return; }
         val_text(i, t, sizeof t);
         bool wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X));
         if(wrap) tx("(");
@@ -797,7 +808,8 @@ static void convert_line(int i)                         /* a typed value in the 
     sci_field_t const *f = &F->f[i];
     if((conv_done >> i & 1) || !shown(i) || !given(i)) return;
     conv_done |= 1u << i;
-    char const *sh = f->sh ? f->sh : f->name;
+    char st[64];
+    char const *sh = sh_of(i, st, sizeof st);
     char t[40];
     if((f->flags & SF_MR) && isalpha((unsigned char)S->txt[i][0] == '(' ? 'A' : (unsigned char)S->txt[i][0])) {
         sci_mol_t m;
@@ -873,6 +885,8 @@ static void step_lines(int k, bool final)
     tree(t, false, 0);
     bool once = strlen(sh) == strlen(F->f[u].name);     /* ("Theoretical mass: theoretical mass=": once) */
     for(char const *a = sh, *b1 = F->f[u].name; once && *a; a++, b1++) once = tolower((unsigned char)*a) == tolower((unsigned char)*b1);
+    char st[64];
+    sh = sh_of(u, st, sizeof st);
     if(once) sci_line("%s=%s", sh, tb);
     else sci_line("%s: %s=%s", F->f[u].name, sh, tb);
     tn = 0;
@@ -1368,7 +1382,7 @@ static void status_hint(char const *h)
 static void draw_form(void)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, F->name);
+    eq_title(F->name);
     items();
     int extra = edit_extra(), total = nit * 24;
     int first = F->grid && line == 1 ? 0 : line;
@@ -1526,16 +1540,19 @@ static void rows_build(void)
     }
 #endif
 }
-static int fits(int t, int y1) { int y = VALUE_Y; while(t < nrr && y + rr[t].h - 3 <= y1) y += rr[t++].h; return t; }
-static void draw_rows(int y1)
+static int row_high(int i) { return rr[i].h; }
+static read_page_t res_page(void) { return (read_page_t){ nrr, VALUE_Y, VALUE_Y + WINDOW + 3, row_high, false }; }      /* (3: the gap under a line) */
+static void draw_rows(void)
 {
-    int end = fits(rtop, y1), y = VALUE_Y;
+    read_page_t const pg = res_page();
+    int const y1 = VALUE_Y + WINDOW, end = read_fits(&pg, rtop), y0 = read_y(&pg, rtop);
+    int y = y0;
     bool lw = m2_lower;
     m2_lower = false;
-    for(int i = rtop; i < nrr && (i < end || page_row(y, rr[i].h, VALUE_Y, TO_TABS)); page_row_end(), y += rr[i++].h) {
+    for(int i = read_line(&pg, rtop); i < nrr && (i < end || page_row(y, rr[i].h, y0, TO_TABS)); page_row_end(), y += rr[i++].h) {
         rrow_t const *r = &rr[i];
         if(r->a == -2) { eq_put(4, y + 1, OSF_MENU, EQ_BLUE, "Working"); eq_bar(4 + os_text_width(OSF_MENU, "Working") + 8, y + 10, list_end(true) - 4, y + 10, GREY); continue; }
-        if(r->a < 0) { wv_draw_at(&r->w, 4, y, OS_BLACK, VALUE_Y, i < end ? y1 : TABS_END); continue; }
+        if(r->a < 0) { wv_draw_at(&r->w, 4, y, OS_BLACK, y0, i < end ? y1 : TABS_END); continue; }
         char t[sizeof ans[0].val];
         bool two = r->h > 30;
         strcpy(t, ans[r->a].val);
@@ -1556,102 +1573,154 @@ static void draw_rows(int y1)
         }
     }
     m2_lower = lw;
-    if(rtop || end < nrr) {
-        int track = y1 - VALUE_Y, y0 = VALUE_Y + track * rtop / nrr, b = VALUE_Y + track * end / nrr - 1;
-        eq_bar(LIST_SB_X, y0, LIST_SB_X, b, OS_BLACK);
-        eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, b - 1, OS_BLACK);
-    }
+    read_bar(&pg, rtop);
 }
 static void draw_result(void)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, F->name);
-    draw_rows(VALUE_Y + WINDOW);
+    if(!rtop) eq_title(F->name);
+    draw_rows();
     eq_tab_bar(TB_SOLVED);
 }
-static void scroll_key(int k, int y1)
-{
-    int end = fits(rtop, y1);
-    if(k == K_UP && rtop) rtop--;
-    if(k == K_DOWN && end < nrr) rtop++;
-    if(k == K_PGDOWN && end < nrr) rtop = end - 1 > rtop ? end - 1 : rtop + 1;
-    if(k == K_PGUP) { int t = rtop; while(rtop && fits(rtop - 1, y1) >= t) rtop--; if(rtop == t && rtop) rtop--; }
-}
-
 //--- Pages: tables to read, notes ---------------------------------------------------------------------
 
-static bool read_page(char const *title, char const *const *page, char const *note)
+extern bopti_image_t img_sys_status;
+/* V200FONT: in the letters of readtext.h; GCSE's rows with fractions and powers in them stay Casio's, on the same base line */
+static char const *const *pg_rows;          /* the page's rows, or NULL: the note's lines */
+static char const *pg_title, *pg_note;
+static char *lines[24];                     /* the note, wrapped at its spaces: '-' begins a sentence, ' ' goes on */
+static int pg_n, pg_top;
+static int line_high(int i) { (void)i; return rt_smooth() ? rt_high() + 3 : 22; }
+static read_page_t page_now(void) { return (read_page_t){ pg_n, VALUE_Y, FR_H, line_high, false }; }
+static bool page_maths(char const *s) { return !rt_smooth() || (ls == &sci_gcse && strpbrk(s, "\1\3\4^")); }
+static int page_put(int x, int y, uint16_t c, char const *s, bool bold)
 {
-    int n = 0, top = 0, vis = (FR_H - VALUE_Y) / 22;
+    if(page_maths(s)) return put_maths(x, y + 1 + rt_base() - 14, OSF_MENU, c, s, true);
+    return x + rt_text(FR_X + x, FR_Y + y + 1, c, pg_rows ? TR(s) : s, bold);      /* (a note is in the language already) */
+}
+static int page_width(char const *s, bool bold) { return page_maths(s) ? maths_width(OSF_MENU, s) : rt_width(TR(s), bold); }
+
+static void note_free(void) { if(!pg_rows) while(pg_n) free(lines[--pg_n]); }
+/* at: a place in the note; its line now */
+static int note_wrap(int at)
+{
+    int line = 0;
+    note_free();
+    for(char const *p = pg_note; *p && pg_n < 24; ) {
+        char t[120];
+        int o = 0, sp = -1;
+        bool dot = p == pg_note || p[-1] == '|';
+        while(p[o] && p[o] != '|' && o < 110) {
+            t[o] = p[o]; t[o + 1] = 0;
+            if(rt_width(t, false) > FR_W - 30) break;
+            if(p[o] == ' ') sp = o;
+            o++;
+        }
+        bool cut = p[o] && p[o] != '|';
+        if(cut && sp > 0) o = sp;
+        char *l = malloc(o + 3);
+        if(!l) break;
+        l[0] = dot ? '-' : ' ';
+        memcpy(l + 1, p, o);
+        l[o + 1] = 0;
+        if(p - pg_note <= at) line = pg_n;
+        lines[pg_n++] = l;
+        p += o;
+        if(*p == ' ' || *p == '|') p++;
+    }
+    return line;
+}
+static int note_at(int line)                /* where line begins in the note */
+{
+    int at = 0;
+    for(int i = 0; i < line; i++) at += (int)strlen(lines[i] + 1) + 1;
+    return at;
+}
+static void page_draw(void)
+{
+    rt_page();
+    os_clear();
+    if(pg_top) os_status(&img_sys_status); else db_title(pg_title);
+    read_page_t const pg = page_now();
+    int const y0 = read_y(&pg, pg_top), high = line_high(0);
+    for(int r = read_line(&pg, pg_top), y = y0; r < pg_n && page_row(y, high, y0, TO_PAGE); r++, y += high, page_row_end()) {
+        char const *s = pg_rows ? pg_rows[r] : lines[r];
+        if(!pg_rows) { if(s[0] == '-') eq_bar(6, y + rt_base() - 6, 8, y + rt_base() - 4, EQ_BLUE); page_put(14, y, OS_BLACK, s + 1, false); continue; }
+        char const *tab = strchr(s, '\t');
+        bool const head = s[0] == '#', bold = head && rt_smooth();
+        uint16_t const c = head ? EQ_BLUE : OS_BLACK;
+        char a[64];
+        snprintf(a, sizeof a, "%s", s + head);
+        if(tab && tab - s - head < (int)sizeof a) a[tab - s - head] = 0;
+        page_put(6, y, c, a, bold);
+        if(tab) page_put(at_right(head ? 376 : 368) - page_width(tab + 1, bold), y, c, tab + 1, bold);
+        if(head) eq_bar(0, y + high - 1, list_end(true), y + high - 1, GREY);
+    }
+    read_bar(&pg, pg_top);
+    rt_sign();
+}
+/* what is on the page, and its rows; at: a place in the note; its line */
+static int page_set(char const *title, char const *const *page, char const *note, int at)
+{
+    pg_title = title;
+    pg_rows = page;
+    pg_note = note;
+    pg_n = 0;
+    rt_page();
+    if(!page) return note_wrap(at);
+    while(page[pg_n]) pg_n++;
+    return 0;
+}
+static bool find_here(void);
+/* from: the line of its text (V200SUBJSEARCH) that is to be the first on show; 0: from its title on */
+static bool read_page(char const *title, char const *const *page, char const *note, int from)
+{
     bool keep = rr != NULL;
     rrow_t *rr0 = rr;
     int nrr0 = nrr, rtop0 = rtop, nrex0 = nrex;
-    if(page) while(page[n]) n++;
-    static char *lines[24];
-    int nl = 0;
-    if(note) {                              /* each sentence wrapped at its spaces */
-        for(char const *p = note; *p && nl < 24; ) {
-            char t[120];
-            int o = 0, sp = -1;
-            bool dot = p == note || p[-1] == '|';
-            while(p[o] && p[o] != '|' && o < 110) {
-                t[o] = p[o]; t[o + 1] = 0;
-                if(os_text_width(OSF_MENU, t) > FR_W - 30) break;
-                if(p[o] == ' ') sp = o;
-                o++;
-            }
-            bool cut = p[o] && p[o] != '|';
-            if(cut && sp > 0) o = sp;
-            char *l = malloc(o + 3);
-            if(!l) break;
-            l[0] = dot ? '-' : ' ';
-            memcpy(l + 1, p, o);
-            l[o + 1] = 0;
-            lines[nl++] = l;
-            p += o;
-            if(*p == ' ' || *p == '|') p++;
-        }
-        n = nl;
-    }
+    char *own = lang_list(note);            /* V200LANGTEXT: whole, then wrapped */
+    if(own) note = own;
+    int start = 0;                          /* where that line begins in a note */
+    if(note) for(int k = from; k > 0 && note[start]; start++) k -= note[start] == '|';
+    pg_top = page_set(title, page, note, start);
+    if(from > 0) pg_top = page ? from + 1 : pg_top + 1; else pg_top = 0;
+    read_page_t const first = page_now();
+    if(pg_top > read_last(&first)) pg_top = read_last(&first);
     bool home = false;
     key_wait_release();
     while(1) {
-        os_clear();
-        db_title(title);
-        for(int r = 0, y = VALUE_Y; r < n - top && page_row(y, 22, VALUE_Y, TO_PAGE); r++, y += 22, page_row_end()) {
-            char const *s = note ? lines[top + r] : page[top + r];
-            if(note) { if(s[0] == '-') eq_bar(6, y + 9, 8, y + 11, EQ_BLUE); eq_put(14, y + 2, OSF_MENU, OS_BLACK, s + 1); continue; }
-            if(s[0] == '#') {
-                char const *tb1 = strchr(s, '\t');
-                char hd[60];
-                snprintf(hd, sizeof hd, "%s", s + 1);
-                if(tb1) hd[tb1 - s - 1] = 0;
-                eq_put(6, y + 2, OSF_MENU, EQ_BLUE, hd);
-                if(tb1) eq_put(at_right(376) - os_text_width(OSF_MENU, tb1 + 1), y + 2, OSF_MENU, EQ_BLUE, tb1 + 1);
-                eq_bar(0, y + 21, list_end(true), y + 21, GREY); continue; }
-            char const *tab = strchr(s, '\t');
-            char a[64];
-            int l = tab ? (int)(tab - s) : (int)strlen(s);
-            memcpy(a, s, l);
-            a[l] = 0;
-            put_maths(6, y + 2, OSF_MENU, OS_BLACK, a, true);
-            if(tab) put_maths(at_right(368) - maths_width(OSF_MENU, tab + 1), y + 2, OSF_MENU, OS_BLACK, tab + 1, true);
-        }
-        if(n > vis) {
-            int track = FR_H - VALUE_Y - 2, t0 = VALUE_Y + track * top / n, t1 = VALUE_Y + track * (top + vis) / n - 1;
-            eq_bar(LIST_SB_X, t0, LIST_SB_X, t1, OS_BLACK);
-            eq_bar(LIST_SB_X - 1, t0 + 1, LIST_SB_X + 1, t1 - 1, OS_BLACK);
-        }
+        page_draw();
         dupdate();
         int k = key_wait();
+        if(k == K_CATALOG) {                /* (the result under it is worked out again, and other pages are read meanwhile) */
+            read_page_t const pg = page_now();
+            int const was = !pg_top ? 0 : note ? note_at(read_line(&pg, pg_top)) + 1 : pg_top;
+            note_free();
+            pg_title = pg_note = NULL;
+            pg_rows = NULL;
+            home = find_here();
+            rr0 = rr; nrr0 = nrr; rtop0 = rtop; nrex0 = nrex;
+            keep = rr != NULL;
+            if(home) { pg_n = 0; break; }
+            int const l = page_set(title, page, note, was - (was > 0));
+            pg_top = !was ? 0 : note ? l + 1 : was;
+            continue;
+        }
         if(k == K_HOME) { home = true; break; }
         if(k == K_BACK || k == K_AC || (note && (k == K_OK || k == K_EXE))) break;
-        if(k == K_DOWN && top + vis < n) top++;
-        if(k == K_UP && top) top--;
-        if(k == K_PGDOWN) top = top + 2 * vis <= n ? top + vis : n > vis ? n - vis : 0;
-        if(k == K_PGUP) top = top > vis ? top - vis : 0;
+        read_page_t const pg = page_now();
+        int const at = note && pg_top ? note_at(read_line(&pg, pg_top)) : 0;
+        if(rt_tools(k, page_draw)) {
+            if(note) { int const was = rt_hold(at + (pg_top > 0)), l = note_wrap(was - (was > 0)); pg_top = was ? l + 1 : 0; }
+            read_page_t const now = page_now();
+            if(pg_top > read_last(&now)) pg_top = read_last(&now);
+        }
+        else pg_top = read_key(&pg, k, pg_top);
     }
-    for(int i = 0; i < nl; i++) free(lines[i]);
+    note_free();
+    free(own);
+    pg_title = pg_note = NULL;              /* (they are the subject's: tests/latetest.py) */
+    pg_rows = NULL;
     if(keep) { rr = rr0; nrr = nrr0; rtop = rtop0; nrex = nrex0; }
     return home;
 }
@@ -2099,18 +2168,44 @@ static bool execute(void)
     return false;
 }
 
+/* CRITSUBJECTSFIX: SHIFT BACK, SHIFT OK in a form (undo.h): a value typed over or deleted, a unit, a choice, a row of its table, Clear All */
+static void *u_snap(int *size)
+{
+    uint8_t *p = malloc(*size = 2 + (int)state_size());
+    if(p) { p[0] = (uint8_t)line; p[1] = (uint8_t)col; memcpy(p + 2, S, state_size()); }
+    return p;
+}
+static void u_put(void const *d, int size)
+{
+    uint8_t const *p = d;
+    (void)size;
+    memcpy(S, p + 2, state_size());
+    line = p[0]; col = p[1];
+    items();
+    if(line >= nit) line = nit - 1;
+}
+static undo_grid_t const f_undo = { u_snap, u_put, 2 };
+/* SHIFT 0 on a result: its answers, the value of the one picked is copied */
+static bool clip_row(int i, popitem_t *it, expr_t *out)
+{
+    if(i < 0 || i >= nans || !clip_value(ans[i].val, out)) return false;
+    *it = (popitem_t){ ans[i].name, ans[i].val, 0 };
+    return true;
+}
+
 static bool tools(bool result)              /* true: HOME */
 {
-    popitem_t p[3];
-    int act[3], n = 0;
+    popitem_t p[4];
+    int act[4], n = 0;
     if(result && F->graph) { p[n] = (popitem_t){ "Graph", NULL, 0 }; act[n++] = 2; }
     if(F->note) { p[n] = (popitem_t){ "Notes", NULL, 0 }; act[n++] = 1; }
     if(!result) { p[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 0; }
-    if(!n) return false;
+    p[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 3;       /* V200SUBJSEARCH: (CATALOG on a number's row is Casio's Catalog) */
     int r = popup_list("Tools", p, n, 0, result ? draw_result : draw_form);
     if(r < 0) return false;
-    if(act[r] == 0) { state_new(); line = off = col = 0; }
-    if(act[r] == 1) return read_page(F->name, NULL, F->note);
+    if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
+    if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
+    if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
     if(act[r] == 2) {
         F->graph();
         dupdate();
@@ -2141,7 +2236,7 @@ static bool run_form(sci_form_t const *f, int id)       /* id: its number in the
     static state_t *kept[SCI_MAX];
     F = f;
     if(f->page) back_in = false;
-    if(f->page) return read_page(f->name, f->page, NULL);
+    if(f->page) return read_page(f->name, f->page, NULL, 0);
     if(id < 0 || id >= SCI_MAX) return false;
     if(!kept[id]) {
         kept[id] = malloc(state_size());
@@ -2161,22 +2256,33 @@ static bool run_form(sci_form_t const *f, int id)       /* id: its number in the
         result = left_result && execute();
     }
     back_in = false;
+    undo_grid_drop();
+    bool undo_due = false;
     key_wait_release();
     while(1) {
+        if(undo_due) { undo_due = false; undo_grid_done(&f_undo); }
         if(F->grid && col >= grid_cols()) col = first_col();
         if(!result) close_up(false);
         if(result) draw_result(); else draw_form();
         dupdate();
+        if(result) clip_offer_rows(nans, 0, clip_row);
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
-        if(k == K_TOOLS) { if(tools(result)) { home = true; break; } continue; }
+        int const here = result || it[line].t == I_EXEC || it[line].t == I_ACC || (it[line].t == I_FIELD && F->f[it[line].i].opts) ? K_CATALOG : -1;    /* (no value is typed there) */
+        if(k == K_TOOLS || k == here) {
+            if(k == here ? find_here() : tools(result)) { home = true; break; }
+            if(!result) items();
+            continue;
+        }
         if(result) {
             if(k == K_BACK || k == K_PREVTAB) result = false;
-            else scroll_key(k, VALUE_Y + WINDOW);
+            else { read_page_t const pg = res_page(); rtop = read_key(&pg, k, rtop); }
             continue;
         }
         if(k == K_BACK || k == K_PREVTAB) break;
+        if(k == K_UNDO || k == K_REDO) { undo_grid(&f_undo, k); continue; }
+        if(k != K_UP && k != K_DOWN && k != K_PGUP && k != K_PGDOWN && k != K_NEXTTAB && k != K_EXE) { undo_grid_save(&f_undo); undo_due = true; }
         int t = it[line].t, i = it[line].i, first = F->grid ? 1 : 0;
         gone = 0;
         bool opt = t == I_FIELD && F->f[i].opts;
@@ -2248,6 +2354,7 @@ static bool run_form(sci_form_t const *f, int id)       /* id: its number in the
             if(rc == E_DONE) line += !gone ? 1 : line + gone >= first ? gone : 0;
         }
     }
+    undo_grid_drop();
     rows_free();
     out_clear();
     key_wait_release();
@@ -2337,48 +2444,19 @@ sci_row_t const *sci_form(int k, sci_subject_t const **s)
     return NULL;
 }
 
-/* rows of 24 px with chevrons, as Physical Constants' lists; the row picked, -1 BACK, -2 HOME */
-static int list(char const *title, char const *(*name)(int), int n, int *lit_at, int *top)      /* the row, lit_at too; -1 BACK, -2 HOME */
+static sci_group_t const *lg;
+static char const *group_name(int i, bool list) { return list ? ls->groups[i].list : ls->groups[i].name; }
+static char const *form_name(int i, bool list) { return list ? lg->forms[i].list : lg->forms[i].name; }
+#ifdef M2_HOST
+void sci_fit_all(void)
 {
-    int at = *lit_at;
-    int vis = (FR_H - VALUE_Y) / 24;
-    int x;
-    osfont_t f = menu_fit(name, n, &x);
-    key_wait_release();
-    while(1) {
-        if(at < *top) *top = at;
-        if(at >= *top + vis) *top = at - vis + 1;
-        bool sb = n > vis;
-        os_clear();
-        db_title(title);
-        for(int r = 0, y = VALUE_Y; r < n - *top && page_row(y, 24, VALUE_Y, TO_PAGE); r++, y += 24, page_row_end()) {
-            bool lit = *top + r == at;
-            if(lit) { eq_bar(0, y, list_end(sb), y + 23, OS_BLACK); theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + 23); }
-            menu_number(1, y + 5, *top + r, lit ? OS_WHITE : OS_BLACK);
-            eq_put(x, f == OSF_MATH ? y : y + 3, f, lit ? OS_WHITE : OS_BLACK, name(*top + r));
-            db_chevron(y, lit ? OS_WHITE : OS_BLACK);
-        }
-        if(sb) {
-            int track = FR_H - VALUE_Y - 2, t0 = VALUE_Y + track * *top / n, t1 = VALUE_Y + track * (*top + vis) / n - 1;
-            eq_bar(LIST_SB_X, t0, LIST_SB_X, t1, OS_BLACK);
-            eq_bar(LIST_SB_X - 1, t0 + 1, LIST_SB_X + 1, t1 - 1, OS_BLACK);
-        }
-        dupdate();
-        int k = key_wait();
-        *lit_at = at;
-        if(k == K_HOME) return -2;
-        if(k == K_BACK) return -1;
-        if(k == K_UP || k == K_DOWN) at = list_step(k, at, n);
-        at = list_page(k, at, *top, vis, n);
-        int key = menu_num_key(k, n);
-        if(key >= 0) at = key;
-        if(key >= 0 || k == K_OK || k == K_RIGHT || k == K_EXE) return *lit_at = at;
+    LANG_OURS;
+    for(int k = 0; k < NSUBJ; k++) for(int g = 0; g < subj[k].s->ngroups; g++) {
+        sci_group_t const *p = &subj[k].s->groups[g];
+        menu_name_fit(p->name, p->list);
+        for(int j = 0; j < p->n; j++) menu_name_fit(p->forms[j].name, p->forms[j].list);
     }
 }
-static sci_group_t const *lg;
-static char const *group_name(int i) { return ls->groups[i].name; }
-static char const *form_name(int i) { return lg->forms[i].name; }
-#ifdef M2_HOST
 /* for tests/scitest.py: every form's fields, options and units, as the table has them */
 static void dump(void)
 {
@@ -2402,9 +2480,57 @@ static void dump(void)
 #endif
 /* a subject's screens are closed: its pack may go from the area now, so nothing here points into it any more */
 static bool closed(bool home) { F = NULL; ls = NULL; lg = NULL; ps = NULL; return home; }
+/* V200SUBJSEARCH: a topic found by the search: its list, over the results */
+static bool topic_open(int g)
+{
+    int const s = subject_of(ls);           /* (as find_here has it) */
+    int at = 0, top = 0;
+    LATE_TAKE(subj[s].pack);
+    if(!sci_open_now(s)) return false;
+    ls = subj[s].s;
+    while(1) {
+        sci_group_t const *const G = lg = &ls->groups[g];
+        menu_find = find_here;
+        int p = menu_list(lg->name, form_name, lg->n, &at, &top);
+        if(p < 0) return p == -2;
+        int id = first_id(s) + at;
+        for(int j = 0; j < g; j++) id += ls->groups[j].n;
+        if(run_form(&G->forms[at], id)) return true;
+    }
+}
+/* CATALOG in the subject's lists, its pages and forms. What is found opens over this screen with the same variables, so they are put back;
+   a result is worked out again */
+static bool find_here(void)
+{
+    int const s = subject_of(ls);
+    find_t *f = calloc(1, sizeof *f);
+    if(!f || s == NSUBJ) { free(f); return false; }
+    static uint8_t const sj[] = { SJ_CHEM, SJ_BIO, SJ_PHYS, SJ_GCSE };
+    f->subject = sj[s];
+    f->name = subjects[sj[s]].name;
+    f->first = first_id(s);
+    f->open = topic_open;
+    for(int g = 0; g < ls->ngroups; g++) find_topic(f, ls->groups[g].name, ls->groups[g].n);
+    sci_form_t const *F0 = F;
+    sci_group_t const *lg0 = lg;
+    state_t *S0 = S;
+    int const line0 = line, col0 = col, off0 = off, top0 = rtop;
+    bool const result = rr != NULL;
+    rows_free();
+    out_clear();
+    bool home = find_in_subject(f);
+    free(f);
+    LATE_TAKE(subj[s].pack);                /* (another part may have had its memory) */
+    if(!sci_open_now(s)) return true;
+    ls = subj[s].s; lg = lg0; F = F0; S = S0;
+    line = line0; col = col0; off = off0;
+    if(result && !home) { items(); execute(); line = line0; rtop = top0; }
+    return home;
+}
 bool sci_run(sci_subject_t const *which)
 {
     LATE(sci);
+    LANG_OURS;
 #ifdef M2_HOST
     if(getenv("SIM_SCIDUMP")) dump();
 #endif
@@ -2420,7 +2546,8 @@ bool sci_run(sci_subject_t const *which)
     ls = subj[s].s;
     while(1) {
         if(!in) {
-            int p = list(ls->name, group_name, ls->ngroups, &g, &gt);
+            menu_find = find_here;
+            int p = menu_list(ls->name, group_name, ls->ngroups, &g, &gt);
             deep = 0;
             if(p < 0) return closed(p == -2);
             at = top = 0;
@@ -2428,7 +2555,8 @@ bool sci_run(sci_subject_t const *which)
         while(1) {
             lg = &ls->groups[g];
             if(in < 2) {
-                int p = list(lg->name, form_name, lg->n, &at, &top);
+                menu_find = find_here;
+                int p = menu_list(lg->name, form_name, lg->n, &at, &top);
                 deep = 1;
                 if(p == -2) return closed(true);
                 if(p < 0) break;
@@ -2443,9 +2571,11 @@ bool sci_run(sci_subject_t const *which)
         in = 0;
     }
 }
-bool sci_open(int i)
+bool sci_open(int i) { LATE(sci); return sci_open_at(i, -1); }
+bool sci_open_at(int i, int from)
 {
     LATE(sci);
+    LANG_OURS;
     int s = 0, k = i;
     while(s < NSUBJ && k >= forms_of(s)->n) k -= forms_of(s++)->n;
     if(s == NSUBJ) return false;
@@ -2454,5 +2584,6 @@ bool sci_open(int i)
     ls = subj[s].s;
     sci_group_t const *G = ls->groups;
     while(k >= G->n) k -= G++->n;
-    return closed(run_form(&G->forms[k], i));
+    F = &G->forms[k];
+    return closed(from < 0 ? run_form(F, i) : read_page(F->name, F->page, F->page ? NULL : F->note, from));
 }

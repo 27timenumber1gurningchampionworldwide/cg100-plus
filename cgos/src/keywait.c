@@ -22,6 +22,7 @@
 #include "batt.h"
 #include "settings.h"
 #include "subject.h"
+#include "casapp.h"
 #include "menuanim.h"
 #include "batlog.h"
 #include "tlog.h"
@@ -33,6 +34,7 @@
 #include "coldstr.h"
 #include "giac_run.h"
 #include "stall.h"
+#include "selftest.h"
 #include <stdlib.h>
 #include <string.h>
 #ifndef M2_HOST
@@ -69,7 +71,6 @@ static int boot_key = -1;
 static uint8_t early_n, early_at;       /* V200CATBACK: presses kept, the next to hand on (below) */
 static void watch_on(void);
 static bool shift_held;         /* V110DAILY: os_key_filter */
-#define K_SWALLOWED (-3)        /* os_key_filter: the key was used up there; the wait goes on */
 static int handed = -1;         /* V110DAILY: os_key_filter: the key after a held SHIFT, the next key */
 int os_key_handed(void) { int h = handed; handed = -1; return h; }
 
@@ -508,6 +509,7 @@ static void start_watch(bool kept) { (void)kept; }
 static void watch_on(void) {}
 void os_keys_taken(void) {}
 int os_key_next(void) { return -1; }       /* (the simulator's keys come when they are asked for) */
+bool os_key_there(void) { return false; }
 bool os_leaving(void) { return false; }
 bool os_off_asked(void) { return false; }
 #else
@@ -541,8 +543,10 @@ static void tap(int k)
 }
 static int fresh_key(uint8_t const now[12])
 {
-    for(int r = 0; r < 12; r++)
-        for(int c = 0; c < 8; c++) if((now[r] & ~seen[r]) >> c & 1) return r << 4 | (7 - c);
+    for(int r = 0; r < 12; r++) {
+        int b = now[r] & ~seen[r];
+        if(b) return r << 4 | (7 - __builtin_ctz(b));       /* (V103PERF: a long work asks at every other step) */
+    }
     return -1;
 }
 
@@ -602,6 +606,12 @@ int os_key_next(void)
     else { keys_raw(now); k = fresh_key(now); }
     cpu_atomic_end();
     return k;
+}
+bool os_key_there(void)
+{
+    key_fresh_down();           /* (a key let go is noted, and the held one's repeat goes on being counted: cg.h) */
+    int k = os_key_next();
+    return (k >= 0 && k != K_ON && k != K_AC) || key_repeat_left() == 0;       /* (AC is the tick's: "Break") */
 }
 bool os_leaving(void)
 {
@@ -1110,7 +1120,7 @@ int os_resume_app(void)
     vars_init();
     int a = vars_resume;
     vars_resume = -1;
-    return a >= 0 && a < APP_COUNT + NSJ ? a : -1;
+    return (a >= 0 && a < APP_COUNT + NSJ) || a == APP_COUNT + CAS_PLACE ? a : -1;
 }
 
 #ifndef M2_HOST
@@ -1226,6 +1236,7 @@ static bool wait_start(void)    /* true: an off the app had taken the SHIFT of *
     key_del_repeats = key_accel = os_extras;        /* KEYS1 (lib/keys.c) */
     type_repeats();
     os_wait_begin();
+    work_bar_rest();
     uint32_t now = cg_ms();
     if((int)(now - wait_end) > BUSY_MS && !(os_extras && ran_out)) key_at = now;
     if(work_dim && !ran_out) { undim_count(); dimmed = false; os_hw_dim(false); }      /* the answer is there */
@@ -1276,6 +1287,7 @@ static bool idle_step(void)
 #define LATE_MS 60          /* no key for so long: time to unpack a pack (up to 30 ms) before the next */
 int os_key_wait(void)
 {
+    if(st_on) return st_key(-1);        /* V200SELFTEST */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t bt = cg_ms();
@@ -1331,6 +1343,7 @@ int os_key_wait(void)
 
 int os_key_wait_timeout(int ms)
 {
+    if(st_on) return st_key(ms);        /* V200SELFTEST */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t t0 = cg_ms();
@@ -1400,6 +1413,7 @@ int os_script_off(void)
    key the app gets, as the OS has it */
 void os_capture_hold(int ms)
 {
+    if(st_on) { st_key(ms); return; }
     uint32_t t0 = cg_ms();
     int left;
     while((left = ms - (int)(cg_ms() - t0)) > 0) {

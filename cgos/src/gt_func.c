@@ -958,7 +958,7 @@ static void graph_tools(void)
     static popitem_t const tools[7] = { { "View Window", NULL, 0 },
         { "Graph Solve", NULL, POP_CHEVRON }, { "Trace", NULL, 0 }, { "Modify", NULL, 0 },
         { "Zoom", NULL, POP_CHEVRON }, { "Sketch", NULL, POP_CHEVRON }, { "Pan", NULL, 0 } };
-    static popitem_t const gs[10] = { { "Root", NULL, 0 }, { "Maximum Value", NULL, 0 },
+    popitem_t gs[10] = { { "Root", NULL, 0 }, { "Maximum Value", NULL, 0 },
         { "Minimum Value", NULL, 0 }, { "Intersection", NULL, 0 }, { "\xe6\xbb" "d\x90", NULL, POP_CHEVRON },
         { "y-Intercept", NULL, 0 }, { "x-Cal", NULL, 0 }, { "y-Cal", NULL, 0 },
         { "Range", NULL, 0 },           /* HOMES4 (CG100+ extras): x_eqx.c */
@@ -982,6 +982,7 @@ static void graph_tools(void)
             if(gt_vw_preset) gt_tab = 0;     /* a preset drops the graph (measured) */
         }
         if(t == 1) {
+            if(lang_cur) gs[8].label = "Range of f";      /* V200LANGTEXT: the OS's word for "Range" is an interval's */
             int s = popup_list("Tools > Graph Solve", gs, os_extras ? 10 : 8, 0, gt_behind_graph);
             if(s < 0) continue;
             if(no_y_graph(s == 4 || s == 9)) return;
@@ -1382,7 +1383,7 @@ os_next_t gt_run(void)
         gt_dim_hit = false;
         gt_syntax_hit = false;
         if(work_left()) {                   /* V200STOP (measured): AC while a graph is worked out: the Function tab, the cursor where it was */
-stopped:    gt_pan_quick = false;
+stopped:    gt_pan_quick = gt_slow = false;
             gt_points_mode = 0;
             gt_graph_full = false;
             gt_nmark = 0;
@@ -1392,7 +1393,12 @@ stopped:    gt_pan_quick = false;
         }
         gt_graph_keep(gt_tab == 1);
         if(gt_tab == 0) gt_draw_functions(NULL, -1);
-        else if(gt_tab == 1) gt_graph_screen();
+        else if(gt_tab == 1) {
+            gt_key_stops = os_extras && !gt_pan_quick;      /* V200EQFAST (a held arrow's next one doesn't end a quick frame) */
+            gt_stopped = false;
+            gt_graph_screen();
+            gt_key_stops = false;
+        }
         else gt_draw_table();
         if(work_left()) goto stopped;
         if(gt_tab == 1 && fnmem_stack_hit) {         /* GT4: y1 inside itself: the OS's popup over what was drawn, then the Function tab (measured) */
@@ -1417,21 +1423,28 @@ stopped:    gt_pan_quick = false;
             gt_tab = 0;
             continue;
         }
+        int k;
+        if(gt_tab == 1 && gt_stopped) {     /* V200EQFAST: a key ended the drawing: the key first */
+            gt_pan_quick = false;
+            k = key_wait_timeout(GT_TAP_MS);
+            if(k < 0) continue;
+            goto have_key;
+        }
         dupdate();
         bool came = gt_tab == 1 && last_tab != 1;       /* CRITGRAPHFIX: the graph was just opened */
         last_tab = gt_tab;
         int said = came ? gt_empty_check() : 0;
         if(said) { if(said == 2) last_tab = 0; continue; }
-        int k;
         if(gt_pan_quick) {
             /* EZ2: a held arrow's quick frame: nothing within GT_QUIET_MS (the repeats come
                every 50 ms) means it was let go, and the exact frame is drawn */
-            k = key_wait_timeout(GT_QUIET_MS);
+            k = key_wait_timeout(key_held_ms() ? GT_QUIET_MS : GT_TAP_MS);
             gt_pan_quick = false;
             if(k < 0) continue;
         }
         else if(gt_home_next) { k = K_HOME; gt_home_next = false; }
         else k = key_wait();
+have_key:
         if(k == K_HOME || (k == K_BACK && os_from_search && gt_tab == 0 && !keypad_mod())) {     /* V110SEARCH: opened from HOME's search: BACK here is the results again */
             gt_paste_clear(); gt_graph_keep(false); fn_save(); fnmem_rows = NULL; return GO_HOME;
         }

@@ -2072,10 +2072,10 @@ static char const *const notes[XF_NFORMS] = {
     "The speed is constant.|The acceleration is towards the centre.|Modelled as a particle.|The string is light and inextensible.",
     "The string is light.|It obeys Hooke's law: not stretched past its elastic limit.|A string is slack when x<0: no tension.|A spring can also be compressed.",
     "Acceleration is proportional to the displacement and towards the centre.|Greatest speed at the centre, 0 at the ends.|No resistance (else the amplitude dies away).",
-    "The data are continuous, symmetrical and bell-shaped.|About 68% lie within \xe6\x4b\xb1\xe6\x51, 95% within \xe6\x4b\xb1" "2\xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
+    "The data are continuous, symmetrical and bell-shaped.|About 68% lie within \xe6\x4b\xe5\xbe\xe6\x51, 95% within \xe6\x4b\xe5\xbe" "2\xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
     "The data are continuous, symmetrical and bell-shaped.|Two statements give two equations in \xe6\x4b and \xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
     "l=a+(n-1)d.|S=n(2a+(n-1)d)/2=n(a+l)/2.|n must be a whole number: round up for \"least n\".",
-    "Term n=ar^(n-1).|Sum n=a(1-r^n)/(1-r).|S\x7f\x53=a/(1-r) only when |r|<1 (convergent).|n must be a whole number: round up for \"least n\".",
+    "Term n=ar^(n-1).|Sum n=a(1-r^n)/(1-r).|S\x7f\x53=a/(1-r) only when -1<r<1 (convergent).|n must be a whole number: round up for \"least n\".",
     "Sine rule: a/sin A=b/sin B=c/sin C.|Cosine rule: a\xe5\xc2=b\xe5\xc2+c\xe5\xc2-2bc cos A.|Area=(1/2)ab sin C.|Given two sides and a non-included angle there may be two triangles.",
     "\xe6\x47 is in radians.|Arc=r\xe6\x47, sector=(1/2)r\xe5\xc2\xe6\x47.|Segment=(1/2)r\xe5\xc2(\xe6\x47-sin \xe6\x47).",
     "The spheres are smooth: the impulse acts along the line of centres.|Angles are measured from the line of centres, in the direction from A to B (0 to 180).|w\xe5\xd1, w\xe5\xd2 are the velocities along the line of centres after.|Velocities perpendicular to the line of centres do not change.|Along it: momentum is conserved and Newton's law of restitution holds.|A sphere at rest after: w=0 (it has no direction then).",
@@ -2092,7 +2092,9 @@ static int work_n;
 static expr_t *work_q;
 void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.c */
 extern char working_title[48];                                          /* calc.c: the viewer's title row */
-static int res_first;                   /* the result tab scrolled: first shown */
+static int res_first;                   /* the result tab's place (os.h, V200READING): 0 the title and the first result, then the results from the res_first - 1st on, from the top */
+#define RES_ROW (res_first ? res_first - 1 : 0)
+#define RES_Y (res_first ? READ_TOP : VALUE_Y)
 static bool res_more;                   /* a result is below the window */
 static uint32_t filled;                  /* bit k: val[k] has its defaults */
 
@@ -2467,7 +2469,7 @@ static int name_w(int i)
 static void draw_form_with(expr_t const *edit, cursor_t const *cur_)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     if(form->f == ap_f) ap_ctr_name();          /* NOV4FIX3 */
     int top = TOP_ROW;                          /* NOV2FIX2: -1: the "First terms=" row first */
     int total = (form->nf + 1 - top) * 24;
@@ -2555,7 +2557,9 @@ static void work_hint(int y)
 {
     if(!can_work()) return;
     int w = os_text_width(OSF_MENU, "TOOLS: Working");
+    if(y + 19 > VALUE_Y + WINDOW && res_first) return;      /* (the title's row is the text's now; at the top it is said) */
     int hy = y + 19 <= VALUE_Y + WINDOW ? y : 24;
+    if(hy == 24 && lang_cur && os_text_width(OSF_MATH, lang_fit(form->title, OSF_MATH, 382)) > at_right(377) - w - 6) return;    /* a longer title than the English one */
     os_text(FR_X + at_right(377) - w, FR_Y + hy, OSF_MENU, 0x7bef, "TOOLS: Working");
 }
 
@@ -2570,7 +2574,7 @@ static int small_row(expr_t const *row, int top)
     for(int j = 0; j < n; j++) {
         int h = wv_line_h(&L[j]);
         bool cut = top + h > VALUE_Y + WINDOW;      /* V200EDGES: the line that only partly fits, cut */
-        if(!cut || page_row(top, h, VALUE_Y, TO_TABS)) wv_draw_at(&L[j], 0, top, OS_BLACK, VALUE_Y, cut ? TABS_END : VALUE_Y + WINDOW);
+        if(!cut || page_row(top, h, RES_Y, TO_TABS)) wv_draw_at(&L[j], 0, top, OS_BLACK, RES_Y, cut ? TABS_END : VALUE_Y + WINDOW);
         page_row_end();
         top += h;
         if(cut && top > TABS_END) { top = VALUE_Y + WINDOW; break; }
@@ -2599,10 +2603,10 @@ static double rest_f(void)
 static void draw_result(void)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     if(letter_res) { draw_letter_rows(); eq_tab_bar(TB_SOLVED); return; }
     bool series = form->f == ap_f || form->f == gp_f;   /* NOV2FIX1: a value too wide for its row goes under its name */
-    int top = VALUE_Y;
+    int top = RES_Y;
     if(nsols > 1) {
         char s[24];
         snprintf(s, sizeof s, "Solution %d / %d", sol_at + 1, nsols);
@@ -2614,7 +2618,7 @@ static void draw_result(void)
     int shown = 0, count = 0;
     res_more = false;
     double still = rest_f();
-    if(still >= 0 && !res_first) {
+    if(still >= 0 && !RES_ROW) {
         char s[80];
         snprintf(s, sizeof s, "If at rest, it stays at rest: a=0, F=%.4g N. If already sliding:", still * HALF_UP);
         expr_t *r = m2_new(NULL, 0, false);
@@ -2631,7 +2635,7 @@ static void draw_result(void)
     }
     for(int i = 0; i < form->nf; i++) {
         if(!isnan(asked[i]) || no_such_n(i)) continue;
-        if(count++ < res_first) continue;
+        if(count++ < RES_ROW) continue;
         if(top >= VALUE_Y + WINDOW) { res_more = true; continue; }
         if(sym_result && res_e[sol_at][i] && !(res_dec && isfinite(sols[sol_at][i]))) {
             /* in letters: the name on the expression's main line */
@@ -2640,7 +2644,7 @@ static void draw_result(void)
             m2_measure(shown_e, &w, &up, &down);
             if(shown && top + up + (down > 24 ? down : 24) > VALUE_Y + WINDOW) {
                 res_more = true;
-                if(page_row(top, up + (down > 24 ? down : 24), VALUE_Y, TO_TABS)) {        /* V200EDGES: cut */
+                if(page_row(top, up + (down > 24 ? down : 24), RES_Y, TO_TABS)) {        /* V200EDGES: cut */
                     int x = put_name(36, top + up, OS_BLACK, i);
                     m2_clip_x(x, at_right(377));
                     if(!series || x + w <= at_right(377)) m2_draw(shown_e, x, top + up, NULL);
@@ -2703,8 +2707,8 @@ static void draw_result(void)
         m2_free(r);
     }
     if(res_first || res_more) {             /* the Solver's scroll bar, by results */
-        int track = at_bottom(192) - VALUE_Y;
-        int y0 = VALUE_Y + track * res_first / count, y1 = VALUE_Y + track * (res_first + shown) / count - 1;
+        int track = at_bottom(190) - READ_TOP;
+        int y0 = READ_TOP + track * res_first / (count + 1), y1 = READ_TOP + track * (RES_ROW + shown + 1) / (count + 1) - 1;
         eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
         eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     }
@@ -2722,9 +2726,9 @@ static void draw_letter_rows(void)
     if(ans >= 0) for(int i = ans; i < work_n && n < 64; i++) order[n++] = i;
     for(int i = mid; i < (ans >= 0 ? ans : work_n) && n < 64; i++) order[n++] = i;     /* NOV4FIX3: the answer's method, */
     for(int i = 0; i < mid && n < 64; i++) order[n++] = i;                              /* then the earlier part's lines */
-    int top = VALUE_Y, shown = 0;
+    int top = RES_Y, shown = 0;
     res_more = false;
-    for(int k = res_first; k < n; k++) {
+    for(int k = RES_ROW; k < n; k++) {
         int w, up, down;
         m2_measure(work_rows[order[k]], &w, &up, &down);
         int h = up + (down > 24 ? down : 24);
@@ -2736,7 +2740,7 @@ static void draw_letter_rows(void)
             shown++;
             continue;
         }
-        if(!page_row(top, h, VALUE_Y, TO_TABS)) { res_more = true; break; }
+        if(!page_row(top, h, RES_Y, TO_TABS)) { res_more = true; break; }
         m2_clip_x(0, at_right(377));
         bool lw = m2_lower;
         if(form->f == ap_f) m2_lower = false;               /* V110MATHS1: S36, not s36 (the CAS wrote its letters small) */
@@ -2749,8 +2753,8 @@ static void draw_letter_rows(void)
         shown++;
     }
     if(res_first || res_more) {
-        int track = at_bottom(192) - VALUE_Y;
-        int y0 = VALUE_Y + track * res_first / n, y1 = VALUE_Y + track * (res_first + shown) / n - 1;
+        int track = at_bottom(190) - READ_TOP;
+        int y0 = READ_TOP + track * res_first / (n + 1), y1 = READ_TOP + track * (RES_ROW + shown + 1) / (n + 1) - 1;
         eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
         eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     }
@@ -2782,7 +2786,8 @@ static void free_results(void)
 /* the sentences word-wrapped to the screen, shown in the Working viewer */
 static void show_notes(void)
 {
-    char const *s = TR(notes[form - xf_forms]);
+    char *own = lang_list(notes[form - xf_forms]);
+    char const *s = own ? own : notes[form - xf_forms];
     expr_t *rows[40], *q = m2_new(NULL, 0, false);
     cursor_t qc = { q, 0 };
     m2_insert_string(&qc, form->title);
@@ -2897,7 +2902,8 @@ static int desc_add(int n, char const *name, char const *d, int len)
 /* Distribution's panel (Binomial > TOOLS > Input Descriptions): five lines over an OK row */
 static void input_descriptions(void)
 {
-    char const *d = descs[form - xf_forms] ? TR(descs[form - xf_forms]) : NULL;
+    char *own = lang_list(descs[form - xf_forms]);
+    char const *d = own ? own : descs[form - xf_forms];
     int n = 0;
     if(!(desc_text = malloc(DESC_ROWS * sizeof *desc_text))) return;
     if(form->f == ap_f) ap_ctr_name();          /* NOV4FIX3 */
@@ -2908,6 +2914,7 @@ static void input_descriptions(void)
         n = desc_add(n, form->f == ap_f ? ap_l[i] : form->f[i].name, d, len);     /* NOV4FIX3: the rows' names */
         d = e ? e + 1 : NULL;
     }
+    free(own);
     popup_lines(desc_line, n, 0, draw_form);
     free(desc_text);
 }
@@ -5532,6 +5539,7 @@ static bool run_form(int which)
 bool x_formula_form(int which)
 {
     LATE(formula);
+    LANG_OURS;
     xform_load();                   /* SAVE1 */
     bool home = run_form(which);
     xform_save();
@@ -5541,6 +5549,7 @@ bool x_formula_form(int which)
 bool x_formula_menu(void (*behind)(void))
 {
     LATE(formula);
+    LANG_OURS;
     /* two lists: Mechanics, Normal Distribution; BACK in one returns to them */
     /* (PG09's forms are a list of their own: the earlier lists and their keys stay as they were) */
     static popitem_t const cats[4] = { { "Mechanics", NULL, POP_CHEVRON },

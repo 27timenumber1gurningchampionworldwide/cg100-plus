@@ -15,6 +15,7 @@
 #include "printed.h"
 #include "os.h"
 #include "osfont.h"
+#include "lang.h"
 #include "caret.h"
 #include "catalog.h"
 #include "fn_prep.h"
@@ -92,6 +93,7 @@ int m2_shown_letter(int c)
 uint16_t m2_shown_code(expr_t const *e, int i)
 {
     uint16_t k = e->it[i].code;
+    if(k == 0x7F50 && low_ascii(e, i + 1) && (low_ascii(e, i - 1) || (low_ascii(e, i + 2) && low_ascii(e, i + 3)))) return 'i';     /* V210CAS: in a command's name it is a letter: eigenvalues( */
     if(m2_shown_letter(k) == k) return k;
     /* a word: a small letter before it, or one after it that is not the constant e or polar r on its own */
     uint16_t n1 = code_at(e, i + 1);
@@ -463,6 +465,7 @@ void m2_insert_char(cursor_t *c, uint16_t code)
 
 void m2_insert_string(cursor_t *c, char const *s)
 {
+    if(lang_cur) s = lang_words(s);     /* (V200LANGTEXT: "No Solution", a Working line) */
     while(*s) {
         int len;
         math_cell((unsigned char const *)s, &len);

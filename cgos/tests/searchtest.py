@@ -1887,7 +1887,7 @@ check('Jun19 Q16(c) E1 E1 from HOME with no data: Setup tab TOOLS > %s > %s (the
 lv_line = lv_level_line(lv_ass)
 check('Jun19 Q16(c) after the run, the same sentence with the level put in: Results tab TOOLS > Assumptions (%r), PGDOWN:'
       ' "Significance level: / %s": the mark scheme\'s "%s" (its %d%% the question\'s)' % (lv_tools, lv_line, lv_ms, lv_pc),
-      lv_ass[:1] == ['Assumptions'] and lv_line == '6. %d%%: a %d%% chance of rejecting %s when it is true (in error)' % (lv_pc, lv_pc, H0)
+      lv_ass and 'Assumptions' not in lv_ass and lv_line == '6. %d%%: a %d%% chance of rejecting %s when it is true (in error)' % (lv_pc, lv_pc, H0)
       and '%d%% chance of rejecting' % lv_pc in lv_ms and lv_ms.endswith('in error'), '-> %r' % lv_ass)
 check('+ off: LEVEL EXE draws no row or line', not any(n in t for t in off20 for n in (HYP, HYP2, HYP3, 'Search')), '-> %r' % off20)
 # 26. Jun19 Q10: "Which of the options below best describes the correlation shown in the diagram below?" Seven crosses, falling
@@ -1896,9 +1896,9 @@ check('+ off: LEVEL EXE draws no row or line', not any(n in t for t in off20 for
 check('Jun19 Q10 the novice\'s keys: HOME CATALOG CORRELATIO lists %s first, EXE: "%s / %s / %s" (near 1 or -1: strong)'
       % (PMCC, PMCC, PMCC2, PMCC3), q10_rows[:1] == [PMCC] and all(l in co_home for l in (PMCC, PMCC2, PMCC3)),
       '-> %r %r' % (q10_rows, co_home))
-check('Jun19 Q10: the options\' words, HOME CATALOG STRONG and MODERATE, find nothing of maths (STRONG: Chemistry\'s strong acids only): the question\'s "correlation" is'
+check('Jun19 Q10: the options\' words, HOME CATALOG STRONG and MODERATE, find nothing of maths (STRONG: Chemistry\'s strong acids, and a strong server in Computer Science\'s notes): the question\'s "correlation" is'
       ' the way in', 'No Match' in q10_opt['MODERATE'] and all(PMCC not in v for v in q10_opt.values())
-      and len(q10_opt['STRONG']) > 1 and all(r.endswith('  Chemistry') for r in q10_opt['STRONG'][1:]), '-> %r' % q10_opt)
+      and len(q10_opt['STRONG']) > 1 and all(r.endswith('  Chemistry') or r == 'Networks, Internet' for r in q10_opt['STRONG'][1:]), '-> %r' % q10_opt)
 q10_r = statistics.correlation([x for x, y in q10_pts], [y for x, y in q10_pts])
 q10_slope = statistics.linear_regression([x for x, y in q10_pts], [y for x, y in q10_pts]).slope
 q10_m2 = re.search(r'r>0: (\w+), r<0: (\w+)', ' '.join(co_home))

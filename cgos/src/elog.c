@@ -19,8 +19,10 @@
 #include "giac_run.h"
 #include "batlog.h"                     /* os_rtc_s() */
 #include "osfont.h"
+#include "lang.h"
 #include "memroom.h"
 #include "parts.h"
+#include "stall.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -172,6 +174,17 @@ static void keys(area_t *a)
     if(n) put(a, "\n");
 }
 
+void elog_date(uint32_t days, int *year, int *month, int *day)
+{
+    int y = 2000, m = 0;
+    static uint8_t const ml[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    for(;; y++) { uint32_t n = y % 4 ? 365 : 366; if(days < n) break; days -= n; }      /* (2000-2099) */
+    for(; m < 11; m++) { uint32_t n = ml[m] + (m == 1 && !(y % 4)); if(days < n) break; days -= n; }
+    *year = y;
+    *month = m + 1;
+    *day = (int)days + 1;
+}
+
 /* the record's first lines. Room is made for need bytes: the oldest record waiting goes first */
 static area_t *begin(char const *kind, int need)
 {
@@ -183,12 +196,10 @@ static area_t *begin(char const *kind, int need)
         for(uint32_t k = i; k < a->len; k++) a->text[k - i] = a->text[k];
         a->len -= i;
     }
-    uint32_t s = os_rtc_s(), days = s / 86400, t = s % 86400;       /* since 1 Jan 2000 */
-    int y = 2000, m = 0;
-    static uint8_t const ml[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-    for(;; y++) { uint32_t n = y % 4 ? 365 : 366; if(days < n) break; days -= n; }      /* (2000-2099) */
-    for(; m < 11; m++) { uint32_t n = ml[m] + (m == 1 && !(y % 4)); if(days < n) break; days -= n; }
-    put(a, "== %d-%02d-%02d %02d:%02d:%02d %s\n", y, m + 1, (int)days + 1, (int)(t / 3600), (int)(t / 60 % 60),
+    uint32_t s = os_rtc_s(), t = s % 86400;
+    int y, m, d;
+    elog_date(s / 86400, &y, &m, &d);
+    put(a, "== %d-%02d-%02d %02d:%02d:%02d %s\n", y, m, d, (int)(t / 3600), (int)(t / 60 % 60),
         (int)(t % 60), kind);
     put(a, "build %s %s, OS %s\n", cg_build_id + 8, giac_used() ? "giac" : "normal", cg_os_version());     /* (V200GIAC: giac has run since the start) */
     put(a, "in %s, screen %08X", app_now ? app_now : "HOME", (unsigned)screen_now);
@@ -369,29 +380,62 @@ bool elog_crash(elog_crash_t const *c, char const *name, uint32_t const *stack, 
     return true;
 }
 
+/* V200LANGTEXT: the crash screen's words: here and not in the language's file, which is on the heap: what crashed may have
+   written over it (the names of the errors stay English: they are for us) */
+static char const *const crash_words[6][5] = {
+    { "CG100+ stopped because of an error", "Saved to CG100P.LOG. Casio Unlocked", "sends it to us next time you plug in.", "AC: leave CG100+",
+      "RESTART (on the back): full restart" },
+    { "CG100+ s'est arr\xe6\x0bt\xe6\n \xe6\x01 cause d'une erreur",
+      "Enregistr\xe6\n dans CG100P.LOG. Casio Unlocked",
+      "nous l'enverra au prochain branchement.",
+      "AC : quitter CG100+",
+      "RESTART (au dos) : red\xe6\nmarrage complet" },
+    { "CG100+ se ha detenido por un error",
+      "Guardado en CG100P.LOG. Casio Unlocked",
+      "nos lo enviar\xe6\x02 cuando la conecte.",
+      "AC: salir de CG100+",
+      "RESTART (detr\xe6\x02s): reinicio completo" },
+    { "O CG100+ parou devido a um erro",
+      "Guardado em CG100P.LOG. O Casio Unlocked",
+      "envia-no-lo quando a ligar ao PC.",
+      "AC: sair do CG100+",
+      "RESTART (atr\xe6\x02s): rein\xe6\x0e" "cio completo" },
+    { "CG100+ si \xe6\x09 fermato per un errore",
+      "Salvato in CG100P.LOG. Casio Unlocked",
+      "ce lo invier\xe6\x01 al prossimo collegamento.",
+      "AC: esci da CG100+",
+      "RESTART (sul retro): riavvio completo" },
+    { "CG100+ is gestopt door een fout",
+      "Opgeslagen in CG100P.LOG. Casio Unlocked",
+      "stuurt het ons zodra u hem aansluit.",
+      "AC: CG100+ afsluiten",
+      "RESTART (achterkant): alles herstarten" },
+};
+
 void elog_crash_screen(elog_crash_t const *c, char const *name, bool saved)
 {
     char t[96];
+    char const *const *w = crash_words[lang_cur >= 0 && lang_cur < 6 ? lang_cur : 0];
     for(int i = 0; i < DWIDTH * DHEIGHT; i++) gint_vram[i] = OS_WHITE;
     drect(0, 0, DWIDTH - 1, 26, OS_BLACK);
-    os_text(10, 5, OSF_MENU, OS_WHITE, "CG100+ stopped because of an error");
+    os_text_raw(10, 5, OSF_MENU, OS_WHITE, w[0]);
     int y = 36;
     if(saved) {
-        os_text(10, y, OSF_MENU, OS_BLACK, "Saved to CG100P.LOG. Casio Unlocked");
-        os_text(10, y + 18, OSF_MENU, OS_BLACK, "sends it to us next time you plug in.");
+        os_text_raw(10, y, OSF_MENU, OS_BLACK, w[1]);
+        os_text_raw(10, y + 18, OSF_MENU, OS_BLACK, w[2]);
         y += 44;
     }
-    os_text(10, y, OSF_MENU, OS_BLACK, "AC: leave CG100+");
-    os_text(10, y + 18, OSF_MENU, OS_BLACK, "RESTART (on the back): full restart");
+    os_text_raw(10, y, OSF_MENU, OS_BLACK, w[3]);
+    os_text_raw(10, y + 18, OSF_MENU, OS_BLACK, w[4]);
     y += 46;
     drect(10, y - 5, DWIDTH - 11, y - 5, 0xC618);
     snprintf(t, sizeof t, "%s (%03X) in %s", name, (unsigned)c->code, app_now ? app_now : "HOME");
-    os_text(10, y, OSF_SMALL, OS_BLACK, t);
+    os_text_raw(10, y, OSF_SMALL, OS_BLACK, t);
     snprintf(t, sizeof t, "PC %08X  PR %08X  TEA %08X", (unsigned)c->pc, (unsigned)c->pr, (unsigned)c->tea);
-    os_text(10, y + 13, OSF_SMALL, OS_BLACK, t);
+    os_text_raw(10, y + 13, OSF_SMALL, OS_BLACK, t);
     snprintf(t, sizeof t, "SR %08X  SP %08X", (unsigned)c->sr, (unsigned)c->sp);
-    os_text(10, y + 26, OSF_SMALL, OS_BLACK, t);
-    os_text(10, y + 39, OSF_SMALL, OS_BLACK, cg_build_id + 8);
+    os_text_raw(10, y + 26, OSF_SMALL, OS_BLACK, t);
+    os_text_raw(10, y + 39, OSF_SMALL, OS_BLACK, cg_build_id + 8);
     y += 52;
     if(!area()) return;
     char *tail = tail_buf(area());
@@ -400,7 +444,7 @@ void elog_crash_screen(elog_crash_t const *c, char const *name, bool saved)
     for(int i = 0; i <= n && y <= DHEIGHT - 14; i++)
         if(tail[i] == '\n' || !tail[i]) {
             tail[i] = 0;
-            if(*l) { os_text(10, y, OSF_SMALL, 0x7BEF, l); y += 13; }
+            if(*l) { os_text_raw(10, y, OSF_SMALL, 0x7BEF, l); y += 13; }
             l = tail + i + 1;
         }
 }
@@ -460,7 +504,7 @@ static char const *exc_name(uint32_t code)
 #define R64CNT (*(volatile uint8_t *)0xa413fec0)
 static bool any_key(void) { for(int i = 0; i < 6; i++) if(KEYSC[i]) return true; return false; }
 /* about 1/64 s on the RTC: no interrupt or timer needed */
-static void tick(void) { uint8_t t = R64CNT; for(uint32_t i = 0; i < 2000000 && R64CNT == t; i++) {} }
+static void tick(void) { STALL_ALIVE(); uint8_t t = R64CNT; for(uint32_t i = 0; i < 2000000 && R64CNT == t; i++) {} }
 
 /* gint-cu's crash handler (src/cu/panic.c) ends in cu_panic_show(), on a stack of its own with the registers in
    cu_panic_regs(); the linker sends that call here (CMakeLists.txt, --wrap). A crash in here: gint-cu's own screen */

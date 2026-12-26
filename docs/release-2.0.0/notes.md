@@ -28,15 +28,16 @@ If you say no, CG100+ 1.0 stays as it is.
 - **The formula booklet, the unit circle and exact values** in Database.
 - **Undo and redo** (SHIFT BACK, SHIFT OK), and an answer copied from one app to another (SHIFT 0, then SHIFT .).
 - **My files** works as a folder: drag notes, tables and pictures into it. Notes and tables can be searched.
-- **Your own themes**, up to six, and new built-in ones: Femboy Dark, Gay, Gay Dark, Syrup, Blueprint and others.
+- **Your own themes**, up to six, and new built-in ones: Femboy Dark, Syrup, Blueprint and others.
 - **Animations** for menus, power-off and start-up, and a cursor that glides. They can be turned off.
-- **French, Spanish, Portuguese, Italian and Dutch** for Casio's own menus.
+- **French, Spanish, Portuguese, Italian and Dutch**, for the menus and for CG100+'s own pages. Tick your language in the app.
+- **CAS, as an experiment**: algebra with letters on a page of its own. It is off until you turn it on: System, CG100+, CAS (Experimental). Check answers that matter.
 
 ## Changed
 
 - CG100+ comes in several files: `CGOS.g3a` and one part for each subject or large app. A part takes no memory until it is opened. Copying by hand: copy all files of one version.
 - giac is one of these files, not a separate version of CG100+. It needs the 15 MB storage.
-- ON can open CG100+ without showing Casio's HOME first. It is off until you turn it on: System, Power Properties, Start in CG100+.
+- ON can open CG100+ without showing Casio's HOME first. It is on for a new CG100+. If you update, your setting stays: System, Power Properties, Start in CG100+.
 - The Base-N tools are now part of Computer Science. Tick it if you use them.
 
 ## Fixed
@@ -51,6 +52,6 @@ If you say no, CG100+ 1.0 stays as it is.
 
 - Model 875: CG100+ hasn't been tested on one, so the app doesn't put it on.
 - Much of this version was tested in a simulator and in an emulator running Casio's OS, and less on a real calculator.
-- What CG100+ adds to Casio's apps is in English only.
+- CAS and some of the exam content are in English only.
 - The sciences and Computer Science are made for AQA only.
 - Not every answer is exact, and not every answer has its working.

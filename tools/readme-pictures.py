@@ -28,11 +28,13 @@ sd = st.stdev(marks)
 print("mean", st.mean(marks))
 print("sd", round(sd, 2))
 '''
+PAGE = b'= letters\n= factor(x^3-6x^2+9x)\n= integrate(x*e^(2x),x)\n'
 SHOTS = {  # name: (keys from HOME, theme, files in the storage)
     'answer': (INT, U, None),
     'working': (INT + ' TOOLS 5', U, None),
     'question': (find(FIND) + CURVE + ' EXE EXE EXE' + ' DOWN' * 3, U, None),
     'subjects': (find('my subjects'), U, None),
+    'cas': ('SHIFT CATALOG ' + word('cas') + ' OK 2', U, {'My files/CAS.md': PAGE}),
     'titration': (find('titration curve') + 'DOWN DOT 1 EXE 2 5 EXE DOWN DOWN DOT 1 EXE NEXTTAB TOOLS 1', U, None),
     'graph': ('5 MINUS XTT POW 3 RIGHT PLUS 3 XTT EXE NEXTTAB EXE TOOLS 2 1', U, None),
     'python': ('POW', U, {'module.py': CODE}),
@@ -65,7 +67,7 @@ def screen(keys, theme=U, files=None):
         d = MODEL + '/mynotes/CUDB'
         if not os.path.isdir(d): return None
         files = {'CUDB/' + f: open(d + '/' + f, 'rb').read() for f in os.listdir(d)}
-    r = A.run(keys, 0, theme, files=files)
+    r = A.run(keys, 0, theme, files=files, SIM_CASHOME='1' if files and 'My files/CAS.md' in files else '0')
     if r.rc: sys.exit('the simulator stopped (%d) at: %s\n%s' % (r.rc, keys, r.err[-400:]))
     im = Image.open(io.BytesIO(r.raw)).convert('RGB')
     assert im.size == (396, 224), im.size

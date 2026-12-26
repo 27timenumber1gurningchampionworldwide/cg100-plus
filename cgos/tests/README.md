@@ -79,11 +79,14 @@
 
 - v200langtest.py (V200LANG): the languages. Every case in the private references `ref/v200lang/cases.txt` ("fr|keys")
   is replayed with `SIM_LANG=fr` and compared with the real OS's frame in that language; then the user's own text (never
-  translated), sentences with numbers, search with and without accents, and `tools/langlist.py --new`: a text that is
-  new in the sources and not in `tools/langlist.txt` FAILS it (run `python3 tools/langlist.py` to list it).
+  translated), sentences with numbers, search with and without accents, and `tools/langpack.py --check`: a text in the sources that has no
+  translation in `lang/xx.tsv` and is not in `lang/same.txt` (stays English in every language) FAILS it.
   `SIM_LANG=en|fr|es|it|pt|nl`: CG100+ in that language; `SIM_OSLANG=..`: the language the OS is in;
   `SIM_LANGMISS=file`: every text drawn with no translation is added to the file.
 
+- v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the five languages (`lang/xx.tsv`): nothing cut on any form or search row, no text over
+  another on every third route of `crashhunt_routes.txt` (half in Full Screen), no English sentence left there, the numbers in all patterns, the
+  characters, the conclusions word for word, search words, the exam's sheets in English with a line that says so. `ROUTES=1`: every route.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and
   its key count (KEYS in the table: a change that needs more keys fails); then that job's fixes. Prints the keys of all 30.
 - v200aqafmtest.py (V200AQAFM): Further Maths for AQA 7367. 30 typical questions from HOME with their key counts (a change that needs
@@ -102,6 +105,12 @@
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
+  calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
+  knows such add-ins (`CU_MPM50`)
+- v210castest.py (V210CAS): CAS pages. 270 sums over all menus against SymPy and mpmath at random points (its path is found in the venv), sums that have no answer,
+  the same in another order and without giac, every menu row and example, every line of a Working worked out again, the screens key by key
+- v210casemutest.py (V210CAS): the same page in the emulator: times, giac's memory and stack, AC in the middle, without giac's file
 - v200crashtest.py (V200CRASH): every crash the crash hunt found, once more on the memory-checked simulator (`sim/build-hunt`,
   built by the suite: gcc's address and undefined-behaviour checks), and what the screen says now on the ordinary one.
 - crashhunt.py (not in run.sh): the hunt itself, one command, about 25 minutes: `python3 cgos/tests/crashhunt.py`. The tour of
@@ -128,6 +137,10 @@
   memory full of a pattern before the start, freed blocks full of it and the caches on, then 48 walks of random keys at random paces on slower and
   faster calculators. Half a minute. `--walk FROM TO` walks on with other seeds: the first thing to try when something is seen "only on the real
   calculator" (a minute for 300). The driver's steps for it (v200real_emu): `fill=LO-HI:PATTERN`, `poison=ADDR:PATTERN`, `CG_IPS=` instructions a second
+- v200selftest.py, v200selftestemu.py (V200SELFTEST): the calculator's own test (docs/ARCHITECTURE.md, "The self-test"). The first, in the simulator (half a
+  minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
+  runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
+  for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
 - v200countrytest.py (V200COUNTRY): System > Country. Every case in the private references `ref/v200country/cases.txt`
   ("us|keys": HOME, the Catalog and its lists, the Country page and switching) is compared with the real OS's frame in
   that country (skipped without them); then the setting (an older CG100P.CFG stays on United Kingdom, a new one takes the
@@ -172,6 +185,13 @@ The calculator is slow and the simulator is not, so speed is measured as cost, n
     cgos/tests/slowcheck.sh                   every frame of every screen suite, normally and with SIM_SLOW=1: must be the same
     cgos/tests/keytest.sh                     src/keywait.c against lib/keys.c on a made-up keyboard
 
+- costtest.py is a suite of run.sh since V103PERF. A key it calls SLOWER does more work than it did: find out what for. When
+  the work is wanted (a new row, a new page), `--update` and say so in the report; never to make it quiet.
+- v103perftest.py (V103PERF): the same question for the calculator's own build, in the emulator: ms from a key to the finished
+  picture on 29 screens and the pace of a held key in 22 lists against `v103perftest.txt` (over a tenth worse fails;
+  `--update` writes it), and that the quick ways of drawing icons, writing numbers and working out a graph's points give
+  exactly what the plain ways give. `v103perfemu.py prof "Trace" 1` says where a key's time goes, `cmp` compares every
+  picture with another build's.
 - The counter: `SIM_COST=1 sim/build/sim KEYS > out.ppm` prints on stderr, per key,
   `COST key instructions pixels-through-gint changed-pixels glyphs measured evals images frames copied-pixels`.
   Instructions are this PC's (perf counter): not the calculator's, but a key that takes 20 times fewer here takes far fewer
@@ -331,8 +351,20 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
 
 - `v200geomboxtest.py`: Geometry with the + on: the first cards, the toolbox, the measurements against sums made here. `v101geomtest.py` has the OS's screens, + off.
 - `menunumtest.py`: a number on a full-screen menu opens its row; past the last row, with Show Option Numbers off, with the + off.
+- `v200fonttest.py`: Smooth Text: the pages that are read in three sizes, [+] [-] and TOOLS, the place kept, every theme's edges, off and without its file;
+- `v200onbtest.py`: the end of the welcome tour and CG100+ Help: every setting is in the tour or in its list of why not (a new one in neither fails); what the tour changes is what System shows; who sees which page at the start.
+  that menus, lists, forms and results have the same pixels with it on and off. The other suites have it off (run.sh, SIM_SMOOTHTEXT=0).
 - `v200kin173test.py`: HOME behind its search; constants from the search; Question's letters; a number has EXE's animation; every calculation of
   Financial with its cards against the + off (144 random ones); what can be typed there and in Geometry's strip, wrong input, BACK and AC half way.
-- `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Supporters (every name, scrolling, + off).
+- `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Contributors (every name and what they did, scrolling, + off).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
+
+### v200eqfast
+
+- `v200eqfasttest.py`: Equation rows, 150 pictures the same dot by dot as before they were made quick (`v200eqfast_ref.txt`); an arrow's quick picture
+  settles to the exact one; the loading bar on a heavy graph of each kind (never backwards, full at the end), never on a quick one.
+- `v200eqfastemutest.py`: the same on the emulated calculator: milliseconds for a drawing, an arrow, a held arrow; the bar, a key and AC half way, what the
+  bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
+- `v200subjsearchtest.py`: the search inside a subject (CATALOG in its lists and pages): 20 words each of `v200subjsearch_words.py`, a word that only a
+  note has, nothing found, the way back, the hint and TOOLS, notes in HOME's search, what a letter costs.

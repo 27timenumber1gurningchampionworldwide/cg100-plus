@@ -49,7 +49,7 @@
    Fill the subject's own file (sci_bio.c, sci_phys.c have an empty one ready): groups of forms in a sci_subject_t.
    A subject in a new file: a pack and a part of its own (docs/ARCHITECTURE.md), its row in sci.c's subj[], and its row in the
    list of subjects (subject.h says how): its icon on HOME, My Subjects and the searches follow from that.
-   Then: tools/langlist.py (the new texts, for the translation job) and scitest's line in tests/baseline.txt.
+   Then: tools/langpack.py --check (a new text needs its line in lang/xx.tsv or lang/same.txt) and scitest's line in tests/baseline.txt.
 
    A WRONG ANSWER IS THE WORST OUTCOME: give every field its limits (SF_POS, SF_GE0, SF_PCT); the engine refuses a value or
    a result outside them. If something can't be worked out, sci_fail() in plain words. */
@@ -147,12 +147,13 @@ typedef struct sci_form {
     void (*sync)(void);             /* before the form is drawn or worked out: names its units after a choice (sci_bio.c) */
     bool exact;                     /* its answers are not rounded: no row Accuracy */
     bool lets;                      /* a number with one letter, 3a, may be typed: sci_typed has the letter, the calc reads it */
+    char const *list;               /* a shorter name for its row in the topic's list, where the name is too long for the big letters: 18 at most */
 } sci_form_t;
 /* (fld no_f, an array of one empty field: a form with a table only) */
 #define SCI_FORM(n, k, fld, e, ...) { .name = n, .keys = k, .f = fld, .nf = sizeof fld / sizeof *fld, .eq = e, __VA_ARGS__ }
 
-typedef struct { char const *name; sci_form_t const *forms; uint8_t n; } sci_group_t;
-#define SCI_GROUP(n, a) { n, a, sizeof a / sizeof *a }
+typedef struct { char const *name; sci_form_t const *forms; uint8_t n; char const *list; } sci_group_t;       /* (list: as a form's) */
+#define SCI_GROUP(n, a, ...) { n, a, sizeof a / sizeof *a, __VA_ARGS__ }
 typedef struct {
     char const *name;
     sci_group_t const *groups;
@@ -160,12 +161,16 @@ typedef struct {
     bool whole3;                    /* a whole number typed (64 beats, 4700 cm3) counts as at least 3 figures */
 } sci_subject_t;
 extern sci_subject_t const sci_gcse, sci_chem, sci_bio, sci_phys;
-/* at the end of a subject's file: its forms' names and key words stay in the core (parts.h) */
+/* at the end of a subject's file: its forms' names and key words stay in the core (parts.h), and its notes and tables, packed, for the searches
+   (notefind.h) */
 #define SCI_KEEP(s) \
     PART_KEEP(s) = { &s, 1, sizeof s, .texts = 1, .text = { offsetof(sci_subject_t, name) }, .raw = 1 }; \
     PART_KEEP(s##_forms) = { &s, 1, sizeof s, .in = { { offsetof(sci_subject_t, groups), offsetof(sci_subject_t, ngroups), sizeof(sci_group_t) }, \
         { offsetof(sci_group_t, forms), offsetof(sci_group_t, n), sizeof(sci_form_t) } }, \
-        .texts = 2, .text = { offsetof(sci_form_t, name), offsetof(sci_form_t, keys) } }
+        .texts = 2, .text = { offsetof(sci_form_t, name), offsetof(sci_form_t, keys) } }; \
+    PART_KEEP(s##_notes) = { &s, 1, sizeof s, .in = { { offsetof(sci_subject_t, groups), offsetof(sci_subject_t, ngroups), sizeof(sci_group_t) }, \
+        { offsetof(sci_group_t, forms), offsetof(sci_group_t, n), sizeof(sci_form_t) } }, \
+        .texts = 2, .text = { offsetof(sci_form_t, note), offsetof(sci_form_t, page) }, .raw = 2 }
 /* forms that more than one subject lists (they are in sci.c: each subject is a part of its own) */
 extern sci_field_t const sci_rf_f[3], sci_unc_f[11];
 extern char const *const sci_rf_e[], *const sci_unc_e[];
@@ -239,4 +244,5 @@ int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
 sci_row_t const *sci_form(int i, sci_subject_t const **s);
 bool sci_open(int i);                       /* form i of that list; true: HOME */
+bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the table it is, from that line on */
 #endif

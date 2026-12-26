@@ -27,6 +27,7 @@
 #include "cas.h"
 #include "equation.h"
 #include "eqapp.h"
+#include "undo.h"
 #include "settings.h"
 #include "board.h"
 #include "subject.h"
@@ -2355,6 +2356,23 @@ static char const *solve_tag(field_t const *f, int x)
     return f->tag;
 }
 
+/* A row's grey hint. V200LANGTEXT: in a language it is often longer: without its "empty: " then, or not at all where that is
+   too long as well (TOOLS > Input Descriptions says it): never cut */
+static void put_hint(int x, int y, bool lit, char const *g)
+{
+    uint16_t c = lit ? OS_WHITE : 0x8410;
+    int room = at_right(lit ? 360 : 382) - x;
+    if(lang_cur && os_text_width(OSF_MENU, g) > room) {
+        char const *t = TR(g), *in = *t == '(' ? strstr(t, ": ") : NULL;
+        char s[80];
+        if(!in || strlen(in) > sizeof s - 2) return;
+        snprintf(s, sizeof s, "(%s", in + 2);
+        if(os_text_raw_width(OSF_MENU, s) <= room) os_text_raw(x, y, OSF_MENU, c, s);
+        return;
+    }
+    os_text(x, y, OSF_MENU, c, g);
+}
+
 /* F_CHOICE: option k of tag */
 static void choice_text(field_t const *f, int k, char *out, int size)
 {
@@ -2385,7 +2403,7 @@ static int nrows, res_first, res_shown;
 static int res_head = -1, res_hx;
 #define RES_X 18                        /* UX9: the Result tab's left edge and width */
 #define RES_W (at_right(374) - RES_X)      /* UX9: the headline's rows (-1: up to the first note), LEFT/RIGHT's offset */
-static bool res_more, res_dec, any_dec;
+static bool res_dec, any_dec;
 static char const *res_unit = "";
 static expr_t **work_rows;
 static int work_n;
@@ -2587,7 +2605,7 @@ static void draw_setup_with(expr_t const *edit, cursor_t const *cur)
 {
     if(which == X_DTABLE) { draw_table(edit, cur); return; }
     xblank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     row_edit = edit;
     int nf = form->nf, edit_x = 0, edit_y = 0, edit_top = 0, edit_rh = 24;
     if(row_y(line) < off) off = row_y(line);
@@ -2645,14 +2663,14 @@ static void draw_setup_with(expr_t const *edit, cursor_t const *cur)
         else if(default_shown(f)) eq_put(x, y, OSF_MATH, fg, default_shown(f));
         else if(solve_ph(f)) {                      /* V1SOLVE */
             char const *g = xs_field_tag(solve_t, (int)(f - form->f), ch[X_SOLVE]);     /* V110MATHS2 */
-            os_text(x + 4, y + 4, OSF_MENU, lit ? fg : 0x8410, g ? g : solve_tag(f, x + 4));      /* (clear of the =) */
+            put_hint(x + 4, y + 4, lit, g ? g : solve_tag(f, x + 4));      /* (clear of the =) */
         }
         else if(must_ph(f)) {                       /* V200FMOPTS: a row that the choice above needs, or makes idle */
             char const *g = xs_field_tag(solve_t, (int)(f - form->f), ch[X_SOLVE]);
-            if(g) os_text(x, y + 4, OSF_MENU, lit ? fg : 0x8410, g); else eq_put(x, y, OSF_MATH, fg, "?");
+            if(g) put_hint(x, y + 4, lit, g); else eq_put(x, y, OSF_MATH, fg, "?");
         }
-        else if(f->def == D_ALLX) os_text(x, y + 4, OSF_MENU, lit ? fg : 0x8410, "(empty: all real x)");      /* PFIX2 */
-        else if(which == X_AREA && ch[X_AREA][3] == 1 && (i == 1 || i == 2)) os_text(x, y + 4, OSF_MENU, lit ? fg : 0x8410, "(empty: where they meet)");     /* NOV4FIX1 */
+        else if(f->def == D_ALLX) put_hint(x, y + 4, lit, "(empty: all real x)");      /* PFIX2 */
+        else if(which == X_AREA && ch[X_AREA][3] == 1 && (i == 1 || i == 2)) put_hint(x, y + 4, lit, "(empty: where they meet)");     /* NOV4FIX1 */
         else if(!f->optional) eq_put(x, y, OSF_MATH, fg, "?");
         put_unit(y, fg, unit_of(f));
         if(lit) pencil_at(y);
@@ -2844,13 +2862,13 @@ static bool enter(int first)
 
 //--- Input Descriptions -------------------------------------------------------------------
 
-static char (*desc_text)[48];
+static char (*desc_text)[80];
 static char const *desc_line(int i) { return desc_text[i]; }
 /* Distribution's panel (popup_lines) */
 static void descriptions(void)
 {
-    enum { DLINES = 68 };                   /* (16 fields: a space, a name and two lines each) */
-    char (*text)[48] = malloc(DLINES * sizeof *text);
+    enum { DLINES = 84, DWIDE = 80 };       /* (16 fields: a space, a name and two lines each; a translation: three) */
+    char (*text)[DWIDE] = malloc(DLINES * sizeof *text);
     if(!text) return;
     bool fur = which == X_SOLVE && solve_t >= XS_FZ && solve_t <= XS_MSAY;     /* V110FMMECH: each one under its field's name, from the field it is on */
     int n = 0, top = 0;
@@ -2869,13 +2887,11 @@ static void descriptions(void)
             if(strncmp(d, text[n], k) || d[k] != ':') { strcpy(text[n] + k, ":"); n++; }
         }
         while(*d && n < DLINES) {
-            char const *nl = lang_break(d);
-            size_t len = nl ? (size_t)(nl - d) : strlen(d);
-            if(len > 47) len = 47;
-            memcpy(text[n], d, len);
+            char const *at = d;
+            int len = lang_line(at, OSF_MENU, 304, &d);     /* (V200LANGTEXT: a translation is cut where it fits) */
+            if(len > DWIDE - 1) len = DWIDE - 1;
+            memcpy(text[n], at, (size_t)len);
             text[n++][len] = 0;
-            d += len + (nl ? 1 : 0);
-            if(!nl) break;
         }
     }
     desc_text = text;
@@ -5128,6 +5144,7 @@ done:
 static int put_label(int x, int y, char const *s, uint16_t fg)
 {
     char part[40];
+    s = lang_fit(s, OSF_MATH, 270);
     while(*s) {
         int n = 0, sub = 0;
         while(s[n]) {
@@ -5151,10 +5168,11 @@ static int put_label(int x, int y, char const *s, uint16_t fg)
      blue note), the answer, in the
      big maths font as before; a row wider than the screen is never cut silently: LEFT/RIGHT scroll it
      24 px at a time with Calculate's blue marks; a sentence (wrap, or text too wide) is wrapped in the
-     Working viewer's font instead; a dotted rule in the headline's last pixel row when more follows
+     Working viewer's font instead; a gap under the headline when more follows (HEAD_GAP; Sayer, 26 Dec: no dotted rule)
    - then everything else (explanation, steps, the other values) as the Working viewer draws it: menu
      font text, small maths, wrapped at spaces and before + - =, notes in blue, about twice the lines
    - UP/DOWN move one screen line; the scrollbar counts screen lines */
+#define HEAD_GAP 8                              /* between the headline and what follows it */
 #define RES_END at_right(359)                   /* a scrolled row is cut here, its mark after it (as Calculate) */
 /* V1SOLVE: on the heap (was static: 120 and 48), as many as the form needs: a whole solution 400 and 160 */
 static int rl_max, wl_max;
@@ -5181,6 +5199,7 @@ static int label_w(char const *s)
 {
     int w = 0;
     char part[40];
+    s = lang_fit(s, OSF_MATH, 270);
     while(*s) {
         int n = 0, sub = 0;
         while(s[n]) {
@@ -5371,6 +5390,7 @@ static void result_layout(void)
         int n = wv_wrap(s, L, 0, 12, RES_W);
         for(int k = 0; k < n && rl_n < RL_MAX; k++) rl[rl_n++] = (rline_t){ nrows, 2, wv_line_h(&L[k]), 0, 0, L[k], work_is_blue(i) ? EQ_BLUE : OS_BLACK };
     }
+    for(int i = 0; i + 1 < rl_n; i++) if(rl[i].row < head && rl[i + 1].row >= head) rl[i].h += HEAD_GAP;
     if(res_hx > res_hmax) res_hx = res_hmax;
 }
 
@@ -5384,26 +5404,29 @@ static void draw_result(void)
     draw_result_();
     m2_lower = lw;
 }
+static int rl_high(int i) { return rl[i].h; }
+static read_page_t res_page(void) { return (read_page_t){ rl_n, VALUE_Y, VALUE_Y + WINDOW + 2, rl_high, false }; }
 static void draw_result_(void)
 {
     xblank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
     result_layout();
-    int top = VALUE_Y, bottom = VALUE_Y + WINDOW, head = head_rows();
-    if(res_first >= rl_n) res_first = rl_n ? rl_n - 1 : 0;
-    res_more = false;
+    read_page_t const pg = res_page();
+    int const last = read_last(&pg);
+    if(res_first > last) res_first = last;
+    if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
+    int const y0 = read_y(&pg, res_first);
+    int top = y0, bottom = VALUE_Y + WINDOW;
     res_shown = 0;
-    for(int i = res_first; i < rl_n; i++) {
+    for(int i = read_line(&pg, res_first); i < rl_n; i++) {
         rline_t const *l = &rl[i];
         row_t const *r = &rows[l->row];
         /* V1SOLVE2, V200EDGES: a row that only partly fits is drawn cut at the bottom, as Calculate's history cuts a
            row at its edge, not left as a gap that looks like the end (Conditional Probability's (c)) */
         bool cut = res_shown && top + l->h > bottom;
-        if(cut) res_more = true;
-        if(cut && !page_row(top, l->h, VALUE_Y, TO_TABS)) break;
+        if(cut && !page_row(top, l->h, y0, TO_TABS)) break;
         if(l->kind == 1) eq_put(RES_X, top + 3, OSF_MENU, l->fg, r->lab);
         else if(l->kind == 4) { char at[48]; if(approx_text(r, at, sizeof at)) eq_put(at_right(372) - l->w, top, OSF_MENU, OS_BLACK, at); }
-        else if(l->kind == 2) wv_draw_at(&l->l, RES_X, top, l->fg, VALUE_Y, cut ? TABS_END : bottom);
+        else if(l->kind == 2) wv_draw_at(&l->l, RES_X, top, l->fg, y0, cut ? TABS_END : bottom);
         else if(l->kind == 3) {
             int s = res_hx, L = top + l->up;
             m2_clip_x(RES_X - 2, RES_END);
@@ -5427,13 +5450,11 @@ static void draw_result_(void)
             int aw = i < rl_n && approx_text(r, at, sizeof at) ? os_text_width(OSF_MENU, at) : 0;
             if(aw && approx_beside(x + l->w - RES_X, aw)) eq_put(at_right(372) - aw, top + l->up + 4, OSF_MENU, OS_BLACK, at);
         }
-        if(i + 1 < rl_n && l->row < head && rl[i + 1].row >= head)          /* the rule under the headline */
-            for(int x = RES_X; x < at_right(372); x += 2) eq_bar(x, top + l->h - 1, x, top + l->h - 1, OS_BLACK);     /* (its last row of pixels: no height added) */
         page_row_end();
         top += l->h;
         res_shown += !cut;
     }
-    if(res_first || res_more) scroll_bar(res_first, res_shown, rl_n);
+    read_bar(&pg, res_first);
     tabs(true);
 }
 
@@ -5468,7 +5489,7 @@ static int t_top;
 static void draw_table(expr_t const *edit, cursor_t const *cur)
 {
     xblank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     eq_put(18, VALUE_Y + 3, OSF_MENU, EQ_BLUE, "x");
     eq_put(COL1 + 12, VALUE_Y + 3, OSF_MENU, EQ_BLUE, "P(X=x)");
     eq_bar(0, VALUE_Y + 23, at_right(378), VALUE_Y + 23, OS_BLACK);
@@ -5641,11 +5662,36 @@ static void fill_from_lists(void)
 
 //--- Keys ----------------------------------------------------------------------------------
 
+/* CRITSUBJECTSFIX: an answer that is one line, "HCF=18", "(b) 101101 in base 2": what stands after its last =, or its number; not a sentence */
+static bool text_clip_row(int i, popitem_t *it, expr_t *out)
+{
+    static char (*txt)[48];
+    if(!txt && !(txt = malloc(MAXR * sizeof *txt))) return false;
+    expr_t const *e = rows[i].x;
+    char t[160];
+    m2_to_linear(e, t, sizeof t);
+    int eq = -1, word = 0;
+    for(int k = 0; k < e->n; k++) if(e->it[k].kind == IT_CHAR && e->it[k].code == '=') eq = k;
+    for(int k = eq + 1; eq >= 0 && k < e->n && word < 2; k++) word = e->it[k].kind == IT_CHAR && ((e->it[k].code >= 'a' && e->it[k].code <= 'z') || e->it[k].code == ',') ? word + 1 + (e->it[k].code == ',') : 0;
+    bool part = eq >= 0 && word < 2 && eq + 1 < e->n;
+    if(!part && !clip_value(t, out)) return false;
+    snprintf(txt[i], sizeof *txt, "%s", t + (row_letter(&rows[i]) ? 4 : 0));
+    *it = (popitem_t){ txt[i], NULL, 0 };
+    if(part && out) {
+        while(eq + 2 < e->n && e->it[eq + 1].kind == IT_CHAR && e->it[eq + 1].code == ' ') eq++;
+        expr_t *v = m2_copy_range(e, eq + 1, e->n);
+        cursor_t c = { out, 0 };
+        if(v) m2_insert_expr(&c, v);
+        m2_free(v);
+    }
+    return true;
+}
 /* V110DAILY: the answers (labelled rows) for SHIFT 0's Clipboard list, each as shown (exact or decimal) */
 static bool res_clip_row(int i, popitem_t *it, expr_t *out)
 {
     static char (*val)[20];                     /* (the heap: static RAM is short in the giac build) */
-    if(i < 0 || i >= nrows || !rows[i].x || !rows[i].lab[0]) return false;
+    if(i < 0 || i >= nrows || !rows[i].x) return false;
+    if(!rows[i].lab[0]) return which == X_SOLVE && text_clip_row(i, it, out);
     if(!val && !(val = malloc(MAXR * sizeof *val))) return false;
     expr_t const *e = res_dec && rows[i].d ? rows[i].d : rows[i].x;
     char a[64];
@@ -5687,8 +5733,7 @@ static bool result_screen(void)
             if(r == 1 && drw) { make_draw(); return false; }
             if(r == 1) { want_solve = true; return false; }
         }
-        else if(k == K_UP && res_first) res_first--;
-        else if(k == K_DOWN && res_more) res_first++;
+        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); res_first = read_key(&pg, k, res_first); }
         else if(k == K_LEFT && res_hx > 0) res_hx -= 24;           /* UX9: a headline wider than the screen */
         else if(k == K_RIGHT && res_hx < res_hmax) res_hx += 24;
     }
@@ -5750,6 +5795,30 @@ static void open_formed(void)
     enter_form(X_DE1F);
 }
 
+/* CRITSUBJECTSFIX: SHIFT BACK, SHIFT OK in a form (undo.h): its fields and choices, and Discrete (Table)'s cells */
+static void *u_snap(int *size)
+{
+    vpack_t w;
+    memset(&w, 0, sizeof w);
+    vp_u8(&w, line); vp_u8(&w, tcol);
+    for(int i = 0; i < MAXF; i++) { vp_u8(&w, ch[which][i]); vp_expr(&w, fv[i]); }
+    if(which == X_DTABLE) for(int i = 0; i < 2 * TMAX; i++) vp_expr(&w, tcell[i / 2][i % 2]);
+    if(w.fail) { free(w.p); return NULL; }
+    *size = w.n;
+    return w.p;
+}
+static void u_put(void const *d, int size)
+{
+    vread_t r = { d, size, 0, false };
+    int l = vr_u8(&r), tc = vr_u8(&r);
+    for(int i = 0; i < MAXF; i++) { ch[which][i] = (uint8_t)vr_u8(&r); m2_free(fv[i]); fv[i] = vr_expr(&r); }
+    if(which == X_DTABLE) for(int i = 0; i < 2 * TMAX; i++) { m2_free(tcell[i / 2][i % 2]); tcell[i / 2][i % 2] = vr_expr(&r); }
+    if(which == X_AREA) area_rows();
+    line = l; tcol = tc;
+    shared_put(0);
+}
+static undo_grid_t const f_undo = { u_snap, u_put, 2 };
+
 static bool run_form(int w);
 
 /* HOMES3: TOOLS > Form a DE on a Differential Equation's Setup. True: HOME */
@@ -5773,8 +5842,17 @@ static bool form_a_de(void)
 }
 
 /* One form until it is left. True: HOME */
+static bool run_form1(int w);
 static bool run_form(int w)
 {
+    undo_grid_drop();
+    bool home = run_form1(w);
+    undo_grid_drop();
+    return home;
+}
+static bool run_form1(int w)
+{
+    bool undo_due = false;
     enter_form(w);
     bool result = false;
     key_wait_release();
@@ -5785,14 +5863,17 @@ static bool run_form(int w)
             result = false;
             if(want_solve || pasted || xq_draw_e) return false;
         }
+        if(undo_due) { undo_due = false; undo_grid_done(&f_undo); }
         draw_setup();
         dupdate();
         int k = hs_key();           /* V110SEARCH: the search row's facts first (homesearch.c) */
         if(k < 0) continue;
         if(k == K_HOME) return true;
+        if(k == K_UNDO || k == K_REDO) { undo_grid(&f_undo, k); continue; }
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
         if(k == K_BACK || k == K_PREVTAB) return false;
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
+        if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
             popitem_t it[2] = { { "Input Descriptions", NULL, 0 } };
             int n = 1;
@@ -6199,6 +6280,7 @@ bool xq_gt(int tool, int f, void (*behind)(void))
         tform = forms[w];
         memcpy(tf, tform.f, sizeof(field_t) * tform.nf);
         tform.f = tf;
+        if(lang_cur && w == X_RANGE) tform.title = "Range of f";        /* V200LANGTEXT: the OS's word for "Range" is an interval's */
         for(int i = 0; i < (w == X_TRANSF || w == X_COMPOSE ? 2 : 1); i++) tf[i].tag = ttag;
         int n = choice_count(&tform.f[0]);
         ch[w][0] = at;
@@ -6220,3 +6302,41 @@ bool xq_gt(int tool, int f, void (*behind)(void))
     return run_form(w);
 }
 
+
+#ifdef SIM_WRAP_TEXT
+/* V200LANGTEXT: every form's title, labels and choices that do not fit in the language, whatever a screen test opens
+   (tests/v200langtexttest.py; SIM_FITALL=1): "FIT what px|English|as drawn" */
+static void fit_say(char const *what, int over, char const *en)
+{
+    if(over <= 0) return;
+    fprintf(stderr, "FIT %s %d|", what, over);
+    for(int k = 0; k < 2; k++) {
+        for(unsigned char const *p = (unsigned char const *)(k ? TR(en) : en); *p; p++) fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' && *p != '|' ? "%c" : "\\x%02x", *p);
+        fputc(k ? '\n' : '|', stderr);
+    }
+}
+static int wide(osfont_t f, char const *en, bool tr) { return tr ? os_text_width(f, f == OSF_MATH ? lang_fit(en, f, 270) : en) : os_text_raw_width(f, en); }
+void xq_fit_all(void)
+{
+    for(int w = 0; w < X_COUNT; w++) for(int t = 0; t < (w == X_SOLVE ? XS_N : 1); t++) {
+        which = w; solve_t = t;
+        form = w == X_SOLVE ? sform(t) : &forms[w];
+        if(!form || !form->title || !form->f) continue;
+        fit_say("title", wide(OSF_MATH, form->title, true) - 382, form->title);
+        for(int i = 0; i < form->nf; i++) {
+            field_t const *f = &form->f[i];
+            if(!f->name) continue;
+            if(f->kind == F_HEAD) { fit_say("head", wide(OSF_MENU, f->name, true) - 372, f->name); continue; }
+            char const *n = fname(f);
+            int le = wide(OSF_MATH, n, false), lt = wide(OSF_MATH, n, true);
+            if(f->kind != F_CHOICE || !f->tag) { fit_say("label", lt > le ? lt - 288 : 0, n); continue; }
+            for(int k = 0; k < choice_count(f); k++) {
+                char c[60];
+                choice_text(f, k, c, sizeof c);
+                int e = 24 + le + wide(OSF_MENU, c, false), l = 24 + lt + wide(OSF_MENU, c, true), max = e > 360 ? e : 360;
+                if(l > max) { fit_say("choice", l - max, c); fit_say("of", lt, n); }
+            }
+        }
+    }
+}
+#endif

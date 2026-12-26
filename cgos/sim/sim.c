@@ -22,11 +22,44 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <stdint.h>
 #include <setjmp.h>
 #include <math.h>
 static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
+/* V200LANGTEXT: where this program is: the languages' files (tools/langpack.py) lie beside it, SIM_LANGDIR: elsewhere */
+char const *sim_own_dir(void)
+{
+    static char d[400];
+    if(!d[0]) {
+        ssize_t n = readlink("/proc/self/exe", d, sizeof d - 1);
+        d[n > 0 ? n : 0] = 0;
+        char *s = strrchr(d, '/');
+        if(s) *s = 0;
+    }
+    return d;
+}
+/* unlz.S for the PC (lib/host/lzpack.c says how it is packed) */
+int unlz(uint8_t *out, uint8_t const *z, int n)
+{
+    uint8_t *o = out;
+    uint8_t const *e = z + n;
+    unsigned off = 0;
+    while(1) {
+        unsigned t = *z++, l = t >> 6, c = t & 7;
+        if(l == 3) { while(*z == 255) { l += 255; z++; } l += *z++; }
+        while(l--) *o++ = *z++;
+        if(z >= e) return (int)(o - out);
+        if(c >= 4) { off = (z[0] | z[1] << 8) + ((c - 4) << 16) + 1; z += 2; }
+        else if(c) off = *z++ + ((c - 1) << 8) + 1;
+        l = t >> 3 & 7;
+        if(l == 7) { while(*z == 255) { l += 255; z++; } l += *z++; }
+        for(l += c >= 4 ? 3 : 2; l--; o++) *o = o[-(int)off];
+    }
+}
+
 /* V200LANG: SIM_LANGLOG=1: each text drawn, "LANG app x y font width-in-English width|English|as drawn" */
 void sim_lang_log(int x, int y, int font, char const *en, char const *t)
 {
@@ -39,9 +72,13 @@ void sim_lang_log(int x, int y, int font, char const *en, char const *t)
         fputc(k ? '\n' : '|', stderr);
     }
 }
-/* V200LANG: SIM_LANGMISS=<file>: each text drawn or measured that has no translation, once */
+/* V200LANG: SIM_LANGMISS=<file>: each text drawn or measured that has no translation, once.
+   V200LANGTEXT: SIM_LANGTRACE=<words>: who asks for the first one with these words in it (addresses, for addr2line) */
+#include <execinfo.h>
 void sim_lang_miss(char const *s)
 {
+    char const *who = getenv("SIM_LANGTRACE");
+    if(who && strstr(s, who)) { void *b[24]; fprintf(stderr, "LANGTRACE %s\n", s); backtrace_symbols_fd(b, backtrace(b, 24), 2); unsetenv("SIM_LANGTRACE"); }
     static FILE *f; static int on = -1;
     static char *seen[8192]; static int n;
     if(on < 0) { char const *p = getenv("SIM_LANGMISS"); on = p != NULL; if(p) f = fopen(p, "a"); }
@@ -132,9 +169,51 @@ void sim_raw_log(int x, int y, int font, char const *str)
 }
 #ifdef SIM_WRAP_TEXT      /* (build.sh; the harnesses that compile sim.c themselves leave it out) */
 int __real_os_text(int x, int y, osfont_t font, uint16_t color, char const *str);
+/* V200LANGTEXT: SIM_FITLOG=<file>: each text that does not fit where it is drawn, once: "EDGE x y font px|English|as drawn"
+   (it runs past the screen's side by px), "INK ..." (drawn over px pixels that are there already: another text, a frame) or
+   "ROW ..." (a list's row that reaches its arrow, where the English one does not) */
+static void fit_log(int x, int y, osfont_t font, char const *en, char const *t)
+{
+    static FILE *f; static int on = -1;
+    static uint32_t seen[4096]; static int n;
+    if(on < 0) { char const *p = getenv("SIM_FITLOG"); on = p != NULL; if(p) f = fopen(p, "w"); }
+    if(!on || !f || !*t) return;
+    if(*t == LANG_MARK && strchr(t + 1, LANG_MARK)) t = strchr(t + 1, LANG_MARK) + 1;
+    int w = os_text_raw_width(font, t), end = x + w - (getenv("SIM_FULL") ? 396 : 390), ink = 0;
+    int h0 = 3, h1 = font == OSF_MATH ? 17 : 14;
+    int lx = x > 0 ? x : 0, rx = x + w - 2 < DWIDTH ? x + w - 2 : DWIDTH;
+    if(rx > lx && y + h0 >= 0 && y + h1 < DHEIGHT) {
+        uint16_t bg = gint_vram[(y + h0) * DWIDTH + lx];
+        int same = 0, all = 0;
+        for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) { all++; same += gint_vram[r * DWIDTH + c] == bg; }
+        if(same * 2 < all) { bg = gint_vram[(y + h0) * DWIDTH + rx - 1]; same = 0; for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) same += gint_vram[r * DWIDTH + c] == bg; }
+        ink = all - same;
+    }
+    /* a list's row in the maths font: its arrow is at x 372 */
+    int row = font == OSF_MATH && x - OS_X >= 18 && x - OS_X <= 24 && x - OS_X + os_text_raw_width(font, en) <= 374 ? x - OS_X + w - 374 : 0;
+    for(int k = 0; k < 3; k++) {
+        int v = k == 2 ? row : k ? ink : end;
+        if(v <= (k ? 0 : 1)) continue;
+        uint32_t h = 2166136261u + (uint32_t)k;
+        for(char const *p = en; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
+        int i = 0;
+        while(i < n && seen[i] != h) i++;
+        if(i < n || n >= 4096) continue;
+        seen[n++] = h;
+        fprintf(f, "%s %d %d %d %d", k == 2 ? "ROW" : k ? "INK" : "EDGE", x - OS_X, y - OS_Y, font, v);
+        for(int q = 0; q < 2; q++) {
+            fputc('|', f);
+            for(unsigned char const *p = (unsigned char const *)(q ? t : en); *p; p++) fprintf(f, *p >= 0x20 && *p < 0x7f && *p != '\\' && *p != '|' ? "%c" : "\\x%02x", *p);
+        }
+        fputc('\n', f);
+        fflush(f);
+    }
+}
 int __wrap_os_text(int x, int y, osfont_t font, uint16_t color, char const *str)
 {
-    sim_raw_log(x, y, font, lang_cur ? lang_find(str) : str);
+    char const *shown = lang_cur ? lang_find(str) : str;
+    fit_log(x, y, font, str, shown);
+    sim_raw_log(x, y, font, shown);
     return __real_os_text(x, y, font, color, str);
 }
 /* V101SHEET: the Spreadsheet's cells in view (small maths font, drawn a glyph at a
@@ -430,6 +509,9 @@ extern bool anim_on(void) __attribute__((weak));
 extern bool anim_viewed, anim_at_once;
 static uint16_t anim_pan[DWIDTH * DHEIGHT];
 static int anim_n, anim_steps;
+int work_bar_at(void) __attribute__((weak));
+static void frame_sent(void);
+static uint16_t *bar_f;
 static void anim_shot(void)
 {
     char const *d = getenv("SIM_ANIMDIR");
@@ -512,6 +594,7 @@ uint16_t const *theme_ready_frame(void) { return theme_cur ? sim_panel : gint_vr
 static void sim_anim(void)
 {
     uint16_t const *f = theme_cur ? sim_panel : gint_vram;
+    if(work_bar_in && work_bar_in((uint16_t *)f)) { bar_f = (uint16_t *)f; if(theme_cur) theme_dirty(FR_Y + 20, FR_Y + 22); }
     if(&start_due && start_due) start_play(f);
     anim_steps = 0;
     if(held_ms) sim_now += env_ms("SIM_DRAWMS");
@@ -552,8 +635,21 @@ void caret_shown(int x, int y, int w, int h, int level)
     anim_sent = 0;
     anim_shot();
 }
+/* V200EQFAST: the loading bar (busy.c). SIM_BARLOG=1: "BAR ms done" for each time its rows are sent (done: how many columns are the
+   accent's, in tenths of a percent; -1: it is gone); SIM_ANIMDIR has them as the others' steps */
+bool work_bar_in(uint16_t *f) __attribute__((weak));
+void work_bar_out(uint16_t *f, bool in) __attribute__((weak));
+uint16_t const *theme_panel_now(void) { return theme_cur ? sim_panel : NULL; }
+bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px)
+{
+    for(int y = y0; y <= y1; y++) memcpy(anim_pan + DWIDTH * y + x0, px + DWIDTH * (y - y0) + x0, (x1 - x0 + 1) * 2);
+    if(getenv("SIM_BARLOG")) fprintf(stderr, "BAR %u %d %d %d %d\n", cg_ms(), work_bar_at(), x0, x1, y0);
+    anim_shot();
+    return true;
+}
 extern bool work_leaving __attribute__((weak));
-void dupdate(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
+void dupdate(void) { bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)
@@ -783,8 +879,31 @@ static FILE *store_open(char const *n, char const *mode)
 }
 /* KEYS1: a folder in storage (SIM_STORE: a real one; SIM_FILELOG=1: a line per write) */
 #include <sys/stat.h>
+/* V200SELFTEST: the self-test's own files (selftest.c st_file), asked as lib/files.c asks: even sizes, 0 for a write that went well */
+#include "selftest.h"
+int (*cg_file_fake)(cg_file_call_t const *c);
+bool cg_keys_off;
+volatile uint32_t cg_key_looks;
+static int fake(int op, char const *n, char const *to, void const *b, int size, int offset, int total)
+{
+    bool pad = (op == CG_OP_WRITE || op == CG_OP_WRITE_PART) && (size & 1);
+    char *t = pad ? calloc(1, (size_t)size + 1) : NULL;
+    if(pad) memcpy(t, b, (size_t)size);
+    int rc = cg_file_fake(&(cg_file_call_t){ op, n, to, pad ? t : (void *)b, size + pad, offset, total + (op == CG_OP_WRITE_PART && (total & 1)) });
+    free(t);
+    if(rc < 0) ELOG(elog_file, op, rc, size, n);
+    return rc == CG_FILE_REAL ? -1 : rc;
+}
+/* (lib's write with the size as it is) */
+static int fake_exact(int op, char const *n, void const *b, int size, int offset, int total)
+{
+    int rc = cg_file_fake(&(cg_file_call_t){ op, n, NULL, (void *)b, size, offset, total });
+    if(rc < 0) ELOG(elog_file, op, rc, size, n);
+    return rc;
+}
 int file_mkdir(char const *n)
 {
+    if(cg_file_fake) return fake(CG_OP_MKDIR, n, NULL, NULL, 0, 0, 0);
     char path[512];
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE MKDIR %s\n", n);
     if(!getenv("SIM_STORE")) return 0;
@@ -809,6 +928,7 @@ static bool sim_cut_in(char const *n)
 static bool sim_cut(void) { return !getenv("SIM_CUTIN") && sim_cut_n(); }
 int file_read(char const *n, void *b, int m)
 {
+    if(cg_file_fake) return m ? fake(CG_OP_READ, n, NULL, b, m, 0, 0) : 0;
     int bad = file_fail(0, "read", n, m);
     if(bad) return bad;
     FILE *f = store_open(n, "rb");
@@ -819,6 +939,7 @@ int file_read(char const *n, void *b, int m)
 }
 int file_write(char const *n, void const *d, int s)
 {
+    if(cg_file_fake) return fake(CG_OP_WRITE, n, NULL, d, s, 0, 0);
     int bad = file_fail(1, "write", n, s);
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE WRITE %s %d\n", n, s);
     if(bad) return bad;
@@ -839,6 +960,7 @@ int file_write(char const *n, void const *d, int s)
 #include <strings.h>
 int file_find(char const *pattern, file_find_t *out, int max)
 {
+    if(cg_file_fake) return fake(CG_OP_FINDALL, pattern, NULL, out, max, 0, 0);
     char dir[512];
     if(!getenv("SIM_STORE")) return 0;
     char const *sep = strrchr(pattern, '\\');
@@ -872,6 +994,7 @@ int file_find(char const *pattern, file_find_t *out, int max)
    cut 1: longer than FILE_NAME_MAX, cut; cut 2: a letter over U+00FF, as '?') */
 int file_find_all(char const *pattern, file_find_t *out, int max)
 {
+    if(cg_file_fake) return fake(CG_OP_FINDALL, pattern, NULL, out, max, 1, 0);
     char dir[512];
     if(!getenv("SIM_STORE")) return -1;
     char const *sep = strrchr(pattern, '\\');
@@ -923,6 +1046,7 @@ int file_find_all(char const *pattern, file_find_t *out, int max)
 }
 int file_size(char const *n)
 {
+    if(cg_file_fake) return fake(CG_OP_SIZE, n, NULL, NULL, 0, 0, 0);
     FILE *f = store_open(n, "rb");
     if(!f) return -1;
     fseek(f, 0, SEEK_END);
@@ -930,10 +1054,11 @@ int file_size(char const *n)
     fclose(f);
     return s;
 }
-int file_write_exact(char const *n, void const *d, int s) { return file_write(n, d, s) == s ? 0 : -1; }
+int file_write_exact(char const *n, void const *d, int s) { if(cg_file_fake) return fake_exact(CG_OP_WRITE, n, d, s, 0, 0); return file_write(n, d, s) == s ? 0 : -1; }
 
 int file_delete(char const *n)
 {
+    if(cg_file_fake) return fake(CG_OP_DELETE, n, NULL, NULL, 0, 0, 0);
     if(sim_cut_in(n)) _exit(0);
     char path[512];
     cg_clock_os();          /* CLK1: as lib/files.c's os_call */
@@ -948,6 +1073,7 @@ int file_delete(char const *n)
 /* V1APPS2: Storage Memory's Rename Folder (SIM_FILELOG=1: a line) */
 int file_rename(char const *from, char const *to)
 {
+    if(cg_file_fake) return fake(CG_OP_RENAME, from, to, NULL, 0, 0, 0);
     if(sim_cut_in(from)) _exit(0);
     char a[512], b[512];
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE RENAME %s %s\n", from, to);
@@ -962,6 +1088,7 @@ int file_rename(char const *from, char const *to)
 
 int file_read_part(char const *n, int offset, void *b, int size)
 {
+    if(cg_file_fake) return size ? fake(CG_OP_READ_PART, n, NULL, b, size, offset, 0) : 0;
     FILE *f = store_open(n, "rb");
     if(!f) return -1;
     int got = fseek(f, offset, SEEK_SET) ? -1 : (int)fread(b, 1, size, f);
@@ -972,6 +1099,7 @@ int file_read_part(char const *n, int offset, void *b, int size)
 int file_write_part_exact(char const *n, int offset, void const *d, int size, int total)
 {
     if(size < 0 || offset < 0 || total < offset + size) return -102;
+    if(cg_file_fake) return fake_exact(CG_OP_WRITE_PART, n, d, size, offset, total);
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE PART %s %d %d %d\n", n, offset, size, total);
     if(sim_cut_in(n)) { file_write_part(n, offset, d, size / 2, total); _exit(0); }
     int rc = file_write_part(n, offset, d, size, total);
@@ -985,6 +1113,7 @@ int file_write_part_exact(char const *n, int offset, void const *d, int size, in
 /* V200SNAP: lib/files.c's two for save.c */
 int file_create(char const *n)
 {
+    if(cg_file_fake) return fake(CG_OP_CREATE, n, NULL, NULL, 0, 0, 0);
     int bad = file_fail(10, "write", n, 0);
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE CREATE %s\n", n);
     if(bad) return bad;
@@ -997,6 +1126,7 @@ int file_create(char const *n)
 }
 int file_write_at(char const *n, int offset, void const *d, int size)
 {
+    if(cg_file_fake) return fake(CG_OP_WRITE_AT, n, NULL, d, size, offset, 0);
     int bad = file_fail(11, "write", n, size);
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE WRITE AT %s %d %d\n", n, offset, size);
     if(bad) return bad;
@@ -1016,6 +1146,7 @@ int file_write_at(char const *n, int offset, void const *d, int size)
 }
 int file_write_part(char const *n, int offset, void const *d, int size, int total)
 {
+    if(cg_file_fake) return fake(CG_OP_WRITE_PART, n, NULL, d, size, offset, total);
     (void)total;
     cg_clock_os();          /* CLK1: as lib/files.c's os_call */
     FILE_BUSY(1); FILE_BUSY(-1);
@@ -1331,6 +1462,7 @@ static bool sim_soft(void) { return caret_blink_style && m2_blink.text && caret_
 /* ARR1: the key "BLINK" is the cursor's blink timer firing (its off phase) instead of a key */
 int key_wait_timeout(int ms)
 {
+    if(&st_on && st_on) return st_key(ms);      /* V200SELFTEST */
     if(hold_code >= 0) {
         /* held: the next repeat if it comes within ms, else nothing; let go: one time-out */
         bool more = hold_repeats();
@@ -1439,6 +1571,7 @@ extern void home_opened(int app) __attribute__((weak));     /* V110DAILY (home.c
 extern void os_home_clear(void) __attribute__((weak));
 int key_wait(void)
 {
+    if(&st_on && st_on) return st_key(-1);      /* V200SELFTEST */
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
@@ -1826,6 +1959,7 @@ static int sim_key(void)
 
 /* V110FMPURE: --solve's rows as text */
 #include "x_solve.h"
+#include "simdoc.h"
 static void solve_line(expr_t *e, bool blue)
 {
     char t[900] = "";
@@ -1857,6 +1991,52 @@ static void solve_shown(char const *lab, expr_t *e)
     fprintf(stderr, "= %s%s\n", lab ? lab : "", t);
 }
 void home_preview(void) __attribute__((weak));   /* (tests/recurvalues.py links without home.c) */
+/* V200SELFTEST: the self-test's checks (selftest.c), its own player pressing the keys, as main.c starts one. SIM_SELFTEST=n: the nth, a line
+   "ST n sum" for each screen it compares; SIM_STDIR=<folder>: those screens as pictures too, n-look.ppm; SIM_SELFTEST=list: their names */
+static int st_from(void) { char const *s = getenv("SIM_SELFTEST"); return s ? atoi(s) : -1; }
+void sim_selftest(int what, int check, int look, uint32_t sum)
+{
+    if(what) { fflush(stdout); _exit(0); }
+    printf("ST %d %08x\n", check, sum);
+    if(!getenv("SIM_STDIR")) return;
+    char p[600];
+    snprintf(p, sizeof p, "%s/%03d-%d.ppm", getenv("SIM_STDIR"), check, look);
+    FILE *f = fopen(p, "wb");
+    if(!f) return;
+    static uint16_t line[DWIDTH];
+    fprintf(f, "P6\n%d %d\n255\n", DWIDTH, DHEIGHT);
+    if(theme_cur) theme_frame();
+    for(int y = 0; y < DHEIGHT; y++) {
+        uint16_t const *r = gint_vram + DWIDTH * y;
+        if(theme_cur) { theme_row(line, r, 0, DWIDTH, y); r = line; }
+        for(int x = 0; x < DWIDTH; x++) { fputc((r[x] >> 11) << 3, f); fputc(((r[x] >> 5) & 63) << 2, f); fputc((r[x] & 31) << 3, f); }
+    }
+    fclose(f);
+}
+void sim_selftest_png(int check, int look, void const *d, int n)
+{
+    if(!getenv("SIM_STDIR")) return;
+    char p[600];
+    snprintf(p, sizeof p, "%s/%03d-%d.png", getenv("SIM_STDIR"), check, look);
+    FILE *f = fopen(p, "wb");
+    if(f) { fwrite(d, 1, (size_t)n, f); fclose(f); }
+}
+int st_checks_n(void) __attribute__((weak));
+char const *st_title(int i) __attribute__((weak));
+void st_host(int check) __attribute__((weak));
+static void sim_selftest_start(void)
+{
+    if(st_from() < 0 || !st_checks_n) return;
+    if(!strcmp(getenv("SIM_SELFTEST"), "list")) { for(int i = 0; i < st_checks_n(); i++) printf("%d %s\n", i, st_title(i)); exit(0); }
+    if(st_from() >= st_checks_n()) exit(3);
+    st_on = true;
+    cg_file_fake = (int (*)(cg_file_call_t const *))st_file;
+    settings_default_angle = settings_default_anim = settings_default_start = 0;
+    settings_default_full = settings_default_lower = 1;
+    setenv("SIM_APP", "os", 1);
+    st_host(st_from());
+}
+
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -1874,13 +2054,17 @@ int main(int argc, char **argv)
     { char const *lw = getenv("SIM_LOWER"); if(lw) settings_default_lower = lw[0] != '0'; }
     settings_default_anim = getenv("SIM_ANIMDEF") != NULL;     /* V200ANIM: Slide for a new setup; the suites: only when asked */
     settings_default_full = getenv("SIM_FULLDEF") != NULL;      /* V110FIXES: Full Screen On for a new setup; the suites: only when asked */
+    settings_default_start = getenv("SIM_STARTDEF") != NULL;    /* V200ONB: Start in CG100+ On for a new setup; the suites: only when asked */
     /* V200LANG: SIM_LANG=fr: the OS's language (en fr es pt it nl), CG100+'s too; SIM_OSLANG=fr: only the OS's
        (a CG100+ that keeps its own: SIM_STORE) */
     static char const ln[] = "enfresptitnl";
     char const *sl = getenv("SIM_LANG") ? getenv("SIM_LANG") : getenv("SIM_OSLANG");
     for(int i = 0; sl && i < 6; i++) if(!strncmp(ln + 2 * i, sl, 2)) sim_os_lang = i;
     { extern int cold_unpack(void) __attribute__((weak)); if(cold_unpack) cold_unpack(); }   /* V110G3D: as main.c, first */
+    sim_selftest_start();
     calc_load_settings();
+    if(settings_default_start) settings_files_check();     /* (as main.c: the loader's file agrees with the setting) */
+    if(&st_on && st_on) st_settings();
     if(getenv("SIM_LANG")) set_v[SI_LANG] = 1;
     lang_start(settings_fresh);
     /* V200COUNTRY: SIM_COUNTRY=int|pt|uk|us: the OS's country, CG100+'s too; SIM_OSCOUNTRY=: only the OS's. Without them
@@ -1925,10 +2109,16 @@ int main(int argc, char **argv)
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
+    if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
+    /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
+    if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));
+    if(getenv("SIM_TEXTSIZE")) set_v[SI_TEXTSIZE] = atoi(getenv("SIM_TEXTSIZE"));
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
     if(getenv("SIM_MENUANIM")) set_v[SI_SELANIM] = (set_v[SI_MENUANIM] = atoi(getenv("SIM_MENUANIM"))) != 0;
+    if(getenv("SIM_MENUNUM")) set_v[SI_MENUNUM] = atoi(getenv("SIM_MENUNUM"));    /* V200MENUNUM: Menu Numbers: 0 Off, 1 On */
+    if(getenv("SIM_HELP")) set_v[SI_HELP] = atoi(getenv("SIM_HELP"));    /* V200ONB: CG100+ Help: 0 Off (as it starts), 1 On */
     if(getenv("SIM_SELANIM")) set_v[SI_SELANIM] = atoi(getenv("SIM_SELANIM"));
     if(getenv("SIM_CARET")) set_v[SI_CARET] = atoi(getenv("SIM_CARET"));
     if(getenv("SIM_BLINK")) set_v[SI_CARETBLINK] = atoi(getenv("SIM_BLINK"));
@@ -2036,11 +2226,15 @@ int main(int argc, char **argv)
         char line[300];
         while(fgets(line, sizeof line, stdin)) {
             line[strcspn(line, "\n")] = 0;
-            for(int ang = 0; ang < 2; ang++) {
-                ev_angle = ang ? ANGLE_DEG : ANGLE_RAD;
+            for(int ang = 0; ang < (argc > 2 ? 8 : 2); ang++) {
+                /* V103PERF: --value all: also in gradians, in Complex Mode, and with A exact (1/3, pi: ev_quick's exact parts) */
+                ev_angle = ang == 7 ? ANGLE_GRA : ang & 1 ? ANGLE_DEG : ANGLE_RAD;
+                ev_complex = ang >= 4;
                 for(unsigned i = 0; i < sizeof xs / sizeof *xs; i++) {
                     ev_vars[26].d = xs[i]; ev_vars[26].exact = false; ev_vars[26].n = 0; ev_vars[26].im = 0;
                     ev_vars[0].d = xs[i] / 2; ev_vars[0].exact = false; ev_vars[0].n = 0; ev_vars[0].im = 0;
+                    if(ang == 2 || ang == 3 || ang == 6) ev_vars[0] = ev_frac((int)i - 3, 3), ev_vars[26] = i % 3 ? ev_vars[26] : ev_frac((int)i - 20, 6);
+                    else if(ang > 3) ev_vars[0] = ev_sqrt(ev_frac(i, 2));
                     double r = 0;
                     extern char const *ev_reason;
                     ev_reason = NULL;
@@ -2056,6 +2250,7 @@ int main(int argc, char **argv)
         int cudb_cimg_file(char const *path, int w, int h);
         return cudb_cimg_file(argv[2], atoi(argv[3]), atoi(argv[4]));
     }
+    if(argc > 1 && !strcmp(argv[1], "--cudb-chars")) { int cudb_chars(void); return cudb_chars(); }     /* V200CHARS */
     if(argc > 3 && !strcmp(argv[1], "--cudb-fuzz")) {       /* V1DB: the My files readers on broken files */
         int cudb_fuzz(uint32_t seed, int count);
         int cudb_fuzz_img(uint32_t seed, int count, char **files, int nfiles);
@@ -2266,6 +2461,11 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 2 && !strncmp(argv[1], "--doc", 5) && dc_read) return doc_cli(argc, argv);     /* V210DOC: simdoc.h */
+    if(argc > 2 && !strcmp(argv[1], "--cw")) {              /* V210CAS: lines for the CAS app, from a file (cw_type.c) */
+        extern int cw_batch(char const *path);
+        return cw_batch(argv[2]);
+    }
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
            (one result per line, as Calculate would show them; errors as text) */
@@ -2338,6 +2538,16 @@ int main(int argc, char **argv)
         return 0;
     }
     keys = argv + 1; nkeys = argc - 1;
+    if(getenv("SIM_TRFILE")) {              /* V200LANGTEXT: each text of a file (a zero after each) as it would be drawn, the same way to stdout */
+        FILE *f = fopen(getenv("SIM_TRFILE"), "rb");
+        char s[2048];
+        for(int c, n = 0; f && (c = fgetc(f)) != EOF; ) {
+            if(n < (int)sizeof s - 1) s[n++] = (char)c;
+            if(!c) { s[n - 1] = 0; fputs(TR(s), stdout); putchar(0); n = 0; }
+        }
+        return 0;
+    }
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); extern void sci_fit_all(void) __attribute__((weak)); extern void cs_fit_all(void) __attribute__((weak)); extern void learn_fit_all(void) __attribute__((weak)); if(sci_fit_all) sci_fit_all(); if(cs_fit_all) cs_fit_all(); if(learn_fit_all) learn_fit_all(); extern void help_fit_all(void) __attribute__((weak)); if(help_fit_all) help_fit_all(); extern void onb_fit_all(void) __attribute__((weak)); extern void cg_fit_all(void) __attribute__((weak)); if(onb_fit_all) onb_fit_all(); if(cg_fit_all) cg_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */
@@ -2374,6 +2584,13 @@ int main(int argc, char **argv)
             if(resume >= 0) { home_select(resume); resume = -1; }
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
+    }
+    extern bool cas_app_open(void) __attribute__((weak));
+    if(!strcmp(want, "cas") && cas_app_open) {      /* V210CAS: the CAS app, over and over */
+        cost_start();
+        setjmp(restart);
+        ELOG(elog_start);
+        while(1) { vars_save_if_dirty(); cas_app_open(); }
     }
     /* V200SUBJ: SIM_APP=biology, chemistry, physics, computing, gcse: that subject's own screens, over and over */
     for(int i = 0; i < NSJ; i++) if(!strcmp(want, subjects[i].key)) {

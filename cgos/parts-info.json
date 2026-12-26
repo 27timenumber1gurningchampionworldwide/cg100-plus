@@ -126,6 +126,37 @@
    "default": true,
    "required": false,
    "needs": []
+  },
+  "CGFONT.CGP": {
+   "title": "Smooth Text",
+   "about": "Smooth letters in three sizes for My files, notes and Help",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
+  "CGTEST.CGP": {
+   "title": "Self-test",
+   "about": "System > Version > TOOLS > Self-test: CG100+ tries itself out on the calculator and says what is not as it should be",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
+  "CGDOCS.CGP": {
+   "title": "Documents",
+   "about": "The pages CAS writes on: sums, equations, graphs and tables that follow when a number changes",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
+  "CGCAS.CGP": {
+   "title": "CAS (experimental)",
+   "about": "Algebra with letters on a page of its own. Off until System > CG100+ > CAS is On",
+   "default": true,
+   "required": false,
+   "needs": [
+    "CGDOCS.CGP",
+    "CGMATHS.CGP"
+   ]
   }
  },
  "in_place": {
@@ -139,6 +170,51 @@
     "CGMATHS.CGP"
    ],
    "storage": "15 MB"
+  },
+  "CGLANGFR.CGP": {
+   "version": "1",
+   "title": "French",
+   "about": "CG100+'s own words in French. Tick it if your calculator is set to French",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "fr"
+  },
+  "CGLANGES.CGP": {
+   "version": "1",
+   "title": "Spanish",
+   "about": "CG100+'s own words in Spanish. Tick it if your calculator is set to Spanish",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "es"
+  },
+  "CGLANGPT.CGP": {
+   "version": "1",
+   "title": "Portuguese",
+   "about": "CG100+'s own words in Portuguese. Tick it if your calculator is set to Portuguese",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "pt"
+  },
+  "CGLANGIT.CGP": {
+   "version": "1",
+   "title": "Italian",
+   "about": "CG100+'s own words in Italian. Tick it if your calculator is set to Italian",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "it"
+  },
+  "CGLANGNL.CGP": {
+   "version": "1",
+   "title": "Dutch",
+   "about": "CG100+'s own words in Dutch. Tick it if your calculator is set to Dutch",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "nl"
   }
  }
 }

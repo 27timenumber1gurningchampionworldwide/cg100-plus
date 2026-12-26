@@ -7,6 +7,7 @@
 #include "os.h"
 #include "eval.h"
 #include "settings.h"
+#include "parts.h"
 #include "board.h"
 #include "subject.h"
 #include "numfmt.h"
@@ -33,7 +34,7 @@
     [SI_ANIM] = 1, [SI_SPEED] = 1, [SI_3DAXES] = 1, [SI_BOX] = 1, [SI_3DLABEL] = 1, \
     [SI_ANGLEUNIT] = 1, [SI_LENUNIT] = 8, [SI_GEO_GRID] = 1, [SI_GEO_AXES] = 1, [SI_POWERMODE] = 1, [SI_LOWER] = 1, \
     [SI_OFFANIM] = 1, [SI_BATTWARN] = 1, [SI_MENUANIM] = 1, [SI_ANIMSPEED] = 1, \
-    [SI_CARET] = 2, [SI_CARETBLINK] = 1, [SI_KEYREP] = 1, [SI_SELANIM] = 1, \
+    [SI_CARET] = 2, [SI_CARETBLINK] = 1, [SI_KEYREP] = 1, [SI_SELANIM] = 1, [SI_SMOOTHTEXT] = 1, [SI_TEXTSIZE] = 1, \
     [SI_SUBJ ... SI_SUBJ_LAST] = SUBJ_NO, [SI_SUBJ + SJ_MATHS] = SUBJ_ON(BD_AQA) }
 uint8_t set_v[SI_COUNT] = FACTORY;
 static uint8_t const factory[SI_COUNT] = FACTORY;
@@ -62,7 +63,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_EXACTLOG]   = { "Exact ln and e", NULL, T_TOG },
     [SI_TABLEGRAPH] = { "Table with Graph", NULL, T_TOG },
     [SI_VWIN]       = { "Show V-Win Settings", NULL, T_TOG },
-    [SI_INEQ]       = { "Ineq Region Type", "Intersection\nUnion", T_LIST },
+    [SI_INEQ]       = { "Ineq Region Type", "Intersection=Intsect\nUnion", T_LIST },
     [SI_DERIV]      = { "Derivative", NULL, T_TOG },
     [SI_COORD]      = { "Coord", NULL, T_TOG },
     [SI_GRID]       = { "Grid", "On\nOff\nLine", T_LIST },
@@ -119,6 +120,10 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_LARGETEXT]  = { "Large Text", NULL, T_TOG },               /* V110FILES */
     [SI_MENUANIM]   = { "Opening Animations", "Off\nSlide\nFade\nZoom\nPush\nCRT", T_LIST },     /* V110MYTHEME, V200ANIM, V200HOMETILE */
     [SI_SELANIM]    = { "Selector Animation", NULL, T_TOG },
+    [SI_SMOOTHTEXT] = { "Smooth Text", NULL, T_TOG },     /* V200FONT */
+    [SI_TEXTSIZE]   = { "Text Size", "Small\n" LANG_ID(474, "Normal") "\nLarge", T_LIST },
+    [SI_MENUNUM]    = { "Menu Numbers", NULL, T_TOG },     /* V200MENUNUM */
+    [SI_HELP]       = { "CG100+ Help", NULL, T_TOG },      /* V200ONB */
     [SI_ANIMSPEED]  = { "Animation Speed", "Fast\nNormal\nRelaxed", T_LIST },
     [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade\nShutter\nDissolve\nGlitch\nRings", T_LIST },
     [SI_STARTANIM]  = { "Start-up", "Your Screen\nCG100+\nFade\nCRT\nYour Own", T_LIST },
@@ -136,6 +141,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_CASIOTIMES] = { "Casio's times", NULL, T_VALUE },
     [SI_OLDEXE]     = { "Old Calculations", "Copy\nWork Out Again=Redo", T_LIST },     /* V200STOP */
     [SI_LINES]      = { "Graph Lines", "Smooth\nCasio", T_LIST },     /* V200SMOOTH */
+    [SI_CASHOME]    = { "CAS (Experimental)", NULL, T_TOG },         /* V210CAS */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
 };
@@ -421,6 +427,8 @@ void settings_reset_setup(void)
 uint8_t settings_default_angle = 0;    /* GT5: Degree for a fresh CG100+ (the simulator's SIM_RAD: Radian) */
 uint8_t settings_default_full = 1;     /* V110FIXES: Full Screen On for a new setup, no CG100P.CFG (the simulator: only SIM_FULLDEF=1) */
 uint8_t settings_default_anim = 1;     /* V200ANIM: Slide for a new CG100+ and one from before the setting */
+uint8_t settings_default_start = 1;    /* V200ONB (Sayer, 26 Dec): Start in CG100+ On for a new CG100+, no settings file yet, where it can work (the simulator: only SIM_STARTDEF=1).
+                                          A damaged file, or one from before: Off, or as it is there */
 uint8_t settings_default_lower = 1;    /* EZ3: Lowercase Letters On for a fresh CG100+ (the simulator's SIM_LOWER=0: Off) */
 
 /* V101INDEX: Answer Form Index, only with CG100+'s extras on (cas_show.c asks at each answer) */
@@ -466,6 +474,7 @@ void calc_load_settings(void)
     }
     settings_fresh = got < 0;
     if(got < 0) os_full_screen = settings_default_full;
+    if(got < 0 && settings_default_start && !oshook_start_no()) set_v[SI_BOOTSTART] = 1;
     if(got == (int)sizeof(cfg0_t) && u.old.magic == CFG0_MAGIC) {
         cfg0_t c = u.old;
         ev_angle = c.angle <= ANGLE_GRA ? c.angle : ANGLE_RAD;
@@ -530,7 +539,6 @@ static void ptext(int x, int y, uint16_t c, char const *s)
 
 /* Fraction Result pictures: d/c and a b/c */
 /* Sketch Line: the stroke inside its box, at (4, 3) of the 28 x 17 box */
-/* Badges F to K (past popup.c's 1-9, 0, A-E), as Statistics measured them */
 
 static void stroke_box(int x, int y, int k, bool sel)
 {
@@ -541,18 +549,6 @@ static void stroke_box(int x, int y, int k, bool sel)
             if((stroke_art[k][j] >> (19 - i)) & 1) ppx(x + 4 + i, y + 3 + j, fg);
 }
 
-static void badge_fk_at(int x, int y, int k, bool sel)
-{
-    if(k < 15 || k >= 21 || !set_v[SI_OPTNUM]) return;
-    for(int r = 0; r < 22; r++)
-        for(int i = 0; i < 24; i++) {
-            bool on = (badge_fk[k - 15][r] >> (23 - i)) & 1;
-            if(sel) on = !on;
-            if(on) ppx(x + i, y + r, OS_BLACK);
-            else if(sel) ppx(x + i, y + r, OS_WHITE);
-        }
-}
-
 /* What popup_art draws: the pictures a label cannot hold */
 static uint8_t const *art_items;     /* main list: the item on each row */
 static int art_sub = -1;             /* a sub list: its item */
@@ -561,7 +557,6 @@ static void art(int i, int y, bool sel)
 {
     uint16_t fg = sel ? OS_WHITE : OS_BLACK;
     int num = popup_num_dx();       /* V110KEYS (measured): no badges: the pictures move left with the text */
-    if(i >= 15) badge_fk_at(40, y - 2, i, sel);
     if(art_items) {
         int it = art_items[i];
         if(it == SI_PLOTCOL) popup_swatch(296 + FR_DR / 2, y + FR_DB / 2, popup_colours[set_v[it] % POPUP_COLOURS], fg);
@@ -870,6 +865,7 @@ static srow_t const sys_rows[] = {
     /* V110FILES: found by what a student has: their eyes, the colours, the size */
     { "Large Text", "Display Settings", "big bigger larger font size text letters read reading see eyesight vision "
       "zoom magnify accessibility", W_CG, SP_DISPLAY, SI_LARGETEXT },
+    { "Smooth Text", "Display Settings", "font fonts typeface letters text size smooth sharp notes reading read bigger smaller", W_CG, SP_DISPLAY, SI_SMOOTHTEXT },   /* V200FONT */
     { "Colour-blind Safe", "Display Settings", "colour color colours colors blind colourblind colorblind blindness "
       "graph graphs red green daltonism deuteranopia protanopia tritanopia lines accessibility", W_CG, SP_DISPLAY, SI_GRAPHCOL },
     { "Opening Animations", "Display Settings", "menu animation animate slide transition transitions motion effect effects", W_CG, SP_DISPLAY, SI_MENUANIM },   /* V110MYTHEME */
@@ -886,9 +882,12 @@ static srow_t const sys_rows[] = {
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
+    { "Menu Numbers", "System > CG100+", "number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts", W_CG, SP_CG, SI_MENUNUM },   /* V200MENUNUM */
+    { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
+    { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
-#define NPAGE 12
+#define NPAGE 13
     /* System's pages, and the rows on them that had no row of their own here: each is found by its name
        (tests/crithomefixtest.py types them all: a new one goes here too) */
     { PAGE0, "System", "", W_SYS, SP_DISPLAY, -1 },
@@ -901,8 +900,9 @@ static srow_t const sys_rows[] = {
     { "Style", "Power-off Settings", "", W_CG, SP_OFF, SI_OFFANIM },
     { "Effect", "Power-off Settings", "", W_CG, SP_OFF, SI_OFFFX },
     { "Licence", "Version", "license", W_CG, SP_VERSION, 1 },
-    { "Supporters", "Version", "", W_CG, SP_VERSION, 2 },
+    { "Contributors", "Version", "credits supporters", W_CG, SP_VERSION, 2 },
     { "Exact Maths", "Version", "giac", W_CG, SP_VERSION, 3 },
+    { "Self-test", "Version", "selftest faulty broken diagnostic diagnostics", W_CG, SP_TEST, 0 },   /* V200SELFTEST: here, or TEST lists it over the maths */
     /* Level stays after it: left out of search while the Advanced tube adds nothing (adv_count) */
     { "Level", "System > CG100+", "student advanced university research tube", W_CG, SP_CG, SI_LEVEL },
     /* GIAC2: giac Digits last: listed only in the Advanced tube of a giac build (adv_digits_shown) */
@@ -967,6 +967,13 @@ static void search_rows(void)
    each row's name), and the Geometry row index i is (-1: an app's or System's) */
 static int geo0 = 0x7fff;
 static int geo_at(int i) { return i >= geo0 && i < geo0 + ngeo ? i - geo0 : -1; }
+/* V200SELFTEST: a row whose part isn't installed has no name and no words: nothing finds it */
+static srow_t const *sys_row(int i)
+{
+    static srow_t const none = { "", "", "", W_CG, 0, 0 };
+    srow_t const *r = &sys_rows[i - napp];
+    return r->a == SP_TEST && !PART_THERE(test) ? &none : r;
+}
 static int con_at(int i) { return i >= geo0 + ngeo && i < geo0 + ngeo + NCONIC ? i - geo0 - ngeo : -1; }
 static int con_app(int c) { return c < DYNA0 ? SA_CONIC : c < FIN0 ? SA_DYNA : c < G3D0 ? SA_FIN : SA_3D; }
 static int con_row(int c)
@@ -975,6 +982,20 @@ static int con_row(int c)
     for(int i = 0; i < lists[a].n; i++) if(lists[a].items[i] == conic_rows[c].item) return i;
     return 0;
 }
+/* V200PRIDE: after all of them the Theme picker's section LGBTQ+ and each theme in it: found by catalog.c's pride_rows alone (their names
+   are no question's words, but BI and TRANS start some, and a slip for "price" is no Pride) */
+static uint8_t prides[24], nprides;     /* (the themes, from 1 up; counted once: search asks for each row at each letter) */
+static int nth_pride(int j) { return prides[j]; }
+static int npride(void)
+{
+    if(!nprides) {
+        nprides = 1;
+        for(int t = 0; t < theme_count && nprides < (int)sizeof prides; t++) if(theme_pride(t)) prides[nprides++] = (uint8_t)t;
+    }
+    return nprides;
+}
+int settings_search_pride0(void) { return geo0 + ngeo + NCONIC; }
+static int pride_at(int i) { return i >= settings_search_pride0() ? i - settings_search_pride0() : -1; }
 bool settings_search_geo(int i) { return geo_at(i) >= 0 || con_at(i) >= 0; }
 int settings_search_geo0(void) { return geo0; }
 
@@ -987,33 +1008,36 @@ int settings_search_count(void)
         static bool listed;
         if(getenv("SIM_SETLIST") && !listed) {
             listed = true;
-            for(int i = 0; i < napp + NSYS_SHOWN + ngeo + NCONIC; i++)
+            for(int i = 0; i < napp + NSYS_SHOWN + ngeo + NCONIC + npride(); i++)
                 fprintf(stderr, "SETROW %d|%s|%s|%d\n", i, settings_search_label(i), settings_search_where(i),
                     i < napp ? app_rows[i].row : geo_at(i) >= 0 ? geo_rows[geo_at(i)].row : con_at(i) >= 0 ? con_row(con_at(i)) : -1);
         }
     }
 #endif
-    return os_extras ? napp + NSYS_SHOWN + ngeo + NCONIC : 0;     /* (the plain OS has no search) */
+    return os_extras ? napp + NSYS_SHOWN + ngeo + NCONIC + npride() : 0;     /* (the plain OS has no search) */
 }
 char const *settings_search_label(int i)
 {
     search_rows();
-    int g = geo_at(i), c = con_at(i);
-    if(c >= 0) return defs[conic_rows[c].item].label;
-    return g >= 0 ? defs[geo_rows[g].item].label : i < napp ? defs[app_rows[i].item].label : sys_rows[i - napp].label;
+    if(i < geo0) return i < napp ? defs[app_rows[i].item].label : sys_row(i)->label;     /* (most rows, at every letter) */
+    int g = geo_at(i), c = con_at(i), pr = pride_at(i);
+    if(pr >= 0) return pr ? theme_pal(nth_pride(pr))->name : "LGBTQ+";
+    return defs[c >= 0 ? conic_rows[c].item : geo_rows[g].item].label;
 }
 char const *settings_search_where(int i)
 {
     search_rows();
+    if(pride_at(i) >= 0) return pride_at(i) ? "Theme > LGBTQ+" : "Theme";
     if(con_at(i) >= 0) return app_where[con_app(con_at(i))];
-    return geo_at(i) >= 0 ? app_where[SA_GEOM] : i < napp ? app_where[app_rows[i].app] : sys_rows[i - napp].where;
+    return geo_at(i) >= 0 ? app_where[SA_GEOM] : i < napp ? app_where[app_rows[i].app] : sys_row(i)->where;
 }
 char const *settings_search_keys(int i)
 {
     search_rows();
     int g = geo_at(i), c = con_at(i);
     if(c >= 0) return conic_rows[c].keys;
-    if(g < 0 && i >= napp) return sys_rows[i - napp].keys;
+    if(g < 0 && pride_at(i) >= 0) return "";
+    if(g < 0 && i >= napp) return sys_row(i)->keys;
     int it = g >= 0 ? geo_rows[g].item : app_rows[i].item;
     for(unsigned k = 0; k < sizeof app_keys / sizeof *app_keys; k++)
         if(app_keys[k].item == it) return app_keys[k].keys;
@@ -1042,7 +1066,8 @@ bool settings_search_named(int i, bool (*is)(char const *name))
 bool settings_search_open(int i, void (*behind)(void))
 {
     search_rows();
-    int g = geo_at(i), c = con_at(i);
+    int g = geo_at(i), c = con_at(i), pr = pride_at(i);
+    if(pr >= 0) return sys_open(SP_THEME, pr ? nth_pride(pr) + 1 : -1) == GO_HOME;
     if(c >= 0) { int a = con_app(c); settings_run_at(lists[a].items, lists[a].n, con_row(c), behind); return false; }
     if(g >= 0) {
         settings_run_at(lists[SA_GEOM].items, lists[SA_GEOM].n, geo_rows[g].row, behind);

@@ -1,6 +1,7 @@
 /* V200CORE: opening and closing the parts (parts.h) */
 #include "parts.h"
 #include "unlz.h"
+#include "inflate.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,6 +25,7 @@ static __attribute__((unused)) void can_not(char const *title, int why, void (*b
 #ifdef CG_LATE_TEST
 void late_test_open(char const *name);          /* (tests/latetest.py: a simulator whose parts are closed until something opens them) */
 bool late_test_is_open(late_t const *p);
+bool late_test_uses(late_t const *p, int more);
 void late_test_peek(bool on);
 #endif
 #if !defined CG_COLD
@@ -68,6 +70,43 @@ part_kept_t const *part_kept(part_keep_t const *k)
 #endif
     return &was[w].v;
 }
+char *part_texts(part_keep_t const *k, int *len)
+{
+    char *o = NULL;
+    int n = 0;
+#ifdef CG_LATE_TEST
+    late_test_peek(true);
+#endif
+    for(int pass = 0; pass < 2; pass++) {
+        if(pass && !(o = malloc((size_t)n + 1))) break;
+        n = 0;
+        for(int i = 0; i < k->n; i++) {
+            uint8_t const *a = (uint8_t const *)k->at + i * k->size;
+            bool deep = k->in[0].size, deeper = k->in[1].size;
+            for(int g = 0; g < (deep ? a[k->in[0].cnt] : 1); g++) {
+                uint8_t const *b = deep ? (uint8_t const *)in_row(a, k->in[0].ptr) + g * k->in[0].size : a;
+                for(int j = 0; j < (deeper ? b[k->in[1].cnt] : 1); j++) {
+                    uint8_t const *c = deeper ? (uint8_t const *)in_row(b, k->in[1].ptr) + j * k->in[1].size : b;
+                    #define PUT_(s) do { char const *s_ = (s); size_t l_ = strlen(s_); if(pass) memcpy(o + n, s_, l_); n += (int)l_; } while(0)
+                    #define END_(c) do { if(pass) o[n] = (c); n++; } while(0)
+                    char const *t = in_row(c, k->text[0]), *const *l = k->texts > 1 ? in_row(c, k->text[1]) : NULL;
+                    if(t) PUT_(t);
+                    END_(0);
+                    if(k->texts < 2) continue;
+                    for(int x = 0; l && l[x]; x++) { if(x) END_('\n'); PUT_(l[x]); }
+                    END_(0);
+                    #undef PUT_
+                    #undef END_
+                }
+            }
+        }
+    }
+#ifdef CG_LATE_TEST
+    late_test_peek(false);
+#endif
+    *len = o ? n : 0;
+    return o;
+}
 #endif
 
 #if defined CG_COLD && !defined M2_HOST
@@ -76,9 +115,16 @@ part_kept_t const *part_kept(part_keep_t const *k)
 #include "giac_run.h"
 #include <gint/kmalloc.h>
 
+char *part_texts(part_kept_t const *k, int *len)
+{
+    uint8_t const *z = k->raw;              /* (coldlink.py: how many packed bytes, the bytes) */
+    char *o = part_malloc((size_t)k->n + 1);
+    *len = o && zinflate_packed((uint8_t *)o, k->n, z + 4, z[0] << 24 | z[1] << 16 | z[2] << 8 | z[3]) == k->n ? k->n : 0;
+    return o;
+}
 extern part_t const part_list[];
 extern char const part_set[];           /* "CGSET:1a2b3c4d" */
-enum { PARTS_MAX = 16, PAGE = 4096, HEAD = 96, ROW = 32 };
+enum { PARTS_MAX = 24, PAGE = 4096, HEAD = 96, ROW = 32 };
 enum { READ_PIECE = 64 * 1024 };      /* about 36 ms on the calculator */
 static struct { void *raw; uint32_t used; bool vars; } open_[PARTS_MAX];
 uint32_t parts_turn;
@@ -87,6 +133,7 @@ uint32_t parts_turn;
 static uint8_t part_failed[PARTS_MAX];
 static uint8_t part_seen[PARTS_MAX];        /* its file: 1 there, 2 not; 0 nobody asked yet */
 static uint8_t giac_seen;                   /* the same for giac's */
+static uint32_t missed;                     /* V200SELFTEST: those that were asked for and not there */
 
 static int index_of(late_t const *p)
 {
@@ -176,6 +223,15 @@ int parts_open_names(char *t, int size)
     return n;
 }
 
+int parts_missed(char *t, int size)
+{
+    int n = 0, k = 0;
+    t[0] = 0;
+    for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++)
+        if(missed >> i & 1) { if(k < size) k += snprintf(t + k, (size_t)(size - k), "%s%s", n ? ", " : "", part_list[i].title); n++; }
+    return n;
+}
+
 void *parts_alloc(uint32_t size) { return room(size, -1); }
 void parts_make_room(uint32_t size)
 {
@@ -247,7 +303,7 @@ int part_open_(late_t const *p, char const *name)
     if(!*p->done) {
         int why = open_part(i);
         part_failed[i] = why == PART_MEMORY ? 0 : (uint8_t)why;      /* (there may be memory the next time, and asking for it reads nothing) */
-        if(why == PART_MISSING) part_seen[i] = 2;
+        if(why == PART_MISSING) { part_seen[i] = 2; missed |= 1u << i; }
         if(why) return why;
     }
     open_[i].used = ++parts_turn;
@@ -311,6 +367,7 @@ bool part_there_(late_t const *p, char const *name)
     int i = index_of(p);
     if(i < 0 || *p->done) return true;
     if(!part_seen[i]) look();
+    if(part_seen[i] != 1) missed |= 1u << i;
     return part_seen[i] == 1;
 }
 /* most have no giac: "not there" is kept when a search opens (parts_look_again), or each one would ask the OS, which also takes a computer
@@ -324,7 +381,11 @@ bool giac_file_there(void)
 
 #else
 void part_forget_(late_t const *p) { (void)p; }
+#ifdef CG_LATE_TEST
+bool part_uses(late_t const *p, int more) { return late_test_uses(p, more); }
+#else
 bool part_uses(late_t const *p, int more) { (void)p; (void)more; return false; }
+#endif
 void parts_look_again(void) { }
 static int why_not(char const *name)            /* SIM_NOPART=name,name: not there; name=2: from another build, and so on (PART_*) */
 {
@@ -343,7 +404,7 @@ bool part_there_(late_t const *p, char const *name) { (void)p; return why_not(na
 bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 {
     int why = part_open_(p, name);
-    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : "A-level Maths", why, behind);
+    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : "A-level Maths", why, behind);
     return !why;
 }
 bool part_need(late_t const *p) { (void)p; return true; }

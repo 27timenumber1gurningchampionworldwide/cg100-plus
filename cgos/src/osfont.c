@@ -17,14 +17,16 @@
 #include "osfont.h"
 #include "lang.h"
 #include "cost.h"
+#include "chars_own.h"
 #include <gint/display.h>
 #include <stddef.h>
 #include <string.h>
 
 /* V200LANG: here, with nothing in the other language, for the test programs that link the fonts and not lang.c */
 uint8_t lang_cur = LANG_EN, lang_page = LANG_APP;
-bool lang_last;
+bool lang_last, lang_ours;
 __attribute__((weak)) char const *lang_find(char const *s) { return s; }
+__attribute__((weak)) char const *lang_words(char const *s) { return s; }
 __attribute__((weak)) void lang_picture(int x, int y, bopti_image_t const *img, int left, int top, int w, int h)
 {
     (void)x; (void)y; (void)img; (void)left; (void)top; (void)w; (void)h;
@@ -78,15 +80,20 @@ extern uint8_t const *m2_os;      /* simulator: the OS image, file offset = addr
 /* OS 02.00 (model 875; Critor's Graph Math+, 6 Dec: big text was garbage).
    Checked byte for byte against os-2.00-cu-875.bin: the font block
    0x8049b184-0x804be000 (math cells, math2d's small cells, the proportional
-   fonts) is 472056 bytes lower, the string block 0x801a1e00-0x801a6000
-   (catalog.c, dist.c) 366584 lower. Any other version: as 02.20. */
+   fonts) is 472056 bytes lower, the string block 0x801a1e00-0x801aa880
+   (catalog.c, dist.c) 366584 lower. Any other version: as 02.20.
+   V200SELFTEST: and the other places the Catalog's names are in (catalog_data.h,
+   cat_windows): 288 of its 482 were read from where 02.00 has something else. */
 static int rom_ver = -1;          /* 0: 02.20 addresses, 1: 02.00 */
 uint32_t os_rom(uint32_t a)
 {
     if(rom_ver < 0) rom_ver = !memcmp(OS_AT(0x80020020u), "02.00.0000", 10);
     if(!rom_ver) return a;
     if(a >= 0x8049b184u && a < 0x804bf000u) return a - 472056u;
-    if(a >= 0x801a1e00u && a < 0x801a6000u) return a - 366584u;
+    if(a >= 0x801a1e00u && a < 0x801aa880u) return a - 366584u;
+    if(a >= 0x801af6d0u && a < 0x801afa00u) return a - 365376u;
+    if(a >= 0x804e4100u && a < 0x804e7400u) return a - 488904u;
+    if(a >= 0x80405b00u && a < 0x80407600u) return a - 417000u;
     return a;
 }
 
@@ -129,6 +136,67 @@ static int prop_char(int x, int y, propfont_t const *f, unsigned c, uint16_t col
     return w;
 }
 
+/* V200CHARS: our own characters (E8 21 on; no Casio character starts with E8): tools/mkchars.py. r[0..17]: the rows of the
+   menu font's character code, the leftmost column in bit 23; its width, 0: none */
+static int menu_rows(unsigned code, uint32_t r[18])
+{
+    propfont_t const *f = code > 0xff ? page_of((unsigned char)(code >> 8)) : &fonts[OSF_MENU];
+    uint8_t const *e = OS_AT(os_rom(f->index + 4 * (code & 0xff)));
+    int w = e[2] << 8 | e[3], bpr = (w + 7) / 8;
+    uint8_t const *g = OS_AT(os_rom(f->data + (e[0] << 8 | e[1])));
+    if(w > 24) return 0;
+    for(int i = 0; i < 18; i++) {
+        r[i] = 0;
+        for(int k = 0; k < bpr; k++) r[i] |= (uint32_t)*g++ << (16 - 8 * k);
+    }
+    return w;
+}
+static int own_rows(unsigned c, uint32_t r[18])
+{
+    memset(r, 0, 18 * sizeof *r);
+    if(c < OWN_FIRST || c >= OWN_FIRST + OWN_ALL) return 0;
+    c -= OWN_FIRST;
+    if(c < OWN_PICS) {
+        uint8_t const *b = own_bits + 3 * own_pic[c].at;
+        for(int i = 0; i < own_pic[c].n; i++, b += 3) r[own_pic[c].y + i] = ((uint32_t)b[0] << 16 | b[1] << 8 | b[2]) >> 1;
+        return own_pic[c].w + 2;                /* (a column free on each side, as Casio's have) */
+    }
+    c -= OWN_PICS;
+    int w = menu_rows(own_letter[c].base, r), how = own_letter[c].how, x = own_letter[c].x;
+    if(!w) return 0;
+    if(how & OWN_DOTLESS) for(int i = 0; i < 5; i++) r[i] = 0;
+    if(how & OWN_SQUEEZE) for(int t = 0; t < 2; t++) {      /* two rows out of its long strokes, the rest one lower */
+        int at = t ? 11 : 4, d = t ? -1 : 1;
+        while(at > 2 && at < 13 && (r[at] != r[at - 1] || r[at] != r[at + 1])) at += d;
+        if(at <= 2 || at >= 13) at = t ? 10 : 5;
+        for(; at > 0; at--) r[at] = r[at - 1];
+    }
+    if(how & OWN_MIRROR) for(int i = 0; i < 18; i++) {
+        uint32_t m = 0;
+        for(int k = 0; k < w; k++) if(r[i] >> (23 - k) & 1) m |= 1u << (24 - w + k);
+        r[i] = m;
+    }
+    uint32_t all = 0;
+    for(int i = 0; i < 18; i++) all |= r[i];
+    int a = 0, b = 23, mk = own_letter[c].mark, mw = own_mark[mk].w;
+    while(a < 23 && !(all >> (23 - a) & 1)) a++;
+    while(b > 0 && !(all >> (23 - b) & 1)) b--;
+    if(x == -1) x = (a + b + 1 - mw) / 2;
+    if(x == -2) x = b + 1 - mw;
+    if(x < 0) x = 0;
+    for(int i = 0; i < own_mark[mk].n; i++) r[own_letter[c].y + i] |= (uint32_t)own_mark[mk].bits[i] << 8 >> x;
+    return own_mark[mk].w > 1 && x + mw + 1 > w ? x + mw + 1 : w;
+}
+/* (not a part of run(), which draws every letter there is: with this in it each took longer) */
+static __attribute__((noinline)) int own_char(int x, int y, unsigned c, uint16_t color, int draw)
+{
+    uint32_t r[18];
+    int w = own_rows(c, r);
+    if(draw) for(int i = 0; i < 18; i++) for(int k = 0; r[i]; k++, r[i] = (r[i] << 1) & 0xffffff)
+        if(r[i] & 0x800000) plot(x + k, y + i, color);
+    return w;
+}
+
 /* Cell of a Casio character at s; *len gets its byte length. -1 if none. */
 int math_cell(unsigned char const *s, int *len)
 {
@@ -140,6 +208,7 @@ int math_cell(unsigned char const *s, int *len)
             *len = 2;
             return (s[1] <= pages[i].last) ? pages[i].first + s[1] : -1;
         }
+    if(s[0] == 0xE8 && s[1]) { *len = 2; return 0xD8; }     /* (ours: not in this font: the empty box) */
     *len = 1;
     return (s[0] <= 0xD8) ? s[0] : -1;
 }
@@ -216,6 +285,8 @@ static int run(int x, int y, osfont_t font, uint16_t color, char const *s, int d
     }
     propfont_t const *f = &fonts[font];
     for(; *s; s++) {
+        if((unsigned char)*s < 0x7F) { x += prop_char(x, y, f, (unsigned char)*s, color, draw); continue; }     /* (ASCII, nearly all there is) */
+        if((unsigned char)*s == 0xE8 && s[1]) { s++; x += own_char(x, y, (unsigned char)*s, color, draw); continue; }
         propfont_t const *pg = (font == OSF_MENU) ? page_of((unsigned char)*s) : NULL;
         if(font != OSF_MENU && ((unsigned char)*s == 0xE5 || (unsigned char)*s == 0xE6) && s[1] >= 1 && s[1] <= 0x25) {
             if(font == OSF_NARROW) pg = &narrow_pages[(unsigned char)*s - 0xE5];

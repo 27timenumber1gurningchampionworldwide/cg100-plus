@@ -283,24 +283,9 @@ static void list_name(int l, char *out, int size)
     else snprintf(out, size, "%s%d", TR(LANG_ID(1248, "List")), l + 1);
 }
 
-/* Badges F-K (the Graph list's items 16-21), cut from the OS */
-
 /* Pie Area's "Auto" swatch */
 static uint32_t const auto_art[17] = { 0x7fffffe0, 0xeaaaaab0, 0xc0555550, 0xaeaa0ab0, 0xce556550, 0x8e006030, 0xdb36f390, 0x9b36f7d0, 0xdb3666d0, 0x9b3666d0, 0xbfb666d0, 0xbfb666d0, 0xb1be77d0, 0xb19e3390, 0x84000010, 0xeaaaaab0, 0x7fffffe0 };
 
-/* x, y: popup coordinates */
-static void badge_at(int x, int y, int k, bool sel)
-{
-    if(k < 15) { popup_badge(x, y, k, sel); return; }
-    if(k >= 15 + 6 || popup_num_dx()) return;             /* no badge past the art cut (A to K) */
-    for(int r = 0; r < 22; r++)
-        for(int i = 0; i < 24; i++) {
-            bool on = (badge_fk[k - 15][r] >> (23 - i)) & 1;
-            if(sel) on = !on;
-            if(on) pop_px(x + i, y + r, OS_BLACK);
-            else if(sel) pop_px(x + i, y + r, OS_WHITE);
-        }
-}
 
 //--- Left-titled lists -------------------------------------------------------
 
@@ -339,7 +324,7 @@ static int pick(char const *title, char const *const *items, int n, int cur,
             popup_row(y, s, i + 1 != sel && k < (style == 2 ? n - 1 : ph == 143 ? 3 : 4), false);
             if(i == cur) popup_row(y, false, false, true);
             if(i == cur && s) popup_row(y, true, false, true);
-            badge_at(40 + dx, y - 2, i, s);
+            popup_badge(40 + dx, y - 2, i, s);
             pop_text(67 + dx + popup_num_dx(), y, OSF_MENU, s ? OS_WHITE : OS_BLACK, items[i]);
             if(sub & (1u << i))
                 pop_bits(333, y + 4, chevron, 10, 6, s ? OS_WHITE : OS_BLACK);
@@ -357,11 +342,8 @@ static int pick(char const *title, char const *const *items, int n, int cur,
         if(k == K_DOWN) sel = list_step(k, sel, n);
         if(k == K_OK || k == K_EXE) break;
         if(k == K_TOOLS || k == K_LEFT || k == K_RIGHT) continue;       /* V101SHEET2, V110AUDITMATHS (measured) */
-        static int const direct[15] = { K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, K_0,
-            K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE };
-        bool hit = false;
-        for(int i = 0; i < n && i < 15; i++) if(k == direct[i]) { sel = i; hit = true; }
-        if(hit) break;
+        int hit = popup_pick(k, n, false);
+        if(hit >= 0) { sel = hit; break; }
         if(k == K_HOME) go_home = true;
         if(k == K_BACK || k == K_AC || k == K_HOME) { sel = -1; break; }
     }
@@ -1773,9 +1755,9 @@ static char const *binom_run(void)
     add_text(t);
     add_text(b.reject ? "Reject H\xe5\xd0" : "Do not reject H\xe5\xd0");
     /* G9: in context, as the 1-Proportion test's (stattests.c conclusion()): 21 cells a line */
-    char c[TC_MAX], ln[6][TC_W];
+    char c[TC_MAX], ln[8][TC_W];
     test_conclusion(c, sizeof c, b.reject, TC_PROP, tdata_tail == 1 ? '<' : tdata_tail == 2 ? '>' : '\x11', tlevel);
-    for(int i = 0, k = test_lines(c, 21, ln, 6); i < k; i++) add_text(ln[i]);
+    for(int i = 0, k = test_lines(TR(c), 21, ln, 8); i < k; i++) add_text(ln[i]);
     add("x", x);
     add("n", n);
     /* G10: both hypotheses (the B1), last, as the Z/t tests write theirs (stattests.c hyp_lines) */
@@ -2035,7 +2017,7 @@ static void npp_points(int n)
         while(j > 0 && gx[j - 1] > v) { gx[j] = gx[j - 1]; j--; }
         gx[j] = v;
     }
-    for(int i = 0; i < n && !work_stop(); i++) gy[i] = sm_invnorm((i + 0.5) / n);
+    for(int i = 0; i < n && !work_stop(); i++) { work_done(i, n); gy[i] = sm_invnorm((i + 0.5) / n); }
 }
 
 /* a histogram's classes: hist_width each from hist_start; how many, cnt[] their counts, *top the largest */
@@ -2123,7 +2105,7 @@ static void plot_graph(graph_t const *g)
             else if(t == G_XYLINE)
                 for(int i = 1; i < n; i++)
                     line(gcol(gx[i - 1]), grow(gy[i - 1]), gcol(gx[i]), grow(gy[i]), c);
-            for(int i = 0; i < n && !work_stop(); i++) mark(gcol(gx[i]), grow(gy[i]), g->mark, c);
+            for(int i = 0; i < n && !work_stop(); i++) { work_done(i, n); mark(gcol(gx[i]), grow(gy[i]), g->mark, c); }
             return;
         }
         static int const kind[] = { REG_AXB, REG_MEDMED, REG_QUAD, REG_CUBIC, REG_QUART, REG_LOG,
@@ -2170,8 +2152,10 @@ static void plot_graph(graph_t const *g)
         return;
     }
     if(t == G_NPP) {
+        work_span_t was = work_part(0, 3, 4);
         npp_points(n);
-        for(int i = 0; i < n && !work_stop(); i++) mark(gcol(gx[i]), grow(gy[i]), g->mark, c);
+        work_whole(was);
+        for(int i = 0; i < n && !work_stop(); i++) work_done(3 * n + i, 4 * n), mark(gcol(gx[i]), grow(gy[i]), g->mark, c);
         return;
     }
     if(t == G_NORMAL) {
@@ -2231,7 +2215,15 @@ static int graph_tabs(void)
 static void st3_overlay(int ty);
 static void sg_draw(void)
 {
-    for(int i = 0; i < 3; i++) if(graphs[i].type != G_NONE) plot_graph(&graphs[i]);
+    int parts = 0, at = 0;              /* the loading bar's: a graph each, the regression as much again */
+    for(int i = 0; i < 3; i++) parts += graphs[i].type != G_NONE;
+    parts += out_kind == O_RGRAPH;
+    for(int i = 0; i < 3; i++) if(graphs[i].type != G_NONE) {
+        work_span_t was = work_part(at, at + 1, parts);
+        plot_graph(&graphs[i]);
+        work_whole(was);
+        at++;
+    }
     if(out_kind == O_RGRAPH) {
         if(ctype >= C_REG0) st3_overlay(ctype - C_REG0);
         if(st3_rg_extra >= 0) st3_overlay(st3_rg_extra);
@@ -2333,6 +2325,7 @@ static bool show_out(void)
 {
     if(work_left()) { out_leave(); return false; }      /* (Trace, stopped) */
     work_begin();
+    work_meter(METER_LEFT);
     draw_out();
     int how = work_end();
     if(!how) return true;
@@ -2503,6 +2496,7 @@ static void execute(void)
         }
         if(hist && !hist_setting()) return;
         work_begin();
+        work_meter(METER_LEFT);
         bool fits = sg_auto();
         int how = work_end();
         if(how) { work_break(how, draw_form); return; }
@@ -2511,6 +2505,7 @@ static void execute(void)
     }
     else {
         work_begin();                   /* V200STOP */
+        work_meter(METER_LEFT);
         if(stype == ST_CALC) { why = calculate(); out_kind = O_CALC; }
         else {
             bool binom = stype == ST_TEST && st_test == SK_BINOM;
@@ -2536,6 +2531,7 @@ static void graph_results(int c)
     int old = ctype;
     ctype = c;
     work_begin();
+    work_meter(METER_LEFT);
     char const *why = calculate();
     if(work_end()) why = "Break";
     if(why) { ctype = old; popup_message(why, NULL, draw_graph); return; }
@@ -3288,6 +3284,7 @@ static void st3_picture(void)
     if(work_leaving) return;
     st3_stale = false;
     work_begin();                       /* V200STOP */
+    work_meter(METER_LEFT);
     gt_draw_bare();
     if(st3_stale && st3t.g != ST3_FN) st3_load(st3t.g);
     work_leave(work_end());

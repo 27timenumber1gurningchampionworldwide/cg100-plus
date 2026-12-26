@@ -25,7 +25,7 @@ def check(name, ok, info=''):
 def typed(s):
     """a search's keys: its letters are on, ALPHA is for the figures and the +"""
     out, abc = ['CATALOG'], True
-    for c in s.lower():
+    for c in s.lower().replace('(', '').replace(')', ''):
         if (c in LET) != abc: out.append('ALPHA' if abc else 'SHIFT ALPHA'); abc = not abc
         out.append(LET[c] if abc else 'PLUS' if c == '+' else c)
     return ' '.join(out)
@@ -95,17 +95,18 @@ for page, row in (('Display Settings', 'Cursor'), ('Display Settings', 'Power-of
 check('search NEW THEME: its row is first, OK opens Theme with it lit', first(run(typed('new theme'))[1]) == 'New Theme'
       and (pic(run(typed('new theme') + ' OK')[0])[40:] == pic(run(sub('Display Settings', 'Theme') + ' UP')[0])[40:]).all())
 tools = [t for x, y, t in rows(run('TAN DOWN OK TOOLS')[1]) if x > 40 and y > 40]
-for r in ('Licence', 'Supporters', 'Exact Maths'): check('Version > TOOLS has %s' % r, any(r in t for t in tools), tools); jobs.append((r, None, None))
+for r in ('Licence', 'Contributors', 'Exact Maths'): check('Version > TOOLS has %s' % r, any(r in t for t in tools), tools); jobs.append((r, None, None))
 LINK = [r for r in walk('LEFT OK') if r not in ('Link', 'Not connected')]
 check('Link: its rows', len(LINK) >= 4, LINK)
 for r in LINK: jobs.append((ALIAS.get(r, r), 'Link', r))
-OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects', 'CG100+ Help': 'CG100+ Help'}     # these rows' own pages, at once
+OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects'}     # these rows' own pages, at once
 def one(job):
     word, page, row = job
     ks = typed(word.replace('-', ' '))
     a, b = run(ks)[1], run(ks + ' OK')
     return job, first(a), title(b[1]), lit(*b), b[1]
 for (word, page, row), f, t, l, log in pool.map(one, jobs):
+    if word == 'CAS (Experimental)': check('search CAS (EXPERIMENTAL): its row is there, after Cash Flow', re.search(r'TEXT 44 97 CAS \(Experimental\)', log.split('Search: ')[-1]), f); continue
     check('search %s: its row is first' % word.upper(), f == word or f == word.rstrip('+'), f)
     if word in OWN: check('... OK: it opens', OWN[word] in log.split('KEY OK')[-1], t)
     elif page is None: check('... OK: it opens', 'KEY OK' in log and t not in ('', 'System Manager'), t)
@@ -141,11 +142,11 @@ for w in ('tangent', 'version', '3d graph'):
 # 3. the rest -----------------------------------------------------------------------------------------
 B = {'SIM_ONBOARD': '1', 'SIM_SUBJ': None}
 logs = [run('PAUSE=10' + ' OK' * n, **B) for n in range(8)]
-check('tour: OK seven times is HOME', title(logs[6][1]) == 'Your first choices' and title(logs[7][1]) == '' and (pic(logs[7][0])[60:] == pic(run('PAUSE=10', SIM_HOMEQ='0', SIM_SUBJ=None)[0])[60:]).mean() > .9, [title(l[1]) for l in logs])
+check('tour: OK seven times is HOME', title(logs[6][1]) == 'Make it yours' and title(logs[7][1]) == '' and (pic(logs[7][0])[60:] == pic(run('PAUSE=10', SIM_HOMEQ='0', SIM_SUBJ=None)[0])[60:]).mean() > .9, [title(l[1]) for l in logs])
 foot = [t.strip() for x, y, t in rows(logs[5][1]) if y > 190]
 check('tour, subjects: the way on and the way to change are both said', title(logs[5][1]) == 'What do you study?' and foot.count('Next') == 2 and 'OK' in foot and 'UP' in foot and 'Change' in foot, foot)
 up = run('PAUSE=10' + ' OK' * 5 + ' UP OK DOWN OK', **B)[1]       # (GCSE Maths, its board)
-check('... UP, OK changes one, and Next still goes on', 'Edexcel' in [t for x, y, t in rows(up)] and title(run('PAUSE=10' + ' OK' * 5 + ' UP OK DOWN OK DOWN OK', **B)[1]) == 'Your first choices', rows(up))
+check('... UP, OK changes one, and Next still goes on', 'Edexcel' in [t for x, y, t in rows(up)] and title(run('PAUSE=10' + ' OK' * 5 + ' UP OK DOWN OK DOWN OK', **B)[1]) == 'Make it yours', rows(up))
 for n, w in ((5, 'Next'), (6, 'Start')):
     x, y, _ = next(r for r in rows(logs[n][1]) if r[2] == w and r[1] == 192)
     band = pic(logs[n][0])[y - 6:y + 26, x:x + 30]          # (white letters in the lit, black box)
@@ -166,7 +167,8 @@ AN = typed('menu animations') + ' OK OK'
 names = [t for x, y, t in rows(run(AN)[1]) if x == 85]
 check('Menu Animations: opens on the one there is', any(ticked(AN, n) for n in names) and kept(AN + ' DOWN OK', AN, names[2] if ticked(AN, names[1]) else names[1]) , names)
 check('Start in CG100+: opens on Off', ticked(typed('start in cg100+') + ' OK OK', 'Off'))
-check("tour's Power Mode: opens on Normal", ticked('PAUSE=10' + ' OK' * 6 + ' UP UP UP OK', 'Normal', **B), rows(run('PAUSE=10' + ' OK' * 6 + ' UP UP UP OK', **B)[1])[-4:])
+TPM = 'PAUSE=10' + ' OK' * 6 + ' UP OK DOWN DOWN DOWN OK'        # (V200ONB: in the tour's Extras)
+check("tour's Power Mode: opens on Normal", ticked(TPM, 'Normal', **B), rows(run(TPM, **B)[1])[-4:])
 TH = typed('new theme') + ' OK OK UP OK'
 def name(keys): return [t for x, y, t in rows(run(TH + keys)[1]) if (x, y) == (180, 120)][-1:]
 check('theme name: offered', name('') == ['Custom 1'], name(''))
@@ -192,7 +194,7 @@ und = run(typed('undo') + ' OK')
 im = np.asarray(Image.open(io.BytesIO(und[0])).convert('RGB')).astype(int)[75:150, 30:350]
 check('advice (UNDO): no red triangle', not ((im[..., 0] > 180) & (im[..., 1] < 80) & (im[..., 2] < 80)).any())
 help_ = open('../src/help.c', encoding='latin-1').read(); readme = open('../../README.md').read()
-check('Help says what Large Text makes bigger, and what not', 'Large Text: bigger letters in the lists TOOLS opens' in help_ and 'keep their letters' in help_)
+check('Help says what Large Text makes bigger, and what not', 'Large Text: bigger letters in lists and questions' in help_ and 'the Catalog and the pages keep theirs' in help_)
 check('README: how to leave CG100+, not a + in Settings', 'Turn the + off in Settings' not in readme and 'TOOLS' in readme)
 bar = [list(np.flatnonzero(pic(run(k)[0])[60:198, 350] < 128)) for k in (typed('e'), typed('e') + ' UP')]
 check("a list of hundreds: the bar's thumb is 13 rows, as in Casio's longest, at the top and at the end", [len(b) for b in bar] == [13, 13] and bar[0][0] < 12 and bar[1][-1] > 118, bar)

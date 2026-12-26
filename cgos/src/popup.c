@@ -23,6 +23,8 @@
 #include "theme.h"
 #include "elog.h"
 #include "menuanim.h"
+#include "database.h"
+#include <stdlib.h>
 bool eq_types_something(int k);         /* equation.c: a key that types */
 bool keypad_type(cursor_t *c, int k);
 extern bool keypad_flat, keypad_line;   /* calc.c */
@@ -122,11 +124,15 @@ static void px(int x, int y, uint16_t c)
         gint_vram[DWIDTH * (OS_Y + y) + OS_X + x] = c;
 }
 
-static void blit(int x, int y, uint16_t const *src, int w, int h)
+/* the checkerboard over h rows of w pixels (w even), the first row's first pixel black (V103PERF: 16 pixels at a time) */
+__attribute__((optimize("O2")))
+static void dim_checks(uint16_t *p, int w, int h)
 {
-    for(int r = 0; r < h; r++)
-        for(int c = 0; c < w; c++)
-            px(x + c, y + r, src[w * r + c]);
+    for(int y = 0; y < h; y++, p += DWIDTH) {
+        uint16_t *q = p + (y & 1), *e = p + w;
+        for(; q + 16 <= e; q += 16) { q[0] = OS_BLACK; q[2] = OS_BLACK; q[4] = OS_BLACK; q[6] = OS_BLACK; q[8] = OS_BLACK; q[10] = OS_BLACK; q[12] = OS_BLACK; q[14] = OS_BLACK; }
+        for(; q < e; q += 2) *q = OS_BLACK;
+    }
 }
 
 void popup_dim(void)
@@ -137,11 +143,7 @@ void popup_dim(void)
     if(theme_behind_style() != BM_CASIO) { theme_dim_plain(); return; }     /* V200DIM: Behind Menus */
     /* Content rows only: the status bar stays as it is. One checkerboard
        over the whole frame */
-    for(int y = 24; y < FR_H; y++) {
-        uint16_t *row = gint_vram + DWIDTH * (FR_Y + y) + FR_X;
-        for(int x = y & 1; x < FR_W; x += 2)
-            row[x] = OS_BLACK;
-    }
+    dim_checks(gint_vram + DWIDTH * (FR_Y + 24) + FR_X, FR_W, FR_H - 24);
 }
 
 /* V200HOLD: a box of one colour in VRAM (screen coordinates, on the screen), two pixels at a write */
@@ -157,6 +159,47 @@ void os_fill(int x0, int y0, int x1, int y1, uint16_t c)
         for(; n >= 8; n -= 8, p += 8) { two_t *q = (two_t *)p; q[0] = cc; q[1] = cc; q[2] = cc; q[3] = cc; }
         while(n-- > 0) *p++ = c;
     }
+}
+
+panel_ink_t const panel_plain = { OS_BLACK, OS_BLACK, 0, 0, 0, 0 }, panel_sign = { OS_BLACK, 0xf800, 0, 0, 0, 0 },
+                  panel_blank = { OS_BLACK, OS_WHITE, 21, ERR_H - 14, 11, ERR_W - 15 };
+/* one row of it, drawn n times from y down: found once as runs of a colour, each filled at once (V103PERF: it was a look at the
+   bits, two comparisons and a multiplication for each of a panel's 55,608 pixels) */
+__attribute__((optimize("O2")))
+static void panel_row(uint8_t const *bits, int w, int r, int x, int y, int n, panel_ink_t const *ink)
+{
+    int i = r * w, end = i + w, b0 = 0, b1 = 0;
+    if(r >= ink->b0 && r < ink->b1) { b0 = i + ink->c0; b1 = i + ink->c1; }
+    if(y < 0) { n += y; y = 0; }
+    if(y + n > DHEIGHT) n = DHEIGHT - y;
+    x -= i;
+    while(i < end) {
+        int v = (bits[i >> 2] >> (6 - 2 * (i & 3))) & 3, a = i++, whole = v * 0x55;
+        /* on to the first pixel that is another */
+        while(i < end) {
+            if(!(i & 3)) {
+                while(i + 4 <= end && bits[i >> 2] == whole) i += 4;
+                if(i >= end) break;
+            }
+            if(((bits[i >> 2] >> (6 - 2 * (i & 3))) & 3) != v) break;
+            i++;
+        }
+        if(!v) continue;
+        uint16_t c = v == 1 ? OS_WHITE : v == 2 ? ink->c2 : ink->c3;
+        for(int s = a, e; s < i; s = e) {       /* (cut where the blank part begins and ends) */
+            bool blank = s >= b0 && s < b1;
+            e = blank ? b1 : s < b0 ? b0 : i;
+            if(e > i) e = i;
+            int x0 = x + s, x1 = x + e - 1;
+            if(x0 < 0) x0 = 0;
+            if(x1 > DWIDTH - 1) x1 = DWIDTH - 1;
+            if(x0 <= x1) os_fill(x0, y, x1, y + n - 1, blank ? OS_WHITE : c);
+        }
+    }
+}
+void os_panel(uint8_t const *bits, int w, int r0, int r1, int x, int y, panel_ink_t const *ink)
+{
+    for(int r = r0; r < r1; r++) panel_row(bits, w, r, x, y + r, 1, ink);
 }
 
 #define POP_ROWS 5
@@ -211,12 +254,19 @@ static void bits1(int x, int y, uint32_t const *rows, int h, int w, uint16_t c)
             if(b >> 31) px(x + i, y + r, c);
 }
 
+/* row r (0 to 21) of number k's badge (0 up: 1 to 9, 0, A to Z), 24 pixels, the top bit the left one: a disc with the number cut out */
+static uint32_t badge_ink(int k, int r)
+{
+    static uint8_t const edge[22] = { 12, 12, 10, 8, 6, 5, 5, 4, 4, 3, 3, 3, 3, 4, 4, 5, 5, 6, 8, 10, 12, 12 };
+    uint32_t disc = 0xffffff >> 2 * edge[r] << edge[r];
+    return r >= 4 && r <= 16 ? disc & ~((uint32_t)badge_marks[k][r - 4] << 7) : disc;
+}
+
 static void badge(int x, int y, int k, bool sel)
 {
-    if(k >= BADGES || !set_v[SI_OPTNUM]) return;
+    if(k < 0 || k >= BADGES || !set_v[SI_OPTNUM]) return;
     for(int r = 0; r < 22; r++)
-        for(int i = 0, b = badge_bits[k][3 * r] << 16 | badge_bits[k][3 * r + 1] << 8 | badge_bits[k][3 * r + 2];
-            i < 24 && (b || sel); i++, b = b << 1 & 0xffffff) {
+        for(int i = 0, b = badge_ink(k, r); i < 24 && (b || sel); i++, b = b << 1 & 0xffffff) {
             bool on = b >> 23;
             if(sel) on = !on;
             if(on) px(x + i, y + r, OS_BLACK);
@@ -304,12 +354,12 @@ static uint32_t const toggle_sel_bits[17] = { 0x07fffe00, 0x1c000380, 0x300000c0
    on the selected row the same picture inverted */
 static void badge_grey(int x, int y, int k, bool sel)
 {
-    if(k >= BADGES + 6 || !set_v[SI_OPTNUM]) return;
+    if(k >= BADGES || !set_v[SI_OPTNUM]) return;
     uint32_t on[24] = { 0 }, disc[24] = { 0 };
     for(int r = 0; r < 22; r++) {
         int first = -1, last = -1;
         for(int i = 0; i < 24; i++)
-            if(k < BADGES ? (badge_bits[k][3 * r + i / 8] >> (7 - i % 8)) & 1 : (badge_fk[k - BADGES][r] >> (23 - i)) & 1) {
+            if(badge_ink(k, r) >> (23 - i) & 1) {
                 on[r] |= 1u << i;
                 if(first < 0) first = i;
                 last = i;
@@ -419,13 +469,7 @@ static void draw_rows(char const *title, popitem_t const *items, int n, int sel,
     }
     else {
         PANEL_BOX(POP_X, POP_Y, POP_W, POP_H);     /* V103THEME */
-        for(int r = 0; r < POP_H; r++)
-            for(int c = 0; c < POP_W; c++) {
-                int i = r * POP_W + c;
-                PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, POP_Y + r)
-                int v = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-                if(v) px(POP_X + c, POP_Y + r, v == 1 ? OS_WHITE : OS_BLACK);
-            }
+        os_panel(pop_panel, POP_W, 0, POP_H, OS_X + POP_X, OS_Y + POP_Y, &panel_plain);
     }
 
     lang_page = page;      /* (after behind(): the app's own page) */
@@ -655,14 +699,16 @@ void popup_draw_top(char const *title, popitem_t const *items, int n, int sel, i
     drawing_only = was;
 }
 
-/* Key that picks item i directly: 1-9, 0, then A-E (XTT, FRAC, SQRT, POW, x²); F-K are CG100+'s longer lists' (V200UX: their badges
-   were there, their keys did nothing) */
-#define PICKS (BADGES + 6)
-static int pick_key(int i)
+/* The row of n that key k picks: 1-9, 0, then the letters on the keys, A to Z; or -1. Measured in the OS's lists of 19, 21 and 29 rows:
+   A to L also without ALPHA, M on (the digits' and × ÷ + -) only after it */
+int popup_pick(int k, int n, bool alpha)
 {
-    static int const keys[PICKS] = { K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, K_0,
-        K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR };
-    return i < (os_extras ? PICKS : BADGES) ? keys[i] : -1;
+    static uint8_t const keys[BADGES] = { K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, K_0,
+        K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
+        K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0 };
+    int const end = alpha ? BADGES : 22;
+    for(int i = alpha ? 10 : 0; i < n && i < end; i++) if(k == keys[i]) return i;
+    return -1;
 }
 
 int list_page(int k, int sel, int top, int vis, int n)
@@ -680,8 +726,7 @@ int card_key(int k, int n)
 {
     bool const alpha = keypad_mod() == 2 || keypad_mod() == 3;
     if(!os_extras) return -1;
-    for(int i = alpha ? 10 : 0; i < BADGES && i < n; i++) if(k == pick_key(i)) return i;
-    return -1;
+    return popup_pick(k, n < 15 ? n : 15, alpha);
 }
 int card_number(int x, int y, int i, uint16_t ink, uint16_t bg, int c0, int c1)
 {
@@ -696,24 +741,112 @@ int card_number(int x, int y, int i, uint16_t ink, uint16_t bg, int c0, int c1)
     return 19;
 }
 
-void menu_number(int x, int y, int i, uint16_t ink)
+/* V200MENUNUM: the numbers of the full-screen menus (os.h): a badge of the OS's lists on the row, as there: its disc 12 px from the
+   row's end and 6 from the text, in the middle of the row's height */
+bool menu_nums(void) { return os_extras && set_v[SI_MENUNUM]; }
+void menu_number(int y, int h, int i, bool lit)
 {
-    if(os_extras) card_number(x, y, i, ink, gint_vram[DWIDTH * (FR_Y + y) + FR_X + x], 0, FR_H - 1);     /* (the row's own colour, the theme's too) */
+    if(!menu_nums() || i < 0 || i >= BADGES) return;
+    y += FR_Y + (h - 22) / 2;
+    for(int r = 0; r < 22 && y + r < DHEIGHT; r++)
+        for(uint32_t b = badge_ink(i, r) << 8, c = FR_X + MENU_NUM_X; b; b <<= 1, c++)
+            if(b >> 31) gint_vram[DWIDTH * (y + r) + c] = lit ? OS_WHITE : OS_BLACK;
 }
-osfont_t menu_fit(char const *(*name)(int), int n, int *x)
+/* V200READING: a row's words (os.h, menu_list): the name, the shorter one, or the name on two small lines, broken at the space nearest its
+   middle, as the OS breaks "Fundamental / Physical Constants" in a row twice as high */
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: a name that none of its forms gets on one line, in the language on show) */
+void menu_name_fit(char const *full, char const *list)
 {
-    /* V200UX: always the menu letters. It was the maths ones where every name of a list had room in them: Chemistry's own list large,
-       every list it opens small */
-    int const end = at_right(360);
-    *x = MENU_X;
-    for(int i = 0; i < n; i++) if(*x + os_text_width(OSF_MENU, name(i)) > end) *x = 18;
-    return OSF_MENU;
+    int const room = 18 * 18;       /* (with Menu Numbers on) */
+    char const *s = lang_short(full);
+    int w = s ? os_text_raw_width(OSF_MATH, s) : 999, f = os_text_width(OSF_MATH, full);
+    if(list && f > room) f = os_text_width(OSF_MATH, list);
+    if(w < f) f = w;
+    if(f > room) fprintf(stderr, "FIT row %d|%s|\n", f - room, full);
+}
+#endif
+static void menu_words(int y, bool lit, char const *full, char const *list)
+{
+    uint16_t c = lit ? OS_WHITE : OS_BLACK;
+    int const room = at_right(360) - MENU_X, x = FR_X + MENU_X;
+    y += FR_Y;
+#ifdef M2_HOST
+    if(getenv("SIM_LONGNAME") && lit) { full = getenv("SIM_LONGNAME"); list = NULL; }     /* (v200readingtest: no name of ours is that long) */
+#endif
+    char const *const name = full;
+    if(list && os_text_width(OSF_MATH, full) > room) full = list;
+    if(os_text_width(OSF_MATH, full) <= room) { os_text(x, y, OSF_MATH, c, full); return; }
+    char const *s = lang_short(name);       /* (V200LANGTEXT: the name fits in English, its translation doesn't) */
+    if(s && os_text_raw_width(OSF_MATH, s) <= room) { os_text_raw(x, y, OSF_MATH, c, s); return; }
+    s = TR(full);
+    char a[64];
+    int n = (int)strlen(s), cut = 0;
+    if(n > (int)sizeof a - 1) n = sizeof a - 1;
+    for(int i = 1; i < n; i++) if(s[i] == ' ' && abs(2 * i - n) < abs(2 * cut - n)) cut = i;
+    memcpy(a, s, n);
+    a[n] = 0;
+    if(cut) a[cut] = 0;
+    os_text_raw(x, y + (cut ? 1 : 6), OSF_SMALL, c, a);
+    if(cut) os_text_raw(x, y + 12, OSF_SMALL, c, a + cut + 1);
+}
+/* V200SUBJSEARCH: that CATALOG searches here, said as My files says it: grey, at the right of the title; beside a long one there is no room:
+   above it, in the status bar */
+static void find_hint(char const *title)
+{
+    char const *h = "[CATALOG]: Search";
+    int const x = at_right(376) - os_text_width(OSF_MENU, h);
+    bool const by = x > os_text_width(OSF_MATH, title) + 10;
+    os_text(FR_X + x, FR_Y + (by ? 27 : 3), OSF_MENU, by ? 0x8410 : OS_WHITE, h);
+}
+bool (*menu_find)(void);
+int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
+{
+    enum { Y = 48, H = 24 };
+    bool (*const find)(void) = os_extras ? menu_find : NULL;
+    menu_find = NULL;
+    int const vis = (FR_H - Y) / H;
+    key_wait_release();
+    while(1) {
+        if(*at < *top) *top = *at;
+        if(*at >= *top + vis) *top = *at - vis + 1;
+        bool sb = n > vis;
+        os_clear();
+        db_title(title);
+        if(find) find_hint(title);
+        for(int r = *top, y = Y; r < n && page_row(y, H, Y, TO_PAGE); r++, y += H, page_row_end()) {
+            bool lit = r == *at;
+            if(lit) {
+                drect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + H - 1, OS_BLACK);
+                theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + H - 1);
+            }
+            menu_number(y, H, r, lit);
+            menu_words(y, lit, name(r, false), name(r, true));
+            db_chevron(y, lit ? OS_WHITE : OS_BLACK);
+        }
+        if(sb) {
+            int track = FR_H - Y - 2, t0 = Y + track * *top / n, t1 = Y + track * (*top + vis) / n - 1, x = FR_X + LIST_SB_X;
+            drect(x, FR_Y + t0, x, FR_Y + t1, OS_BLACK);
+            drect(x - 1, FR_Y + t0 + 1, x + 1, FR_Y + t1 - 1, OS_BLACK);
+        }
+        dupdate();
+        int k = key_wait();
+        if(k == K_HOME) return -2;
+        if(k == K_BACK) return -1;
+        if(k == K_CATALOG && find) { if(find()) return -2; key_wait_release(); continue; }
+        if(k == K_UP || k == K_DOWN) *at = list_step(k, *at, n);
+        *at = list_page(k, *at, *top, vis, n);
+        int key = menu_num_key(k, n);
+        if(key >= 0) *at = key;
+        if(key >= 0 || k == K_OK || k == K_RIGHT || k == K_EXE) return *at;
+    }
 }
 int menu_num_key(int k, int n)
 {
-    if(!os_extras) return -1;
-    if(k == K_ALPHA && n > 10) { keypad_type(&(cursor_t){ NULL, 0 }, k); return -1; }
-    int i = card_key(k, n);
+    if(!menu_nums()) return -1;
+    if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); return -1; }
+    int const mod = keypad_mod();       /* (a number after SHIFT or ALPHA picks no row, as in the pop-up lists) */
+    int i = mod == 1 || mod == 4 ? -1 : popup_pick(k, n, mod != 0);
     keypad_mod_clear();
     if(i >= 0) os_key_last = K_EXE;     /* (the row opens as with EXE: its animation too) */
     return i;
@@ -813,8 +946,10 @@ int popup_list_top(char const *title, popitem_t const *items, int n, int sel, in
                 if(i & POP_TOP) top = sel > n - POP_ROWS ? n > POP_ROWS ? n - POP_ROWS : 0 : sel;
             }
         }
-        else for(int i = 0; i < n && i < (os_extras ? PICKS : BADGES); i++)
-            if(k == pick_key(i) && (!after_mod || (after_mod == 2 && i >= 10))) { keypad_mod_clear(); sel = i; goto done; }
+        else if(after_mod != 1) {
+            int i = popup_pick(k, n, after_mod == 2);
+            if(i >= 0) { keypad_mod_clear(); sel = i; goto done; }
+        }
         if(popup_exit_also && k == popup_exit_also) { sel = -1; popup_exit_key = k; break; }
         /* V110AUDITGRAPH: AC in a list with another title closes the ones it came from too */
         if((menu && k == menu) || k == K_AC) { popup_closing = k; sel = -1; popup_exit_key = k; break; }
@@ -845,23 +980,15 @@ int popup_menu(char const *title, char const *const *labels, int n, void (*behin
 static void stretched_panel(int y0, int h, int from)
 {
     PANEL_BOX(ERR_X, y0, ERR_W, h);     /* V103THEME */
-    for(int r = from; r < h; r++) {
-        int sr = r < 14 ? r : r >= h - 14 ? ERR_H - (h - r) : 14;
-        for(int c = 0; c < ERR_W; c++) {
-            int i = sr * ERR_W + c;
-            /* V1APPS2: two pixels of the bitmap's lower right corner are white where
-               the stretched dialog's frame is black (i_over1/2, measured) */
-            if((sr == ERR_H - 3 && c == ERR_W - 5) || (sr == ERR_H - 2 && c == ERR_W - 6)) {
-                px(ERR_X + c, y0 + r, OS_BLACK);
-                continue;
-            }
-            if(sr < ERR_H - 3) { PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, y0 + r) }
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(v == 3) v = 1;
-            if(sr >= 20 && sr < ERR_H - 14 && v == 2 && c > 10 && c < ERR_W - 15) v = 1;
-            if(v) px(ERR_X + c, y0 + r, v == 1 ? OS_WHITE : OS_BLACK);
-        }
-    }
+    /* the picture's first 14 rows and its last, its 15th in between as often as it takes */
+    int x = OS_X + ERR_X, y = OS_Y + y0, mid = from > 14 ? from : 14;
+    os_panel(err_panel, ERR_W, from, 14, x, y, &panel_blank);
+    if(h - 14 > mid) panel_row(err_panel, ERR_W, 14, x, y + mid, h - 14 - mid, &panel_blank);
+    os_panel(err_panel, ERR_W, ERR_H - 14, ERR_H, x, y + h - ERR_H, &panel_blank);
+    /* V1APPS2: two pixels of the bitmap's lower right corner are white where
+       the stretched dialog's frame is black (i_over1/2, measured) */
+    px(ERR_X + ERR_W - 5, y0 + h - 3, OS_BLACK);
+    px(ERR_X + ERR_W - 6, y0 + h - 2, OS_BLACK);
 }
 
 /* popup_ask's panel, drawn alone (V1APPS: also the dialog left dimmed under the next one) */
@@ -930,6 +1057,15 @@ int popup_ask(char const *title, char const *const *items, int n, void (*behind)
     }
     key_wait_release();
     return sel;
+}
+bool popup_clear_all(void (*behind)(void))
+{
+    static char const *const yes[2] = { "OK", "Cancel" };
+    int was = popup_ask_title_y;
+    popup_ask_title_y = 49;                 /* ("Delete All?", measured) */
+    bool ok = popup_ask("Clear All?", yes, 2, behind) == 0;
+    popup_ask_title_y = was;
+    return ok;
 }
 
 
@@ -1051,14 +1187,7 @@ static bool input_box(char const *label, expr_t *e, void (*behind)(void), int fi
         if(hi || lo) popup_frame(ERR_Y, ERR_H + hi + lo);
         else {
         PANEL_BOX(ERR_X, ERR_Y, ERR_W, ERR_H);     /* V103THEME */
-        for(int r = 0; r < ERR_H; r++)
-            for(int cc = 0; cc < ERR_W; cc++) {
-                int i = r * ERR_W + cc;
-                PANEL_WHITE4(err_panel, i, cc, ERR_W, ERR_X + cc, ERR_Y + r)
-                int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-                if(v == 3 || (v == 2 && r > 20 && r < ERR_H - 14 && cc > 10 && cc < ERR_W - 15)) v = 1;
-                if(v) px(ERR_X + cc, ERR_Y + r, v == 1 ? OS_WHITE : OS_BLACK);
-            }
+        os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_blank);
         }
         os_text(OS_X + 48, OS_Y + 86, OSF_MENU, OS_BLACK, label);
         if(popup_whole_frame && m2_empty(e))   /* measured: just the cursor */
@@ -1130,15 +1259,8 @@ static void tip_icon(void)
 static void err_draw(void)
 {
     PANEL_BOX(ERR_X, ERR_Y, ERR_W, ERR_H);     /* V103THEME */
-    for(int r = 0; r < ERR_H; r++)
-        for(int c = 0; c < ERR_W; c++) {
-            int i = r * ERR_W + c;
-            PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            static uint16_t const col[4] = { 0, OS_WHITE, OS_BLACK, 0xf800 };
-            if(v > 1 && popup_tip && r >= 20 && r < ERR_H - 14 && c >= 11 && c < TIP_X1) v = 1;
-            if(v) px(ERR_X + c, ERR_Y + r, col[v]);
-        }
+    static panel_ink_t const tip = { OS_BLACK, 0xf800, 20, ERR_H - 14, 11, TIP_X1 };
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, popup_tip ? &tip : &panel_sign);
     if(popup_tip) tip_icon();
 }
 
@@ -1155,7 +1277,9 @@ static char const *const *message_lines(char const *const *l)
     char all[192];
     int n = 0;
     for(int i = 0; i < 3; i++) if(l[i] && n < (int)sizeof all) n += snprintf(all + n, sizeof all - n, "%s%s", i ? "\n" : "", l[i]);
-    char const *t = l[1] ? lang_own(all, lang_cur) : NULL;
+    bool os = true;
+    for(int i = 0; i < 3; i++) if(l[i] && *l[i] && !lang_os_word(l[i])) os = false;
+    char const *t = l[1] && !os ? lang_own(all, lang_cur) : NULL;
     out[0] = t ? t : l[0] ? TR(l[0]) : NULL;
     for(int i = 1; i < 3; i++) out[i] = t || !l[i] ? NULL : TR(l[i]);
     return out;
@@ -1261,13 +1385,7 @@ void popup_frame(int y, int h)
        sides and bottom */
     stretched_panel(y, h, 16);
     PANEL_BOX(POP_X, y, POP_W, h);      /* V103THEME */
-    for(int r = 0; r < 16; r++)
-        for(int c = 0; c < POP_W; c++) {
-            int i = r * POP_W + c;
-            PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, y + r)
-            int v = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(v) px(POP_X + c, y + r, v == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(pop_panel, POP_W, 0, 16, OS_X + POP_X, OS_Y + y, &panel_plain);
     /* the cut edges' checks fall one row out at some heights: these pixels
        are black at every height */
     for(int r = 8; r < h - 8; r++) { px(POP_X, y + r, OS_BLACK); px(POP_X + POP_W - 1, y + r, OS_BLACK); }
@@ -1370,27 +1488,13 @@ bool popup_value(char const *title, expr_t *e, void (*behind)(void), int first)
 static void plain_err_panel(void)
 {
     PANEL_BOX(ERR_X, ERR_Y, ERR_W, ERR_H);     /* V103THEME */
-    for(int r = 0; r < ERR_H; r++)
-        for(int cc = 0; cc < ERR_W; cc++) {
-            int i = r * ERR_W + cc;
-            PANEL_WHITE4(err_panel, i, cc, ERR_W, ERR_X + cc, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(v == 3 || (v == 2 && r > 20 && r < ERR_H - 14 && cc > 10 && cc < ERR_W - 15)) v = 1;
-            if(v) px(ERR_X + cc, ERR_Y + r, v == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_blank);
 }
 
 static void err_panel_sign(void)
 {
     PANEL_BOX(ERR_X, ERR_Y, ERR_W, ERR_H);     /* V103THEME */
-    for(int r = 0; r < ERR_H; r++)
-        for(int c = 0; c < ERR_W; c++) {
-            int i = r * ERR_W + c;
-            PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            static uint16_t const col[4] = { 0, OS_WHITE, OS_BLACK, 0xf800 };
-            if(v) px(ERR_X + c, ERR_Y + r, col[v]);
-        }
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_sign);
 }
 
 static void wait_any_key(void)
@@ -1556,6 +1660,7 @@ static void fn_panel(char const *title, char const *label, char const *name, int
     os_text_raw(OS_X + fn_x, OS_Y + FN_Y + dy, OSF_MATH, OS_BLACK, part);
     for(int x = fn_x; x <= 326; x++) { px(x, 144 + dy, OS_BLACK); px(x, 145 + dy, OS_BLACK); }
 }
+void popup_filename_done(void) { fn_label = fn_title = NULL; fn_behind = NULL; }     /* V210DOC: they were a part's, which may go now */
 void popup_filename_again(void)
 {
     if(fn_behind) fn_behind();

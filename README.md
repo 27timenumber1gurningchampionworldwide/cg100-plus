@@ -34,6 +34,12 @@ Maths is for AQA or Edexcel, and Further Maths for OCR and OCR MEI too. The scie
 
 <p><img src="docs/img/titration.png" width="792" alt="A titration curve in Chemistry with its equivalence point"></p>
 
+### CAS (experimental)
+
+Algebra with letters on a page of its own: expand, factorise, solve, differentiate, integrate. Each line can use the ones above it. It is off until you turn it on in System, CG100+. Check answers that matter.
+
+<p><img src="docs/img/cas.png" width="792" alt="A CAS page: x cubed minus 6 x squared plus 9x factorised, and an integral worked out"></p>
+
 ### Graphs and 3D
 
 Graphs with their roots, turning points and where they meet, as exact values where there are any. Curves such as x²+y²=9 and inequalities can be typed as they are.
@@ -66,7 +72,7 @@ The formula booklet, the unit circle and exact values are in Database, with Casi
 
 ### Themes
 
-Light, Dark, OLED, Femboy, Gay, Syrup, Blueprint, high contrast and others. You can make up to six of your own, [on the calculator or in a file](docs/THEMES.md).
+Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can make up to six of your own, [on the calculator or in a file](docs/THEMES.md).
 
 <table>
 <tr>
@@ -84,7 +90,7 @@ Light, Dark, OLED, Femboy, Gay, Syrup, Blueprint, high contrast and others. You 
 - Search on HOME finds every app, tool, formula and setting by name.
 - SHIFT BACK undoes and SHIFT OK redoes, in any editor.
 - SHIFT 0 copies an answer and SHIFT . pastes it in another app.
-- Casio's menus are in English, French, Spanish, Portuguese, Italian and Dutch.
+- CG100+ is in English, French, Spanish, Portuguese, Italian and Dutch, menus and its own pages. CAS and some of the exam content stay in English.
 - Larger text in menus, and graph colours for colour-blind eyes.
 - [Animations](docs/ANIMATIONS.md) for menus, power-off and start-up, in several styles. They can be turned off.
 - ON can open CG100+ straight away: System, Power Properties, Start in CG100+.
@@ -157,7 +163,7 @@ Copy those files to the top folder of the calculator in USB Flash mode. Add-ins 
 - [Criftal](https://github.com/Criftal): Edexcel, GCSE Maths, Biology, Chemistry, Physics, and statistics checked against real papers.
 - [Kin1009](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes.
 - [bash-zip](https://github.com/bash-zip): a fix to the simulator.
-- Thanks to OverheatedSyrup for support and early testing.
+- Thanks to OverheatedSyrup for support and early testing, and to hexfalk for support.
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.
 - [giac and KhiCAS](https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html) by Bernard Parisse.
 - [MicroPython](https://micropython.org) by Damien P. George and others.

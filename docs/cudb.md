@@ -8,7 +8,8 @@ Version 1 (17 Dec 2026; the "My files" folder 20 Dec 2026, CG100+ 1.0.3). CG100+
 - **The CUDB folder**, which the Casio Unlocked installer (or any other program) writes: everything converted on
   the PC first (PDFs, and pictures the calculator cannot read itself), with titles chosen there.
 
-The calculator only reads both, apart from Delete.
+Notes (`.txt`, `.md`) can be written on the calculator too: docs/documents.md. A `.md` with lines that start with `= ` is a document and is worked
+out there. Everything else the calculator only reads, apart from Delete.
 
 ## The "My files" folder (no installer)
 
@@ -26,7 +27,7 @@ HOME instead: plug in at HOME, choose USB Flash, drag the files in, eject, open 
 starting with a dot, such as `.DS_Store` and the `._` files a Mac makes, `Thumbs.db`, `desktop.ini`), are
 left out. The title is the file's name without its extension ("Photo of board.jpg" is "Photo of board"),
 at most 40 characters. The list is in order of title, A to Z with numbers in number order ("data 9" before
-"data 10") and capitals ignored, after anything an index names (below). At most 250 files of a folder are read
+"data 10") and capitals ignored, after anything an index names (below). At most 250 files of a folder are read; when there are more, a line under the last one says so
 and 400 entries listed in all.
 
 | extension | listed as | opens as |
@@ -122,10 +123,21 @@ lines are kept as they were) and deletes its file.
 
 ## Text (notes, sheets, tables, titles)
 
-UTF-8. Characters the calculator's fonts have are drawn: ASCII 32-126, and these as themselves: ° × ÷ π θ
-² ³ ≤ ≥ ≠. Latin letters with accents (U+00C0-U+00FF: é, à, ö, ç ...) are drawn as the plain letter. Anything
-else is drawn as `?`. A TAB is four spaces.
-A byte sequence that is not valid UTF-8 is drawn as `?` per byte. A UTF-8 byte-order mark at the start is skipped.
+UTF-8. Every character is drawn as itself, in Casio's style, if there is a picture of it: what Casio's menu font has (Latin
+letters with accents, Greek, Cyrillic, super- and subscript figures, arrows, the signs of maths and sets, figures in a circle) and
+what CG100+ draws (`⇌`, fractions such as `½`, super- and subscript letters, ℝ ℤ ℕ ℚ ℂ, ħ ℓ ⟨⟩ ⌊⌋ ⌈⌉ ∛ ✓ ✗ ‰ ♀ ♂ — …, and the letters of
+Turkish, Romanian, Ukrainian and more that Casio lacks). The list is `python3 tools/mkchars.py --list`; the same characters show in
+Memory's text editor and in Python.
+
+- A letter with its accent as a character of its own after it (as a Mac writes) is the letter with the accent.
+- A letter with two accents, of which only one can be drawn (Vietnamese, old Greek), has that one.
+- Some are drawn as what looks the same: a no-break space as a space, `–` and `−` as `-`, a bold or italic letter of Word's
+  equations as the letter, the lines of a drawn table as `-` `|` `+`.
+- Anything else (emoji, Chinese, Arabic ...) is an empty box, one for each character seen: a family of emoji is one.
+- Bytes that are not UTF-8 are read as Windows-1252 (old Notepad, Excel's CSV).
+
+A TAB is four spaces. A UTF-8 byte-order mark at the start is skipped. A search finds letters without their accents and small
+figures as figures: "eleve" finds "élève", "O2" finds "O₂".
 
 ## note: text with a little Markdown
 
@@ -142,8 +154,16 @@ At most 64 KB (a bigger file shows its first 64 KB, then a line "(cut: over 64 K
 | (empty) | a gap |
 | anything else | text |
 
-Inside a line, `**bold**` is bold. Long lines wrap at spaces (a word wider than the screen is cut where it
-must). Nothing else is Markdown (no links, tables or images): it is drawn as typed.
+Inside a line, `**bold**` is bold. Long lines wrap at spaces (a word wider than the screen, a web
+address say, goes on on the next line). Nothing else is Markdown (no links, tables or images): it is drawn as typed.
+
+### The letters (V200FONT)
+
+Notes, formula sheets and tables are in CG100+'s smooth letters, in three sizes: [+] and [-] change them at once, or TOOLS > Text Size,
+and the status bar shows which one it is until the next key. The line at the top stays there. The size is kept, and is the same for
+everything that is read: Computer Science's and Discrete's results, the sciences' notes and tables, Statistics' Help, CG100+ Help. A character
+the smooth letters don't have is drawn as Casio's, and maths always is. System > Display Settings > Smooth Text off (or `CGFONT.CGP`
+not installed): all of it in Casio's menu font, one size. In pictures and PDFs + and - zoom.
 
 ## sheet: a formula sheet
 
@@ -172,7 +192,8 @@ The maths is CG100+'s line form (what Calculate's `m2_to_ascii` writes):
 | `*` | × between two numbers (`2*3`), else nothing (`2*pi*r` is 2πr) |  `<=` `>=` `<>` | ≤ ≥ ≠ |
 | `pi` `theta` | π θ |
 
-Letters, digits, `+ - = , . ( ) ! < >` are themselves.
+Letters, digits, `+ - = , . ( ) ! < >` are themselves, and so are Casio's other letters and signs (`λ`, `é`, `×`, `≤`, `²`, `→`);
+`½` is a fraction. Maths with a character that only CG100+ draws, such as `ħ`, is drawn as the text typed.
 
 ## table: CSV
 
@@ -180,7 +201,7 @@ At most 256 KB, 26 columns and 999 rows after the headings (more: the first ones
 "(cut)"). The first row is the headings. Fields are separated by commas; if the first line has no comma but has
 a semicolon, by semicolons. A field can be in double quotes (then it may hold commas, and `""` is one quote; a
 quoted field cannot run over a line end in version 1). A row with fewer fields than the headings has empty cells;
-extra fields are ignored. A cell shows at most 14 characters.
+extra fields are ignored. A cell shows at most 14 characters, and the columns are as wide as the letters in use need.
 
 TOOLS > Send to List copies the column the cursor is in to a List of Statistics (List 1-26, current file):
 cells that are numbers (`12`, `-3.5`, `1.2e-3`) go in, in order; an empty cell or one with text stops it

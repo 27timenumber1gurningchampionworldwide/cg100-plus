@@ -22,6 +22,37 @@
 extern bopti_image_t img_sys_status;
 bool cudb_run(void);
 
+/* n pixels but the magenta ones. V103PERF: two at a time where both begin on four bytes, the magenta ones are few */
+__attribute__((optimize("O2"), noinline))
+static void key_row(uint16_t *d, uint16_t const *s, int n)
+{
+    typedef uint32_t __attribute__((may_alias)) two_t;
+    int c = 0;
+    if(!(((uintptr_t)d ^ (uintptr_t)s) & 2)) {
+        if((uintptr_t)d & 2 && n > 0) { if(s[0] != 0xF81F) d[0] = s[0]; c = 1; }
+        two_t const *q = (two_t const *)(s + c);
+        two_t *o = (two_t *)(d + c);
+        uint32_t last = 0;
+        for(int left = (n - c) >> 1; left > 0; left--, q++, o++) {
+            uint32_t w = *q;
+            while(left > 4 && w == last && q[1] == w && q[2] == w && q[3] == w) {
+                o[0] = w; o[1] = w; o[2] = w; o[3] = w;
+                q += 4; o += 4; left -= 4;
+                w = *q;
+            }
+            if(w == last || (w >> 16 != 0xF81F && (w & 0xffff) != 0xF81F)) *o = last = w;
+            else {
+                uint16_t const *a = (uint16_t const *)q;
+                uint16_t *b = (uint16_t *)o;
+                if(a[0] != 0xF81F) b[0] = a[0];
+                if(a[1] != 0xF81F) b[1] = a[1];
+            }
+        }
+        c = (int)((uint16_t const *)q - s);
+    }
+    for(; c < n; c++) if(s[c] != 0xF81F) d[c] = s[c];
+}
+
 /* a picture (or rows sy .. sy + h - 1 of it) at frame (x, y) */
 void db_blit(int id, int x, int y, int sy, int h)
 {
@@ -37,7 +68,7 @@ void db_blit(int id, int x, int y, int sy, int h)
         int n = w;
         if(FR_X + x + n > DWIDTH) n = DWIDTH - FR_X - x;
         /* (magenta: the panel's round corners, where the screen behind shows) */
-        for(int c = 0; c < n; c++) if(s[c] != 0xF81F) d[c] = s[c];
+        key_row(d, s, n);
     }
 }
 
@@ -107,7 +138,7 @@ void db_blit_rect(int id, int x, int y, int sx, int sy, int w, int h)
         if(yy < 0 || yy >= DHEIGHT) continue;
         uint16_t const *s = p + (sy + r) * iw + sx;
         uint16_t *d = gint_vram + DWIDTH * yy + FR_X + x;
-        for(int c = 0; c < w && FR_X + x + c < DWIDTH; c++) if(s[c] != 0xF81F) d[c] = s[c];
+        key_row(d, s, FR_X + x + w > DWIDTH ? DWIDTH - FR_X - x : w);
     }
 }
 
@@ -138,8 +169,8 @@ void db_status(char const *text)
 static int menu_sel;
 /* + on: My files, Formulae (V200SUBJ: the subjects are on HOME) */
 static int menu_rows(void) { return os_extras ? 4 : 2; }
-/* + on: the rows' numbers stand left of the icons, which make room */
-static int num_w(void) { return os_extras && !popup_num_dx() ? 18 : 0; }
+/* Menu Numbers: they stand left of the icons, which make room: these begin at x 8, where the numbers' words do then */
+static int num_w(void) { return menu_nums() ? MENU_X - 8 : 0; }
 
 /* My files' row: as the OS's rows (icon at x 4, the label at x 36, the chevron). V110LEARN: Formulae's
    too (formulae), its icon a pi; sb: the menu has its scrollbar */
@@ -204,8 +235,7 @@ static void draw_menu(void)
     if(lang_cur) os_text(FR_X, FR_Y + 24, OSF_MATH, 0x001f, "Database");
     else db_blit(DBI_TITLE, 0, 23, 0, -1);
     for(int i = menu_top, y = 48; i < n && page_row(y, 48, 48, TO_PAGE); i++, y += 48, page_row_end()) {
-        uint16_t fg = menu_sel == i ? OS_WHITE : OS_BLACK;
-        if(i >= 2) { my_files_row(y, menu_sel == i, i == 3, sb); menu_number(4, y + 16, i, fg); continue; }
+        if(i >= 2) { my_files_row(y, menu_sel == i, i == 3, sb); menu_number(y, 48, i, menu_sel == i); continue; }
         /* V103THEME: in Full Screen the row's picture parts at its chevron, which keeps to the right
            edge, and the gap is the row's own colour (a white strip ran through the lit row) */
         int sy = 96 * i + 48 * (menu_sel == i);
@@ -224,7 +254,7 @@ static void draw_menu(void)
             drect(FR_X + at_right(378), FR_Y + y, FR_X + list_end(sb), FR_Y + y + 47, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + 47);
         }
-        menu_number(4, y + 16, i, fg);
+        menu_number(y, 48, i, menu_sel == i);
     }
     if(sb) {
         int track = FR_H - 48, t = 48 + track * menu_top / n, b = 48 + track * (menu_top + vis) / n - 1, x = FR_X + LIST_SB_X;
