@@ -270,7 +270,8 @@ v200uxtasktest 97 3 3 image
 v210casemutest 0 0 0 image
 v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
-v210checktest 96 0 3
+v210checkemutest 0 0 0 image
+v210checktest 96 0 2
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
 v210findtest 835 0 17

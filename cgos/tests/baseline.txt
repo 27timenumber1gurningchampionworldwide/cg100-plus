@@ -233,7 +233,7 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 87 87
+groupstest 88 88
 v200carettest 327 327
 v200caretemutest 14 14
 v200dimtest 1520 1520
@@ -274,5 +274,6 @@ critsubjectsfixtest 75 75
 v200readingtest 1209 1209
 v210findtest 835 835
 v210checktest 96 96
+v210checkemutest 22 22
 v200onbtest 387 387
 v200pridetest 297 297

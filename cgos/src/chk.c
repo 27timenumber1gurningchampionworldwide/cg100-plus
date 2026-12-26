@@ -53,6 +53,8 @@ typedef struct {
     node_t nd[NODES];
     crit_t crit[CRITS];
     double grid[GRID];
+    num_t kept[NODES];                  /* while one letter runs along a line: what has the letter not in it stays (scan) */
+    uint8_t is_kept[NODES];
 } work_t;
 static work_t *w;
 #define nd w->nd
@@ -499,11 +501,16 @@ static num_t integral(int n)
     return r;
 }
 static num_t ev_(int n);
+static int fold = -1;                    /* the letter that runs; -1: nothing is kept */
+static bool calculus;                   /* an integral or a derivative is in the lines: they have values of their own for letters */
 static num_t ev(int n)
 {
+    bool const still = fold >= 0 && nd[n].op > N_VAR && !(nd[n].has >> fold & 1);
+    if(still && w->is_kept[n]) return w->kept[n];
     num_t r = ev_(n);
     if(!r.ok) return r;
     if(fabs(r.v) > 1e280 || fabs(r.d) > 1e280 || r.e > 1e280 || (r.v != 0 && fabs(r.v) < 1e-280)) { over = true; return none; }
+    if(still) { w->kept[n] = r; w->is_kept[n] = 1; }
     return r;
 }
 static num_t ev_(int n)
@@ -932,6 +939,7 @@ static double fastest(int n, int s)     /* the most x is multiplied by inside a 
     double a = fastest(p->a, s), b = p->op == N_INDEF || p->op == N_DIFF ? 0 : fastest(p->b, s);
     return a > m ? (a > b ? a : b) : b > m ? b : m;
 }
+static bool many;                       /* several letters, tried with many values: a coarser look each time */
 static void scan(int l, int r, int s, double lo, double hi, bool trig)
 {
     int const l0 = fl, r0 = fr, s0 = scan_s, d0 = dv;
@@ -939,6 +947,9 @@ static void scan(int l, int r, int s, double lo, double hi, bool trig)
     fl = l; fr = r; scan_s = s; dv = s;
     int n = 0;
     double *g = w->grid;
+    int const fold0 = fold;
+    fold = -1;
+    if(!calculus) { memset(w->is_kept, 0, sizeof w->is_kept); fold = s; }
     /* a straight line: its one root */
     double const tx[4] = { 0, 1, -3.7, 12.6 };
     num_t f[4];
@@ -959,12 +970,16 @@ static void scan(int l, int r, int s, double lo, double hi, bool trig)
         if(rat && !p_same(&b, &b2)) rat = p_mul(&t, &b2, &t) && p_mul(&t2, &b, &t2) && p_mul(&b, &b2, &b);
         if(rat) p_add(&t, &t2, -1, &t);
     }
+    bool sure = rat;                    /* its roots are known, and none could be real or not: no need to look everywhere */
     if(rat) for(int k = 0; k < 2; k++) {
         poly_t const *p = k ? &b : &t;
         double re[DEG_MAX], im[DEG_MAX];
         if(!p->d) continue;
         p_roots(p, re, im);
-        for(int i = 0; i < p->d; i++) if(fabs(im[i]) < 1e-3 * (fabs(re[i]) + 1e-3)) seeds[ns++] = re[i];
+        for(int i = 0; i < p->d; i++) {
+            if(fabs(im[i]) < 1e-3 * (fabs(re[i]) + 1e-3)) seeds[ns++] = re[i];
+            else if(fabs(im[i]) < 0.05 * (fabs(re[i]) + 0.05)) sure = false;
+        }
     }
     if(lo < hi || trig) {
         double q = fastest(l, s), q2 = fastest(r, s);
@@ -977,7 +992,7 @@ static void scan(int l, int r, int s, double lo, double hi, bool trig)
         n++;
     }
     else {
-        for(int i = -150; i <= 150; i++) g[n++] = i ? sinh(0.0815 * i) : 0;
+        for(int i = -150; i <= 150; i += sure ? 25 : many ? 2 : 1) g[n++] = i ? sinh(0.0815 * i) : 0;
     }
     for(int i = 0; i < ns; i++) {
         double h = 1e-3 * (fabs(seeds[i]) + 1e-2);
@@ -1002,6 +1017,8 @@ static void scan(int l, int r, int s, double lo, double hi, bool trig)
         }
     }
 out:
+    if(fold0 >= 0) memset(w->is_kept, 0, sizeof w->is_kept);
+    fold = fold0;
     fl = l0; fr = r0; scan_s = s0; dv = d0;
     val[s] = keep;
 }
@@ -1609,6 +1626,7 @@ static void statements(void)
     }
     if(points(has)) return;
     /* several letters: each in turn is the one to find, the others are given values */
+    many = true;
     int same = 0, letters = 0;
     bool open = false;
     sets_t added = { 0 };
@@ -1622,6 +1640,7 @@ static void statements(void)
         if(!(has >> s & 1)) continue;
         letters++;
         for(int i = 0; i < 6; i++) {
+            if(letters > 1 && (i == 2 || i > 3)) continue;       /* (the first letter with all six; the calculator is slow) */
             uint32_t const rest = has & ~(1u << s);
             give_values(rest, i);
             solve_s = s;
@@ -1666,7 +1685,7 @@ static void statements(void)
         say(t);
         return;
     }
-    if(same < 6 || (open && same < 12)) { done(CK_CANT, 0); say(same ? "Too few values to compare" : "No values were found that fit line 1"); return; }
+    if(same < 6 || (open && same < 8)) { done(CK_CANT, 0); say(same ? "Too few values to compare" : "No values were found that fit line 1"); return; }
     done(CK_FOLLOWS, 0);
     say("Every value that fits line 1 fits line 2");
     if(gone >= 0) {
@@ -1717,7 +1736,7 @@ static void check(char const *l1, char const *l2, int step, char const *lo, char
 {
     nn = 0;
     rad = false;
-    by_slope = deriv1 = deriv2 = false;
+    by_slope = deriv1 = deriv2 = many = false;
     range_lo = range_hi = 0;
     for(int i = 0; i < LETTERS; i++) val[i] = 1;
     dv = -1;
@@ -1728,6 +1747,7 @@ static void check(char const *l1, char const *l2, int step, char const *lo, char
     b1 = nn;
     bool calc = step != CK_STEP;
     for(int i = 0; i < nn; i++) if(nd[i].op == N_INT || nd[i].op == N_INDEF || nd[i].op == N_DIFF) calc = true;
+    calculus = calc;
     rad = calc;                                             /* (calculus is in radians, as in Calculate) */
     if(!calc && (!readable(&A) || !readable(&B))) { done(CK_CANT, 0); say("The lines can't be read for sure"); return; }
     if(lo && hi && *lo && *hi) {
