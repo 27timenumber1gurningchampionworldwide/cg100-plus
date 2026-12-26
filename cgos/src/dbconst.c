@@ -28,6 +28,7 @@
 #include "osfont.h"
 #include "theme.h"
 #include "vars.h"
+#include "eqapp.h"
 #include "eval.h"
 #include "db_assets.h"
 #include "database.h"
@@ -187,7 +188,7 @@ static void sym(int i, int y, bool lit)
 void db_title(char const *t)
 {
     os_status(&img_sys_status);
-    os_text(FR_X + 0, FR_Y + 24, OSF_MATH, BLUE, t);
+    eq_title(t);
 }
 
 static void lit_bar(int y)
@@ -293,7 +294,7 @@ static void draw_cats(void)
         int y = 48 + 24 * r;
         bool lit = r == cat;
         if(lit) lit_bar(y);
-        menu_number(1, y + 5, r, lit ? OS_WHITE : OS_BLACK);
+        menu_number(y, 24, r, lit);
         os_text(FR_X + MENU_X, FR_Y + y, OSF_MATH, lit ? OS_WHITE : OS_BLACK, cat_names[r]);
         db_chevron(y, lit ? OS_WHITE : OS_BLACK);
     }

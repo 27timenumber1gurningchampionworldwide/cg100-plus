@@ -27,6 +27,7 @@
 #include "cas.h"
 #include "equation.h"
 #include "eqapp.h"
+#include "undo.h"
 #include "settings.h"
 #include "board.h"
 #include "subject.h"
@@ -2385,7 +2386,7 @@ static int nrows, res_first, res_shown;
 static int res_head = -1, res_hx;
 #define RES_X 18                        /* UX9: the Result tab's left edge and width */
 #define RES_W (at_right(374) - RES_X)      /* UX9: the headline's rows (-1: up to the first note), LEFT/RIGHT's offset */
-static bool res_more, res_dec, any_dec;
+static bool res_dec, any_dec;
 static char const *res_unit = "";
 static expr_t **work_rows;
 static int work_n;
@@ -5384,26 +5385,29 @@ static void draw_result(void)
     draw_result_();
     m2_lower = lw;
 }
+static int rl_high(int i) { return rl[i].h; }
+static read_page_t res_page(void) { return (read_page_t){ rl_n, VALUE_Y, VALUE_Y + WINDOW + 2, rl_high, false }; }
 static void draw_result_(void)
 {
     xblank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
     result_layout();
-    int top = VALUE_Y, bottom = VALUE_Y + WINDOW, head = head_rows();
-    if(res_first >= rl_n) res_first = rl_n ? rl_n - 1 : 0;
-    res_more = false;
+    read_page_t const pg = res_page();
+    int const last = read_last(&pg);
+    if(res_first > last) res_first = last;
+    if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    int const y0 = read_y(&pg, res_first);
+    int top = y0, bottom = VALUE_Y + WINDOW, head = head_rows();
     res_shown = 0;
-    for(int i = res_first; i < rl_n; i++) {
+    for(int i = read_line(&pg, res_first); i < rl_n; i++) {
         rline_t const *l = &rl[i];
         row_t const *r = &rows[l->row];
         /* V1SOLVE2, V200EDGES: a row that only partly fits is drawn cut at the bottom, as Calculate's history cuts a
            row at its edge, not left as a gap that looks like the end (Conditional Probability's (c)) */
         bool cut = res_shown && top + l->h > bottom;
-        if(cut) res_more = true;
-        if(cut && !page_row(top, l->h, VALUE_Y, TO_TABS)) break;
+        if(cut && !page_row(top, l->h, y0, TO_TABS)) break;
         if(l->kind == 1) eq_put(RES_X, top + 3, OSF_MENU, l->fg, r->lab);
         else if(l->kind == 4) { char at[48]; if(approx_text(r, at, sizeof at)) eq_put(at_right(372) - l->w, top, OSF_MENU, OS_BLACK, at); }
-        else if(l->kind == 2) wv_draw_at(&l->l, RES_X, top, l->fg, VALUE_Y, cut ? TABS_END : bottom);
+        else if(l->kind == 2) wv_draw_at(&l->l, RES_X, top, l->fg, y0, cut ? TABS_END : bottom);
         else if(l->kind == 3) {
             int s = res_hx, L = top + l->up;
             m2_clip_x(RES_X - 2, RES_END);
@@ -5433,7 +5437,7 @@ static void draw_result_(void)
         top += l->h;
         res_shown += !cut;
     }
-    if(res_first || res_more) scroll_bar(res_first, res_shown, rl_n);
+    read_bar(&pg, res_first);
     tabs(true);
 }
 
@@ -5641,11 +5645,36 @@ static void fill_from_lists(void)
 
 //--- Keys ----------------------------------------------------------------------------------
 
+/* CRITSUBJECTSFIX: an answer that is one line, "HCF=18", "(b) 101101 in base 2": what stands after its last =, or its number; not a sentence */
+static bool text_clip_row(int i, popitem_t *it, expr_t *out)
+{
+    static char (*txt)[48];
+    if(!txt && !(txt = malloc(MAXR * sizeof *txt))) return false;
+    expr_t const *e = rows[i].x;
+    char t[160];
+    m2_to_linear(e, t, sizeof t);
+    int eq = -1, word = 0;
+    for(int k = 0; k < e->n; k++) if(e->it[k].kind == IT_CHAR && e->it[k].code == '=') eq = k;
+    for(int k = eq + 1; eq >= 0 && k < e->n && word < 2; k++) word = e->it[k].kind == IT_CHAR && ((e->it[k].code >= 'a' && e->it[k].code <= 'z') || e->it[k].code == ',') ? word + 1 + (e->it[k].code == ',') : 0;
+    bool part = eq >= 0 && word < 2 && eq + 1 < e->n;
+    if(!part && !clip_value(t, out)) return false;
+    snprintf(txt[i], sizeof *txt, "%s", t + (row_letter(&rows[i]) ? 4 : 0));
+    *it = (popitem_t){ txt[i], NULL, 0 };
+    if(part && out) {
+        while(eq + 2 < e->n && e->it[eq + 1].kind == IT_CHAR && e->it[eq + 1].code == ' ') eq++;
+        expr_t *v = m2_copy_range(e, eq + 1, e->n);
+        cursor_t c = { out, 0 };
+        if(v) m2_insert_expr(&c, v);
+        m2_free(v);
+    }
+    return true;
+}
 /* V110DAILY: the answers (labelled rows) for SHIFT 0's Clipboard list, each as shown (exact or decimal) */
 static bool res_clip_row(int i, popitem_t *it, expr_t *out)
 {
     static char (*val)[20];                     /* (the heap: static RAM is short in the giac build) */
-    if(i < 0 || i >= nrows || !rows[i].x || !rows[i].lab[0]) return false;
+    if(i < 0 || i >= nrows || !rows[i].x) return false;
+    if(!rows[i].lab[0]) return which == X_SOLVE && text_clip_row(i, it, out);
     if(!val && !(val = malloc(MAXR * sizeof *val))) return false;
     expr_t const *e = res_dec && rows[i].d ? rows[i].d : rows[i].x;
     char a[64];
@@ -5687,8 +5716,7 @@ static bool result_screen(void)
             if(r == 1 && drw) { make_draw(); return false; }
             if(r == 1) { want_solve = true; return false; }
         }
-        else if(k == K_UP && res_first) res_first--;
-        else if(k == K_DOWN && res_more) res_first++;
+        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); res_first = read_key(&pg, k, res_first); }
         else if(k == K_LEFT && res_hx > 0) res_hx -= 24;           /* UX9: a headline wider than the screen */
         else if(k == K_RIGHT && res_hx < res_hmax) res_hx += 24;
     }
@@ -5750,6 +5778,30 @@ static void open_formed(void)
     enter_form(X_DE1F);
 }
 
+/* CRITSUBJECTSFIX: SHIFT BACK, SHIFT OK in a form (undo.h): its fields and choices, and Discrete (Table)'s cells */
+static void *u_snap(int *size)
+{
+    vpack_t w;
+    memset(&w, 0, sizeof w);
+    vp_u8(&w, line); vp_u8(&w, tcol);
+    for(int i = 0; i < MAXF; i++) { vp_u8(&w, ch[which][i]); vp_expr(&w, fv[i]); }
+    if(which == X_DTABLE) for(int i = 0; i < 2 * TMAX; i++) vp_expr(&w, tcell[i / 2][i % 2]);
+    if(w.fail) { free(w.p); return NULL; }
+    *size = w.n;
+    return w.p;
+}
+static void u_put(void const *d, int size)
+{
+    vread_t r = { d, size, 0, false };
+    int l = vr_u8(&r), tc = vr_u8(&r);
+    for(int i = 0; i < MAXF; i++) { ch[which][i] = (uint8_t)vr_u8(&r); m2_free(fv[i]); fv[i] = vr_expr(&r); }
+    if(which == X_DTABLE) for(int i = 0; i < 2 * TMAX; i++) { m2_free(tcell[i / 2][i % 2]); tcell[i / 2][i % 2] = vr_expr(&r); }
+    if(which == X_AREA) area_rows();
+    line = l; tcol = tc;
+    shared_put(0);
+}
+static undo_grid_t const f_undo = { u_snap, u_put, 2 };
+
 static bool run_form(int w);
 
 /* HOMES3: TOOLS > Form a DE on a Differential Equation's Setup. True: HOME */
@@ -5773,8 +5825,17 @@ static bool form_a_de(void)
 }
 
 /* One form until it is left. True: HOME */
+static bool run_form1(int w);
 static bool run_form(int w)
 {
+    undo_grid_drop();
+    bool home = run_form1(w);
+    undo_grid_drop();
+    return home;
+}
+static bool run_form1(int w)
+{
+    bool undo_due = false;
     enter_form(w);
     bool result = false;
     key_wait_release();
@@ -5785,14 +5846,17 @@ static bool run_form(int w)
             result = false;
             if(want_solve || pasted || xq_draw_e) return false;
         }
+        if(undo_due) { undo_due = false; undo_grid_done(&f_undo); }
         draw_setup();
         dupdate();
         int k = hs_key();           /* V110SEARCH: the search row's facts first (homesearch.c) */
         if(k < 0) continue;
         if(k == K_HOME) return true;
+        if(k == K_UNDO || k == K_REDO) { undo_grid(&f_undo, k); continue; }
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
         if(k == K_BACK || k == K_PREVTAB) return false;
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
+        if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
             popitem_t it[2] = { { "Input Descriptions", NULL, 0 } };
             int n = 1;

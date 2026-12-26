@@ -13,6 +13,7 @@
 #include "catalog.h"
 #include "database.h"
 #include "theme.h"
+#include "undo.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -459,7 +460,7 @@ static void draw_pic(int y, char const *s)
         while(*s && *s != ';') { if(k < (int)sizeof t - 1) t[k++] = *s; s++; }
         if(*s) s++;
         t[k] = 0;
-        if(y + v[1] < FR_H - 8) draw_text(v[0] + 4, y + v[1], t, col[v[2] % 6], at_right(380));
+        if(y + v[1] < FR_H) draw_text(v[0] + 4, y + v[1], t, col[v[2] % 6], at_right(380));
     }
 }
 #ifdef M2_HOST
@@ -539,7 +540,7 @@ static void draw_form(void)
 {
     list_rows();
     status();
-    eq_put(0, 24, OSF_MATH, BLUE, T->title);
+    eq_title(T->title);
     if(T->hint) {
         int w = os_text_width(OSF_MENU, T->hint), x = at_right(374) - w;
         if(x > os_text_width(OSF_MATH, T->title) + 8) eq_put(x, 27, OSF_MENU, BLUE, T->hint);
@@ -600,21 +601,8 @@ static void draw_form(void)
     if(sb) side_bar(top, VIS, nrows);
 }
 
-static int rtop, rx;                    /* the first line on show; a table's pixels off to the left */
+static int rtop, rx;                    /* the place in the page (os.h, read_page_t); a table's pixels off to the left */
 static int height(int i) { return PITCH + ln[i].high; }
-static int res_bottom(void) { return at_bottom(214); }
-static int fits(int from)               /* how many lines from there on */
-{
-    int y = ROW0, n = 0;
-    while(from + n < nl && y + height(from + n) <= res_bottom() + 2) y += height(from + n++);
-    return n ? n : 1;
-}
-static int last_top(void)
-{
-    int y = 0, i = nl;
-    while(i > 0 && y + height(i - 1) <= res_bottom() + 2 - ROW0) y += height(--i);
-    return i < nl ? i : nl ? nl - 1 : 0;
-}
 static int wide(void)                   /* the widest table's pixels */
 {
     int w = 0;
@@ -630,17 +618,19 @@ static int wide(void)                   /* the widest table's pixels */
     return w;
 }
 
+/* (a table wider than the screen: the title stays, with the arrows that say so) */
+static read_page_t res_page(void) { return (read_page_t){ nl, ROW0, FR_H, height, wide() > at_right(374) - 4 }; }
+
 static void draw_result(void)
 {
     status();
-    eq_put(0, 24, OSF_MATH, BLUE, T->title);
-    int lt = last_top(), xe = at_right(374), w = wide(), room = xe - 4;
-    if(rtop > lt) rtop = lt;
-    if(rtop < 0) rtop = 0;
+    read_page_t const pg = res_page();
+    int xe = at_right(374), w = wide(), room = xe - 4;
+    if(!rtop || pg.stays) eq_title(T->title);
     if(rx > w - room) rx = w - room;
     if(rx < 0) rx = 0;
-    int n = fits(rtop);
-    for(int i = rtop, y = ROW0; i < nl && page_row(y, height(i), ROW0, TO_PAGE); y += height(i), i++, page_row_end()) {
+    int const i0 = read_line(&pg, rtop), y0 = read_y(&pg, rtop);
+    for(int i = i0, y = y0; i < nl && page_row(y, height(i), y0, TO_PAGE); y += height(i), i++, page_row_end()) {
         char const *s = rtext + ln[i].at;
         int k = ln[i].kind & 7, h = height(i);
         if(k == L_PIC) draw_pic(y, s);
@@ -658,7 +648,7 @@ static void draw_result(void)
                 if(((unsigned char)*p == 0xe5 || (unsigned char)*p == 0xe6) && p[1]) p++;
                 x += 10;
             }
-            if(k == L_HEADS || i == rtop) eq_bar(b, y, e, y, OS_BLACK);
+            if(k == L_HEADS || i == i0) eq_bar(b, y, e, y, OS_BLACK);
             eq_bar(b, y + h - (k == L_HEADS ? 2 : 1), e, y + h - 1, k == L_HEADS ? OS_BLACK : 0xad55);
             if(i + 1 == nl || (ln[i + 1].kind & 7) != L_CELLS) eq_bar(b, y + h - 1, e, y + h - 1, OS_BLACK);
         }
@@ -668,7 +658,7 @@ static void draw_result(void)
     }
     if(rx > 0) eq_put(at_right(344), 27, OSF_MENU, BLUE, "<");
     if(rx < w - room) eq_put(at_right(360), 27, OSF_MENU, BLUE, ">");
-    if(rtop || lt) side_bar(rtop, n, nl);
+    read_bar(&pg, rtop);
 }
 
 //--- Keys ---------------------------------------------------------------------------------------------
@@ -707,9 +697,11 @@ static char typed_char(int k, int mod, int kind)
     return 0;
 }
 char cs_typed_char(int k, int mod, int kind) { return typed_char(k, mod, kind); }
+static void step(void);
 static void add_text(int r, char const *s)
 {
     char *v = value(r);
+    step();
     int max = (LINE(r) ? CS_LLEN : CS_VLEN) - 1, n = fresh ? 0 : (int)strlen(v);
     fresh = false;
     while(*s && n < max) v[n++] = *s++;
@@ -758,6 +750,38 @@ static void pick_word(int r)
     char *e = strchr(t + 1, '\t');
     add_text(r, e ? e + 1 : t);
 }
+/* CRITSUBJECTSFIX: SHIFT BACK, SHIFT OK in a form (undo.h): what a row held before it was typed over or deleted, an example, Clear All.
+   One step is all that is typed in a row until another one is lit (stepped) */
+static bool stepped;
+static int state_bytes(void) { return (int)sizeof(state_t) + (has_prog() ? CS_LINES * CS_LLEN : 0); }
+static void *f_snap(int *size)
+{
+    int n = 1 + (int)sizeof shared + state_bytes();
+    for(int i = 0; i < T->nf; i++) if(T->f[i].kind == CF_SHEET) n += cs_sheet_bytes(T->f[i].sheet);
+    uint8_t *p = malloc(n), *o = p;
+    if(!p) return NULL;
+    *size = n;
+    *o++ = (uint8_t)line;
+    memcpy(o, shared, sizeof shared); o += sizeof shared;
+    memcpy(o, S, state_bytes()); o += state_bytes();
+    for(int i = 0; i < T->nf; i++) if(T->f[i].kind == CF_SHEET) { cs_sheet_save(T->f[i].sheet, o); o += cs_sheet_bytes(T->f[i].sheet); }
+    return p;
+}
+static void f_put(void const *d, int size)
+{
+    uint8_t const *o = d;
+    (void)size;
+    line = *o++;
+    memcpy(shared, o, sizeof shared); o += sizeof shared;
+    memcpy(S, o, state_bytes()); o += state_bytes();
+    for(int i = 0; i < T->nf; i++) if(T->f[i].kind == CF_SHEET) { cs_sheet_load(T->f[i].sheet, o); o += cs_sheet_bytes(T->f[i].sheet); }
+    list_rows();
+    fresh = rows[line] < 100;
+    stepped = false;
+}
+static undo_grid_t const f_undo = { f_snap, f_put, 1 };
+static void step(void) { if(!stepped) undo_grid_save(&f_undo); stepped = true; }
+
 static void form_tools(void)
 {
     popitem_t it[4];
@@ -769,7 +793,10 @@ static void form_tools(void)
     }
     it[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 3;
     int p = popup_list("TOOLS", it, n, 0, draw_form);
-    if(p < 0) return;
+    if(p < 0 || (act[p] == 3 && !popup_clear_all(draw_form))) return;
+    stepped = false;
+    step();
+    stepped = false;
     if(act[p] == 0) { fill(T->example); line = top = 0; fresh = true; }
     if(act[p] == 1 && S->np < CS_LINES && r - 100 < S->np) {
         memmove(S->p[r - 99], S->p[r - 100], (size_t)(S->np - (r - 100)) * CS_LLEN);
@@ -790,6 +817,16 @@ static void form_tools(void)
     }
 }
 
+/* CRITSUBJECTSFIX: SHIFT 0 on a result: its answers, and the value of the one picked (calc.c, clip_value) */
+static bool clip_row(int i, popitem_t *it, expr_t *out)
+{
+    if(i < 0 || i >= nl || ln[i].kind != L_ANSWER) return false;
+    char const *s = rtext + ln[i].at;
+    if(!clip_value(s, out)) return false;
+    *it = (popitem_t){ s, NULL, 0 };
+    return true;
+}
+
 /* a tool's screens; true: HOME */
 static bool run_form(void)
 {
@@ -797,6 +834,8 @@ static bool run_form(void)
     fresh = true;
     bool result = !T->nf && execute(), home = false, locked = false;
     if(!T->nf && !result) return false;
+    undo_grid_drop();
+    stepped = false;
     key_wait_release();
     while(1) {
         if(!result) list_rows();
@@ -804,16 +843,14 @@ static bool run_form(void)
         if(nodes != locked) { cs_lock(nodes); locked = nodes; }
         if(result) draw_result(); else draw_form();
         dupdate();
+        if(result) clip_offer_rows(nl, 0, clip_row);
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }
         int mod = keypad_mod();
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
         if(mod == MOD_SHIFT || mod == MOD_ALPHA) keypad_mod_clear();
         if(result) {
-            if(k == K_UP && rtop > 0) rtop--;
-            else if(k == K_DOWN) rtop++;                          /* (draw_result stops it at the end) */
-            else if(k == K_PGDOWN) rtop += fits(rtop);
-            else if(k == K_PGUP) rtop -= 8;
+            if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); rtop = read_key(&pg, k, rtop); }
             else if(k == K_LEFT) rx -= 50;
             else if(k == K_RIGHT) rx += 50;
             else if(k == K_BACK || k == K_EXE || k == K_AC || k == K_PREVTAB) {
@@ -826,6 +863,8 @@ static bool run_form(void)
         int i = rows[line];
         if(k == K_BACK) break;
         if(k == K_TOOLS) { form_tools(); continue; }
+        if(k == K_UNDO || k == K_REDO) { undo_grid(&f_undo, k); locked = false; continue; }      /* (SHIFT let go of the letters' lock) */
+        if(k == K_UP || k == K_DOWN || k == K_EXE || k == K_OK) stepped = false;
         if(k == K_UP || k == K_DOWN) { line = list_step(k, line, nrows); fresh = line < nrows && rows[line] < 100; continue; }
         if(i < 0) {
             if(k == K_EXE || k == K_OK) result = execute();
@@ -843,13 +882,14 @@ static bool run_form(void)
                     it[j] = (popitem_t){ names[j], NULL, j == *choice(i) ? POP_CHECK : 0 };
                 }
                 int p = popup_list(label_of(i), it, n, *choice(i), draw_form);
-                if(p >= 0) { *choice(i) = (uint8_t)p; line++; list_rows(); if(line >= nrows) line = nrows - 1; fresh = rows[line] < 100; }
+                if(p >= 0) { step(); stepped = false; *choice(i) = (uint8_t)p; line++; list_rows(); if(line >= nrows) line = nrows - 1; fresh = rows[line] < 100; }
             }
             continue;
         }
         if(kind == CF_SHEET) {
             if(k == K_EXE || k == K_OK || k == K_RIGHT || typed_char(k, mod, CF_WORD)) {
                 if(cs_sheet_edit(T->f[i].sheet)) { home = true; break; }
+                stepped = false;
                 line++;
                 list_rows();
                 fresh = true;
@@ -864,6 +904,7 @@ static bool run_form(void)
             continue;
         }
         char *v = value(i);
+        if(k == K_AC || k == K_DEL) step();
         if(k == K_AC) { v[0] = 0; fresh = false; if(LINE(i) && i - 100 == S->np - 1) S->np--; continue; }
         if(k == K_DEL) {
             if(fresh) v[0] = 0;
@@ -885,6 +926,7 @@ static bool run_form(void)
         if(c) add_text(i, (char[2]){ c, 0 });
     }
     if(locked) cs_lock(false);
+    undo_grid_drop();
     lines_free();
     return home;
 }
@@ -892,59 +934,29 @@ static bool run_form(void)
 //--- The lists ----------------------------------------------------------------------------------------
 
 static cs_topic_t const *lt;
-static char const *topic_name(int i) { return TOPIC(i)->name; }
-static char const *tool_name(int i) { return lt->t[i].name; }
-static int list(char const *title, char const *(*name)(int), int n, int *at)      /* the row; -1 BACK, -2 HOME */
-{
-    int vis = (FR_H - ROW0) / 24, first = 0, x;
-    osfont_t f = menu_fit(name, n, &x);
-    key_wait_release();
-    while(1) {
-        if(*at < first) first = *at;
-        if(*at >= first + vis) first = *at - vis + 1;
-        bool sb = n > vis;
-        os_clear();
-        db_title(title);
-        for(int r = 0, y = ROW0; first + r < n && page_row(y, 24, ROW0, TO_PAGE); r++, y += 24, page_row_end()) {
-            bool lit = first + r == *at;
-            if(lit) { eq_bar(0, y, list_end(sb), y + 23, OS_BLACK); theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + 23); }
-            menu_number(1, y + 5, first + r, lit ? OS_WHITE : OS_BLACK);
-            eq_put(x, f == OSF_MATH ? y : y + 3, f, lit ? OS_WHITE : OS_BLACK, name(first + r));
-            db_chevron(y, lit ? OS_WHITE : OS_BLACK);
-        }
-        if(sb) side_bar(first, vis, n);
-        dupdate();
-        int k = key_wait();
-        if(k == K_HOME) return -2;
-        if(k == K_BACK) return -1;
-        if(k == K_UP || k == K_DOWN) *at = list_step(k, *at, n);
-        *at = list_page(k, *at, first, vis, n);
-        int key = menu_num_key(k, n);
-        if(key >= 0) *at = key;
-        if(key >= 0 || k == K_OK || k == K_RIGHT || k == K_EXE) return *at;
-    }
-}
+static char const *topic_name(int i, bool list) { return list ? TOPIC(i)->list : TOPIC(i)->name; }
+static char const *tool_name(int i, bool list) { return list ? lt->t[i].list : lt->t[i].name; }
 
 static bool run_subject(char const *title)
 {
-    static int g, at, deep;              /* HOME left it in the topics, in a topic, in a tool */
+    static int g, gt, at, top, deep;     /* (gt, top: the lists' first rows on show) HOME left it in the topics, in a topic, in a tool */
     static bool was;                    /* ... of the other subject */
     int in = db_resume && was == !!sub ? deep : 0;
     was = !!sub;
-    if(!db_resume) g = at = 0;
+    if(!db_resume) g = gt = at = top = 0;
     db_resume = false;
     while(1) {
         if(!in) {
             deep = 0;
-            int p = list(title, topic_name, NTOPICS, &g);
+            int p = menu_list(title, topic_name, NTOPICS, &g, &gt);
             if(p < 0) return p == -2;
-            at = 0;
+            at = top = 0;
         }
         while(1) {
             lt = TOPIC(g);
             if(in < 2) {
                 deep = 1;
-                int p = list(lt->name, tool_name, lt->n, &at);
+                int p = menu_list(lt->name, tool_name, lt->n, &at, &top);
                 if(p == -2) return true;
                 if(p < 0) break;
             }

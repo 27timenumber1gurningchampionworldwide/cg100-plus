@@ -16,6 +16,8 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations and CAS pages: `CGMATHS.CGP` |
+| `CGCAS.CGP` | CAS pages: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | its page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
+| `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 
 There is **one build**. People differ only in which parts are on their calculator (below), and in the subjects they take. giac is a part too, but
@@ -25,6 +27,11 @@ not made like the others: "giac", below.
 their own in it, its part, its icon, what opens it, the words that find it. The installer asks "What do you study?" (CGSUBJ.TXT; the welcome has the page only when nobody asked: `SI_SUBJASKED`), and System > CG100+ > My Subjects tick them;
 HOME's icons, the searches and every place that asks for a board (`cgos/src/board.h`) read them there. A part on the calculator is what *can* be used,
 a tick is what somebody *wants* to see: what isn't ticked is in no list, and at the end of a search under "Other subjects".
+
+**The self-test** (`selftest.c`; its checks: `selftest_checks.inc`, a name and the keys each, `@` where a screen is compared). Every check is a fresh start of
+CG100+ whose files are all in memory. The build works out what each screen should be with its own simulator (`tools/selftest-sums.py`), so a changed
+screen needs nothing done. A new app gets a check: `tests/v200selftest.py` counts the parts. Look at a check's screens with
+`SIM_SELFTEST=number SIM_STDIR=folder cgos/sim/build/sim` (`SIM_SELFTEST=list`: all of them).
 
 ## Adding a subject or a big app: how to add one
 

@@ -104,6 +104,11 @@ int eq_put(int x, int y, osfont_t f, uint16_t c, char const *s)
     return os_text(FR_X + x, FR_Y + y, f, c, s) - FR_X;
 }
 
+void eq_title(char const *s)
+{
+    eq_put(0, 24, os_text_width(OSF_MATH, s) > FR_W ? OSF_LARGE : OSF_MATH, EQ_BLUE, s);
+}
+
 static void part(int x, int y, bopti_image_t const *img, int left, int top, int w, int h)
 {
     dsubimage(FR_X + x, FR_Y + y, img, left, top, w, h, DIMAGE_NONE);
@@ -305,7 +310,7 @@ static void draw_type(void)
            (V101FIX: list_end) */
         if(s) { eq_bar(0, y, list_end(nt > 3), y + 47, OS_BLACK);
                 eq_sel(0, y, list_end(nt > 3), y + 47); }
-        menu_number(1, y + 17, k, s ? OS_WHITE : OS_BLACK);
+        menu_number(y, 48, k, s);
         eq_put(MENU_X, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, k < 3 ? type_names[k] : xq_type_name(k - 3));
         if(k < 3) part(at_right(295), y, &img_eq_icons, 0, 48 * (k + (s ? 3 : 0)), 84, 48);
         else xq_type_icon(k - 3, at_right(295), y, s);

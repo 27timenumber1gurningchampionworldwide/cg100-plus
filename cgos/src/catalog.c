@@ -695,51 +695,8 @@ static void bits16(int x, int y, uint16_t const *rows, int h, uint16_t color)
 static uint16_t const chevron[10] = { 0xc000, 0xe000, 0x7000, 0x3800, 0x1c00,
     0x1c00, 0x3800, 0x7000, 0xe000, 0xc000 };
 
-/* The letters of badges F to Z, cut from the OS (popup.c has 1-9, 0 and
-   A-E): rows 5-16, columns 7-16, one bit each, row after row */
-static uint8_t const badge_letters[21][15] = {
-    { 0x7f,0x9f,0xe6,0x01,0x80,0x60,0x1f,0xc7,0xf1,0x80,0x60,0x18,0x06,0x01,0x80 }, /* F */
-    { 0x1f,0x0f,0xe7,0x19,0x80,0x60,0x19,0xe6,0x79,0x86,0x61,0x9c,0x63,0xf8,0x7c }, /* G */
-    { 0x61,0x98,0x66,0x19,0x86,0x61,0x9f,0xe7,0xf9,0x86,0x61,0x98,0x66,0x19,0x86 }, /* H */
-    { 0x3f,0x0f,0xc0,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30,0x0c,0x03,0x03,0xf0,0xfc }, /* I */
-    { 0x03,0x00,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30,0x0c,0x03,0x19,0xc7,0xe0,0xf0 }, /* J */
-    { 0x61,0x98,0xe6,0x31,0x9c,0x6e,0x1f,0x07,0xe1,0xdc,0x63,0x18,0xe6,0x19,0x86 }, /* K */
-    { 0x60,0x18,0x06,0x01,0x80,0x60,0x18,0x06,0x01,0x80,0x60,0x18,0x07,0xf9,0xfe }, /* L */
-    { 0xc0,0xf0,0x3e,0x1f,0x87,0xf3,0xff,0xfd,0xef,0x7b,0xcc,0xf3,0x3c,0xcf,0x03 }, /* M */
-    { 0x61,0x9c,0x67,0x19,0xe6,0x79,0x9b,0x66,0xd9,0x9e,0x67,0x98,0xe6,0x39,0x86 }, /* N */
-    { 0x3f,0x1f,0xee,0x1f,0x03,0xc0,0xf0,0x3c,0x0f,0x03,0xc0,0xf8,0x77,0xf8,0xfc }, /* O */
-    { 0x7f,0x1f,0xe6,0x1d,0x83,0x60,0xd8,0x77,0xf9,0xfc,0x60,0x18,0x06,0x01,0x80 }, /* P */
-    { 0x3f,0x1f,0xee,0x1f,0x03,0xc0,0xf0,0x3c,0x6f,0x1b,0xe3,0xdf,0xe3,0xdc,0x03 }, /* Q */
-    { 0x7f,0x1f,0xe6,0x1d,0x83,0x60,0xd8,0x77,0xf9,0xfc,0x61,0x98,0x66,0x0d,0x83 }, /* R */
-    { 0x1f,0x0f,0xe7,0x19,0x80,0x70,0x0f,0x81,0xf0,0x0e,0x01,0x98,0xe7,0xf0,0xf8 }, /* S */
-    { 0x7f,0x9f,0xe0,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30,0x0c,0x03,0x00,0xc0,0x30 }, /* T */
-    { 0x61,0x98,0x66,0x19,0x86,0x61,0x98,0x66,0x19,0x86,0x61,0x98,0x67,0xf8,0xfc }, /* U */
-    { 0x61,0x98,0x66,0x18,0xcc,0x33,0x0c,0xc1,0xe0,0x78,0x1e,0x03,0x00,0xc0,0x30 }, /* V */
-    { 0xc0,0xf3,0x3c,0xcf,0x7b,0xde,0xf7,0xbf,0x3f,0xcf,0x73,0x98,0x66,0x19,0x86 }, /* W */
-    { 0x61,0x98,0x63,0x30,0xcc,0x1e,0x07,0x81,0xe0,0x78,0x33,0x0c,0xc6,0x19,0x86 }, /* X */
-    { 0x61,0x98,0x66,0x18,0xcc,0x33,0x07,0x81,0xe0,0x30,0x0c,0x03,0x00,0xc0,0x30 }, /* Y */
-    { 0x7f,0x9f,0xe0,0x38,0x1c,0x06,0x03,0x81,0xc0,0x60,0x38,0x1c,0x07,0xf9,0xfe }, /* Z */
-};
-
-static void badge(int y, int k, bool sel)
-{
-    /* the disc: its left edge on each row */
-    static uint8_t const edge[22] = { 12, 12, 10, 8, 6, 5, 5, 4, 4, 3, 3, 3, 3, 4, 4, 5, 5, 6, 8, 10, 12, 12 };
-    if(k < 15) { popup_badge(40, y, k, sel); return; }
-    if(popup_num_dx()) return;
-    for(int r = 0; r < 22; r++)
-        for(int i = 0; i < 24; i++) {
-            bool on = i >= edge[r] && i <= 23 - edge[r];
-            if(on && r >= 5 && r <= 16 && i >= 7 && i < 17) {
-                int b = 10 * (r - 5) + i - 7;
-                if((badge_letters[k - 15][b >> 3] >> (7 - (b & 7))) & 1) on = false;
-            }
-            if(sel) on = !on;
-            if(on) px(40 + i, y + r, OS_BLACK);
-            else if(sel) px(40 + i, y + r, OS_WHITE);
-        }
-}
-void catalog_badge(int y, int k, bool sel) { LATE(catalog); badge(y, k, sel); }   /* V110PYTHON: Python's Catalog > All */
+/* number k's badge (0-8: 1-9, 9: 0, 10-35: A-Z) on the row whose text is 2 under y */
+static void badge(int y, int k, bool sel) { popup_badge(40, y, k, sel); }
 
 static int put_text(int x, int y, uint16_t color, char const *s)
 {
@@ -3925,6 +3882,74 @@ static bool others_list(char const *q, bool on)
     return true;
 }
 
+static char const *row_named(int it, char const **keys);
+/* CRITSUBJECTSFIX: one word, and a subject's tool named so (RESISTOR: Resistors Together) under rows that only have a word like it among their key
+   words (deforce(): resistance): the subjects' rows go over those together. Computer Science's whose name is the word itself (BINARY: Binary, Denary,
+   Hex) goes over the apps, the types of question and the other tools too. What maths has for exactly that word, or was put first for it, stays
+   where it is (QUOTIENT: diff()) */
+static bool word_whole(char const *s, char const *q, int ql)
+{
+    if(ql > 4 && q[ql - 1] == 's') ql--;    /* (one or more of them) */
+    for(char const *p = s; p && *p; p++) if((p == s || !word_char(p[-1])) && same(p, q, ql) && (!word_char(p[ql]) || (p[ql] == 's' && !word_char(p[ql + 1])))) return true;
+    return false;
+}
+/* row it is on the list only for a key word like q, or like what the search made of q (qs: REFRACTION, a slip for reflection to maths) */
+static bool like_only(int it, char const *q, int ql, char const *qs)
+{
+    char w[72];
+    char const *k, *l = row_named(it, &k), *x = it >= SOLVE0 && it < SOLVE0 + XS_N ? edx_keys(it - SOLVE0) : "";
+    if(!l || in_name(l, q) || word_whole(k, q, ql) || word_whole(x, q, ql)) return false;
+    for(char const *p = qs; next_word(&p, w); ) if(find_in(x, (int)strlen(x), w, true) || find_in(l, (int)strlen(l), w, false) || (k && find_in(k, (int)strlen(k), w, true))) return true;
+    return false;
+}
+static char const *row_named(int it, char const **keys)
+{
+    *keys = NULL;
+    if(it >= SCI0 && it < HROW0) return sci_name(it - SCI0 >= SCISUB ? it - SCI0 - SCISUB + sci_count() : it - SCI0, keys);
+    if(it >= SCREEN0 && it < SCREEN0 + NSCREENS) { *keys = screens[it - SCREEN0].keys; return screens[it - SCREEN0].label; }
+    if(it >= SETROW0 && it < SCREEN0) { *keys = settings_search_keys(it - SETROW0); return settings_search_label(it - SETROW0); }
+    if(it >= SOLVE0 && it < SOLVE0 + XS_N) { *keys = solve_keys[it - SOLVE0]; return xq_solve_name(it - SOLVE0); }
+    if(it >= HROW0 && it < HROW0 + hs_nrows) { *keys = hs_rows[it - HROW0].keys; return hs_rows[it - HROW0].label; }
+    if(it >= CAT_ITEMS) return NULL;        /* (an element, a constant, a file: by its name) */
+    int const h = help_of(it);
+    if(h >= 0) *keys = help_keys(h);
+    return item_name(it) ? item_name(it) : item_label(it);
+}
+#define SCI_ROW(it) ((it) >= SCI0 && (it) < HROW0)
+static void rows_up(uint16_t *found, int to, int from, int n)      /* n rows at from go up to to */
+{
+    for(; n--; to++, from++) {
+        uint16_t const it = found[from];
+        memmove(found + to + 1, found + to, (size_t)(from - to) * sizeof *found);
+        found[to] = it;
+    }
+}
+static void tools_first(char const *q, char const *qs, uint16_t *found, int n)
+{
+    int const ql = (int)strlen(q);
+    char const *k;
+    if(ql < 4 || others_on || strchr(q, ' ')) return;
+    for(int i = 0, e; i < n; i = e) {
+        for(e = i + 1; SCI_ROW(found[i]) && e < n && SCI_ROW(found[e]); ) e++;
+        if(!SCI_ROW(found[i]) || !in_name(row_named(found[i], &k), q)) continue;
+        int at = i;
+        while(at > 0 && like_only(found[at - 1], q, ql, qs)) at--;
+        rows_up(found, at, i, e - i);
+    }
+    for(int i = 1; i < n; i++) {
+        if(found[i] < SCI0 + SCISUB + NSJ || !SCI_ROW(found[i])) continue;
+        char const *l = row_named(found[i], &k);
+        if(!same(l, q, ql) || (l[ql] && l[ql] != ',')) continue;
+        int at = i;
+        while(at > 0 && ((found[at - 1] >= HROW0 && found[at - 1] < SOLVE0 + XS_N) || SCI_ROW(found[at - 1]))) {
+            char const *over = row_named(found[at - 1], &k);
+            if(!over || (same(over, q, ql) && (!SCI_ROW(found[at - 1]) || !over[ql] || over[ql] == ','))) break;
+            at--;
+        }
+        rows_up(found, at, i, 1);
+    }
+}
+
 /* V110SEARCH: HOME's search, ALPHA's keys (the OS's text fields): the letters first (A-LOCK); ALPHA, then
    the keys type what is printed on them (digits, x, the operators: an element's number, x²+y²); ALPHA there
    types one letter; SHIFT ALPHA the letters again */
@@ -4158,7 +4183,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(home) tools_first(q, qs, found, n); }
             else nother = 0;
             if(home && nq > 1 && os_extras && hs_texts() && !others_on) {
                 inside_q = q;
@@ -4601,7 +4626,7 @@ int catalog_solve_pick(void (*behind)(void), int last)
             if(*q || subject_maths()) n = others_row(found, others_apart(q, found, n));    /* V200SUBJ (with no A-level maths taken the whole list is what was asked for) */
             else nother = 0;
             search_log(q, n);
-            for(int i = 0; !*q && i < n; i++) if(found[i] == SOLVE0 + last) sel = i;
+            for(int i = 0; !*q && i < n; i++) if(found[i] == SOLVE0 + last) { sel = i; if(i && i + POP_ROWS <= n && FURTHER(found[i]) && !FURTHER(found[i - 1])) top = i; }     /* CRITSUBJECTSFIX: Further Maths' first is the top row, not under Large Data Set */
             if(back) sel = n - 1;
             fresh = back = false;
             win_new = true;

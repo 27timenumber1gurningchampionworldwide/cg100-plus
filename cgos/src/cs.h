@@ -56,8 +56,9 @@ typedef struct {
     char const *words;          /* OK on a typed row: what to pick from, split by | ("shown\ttyped" types another text than it shows; \x1f is a | to type) */
     char const *xtt, *frac;     /* what the x and the fraction key type in CF_WORD and CF_PROG */
     char const *hint;           /* under the title's right end */
+    char const *list;           /* a shorter name for its row, where the name is too long for the big letters: 18 at most */
 } cs_tool_t;
-typedef struct { char const *name; int n; cs_tool_t const *t; } cs_topic_t;
+typedef struct { char const *name; int n; cs_tool_t const *t; char const *list; } cs_topic_t;
 
 /* What a run function reads: row i as typed, the choice of row i, the lines of the CF_PROG row */
 char const *cs_txt(int i);
@@ -106,6 +107,9 @@ char const *cs_rname(cs_sheet_t const *s, int r);
 char const *cs_cname(cs_sheet_t const *s, int c);
 void cs_sheet_fill(cs_sheet_t const *s, char const *v, int n);      /* "A:B:5/A:C:7"; a grid may begin with its names: "=A:B:C/" or "=A:B|X:Y/"; n < 0: emptied */
 void cs_sheet_text(cs_sheet_t const *s, char *out, int size);
+int cs_sheet_bytes(cs_sheet_t const *s);                    /* all of a table as bytes, for Undo */
+void cs_sheet_save(cs_sheet_t const *s, uint8_t *to);
+void cs_sheet_load(cs_sheet_t const *s, uint8_t const *from);
 void cs_lock(bool on);                                      /* letters without ALPHA, or not */
 bool cs_sheet_edit(cs_sheet_t const *s);                    /* true: HOME */
 char cs_typed_char(int k, int mod, int kind);

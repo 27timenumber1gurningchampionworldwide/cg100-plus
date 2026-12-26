@@ -7,6 +7,7 @@
 #include "os.h"
 #include "eval.h"
 #include "settings.h"
+#include "parts.h"
 #include "board.h"
 #include "subject.h"
 #include "numfmt.h"
@@ -119,6 +120,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_LARGETEXT]  = { "Large Text", NULL, T_TOG },               /* V110FILES */
     [SI_MENUANIM]   = { "Opening Animations", "Off\nSlide\nFade\nZoom\nPush\nCRT", T_LIST },     /* V110MYTHEME, V200ANIM, V200HOMETILE */
     [SI_SELANIM]    = { "Selector Animation", NULL, T_TOG },
+    [SI_MENUNUM]    = { "Menu Numbers", NULL, T_TOG },     /* V200MENUNUM */
     [SI_ANIMSPEED]  = { "Animation Speed", "Fast\nNormal\nRelaxed", T_LIST },
     [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade\nShutter\nDissolve\nGlitch\nRings", T_LIST },
     [SI_STARTANIM]  = { "Start-up", "Your Screen\nCG100+\nFade\nCRT\nYour Own", T_LIST },
@@ -531,7 +533,6 @@ static void ptext(int x, int y, uint16_t c, char const *s)
 
 /* Fraction Result pictures: d/c and a b/c */
 /* Sketch Line: the stroke inside its box, at (4, 3) of the 28 x 17 box */
-/* Badges F to K (past popup.c's 1-9, 0, A-E), as Statistics measured them */
 
 static void stroke_box(int x, int y, int k, bool sel)
 {
@@ -542,18 +543,6 @@ static void stroke_box(int x, int y, int k, bool sel)
             if((stroke_art[k][j] >> (19 - i)) & 1) ppx(x + 4 + i, y + 3 + j, fg);
 }
 
-static void badge_fk_at(int x, int y, int k, bool sel)
-{
-    if(k < 15 || k >= 21 || !set_v[SI_OPTNUM]) return;
-    for(int r = 0; r < 22; r++)
-        for(int i = 0; i < 24; i++) {
-            bool on = (badge_fk[k - 15][r] >> (23 - i)) & 1;
-            if(sel) on = !on;
-            if(on) ppx(x + i, y + r, OS_BLACK);
-            else if(sel) ppx(x + i, y + r, OS_WHITE);
-        }
-}
-
 /* What popup_art draws: the pictures a label cannot hold */
 static uint8_t const *art_items;     /* main list: the item on each row */
 static int art_sub = -1;             /* a sub list: its item */
@@ -562,7 +551,6 @@ static void art(int i, int y, bool sel)
 {
     uint16_t fg = sel ? OS_WHITE : OS_BLACK;
     int num = popup_num_dx();       /* V110KEYS (measured): no badges: the pictures move left with the text */
-    if(i >= 15) badge_fk_at(40, y - 2, i, sel);
     if(art_items) {
         int it = art_items[i];
         if(it == SI_PLOTCOL) popup_swatch(296 + FR_DR / 2, y + FR_DB / 2, popup_colours[set_v[it] % POPUP_COLOURS], fg);
@@ -887,10 +875,11 @@ static srow_t const sys_rows[] = {
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
+    { "Menu Numbers", "System > CG100+", "number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts", W_CG, SP_CG, SI_MENUNUM },   /* V200MENUNUM */
     { "CAS on HOME", "System > CG100+", "cas icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
-#define NPAGE 12
+#define NPAGE 13
     /* System's pages, and the rows on them that had no row of their own here: each is found by its name
        (tests/crithomefixtest.py types them all: a new one goes here too) */
     { PAGE0, "System", "", W_SYS, SP_DISPLAY, -1 },
@@ -905,6 +894,7 @@ static srow_t const sys_rows[] = {
     { "Licence", "Version", "license", W_CG, SP_VERSION, 1 },
     { "Supporters", "Version", "", W_CG, SP_VERSION, 2 },
     { "Exact Maths", "Version", "giac", W_CG, SP_VERSION, 3 },
+    { "Self-test", "Version", "selftest faulty broken diagnostic diagnostics", W_CG, SP_TEST, 0 },   /* V200SELFTEST: here, or TEST lists it over the maths */
     /* Level stays after it: left out of search while the Advanced tube adds nothing (adv_count) */
     { "Level", "System > CG100+", "student advanced university research tube", W_CG, SP_CG, SI_LEVEL },
     /* GIAC2: giac Digits last: listed only in the Advanced tube of a giac build (adv_digits_shown) */
@@ -969,6 +959,13 @@ static void search_rows(void)
    each row's name), and the Geometry row index i is (-1: an app's or System's) */
 static int geo0 = 0x7fff;
 static int geo_at(int i) { return i >= geo0 && i < geo0 + ngeo ? i - geo0 : -1; }
+/* V200SELFTEST: a row whose part isn't installed has no name and no words: nothing finds it */
+static srow_t const *sys_row(int i)
+{
+    static srow_t const none = { "", "", "", W_CG, 0, 0 };
+    srow_t const *r = &sys_rows[i - napp];
+    return r->a == SP_TEST && !PART_THERE(test) ? &none : r;
+}
 static int con_at(int i) { return i >= geo0 + ngeo && i < geo0 + ngeo + NCONIC ? i - geo0 - ngeo : -1; }
 static int con_app(int c) { return c < DYNA0 ? SA_CONIC : c < FIN0 ? SA_DYNA : c < G3D0 ? SA_FIN : SA_3D; }
 static int con_row(int c)
@@ -1002,20 +999,20 @@ char const *settings_search_label(int i)
     search_rows();
     int g = geo_at(i), c = con_at(i);
     if(c >= 0) return defs[conic_rows[c].item].label;
-    return g >= 0 ? defs[geo_rows[g].item].label : i < napp ? defs[app_rows[i].item].label : sys_rows[i - napp].label;
+    return g >= 0 ? defs[geo_rows[g].item].label : i < napp ? defs[app_rows[i].item].label : sys_row(i)->label;
 }
 char const *settings_search_where(int i)
 {
     search_rows();
     if(con_at(i) >= 0) return app_where[con_app(con_at(i))];
-    return geo_at(i) >= 0 ? app_where[SA_GEOM] : i < napp ? app_where[app_rows[i].app] : sys_rows[i - napp].where;
+    return geo_at(i) >= 0 ? app_where[SA_GEOM] : i < napp ? app_where[app_rows[i].app] : sys_row(i)->where;
 }
 char const *settings_search_keys(int i)
 {
     search_rows();
     int g = geo_at(i), c = con_at(i);
     if(c >= 0) return conic_rows[c].keys;
-    if(g < 0 && i >= napp) return sys_rows[i - napp].keys;
+    if(g < 0 && i >= napp) return sys_row(i)->keys;
     int it = g >= 0 ? geo_rows[g].item : app_rows[i].item;
     for(unsigned k = 0; k < sizeof app_keys / sizeof *app_keys; k++)
         if(app_keys[k].item == it) return app_keys[k].keys;

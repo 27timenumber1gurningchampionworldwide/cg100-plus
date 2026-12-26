@@ -615,7 +615,7 @@ static void wv_draw_line(wvline_t const *l, int y, int hx)
     if(l->rule) {                                   /* a dotted rule under the question */
         int ry = L + l->down + 3;
         for(int rx = 0; rx < FR_W - 8; rx += 2)
-            if(ry >= WV_BODY - 2 && ry < FR_H) gint_vram[DWIDTH * (FR_Y + ry) + FR_X + rx] = OS_BLACK;
+            if(ry >= READ_TOP && ry < FR_H) gint_vram[DWIDTH * (FR_Y + ry) + FR_X + rx] = OS_BLACK;
     }
 }
 
@@ -732,6 +732,9 @@ static void as_drawn(expr_t *to, expr_t const *e)
     }
 }
 
+static wvline_t const *wv_rows;
+static int wv_high(int i) { return wv_h(&wv_rows[i]); }
+
 void working_view(expr_t const *q, expr_t *const *work, int nwork)
 {
     char title[64];
@@ -757,56 +760,37 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
         for(int k = L[i].i0; k < L[i].i1; k++) { int u, d; x += wv_item(L[i].e, k, &u, &d); }
         if(x > W) W = x;
     }
-    int view = FR_H - WV_BODY + 3, last = n;          /* (as the drawing loop fits rows) */
-    /* the first line that shows the end */
-    int hsum = 0;
-    while(last > 0 && hsum + wv_h(&L[last - 1]) <= view) hsum += wv_h(&L[--last]);
+    wv_rows = L;
+    read_page_t const pg = { n, WV_BODY, FR_H + 3, wv_high, false };        /* (3: the gap under a line) */
     int top = 0, hx = 0, maxx = W > WV_WIDTH ? W - WV_WIDTH : 0;
     wv_names = os_extras && nwork > 0 ? malloc(nwork * sizeof *wv_names) : NULL;      /* V110DAILY */
     key_wait_release();
     anim_settle(24, FR_H - 1);
     while(1) {
-        if(top > last) top = last;
-        if(top < 0) top = 0;
         os_clear();
         os_status(ev_angle == ANGLE_DEG ? &img_calc_status_deg
                   : ev_angle == ANGLE_GRA ? &img_calc_status_gra : &img_calc_status);
-        os_text(FR_X + WV_LEFT, FR_Y + WV_TOP, OSF_MENU, 0x001f, title);
-        for(int x = WV_LEFT; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + WV_BODY - 3) + FR_X + x] = OS_BLACK;
-        m2_clip(WV_BODY - 1, FR_H - 1);
-        int y = WV_BODY, shown = 0;
-        for(int i = top; i < n; i++, shown++) {
+        if(!top) {
+            os_text(FR_X + WV_LEFT, FR_Y + WV_TOP, OSF_MENU, 0x001f, title);
+            for(int x = WV_LEFT; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + WV_BODY - 3) + FR_X + x] = OS_BLACK;
+        }
+        int const y0 = read_y(&pg, top);
+        int y = y0;
+        m2_clip(y0 - 1, FR_H - 1);
+        for(int i = read_line(&pg, top); i < n; i++) {
             int h = wv_h(&L[i]);
             bool whole = y + h - 3 <= FR_H;
-            if(whole || page_row(y, h, WV_BODY, TO_PAGE)) wv_draw_line(&L[i], y, hx);      /* V200EDGES: the last one cut */
+            if(whole || page_row(y, h, y0, TO_PAGE)) wv_draw_line(&L[i], y, hx);      /* V200EDGES: the last one cut */
             page_row_end();
             if(!whole) break;
             y += h;
         }
         m2_clip(23, BOTTOM);
-        if(last > 0) {                              /* the scrollbar, as the Help page's */
-            int y0 = WV_BODY, y1 = FR_H - 3, track = y1 - y0 + 1, tot = last + shown;
-            int len = track * shown / tot, t0 = y0 + track * top / tot;
-            if(len < 4) len = 4;
-            if(t0 + len - 1 > y1) t0 = y1 - len + 1;
-            int x = FR_X + FR_W - 3;
-            drect(x, FR_Y + t0, x, FR_Y + t0 + len - 1, OS_BLACK);
-            drect(x - 1, FR_Y + t0 + 1, x - 1, FR_Y + t0 + len - 2, OS_BLACK);
-            drect(x + 1, FR_Y + t0 + 1, x + 1, FR_Y + t0 + len - 2, OS_BLACK);
-        }
+        read_bar(&pg, top);
         dupdate();
         if(os_extras && wv_names) { wv_work = work; clip_offer_rows(nwork, nwork - 1, wv_clip_row); }
         int k = key_wait();             /* BAT1: was a 500 ms timer that only waited again */
-        if(k == K_UP) top--;
-        else if(k == K_DOWN) top++;
-        else if(k == K_PGDOWN) { top += shown > 1 ? shown - 1 : 1; page_on(k, top, last + 1); }      /* V200HOLD */
-        else if(k == K_PGUP) {                     /* back a page: the top row becomes the last one shown */
-            if(top > last) top = last;
-            int t = top, h = wv_h(&L[top]);
-            while(t > 0 && h + wv_h(&L[t - 1]) <= view) h += wv_h(&L[--t]);
-            top = t < top ? t : top - 1;
-            page_on(k, top, last + 1);
-        }
+        if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) top = read_key(&pg, k, top);
         else if(k == K_LEFT) { hx -= 24; if(hx < 0) hx = 0; }
         else if(k == K_RIGHT) { hx += 24; if(hx > maxx) hx = maxx; }
         else if(k != K_SHIFT && k != K_ALPHA) break;
@@ -1392,6 +1376,55 @@ void clip_offer_rows(int n, int sel, bool (*row)(int, popitem_t *, expr_t *))
     if(!os_extras) return;
     clip_offer_drop();
     offer_row = row; offer_n = n; offer_sel = sel;
+}
+bool clip_value(char const *s, expr_t *out)
+{
+    /* after its last = or :, else its last word */
+    char const *v = NULL, *base = strstr(s, " in base ");
+    if(s[0] == '(' && s[1] && s[2] == ')' && s[3] == ' ') s += 4;       /* (the letter of a part) */
+    if(base) v = s;
+    for(char const *p = base ? "" : s; *p; p++) {
+        unsigned char u = (unsigned char)*p;
+        if(u == '(') break;                             /* (a second reading: "10001 (17)") */
+        if(u == '=' || u == ':') v = p + 1;
+        if((u == 0xe5 || u == 0xe6) && p[1]) p++;
+    }
+    bool named = v != NULL, digit = false, two = true;
+    if(!v) { v = strrchr(s, ' '); v = v ? v + 1 : s; }
+    while(*v == ' ') v++;
+    char t[72], e[8] = "";
+    int n = 0, m = 0;
+    if(*v == '-' || *v == '\x87') { t[n++] = '\x87'; v++; }
+    int const first = n;
+    for(; n < (int)sizeof t - 1; v++) {
+        if(*v >= '0' && *v <= '9') { digit = true; two &= *v < '2'; }
+        else if(*v >= 'A' && *v <= 'F') two = false;
+        else if(*v == '/' && n > first && v[1] >= '0' && v[1] <= '9') { t[n++] = '\xb9'; two = false; continue; }
+        else if(*v == ' ' && two && n > first && strspn(v + 1, "01") == 4) continue;       /* bits in fours */
+        else if(*v != '.') break;
+        t[n++] = *v;
+    }
+    t[n] = 0;
+    if(n == first || (!digit && !base && !strstr(s, "Hex") && !strstr(s, "hex"))) return false;
+    if(!strncmp(v, "\xa9" "10", 3)) {                    /* x10 to a power: ^-5, or raised digits */
+        v += 3;
+        if(*v == '^') { v++; while(m < 6 && (*v == '-' || (*v >= '0' && *v <= '9'))) e[m++] = *v++; }
+        else while(m < 6 && (unsigned char)*v == 0xe5 && ((unsigned char)v[1] == 0xcc || (unsigned char)(v[1] - 0xc0) < 10)) { e[m++] = (unsigned char)v[1] == 0xcc ? '-' : (char)('0' + (unsigned char)v[1] - 0xc0); v += 2; }
+        if(!m) return false;
+        e[m] = 0;
+    }
+    if(*v && !(named && (*v == ' ' || *v == ',')) && strncmp(v, " (", 2)) return false;       /* (its unit may follow) */
+    if(!out) return true;
+    cursor_t c = { out, 0 };
+    m2_insert_string(&c, t);
+    if(e[0]) {
+        for(char *p = e; *p; p++) if(*p == '-') *p = '\x87';
+        m2_insert_string(&c, "\xa9" "10");
+        m2_insert_template(&c, IT_POW);
+        m2_insert_string(&c, e);
+        m2_right(&c);
+    }
+    return true;
 }
 bool clip_offered(void) { return offer != NULL || offer_row != NULL; }
 void clip_offer_drop(void) { if(offer) m2_free(offer); offer = NULL; offer_row = NULL; }
