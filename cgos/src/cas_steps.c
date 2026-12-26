@@ -543,7 +543,7 @@ void cas_steps_primes(int64_t n)
     int rows = 0;
     for(int64_t p = 2; p * p <= m; p++)
         while(m % p == 0 && m != p) {
-            char t[60];
+            char t[80];
             snprintf(t, sizeof t, "%lld\xbb%lld = %lld", (long long)m, (long long)p, (long long)(m / p));
             m /= p;
             if(rows++ < 24) cas_work_text("", t, NULL, 0);
@@ -658,8 +658,10 @@ static bool partfrac(cx a, int v, cx r)
     }
     return true;
 }
+bool cas_steps_own_identity;
 void cas_steps_partfrac(cx a, int v, cx r)
 {
+    if(cas_steps_own_identity) return;
     int e0 = cas_error, n = cas_work_n();
     if(n && !strcmp(cas_work_label(n - 1), "Then match coefficients")) cas_work_trim(n - 1); else return;
     if(c_type(r) != C_ADD) return;                      /* (it cancelled: one fraction, nothing to match) */

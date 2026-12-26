@@ -4369,7 +4369,7 @@ static bool run_cmd(char const *cmd)
                 if(ang) res_unit = DEG;
                 if(e && l && l[0] && strlen(l) <= 18 && expr_width(e) + 16 * (int)strlen(l) + 30 <= 360) add_row(l, e);
                 else if(e) { if(l && l[0]) add_wrapped(l, true); add_row("", e); }
-                else if(cas_work_txt(i)[0] && (strchr(cas_work_txt(i), 1) || (which == X_SHOW && cas_work_asis(i))) && nrows < MAXR - 1) {
+                else if(cas_work_txt(i)[0] && (strchr(cas_work_txt(i), 1) || (which == X_SHOW && (cas_work_asis(i) || strpbrk(cas_work_txt(i), "\x04\x05\x06")))) && nrows < MAXR - 1) {
                     /* NOV1FIX3: and Show That's lines with values in them (F(pi/2)-F(0)=(...)-(...)) */
                     /* NOV0FIX3: a taught line (Multiply top and bottom by (1-√2√n)/(1-√2√n)) in maths, as the others */
                     if(l && l[0]) add_wrapped(l, true);

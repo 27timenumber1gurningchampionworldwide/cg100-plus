@@ -116,7 +116,7 @@ CASES = [
   ['Quotient rule: u=1, v=sin(θ)', 'du/dθ=0, dv/dθ=cos(θ)', '(1)/(sin(θ))', '(cos(θ))/(sin(θ))', '=-cosec(θ)cot(θ)'],
   ['Calculus: θ in radians', 'Chain rule']),
  ('diff(sin theta squared, theta) typed: power line, no cosec', '1 ' + S('dy') + ' EXE SIN SHIFT 2 RIGHT SQUARE COMMA SHIFT 2 EXE' + W + D(6), False,
-  ['dy/dθ=2(sin(θ))'], ['cosec']),
+  ['Chain rule: u=sin(θ)', 'dy/dθ = dy/du × du/dθ = 2sin(θ)×cos(θ)'], ['cosec']),
  ('Q15 Show That with diff(...) as Start: Shown', Q15ST, False, ['Show That', 'Shown', 'cosec(θ)='], ['ERROR', 'Check each field']),     # NOV3FIX2: the quotient rule's first line
  ('Q15 Show That end: -cosec cot, As required', Q15ST + D(7), False, ['=-cosec(θ)cot(θ)', 'As required'], []),
  ('Show That diff, a wrong Target: Not Equal, the derivative it is', Q15ST.replace(' MINUS ' + S('cosec'), ' ' + S('cosec')) + D(9), False,

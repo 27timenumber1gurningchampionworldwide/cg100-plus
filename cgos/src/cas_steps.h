@@ -18,6 +18,7 @@ void cas_steps_primes(int64_t n);
 void cas_steps_compsq(cx f, int v, cx r);
 void cas_steps_cancel(cx a, cx r);              /* simplify( of a fraction */
 void cas_steps_partfrac(cx a, int v, cx r);
+extern bool cas_steps_own_identity;     /* the caller writes the identity itself (Solve a Question): "Then match coefficients" stays */
 void cas_steps_power(cx a, int v);              /* d/dx of kx^n */
 void cas_steps_term(cx t, int v);               /* d/dx of t = ... */
 void cas_steps_chain(cx a, cx u, int v);        /* y = g(u), dy/du, dy/dx with u put back */
