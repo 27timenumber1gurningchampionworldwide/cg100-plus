@@ -1,5 +1,5 @@
 /* CG100+: chemical formulae for the science forms (sci.h): reading them, Mr with AQA's relative atomic masses
-   (the periodic table of the 7405 Data Booklet, 1 decimal place). */
+   (the periodic table of the 7405 Data Booklet, 1 decimal place); another board's that differ: the subject's .ar. */
 #include "sci.h"
 #include <math.h>
 #include <stdio.h>
@@ -21,7 +21,8 @@ static struct { char s[3]; uint16_t a; } const el[] = {
     { "Pu", 2440 }, { "Am", 2430 },
 };
 #define NEL (int)(sizeof el / sizeof *el)
-double sci_ar(int z) { return z > 0 && z < NEL ? el[z].a / 10.0 : NAN; }
+static int ar10(int z) { int const a = sci_ar_other(z); return a ? a : el[z].a; }
+double sci_ar(int z) { return z > 0 && z < NEL ? ar10(z) / 10.0 : NAN; }
 char const *sci_el(int z) { return z > 0 && z < NEL ? el[z].s : ""; }
 
 static int find_el(char const *s, int n)
@@ -95,7 +96,7 @@ bool sci_formula(char const *s, sci_mol_t *m)
 double sci_mr(sci_mol_t const *m)
 {
     double t = 0;
-    for(int i = 0; i < m->nel; i++) t += m->n[i] * el[m->z[i]].a;
+    for(int i = 0; i < m->nel; i++) t += m->n[i] * ar10(m->z[i]);
     return t / 10;
 }
 void sci_mr_sum(sci_mol_t const *m, char *out, int size)
@@ -103,8 +104,8 @@ void sci_mr_sum(sci_mol_t const *m, char *out, int size)
     int o = 0;
     out[0] = 0;
     for(int i = 0; i < m->nel && o < size - 20; i++) {
-        if(m->n[i] == 1) o += snprintf(out + o, size - o, "%s%.1f", i ? "+" : "", el[m->z[i]].a / 10.0);
-        else o += snprintf(out + o, size - o, "%s%.0f\xa9%.1f", i ? "+" : "", m->n[i], el[m->z[i]].a / 10.0);
+        if(m->n[i] == 1) o += snprintf(out + o, size - o, "%s%.1f", i ? "+" : "", ar10(m->z[i]) / 10.0);
+        else o += snprintf(out + o, size - o, "%s%.0f\xa9%.1f", i ? "+" : "", m->n[i], ar10(m->z[i]) / 10.0);
     }
 }
 

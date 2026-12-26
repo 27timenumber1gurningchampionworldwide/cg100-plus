@@ -10,6 +10,12 @@
 #include <string.h>
 
 #define N_(x) (int)(sizeof x / sizeof *x)
+/* The data sheet (sci.h, HOW TO ADD A BOARD). First value: AQA's Data Booklet (7405) and the values its papers print; a board that has another gets
+   a line of its own under it, with the sheet and the page. Its Ar: .ar, only the elements that differ (sci_mr.c has AQA's) */
+enum { K_R = 1, K_L, K_VM, K_KW, K_SHC, K_h, K_c };
+static sci_const_t const consts[] = {
+    { K_R, 0, 8.31 }, { K_L, 0, 6.022e23 }, { K_VM, 0, 24 },               /* (dm3 of a gas at room temperature) */
+    { K_KW, 0, 1e-14 }, { K_SHC, 0, 4.18 }, { K_h, 0, 6.63e-34 }, { K_c, 0, 3e8 }, { 0 } };
 #define RATIO SF_EXACT | SF_POS | SF_ASK      /* a number of the question's equation */
 #define IONS SF_DEF | SF_EXACT | SF_POS       /* H+ in an acid: starts at 1, and the result says so */
 #define H_ "[H\xe5\xcb]"
@@ -42,7 +48,7 @@ static sci_field_t const moles_f[] = {
     { 'V', "Volume of solution", "V", SU_VOL, SF_POS },
     { 'g', "Conc. in g dm" S_3, "conc.", SU_GDM, SF_POS },
     { 'P', "Number of particles", "N", NULL, SF_POS },
-    { 'L', "Avogadro constant", "L", U_L, SF_DEF | SF_EXACT | SF_POS, .def = 6.022e23, .lo = 6e23, .hi = 6.1e23 },
+    { 'L', "Avogadro constant", "L", U_L, SF_DEF | SF_EXACT | SF_POS, .k = K_L, .lo = 6e23, .hi = 6.1e23 },
     { 'i', "Such ions in 1 formula", "ions", NULL, SF_EXACT | SF_POS | SF_IN, .ph = "(if asked)" },
     { 'I', "Moles of the ion", "n(ion)", SU_MOL, SF_POS },
     { 'J', "Conc. of the ion", "c(ion)", SU_CONC, SF_POS },
@@ -64,7 +70,7 @@ static sci_field_t const gas_f[] = {
     { 'n', "Moles of gas", "n", SU_MOL, SF_POS },
     { 'm', "Mass of gas", "m", SU_MASS, SF_POS },
     { 'M', "Mr of gas", "Mr", NULL, SF_POS | SF_MR },
-    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .def = 8.31, .lo = 8, .hi = 9 },
+    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
     { 'X', "Another substance", NULL, NULL, 0, .opts = "No|Yes: by the equation" },
     { 'a', "Gas in equation", "gas", NULL, RATIO, .ph = "(1, 2, 3...)", .when = 'X', .on = 2 },
     { 'b', "Other in equation", "other", NULL, RATIO, .ph = "(1, 2, 3...)", .when = 'X', .on = 2 },
@@ -77,7 +83,7 @@ static char const *const gas_e[] = { "X1:q=r/S", "X1:n=q*a/b", "n=m/M", "n=p*V/(
 static sci_field_t const gas24_f[] = {
     { 'V', "Volume of gas", "V", SU_VOL, SF_POS, 1, .lo = 1e-4, .hi = 100 },
     { 'n', "Moles of gas", "n", SU_MOL, SF_POS },
-    { 'Q', "Volume of 1 mol", "molar volume", U_GAS24, SF_DEF | SF_EXACT | SF_POS, .def = 24, .lo = 10, .hi = 100 },
+    { 'Q', "Volume of 1 mol", "molar volume", U_GAS24, SF_DEF | SF_EXACT | SF_POS, .k = K_VM, .lo = 10, .hi = 100 },
     { 'm', "Mass of gas", "m", SU_MASS, SF_POS },
     { 'M', "Mr of gas", "Mr", NULL, SF_POS | SF_MR },
 };
@@ -1049,7 +1055,7 @@ static sci_field_t const tof_f[] = {
     { 't', "Time of flight", "t", SU_TIME, SF_POS, .lo = 1e-8, .hi = 1e-2 },
     { 'v', "Speed", "v", SU_SPEED, SF_POS | SF_STEP },
     { 'm', "Mass of one ion", "m", SU_KG, SF_POS | SF_STEP },
-    { 'L', "Avogadro constant", "L", U_L, SF_DEF | SF_EXACT | SF_POS, .def = 6.022e23, .lo = 6e23, .hi = 6.1e23 },
+    { 'L', "Avogadro constant", "L", U_L, SF_DEF | SF_EXACT | SF_POS, .k = K_L, .lo = 6e23, .hi = 6.1e23 },
 };
 static char const *const tof_e[] = { "m=M/(1000*L)", "v=d/t", "E=m*v^2/2", 0 };
 
@@ -1086,7 +1092,7 @@ static sci_field_t const cal_f[] = {
     { 'm', "Mass heated", "m", SU_MASS, SF_POS, .when = 'X', .on = 1 },
     { 'V', "or its volume", "V", SU_VOLCM, SF_POS | SF_IN, .when = 'X', .on = 1 },
     { 'D', "Its density", "density", SU_DENS, SF_DEF | SF_EXACT | SF_POS, .def = 1, .when = 'X', .on = 1 },
-    { 'c', "Specific heat capacity", "c", U_C, SF_DEF | SF_EXACT | SF_POS, .def = 4.18, .when = 'X', .on = 1, .lo = 0.1, .hi = 50 },
+    { 'c', "Specific heat capacity", "c", U_C, SF_DEF | SF_EXACT | SF_POS, .k = K_SHC, .when = 'X', .on = 1, .lo = 0.1, .hi = 50 },
     { 'C', "Heat capacity", "C", U_CAL, SF_POS, .when = 'X', .on = 2 },
     { 'S', "Temperature at start", "start", U_DEG, SF_IN, .when = 'X', .on = 3, .lo = -100, .hi = 200 },
     { 'E', "Temperature at end", "end", U_DEG, SF_IN, .when = 'X', .on = 3, .lo = -100, .hi = 200 },
@@ -1535,7 +1541,7 @@ static sci_field_t const arr_f[] = {
     { 'L', "or ln A", "ln A", NULL, SF_IN },
     { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
     { 'T', "Temperature", "T", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
-    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .def = 8.31, .lo = 8, .hi = 9 },
+    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
 static char const *const arr_e[] = { "k=exp(l)", "A=exp(L)", "k=A*exp(-E/(R*T))", 0 };
 
@@ -1545,7 +1551,7 @@ static sci_field_t const arr2_f[] = {
     { 'l', "k at temperature 2", "k\xe5\xd2", NULL, SF_POS },
     { 'U', "Temperature 2", "T\xe5\xd2", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
     { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
-    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .def = 8.31, .lo = 8, .hi = 9 },
+    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
 static char const *const arr2_e[] = { "ln(k/l)=E/R*(1/U-1/T)", 0 };
 static bool arr_two(void)
@@ -1565,14 +1571,14 @@ static sci_field_t const lnk_f[] = {
     { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
     { 'C', "Intercept (ln A)", "ln A", NULL, 0 },
     { 'A', "Arrhenius constant A", "A", U_K, SF_POS },
-    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .def = 8.31, .lo = 8, .hi = 9 },
+    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
 static char const *const lnk_e[] = { "X0:M=-E/R", "X1:G=(v-y)/(u-x)", "X1:G=-E/R", "X1:C=y-G*x", "A=exp(C)", 0 };
 
 static sci_grid_t const lnt_g = { 8, 2, { "T / K", "k" }, "nn" };
 static sci_field_t const lnt_f[] = {
     { 'X', "Second column is", NULL, NULL, 0, .opts = "k|ln k" },
-    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .def = 8.31, .lo = 8, .hi = 9 },
+    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
 static double lx[8], ly[8], lm, lc;
 static int lnn;
@@ -2254,7 +2260,7 @@ static bool oxidation(void)
 //--- Acids and bases (3.1.12) --------------------------------------------------------------------------------------
 
 #define PH_F(s) { s, "pH", "pH", NULL, SF_DP2, .lo = -1.5, .hi = 15.5 }
-#define KW_F { 'W', "Kw", "Kw", U_KW, SF_DEF | SF_EXACT | SF_POS, .def = 1e-14, .lo = 1e-17, .hi = 1e-11 }
+#define KW_F { 'W', "Kw", "Kw", U_KW, SF_DEF | SF_EXACT | SF_POS, .k = K_KW, .lo = 1e-17, .hi = 1e-11 }
 
 static sci_field_t const ph_f[] = {
     PH_F('P'),
@@ -2279,7 +2285,7 @@ static bool pure_water(void)
 }
 
 /* the row's own value, with nobody's mind on the temperature */
-static void kw_check(void) { if(sci_has('W') && sci_v('W') == 1e-14 && !sci_sf('W')) sci_check("Kw taken: 1.00" S_X "10\xe5\xcc\xe5\xc1\xe5\xc4, right at 25 \x9c" "C"); }
+static void kw_check(void) { if(sci_has('W') && sci_v('W') == sci_k(K_KW) && !sci_sf('W')) sci_check("Kw taken: 1.00" S_X "10\xe5\xcc\xe5\xc1\xe5\xc4, right at 25 \x9c" "C"); }
 /* under 10^-6 mol dm-3 the water's own ions count: these forms would say an acid of pH 8 */
 static bool strong_ph(void)
 {
@@ -2574,9 +2580,9 @@ static sci_field_t const colour_f[] = {
     { 'f', "Frequency", "f", SU_HZ, SF_POS, .lo = 1e12, .hi = 1e17 },
     { 'w', "Wavelength", "wavelength", U_NM, SF_POS, 1, .lo = 1e-8, .hi = 1e-4 },
     { 'M', "Energy for 1 mol", "E(1 mol)", SU_KJMOL, SF_POS, .ph = "(optional)", .lo = 1, .hi = 1e5 },
-    { 'h', "Planck constant h", "h", U_H, SF_DEF | SF_EXACT | SF_POS, .def = 6.63e-34, .lo = 6e-34, .hi = 7e-34 },
-    { 'c', "Speed of light c", "c", SU_SPEED, SF_DEF | SF_EXACT | SF_POS, .def = 3e8, .lo = 2.9e8, .hi = 3.1e8 },
-    { 'L', "Avogadro constant", "L", U_L, SF_DEF | SF_EXACT | SF_POS, .def = 6.022e23, .lo = 6e23, .hi = 6.1e23 },
+    { 'h', "Planck constant h", "h", U_H, SF_DEF | SF_EXACT | SF_POS, .k = K_h, .lo = 6e-34, .hi = 7e-34 },
+    { 'c', "Speed of light c", "c", SU_SPEED, SF_DEF | SF_EXACT | SF_POS, .k = K_c, .lo = 2.9e8, .hi = 3.1e8 },
+    { 'L', "Avogadro constant", "L", U_L, SF_DEF | SF_EXACT | SF_POS, .k = K_L, .lo = 6e23, .hi = 6.1e23 },
 };
 static char const *const colour_e[] = { "f=c/w", "E=h*f", "M=E*L/1000", 0 };
 
@@ -2754,5 +2760,5 @@ static sci_group_t const groups[] = {
     SCI_GROUP("Amount of Substance", amount, .list = "Moles and Amounts"), SCI_GROUP("Atomic Structure", atomic), SCI_GROUP("Energetics", energ), SCI_GROUP("Kinetics", kinet),
     SCI_GROUP("Equilibria", equil), SCI_GROUP("Acids and Bases", acids), SCI_GROUP("Redox and Cells", redox), SCI_GROUP("Analysis", analys),
 };
-sci_subject_t const sci_chem = { "Chemistry", groups, N_(groups) };
+sci_subject_t const sci_chem = { "Chemistry", groups, N_(groups), .k = consts };
 SCI_KEEP(sci_chem);
