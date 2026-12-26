@@ -665,6 +665,7 @@ static void cache_put(uint16_t c, uint16_t v) { cache[CHASH(c) & cmask[0]] = (ui
    else its mapping depended on, so only the rows that changed are mapped again */
 static uint32_t row_sum[DHEIGHT], row_ctx[DHEIGHT];
 static bool row_ok[DHEIGHT];
+static bool row_tag[DHEIGHT];           /* V103PERF: ... and there was some of the screen behind a popup in it */
 
 void theme_dirty(int y0, int y1)
 {
@@ -1476,10 +1477,38 @@ static inline __attribute__((always_inline)) uint16_t dim_of(uint16_t v)
     return (uint16_t)((dtab[v >> 11] << 11) | (dtab[32 + ((v >> 5) & 63)] << 5) | dtab[96 + (v & 31)]);
 }
 
+static inline __attribute__((always_inline)) bool dim_pair(uint32_t w) { return behind_px(w >> 16) || behind_px(w & 0xffff); }
+
 static uint16_t const *ptr_p1(uint16_t const *row);
 static uint16_t const *row_p1(int y);
 static uint32_t sum_row(uint16_t const *row);
 static uint32_t row_context(int y);
+static int dspn;                        /* find_behind: the stretches behind a popup in the row theme_row did last */
+/* V103PERF: a row of the screen darkened into behind's, four pixels a turn, and its tags into VRAM's; true: behind's changed. The pairs a
+   letter or a grid has are kept: each is reckoned once, not at every stroke */
+typedef uint32_t __attribute__((may_alias)) u32p;
+typedef struct { uint32_t last, val, kept[32][2]; } dimmer_t;
+__attribute__((optimize("O2"), noinline))
+static uint32_t dim_other(dimmer_t *t, uint32_t w)
+{
+    uint32_t *q = t->kept[(w ^ w >> 6 ^ w >> 21) & 31];
+    if(q[0] != w) { q[0] = w; q[1] = (uint32_t)dim_of(w >> 16) << 16 | dim_of(w & 0xffff); }
+    return q[1];
+}
+__attribute__((optimize("O2"), noinline))
+static bool dim_row(dimmer_t *t, u32p const *m, u32p *b, u32p *d, int n)
+{
+    uint32_t const tag = (uint32_t)TH_T_DIM << 16 | TH_T_DIM;
+    uint32_t last = t->last, val = t->val, diff = 0, w;
+    for(; n > 0; n--, m += 2, b += 2, d += 2) {
+        if((w = m[0]) != last) { last = w; val = dim_other(t, w); }
+        diff |= b[0] ^ val; b[0] = val; d[0] = tag;
+        if((w = m[1]) != last) { last = w; val = dim_other(t, w); }
+        diff |= b[1] ^ val; b[1] = val; d[1] = tag;
+    }
+    t->last = last; t->val = val;
+    return diff != 0;
+}
 #ifdef M2_HOST
 static void casio_row(uint16_t const *s, int y)
 {
@@ -1492,7 +1521,6 @@ static void casio_row(uint16_t const *s, int y)
 __attribute__((optimize("O2")))
 void theme_popup_dim(void)
 {
-    typedef uint32_t __attribute__((may_alias)) two_t;
     int nsel;
     frame_bars(&nsel);          /* the lit rows drawn and not shown yet, and the bars they are told from */
     find_lit(NULL, NULL);
@@ -1517,33 +1545,28 @@ void theme_popup_dim(void)
     bool dots = dtab_style == BM_CASIO;
     uint16_t line[DWIDTH] __attribute__((aligned(4)));
     uint16_t lv = 0, ld = dim_of(0);    /* (the last colour dimmed: most of a row is one) */
-    uint32_t last = 0, val = (uint32_t)ld << 16 | ld;
+    dimmer_t dimmer;
+    dimmer.last = 0;
+    dimmer.val = (uint32_t)ld << 16 | ld;
+    for(int i = 0; i < 32; i++) { dimmer.kept[i][0] = 0; dimmer.kept[i][1] = dimmer.val; }
     for(int y = FR_Y + 24; y < FR_Y + FR_H; y++) {
         uint16_t const *s = row_p1(y), *m = line;
         uint16_t *row = gint_vram + DWIDTH * y, *b = behind + DWIDTH * y;
-        if(last_fb && row_ok[y] && row_sum[y] == sum_row(s) && row_ctx[y] == row_context(y)) m = ptr_p1(last_fb + DWIDTH * y);
-        else theme_row(line, s, 0, DWIDTH, y);
-        bool ch = false, over = dots;
-        two_t const *s2 = (two_t const *)(s + FR_X);
-        uint32_t lw = 0;
-        for(int n = FR_W >> 1; !over && n > 0; n--) {
-            uint32_t w = *s2++;
-            if(w != lw) { lw = w; over = behind_px(w >> 16) || behind_px(w & 0xffff); }
-        }
+        bool over = dots;
+        if(last_fb && row_ok[y] && row_sum[y] == sum_row(s) && row_ctx[y] == row_context(y)) { m = ptr_p1(last_fb + DWIDTH * y); over |= row_tag[y]; }
+        else { theme_row(line, s, 0, DWIDTH, y); over |= dspn > 0; }
+        bool ch = false;
+        if(!over && rawn) for(int x = FR_X; x < FR_X + FR_W && !over; x++) over = behind_px(s[x]);     /* (a photo's own pixels are not looked at by theme_row) */
+#ifdef M2_HOST
+        bool seen = dots;
+        for(int x = FR_X; x < FR_X + FR_W; x++) seen |= behind_px(s[x]);
+        if(seen != over) { extern void abort(void); abort(); }
+#endif
 #ifdef M2_HOST
         casio_row(s, y);
 #endif
-        if(!over) {                     /* no popup behind this one: two pixels at a time */
-            two_t const *m2 = (two_t const *)(m + FR_X);
-            two_t *b2 = (two_t *)(b + FR_X), *d = (two_t *)(row + FR_X), diff = 0;
-            for(int n = FR_W >> 1; n > 0; n--) {
-                uint32_t w = *m2++;
-                if(w != last) { last = w; val = (uint32_t)dim_of(w >> 16) << 16 | dim_of(w & 0xffff); }
-                diff |= *b2 ^ val;
-                *b2++ = val;
-                *d++ = (uint32_t)TH_T_DIM << 16 | TH_T_DIM;
-            }
-            if(diff) row_ok[y] = false;
+        if(!over) {                     /* no popup behind this one */
+            if(dim_row(&dimmer, (u32p const *)(m + FR_X), (u32p *)(b + FR_X), (u32p *)(row + FR_X), FR_W >> 2)) row_ok[y] = false;
             continue;
         }
         over = false;
@@ -1916,21 +1939,45 @@ TH_INL bool greyish(uint16_t c)
 /* V200DIM: the stretches of the row s that are behind a popup */
 #define DSP_MAX 16
 static int16_t dsp[DSP_MAX][2];
-static int dspn;
-__attribute__((optimize("O2")))
+static bool dsp_twice[DSP_MAX];             /* V103PERF: one of them is behind two; false: the stretch is behind's own row, copied */
+__attribute__((optimize("O2"), noinline))
 static void find_behind(uint16_t const *s, int a, int b)
 {
+    uint32_t const tag = (uint32_t)TH_T_DIM << 16 | TH_T_DIM;
+    bool const wide = !((uintptr_t)s & 3);
     dspn = 0;
     for(int i = a; i < b; ) {
+        if(wide && !(i & 1)) {                  /* (the panel: a pair like the one before, or one with no tag in it) */
+            u32a const *q = (u32a const *)(s + i), *end = (u32a const *)(s + (b & ~1));
+            uint32_t w, lw = ~*q;
+            while(q < end) {
+                if((w = *q) != lw) { if(dim_pair(w)) break; lw = w; }
+                else while(end - q > 4 && q[1] == lw && q[2] == lw && q[3] == lw && q[4] == lw) q += 4;
+                q++;
+            }
+            i = (int)((uint16_t const *)q - s);
+            if(i >= b) break;
+        }
         if(!behind_px(s[i])) { i++; continue; }
-        int e = i + 1;
-        while(e < b && behind_px(s[e])) e++;
-        if(dspn == DSP_MAX) { dsp[DSP_MAX - 1][1] = (int16_t)b; return; }     /* (behind_row looks at each pixel) */
-        dsp[dspn][0] = (int16_t)i; dsp[dspn][1] = (int16_t)e; dspn++;
+        bool twice = false;
+        int e = i;
+        do {
+            if(wide && !(e & 1)) {              /* (nearly all of a stretch: eight at a time) */
+                u32a const *q = (u32a const *)(s + e), *q0 = q, *end = (u32a const *)(s + (b & ~1));
+                while(end - q >= 4 && q[0] == tag && q[1] == tag && q[2] == tag && q[3] == tag) q += 4;
+                while(q < end && *q == tag) q++;
+                e += (int)(q - q0) * 2;
+                if(e >= b || !behind_px(s[e])) break;
+            }
+            twice |= s[e] == TH_T_DIM2;
+            e++;
+        } while(e < b && behind_px(s[e]));
+        if(dspn == DSP_MAX) { dsp[DSP_MAX - 1][1] = (int16_t)b; dsp_twice[DSP_MAX - 1] = true; return; }     /* (behind_row looks at each pixel) */
+        dsp[dspn][0] = (int16_t)i; dsp[dspn][1] = (int16_t)e; dsp_twice[dspn] = twice; dspn++;
         i = e;
     }
 }
-__attribute__((optimize("O2")))
+__attribute__((optimize("O2"), noinline))
 static void behind_row(uint16_t *dst, uint16_t const *src, int x0, int y)
 {
     if(!behind) {
@@ -1941,19 +1988,21 @@ static void behind_row(uint16_t *dst, uint16_t const *src, int x0, int y)
     uint16_t const *b = behind + DWIDTH * y + x0;
     uint16_t lv = 0, ld = dim_of(0);
     bool dots = dtab_style == BM_CASIO;         /* (dots on dots are the same dots) */
-    for(int k = 0; k < dspn; k++)
+    for(int k = 0; k < dspn; k++) {
+        if(!dsp_twice[k]) { memcpy(dst + dsp[k][0], b + dsp[k][0], (dsp[k][1] - dsp[k][0]) * 2); continue; }
         for(int i = dsp[k][0]; i < dsp[k][1]; i++) {
             uint16_t v = b[i], c = src[i];
             if(c == TH_T_DIM2 && !dots) { if(v != lv) { lv = v; ld = dim_of(v); } v = ld; }
             else if(!behind_px(c)) continue;
             dst[i] = v;
         }
+    }
 }
 
 /* One stretch of a row on one surface (bar: 0 the page, 1 a bar, TH_ON_TAB the
    active tab): each colour through the cache; two equal pixels in a row
    (most of a frame) are one 32-bit read and one write */
-__attribute__((optimize("O2")))
+__attribute__((optimize("O2"), noinline))         /* (V103PERF: by itself it has the registers its loop needs) */
 static void map_span(uint16_t *dst, uint16_t const *src, int i, int e, int bar, bool wide, bool lit)
 {
     uint16_t last = (uint16_t)~src[i], val = 0;
@@ -1961,10 +2010,16 @@ static void map_span(uint16_t *dst, uint16_t const *src, int i, int e, int bar, 
     int on = bar;
     while(i < e) {
         if(wide && !(i & 1) && i + 1 < e && *(u32a const *)(src + i) == last2) {
-            /* a run of pairs: one compare and one write each */
+            /* a run of pairs: one compare and one write each (V103PERF: four pairs a turn while there are) */
+            u32a const *q = (u32a const *)(src + i), *q4 = (u32a const *)(src + e) - 4;
+            u32a *d = (u32a *)(dst + i);
+            while(q <= q4 && q[1] == last2 && q[2] == last2 && q[3] == last2 && q[0] == last2) {
+                d[0] = val2; d[1] = val2; d[2] = val2; d[3] = val2;
+                q += 4; d += 4;
+            }
+            i = (int)((uint16_t const *)q - src);
             int e2 = e - 1;
-            do { *(u32a *)(dst + i) = val2; i += 2; }
-            while(i < e2 && *(u32a const *)(src + i) == last2);
+            while(i < e2 && *q == last2) { *d++ = val2; q++; i += 2; }
             continue;
         }
         uint16_t c = src[i];
@@ -2243,7 +2298,7 @@ int theme_present(uint16_t *fb)
         uint32_t cx = row_context(y);
         if(!dirty[y] && row_ctx[y] == cx) continue;
         theme_row(fb + DWIDTH * y, row_p1(y), 0, DWIDTH, y);
-        row_sum[y] = sm[y]; row_ctx[y] = cx; row_ok[y] = true;
+        row_sum[y] = sm[y]; row_ctx[y] = cx; row_ok[y] = true; row_tag[y] = dspn > 0;
         n++;
     }
     return n;
@@ -2276,7 +2331,7 @@ void theme_present_in(uint16_t *fb, int y0, int y1, int x0, int x1)
         uint32_t cx = row_context(y);
         bool whole = !row_ok[y] || row_ctx[y] != cx;
         if(!whole && !dirty[y] && !tagged[y]) continue;
-        if(whole) theme_row(fb + DWIDTH * y, row_p1(y), 0, DWIDTH, y);
+        if(whole) { theme_row(fb + DWIDTH * y, row_p1(y), 0, DWIDTH, y); row_tag[y] = dspn > 0; }
         else theme_row(fb + DWIDTH * y + x0, row_p1(y) + x0, x0, x1 - x0 + 1, y);
         row_sum[y] = tagged[y] || !row_ok[y] ? sum_row(row_p1(y)) : sm[y];
         row_ctx[y] = cx; row_ok[y] = true;

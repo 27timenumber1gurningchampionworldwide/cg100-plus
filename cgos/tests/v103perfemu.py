@@ -245,6 +245,7 @@ def bar_gone():
 
 
 TIMES = os.path.join(HERE, 'v103perftest.txt')
+DARKKEYS = ['Calculate menus', 'Statistics', 'Graph']              # (... and of SCREENS: a popup darkens what is behind it)
 DARK = ['HOME', 'Graph', 'Periodic Table', 'Statistics']         # (of HELD: a theme's own cost)
 
 
@@ -255,7 +256,7 @@ def measured():
     state('still', screen='Question list')
     r = {}
     with ThreadPoolExecutor(8) as ex:
-        a = [('%s | %s' % ('key', s), ex.submit(keys, s)) for s in SCREENS]
+        a = [('%s | %s' % ('key', s), ex.submit(keys, s)) for s in SCREENS] + [('%s | %s' % ('dark key', s), ex.submit(keys, s, 'dark')) for s in DARKKEYS]
         b = [('%s | %s' % (t, s), ex.submit(held, s, t)) for t, l in (('still', HELD), ('dark', DARK)) for s in l]
         for n, f in a:
             for i, d in enumerate(f.result()):              # (without the cursor's blinks, every half second after the key)
