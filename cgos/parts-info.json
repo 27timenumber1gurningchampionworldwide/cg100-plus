@@ -140,6 +140,13 @@
    "default": true,
    "required": false,
    "needs": []
+  },
+  "CGSHOW.CGP": {
+   "title": "Show Me",
+   "about": "HOME's search, and TOOLS in Solve a Question: the calculator presses the keys of an example itself, then it is your turn",
+   "default": true,
+   "required": false,
+   "needs": []
   }
  },
  "in_place": {

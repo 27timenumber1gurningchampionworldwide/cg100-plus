@@ -135,6 +135,9 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
+- v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other
+  countries, French, Full Screen and a theme; the words that find it; pause, steps, speed, Your Turn and its hints; the user's files. The second on the
+  emulated calculator (a minute): every lesson's last screen is the simulator's, AC at 12 places, batteries out, a cable, the files byte for byte the same
 - v200countrytest.py (V200COUNTRY): System > Country. Every case in the private references `ref/v200country/cases.txt`
   ("us|keys": HOME, the Catalog and its lists, the Country page and switching) is compared with the real OS's frame in
   that country (skipped without them); then the setting (an older CG100P.CFG stays on United Kingdom, a new one takes the

@@ -42,6 +42,8 @@
 #include "country.h"         /* V200COUNTRY: the lists' order */
 #include "cs.h"              /* Computer Science */
 #include "sci.h"             /* Database's sciences */
+#include "parts.h"
+#include "showme.h"          /* V210SHOW */
 #include <string.h>
 #include <ctype.h>
 
@@ -1380,6 +1382,8 @@ static bool screens_tables;                 /* (maths_board()->tables, set where
 #define INSIDE 0xC3FF                       /* V200NOTEFIND: "Search my files for ...": the words inside them */
 #define OTHERS 0xC3FE                       /* V200SUBJ: "Other subjects (12)": what the search found of subjects not taken */
 #define ADDIN0 0xC400                       /* + an add-in on HOME */
+#define SHOW0 0xC420                        /* V210SHOW: + a lesson of Show Me; + SHOW_ALL: their list */
+#define SHOW_ALL 63
 #define NHOMEFILES 400
 #define HOME_FOUND (256 + 119 + HS_NCONST + NHOMEFILES + 16 + XS_N)
 bool catalog_home;                          /* set by calc_search: the search is HOME's */
@@ -3408,7 +3412,7 @@ static char const *lang_row(int item, char const *t)
     char const *gap = strstr(t, "  "), *r;
     while(gap && gap[2] == ' ') gap++;      /* ("Mat " and its name) */
     size_t n = gap ? (size_t)(gap - t) : strlen(t), k = n;
-    bool cmd = item < HROW0, own = item >= FILE0 && item < ADDIN0 + 16 && item != INSIDE;      /* (OTHERS too: it is in the language already) */
+    bool cmd = item < HROW0, own = item >= FILE0 && item <= SHOW0 + SHOW_ALL && item != INSIDE;      /* (OTHERS and a lesson too: it is in the language already) */
     if(n >= sizeof a) return t;
     if(item >= ELEM0 && item < ELEM0 + 119) { char const *b = strstr(t, " ("); if(b && b < t + n) k = (size_t)(b - t); }
     memcpy(a, t, k); a[k] = 0;
@@ -3460,6 +3464,8 @@ static void home_label(int item, char *t, int size, int room)
         return;
     }
     if(item == OTHERS) { snprintf(t, size, "%s (%d)", TR("Other subjects"), nother); return; }
+    if(item == SHOW0 + SHOW_ALL) { snprintf(t, size, "%s", TR("Show Me")); return; }
+    if(item >= SHOW0 && item < SHOW0 + SHOW_ALL) { snprintf(t, size, "%s: %s", TR("Show Me"), TR(PART_KEPT(show_lessons)->text[2 * (item - SHOW0)])); return; }
     if(item >= SCI0 && item < HROW0) { snprintf(t, size, "%s", sci_name(item >= SCI0 + SCISUB ? item - SCI0 - SCISUB + sci_count() : item - SCI0, NULL)); return; }     /* (too wide: search_text) */
     else if(e >= 0 && e < 119) snprintf(t, size, "%s (%s, %d)  Periodic Table", hs_elem_name(e), hs_elem_sym(e), e);
     else {
@@ -3915,6 +3921,30 @@ static bool others_list(char const *q, bool on)
     return true;
 }
 
+/* V210SHOW: a lesson of Show Me, second on the list, when one of its phrases has been typed (whole, or past its first word: "binomial pr");
+   SHOW ME and LESSON alone: all of them, one row. Nothing else brings one up */
+static int show_rows(char const *q, uint16_t *found, int n)
+{
+    int const ql = (int)strlen(q);
+    bool const asked = !strncmp(q, "show me ", 8) && q[8];
+    if(ql < 4 || !PART_THERE(show)) return n;
+    int row = !strcmp(q, "show me") || !strcmp(q, "lesson") || !strcmp(q, "lessons") ? SHOW_ALL : -1;
+    part_kept_t const *k = PART_KEPT(show_lessons);
+    char const *w = asked ? q + 8 : q;
+    for(int i = 0; i < k->n && row < 0; i++)
+        for(char const *p = k->text[2 * i + 1]; *p && row < 0; ) {
+            size_t len = strcspn(p, ","), l = strlen(w);
+            if(l <= len && !strncmp(p, w, l) && (l == len || asked || strchr(w, ' '))) row = i;
+            p += len;
+            p += strspn(p, ", ");
+        }
+    if(row < 0) return n;
+    int const at = n && !asked && row != SHOW_ALL;
+    memmove(found + at + 1, found + at, (size_t)(n - at) * sizeof *found);
+    found[at] = (uint16_t)(SHOW0 + row);
+    return n + 1;
+}
+
 static char const *row_named(int it, char const **keys);
 /* CRITSUBJECTSFIX: one word, and a subject's tool named so (RESISTOR: Resistors Together) under rows that only have a word like it among their key
    words (deforce(): resistance): the subjects' rows go over those together. Computer Science's whose name is the word itself (BINARY: Binary, Denary,
@@ -4046,6 +4076,7 @@ static int home_pick(int picked, cursor_t *c)
     else if(picked >= ELEM0 && picked < ELEM0 + 119) return hs_open_elem(picked - ELEM0);
     else if(picked >= CONST0 && picked < CONST0 + HS_NCONST) return hs_open_const(picked - CONST0);
     else if(picked == INSIDE) return hs_find_files(inside_q);
+    else if(picked >= SHOW0 && picked <= SHOW0 + SHOW_ALL) home = picked == SHOW0 + SHOW_ALL ? show_list() : show_page(picked - SHOW0);
     else if(picked >= FILE0 && picked < FILE0 + NHOMEFILES) return hs_open_file(picked - FILE0);
     else if(picked >= ADDIN0 && picked < ADDIN0 + 16) { catalog_home_exit = HOME_ADDIN_PICK + (picked - ADDIN0); return HS_HOME; }
     else if(picked >= HROW0 && picked < SOLVE0) {
@@ -4216,7 +4247,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home && !others_on) n = show_rows(q, found, n); }
             else nother = 0;
             if(home && nq > 1 && os_extras && hs_texts() && !others_on) {
                 inside_q = q;

@@ -17,6 +17,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
+| `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 
 There is **one build**. People differ only in which parts are on their calculator (below), and in the subjects they take. giac is a part too, but
@@ -31,6 +32,11 @@ a tick is what somebody *wants* to see: what isn't ticked is in no list, and at 
 CG100+ whose files are all in memory. The build works out what each screen should be with its own simulator (`tools/selftest-sums.py`), so a changed
 screen needs nothing done. A new app gets a check: `tests/v200selftest.py` counts the parts. Look at a check's screens with
 `SIM_SELFTEST=number SIM_STDIR=folder cgos/sim/build/sim` (`SIM_SELFTEST=list`: all of them).
+
+**Show Me** (`showme.c`, `showme.h`) is a fresh start of the same kind: a mark in RAM says which lesson, what is open is saved as SHIFT AC saves it, and the
+lesson's CG100+ has all its files in memory, so nothing of the student's can change. The next start opens what was open. The lessons are text files in
+`cgos/lessons/` (docs/LESSONS.md); every build plays all of them and stops if one doesn't get to its answer.
+`SIM_SHOW=number[,turn] cgos/sim/build/sim PLAY` plays one (`PLAY=3 EXE LEFT`: three keys, then the student's).
 
 ## Adding a subject or a big app: how to add one
 

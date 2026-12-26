@@ -33,6 +33,7 @@
 #include "subject.h"
 #include "x_eqx.h"
 #include "x_solve.h"
+#include "showme.h"
 #include "vars.h"
 #include "matrix.h"
 #include "gt.h"
@@ -5833,20 +5834,41 @@ static bool run_form(int w)
     undo_grid_drop();
     return home;
 }
+static struct { void const *d; int n; } typed_first;      /* V210SHOW: xq_solve_with */
+static bool rows_lit;                   /* the form's rows are shown, not its answer */
+/* ... and what the lit row takes, for Show Me: its description's first words; of a row without one, those of the row above it (From, To) */
+bool xq_row_says(char *t, int size)
+{
+    if(!rows_lit) return false;
+    char const *d = line >= form->nf ? "Execute" : NULL;
+    for(int i = line; i >= 0 && !d; i--) if((d = form->f[i].desc) && i < line && form->f[i + 1].kind == F_HEAD) return false;
+    if(!d) return false;
+    int n = 0;
+    for(d = TR(d); *d && n < size - 1; d++) {
+        if(!strncmp(d, ",\n", 2) && !strchr(d + 2, '\n')) break;         /* ("..., / e.g. ...") */
+        if(!strncmp(d, ", e.g.", 6)) break;
+        t[n++] = *d == '\n' ? ' ' : *d;
+    }
+    t[n] = 0;
+    return true;
+}
 static bool run_form1(int w)
 {
     bool undo_due = false;
     enter_form(w);
+    if(typed_first.d) { u_put(typed_first.d, typed_first.n); typed_first.d = NULL; }
     bool result = false;
     key_wait_release();
     while(1) {
         if(result) {
+            rows_lit = false;
             if(family(w) >= 0 && fv[0]) { xs_carry_clear(); xs_carry_given("curve", fv[0]); carry_live = true; }      /* V200AQAMATHS: and its own goes on to the next part */
             if(result_screen()) return true;
             result = false;
             if(want_solve || pasted || xq_draw_e) return false;
         }
         if(undo_due) { undo_due = false; undo_grid_done(&f_undo); }
+        rows_lit = true;
         draw_setup();
         dupdate();
         int k = hs_key();           /* V110SEARCH: the search row's facts first (homesearch.c) */
@@ -5858,12 +5880,21 @@ static bool run_form1(int w)
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
         if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
-            popitem_t it[2] = { { "Input Descriptions", NULL, 0 } };
-            int n = 1;
+            popitem_t it[3] = { { "Input Descriptions", NULL, 0 } };
+            int n = 1, show = 0;
             if(is_de()) it[n++] = (popitem_t){ "Form a DE", NULL, 0 };
             if(which == X_DTABLE) it[n++] = (popitem_t){ "Fill From Lists", NULL, 0 };
             if(which == X_TRANSF) it[n++] = (popitem_t){ "Swap From/To", NULL, 0 };    /* UX7 */
+            if(which == X_SOLVE && os_extras && form == &sforms[solve_t] && show_form_of(solve_t) >= 0) { show = n; it[n++] = (popitem_t){ "Show Me", NULL, 0 }; }      /* V210SHOW */
             int r = popup_list("Tools", it, n, 0, draw_setup);
+            if(show && r == show) {
+                int size = 0;
+                void *d = u_snap(&size);
+                bool home = show_form(solve_t, d, size);
+                free(d);
+                if(home) return true;
+                continue;
+            }
             if(r == 0) descriptions();
             else if(r == 1 && which == X_TRANSF) { uint8_t t = ch[which][0]; ch[which][0] = ch[which][1]; ch[which][1] = t; }
             else if(r == 1 && is_de()) { if(form_a_de()) return true; }
@@ -6161,6 +6192,14 @@ bool xq_solve_only(int t)
     if(t < 0 || t >= XS_N) return false;
     if(xq_solve_form(t)) { carry_live = xs_carry_curve(); return true; }
     return false;
+}
+
+/* V210SHOW: ... with what was typed in it when its lesson was opened */
+bool xq_solve_with(int t, void const *typed, int n)
+{
+    LATE(solve);
+    if(n > 0) { typed_first.d = typed; typed_first.n = n; }
+    return xq_solve_only(t);
 }
 
 bool xq_num_form(int r)

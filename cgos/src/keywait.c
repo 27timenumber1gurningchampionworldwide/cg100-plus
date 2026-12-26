@@ -34,6 +34,7 @@
 #include "giac_run.h"
 #include "stall.h"
 #include "selftest.h"
+#include "showme.h"
 #include <stdlib.h>
 #include <string.h>
 #ifndef M2_HOST
@@ -226,6 +227,18 @@ void os_save_now(void)
     save_start(false);
     while(save_piece()) {}
     since = false;
+}
+
+/* V210SHOW: what an off saves, for a lesson: the next start opens the app that is open now, as it is */
+void os_save_leaving(void)
+{
+    vars_resume = os_cur_subject >= 0 ? APP_COUNT + os_cur_subject : os_cur_app;
+    save_start(true);
+    while(save_piece()) {}
+    busy_quiet = true;
+    vars_save_log();
+    save_let_go();
+    since = busy_quiet = false;
 }
 
 static void activity(void)
@@ -1284,6 +1297,7 @@ static bool idle_step(void)
 int os_key_wait(void)
 {
     if(st_on) return st_key(-1);        /* V200SELFTEST */
+    if(show_on) return show_key(-1);    /* V210SHOW */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t bt = cg_ms();
@@ -1340,6 +1354,7 @@ int os_key_wait(void)
 int os_key_wait_timeout(int ms)
 {
     if(st_on) return st_key(ms);        /* V200SELFTEST */
+    if(show_on) return show_key(ms);    /* V210SHOW */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t t0 = cg_ms();
@@ -1410,6 +1425,7 @@ int os_script_off(void)
 void os_capture_hold(int ms)
 {
     if(st_on) { st_key(ms); return; }
+    if(show_on) return;                 /* (no lesson has a capture) */
     uint32_t t0 = cg_ms();
     int left;
     while((left = ms - (int)(cg_ms() - t0)) > 0) {

@@ -97,4 +97,5 @@
 { "Screen capture", 0, "1 2 PLUS 2 EXE SHIFT EXP10 @ ~ @" },
 { "HOME: Recent", 0, "5 HOME 1 HOME HOME @" },
 { "System: CG100+", 0, "\"j UP @ OK @" },
+{ "Show Me", 0, "SHIFT CATALOG \"show.me @ OK @ OK @" },
 { "Every app, twice", 0, "1 HOME 0 BACK 2 HOME 3 HOME 4 HOME 5 HOME 6 HOME 7 HOME 8 HOME 9 HOME \"a HOME \"b HOME \"c HOME \"d HOME \"e HOME \"f HOME \"g HOME \"h HOME \"i HOME \"j HOME @ 1 HOME 2 HOME 3 HOME 4 HOME 5 HOME 6 HOME 7 HOME 8 HOME 9 HOME \"a HOME \"b HOME \"c HOME \"d HOME \"e HOME \"f HOME \"g HOME \"h HOME \"i HOME \"j HOME @" },
