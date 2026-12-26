@@ -24,6 +24,8 @@ void cas_steps_chain(cx a, cx u, int v);        /* y = g(u), dy/du, dy/dx with u
 void cas_steps_product(cx u, cx w, int v, bool quot);   /* the parts put in */
 void cas_steps_det(cx const *e, int n);
 void cas_steps_inv(cx const *e, int n);
+/* Casio's Det(, Ref(, Rref( and a matrix's inverse: op MAT_DET... (matrix.h) of e, rows x cols, whose answer is ans (one value, or the matrix) */
+bool cas_steps_matrix(int op, cx const *e, int rows, int cols, cx const *ans);
 #define CAS_WHY_MAX 160
 bool cas_why_of(char const *line, char *out, int size);         /* cas_why.c: why a line of a Working is allowed */
 char const *cas_why_line(unsigned i);

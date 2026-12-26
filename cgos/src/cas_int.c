@@ -11,6 +11,7 @@
 #include <string.h>
 #include <stdlib.h>
 
+#define INT_INNER "Reverse chain rule:"
 #define INT_POWER "Add 1 to the power, divide by the new power"       /* v210work: the lines of an easy one */
 #define INT_TERM "\xe6\xbb"
 
@@ -320,6 +321,7 @@ static cx linear_root_sub(cx f, int s, int k, cx const *cand0)
                 cx F = integ(g, TMP);
                 if(F && me) {
                     cas_work("Substitution: U=", b);
+                    if(s == S_X) cas_work_text("", "So x = \x06" "0 and dU/dx = \x06" "1", (cx[]){ cas_subst(back, TMP, USYM), coef[1] }, 2);
                     cas_work("Integral in U:", cas_subst(g, TMP, USYM));
                     cas_work("Integrated:", cas_subst(F, TMP, USYM));
                 }
@@ -632,6 +634,13 @@ static cx by_parts(cx f, int s)
         cas_work("By parts: u=", P); cas_work("dv/dx=", T); cas_work("du/dx=", cas_diff(P, s)); cas_work("v=", V);
         cas_work_text("", c_type(P) == C_ADD ? "uv - \xe6\xbb" "v(du/dx)dx=(\x06" "0)\x06" "1-\xe6\xbb(\x06" "2)dx"
                                              : "uv - \xe6\xbb" "v(du/dx)dx=\x06" "0\x06" "1-\xe6\xbb(\x06" "2)dx", (cx[]){ P, V, vdu }, 3);
+        if(!c_free_of(cas_diff(P, s), s)) {         /* v210work: x² e^x: the integral left, by parts too */
+            cas_work("The integral left, by parts again", 0);
+            wlog = true;
+            by_parts(vdu, s);
+            wlog = false;
+            cas_work_text("", INT_TERM "\x06" "0 dx = \x06" "1", (cx[]){ vdu, rest }, 2);
+        }
     }
     return c_sub(c_mul(P, V), rest);
 }
@@ -652,6 +661,23 @@ static cx exp_trig(cx f, int s)
 
 //--- The driver ----------------------------------------------------------------------------
 
+/* v210work: a standard integral of ax+b: the rule, and what the a does */
+static void inner_rows(cx f, int s)
+{
+    cx in = 0, a = 0;
+    bool const pw = c_type(f) == C_POW && c_type(c_arg(f, 1)) == C_NUM && !c_is(c_arg(f, 1), -1);
+    if(c_type(f) == C_POW) in = c_arg(f, c_free_of(c_arg(f, 0), s) && is_sym(c_arg(f, 0), S_E));
+    else if(is_fn(f, F_SIN) || is_fn(f, F_COS)) in = c_arg(f, 0);
+    if(in && (c_type(in) == C_SYM || !linear(in, s, &a) || (c_type(f) == C_POW && c_type(c_arg(f, 1)) != C_NUM && !is_sym(c_arg(f, 0), S_E)))) in = 0;
+    cas_work(in && pw ? INT_POWER : "Standard integral", 0);
+    if(!in || !a || c_is(a, 1)) return;
+    char t[60], nm[3] = "x";
+    if(s == S_THETA) strcpy(nm, "\xe6\x47");
+    else if(s < 26) nm[0] = cas_letter(s);
+    snprintf(t, sizeof t, "divide by \x06" "0, the number in front of %s", nm);
+    cas_work_text(INT_INNER, t, &a, 1);
+}
+
 static cx integ(cx f, int s)
 {
     if(cas_error || depth >= MAXDEPTH) return 0;
@@ -667,7 +693,7 @@ static cx integ(cx f, int s)
                 if(sq_Q) cas_square_rows(sq_Q, sq_p, sq_X, sq_K, sq_root);     /* V110FMPURE */
                 else if(c_type(f) == C_SYM || (c_type(f) == C_POW && c_type(c_arg(f, 0)) == C_SYM && c_type(c_arg(f, 1)) == C_NUM && !c_is(c_arg(f, 1), -1)))
                     cas_work(INT_POWER, 0);
-                else cas_work("Standard integral", 0);
+                else inner_rows(f, s);
                 if(trig_std && c_type(trig_arg) == C_SYM && c_kind(trig_arg) == s) {     /* V1TRIG: the result used, as the formula book prints it (of x itself) */
                     char t[80], nm[3] = "\x90";
                     int n = 0;
@@ -1784,7 +1810,7 @@ static void area_trim_plain(int from)
 {
     for(int i = from; i < cas_work_n(); i++) {
         char const *l = cas_work_label(i);
-        if(cas_work_expr(i) || (cas_work_txt(i)[0] && strncmp(cas_work_txt(i), INT_TERM, sizeof INT_TERM - 1)) || !(!*l || !strcmp(l, INT_POWER) || !strcmp(l, "Standard integral") || !strcmp(l, "Integrate term by term")
+        if(cas_work_expr(i) || (cas_work_txt(i)[0] && strcmp(l, INT_INNER) && strncmp(cas_work_txt(i), INT_TERM, sizeof INT_TERM - 1)) || !(!*l || !strcmp(l, INT_INNER) || !strcmp(l, INT_POWER) || !strcmp(l, "Standard integral") || !strcmp(l, "Integrate term by term")
            || !strcmp(l, "Standard result") || !strcmp(l, "Standard integrals") || !strncmp(l, "Take out", 8))) return;
     }
     cas_work_trim(from);

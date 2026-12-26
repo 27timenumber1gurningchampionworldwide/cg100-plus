@@ -1,7 +1,7 @@
 """v210work: one command's Working as the calculator shows it, readable (v210workingtest.py, v210worksweep.py)."""
 import os, re, subprocess
 SIM = os.environ.get('SIM', '../sim/build/sim')
-CODES = [(b'\xe6\x47', 'θ'), (b'\xe6\x4f', 'π'), (b'\xe6\xbb', '∫'), (b'\xe5\xbe', '±'), (b'\xe6\x93', '≠'), (b'\xe5\xca', '⁻¹')] + \
+CODES = [(b'\xe6\x47', 'θ'), (b'\xe6\x4f', 'π'), (b'\xe6\xbb', '∫'), (b'\xe5\xbe', '±'), (b'\x11', '≠'), (b'\xe5\xca', '⁻¹')] + \
         [(bytes([0xe5, 0xc0 + d]), '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]) for d in range(10)] + \
         [(b'\x86', '√'), (b'\xb9', '÷'), (b'\xa9', '×'), (b'\x87', '-'), (b'\x99', '-'), (b'\x90', 'x'),
          (b'\x9c', '°'), (b'\x10', '≤'), (b'\x12', '≥'), (b'\xb1', '±'), (b'\xbb', '÷')]

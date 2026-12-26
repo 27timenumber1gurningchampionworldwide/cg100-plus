@@ -14,7 +14,7 @@ from v210workingtest import table
 import critcalcfixtest as K
 VERB = '-v' in sys.argv
 # lines that only say what is so, not what is done
-NONE = [r'^[xuvyYABCUn] ?=', r'^[xuvyABCUn] ?≠', r'^x ?[<>≤≥]', r'^du/dx ?=', r'^dv/dx ?=', r'^dU', r'^dx', r'is prime$', r'^\(\d\) ', r'^Y\+']
+NONE = [r'^= ', r'^[xuvyYABCUn] ?=', r'^[xuvyABCUn] ?≠', r'^x ?[<>≤≥]', r'^du/dx ?=', r'^dv/dx ?=', r'^dU', r'^dx', r'is prime$', r'^\(\d\) ', r'^Y\+']
 good = total = 0
 def check(name, ok, info=''):
     global good, total
@@ -40,6 +40,23 @@ for c, rows in zip(jobs, got):
     check('every line of ' + c, rows and not bad, bad)
     if VERB:
         for r, y in rows: print('       %-60s %s' % (r, y or '-'))
+
+# lines of other Workings that begin like one in the table and mean something else: no reason, or their own
+import ctypes, subprocess, tempfile
+so = os.path.join(tempfile.mkdtemp(prefix='v210why'), 'why.so')
+subprocess.run(['gcc', '-shared', '-fPIC', '-w', '-I', '../src', '-I', '../../lib', '-I', '../sim', '-o', so, '../src/cas_why.c'], check=True)
+lib = ctypes.CDLL(so); lib.cas_why_of.restype = ctypes.c_bool
+def why_of(l):
+    b = ctypes.create_string_buffer(200)
+    return b.value.decode('latin-1') if lib.cas_why_of(l.encode('latin-1'), b, 200) else ''
+for l in ('So n is even.', 'So the area is in 2 parts:', 'Rejected: no way on from S1 with a', 'Rejected: not real', 'Subtract: S - rS = a - ar', "Subtract by adding -B: flip B's bits, add 1",
+          'Add the two, term by term: each pair makes 2a+(n-1)d', 'Add P(X=x) for the values of x asked', 'The others: 1-0.3=0.7 in all', 'Turning point: gradient 0.', 'Try a value between them',
+          'Critical values 0.2, 3.1', '= 2x+cos(x)', '= 1-P(X<3)', 'Fails the condition: x = 2', 'Take out factors by rows and columns', 'Put in the values: 3 = 2a+1, so a = 1', 'Repeats every 360', 'Roots: 2, 3', 'Root at x = 2',
+          'tan is undefined there', 'sin(x) = 2', 'cos C < 0, so C is obtuse', 'F(x) = 1, x>3', 'y = mx + k', 'Put f(x) in place of x in g:'):
+    check('no reason for: ' + l, not why_of(l), why_of(l))
+for l, w in (('F(r+1)-F(r) = 2r+1', 'cancels'), ('Same base: k log a = log a^k, log a + log b = log ab', 'Laws of logs'), ('Chain rule: dx/dt=(dy/dt)/(dy/dx)', 'chain'), ('= x+c', 'any number'),
+             ('Subtract 3 from both sides: 2x < 8', 'smaller'), ('R2-3R1: 1', 'column 0'), ('R1 \xb9 2: 1', 'divided')):
+    check('its own reason: ' + l, w in why_of(l), why_of(l))
 
 W = K.WORK
 Q = K.SOLVE + '2x+3=11);' + W

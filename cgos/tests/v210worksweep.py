@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v210work: 595 random sums: every line of their Working against the one before it, by CG100+'s own check (cas_verify, through
+"""v210work: 675 random sums: every line of their Working against the one before it, by CG100+'s own check (cas_verify, through
 verify( ) and by SymPy, which knows nothing of the calculator's. A sum without lines counts as wrong where one is due.
 
     tests/v210worksweep.py [-v] [seed]"""
@@ -81,6 +81,17 @@ def sums():
     add('diff', 15, lambda: 'diff((%s)/(%s))' % (R.choice(['x', 'x^(2)', 'sin(x)', 'e^(x)']), lin(R.randint(1, 5), nz(-9, 9))))
     add('int', 15, lambda: 'integrate(%s)' % poly(*[R.randint(-9, 9) for _ in range(4)]))
     add('int', 20, lambda: 'integrate(%s*%s)' % (R.choice(['x', 'x^(2)', '(x+1)', '(2x-3)']), R.choice(['e^(x)', 'e^(2x)', 'sin(x)', 'cos(3x)', 'sin(2x)'])))
+    # v210work (d): a rule inside a sum, functions of ax+b, powers of a number, a quadratic in sin or cos
+    add('diff', 20, lambda: 'diff(%s+%s)' % (R.choice(['x^(2)*sin(x)', 'x*e^(2x)', '(2x+1)^(4)', 'sin(3x)', 'x/(x+2)', 'x^(3)*ln(x)', '(x^(2)+1)^(3)']), poly(nz(-9, 9), nz(-9, 9), 0)))
+    add('int', 25, lambda: 'integrate(%s)' % (R.choice(['cos(%s)', 'sin(%s)', 'e^(%s)', '1/(%s)', '(%s)^(4)', 'sqrt(%s)']) % lin(R.randint(2, 7), nz(-9, 9))))
+    add('exp', 20, lambda: 'solve(%d^(%s)=%d)' % (R.randint(2, 9), lin(R.choice([1, 1, 2, 3]), nz(-6, 6)), R.randint(10, 99)))
+    def tq():
+        a, p, r = R.randint(1, 3), nz(-3, 3), R.choice([-1, 1])
+        return trigq(a, -a * r - p, p * r)
+    def trigq(a, b, c):
+        f = R.choice(['sin(x)', 'cos(x)'])
+        return 'trigsolve(%s%s^(2)%s%s=0,x,0,360)' % (co(a), f, ('+' if b > 0 else '-') + (str(abs(b)) if abs(b) > 1 else '') + f if b else '', pm(c))
+    add('trig', 15, tq)
     return J
 
 def sym(t):
@@ -88,7 +99,7 @@ def sym(t):
     t = re.sub(r'(?<=[0-9x)uABC])(?=(sin|cos|tan|ln|e\b|e\*|sqrt|x|u|\())', '*', t)
     t = re.sub(r'(?<=\))(?=[0-9xuABC])', '*', t)
     t = re.sub(r'(?<![a-z])e(?![a-z])', 'E', t)
-    return parse_expr(t, local_dict={'x': x, 'u': u, 'ln': sp.log, 'E': sp.E, 'A': sp.Symbol('A'), 'B': sp.Symbol('B'), 'C': sp.Symbol('C')}, transformations=standard_transformations)
+    return parse_expr(t, local_dict={'x': x, 'u': u, 'ln': sp.log, 'abs': lambda q: sp.sqrt(q ** 2), 'E': sp.E, 'A': sp.Symbol('A'), 'B': sp.Symbol('B'), 'C': sp.Symbol('C')}, transformations=standard_transformations)
 PTS = [sp.Rational(37, 100), sp.Rational(129, 100), sp.Rational(271, 100), sp.Rational(-83, 100)]
 def equal(a, b):
     good = 0
@@ -191,14 +202,18 @@ def check(job, kind, arg, rows, ans):
         n = len(rows)
     elif kind == 'diff':
         f = sym(arg); d = sp.diff(f, x)
-        for row in rows:
+        whole = f, d
+        for k, row in enumerate(rows):
             m = row
+            if re.match('(Product|Quotient|Chain) rule', m) and rows[0].startswith('Differentiate term'):       # one term's own rule: its line comes after it
+                f = sym(next(r for r in rows[k:] if r.startswith('d/dx of '))[8:].split(' = ')[0]); d = sp.diff(f, x)
             if m.startswith('d/dx of '):
                 a, b = m[8:].split(' = ')
                 if not equal(sp.diff(sym(a), x), sym(b)): raise Wrong(row)
             elif m.startswith('dy/dx = dy/du') or m.startswith('= ') or m.startswith('Times the power') or m.startswith('dy/dx=') and 'u' not in m:
                 e = re.split(r'(?<![<>])[=]', m)[-1].strip() if not m.startswith('Times') else math_of(m)
-                same(job, sym(e), d, e, ans)
+                if d == whole[1]: same(job, sym(e), d, e, ans)
+                elif not equal(sym(e), d): raise Wrong(row)
             elif 'u=' in m and not m.startswith('du'): U = sym(m.split('u=')[1])
             elif m.startswith('du/dx='):
                 if not equal(sp.diff(U, x), sym(m[6:])): raise Wrong(row)
@@ -208,7 +223,7 @@ def check(job, kind, arg, rows, ans):
             else: continue
             n += 1
     elif kind == 'int':
-        f = sym(arg)
+        f = left = sym(arg)
         for row in rows:
             if row.startswith('∫'):
                 a, b = row[1:].split(' = ')
@@ -219,8 +234,40 @@ def check(job, kind, arg, rows, ans):
                 n += 1
             elif row.startswith('uv - '):
                 a, b = row.split(')dx=', 1)[1].rsplit('-∫(', 1)
-                if not equal(sp.diff(sym(a), x) - sym(b[:-3]), f): raise Wrong(row)
+                if not equal(sp.diff(sym(a), x) - sym(b[:-3]), left): raise Wrong(row)
+                left = sym(b[:-3])      # (by parts again: of what is left)
                 n += 1
+            elif row.startswith('Reverse chain rule'):
+                k = int(re.search(r'divide by (-?\d+)', row)[1])
+                if k != sp.diff(sym(re.search(r'\((\d+x[^()]*)\)', arg)[1]), x): raise Wrong(row)
+                n += 1
+    elif kind == 'exp':
+        l, r = eq_side(arg)
+        root = float(sp.solve(sp.log(sym(l.split('^')[0])) * sym(l.split('^', 1)[1]) - sp.log(sym(r)), x)[0])
+        for row in rows:
+            m = math_of(row)
+            if '=' not in m: continue
+            a, b = eq_side(m)
+            if abs(complex((sym(a) - sym(b)).subs(x, root).evalf())) > 1e-9 * (1 + abs(complex(sym(b).subs(x, root).evalf()))): raise Wrong(row)
+            n += 1
+        if not rows[-1].startswith('Exactly one') or eq_side(math_of(rows[-1]))[0] != 'x': raise Wrong('its end: ' + rows[-1])
+    elif kind == 'trig':
+        fn = 'sin(x)' if 'sin' in arg else 'cos(x)'
+        g = sym(arg.split('=')[0].replace(fn, 'x'))
+        have = {sp.nsimplify(t) for t in sp.solve(g, x)}
+        for row in rows:
+            if row.startswith(('In one function', 'Factorise')):
+                q = sp.cancel(sym(math_of(row).split('=')[0].replace(fn, 'x')) / g)
+                if not q.is_number: raise Wrong(row)
+                n += 1
+            if row.startswith('So '):
+                if {sp.nsimplify(sym(p.split('=')[1])) for p in row[3:].split(' or ')} != have: raise Wrong(row)
+                n += 1
+            if row.startswith('In the range'):
+                for v in row.split('=')[1].split(','):
+                    if min(abs(float(sym(fn).subs(x, float(v) * sp.pi / 180)) - float(t)) for t in have) > 1e-8: raise Wrong(row)
+                n += 1
+        if not any(r.startswith('Factorise') for r in rows) and all(t.is_rational for t in have) and len(have) > 1 and 0 not in have and sum(have) != 0: raise Wrong('not factorised')
     if not n: raise Wrong('no line could be checked: %s' % rows)
     return n
 

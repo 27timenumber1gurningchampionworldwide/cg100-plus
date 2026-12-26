@@ -1,6 +1,8 @@
 /* v210work: the lines between the lines of a Working: "Subtract 3 from both sides: 2x = 8". cas_steps.h says what is here.
    A line is built from pieces (b0, bs, bv, bw); one that doesn't fit is not written, and the lines after it neither. */
 #include "cas_steps.h"
+#include "matrix.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -772,4 +774,88 @@ void cas_steps_inv(cx const *e, int n)
         cas_work("Inverse = (1/det) \xa9 this", 0);
     }
     cas_error = e0;
+}
+
+//--- Row reduction, and Casio's own matrix functions -----------------------------------------
+#define MAXR 4
+#define MAXC 6
+static cx grid(cx const *m, int rows, int cols)
+{
+    cx r[MAXR];
+    for(int i = 0; i < rows; i++) r[i] = c_list(m + i * cols, cols);
+    return c_list(r, rows);
+}
+static bool same(cx a, cx b) { return a && b && c_is(S(c_sub(a, b)), 0); }
+static void brow(int i) { char t[3] = { 'R', (char)('1' + i), 0 }; bs(t); }
+/* a factor before R1: 3R1, (1/2)R1, R1 */
+static void bfactor(cx f)
+{
+    int64_t p, q = 1;
+    if(c_is(f, 1)) return;
+    bool const frac = !c_rational(f, &p, &q) || q != 1;
+    if(frac) bs("(");
+    bv(f);
+    if(frac) bs(")");
+}
+/* reduced: rref, with the rows a person would take (a 1 to start with if there is one); else Casio's Ref(, which takes the
+   largest number of the column. One line for each kind of step, with the matrix after it */
+static void reduce(cx *m, int rows, int cols, bool reduced)
+{
+    int row = 0;
+    for(int col = 0; col < cols && row < rows && !cas_error; col++) {
+        int best = -1;
+        for(int i = row; i < rows; i++) {
+            if(c_is(m[i * cols + col], 0)) continue;
+            if(best < 0) best = i;
+            else if(reduced ? !c_is(m[best * cols + col], 1) && c_is(m[i * cols + col], 1)
+                            : fabs(cas_eval(m[i * cols + col], NULL)) > fabs(cas_eval(m[best * cols + col], NULL))) best = i;
+        }
+        if(best < 0) continue;
+        if(best != row) {
+            for(int k = 0; k < cols; k++) { cx t = m[row * cols + k]; m[row * cols + k] = m[best * cols + k]; m[best * cols + k] = t; }
+            b0(); bs("Swap "); brow(row); bs(" and "); brow(best); bs(": "); bv(grid(m, rows, cols)); bw("");
+        }
+        cx const p = m[row * cols + col];
+        if(!c_is(p, 1)) {
+            int64_t a, b = 1;
+            for(int k = 0; k < cols; k++) m[row * cols + k] = S(c_div(m[row * cols + k], p));
+            b0(); brow(row); bs(" \xb9 ");
+            bool const br = below0(p) || !c_rational(p, &a, &b) || b != 1;
+            if(br) bs("(");
+            bsigned(p);
+            if(br) bs(")");
+            bs(": "); bv(grid(m, rows, cols)); bw("");
+        }
+        int n = 0;
+        b0();
+        for(int i = reduced ? 0 : row + 1; i < rows; i++) {
+            cx const f = m[i * cols + col];
+            if(i == row || c_is(f, 0)) continue;
+            if(n++) bs(", ");
+            brow(i); bs(below0(f) ? "+" : "-"); bfactor(below0(f) ? c_neg(f) : f); brow(row);
+            for(int k = 0; k < cols; k++) m[i * cols + k] = S(c_sub(m[i * cols + k], c_mul(f, m[row * cols + k])));
+        }
+        if(n) { bs(": "); bv(grid(m, rows, cols)); bw(""); }
+        row++;
+    }
+}
+bool cas_steps_matrix(int op, cx const *e, int rows, int cols, cx const *ans)
+{
+    if(rows > MAXR || cols > MAXC || rows < 2 || cols < 2) return false;
+    cx const m = grid(e, rows, cols);
+    cas_work("The matrix:", m);
+    if(op == MAT_DET) return rows <= 3 && same(cas_mdet(m), *ans) && !cas_error;
+    if(op == MAT_INV) {
+        if(rows > 3) return false;
+        cx const r = cas_minv(m);
+        if(!r || cas_error) return false;
+        for(int i = 0; i < rows * cols; i++) if(!same(c_arg(c_arg(r, i / cols), i % cols), ans[i])) return false;
+        return true;
+    }
+    cx t[MAXR * MAXC];
+    memcpy(t, e, rows * cols * sizeof *t);
+    reduce(t, rows, cols, op == MAT_RREF);
+    for(int i = 0; i < rows * cols; i++) if(!same(t[i], ans[i])) return false;
+    if(cas_work_n() == 1) cas_work(op == MAT_RREF ? "It is reduced already" : "It is in echelon form already", 0);
+    return !cas_error;
 }

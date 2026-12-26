@@ -4042,7 +4042,7 @@ cx cas_mdet(cx m)
         }
         cas_error = e0;
     }
-    else cas_work(c_is(d, 0) ? "det=0: singular, no inverse" : "det\xe6\x93" "0: it has an inverse", 0);
+    else cas_work(c_is(d, 0) ? "det=0: singular, no inverse" : "det\x11" "0: it has an inverse", 0);
     return d;
 }
 

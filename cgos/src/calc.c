@@ -2461,6 +2461,45 @@ static void deriv_tangent(entry_t *h, char const *ascii)
     cas_work_nrows = 0;
 }
 
+/* v210work: Casio's Det(, Ref(, Rref( and a matrix's inverse alone on the line: their Working (cas_steps.c). None unless every
+   number is exact and the last line of it is Casio's answer */
+static cx exact_cx(value_t v)
+{
+    if(v.kind || !v.exact || v.im) return 0;
+    cx s = c_int(0);
+    for(int i = 0; i < v.n; i++) {
+        cx t = c_rat(v.t[i].p, v.t[i].q);
+        if(v.t[i].s != 1) t = c_mul(t, c_sqrt(c_int(v.t[i].s)));
+        if(v.t[i].pi) t = c_mul(t, c_powi(c_sym(S_PI), v.t[i].pi));
+        s = c_add(s, t);
+    }
+    return cas_error ? 0 : s;
+}
+static void matrix_working(entry_t *h)
+{
+    ev_mat_t const *m = mat_asked ? mat_asked_of : NULL, *r = h->val.kind == EVK_MAT ? h->val.obj : NULL;
+    if(!m || m->rows < 2 || m->cols < 2 || m->rows > 4 || m->cols > 6) return;
+    if(mat_asked == MAT_DET ? h->val.kind != 0 : !r || r->rows != m->rows || r->cols != m->cols) return;
+    if(!cas_here()) return;
+    cas_reset();
+    cas_work_reset();
+    cx e[24], ans[24];
+    int const n = m->rows * m->cols;
+    for(int i = 0; i < n; i++) {
+        e[i] = exact_cx(m->v[i]);
+        ans[i] = r ? exact_cx(r->v[i]) : i ? e[i] : exact_cx(h->val);
+        if(!e[i] || !ans[i]) return;
+    }
+    if(!cas_steps_matrix(mat_asked, e, m->rows, m->cols, ans)) { cas_work_reset(); return; }
+    cas_show_grid = true;
+    cas_render_work();
+    cas_show_grid = false;
+    h->work = cas_work_rows;
+    h->nwork = cas_work_nrows;
+    cas_work_rows = NULL;
+    cas_work_nrows = 0;
+}
+
 /* NOV4FIX2: FMin / FMax with + on (Casio's {x, value} stays the answer): TOOLS > Show Working has the
    reading ("π inside sin: radians"), where the least / greatest value is, and the value worked out there as a
    mark scheme writes it: "H = 3.87sin(3π/2) + 11.7 = -3.87 + 11.7 = 7.83". H when "H=" was typed first. */
@@ -2847,6 +2886,7 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
         if(!symbolic && !matres && e == EV_OK && os_extras && !h->area[0]) deriv_tangent(h, ascii);  /* PFIX4: the d/dx template's tangent; WK1: d2/dx2's Working */
         if(!symbolic && matres && e == EV_OK && os_extras) fmin_working(h, ascii);     /* NOV4FIX2 */
         if(!symbolic && e == EV_OK && os_extras) solved_with(h, ascii);
+        if(!symbolic && e == EV_OK && os_extras && !h->nwork) matrix_working(h);     /* v210work */
         cas_work_rows = NULL;
         cas_work_nrows = 0;
     }

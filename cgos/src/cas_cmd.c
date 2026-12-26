@@ -275,6 +275,19 @@ static bool recip_chain(cx a, int v)
     return true;
 }
 
+/* a number, k x^n, k sin x, k e^x...: its derivative is one step */
+static bool plain_term(cx t, int v)
+{
+    int n = 0;
+    for(int i = 0; i < (c_type(t) == C_MUL ? c_n(t) : 1); i++) {
+        cx f = c_type(t) == C_MUL ? c_arg(t, i) : t;
+        if(c_free_of(f, v)) continue;
+        cx in = c_type(f) == C_FN ? c_arg(f, 0) : c_type(f) == C_POW ? c_arg(f, c_free_of(c_arg(f, 0), v)) : f;
+        if(n++ || c_type(in) != C_SYM) return false;
+    }
+    return true;
+}
+
 /* Working for diff: the rule at the top of the expression */
 static void log_diff(cx a, int v)
 {
@@ -286,7 +299,11 @@ static void log_diff(cx a, int v)
     (void)lin; (void)nl;
     if(c_type(a) == C_ADD) {
         cas_work("Differentiate term by term", 0);
-        if(c_n(a) <= 6) for(int i = c_n(a) - 1; i >= 0; i--) cas_steps_term(c_arg(a, i), v);
+        int more = c_n(a) <= 4 ? 2 : 0;     /* v210work: the rule for a term that needs one, before its line */
+        if(c_n(a) <= 6) for(int i = c_n(a) - 1; i >= 0; i--) {
+            if(more && !plain_term(c_arg(a, i), v)) { more--; log_diff(c_arg(a, i), v); }
+            cas_steps_term(c_arg(a, i), v);
+        }
         return;
     }
     if(c_type(a) == C_MUL) {
@@ -333,7 +350,8 @@ static void log_diff(cx a, int v)
         cas_work("Chain rule: u=", inner);
         cas_work("du/dx=", cas_diff(inner, v));
         int const nw = cas_work_n();
-        if(!linear_arg && c_type(a) == C_POW) chain_power(a, inner, v);      /* NOV2FIX2 */
+        int64_t np;
+        if(!linear_arg && c_type(a) == C_POW && c_integer(c_arg(a, 1), &np) && np < 0) chain_power(a, inner, v);     /* NOV2FIX2 (v210work: the others as every chain) */
         if(cas_work_n() == nw) cas_steps_chain(a, inner, v);
         return;
     }
