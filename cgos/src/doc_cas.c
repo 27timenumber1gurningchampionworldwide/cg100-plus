@@ -3,6 +3,7 @@
 #include "doc_cas.h"
 #include "cas.h"
 #include "casapp.h"
+#include "giac_run.h"
 #include "parts.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -55,15 +56,31 @@ static bool relation(expr_t const *e)
 }
 
 static bool work(expr_t const *e, int letter, expr_t const *from, expr_t const *to, dcas_out_t *o, bool lines);
+static bool no_way(char const *why) { return !strncmp(why, "Needs", 5) || !strncmp(why, "Can't", 5) || !strncmp(why, "A matrix", 8); }      /* another way may have one */
 bool dcas_work(expr_t const *e, int letter, expr_t const *from, expr_t const *to, dcas_out_t *o)
 {
     memset(o, 0, sizeof *o);
-    if(by_part && !from) return cwd_work(e, letter, assumed, o);       /* (every root between two numbers: below, exact as well) */
-    return work(e, letter, from, to, o, false);
+    if(!by_part || from) return work(e, letter, from, to, o, false);   /* (every root between two numbers: exact there as well) */
+    if(giac_on()) return cwd_work(e, letter, assumed, o);
+    /* without giac the page does all that it does without that part, and more: a sum or an equation CG100+'s own way first; a command first
+       the part's way, which checks what it says */
+    m2_to_ascii(e, line, sizeof line);
+    bool const own = letter >= 0 || !cas_is_command(line);
+    if(own ? work(e, letter, from, to, o, false) : cwd_work(e, letter, assumed, o)) return true;
+    char why[sizeof o->why];
+    memcpy(why, o->why, sizeof why);
+    if(!no_way(why)) return false;                  /* (it has no answer, and why) */
+    memset(o, 0, sizeof *o);
+    if(own ? cwd_work(e, letter, assumed, o) : work(e, letter, from, to, o, false)) return true;
+    if(!strncmp(why, "Needs", 5)) memcpy(o->why, why, sizeof why);
+    return false;
 }
 bool dcas_working(expr_t const *e, int letter, expr_t const *from, expr_t const *to)
 {
-    if(by_part && !from) return cwd_working(e, letter, assumed);
+    if(by_part && !from) {
+        if(cwd_working(e, letter, assumed)) return true;
+        if(giac_on()) return false;
+    }
     dcas_out_t o = { 0 };
     bool ok = work(e, letter, from, to, &o, true);
     while(o.n) m2_free(o.show[--o.n]);

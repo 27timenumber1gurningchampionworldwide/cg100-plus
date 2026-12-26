@@ -32,6 +32,7 @@ if not os.path.exists(SIMG):
     sys.exit(1)
 sys.path.append(os.path.expanduser('~/dev/cg100/venv/lib/python3.12/site-packages'))     # (SymPy, where the system's Python has none)
 import mpmath as mp
+from sciplay import LET
 import sympy as sp
 
 TMP = tempfile.mkdtemp()
@@ -364,8 +365,9 @@ def pages():
     on_page('no answer', ['1/0', 'integrate(1/x,x,0,1)', 'BinomialCD(3)', 'solve(x=x+1,x)', '2+2'], (0, lambda g: '!' in g and 'ndefined' in g), (1, lambda g: 'diverges' in g), (2, lambda g: '!' in g), (3, lambda g: g.startswith('| No')), (4, r'\| 4'))
     no = page(['laplace(sin(T),T,S)', 'expand((x+1)^2)', 'jordan([[2,1],[0,2]])'], SIM)
     check('page, no giac: says which file is missing, the rest works', 'CGGIAC.CGP' in no[0][1] and no[1][1].startswith('| x') and 'CGGIAC.CGP' in no[2][1], no)
-    no = page(['expand((x+1)^2)', '2A+A'], SIM_NOPART='casapp')
-    check('page, no CGCAS.CGP: CG100+\'s own maths', no[0][1].startswith('| x') and no[1][1] == '| 3A', no)
+    ours = ['2A+A', 'expand((x+1)^2)', 'sqrt(2)+sqrt(8)', 'solve x^2=C', 'solve sin(x)=1/2', 'x^2 > 4', 'diff(x^3*A,x)', '1/x+1/A']
+    no, less = page(ours, SIM), page(ours, SIM, SIM_NOPART='casapp')
+    check('page, no giac: all that it does without CGCAS.CGP', no[0][1] == '| 3A' and all('| ' in g_[1] for g_ in no) and no == less, (no, less))
 
 
 def store(**files):
@@ -396,6 +398,10 @@ def screens():
     check('HOME: the search finds CAS, though the icon is off', 'CAS' in s_[-1], s_[-1])
     first = next((i for i, l in enumerate(re.findall(r'^TEXT \d+ (?:72|97|122|147|172) (.*)$', s_[-1], re.M)) if re.match(r'CAS\b', l)), 9)
     check('... first', first == 0, s_[-1])
+    for w in ('EIGENVALUES', 'EIGENVECTORS', 'SYSTEM', 'COMPUTER', 'MATRIX', 'INTEGRAL', 'DIFFERENTIATE', 'SIMPLIFY'):      # (what has a screen of its own opens that, whatever subjects are on)
+        for more in ({}, {'SIM_BOARD': '2'}):
+            s_, _ = keys('CATALOG ' + ' '.join(LET[c] for c in w), store(), **more)
+            check('%s%s: CAS is not among what it finds' % (w, more or ''), 'Search: ' + w in s_[-1] and not re.search(r'^TEXT \d+ \d+ CAS\b', s_[-1], re.M), s_[-1])
     s_, _ = keys(CAS + 'OK', d_)
     check('opened: an empty page of letters that says where to begin', 'CAS' in s_[-1] and 'Letters stay letters' in s_[-1] and 'CATALOG has the sums, by task' in s_[-1], s_[-1])
     check('... its file is there', text_of(d_) == '= letters\n', text_of(d_))

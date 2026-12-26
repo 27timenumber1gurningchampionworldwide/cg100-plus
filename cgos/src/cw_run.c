@@ -2455,7 +2455,6 @@ void cw_work(wx a, expr_t const *typed, cw_out_t *r)
     r->val = v;
     if(!r->show) r->show = v;
     r->own = own_used;
-    if(own_used) note("By CG100+'s own maths, without giac");
     free(in_);
     free(mt);
     in_ = NULL; mt = NULL;

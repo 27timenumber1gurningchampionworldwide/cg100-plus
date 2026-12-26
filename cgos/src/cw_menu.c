@@ -91,6 +91,7 @@ bool cas_hint(cursor_t const *c, int y0)
     LATE(casapp);
     cur = *c;
     hint_find();
+    cur = (cursor_t){ 0 };
     if(!hint_cmd && !hint_t1) return false;
     if(y0 < 0) return true;
     y0 += FR_Y;
@@ -299,5 +300,7 @@ int cas_menu(cursor_t *c, bool all, void (*behind_)(void))
     if(all) commands();
     else menus();
     if(how) *c = cur;
+    cur = (cursor_t){ 0 };                  /* (nothing of the page's part is kept: it may be another one's memory next) */
+    behind = NULL;
     return how;
 }

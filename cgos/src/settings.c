@@ -887,7 +887,7 @@ static srow_t const sys_rows[] = {
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
-    { "CAS on HOME", "System > CG100+", "cas icon computer algebra symbolic giac app", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
+    { "CAS on HOME", "System > CG100+", "cas icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
 #define NPAGE 12

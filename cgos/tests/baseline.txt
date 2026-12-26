@@ -86,7 +86,7 @@ theme2test 469 469
 basen1test 205 205
 apps1test 112 112
 gint1test 126 126
-opt1test 406 406
+opt1test 407 407
 batlogtest 105 105
 giac1test 131 131
 nb1test 57 57
@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2127 2127
+latetest 2324 2324
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -250,7 +250,7 @@ v200subjtest 369 369
 giacparttest 53 53
 v210doctest 87 87
 v210docemutest 7 7
-v210castest 377 377
+v210castest 393 393
 v210casemutest 20 20
 v200keyreptest 302 302
 v200catbacktest 149 149

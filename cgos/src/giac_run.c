@@ -317,10 +317,11 @@ void giac_halt(void) { }
 #if defined CG_GIAC && CG_GIAC
 bool giac_used(void) { return true; }
 #include "giac_cg.h"
+void giac_host_again(void);                 /* (sim/giac_host.cc: as giac starts) */
 static uint32_t starts;
 static bool started;
 uint32_t giac_starts(void) { return starts; }
-void giac_close(void) { extern void giac_cg_again(void); if(started) giac_cg_again(); started = false; }
+void giac_close(void) { if(started) giac_host_again(); started = false; }
 bool giac_on(void) { return part_open_(NULL, "giac") == PART_OK; }
 int giac_state(void) { return part_open_(NULL, "giac"); }
 int giac_run(char const *in, char *out, int size, unsigned ms, int digits)

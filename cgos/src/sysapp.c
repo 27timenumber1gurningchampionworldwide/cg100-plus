@@ -1329,7 +1329,8 @@ static void cg_scroll(void)
     int want = cg_sel;
     while(want > 0 && !cg_lit(want - 1)) want--;
     if(want < cg_top) cg_top = want;
-    if(cg_sel >= cg_top + VIS) cg_top = cg_sel - VIS + 1;
+    int const low = cg_sel + (cg_sel + 1 < cg_n && cg_rows[cg_sel + 1]->kind == CK_LINE);     /* V210CAS: the line that explains a row comes into view with it */
+    if(low >= cg_top + VIS) cg_top = low - VIS + 1;
     if(cg_top > cg_n - VIS) cg_top = cg_n > VIS ? cg_n - VIS : 0;
     if(cg_top < 0) cg_top = 0;
     if(cg_sel < cg_top) cg_top = cg_sel;

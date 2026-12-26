@@ -148,7 +148,7 @@ hs_row_t const hs_rows[] = {
     I_("2-Prop Z Interval", "confidence", SK_IP2),
 #undef T_
 #undef I_
-    { "CAS  App", "computer algebra system symbolic exact worksheet giac laplace fourier eigenvalues eigenvectors differential", HS_CAS, 0, 0, 0 },      /* V210CAS */
+    { "CAS  App", "cas algebra symbolic giac laplace fourier", HS_CAS, HSF_KEYS, 0, 0 },      /* V210CAS: by one of these alone (catalog.c: not before "cas" is whole) */
 };
 int const hs_nrows = (int)(sizeof hs_rows / sizeof *hs_rows);
 
