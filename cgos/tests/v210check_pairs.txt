@@ -1,7 +1,7 @@
 # V210CHECK: does line 2 follow from line 1? 
 # verdict | line 1 | line 2 | step (1 its derivative, 2 its integral) | from | to | deg | the slip's name
 # Y follows, A follows but solutions were added, N doesn't. The lines as m2_to_ascii writes them.
-# Written before the program saw them; v210check_truth.py works each verdict out apart from it (SymPy, mpmath).
+# Written before the program saw them; v210check_truth.py works each verdict out apart from it (numpy, mpmath).
 # expanding, factorising, fractions
 Y|3(x+4)|3x+12
 Y|-2(x-5)|-2x+10
