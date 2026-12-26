@@ -2844,7 +2844,7 @@ static bool enter(int first)
 
 //--- Input Descriptions -------------------------------------------------------------------
 
-static char (*desc_text)[48];
+static char (*desc_text)[80];
 static char const *desc_line(int i) { return desc_text[i]; }
 /* Distribution's panel (popup_lines) */
 static void descriptions(void)

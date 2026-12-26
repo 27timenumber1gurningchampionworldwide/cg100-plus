@@ -260,7 +260,7 @@ char const *lang_words(char const *s)
     bool command = false;
     for(char const *p = s; *p; p++) {
         uint8_t c = (uint8_t)*p;
-        if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && p[1]) { p++; run = 0; continue; }
+        if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0xE8 || c == 0x7F) && p[1]) { p++; run = 0; continue; }
         run = c >= 'a' && c <= 'z' ? run + 1 : 0;
         if(run > most) most = run;
         if(run > 3 && (p[1] == ' ' || p[1] == ':' || p[1] == ',' || !p[1]) && (p - s < run || p[-run] == ' ' || p[-run] == '(')) words++;
@@ -336,7 +336,7 @@ char const *lang_break(char const *s)
     for(; *s; s++) {
         uint8_t c = (uint8_t)*s;
         if(c == '\n') return s;
-        if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && s[1]) s++;
+        if((c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0xE8 || c == 0x7F) && s[1]) s++;
     }
     return NULL;
 }
@@ -371,7 +371,7 @@ int lang_line(char const *s, osfont_t font, int w, char const **next)
     char t[200];
     for(; s[n] && s[n] != '\n' && n < (int)sizeof t - 3; ) {
         uint8_t c = (uint8_t)s[n];
-        int l = (c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0x7F) && s[n + 1] ? 2 : 1;
+        int l = (c == 0xE5 || c == 0xE6 || c == 0xE7 || c == 0xE8 || c == 0x7F) && s[n + 1] ? 2 : 1;
         if(c == ' ') sp = n;
         memcpy(t + n, s + n, (size_t)l);
         t[n + l] = 0;
