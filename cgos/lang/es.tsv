@@ -402,7 +402,8 @@
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, así que las raíces son:
 %s  Question	%s  Ejercicio
 %s %d: all small, so about as many as expected.	%s %d: todas pequeñas, así que más o menos lo esperado.
-%s %d: largest in %s %d, %s. %s there than expected (%s, not %s).	%s %d: la mayor en %s %d, %s. %s ahí de lo esperado (%s, no %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: la mayor en %s %d, %s. Menos de lo esperado ahí (%s, no %s).
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: la mayor en %s %d, %s. Más de lo esperado ahí (%s, no %s).
 %s %dθ = ⑥0 makes it	%s %dθ = ⑥0 la convierte en
 %s %s %s (half of %s%: H1 is ≠)	%s %s %s (la mitad de %s%: H1 es ≠)
 %s %s %s (half the level)	%s %s %s (la mitad del nivel)
@@ -967,7 +968,7 @@
 (a) At rest: a=0	(a) En reposo: a=0
 (a+bx)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx)④n③ con a = ⑥0, b = ⑥1, n = ⑥2
 (a+bx④%d③)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx④%d③)④n③ con a = ⑥0, b = ⑥1, n = ⑥2
-(about a standard deviation or more)	(alrededor de una desviación típica o más)
+(about a standard deviation or more)	(cerca de una desviación típica o más)
 (above the launch)	(sobre la salida)
 (added up)	(sumados)
 (after "of")	(después de "de")
@@ -1284,7 +1285,7 @@
 (no terms)	(sin términos)
 (no value at that time)	(sin valor en ese tiempo)
 (no ΔfH)	(sin ΔfH)
-(none)	(ninguno)
+(none)	(nada)
 (normal mean only)	(solo media normal)
 (not %s = ⑥0: no value there)	(no %s = ⑥0: ahí no hay valor)
 (not 0)	(no 0)
@@ -1950,6 +1951,7 @@
 9.8 unless the question gives another value	9.8 salvo que la pregunta dé otro valor
 90° anticlockwise	90° antihorario
 90° clockwise	90° horario
+95% of intervals	95% de intervalos
 95% of the intervals found this way contain the population mean	El 95% de los intervalos hallados así contienen la media de la población
 : %s must be a whole number, at least %d	: %s debe ser un entero, al menos %d
 : (label)\t	: (etiqueta)\t
@@ -2585,8 +2587,8 @@ A- is AA or Aa, B- is BB or Bb: they show the dominant phenotype	A- es AA o Aa, 
 A- is AA or Aa: they show the dominant phenotype	A- es AA o Aa: muestran el fenotipo dominante
 A-level Maths	Mates A-level
 A-level maths and sciences, GCSE maths	mates y ciencias A-level, mates GCSE
-A-level: Booklet	A-level: cuadernillo
-A-level: Must Know	A-level: para memorizar
+A-level: Booklet	A-level: cuaderno
+A-level: Must Know	A-level: memorizar
 A2 and A3: the two values to start with	A2 y A3: los dos valores iniciales
 A2: the value to start with	A2: el valor inicial
 A3: =(1-L)*A2+L*g(A2), L the relaxation number	A3: =(1-L)*A2+L*g(A2), L el número de la relajación
@@ -2901,7 +2903,7 @@ All Real Numbers	Todos los números reales
 All add to %s: %s=%s	Todo suma %s: %s=%s
 All arcs: %s	Todas las aristas: %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Todos a la misma temperatura y presión: los volúmenes están en la razón de la ecuación
-All boards	Todos los organismos
+All boards	Todos
 All but one of the lengths and the area	Todas menos una de las longitudes y el área
 All but the odd one out	Todas menos la anómala
 All different types	Todos tipos distintos
@@ -3018,7 +3020,7 @@ Also for each	También por cada
 Also given	Además
 Also given: a value at a time,\nto find a letter such as k,\nor to find the time	También se da: un valor en un instante,\npara hallar una letra como k,\no el instante
 Also near: %s (%s). Its group or charge decides	También cerca: %s (%s). Lo decide su grupo o carga
-Also new in 2.0.0	También nuevo en 2.0.0
+Also new in 2.0.0	Más de la 2.0.0
 Also: y=%s×10^(%sx)	También: y=%s×10^(%sx)
 Alternate	Alternos
 Alternate segment theorem: the angle	Ángulo semiinscrito: el ángulo
@@ -3798,7 +3800,7 @@ Background counts	Cuentas de fondo
 Background in counts	Fondo en las cuentas
 Background rate	Tasa de fondo
 Background taken off: %s	Fondo restado: %s
-Backlight %s, dimmed %s of the time	Luz de fondo %s, atenuada %s del tiempo
+Backlight %s, dimmed %s of the time	Pantalla %s, atenuada %s del tiempo
 Backlight is now	Luz de fondo
 Backlight is now %s,	Retroiluminación: %s,
 Backward: latest finish = smallest latest start after it	Hacia atrás: fin más tardío = menor inicio tardío posterior
@@ -4126,7 +4128,7 @@ Bubble Sort	Orden. burbuja
 Bubble sort	Orden. burbuja
 Bubble: next to each other compared and swapped; it stops after a pass without swaps. At most n(n - 1)/2 = %d comparisons	Burbuja: vecinos comparados e intercambiados; para tras una pasada sin intercambios. Como máximo n(n - 1)/2 = %d comparaciones
 Buffer	Disolución tampón
-Build	Construir
+Build	Crear
 Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation	Bureta y Lo añadido en ella: los números de la ecuación de la valoración. Lo añadido, con la muestra: en la otra ecuación
 Burette in equation	Bureta en la ecuación
 Burette: the solution of known concentration. Sample: what is in the conical flask	Bureta: la disolución de concentración conocida. Muestra: lo que hay en el matraz erlenmeyer
@@ -4227,7 +4229,7 @@ CO₂, H₂O and O₂ are 0	CO₂, H₂O y O₂ son 0
 CPU awake %s of the time on	CPU activa %s del tiempo
 CPU awake: no data yet	CPU activa: aún sin datos
 CR (return)	CR (retorno)
-CR: none	Región crítica: ninguna
+CR: none	RC: ninguna
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: crear, leer, actualizar, borrar son INSERT, SELECT, UPDATE, DELETE en SQL y POST, GET, PUT, DELETE en HTTP (REST: cada recurso tiene su URL, y la petición va a esa URL). El servidor responde con JSON o XML
 C\tco-interior angles add up to 180°	C\tángulos conjugados: suman 180°
 Caesar Cipher	Cifrado César
@@ -4362,7 +4364,7 @@ Cash flow	Flujo de caja
 Casio's apps look and work as Casio's	Las apps de Casio siguen como en Casio
 Casio's calculator, plus tools for	La calculadora de Casio, con ayuda para
 Casio's keys and menus work as always	Teclas y menús de Casio van como siempre
-Casio's own screens	Las pantallas de Casio
+Casio's own screens	Pantallas de Casio
 Casio's times	Tiempos de Casio
 Catalog > %s	Catálogo > %s
 Catalog > All > %s	Catálogo > Todo > %s
@@ -4626,6 +4628,7 @@ Chord\tline from edge to edge	Cuerda\tsegmento de borde a borde
 Chosen/boxes	Elegidos/cajas
 Circ L	Rot I
 Circ R	Rot D
+Circle	Círculo
 Circle (outside)	Círculo (fuera)
 Circle Theorem Angle	Ángulo en un círculo
 Circle Theorems	Teoremas del círculo
@@ -4985,7 +4988,7 @@ Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Vér
 Corners on the mirror line don't move: they are invariant	Los vértices del eje no se mueven: son invariantes
 Corners: (0,0),(4,0),(4,3)\nin order round it	Vértices: (0,0),(4,0),(4,3)\nsiguiendo el contorno
 Correlation	Correlación
-Correlation (PMCC)	Correlación (Pearson)
+Correlation (PMCC)	Correlación (r)
 Correlation (pmcc)	Correlación (pmcc)
 Correlation Hypothesis Test	Prueba de correlación
 Correlation Test	Prueba de correlación
@@ -5620,6 +5623,7 @@ Down: g sin θ×sin θ-(v²÷r)cos θ	Abajo: g sin θ×sin θ-(v²÷r)cos θ
 Downward vertical	Vertical hacia abajo
 Downwards, at the start	Hacia abajo, al inicio
 Drag	Arrastrar
+Draw	Trazar
 Draw a tangent at the point: a ruler that just touches the curve	Dibuje una tangente en el punto: una regla que apenas toca la curva
 Draw it dashed (not included)	Dibújela a trazos (no incluida)
 Draw it solid (included)	Dibújela continua (incluida)
@@ -5793,7 +5797,7 @@ East or west	Este u oeste
 Eccentricity e	Excentric. e
 Eccentricity, foci, directrices	Excentricidad, focos, directrices
 Edexcel: Booklet	Edexcel: cuadernillo
-Edexcel: Must Know	Edexcel: Para memorizar
+Edexcel: Must Know	Edexcel: memorizar
 Edge	Borde
 Edge a	Arista a
 Edge b	Arista b
@@ -5910,8 +5914,8 @@ Energy of a photon	Energía de un fotón
 Energy of moving	Energía de traslación
 Energy of the photon	Energía del fotón
 Energy of turning	Energía de rotación
-Energy on a Slope	Energía en una pendiente
-Energy on a Slope (down)	Energía en una pendiente (abajo)
+Energy on a Slope	Energía en un plano
+Energy on a Slope (down)	Energía en un plano (abajo)
 Energy per area	Energía por área
 Energy per m³	Energía por m³
 Energy put in	Energía aportada
@@ -6373,6 +6377,7 @@ Field strength	Intensidad de campo
 Field strength g	Intensidad de campo g
 Field that holds it up	Campo que lo sostiene
 Field to the motion	Campo y movimiento
+File	Archivo
 File In	Archivo en
 File Size	Tamaño de archivo
 File Size and Units	Tamaño de archivo y unidades
@@ -8950,7 +8955,7 @@ Its points don't move	Sus puntos no se mueven
 Its points need it	Sus puntos la necesitan
 Its potential energy	Su energía potencial
 Its probability	Su probabilidad
-Its questions are in Solve a Question	Sus ejercicios están en Resolver un ejercicio
+Its questions are in Solve a Question	Sus ejercicios: Resolver un ejercicio
 Its radius	Su radio
 Its rate	Su tasa
 Its rate: how fast it changes\nwith time T, e.g. 5	Su tasa: lo rápido que cambia\ncon el tiempo T, p. ej. 5
@@ -10750,7 +10755,7 @@ No such speed: check the values	No hay tal velocidad: compruebe los valores
 No such temperature	No hay tal temperatura
 No such time	No hay tal momento
 No sum found	No se halló la suma
-No sum to infinity	Sin suma al infinito
+No sum to infinity	Sin suma infinita
 No supply given: a real output can't pass it	Sin alimentación dada: una salida real no puede superarla
 No surd left in the bottom	No queda raíz en el denominador
 No t gives this point	Ninguna t da este punto
@@ -13287,7 +13292,7 @@ Row %d, column %d	Fila %d, columna %d
 Row %d, column %d: E=%s, 	Fila %d, columna %d: E=%s, 
 Row %d:	Fila %d:
 Row %d: 	Fila %d: 
-Row %d: %s	Fila %d: %s
+Row %d: %s	F%d: %s
 Row %d: 2 letters, 3 in a line, 4 a parallelogram	Fila %d: 2 letras, 3 alineadas, 4 un paralelogramo
 Row %s, column %s:	Fila %s, columna %s:
 Row 1	Fila 1
@@ -13536,7 +13541,7 @@ Selling price	Precio de venta
 Semi-Eulerian	Semieuleriano
 Semi-Eulerian (if connected)	Semieuleriano (si es conexo)
 Semi-annually=Semi	Semestral
-Semicircle	Semicírculo
+Semicircle	Semicírc.
 Semicircle, curve down	Semicírc., arco abajo
 Semicircle, curve left	Semicírc., arco izq.
 Semicircle, curve right	Semicírc., arco der.
@@ -14254,10 +14259,10 @@ Statistical Tables	Tablas estadísticas
 Statistical Tables  Formulae	Tablas estadísticas  Formulario
 Statistical Tests	Pruebas estadísticas
 Statistical test	Prueba estadística
-Statistics Help	Ayuda de estadística
+Statistics Help	Ayuda estadística
 Statistics Settings	Configuración de Estadística
 Statistics and Distribution	Estadística y Distribución
-Statistics in Words	Estadística en palabras
+Statistics in Words	Estadística: textos
 Statistics in Words  Formulae	Estadística en palabras  Formulario
 Statistics' last data	Últimos datos de Estadística
 Statistics, List Editor: TOOLS >	Estadística, editor de listas: TOOLS >
@@ -14462,7 +14467,7 @@ Sum of triples	Suma de productos triples
 Sum passes	Suma supera
 Sum passes: a value, for the\nleast n that goes past it	Suma supera: un valor, para el\nmenor n que lo supera
 Sum to	Suma hasta
-Sum to infinity	Suma hasta el infinito
+Sum to infinity	Suma infinita
 Sum to infinity: T1÷(1-e) = ⑥0	Suma al infinito: T1÷(1-e) = ⑥0
 Sum to infinity: t+2te÷(1-e) = ⑥0	Suma al infinito: t+2te÷(1-e) = ⑥0
 Sum to k+1 = (sum to k) + term k+1	Suma hasta k+1 = (suma hasta k) + término k+1
@@ -14573,7 +14578,7 @@ Table typed in	Tabla escrita
 Table: turn row %d off	Tabla: desactive la fila %d
 Tableau	Tabla símplex
 Tableau %d	Tabla %d
-Tables saved in an app come here too	Aquí van también las tablas guardadas en una app
+Tables saved in an app come here too	Aquí van también las tablas de una app.
 Take %s of both sides:	Tomar %s en ambos miembros:
 Take %s out as a factor:	Saque %s como factor:
 Take (⑥0) out of %s%d:	Saque (⑥0) de %s%d:
@@ -17022,7 +17027,7 @@ Two values, one each side	Dos valores, uno a cada lado
 Two values: fill in f's domain	Dos valores: rellene el dominio de f
 Two x can give the same value of %s: it is not one-to-one	Dos x pueden dar el mismo valor de %s: no es inyectiva
 Two x give the same f(x): f is not one-to-one, so it has no inverse	Dos x dan el mismo f(x): f no es inyectiva, así que no tiene inversa
-Two's Complement	Complemento a dos
+Two's Complement	Compl. a 2
 Two's complement: -%s to %s	Complemento a dos: -%s a %s
 Two, put back	Dos, devolviendo
 Two-Way Table	Tabla de contingencia
@@ -17233,7 +17238,7 @@ Uniform Field	Campo uniforme
 Uniform beam: its weight is at the middle, %s m	Viga uniforme: su peso está en el centro, %s m
 Uniform: its weight acts at the middle	Uniforme: su peso actúa en el centro
 Uniform: the weight acts at the middle	Uniforme: el peso actúa en el centro
-Unit Circle	Circunferencia goniométrica
+Unit Circle	Círculo unitario
 Unit Circle  Database	Circunferencia goniométrica  Base datos
 Unit vector = ①a②	Vector unitario = ①a②
 Unit vector: ①1②⑥0③⑥1	Vector unitario: ①1②⑥0③⑥1
@@ -17527,6 +17532,7 @@ Vertices v	Vértices v
 Vertices: a number, or with x, y	Vértices: un número, o con x, y
 Very fast: ratio near 0	Muy rápida: razón cercana a 0
 Very weak	Muy débil
+View	Ver
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus: se une a un archivo, se propaga cuando se ejecuta. Gusano: se propaga solo por una red. Troyano: parece útil, no lo es
 Viscosity of air	Viscosidad del aire
 Visit	Visita
@@ -20068,6 +20074,7 @@ nth derivative: the formula to\nprove, in N (ALPHA 8) and x	Derivada n-ésima: l
 nth term	término n-ésimo
 nth term doesn't fit\na and d	El n-ésimo término no\nencaja con a y d
 nth term doesn't fit\nthe series	El n-ésimo término no\nencaja con la serie
+nth term: n	Lugar n
 nth term: n: whole numbers	n-ésimo término: n: enteros
 nth term: the formula to\nprove, in N (ALPHA 8)	n-ésimo término: la fórmula que\ndemostrar, en N (ALPHA 8)
 nth term: the sum less the sum before	n-ésimo término: la suma menos la suma anterior

@@ -392,7 +392,8 @@
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, dus de wortels zijn:
 %s  Question	%s  Opgave
 %s %d: all small, so about as many as expected.	%s %d: allemaal klein, dus ongeveer zoveel als verwacht.
-%s %d: largest in %s %d, %s. %s there than expected (%s, not %s).	%s %d: grootste in %s %d, %s. %s daar dan verwacht (%s, niet %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: grootste in %s %d, %s. Daar minder dan verwacht (%s, niet %s).
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: grootste in %s %d, %s. Daar meer dan verwacht (%s, niet %s).
 %s %dθ = ⑥0 makes it	%s %dθ = ⑥0 maakt er dit van
 %s %s %s (half of %s%: H1 is ≠)	%s %s %s (de helft van %s%: H1 is ≠)
 %s %s %s (half the level)	%s %s %s (de helft van het niveau)
@@ -954,7 +955,7 @@
 (a) At rest: a=0	(a) In rust: a=0
 (a+bx)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx)④n③ met a = ⑥0, b = ⑥1, n = ⑥2
 (a+bx④%d③)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx④%d③)④n③ met a = ⑥0, b = ⑥1, n = ⑥2
-(about a standard deviation or more)	(ongeveer één standaardafwijking of meer)
+(about a standard deviation or more)	(ongeveer een st.afw. of meer)
 (above the launch)	(boven de start)
 (added up)	(opgeteld)
 (after "of")	(na "van")
@@ -1925,6 +1926,7 @@
 9.8 unless the question gives another value	9.8, tenzij de vraag een andere waarde geeft
 90° anticlockwise	90° linksom
 90° clockwise	90° rechtsom
+95% of intervals	95% van intervallen
 95% of the intervals found this way contain the population mean	95% van de zo gevonden intervallen bevat het populatiegemiddelde
 : %s must be a whole number, at least %d	: %s moet een geheel getal zijn, minstens %d
 : + then -, a maximum	: + dan -, een maximum
@@ -2558,7 +2560,7 @@ A- is AA or Aa: they show the dominant phenotype	A- is AA of Aa: ze tonen het do
 A-level Maths	A-level wiskunde
 A-level maths and sciences, GCSE maths	A-level wiskunde en exact, GCSE wiskunde
 A-level: Booklet	A-level: boekje
-A-level: Must Know	A-level: uit het hoofd
+A-level: Must Know	A-level: uit hoofd
 A2 and A3: the two values to start with	A2 en A3: de twee beginwaarden
 A2: the value to start with	A2: de beginwaarde
 A3: =(1-L)*A2+L*g(A2), L the relaxation number	A3: =(1-L)*A2+L*g(A2), L het relaxatiegetal
@@ -2868,7 +2870,7 @@ All Real Numbers	Alle reële getallen
 All add to %s: %s=%s	Alles samen is %s: %s=%s
 All arcs: %s	Alle kanten: %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Alles bij dezelfde temperatuur en druk: volumes staan in de verhouding van de vergelijking
-All boards	Alle instanties
+All boards	Alle
 All but one of the lengths and the area	Alle lengten en de oppervlakte op één na
 All but the odd one out	Alle behalve de afwijkende
 All different types	Alle verschillende soort
@@ -3758,7 +3760,7 @@ Background counts	Tellingen achtergrond
 Background in counts	Achtergrond in telling
 Background rate	Teltempo achtergrond
 Background taken off: %s	Achtergrond eraf: %s
-Backlight %s, dimmed %s of the time	Achtergrondlicht %s, gedimd %s van de tijd
+Backlight %s, dimmed %s of the time	Scherm %s, gedimd %s van de tijd
 Backlight is now	Achtergrondverlichting
 Backlight is now %s,	Achtergrondlicht nu %s,
 Backward: latest finish = smallest latest start after it	Achterwaarts: laatste einde = kleinste laatste begin erna
@@ -3799,12 +3801,12 @@ Bases in introns	Basen in introns
 Bases in mRNA	Basen in mRNA
 Battery Log	Batterijlogboek
 Battery Saver	Batterijbesparing
-Battery Warning	Batterijwaarschuwing
+Battery Warning	Batterijmelding
 Baud Rate	Baudrate
 Baud rate: signal changes a second. Bit rate: bits a second. Bandwidth: the range of frequencies the medium can carry; more bandwidth, a higher bit rate	Baudrate: signaalwisselingen per seconde. Bitsnelheid: bits per seconde. Bandbreedte: het frequentiebereik van het medium; meer bandbreedte, hogere bitsnelheid
 Beam on Two Supports	Balk op twee steunpunten
 Beam's mass	Massa balk
-Beam's weight	Gewicht van de balk
+Beam's weight	Gewicht balk
 Beam, plank, uniform rod	Balk, plank, homogene staaf
 Bearing	Koershoek
 Bearing %s°: tan %s°=i part÷j part	Koers %s°: tan %s°=i-deel÷j-deel
@@ -3936,7 +3938,7 @@ Binding energy	Bindingsenergie
 Binomial  Expansions	Binomium  Reeksontwikkelingen
 Binomial (1+u)^n	Binomium (1+u)^n
 Binomial Coefficient	Coëfficiënt binomium
-Binomial Cumulative	Cumulatief binomiaal
+Binomial Cumulative	Cum. binomiaal
 Binomial Distribution	Binomiale verdeling
 Binomial Expansion	Binomium uitwerken
 Binomial Hypothesis Test	Binomiale toets
@@ -4085,7 +4087,7 @@ Broken: in the reactants. Made: in the products	Verbroken: in de beginstoffen. G
 Bubble Sort	Bubblesort
 Bubble sort	Bubblesort
 Bubble: next to each other compared and swapped; it stops after a pass without swaps. At most n(n - 1)/2 = %d comparisons	Bubble: buren vergeleken en gewisseld; het stopt na een ronde zonder wissels. Hoogstens n(n - 1)/2 = %d vergelijkingen
-Build	Construeren
+Build	Maak
 Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation	Buret en Het toegevoegde erin: de getallen van de titratievergelijking. Toegevoegde, met monster: in de andere vergelijking
 Burette in equation	Buret in vergelijking
 Burette: the solution of known concentration. Sample: what is in the conical flask	Buret: de oplossing met bekende concentratie. Monster: wat in de erlenmeyer zit
@@ -4582,6 +4584,7 @@ Chord\tline from edge to edge	Koorde\tlijn van rand tot rand
 Chosen/boxes	Gekozen/dozen
 Circ L	Rot L
 Circ R	Rot R
+Circle	Cirkel
 Circle (outside)	Cirkel (buiten)
 Circle Theorem Angle	Hoek in een cirkel
 Circle Theorems	Cirkelstellingen
@@ -4935,7 +4938,7 @@ Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Hoek
 Corners on the mirror line don't move: they are invariant	Hoekpunten op de spiegelas bewegen niet: ze zijn invariant
 Corners: (0,0),(4,0),(4,3)\nin order round it	Hoekpunten: (0,0),(4,0),(4,3)\nop volgorde rondom
 Correlation	Correlatie
-Correlation (PMCC)	Correlatie (Pearson)
+Correlation (PMCC)	Correlatie (r)
 Correlation (pmcc)	Correlatie (pmcc)
 Correlation Hypothesis Test	Toets op correlatie
 Correlation Test	Correlatietoets
@@ -5212,7 +5215,7 @@ Degrees of freedom=pairs-2=%s	Vrijheidsgraden=paren-2=%s
 Degrees: %d vertices of degree %d, %d of degree %d	Graden: %d knopen van graad %d, %d van graad %d
 Degrees: 2,3,3,4	Graden: 2,3,3,4
 Degrees: whole numbers	Graden: gehele getallen
-Delete	Verwijderen
+Delete	Wissen
 Delete Row	Rij verwijderen
 Delete Theme?	Thema verwijderen?
 Delete all of it	Alles verwijderen
@@ -5566,6 +5569,7 @@ Down: g sin θ×sin θ-(v²÷r)cos θ	Omlaag: g sin θ×sin θ-(v²÷r)cos θ
 Downward vertical	Recht omlaag
 Downwards, at the start	Omlaag, aan het begin
 Drag	Slepen
+Draw	Teken
 Draw a tangent at the point: a ruler that just touches the curve	Teken een raaklijn in het punt: een liniaal die de kromme net raakt
 Draw it dashed (not included)	Teken gestreept (hoort er niet bij)
 Draw it solid (included)	Teken doorgetrokken (hoort erbij)
@@ -5602,7 +5606,7 @@ E(X): when it is given, to find\nthe letters	E(X): als die gegeven is, om de\nle
 E(X): when it is given, to find\ntwo letters	E(X): als die gegeven is, om twee\nletters te vinden
 E(X): with the letter that is\nestimated, e.g. M	E(X): met de letter die\ngeschat wordt, bijv. M
 E(mean)	E(gemiddelde)
-E(mean) = %s, Var(mean) = %s÷%s = %s	E(gemiddelde) = %s, Var(gemiddelde) = %s÷%s = %s
+E(mean) = %s, Var(mean) = %s÷%s = %s	E(gem.) = %s, Var(gem.) = %s÷%s = %s
 E=stress/strain; the gradient of stress against strain	E=spanning/rek; de helling van spanning tegen rek
 EF=stroke volume/volume of the full ventricle	EF=slagvolume/volume van de volle kamer
 EMF is not positive: not feasible this way round	De EMK is niet positief: kan niet in deze richting
@@ -5738,7 +5742,7 @@ East or west	Oost of west
 Eccentricity e	Excentric. e
 Eccentricity, foci, directrices	Excentriciteit, brandpunten, richtlijnen
 Edexcel: Booklet	Edexcel: boekje
-Edexcel: Must Know	Edexcel: Uit het hoofd
+Edexcel: Must Know	Edexcel: uit hoofd
 Edge	Rand
 Edge a	Ribbe a
 Edge b	Ribbe b
@@ -5853,7 +5857,7 @@ Energy of a photon	Energie van een foton
 Energy of moving	Energie van beweging
 Energy of the photon	Energie van het foton
 Energy of turning	Energie van draaiing
-Energy on a Slope	Energie op een helling
+Energy on a Slope	Energie: helling
 Energy on a Slope (down)	Energie op een helling (omlaag)
 Energy per area	Energie per oppervlakte
 Energy per m³	Energie per m³
@@ -6311,6 +6315,7 @@ Field strength	Veldsterkte
 Field strength g	Veldsterkte g
 Field that holds it up	Veld dat het zwevend houdt
 Field to the motion	Veld en beweging
+File	Bestand
 File In	Bestand in
 File Size	Bestandsgrootte
 File Size and Units	Bestandsgrootte en eenheden
@@ -8461,7 +8466,7 @@ Isomorphic	Isomorf
 Isomorphic Graphs	Isomorfe grafen
 Isomorphic graphs have the same number of vertices and edges and the same degrees: these don't	Isomorfe grafen hebben evenveel knopen en kanten en dezelfde graden: deze niet
 Isomorphic to %s	Isomorf met %s
-Isosceles	Gelijkbenig
+Isosceles	Gelijkb.
 Isosceles triangle	Gelijkbenige driehoek
 It agrees with S%s to %d decimal place%s	Stemt overeen met S%1 op %2 decimalen
 It assumes that none were born, died, came or left, that marks stay on and that they mixed again	Aangenomen: geen geboren, gestorven, gekomen of vertrokken, de merken blijven zitten en ze zijn weer gemengd
@@ -9797,7 +9802,7 @@ Mean, variance given: to find n\nor p (SD 1.5: type 1.5²)	Gegeven gem., variant
 Mean: more than 0	Gemiddelde: meer dan 0
 Mean: the average rate (or n\nand p of a binomial)	Gemiddelde: het gemiddelde aantal (of\nn en p van een binomiale)
 Mean: uses every value, but a few very	Gemiddelde: alle waarden, maar een paar
-Mean=np=%s, variance=np(1-p)=%s	Gemiddelde=np=%s, variantie=np(1-p)=%s
+Mean=np=%s, variance=np(1-p)=%s	Gem.=np=%s, var.=np(1-p)=%s
 Mean\xe5\xbe2 SD: %s to %s (over 95 % of the data)	Gemiddelde\xe5\xbe2 SD: %s tot %s (meer dan 95 % van de gegevens)
 Mean\xe5\xbe2SD: %s to %s, which holds about 95% of a Normal distribution	Gemiddelde\xe5\xbe2 st.afw.: %s tot %s, ongeveer 95% van een normale verdeling
 Mean\xe5\xbe3SD: %s to %s, nearly all of it	Gemiddelde\xe5\xbe3 st.afw.: %s tot %s, bijna alles
@@ -10102,7 +10107,7 @@ Motion: put in air resistance that increases with the speed	Beweging: neem lucht
 Motion: what it does (it says\nwhich way friction acts)	Beweging: wat het doet (bepaalt de\nrichting van de wrijving)
 Motor's current	Stroom van de motor
 Motor's voltage	Spanning van de motor
-Move	Verplaatsen
+Move	Schuif
 Move %s; %s leaves	Verplaats %s; %s gaat eruit
 Move a Graph	Grafiek verschuiven
 Move across first, then reflect, then move up or down	Eerst opzij schuiven, dan spiegelen, dan omhoog of omlaag
@@ -10669,7 +10674,7 @@ No such speed: check the values	Zo'n snelheid is er niet: controleer de waarden
 No such temperature	Er is niet zo'n temperatuur
 No such time	Geen zo'n moment
 No sum found	Geen som gevonden
-No sum to infinity	Geen som tot oneindig
+No sum to infinity	Geen oneindige som
 No supply given: a real output can't pass it	Geen voeding gegeven: een echte uitgang kan er niet voorbij
 No surd left in the bottom	Geen wortel meer in de noemer
 No t gives this point	Geen t geeft dit punt
@@ -13191,7 +13196,7 @@ Row %d, column %d	Rij %d, kolom %d
 Row %d, column %d: E=%s, 	Rij %d, kolom %d: E=%s, 
 Row %d:	Rij %d:
 Row %d: 	Rij %d: 
-Row %d: %s	Rij %d: %s
+Row %d: %s	R%d: %s
 Row %d: 2 letters, 3 in a line, 4 a parallelogram	Rij %d: 2 letters, 3 op een lijn, 4 een parallellogram
 Row %s, column %s:	Rij %s, kolom %s:
 Row 1	Rij 1
@@ -13440,7 +13445,7 @@ Selling price	Verkoopprijs
 Semi-Eulerian	Semi-euleriaans
 Semi-Eulerian (if connected)	Semi-euleriaans (als samenhangend)
 Semi-annually=Semi	Halfjaarl.
-Semicircle	Halve cirkel
+Semicircle	Halve c.
 Semicircle, curve down	Halve cirkel, boog onder
 Semicircle, curve left	Halve cirkel, boog links
 Semicircle, curve right	Halve c., boog rechts
@@ -14156,14 +14161,14 @@ Stationary there: dy/dx=0	Daar stationair: dy/dx=0
 Stationary: the points where\ndy/dt=0	Stationair: de punten waar\ndy/dt=0
 Stationary: the points where\ndy/dx=0	Stationair: de punten waar\ndy/dx=0
 Stations that fit	Zenders die passen
-Statistical Tables	Statistische tabellen
+Statistical Tables	Statistiektabellen
 Statistical Tables  Formulae	Statistische tabellen  Formuleblad
 Statistical Tests	Statistische toetsen
 Statistical test	Statistische toets
 Statistics Help	Hulp bij statistiek
 Statistics Settings	Instellingen Statistiek
 Statistics and Distribution	Statistiek en Verdeling
-Statistics in Words	Statistiek in woorden
+Statistics in Words	Statistiek: teksten
 Statistics in Words  Formulae	Statistiek in woorden  Formuleblad
 Statistics' last data	Laatste gegevens van Statistiek
 Statistics, List Editor: TOOLS >	Statistiek, lijsteditor: TOOLS >
@@ -17340,7 +17345,7 @@ Values: the approximations in\norder, commas between	Waarden: de benaderingen op
 Value≈	Waarde≈
 Var(X) is never below 0. It is 0 when X is certain to be one value: one probability is 1, the others 0	Var(X) is nooit onder 0. Het is 0 als X zeker één waarde is: één kans is 1, de andere 0
 Var(X): E(X²) is not finite, or has no exact value	Var(X): E(X²) is niet eindig, of heeft geen exacte waarde
-Var(mean)	Var(gemiddelde)
+Var(mean)	Var(gem.)
 Variable    :%s	Variabele   :%s
 Variable Acceleration	Variabele versnelling
 Variable Force	Variabele kracht
@@ -17421,6 +17426,7 @@ Vertices v	Knopen v
 Vertices: a number, or with x, y	Knopen: een getal, of met x, y
 Very fast: ratio near 0	Heel snel: verhouding bijna 0
 Very weak	Zeer zwakke
+View	Beeld
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus: hecht zich aan een bestand, verspreidt zich als dat draait. Worm: verspreidt zichzelf door een netwerk. Trojaans paard: lijkt nuttig, is het niet
 Viscosity of air	Viscositeit van lucht
 Visit	Bezoek
@@ -20906,7 +20912,7 @@ u\xe5\x25s = ⑥0, sum so far ⑥1	u\xe5\x25s = ⑥0, som tot nu toe ⑥1
 uncertainty	onzekerheid
 uncertainty of image	onzekerheid van het beeld
 uncertainty of size	onzekerheid van de grootte
-undefined	niet gedefinieerd
+undefined	onbep.
 underestimate	onderschatting
 uniform, electric	homogeen, elektrisch
 uniform, gravity	homogeen, zwaartekracht

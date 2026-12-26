@@ -479,7 +479,8 @@ static bool t_fchi(A)
         }
         char const *R = w ? "Column" : "Row", *K = w ? "row" : "column";
         if(top < .5) sy("%s %d: all small, so about as many as expected.", R, i + 1);
-        else sy("%s %d: largest in %s %d, %D. %s there than expected (%J, not %D).", R, i + 1, K, at + 1, top, O > E ? "More" : "Fewer", O, E);
+        else sy(O > E ? "%s %d: largest in %s %d, %D. More there than expected (%J, not %D)." : "%s %d: largest in %s %d, %D. Fewer there than expected (%J, not %D).",
+                R, i + 1, K, at + 1, top, O, E);
     }
     sy("Small contributions (under 1): about as many as expected.");
     return true;

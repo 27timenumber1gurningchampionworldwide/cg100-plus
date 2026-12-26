@@ -170,7 +170,8 @@ void sim_raw_log(int x, int y, int font, char const *str)
 #ifdef SIM_WRAP_TEXT      /* (build.sh; the harnesses that compile sim.c themselves leave it out) */
 int __real_os_text(int x, int y, osfont_t font, uint16_t color, char const *str);
 /* V200LANGTEXT: SIM_FITLOG=<file>: each text that does not fit where it is drawn, once: "EDGE x y font px|English|as drawn"
-   (it runs past the screen's side by px) or "INK ..." (drawn over px pixels that are there already: another text, a frame) */
+   (it runs past the screen's side by px), "INK ..." (drawn over px pixels that are there already: another text, a frame) or
+   "ROW ..." (a list's row that reaches its arrow, where the English one does not) */
 static void fit_log(int x, int y, osfont_t font, char const *en, char const *t)
 {
     static FILE *f; static int on = -1;
@@ -188,8 +189,10 @@ static void fit_log(int x, int y, osfont_t font, char const *en, char const *t)
         if(same * 2 < all) { bg = gint_vram[(y + h0) * DWIDTH + rx - 1]; same = 0; for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) same += gint_vram[r * DWIDTH + c] == bg; }
         ink = all - same;
     }
-    for(int k = 0; k < 2; k++) {
-        int v = k ? ink : end;
+    /* a list's row in the maths font: its arrow is at x 372 */
+    int row = font == OSF_MATH && x - OS_X >= 18 && x - OS_X <= 24 && x - OS_X + os_text_raw_width(font, en) <= 374 ? x - OS_X + w - 374 : 0;
+    for(int k = 0; k < 3; k++) {
+        int v = k == 2 ? row : k ? ink : end;
         if(v <= (k ? 0 : 1)) continue;
         uint32_t h = 2166136261u + (uint32_t)k;
         for(char const *p = en; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
@@ -197,7 +200,7 @@ static void fit_log(int x, int y, osfont_t font, char const *en, char const *t)
         while(i < n && seen[i] != h) i++;
         if(i < n || n >= 4096) continue;
         seen[n++] = h;
-        fprintf(f, "%s %d %d %d %d", k ? "INK" : "EDGE", x - OS_X, y - OS_Y, font, v);
+        fprintf(f, "%s %d %d %d %d", k == 2 ? "ROW" : k ? "INK" : "EDGE", x - OS_X, y - OS_Y, font, v);
         for(int q = 0; q < 2; q++) {
             fputc('|', f);
             for(unsigned char const *p = (unsigned char const *)(q ? t : en); *p; p++) fprintf(f, *p >= 0x20 && *p < 0x7f && *p != '\\' && *p != '|' ? "%c" : "\\x%02x", *p);

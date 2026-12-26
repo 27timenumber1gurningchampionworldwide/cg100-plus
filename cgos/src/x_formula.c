@@ -2467,7 +2467,7 @@ static int name_w(int i)
 static void draw_form_with(expr_t const *edit, cursor_t const *cur_)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     if(form->f == ap_f) ap_ctr_name();          /* NOV4FIX3 */
     int top = TOP_ROW;                          /* NOV2FIX2: -1: the "First terms=" row first */
     int total = (form->nf + 1 - top) * 24;
@@ -2556,6 +2556,7 @@ static void work_hint(int y)
     if(!can_work()) return;
     int w = os_text_width(OSF_MENU, "TOOLS: Working");
     int hy = y + 19 <= VALUE_Y + WINDOW ? y : 24;
+    if(hy == 24 && lang_cur && os_text_width(OSF_MATH, lang_fit(form->title, OSF_MATH, 382)) > at_right(377) - w - 6) return;    /* a longer title than the English one */
     os_text(FR_X + at_right(377) - w, FR_Y + hy, OSF_MENU, 0x7bef, "TOOLS: Working");
 }
 
@@ -2599,7 +2600,7 @@ static double rest_f(void)
 static void draw_result(void)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     if(letter_res) { draw_letter_rows(); eq_tab_bar(TB_SOLVED); return; }
     bool series = form->f == ap_f || form->f == gp_f;   /* NOV2FIX1: a value too wide for its row goes under its name */
     int top = VALUE_Y;

@@ -397,7 +397,8 @@
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, quindi le radici sono:
 %s  Question	%s  Esercizio
 %s %d: all small, so about as many as expected.	%s %d: tutti piccoli, quindi circa quanto atteso.
-%s %d: largest in %s %d, %s. %s there than expected (%s, not %s).	%s %d: il maggiore in %s %d, %s. %s lì dell'atteso (%s, non %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: massimo in %s %d, %s. Meno dell'atteso lì (%s, non %s).
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: massimo in %s %d, %s. Più dell'atteso lì (%s, non %s).
 %s %dθ = ⑥0 makes it	%s %dθ = ⑥0 la trasforma in
 %s %s %s (half of %s%: H1 is ≠)	%s %s %s (metà di %s%: H1 è ≠)
 %s %s %s (half the level)	%s %s %s (metà del livello)
@@ -1948,6 +1949,7 @@
 9.8 unless the question gives another value	9.8 se il quesito non dà un altro valore
 90° anticlockwise	90° antiorario
 90° clockwise	90° orario
+95% of intervals	95% di intervalli
 95% of the intervals found this way contain the population mean	Il 95% degli intervalli trovati così contiene la media della popolazione
 : %s must be a whole number, at least %d	: %s deve essere un intero, almeno %d
 : (label)\t	: (etichetta)\t
@@ -2044,7 +2046,7 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, poi l'elenco
 >1, not possible	>1, impossibile
 >x, so only the + sign	>x, quindi solo il segno +
-? Find this	? Trova questo
+? Find this	? Trova
 A (reactant)	A (reagente)
 A 0 for each: %s	Uno 0 per ognuno: %s
 A 1 in 10 (tenfold) dilution is 10, a half (doubling) dilution is 2	Una diluizione 1 a 10 è 10, una a metà è 2
@@ -2587,7 +2589,7 @@ A- is AA or Aa: they show the dominant phenotype	A- è AA o Aa: mostrano il feno
 A-level Maths	Matematica A-level
 A-level maths and sciences, GCSE maths	matematica e scienze A-level, mat. GCSE
 A-level: Booklet	A-level: libretto
-A-level: Must Know	A-level: da sapere
+A-level: Must Know	A-level: a memoria
 A2 and A3: the two values to start with	A2 e A3: i due valori iniziali
 A2: the value to start with	A2: il valore iniziale
 A3: =(1-L)*A2+L*g(A2), L the relaxation number	A3: =(1-L)*A2+L*g(A2), L il numero del rilassamento
@@ -2902,7 +2904,7 @@ All Real Numbers	Tutti i numeri reali
 All add to %s: %s=%s	Tutto somma a %s: %s=%s
 All arcs: %s	Tutti gli archi: %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Tutti alla stessa temperatura e pressione: i volumi sono nel rapporto dell'equazione
-All boards	Tutti gli enti
+All boards	Tutti
 All but one of the lengths and the area	Tutte tranne una tra le lunghezze e l'area
 All but the odd one out	Tutte tranne l'anomala
 All different types	Tutti tipi diversi
@@ -3014,7 +3016,7 @@ Also for each	Anche per ogni
 Also given	E anche
 Also given: a value at a time,\nto find a letter such as k,\nor to find the time	Dato anche: un valore in un istante,\nper trovare una lettera come k,\no l'istante
 Also near: %s (%s). Its group or charge decides	Vicino anche: %s (%s). Decide il gruppo o la carica
-Also new in 2.0.0	Altre novità della 2.0.0
+Also new in 2.0.0	Altro nella 2.0.0
 Also: y=%s×10^(%sx)	Anche: y=%s×10^(%sx)
 Alternate	Alterni interni
 Alternate segment theorem: the angle	Angolo tangente-corda: l'angolo
@@ -3791,7 +3793,7 @@ Background counts	Conteggi di fondo
 Background in counts	Fondo nei conteggi
 Background rate	Tasso di fondo
 Background taken off: %s	Fondo sottratto: %s
-Backlight %s, dimmed %s of the time	Retroilluminazione %s, ridotta %s del tempo
+Backlight %s, dimmed %s of the time	Schermo %s, ridotto %s del tempo
 Backlight is now	Retroilluminazione
 Backlight is now %s,	Retroilluminazione: %s,
 Backward: latest finish = smallest latest start after it	All'indietro: fine massima = minimo inizio massimo dopo di essa
@@ -3968,7 +3970,7 @@ Binding energy	Energia di legame
 Binomial  Expansions	Binomio  Sviluppi
 Binomial (1+u)^n	Binomio (1+u)^n
 Binomial Coefficient	Coeff. del binomio
-Binomial Cumulative	Binomiale cumulativa
+Binomial Cumulative	Binomiale cumul.
 Binomial Distribution	Distr. binomiale
 Binomial Expansion	Sviluppo binomiale
 Binomial Hypothesis Test	Test binomiale
@@ -4115,7 +4117,7 @@ Broken: in the reactants. Made: in the products	Rotti: nei reagenti. Formati: ne
 Bubble Sort	Bubble sort
 Bubble: next to each other compared and swapped; it stops after a pass without swaps. At most n(n - 1)/2 = %d comparisons	Bubble: vicini confrontati e scambiati; si ferma dopo una passata senza scambi. Al massimo n(n - 1)/2 = %d confronti
 Buffer	Soluzione tampone
-Build	Costruisci
+Build	Crea
 Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation	Buretta e L'aggiunta in essa: i numeri dell'equazione della titolazione. L'aggiunta, col campione: nell'altra equazione
 Burette in equation	Buretta nell'equazione
 Burette: the solution of known concentration. Sample: what is in the conical flask	Buretta: la soluzione di concentrazione nota. Campione: ciò che è nella beuta
@@ -4216,7 +4218,7 @@ CO₂, H₂O and O₂ are 0	CO₂, H₂O e O₂ valgono 0
 CPU awake %s of the time on	CPU attiva %s del tempo
 CPU awake: no data yet	CPU attiva: ancora nessun dato
 CR (return)	CR (ritorno a capo)
-CR: none	Regione critica: nessuna
+CR: none	RC: nessuna
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: creare, leggere, aggiornare, eliminare sono INSERT, SELECT, UPDATE, DELETE in SQL e POST, GET, PUT, DELETE in HTTP (REST: ogni risorsa ha il suo URL, e la richiesta va a quell'URL). Il server risponde con JSON o XML
 C\tco-interior angles add up to 180°	C\tangoli coniugati: somma 180°
 Caesar Cipher	Cifrario di Cesare
@@ -4613,6 +4615,7 @@ Chord\tline from edge to edge	Corda\tsegmento da bordo a bordo
 Chosen/boxes	Scelti/scatole
 Circ L	Rot S
 Circ R	Rot D
+Circle	Cerchio
 Circle (outside)	Cerchio (fuori)
 Circle Theorem Angle	Angolo in un cerchio
 Circle Theorems	Teoremi sul cerchio
@@ -4970,7 +4973,7 @@ Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Vert
 Corners on the mirror line don't move: they are invariant	I vertici sull'asse non si muovono: sono invarianti
 Corners: (0,0),(4,0),(4,3)\nin order round it	Vertici: (0,0),(4,0),(4,3)\nseguendo il contorno
 Correlation	Correlazione
-Correlation (PMCC)	Correlazione (Pearson)
+Correlation (PMCC)	Correlazione (r)
 Correlation (pmcc)	Correlazione (pmcc)
 Correlation Hypothesis Test	Test di correlazione
 Correlation Test	Test di correlazione
@@ -5608,6 +5611,7 @@ Down: g sin θ×sin θ-(v²÷r)cos θ	Giù: g sin θ×sin θ-(v²÷r)cos θ
 Downward vertical	Verticale in basso
 Downwards, at the start	Verso il basso, all'inizio
 Drag	Trascina
+Draw	Traccia
 Draw a tangent at the point: a ruler that just touches the curve	Tracciare una tangente nel punto: un righello che sfiora la curva
 Draw it dashed (not included)	Tratteggiata (non inclusa)
 Draw it solid (included)	Linea continua (inclusa)
@@ -5781,7 +5785,7 @@ East or west	Est od ovest
 Eccentricity e	Eccentricità e
 Eccentricity, foci, directrices	Eccentricità, fuochi, direttrici
 Edexcel: Booklet	Edexcel: libretto
-Edexcel: Must Know	Edexcel: Da sapere a memoria
+Edexcel: Must Know	Edexcel: a memoria
 Edge	Bordo
 Edge a	Spigolo a
 Edge b	Spigolo b
@@ -9572,7 +9576,7 @@ Loss % is of the kinetic energy before	Perdita % è dell'energia cinetica di pri
 Loss as a percentage	Perdita in percentuale
 Lossless: the data comes back exactly. Good for long runs of one value (a drawing), bad for photos and text	Senza perdita: i dati tornano esatti. Adatto a lunghe sequenze di un valore (un disegno), non a foto e testo
 Lost volts	Volt persi
-Low	Basso
+Low	Min.
 Low is past High: it is not there	Basso supera Alto: non c'è
 Lower %1 is %2σ below μ	L'inferiore %1 è %2σ sotto μ
 Lower T\xf7e	T\xf7e inferiore
@@ -10749,7 +10753,7 @@ No such speed: check the values	Nessuna velocità così: controllare i valori
 No such temperature	Non c'è una tale temperatura
 No such time	Nessun istante così
 No sum found	Nessuna somma trovata
-No sum to infinity	Nessuna somma all'infinito
+No sum to infinity	Somma infinita: no
 No supply given: a real output can't pass it	Alimentazione non data: un'uscita reale non può superarla
 No surd left in the bottom	Nessun radicale al denominatore
 No t gives this point	Nessun t dà questo punto
@@ -13293,7 +13297,7 @@ Row %d, column %d	Riga %d, colonna %d
 Row %d, column %d: E=%s, 	Riga %d, colonna %d: E=%s, 
 Row %d:	Riga %d:
 Row %d: 	Riga %d: 
-Row %d: %s	Riga %d: %s
+Row %d: %s	R%d: %s
 Row %d: 2 letters, 3 in a line, 4 a parallelogram	Riga %d: 2 lettere, 3 allineate, 4 un parallelogramma
 Row %s, column %s:	Riga %s, colonna %s:
 Row 1	Riga 1
@@ -13544,7 +13548,7 @@ Selling price	Prezzo di vendita
 Semi-Eulerian	Semieuleriano
 Semi-Eulerian (if connected)	Semieuleriano (se connesso)
 Semi-annually=Semi	Semestr.
-Semicircle	Semicerchio
+Semicircle	Semicer.
 Semicircle, curve down	Semicerch., arco giù
 Semicircle, curve left	Semicerch., arco sin.
 Semicircle, curve right	Semicerch., arco des.
@@ -14580,7 +14584,7 @@ Table Start %d is before %s	L'inizio tabella %d è prima di %s
 Table in terms of x	Tabella in funzione di x
 Table typed in	Tabella scritta
 Table: turn row %d off	Tabella: disattivare la riga %d
-Tables saved in an app come here too	Qui arrivano anche le tabelle salvate in un'app
+Tables saved in an app come here too	Qui arrivano anche le tabelle delle app.
 Take %s of both sides:	Applicare %s ai due membri:
 Take %s out as a factor:	Raccogliere %s:
 Take (⑥0) out of %s%d:	Raccogliere (⑥0) da %s%d:
@@ -17030,7 +17034,7 @@ Two values, one each side	Due valori, uno per lato
 Two values: fill in f's domain	Due valori: inserire il dominio di f
 Two x can give the same value of %s: it is not one-to-one	Due x possono dare lo stesso valore di %s: non è iniettiva
 Two x give the same f(x): f is not one-to-one, so it has no inverse	Due x danno lo stesso f(x): f non è iniettiva, quindi non ha inversa
-Two's Complement	Complemento a due
+Two's Complement	Compl. a 2
 Two's complement: -%s to %s	Complemento a due: da -%s a %s
 Two, put back	Due, reinserendo
 Two-Way Table	Tab. di contingenza
@@ -17241,7 +17245,7 @@ Uniform Field	Campo uniforme
 Uniform beam: its weight is at the middle, %s m	Trave uniforme: il peso è al centro, %s m
 Uniform: its weight acts at the middle	Uniforme: il peso agisce a metà
 Uniform: the weight acts at the middle	Omogenea: il peso agisce nel mezzo
-Unit Circle	Circonferenza goniometrica
+Unit Circle	Cerchio unitario
 Unit Circle  Database	Circonferenza goniometrica  Database
 Unit vector = ①a②	Versore = ①a②
 Unit vector: ①1②⑥0③⑥1	Versore: ①1②⑥0③⑥1
@@ -17550,6 +17554,7 @@ Vertices v	Vertici v
 Vertices: a number, or with x, y	Vertici: un numero, o con x, y
 Very fast: ratio near 0	Molto veloce: rapporto vicino a 0
 Very weak	Molto debole
+View	Vista
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus: si attacca a un file, si diffonde quando gira. Worm: si diffonde da solo in una rete. Trojan: sembra utile, non lo è
 Viscosity of air	Viscosità dell'aria
 Visit	Visita
@@ -18216,7 +18221,7 @@ Zoom out	Riduci
 [BACK] Skip	[BACK] Salta
 [CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tSu HOME: cerca, ad es. {tangente}
 [DEL] on a field: make it unknown	[DEL] su un campo: renderlo incognito
-[DEL]: make unknown	[DEL]: rendere incognita
+[DEL]: make unknown	[DEL]: incognita
 [F(x)] from ⑥0 to ⑥1 = ⑥2	[F(x)] da ⑥0 a ⑥1 = ⑥2
 [FORMAT]\tExact answer or decimal	[FORMAT]\tRisposta esatta o decimale
 [HOME]\tEvery app	[HOME]\tTutte le app
@@ -20093,6 +20098,7 @@ nth derivative: the formula to\nprove, in N (ALPHA 8) and x	Derivata n-esima: la
 nth term	termine n-esimo
 nth term doesn't fit\na and d	L'n-esimo termine non va\ncon a e d
 nth term doesn't fit\nthe series	L'n-esimo termine non va\ncon la serie
+nth term: n	Posto n
 nth term: n: whole numbers	n-esimo termine: n: interi
 nth term: the formula to\nprove, in N (ALPHA 8)	n-esimo termine: la formula da\ndimostrare, in N (ALPHA 8)
 nth term: the sum less the sum before	n-esimo termine: la somma meno la somma precedente
@@ -21086,7 +21092,7 @@ u\xe5\x25s = ⑥0, sum so far ⑥1	u\xe5\x25s = ⑥0, somma fin qui ⑥1
 uncertainty	incertezza
 uncertainty of image	incertezza dell'immagine
 uncertainty of size	incertezza della dimensione
-undefined	non definito
+undefined	non def.
 underestimate	stima per difetto
 uniform	uniforme
 uniform, electric	uniforme, elettrico

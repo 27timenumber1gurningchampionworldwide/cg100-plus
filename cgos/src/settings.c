@@ -62,7 +62,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_EXACTLOG]   = { "Exact ln and e", NULL, T_TOG },
     [SI_TABLEGRAPH] = { "Table with Graph", NULL, T_TOG },
     [SI_VWIN]       = { "Show V-Win Settings", NULL, T_TOG },
-    [SI_INEQ]       = { "Ineq Region Type", "Intersection\nUnion", T_LIST },
+    [SI_INEQ]       = { "Ineq Region Type", "Intersection=Intsect\nUnion", T_LIST },
     [SI_DERIV]      = { "Derivative", NULL, T_TOG },
     [SI_COORD]      = { "Coord", NULL, T_TOG },
     [SI_GRID]       = { "Grid", "On\nOff\nLine", T_LIST },

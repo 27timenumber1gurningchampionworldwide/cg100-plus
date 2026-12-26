@@ -1022,3 +1022,11 @@ an outlier on a scatter diagram
 why not a test on r
 why the interval is valid
 Along \x7f\x50 (a floor)
+95% of intervals
+Draw
+View
+File
+Cumulative Binomial
+Circle
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).

@@ -401,7 +401,8 @@
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, logo as raízes são:
 %s  Question	%s  Exercício
 %s %d: all small, so about as many as expected.	%s %d: todas pequenas, logo mais ou menos o esperado.
-%s %d: largest in %s %d, %s. %s there than expected (%s, not %s).	%s %d: a maior em %s %d, %s. %s aí do que o esperado (%s, não %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: a maior em %s %d, %s. Menos do que o esperado aí (%s, não %s).
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: a maior em %s %d, %s. Mais do que o esperado aí (%s, não %s).
 %s %dθ = ⑥0 makes it	%s %dθ = ⑥0 transforma-a em
 %s %s %s (half of %s%: H1 is ≠)	%s %s %s (metade de %s%: H1 é ≠)
 %s %s %s (half the level)	%s %s %s (metade do nível)
@@ -757,7 +758,7 @@
 %s: frequency=%[w]×%[h]=%[f]	%s: frequência=%[w]×%[h]=%[f]
 %s: from %s to x, a change of %s	%s: de %s a x, uma variação de %s
 %s: from the centre %s in x, %s in y; %s: %s and %s; image %s	%s: do centro %s em x, %s em y; %s: %s e %s; imagem %s
-%s: greater than, exceeds	%s: maior do que, ultrapassa
+%s: greater than, exceeds	%s: maior que, excede
 %s: half of %s is %s	%s: metade de %s é %s
 %s: height	%s: altura
 %s: how many	%s: quantos
@@ -2586,7 +2587,7 @@ A- is AA or Aa: they show the dominant phenotype	A- é AA ou Aa: mostram o fenó
 A-level Maths	Matemática A-level
 A-level maths and sciences, GCSE maths	matemática e ciências A-level, mat. GCSE
 A-level: Booklet	A-level: caderno
-A-level: Must Know	A-level: a saber de cor
+A-level: Must Know	A-level: memorizar
 A2 and A3: the two values to start with	A2 e A3: os dois valores iniciais
 A2: the value to start with	A2: o valor inicial
 A3: =(1-L)*A2+L*g(A2), L the relaxation number	A3: =(1-L)*A2+L*g(A2), L o número da relaxação
@@ -2902,7 +2903,7 @@ All Real Numbers	Todos os números reais
 All add to %s: %s=%s	Tudo soma %s: %s=%s
 All arcs: %s	Todas as arestas: %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Todos à mesma temperatura e pressão: os volumes estão na razão da equação
-All boards	Todos os organismos
+All boards	Todos
 All but one of the lengths and the area	Todos menos um dos comprimentos e a área
 All but the odd one out	Todas menos a anómala
 All different types	Todos tipos diferentes
@@ -4125,7 +4126,7 @@ Bubble Sort	Orden. bolha
 Bubble sort	Orden. bolha
 Bubble: next to each other compared and swapped; it stops after a pass without swaps. At most n(n - 1)/2 = %d comparisons	Bolha: vizinhos comparados e trocados; para após uma passagem sem trocas. No máximo n(n - 1)/2 = %d comparações
 Buffer	Solução-tampão
-Build	Construir
+Build	Criar
 Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation	Bureta e O adicionado nela: os números da equação da titulação. O adicionado, com a amostra: na outra equação
 Burette in equation	Bureta na equação
 Burette: the solution of known concentration. Sample: what is in the conical flask	Bureta: a solução de concentração conhecida. Amostra: o que está no erlenmeyer
@@ -4226,7 +4227,7 @@ CO₂, H₂O and O₂ are 0	CO₂, H₂O e O₂ são 0
 CPU awake %s of the time on	CPU ativa %s do tempo
 CPU awake: no data yet	CPU ativa: ainda sem dados
 CR (return)	CR (retorno)
-CR: none	Região crítica: nenhuma
+CR: none	RC: nenhuma
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: criar, ler, atualizar, apagar são INSERT, SELECT, UPDATE, DELETE em SQL e POST, GET, PUT, DELETE em HTTP (REST: cada recurso tem o seu URL, e o pedido vai para esse URL). O servidor responde com JSON ou XML
 C\tco-interior angles add up to 180°	C\tângulos colaterais: somam 180°
 Caesar Cipher	Cifra de César
@@ -4625,6 +4626,7 @@ Chord\tline from edge to edge	Corda\tsegmento de bordo a bordo
 Chosen/boxes	Escolh./caixas
 Circ L	Rot E
 Circ R	Rot D
+Circle	Círculo
 Circle (outside)	Círculo (fora)
 Circle Theorem Angle	Ângulo num círculo
 Circle Theorems	Teoremas do círculo
@@ -4984,7 +4986,7 @@ Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Vér
 Corners on the mirror line don't move: they are invariant	Os vértices no eixo não se movem: são invariantes
 Corners: (0,0),(4,0),(4,3)\nin order round it	Vértices: (0,0),(4,0),(4,3)\nseguindo o contorno
 Correlation	Correlação
-Correlation (PMCC)	Correlação (Pearson)
+Correlation (PMCC)	Correlação (r)
 Correlation (pmcc)	Correlação (pmcc)
 Correlation Hypothesis Test	Teste de correlação
 Correlation Test	Teste de correlação
@@ -5620,6 +5622,7 @@ Down: g sin θ×sin θ-(v²÷r)cos θ	Baixo: g sin θ×sin θ-(v²÷r)cos θ
 Downward vertical	Vertical para baixo
 Downwards, at the start	Para baixo, no início
 Drag	Arrastar
+Draw	Traçar
 Draw a tangent at the point: a ruler that just touches the curve	Desenhe uma tangente no ponto: uma régua que só toca a curva
 Draw it dashed (not included)	Desenhe a tracejado (não incluída)
 Draw it solid (included)	Desenhe a cheio (incluída)
@@ -5793,7 +5796,7 @@ East or west	Este ou oeste
 Eccentricity e	Excentric. e
 Eccentricity, foci, directrices	Excentricidade, focos, diretrizes
 Edexcel: Booklet	Edexcel: caderno
-Edexcel: Must Know	Edexcel: A saber de cor
+Edexcel: Must Know	Edexcel: memorizar
 Edge	Limite
 Edge a	Aresta a
 Edge b	Aresta b
@@ -5910,8 +5913,8 @@ Energy of a photon	Energia de um fotão
 Energy of moving	Energia de translação
 Energy of the photon	Energia do fotão
 Energy of turning	Energia de rotação
-Energy on a Slope	Energia numa inclinação
-Energy on a Slope (down)	Energia numa inclinação (a descer)
+Energy on a Slope	Energia num plano
+Energy on a Slope (down)	Energia num plano (a descer)
 Energy per area	Energia por área
 Energy per m³	Energia por m³
 Energy put in	Energia fornecida
@@ -6378,6 +6381,7 @@ Field strength	Intensidade do campo
 Field strength g	Intensidade do campo g
 Field that holds it up	Campo que o sustenta
 Field to the motion	Campo e movimento
+File	Ficheiro
 File In	Ficheiro em
 File Size	Tamanho do ficheiro
 File Size and Units	Tamanho de ficheiro e unidades
@@ -8955,7 +8959,7 @@ Its points don't move	Os seus pontos não se movem
 Its points need it	Os seus pontos precisam dela
 Its potential energy	A sua energia potencial
 Its probability	Probabilidade
-Its questions are in Solve a Question	Os exercícios estão em Resolver um exercício
+Its questions are in Solve a Question	Os exercícios: Resolver um exercício
 Its radius	O seu raio
 Its rate	A sua taxa
 Its rate: how fast it changes\nwith time T, e.g. 5	A sua taxa: a rapidez com que varia\ncom o tempo T, p. ex. 5
@@ -10280,7 +10284,7 @@ Must Know  Formulae	A saber de cor  Formulário
 Must use	Obrigatórias
 Mutually exclusive	Incompatíveis
 Mutually exclusive?	Incompatíveis?
-My Subjects	As minhas disciplinas
+My Subjects	As disciplinas
 My files  Database	My files  Física
 Mₙ: its rows, e.g. 2ₙ,0	Mₙ: as suas linhas, p. ex. 2ₙ,0
 N (how many on the list)	N (quantos na lista)
@@ -10752,7 +10756,7 @@ No such speed: check the values	Não há tal velocidade: verifique os valores
 No such temperature	Não há tal temperatura
 No such time	Não há tal momento
 No sum found	Nenhuma soma achada
-No sum to infinity	Sem soma até infinito
+No sum to infinity	Sem soma infinita
 No supply given: a real output can't pass it	Alimentação não dada: uma saída real não a pode superar
 No surd left in the bottom	Já não há radical no denominador
 No t gives this point	Nenhum t dá este ponto
@@ -11382,7 +11386,7 @@ On this form: Tools > Binomial Test	Neste ecrã: Ferramentas > Teste binomial
 On this slope	Nesta inclinação
 On try no	Na tentat. n.°
 On try no.: it happens on\nexactly this try	Na tentativa n.°: acontece\nexatamente nesta tentativa
-On: Solve a Question on HOME, key [0]	On: Resolver um exercício no HOME, tecla [0]
+On: Solve a Question on HOME, key [0]	On: Resolver um exercício no HOME, [0]
 On: the calculator switches on in CG100+	On: a calculadora liga-se no CG100+
 On: the whole panel; Off: Casio's border	On: o ecrã todo; Off: a moldura da Casio
 Once	Uma vez
@@ -11658,7 +11662,7 @@ Open cylinder, volume known	Cilindro aberto, vol.
 Open it	Abrir
 Open that one	Abrir essa
 Open-loop gain	Ganho em malha aberta
-Opening Animations	Animações de abertura
+Opening Animations	Animações ao abrir
 Opening Animations are off	As animações de abertura estão desativadas
 Operand %d bits: 2^%d = %s	Operando %d bits: 2^%d = %s
 Operand Bits	Bits do operando
@@ -13286,7 +13290,7 @@ Row %d, column %d	Linha %d, coluna %d
 Row %d, column %d: E=%s, 	Linha %d, coluna %d: E=%s, 
 Row %d:	Linha %d:
 Row %d: 	Linha %d: 
-Row %d: %s	Linha %d: %s
+Row %d: %s	L%d: %s
 Row %d: 2 letters, 3 in a line, 4 a parallelogram	Linha %d: 2 letras, 3 alinhadas, 4 um paralelogramo
 Row %s, column %s:	Linha %s, coluna %s:
 Row 1	Linha 1
@@ -13537,7 +13541,7 @@ Selling price	Preço de venda
 Semi-Eulerian	Semieuleriano
 Semi-Eulerian (if connected)	Semieuleriano (se conexo)
 Semi-annually=Semi	Semestral
-Semicircle	Semicírculo
+Semicircle	Semicírc.
 Semicircle, curve down	Semicírc., arco baixo
 Semicircle, curve left	Semicírc., arco esq.
 Semicircle, curve right	Semicírc., arco dir.
@@ -14252,14 +14256,14 @@ Stationary there: dy/dx=0	Estacionário aí: dy/dx=0
 Stationary: the points where\ndy/dt=0	Estacionários: os pontos onde\ndy/dt=0
 Stationary: the points where\ndy/dx=0	Estacionários: os pontos onde\ndy/dx=0
 Stations that fit	Estações que cabem
-Statistical Tables	Tabelas estatísticas
+Statistical Tables	Tab. estatísticas
 Statistical Tables  Formulae	Tabelas estatísticas  Formulário
 Statistical Tests	Testes estatísticos
 Statistical test	Teste estatístico
-Statistics Help	Ajuda de estatística
+Statistics Help	Ajuda estatística
 Statistics Settings	Definições de Estatística
 Statistics and Distribution	Estatística e Distribuição
-Statistics in Words	Estatística por palavras
+Statistics in Words	Estatística: textos
 Statistics in Words  Formulae	Estatística por palavras  Formulário
 Statistics' last data	Últimos dados de Estatística
 Statistics, List Editor: TOOLS >	Estatística, editor de listas: TOOLS >
@@ -14464,7 +14468,7 @@ Sum of triples	Soma dos produtos três a três
 Sum passes	Soma passa
 Sum passes: a value, for the\nleast n that goes past it	Soma passa: um valor, para o\nmenor n que o ultrapassa
 Sum to	Soma até
-Sum to infinity	Soma até ao infinito
+Sum to infinity	Soma infinita
 Sum to infinity: T1÷(1-e) = ⑥0	Soma até infinito: T1÷(1-e) = ⑥0
 Sum to infinity: t+2te÷(1-e) = ⑥0	Soma até infinito: t+2te÷(1-e) = ⑥0
 Sum to k+1 = (sum to k) + term k+1	Soma até k+1 = (soma até k) + termo k+1
@@ -14575,7 +14579,7 @@ Table typed in	Tabela escrita
 Table: turn row %d off	Tabela: desligue a linha %d
 Tableau	Quadro
 Tableau %d	Quadro %d
-Tables saved in an app come here too	As tabelas guardadas numa aplicação vêm para aqui
+Tables saved in an app come here too	As tabelas das aplicações vêm para aqui.
 Take %s of both sides:	Aplicar %s aos dois membros:
 Take %s out as a factor:	Ponha %s em evidência:
 Take (⑥0) out of %s%d:	Tire (⑥0) de %s%d:
@@ -17024,7 +17028,7 @@ Two values, one each side	Dois valores, um de cada lado
 Two values: fill in f's domain	Dois valores: preencha o domínio de f
 Two x can give the same value of %s: it is not one-to-one	Dois x podem dar o mesmo valor de %s: não é injetiva
 Two x give the same f(x): f is not one-to-one, so it has no inverse	Dois x dão o mesmo f(x): f não é injetiva, logo não tem inversa
-Two's Complement	Complemento para dois
+Two's Complement	Compl. para 2
 Two's complement: -%s to %s	Complemento para dois: -%s a %s
 Two, put back	Dois, com reposição
 Two-Way Table	Tab. de contingência
@@ -17235,7 +17239,7 @@ Uniform Field	Campo uniforme
 Uniform beam: its weight is at the middle, %s m	Viga uniforme: o seu peso está no meio, %s m
 Uniform: its weight acts at the middle	Uniforme: o peso atua no meio
 Uniform: the weight acts at the middle	Uniforme: o peso atua no meio
-Unit Circle	Círculo trigonométrico
+Unit Circle	Círculo unitário
 Unit Circle  Database	Círculo trigonométrico  Física
 Unit vector = ①a②	Vetor unitário = ①a②
 Unit vector: ①1②⑥0③⑥1	Vetor unitário: ①1②⑥0③⑥1
@@ -17538,6 +17542,7 @@ Vertices v	Vértices v
 Vertices: a number, or with x, y	Vértices: um número, ou com x, y
 Very fast: ratio near 0	Muito rápida: razão perto de 0
 Very weak	Muito fraca
+View	Ver
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Vírus: liga-se a um ficheiro, espalha-se quando corre. Verme: espalha-se sozinho por uma rede. Troiano: parece útil, não é
 Viscosity of air	Viscosidade do ar
 Visit	Visita
@@ -18202,7 +18207,7 @@ Zoom out	Reduzir
 [BACK] Skip	[BACK] Ignorar
 [CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tNo HOME: pesquisar, ex. {tangente}
 [DEL] on a field: make it unknown	[DEL] num campo: torná-lo incógnita
-[DEL]: make unknown	[DEL]: tornar incógnita
+[DEL]: make unknown	[DEL]: incógnita
 [F(x)] from ⑥0 to ⑥1 = ⑥2	[F(x)] de ⑥0 a ⑥1 = ⑥2
 [FORMAT]\tExact answer or decimal	[FORMAT]\tResposta exata ou decimal
 [HOME]\tEvery app	[HOME]\tTodas as aplicações
@@ -20076,6 +20081,7 @@ nth derivative: the formula to\nprove, in N (ALPHA 8) and x	Derivada n-ésima: a
 nth term	termo geral
 nth term doesn't fit\na and d	O n-ésimo termo não\ncondiz com a e d
 nth term doesn't fit\nthe series	O n-ésimo termo não\ncondiz com a série
+nth term: n	Ordem n
 nth term: n: whole numbers	n-ésimo termo: n: inteiros
 nth term: the formula to\nprove, in N (ALPHA 8)	n-ésimo termo: a fórmula a\ndemonstrar, em N (ALPHA 8)
 nth term: the sum less the sum before	n-ésimo termo: a soma menos a soma anterior
@@ -21078,7 +21084,7 @@ u\xe5\x25s = ⑥0, sum so far ⑥1	u\xe5\x25s = ⑥0, soma até aí ⑥1
 uncertainty	incerteza
 uncertainty of image	incerteza da imagem
 uncertainty of size	incerteza do tamanho
-undefined	não definido
+undefined	não def.
 underestimate	estimativa por defeito
 uniform	uniforme
 uniform, electric	uniforme, elétrico

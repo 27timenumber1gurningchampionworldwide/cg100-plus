@@ -396,7 +396,8 @@
 %dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, donc les racines sont :
 %s  Question	%s  Exercice
 %s %d: all small, so about as many as expected.	%s %d : toutes petites, donc à peu près autant que prévu.
-%s %d: largest in %s %d, %s. %s there than expected (%s, not %s).	%s %d : la plus grande en %s %d, %s. %s ici que prévu (%s, pas %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d : maximum en %s %d, %s. Moins que prévu ici (%s, pas %s).
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d : maximum en %s %d, %s. Plus que prévu ici (%s, pas %s).
 %s %dθ = ⑥0 makes it	%s %dθ = ⑥0 la transforme en
 %s %s %s (half of %s%: H1 is ≠)	%s %s %s (la moitié de %s% : H1 est ≠)
 %s %s %s (half the level)	%s %s %s (la moitié du seuil)
@@ -1286,7 +1287,7 @@
 (not grouped)	(non groupées)
 (not included), at angle ⑥0 to the Re axis	(non incluse), à l'angle ⑥0 avec l'axe Re
 (not known)	(inconnu)
-(not needed)	(pas nécessaire)
+(not needed)	(inutile)
 (not rounded)	(non arrondi)
 (not split)	(non divisée)
 (not used)	(non utilisé)
@@ -2568,7 +2569,7 @@ A- is AA or Aa: they show the dominant phenotype	A- est AA ou Aa : ils montrent 
 A-level Maths	Maths A-level
 A-level maths and sciences, GCSE maths	maths et sciences A-level, maths GCSE
 A-level: Booklet	A-level : livret
-A-level: Must Know	A-level : par cœur
+A-level: Must Know	A-level: à retenir
 A2 and A3: the two values to start with	A2 et A3 : les deux valeurs de départ
 A2: the value to start with	A2 : la valeur de départ
 A3: =(1-L)*A2+L*g(A2), L the relaxation number	A3 : =(1-L)*A2+L*g(A2), L le nombre de la relaxation
@@ -2879,7 +2880,7 @@ All Real Numbers	Tous les réels
 All add to %s: %s=%s	Le tout fait %s : %s=%s
 All arcs: %s	Toutes les arêtes : %s
 All at the same temperature and pressure: volumes are in the ratio of the equation	Tous à la même température et pression : les volumes sont dans le rapport de l'équation
-All boards	Tous les organismes
+All boards	Tous
 All but one of the lengths and the area	Toutes sauf une des longueurs et l'aire
 All but the odd one out	Toutes sauf l'aberrante
 All different types	Tous types différents
@@ -2995,7 +2996,7 @@ Also for each	Et aussi par
 Also given	Et aussi
 Also given: a value at a time,\nto find a letter such as k,\nor to find the time	Aussi donné : une valeur à un instant,\npour trouver une lettre comme k,\nou l'instant
 Also near: %s (%s). Its group or charge decides	Proche aussi : %s (%s). Son groupe ou sa charge décide
-Also new in 2.0.0	Aussi nouveau en 2.0.0
+Also new in 2.0.0	Aussi dans la 2.0.0
 Also: y=%s×10^(%sx)	Aussi : y=%s×10^(%sx)
 Alternate	Alternes-internes
 Alternate segment theorem: the angle	Angle tangente-corde : l'angle
@@ -4073,7 +4074,7 @@ Bubble Sort	Tri à bulles
 Bubble sort	Tri à bulles
 Bubble: next to each other compared and swapped; it stops after a pass without swaps. At most n(n - 1)/2 = %d comparisons	Bulles : les voisins comparés et échangés ; arrêt après un passage sans échange. Au plus n(n - 1)/2 = %d comparaisons
 Buffer	Solution tampon
-Build	Construire
+Build	Créer
 Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation	Burette et L'ajout dedans : les nombres de l'équation du titrage. L'ajout, avec l'échantillon : dans l'autre équation
 Burette in equation	Burette dans l'équation
 Burette: the solution of known concentration. Sample: what is in the conical flask	Burette : la solution de concentration connue. Échantillon : ce qui est dans l'erlenmeyer
@@ -4174,7 +4175,7 @@ CO₂, H₂O and O₂ are 0	CO₂, H₂O et O₂ valent 0
 CPU awake %s of the time on	CPU active %s du temps
 CPU awake: no data yet	CPU active : pas encore de données
 CR (return)	CR (retour chariot)
-CR: none	Région critique : aucune
+CR: none	RC : aucune
 CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD : créer, lire, modifier, supprimer sont INSERT, SELECT, UPDATE, DELETE en SQL et POST, GET, PUT, DELETE en HTTP (REST : chaque ressource a son URL, et la requête va à cette URL). Le serveur répond en JSON ou XML
 C\tco-interior angles add up to 180°	C\tangles co-intérieurs : somme 180°
 Caesar Cipher	Chiffre de César
@@ -4567,6 +4568,7 @@ Chord\tline from edge to edge	Corde\tsegment de bord à bord
 Chosen/boxes	Choisis/boîtes
 Circ L	Rot G
 Circ R	Rot D
+Circle	Disque
 Circle (outside)	Cercle (dehors)
 Circle Theorem Angle	Angle dans un cercle
 Circle Theorems	Théorèmes du cercle
@@ -4911,7 +4913,7 @@ Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Somm
 Corners on the mirror line don't move: they are invariant	Les sommets sur l'axe ne bougent pas : ils sont invariants
 Corners: (0,0),(4,0),(4,3)\nin order round it	Sommets : (0,0),(4,0),(4,3)\ndans l'ordre du contour
 Correlation	Corrélation
-Correlation (PMCC)	Corrélation (Pearson)
+Correlation (PMCC)	Corrélation (r)
 Correlation (pmcc)	Corrélation (pmcc)
 Correlation Hypothesis Test	Test de corrélation
 Correlation Test	Test de corrélation
@@ -5526,6 +5528,7 @@ Down: g sin θ×sin θ-(v²÷r)cos θ	Bas : g sin θ×sin θ-(v²÷r)cos θ
 Downward vertical	Verticale vers le bas
 Downwards, at the start	Vers le bas, au départ
 Drag	Faire glisser
+Draw	Tracer
 Draw a tangent at the point: a ruler that just touches the curve	Tracer une tangente au point : une règle qui touche juste la courbe
 Draw it dashed (not included)	Tracé en pointillé (non inclus)
 Draw it solid (included)	Tracé plein (inclus)
@@ -5563,7 +5566,7 @@ E(X): when it is given, to find\nthe letters	E(X) : quand elle est donnée, pour
 E(X): when it is given, to find\ntwo letters	E(X) : quand elle est donnée, pour\ntrouver deux lettres
 E(X): with the letter that is\nestimated, e.g. M	E(X) : avec la lettre à\nestimer, par ex. M
 E(mean)	E(moyenne)
-E(mean) = %s, Var(mean) = %s÷%s = %s	E(moyenne) = %s, Var(moyenne) = %s÷%s = %s
+E(mean) = %s, Var(mean) = %s÷%s = %s	E(moy.) = %s, Var(moy.) = %s÷%s = %s
 E=stress/strain; the gradient of stress against strain	E=contrainte/déformation ; la pente de la contrainte selon la déformation
 EF=stroke volume/volume of the full ventricle	EF=volume systolique/volume du ventricule plein
 EMF is not positive: not feasible this way round	La f.é.m. n'est pas positive : pas possible dans ce sens
@@ -5701,7 +5704,7 @@ Eccentricity e	Excentricité e
 Eccentricity, foci, directrices	Excentricité, foyers, directrices
 Edexcel: Booklet	Edexcel : livret
 Edexcel: GCSE	Edexcel : GCSE
-Edexcel: Must Know	Edexcel : À savoir par cœur
+Edexcel: Must Know	Edexcel: à retenir
 Edge	Limite
 Edge a	Arête a
 Edge b	Arête b
@@ -6284,6 +6287,7 @@ Field strength	Champ (intensité)
 Field strength g	Champ g
 Field that holds it up	Champ qui le soutient
 Field to the motion	Champ et mouvement
+File	Fichier
 File In	Fichier en
 File Size	Taille du fichier
 File Size and Units	Taille de fichier et unités
@@ -8254,7 +8258,7 @@ Ingested food, I	Nourriture ingérée, I
 Initial tableau	Tableau initial
 Initial velocity u	Vitesse initiale u
 Inner	Intérieure
-Inner (f)	Intérieure (f)
+Inner (f)	Intér. (f)
 Inner loop (r<0)	Boucle intérieure (r<0)
 Inner, f: the one done first,\nput in place of x in g	Intérieure, f : celle faite en premier,\nmise à la place de x dans g
 Input Rin (or R₁)	Entrée Rin (ou R₁)
@@ -8847,7 +8851,7 @@ Its points don't move	Ses points ne bougent pas
 Its points need it	Ses points en ont besoin
 Its potential energy	Son énergie potentielle
 Its probability	Sa probabilité
-Its questions are in Solve a Question	Ses exercices sont dans Résoudre un exercice
+Its questions are in Solve a Question	Ses exercices : Résoudre un exercice
 Its radius	Son rayon
 Its rate	Son taux
 Its rate: how fast it changes\nwith time T, e.g. 5	Son taux : sa vitesse de variation\navec le temps T, par ex. 5
@@ -9763,7 +9767,7 @@ Mean, variance given: to find n\nor p (SD 1.5: type 1.5²)	Moyenne, variance don
 Mean: more than 0	Moyenne : plus de 0
 Mean: the average rate (or n\nand p of a binomial)	Moyenne : le taux moyen (ou n et p\nd'une binomiale)
 Mean: uses every value, but a few very	Moyenne : toutes les valeurs, mais quelques
-Mean=np=%s, variance=np(1-p)=%s	Moyenne=np=%s, variance=np(1-p)=%s
+Mean=np=%s, variance=np(1-p)=%s	Moy.=np=%s, variance=np(1-p)=%s
 Mean\xe5\xbe2 SD: %s to %s (over 95 % of the data)	Moyenne\xe5\xbe2 SD : %s à %s (plus de 95 % des données)
 Mean\xe5\xbe2SD: %s to %s, which holds about 95% of a Normal distribution	Moyenne\xe5\xbe2 écarts-types : %s à %s, soit environ 95% d'une loi normale
 Mean\xe5\xbe3SD: %s to %s, nearly all of it	Moyenne\xe5\xbe3 écarts-types : %s à %s, presque tout
@@ -10067,7 +10071,7 @@ Motion: put in air resistance that increases with the speed	Mouvement : ajoutez 
 Motion: what it does (it says\nwhich way friction acts)	Mouvement : ce qu'il fait (donne le\nsens du frottement)
 Motor's current	Courant du moteur
 Motor's voltage	Tension du moteur
-Move	Déplacer
+Move	Bouger
 Move %s; %s leaves	Déplacer %s ; %s sort
 Move a Graph	Déplacer une courbe
 Move across first, then reflect, then move up or down	Déplacer d'abord en travers, puis réfléchir, puis monter ou descendre
@@ -10632,7 +10636,7 @@ No such speed: check the values	Pas de telle vitesse : vérifiez les valeurs
 No such temperature	Pas de telle température
 No such time	Pas de tel instant
 No sum found	Aucune somme trouvée
-No sum to infinity	Pas de somme infinie
+No sum to infinity	Pas de limite
 No supply given: a real output can't pass it	Pas d'alimentation donnée : une vraie sortie ne peut pas la dépasser
 No surd left in the bottom	Plus de radical au dénominateur
 No t gives this point	Aucun t ne donne ce point
@@ -10778,7 +10782,7 @@ Normal: Find x	Normale : trouver x
 Normal: Find x, P, μ or σ  Formula Solver	Normale : trouver x, P, μ ou σ  Formules
 Normal: Find μ and σ  Formula Solver	Normale : trouver μ et σ  Formules
 Normal: P(Z>z)=p, where Z~N(0, 1)	Normale : P(Z>z)=p, avec Z~N(0, 1)
-Normal: Two Values	Normale : deux valeurs
+Normal: Two Values	Normale: 2 valeurs
 Normal: gradient -1÷m	Normale : pente -1÷m
 Normal: the direction wanted,\n(2,1,-1); of a plane\n2x+y-z=3 it is (2,1,-1)	Normale : la direction voulue,\n(2,1,-1) ; pour un plan\n2x+y-z=3 c'est (2,1,-1)
 Normal: z=%s	Loi normale : z=%s
@@ -11265,7 +11269,7 @@ On this form: Tools > Binomial Test	Sur cet écran : Outils > Test binomial
 On this slope	Sur cette pente
 On try no	À l'essai n°
 On try no.: it happens on\nexactly this try	À l'essai n° : cela arrive\nexactement à cet essai
-On: Solve a Question on HOME, key [0]	Oui : Résoudre un exercice sur HOME, touche [0]
+On: Solve a Question on HOME, key [0]	Oui : Résoudre un exercice sur HOME, [0]
 On: the calculator switches on in CG100+	Oui : la calculatrice s'allume dans CG100+
 On: the whole panel; Off: Casio's border	Oui : tout l'écran ; Non : le cadre de Casio
 Once	Une fois
@@ -11541,7 +11545,7 @@ Open cylinder, volume known	Cylindre ouvert, vol.
 Open it	Ouvrir
 Open that one	Ouvrir celle-là
 Open-loop gain	Gain en boucle ouverte
-Opening Animations	Animations d'ouverture
+Opening Animations	Animations: ouvrir
 Opening Animations are off	Les animations d'ouverture sont désactivées
 Operand %d bits: 2^%d = %s	Opérande %d bits : 2^%d = %s
 Operand Bits	Bits de l'opérande
@@ -11652,7 +11656,7 @@ Otherwise it has an inverse	Sinon elle a un inverse
 Out of (trials)	Sur (essais)
 Out of the bowl, not back into it	Hors du bol, sans y retomber
 Outcomes: %d×%d=%d	Issues : %d×%d=%d
-Outer (g)	Extérieure (g)
+Outer (g)	Extér. (g)
 Outer, g: the one done second.\ngf(x) means g(f(x))	Extérieure, g : celle faite en second.\ngf(x) signifie g(f(x))
 Outlier	Aberrante
 Outlier: check it; remove it if an error, keep it if real	Valeur aberrante : vérifiez ; à enlever si erreur, à garder si réelle
@@ -13143,7 +13147,7 @@ Row %d, column %d	Ligne %d, colonne %d
 Row %d, column %d: E=%s, 	Ligne %d, colonne %d : E=%s, 
 Row %d:	Ligne %d :
 Row %d: 	Ligne %d : 
-Row %d: %s	Ligne %d : %s
+Row %d: %s	L%d : %s
 Row %d: 2 letters, 3 in a line, 4 a parallelogram	Ligne %d : 2 lettres, 3 alignées, 4 un parallélogramme
 Row %s, column %s:	Ligne %s, colonne %s :
 Row 1	Ligne 1
@@ -13392,7 +13396,7 @@ Selling price	Prix de vente
 Semi-Eulerian	Semi-eulérien
 Semi-Eulerian (if connected)	Semi-eulérien (si connexe)
 Semi-annually=Semi	Semestriel
-Semicircle	Demi-cercle
+Semicircle	Demi-c.
 Semicircle, curve down	Demi-cercle, bas
 Semicircle, curve left	Demi-c., gauche
 Semicircle, curve right	Demi-c., droite
@@ -14042,7 +14046,7 @@ Start from the recessive phenotype: it is q²	Partez du phénotype récessif : c
 Start height	Hauteur init.
 Start height: above where it\nlands	Hauteur de départ : au-dessus du point\nde chute
 Start here: upper	Départ ici : majorant
-Start in CG100+	Démarrer dans CG100+
+Start in CG100+	Démarrer CG100+
 Start is at t	Départ à t
 Start length	Longueur init.
 Start position	Position init.
@@ -14111,7 +14115,7 @@ Statistical test	Test statistique
 Statistics Help	Aide statistiques
 Statistics Settings	Configuration Stats
 Statistics and Distribution	Statistiques et Probabilités
-Statistics in Words	Statistiques en mots
+Statistics in Words	Stat. en mots
 Statistics in Words  Formulae	Statistiques en mots  Formulaire
 Statistics' last data	Dernières données de Stats
 Statistics, List Editor: TOOLS >	Stats, éditeur de listes : TOOLS >
@@ -14421,7 +14425,7 @@ Table Start %d is before %s	Le début de table %d est avant %s
 Table in terms of x	Tableau en fonction de x
 Table typed in	Table tapée
 Table: turn row %d off	Table : désactivez la ligne %d
-Tables saved in an app come here too	Les tables enregistrées dans une appli y vont aussi
+Tables saved in an app come here too	Les tables d'une appli y vont aussi.
 Take %s of both sides:	Prendre %s des deux membres :
 Take %s out as a factor:	Mettre %s en facteur :
 Take (⑥0) out of %s%d:	Sortir (⑥0) de %s%d :
@@ -16864,7 +16868,7 @@ Two values, one each side	Deux valeurs, une de chaque côté
 Two values: fill in f's domain	Deux valeurs : remplissez le domaine de f
 Two x can give the same value of %s: it is not one-to-one	Deux x peuvent donner la même valeur de %s : elle n'est pas bijective
 Two x give the same f(x): f is not one-to-one, so it has no inverse	Deux x donnent le même f(x) : f n'est pas injective, donc pas de réciproque
-Two's Complement	Complément à deux
+Two's Complement	Compl. à 2
 Two's complement: -%s to %s	Complément à deux : -%s à %s
 Two, put back	Deux, avec remise
 Two-Way Table	Tableau croisé
@@ -17069,7 +17073,7 @@ Uniform Field	Champ uniforme
 Uniform beam: its weight is at the middle, %s m	Poutre homogène : son poids est au milieu, %s m
 Uniform: its weight acts at the middle	Uniforme : son poids agit au milieu
 Uniform: the weight acts at the middle	Homogène : le poids agit au milieu
-Unit Circle	Cercle trigonométrique
+Unit Circle	Cercle trigo
 Unit Circle  Database	Cercle trigonométrique  Phys-Chimie
 Unit vector = ①a②	Vecteur unitaire = ①a②
 Unit vector: ①1②⑥0③⑥1	Vecteur unitaire : ①1②⑥0③⑥1
@@ -17275,7 +17279,7 @@ Values at t: x and y then	Valeurs à t : x et y alors
 Values in all	Valeurs en tout
 Values missing	Valeurs manquantes
 Values missing: %s, all the same	Valeurs manquantes : %s, toutes égales
-Values n Bits Can Hold	Valeurs possibles sur n bits
+Values n Bits Can Hold	Valeurs sur n bits
 Values of f	Valeurs de f
 Values of x	Valeurs de x
 Values of x: commas between,\n0,1,2,3	Valeurs de x : avec des virgules,\n0,1,2,3
@@ -17290,7 +17294,7 @@ Values: the approximations in\norder, commas between	Valeurs : les approximation
 Value≈	Valeur≈
 Var(X) is never below 0. It is 0 when X is certain to be one value: one probability is 1, the others 0	Var(X) n'est jamais < 0. Elle vaut 0 quand X prend sûrement une valeur : une probabilité vaut 1, les autres 0
 Var(X): E(X²) is not finite, or has no exact value	Var(X) : E(X²) n'est pas finie, ou n'a pas de valeur exacte
-Var(mean)	Var(moyenne)
+Var(mean)	Var(moy.)
 Variable Acceleration	Accélération variable
 Variable Force	Force variable
 Variance = mean = %s: a sample's mean and variance should be close.	Variance = moyenne = %s : la moyenne et la variance d'un échantillon doivent être proches.
@@ -17375,6 +17379,7 @@ Vertices v	Sommets v
 Vertices: a number, or with x, y	Sommets : un nombre, ou avec x, y
 Very fast: ratio near 0	Très rapide : rapport proche de 0
 Very weak	Très faible
+View	Vue
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus : s'attache à un fichier, se propage quand il s'exécute. Ver : se propage seul dans un réseau. Cheval de Troie : a l'air utile, ne l'est pas
 Viscosity of air	Viscosité de l'air
 Visit	Visite
@@ -19877,6 +19882,7 @@ nth derivative: the formula to\nprove, in N (ALPHA 8) and x	Dérivée n-ième : 
 nth term	n-ième terme
 nth term doesn't fit\na and d	Le n-ième terme ne va pas\navec a et d
 nth term doesn't fit\nthe series	Le n-ième terme ne va pas\navec la série
+nth term: n	Rang n
 nth term: n: whole numbers	n-ième terme : n : entiers
 nth term: the formula to\nprove, in N (ALPHA 8)	n-ième terme : la formule à\ndémontrer, en N (ALPHA 8)
 nth term: the sum less the sum before	n-ième terme : la somme moins la somme précédente
