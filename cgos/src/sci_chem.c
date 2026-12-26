@@ -1201,6 +1201,120 @@ static bool particles(void)
     return true;
 }
 
+/* Successive ionisation energies (Edexcel 1.15, 1.26; OCR 3.1.1 c). A new shell starts where the next energy is many times the one before. How many times
+   is certain depends on the group: the s to p step of B, Al and Ga is 3 times too, so 1 electron needs more. Tried on the energies of the main group
+   elements up to Ba, of He and of some transition metals, from the first 2 of them to all: the right group, or no clear jump (Ga to Kr, the d block) */
+static sci_grid_t const ion_g = { 12, 1, { "Energies in order / kJ mol" S_1 }, "n" };
+static struct { double e[12]; int n, k; } ion;
+static bool ion_energies(void)
+{
+    static float const least[8] = { 4.5f, 3.5f, 3.5f, 3, 3, 2.9f, 2.8f, 2.7f };
+    double best = 0;
+    ion.n = ion.k = 0;
+    for(int r = 0; r < 12; r++) {
+        double e = sci_num(r, 0);
+        if(isnan(e)) continue;
+        if(e <= 0) return sci_fail("Check the table:", "The values must be more than 0");
+        if(ion.n && e <= ion.e[ion.n - 1]) return sci_fail("Check the table:", "Each energy is more than the one before");
+        ion.e[ion.n++] = e;
+    }
+    if(ion.n < 2) return sci_fail("Not enough values", "Fill in the energies from the 1st on");
+    for(int i = 1; i < ion.n; i++) {
+        double q = ion.e[i] / ion.e[i - 1];
+        sci_line("%d to %d: " SFRAC("%s", "%s") "=%s times", i, i + 1, sci_n(ion.e[i], 0), sci_n(ion.e[i - 1], 0), sci_n(q, 3));
+        if(i <= 8 && q >= least[i - 1] && q > best) { best = q; ion.k = i; }
+    }
+    if(!ion.k) return sci_fail("No clear jump", "Fill in more energies, from the 1st on");
+    sci_line("The great jump is after %d: that electron comes from a shell nearer to the nucleus", ion.k);
+    if(ion.n > ion.k + 8 && ion.e[ion.k + 8] > 2.5 * ion.e[ion.k + 7]) sci_line("The next shell has 8 electrons: another jump is after %d", ion.k + 8);
+    char t[100] = "";
+    for(int i = 0; i < ion.n; i++) {
+        snprintf(t + strlen(t), sizeof t - strlen(t), "%s%.2f", i % 6 ? ", " : "", log10(ion.e[i]));
+        if(i % 6 == 5 || i == ion.n - 1) { sci_line("log\xe5\xd1\xe5\xd0 of %d to %d: %s", i - i % 6 + 1, i + 1, t); t[0] = 0; }
+    }
+    sci_line("TOOLS: Graph draws log\xe5\xd1\xe5\xd0 of them");
+    snprintf(t, sizeof t, "%d", ion.k);
+    sci_ans_text("Electrons in outer shell", t);
+    if(ion.k < 3) snprintf(t, sizeof t, "%d", ion.k); else snprintf(t, sizeof t, "%d (%d of 18)", ion.k == 8 ? 0 : ion.k, ion.k + 10);
+    sci_ans_text("Group", t);
+    return true;
+}
+static void ion_graph(void)
+{
+    double y0 = floor(log10(ion.e[0]) * 2) / 2, y1 = ceil(log10(ion.e[ion.n - 1]) * 2) / 2;
+    sci_axes(0, ion.n, y0, y1, "number", "log\xe5\xd1\xe5\xd0");
+    for(int i = 1; i < ion.n; i++) sci_plot(i, log10(ion.e[i - 1]), i + 1, log10(ion.e[i]), i == ion.k ? 0xf800 : 0x001f);
+    for(int i = 0; i < ion.n; i++) sci_dot(i + 1, log10(ion.e[i]), 0xf800);
+}
+
+/* the molecular ion peaks of X2 (Edexcel 1.9): every pair of isotopes */
+static sci_grid_t const x2_g = { 3, 2, { "Mass number", "Abundance" }, "nn" };
+static sci_field_t const x2_f[] = { { 'X', "Abundances are", NULL, NULL, 0, .opts = "%|a ratio" } };
+static struct { double m[6], h[6], top; int n; } x2;
+static bool diatomic(void)
+{
+    double m[3], a[3], sum = 0;
+    int n = 0, no = -1;
+    bool const pct = !sci_opt('X');
+    for(int r = 0; r < 3; r++) {
+        double M = sci_num(r, 0), A = sci_num(r, 1);
+        if(isnan(M) && isnan(A)) continue;
+        if(isnan(M)) return sci_fail("Not enough values", "An isotope has no mass number");
+        if(M <= 0 || A < 0) return sci_fail("Check the table:", "The values must be more than 0");
+        for(int i = 0; i < n; i++) if(m[i] == M) return sci_fail("Check the table:", "The same isotope is there twice");
+        if(isnan(A)) { if(no >= 0 || !pct) return sci_fail("Not enough values", "Only one % can be empty: the rest up to 100"); no = n; }
+        else sum += A;
+        m[n] = M; a[n++] = A;
+    }
+    if(!n || (n < 2 && no >= 0)) return sci_fail("Not enough values", "Fill in the isotopes with their abundances");
+    if(no >= 0) {
+        a[no] = 100 - sum;
+        if(a[no] <= 0) return sci_fail("Check the table:", "The percentages are 100 or more already");
+        sci_line("%s: 100-%s=%s %%", sci_n(m[no], -7), sci_n(sum, -7), sci_n(a[no], -7));
+        sum = 100;
+    }
+    if(pct && fabs(sum - 100) > 0.5) return sci_fail("Check the table:", "The percentages are not 100 in total");
+    if(!sum) return sci_fail("Check the table:", "Every abundance is 0");
+    x2.n = 0;
+    x2.top = 0;
+    for(int i = 0; i < n; i++) for(int j = i; j < n; j++) {
+        double M = m[i] + m[j], p = a[i] / sum * a[j] / sum * (i == j ? 1 : 2);
+        if(!p) continue;
+        sci_line(i == j ? "%s+%s=%s: %s" S_X "%s=%s" : "%s+%s=%s: 2" S_X "%s" S_X "%s=%s", sci_n(m[i], -7), sci_n(m[j], -7), sci_n(M, -7), sci_n(a[i] / sum, 0), sci_n(a[j] / sum, 0), sci_n(p, 0));
+        int k = 0;
+        while(k < x2.n && fabs(x2.m[k] - M) > 1e-6) k++;
+        if(k == x2.n) { x2.n++; x2.m[k] = M; x2.h[k] = 0; }
+        else sci_line("  two pairs weigh the same: their heights are added");
+        x2.h[k] += p;
+    }
+    for(int i = 1; i < x2.n; i++) for(int j = i; j && x2.m[j] < x2.m[j - 1]; j--) {
+        double t = x2.m[j]; x2.m[j] = x2.m[j - 1]; x2.m[j - 1] = t;
+        t = x2.h[j]; x2.h[j] = x2.h[j - 1]; x2.h[j - 1] = t;
+    }
+    double low = 1;
+    for(int i = 0; i < x2.n; i++) { x2.top = fmax(x2.top, x2.h[i]); low = fmin(low, x2.h[i]); }
+    char r[120] = "", l[120] = "", nm[32];
+    for(int i = 0; i < x2.n; i++) {
+        snprintf(nm, sizeof nm, "Peak at m/z %s", sci_n(x2.m[i], -7));
+        sci_ans(nm, 100 * x2.h[i], "%", 3);
+        snprintf(r + strlen(r), sizeof r - strlen(r), "%s%s", i ? " : " : "", sci_n(100 * x2.h[i] / x2.top, 3));
+        snprintf(l + strlen(l), sizeof l - strlen(l), "%s%s", i ? " : " : "", sci_n(x2.h[i] / low, 3));
+    }
+    sci_line("The tallest as 100: %s", r);
+    sci_line("The smallest as 1: %s", l);
+    sci_line("TOOLS: Graph draws the peaks");
+    return true;
+}
+static void x2_graph(void)
+{
+    double a = x2.m[0] - 1, b = x2.m[x2.n - 1] + 1;
+    sci_axes(a, b, 0, 100, "m/z", "%");
+    for(int i = 0; i < x2.n; i++) {
+        sci_plot(x2.m[i], 0, x2.m[i], 100 * x2.h[i] / x2.top, 0x001f);
+        sci_note_at(x2.m[i], 100 * x2.h[i] / x2.top, sci_n(x2.m[i], -7));
+    }
+}
+
 //--- Energetics (3.1.4) and thermodynamics (3.1.8) ---------------------------------------------------
 
 static sci_field_t const cal_f[] = {
@@ -1278,7 +1392,7 @@ static bool table_sum(int c, double *sum, char (*txt)[200], int *blank, char con
 static int sum_sf(double v, int c)
 {
     int dp = 9, lead = v ? (int)floor(log10(fabs(v)) + 1e-9) + 1 : 1;
-    for(int r = 0; r < 9; r++) if(sci_cell(r, c)[0] && sci_num(r, c) != 0) {
+    for(int r = 0; r < SCI_ROWS; r++) if(sci_cell(r, c)[0] && sci_num(r, c) != 0) {
         char const *p = strchr(sci_cell(r, c), '.');
         int k = p ? (int)strlen(p + 1) : 0;
         if(k < dp) dp = k;
@@ -1485,6 +1599,122 @@ static sci_field_t const gline_f[] = {
     { 'S', S_DELTA "S (minus gradient)" FOR_EDX S_DELTA "Ssystem (-gradient)", SYS_, U_SKJ, 0, .lo = -3, .hi = 3 },
 };
 static char const *const gline_e[] = { "M=(h-g)/(b-a)", "S=-M", "H=g+a*S", 0 };
+
+/* Edexcel 13.15 to 13.18: the surroundings' entropy and the total. In J, as its papers work */
+static sci_unit_t const U_SJ[] = { { "J K" S_1 " mol" S_1, 1, 0 }, { "kJ K" S_1 " mol" S_1, 1e3, 0 }, { 0 } };
+static sci_field_t const stot_f[] = {
+    { 'S', S_DELTA "Ssystem", S_DELTA "Ssystem", U_SJ, 0, .lo = -3000, .hi = 3000 },
+    { 'H', "Enthalpy change " S_DELTA "H", S_DELTA "H", U_EA, 0, 1, .lo = -2e7, .hi = 2e7 },
+    { 'T', "Temperature", "T", SU_TEMP, SF_POS, .ph = "(empty: when it is 0)", .lo = 150, .hi = 6000 },
+    { 'Q', S_DELTA "Ssurroundings", S_DELTA "Ssurroundings", U_SJ, 0 },
+    { 'W', S_DELTA "Stotal", S_DELTA "Stotal", U_SJ, 0 },
+};
+static char const *const stot_e[] = { "Q=-H/T", "W=S+Q", 0 };
+static bool total_entropy(void)
+{
+    if(sci_has('S') && sci_has('H') && !sci_has('T') && !sci_has('Q') && !sci_has('W')) {
+        double S = sci_v('S'), H = sci_v('H'), T = S ? H / S : NAN;
+        if(!(T > 0)) return sci_fail("No T makes the total 0", S > 0 || (!S && H < 0) ? S_DELTA "Stotal is +: feasible at every T" : S_DELTA "Stotal is -: feasible at no T");
+        sci_conv("SH");
+        sci_line(S_DELTA "Stotal=" S_DELTA "Ssystem-" SFRAC(S_DELTA "H", "T") "=0");
+        sci_line("T=" SFRAC(S_DELTA "H", S_DELTA "Ssystem") "=" SFRAC("%s", "%s") "=%s K", sci_n(H, -7), sci_n(S, -7), sci_n(T, -7));
+        sci_line(S > 0 ? "Feasible above this temperature" : "Feasible below this temperature");
+        sci_ans("T where " S_DELTA "Stotal is 0", T, "K", 0);
+        return true;
+    }
+    if(!sci_solve_eqs()) return false;
+    if(sci_has('W')) {
+        double W = sci_v('W');
+        sci_check(W > 0 ? S_DELTA "Stotal is positive: feasible" : W < 0 ? S_DELTA "Stotal is negative: not feasible" : S_DELTA "Stotal is 0: just feasible");
+    }
+    return true;
+}
+/* Edexcel 13.20 */
+static sci_field_t const gk_f[] = {
+    { 'G', "Gibbs change " S_DELTA "G", S_DELTA "G", U_EA, 0, 1, .lo = -2e6, .hi = 2e6 },
+    { 'T', "Temperature", "T", SU_TEMP, SF_POS, .lo = 150, .hi = 6000 },
+    { 'l', "ln K", "ln K", NULL, 0 },
+    { 'K', "Equilibrium constant K", "K", NULL, SF_POS },
+    { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
+};
+static char const *const gk_e[] = { "G=-R*T*l", "K=exp(l)", 0 };
+static bool gibbs_k(void)
+{
+    if(!sci_solve_eqs()) return false;
+    double K = sci_v('K');
+    if(!isnan(K)) sci_check(K > 1 ? "K is above 1: the products are favoured" : K < 1 ? "K is below 1: the reactants are favoured" : "K is 1: neither side is favoured");
+    return true;
+}
+
+/* the best straight line, by least squares; false: the points don't fix one */
+static bool chem_fit(double const *x, double const *y, int n, double *m, double *c)
+{
+    double sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for(int i = 0; i < n; i++) { sx += x[i]; sy += y[i]; sxx += x[i] * x[i]; sxy += x[i] * y[i]; }
+    double d = n * sxx - sx * sx;
+    if(n < 2 || fabs(d) < 1e-18) return false;
+    *m = (n * sxy - sx * sy) / d;
+    *c = (sy - *m * sx) / n;
+    return true;
+}
+/* a temperature-time graph (Edexcel 8.5; OCR 3.2.1 h): the line before the mixing and the one of the cooling after it, both taken to the time of mixing */
+static sci_grid_t const tt_g = { 12, 2, { "Time", "Temp. / \x9c" "C" }, "nn" };
+static sci_field_t const tt_f[] = { { 'm', "Time of mixing", "mixing", NULL, SF_GE0, .ph = "(as in the table)" } };
+static struct { double t[12], T[12], m1, c1, m2, c2, m; int n; } tt;
+static bool temp_time(void)
+{
+    int n = 0, nb = 0;
+    for(int r = 0; r < 12; r++) {
+        double t = sci_num(r, 0), T = sci_num(r, 1);
+        if(isnan(T)) continue;                  /* (at the mixing itself there is often no temperature) */
+        if(isnan(t)) return sci_fail("Not enough values", "A temperature has no time");
+        if(n && t <= tt.t[n - 1]) return sci_fail("Check the table:", "The times must go up");
+        tt.t[n] = t;
+        tt.T[n++] = T;
+    }
+    tt.n = n;
+    if(!sci_has('m')) return sci_fail("Not enough values", "Fill in Time of mixing");
+    double const m = tt.m = sci_v('m');
+    while(nb < n && tt.t[nb] <= m) nb++;
+    if(nb < 2) return sci_fail("Not enough values", "Two temperatures or more before the mixing");
+    if(n - nb < 2) return sci_fail("Not enough values", "Two temperatures or more after the mixing");
+    if(!chem_fit(tt.t, tt.T, nb, &tt.m1, &tt.c1)) return sci_fail("Check the table:", "The times are too close together");
+    double const b = tt.m1 * m + tt.c1;
+    int hi = nb, lo = nb;
+    for(int i = nb; i < n; i++) { if(tt.T[i] > tt.T[hi]) hi = i; if(tt.T[i] < tt.T[lo]) lo = i; }
+    bool const up = tt.T[hi] - b >= b - tt.T[lo];
+    int e = up ? hi : lo, from = e + 1;
+    if(e == n - 1) return sci_fail("Not enough values", up ? "Go on until the temperature falls again" : "Go on until the temperature rises again");
+    if(n - from < 2) from = e;
+    if(!chem_fit(tt.t + from, tt.T + from, n - from, &tt.m2, &tt.c2)) return sci_fail("Check the table:", "The times are too close together");
+    if(from > e && fabs(tt.m2 * tt.t[e] + tt.c2 - tt.T[e]) < 0.02 * fabs(tt.T[e] - b)) {         /* the highest is on that line: it counts too */
+        from = e;
+        chem_fit(tt.t + from, tt.T + from, n - from, &tt.m2, &tt.c2);
+    }
+    double const a = tt.m2 * m + tt.c2, d = a - b;
+    sci_line("Before: the best line through %s to %s, taken on to %s, gives %s \x9c" "C", sci_n(tt.t[0], -7), sci_n(tt.t[nb - 1], -7), sci_n(m, -7), sci_n(b, 4));
+    sci_line("After: the best line through %s to %s, taken back to %s, gives %s \x9c" "C", sci_n(tt.t[from], -7), sci_n(tt.t[n - 1], -7), sci_n(m, -7), sci_n(a, 4));
+    sci_line(S_DELTA "T=%s-%s=%s \x9c" "C", sci_n(a, 4), sci_n(b, 4), sci_n(d, 4));
+    sci_line("TOOLS: Graph draws the lines");
+    sci_check("For the heat: this " S_DELTA "T in Calorimetry");
+    sci_ans(S_DELTA "T at the mixing", d, "\x9c" "C", sum_sf(d, 1));
+    sci_ans("Temp. before, by its line", b, "\x9c" "C", sum_sf(b, 1));
+    sci_ans("Temp. after, by its line", a, "\x9c" "C", sum_sf(a, 1));
+    return true;
+}
+static void temp_graph(void)
+{
+    double const a = tt.m2 * tt.m + tt.c2, b = tt.m1 * tt.m + tt.c1;
+    double y0 = fmin(a, b), y1 = fmax(a, b), end = tt.t[tt.n - 1];
+    for(int i = 0; i < tt.n; i++) { y0 = fmin(y0, tt.T[i]); y1 = fmax(y1, tt.T[i]); }
+    double r = y1 - y0 > 20 ? 5 : y1 - y0 > 4 ? 2 : 0.5;
+    y0 = floor(y0 / r - 0.2) * r; y1 = ceil(y1 / r + 0.2) * r;
+    sci_axes(0, ceil(end), y0, y1, "time", "\x9c" "C");
+    sci_plot(tt.m, y0, tt.m, y1, 0x8410);
+    sci_plot(tt.t[0], tt.m1 * tt.t[0] + tt.c1, tt.m, b, 0x001f);
+    sci_plot(tt.m, a, end, tt.m2 * end + tt.c2, 0x001f);
+    for(int i = 0; i < tt.n; i++) sci_dot(tt.t[i], tt.T[i], 0xf800);
+}
 
 //--- Kinetics (3.1.5, 3.1.9) ------------------------------------------------------------------------------
 
@@ -1721,7 +1951,6 @@ static int lnn, lnw;
 static bool ln_table(void)
 {
     int const X = lnw = sci_opt('X') + sci_opt('Y');          /* (the one that is not there is 0) */
-    double sx = 0, sy = 0, sxx = 0, sxy = 0;
     lnn = 0;
     for(int r = 0; r < 8; r++) {
         double T = sci_num(r, 0), k = sci_num(r, 1);
@@ -1732,13 +1961,9 @@ static bool ln_table(void)
         lx[lnn] = 1 / T;
         ly[lnn] = X == 1 ? k : X == 3 ? -log(k) : log(k);
         sci_line("T=%s: " SFRAC("1", "T") "=%s, %s=%s", sci_n(T, -7), sci_n(lx[lnn], 4), ln_name[X], sci_n(ly[lnn], 4));
-        sx += lx[lnn]; sy += ly[lnn]; sxx += lx[lnn] * lx[lnn]; sxy += lx[lnn] * ly[lnn];
         lnn++;
     }
-    double d = lnn * sxx - sx * sx;
-    if(lnn < 2 || fabs(d) < 1e-18) return sci_fail("Not enough values", "Two temperatures or more are needed");
-    lm = (lnn * sxy - sx * sy) / d;
-    lc = (sy - lm * sx) / lnn;
+    if(!chem_fit(lx, ly, lnn, &lm, &lc)) return sci_fail("Not enough values", "Two temperatures or more are needed");
     double E = -lm * sci_v('R') / 1000;
     sci_line("Best straight line: gradient=%s, intercept=%s", sci_n(lm, 4), sci_n(lc, 4));
     sci_line("Gradient=-" SFRAC("Ea", "R") ", Ea=%s" S_X "%s=%s J mol" S_1, sci_n(-lm, 4), sci_n(sci_v('R'), 0), sci_n(E * 1000, -6));
@@ -1787,6 +2012,212 @@ static bool gradient(void)
     if(!sci_solve_eqs()) return false;
     if(!strchr(sci_unit('R'), ' ')) sci_line("Its units are the value's, per second (mol dm" S_3 " s" S_1 " for a concentration)");
     return true;
+}
+
+/* The order from a graph's points (Edexcel 16.5, 16.6; OCR 5.1.1 d to g). Two kinds: what is left against time, and rate against concentration.
+   Each of the orders 0, 1 and 2 gets its best curve; how far off is that curve's greatest distance from a point. The nearest one counts, if it is
+   near enough and the others clearly are not: else it says that the points don't show it */
+static struct { double x[8], y[8], k, c, t[5]; int n, m, nh; char const *xn, *yn; } gr;
+static double order_z(int m, double y) { return m == 1 ? log(y) : m ? 1 / y : y; }          /* what is a straight line against time */
+static double order_y(double x) { double z = gr.k * x + gr.c; return gr.m == 1 ? exp(z) : gr.m ? 1 / z : z; }
+static bool order_pick(double const *off, double unsure, char const *more)
+{
+    int a = 0;
+    for(int i = 1; i < 3; i++) if(off[i] < off[a]) a = i;
+    double next = fmin(off[(a + 1) % 3], off[(a + 2) % 3]);
+    if(!(off[a] < 0.05)) return sci_fail("It is not order 0, 1 or 2", "Check the table");
+    if(next < unsure || next < 2.5 * off[a]) return sci_fail("The points don't show the order", more);
+    gr.m = a;
+    return true;
+}
+/* the points of the table, x going up when it is a time */
+static bool order_points(bool time)
+{
+    gr.n = 0;
+    for(int r = 0; r < 8; r++) {
+        double x = sci_num(r, 0), y = sci_num(r, 1);
+        if(isnan(x) && isnan(y)) continue;
+        if(isnan(x) || isnan(y)) return sci_fail("Not enough values", "A row of the table is half empty");
+        if(x < 0 || y < 0) return sci_fail("Check the table:", "No value can be below 0");
+        if(time && gr.n && x <= gr.x[gr.n - 1]) return sci_fail("Check the table:", "The times must go up");
+        gr.x[gr.n] = x;
+        gr.y[gr.n++] = y;
+    }
+    return gr.n < 3 ? sci_fail("Not enough values", "Three points or more are needed") : true;
+}
+static void order_answer(void) { char t[4]; snprintf(t, sizeof t, "%d", gr.m); sci_ans_text("Order", t); sci_line("TOOLS: Graph draws the curve"); }
+
+static sci_grid_t const ct_g = { 8, 2, { "Time", "Value" }, "nn" };
+static sci_field_t const ct_f[] = {
+    { 'U', "Times are in", NULL, NULL, 0, .opts = "s|min|h" },
+    { 'W', "The values are", NULL, NULL, 0, .opts = "concentrations|volumes of gas (cm" S3 ")|masses (g)|something else" },
+    { 'E', "Value at the end", "end", NULL, SF_GE0, .ph = "(of a product)" },
+};
+static bool time_order(void)
+{
+    static char const *const tu[] = { "s", "min", "h" }, *const vu[] = { "", "cm" S3 " ", "g ", "" };
+    char const *u = tu[sci_opt('U')];
+    int const W = sci_opt('W');
+    if(!order_points(true)) return false;
+    if(sci_has('E')) {                          /* a product, or the mass of a flask: what is left is how far it still has to go */
+        double E = sci_v('E');
+        int side = 0;
+        for(int i = 0; i < gr.n; i++) {
+            double d = E - gr.y[i];
+            if(d && side && (d > 0) != (side > 0)) return sci_fail("Check Value at the end:", "It lies between the other values");
+            if(d) side = d > 0 ? 1 : -1;
+            sci_line("%s %s: still to go %s", sci_n(gr.x[i], -7), u, sci_n(fabs(d), -7));
+            gr.y[i] = fabs(d);
+        }
+    }
+    while(gr.n && !gr.y[gr.n - 1]) gr.n--;                      /* nothing left: that can be long after it was gone */
+    if(gr.n < 3) return sci_fail("Not enough values", "Three points or more with something left");
+    for(int i = 1; i < gr.n; i++) if(gr.y[i] >= gr.y[i - 1])
+        return sci_fail("The values must fall", sci_has('E') ? "Check the table" : "A product's rise: fill in Value at the end");
+    double off[3], k[3], c[3], z[8];
+    for(int m = 0; m < 3; m++) {
+        for(int i = 0; i < gr.n; i++) z[i] = order_z(m, gr.y[i]);
+        if(!chem_fit(gr.x, z, gr.n, &k[m], &c[m])) return sci_fail("Check the table:", "The times are too close together");
+        gr.m = m; gr.k = k[m]; gr.c = c[m];
+        off[m] = 0;
+        for(int i = 0; i < gr.n; i++) { double y = order_y(gr.x[i]); off[m] = fmax(off[m], y > 0 || m < 2 ? fabs(y - gr.y[i]) / (gr.y[0] - gr.y[gr.n - 1]) : 1e9); }
+    }
+    if(!order_pick(off, 0.02, "Go on until more of it has gone")) return false;
+    gr.k = k[gr.m]; gr.c = c[gr.m];
+    gr.xn = "time"; gr.yn = W || sci_has('E') ? "left" : "conc.";
+    /* the times at which a half, a quarter ... is left, read between two points along the curve */
+    double L = gr.y[0];
+    gr.nh = 0;
+    gr.t[0] = gr.x[0];
+    for(int j = 1, i = 0; j < 5; j++) {
+        L /= 2;
+        while(i < gr.n - 1 && gr.y[i + 1] > L * (1 + 1e-9)) i++;
+        if(i == gr.n - 1) break;
+        double p = order_z(gr.m, gr.y[i]), q = order_z(gr.m, gr.y[i + 1]);
+        gr.t[j] = gr.x[i] + (gr.x[i + 1] - gr.x[i]) * (order_z(gr.m, L) - p) / (q - p);
+        gr.nh = j;
+        sci_line("From %s to %s: %s-%s=%s %s", sci_n(2 * L, 0), sci_n(L, 0), sci_n(gr.t[j], 0), sci_n(gr.t[j - 1], 0), sci_n(gr.t[j] - gr.t[j - 1], 0), u);
+    }
+    char un[60];
+    if(gr.m == 1) {
+        double lo = 1e300, hi = 0, h = gr.nh ? (gr.t[gr.nh] - gr.t[0]) / gr.nh : -log(2) / gr.k;
+        for(int j = 1; j <= gr.nh; j++) { lo = fmin(lo, gr.t[j] - gr.t[j - 1]); hi = fmax(hi, gr.t[j] - gr.t[j - 1]); }
+        if(gr.nh > 1 && hi > 1.15 * lo) return sci_fail("It is not order 0, 1 or 2", "Its half-lives are not the same");
+        sci_line(gr.nh > 1 ? "The half-lives are the same: order 1" : "ln(value) against time is a straight line: order 1");
+        if(gr.nh > 1) sci_line("Mean half-life=" SFRAC("%s", "%d") "=%s %s", sci_n(gr.t[gr.nh] - gr.t[0], 0), gr.nh, sci_n(h, 0), u);
+        else if(!gr.nh) sci_line("Its gradient is -k=%s", sci_n(gr.k, 4));
+        double kh = log(2) / h;
+        int const s = sci_opt('U') == 1 ? 60 : 3600;
+        snprintf(un, sizeof un, "%s" S_1, u);
+        sci_line("k=" SFRAC("ln 2", "half-life") "=" SFRAC("%s", "%s") "=%s %s", sci_n(log(2), 4), sci_n(h, 0), sci_n(kh, 4), un);
+        if(sci_opt('U')) sci_line("In seconds: " SFRAC("%s", "%d") "=%s s" S_1, sci_n(kh, 4), s, sci_n(kh / s, 3));
+        order_answer();
+        sci_ans("Half-life", h, u, 3);
+        sci_ans("Rate constant k", kh, un, 3);
+        return true;
+    }
+    if(!gr.m) {
+        sci_line("It falls by the same amount in equal times, a straight line: order 0");
+        sci_line(W ? "Rate=-gradient=%s" : "Rate=k=-gradient=%s", sci_n(-gr.k, 0));
+        snprintf(un, sizeof un, "%s%s" S_1, W ? vu[W] : "mol dm" S_3 " ", u);
+        order_answer();
+        sci_ans(W ? "Rate" : "Rate constant k", -gr.k, un, 3);
+        return true;
+    }
+    sci_line(gr.nh > 1 ? "Each half-life is twice the one before: order 2" : "1/value against time is a straight line: order 2");
+    order_answer();
+    if(W || sci_has('E')) sci_check("k can only be found from concentrations");
+    else {
+        sci_line("1/c against time: gradient=k=%s", sci_n(gr.k, 0));
+        snprintf(un, sizeof un, "%s %s" S_1, conc_pow(-1), u);
+        sci_ans("Rate constant k", gr.k, un, 3);
+    }
+    return true;
+}
+static double nice_up(double v) { double r = pow(10, floor(log10(v))); return ceil(v / r * 2 - 1e-9) / 2 * r; }
+/* the axes from 0 to x1 and y1, and what the y axis is numbered in: 10^-3 and the like where the number would not fit beside it */
+static double graph_axes(double x1, double y1, char const *xn, char const *yn)
+{
+    int e = (int)floor(log10(y1) + 1e-9);
+    double u = e < -2 || e > 3 ? pow(10, e) : 1;
+    sci_axes(0, x1, 0, y1 / u, xn, u == 1 ? yn : sci_unit_pow("10", e));
+    return u;
+}
+static double graph_y(double x) { return gr.xn ? order_y(x) : gr.k * pow(x, gr.m); }
+/* the best curve from x a to b, and the points */
+static void graph_curve(double a, double b, double y1, double u)
+{
+    for(int i = 0; i < 100; i++) {
+        double p = a + (b - a) * i / 100, q = a + (b - a) * (i + 1) / 100;
+        sci_plot(p, fmin(graph_y(p), y1) / u, q, fmin(graph_y(q), y1) / u, 0x001f);
+    }
+    for(int i = 0; i < gr.n; i++) sci_dot(gr.x[i], gr.y[i] / u, 0xf800);
+}
+static void time_graph(void)
+{
+    double x1 = nice_up(gr.x[gr.n - 1]), y1 = nice_up(gr.y[0]), u = graph_axes(x1, y1, gr.xn, gr.yn);
+    for(int j = 1; j <= gr.nh; j++) {           /* down to the axis at each half-life */
+        double y = gr.y[0] / (1 << j) / u;
+        sci_plot(gr.t[j], 0, gr.t[j], y, 0x8410);
+        sci_plot(0, y, gr.t[j], y, 0x8410);
+    }
+    graph_curve(gr.x[0], gr.x[gr.n - 1], y1, u);
+}
+
+static sci_grid_t const rc_g = { 8, 2, { "Conc.", "Rate" }, "nn" };
+static sci_field_t const rc_f[] = { { 'U', "Rates are in", NULL, NULL, 0, .opts = "mol dm" S_3 " s" S_1 "|mol dm" S_3 " min" S_1 "|something else (1/t)" } };
+static bool conc_order(void)
+{
+    if(!order_points(false)) return false;
+    gr.xn = NULL;                               /* (the graph is this one's) */
+    double top = 0, off[3], k[3];
+    for(int i = 0; i < gr.n; i++) top = fmax(top, gr.y[i]);
+    if(!top) return sci_fail("Check the table:", "Every rate is 0");
+    for(int m = 0; m < 3; m++) {                /* the best k of rate = k c^m */
+        double a = 0, b = 0;
+        for(int i = 0; i < gr.n; i++) { double p = pow(gr.x[i], m); a += p * gr.y[i]; b += p * p; }
+        k[m] = b ? a / b : 0;
+        off[m] = 0;
+        for(int i = 0; i < gr.n; i++) off[m] = fmax(off[m], fabs(k[m] * pow(gr.x[i], m) - gr.y[i]) / top);
+    }
+    if(!order_pick(off, 0.04, "Take concentrations further apart")) return false;
+    gr.k = k[gr.m];
+    static char const *const why[] = { "The rate stays the same, a level line: order 0", "A straight line through the origin: order 1", "A curve, but rate against [A]" S2 " is a straight line: order 2" };
+    static char const *const den[] = { "", "[A]", "[A]" S2 };
+    if(gr.m) for(int i = 0; i < gr.n; i++) if(gr.x[i])
+        sci_line(SFRAC("rate", "%s") "=" SFRAC("%s", "%s%s") "=%s", den[gr.m], sci_n(gr.y[i], 0), sci_n(gr.x[i], 0), gr.m == 2 ? S2 : "", sci_n(gr.y[i] / pow(gr.x[i], gr.m), 3));
+    sci_line("%s", why[gr.m]);
+    order_answer();
+    if(sci_opt('U') == 2) { sci_check("k can only be found from rates in mol dm" S_3 " s" S_1); return true; }
+    char un[60], per[16];
+    snprintf(per, sizeof per, "%s" S_1, sci_opt('U') ? "min" : "s");
+    if(gr.m == 1) strcpy(un, per); else snprintf(un, sizeof un, "%s %s", conc_pow(1 - gr.m), per);
+    sci_line(gr.m ? "k=gradient of the best line=%s" : "k=the rate=%s", sci_n(gr.k, 0));
+    sci_check("Another reactant in the rate equation: its concentration is part of this k");
+    sci_ans("Rate constant k", gr.k, un, 3);
+    return true;
+}
+static void conc_graph(void)
+{
+    double x1 = 0, y1 = 0;
+    for(int i = 0; i < gr.n; i++) { x1 = fmax(x1, gr.x[i]); y1 = fmax(y1, gr.y[i]); }
+    y1 = nice_up(y1);
+    graph_curve(0, x1, y1, graph_axes(nice_up(x1), y1, "[A]", "rate"));
+}
+
+static sci_field_t const half_f[] = {
+    { 'h', "Half-life", "half-life", SU_TIME, SF_POS },
+    { 'k', "Rate constant k", "k", U_PERS, SF_POS },
+    { 't', "Time", "t", SU_TIME, SF_GE0 },
+    { 'n', "Number of half-lives", "n", NULL, SF_GE0 },
+    { 'c', "At the start", "start", NULL, SF_POS, .ph = "(or 100 %)" },
+    { 'x', "Left", "left", NULL, SF_POS },
+};
+static char const *const half_e[] = { "k=ln(2)/h", "n=t/h", "x=c*0.5^n", 0 };
+static bool half_life(void)
+{
+    if(sci_has('c') && sci_has('x') && sci_v('x') > sci_v('c')) return sci_fail("Check the values:", "More is left than there was at the start");
+    return sci_solve_eqs();
 }
 
 //--- Equilibria (3.1.6, 3.1.10) ---------------------------------------------------------------------------------
@@ -2420,6 +2851,79 @@ static bool oxidation(void)
     return true;
 }
 
+/* the formula of an ionic compound (Edexcel 3.10; OCR 2.1.2 a, 2.1.5 b): the lowest numbers of two ions that make the charges 0 */
+static sci_field_t const salt_f[] = {
+    { 'p', "Positive ion", "+ ion", NULL, SF_MR, .ph = "(Al^3+, NH4, Fe)" },
+    { 'o', "Oxidation number", "number", NULL, SF_POS | SF_WHOLE | SF_EXACT, .ph = "(iron(III): 3)" },
+    { 'q', "Negative ion", "- ion", NULL, SF_MR, .ph = "(SO4^2-, Cl)" },
+};
+/* an ion's charge: as typed, else that of the ion which has this formula; 0: not known */
+static int ion_charge(char const *s, sci_mol_t const *m, bool pos)
+{
+    static struct { char const *f; int8_t q; } const known[] = { { "NH4", 1 }, { "OH", -1 }, { "NO3", -1 }, { "NO2", -1 }, { "SO4", -2 }, { "SO3", -2 }, { "HSO4", -1 }, { "S2O3", -2 }, { "CO3", -2 },
+        { "HCO3", -1 }, { "PO4", -3 }, { "CN", -1 }, { "SCN", -1 }, { "MnO4", -1 }, { "CrO4", -2 }, { "Cr2O7", -2 }, { "ClO", -1 }, { "ClO3", -1 }, { "C2O4", -2 }, { "CH3COO", -1 }, { "HCOO", -1 } };
+    if(m->charge) return m->charge;
+    int q = 0;
+    if(m->nel == 1 && m->n[0] == 1) {
+        int z = m->z[0];
+        q = ox_rule(z);
+        if(z == 1) q = pos ? 1 : -1;
+        else if(z == 30) q = 2;
+        else if(z == 47) q = 1;
+        else if(z == 8 || z == 16) q = -2;
+        else if(z == 7 || z == 15) q = -3;
+        else if(z == 17 || z == 35 || z == 53) q = -1;
+    }
+    else for(int i = 0; i < N_(known); i++) if(!strcmp(s, known[i].f)) q = known[i].q;
+    if(q) { char p[40]; sci_pretty(s, p, sizeof p); sci_check("!%s is taken as %+d", p, q); }
+    return q;
+}
+/* the ion n times, with brackets where it has more than one atom: "(SO4)3" */
+static void ion_times(char *t, int size, char const *s, sci_mol_t const *m, int n)
+{
+    int atoms = 0;
+    for(int i = 0; i < m->nel; i++) atoms += (int)m->n[i];
+    char ion[32], c[8] = "";
+    snprintf(ion, sizeof ion, "%s", s);
+    ion[strcspn(ion, "^")] = 0;
+    if(n > 1) snprintf(c, sizeof c, "%d", n);
+    snprintf(t + strlen(t), size - strlen(t), n > 1 && atoms > 1 && s[0] != '(' ? "(%s)%s" : "%s%s", ion, c);
+}
+static bool ionic_formula(void)
+{
+    sci_mol_t p, q, all;
+    if(!sci_has('p') || !sci_formula(sci_typed('p'), &p)) return sci_fail("Type the positive ion", "eg Al^3+ or NH4^+");
+    if(!sci_has('q') || !sci_formula(sci_typed('q'), &q)) return sci_fail("Type the negative ion", "eg SO4^2- or Cl^-");
+    int a = p.charge, b;
+    if(sci_has('o')) {
+        int o = (int)sci_v('o');
+        if(p.nel != 1 || p.n[0] != 1) return sci_fail("Check the values:", "An oxidation number is for one metal atom");
+        if(a && a != o) return sci_fail("The values don't agree", "The charge, and the oxidation number");
+        if(o > 8) return sci_fail("Check the values:", "No oxidation number is above 8");
+        a = o;
+    }
+    else a = ion_charge(sci_typed('p'), &p, true);
+    if(!a) return sci_fail("Its charge isn't known", "Type it, as Fe^3+, or fill in Oxidation number");
+    b = ion_charge(sci_typed('q'), &q, false);
+    if(!b) return sci_fail("Its charge isn't known", "Type it with the ion: SO4^2-");
+    if(a < 0 || b > 0) return sci_fail("Check the ions:", "The first must be positive, the other negative");
+    int g = igcd(a, b), n = -b / g, k = a / g;
+    char t[80] = "", s[100];
+    ion_times(t, sizeof t, sci_typed('p'), &p, n);
+    ion_times(t, sizeof t, sci_typed('q'), &q, k);
+    if(!sci_formula(t, &all)) return sci_fail("Not a formula", t);
+    sci_line("The charges must be 0 in total: %d" S_X "(%+d)+%d" S_X "(%+d)=0", n, a, k, b);
+    char mr[160];
+    double M = sci_mr(&all);
+    sci_pretty(t, s, sizeof s);
+    sci_mr_sum(&all, mr, sizeof mr);
+    sci_line("Mr=%s=%.1f", mr, M);
+    sci_ans_text("Formula", s);
+    snprintf(t, sizeof t, "%.1f", M);
+    sci_ans_text("Mr", t);
+    return true;
+}
+
 //--- Acids and bases (3.1.12) --------------------------------------------------------------------------------------
 
 #define PH_F(s) { s, "pH", "pH", NULL, SF_DP2, .lo = -1.5, .hi = 15.5 }
@@ -2845,6 +3349,78 @@ static sci_field_t const colour_f[] = {
 };
 static char const *const colour_e[] = { "f=c/w", "E=h*f", "M=E*L/1000", 0 };
 
+/* the areas under peaks: the H atoms of a proton NMR spectrum (Edexcel 19.5; OCR 6.3.2 b), the percentages of a gas chromatogram (OCR 6.3.1 b) */
+static sci_grid_t const area_g = { 6, 2, { "Peak area", "H on next atoms" }, "nx" }, gc_g = { 6, 1, { "Peak area" }, "n" };
+static sci_field_t const area_f[] = { { 'H', "H in the molecule", "H", NULL, SF_POS | SF_WHOLE | SF_EXACT, .ph = "(if you know it)" } };
+static bool peak_areas(void)
+{
+    static char const *const name[] = { "singlet", "doublet", "triplet", "quartet", "quintet", "sextet", "septet" };
+    bool const nmr = !sci_arg;
+    double a[6], next[6], sum = 0, low = 1e300;
+    int n = 0, h[6];
+    char t[64], nm[32], all[120] = "";
+    for(int r = 0; r < 6; r++) {
+        double x = sci_num(r, 0), y = nmr ? sci_num(r, 1) : NAN;
+        if(isnan(x) && isnan(y)) continue;
+        if(isnan(x)) return sci_fail("Not enough values", "A peak has no area");
+        if(x < 0 || (nmr && !x)) return sci_fail("Check the table:", nmr ? "The areas must be more than 0" : "An area can't be negative");
+        if(!isnan(y) && (y < 0 || y > 12 || y != floor(y))) return sci_fail("Check the table:", "H on next atoms: a whole number, 0 for none");
+        a[n] = x; next[n++] = y;
+        sum += x;
+        low = fmin(low, x);
+        snprintf(all + strlen(all), sizeof all - strlen(all), "%s%s", n > 1 ? "+" : "", sci_n(x, -7));
+    }
+    if(n < 1 || !sum) return sci_fail("Not enough values", "Fill in the peak areas");
+    if(n > 1) sci_line("Total area=%s=%s", all, sci_n(sum, -7));
+    if(!nmr) {
+        for(int i = 0; i < n; i++) {
+            sci_line("Peak %d: " SFRAC("%s", "%s") S_X "100=%s %%", i + 1, sci_n(a[i], -7), sci_n(sum, -7), sci_n(100 * a[i] / sum, 4));
+            snprintf(nm, sizeof nm, "Peak %d", i + 1);
+            sci_ans(nm, 100 * a[i] / sum, "%", 3);
+        }
+        return true;
+    }
+    if(sci_has('H')) {                          /* shared out over the areas */
+        double const H = sci_v('H');
+        int got = 0;
+        bool ok = true;
+        for(int i = 0; i < n; i++) {
+            double x = a[i] / sum * H;
+            h[i] = (int)round(x);
+            got += h[i];
+            ok &= h[i] > 0 && fabs(x - h[i]) <= 0.3;
+            sci_line("Peak %d: " SFRAC("%s", "%s") S_X "%.0f=%s: %d H", i + 1, sci_n(a[i], -7), sci_n(sum, -7), H, sci_n(x, 3), h[i]);
+        }
+        if(!ok || got != (int)H) return sci_fail("The areas don't fit", "They don't share out this number of H");
+    }
+    else {                                      /* the smallest as 1, then 2, 3 ... times that until all are whole */
+        int m = 1;
+        for(; m <= 4; m++) {                    /* (more times would make a ratio out of anything) */
+            bool ok = true;
+            for(int i = 0; i < n; i++) { double x = a[i] / low * m; h[i] = (int)round(x); ok &= fabs(x - h[i]) <= (m > 1 ? fmin(0.15, 0.05 * h[i]) : fmin(0.2, 0.06 * h[i])); }
+            if(ok) break;
+        }
+        if(m > 4) return sci_fail("No whole-number ratio fits", "Check the areas, or fill in H in the molecule");
+        for(int i = 0; i < n; i++) {
+            if(m == 1) sci_line("Peak %d: " SFRAC("%s", "%s") "=%s, so %d", i + 1, sci_n(a[i], -7), sci_n(low, -7), sci_n(a[i] / low, 3), h[i]);
+            else sci_line("Peak %d: " SFRAC("%s", "%s") S_X "%d=%s, so %d", i + 1, sci_n(a[i], -7), sci_n(low, -7), m, sci_n(a[i] / low * m, 3), h[i]);
+        }
+        sci_check("The simplest ratio: the molecule can have 2 or 3 times as many H");
+    }
+    bool any = false;
+    for(int i = 0; i < n; i++) {
+        int k = isnan(next[i]) ? -1 : (int)next[i];
+        any |= k >= 0;
+        if(k < 0) snprintf(t, sizeof t, "%d H", h[i]);
+        else if(k < 7) snprintf(t, sizeof t, "%d H, %s", h[i], name[k]);
+        else snprintf(t, sizeof t, "%d H, %d peaks", h[i], k + 1);
+        snprintf(nm, sizeof nm, "Peak %d", i + 1);
+        sci_ans_text(nm, t);
+    }
+    if(any) sci_line("Splitting: n H on the next atoms make n+1 peaks");
+    return true;
+}
+
 /* a colorimeter's calibration line: two points read from it, then the sample */
 static sci_field_t const absb_f[] = {
     { 'a', "Conc. at point 1", "c\xe5\xd1", SU_CONC, SF_GE0 },
@@ -2974,6 +3550,8 @@ static sci_form_t const amount[] = {
         .note = "" FOR_TWO "In equation: the numbers in front in the balanced equation.|Every product counts, also the ones that are thrown away. In a balanced equation they weigh as much as all the reactants."),
     SCI_FORM("Balance an Equation", "balance balanced balancing equation ionic half redox chemical symbol half equation redox equation", no_f, NULL, .calc = balance, .grid = &bal_g,
         .note = "One formula in a row. OK on Side changes it to Product.|A charge: ^ then 2- (SO\xe5\xd4\xe5\xc2\xe5\xcc is SO4^2-).|An electron: E by itself.", .list = "Balance Equation"),
+    SCI_FORM(FOR_TWO "Formula from Ions", "ionic formula compound salt ions charges oxidation number name roman numeral brackets formulae", salt_f, NULL, .calc = ionic_formula,
+        .note = "A charge: ^ then 2- (SO\xe5\xd4\xe5\xc2\xe5\xcc is SO4^2-). Common ions can be typed without it.|Iron(III): type Fe and Oxidation number 3."),
     SCI_FORM("% Uncertainty", "percentage uncertainty error apparatus balance thermometer burette pipette reading total" FOR_TWO "accepted value percentage error data book", unc_f, sci_unc_e, .calc = chem_uncertain, .note = "Readings: 2 for a difference (a titre, a temperature change, a mass by difference), 1 for one reading or a total uncertainty.|An uncertainty and its value in the same unit.|Two pieces of apparatus: fill in the 2nd, the percentages are added.|Result: the uncertainty in what was worked out from it."),
 };
 static sci_form_t const atomic[] = {
@@ -2982,6 +3560,10 @@ static sci_form_t const atomic[] = {
     SCI_FORM(FOR_AQA "Time of Flight", "time flight tof mass spectrometer kinetic energy ion tube detector speed velocity ke", tof_f, tof_e, .note = "KE=mv" S2 "/2 with m in kg, v=d/t.|Mass of one ion=Mr/1000/L."),
     SCI_FORM("Protons and Electrons", "protons neutrons electrons number particles ion atomic mass fundamental atomic number" FOR_TWO "electronic configuration electron configuration sub shell orbitals isotope", ions_f, NULL, .calc = particles, .list = "Protons, Electrons"),
     SCI_FORM(FOR_AQA FOR_EDX "Precise Mr", "precise mr high resolution mass spectrometry molecular formula", pre_f, NULL, .calc = precise, .note = "Finds every formula of C, H, N and O with this Mr.|Use the precise Ar the question gives."),
+    SCI_FORM(FOR_TWO "Ionisation Energies", "successive ionisation energy energies group shell outer electrons jump log evidence", no_f, NULL, .calc = ion_energies, .grid = &ion_g, .graph = ion_graph,
+        .note = "The energies of one element, from the 1st on.|They go up a little within a shell, and a great deal where the next shell starts: the electrons before that jump are the outer ones.|TOOLS: Graph draws log\xe5\xd1\xe5\xd0 of them.", .list = "Ionisation Energy"),
+    SCI_FORM(FOR_EDX "Mass Spectrum of X\xe5\xd2", "mass spectrum diatomic molecule molecular ion peaks relative heights isotopes chlorine cl2 bromine br2 abundance m z", x2_f, NULL, .calc = diatomic, .grid = &x2_g, .graph = x2_graph,
+        .note = "The peaks of the molecule X\xe5\xd2: one for each pair of isotopes.|Two different isotopes can be either way round: 2" S_X "their abundances.|TOOLS: Graph draws the peaks.", .list = "Mass Spec. of X\xe5\xd2"),
 };
 static sci_form_t const energ[] = {
     SCI_FORM("Calorimetry q=mc" S_DELTA "T" FOR_EDX "Calorimetry Q=mc" S_DELTA "T", "calorimetry enthalpy change combustion neutralisation solution heat temperature rise q mc specific capacity calorimeter bomb energy released vaporisation boiling boil melting melt heater electrical power kw time supplied spirit burner molar heat change temperature change", cal_f, cal_e, .calc = calorimetry,
@@ -3002,12 +3584,24 @@ static sci_form_t const energ[] = {
     SCI_FORM("Entropy Change", "entropy change absolute s standard entropy", entr_f, NULL, .calc = cycle, .grid = &hess_g, .arg = 3, .note = "One substance in a row, OK on Side changes it."),
     SCI_FORM("Gibbs Free Energy", "gibbs free energy change g feasible feasibility temperature entropy enthalpy spontaneous minimum temperature temperature at which feasible", gibbs_f, gibbs_e, .calc = gibbs, .note = S_DELTA "G=" S_DELTA "H-T" S_DELTA "S.|Feasible when " S_DELTA "G is 0 or less." FOR_EDX S_DELTA "G=" S_DELTA "H-T" S_DELTA "Ssystem.|Feasible when " S_DELTA "G is negative: " S_DELTA "Stotal is positive then." FOR_OCR S_DELTA "G=" S_DELTA "H-T" S_DELTA "S.|Feasible when " S_DELTA "G is negative."),
     SCI_FORM("Gibbs from a Table", "gibbs free energy change enthalpy formation entropy data table feasible", gt_f, NULL, .calc = gibbs_table, .grid = &gt_g, .note = "One substance in a row with its " S_DELTA "fH and S.|OK on Side changes it."),
+    SCI_FORM(FOR_EDX "Total Entropy", "total entropy change surroundings system feasible temperature spontaneous", stot_f, stot_e, .calc = total_entropy,
+        .note = S_DELTA "Ssurroundings=-" S_DELTA "H/T, with " S_DELTA "H in J.|" S_DELTA "Stotal=" S_DELTA "Ssystem+" S_DELTA "Ssurroundings. Feasible when it is positive.|Temperature empty: the T where " S_DELTA "Stotal is 0."),
+    SCI_FORM(FOR_EDX S_DELTA "G and K", "gibbs free energy equilibrium constant ln k rt feasible delta g", gk_f, gk_e, .calc = gibbs_k,
+        .note = S_DELTA "G=-RT ln K, with " S_DELTA "G in J.|" S_DELTA "G negative: K is above 1."),
+    SCI_FORM(FOR_TWO "Temp.-Time Graph", "temperature time graph cooling curve extrapolate extrapolation mixing maximum temperature change calorimetry heat loss", tt_f, NULL, .calc = temp_time, .grid = &tt_g, .graph = temp_graph,
+        .note = "Heat is lost while the reaction goes on: the highest reading is too low.|One best line through the points before the mixing, one through those after the highest (or lowest) one. Both are taken to the time of mixing, " S_DELTA "T is between them.|TOOLS: Graph draws it."),
     SCI_FORM(S_DELTA "G Against T Graph", "gibbs free energy graph gradient intercept temperature entropy enthalpy", gline_f, gline_e, .note = S_DELTA "G=" S_DELTA "H-T" S_DELTA "S is y=c+mx: the gradient is -" S_DELTA "S, the intercept at T=0 is " S_DELTA "H." FOR_EDX S_DELTA "G=" S_DELTA "H-T" S_DELTA "Ssystem is y=c+mx: the gradient is -" S_DELTA "Ssystem, the intercept at T=0 is " S_DELTA "H."),
 };
 static sci_form_t const kinet[] = {
     SCI_FORM("Rate Equation", "rate constant equation new concentration k order units reaction initial units k overall order", rate_f, NULL, .calc = rate_eq, .note = "rate=k[A]\xe5\xc1[B]\xe5\xc2: set each order first.|The rate changes and one concentration does: call it A, with the one before.|The unit of k comes with the answer."),
     SCI_FORM("Orders from Rates", "order orders reaction initial rate rates experiment table deduce constant k initial rate method order respect", no_f, NULL, .calc = orders, .grid = &ord_g, .note = "One experiment in a row. Leave a column empty if it is not there.|One value may be empty in a row: it is found."),
     SCI_FORM("Rate from a Graph", "initial rate reaction gradient tangent graph concentration time zero order curve rate from graph", grad_f, grad_e, .calc = gradient, .sync = grad_sync, .note = "Two points far apart on the tangent or the straight line."),
+    SCI_FORM(FOR_TWO "Conc.-Time Graph", "concentration time graph order half life zero first second constant volume gas mass table deduce rate constant k", ct_f, NULL, .calc = time_order, .grid = &ct_g, .graph = time_graph,
+        .note = "Points of the graph, or the table: a time and what is left at that time.|Order 0: a straight line. Order 1: every half-life is the same, k=ln 2/half-life.|A product: fill in the value at the end too. What is left is the end-the value.|TOOLS: Graph draws it with the half-lives."),
+    SCI_FORM(FOR_TWO "Rate-Conc. Graph", "rate concentration graph order respect zero first second gradient rate constant k clock", rc_f, NULL, .calc = conc_order, .grid = &rc_g, .graph = conc_graph,
+        .note = "Points of the graph, or the table.|Order 0: a level line. Order 1: a straight line through the origin, its gradient is k. Order 2: a curve.|TOOLS: Graph draws it."),
+    SCI_FORM(FOR_TWO "Half-Life and k", "half life rate constant k first order ln 2 number of half lives left remaining", half_f, half_e, .calc = half_life,
+        .note = "For order 1: k=ln 2/half-life.|Each half-life leaves half of what was there: after 3 of them 1/8 is left."),
     SCI_FORM("Arrhenius Equation", "arrhenius equation activation energy ea constant k rate temperature pre exponential factor ln", arr_f, arr_e, .note = "A has the unit of k: change it with LEFT and RIGHT." FOR_OCR "A, the pre-exponential factor, has the unit of k: change it with LEFT and RIGHT."),
     SCI_FORM("Arrhenius: Two k", "arrhenius activation energy ea two temperatures rate constants", arr2_f, arr2_e, .calc = arr_two),
     SCI_FORM("ln k Graph: Gradient", "arrhenius ln k gradient graph activation energy intercept", lnk_f, lnk_e, .note = "ln k=-Ea/R" S_X "1/T+ln A: gradient -Ea/R, intercept ln A.|1/T in K\xe5\xcc\xe5\xc1.", .list = "ln k Gradient"),
@@ -3047,6 +3641,10 @@ static sci_form_t const analys[] = {
     SCI_FORM("Conc. from Absorbance" FOR_OCR "Calibration Curve", "colorimeter colorimetry absorbance calibration curve line graph concentration coloured colour" FOR_OCR "peak integration gas chromatogram external standard", absb_f, absb_e, .calc = absorbance,
         .note = "Two points far apart on the calibration line, 0 and 0 if it goes through the origin." FOR_OCR "Reading: what is on the y-axis, the absorbance of a colorimeter or the peak integration value of a gas chromatogram.|Two points far apart on the calibration line, 0 and 0 if it goes through the origin.",
         .list = "Absorbance, Conc." FOR_OCR "Calibration Curve"),
+    SCI_FORM(FOR_TWO "NMR Peak Areas", "peak area areas integration trace ratio protons hydrogen splitting pattern n 1 rule singlet doublet triplet quartet neighbours", area_f, NULL, .calc = peak_areas, .grid = &area_g,
+        .note = "A proton NMR spectrum: the areas are in the ratio of the numbers of H.|n H on the next carbon atoms split a peak into n+1. H of OH and NH don't count."),
+    SCI_FORM(FOR_OCR "Gas Chromatogram", "gas chromatography gc peak area areas percentage composition mixture retention time integration", no_f, NULL, .calc = peak_areas, .grid = &gc_g, .arg = 1,
+        .note = "Each area's part of the total is the percentage of that substance. That takes it that the detector answers the same to each of them.|With a calibration curve of a known substance: Calibration Curve."),
     SCI_FORM("Rf Value", "rf chromatography tlc retention solvent front spot thin layer", sci_rf_f, sci_rf_e, .calc = sci_rf),
     { .name = "Infrared Table", .keys = "infrared ir spectrum spectroscopy wavenumber absorption bond data", .page = ir_p },
     { .name = "Proton NMR Table", .keys = "nmr proton hydrogen chemical shift spectrum data ppm", .page = h1_p },

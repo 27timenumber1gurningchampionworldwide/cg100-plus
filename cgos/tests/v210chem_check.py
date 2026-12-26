@@ -216,6 +216,99 @@ case(O, 'Oxidation Number', 'Formula=SO3', {'Oxidation number of S': '+6', 'Oxid
 case(E, 'Oxidation Number', 'Formula=Cr2O7^2-', {'Oxidation number of Cr': '+6'})
 case(B, 'Oxidation Number', 'Formula=Cr(NH3)6^3+', {'Oxidation number of Cr': '+3'})
 case(O, 'Calibration Curve', 'Conc. at point 1=0; Reading at point 1=0; Conc. at point 2=0.500; Reading at point 2=42.0; Reading, sample=30.0', {'Conc. of the sample': sf(30 / 84., 3, 'mol dm-3')}, bad='Conc. at point 1=0; Reading at point 1=5; Conc. at point 2=0.500; Reading at point 2=5; Reading, sample=30.0')
+
+#--- Tools that AQA doesn't have ------------------------------------------------------------------------------------------------------
+# the order from what is left against time: points of c = c0 e^-kt (order 1), c0 - kt (0), 1/(1/c0 + kt) (2), rounded to 4 figures as a question prints them
+def pts(f, *t): return [[sf(x, 9).rstrip('0').rstrip('.') if x else '0', sf(f(x), 4) if f(x) > 0 else '0'] for x in t]
+g = 'Conc.-Time Graph'
+case(E, g, '', {'Order': '1', 'Half-life': '100 s', 'Rate constant k': sf(log(2) / 100, 3, 's-1')}, table=pts(lambda t: .8 * .5 ** (t / 100), 0, 100, 200, 300), work=['From 0.8 to 0.4: 100-0=100 s', 'the same: order 1'], miss=pts(lambda t: .8 * .5 ** (t / 100), 0, 100), bad=[['0', '0.1'], ['100', '0.2'], ['200', '0.4']])
+case(O, g, 'Times are in=min', {'Order': '1', 'Half-life': sf(log(2) / .0462, 3, 'min'), 'Rate constant k': '0.0462 min-1'}, table=pts(lambda t: 1.2 * exp(-.0462 * t), 0, 10, 20, 30, 45, 60), work=[sf(.0462 / 60, 3)], bad=[['0', '1.2'], ['10', '0.76'], ['5', '0.95']])
+case(O, g, 'The values are=volumes; Value at the end=60.0', {'Order': '1', 'Half-life': '50.0 s'}, table=[['0', '0'], ['50', '30.0'], ['100', '45.0'], ['150', '52.5']], work=['100 s: still to go 15'], zero=[['0', '0'], ['50', '0'], ['100', '0']])
+case(E, g, 'The values are=masses; Value at the end=150.00', {'Order': '1', 'Half-life': '40.0 s'}, table=[['0', '152.40'], ['40', '151.20'], ['80', '150.60'], ['120', '150.30']], bad=[['0', '152.40'], ['40', '151.20'], ['80', '149.00']])
+case(O, g, '', {'Order': '0', 'Rate constant k': '0.00500 mol dm-3 s-1'}, table=pts(lambda t: .5 - .005 * t, 0, 20, 40, 60, 80, 100), work=['a straight line: order 0'], miss=[['0', '0.5'], ['20', '']])
+case(E, g, 'The values are=volumes; Value at the end=48.0; Times are in=min', {'Order': '0', 'Rate': '6.00 cm3 min-1'}, table=[['0', '0'], ['2', '12.0'], ['4', '24.0'], ['6', '36.0'], ['8', '48.0']])
+case(E, g, '', {'Order': '2', 'Rate constant k': '0.0400 dm3 mol-1 s-1'}, table=pts(lambda t: 1 / (2 + .04 * t), 0, 50, 100, 150, 250, 350), work=['twice the one before'], bad=[['0', '1'], ['100', '0.9'], ['200', '0.3']])
+case(O, g, 'The values are=something', {'Order': '2'}, table=[['0', '40'], ['10', '20'], ['30', '10'], ['70', '5']], work=['k can only be found from concentrations'], bad=[['0', '1.00'], ['100', '0.95'], ['200', '0.90']])
+g = 'Rate-Conc. Graph'
+case(O, g, '', {'Order': '1', 'Rate constant k': '0.00250 s-1'}, table=[['0', '0'], ['0.10', '2.5e-4'], ['0.20', '5.0e-4'], ['0.40', '1.0e-3']], work=['through the origin: order 1'], miss=[['0.10', '2.5e-4'], ['0.20', '5.0e-4']], zero=[['0.1', '0'], ['0.2', '0'], ['0.4', '0']])
+case(E, g, '', {'Order': '2', 'Rate constant k': '0.0300 dm3 mol-1 s-1'}, table=[['0.10', '3.0e-4'], ['0.20', '1.2e-3'], ['0.30', '2.7e-3'], ['0.50', '7.5e-3']], work=['order 2'], bad=[['0.10', '3.0e-4'], ['0.20', '2.0e-4'], ['0.30', '9.0e-4']])
+case(E, g, 'Rates are in=mol dm-3 min-1', {'Order': '0', 'Rate constant k': '0.0120 mol dm-3 min-1'}, table=[['0.10', '0.0120'], ['0.20', '0.0121'], ['0.40', '0.0119']], work=['level line'], bad=[['0.200', '1.0e-3'], ['0.204', '1.02e-3'], ['0.208', '1.04e-3']])
+c, r = (.05, .1, .15, .2, .25), (1.03e-4, 1.98e-4, 3.04e-4, 3.95e-4, 5.02e-4)          # not quite on its line
+case(O, g, '', {'Order': '1', 'Rate constant k': sf(sum(a * b for a, b in zip(c, r)) / sum(a * a for a in c), 3, 's-1')}, table=[[sf(a, 3), sf(b, 3).replace('x10', 'e')] for a, b in zip(c, r)], bad=[['0.10', '-2.5e-4'], ['0.20', '5.0e-4'], ['0.40', '1.0e-3']])
+case(B, g, 'Rates are in=something', {'Order': '1'}, table=[['0.10', '0.0125'], ['0.20', '0.0250'], ['0.30', '0.0375']], work=['k can only be found'])
+case(B, g, 'Rates are in=mol dm-3 min-1', {'Order': '1', 'Rate constant k': '0.125 min-1'}, table=[['0.10', '0.0125'], ['0.20', '0.0250'], ['0.30', '0.0375']])
+g = 'Half-Life and k'
+case(O, g, 'Half-life=120', {'Rate constant k': sf(log(2) / 120, 3, 's-1')}, zero='Half-life', unit='Half-life=2.00 min')
+case(E, g, 'Rate constant=0.0125 min-1', {'Half-life': sf(log(2) / .0125 * 60, 3, 's')}, bad='Rate constant=-0.0125 min-1')
+case(O, g, 'Half-life=8.00 min; Time=24.0 min; At the start=0.640', {'Number of half-lives': '3.00', 'Left': '0.0800', 'Rate constant k': sf(log(2) / 480, 3, 's-1')})
+case(E, g, 'At the start=100; Left=6.25; Time=600', {'Half-life': '150 s', 'Number of half-lives': '4.00'}, bad='At the start=6.25; Left=100; Time=600')
+case(B, g, 'Number of half-lives=5.00; Left=0.0150', {'At the start': '0.480'}, miss='Left=0.0150')
+case(B, g, 'Half-life=30.0; At the start=0.900; Time=100', {'Left': sf(.9 * .5 ** (100 / 30), 3)})
+g = 'Total Entropy'
+case(E, g, 'DSsystem=-199; Enthalpy=-92.0; Temp=298', {'DSsurroundings': sf(92000 / 298, 3, 'J K-1 mol-1'), 'DStotal': sf(92000 / 298 - 199, 3, 'J K-1 mol-1')}, work=['is positive: feasible', '-92000'], unit='DSsystem=-0.199 kJ K-1 mol-1; Enthalpy=-92000 J mol-1; Temp=298', miss='DSsystem=-199', zero='Temp')
+case(E, g, 'DSsystem=161; Enthalpy=178', {'T where DStotal is 0': sf(178000 / 161, 3, 'K')}, work=['Feasible above'], bad='DSsystem=161; Enthalpy=-178')
+case(E, g, 'DSsystem=-120; Enthalpy=-54.0', {'T where DStotal is 0': '450 K'}, work=['Feasible below'], bad='DSsystem=-120; Enthalpy=54.0')
+case(E, g, 'DStotal=110; DSsystem=-199; Temp=298', {'Enthalpy change DH': sf(-309 * .298, 3, 'kJ mol-1'), 'DSsurroundings': '309 J K-1 mol-1'})
+case(E, g, 'DSsurroundings=-150; Enthalpy=52.5', {'Temperature': '350 K'}, bad='DSsurroundings=150; Enthalpy=52.5')
+case(E, g, 'DStotal=-35.0; Enthalpy=60.0; Temp=400', {'DSsystem': sf(-35 + 150, 3, 'J K-1 mol-1')}, work=['is negative: not feasible'])
+g = 'DG and K'
+case(E, g, 'Gibbs=-33.0; Temp=298', {'ln K': sf(33000 / 8.31 / 298, 3), 'Equilibrium constant K': sf(exp(33000 / 8.31 / 298), 3)}, work=['the products are favoured'], unit='Gibbs=-33000 J mol-1; Temp=25.0 \u00b0C', miss='Gibbs=-33.0')
+case(E, g, 'Equilibrium=0.0120; Temp=500', {'Gibbs change DG': sf(-8.31 * 500 * log(.012) / 1000, 3, 'kJ mol-1')}, work=['the reactants are favoured'], zero='Equilibrium', bad='Equilibrium=-2; Temp=500')
+case(E, g, 'Gibbs=-15.0; Equilibrium=250', {'Temperature': sf(15000 / 8.31 / log(250), 3, 'K')}, bad='Gibbs=15.0; Equilibrium=250')
+case(E, g, 'ln K=6.20; Temp=700', {'Gibbs change DG': sf(-8.31 * 700 * 6.2 / 1000, 3, 'kJ mol-1'), 'Equilibrium constant K': sf(exp(6.2), 3)})
+case(E, g, 'Gibbs=0; Temp=450', {'Equilibrium constant K': '1.00'}, work=['K is 1'])
+# the two lines at the mixing: 20.0+0.1 t and 36.0-0.5 t at 3, and so on
+g = 'Temp.-Time Graph'
+case(O, g, 'Time of mixing=3', {'DT at the mixing': sf(34.5 - 20.3, 3, '\u00b0C'), 'Temp. before, by its line': '20.3 \u00b0C', 'Temp. after, by its line': '34.5 \u00b0C'}, table=[['0', '20.0'], ['1', '20.1'], ['2', '20.2'], ['4', '30.0'], ['5', '33.5'], ['6', '33.0'], ['7', '32.5'], ['8', '32.0']], work=['through 5 to 8'], miss=[['0', '20.0'], ['4', '30.0'], ['5', '33.5'], ['6', '33.0']], bad=[['0', '20.0'], ['1', '20.1'], ['4', '30.0'], ['5', '33.5']])
+case(E, g, 'Time of mixing=4', {'DT at the mixing': '12.0 \u00b0C'}, table=[['1', '19.0'], ['2', '19.0'], ['3', '19.0'], ['5', '26.1'], ['6', '29.0'], ['7', '29.1'], ['8', '29.0'], ['9', '28.5'], ['10', '28.0']], work=['through 8 to 10'], bad=[['1', '19.0'], ['3', '19.0'], ['2', '19.0'], ['5', '26.1'], ['6', '24.0'], ['7', '23.0']])
+case(O, g, 'Time of mixing=2', {'DT at the mixing': '-8.8 \u00b0C'}, table=[['0', '20.0'], ['1', '20.0'], ['3', '14.0'], ['4', '12.0'], ['5', '12.4'], ['6', '12.8'], ['7', '13.2']], work=['through 4 to 7'])
+case(E, g, 'Time of mixing=2.5', {'DT at the mixing': sf(62 - .8 * 2.5 - 22, 3, '\u00b0C')}, table=[['0.5', '22.0'], ['1.5', '22.0'], ['2.5', '22.0'], ['3.5', '59.2'], ['4.5', '58.4'], ['5.5', '57.6']])
+case(O, g, 'Time of mixing=3', {'DT at the mixing': '6.0 \u00b0C'}, table=[['0', '21.0'], ['1', '21.0'], ['2', '21.0'], ['3', ''], ['4', '27.0'], ['5', '27.0'], ['6', '27.0']], miss=[['0', '21.0'], ['1', '21.0'], ['', '22.0']])
+g = 'NMR Peak Areas'
+case(E, g, '', {'Peak 1': '3 H, quartet', 'Peak 2': '2 H, triplet', 'Peak 3': '3 H, singlet'}, table=[['12.1', '3'], ['8.0', '2'], ['12.0', '0']], work=['The simplest ratio', 'n+1'], zero=[['0', '1'], ['4', '2']])
+case(O, g, 'H in the=10', {'Peak 1': '3 H, triplet', 'Peak 2': '2 H, sextet', 'Peak 3': '2 H', 'Peak 4': '3 H'}, table=[['31', '2'], ['20', '5'], ['21', ''], ['30', '']], bad=[['31', '2'], ['31', '2'], ['31', '']])
+case(O, g, '', {'Peak 1': '6 H, doublet', 'Peak 2': '1 H, septet'}, table=[['5.9', '1'], ['1.0', '6']], bad=[['1.0', '1.5'], ['2.0', '1']])
+case(E, g, '', {'Peak 1': '9 H', 'Peak 2': '1 H'}, table=[['45', ''], ['5', '']], bad=[['-4', ''], ['5', '']])
+case(E, g, 'H in the=6', {'Peak 1': '6 H, singlet'}, table=[['18', '0']], miss=[['', '3']])
+case(O, g, '', {'Peak 1': '1 H, 10 peaks', 'Peak 2': '1 H, quintet'}, table=[['7', '9'], ['7.1', '4']], bad=[['1.0', ''], ['1.4', ''], ['1.9', '']])
+g = 'Gas Chromatogram'
+case(O, g, '', {'Peak 1': '60.0 %', 'Peak 2': '15.0 %', 'Peak 3': '25.0 %'}, table=[['24.0'], ['6.0'], ['10.0']], bad=[['24.0'], ['-6.0'], ['10.0']])
+a = (152, 48.5, 310, 22.4)
+case(O, g, '', {'Peak %d' % (i + 1): sf(100 * x / sum(a), 3, '%') for i, x in enumerate(a)}, table=[[str(x)] for x in a], work=['Total area=152+48.5+310+22.4=532.9'], zero=[['0'], ['0']])
+case(O, g, '', {'Peak 1': '100 %'}, table=[['7.5']])
+case(O, g, '', {'Peak 1': '0 %', 'Peak 2': '100 %'}, table=[['0'], ['3.0']])
+case(O, g, '', {'Peak %d' % (i + 1): sf(100 * x / 21., 3, '%') for i, x in enumerate((1, 2, 3, 4, 5, 6))}, table=[[str(x)] for x in (1, 2, 3, 4, 5, 6)])
+g = 'Formula from Ions'
+def mr(**n): return '%.1f' % M(**n)
+case(E, g, 'Positive=Al^3+; Negative=SO4^2-', {'Formula': 'Al2(SO4)3', 'Mr': mr(Al=2, S=3, O=12)}, work=['2x(+3)+3x(-2)=0'], miss='Positive=Al^3+')
+case(O, g, 'Positive=Fe; Oxidation number=3; Negative=OH', {'Formula': 'Fe(OH)3', 'Mr': mr(Fe=1, O=3, H=3)}, work=['OH is taken as -1'], miss='Positive=Fe; Negative=OH', bad='Positive=Fe^2+; Oxidation number=3; Negative=OH')
+case(O, g, 'Positive=NH4; Negative=CO3', {'Formula': '(NH4)2CO3', 'Mr': mr(N=2, H=8, C=1, O=3)}, bad='Positive=Cl^-; Negative=CO3')
+case(E, g, 'Positive=Mg; Negative=N', {'Formula': 'Mg3N2', 'Mr': mr(Mg=3, N=2)}, bad='Positive=Mg; Negative=Ca')
+case(B, g, 'Positive=Cu; Oxidation number=1; Negative=O', {'Formula': 'Cu2O', 'Mr': mr(Cu=2, O=1)}, zero='Oxidation number')
+case(B, g, 'Positive=Ca; Negative=O', {'Formula': 'CaO', 'Mr': mr(Ca=1, O=1)})
+case(B, g, 'Positive=Zn; Negative=NO3', {'Formula': 'Zn(NO3)2', 'Mr': mr(Zn=1, N=2, O=6)}, bad='Positive=Zn; Oxidation number=9; Negative=NO3')
+case(B, g, 'Positive=Ca^2+; Negative=PO4^3-', {'Formula': 'Ca3(PO4)2', 'Mr': '%.1f' % (3 * 40.1 + 2 * 31 + 8 * 16)})
+g = 'Ionisation Energies'                       # measured energies: the group is the periodic table's
+def ie(b, el, group, *e, **more): case(b, g, '', {'Electrons in outer shell': str(group), 'Group': str(group) if group < 3 else '%d (%d of 18)' % (group % 8, group + 10)}, table=[[str(x)] for x in e], **more)
+ie(E, 'Na', 1, 496, 4562, 6910, 9543, miss=[['496']])
+ie(O, 'Mg', 2, 738, 1451, 7733, 10543, 13630, work=['7733}/{1451}=5.33 times', 'jump is after 2'], bad=[['738'], ['1451'], ['1400']])
+ie(E, 'Al', 3, 578, 1817, 2745, 11577, 14842, 18379, 23326, 27465, 31853, 38473, 42647, 201266, work=['another jump is after 11', '5.30'], bad=[['579'], ['1979'], ['2963'], ['6180']])
+ie(O, 'Si', 4, 787, 1577, 3232, 4356, 16091, 19805, zero=[['0'], ['1577'], ['3232']])
+ie(O, 'P', 5, 1012, 1907, 2914, 4964, 6274, 21267, 25431, miss=[['1012'], ['1907'], ['2914'], ['4964'], ['6274']])
+ie(E, 'S', 6, 1000, 2252, 3357, 4556, 7004, 8496, 27107, 31719)
+ie(B, 'Cl', 7, 1251, 2298, 3822, 5159, 6542, 9362, 11018, 33604)
+ie(B, 'Ar', 8, 1521, 2666, 3931, 5771, 7238, 8781, 11995, 13842, 40760)
+g = 'Mass Spectrum of X2'
+def x2(vals, iso, tab, **more):
+    s, h = sum(iso.values()), {}
+    for a, p in iso.items():
+        for b, q in iso.items(): h[a + b] = h.get(a + b, 0) + p * q / s / s         # (both orders are in this sum)
+    case(E, g, vals, {'Peak at m/z %d' % m: sf(100 * h[m] + 1e-9, 3, '%') for m in sorted(h)}, table=tab, **more)
+x2('', {35: 75, 37: 25}, [['35', '75'], ['37', '25']], work=['35+37=72: 2x0.75x0.25=0.375', '9.00 : 6.00 : 1.00'], bad=[['35', '75'], ['37', '35']])
+x2('Abundances=a ratio', {35: 3, 37: 1}, [['35', '3'], ['37', '1']], miss=[['35', '3'], ['37', '']], zero=[['35', '0'], ['37', '0']])
+x2('', {79: 50.7, 81: 49.3}, [['79', '50.7'], ['81', '']], work=['100-50.7=49.3'], bad=[['79', '50.7'], ['79', '49.3']])
+x2('', {24: 79, 25: 10, 26: 11}, [['24', '79.0'], ['25', '10.0'], ['26', '11.0']], work=['their heights are added'], bad=[['24', '79.0'], ['25', '-10.0'], ['26', '31.0']])
+x2('', {19: 100}, [['19', '100']], miss=[['', '100']])
 #--- (the new tools' cases go above this line)
 
 def key(c): return c[0], c[1], str(c[3].get('table')), str(c[3]['board'])
