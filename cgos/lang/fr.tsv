@@ -22216,3 +22216,67 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥0≥0, so no solution	⑥0≥0, donc pas de solution
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ a pour reste ⑥2 dans la division par ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, donc il glisse d'abord, sans basculer
+Show Me	Montre-moi
+Your Turn	À vous
+Pause	Pause
+Too much is typed in this form	Trop de saisies dans ce formulaire
+to keep it. Clear some first	pour les garder. Effacez-en
+X has the distribution B(10, 0.5).\nFind P(X = 3)	X suit la loi B(10, 0.5).\nCalculer P(X = 3)
+X has the distribution N(100, 15²).\nFind P(X < 110)	X suit la loi N(100, 15²).\nCalculer P(X < 110)
+Table of Values	Tableau de valeurs
+Complete a table of values for\ny = x² - 2x - 3	Compléter un tableau de valeurs de\ny = x² - 2x - 3
+Polynomial Equation	Équat. polynomiale
+Solve 2x² - 5x - 3 = 0	Résoudre 2x² - 5x - 3 = 0
+Solve 2x + 3y = 12\nand x - y = 1	Résoudre 2x + 3y = 12\net x - y = 1
+Regression Line	Droite de régress
+x: 1, 2, 3, 4   y: 3, 5, 6, 9.\nFind the regression line and r	x: 1, 2, 3, 4   y: 3, 5, 6, 9.\nTrouver la droite de régression et r
+Multiply Matrices	Produit de matrices
+A = [1 2; 3 4], B = [2 0; 1 3].\nFind AB	A = [1 2; 3 4], B = [2 0; 1 3].\nCalculer AB
+Definite Integral	Intégrale définie
+Find the integral of x²\nfrom x = 0 to x = 3	Calculer l'intégrale de x²\nde x = 0 à x = 3
+Maximum and Minimum	Maximum et minimum
+Find the turning points of\ny = x³ - 3x	Trouver les extremums de\ny = x³ - 3x
+Work out (2 + 3i)(1 - 2i)	Calculer (2 + 3i)(1 - 2i)
+Open Distribution	Ouvrir Probabilités
+Tail: X = for "exactly 3"	Type : X = pour "exactement 3"
+Numtrial: 10 trials	Nb.essai : 10 essais
+p: the probability, 0.5	p : la probabilité, 0.5
+Tail stays X≤: less than	Le type reste X≤ : inférieur à
+μ: the mean, 100	μ : l'espérance, 100
+σ: 15, not 15²	σ : 15, pas 15²
+Open Graph&Table	Ouvrir Graph&Table
+Type the function	Saisir la fonction
+Store it as y1	L'enregistrer dans y1
+Go down for more x	Descendre pour d'autres x
+Each row: x, then y	Chaque ligne : x, puis y
+Open Equation	Ouvrir Équations
+Highest power is 2	La plus grande puissance est 2
+The number with x²: 2	Le nombre devant x² : 2
+The number with x: -5	Le nombre devant x : -5
+The number alone: -3	Le nombre seul : -3
+2 unknowns: x and y	2 inconnues : x et y
+x = 3 and y = 2	x = 3 et y = 2
+Open Statistics	Ouvrir Stats
+List 1: the x values	Liste1 : les valeurs de x
+Go to List 2	Aller à Liste2
+List 2: the y values	Liste2 : les valeurs de y
+Linear Regression (ax+b)	Régression linéaire (ax+b)
+Open Calculate	Ouvrir Calculs
+The Matrix tab	L'onglet Matrice
+Mat A: 2 rows, 2 columns	Mat A : 2 lignes, 2 colonnes
+A, row by row	A, ligne par ligne
+2 rows, 2 columns	2 lignes, 2 colonnes
+B, row by row	B, ligne par ligne
+Back to Calculation	Retour à Calcul
+Work it out	Calculer
+The list of functions	La liste des fonctions
+What to integrate: x²	La fonction à intégrer : x²
+From 0	De 0
+The integral is 9	L'intégrale vaut 9
+Maximum at (-1, 2)	Maximum en (-1, 2)
+Back, then Graph Solve	Retour, puis Résolution graphique
+Minimum at (1, -2)	Minimum en (1, -2)
+Complex Mode: a+bi	Forme complexe : a+bi
+Close Settings	Fermer Configuration
+(2+3i): i is SHIFT 9	(2+3i) : i est SHIFT 9
+The answer is 8 - i	La réponse est 8 - i

@@ -55,6 +55,7 @@ giacparttest 0 0 0 image giac emulator
 gint1test 39 51 0 image private
 groupstest 87 0 16
 groupstest 86 0 15
+groupstest 86 0 13
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -72,6 +73,8 @@ latetest 2069 0 577
 latecalltest 18 0 3
 latetest 2336 0 333
 lettertest 3264 542 233 image
+latetest 2081 0 471
+lettertest 3264 542 236 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
@@ -134,6 +137,7 @@ settingstest 54 11 3 image
 simanytest 350 0 11
 simtest 0 0 0 image
 sizetest 4 0 17
+sizetest 4 0 7
 solveidtest 132 0 9
 stattest 0 0 0 image
 stattest2 6 144 9 image
@@ -265,7 +269,7 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 82 0 18
-v200selftest 417 0 11
+v200selftest 420 0 11
 v200selftestemu 0 1 0 image
 v200smoothtest 346 8 10 image
 v200snaptest 26 26 7 image emulator
@@ -285,6 +289,8 @@ v210cg50test 0 0 0 image loader emulator
 v210formstest 7434 0 154
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
+v210showemu 0 1 0 image
+v210showtest 523 7 26 image
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

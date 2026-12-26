@@ -220,6 +220,8 @@ static int const badge_keys[APP_COUNT] = {
     K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
 };
 
+int home_app_key(int a) { return badge_keys[app_place(a)]; }        /* V210SHOW: the key that opens it, in this country */
+
 static int sel = 0, scroll = 0;
 
 /* V110DAILY: HOME pressed on HOME (+ on; nothing on the OS) shows "Recent", the apps opened last, the one just

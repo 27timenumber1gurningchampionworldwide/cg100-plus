@@ -651,7 +651,12 @@ bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px)
     return true;
 }
 extern bool work_leaving __attribute__((weak));
-void dupdate(void) { bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
+/* V210SHOW: a lesson's screen (showme.c): what panel_lines() sent is what the panel has */
+#include "showme.h"
+static uint16_t show_pan[DWIDTH * DHEIGHT];
+void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
+static bool sim_showing(void) { return &show_on && show_on; }
+void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
 static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
@@ -711,7 +716,7 @@ static void sim_anim_box(int x0, int y0, int x1, int y1)
 }
 bool (*cg_file_busy)(int what);
 #define FILE_BUSY(w) do { if(cg_file_busy) cg_file_busy(w); } while(0)
-void cg_update_rect(int x0, int y0, int x1, int y1) { if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
+void cg_update_rect(int x0, int y0, int x1, int y1) { if(sim_showing()) { show_out(); return; } if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
 void cg_tick_ms(int ms) { (void)ms; }
 /* CLK1: the real lib/clock.c, with its own register file instead of the CPG (here, so
    that every harness that builds sim.c has it too) */
@@ -1321,7 +1326,8 @@ static void dump(void)
        the themed frame is checked (theme_check) */
     static uint16_t shown[DWIDTH * DHEIGHT];
     uint16_t const *fb = gint_vram;
-    if(theme_cur) {
+    if(sim_showing()) fb = show_pan;
+    else if(theme_cur) {
         theme_frame();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         if(getenv("SIM_THEMECHECK")) {
@@ -1468,6 +1474,7 @@ static bool sim_soft(void) { return caret_blink_style && m2_blink.text && caret_
 int key_wait_timeout(int ms)
 {
     if(&st_on && st_on) return st_key(ms);      /* V200SELFTEST */
+    if(sim_showing()) return show_key(ms);      /* V210SHOW */
     if(hold_code >= 0) {
         /* held: the next repeat if it comes within ms, else nothing; let go: one time-out */
         bool more = hold_repeats();
@@ -1578,6 +1585,7 @@ int key_wait(void)
 {
     if(&st_on && st_on) return st_key(-1);      /* V200SELFTEST */
     if(FIO_ON) return fio_key();                /* V210FORMS: as keywait.c */
+    if(sim_showing()) return show_key(-1);      /* V210SHOW */
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
@@ -2042,6 +2050,75 @@ static void sim_selftest_start(void)
     setenv("SIM_APP", "os", 1);
     st_host(st_from());
 }
+/* V210SHOW: Show Me. A lesson is a start of its own: the program starts itself again with the mark in SIM_SHOWMARK and the keys that are
+   left. SIM_SHOW=n or n,turn: at once, lesson n (its place in showme_lessons.inc). In a lesson the script's keys are the student's; PAUSE=ms
+   lets time go by, PLAY lets it go on by itself to the end, PLAY=n for n of its keys */
+static int show_play = -1;              /* keys to go; -2: all */
+static long show_pause;
+int sim_show_wait(int ms)
+{
+    while(1) {
+        if(show_play == -2 || show_play > 0) {
+            if(ms < 0) dump();
+            sim_now += ms;
+            return -1;
+        }
+        if(show_pause > 0) {
+            if(ms >= 0 && show_pause >= ms) { show_pause -= ms; sim_now += ms; return -1; }
+            sim_now += show_pause;
+            if(ms >= 0) ms -= (int)show_pause;
+            show_pause = 0;
+        }
+        if(ki >= nkeys) dump();
+        if(!strncmp(keys[ki], "PLAY", 4)) { show_play = keys[ki][4] == '=' ? atoi(keys[ki] + 5) : -2; ki++; continue; }
+        int k = sim_key();
+        if(k == SIM_PAUSE) { show_pause = pause_tok; continue; }
+        return k;
+    }
+}
+void sim_show_log(int k)
+{
+    if(show_play > 0) show_play--;
+    page_log();
+    if(!textlog) return;
+    char const *n = "?";
+    for(unsigned i = 0; i < sizeof names / sizeof *names; i++) if(names[i].code == k) n = names[i].name;
+    fprintf(stderr, "KEY show %s\n", n);
+}
+void sim_show_leave(void const *mark, int size)
+{
+    if(textlog) fprintf(stderr, "KEY show-leave\n");
+    settings_flush();
+    char *t = malloc((size_t)size * 2 + 1);
+    for(int i = 0; i < size; i++) sprintf(t + 2 * i, "%02x", ((uint8_t const *)mark)[i]);
+    setenv("SIM_SHOWMARK", t, 1);
+    unsetenv("SIM_SHOW");
+    char *a[1200] = { "sim" };
+    int n = 1;
+    if(show_play == -2) a[n++] = "PLAY";
+    for(int i = ki; i < nkeys && n < 1199; i++) a[n++] = (char *)keys[i];
+    fflush(stderr);
+    execv("/proc/self/exe", a);
+    exit(4);
+}
+bool sim_show_mark(void *mark, int size)
+{
+    char const *t = getenv("SIM_SHOWMARK"), *s = getenv("SIM_SHOW");
+    if(t) {
+        for(int i = 0; i < size; i++) { unsigned v; sscanf(t + 2 * i, "%2x", &v); ((uint8_t *)mark)[i] = (uint8_t)v; }
+        unsetenv("SIM_SHOWMARK");
+        return true;
+    }
+    if(!s) return false;
+    show_mark_t *m = mark;
+    memset(m, 0, sizeof *m);
+    m->state = SHOW_GO;
+    m->speed = 1;
+    m->lesson = (int16_t)atoi(s);
+    m->turn = strstr(s, "turn") != NULL;
+    return true;
+}
+void show_boot(void) __attribute__((weak));
 
 #include "forms.inc"        /* V210FORMS */
 int main(int argc, char **argv)
@@ -2069,9 +2146,16 @@ int main(int argc, char **argv)
     for(int i = 0; sl && i < 6; i++) if(!strncmp(ln + 2 * i, sl, 2)) sim_os_lang = i;
     { extern int cold_unpack(void) __attribute__((weak)); if(cold_unpack) cold_unpack(); }   /* V110G3D: as main.c, first */
     sim_selftest_start();
+    if(show_boot && !(&st_on && st_on)) show_boot();
+    if(sim_showing()) {
+        settings_default_angle = settings_default_anim = settings_default_start = settings_default_full = 0;
+        settings_default_lower = 1;
+    }
+    if(sim_showing() || (&show_due && show_due)) setenv("SIM_APP", "os", 1);
     calc_load_settings();
     if(settings_default_start) settings_files_check();     /* (as main.c: the loader's file agrees with the setting) */
-    if(&st_on && st_on) st_settings();
+    if((&st_on && st_on) || sim_showing()) st_settings();
+    if(sim_showing()) show_look();
     if(getenv("SIM_LANG")) set_v[SI_LANG] = 1;
     lang_start(settings_fresh);
     /* V200COUNTRY: SIM_COUNTRY=int|pt|uk|us: the OS's country, CG100+'s too; SIM_OSCOUNTRY=: only the OS's. Without them
@@ -2140,7 +2224,8 @@ int main(int argc, char **argv)
     /* V200SUBJ: the subjects taken (subject.h). The suites were recorded with all of them there but GCSE Maths, as a settings file from before
        the list is carried over: SIM_BOARD=0 AQA (the default), 1 Edexcel, 2 GCSE. SIM_SUBJ=maths=edexcel,physics: those, as the installer
        writes them; SIM_SUBJ=none; SIM_SUBJ=fresh, or the tour's own runs (SIM_ONBOARD): as a new CG100+ is */
-    if(getenv("SIM_SUBJ")) {
+    if(sim_showing()) {}
+    else if(getenv("SIM_SUBJ")) {
         char const *s = getenv("SIM_SUBJ");
         char t[400] = "CG100+ subjects 1\n";
         size_t k = strlen(t);
@@ -2580,7 +2665,9 @@ int main(int argc, char **argv)
         extern void home_resume_subject(int s) __attribute__((weak));
         if(os_power_on_black) os_power_on_black();           /* BOOT3: as main.c */
         onb_first_start();          /* V1ONB: as main.c */
-        if(resume < 0) {            /* FEMBOY: as main.c (its line is drawn and kept, not a screen's text) */
+        if(&show_due && show_due) { show_due = false; show_back(); }       /* V210SHOW: as main.c */
+        if(sim_showing()) show_open();
+        else if(resume < 0) {            /* FEMBOY: as main.c (its line is drawn and kept, not a screen's text) */
             int tl = textlog;
             textlog = 0;
             theme_splash();
