@@ -28,6 +28,9 @@
 #include "cudb_img.h"
 #include "elog.h"
 #include "usblink.h"
+#include "explorer.h"
+#include "parts.h"
+#include "doc.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -112,6 +115,22 @@ static int by_title(void const *a, void const *b)
     return c ? c : cudb_natcmp(x->file, y->file);
 }
 
+/* V210DOC: the power went while a document was written (explorer.c, fx_save): NAME there: NAME.cgt may be cut short, it goes; NAME
+   gone: NAME.cgt is the new one, whole. True: the names have changed */
+static bool put_back(int where, file_find_t const *f, int n)
+{
+    bool any = false;
+    for(int i = 0; i < n; i++) {
+        int l = (int)strlen(f[i].name);
+        char tmp[64], path[64];
+        if(f[i].folder || f[i].cut || l < 5 || strcmp(f[i].name + l - 4, ".cgt")) continue;
+        path_of(where, f[i].name, tmp, sizeof tmp);
+        strcpy(path, tmp);
+        path[strlen(path) - 4] = 0;
+        any = (file_size(path) >= 0 ? file_delete(tmp) : file_rename(tmp, path)) >= 0 || any;
+    }
+    return any;
+}
 /* V101FILES: every file of a folder that no index names, A to Z after the indexed ones */
 static void add_files(int where, bool indexed)
 {
@@ -120,6 +139,7 @@ static void add_files(int where, bool indexed)
     file_find_t *f = malloc(CUDB_FIND * sizeof *f);
     if(!f) return;
     int n = file_find_all(pat, f, CUDB_FIND), first = nent;
+    if(put_back(where, f, n)) n = file_find_all(pat, f, CUDB_FIND);
     for(int i = 0; i < n && nent < CUDB_LIST; i++) {
         if(f[i].folder) continue;
         int raw, type = cudb_kind_of(f[i].name, where == 1, &raw);
@@ -142,15 +162,20 @@ static void add_files(int where, bool indexed)
     free(f);
 }
 
-static void read_index(void)
+/* stop: for HOME's search only: a BACK, HOME or AC ends it (V200CATBACK: no key is seen while the OS reads, so between two reads); false: it did */
+static bool read_index(bool stop)
 {
     nent = 0;
     version_state = add_index(0);
+    if(stop && os_leaving()) return false;
     int mine = add_index(1);
     int first = nent;
+    if(stop && os_leaving()) return false;
     add_files(0, version_state != 0);
+    if(stop && os_leaving()) return false;
     add_files(1, mine > 0 || mine == CUDB_NEWER);
     qsort(ent + first, nent - first, sizeof *ent, by_title);
+    return true;
 }
 
 /* a file whose text is looked through: one the viewers open as text */
@@ -480,23 +505,28 @@ static bool delete_entry(cudb_entry_t const *e)
 static void tools(void)
 {
     static char const *const t[3] = { "Search", "Delete", "Add files" };
-    popitem_t it[3] = { { t[0], NULL, 0 }, { t[1], NULL, 0 }, { t[2], NULL, 0 } };
+    popitem_t it[4] = { { t[0], NULL, 0 }, { t[1], NULL, 0 }, { t[2], NULL, 0 }, { "New Document", NULL, 0 } };     /* V210DOC */
     /* V103THEME: the whole frame, as the Periodic Table's and Physical Constants' Tools (the list
        popup's picture was measured over a tab bar, and a piece of the tab showed at its foot here) */
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
-    int r = popup_list("Tools", it, 3, 0, redraw_list);
+    int r = popup_list("Tools", it, PART_THERE(docs) ? 4 : 3, 0, redraw_list);
     popup_whole_frame = whole;
     if(r == 0 && nent) search(0);
     if(r == 1 && nshown) {
         static char const *const ok[2] = { "OK", "Cancel" };
         if(popup_ask("Delete?", ok, 2, redraw_list) == 0) {
             delete_entry(&ent[shown[sel]]);
-            read_index();
+            read_index(false);
             filter();
         }
     }
     if(r == 2) add_files_screen();
+    if(r == 3 && PART_READY(docs, redraw_list)) {
+        int made = doc_new(redraw_list);
+        if(made == 2) go_home = true;
+        if(made) { read_index(false); filter(); }
+    }
 }
 
 static void view(cudb_entry_t const *e);
@@ -530,7 +560,7 @@ bool cudb_run(void)
     from_home = open_word[0] != 0;
     strcpy(word, open_word);
     open_word[0] = 0;
-    read_index();
+    read_index(false);
     if(from_home) draw_list();              /* (what a long search is said over) */
     filter();
     if(from_home && !word[0]) t = "";       /* stopped: HOME's search again */
@@ -586,7 +616,7 @@ int cudb_search_titles(char ***out)
     if(ent) return 0;                       /* (My files is open: not from HOME) */
     ent = malloc(CUDB_LIST * sizeof *ent);
     if(!ent) return 0;
-    read_index();
+    if(!read_index(true)) { free(ent); ent = NULL; nent = 0; return -1; }
     size_t size = nent * sizeof(char *);
     for(int i = 0; i < nent; i++) { size += strlen(ent[i].title) + 1; cudb_texts += has_text(&ent[i]); }
     char **t = malloc(size + 1);
@@ -644,7 +674,7 @@ static void find_status(void)
     db_status(t);
 }
 /* TOOLS, and the keys that go from place to place: 1 the next, -1 the one before, 2 a new word is in w, 0 neither */
-static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *more, int *picked)
+static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *more, bool last, int *picked)
 {
     *picked = 0;
     if(fnd.n && (k == K_OK || k == K_EXE || k == K_NEXTTAB)) return 1;
@@ -652,14 +682,16 @@ static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *mo
     if(k != K_TOOLS) return 0;
     popitem_t it[4];
     int n = 0;
-    if(more) it[n++] = *more;               /* (first, where it was before there was a Find) */
+    if(more && !last) it[n++] = *more;               /* (first, where it was before there was a Find) */
     int const f = n;
     it[n++] = (popitem_t){ "Find", NULL, 0 };
     if(fnd.n > 1) { it[n++] = (popitem_t){ "Find Next", NULL, 0 }; it[n++] = (popitem_t){ "Find Previous", NULL, 0 }; }
+    if(more && last) it[n++] = *more;
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
     int r = popup_list("Tools", it, n, 0, behind);
     popup_whole_frame = whole;
+    if(more && last && r == n - 1) { *picked = 1; return 0; }
     if(r >= 0 && r < f) *picked = 1;
     if(r < f) return 0;
     if(r > f) return r == f + 1 ? 1 : -1;
@@ -977,15 +1009,41 @@ static bool note_find(char const *w, int type, bool all, int from, void (*behind
     return true;
 }
 
-static void view_note(cudb_entry_t const *e)
+/* V210DOC: a line that is worked out ("= ") makes a note a live document: doc.c shows it, and changes any .md */
+static bool is_live(void)
+{
+    bool eq = false, was = false;           /* an = in this line, in the one before: "y = (x+1)^2", "= x^2+2x+1" is a note's own working */
+    for(int i = 0; i + 1 < nn; i++) {
+        if(nb[i] == '\n') { was = eq; eq = false; }
+        if(!was && nb[i] == '=' && nb[i + 1] == ' ' && (!i || nb[i - 1] == '\n' || (i == 3 && (uint8_t)nb[0] == 0xef))) return true;
+        if(nb[i] == '=') eq = true;
+        if(nb[i] == ']' && nb[i + 1] == '(') return true;       /* (and so does a link or a picture) */
+    }
+    return false;
+}
+static bool ends_in(char const *name, char const *ext)
+{
+    int n = (int)strlen(name) - (int)strlen(ext);
+    for(int i = 0; n > 0 && ext[i]; i++) if((name[n + i] | 32) != ext[i]) return false;
+    return n > 0;
+}
+static bool view_note_once(cudb_entry_t const *e);
+static void view_note(cudb_entry_t const *e) { while(view_note_once(e)) { } }
+/* true: it was changed: shown again */
+static bool view_note_once(cudb_entry_t const *e)
 {
     int whole;
     char path[64];
     path_of(e->where, e->file, path, sizeof path);
     nb = load(path, CUDB_NOTE_MAX, &nn, &whole);
-    if(!nb) { say("File missing", NULL); return; }
-    bool cut = whole > CUDB_NOTE_MAX;
-    if(!note_layout(e->type == CT_SHEET, cut)) { note_free(); say("Not enough memory", NULL); return; }
+    if(!nb) { say("File missing", NULL); return false; }
+    bool cut = whole > CUDB_NOTE_MAX, md = ends_in(e->file, ".md"), edit = !cut && ted_is_text(nb, nn) && (md ? PART_THERE(docs) : ends_in(e->file, ".txt"));
+    if(edit && md && is_live() && PART_QUIET(docs)) {
+        note_free();
+        if(doc_open(path, open_at_word[0] ? open_at : 0)) go_home = true;
+        return false;
+    }
+    if(!note_layout(e->type == CT_SHEET, cut)) { note_free(); say("Not enough memory", NULL); return false; }
     int scroll = 0, total = nvrows ? vrows[nvrows - 1].y + vrows[nvrows - 1].h : 0;
     int maxs = total > VIEW_H ? total - VIEW_H : 0;
     find_forget();
@@ -999,7 +1057,17 @@ static void view_note(cudb_entry_t const *e)
         if(k == K_HOME || k == K_BACK || k == K_AC) break;
         note_scroll = scroll;
         char w[24];
-        int more, f = find_key(k, w, draw_note_again, NULL, &more);
+        static popitem_t const change = { "Edit", NULL, 0 };
+        int more, f = find_key(k, w, draw_note_again, edit ? &change : NULL, true, &more);
+        if(more && (!md || PART_READY(docs, draw_note_again))) {
+            int at = 0;
+            for(int r = 0; r < nvrows && vrows[r].y <= scroll; r++) if(vrows[r].na) at = atoms[vrows[r].a0].at;
+            find_forget();
+            note_free();
+            open_at_word[0] = 0;
+            if(md ? doc_open(path, at) : ted_open(path, redraw_list)) { go_home = true; return false; }
+            return true;
+        }
         if(f == 2) {                        /* the first from the top of the screen on */
             int top_at = 0;
             for(int r = 0; r < nvrows; r++) if(vrows[r].y >= scroll && vrows[r].na) { top_at = atoms[vrows[r].a0].at; break; }
@@ -1017,6 +1085,7 @@ static void view_note(cudb_entry_t const *e)
     }
     find_forget();
     note_free();
+    return false;
 }
 
 //--- table ---------------------------------------------------------------------------
@@ -1229,7 +1298,7 @@ static void view_table(cudb_entry_t const *e)
         if(k == K_HOME || k == K_BACK || k == K_AC) break;
         char word_[24];
         popitem_t const send = { "Send to List", NULL, 0 };
-        int more, g = find_key(k, word_, draw_table, t->rows > f ? &send : NULL, &more);
+        int more, g = find_key(k, word_, draw_table, t->rows > f ? &send : NULL, false, &more);
         if(g == 2) {
             if(!table_find(word_, true, tv.cr, tv.cc, draw_table)) continue;
         }
@@ -1416,7 +1485,7 @@ static void pic_loop(pic_t *pp, bool pdf, cimg_t const *raw)
         else if(key == K_PGDOWN) { sy += VIEW_H - 20; page_on(key, sy, maxy + 1); }
         else if(key == K_PGUP) { sy -= VIEW_H - 20; page_on(key, sy, maxy + 1); }
         /* V200NOTEFIND: where Find is in a note: said here that there is none */
-        else if(key == K_TOOLS) popup_message3("Words in pictures and", "PDF pages can't be", "searched, only titles.", NULL);
+        else if(key == K_TOOLS) popup_tip = true, popup_message3("Words in pictures and", "PDF pages can't be", "searched, only titles.", NULL);
     }
     free(pg.data);
     free(p.off);
@@ -1521,7 +1590,7 @@ static void add_files_screen(void)
 {
     if(link_flash(add_files_draw) == LINK_HOME) go_home = true;    /* (usblink.c: Link's USB Flash is this too) */
     /* the files that came in */
-    read_index();
+    read_index(false);
     filter();
     sel = top = 0;
 }

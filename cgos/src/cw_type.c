@@ -1,6 +1,7 @@
-/* V210CAS: a menu's text or an example typed into a line of the CAS app (cw.h): x is the letter's key, sin( is one key, a power is raised.
+/* V210CAS: a menu's text or an example typed into a line of a CAS page (cw.h): x is the letter's key, sin( is one key, a power is raised.
    And, in the simulator, sums read from a file (tests/castest.py). */
 #include "cw.h"
+#include "doc.h"
 #include "os.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,7 +38,13 @@ static bool type_to(cursor_t *c, char const *t, char const *end, cursor_t *mark)
                     }
                     else {
                         if(i < sizeof toks / sizeof *toks) m2_insert_char(c, toks[i].tok);
-                        else { for(int j = k; j < n; j++) m2_insert_char(c, (uint8_t)t[j]); m2_insert_char(c, '('); }
+                        else {                          /* (one item where the Catalog has it; x and i as their keys type them: docs/documents.md) */
+                            char w[32];
+                            uint16_t code = 0;
+                            if(n - k < 30) { memcpy(w, t + k, (size_t)(n - k) + 1); w[n - k + 1] = 0; code = dt_cat_code(w); }
+                            if(code) m2_insert_char(c, code);
+                            else { for(int j = k; j < n; j++) m2_insert_char(c, t[j] == 'x' ? 0x90 : t[j] == 'i' ? 0x7F50 : (uint8_t)t[j]); m2_insert_char(c, '('); }
+                        }
                         t += n + 1;
                     }
                     done = true;

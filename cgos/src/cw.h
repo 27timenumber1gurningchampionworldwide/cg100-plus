@@ -1,6 +1,6 @@
-/* V210CAS: the CAS app (CGCAS.CGP). What is typed becomes a tree (cw_tree.c); giac_run.h's giac works it out; its answer is read back into a
+/* V210CAS: the maths of a CAS page (CGCAS.CGP; casapp.h is what the page asks). What is typed becomes a tree (cw_tree.c); giac_run.h's giac works it out; its answer is read back into a
    tree, checked with numbers by CG100+ itself (cw_run.c), and written in Casio's 2D maths. giac is only ever asked through giac_run().
-   The app: cw_app.c. Without giac's file the symbolic maths of CG100+ (cas.h) answers what it can. */
+   Without giac's file the symbolic maths of CG100+ (cas.h) answers what it can. */
 #ifndef CW_H
 #define CW_H
 #include <stdbool.h>
@@ -77,7 +77,7 @@ enum { CM_VAR = 1,      /* its second argument names a letter: a value given to 
 typedef struct { char const *name, *what, *eg; uint8_t flags; } cw_cmd_t;     /* what: its arguments; eg: an example */
 extern cw_cmd_t const cw_cmds[];
 extern int const cw_ncmds;
-typedef struct { uint8_t menu; char const *label, *put; } cw_item_t;          /* a menu's row; put: typed, the cursor at |; "#..": a template (cw_app.c) */
+typedef struct { uint8_t menu; char const *label, *put; } cw_item_t;          /* a menu's row; put: typed, the cursor at |; "#..": a template (cw_menu.c) */
 extern cw_item_t const cw_items[];
 extern int const cw_nitems;
 enum { MN_ALG, MN_SOLVE, MN_CALC, MN_DE, MN_TRANS, MN_MAT, MN_NUM, MN_ASSUME, MN_COUNT };
@@ -102,19 +102,11 @@ void cw_work(wx line, expr_t const *typed, cw_out_t *r);     /* between work_beg
 wx cw_decimal(wx a);                                        /* 10 figures; 0: none */
 /* CG100+'s own Working for a line with that answer, if it does the same sum: cas_work_rows (cas.h) holds it. */
 bool cw_working(wx line, wx val);
-wx cw_filled(wx a);                                         /* with the defined names put in */
 
-/*--- what is defined, what is assumed ---*/
-#define CW_DEFS 24
-typedef struct { int8_t name, narg; int8_t arg[4]; char *text; } cw_def_t;        /* narg -1: a value. text: giac's syntax */
-extern cw_def_t cw_defs[CW_DEFS];
-extern int cw_ndefs;
+/*--- what is assumed (the page keeps it, casapp.h) ---*/
 enum { AS_NONE, AS_POS, AS_NEG, AS_NONNEG, AS_WHOLE, AS_COUNT };
 extern uint8_t cw_assumed[WS_LETTERS];
-bool cw_define(int name, int narg, int8_t const *arg, wx val);
-void cw_forget(int name);
 void cw_forget_all(void);
-int cw_def_find(int name);
 extern bool cw_told;            /* giac has the assumptions as they are now */
 void cw_leave(void);            /* giac forgets them: Calculate asks it too */
 #endif

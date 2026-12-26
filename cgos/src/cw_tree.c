@@ -435,11 +435,23 @@ static wx l_args(in_t *p, int close)                /* up to the closing bracket
 }
 static bool wordy(int c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_'; }
 /* the letters from here to a bracket end in a name that is known: where it begins (0: right here); -1: they don't */
+/* a letter of a name: from a text file x and i are the keys' own */
+static int name_code(in_t *p, int k) { int c = code(p, k); return c == 0x90 ? 'x' : c == 0x7F50 ? 'i' : c; }
+/* one of the Catalog's items, factor( : its name here, or NULL; its own in w_unknown */
+static char const *l_item(int c)
+{
+    char const *t = c >= 0xF100 ? m2_token_text((uint16_t)c) : NULL;
+    int n = t ? (int)strlen(t) : 0;
+    if(n < 3 || t[n - 1] != '(') return NULL;
+    char const *k = cw_known(t, n - 1, false);
+    if(!k) { if(n > 23) n = 23; memcpy(w_unknown, t, (size_t)n - 1); w_unknown[n - 1] = 0; }
+    return k;
+}
 static int l_name(in_t *p, char const **name, int *len)
 {
     char t[40];
     int n = 0;
-    while(n < 39 && wordy(code(p, n))) { t[n] = (char)code(p, n); n++; }
+    while(n < 39 && wordy(name_code(p, n))) { t[n] = (char)name_code(p, n); n++; }
     t[n] = 0;
     if(n < 2 || code(p, n) != '(') return -1;
     for(int k = 0; n - k >= 2; k++) {
@@ -458,7 +470,7 @@ static bool l_starts(in_t *p)                       /* a value begins here: it i
     if(t->kind != IT_CHAR) return t->kind != IT_POW;
     int c = t->code;
     if(c == 0x90 || c == '(' || c == '[' || c == '.' || (c >= '0' && c <= '9') || c == 0xE647 || c == 0xE64F || c == 0x7F50) return true;
-    if(c >= TOK_SIN && c <= TOK_ANS) return true;
+    if((c >= TOK_SIN && c <= TOK_ANS) || c >= 0xF100) return true;
     if(c == ' ') {                                  /* x sin(x): passed over, but not before "and" */
         int k = 1;
         while(code(p, k) == ' ') k++;
@@ -525,7 +537,8 @@ static wx l_atom(in_t *p)
         deep--;
         return a;
     }
-    int c = t->code;
+    int c = t->code, len;
+    char const *name;
     char num[80];
     if((c >= '0' && c <= '9') || c == '.') {
         int n = 0, dots = 0, digits = 0;
@@ -562,7 +575,9 @@ static wx l_atom(in_t *p)
     else if(c == 0x90) a = w_sym(WS_X);
     else if(c == 0xE647) a = w_sym(WS_THETA);
     else if(c == 0xE64F) a = w_sym(WS_PI);
-    else if(c == 0x7F50) a = w_sym(WS_I);
+    else if(c == 0x7F50 && l_word(p, "nteger")) a = w_word("integer");
+    else if(c == 0x7F50 && l_word(p, "nf")) a = w_sym(WS_INF);
+    else if(c == 0x7F50 && (p->i--, l_name(p, &name, &len) != 0) && (p->i++, true)) a = w_sym(WS_I);
     else if(c == 0x7F53) a = w_sym(WS_INF);
     else if(c >= TOK_SIN && c <= TOK_LN) {
         static char const *const names[] = { "sin", "cos", "tan", "asin", "acos", "atan", "log10", "ln" };
@@ -572,10 +587,15 @@ static wx l_atom(in_t *p)
     }
     else if(c == TOK_ANS) { a = w_ans ? w_ans() : 0; if(!a) { p->i--; bad_in(p); } }
     else if(c == 'i' && l_word(p, "nteger")) a = w_word("integer");      /* assume(n,integer) */
-    else if(wordy(c)) {
-        p->i--;
-        char const *name;
-        int len, at = l_name(p, &name, &len);
+    else if(c >= 0xF100) {
+        name = l_item(c);
+        if(!name) { bad_in(p); deep--; return 0; }
+        a = l_args(p, ')');
+        a = !strcmp(name, "exp") && a && !wn[a].next ? w_new(W_POW, 0, w_sym(WS_E), a) : func1(name, a);
+    }
+    else if(wordy(c) || c == 0x7F50) {
+        if(c != 0x7F50) p->i--;                     /* (0x7F50: gone back already, and it is a name) */
+        int at = l_name(p, &name, &len);
         if(at < 0) {                                /* facter(x): a word that is no command, not f times a times c ... */
             int n = 0;
             while(wordy(code(p, n)) && !dig((char)code(p, n))) n++;
@@ -604,9 +624,9 @@ static wx l_atom(in_t *p)
                 if(code(p, 0) == '(') { p->i++; b = l_args(p, ')'); if(a) wn[a].kid = b; }
             }
             /* f(x): a function, for f, g, h and what was defined as one; in a differential or recurrence equation any letter's value */
-            else if(s < 26 && code(p, 0) == '(' && (s == 5 || s == 6 || s == 7 || s >= 20 || (cw_def_find(s) >= 0 && cw_defs[cw_def_find(s)].narg >= 0))) {
+            else if(s < 26 && code(p, 0) == '(' && (s == 5 || s == 6 || s == 7 || s >= 20)) {
                 char u[2] = { (char)('A' + s), 0 };
-                bool sure = s < 20 || in_ode == 2 || (cw_def_find(s) >= 0 && cw_defs[cw_def_find(s)].narg >= 0);
+                bool sure = s < 20 || in_ode == 2;
                 p->i++;
                 b = l_args(p, ')');
                 /* y(x), y(0) in an equation: its value there; y(1-y): y times that */

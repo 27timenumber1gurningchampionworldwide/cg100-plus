@@ -13,9 +13,9 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2 = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs'
 FURTH = 'furth'
-ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2))
+ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS))
 def run(keys, no='', board=0, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_BOARD=str(board), **env)
@@ -36,12 +36,12 @@ for what, no in (('GCSE Maths', GCSE), ('A-level Maths', MATHS)):
     check('%s not installed: Exam Board GCSE counts as AQA' % what, shown(run(ROW, no, 2)) == 'AQA' and shown(run(ROW, '', 2)) == 'GCSE')
     check('... Edexcel stays Edexcel', shown(run(ROW, no, 1)) == 'Edexcel')
     if no == MATHS:                         # (a tick and nothing to choose until its part is there)
-        check('... My Subjects and the welcome tour say so, with no list', all(r['t'][1:3] == ['A-level Maths', 'Not installed'] and not boards(r) for r in (run(ROW + 'EXE EXE', no), run('RIGHT RIGHT RIGHT RIGHT RIGHT OK', no, SIM_ONBOARD='1'))))
+        check('... My Subjects and the welcome tour say so, with no list', all(r['t'][1:3] == ['A-level Maths', 'Not installed'] and not boards(r) for r in (run(ROW + 'EXE EXE', no), run('RIGHT RIGHT RIGHT RIGHT RIGHT DOWN OK', no, SIM_ONBOARD='1'))))
     else:
-        check('... its list and the welcome tour have the other two', boards(run(ROW + 'EXE EXE', no))[-2:] == ['AQA', 'Edexcel'] == boards(run('RIGHT RIGHT RIGHT RIGHT RIGHT OK', no, SIM_ONBOARD='1'))[-2:])
+        check('... its list and the welcome tour have the other two', boards(run(ROW + 'EXE EXE', no))[-2:] == ['AQA', 'Edexcel'] == boards(run('RIGHT RIGHT RIGHT RIGHT RIGHT DOWN OK', no, SIM_ONBOARD='1'))[-2:])
     check('... and all is as with AQA', all(run(k, no, 2)['img'] == run(k, no, 0)['img'] for k in ('HOME SQRT', 'HOME 1 5 EXE SHIFT FORMAT UP', ROW)))
 with tempfile.TemporaryDirectory() as st:
-    DROP = 'OK OK OK UP OK '                  # (Not taken: the last row of a subject's boards)
+    DROP = 'OK 1 OK UP OK '                   # (Not taken: the last row of a subject's boards)
     run(ROW + 'EXE ' + DROP + 'DOWN ' + DROP + 'UP UP OK OK BACK HOME', SIM_STORE=st)      # (GCSE Maths and no A-level maths)
     r = run(ROW + 'DOWN DOWN EXE BACK HOME', GCSE, SIM_STORE=st)        # (another setting is changed while it is away: the file is written)
     check('GCSE was chosen, its part taken away: AQA', shown(run(ROW, GCSE, SIM_STORE=st)) == 'AQA')
@@ -104,8 +104,21 @@ for k, name in (('EXP', 'Financial'), ('COMMA', 'Geometry')):
         check('%s not installed: said%s' % (name, ', + off too' if van else ''), "Can't open Geometry, Financial" in r['t'] and "It isn't installed" in r['t'], j(r))
         check('... and BACK is HOME again, on its cell', run('HOME %s BACK' % k, APP2, **van)['img'] == run('HOME %s HOME' % k, **van)['img'])
 a, b = run(find('DAYS')), run(find('DAYS'), APP2)
-check("Financial's calculations: in the search with it, not without", any('Days Calculation' in x for x in a['t'][1:]) and b['rc'] == 0 and not any('Days Calculation' in x for x in b['t'][1:]), j(b))
+check("Financial's calculations: in the search with it, not without", any('Days and Dates' in x for x in a['t'][1:]) and b['rc'] == 0 and not any('Days and Dates' in x for x in b['t'][1:]), j(b))
 check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME 5', 'HOME 4', 'HOME SQRT', 'HOME COS')))
+
+#--- Documents: My files' notes with sums in them (V210DOC)
+with tempfile.TemporaryDirectory() as st:
+    os.mkdir(st + '/My files')
+    open(st + '/My files/Sums.md', 'w').write('# Sums\n\n= u = 5\n= 2u\n')
+    L = 'HOME SQRT DOWN DOWN OK '
+    a, b = run(L + 'TOOLS', SIM_STORE=st), run(L + 'TOOLS', DOCS, SIM_STORE=st)
+    check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
+    a, b = run(L + 'OK', SIM_STORE=st), run(L + 'OK', DOCS, SIM_STORE=st)
+    check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
+    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
+    a, b = run(down), run(down, DOCS)
+    check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
 
 #--- none of them: the + off is Casio's OS as before; every app opens
 WALK = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME SQRT', 'HOME 2', 'HOME 5']

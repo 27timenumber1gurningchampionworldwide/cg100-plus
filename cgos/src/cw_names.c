@@ -148,7 +148,6 @@ cw_cmd_t const cw_cmds[] = {
     { "makelist", "(rule,from,to)", "makelist(5,1,3)", 0 },
     { "seq", "(term,letter,from,to)", "seq(k\xE5\xC2,k,1,5)", CM_VAR },
     { "assume", "(letter > 0)", "assume(a>0)", CM_OWN },
-    { "forget", "(letter)", "forget(a)", CM_OWN },
 };
 int const cw_ncmds = sizeof cw_cmds / sizeof *cw_cmds;
 
@@ -220,11 +219,10 @@ cw_item_t const cw_items[] = {
     { MN_NUM, "Inverse modulo m", "invmod(|,)" },
     { MN_NUM, "Divisors", "idivis(|)" },
     { MN_NUM, "Euler's Phi", "euler(|)" },
-    { MN_ASSUME, "A Letter's Value", "a:=|" },
-    { MN_ASSUME, "A Function", "f(x):=|" },
+    { MN_ASSUME, "A Letter's Value", "a=|" },
+    { MN_ASSUME, "A Function", "f(x)=|" },
     { MN_ASSUME, "a > 0", "assume(|a>0)" },
     { MN_ASSUME, "n Whole Number", "assume(|n,integer)" },
-    { MN_ASSUME, "Forget a Letter", "forget(|a)" },
 };
 int const cw_nitems = sizeof cw_items / sizeof *cw_items;
 
@@ -264,7 +262,7 @@ static char const *const same[][2] = {
     { "factorise", "factor" }, { "factorize", "factor" }, { "int", "integrate" }, { "integral", "integrate" }, { "lim", "limit" }, { "inv", "inverse" }, { "derivative", "diff" },
     { "dsolve", "desolve" }, { "fsolve", "nsolve" }, { "invlaplace", "ilaplace" }, { "hcf", "gcd" }, { "eigenvals", "eigenvalues" }, { "egvl", "eigenvalues" }, { "egv", "eigenvectors" },
     { "eigenvects", "eigenvectors" }, { "diagonalize", "diagonalise" }, { "crossproduct", "cross" }, { "dotprod", "dot" }, { "powermod", "powmod" }, { "irem", "mod" }, { "iegcd", "egcd" },
-    { "taylor", "series" }, { "is_prime", "isprime" }, { "tran", "transpose" }, { "canonical_form", "compsq" }, { "lncollect", "logcombine" }, { "purge", "forget" }, { "phi", "euler" } };
+    { "taylor", "series" }, { "is_prime", "isprime" }, { "tran", "transpose" }, { "canonical_form", "compsq" }, { "lncollect", "logcombine" }, { "phi", "euler" } };
 /* and the functions of every sum */
 static char const plain[] = " sin cos tan asin acos atan ln log10 exp sqrt root logb surd ";
 

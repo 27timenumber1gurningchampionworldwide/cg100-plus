@@ -2260,80 +2260,16 @@ static wx run_plain(wx a)
     return nicer(q);
 }
 
-/*--- what is defined ---------------------------------------------------------------------------------------------------------------------------------*/
-cw_def_t cw_defs[CW_DEFS];
-int cw_ndefs;
-int cw_def_find(int s) { for(int i = 0; i < cw_ndefs; i++) if(cw_defs[i].name == s) return i; return -1; }
-void cw_forget(int s)
-{
-    if(s < WS_LETTERS && cw_assumed[s]) { cw_assumed[s] = AS_NONE; if(cw_told) told_at--; }
-    int i = cw_def_find(s);
-    if(i < 0) return;
-    free(cw_defs[i].text);
-    memmove(cw_defs + i, cw_defs + i + 1, (size_t)(cw_ndefs - i - 1) * sizeof *cw_defs);
-    cw_ndefs--;
-}
-void cw_forget_all(void)
-{
-    while(cw_ndefs) cw_forget(cw_defs[0].name);
-    for(int i = 0; i < WS_LETTERS; i++) if(cw_assumed[i]) cw_forget(i);
-}
-bool cw_define(int s, int narg, int8_t const *arg, wx val)
-{
-    int size = 4000;
-    char *t = part_malloc((size_t)size);
-    if(!t) return false;
-    int n = w_giac(val, t, size), i = cw_def_find(s);
-    if(n < 0 || (i < 0 && cw_ndefs == CW_DEFS)) { free(t); return false; }
-    char *u = realloc(t, (size_t)n + 1);
-    if(u) t = u;
-    if(i < 0) i = cw_ndefs++;
-    else free(cw_defs[i].text);
-    cw_defs[i] = (cw_def_t){ .name = (int8_t)s, .narg = (int8_t)narg, .text = t };
-    for(int k = 0; k < narg && k < 4; k++) cw_defs[i].arg[k] = arg[k];
-    return true;
-}
-static uint32_t held;                               /* letters that stand for themselves here */
+/*--- a formula made ready --------------------------------------------------------------------------------------------------------------------------------*/
+void cw_forget_all(void) { memset(cw_assumed, 0, sizeof cw_assumed); cw_told = false; }
 static wx fill(wx a, int deep)
 {
     if(!a || deep > 60) { cw_full = true; return 0; }
     int op = wn[a].op;
-    if(op == W_SYM && wn[a].sub < WS_LETTERS && !(held >> wn[a].sub & 1)) {
-        int i = cw_def_find(wn[a].sub);
-        if(i >= 0 && cw_defs[i].narg < 0) { wx v = w_read(cw_defs[i].text); return v ? fill(v, deep + 10) : 0; }
-        return w_copy(a);
-    }
-    uint32_t was = held;
     wx r = w_new(op, wn[a].sub, 0, 0);
     if(!r) return 0;
     wn[r].val = wn[a].val;
-    if(op == W_CALL) {
-        char const *n = w_name(a);
-        cw_cmd_t const *c = cw_cmd(n);
-        if(!n[1] && n[0] >= 'A' && n[0] <= 'Z') {
-            int i = cw_def_find(n[0] - 'A');
-            if(i >= 0 && cw_defs[i].narg == w_count(a)) {
-                wx body = w_read(cw_defs[i].text);
-                /* its own letters first by names nobody can type, so that f(y,x) isn't mixed up */
-                for(int k = 0; body && k < cw_defs[i].narg; k++) body = w_put(body, cw_defs[i].arg[k], w_sym(WS_N0 + 5 + k));
-                for(int k = 0; body && k < cw_defs[i].narg; k++) { wx v = fill(w_arg(a, k), deep + 1); body = v ? w_put(body, WS_N0 + 5 + k, v) : 0; }
-                /* (the values put in may hold the letter of a function's own: they are done) */
-                return body ? fill(body, deep + 10) : 0;
-            }
-        }
-        if(c && (c->flags & CM_VAR)) for(int k = 1; k < 3; k++) {
-            wx v = w_arg(a, k);
-            if(!v || (k == 2 && strcmp(n, "desolve"))) break;
-            if(wn[v].op == W_REL) v = wn[v].kid;
-            if(wn[v].op == W_LIST) { W_KIDS(q, v) if(wn[q].op == W_SYM && wn[q].sub < WS_LETTERS) held |= 1u << wn[q].sub; }
-            else if(wn[v].op == W_SYM && wn[v].sub < WS_LETTERS) held |= 1u << wn[v].sub;
-        }
-        if(!strcmp(n, "diff")) for(int k = 2; w_arg(a, k); k++) { wx v = w_arg(a, k); if(wn[v].op == W_SYM && wn[v].sub < WS_LETTERS) held |= 1u << wn[v].sub; }
-        if(!strcmp(n, "subst") && w_arg(a, 1)) { wx l = w_arg(a, 1); if(wn[l].op == W_REL) { if(wn[wn[l].kid].op == W_SYM && wn[wn[l].kid].sub < WS_LETTERS) held |= 1u << wn[wn[l].kid].sub; } else W_KIDS(q, l) if(wn[q].op == W_REL && wn[wn[q].kid].op == W_SYM && wn[wn[q].kid].sub < WS_LETTERS) held |= 1u << wn[wn[q].kid].sub; }
-        if(c && !(c->flags & CM_VAR) && !w_arg(a, 1)) { }
-    }
-    W_KIDS(k, a) { wx v = fill(k, deep + 1); if(!v) { held = was; return 0; } w_add(r, v); }
-    held = was;
+    W_KIDS(k, a) { wx v = fill(k, deep + 1); if(!v) return 0; w_add(r, v); }
     if(op == W_POW) {                               /* (-8)^(1/3) is the real root, -2, as in Calculate */
         wx b = wn[r].kid, e = wn[b].next, q = wn[e].op == W_DIV ? wn[wn[e].kid].next : 0;
         double x;
@@ -2345,7 +2281,7 @@ static wx fill(wx a, int deep)
     }
     return r;
 }
-wx cw_filled(wx a) { held = 0; return fill(a, 0); }
+static wx cw_filled(wx a) { return fill(a, 0); }
 
 /*--- a line ------------------------------------------------------------------------------------------------------------------------------------------*/
 static bool is_ordinary(char const *n)              /* a function of numbers, no question */
@@ -2429,36 +2365,12 @@ static wx run_assume(wx c)
             how = wn[k].sub == WR_GT ? AS_POS : wn[k].sub == WR_LT ? AS_NEG : wn[k].sub == WR_GE ? AS_NONNEG : -1;
         }
         if(how < 0) return math("a>0, a<0, a\x12""0 or n,integer");
-        if(cw_def_find(s) >= 0) return math("That letter has a value: forget it first");
         cw_assumed[s] = (uint8_t)how;
-        if(cw_told) told_at--;
+        cw_told = false;
         show = 1;
     }
     if(!show) return math("a>0, a<0, a\x12""0 or n,integer");
-    note("Kept until you forget it");
     return word("Assumed");
-}
-static wx run_store(wx a)
-{
-    wx l = wn[a].kid, v = wn[l].next;
-    int8_t arg[4];
-    int n = -1, s = wn[l].sub;
-    held = 0;
-    if(wn[l].op == W_CALL) { n = 0; s = w_name(l)[0] - 'A'; W_KIDS(k, l) { arg[n++] = (int8_t)wn[k].sub; held |= 1u << wn[k].sub; } }
-    v = fill(v, 0);
-    held = 0;
-    if(!v) return dead(), (wx)0;
-    v = resolve(v, true);
-    if(v && n < 0 && !(wn[v].op == W_REL)) v = run_plain(v);
-    R->show = 0;
-    if(!v) return 0;
-    char u[2] = { (char)('A' + (s < 26 ? s : 0)), 0 };
-    if((n < 0 && w_has(v, s)) || (n >= 0 && w_has_call(v, u))) return math("It can't be made of itself");
-    if(wn[v].op == W_WORD) return math("A word can't be kept");
-    if(s < WS_LETTERS && cw_assumed[s]) cw_forget(s);
-    if(!cw_define(s, n, arg, v)) return no(CW_MEMORY, NULL);
-    R->show = w_new(W_STO, 0, w_copy(l), w_copy(v));
-    return v;
 }
 void cw_work(wx a, expr_t const *typed, cw_out_t *r)
 {
@@ -2471,12 +2383,8 @@ void cw_work(wx a, expr_t const *typed, cw_out_t *r)
     if(!in_) { r->err = CW_MEMORY; return; }
     out_ = in_ + IN;
     wx v = 0;
-    if(w_is(a, "forget")) {
-        W_KIDS(k, a) if(wn[k].op == W_SYM && wn[k].sub < WS_LETTERS) cw_forget(wn[k].sub);
-        v = word("Forgotten");
-    }
-    else if(w_is(a, "assume")) v = run_assume(a);
-    else if(wn[a].op == W_STO) v = run_store(a);
+    if(w_is(a, "assume")) v = run_assume(a);
+    else if(wn[a].op == W_STO) no(CW_SYNTAX, NULL);
     else {
         wx f = cw_filled(a);
         if(!f) dead();

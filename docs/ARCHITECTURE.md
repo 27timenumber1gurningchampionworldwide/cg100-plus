@@ -15,13 +15,14 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
+| `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations and CAS pages: `CGMATHS.CGP` |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 
 There is **one build**. People differ only in which parts are on their calculator (below), and in the subjects they take. giac is a part too, but
 not made like the others: "giac", below.
 
 **The list of subjects** (`cgos/src/subject.h`, one table in `subject.c`) is the only place that knows them: name, level, the exam boards that have something of
-their own in it, its part, its icon, what opens it, the words that find it. The welcome's page "What do you study?" and System > CG100+ > My Subjects tick them;
+their own in it, its part, its icon, what opens it, the words that find it. The installer asks "What do you study?" (CGSUBJ.TXT; the welcome has the page only when nobody asked: `SI_SUBJASKED`), and System > CG100+ > My Subjects tick them;
 HOME's icons, the searches and every place that asks for a board (`cgos/src/board.h`) read them there. A part on the calculator is what *can* be used,
 a tick is what somebody *wants* to see: what isn't ticked is in no list, and at the end of a search under "Other subjects".
 
