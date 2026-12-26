@@ -1417,11 +1417,12 @@ static bool page_load(pic_t *p, int k, cudb_page_t *pg, char *err, int esize)
 
 /* the page scaled by s/16 (16 = 1:1), its pixel (sx, sy) at the frame's (0, TOP) */
 static uint16_t *pic_row;         /* (heap: a row of the widest page) */
+__attribute__((optimize("O2")))
 static void draw_page(cudb_page_t const *pg, int s16, int sx, int sy, int y0, int h)
 {
     if(!pic_row) pic_row = malloc(2 * CUDB_PAGE_W);
     if(!pic_row) return;
-    uint16_t *row = pic_row;
+    uint16_t const *row = pic_row;
     int w = VIEW_W;
     uint16_t *vram = gint_vram;
     int last = -1;
@@ -1434,13 +1435,22 @@ static void draw_page(cudb_page_t const *pg, int s16, int sx, int sy, int y0, in
             if(x0 < 0) x0 = 0;
             int x1 = (sx + w) * 16 / s16 + 1;
             if(x1 > pg->w) x1 = pg->w;
-            if(x0 < x1) cudb_row(pg, py, 0, x1, row);
+            if(pg->raw) row = pg->raw + (uint32_t)py * pg->w;
+            else if(x0 < x1) cudb_row(pg, py, 0, x1, pic_row);
             last = py;
         }
-        for(int x = 0; x < w; x++) {
-            int px = (sx + x) * 16 / s16;
-            d[x] = px >= 0 && px < pg->w ? row[px] : 0xc618;
+        else { memcpy(d, d - DWIDTH, 2 * w); continue; }
+        /* V103PERF: (sx + x) * 16 / s16 without a division for every pixel (they were half the time of a step to the side) */
+        int x = 0;
+        for(; x < w && (sx + x) * 16 <= -s16; x++) d[x] = 0xc618;
+        for(; x < w && sx + x < 0; x++) d[x] = pg->w > 0 ? row[0] : 0xc618;
+        int px = (sx + x) * 16 / s16, r = (sx + x) * 16 % s16, dq = 16 / s16, dr = 16 % s16;
+        for(; x < w && px < pg->w; x++) {
+            d[x] = row[px];
+            px += dq; r += dr;
+            if(r >= s16) { r -= s16; px++; }
         }
+        for(; x < w; x++) d[x] = 0xc618;
     }
 }
 
