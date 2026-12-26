@@ -57,7 +57,7 @@ static sci_unit_t const U_VOLC[] = { { "cm" S3, 1, 0 }, { "dm" S3, 1e3, 0 }, { "
 static sci_unit_t const U_FLOWD[] = { { "dm" S3 " min" S_1, 1, 0 }, { "cm" S3 " min" S_1, 1e-3, 0 }, { 0 } };
 static sci_unit_t const U_VOLD[] = { { "dm" S3, 1, 0 }, { "cm" S3, 1e-3, 0 }, { 0 } };
 static sci_unit_t const U_WP[] = { { "kPa", 1, 0 }, { "MPa", 1e3, 0 }, { 0 } };
-static sci_unit_t const U_CELLS[] = { { "per cm" S3, 1, 0 }, { FOR_OCR "CFU per cm" S3, 1, 0 }, { FOR_OCR "PFU per cm" S3, 1, 0 }, { "per mm" S3, 1e3, 0 }, { "per dm" S3, 1e-3, 0 }, { 0 } };
+static sci_unit_t const U_CELLS[] = { { "per cm" S3, 1, 0 }, { FOR_OCR "CFU cm" S_3, 1, 0 }, { FOR_OCR "PFU cm" S_3, 1, 0 }, { "per mm" S3, 1e3, 0 }, { "per dm" S3, 1e-3, 0 }, { 0 } };
 static sci_unit_t const U_TO1[] = { { ": 1", 1, 0 }, { 0 } };
 static sci_unit_t const U_CMASS[] = { { "g dm" S_3, 1, 0 }, { "mg dm" S_3, 1e-3, 0 }, { "ppm", 1e-3, 0 }, { "%", 10, 0 }, { "mg cm" S_3, 1, 0 }, { MU "g cm" S_3, 1e-3, 0 }, { MU "g dm" S_3, 1e-6, 0 }, { 0 } };
 static sci_unit_t const U_BP[] = { { "bases", 1, 0 }, { "kilobases", 1e3, 0 }, { 0 } };
@@ -358,7 +358,7 @@ static sci_field_t const vitc_f[] = {
     { 'c', FOR_EDX "Standard: conc.", "c(standard)", U_CMASS, SF_POS, 4 },
     { 'v', "Standard: volume used", "V(standard)", U_VOLC, SF_POS },
     { 'w', "Juice: volume used", "V(juice)", U_VOLC, SF_POS },
-    { 'C', "Juice: concentration", "c(juice)", U_CMASS, SF_POS, 4 },
+    { 'C', "Juice: conc.", "c(juice)", U_CMASS, SF_POS, 4 },
     { 'V', "Volume of the drink", "V(drink)", U_VOLC, SF_POS, .ph = "(if asked)" },
     { 'm', "Vitamin C in it", "mass", U_CM, SF_POS, 1 },
 };
@@ -418,7 +418,7 @@ static sci_field_t const count_f[] = {
     { 'a', FOR_NEW "or square: its side", "side", U_MM, SF_POS | SF_IN, .ph = "(haemocytometer)", .hi = 5 },
     { 'h', FOR_NEW "Depth of the square", "depth", U_MM, SF_POS | SF_IN, .hi = 1 },
     { 'D', "Dilution factor", "dilution factor", NULL, SF_DEF | SF_EXACT | SF_POS, .def = 1, .say = "Dilution factor counted: %s" },
-    { 'N', "Cells in the original", "cells", U_CELLS, SF_POS },
+    { 'N', "Cells in the original" FOR_NEW "Cells in original", "cells", U_CELLS, SF_POS },
     { 'W', "Whole volume", "whole volume", U_VOLC, SF_POS, .ph = "(if asked)" },
     { 'T', "Cells in all of it", "total", NULL, SF_POS },
 };
@@ -864,12 +864,12 @@ static sci_field_t const eff_f[] = {
     { 'a', "Energy available", "available", U_EN, SF_POS, .ph = "(level below)", .when = 'X', .on = 1 },
     { 'b', "Energy transferred", "transferred", U_EN, SF_GE0, .ph = "(level above)", .when = 'X', .on = 1 },
     { 'l', "Energy lost", "lost", U_EN, SF_GE0, .when = 'X', .on = 1 },
-    { 'A', FOR_NEW "Biomass intake", "biomass intake", U_BIOM, SF_POS, .ph = "(level below)", .when = 'X', .on = 2 },
-    { 'B', FOR_NEW "Biomass transferred", "biomass transferred", U_BIOM, SF_GE0, .ph = "(level above)", .when = 'X', .on = 2 },
+    { 'A', FOR_NEW "Biomass intake", "biomass intake", U_BIOM, SF_POS, .ph = "(below)", .when = 'X', .on = 2 },
+    { 'B', FOR_NEW "Biomass transferred", "biomass transferred", U_BIOM, SF_GE0, .ph = "(above)", .when = 'X', .on = 2 },
     { 'L', FOR_NEW "Biomass lost", "biomass lost", U_BIOM, SF_GE0, .when = 'X', .on = 2 },
     { 'E', "Efficiency", "% efficiency", U_GEN, SF_PCT },
 };
-static char const *const eff_e[] = { "b=a-l", "E=100*b/a", FOR_NEW "B=A-L", FOR_NEW "E=100*B/A", 0 };
+static char const *const eff_e[] = { "b=a-l", "E=100*b/a", FOR_NEW "B=A-L", FOR_NEW "E=100*B/A", FOR_NEW "l=a*(1-E/100)", FOR_NEW "L=A*(1-E/100)", 0 };
 
 /* a percentage of a percentage of ... (an energy flow diagram, deaths from one kind of a disease) */
 static sci_field_t const chain_f[] = {
@@ -1113,7 +1113,7 @@ static sci_field_t const cross_f[] = {
     { 'c', "Parent 1, gene B", NULL, NULL, 0, .opts = GB, .def = 1, .when = 'X', .on = 2 },
     { 'd', "Parent 2, gene B", NULL, NULL, 0, .opts = GB, .def = 1, .when = 'X', .on = 2 },
     { 'E', "One gene hides other", NULL, NULL, 0, .opts = "no|bb hides A and a|B hides A and a|aa hides B and b|A hides B and b|A and B both needed", .when = 'X', .on = 2 },
-    { 'W', "Alleles", NULL, NULL, 0, .opts = "one is dominant|codominant" FOR_EDX "one is dominant|codominant or incomplete" },
+    { 'W', "Alleles", NULL, NULL, 0, .opts = "one is dominant|codominant" FOR_EDX "one is dominant|neither is dominant" },
     { 'L', "Offspring that live", NULL, NULL, 0, .opts = "all of them|not AA|not aa" },
     { 'N', "Number that live", NULL, NULL, SF_GE0 | SF_WHOLE | SF_EXACT, .ph = "(if given)" },
 };
@@ -1523,7 +1523,7 @@ static char const *const logs_e[] = { "x=10^L", "y=10^M", "R=x/y", "P=100*x/y", 
 static sci_field_t const which_f[] = {
     { 'D', "The data are", NULL, NULL, SF_ASK, .opts = "(choose)|numbers in categories|measurements, 2 means|2 measured variables" },
     { 'C', FOR_AQA "Compared with", NULL, NULL, SF_ASK, .opts = "(choose)|expected numbers|another category", .when = 'D', .on = 2 },
-    { 'P', "The two groups are", NULL, NULL, SF_ASK, .opts = "(choose)|different ones|the same ones, twice", .when = 'D', .on = 4 },
+    { 'P', "The two groups are" FOR_NEW "The groups are", NULL, NULL, SF_ASK, .opts = "(choose)|different ones|the same ones, twice", .when = 'D', .on = 4 },
     { 'R', FOR_AQA "The link looks", NULL, NULL, SF_ASK, .opts = "(choose)|a straight line|only up or down", .when = 'D', .on = 8 },
     { 'k', "Categories or n", NULL, NULL, SF_POS | SF_WHOLE, .ph = "(for df)", .when = 'D', .on = 2 },
     { 'n', "Values in all", NULL, NULL, SF_POS | SF_WHOLE, .ph = "(for df)", .when = 'D', .on = 12 },
@@ -2206,9 +2206,9 @@ static sci_form_t const gene_l[] = {
         .note = "p" S2 "+2pq+q" S2 "=1 and p+q=1.|Start from the recessive phenotype: it is q" S2 ".|Only the dominant phenotype is given: q" S2 " is the rest.|Codominant: A and a are the two alleles."),
     SCI_FORM("Allele Frequencies", "allele frequency count genotypes numbers aa gene pool expected codominant observed", allele_f, NULL, .calc = alleles, .note = "When all three genotypes were counted."),
     SCI_FORM(FOR_AQA "Three Alleles, ABO", "three alleles blood group abo frequency population multiple hardy weinberg", abo_f, abo_e),
-    SCI_FORM("Genetic Cross", "genetic cross monohybrid dihybrid punnett ratio phenotype genotype offspring probability codominant heterozygous test diagram lethal survive die embryo expected epistasis square epistatic", cross_f, NULL, .calc = cross,
+    SCI_FORM("Genetic Cross", "genetic cross monohybrid dihybrid punnett ratio phenotype genotype offspring probability codominant heterozygous test diagram lethal survive die embryo expected epistasis square epistatic" FOR_EDX "incomplete dominance", cross_f, NULL, .calc = cross,
         .note = "A and B stand for any dominant alleles, a and b for the recessive ones.|Only genes that are not linked. Linked genes are not worked out here.|One gene hides other (epistasis): read which genotype it is that hides the first gene's colour.|A genotype that dies before birth: Offspring that live."
-            FOR_NEW "A and B stand for any dominant alleles, a and b for the recessive ones.|Only genes that are not linked. On the same chromosome: Linked Genes.|One gene hides other (epistasis): read which genotype it is that hides the first gene's colour.|A genotype that dies before birth: Offspring that live."),
+            FOR_NEW "A and B stand for any dominant alleles, a and b for the recessive ones.|Only genes that are not linked. On the same chromosome: Linked Genes.|Codominant alleles, incomplete dominance: neither is dominant, so Aa has a phenotype of its own.|One gene hides other (epistasis): read which genotype it is that hides the first gene's colour.|A genotype that dies before birth: Offspring that live."),
     SCI_FORM(FOR_NEW "Linked Genes", "autosomal linkage linked genes same chromosome crossing over recombinants recombinant frequency percentage dihybrid test cross ratio parental", link_f, link_e, .calc = linked,
         .note = "Two genes on the same chromosome (not a sex chromosome). Each parent: the alleles on its two chromosomes.|Recombinants: the offspring with a new combination. Their % is recombinants/all offspring, from a test cross.|A and B are dominant."),
     SCI_FORM("Sex-Linked Cross", "sex linked linkage x chromosome cross haemophilia colour blind carrier mother father son daughter codominant epistasis diagram genotype phenotype cat tortoiseshell offspring", sex_f, NULL, .calc = sexlink,

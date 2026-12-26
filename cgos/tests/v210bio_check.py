@@ -15,7 +15,7 @@ import sci_bio_cases as B
 U = {'': 1, 'm': 1e3, 'cm': 10, 'mm': 1, '\xb5m': 1e-3, 'nm': 1e-6, 'mm2': 1, 'cm2': 100, '\xb5m2': 1e-6, 'mm3': 1e-3, 'cm3': 1, 'dm3': 1e3, 'mg': 1e-3, 'g': 1, 'kg': 1e3, '\xb5g': 1e-6,
      'tonnes': 1e6, 's': 1, 'min': 60, 'h': 3600, 'days': 86400, 'weeks': 604800, 'years': 31536000, 'h-1': 1 / 3600, 'min-1': 1 / 60, 'day-1': 1 / 86400, 'week-1': 1 / 604800, 'year-1': 1 / 31536000,
      'kPa': 1, 'MPa': 1e3, 'N m-2': 1e-3, 'N mm-2': 1e3, 'J': 1, 'kJ': 1e3, 'MJ': 1e6, 'g dm-3': 1, 'mg dm-3': 1e-3, 'ppm': 1e-3, 'mg cm-3': 1, '\xb5g cm-3': 1e-3, 'N': 1, 'kg m-2': 1, ': 1': 1,
-     'cm3 min-1': 1 / 60, 'dm3 min-1': 1e3 / 60, '%': 0.01, '(0 to 1)': 1, 'per cm3': 1, 'CFU per cm3': 1, 'PFU per cm3': 1, 'per mm3': 1e3, 'per dm3': 1e-3, 'mol dm-3': 1, 'N kg-1': 1, '\xb0C': 1}
+     'cm3 min-1': 1 / 60, 'dm3 min-1': 1e3 / 60, '%': 0.01, '(0 to 1)': 1, 'per cm3': 1, 'CFU cm-3': 1, 'PFU cm-3': 1, 'per mm3': 1e3, 'per dm3': 1e-3, 'mol dm-3': 1, 'N kg-1': 1, '\xb0C': 1}
 FULL = {'Time', 'Waist', 'Frequency', 'Percentage', 'Body mass', 'Height'}       # names that others begin with
 def expr(s): return float(eval(s.replace('^', '**'), {'__builtins__': {}}))
 class Case:
@@ -79,7 +79,7 @@ def calib(c):
     return {'Conc. of the sample': x * conc(c), 'Reading of the sample': y + G * (x - a), 'Gradient of the line': G}
 @form('Vitamin C, DCPIP')
 def vitc(c):
-    n = 'Juice: concentration', 'Standard: conc.', 'Standard: volume used', 'Juice: volume used'
+    n = 'Juice: conc.', 'Standard: conc.', 'Standard: volume used', 'Juice: volume used'
     pc = lambda x: 1000 if (c.text(x) or '').endswith('%') else 1       # (g in 100 cm3: 1 % is 10 mg cm-3)
     r = dict(zip(n, solve(lambda s, v, w: s * v / w, *(c(x, u) and c(x, u) * pc(x) for x, u in zip(n, ('mg cm-3', 'mg cm-3', 'cm3', 'cm3'))))))
     m = solve(lambda C, V: C * V / 1000, c('Vitamin C in it', 'mg'), r[n[0]], c('Volume of the drink', 'cm3'))
@@ -110,8 +110,8 @@ def mit(c):
 def count(c):
     v, a, W = c('Volume counted', 'cm3'), c('or square: its side', 'mm'), c('Whole volume', 'cm3')
     if a is not None: v = a * a * c('Depth of the square', 'mm') / 1000
-    N, n, v = solve(lambda n, v: n * (c('Dilution factor') or 1) / v, c('Cells in the original', 'per cm3'), c('Cells or colonies'), v)
-    return {'Volume counted': v, 'Cells in the original': N, 'Cells or colonies': n, 'Cells in all of it': None if W is None else N * W}
+    N, n, v = solve(lambda n, v: n * (c('Dilution factor') or 1) / v, c('Cells in original', 'per cm3'), c('Cells or colonies'), v)
+    return {'Volume counted': v, 'Cells in original': N, 'Cells or colonies': n, 'Cells in all of it': None if W is None else N * W}
 @form('Water Potential')
 def water(c):
     w, s, p, b = c('Water potential psi', 'kPa'), c('Osmotic potential pi', 'kPa'), c('Turgor pressure P', 'kPa'), c('psi of the other side', 'kPa')
@@ -218,7 +218,7 @@ def cross(c):                                           # one gene: every gamete
     for x in c.text('Parent 1, gene A', 'Aa'):
         for y in c.text('Parent 2, gene A', 'Aa'): g = ''.join(sorted(x + y)); n[g] = n.get(g, 0) + 1
     k = [n.get(g, 0) for g in ('AA', 'Aa', 'aa')]
-    if not c.text('Alleles', 'one').startswith('codominant'): k = [k[0] + k[1], k[2]]
+    if not c.text('Alleles', 'one').startswith('neither'): k = [k[0] + k[1], k[2]]
     d = functools.reduce(math.gcd, k)
     return {'Phenotype ratio': ' : '.join('%d' % (x // d) for x in k if x)}
 @form('Linked Genes')
@@ -318,7 +318,7 @@ def p_means(c):
     return {'Result': 'significant' if sig else 'not significant', 'Null hypothesis': 'reject' if sig else 'accept'}
 @form('Which Test?')
 def which(c):
-    d, same = c.text('The data are'), c.text('The two groups are', '').startswith('the same')
+    d, same = c.text('The data are'), c.text('The groups are', '').startswith('the same')
     if d.startswith('numbers'): k = c('Categories or n'); return {'Statistical test': 'Chi-squared', 'Degrees of freedom': None if k is None else k - 1}
     if d.startswith('2'): return {'Statistical test': 'Correlation coefficient (rs)'}
     n = c('Values in all')
