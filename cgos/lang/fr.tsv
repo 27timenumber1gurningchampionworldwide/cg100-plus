@@ -7822,7 +7822,7 @@ H: more than the start's height	H : plus que la hauteur de départ
 H: the greatest height	H : la hauteur maximale
 H: the ones in the percentage	H : ceux du pourcentage
 H=%s m above where it lands	H=%s m au-dessus de l'arrivée
-H=1.00794 here: type the question's Ar	Ici H=1.00794 : tapez l'Ar de l'énoncé
+H=%s here: type the question's Ar	Ici H=%s : tapez l'Ar de l'énoncé
 H=value or the printed form	H=valeur ou la forme donnée
 HA in the buffer	HA dans le tampon
 HA left=%s-%s=%s mol, A⁻=%s mol	HA restant=%s-%s=%s mol, A⁻=%s mol
@@ -11723,6 +11723,7 @@ Only B	Seulement B
 Only C	Seulement C
 Only C, H and O. Anything else: Empirical Formula with the masses	Seulement C, H et O. Autre chose : Formule empirique avec les masses
 Only C, H, N and O are tried; check the Ar used	Seuls C, H, N et O sont essayés ; vérifiez les Ar utilisés
+Only C, H, N and O tried: not S, Cl, Br, F	Seuls C, H, N, O essayés : pas S, Cl, Br, F
 Only Q	Q seulement
 Only [A] changes, order %d. The rate is %s× the old one	Seul [A] change, ordre %d. La vitesse est %s× l'ancienne
 Only a gas has a volume here	Seul un gaz a un volume ici

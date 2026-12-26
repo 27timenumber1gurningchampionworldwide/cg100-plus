@@ -470,7 +470,11 @@ CASES = [
  ('Precise Mr', 'Precise Mr=17.0265', {'Molecular formula': 'NH3'}, dict(bad='Precise Mr=33.9877')),      # (hydrogen sulfide)
  ('Precise Mr', 'Precise Mr=62.9956', {'Molecular formula': 'HNO3'}, dict(bad='Precise Mr=78.0236')),     # (a chloropropane)
  ('Precise Mr', 'Precise Mr=60.0216; Precise Ar of O=15.9949', {'Molecular formula': 'C2H4O2'}, dict(work=['H=1.00794 here'])),
- ('Precise Mr', 'Precise Mr=138.0652', {}, dict(work=['More than one fits', 'C3H10N2O4: ', 'C4H6N6: '])),        # 36+10.0794+28.0062+63.9796; 48+6.0470+84.0186=138.0656
+ ('Precise Mr', 'Precise Mr=164.0698', {}, dict(work=['Only C, H, N and O tried', 'More than one fits', 'C7H8N4O: ', 'C6H12O5: '])),        # 84+8.0626+56.0123+15.9949; 72+12.09528+79.9745
+ ('Precise Mr', 'Precise Mr=164.0698; Precise Ar of N=', {'Molecular formula': 'C6H12O5'}, {}),      # (an empty row: without N)
+ ('Precise Mr', 'Precise Mr=142.1716', {'Molecular formula': 'C10H22'}, dict(work=['H=1.0078 here'], bad='Precise Mr=74.0369')),        # 120+22.1716; C3H6O2 is 74.0368
+ ('Precise Mr', 'Precise Mr=74.0366; Precise Ar of H=1.0078', {'Molecular formula': 'C3H6O2'}, dict(work=['Only C, H, N and O tried'], bad='Precise Mr=76.0347')),     # 36+6.0468+31.9898; (propanethiol, C3H8S)
+ ('Precise Mr', 'Precise Mr=88.0524; Precise Ar of H=1.008; Precise Ar of O=15.995', {'Molecular formula': 'C4H8O2'}, dict(bad='Precise Mr=88.0532')),       # the true mass, Ar with 3 places
  ('Kp', 'The table=partial', {'Kp': '23.0 kPa'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '23.0']], work=['Kp=(pC)', '=23=23 kPa'], miss=[['', '', ''], ['', '', ''], ['1', '', '23.0']])),
  ('Kp', 'Total pressure=60.0', {'Partial pressure of C': '30.0 kPa', 'Kp': '900 kPa2'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.300'], ['1', '', '0.300']], bad=[['0', '', ''], ['', '', ''], ['1', '', '-0.300'], ['1', '', '0.300']])),
  ('Kp', 'Total pressure=9.00', {'Partial pressure of C': '6.00 kPa', 'Partial pressure of D': '3.00 kPa', 'Kp': '108 kPa3'}, dict(table=[['0', '', ''], ['', '', ''], ['2', '', '0.200'], ['1', '', '0.100']])),       # 36*3
