@@ -36,7 +36,7 @@ find: one complex root of a quartic given, find the other three roots
 4. z² + 2z + 2 = 0 gives z = −1 ± i.
 + **Say why** the conjugate is a root: "the coefficients are real".
 + Unknown coefficients: multiply the factors out and compare, or use the sum and product of the roots.
-x Using conjugate pairs when a coefficient is complex.
+! Using conjugate pairs when a coefficient is complex.
 
 ## Go on
 [Work one out](solve:Further: Complex Equation)

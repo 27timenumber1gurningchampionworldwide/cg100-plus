@@ -16,8 +16,8 @@ find: layout of an induction proof, what to write, concluding statement, final m
 4. **Conclude:** "If true for n = k, it is true for n = k + 1. It is true for n = 1, so by induction it is true for all integers n ≥ 1."
 + Write the line you are aiming for (n = k + 1) at the side first.
 + Say where you use the assumption.
-x Leaving out "if ... then" in step 4. That sentence is a mark.
-x Starting from what you want to prove and ending at 0 = 0.
+! Leaving out "if ... then" in step 4. That sentence is a mark.
+! Starting from what you want to prove and ending at 0 = 0.
 
 ## Sums of a series
 find: prove by induction that the sum of the series, sigma, summation

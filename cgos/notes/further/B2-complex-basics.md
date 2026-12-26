@@ -35,7 +35,7 @@ Let z = x + iy, then compare parts. Solve 3z + z* = 8 + 6i.
 1. 3(x + iy) + (x − iy) = 4x + 2iy
 2. Real: 4x = 8. Imaginary: 2y = 6.
 3. z = 2 + 3i
-x Writing Im(z) = 3i. It is 3.
+! Writing Im(z) = 3i. It is 3.
 
 ## Square roots
 find: square root of a complex number

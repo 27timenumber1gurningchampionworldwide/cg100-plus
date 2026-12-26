@@ -36,7 +36,7 @@ text 172 90 "θ"
 cap **arg(z − a) = θ**: a half-line from a at angle θ. The point a itself is **not** in it.
 ```
 + |z + 2 − i| = |z − (−2 + i)|: the centre is −2 + i. **Both signs change.**
-x A full line for arg(z − a) = θ. It goes one way only.
+! A full line for arg(z − a) = θ. It goes one way only.
 
 ## Regions
 find: shade region satisfied by inequalities, strict inequality dashed line

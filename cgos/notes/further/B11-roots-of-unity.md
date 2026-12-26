@@ -38,7 +38,7 @@ cap Turn by 2π/3: 2ω = −1 + √3 i. Add the centre: **(1 + √3)i**
 step 3
 cap Again: 2ω² = −1 − √3 i. Add the centre: **(1 − √3)i**
 ```
-x Multiplying the corner itself by ω. That turns it about O, not about the centre.
+! Multiplying the corner itself by ω. That turns it about O, not about the centre.
 A square uses i (a quarter turn): corners c + (v − c)i, c − (v − c), c − (v − c)i.
 
 ## Show that a triangle is equilateral

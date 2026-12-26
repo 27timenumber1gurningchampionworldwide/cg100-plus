@@ -32,7 +32,7 @@ text 236 52 "zw" bold red
 z = 2(cos π/3 + i sin π/3), w = 3(cos π/4 + i sin π/4)
 1. |zw| = 6, arg zw = π/3 + π/4 = 7π/12
 2. |z/w| = 2/3, arg z/w = π/3 − π/4 = π/12
-x Forgetting to bring the argument back: 5π/4 must be written −3π/4.
+! Forgetting to bring the argument back: 5π/4 must be written −3π/4.
 
 ## Why it works
 find: prove arg(zw) = arg z + arg w, show that

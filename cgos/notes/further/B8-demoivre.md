@@ -53,7 +53,7 @@ Write cos⁴ θ in multiple angles.
 3. Pair them: = 2 cos 4θ + 4(2 cos 2θ) + 6
 4. cos⁴ θ = (cos 4θ + 4 cos 2θ + 3)/8
 + This is how to integrate cos⁴ θ or sin⁵ θ.
-x Forgetting i in 2i sin θ. (2i sin θ)³ = −8i sin³ θ.
+! Forgetting i in 2i sin θ. (2i sin θ)³ = −8i sin³ θ.
 
 ## Go on
 [Work one out: cos nθ, sin nθ](solve:Further: de Moivre, sin 5θ)

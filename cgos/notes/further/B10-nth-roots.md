@@ -36,7 +36,7 @@ text 166 114 "−2i" red
 
 ## Roots of 1
 The roots of zⁿ = 1 are e^(2πki/n) for k = 0, 1, ..., n − 1. This line is **given** in the booklet. Roots of any other number are not: learn the method.
-x Giving only one root, or forgetting 2πk until after the root is taken.
+! Giving only one root, or forgetting 2πk until after the root is taken.
 + Check: the roots of zⁿ = a (n ≥ 2) add up to 0.
 
 ## Go on

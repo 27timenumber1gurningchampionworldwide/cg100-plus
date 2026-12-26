@@ -31,8 +31,8 @@ Find (1 − i)¹⁰.
 1. r = √2 and θ = −π/4 (bottom right)
 2. (√2)¹⁰ e^(−10πi/4) = 32 e^(−5πi/2)
 3. −5π/2 + 2π = −π/2, so it is 32 e^(−iπ/2) = **−32i**
-x Degrees. θ must be in radians.
-x r negative: r is a modulus, so −2 = 2e^(iπ), not −2e⁰.
+! Degrees. θ must be in radians.
+! r negative: r is a modulus, so −2 = 2e^(iπ), not −2e⁰.
 
 ## Go on
 [Work one out](solve:Further: Complex Numbers)

@@ -56,5 +56,26 @@ ok('B9', expand((1 - I)**10) == -32 * I)
 ok('B10', all(expand(q**3) == 8 * I for q in (sqrt(3) + I, -sqrt(3) + I, -2 * I)))
 w = exp(2 * pi * I / 3)
 ok('B11', near((1 + w) * (1 + w**2), 1, 1e-9), near(1 + I + 2 * w, I * (1 + sqrt(3)), 1e-9), near(1 + I + 2 * w**2, I * (1 - sqrt(3)), 1e-9))
+# C
+A_, B_ = Matrix([[1, 2], [3, 4]]), Matrix([[0, 1], [2, 5]])
+ok('C1', A_ * B_ == Matrix([[4, 11], [8, 23]]), A_ * B_ != B_ * A_)
+ok('C3', Matrix([[1, 0], [0, -1]]) * Matrix([[0, -1], [1, 0]]) == Matrix([[0, -1], [-1, 0]]))
+R_ = Matrix([[cos(th), 0, sin(th)], [0, 1, 0], [-sin(th), 0, cos(th)]])
+ok('C3b', R_.subs(th, pi / 2) == Matrix([[0, 0, 1], [0, 1, 0], [-1, 0, 0]]))
+M_ = Matrix([[3, 1], [2, 2]])
+ok('C4', set(solve(m**2 + m - 2)) == {1, -2}, M_ * Matrix([x, -2 * x]) == Matrix([x, -2 * x]),
+   (lambda p: expand(p[1] - p[0] - c) == 0)(M_ * Matrix([x, x + c])), expand((2 + 2 * m) - m * (3 + m)) == expand(-(m**2 + m - 2)))
+D3 = Matrix([[2, 1, 0], [1, 3, 1], [0, 2, 4]])
+ok('C5', D3.det() == 16)
+ok('C6', D3.inv() == Matrix([[10, -4, 1], [-4, 8, -2], [2, -4, 5]]) / 16, D3.minor(1, 0) == 4, D3.minor(1, 2) == 4, D3.minor(2, 0) == 1, D3.minor(2, 2) == 5)
+P3 = Matrix([[1, 1, 1], [2, -1, 1], [1, 2, -1]])
+ok('C7', P3.det() == 7, P3.inv() == Matrix([[-1, 3, 2], [3, -2, 1], [5, -1, -3]]) / 7, P3.inv() * Matrix([6, 3, 2]) == Matrix([1, 2, 3]))
+ok('C9', expand(Matrix([[1, 1, 1], [a, b, c], [b * c, c * a, a * b]]).det() - (a - b) * (b - c) * (c - a)) == 0,
+   expand(Matrix([[1, 0, 0], [a, 1, 1], [b * c, -c, -b]]).det() - (c - b)) == 0, Matrix([[1, 1, 1], [1, 2, 3], [6, 3, 2]]).det() == 2)
+E3 = Matrix([[2, 0, 0], [1, 2, 1], [1, 1, 2]])
+ok('C10', M_ * Matrix([1, -2]) == Matrix([1, -2]), M_ * Matrix([1, 1]) == 4 * Matrix([1, 1]), *[E3 * Matrix(q) == l * Matrix(q) for l, q in ((2, (1, -1, -1)), (1, (0, 1, -1)), (3, (0, 1, 1)))])
+U_ = Matrix([[1, 1], [-2, 1]])
+ok('C11', U_ * diag(1, 4) * U_.inv() == M_, U_.inv() == Matrix([[1, -1], [2, 1]]) / 3,
+   all(M_**i == Matrix([[1 + 2 * 4**i, 4**i - 1], [2 * 4**i - 2, 4**i + 2]]) / 3 for i in range(1, 7)))
 #NEXT
 print('%d facts, all right' % done)

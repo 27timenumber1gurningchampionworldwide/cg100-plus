@@ -44,7 +44,7 @@ text 190 94 "x > 0, y < 0:  −α" bold blue
 text 324 72 "Re" r grey
 text 180 10 "Im" grey
 ```
-x Typing arctan(y ÷ x) and stopping. It is wrong by π on the left half. **Draw it first.**
+! Typing arctan(y ÷ x) and stopping. It is wrong by π on the left half. **Draw it first.**
 
 ## Worked example
 Write z = −3 + √3 i in modulus-argument form.
