@@ -392,6 +392,99 @@ CAS = 'SHIFT CATALOG SQRT XTT MUL '                     # HOME's search: C A S
 DERIV = 'CATALOG 3 1 XTT SQUARE EXE '                   # Calculus > Derivative
 
 
+# --- Working, line by line: each one worked out again here ------------------------------------------------------------------------------------------
+def linear(t_):
+    """a line of the log as SymPy's: 2D maths written along the line"""
+    t_ = t_.replace('\\x90', 'x').replace('\\xb9', '/').replace('\\xa9', '*').replace('\\x87', '-').replace('\\xe5\\xca', '**-1')
+    t_ = re.sub(r'\\xe5\\xc([0-9])', r'**\1', t_).replace('^', '**')
+    t_ = re.sub(r'\be\*\*', 'exp1**', t_)
+    t_ = re.sub(r'(?<![a-z0-9])(\d+)(?=[a-z(])', r'\1*', t_)
+    t_ = re.sub(r'\)(?=[a-z0-9(])', ')*', t_)
+    t_ = re.sub(r'\b([a-z])([a-z])\b', r'\1*\2', t_)
+    t_ = re.sub(r'\b([a-z])\(', r'\1*(', t_)
+    t_ = re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'Integer(\1)', t_)
+    return eval(t_, {'__builtins__': {}, 'Integer': sp.Integer}, dict(NAMES, exp1=E))
+
+
+def working(line):
+    s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS 2', store(CAS='= letters\n= %s\n' % line))
+    return [l[5:] for l in ''.join(s_).split('\n') if l.startswith('WORK ')]
+
+
+def grid(l): return sp.Matrix([[linear(v) for v in row_.split(',')] for row_ in l[2:-2].split('][')])
+
+
+def rows_wrong(M, lines):
+    """what is wrong in the steps of a row reduction that starts at M; M is as they leave it"""
+    for l in lines:
+        g = re.match(r'(Swap) Row (\d) and Row (\d)$|(Divide|Multiply) Row (\d) by (.*)$|Row (\d) ([+-]) (?:(.*)\\xa9)?Row (\d)$', l)
+        if g and g.group(1): M.row_swap(int(g.group(2)) - 1, int(g.group(3)) - 1)
+        elif g and g.group(4): v = linear(g.group(6)); M[int(g.group(5)) - 1, :] = M[int(g.group(5)) - 1, :] * (1 / v if g.group(4) == 'Divide' else v)
+        elif g: M[int(g.group(7)) - 1, :] = M[int(g.group(7)) - 1, :] + (1 if g.group(8) == '+' else -1) * (linear(g.group(9)) if g.group(9) else 1) * M[int(g.group(10)) - 1, :]
+        elif l.startswith('[['):
+            if grid(l) != M: return 'not the matrix after these steps: ' + l
+        elif l not in ('It is reduced already', 'The identity beside it:', 'The inverse is the right half'): return 'what is ' + l
+    return ''
+
+
+def steps():
+    g = random.Random(7)
+    entry = lambda: g.choice((0, 1, 1, 2, 3, -1, -2, 4, 5, -3, 7, sp.Rational(1, 2), sp.Rational(-2, 3)))
+    def made(r_, c_): return sp.Matrix(r_, c_, lambda i, j: entry())
+    typed = lambda M: '[' + ','.join('[' + ','.join('%s' % v for v in M.row(i)) + ']' for i in range(M.rows)) + ']'
+    def reduced(M):
+        w_ = working('rref(%s)' % typed(M))
+        got = M.copy()
+        return 'rref', M, w_, not w_ and 'none' or rows_wrong(got, w_) or got != M.rref()[0] and 'it ends at %s' % got
+    def inverse(M):
+        w_ = working('inverse(%s)' % typed(M))
+        if not w_: return 'inverse', M, w_, M.det() and 'none'
+        if M.rows == 2:
+            q_ = [grid(l) for l in w_ if l.startswith('[[')]
+            return 'inverse', M, w_, (q_[0] != M.adjugate() or q_[-1] != M.inv() or w_[1] != 'det=' + w_[1][4:] or linear(w_[1][4:]) != M.det() or linear(w_[0][10:]) != M.det()) and 'wrong'
+        got = M.row_join(sp.eye(M.rows))
+        return 'inverse', M, w_, rows_wrong(got, w_) or got != sp.eye(M.rows).row_join(M.inv()) and 'it ends at %s' % got
+    def det(M):
+        w_ = working('det(%s)' % typed(M))
+        if not w_: return 'det', M, w_, 'none'
+        bad_ = [l for l in w_ if l.startswith('det=') and linear(l.split('=')[-1]) != M.det()]
+        if M.rows == 3:
+            for j, l in enumerate(w_[1:4]):
+                sum_, val_ = l.split(': ')[1].split('=')
+                if not l.startswith('Without row 1, column %d: ' % (j + 1)) or linear(sum_) != M.minor(0, j) or linear(val_) != M.minor(0, j): bad_.append(l)
+        return 'det', M, w_, bad_
+    jobs = [(reduced, made(*g.choice(((2, 3), (3, 3), (3, 4), (2, 2), (4, 5), (3, 2))))) for _ in range(26)] + [(reduced, sp.Matrix([[1, 0, 2], [0, 1, 3]])), (reduced, sp.Matrix([[1, 2, 3], [2, 4, 6], [1, 1, 1]]))]
+    jobs += [(inverse, made(n_, n_)) for n_ in (2,) * 8 + (3,) * 8 + (4,) * 3] + [(det, made(n_, n_)) for n_ in (2,) * 6 + (3,) * 8]
+    with ThreadPoolExecutor(6) as pool: res = list(pool.map(lambda j: j[0](j[1]), jobs))
+    for name, M, w_, bad_ in res: check('Working, %s of %s: every step' % (name, M.tolist()), not bad_, '%s %s' % (bad_, w_))
+    t_, s1 = sp.Symbol('t'), sp.Symbol('s')
+    pos = {v: sp.Symbol(str(v), positive=True) for v in (t_, s1, a, b)}
+    lap = lambda f: sp.laplace_transform(sp.sympify(f).subs(pos), pos[t_], pos[s1], noconds=True)
+    def transform(f):
+        w_ = working('laplace(%s,T,S)' % f)
+        if not w_ or w_[0] != 'Each part from the table:': return f, w_, 'none'
+        F, G, all_ = None, None, []
+        for l in w_[1:]:
+            if ' gives ' in l:
+                if G is not None: all_.append(G)
+                F, G = [linear(v) for v in l.split(' gives ')]
+            elif l.startswith('With '):
+                p_, z_, G = re.match(r'With (.*), (.*) for s: (.*)$', l).groups()
+                p_, z_, G, was = linear(p_), linear(z_), linear(G), G and F
+                F = p_ * F
+                if not equal(p_, sp.exp((s1 - z_) * t_)): return f, w_, l
+            elif l.startswith('Times '): F, G = F * linear(l[6:]), G * linear(l[6:])
+            elif l in ('Added:', 'So:'): all_.append(G); G = None; continue
+            elif G is None: return f, w_, not equal(linear(l), sum(all_), lo=5, hi=9) and l
+            if not equal(lap(F), G.subs(pos), lo=5, hi=9): return f, w_, l
+        return f, w_, False
+    with ThreadPoolExecutor(6) as pool:
+        res = list(pool.map(transform, ['T^2', '5', 'T', 'exp(-T)', 'exp(3T)', 'sin(2T)', 'cos(T)', 'sin(A*T)', 'cos(B*T)*exp(-T)', '3T^2-2exp(-3T)*cos(2T)+5', 'T^4/8', 'exp(A*T)*T^3/2', '2sinh(3T)-cosh(T)',
+            'A*T+B', 'exp(-2T)*sin(5T)', '1-exp(-T/2)', '-T*exp(-A*T)', '4T^3-6T+1', 'exp(T)+exp(-T)', '7sin(T/3)']))
+    for f, w_, bad_ in res: check('Working, laplace of %s: every line' % f, not bad_, '%s %s' % (bad_, w_))
+    for f in ('laplace(T*sin(T),T,S)', 'laplace(sqrt(T),T,S)', 'det([[A,2],[3,4]])', 'rref([[A,1],[1,1]])', 'eigenvalues([[2,1],[1,2]])'): check('no Working for %s rather than a wrong one' % f, not working(f))
+
+
 def screens():
     d_ = store()
     s_, _ = keys(CAS, d_)
@@ -435,6 +528,16 @@ def screens():
     one = store(CAS='= letters\n= integrate(x*exp(x),x)\n')
     s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS DOWN OK', one)
     check('TOOLS: Show Working', 'Working' in s_[-1] and len(re.findall('^MATH', s_[-1], re.M)) >= 2, s_[-1])
+    # between a page and Calculate, both ways; a graph; a matrix
+    s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS 3 OK HOME 1 SHIFT DOT PLUS 1 EXE', store(CAS='= letters\n= integrate(x*exp(x),x)\n'))
+    check('Copy Answer, SHIFT . in Calculate: the sum goes on there', re.search(r'^MATH 3\d\d \d+ 0$', s_[-1], re.M) and re.search(r'^MATH -?\d+ \d+ \(.*1\).*\+1$', s_[-1], re.M), s_[-1])
+    d_ = store(CAS='= letters\n= A^2-B^2\n')
+    s_, _ = keys('1 1 XTT SQUARE PLUS 3 XTT EXE TOOLS 9 2 HOME ' + CAS + 'OK DOWN OK', d_)
+    check('Copy to Document, from Calculate to the page', (text_of(d_) or '').startswith('= letters\n= A^2-B^2\n= ') and len(text_of(d_).split('\n')) == 4, (text_of(d_), s_[-1]))
+    s_, _ = keys(CAS + 'OK DOWN OK', store(CAS='= letters\n= A=2\n= graph A*x^2-3, 2x from -5 to 5\n'))
+    check('a graph on the page, with a letter that has a value', 'Graph' in s_[-1] and 'no value' not in s_[-1], s_[-1])
+    s_, _ = keys(CAS + 'OK DOWN OK', store(CAS='= letters\n= graph B*x^2 from -5 to 5\n'))
+    check('... one without a value: says which letter', 'b has no value here' in s_[-1], s_[-1])
     off, on = keys('LEFT', store())[1], keys('LEFT', store(), SIM_CASHOME='1')[1]
     check('the icon off: HOME is as it was; on: it has one more', off != on)
     s_, _ = keys('LEFT LEFT OK', store(), SIM_CASHOME='1')
@@ -446,6 +549,7 @@ if __name__ == '__main__':
     sums()
     menus()
     pages()
+    steps()
     screens()
     shutil.rmtree(TMP, ignore_errors=True)
     print('passed %d of %d' % (passed, total))

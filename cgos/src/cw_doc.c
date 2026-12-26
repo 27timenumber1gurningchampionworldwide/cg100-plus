@@ -100,7 +100,7 @@ bool cwd_working(expr_t const *e, int letter, uint8_t const *as)
     told(as);
     wx a = line_of(e, letter, why);
     bool ok = false;
-    if(a) { cw_work(a, e, &r); cw_leave(); ok = !r.err && cw_working(a, r.val); }
+    if(a) { cw_work(a, e, &r); cw_leave(); ok = !r.err && (cw_working(a, r.val) || cw_steps(a, r.val)); }
     cw_close();
     return ok;
 }

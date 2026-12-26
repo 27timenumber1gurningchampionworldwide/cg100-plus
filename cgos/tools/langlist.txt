@@ -301,7 +301,7 @@ Working	wraps	296	cas_tools.c:3915	The probabilities do not add to 1:
 Working	wraps	157	cas_tools.c:3964	The total is not 1:
 Working	wraps	160	cas_tools.c:3979	Median: F(m)=1/2:
 Working	wraps	215	cas_tools.c:4029	Expand along the top row
-Working	wraps	40	cas_tools.c:4031 cas_tools.c:4054 x_eqx.c:4988	det=
+Working	wraps	40	cas_tools.c:4031 cas_tools.c:4054 cw_steps.c:185 +3	det=
 Working	wraps	294	cas_tools.c:4038	Singular (no inverse) when det=0:
 Working	wraps	239	cas_tools.c:4039	Otherwise it has an inverse
 Working	wraps	238	cas_tools.c:4043 cas_tools.c:4055	det=0: singular, no inverse
@@ -606,9 +606,9 @@ Working	wraps	259	cw_run.c:1942 cw_run.c:2033	For most values of the letters
 Working	wraps	299	cw_run.c:2142	Prime by a test that is almost sure
 Working	wraps	263	cw_run.c:2245	No factors with whole numbers
 Working	wraps	304	cw_run.c:2314	Angles in radians. In degrees: 30\x8c
-Working	wraps	175	doc.c:739 doc.c:1587	The document is full
-Working	wraps	144	doc.c:739 doc.c:773 doc.c:1587 +2	(64 KB at most).
-Working	wraps	173	doc.c:819 doc.c:1086 doc.c:1554 +1	This line is too long
+Working	wraps	175	doc.c:739 doc.c:1589	The document is full
+Working	wraps	144	doc.c:739 doc.c:773 doc.c:1589 +2	(64 KB at most).
+Working	wraps	173	doc.c:819 doc.c:1086 doc.c:1556 +1	This line is too long
 Working	wraps	260	doc.c:858	Assume needs a line of its own
 Working	wraps	153	doc.c:977	No headings here:
 Working	wraps	222	doc.c:977	a line that starts with #.
@@ -1411,12 +1411,11 @@ help	wraps	51	doc.c:594	solve
 help	wraps	66	doc.c:594	assume 
 help	wraps	54	doc.c:594	graph 
 help	wraps	51	doc.c:595	table 
-help	wraps	36	doc.c:602 doc_calc.c:194	 for 
 help	wraps	48	doc.c:605 doc_calc.c:183	 from 
 help	wraps	48	doc.c:606 doc_calc.c:186	 step 
-help	wraps	4336	doc.c:1463	# Motion: suvat\nA car speeds up steadily on a straight road.\nPress left and right on a slider to change it.\n= U = 5 from 0 to 30 step 1\n= A = 2 from -5 to 5 step 0.5\n= T = 4 from 0 to 20 step 1\n## Final speed\n= V = U + A*T\n## Distance\n= S = U*T + 1/2*A*T^2\nCheck: $v^2 = u^2 + 2as$ gives the same speed.\n= V^2 = U^2 + 2*A*S\n## Speed against time\nThe area under the line is the distance.\n= graph U + A*x from 0 to 20\n## When has it gone 100 m?\n= solve 100 = U*z + 1/2*A*z^2 for z from 0 to 1000\n
-help	wraps	6090	doc.c:1481	# Hypothesis test: binomial\nA coin lands on heads 15 times in 20 throws. Is it biased towards heads? Test at the 5%svel.\n## 1. What is known\nThrows, chance of heads, heads seen, level:\n= N = 20\n= P = 0.5\n= x = 15\n= S = 0.05\n## 2. Hypotheses\nLet p be the probability of heads.\n**H0:** p = 0.5\n**H1:** p > 0.5 (one tail)\n## 3. The probability\nIf H0 is true, the number of heads X is B(n, p). At least x heads is 1 - P(X <= x-1):\n= Q = 1 - BinomialCD(x-1,N,P) to 3 sf\n## 4. Compare and conclude\n= if Q < S: Reject H0. There is enough evidence at this level that the coin is biased towards heads. | Do not reject H0. There is not enough evidence at this level that the coin is biased towards heads.\n
-help	wraps	4608	doc.c:1499	# Titration\n25.0 cm^3 of sodium hydroxide is neutralised by sulfuric acid.\nH2SO4 + 2NaOH: 1 mole of acid needs 2 moles of alkali.\n## 1. Titres (cm^3)\nWrite in your own concordant results.\n= A = 23.45\n= B = 23.55\nMean titre:\n= T = (A+B)/2 to 2 dp\n## 2. Moles of acid\nIts concentration (mol/dm^3), then times the volume in dm^3:\n= C = 0.1\n= N = C*T/1000 to 3 sf\n## 3. Moles of alkali\nTwice as many:\n= M = 2*N to 3 sf\n## 4. Concentration of alkali\nMoles / volume in dm^3, in mol/dm^3:\n= V = 25\n= K = M/(V/1000) to 3 sf\n
+help	wraps	4336	doc.c:1465	# Motion: suvat\nA car speeds up steadily on a straight road.\nPress left and right on a slider to change it.\n= U = 5 from 0 to 30 step 1\n= A = 2 from -5 to 5 step 0.5\n= T = 4 from 0 to 20 step 1\n## Final speed\n= V = U + A*T\n## Distance\n= S = U*T + 1/2*A*T^2\nCheck: $v^2 = u^2 + 2as$ gives the same speed.\n= V^2 = U^2 + 2*A*S\n## Speed against time\nThe area under the line is the distance.\n= graph U + A*x from 0 to 20\n## When has it gone 100 m?\n= solve 100 = U*z + 1/2*A*z^2 for z from 0 to 1000\n
+help	wraps	6090	doc.c:1483	# Hypothesis test: binomial\nA coin lands on heads 15 times in 20 throws. Is it biased towards heads? Test at the 5%svel.\n## 1. What is known\nThrows, chance of heads, heads seen, level:\n= N = 20\n= P = 0.5\n= x = 15\n= S = 0.05\n## 2. Hypotheses\nLet p be the probability of heads.\n**H0:** p = 0.5\n**H1:** p > 0.5 (one tail)\n## 3. The probability\nIf H0 is true, the number of heads X is B(n, p). At least x heads is 1 - P(X <= x-1):\n= Q = 1 - BinomialCD(x-1,N,P) to 3 sf\n## 4. Compare and conclude\n= if Q < S: Reject H0. There is enough evidence at this level that the coin is biased towards heads. | Do not reject H0. There is not enough evidence at this level that the coin is biased towards heads.\n
+help	wraps	4608	doc.c:1501	# Titration\n25.0 cm^3 of sodium hydroxide is neutralised by sulfuric acid.\nH2SO4 + 2NaOH: 1 mole of acid needs 2 moles of alkali.\n## 1. Titres (cm^3)\nWrite in your own concordant results.\n= A = 23.45\n= B = 23.55\nMean titre:\n= T = (A+B)/2 to 2 dp\n## 2. Moles of acid\nIts concentration (mol/dm^3), then times the volume in dm^3:\n= C = 0.1\n= N = C*T/1000 to 3 sf\n## 3. Moles of alkali\nTwice as many:\n= M = 2*N to 3 sf\n## 4. Concentration of alkali\nMoles / volume in dm^3, in mol/dm^3:\n= V = 25\n= K = M/(V/1000) to 3 sf\n
 help	wraps	155	fin_work.c:98	k=%s times a year
 help	wraps	370	fin_work.c:99	Interest once a year? Set P/Y and C/Y to 1.
 help	wraps	216	fin_work.c:124	%s[%s|%s] payments=%s
@@ -2786,12 +2785,12 @@ message	wraps	221	cudb.c:1622	(40 characters at most).
 message	wraps	208	cudb.c:1623	Can't open: its name has
 message	wraps	256	cudb.c:1623	letters the calculator lacks.
 message	wraps	218	cudb.c:1623	Rename it on a computer.
-message	wraps	200	cw_doc.c:167 doc.c:1537 doc.c:1606	Not saved: storage full
+message	wraps	200	cw_doc.c:167 doc.c:1539 doc.c:1608	Not saved: storage full
 message	wraps	136	doc.c:773	Too long to edit
 message	wraps	168	doc.c:776 textedit.c:666	Can't read this file
-message	wraps	200	doc.c:1201	No Working for this one
-message	wraps	223	doc.c:1534 doc.c:1581	There is one of that name:
-message	wraps	144	doc.c:1534 doc.c:1581	choose another.
+message	wraps	200	doc.c:1202	No Working for this one
+message	wraps	223	doc.c:1536 doc.c:1583	There is one of that name:
+message	wraps	144	doc.c:1536 doc.c:1583	choose another.
 message	wraps	270	explorer.c:378	Can't open: its name is too long
 message	wraps	250	explorer.c:378	or has letters the calculator
 message	wraps	281	explorer.c:378	lacks. Rename it on a computer.
@@ -2899,9 +2898,9 @@ message	wraps	126	x_statnotes.c:721	Too few values
 message	wraps	198	x_statnotes.c:944	Type the stratum sizes
 message	wraps	146	x_statnotes.c:944	in this list first
 popup title	300	105	cudb.c:1125 cudb.c:1304	Send to List
-popup title	300	79	doc.c:979 doc.c:1247	Headings
+popup title	300	79	doc.c:979 doc.c:1249	Headings
 popup title	300	48	doc.c:1034	Links
-popup title	300	61	doc.c:1100 doc.c:1247 fin.c:896 +8	Answer
+popup title	300	61	doc.c:1100 doc.c:1249 fin.c:896 +8	Answer
 popup title	300	66	doc.c:1159 doc.c:1172 doc.c:1178	Picture
 popup title	300	71	explorer.c:437 explorer.c:615	New File
 popup title	300	202	g3d_graph.c:900	\xe6\x9e > Draw Cross Section
@@ -3425,7 +3424,7 @@ row	250	308	calc.c:2642	A number here has over 2700 digits
 row	250	194	calc.c:2643	Ans is 10^100 or more
 row	250	165	calc.c:2663	The line is too long
 row	250	310	calc.c:2665	A \xa910 exponent has at most 2 digits
-row	250	115	calc.c:3292 calc.c:3451 doc.c:1247 +8	Show Working
+row	250	115	calc.c:3292 calc.c:3451 doc.c:1249 +8	Show Working
 row	250	179	calc.c:3296 x_eqx.c:6125	Integration Methods
 row	250	99	calc.c:3296 x_eqx.c:6125	Expansions
 row	250	143	calc.c:3296 catalog.c:1367 onboard.c:180 +2	Solve a Question
@@ -3433,7 +3432,7 @@ row	250	55	calc.c:3297 x_eqx.c:355 x_eqx.c:355	R Form
 row	250	85	calc.c:3297 catalog.c:1867 catalog.c:1870 +6	Show That
 row	250	131	calc.c:3297 x_eqx.c:366 x_eqx.c:6149	Complex Series
 row	250	108	calc.c:3297 home.c:579 sysapp.c:1146	CG100+ Help
-row	250	149	calc.c:3298 doc.c:1569	Copy to Document
+row	250	149	calc.c:3298 doc.c:1571	Copy to Document
 row	250	125	calc.c:3482 sci_gcse_num.inc:2510	Standard Form
 row	250	144	calc.c:3482	Ordinary Number
 row	250	161	capture.c:104	Capt\\Capt%d.bmp
@@ -5188,7 +5187,7 @@ row	250	408	cs_net.c:164	Each letter goes on %d; past Z it goes on from A
 row	250	386	cs_net.c:165	In code: ((code - 65 - key + 26) MOD 26) + 65
 row	250	344	cs_net.c:165	In code: ((code - 65 + key) MOD 26) + 65
 row	250	61	cs_net.c:169	Text Is
-row	250	67	cs_net.c:169 cs_net.c:169 doc.c:1232 +5	Letters
+row	250	67	cs_net.c:169 cs_net.c:169 doc.c:1234 +5	Letters
 row	250	57	cs_net.c:169 cs_net.c:169 cs_prog.c:154 +3	Binary
 row	250	37	cs_net.c:169	Key:
 row	250	52	cs_net.c:169	Key Is
@@ -5452,7 +5451,7 @@ row	250	145	cudb.c:450	No file has this.
 row	250	338	cudb.c:451	PDFs and pictures: only by their title.
 row	250	269	cudb.c:465	[.]: a space between two words
 row	250	80	cudb.c:511 cudb.c:1571	Add files
-row	250	117	cudb.c:512 doc.c:1545 doc.c:1559	New Document
+row	250	117	cudb.c:512 doc.c:1547 doc.c:1561	New Document
 row	250	81	cudb.c:673	[OK]:Next
 row	250	82	cudb.c:692 textedit.c:538	Find Next
 row	250	120	cudb.c:692	Find Previous
@@ -5498,7 +5497,7 @@ row	250	261	cw_doc.c:38 cw_doc.c:65	The answer has too many parts
 row	250	284	cw_doc.c:38	Stopped after a minute: too hard
 row	250	139	cw_doc.c:39 cw_run.c:762 cw_run.c:988 +21	No answer found
 row	250	518	cw_doc.c:122	 desolve laplace ilaplace fourier ifourier ztrans invztrans 
-row	250	78	cw_doc.c:160 doc.c:1236 doc.c:1544 +1	= letters
+row	250	78	cw_doc.c:160 doc.c:1238 doc.c:1546 +1	= letters
 row	250	104	cw_doc.c:164 cw_doc.c:196	\\CAS %d.md
 row	250	74	cw_doc.c:164 cw_doc.c:196	\\CAS.md
 row	250	120	cw_doc.c:177	CAS %d.md%s
@@ -5735,6 +5734,24 @@ row	250	349	cw_run.c:2376	 grad divergence curl laplacian hessian
 row	250	165	cw_run.c:2387	giac left it as it is
 row	250	247	cw_run.c:2408	A word can't be used in a sum
 row	250	73	cw_run.c:2428	Assumed
+row	250	210	cw_steps.c:146	Swap Row %d and Row %d
+row	250	152	cw_steps.c:154	Divide Row %d by 
+row	250	169	cw_steps.c:154	Multiply Row %d by 
+row	250	95	cw_steps.c:163	Row %d %s 
+row	250	62	cw_steps.c:167 sci_gcse_stat.inc:1678 sci_gcse_stat.inc:1698 +2	Row %d
+row	250	102	cw_steps.c:183	det=ad-bc=
+row	250	249	cw_steps.c:192	Along the top row, signs + - +
+row	250	229	cw_steps.c:198	Without row 1, column %d: 
+row	250	218	cw_steps.c:270	Each part from the table:
+row	250	56	cw_steps.c:294 cw_steps.c:299	 gives 
+row	250	43	cw_steps.c:298	With 
+row	250	36	cw_steps.c:298 doc.c:602 doc_calc.c:194	 for 
+row	250	60	cw_steps.c:311	Added:
+row	250	185	cw_steps.c:335	It is reduced already
+row	250	356	cw_steps.c:348	Swap a and d, change the signs of b and c:
+row	250	126	cw_steps.c:352	Divide by det, 
+row	250	201	cw_steps.c:360	The identity beside it:
+row	250	246	cw_steps.c:363	The inverse is the right half
 row	250	39	cw_tree.c:1239	Zeta
 row	250	83	cw_tree.c:1248 cw_tree.c:1260	LambertW
 row	250	85	dblearn.c:464	Same, 0<2
@@ -6443,27 +6460,27 @@ row	250	97	doc.c:1185	= solve x=0
 row	250	187	doc.c:1186	= graph x from -5 to 5
 row	250	234	doc.c:1187	= table x from 0 to 5 step 1
 row	250	144	doc.c:1188	= if 1=1: Yes | No
-row	250	60	doc.c:1211 doc.c:1605	Copied
-row	250	82	doc.c:1218	= radians
-row	250	84	doc.c:1218	= degrees
-row	250	158	doc.c:1231	Stand for numbers
-row	250	157	doc.c:1231	Stay letters (CAS)
-row	250	145	doc.c:1242	Delete this line?
-row	250	106	doc.c:1247	Copy Answer
-row	250	121	doc.c:1247	From, To, Step
-row	250	105	doc.c:1247	Edit as Text
-row	250	84	doc.c:1247	Move Line
-row	250	41	doc.c:1247 geom_box.inc:377 textedit.c:537	Undo
-row	250	55	doc.c:1257	Slider
-row	250	65	doc.c:1401	Go back
-row	250	50	doc.c:1401	Leave
-row	250	212	doc.c:1403	Not saved: storage full.
-row	250	193	doc.c:1403	Leave without saving?
-row	250	47	doc.c:1542	Blank
-row	250	140	doc.c:1542	Example: Motion
-row	250	222	doc.c:1542	Example: Hypothesis Test
-row	250	164	doc.c:1542	Example: Titration
-row	250	74	doc.c:1542	CAS Page
+row	250	60	doc.c:1213 doc.c:1607	Copied
+row	250	82	doc.c:1220	= radians
+row	250	84	doc.c:1220	= degrees
+row	250	158	doc.c:1233	Stand for numbers
+row	250	157	doc.c:1233	Stay letters (CAS)
+row	250	145	doc.c:1244	Delete this line?
+row	250	106	doc.c:1249	Copy Answer
+row	250	121	doc.c:1249	From, To, Step
+row	250	105	doc.c:1249	Edit as Text
+row	250	84	doc.c:1249	Move Line
+row	250	41	doc.c:1249 geom_box.inc:377 textedit.c:537	Undo
+row	250	55	doc.c:1259	Slider
+row	250	65	doc.c:1403	Go back
+row	250	50	doc.c:1403	Leave
+row	250	212	doc.c:1405	Not saved: storage full.
+row	250	193	doc.c:1405	Leave without saving?
+row	250	47	doc.c:1544	Blank
+row	250	140	doc.c:1544	Example: Motion
+row	250	222	doc.c:1544	Example: Hypothesis Test
+row	250	164	doc.c:1544	Example: Titration
+row	250	74	doc.c:1544	CAS Page
 row	250	168	doc_calc.c:158 doc_calc.c:517	Nothing to work out
 row	250	372	doc_calc.c:171	After if: a comparison, a colon, what to say
 row	250	293	doc_calc.c:187	After from: a number, to, a number
@@ -11602,7 +11619,6 @@ row	250	266	sci_gcse_stat.inc:1652	They add up to more than 360 \x9c
 row	250	277	sci_gcse_stat.inc:1655	The rest: 360-%[a]=%[360-a] \x9c
 row	250	283	sci_gcse_stat.inc:1660	Row 1 must have the bigger angle
 row	250	206	sci_gcse_stat.inc:1667	Total=%[s], each angle=
-row	250	62	sci_gcse_stat.inc:1678 sci_gcse_stat.inc:1698 stattests.c:1070 +1	Row %d
 row	250	507	sci_gcse_stat.inc:1681	Percentages: for the numbers type the total or one of them
 row	250	288	sci_gcse_stat.inc:1684	Type the total, or a row with both
 row	250	240	sci_gcse_stat.inc:1689	The rest: %[h]-%[s]=%[h-s]

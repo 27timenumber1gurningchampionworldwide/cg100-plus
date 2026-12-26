@@ -101,6 +101,7 @@ void cw_work(wx line, expr_t const *typed, cw_out_t *r);     /* between work_beg
 wx cw_decimal(wx a);                                        /* 10 figures; 0: none */
 /* CG100+'s own Working for a line with that answer, if it does the same sum: cas_work_rows (cas.h) holds it. */
 bool cw_working(wx line, wx val);
+bool cw_steps(wx line, wx val);             /* cw_steps.c: the same for what Calculate has no Working for: row reduction, det, inverse, laplace */
 
 /*--- what is assumed (the page keeps it, casapp.h) ---*/
 enum { AS_NONE, AS_POS, AS_NEG, AS_NONNEG, AS_WHOLE, AS_COUNT };

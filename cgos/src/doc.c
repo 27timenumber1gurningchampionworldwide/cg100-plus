@@ -1196,10 +1196,12 @@ static void show_work(void)
 {
     work_begin();
     bool ok = dc_working(&D, cur);
-    int how = work_end();
+    int how = work_end(), angle_ = ev_angle;
+    ev_angle = D.rad ? ANGLE_RAD : ANGLE_DEG;           /* (the bar over the Working says the page's) */
     if(how) work_break(how, draw);
     else if(!ok) popup_message("No Working for this one", NULL, draw);
     else working_view(D.ln[cur].l->e, cas_work_rows, cas_work_nrows);
+    ev_angle = angle_;
     for(int i = 0; cas_work_rows && i < cas_work_nrows; i++) m2_free(cas_work_rows[i]);
     free(cas_work_rows);
     cas_work_rows = NULL;
