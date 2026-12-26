@@ -5731,6 +5731,7 @@ static bool result_screen(void)
     }
 }
 
+static expr_t const *fill_first;        /* V210FIND: what the first field of a question starts with: the cursor is on the second */
 static void enter_form(int w)
 {
     which = w;
@@ -5746,6 +5747,7 @@ static void enter_form(int w)
     err_behind = NULL;
     while(!selectable(line)) line++;
     if(w == X_DTABLE) line = tcol = t_top = 0;
+    if(w == X_SOLVE && fill_first) line = 1;
 }
 
 /* HOMES3: F_CHOICE: its options in a list */
@@ -6058,7 +6060,6 @@ bool xq_lines_form(void)                /* NOV2FIX3: from search (closest, midpo
     return home;
 }
 
-static expr_t const *fill_first;        /* what the first field of a question starts with */
 bool xq_trig_with(expr_t const *e)      /* V210FIND: from Calculate's TOOLS: this equation, From and To still to type */
 {
     LATE(solve);

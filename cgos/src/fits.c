@@ -334,8 +334,8 @@ static bool share_root(double const *a, int na, double const *b, int nb)
     }
     return false;
 }
-/* the bottom comes apart into two different factors at least */
-static bool splits(double const *c, int n)
+/* the bottom comes apart into two different factors at least, or it is (x - a)^n under more than a number: (4x+3)/(x-1)^2 */
+static bool splits(double const *c, int n, int top)
 {
     double w[MAXD + 1], x, y;
     if(n < 2 || !whole(c, n, w) || !ratio_root(w, n, &x)) return false;
@@ -346,7 +346,7 @@ static bool splits(double const *c, int n)
     for(int i = 0; i < 5 && n >= 1 && fabs(y - x) < 1e-9; i++) {
         for(int k = n - 1; k >= 0; k--) w[k] += w[k + 1] * y;
         for(int k = 0; k < n; k++) w[k] = w[k + 1];
-        if(!--n) return false;                          /* (x - a)^n */
+        if(!--n) return top > 0;                        /* (x - a)^n */
         if(!ratio_root(w, n, &y)) return true;
     }
     return true;
@@ -395,7 +395,7 @@ static void function_rows(shape_t const *a, bool eq)
         bool const share = ratio && a->terms == 1 && share_root(a->n, a->nd, a->d, a->dd);
         bool const never0 = share || (ratio && never_zero(a->n, a->nd));
         if(share || (ratio && a->terms > 1 && parts > 1)) row(FIT_SIMPL);
-        else if(ratio && a->terms == 1 && splits(a->d, a->dd)) row(FIT_PARTF);
+        else if(ratio && a->terms == 1 && splits(a->d, a->dd, a->nd)) row(FIT_PARTF);
         if((a->is & BINOM) && letter == 'x') row(FIT_BINOM);
         if(a->wave == 3) row(FIT_RFORM);
         if(a->logs >= 2 && a->logs == a->terms) row(FIT_LOGS);

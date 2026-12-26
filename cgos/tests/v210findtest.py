@@ -99,6 +99,8 @@ ROWS = [
     ("x²-4x+1=0", 'So Cs Dr'),
     ("x^3>=8", 'So Dr'),
     ("(x-1)(x+3)=0", 'So Ex Dr'),
+    ('/4x+3_(x-1)²>', 'Pf S0 Di In Dr'),
+    ('/3_(x-1)²>', 'Di In Dr'),
     ("sx)=0.5", 'So Tr Dr'),
     ("2cx)²=1", 'So Tr Dr'),
     ("sθ)=0.5", 'So Tr Dr'),
@@ -250,6 +252,8 @@ if __name__ == '__main__':
         # another line half typed stays when a row of an answer above is run
         t = play1('360;12+|#;~')
         check('the line half typed is still there', '12+' in t, t)
+        t = play1('9sx)²+s2x)=8#_;0;2{SHIFT 7};;;')
+        check('Trig Equation from TOOLS: the cursor is on From, the range typed at once', any('1.107148718' in x for x in t), t)
         # Draw: into Graph&Table, alone switched on, the same row the second time, a curve that is seen
         t = play1(Q + '#____;{PREVTAB}')
         check('Draw: the function is in the list', 'x²-5x+6' in t, t)
