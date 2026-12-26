@@ -1199,6 +1199,7 @@
 (for df)	(per df)
 (for d²y/dx²)	(per d²y/dx²)
 (for gravity too)	(anche per la gravità)
+(for its Mr)	(per il suo Mr)
 (for molecular)	(per la molecolare)
 (for partial ones)	(per le parziali)
 (for the % error)	(per l'errore %)
@@ -6892,7 +6893,9 @@ Fill in the percentage of each row	Inserire la percentuale di ogni riga
 Fill in the point's x or y	Inserire x o y del punto
 Fill in the points given	Inserire i punti dati
 Fill in the power outside	Inserire la potenza esterna
+Fill in the precise Ar of each element	Inserire l'Ar preciso di ogni elemento
 Fill in the precise Mr and the Ar of H and C	Inserire il Mr preciso e l'Ar di H e C
+Fill in the precise Mr or a formula, not both	Inserire il Mr preciso o una formula, non entrambi
 Fill in the price and for how many	Inserire il prezzo e per quanti
 Fill in the prime's powers	Inserire le potenze del primo
 Fill in the probabilities the\nquestion gives; the rest are\nfound	Inserire le probabilità date dal\nquesito; le altre vengono\ntrovate
@@ -7100,6 +7103,7 @@ Find: with a letter left, its\ngreatest and least values	Trova: se resta una let
 Find: ≤ at most, < fewer than,\n≥ at least, > more than	Trova: ≤ al massimo, < meno di,\n≥ almeno, > più di
 Finding Commands	Trovare i comandi
 Finds every formula of C, H, N and O with this Mr	Trova ogni formula di C, H, N e O con questo Mr
+Finds every formula of C, H, N and O with this Mr, or the Mr of a formula	Trova ogni formula di C, H, N e O con questo Mr, o il Mr di una formula
 Fine-structure constant	Costante di struttura fine
 Finish	Arrivo
 Finish: one of the nodes	Arrivo: uno dei nodi
@@ -8097,6 +8101,7 @@ H: more than the start's height	H: più dell'altezza iniziale
 H: the greatest height	H: l'altezza massima
 H: the ones in the percentage	H: quelli della percentuale
 H=%s m above where it lands	H=%s m sopra l'arrivo
+H=%s here: type the question's Ar	Qui H=%s: usare l'Ar del quesito
 H=value or the printed form	H=valore o la forma data
 HA in the buffer	HA nel tampone
 HA left=%s-%s=%s mol, A⁻=%s mol	HA rimasto=%s-%s=%s mol, A⁻=%s mol
@@ -9476,7 +9481,7 @@ Known x	x noto
 Known x, its probability: to\nfind an empty mean or SD	x noto, la sua probabilità: per\ntrovare la media o la dev. standard\nvuota
 Known: finds t (or a letter, at\nthe time above) from this	Noto: trova t (o una lettera, al tempo\nsopra) da questo
 Kp needs an amount at equilibrium of each	Kp richiede la quantità di ognuno all'equilibrio
-Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, con p=frazione molare×P
+Kp=%s, with p=mole fraction×P	Kp=%s, con p=frazione molare×P
 Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: archi dal %s in poi, escludendo quello che fa un ciclo
 Kruskal: shortest first	Kruskal: prima il più breve
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw è 1.00×10⁻¹⁴ a 25 °C: scrivere quella del quesito se la dà
@@ -9744,6 +9749,7 @@ Let u = e④x③, multiply up: ⑥0 = 0	Sia u = e④x③, moltiplicare: ⑥0 = 0
 Let u = ⑥0	Sia u = ⑥0
 Let v = the value of the game, and	Sia v = il valore del gioco, e
 Let x be the change in concentration (%s)	Sia x la variazione di concentrazione (%s)
+Let x be the change in pressure (%s)	Sia x la variazione di pressione (%s)
 Let y=(x+%s)÷2, halfway from x to %s.	Sia y=(x+%s)÷2, a metà strada da x a %s.
 Let y=f(x), make x the subject, swap	Porre y=f(x), ricavare x, scambiare
 Letter Sequence	Successione: let.
@@ -10603,6 +10609,7 @@ More than n tries	Più di n prove
 More than one case (this OR that)? Work out each case, then add them	Più di un caso (questo O quello)? Calcolare ogni caso, poi sommare
 More than one change: Repeated % Change	Più di una variazione: Variazioni % ripetute
 More than one end	Più di una fine
+More than one fits: the closest is first	Va bene più di una: prima la più vicina
 More than one is unknown	Più di uno è incognito
 More than one letter	Più di una lettera
 More than one start	Più di un inizio
@@ -11545,6 +11552,7 @@ Not in the domain: x	Non è nel dominio: x
 Not in the histogram	Fuori dall'istogramma
 Not in the list	Non è nella lista
 Not in this table	Non in questa tabella
+Not in this tool	Non in questo strumento
 Not independent	Non indipendenti
 Not independent with these values	Non indipendenti con questi valori
 Not installed	Non installato
@@ -12085,6 +12093,7 @@ Only B	Solo B
 Only C	Solo C
 Only C, H and O. Anything else: Empirical Formula with the masses	Solo C, H e O. Altro: Formula empirica con le masse
 Only C, H, N and O are tried; check the Ar used	Si provano solo C, H, N e O; controllare gli Ar usati
+Only C, H, N and O tried: not S, Cl, Br, F	Si provano solo C, H, N, O: non S, Cl, Br, F
 Only Q	Solo Q
 Only [A] changes, order %d. The rate is %s× the old one	Cambia solo [A], ordine %d. La velocità è %s× quella vecchia
 Only a gas has a volume here	Solo un gas ha un volume qui
@@ -12095,6 +12104,7 @@ Only a small sample of %1: hard to reach a conclusion	Solo un piccolo campione d
 Only a statistical test (a t-test) can show whether it is significant	Solo un test statistico (un test t) può mostrare se è significativa
 Only an estimate: all %s in %s could be on one side of %s	Solo una stima: tutti i %s in %s potrebbero essere da un lato di %s
 Only brackets, powers and + - ×	Solo parentesi, potenze e + - ×
+Only C, H, N and O have a precise Ar here	Solo C, H, N e O hanno qui un Ar preciso
 Only digits here	Solo cifre qui
 Only for a hydrocarbon burned completely	Solo per un idrocarburo bruciato completamente
 Only for one known integral:\nleave b= empty	Solo per un integrale noto:\nlasciare b= vuoto
@@ -12133,6 +12143,8 @@ Only powers of x	Solo potenze di x
 Only powers of x and numbers	Solo potenze di x e numeri
 Only powers with whole numbers	Solo potenze con numeri interi
 Only real root	Unica radice reale
+Only solids on one side: Number 0 for them	Solo solidi da un lato: Numero 0 per loro
+Only solids there? Number 0 for them	Solo solidi lì? Numero 0 per loro
 Only that coordinate changes sign	Solo quella coordinata cambia segno
 Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Solo che i valori sono indipendenti. Usa i segni, non l'ampiezza degli scarti, quindi è meno potente di un test di Wilcoxon
 Only the %s parts change:	Cambiano solo le parti %s:
@@ -12204,6 +12216,7 @@ Opposite, parallelogram	Opposti, parallelogramma
 Optimal now: P = %s	Ottimo ora: P = %s
 Optimal: P = %s	Ottimo: P = %s
 Optimal: v = %s	Ottimo: v = %s
+or a formula	o una formula
 Or another letter with its own\ndimensions in M, L, T: I=ML²	O un'altra lettera con le proprie\ndimensioni in M, L, T: I=ML²
 Or how high the peg is	O a che altezza è il piolo
 Or in x: 	Oppure in x: 
@@ -12214,6 +12227,7 @@ Or its probability	O la sua probabilità
 Or its radius	O il suo raggio
 Or n large, so \xc2 is approximately Normal (Central Limit Theorem)	O n grande, quindi \xc2 è circa normale (teorema del limite centrale)
 Or put x = ⑥0: ⑥1	Oppure mettere x = ⑥0: ⑥1
+or symbol or formula	o simbolo o formula
 Or the angles with the axes, in\ndegrees: two of them give the\nthird	O gli angoli con gli assi, in\ngradi: due di essi danno il\nterzo
 or the closest	o i più vicini
 Or the objective line %s = k, moved %s without turning: the last point of the region it touches	O la retta obiettivo %s = k, spostata %s senza ruotare: l'ultimo punto della regione che tocca
@@ -22023,6 +22037,7 @@ type a word	scrivere una parola
 type error	tipo di errore
 type i	tipo i
 type ii	tipo ii
+Type it as C3H6O2	Scriverla come C3H6O2
 Type it with the ion: SO4^2-	Scriverla con lo ione: SO4^2-
 Type it, as Fe^3+, or fill in Oxidation number	Scriverla, come Fe^3+, o inserire N. di ossidazione
 type its words	scrivere le sue parole

@@ -444,6 +444,48 @@ CASES = [
  ('Rate Equation', 'Concentration of A=0.200; Order for A=2; New rate=4.00', {'New concentration of A': '0.400 mol dm-3'}, dict(miss='Order for A=2; New rate=4.00')),
  ('Calorimetry q=mcDT', 'or its volume=0.025; Change=6.0', {}, dict(work=['Check the unit: or its volume=0.025 cm3. Is it in dm3'])),
  ('Arrhenius Equation', 'Rate constant k=1.20e5; Arrhenius constant A=3.00e11; Activation energy Ea=52000', {}, dict(work=['Check the unit: Activation', 'Is it in J mol-1?'])),
+ # --- 2.1, wrong answers and refusals mended. True masses for the precise Mr: 1H 1.00782503, 12C 12, 14N 14.0030740, 16O 15.9949146 (AME tables), added up
+ # by a script of their own. Figures: "work" has the unit behind the number, so that a 0 too many fails (an answer is compared as a number)
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.0100', {'Volume of gas': '0.240 dm3'}, dict(work=['=0.24=0.240 dm3'], zero='Moles of gas', miss='Mr of gas=44.0', bad='Moles=-0.0100')),
+ ('Gas Volume (24 dm3)', 'Moles of gas=1.25', {'Volume of gas': '30.0 dm3'}, dict(work=['=30=30.0 dm3'])),
+ ('Gas Volume (24 dm3)', 'Moles of gas=1.5', {'Volume of gas': '36 dm3'}, dict(work=['=1.5x24=36 dm3'])),
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.55', {'Volume of gas': '13 dm3'}, dict(work=['=13.2=13 dm3', '(13.2)'])),       # two figures given
+ ('Gas Volume (24 dm3)', 'Mass of gas=8.80; Mr of gas=CO2', {'Moles of gas': '0.200 mol', 'Volume of gas': '4.80 dm3'}, dict(work=['=4.8=4.80 dm3'], unit='Mass of gas=0.00880 kg; Mr of gas=44.0')),
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.0500; Volume of 1 mol=24.5', {'Volume of gas': '1.23 dm3'}, dict(work=['=1.225=1.23 dm3'])),
+ ('Gas Volume (24 dm3)', 'Volume of gas=480 cm3', {'Moles of gas': '0.0200 mol'}, dict(work=['=0.0200 mol'])),
+ ('Moles', 'Moles=0.0250; Such ions=6', {'Moles of the ion': '0.150 mol'}, dict(work=['=0.15=0.150 mol'])),
+ ('Reacting Mass, Yield', 'Moles of reactant=0.0250; Reactant in=1; Product in=6; Mr of product=CO2', {'Mass of product': '6.60 g'}, dict(work=['=6.6=6.60 g'])),
+ ('Precise Mr', 'Precise Mr=74.0368', {'Molecular formula': 'C3H6O2'}, dict(work=['=74.0368'], zero='Precise Mr', miss='', bad='Precise Mr=-74.0368')),
+ ('Precise Mr', 'Precise Mr=74.0368; Precise Ar of H=1.0078', {'Molecular formula': 'C3H6O2'}, {}),        # six H, each 0.000025 out
+ ('Precise Mr', 'Precise Mr=74.0374; Precise Ar of H=1.00794', {'Molecular formula': 'C3H6O2'}, {}),       # 36+6.04764+31.9898
+ ('Precise Mr', 'Precise Mr=74.037', {'Molecular formula': 'C3H6O2'}, {}),
+ ('Precise Mr', 'Precise Mr=142.1722', {'Molecular formula': 'C10H22'}, {}),
+ ('Precise Mr', 'Precise Mr=123.0320', {'Molecular formula': 'C6H5NO2'}, {}),
+ ('Precise Mr', 'Precise Mr=151.0633; Precise Ar of H=1.0078; Precise Ar of N=14.003; Precise Ar of O=15.995', {'Molecular formula': 'C8H9NO2'}, {}),
+ ('Precise Mr', 'Precise Mr=180.0423', {'Molecular formula': 'C9H8O4'}, {}),
+ ('Precise Mr', 'Precise Mr=342.1186; Precise Ar of H=1.00794', {'Molecular formula': 'C12H22O11'}, {}),       # 144+22.17468+175.9439; eleven O
+ ('Precise Mr', 'Precise Mr=43.9898', {'Molecular formula': 'CO2'}, {}),
+ ('Precise Mr', 'Precise Mr=28.0061', {'Molecular formula': 'N2'}, dict(bad='Precise Mr=63.9619')),       # (sulfur dioxide)
+ ('Precise Mr', 'Precise Mr=27.9949', {'Molecular formula': 'CO'}, dict(bad='Precise Mr=64.0080')),       # (chloroethane)
+ ('Precise Mr', 'Precise Mr=17.0265', {'Molecular formula': 'NH3'}, dict(bad='Precise Mr=33.9877')),      # (hydrogen sulfide)
+ ('Precise Mr', 'Precise Mr=62.9956', {'Molecular formula': 'HNO3'}, dict(bad='Precise Mr=78.0236')),     # (a chloropropane)
+ ('Precise Mr', 'Precise Mr=60.0216; Precise Ar of O=15.9949', {'Molecular formula': 'C2H4O2'}, dict(work=['H=1.00794 here'])),
+ ('Precise Mr', 'Precise Mr=164.0698', {}, dict(work=['Only C, H, N and O tried', 'More than one fits', 'C7H8N4O: ', 'C6H12O5: '])),        # 84+8.0626+56.0123+15.9949; 72+12.09528+79.9745
+ ('Precise Mr', 'Precise Mr=164.0698; Precise Ar of N=', {'Molecular formula': 'C6H12O5'}, {}),      # (an empty row: without N)
+ ('Precise Mr', 'Precise Mr=142.1716', {'Molecular formula': 'C10H22'}, dict(work=['H=1.0078 here'], bad='Precise Mr=74.0369')),        # 120+22.1716; C3H6O2 is 74.0368
+ ('Precise Mr', 'Precise Mr=74.0366; Precise Ar of H=1.0078', {'Molecular formula': 'C3H6O2'}, dict(work=['Only C, H, N and O tried'], bad='Precise Mr=76.0347')),     # 36+6.0468+31.9898; (propanethiol, C3H8S)
+ ('Precise Mr', 'Precise Mr=88.0524; Precise Ar of H=1.008; Precise Ar of O=15.995', {'Molecular formula': 'C4H8O2'}, dict(bad='Precise Mr=88.0532')),       # the true mass, Ar with 3 places
+ ('Kp', 'The table=partial', {'Kp': '23.0 kPa'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '23.0']], work=['Kp=(pC)', '=23=23 kPa'], miss=[['', '', ''], ['', '', ''], ['1', '', '23.0']])),
+ ('Kp', 'Total pressure=60.0', {'Partial pressure of C': '30.0 kPa', 'Kp': '900 kPa2'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.300'], ['1', '', '0.300']], bad=[['0', '', ''], ['', '', ''], ['1', '', '-0.300'], ['1', '', '0.300']])),
+ ('Kp', 'Total pressure=9.00', {'Partial pressure of C': '6.00 kPa', 'Partial pressure of D': '3.00 kPa', 'Kp': '108 kPa3'}, dict(table=[['0', '', ''], ['', '', ''], ['2', '', '0.200'], ['1', '', '0.100']])),       # 36*3
+ ('Kp', 'The table=partial; Pressures=Pa; Kp=3600', {'Partial pressure of C': '60.0 Pa', 'Partial pressure of D': '60.0 Pa'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '0', ''], ['1', '0', '']], work=['Let x be the change in pressure (Pa)'])),
+ ('Kp', 'The table=partial; Kp=0.0500', {'Partial pressure of A': '20.0 kPa'}, dict(table=[['1', '30.0', ''], ['', '', ''], ['0', '', '']], work=['={1}/{(30-x)}=0.05'])),       # 1/20
+ ('Kc', 'The table is in=mol dm', {'Kc': '2500 mol-2 dm6'}, dict(table=[['2', '', '0.0200'], ['', '', ''], ['0', '', '']], work=['Kc={1}/{[A]2}'], zero=[['2', '', '0'], ['', '', ''], ['0', '', '']], miss=[['2', '', '0.0200'], ['', '', ''], ['', '', '']], bad=[['0', '', ''], ['', '', ''], ['0', '', '']])),
+ ('Kc', 'Volume=0.250', {'Kc': '0.0400 mol2 dm-6'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0500'], ['1', '', '0.0500']], work=['Kc=[C][D]'], unit='Volume=250 cm3')),       # .2^2
+ ('Kc', 'Kc=0.0400', {'Volume': '0.250 dm3'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0500'], ['1', '', '0.0500']])),
+ ('Kc', 'The table is in=mol dm; Kc=0.0400', {'Concentration of D': '0.160 mol dm-3'}, dict(table=[['0', '', ''], ['0', '', ''], ['1', '', '0.250'], ['1', '', '']])),
+ ('Oxidation State', 'Formula=CH2O', {'Oxidation state of C': '0'}, dict(work=['The total is the charge, 0', 'C=0-(0)=0'])),
+ ('Oxidation State', 'Formula=H2SO4', {'Oxidation state of S': '+6'}, dict(work=['S=0-(-6)=+6'])),
  # Edexcel 9CH0 and OCR A H432: worked out in v210chem_check.py (-w writes them)
  ('Moles', 'Moles=0.0250', {'Number of particles': '1.51x1022'}, dict(zero='Moles', board='Edexcel')),
  ('Moles', 'Mass=1.38; Mr=Na', {'Moles': '0.0600 mol', 'Number of particles': '3.61x1022'}, dict(work=['NA'], unit='Mass=0.00138 kg; Mr=Na', miss='Mr=Na', board='OCR')),
@@ -465,6 +507,19 @@ CASES = [
  ('Gas Volume (24 dm3)', 'Volume of gas=480 cm3; Another=Yes; Gas in=1; Other in=1; Mr of other=Mg', {'Mass of other': '0.486 g'}, dict(unit='Volume of gas=0.480 dm3; Another=Yes; Gas in=1; Other in=1; Mr of other=Mg', board='Edexcel')),
  ('Gas Volume (24 dm3)', 'Volume of gas=360 cm3; Another=Yes; Gas in=3; Other in=2; Mass of other=0.270 g', {'Mr of other': '27.0'}, dict(board='OCR')),
  ('Gas Volume (24 dm3)', 'Volume of gas=1.20 dm3; Mr of gas=CO2', {'Moles of gas': '0.0500 mol', 'Mass of gas': '2.20 g'}, dict(board=['Edexcel', 'OCR'])),
+ ('Gas Volume (24 dm3)', 'Moles of gas=0.0150', {'Volume of gas': '0.360 dm3'}, dict(work=['=0.36=0.360 dm3'], board='Edexcel')),
+ ('Gas Volume (24 dm3)', 'Moles of gas=2.5', {'Volume of gas': '60 dm3'}, dict(work=['=60 dm3'], board='OCR')),
+ ('Gas Volume (24 dm3)', 'Mass of gas=6.40; Mr of gas=O2', {'Moles of gas': '0.200 mol', 'Volume of gas': '4.80 dm3'}, dict(work=['=4.8=4.80 dm3'], unit='Mass of gas=0.00640 kg; Mr of gas=O2', board=['Edexcel', 'OCR'])),
+ ('Precise Mr', 'or a formula=C3H6O2', {'Precise Mr': '74.0368'}, dict(work=['3x12+6x1.00783+2x15.9949'], miss='', bad='or a formula=C2H5Cl', board='Edexcel')),
+ ('Precise Mr', 'or a formula=CH3(CH2)4CH3; Precise Ar of H=1.0078', {'Precise Mr': '86.1092'}, dict(bad='or a formula=C6H14; Precise Mr=86.1096', board='Edexcel')),
+ ('Precise Mr', 'or a formula=CO(NH2)2; Precise Ar of H=1.00794; Precise Ar of N=14.0067', {'Precise Mr': '60.0401'}, dict(miss='or a formula=CO(NH2)2; Precise Ar of N=', board='Edexcel')),
+ ('Precise Mr', 'or a formula=HNO3; Precise Ar of H=1.0078; Precise Ar of O=15.995', {'Precise Mr': '62.9959'}, dict(bad='or a formula=NH4Cl', board='Edexcel')),
+ ('Precise Mr', 'or a formula=H2O', {'Precise Mr': '18.0106'}, dict(zero='or a formula', board='Edexcel')),
+ ('Precise Mr', 'Precise Mr=88.0522; Precise Ar of H=1.0078', {'Molecular formula': 'C4H8O2'}, dict(zero='Precise Mr', board='Edexcel')),
+ ('Precise Mr', 'Precise Mr=88.0522', {'Molecular formula': 'C4H8O2'}, dict(bad='Precise Mr=88', board='Edexcel')),
+ ('Precise Mr', 'Precise Mr=60.0575', {'Molecular formula': 'C3H8O'}, dict(work=['=60.0575'], board='Edexcel')),
+ ('Precise Mr', 'Precise Mr=89.0485', {'Molecular formula': 'C3H7NO2'}, dict(board='Edexcel')),
+ ('Precise Mr', 'Precise Mr=122.0368; Precise Ar of N=', {'Molecular formula': 'C7H6O2'}, dict(board='Edexcel')),
  ('Atom Economy', 'Mr of desired=CaO; Product in=1; Mr of other product 1=CO2; 1 in=1', {'Atom economy': '56.0 %'}, dict(work=['sum of Mr of all products'], miss='Mr of desired=CaO; Product in=1; Mr of other product 1=CO2', board='OCR')),
  ('Atom Economy', 'Mr of desired=Fe; Product in=2; Mr of other product 1=CO2; 1 in=3', {'Atom economy': '45.8 %'}, dict(zero='Product in', board='Edexcel')),
  ('Atom Economy', 'Mr of desired=C2H5Br; Product in=1', {'Atom economy': '100 %'}, dict(work=['No other product'], bad='Mr of desired=-5; Product in=1', board='Edexcel')),
@@ -537,6 +592,15 @@ CASES = [
  ('Kp', 'Total pressure=5.00', {'Partial pressure of A': '2.13 atm', 'Kp': '0.189 atm-2'}, dict(table=[['1', '', '0.400'], ['3', '', '0.300'], ['2', '', '0.240'], ['', '', ''], ['', '', '']], work=['p(A)'], miss=[['1', '', '0.400'], ['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']], board='Edexcel')),
  ('Kp', 'Total pressure=200', {'Partial pressure of B': '63.8 kPa', 'Kp': '1.18x10-4 kPa-2'}, dict(table=[['1', '', '0.400'], ['3', '', '0.300'], ['2', '', '0.240'], ['', '', ''], ['', '', '']], work=['p(B)'], zero=[['1', '', '0'], ['3', '', '0.300'], ['2', '', '0.240'], ['', '', ''], ['', '', '']], board='OCR')),
  ('Kp', 'The table=partial; Kp=0.0200', {'Partial pressure of C': '0.0147 atm'}, dict(table=[['1', '', '0.400'], ['3', '', '0.300'], ['2', '', ''], ['', '', ''], ['', '', '']], board='Edexcel')),
+ ('Kp', 'Total pressure=1.60', {'Partial pressure of C': '0.800 atm', 'Partial pressure of D': '0.800 atm', 'Kp': '0.640 atm2'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.250'], ['1', '', '0.250']], work=['p(C)'], bad=[['0', '', ''], ['', '', ''], ['1', '', '-0.250'], ['1', '', '0.250']], board='Edexcel')),
+ ('Kp', 'The table=partial; Kp=0.250', {'Partial pressure of C': '0.500 atm', 'Partial pressure of D': '0.500 atm'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '0', ''], ['1', '0', '']], board='Edexcel')),
+ ('Kp', 'The table=partial', {'Kp': '6.25 atm-2'}, dict(table=[['2', '', '0.400'], ['', '', ''], ['0', '', '']], work=['Kp={1}/{'], zero=[['2', '', '0'], ['', '', ''], ['0', '', '']], board='Edexcel')),
+ ('Kp', 'The table=partial', {'Kp': '41.5 kPa'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '41.5']], miss=[['0', '', ''], ['', '', ''], ['1', '', '']], board='OCR')),
+ ('Kp', 'Total pressure=90.0', {'Partial pressure of C': '60.0 kPa', 'Partial pressure of D': '30.0 kPa', 'Kp': '108000 kPa3'}, dict(table=[['0', '', ''], ['', '', ''], ['2', '', '0.400'], ['1', '', '0.200']], board='OCR')),
+ ('Kc', 'The table is in=mol dm', {'Kc': '1000 dm6 mol-2'}, dict(table=[['1', '', '0.0500'], ['1', '', '0.0200'], ['0', '', '']], work=['Kc={1}/{[A][B]}'], miss=[['1', '', '0.0500'], ['1', '', ''], ['0', '', '']], board='OCR')),
+ ('Kc', 'Volume=0.500', {'Kc': '8.64x10-4 mol3 dm-9'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0300'], ['2', '', '0.0600']], work=['Kc=[C][D]'], unit='Volume=500 cm3', board=['Edexcel', 'OCR'])),
+ ('Kc', 'The table is in=mol dm; Kc=0.0900', {'Concentration of D': '0.250 mol dm-3'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.360'], ['1', '', '']], board='Edexcel')),
+ ('Kc', 'The table is in=mol dm; Kc=400', {'Concentration of A': '0.0500 mol dm-3'}, dict(table=[['2', '', ''], ['', '', ''], ['0', '', '']], board='OCR')),
  ('K of Another Equation', 'K given=0.020; Its unit=atm; to the power=-2; The new=reversed; with its=1', {'New K': '50 atm2'}, dict(zero='with its', board='Edexcel')),
  ('K of Another Equation', 'K given=0.020; Its unit=mol; to the power=1; The new=reversed; with its=1', {'New K': '50 dm3 mol-1'}, dict(miss='Its unit=mol', board='OCR')),
  ('K of Another Equation', 'K given=6.25; Its unit=atm; to the power=-1; The new=the same; with its=2', {'New K': '39.1 atm-2'}, dict(board='Edexcel')),

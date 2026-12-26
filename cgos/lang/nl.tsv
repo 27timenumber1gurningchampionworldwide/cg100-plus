@@ -1187,6 +1187,7 @@
 (for df)	(voor df)
 (for d²y/dx²)	(voor d²y/dx²)
 (for gravity too)	(ook voor zwaartekracht)
+(for its Mr)	(voor de Mr)
 (for molecular)	(voor molecuulformule)
 (for partial ones)	(voor partiële)
 (for the % error)	(voor de % fout)
@@ -6835,7 +6836,9 @@ Fill in the percentage of each row	Vul het percentage van elke rij in
 Fill in the point's x or y	Vul x of y van het punt in
 Fill in the points given	Vul de gegeven punten in
 Fill in the power outside	Vul de macht erbuiten in
+Fill in the precise Ar of each element	Vul de precieze Ar van elk element in
 Fill in the precise Mr and the Ar of H and C	Vul de precieze Mr en de Ar van H en C in
+Fill in the precise Mr or a formula, not both	Vul de precieze Mr of een formule in, niet allebei
 Fill in the price and for how many	Vul de prijs in en voor hoeveel
 Fill in the prime's powers	Vul de machten van het priemgetal in
 Fill in the probabilities the\nquestion gives; the rest are\nfound	Vul de kansen in die de vraag\ngeeft; de rest wordt\ngevonden
@@ -7043,6 +7046,7 @@ Find: with a letter left, its\ngreatest and least values	Vind: als er een letter
 Find: ≤ at most, < fewer than,\n≥ at least, > more than	Vind: ≤ hooguit, < minder dan,\n≥ minstens, > meer dan
 Finding Commands	Opdrachten zoeken
 Finds every formula of C, H, N and O with this Mr	Vindt elke formule van C, H, N en O met deze Mr
+Finds every formula of C, H, N and O with this Mr, or the Mr of a formula	Vindt elke formule van C, H, N en O met deze Mr, of de Mr van een formule
 Fine-structure constant	Fijnstructuurconstante
 Finish	Einde
 Finish: one of the nodes	Einde: een van de knopen
@@ -8039,6 +8043,7 @@ H: more than the start's height	H: meer dan de beginhoogte
 H: the greatest height	H: de grootste hoogte
 H: the ones in the percentage	H: die van het percentage
 H=%s m above where it lands	H=%s m boven de landing
+H=%s here: type the question's Ar	Hier H=%s: typ de Ar van de vraag
 H=value or the printed form	H=waarde of de gegeven vorm
 HA in the buffer	HA in de buffer
 HA left=%s-%s=%s mol, A⁻=%s mol	HA over=%s-%s=%s mol, A⁻=%s mol
@@ -9411,7 +9416,7 @@ Known x	Bekende x
 Known x, its probability: to\nfind an empty mean or SD	Bekende x, de kans: om een leeg\ngemiddelde of lege st.afw. te vinden
 Known: finds t (or a letter, at\nthe time above) from this	Bekend: vindt hieruit t (of een letter,\nop de tijd hierboven)
 Kp needs an amount at equilibrium of each	Kp vraagt van elk een hoeveelheid bij evenwicht
-Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, met p=molfractie×P
+Kp=%s, with p=mole fraction×P	Kp=%s, met p=molfractie×P
 Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: kanten vanaf de %s, zonder een die een cykel geeft
 Kruskal: shortest first	Kruskal: kortste eerst
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw is 1.00×10⁻¹⁴ bij 25 °C: typ die van de vraag als die er een geeft
@@ -9677,6 +9682,7 @@ Let u = e④x③, multiply up: ⑥0 = 0	Stel u = e④x③, vermenigvuldig: ⑥0 
 Let u = ⑥0	Stel u = ⑥0
 Let v = the value of the game, and	Stel v = de waarde van het spel, en
 Let x be the change in concentration (%s)	Stel x is de concentratieverandering (%s)
+Let x be the change in pressure (%s)	Stel x is de drukverandering (%s)
 Let y=(x+%s)÷2, halfway from x to %s.	Stel y=(x+%s)÷2, halverwege x en %s.
 Let y=f(x), make x the subject, swap	Stel y=f(x), maak x vrij, wissel om
 Letter Sequence	Rij met letters
@@ -10526,6 +10532,7 @@ More than n tries	Meer dan n pogingen
 More than one case (this OR that)? Work out each case, then add them	Meer dan één geval (dit OF dat)? Bereken elk geval en tel op
 More than one change: Repeated % Change	Meer dan één verandering: Herhaalde %-verandering
 More than one end	Meer dan één einde
+More than one fits: the closest is first	Er past er meer dan één: de beste eerst
 More than one is unknown	Er is meer dan één onbekend
 More than one letter	Meer dan één letter
 More than one start	Meer dan één begin
@@ -11463,6 +11470,7 @@ Not in the domain: x	Niet in het domein: x
 Not in the histogram	Niet in het histogram
 Not in the list	Niet in de lijst
 Not in this table	Niet in deze tabel
+Not in this tool	Niet in dit hulpmiddel
 Not independent	Niet onafhankelijk
 Not independent with these values	Met deze waarden niet onafhankelijk
 Not installed	Niet geïnstalleerd
@@ -12003,6 +12011,8 @@ Only B	Alleen B
 Only C	Alleen C
 Only C, H and O. Anything else: Empirical Formula with the masses	Alleen C, H en O. Iets anders: Empirische formule met de massa's
 Only C, H, N and O are tried; check the Ar used	Alleen C, H, N en O worden geprobeerd; controleer de gebruikte Ar
+Only C, H, N and O have a precise Ar here	Alleen C, H, N en O hebben hier een precieze Ar
+Only C, H, N and O tried: not S, Cl, Br, F	Alleen C, H, N en O: niet S, Cl, Br, F
 Only Q	Alleen Q
 Only [A] changes, order %d. The rate is %s× the old one	Alleen [A] verandert, orde %d. De snelheid is %s× de oude
 Only a gas has a volume here	Alleen een gas heeft hier een volume
@@ -12051,6 +12061,8 @@ Only powers of x	Alleen machten van x
 Only powers of x and numbers	Alleen machten van x en getallen
 Only powers with whole numbers	Alleen machten met gehele getallen
 Only real root	Enige reële wortel
+Only solids on one side: Number 0 for them	Aan één kant alleen vaste stoffen: Getal 0 daarvoor
+Only solids there? Number 0 for them	Alleen vaste stoffen? Getal 0 daarvoor
 Only that coordinate changes sign	Alleen die coördinaat verandert van teken
 Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Alleen dat de waarden onafhankelijk zijn. De toets gebruikt de tekens, niet hoe groot de verschillen zijn, en heeft dus minder onderscheidend vermogen dan een Wilcoxon-toets
 Only the %s parts change:	Alleen de %s-delen veranderen:
@@ -12121,6 +12133,7 @@ Opposite, parallelogram	Overstaand, parallellogram
 Optimal now: P = %s	Nu optimaal: P = %s
 Optimal: P = %s	Optimaal: P = %s
 Optimal: v = %s	Optimaal: v = %s
+or a formula	of een formule
 Or another letter with its own\ndimensions in M, L, T: I=ML²	Of een andere letter met eigen\ndimensies in M, L, T: I=ML²
 Or how high the peg is	Of hoe hoog de pen zit
 Or in x: 	Of in x: 
@@ -12131,6 +12144,7 @@ Or its probability	Of de kans
 Or its radius	Of de straal
 Or n large, so \xc2 is approximately Normal (Central Limit Theorem)	Of n groot, dus \xc2 is bij benadering normaal (centrale limietstelling)
 Or put x = ⑥0: ⑥1	Of vul x = ⑥0 in: ⑥1
+or symbol or formula	of symbool, formule
 Or the angles with the axes, in\ndegrees: two of them give the\nthird	Of de hoeken met de assen, in\ngraden: twee ervan geven de\nderde
 or the closest	of de dichtste
 Or the objective line %s = k, moved %s without turning: the last point of the region it touches	Of de doellijn %s = k, %s verschoven zonder draaien: het laatste punt van het gebied dat die raakt
@@ -21831,6 +21845,7 @@ type a name or a word	typ een naam of een woord
 Type a symbol or formula: Fe^3+, NH4^+	Typ een symbool of formule: Fe^3+, NH4^+
 type a word	typ een woord
 type error	type fout
+Type it as C3H6O2	Typ die als C3H6O2
 Type it with the ion: SO4^2-	Typ die bij het ion: SO4^2-
 Type it, as Fe^3+, or fill in Oxidation number	Typ die, als Fe^3+, of vul Oxidatiegetal in
 type its words	typ de woorden ervan
