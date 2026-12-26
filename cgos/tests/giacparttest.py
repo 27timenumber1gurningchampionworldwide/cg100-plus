@@ -51,7 +51,7 @@ check('parts.json: optional, for the 15 MB storage, whole', p.get('storage') == 
 A.build()
 def sym(n):
     try: return A.sym(n)
-    except KeyError: return next(v for k, v in A._sym[A.ELF].items() if k.startswith(n + '.'))
+    except KeyError: return max(v for k, v in A._sym[A.ELF].items() if k.startswith(n + '.'))
 ELSE = {'other': b[:16] + b'GIACRUN0' + b[24:92], 'damaged': b[:0x200000] + bytes([b[0x200000] ^ 16]) + b[0x200001:], 'short': b[:1 << 20], 'empty': b'\0' * 40}
 ELSE['other'] += struct.pack('>I', zlib.crc32(ELSE['other'] + b'\0' * 4 + b[96:128])) + b[96:]
 FILES = {'there': FILE, 'missing': None}
@@ -84,8 +84,8 @@ def frame(p):                           # without the cursor, which blinks
     i = Image.open(p).convert('RGB')
     i.paste((255, 255, 255), (6, 26, 14, 200))
     return i.tobytes()
-o = A.drv('load=' + state(), 'peek=%x:64' % sym('arenas'))
-arenas = [p for p in struct.unpack('>16I', peek(o, 'arenas')[0]) if p]
+o = A.drv('load=' + state(), 'peek=%x:32' % sym('arenas'))
+arenas = [p for p in struct.unpack('>8I', peek(o, 'arenas')[0]) if p]
 o = A.drv('load=' + state(), *['peek=%x:28' % p for p in arenas])
 LD1_START, LD1_END = next((a[5], a[6]) for p in arenas for a in [struct.unpack('>7I', peek(o, p)[0])] if a[5] == 0x8c200000)      # the heap that parts use
 ROOM = LD1_END - 0x40000                # (its end: nothing in these runs gets that far)
@@ -175,7 +175,7 @@ def memory():
 def stopped():
     """giac(IFACTOR(10^70+7)) in the Advanced level, stopped by AC"""
     s = pic()
-    o = A.drv('load=' + state(), *press('TAN UP OK DOWN OK DOWN EXE HOME'), *press(cmd('GIAC') + ' '.join('ALPHA ' + LET[c] for c in 'IFACTOR') + ' LPAR 1 0 POW 7 0 RIGHT PLUS 7 RPAR EXE wait=4000'), *MEM, 't0', 'slice=10', 'press=AC', 'trace=10:200',
+    o = A.drv('load=' + state(), *press('TAN UP OK UP OK DOWN EXE HOME'), *press(cmd('GIAC') + ' '.join('ALPHA ' + LET[c] for c in 'IFACTOR') + ' LPAR 1 0 POW 7 0 RIGHT PLUS 7 RPAR EXE wait=4000'), *MEM, 't0', 'slice=10', 'press=AC', 'trace=10:200',
               'wait=500', *MEM, 'panel=' + s, *press('AC wait=500'), *AGAIN, *MEM, 'panel=' + A.WORK + '/stopped.png')
     m, t = mems(o), [float(x) for x in re.findall(r'^T ([\d.]+) lit', o, re.M)]
     return [('a long sum: AC stops it within half a second', len(m) == 3 and m[0][ASKED] == 0 and m[1][ASKED] == 1 and any(0 < x < 500 for x in t), (m, t)),

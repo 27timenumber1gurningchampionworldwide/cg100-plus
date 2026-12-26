@@ -2072,7 +2072,7 @@ static char const *const notes[XF_NFORMS] = {
     "The speed is constant.|The acceleration is towards the centre.|Modelled as a particle.|The string is light and inextensible.",
     "The string is light.|It obeys Hooke's law: not stretched past its elastic limit.|A string is slack when x<0: no tension.|A spring can also be compressed.",
     "Acceleration is proportional to the displacement and towards the centre.|Greatest speed at the centre, 0 at the ends.|No resistance (else the amplitude dies away).",
-    "The data are continuous, symmetrical and bell-shaped.|About 68% lie within \xe6\x4b\xb1\xe6\x51, 95% within \xe6\x4b\xb1" "2\xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
+    "The data are continuous, symmetrical and bell-shaped.|About 68% lie within \xe6\x4b\xe5\xbe\xe6\x51, 95% within \xe6\x4b\xe5\xbe" "2\xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
     "The data are continuous, symmetrical and bell-shaped.|Two statements give two equations in \xe6\x4b and \xe6\x51.|z=(x-\xe6\x4b)/\xe6\x51.",
     "l=a+(n-1)d.|S=n(2a+(n-1)d)/2=n(a+l)/2.|n must be a whole number: round up for \"least n\".",
     "Term n=ar^(n-1).|Sum n=a(1-r^n)/(1-r).|S\x7f\x53=a/(1-r) only when |r|<1 (convergent).|n must be a whole number: round up for \"least n\".",
@@ -2860,7 +2860,7 @@ static char const *const descs[XF_NFORMS] = {
 
 #define DESC_ROWS 72
 static char (*desc_text)[72];           /* (5 KB: on the heap while the panel is open) */
-static uint8_t desc_ind[DESC_ROWS];
+static char const *desc_line(int i) { return desc_text[i]; }
 
 /* "name: what it is", word-wrapped to the panel (a carried line indented) */
 static int desc_add(int n, char const *name, char const *d, int len)
@@ -2884,9 +2884,9 @@ static int desc_add(int n, char const *name, char const *d, int len)
             best = end;
         }
         if(!best) best = strlen(s) < 70 ? (int)strlen(s) : 70;
-        memcpy(desc_text[n], s, best);
-        desc_text[n][best] = 0;
-        desc_ind[n++] = !first;
+        desc_text[n][0] = '\t';
+        memcpy(desc_text[n] + !first, s, best);
+        desc_text[n++][best + !first] = 0;
         s += best;
         while(*s == ' ') s++;
         first = false;
@@ -2898,42 +2898,18 @@ static int desc_add(int n, char const *name, char const *d, int len)
 static void input_descriptions(void)
 {
     char const *d = descs[form - xf_forms] ? TR(descs[form - xf_forms]) : NULL;
-    int n = 0, top = 0;
+    int n = 0;
     if(!(desc_text = malloc(DESC_ROWS * sizeof *desc_text))) return;
     if(form->f == ap_f) ap_ctr_name();          /* NOV4FIX3 */
     for(int i = 0; i < form->nf && d && n < DESC_ROWS - 4; i++) {
         char const *e = strchr(d, '|');
         int len = e ? (int)(e - d) : (int)strlen(d);
-        if(n) { desc_text[n][0] = 0; desc_ind[n++] = 0; }
+        if(n) desc_text[n++][0] = 0;
         n = desc_add(n, form->f == ap_f ? ap_l[i] : form->f[i].name, d, len);     /* NOV4FIX3: the rows' names */
         d = e ? e + 1 : NULL;
     }
-    key_wait_release();
-    while(1) {
-        draw_form();
-        popup_dim();
-        popup_frame(47, 144);
-        for(int r = 0; r < 5 && top + r < n; r++)
-            if(desc_text[top + r][0]) eq_put(at_mid_x(43 + 12 * desc_ind[top + r]), at_mid_y(61 + 18 * r), OSF_MENU, OS_BLACK, desc_text[top + r]);
-        if(n > 5) {
-            int y0 = 61 + 89 * top / n, y1 = 61 + 89 * (top + 5) / n - 1, x = at_mid_x(351);
-            eq_bar(x, at_mid_y(y0), x, at_mid_y(y1), OS_BLACK);
-            eq_bar(x - 1, at_mid_y(y0 + 1), x + 1, at_mid_y(y1 - 1), OS_BLACK);
-        }
-        popup_row(160, true, false, false);
-        popup_badge(40, 158, 0, true);
-        eq_put(at_mid_x(67 + popup_num_dx()), at_mid_y(160), OSF_MENU, OS_WHITE, "OK");
-        dupdate();
-        int k = key_wait();
-        if(k == K_UP && top > 0) top--;
-        if(k == K_DOWN && top + 5 < n) top++;
-        if(k == K_PGUP) top = top > 5 ? top - 5 : 0;
-        if(k == K_PGDOWN) top = top + 10 <= n ? top + 5 : n > 5 ? n - 5 : 0;
-        page_on(k, top, n - 4);     /* V200HOLD */
-        if(k == K_OK || k == K_EXE || k == K_1 || k == K_BACK || k == K_AC || k == K_HOME) break;
-    }
+    popup_lines(desc_line, n, 0, draw_form);
     free(desc_text);
-    key_wait_release();
 }
 
 //--- UX5: Diagrams -------------------------------------------------------------------------

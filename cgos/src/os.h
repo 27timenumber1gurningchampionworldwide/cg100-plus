@@ -80,6 +80,19 @@ int os_key_wait_timeout(int ms);
 #define key_wait_timeout(ms) os_key_wait_timeout(ms)
 #endif
 
+/* V200CATBACK (keywait.c). Every press is kept, whatever the program does meanwhile, and comes at the next key waits.
+   os_key_next: the one that comes next, -1 none; os_leaving: is a BACK, HOME or AC among them: work that only fills the screen it
+   leaves can be left out. os_keys_taken: the keys up to now were the app's own (a script, an animation): none of them comes.
+   os_typed: every editor calls it where the key just given put a character in: held, the key goes on typing. Not for what puts in a
+   template or a word, and not when there was no room */
+int os_key_next(void);
+bool os_leaving(void);
+void os_keys_taken(void);
+void os_typed(void);
+bool os_type_again(void);       /* the key just given is one held, typing on: an editor with a SHIFT or ALPHA of its own puts it back */
+void os_type_stop(void);        /* a panel opens over the line: the key held types no more (a popup's own "release") */
+void keypad_mod_put(int m);     /* calc.c: SHIFT or ALPHA as they were */
+
 /* V200HOLD: keys held down in a list. list_step: UP or DOWN (LEFT or RIGHT) by one, round to the other end on a fresh
    press only: a held key stops at the end (extras; Casio's own goes round). page_on: call it after PAGE UP or
    PAGE DOWN has moved to row at of n: the key goes on while held until the end is reached (cg.h, key_hold_on).
@@ -145,6 +158,7 @@ void keypad_mod_clear(void);
 bool keypad_types_none(int k);
 void keypad_mod_used(bool one);     /* keywait.c: a key goes to the app with SHIFT or ALPHA on */
 extern bool os_mod_own;                 /* keywait.c: the screen draws SHIFT/ALPHA itself (V1APPS) */
+void os_mod_small(bool lock);   /* a small a in the status bar's ALPHA icon (popup.c) */
 void os_alpha_off(void);                /* keywait.c: no ALPHA indicator after this ALPHA (V110GEOM) */
 void os_mod_unpatch(uint16_t *frame);       /* keywait.c: the status-bar indicator taken out of a saved frame */
 struct expr;
@@ -154,6 +168,9 @@ extern unsigned clip_gen;               /* goes up with each copy */
 /* V110DAILY: a result screen offers its lit answer each time it draws it: SHIFT 0 copies it (calc.c) */
 void clip_offer(struct expr const *e);
 void clip_offer_num(double d);
+/* CRITSUBJECTSFIX: a result written as text, "A + B = 10001 (17)", "Hex: C8", "1.2x10^-5", "300 kB": its value into out (NULL: only asked);
+   false: it has none (a sentence, a list) */
+bool clip_value(char const *s, struct expr *out);
 bool clip_offered(void);
 void clip_offer_drop(void);
 void clip_offer_copy(void);
@@ -189,6 +206,10 @@ bool os_dimmed(void);
 int os_quiet_ms(void);          /* since the last key */
 bool os_script_off_due(void);
 int os_script_off(void);
+void os_script_on(bool on);     /* a script runs: the tick has it look at AC (keywait.c) */
+bool os_script_ac(void);        /* AC was tapped since the last look, or is down */
+bool os_script_save_due(void);
+int os_script_save(void);
 int os_idle_next(void);
 void os_idle_step(void);
 bool os_off_asked(void);        /* V200SNAP: SHIFT AC while the program works: what AC stops, stops (keywait.c) */
@@ -262,7 +283,9 @@ void theme_popup_rect(int x0, int y0, int x1, int y1);
    evaluators (ev_*, cas_*) ask by themselves and fail then. After work_end() != 0 nothing of the work may be kept or
    shown as an answer: put back what it changed, then work_break(how, behind): Casio's "Break". The AC that stopped it
    is used up. The turning icon comes by itself; no work draws its own */
-enum { WORK_BREAK = 1, WORK_OFF };
+enum { WORK_BREAK = 1, WORK_OFF, WORK_KEY };       /* WORK_KEY: work_any_key() was said, and a key was pressed: it is the next key */
+void work_any_key(void);        /* after work_begin: any key ends it, not only AC (V200EQFAST: a picture the key will change) */
+bool os_key_there(void);        /* keywait.c: a key has been pressed, or the one held is about to repeat */
 extern uint8_t volatile work_halt;
 extern uint8_t work_on;
 extern bool volatile work_in_giac;     /* giac works: the tick turns the icon, nothing else asks (keywait.c) */
@@ -276,6 +299,22 @@ int work_end(void);
 void work_break(int how, void (*behind)(void));
 bool work_no_message(char const *t);   /* popup.c */
 void work_key_used(void);       /* keywait.c */
+/* V200EQFAST: the loading bar (busy.c), with the + on, for a graph, a search or a table that takes long: work_meter(LEFT) after
+   work_begin(), then what is done of it. The bar comes only when the pace so far says that it takes over 0.4 s in all and
+   LEFT ms more. work_done(k, n): k of n parts of the piece at hand; work_part(a, b, n): what follows is parts a to b of n,
+   until work_whole() (they nest). Inside another work nothing is counted unless that one asks for work_meter() too */
+#define METER_LEFT 250
+#define METER_AGAIN 700         /* a finer picture of what is on the screen already */
+typedef struct { int lo, hi; } work_span_t;
+void work_meter(int left);
+void work_done(int k, int n);
+work_span_t work_part(int from, int to, int of);
+void work_whole(work_span_t was);
+bool work_bar_in(uint16_t *frame);     /* theme.c: a frame is sent with the bar in it, then as it was, and the bar goes */
+void work_bar_out(uint16_t *frame, bool in);
+bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px);     /* px: DWIDTH a row, the panel's own colours */
+uint16_t const *theme_panel_now(void);          /* the frame on the panel, NULL: not kept */
+uint16_t theme_bar_accent(uint16_t on);
 static inline bool work_stop(void) { return work_on && work_look(); }
 static inline bool work_halted(void) { return work_on && work_halt; }     /* (nothing worked out now may be kept) */
 /* Deep inside an app: work_leave(work_end()): the message, over the screen as it is, then every wait gets BACK, nothing
@@ -332,7 +371,7 @@ int list_page(int k, int sel, int top, int vis, int n);
    is there, in its text's colour (nothing with Show Option Numbers off). menu_num_key: the row of n that key k opens, or -1 */
 void menu_number(int x, int y, int i, uint16_t ink);
 int menu_num_key(int k, int n);
-/* for a list of n names over the whole screen: the font they all fit in, and where they begin after the number (18, as the OS's, when only that fits) */
+/* for a list of n names over the whole screen: its font, and where they begin after the number (18, as the OS's, when only that fits) */
 osfont_t menu_fit(char const *(*name)(int), int n, int *x);
 #define MENU_X (os_extras && !popup_num_dx() ? 21 : 18)          /* where the row's words begin */
 int popup_value_key(int k);        /* 1: k starts a number, -1: SHIFT or ALPHA, kept, 0: neither */
@@ -357,6 +396,7 @@ extern bool popup_art_whole;
 void popup_message(char const *l1, char const *l2, void (*behind)(void));
 void popup_message3(char const *l1, char const *l2, char const *l3, void (*behind)(void));
 extern int popup_msg3_y;
+extern bool popup_tip;          /* V200UX: set before a message that is a tip, not a mistake: a blue i, no red triangle */
 struct expr;
 /* The list popups' colour swatches: a label "\x03<n>Name" draws swatch n */
 #define POPUP_COLOURS 7
@@ -403,6 +443,7 @@ void popup_progress(char const *name, int permille);
 void popup_progress_bar(int permille, int was);     /* only its bar, longer than it was */
 void popup_csv_error(int row, int col, void (*behind)(void));
 bool popup_filename(char const *label, char *name, int max, void (*behind)(void));
+extern bool popup_filename_end;     /* V200UX: the cursor after the old name, which is lit: a letter typed takes its place, an arrow or DEL keeps it */
 extern bool popup_filename_space;   /* V200NOTEFIND: [.] types a space */
 extern bool popup_filename_empty;   /* V101GEOM3: EXE with nothing typed is taken */
 extern char const *popup_filename_title;
@@ -428,6 +469,9 @@ extern int popup_filename_x;
 extern bool popup_art_rule;     /* V110FILES: popup_art only draws a rule (Large Text may use the whole row) */
 /* For popups with their own rows (Distribution's Tail list) */
 void popup_frame(int y, int h);
+/* CRITDATAFIX: Input Descriptions' panel: five of the n lines (line(i); a tab first: indented) from top on, over an OK row;
+   UP, DOWN and the page keys move. behind draws the screen under it. The key that closed it */
+int popup_lines(char const *(*line)(int i), int n, int top, void (*behind)(void));
 void popup_row(int y, bool sel, bool dotted, bool checked);
 void popup_badge(int x, int y, int k, bool sel);
 int popup_num_dx(void);         /* V110KEYS (measured): 0; -24 with Show Option Numbers off: the text after a badge moves left */
@@ -435,6 +479,7 @@ int popup_num_dx(void);         /* V110KEYS (measured): 0; -24 with Show Option 
 bool popup_value(char const *title, struct expr *e, void (*behind)(void), int first);
 /* A question ("Delete All?" OK / Cancel) in the smaller dialog */
 int popup_ask(char const *title, char const *const *items, int n, void (*behind)(void));
+bool popup_clear_all(void (*behind)(void));     /* a form's TOOLS > Clear All asks first, as the OS's Delete All does: true: OK */
 void popup_ask_draw(char const *title, char const *const *items, int n, int sel);
 extern bopti_image_t const *popup_fn_icon;
 /* Number entry dialog; e is edited in place (first: a key already typed, or -1); true on EXE */

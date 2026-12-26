@@ -102,6 +102,9 @@
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
+  calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
+  knows such add-ins (`CU_MPM50`)
 - v200crashtest.py (V200CRASH): every crash the crash hunt found, once more on the memory-checked simulator (`sim/build-hunt`,
   built by the suite: gcc's address and undefined-behaviour checks), and what the screen says now on the ordinary one.
 - crashhunt.py (not in run.sh): the hunt itself, one command, about 25 minutes: `python3 cgos/tests/crashhunt.py`. The tour of
@@ -112,6 +115,9 @@
 - v200realtest.py (V200REAL): what stopped CG100+ on a real calculator on 24 Dec 2026, in the emulator: memory that runs short, a loop that
   never ends (cgos/src/stall.c: the message after 20 s, AC, the record), a computer on the cable that sends a request twice. Needs the
   emulator's USB host (the branch its docstring names; CG_REAL_EMU). A minute. `CG_REAL_G3A=..` runs it on another build
+- v200keyreptest.py (V200CATBACK): a key that types, held, goes on typing: every key, every kind of field, SHIFT and ALPHA, one undo, what must not
+  repeat, + off, the setting and its file. v200catbacktest.py: the calculator's build in the emulator: BACK at every 10 ms after CATALOG in each
+  animation style, HOME, AC and the next letter while the search works, every pop-up, a storage 20 times as slow, rolled and held keys. A minute
 - v200stoptest.py (V200STOP): long work of every app stopped with AC at several looks (simulator, SIM_STOPAT), the answer after it,
   "Break" against the OS's frames (v200stop_ref); in cgemu with both builds the time from AC, the busy ring's moment, place and
   turning, memory after many stops. About 10 minutes; `v200stoptest.py stop ans casio` is the simulator's part, a minute
@@ -121,6 +127,10 @@
 - v200g3dboxtest.py (V200G3DBOX): 3D Graph with little memory: draw, back, another Z=, draw. The box and the surface are there or "Memory ERROR" is, never
   an empty box: in the simulator (`SIM_G3ROOM=BYTES`: no block over that), in cgemu after apps that leave their parts open and with the heap eaten up.
   A minute and a half; `v200g3dboxtest.py sim` is the simulator's part, `CG_G3DBOX_G3A=` tries another build
+- v200g3dhwtest.py (V200G3DHW): a graph is there again however 3D Graph was left and opened: ways out and back in the simulator, those ways in cgemu with
+  memory full of a pattern before the start, freed blocks full of it and the caches on, then 48 walks of random keys at random paces on slower and
+  faster calculators. Half a minute. `--walk FROM TO` walks on with other seeds: the first thing to try when something is seen "only on the real
+  calculator" (a minute for 300). The driver's steps for it (v200real_emu): `fill=LO-HI:PATTERN`, `poison=ADDR:PATTERN`, `CG_IPS=` instructions a second
 - v200countrytest.py (V200COUNTRY): System > Country. Every case in the private references `ref/v200country/cases.txt`
   ("us|keys": HOME, the Catalog and its lists, the Country page and switching) is compared with the real OS's frame in
   that country (skipped without them); then the setting (an older CG100P.CFG stays on United Kingdom, a new one takes the
@@ -329,3 +339,10 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
 - `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Supporters (every name, scrolling, + off).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
+
+### v200eqfast
+
+- `v200eqfasttest.py`: Equation rows, 150 pictures the same dot by dot as before they were made quick (`v200eqfast_ref.txt`); an arrow's quick picture
+  settles to the exact one; the loading bar on a heavy graph of each kind (never backwards, full at the end), never on a quick one.
+- `v200eqfastemutest.py`: the same on the emulated calculator: milliseconds for a drawing, an arrow, a held arrow; the bar, a key and AC half way, what the
+  bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).

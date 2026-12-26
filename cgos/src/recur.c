@@ -260,6 +260,7 @@ static char const *build_table_now(void)
     int total = dom_start + rows - base;
     for(int step = 0; step < total && !err && !work_stop(); step++) {
         int m = base + step, row = m - dom_start;
+        work_done(step, total);
         for(int j = 0; j < no; j++) {
             int i = order[j], K = rc_kind(i);
             value_t v = ev_real(0);
@@ -310,6 +311,7 @@ static char const *build_table_now(void)
 static char const *build_table(void)
 {
     work_begin();
+    work_meter(METER_LEFT);
     char const *err = build_table_now();
     if(!work_end()) return err;
     have_table = false;
@@ -1067,11 +1069,14 @@ static void table_view(void)
 static char const *build_with_period(void)
 {
     period = 0;
-    int s0 = dom_start, e0 = dom_end;
+    int s0 = dom_start, e0 = dom_end, all = (e0 - s0) & 1023;
     work_begin();
+    work_meter(METER_LEFT);
+    work_span_t was = work_part(0, 1, 1);
     if(os_extras && dom_start >= 0 && dom_end - dom_start < 60) {
         dom_start = pure_general() ? 1 : rc_first;
         dom_end = dom_start + 25;
+        work_part(0, 26, 27 + all);
         bool ok = !build_table() && rc_ncol;
         for(int p = 1; ok && p <= 12 && !period; p++) {
             period = p;
@@ -1082,8 +1087,11 @@ static char const *build_with_period(void)
         }
         dom_start = s0;
         dom_end = e0;
+        work_whole(was);
+        work_part(26, 27 + all, 27 + all);
     }
     char const *err = build_table();
+    work_whole(was);
     if(!work_end()) return err;
     have_table = false;
     period = 0;
@@ -1215,6 +1223,21 @@ static void classify(double const *v, int n, bool blew, char *l2, char *l3, int 
     double L = v[n - 1];
     bool conv = !blew && n >= 100;
     for(int i = n - 20; conv && i < n; i++) conv = fabs(v[i] - L) <= 1e-7 * (1 + fabs(L));
+    /* CRITDATAFIX: 500 terms are too few for 0.99u+1 or 0.999u+1. When each step is q times the one before (measured over
+       the last 100 terms, and the same q in both halves of them), the rest of the way is a geometric series */
+    double q = 1;
+    bool steady = false;
+    if(!blew && !conv && n >= 110) {
+        double d0 = v[n - 101] - v[n - 102], d1 = v[n - 51] - v[n - 52], d2 = v[n - 1] - v[n - 2], sg = d2 * (v[n - 2] - v[n - 3]) < 0 ? -1 : 1;
+        steady = d0 && d1 && d2;
+        for(int i = n - 100; steady && i < n; i++) steady = (v[i] - v[i - 1]) * (v[i - 1] - v[i - 2]) * sg > 0;
+        if(steady) {
+            double q1 = pow(fabs(d1 / d0), 1 / 50.), q2 = pow(fabs(d2 / d1), 1 / 50.);
+            steady = fabs(q1 - q2) <= 1e-4 * fabs(1 - q2) + 1e-11;
+            q = sg * q2;
+        }
+        if(steady && fabs(q) < 1 - 1e-8) { L = v[n - 1] + d2 * q / (1 - q); conv = true; }
+    }
     double about = conv ? (fabs(L) < 1e-9 * (1 + big) ? 0 : L) : 0;
     bool alt = true;
     int seen = 0;
@@ -1228,7 +1251,8 @@ static void classify(double const *v, int n, bool blew, char *l2, char *l3, int 
     double first = 0;
     for(int i = 0; i < n && i < 10; i++) if(fabs(v[i]) > first) first = fabs(v[i]);
     bool div = blew || fabs(v[n - 1]) > 1e9 || fabs(v[n - 1]) > 1e3 * (1 + first)
-            || ((inc || dec) && fabs(v[n - 1] - v[n - 2]) >= 0.5 * fabs(v[1] - v[0]));
+            || (steady && fabs(q) > 1 - 1e-11)
+            || ((inc || dec) && fabs(v[n - 1] - v[n - 2]) >= fabs(v[1] - v[0]) * (1 - 1e-9));     /* (steps that shrink may still settle) */
     char a[32];
     if(conv) { fmt_limit(L, big, a, sizeof a); snprintf(l2, size, "Convergent (to %s)", a); }
     else if(div) snprintf(l2, size, "Divergent");
@@ -1244,6 +1268,7 @@ static void behaviour(void)
     dom_start = pure_general() ? (dom_start > 0 ? dom_start : 0) : rc_first;
     dom_end = dom_start + 499;
     work_begin();
+    work_meter(METER_LEFT);
     char const *err = build_table();
     for(int r = 0; !err && r < rc_rows && n < 500; r++) {
         rc_cell_t c = rc_term(r, seq, false);
@@ -1258,6 +1283,7 @@ static void behaviour(void)
     snprintf(l1, sizeof l1, "Behaviour of %c%s:", rc_type == RT_AB1 ? 'v' : 'u' + seq, SUB_N);
     if(err) snprintf(l2, sizeof l2, "Cannot tell"), snprintf(l3, sizeof l3, "%s", err);
     else classify(v, n, blew, l2, l3, sizeof l2);
+    popup_tip = true;           /* V200UX: an answer, not a mistake */
     popup_message3(l1, l2, l3, draw_table);
 }
 
