@@ -17,6 +17,7 @@
 #include "gt.h"
 #include "math2d.h"
 #include "working.h"
+#include "readtext.h"
 #include "database.h"
 #include "x_eqx.h"
 #include "x_solve.h"
@@ -53,13 +54,16 @@ char *sheets_text(int *len)                 /* (for the searches too, notefind.c
     if(t && zinflate_packed((uint8_t *)t, sheets_len, sheets_z, sheets_zlen) != sheets_len) { free(t); t = NULL; }
     return t;
 }
+static char const *text_at;     /* where the page's begins in it */
 static char const *sheet_get(int n)
 {
     int len;
+    text_at = "";
     text_all = sheets_text(&len);
     if(!text_all) return "";
     char const *s = text_all;
     for(; n; n--) { while(*s) s += strlen(s) + 1; s++; }
+    text_at = s;
     return s;
 }
 static void sheet_free(void) { free(text_all); text_all = NULL; }
@@ -128,6 +132,9 @@ static ln_t *ln;
 static int nln, top, sel;
 static expr_t *ex[160];
 static int nex;
+/* V200FONT: Large Data Set and Statistics in Words are words to read, in the letters of readtext.h. Every row of the other pages is a formula:
+   they stay Casio's */
+static bool words;
 
 static void page_free(void)
 {
@@ -140,6 +147,8 @@ static void page_free(void)
 static void page_build(char const *s)
 {
     int cap = 0, row = 0;
+    if(words) rt_page();
+    wv_read = words && rt_smooth();
     bool lw = m2_lower;
     m2_lower = false;                       /* (sin A, not sin a: the documents' capitals) */
     for(; *s; s += strlen(s) + 1, row++) {
@@ -150,7 +159,7 @@ static void page_build(char const *s)
             ln = p;
         }
         if(!nln) ln[nln++] = (ln_t){ .row = -1, .h = 24, .kind = '#' };
-        if(*s == '#') { ln[nln++] = (ln_t){ .head = s + 1, .row = row, .h = 22, .kind = '#' }; continue; }
+        if(*s == '#') { ln[nln++] = (ln_t){ .head = s + 1, .row = row, .h = wv_read ? rt_high() + 3 : 22, .kind = '#' }; continue; }
         char const *end = s + strlen(s), *tab = memchr(s, '\t', end - s);
         if(nex + 2 > (int)(sizeof ex / sizeof *ex)) break;
         expr_t *a = ex[nex++] = made(s + 1, tab ? tab : end), *b = tab ? (ex[nex++] = made(tab + 1, end)) : NULL;
@@ -165,6 +174,7 @@ static void page_build(char const *s)
             l->h = ha > hb ? ha : hb;
         }
     }
+    wv_read = false;
     m2_lower = lw;
 }
 
@@ -182,6 +192,8 @@ static int fits_to(int t)
 static char const *page_title;
 static void page_draw(void)
 {
+    if(words) rt_page();
+    wv_read = words && rt_smooth();
     os_clear();
     os_status(&img_sys_status);
     int end = fits_to(top), y = LINE_Y, e = row_end(sel);
@@ -194,6 +206,7 @@ static void page_draw(void)
     for(int i = top; i < nln && (i < end || page_row(y, ln[i].h, LINE_Y, TO_PAGE)); page_row_end(), y += ln[i++].h) {
         ln_t const *l = &ln[i];
         if(l->row < 0) { os_text(FR_X, FR_Y + y, OSF_MATH, 0x001f, page_title); continue; }
+        if(l->kind == '#' && wv_read) { rt_text(FR_X + 4, FR_Y + y + 1, 0x001f, TR(l->head), true); continue; }
         if(l->kind == '#') { os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head); continue; }
         bool lit = i >= sel && i < e;
         uint16_t fg = lit ? OS_WHITE : OS_BLACK;
@@ -215,6 +228,8 @@ static void page_draw(void)
         drect(x, FR_Y + t0, x, FR_Y + t0 + len - 1, OS_BLACK);
         drect(x - 1, FR_Y + t0 + 1, x + 1, FR_Y + t0 + len - 2, OS_BLACK);
     }
+    if(wv_read) rt_sign();
+    wv_read = false;
 }
 
 /* the next row (d 1) or the one before (d -1) that is not a heading, from line i; -1 none */
@@ -231,6 +246,7 @@ static int left_sheet = -1;             /* V110AUDITMATHS: the page HOME left, i
 static bool page_run(int sheet, char const *title)
 {
     int s1 = sel, t1 = top;
+    words = sheet == SH_LDS || sheet == SH_WORDS;
     page_build(sheet_get(sheet));
     bool home = false;
     top = 0;
@@ -259,13 +275,20 @@ static bool page_run(int sheet, char const *title)
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }        /* (the lit row and the place are kept: left_sheet) */
         if(k == K_BACK) break;
-        if(k == K_CATALOG && os_extras) {       /* (this page is built again after it) */
-            s1 = sel; t1 = top;
+        bool const find = k == K_CATALOG && os_extras;      /* (V200SUBJSEARCH: this page is built again after it) */
+        if(find || (words && rt_smooth() && (k == K_PLUS || k == K_MINUS || k == K_TOOLS))) {
+            int const r = ln[sel].row, t = ln[top].row;
+            if(!find && !rt_tools(k, page_draw)) continue;
             page_free();
-            sheet_free();
-            home = find_here();
-            page_build(sheet_get(sheet));
-            sel = s1; top = t1;
+            if(find) {
+                sheet_free();
+                home = find_here();
+                words = sheet == SH_LDS || sheet == SH_WORDS;
+                sheet_get(sheet);
+            }
+            page_build(text_at);
+            for(sel = 0; sel < nln - 1 && ln[sel].row != r; sel++) ;
+            for(top = 0; top < sel && ln[top].row != t; top++) ;
             if(home) break;
             continue;
         }

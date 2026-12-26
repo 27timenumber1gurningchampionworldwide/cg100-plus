@@ -5,7 +5,7 @@
 - A word nobody has gives one row, "Search everywhere", which goes on in HOME's search.
 - HOME's search finds words in the notes too, under the names.
 - After a key: 3 to 41 ms in a subject, at most 125 ms on HOME in the words timed (emulator; 150 allowed). HOME's was 109 at most in those words.
-- The core grew by 38,828 bytes to 1,975,228. 121,924 are left. This is over the 1 % a job may add, see "Size".
+- The core grew by 39,172 bytes to 1,982,572. 114,580 are left. This is over the 1 % a job may add, see "Size".
 - One picture went to the private channel before landing. No inbox notes came. No branch in another repository.
 - **`lib/coldlink.py` changed** (a table's long texts, packed). The SDK has a copy of `lib/`: it needs the same change.
 
@@ -70,15 +70,15 @@ Milliseconds from the key to the picture, emulated calculator, animations off:
 
 | Typed | Before | Now |
 |---|---|---|
-| HOME, "buffer" | 100 92 109 107 106 109 | 100 92 124 110 109 113 |
+| HOME, "buffer" | 100 92 109 107 106 110 | 100 92 125 110 109 109 |
 | HOME, "worm" | 97 83 88 95 | 97 83 106 101 |
-| Biology, "buffer" | | 7 10 14 35 36 36 |
+| Biology, "buffer" | | 8 6 18 35 36 36 |
 | Formulae, "sine rule" | | 24 at most |
 | Biology, CATALOG itself | | 75 |
 
 HOME's third letter is 15 to 20 ms slower, for there the notes are first looked through. The letters after it are 3 to 6 ms slower, one or two up to 18.
 The first try cost 35 ms at every letter; now only places where a word can begin are looked at, and they are kept while the word grows.
-`costtest`: 18 keys over its old baseline, the same number as main's build. The sum over all 579 keys is a little under main's.
+`costtest`: 18 keys over its old baseline, the same number as main's build. The sum over all 579 keys, on the merged build and a main from before v200onb, differs by 0.05 %.
 
 ## Size
 
@@ -88,6 +88,7 @@ The first try cost 35 ms at every letter; now only places where a word can begin
 
 - A list that ends in a two-high row drew its scroll bar below the panel. Only the new rows can do this. The redraw walks of `v200holdtest` found it; a subject's search is one of its lists now.
 - `latetest` had three failures behind a total above its baseline: `find_topic`, `find_in_subject` and `sci_open` did not first make sure their code's texts are unpacked. They do now, and its baseline is up to date.
+- Merging v200font (letters of three sizes on the pages): the line a search opens at, and the place BACK returns to, are kept as places in the text, so they are right in every size. Checked in the larger and the smaller letters.
 - Four older checks were changed: `searchtest` (STRONG also finds "a strong server"), `edxsearchtest` (AQA's lists are compared without note rows), `v110edexceltest` and `gcseboardtest` (the hint beside "Formulae", four frames).
 
 ## Not translated
@@ -101,4 +102,4 @@ The first try cost 35 ms at every letter; now only places where a word can begin
 
 ## Tests
 
-New: `v200subjsearchtest`, 271 checks. `v200holdtest` has 12 more.
+New: `v200subjsearchtest`, 287 checks. `v200holdtest` has 12 more.

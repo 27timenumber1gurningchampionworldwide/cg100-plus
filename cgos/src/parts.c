@@ -25,6 +25,7 @@ static __attribute__((unused)) void can_not(char const *title, int why, void (*b
 #ifdef CG_LATE_TEST
 void late_test_open(char const *name);          /* (tests/latetest.py: a simulator whose parts are closed until something opens them) */
 bool late_test_is_open(late_t const *p);
+bool late_test_uses(late_t const *p, int more);
 void late_test_peek(bool on);
 #endif
 #if !defined CG_COLD
@@ -123,7 +124,7 @@ char *part_texts(part_kept_t const *k, int *len)
 }
 extern part_t const part_list[];
 extern char const part_set[];           /* "CGSET:1a2b3c4d" */
-enum { PARTS_MAX = 16, PAGE = 4096, HEAD = 96, ROW = 32 };
+enum { PARTS_MAX = 24, PAGE = 4096, HEAD = 96, ROW = 32 };
 enum { READ_PIECE = 64 * 1024 };      /* about 36 ms on the calculator */
 static struct { void *raw; uint32_t used; bool vars; } open_[PARTS_MAX];
 uint32_t parts_turn;
@@ -380,7 +381,11 @@ bool giac_file_there(void)
 
 #else
 void part_forget_(late_t const *p) { (void)p; }
+#ifdef CG_LATE_TEST
+bool part_uses(late_t const *p, int more) { return late_test_uses(p, more); }
+#else
 bool part_uses(late_t const *p, int more) { (void)p; (void)more; return false; }
+#endif
 void parts_look_again(void) { }
 static int why_not(char const *name)            /* SIM_NOPART=name,name: not there; name=2: from another build, and so on (PART_*) */
 {

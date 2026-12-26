@@ -105,6 +105,15 @@ bio = 'HOME CATALOG %s OK' % T('biology')
 h, *l = go([('os', k, {}) for k in ('HOME', bio + ' CATALOG HOME', bio + ' CATALOG %s HOME' % T('dilution'), bio + ' CATALOG %s OK HOME' % T('dilution'), bio + ' HOME')])
 check('back: HOME goes HOME', all(x.png == h.png for x in l), [x.all[:80] for x in l])
 
+def body(r): return r.pic().crop((0, 24, 384, 216)).tobytes()          # (the sign of the size, in the status bar, goes with the next key)
+# ... with the letters of what is read larger or smaller (+ and -): the page is as it was, and a line found is in view
+for s, w in (('computing', 'worm'), ('biology', 'negative'), ('chemistry', 'warming'), ('statistics help', 'gust')):
+    for size in ('PLUS', 'MINUS'):
+        k = 'CATALOG %s OK %s' % (T(w), size)
+        a, b, c, d = go([at(s, k), at(s, k + ' CATALOG BACK'), at(s, k + ' CATALOG %s OK BACK BACK' % T(w)), at(s, k + ' CATALOG %s OK' % T(w))])
+        check('back %s, %s: a page in other letters' % (s, size), body(a) == body(b) == body(c), (a.all[:150], b.all[:150], c.all[:150]))
+        check('notes %s, %s: found in other letters' % (s, size), w in d.all.lower(), d.all[:300])
+
 #--- 5. where it is
 for s, r in zip(S, go([at(s, '') for s in S])): check('where %s: the hint in its list' % s, '[CATALOG]: Search' in r.all, r.all[:200])
 for s, k in (('biology', 'OK OK'), ('chemistry', 'OK OK'), ('physics', 'OK OK'), ('gcse', 'OK OK'), ('computing', 'OK OK'), ('discrete', 'OK OK')):
