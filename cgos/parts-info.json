@@ -157,6 +157,13 @@
     "CGDOCS.CGP",
     "CGMATHS.CGP"
    ]
+  },
+  "CGNOTES.CGP": {
+   "title": "Notes (being written)",
+   "about": "The drawings and tables of the subjects' notes",
+   "default": false,
+   "required": false,
+   "needs": []
   }
  },
  "in_place": {

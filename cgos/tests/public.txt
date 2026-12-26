@@ -78,7 +78,7 @@ nb1test 57 0 2
 noexamtest 7 0 1
 noparttest 99 0 6
 normgttest 44 1 2 image
-notestest 94 3 4 image
+notestest 30 0 1
 nov0fix1test 37 0 1
 nov0fix2test 125 11 3 image
 nov0fix3test 31 7 1 image

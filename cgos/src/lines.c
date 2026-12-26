@@ -66,6 +66,14 @@ bool ln_begin(int x0, int y0, int x1, int y1, uint16_t c, int style)
     return true;
 }
 
+bool ln_begin_own(int x0, int y0, int x1, int y1, uint16_t c, int width, int dash)
+{
+    if(!begin(gint_vram, x0, y0, x1, y1, c, width)) return false;
+    if(dash == 1) { L.on = 6 * 256; L.gap = 4 * 256; }
+    if(dash == 2) { L.gap = 6 * 256; L.dot = 330; }
+    return true;
+}
+
 static int root(unsigned v)
 {
     unsigned r = 0, b = 1u << 30;
