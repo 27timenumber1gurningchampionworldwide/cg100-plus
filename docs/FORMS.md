@@ -41,6 +41,7 @@ there and then `fio_show(id)`. `FIO_HERE`: the form that is on the screen now wi
 - `a.e` and `l.e` are good until the next call. An answer whose `v` is NAN is a text, a point, an expression or a binary number: compare its text.
 - A form may have no answers, only lines (Sign Change), and an answer may carry `set` (Solution 1, 2).
 - Field numbers of a type can differ between exam boards. Find a field by asking, or stay with one board.
+- A long sum typed into a field can come back shortened to 8 digits by `fio_get`, as the form itself does it: keep your own text if you need all of them.
 - Some calls take as long as the key would: `fio_solve` as Execute, `fio_lines` as opening the Working.
 
 **Usual values.** `f.lo`, `f.hi` is what is usual in a question, in the unit picked; NAN: not known. The subjects' forms have theirs in `sci.c`; the 60 most
@@ -60,3 +61,4 @@ is one function like `cs_io` (the calls are the `FIO_..._` list in `formio.h`) a
 
 `FORMIO_LOG=file` on any simulator run compares the form its keys end on with the same values through the interface;
 `tests/v210formstest.py --log file` reads that, so every suite that fills in forms also checks this page's promise.
+Not for suites that count what is unpacked or drawn (`latetest`, `v200langtexttest`): the comparison opens every part, and they fail.
