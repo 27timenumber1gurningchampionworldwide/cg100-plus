@@ -428,7 +428,7 @@ static sci_field_t const wp_f[] = {
     { 'w', "Water potential " PSI, PSI, U_WP },
     { 's', "Solute potential " PSI "s" FOR_EDX "Osmotic potential " PI_, PSI "s" FOR_EDX PI_, U_WP, .lo = -1e5, .hi = -5 },
     { 'p', "Pressure potential " PSI "p" FOR_EDX "Turgor pressure P", PSI "p" FOR_EDX "P", U_WP },
-    { 'b', PSI " of the other side", NULL, U_WP, SF_IN, .ph = "(which way?)" },
+    { 'b', PSI " of the other side", NULL, U_WP, SF_IN, .ph = "(which way?)" FOR_EDX "(if asked)" },
 };
 static char const *const wp_e[] = { "w=s+p" FOR_EDX "w=p+s", 0 };
 static bool water(void)
