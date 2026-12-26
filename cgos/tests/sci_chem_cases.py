@@ -448,6 +448,7 @@ CASES = [
  # by a script of their own. Figures: "work" has the unit behind the number, so that a 0 too many fails (an answer is compared as a number)
  ('Gas Volume (24 dm3)', 'Moles of gas=0.0100', {'Volume of gas': '0.240 dm3'}, dict(work=['=0.24=0.240 dm3'], zero='Moles of gas', miss='Mr of gas=44.0', bad='Moles=-0.0100')),
  ('Gas Volume (24 dm3)', 'Moles of gas=1.25', {'Volume of gas': '30.0 dm3'}, dict(work=['=30=30.0 dm3'])),
+ ('Gas Volume (24 dm3)', 'Moles of gas=1.5', {'Volume of gas': '36 dm3'}, dict(work=['=1.5x24=36 dm3'])),
  ('Gas Volume (24 dm3)', 'Moles of gas=0.55', {'Volume of gas': '13 dm3'}, dict(work=['=13.2=13 dm3', '(13.2)'])),       # two figures given
  ('Gas Volume (24 dm3)', 'Mass of gas=8.80; Mr of gas=CO2', {'Moles of gas': '0.200 mol', 'Volume of gas': '4.80 dm3'}, dict(work=['=4.8=4.80 dm3'], unit='Mass of gas=0.00880 kg; Mr of gas=44.0')),
  ('Gas Volume (24 dm3)', 'Moles of gas=0.0500; Volume of 1 mol=24.5', {'Volume of gas': '1.23 dm3'}, dict(work=['=1.225=1.23 dm3'])),
