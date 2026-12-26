@@ -735,6 +735,7 @@ Standard error = %s÷√n = %s÷√%s = %s
 Start: %s
 StatGraph%d
 Stationary points: %s=0
+StdDev_
 Steps: 1 to 30
 Steps: a whole number
 Stopped by the USB cable

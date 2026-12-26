@@ -1110,15 +1110,16 @@ static int words_score(int (*one)(int, char const *), int i, char const *q)
    G3a: SC_TOPIC says where (or gives the fact) like SC_SAY, but is listed with the screens that open, ahead of
    typed commands found only by a keyword (PLAN rule 2: SIGNIFICAN finds Hypothesis Test before binomtest()) */
 #define WORKING_ROW "Working  TOOLS"         /* V210WORK (all_own) */
-enum { SC_FORM, SC_CALC, SC_TYPE, SC_SAY, SC_EQN, SC_APP, SC_LINES, SC_TRIG, SC_AREA, SC_TOPIC, SC_SOLVE, SC_TOUR, SC_LEARN };   /* V110LEARN: SC_LEARN Database > Formulae (a: its row) */   /* V1ONB: SC_TOUR the welcome tour */     /* V1SOLVE: SC_SOLVE Solve a Question */     /* NOV3FIX3: SC_AREA Area */     /* NOV3FIX1: SC_TRIG Trig Solve */     /* NOV0FIX2: SC_EQN Numerical Methods' screen a, SC_APP Recursion; NOV2FIX3: SC_LINES Lines and Points */
+enum { SC_FORM, SC_CALC, SC_TYPE, SC_SAY, SC_EQN, SC_APP, SC_LINES, SC_ASK, SC_TOPIC, SC_SOLVE, SC_TOUR, SC_LEARN };   /* V110LEARN: SC_LEARN Database > Formulae (a: its row) */   /* V1ONB: SC_TOUR the welcome tour */     /* V1SOLVE: SC_SOLVE Solve a Question */     /* NOV0FIX2: SC_EQN Numerical Methods' screen a, SC_APP Recursion; NOV2FIX3: SC_LINES Lines and Points */
 typedef struct { char const *label, *keys; int kind, a, b; char const *l2, *l3; } cat_screen_t;
 static cat_screen_t const screens[] = {
     /* NOV2FIX3: coordinate geometry (Equation > Lines and Points), first for the question's words */
     { "Lines and Points  Equation", "midpoint mid point points coordinates closest nearest y x axis axes intercept intercepts "
       "intersect intersects intersection meet meets perpendicular bisector distance line lines parallel gradient straight",
       SC_LINES, 0, 0, 0, 0 },
-    /* NOV3FIX3: the region between a curve and a line or the x-axis (AQA 7357/1 Jun21 Q10b "area of the shaded region") */
-    { "Area  Equation", "area areas shaded region enclosed bounded under", SC_AREA, 0, 0, 0, 0 },
+    /* NOV3FIX3: the region between a curve and a line or the x-axis (AQA 7357/1 Jun21 Q10b "area of the shaded region"). V210FIND: Solve a
+       Question's form, as the other SC_ASK rows: one row for it, in this place (ask_rows) */
+    { "Area Between  Question", "area areas shaded region enclosed bounded under", SC_ASK, XS_AREA, 0, 0, 0 },
     /* NOV3FIX3: a term by its number ("ninth term"): both series have an nth term */
     { "Arithmetic Series  Formula Solver", "arith arithmetic series sequence progression ap nth term terms sum common difference "
       "second third fourth fifth sixth seventh eighth ninth tenth", SC_FORM, XF_PURE, 0, 0, 0 },
@@ -1126,9 +1127,9 @@ static cat_screen_t const screens[] = {
       "second third fourth fifth sixth seventh eighth ninth tenth", SC_FORM, XF_PURE + 1, 0, 0, 0 },
     { "Binomial  Expansions", "binomial expansion expand coefficient term binterm ascending powers independent", SC_CALC, 1, 0, 0, 0 },     /* NOV1FIX2: binterm's job; crif1: "term independent of x" (PR #28 kept binterm() under it) */
     { "Small Angles  Expansions", "small angle angles approx approximation approximate smallangle", SC_CALC, 1, 3, 0, 0 },
-    /* NOV3FIX1: the Trig Solve screen, not trigsolve() (AQA 7357/1 Jun21 Q8b: "solve ... in the interval") */
-    { "Trig Solve  Equation", "solve trig trigonometric trigonometry interval sin cos tan theta trigsolve",
-      SC_TRIG, 0, 0, 0, 0 },
+    /* NOV3FIX1: the trig form, not trigsolve() (AQA 7357/1 Jun21 Q8b: "solve ... in the interval") */
+    { "Trig Equation  Question", "solve trig trigonometric trigonometry interval sin cos tan theta trigsolve",
+      SC_ASK, XS_TRIG, 0, 0, 0 },
     { "Sign Change  Equation", "sign change root interval lies between locate signchange", SC_EQN, 0, 0, 0, 0 },
     { "Fixed-Point Iteration  Equation", "fixed point iteration iterative cobweb staircase converge root fixedpt", SC_EQN, 2, 0, 0, 0 },
     { "Newton-Raphson  Equation", "newton raphson iteration iterative root", SC_EQN, 1, 0, 0, 0 },
@@ -1446,7 +1447,9 @@ static int screen_score1(int s, char const *q)
     if(screens[s].kind == SC_LEARN) return find_in(screens[s].keys, (int)strlen(screens[s].keys), q, true) >= 2 ? 0 : 255;   /* V110LEARN */
     if(screens[s].kind == SC_SOLVE || screens[s].kind == SC_TOUR) { int v = find_in(screens[s].keys, (int)strlen(screens[s].keys), q, true); return v >= 2 ? 0 : 255; }   /* V1SOLVE: its keys only (SOLVE is solve()'s) */
     /* NOV3FIX3: the name only, never the category after it ("Formula Solver", "Equation") */
-    char const *l = screens[s].label, *cat = strstr(l, "  ");
+    char const *l = screens[s].label;
+    if(screens[s].kind == SC_ASK && screens[s].a == XS_TRIG) l = "Trig Solve";       /* (V210FIND: "equation" alone, "equation of the tangent" are not this row's) */
+    char const *cat = strstr(l, "  ");
     int v = find_in(screens[s].keys, (int)strlen(screens[s].keys), q, true), w = find_in(l, cat ? (int)(cat - l) : (int)strlen(l), q, false);
     return w == 3 ? 0 : v >= 2 || w >= 2 ? 1 : v || w ? 5 : 255;   /* 0: the label starts with q, as a command's name would */
 }
@@ -1499,14 +1502,14 @@ static int screen_score(int s, char const *q)
         for(int j = 0; j < wq.n; j++) led |= find_in(k, lead, wq.w[j], true) >= 2;
         return r < MISS && led ? r : 255;
     }
-    /* NOV3FIX1: Trig Solve for "solve" without a trig word: after the general solvers (x²-5x+6=0 is not its job) */
-    if(screens[s].kind == SC_TRIG && r != 255 && *q
+    /* NOV3FIX1: Trig Equation for "solve" without a trig word: after the general solvers (x²-5x+6=0 is not its job) */
+    if(screens[s].kind == SC_ASK && screens[s].a == XS_TRIG && r != 255 && *q
        && !query_has(q, "trig trigonometric trigonometry interval sin cos tan theta sec cosec cot trigsolve"))
         r += MISS;
     /* NOV4FIX1: "consecutive" is Sequence Behaviour's word only beside "terms" (not "consecutive days": AQA Jun20 Q8b) */
     if(screens[s].kind == SC_APP && r != 255 && query_has(q, "consecutive") && !query_has(q, "term terms")) r += MISS;
     /* (a command's letters typed, TRIGE for trigexact(): the command first, not "Trig" by its stem) */
-    if(screens[s].kind == SC_TRIG && r != 255)
+    if(screens[s].kind == SC_ASK && screens[s].a == XS_TRIG && r != 255)
         for(char const *p = q; *p; ) {
             while(*p == ' ') p++;
             int n = 0;
@@ -3294,6 +3297,27 @@ static int means_first(char const *q, uint16_t *found, int n, bool home)
 }
 
 /* The items that answer q, best first; equally good: CG100+'s commands, then All's lists in their order */
+/* V210FIND: a screen of screens[] that is one of Solve a Question's forms is that form's row, in the better of the two places */
+static int ask_rows(uint16_t *found, int n)
+{
+    for(int j = 0; j < n; j++) {
+        int const s = found[j] - SCREEN0;
+        if(s < 0 || s >= NSCREENS || screens[s].kind != SC_ASK) continue;
+        uint16_t const it = found[j] = (uint16_t)(SOLVE0 + xs_kept(screens[s].a));
+        int k = 0, whole = fill_whole;
+        bool had = false, part = fill_part == SCREEN0 + s || fill_part == it;
+        for(int i = 0; i < n; i++) {
+            if(found[i] == it && had) { fill_whole -= i < whole; continue; }
+            had |= found[i] == it;
+            found[k++] = found[i];
+        }
+        n = k;
+        /* (the first row that misses a word, by its item: the other subjects' rows go above it) */
+        if(fill_part >= 0 && part) fill_part = fill_whole < n ? found[fill_whole] : -1;
+    }
+    return n;
+}
+
 static int search_fill(char const *q, uint16_t *found)
 {
     static uint8_t score[CAT_ITEMS];
@@ -3441,7 +3465,7 @@ static int search_fill(char const *q, uint16_t *found)
     for(int j = 0; catalog_fields && !strncmp(q, "modu", 4) && j < n; j++) if(found[j] < CAT_ITEMS && item_label(found[j]) && !strncmp(item_label(found[j]), "Abs", 3)) {
         uint16_t ab = found[j]; memmove(found + 1, found, (size_t)j * sizeof *found); found[0] = ab; break;
     }
-    return n;
+    return home ? ask_rows(found, n) : n;
 }
 
 static bool solve_pick;                     /* V1SOLVE: catalog_solve_pick's list is drawn */
@@ -3482,7 +3506,7 @@ static int installed(uint16_t *found, int n)
     for(int i = 0; i < n; i++) {
         int it = found[i], s = it - SCREEN0, r = it - HROW0;
         bool gone = it >= SOLVE0 && it < SOLVE0 + XS_N;
-        if(s >= 0 && s < NSCREENS) { int d = screens[s].kind; gone = d == SC_FORM || d == SC_CALC || d == SC_EQN || d == SC_LINES || d == SC_TRIG || d == SC_AREA || d == SC_SOLVE; }
+        if(s >= 0 && s < NSCREENS) { int d = screens[s].kind; gone = d == SC_FORM || d == SC_CALC || d == SC_EQN || d == SC_LINES || d == SC_ASK || d == SC_SOLVE; }
         else if(r >= 0 && r < hs_nrows) { int d = hs_rows[r].kind; gone = d == HS_XDIST || d == HS_XEQ || d == HS_FORM || d == HS_FMENU || d == HS_FREEBODY || d == HS_CALCF; }
         gone = (gone && !q) || (r >= 0 && r < hs_nrows && hs_rows[r].kind == HS_FIN && !fin);
         if(!gone) found[k++] = (uint16_t)it;
@@ -3863,7 +3887,7 @@ static __attribute__((noinline)) int begin_rows(char const *q, uint16_t *found, 
         if((catalog_fields && screens[k].kind != SC_TYPE) || len >= sizeof w) continue;
         memcpy(w, l, len);                  /* (its own name: the app after it matches nothing, NOV3FIX3) */
         w[len] = 0;
-        if(row_begins(row + k, w, screens[k].keys, NULL)) n = begin_add(found, n, SCREEN0 + k);
+        if(row_begins(row + k, w, screens[k].keys, NULL)) n = begin_add(found, n, home && screens[k].kind == SC_ASK ? SOLVE0 + xs_kept(screens[k].a) : SCREEN0 + k);
     }
     row += NSCREENS;
     for(int h = 0; h < CAT_HELP_N && !types; h++) {
@@ -4202,9 +4226,8 @@ static bool screen_open(cat_screen_t const *sc, cursor_t *c, bool *typed)
     case SC_CALC: return calc_form(sc->a, sc->b, c, typed);
     case SC_EQN: return xq_num_form(sc->a);                     /* NOV0FIX2 */
     case SC_APP: recur_run(); return true;
+    case SC_ASK: return xq_solve_only(sc->a);
     case SC_LINES: return xq_lines_form();                      /* NOV2FIX3 */
-    case SC_TRIG: return xq_trig_form();                        /* NOV3FIX1 */
-    case SC_AREA: return xq_area_form();                        /* NOV3FIX3 */
     case SC_SOLVE: return xq_solve(catalog_behind);             /* V1SOLVE */
     case SC_TOUR: return onb_run();                             /* V1ONB */
     case SC_LEARN: return sc->a ? learn_open(sc->a - 1) : learn_run();     /* V110LEARN */
@@ -4722,7 +4745,7 @@ static char const *const solve_keys[XS_N] = {
     [XS_STAT] = "stationary turning point points maximum minimum nature curve dy dx derivative differentiate gradient zero increasing decreasing",
     [XS_TANGENT] = "tangent normal gradient line equation curve point meets",
     [XS_AREA] = "area areas shaded region enclosed bounded between curve curves line axis under integral",
-    [XS_TRIG] = "trig trigonometric equation solve interval range sin cos tan sec cosec cot theta degrees radians identity",
+    [XS_TRIG] = "trig trigonometric trigonometry trigsolve equation solve interval range sin cos tan sec cosec cot theta degrees radians identity",
     [XS_PFRAC] = "partial fractions fraction express form hence integrate",
     [XS_BINOM] = "binomial expansion expand ascending powers terms valid validity estimate approximation",
     [XS_COEF] = "binomial coefficient term x expansion given find value unknown constant k n bracket",

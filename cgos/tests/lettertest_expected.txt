@@ -1,9 +1,5 @@
 # lettertest.py's controls: each question without a letter and CASIO's own screens, the md5 of the frames
 # (AQA: the same as commit 36690517's simulator shows; Edexcel: this build's, checked against 9522766b's and 36690517's)
-2048efe726e9e25a | aqa X_AREA q0
-2048efe726e9e25a | edx X_AREA q0
-850ad926f110c339 | aqa X_TRIG q0
-850ad926f110c339 | edx X_TRIG q0
 fc14963143d89ddb | aqa X_CIRCLE3 q0
 fc14963143d89ddb | edx X_CIRCLE3 q0
 37866844f160ec32 | aqa X_SIGN q0
@@ -101,8 +97,20 @@ aca10a4d5a8804ee | edx X_PDIFF q0
 c69cd132ff5c06cb | aqa XS_TANGENT q0
 531957f1ffad63c0 | aqa XS_TANGENT q1
 146444bc727470bc | aqa XS_AREA q0
+45ab62834f897862 | aqa XS_AREA q1
+a8143d314b5258ae | aqa XS_AREA q2
+db1833636a4b0669 | aqa XS_AREA q3
+979cc5f869b6035c | aqa XS_AREA q4
 16784a497ecbd94d | aqa XS_TRIG q0
 9b4db6b8edd6ef09 | edx XS_TRIG q0
+bb6d45fce2894893 | aqa XS_TRIG q1
+f00059e7cc20ee15 | edx XS_TRIG q1
+46ba6ca6ab6f645d | aqa XS_TRIG q2
+46ba6ca6ab6f645d | edx XS_TRIG q2
+e24868dfeeb714ba | aqa XS_TRIG q3
+7ae30a87963d5e90 | edx XS_TRIG q3
+4c348f766ee7f0ba | aqa XS_TRIG q4
+4c348f766ee7f0ba | edx XS_TRIG q4
 6ebb5be86849f4ca | aqa XS_PFRAC q0
 75b68ad4937de9f5 | aqa XS_PFRAC q1
 cf26d7fc4e432fad | aqa XS_BINOM q0

@@ -41,7 +41,7 @@ def solutions(text, deg):
 
 ANY = dict.fromkeys('xYZTUV', 1.0)      # (a letter that cancels out)
 exe = scratch.DIR + '/simany'
-ENGINE = 'cas cas_alg cas_int cas_trig cas_ineq cas_sim cas_series cas_ode cas_tools cas_any'.split()
+ENGINE = 'cas cas_alg cas_int cas_trig cas_ineq cas_sim cas_steps cas_series cas_ode cas_tools cas_any'.split()
 OBJ = [scratch.DIR + '/%s.o' % f for f in ENGINE + ['main']]
 with ThreadPoolExecutor(6) as ex:       # (each file by itself: a quarter of the time)
     list(ex.map(lambda p: subprocess.check_call(['gcc', '-O1', '-w', '-I', SRC, '-c', '-o', p[1], p[0]]), zip([SRC + f + '.c' for f in ENGINE] + [HERE + '/simanytest.c'], OBJ)))

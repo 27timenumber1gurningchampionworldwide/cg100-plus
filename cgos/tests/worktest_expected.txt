@@ -128,6 +128,7 @@ WORK R₁ = (35g)/(4)
 
 ## suvat
 WORKQ s=20, u=0, a=9.8
+WORK (a) Find v, t
 WORK Constant acceleration: s = ut + (1)/(2)at²
 WORK 20 = 0t + (1)/(2)×9.8t²
 WORK t = −2.0203 s
@@ -161,6 +162,7 @@ WORK S = 120
 
 ## triangle
 WORKQ a=5, b=6, A=50°
+WORK (a) Find c, B, C, Area
 WORK Cosine rule: a² = b² + c² - 2bc cos A
 WORK 5² = 6² + c² - 2×6c cos 50°
 WORK c = 1.8884

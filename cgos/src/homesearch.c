@@ -70,7 +70,6 @@ hs_row_t const hs_rows[] = {
     { "Polynomial  Equation", "quadratic cubic quartic roots", HS_EQN, 0, 1, 0 },
     { "Solver  Equation", "rearrange subject", HS_EQN, 0, 2, 0 },
     { "Simultaneous (Any)  Equation", "intersection curve curves meet", HS_XEQ, 0, 1, 0 },
-    { "Differential Equation  Equation", "separable separate variables", HS_XEQ, 0, 6, 0 },
 
     /* Statistics: the tests AQA asks for, and the regression line y = a + bx */
     { "Binomial Test  Statistics", "hypothesis significance critical region", HS_STAT, 0, ST_TEST, SK_BINOM },

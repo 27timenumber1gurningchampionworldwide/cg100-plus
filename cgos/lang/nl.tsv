@@ -3352,6 +3352,7 @@ Area (crosses the x-axis)	Oppervlakte (snijdt de x-as)
 Area = ⑥0, centre (⑥1, ⑥2)	Oppervlakte = ⑥0, midden (⑥1, ⑥2)
 Area ABC	Oppervlakte ABC
 Area Between	Oppervlakte tussen
+Area Between  Question	Oppervlakte tussen  Opgave
 Area Under a Graph	Oppervlakte onder grafiek
 Area Under a Graph (list)	Opp. onder grafiek
 Area and moments	Oppervlakte en momenten
@@ -4422,6 +4423,7 @@ Central difference	Centraal verschil
 Centre	Middelpunt
 Centre (⑥0, ⑥1)	Middelpunt (⑥0, ⑥1)
 Centre (⑥0, ⑥1), radius ⑥2	Middelpunt (⑥0, ⑥1), straal ⑥2
+Centre and Radius	Middelpunt en straal
 Centre and radius from the equation	Middelpunt en straal uit de vergelijking
 Centre of Mass	Zwaartepunt
 Centre of mass	Zwaartepunt
@@ -4876,6 +4878,7 @@ Complete Square	Kwadraat afsplitsen
 Complete bipartite Km,n	Volledig bipartiet Km,n
 Complete circles on a string: T≥0 at the top, so u²≥5gr (u min)	Hele cirkels aan een koord: T≥0 in de top, dus u²≥5gr (u min)
 Complete graph Kn	Volledige graaf Kn
+Complete the Square	Kwadraat afsplitsen
 Complete the square	Kwadraat afsplitsen
 Complete the square: y = ⑥0	Kwadraat afsplitsen: y = ⑥0
 Completed square	Afgesplitst kwadraat
@@ -4958,6 +4961,7 @@ Congruent, Similar	Congruent, gelijkvormig
 Congruent, Similar (list)	Congruentie
 Conic Graphs Settings	Instellingen Con. grafiek
 Conics	Kegelsneden
+Conjugate	Geconjugeerde
 Connected Particles	Verbonden massa's
 Connected Particles: Pulley	Verbonden massa's: katrol
 Connected Rates	Gekoppeld
@@ -5340,6 +5344,7 @@ Degrees: whole numbers	Graden: gehele getallen
 Delete	Wissen
 Delete Row	Rij verwijderen
 Delete Theme?	Thema verwijderen?
+Delete a graph there first	Verwijder daar eerst een grafiek
 Delete all of it	Alles verwijderen
 Delete file	Bestand verwijderen
 Delete this add-in?	Deze add-in verwijderen?
@@ -6277,6 +6282,7 @@ Everything in sinh	Alles in sinh
 Everything on one side	Alles naar één kant
 Everything with x is now written with U, dx too. The value of the integral stays the same	Alles met x is nu met U geschreven, dx ook. De waarde van de integraal blijft gelijk
 Exact 0: no relative error	Exact 0: geen relatieve fout
+Exact Form	Exacte vorm
 Exact Maths	Exact rekenen
 Exact Values	Exacte waarden
 Exact Values  Database	Exacte waarden  Database
@@ -7797,6 +7803,7 @@ Graph as	Graaf als
 Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working	Tab Grafiek, TOOLS > Grafiek oplosser: nulpunt, maximum, minimum, snijpunt, x-Cal en y-Cal tonen de exacte waarde in blauw boven de decimalen van Casio. TOOLS bij een resultaat: Toon uitwerking
 Graph%d	Grafiek%d
 Graph&Table Settings	Instellingen Graf&Tabel
+Graph&Table is full	Grafieken & tabellen is vol
 Graph&Table, Function tab: TOOLS >	Graf&Tabel, tab Functie: TOOLS >
 Graph&Table, Function tab: type	Graf&Tabel, tab Functie: typ
 Graph&Table, Graph tab: TOOLS >	Graf&Tabel, tab Grafiek: TOOLS >
@@ -9705,6 +9712,7 @@ Line: like y=2x+1 or x+3y=10	Lijn: zoals y=2x+1 of x+3y=10
 Line: point A	Lijn: punt A
 Line: that meets or touches\nit, letters too: Y=Mx+C	Lijn: die haar snijdt of raakt,\nook met letters: Y=Mx+C
 Line: the region's other edge	Lijn: de andere rand van het gebied
+Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To	Lijn: de andere rand van het gebied;\nDoor kromme: de horizontale lijn\ndie haar bij Van en Tot snijdt
 Line: the region's other edge;\nThrough curve: the horizontal\nline meeting it at From and To	Lijn: de andere rand van het gebied;\nDoor kromme: de horizontale lijn\ndie haar bij Van en Tot snijdt
 Line: the regression line as\nprinted, y=-10.26x+1013	Lijn: de regressielijn zoals\ngedrukt, y=-10.26x+1013
 Line: x=%s	Lijn: x=%s
@@ -10253,6 +10261,7 @@ Mistake: small angles	Fout: kleine hoeken
 Mitotic Index	Mitose-index
 Mitotic index	Mitose-index
 Mix Hot and Cold	Warm en koud
+Mixed Number	Gemengd getal
 Mixed number	Gemengd getal
 Mixed strategy of the column player	Gemengde strategie van de kolomspeler
 Mixed strategy of the column player (two strategies)	Gemengde strategie van de kolomspeler (twee strategieën)
@@ -10286,6 +10295,7 @@ Moderate positive correlation	Matige positieve correlatie
 Modified Euler, k1 and k2	Verb. Euler, k1, k2
 Modify (a, b, c in y=)	Wijzigen (a, b, c in y=)
 Modulation	Modulatie
+Modulus	Modulus
 Modulus of elasticity, in N\n(letters too: 4MG)	Elasticiteitsmodulus, in N\n(ook letters: 4MG)
 Modulus on its own	Modulus apart zetten
 Modulus-argument form	Modulus-argumentvorm
@@ -12843,6 +12853,7 @@ Primary turns	Primaire windingen
 Primary voltage	Primaire spanning
 Primary: identifies each record. Composite: more than one attribute. Foreign: the primary key of another relation, makes the link	Primair: identificeert elk record. Samengesteld: meer dan één attribuut. Vreemd: de primaire sleutel van een andere relatie, legt de koppeling
 Prime	Priemgetal
+Prime Factors	Priemfactoren
 Prime factors: %s	Priemfactoren: %s
 Prime\t2, 3, 5, 7, 11, 13, 17	Priem\t2, 3, 5, 7, 11, 13, 17
 Principal value	Hoofdwaarde
@@ -14372,6 +14383,7 @@ Solution Enthalpy	Oplosenthalpie
 Solutions	Oplossingen
 Solutions if %s	Oplossingen als %s
 Solve	Oplossen
+Solve = 0	Oplossen = 0
 Solve Exact	Exact oplossen
 Solve For	Los op naar
 Solve It	Los op
@@ -14390,6 +14402,7 @@ Solve for tan θ	Los op naar tan θ
 Solve for the letter	Los op naar de letter
 Solve for the push	Los op naar de duwkracht
 Solve for the roots	Los de wortels op
+Solve for y	Oplossen naar y
 Solve for θ	Los op naar θ
 Solve in the range	Los op in het interval
 Solve in z and z*	Oplossen in z en z*
@@ -14594,6 +14607,7 @@ Stage %d: 	Fase %d:
 Stage divisions	Delen objectmicrometer
 Stage: arcs still to go. Bellman: a part of the best route is itself the best	Fase: kanten nog te gaan. Bellman: een deel van de beste route is zelf de beste
 Standard	Klassiek
+Standard Deviation	Standaardafwijking
 Standard Form	Wetenschappelijke notatie
 Standard Form (list)	Wetensch. notatie
 Standard deviation	Standaardafwijking (SD)
@@ -17272,6 +17286,7 @@ Translation by (⑥0, 0)	Verschuiving over (⑥0, 0)
 Translation by the vector	Verschuiving over de vector
 Translation by the vector with %s on top and %s below	Verschuiving over de vector met %s boven en %s onder
 Transportation	Transport
+Transpose	Getransponeerde
 Transposed: #	Getransponeerd: #
 Trapezium Rule	Trapeziumregel
 Trapezium Rule  Equation	Trapeziumregel  Vergelijking
@@ -17318,6 +17333,8 @@ Tries needed: more than, at\nmost, or at least this many\n(none in the first 3: 
 Tries ≤	Pogingen ≤
 Tries ≥	Pogingen ≥
 Trig Equation	Goniometrische verg.
+Trig Equation  Question	Goniometrische verg.  Opgave
+Trig Equation: From, To	Goniometrische verg.: Van, Tot
 Trig Expand	Goniometrisch uitwerken
 Trig Solve	Goniometrisch
 Trig Solve  Equation	Goniometrisch  Vergelijking

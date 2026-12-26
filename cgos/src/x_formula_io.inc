@@ -223,6 +223,7 @@ int xf_io(int op, fio_arg_t *q)
 {
     LATE(formula);
     if(op == FIO_COUNT_) return XF_NFORMS;
+    if((op == FIO_TITLE_ || op == FIO_OPEN_) && q->k != FIO_HERE && question_of(q->i) >= 0) return 0;      /* (Solve a Question's now) */
     if(op == FIO_TITLE_) { io_put(q->t, q->size, xf_forms[q->i].title); return 1; }
     if(op == FIO_SHOW_) return x_formula_form(q->i);
     if(op == FIO_OPEN_) return io_open(q->i, q->k);

@@ -63,7 +63,7 @@ Q = [
      ["d² = 250 > r² = 25", "the point is outside the circle", "Tangent² = d²-r² = 250-25 = 225", "Angle between the tangents = 36.8699°"]),
     ("Jun24 q10 first principles", "CATALOG EXP COS 6 MUL DIV DOT 4 6 COS 8 SQRT COS 4 RPAR SQUARE MUL OK 5 XTT POW 3 RIGHT PLUS XTT EXE NEXTTAB",
      ["Gradient of the line AB", "15x²+15hx+5h²+1", "the line AB becomes the tangent at A", "15x²+1"]),
-    ("Jun24 q11 area under the axis", "CATALOG MUL SIN XTT POW SQUARE POW DOT 6 SQUARE COMMA COS 9 8 DOWN OK LPAR XTT SQUARE MINUS 8 XTT RPAR SHIFT EXP XTT EXE NEXTTAB",
+    ("Jun24 q11 area under the axis", "CATALOG MUL SIN XTT POW SQUARE POW DOT 6 SQUARE COMMA COS 9 8 OK LPAR XTT SQUARE MINUS 8 XTT RPAR SHIFT EXP XTT EXE NEXTTAB",
      ["ln(x) = 0: x = 1", "By parts: u=ln(x)", "Negative: the region is below the x-axis", "256ln(2)-"]),
     ("Jun24 q12 table with frequencies", "CATALOG COS 8 DIV SQUARE 6 5 1 XTT 6 DIV COS RPAR SQUARE DOT 6 XTT 8 COMMA SQUARE OK 0 COMMA 1 COMMA 2 COMMA 3 COMMA 4 COMMA 5 COMMA 6 COMMA 7 EXE 1 COMMA 4 COMMA 1 8 COMMA 1 6 COMMA 5 COMMA 3 7 COMMA 2 COMMA 1 EXE NEXTTAB",
      ["312÷84 = 3.714285714", "SD=1.49261", "Median=4", "IQR=3", "312÷84"]),

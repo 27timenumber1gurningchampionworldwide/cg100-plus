@@ -3381,6 +3381,7 @@ Area (crosses at	Area (attraversa in
 Area (crosses the x-axis)	Area (attraversa l'asse x)
 Area = ⑥0, centre (⑥1, ⑥2)	Area = ⑥0, centro (⑥1, ⑥2)
 Area Between	Area compresa
+Area Between  Question	Area compresa  Esercizio
 Area Under a Graph	Area sotto un grafico
 Area Under a Graph (list)	Area sotto grafico
 Area and moments	Area e momenti
@@ -4454,6 +4455,7 @@ Central difference	Differenza centrale
 Centre	Centro
 Centre (⑥0, ⑥1)	Centro (⑥0, ⑥1)
 Centre (⑥0, ⑥1), radius ⑥2	Centro (⑥0, ⑥1), raggio ⑥2
+Centre and Radius	Centro e raggio
 Centre and radius from the equation	Centro e raggio dall'equazione
 Centre of Mass	Centro di massa
 Centre of mass	Centro di massa
@@ -4904,6 +4906,7 @@ Complete Square	Completamento del quadrato
 Complete bipartite Km,n	Bipartito completo Km,n
 Complete circles on a string: T≥0 at the top, so u²≥5gr (u min)	Cerchi completi con una corda: T≥0 in cima, quindi u²≥5gr (u min)
 Complete graph Kn	Grafo completo Kn
+Complete the Square	Completare il quadrato
 Complete the square	Completare il quadrato
 Complete the square: y = ⑥0	Completare il quadrato: y = ⑥0
 Completed square	Quadrato completato
@@ -4987,6 +4990,7 @@ Congruent, Similar	Congruenti, simili
 Congruent, Similar (list)	Congruenti, simili
 Conic Graphs Settings	Impostazioni Coniche
 Conics	Coniche
+Conjugate	Coniugato
 Connected Particles	Corpi collegati
 Connected Particles: Pulley	Corpi collegati: carrucola
 Connected Rates	Tassi collegati
@@ -5378,6 +5382,7 @@ Degrees: whole numbers	Gradi: numeri interi
 Delete	Elimina
 Delete Row	Elimina riga
 Delete Theme?	Eliminare tema?
+Delete a graph there first	Eliminare prima un grafico lì
 Delete all of it	Elimina tutto
 Delete file	Elimina file
 Delete this add-in?	Eliminare questo add-in?
@@ -6327,6 +6332,7 @@ Everything on one side	Tutto da una parte
 Everything with x is now written with U, dx too. The value of the integral stays the same	Tutto ciò che aveva x è scritto con U, anche dx. Il valore dell'integrale non cambia
 Exact	Esatto
 Exact 0: no relative error	Esatto 0: nessun errore relativo
+Exact Form	Forma esatta
 Exact Maths	Calcolo esatto
 Exact Values	Valori esatti
 Exact Values  Database	Valori esatti  Database
@@ -7854,6 +7860,7 @@ Graph as	Grafo come
 Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working	Scheda Grafico, TOOLS > Studio del grafico: zeri, massimo, minimo, intersezione, x-Cal e y-Cal mostrano il valore esatto in blu sopra i decimali di Casio. TOOLS su un risultato: Mostra passaggi
 Graph%d	Grafico%d
 Graph&Table Settings	Impostazioni Graf. e tab.
+Graph&Table is full	Grafici e tabelle è pieno
 Graph&Table, Function tab: TOOLS >	Graf. e tab., scheda Funzione: TOOLS >
 Graph&Table, Function tab: type	Graf. e tab., scheda Funzione: scrivere
 Graph&Table, Graph tab: TOOLS >	Graf. e tab., scheda Grafico: TOOLS >
@@ -9774,6 +9781,7 @@ Line: like y=2x+1 or x+3y=10	Retta: come y=2x+1 o x+3y=10
 Line: point A	Retta: punto A
 Line: that meets or touches\nit, letters too: Y=Mx+C	Retta: che la incontra o la tocca,\nanche con lettere: Y=Mx+C
 Line: the region's other edge	Retta: l'altro bordo della regione
+Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To	Retta: l'altro bordo della regione;\nPer la curva: l'orizzontale\nche la incontra in Da e A
 Line: the region's other edge;\nThrough curve: the horizontal\nline meeting it at From and To	Retta: l'altro bordo della regione;\nPer la curva: l'orizzontale\nche la incontra in Da e A
 Line: the regression line as\nprinted, y=-10.26x+1013	Retta: quella di regressione come è\nstampata, y=-10.26x+1013
 Line: x=%s	Retta: x=%s
@@ -10326,6 +10334,7 @@ Mistake: small angles	Errore: angoli piccoli
 Mitotic Index	Indice mitotico
 Mitotic index	Indice mitotico
 Mix Hot and Cold	Miscela termica
+Mixed Number	Numero misto
 Mixed number	Numero misto
 Mixed strategy of the column player	Strategia mista del giocatore delle colonne
 Mixed strategy of the column player (two strategies)	Strategia mista del giocatore delle colonne (due strategie)
@@ -10360,6 +10369,7 @@ Moderate positive correlation	Moderata correlazione positiva
 Modified Euler, k1 and k2	Eulero mod., k1, k2
 Modify (a, b, c in y=)	Modifica (a, b, c in y=)
 Modulation	Modulazione
+Modulus	Modulo
 Modulus of elasticity, in N\n(letters too: 4MG)	Modulo di elasticità, in N\n(anche lettere: 4MG)
 Modulus on its own	Isolare il valore assoluto
 Modulus |w|	Modulo |w|
@@ -12927,6 +12937,7 @@ Primary turns	Spire del primario
 Primary voltage	Tensione primaria
 Primary: identifies each record. Composite: more than one attribute. Foreign: the primary key of another relation, makes the link	Primaria: identifica ogni record. Composta: più di un attributo. Esterna: la chiave primaria di un'altra relazione, fa il collegamento
 Prime	Primo
+Prime Factors	Fattori primi
 Prime factors: %s	Fattori primi: %s
 Prime\t2, 3, 5, 7, 11, 13, 17	Primi\t2, 3, 5, 7, 11, 13, 17
 Principal value	Valore principale
@@ -14475,6 +14486,7 @@ Solution Enthalpy	Entalpia soluz.
 Solutions	Soluzioni
 Solutions if %s	Soluzioni se %s
 Solve	Risolvi
+Solve = 0	Risolvi = 0
 Solve Exact	Risolvi esatto
 Solve For	Risolvi per
 Solve It	Risolvila
@@ -14493,6 +14505,7 @@ Solve for tan θ	Risolvi per tan θ
 Solve for the letter	Risolvere per la lettera
 Solve for the push	Risolvere per la spinta
 Solve for the roots	Risolvere per le radici
+Solve for y	Risolvi rispetto a y
 Solve for θ	Risolvere per θ
 Solve in the range	Risolvere nell'intervallo
 Solve in z and z*	Risolvi in z e z*
@@ -14697,6 +14710,7 @@ Stage %d: 	Fase %d:
 Stage divisions	Divisioni del tavolino
 Stage: arcs still to go. Bellman: a part of the best route is itself the best	Stadio: archi rimasti. Bellman: una parte del percorso migliore è essa stessa la migliore
 Standard	Classica
+Standard Deviation	Deviazione standard
 Standard Form	Notazione scientifica
 Standard Form (list)	Not. scientifica
 Standard deviation	Deviazione standard (SD)
@@ -17394,6 +17408,7 @@ Translation by (⑥0, 0)	Traslazione di (⑥0, 0)
 Translation by the vector	Traslazione di vettore
 Translation by the vector with %s on top and %s below	Traslazione di vettore %s sopra e %s sotto
 Transportation	Trasporto
+Transpose	Trasposta
 Transposed: #	Trasposta: #
 Trapezium	Trapezio
 Trapezium Rule	Regola dei trapezi
@@ -17441,6 +17456,8 @@ Tries needed: more than, at\nmost, or at least this many\n(none in the first 3: 
 Tries ≤	Prove ≤
 Tries ≥	Prove ≥
 Trig Equation	Eq. goniometrica
+Trig Equation  Question	Eq. goniometrica  Esercizio
+Trig Equation: From, To	Eq. goniometrica: Da, A
 Trig Expand	Sviluppo goniometrico
 Trig Solve	Eq. goniometrica
 Trig Solve  Equation	Eq. goniometrica  Equazioni

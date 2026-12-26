@@ -3345,6 +3345,7 @@ Area (crosses the x-axis)	Aire (coupe l'axe x)
 Area = ⑥0, centre (⑥1, ⑥2)	Aire = ⑥0, centre (⑥1, ⑥2)
 Area ABC	Aire ABC
 Area Between	Aire entre courbes
+Area Between  Question	Aire entre courbes  Exercice
 Area Under a Graph	Aire sous un graphe
 Area Under a Graph (list)	Aire sous courbe
 Area and moments	Aire et moments
@@ -4411,6 +4412,7 @@ Cells or colonies	Cellules ou colonies
 Cells taken: 2	Piles prises : 2
 Central difference	Différence centrée
 Centre (⑥0, ⑥1), radius ⑥2	Centre (⑥0, ⑥1), rayon ⑥2
+Centre and Radius	Centre et rayon
 Centre and radius from the equation	Centre et rayon d'après l'équation
 Centre of Mass	Centre de masse
 Centre of mass	Centre de masse
@@ -4856,6 +4858,7 @@ Complete Square	Forme canonique
 Complete bipartite Km,n	Biparti complet Km,n
 Complete circles on a string: T≥0 at the top, so u²≥5gr (u min)	Cercles complets avec un fil : T≥0 en haut, donc u²≥5gr (u min)
 Complete graph Kn	Graphe complet Kn
+Complete the Square	Forme canonique
 Complete the square	Compléter le carré
 Complete the square: y = ⑥0	Forme canonique : y = ⑥0
 Completed square	Forme canonique
@@ -4932,6 +4935,7 @@ Congruent, Similar	Isométriques, semblables
 Congruent, Similar (list)	Isométrie
 Conic Graphs Settings	Configuration Coniques
 Conics	Coniques
+Conjugate	Conjugué
 Connected Particles	Corps reliés
 Connected Particles: Pulley	Corps reliés : poulie
 Connected Rates	Taux liés
@@ -5314,6 +5318,7 @@ Degrees: whole numbers	Degrés : des entiers
 Delete	Supprimer
 Delete Row	Supprimer la ligne
 Delete Theme?	Supprimer le thème ?
+Delete a graph there first	Supprimez d'abord un graphe là-bas
 Delete all of it	Tout supprimer
 Delete file	Supprimer le fichier
 Delete this add-in?	Supprimer cet add-in ?
@@ -6242,6 +6247,7 @@ Everything on one side	Tout du même côté
 Everything with x is now written with U, dx too. The value of the integral stays the same	Tout ce qui a x est écrit avec U, dx aussi. La valeur de l'intégrale ne change pas
 Exact	Exacte
 Exact 0: no relative error	Exact 0 : pas d'erreur relative
+Exact Form	Forme exacte
 Exact Maths	Maths exactes
 Exact Values	Valeurs exactes
 Exact Values  Database	Valeurs exactes  Phys-Chimie
@@ -7750,6 +7756,7 @@ Graph as	Graphe donné par
 Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working	Onglet Graphe, TOOLS > Résolution graphique : racines, maximum, minimum, intersection, x-Cal et y-Cal montrent la valeur exacte en bleu au-dessus des décimales de Casio. TOOLS sur un résultat : Voir les étapes
 Graph%d	Graphe%d
 Graph&Table Settings	Configuration Graph&Table
+Graph&Table is full	Graph&Table est plein
 Graph&Table, Function tab: TOOLS >	Graph&Table, onglet Fonction : TOOLS >
 Graph&Table, Function tab: type	Graph&Table, onglet Fonction : taper
 Graph&Table, Graph tab: TOOLS >	Graph&Table, onglet Graphe : TOOLS >
@@ -9667,6 +9674,7 @@ Line: like y=2x+1 or x+3y=10	Droite : comme y=2x+1 ou x+3y=10
 Line: point A	Droite : point A
 Line: that meets or touches\nit, letters too: Y=Mx+C	Droite : qui la coupe ou la touche,\navec des lettres aussi : Y=Mx+C
 Line: the region's other edge	Droite : l'autre bord de la région
+Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To	Droite : l'autre bord de la région ;\nPar la courbe : l'horizontale\nqui la coupe en De et À
 Line: the region's other edge;\nThrough curve: the horizontal\nline meeting it at From and To	Droite : l'autre bord de la région ;\nPar la courbe : l'horizontale\nqui la coupe en De et À
 Line: the regression line as\nprinted, y=-10.26x+1013	Droite : la droite de régression comme\nimprimée, y=-10.26x+1013
 Line: x=%s	Droite : x=%s
@@ -10216,6 +10224,7 @@ Mistake: small angles	Erreur : petits angles
 Mitotic Index	Indice mitotique
 Mitotic index	Indice mitotique
 Mix Hot and Cold	Mélange thermique
+Mixed Number	Nombre fractionnaire
 Mixed number	Nombre fractionnaire
 Mixed strategy of the column player	Stratégie mixte du joueur des colonnes
 Mixed strategy of the column player (two strategies)	Stratégie mixte du joueur des colonnes (deux stratégies)
@@ -10248,6 +10257,7 @@ Moderate negative correlation	Corrélation négative moyenne
 Moderate positive correlation	Corrélation positive moyenne
 Modified Euler, k1 and k2	Euler mod., k1, k2
 Modify (a, b, c in y=)	Modifier (a, b, c dans y=)
+Modulus	Module
 Modulus of elasticity, in N\n(letters too: 4MG)	Module d'élasticité, en N\n(lettres aussi : 4MG)
 Modulus on its own	Isoler la valeur absolue
 Modulus |w|	Module |w|
@@ -12785,6 +12795,7 @@ Primary turns	Tours du primaire
 Primary voltage	Tension primaire
 Primary: identifies each record. Composite: more than one attribute. Foreign: the primary key of another relation, makes the link	Primaire : identifie chaque enregistrement. Composée : plus d'un attribut. Étrangère : la clé primaire d'une autre relation, fait le lien
 Prime	Nombre premier
+Prime Factors	Facteurs premiers
 Prime factors: %s	Facteurs premiers : %s
 Prime\t2, 3, 5, 7, 11, 13, 17	Premiers\t2, 3, 5, 7, 11, 13, 17
 Principal value	Valeur principale
@@ -14316,6 +14327,7 @@ Solution %d:	Solution %d :
 Solution Enthalpy	Enthalpie dissol.
 Solutions if %s	Solutions si %s
 Solve	Résoudre
+Solve = 0	Résoudre = 0
 Solve Exact	Résoudre exactement
 Solve For	Résoudre pour
 Solve It	La résoudre
@@ -14334,6 +14346,7 @@ Solve for tan θ	Résoudre pour tan θ
 Solve for the letter	Résoudre pour la lettre
 Solve for the push	Résoudre pour la poussée
 Solve for the roots	Trouver les racines
+Solve for y	Résoudre pour y
 Solve for θ	Résoudre pour θ
 Solve in the range	Résoudre dans l'intervalle
 Solve in z and z*	Résoudre en z et z*
@@ -14538,6 +14551,7 @@ Stage %d: 	Étape %d :
 Stage divisions	Divisions de la platine
 Stage: arcs still to go. Bellman: a part of the best route is itself the best	Étape : arcs restants. Bellman : une partie du meilleur chemin est elle-même la meilleure
 Standard	Classique
+Standard Deviation	Écart-type
 Standard Form	Notation scientifique
 Standard Form (list)	Not. scientifique
 Standard deviation	Écart-type (SD)
@@ -17226,6 +17240,7 @@ Translation by (⑥0, 0)	Translation de vecteur (⑥0, 0)
 Translation by the vector	Translation de vecteur
 Translation by the vector with %s on top and %s below	Translation de vecteur %s en haut et %s en bas
 Transportation	Transport
+Transpose	Transposée
 Transposed: #	Transposée : #
 Trapezium	Trapèze
 Trapezium Rule	Méthode des trapèzes
@@ -17270,6 +17285,8 @@ Tries needed: more than, at\nmost, or at least this many\n(none in the first 3: 
 Tries ≤	Essais ≤
 Tries ≥	Essais ≥
 Trig Equation	Équation trigo
+Trig Equation  Question	Équation trigo  Exercice
+Trig Equation: From, To	Équation trigo : De, À
 Trig Expand	Développer en trigo
 Trig Solve	Équation trigo
 Trig Solve  Equation	Équation trigo  Équations

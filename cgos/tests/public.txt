@@ -21,6 +21,7 @@ critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
 crithomefixtest 234 0 9
+crithomefixtest 231 0 10
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
 critsubjectsfixtest 75 0 3
@@ -33,7 +34,7 @@ edxfix3test 74 0 6
 edxfix5test 175 0 17
 edxhunttest 166 0 9
 edxmechtest 132 0 15
-edxsearchtest 1368 8 71 image
+edxsearchtest 1368 8 67 image
 edxstatstest 90 0 7
 eqtest 0 0 0 image
 evaltest 20068 9 1 image
@@ -73,6 +74,9 @@ latetest 2362 0 248
 lettertest 3264 542 233 image
 latetest 2081 0 471
 lettertest 3264 542 236 image
+latecalltest 15 0 3
+latetest 2039 0 482
+lettertest 3256 550 236 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
@@ -89,14 +93,14 @@ nov0fix2test 125 11 3 image
 nov0fix3test 31 7 1 image
 nov1fix1test 17 0 1
 nov1fix2test 35 1 1 image
-nov1fix3test 30 0 1
+nov1fix3test 30 0 2
 nov2fix1test 35 1 1 image
 nov2fix2test 36 0 2
 nov2fix3test 81 0 3
 nov3fix1test 41 0 2
 nov3fix2test 35 0 2
 nov3fix3test 92 0 2
-nov4fix1test 47 0 1
+nov4fix1test 47 0 2
 nov4fix2test 55 0 2
 nov4fix3test 36 0 3
 numineqtest 0 72 4 image
@@ -111,7 +115,7 @@ partstest 0 0 0 image emulator
 perf2test 14 34 1 image
 pfix1test 46 21 1 image
 pfix2test 66 45 2 image
-pfix3test 40 32 2 image
+pfix3test 41 31 2 image
 pfix4test 62 44 2 image
 purehunttest 514 0 34
 puttest 23 0 5
@@ -143,14 +147,14 @@ theme2test 517 82 44 image counter
 themetest 1163 0 59
 titletest 40 0 2
 toktest 520 27 27 image
-tpl1test 95 49 2 image
+tpl1test 97 50 2 image
 unlztest 132 0 32
 ux2test 37 97 9 image
 ux6test 941 32 19 image
 ux7test 79 30 2 image
 ux8test 109 5 5 image
 ux9test 16 39 1 image
-uxtest 496 20 12 image
+uxtest 496 20 15 image
 v101apptest 93 0 3
 v101boottest 0 15 0 image emulator
 v101conictest 0 1058 102 image
@@ -291,6 +295,7 @@ v210matrixtest 90 0 5
 v210whytest 239 0 2
 v210workingtest 47 0 1
 v210worksweep 675 0 18
+v210findtest 835 0 18
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

@@ -246,6 +246,9 @@ def others():
     check('others: forms are listed', len(names) > 300, len(names))
     have = {c[:2] for c in cases}
     for k in names: check('others: %d/%d %s is tried' % (k + (names[k],)), k in have, 'v210forms_cases.py has no line for it')
+    for n, t in ((0, 'Constant Acceleration'), (15, 'Triangle')):       # (one entry for each job: they are Solve a Question's)
+        check('others: the Formula Solver lists no %s' % t, (2, n) not in names and any(v.startswith(t) for k, v in names.items() if k[0] == 1))
+        check('others: nor is it opened', any(l.startswith('ERR') and l.endswith('open') for l in forms([('open', 2, n, 0)])), forms([('open', 2, n, 0)])[:4])
     check('others: no line for a form that is not listed', have <= set(names), have - set(names))
     solved = set()
     for c, ((tag, why, ok, _), refused) in zip(cases, on_screen(cases)):

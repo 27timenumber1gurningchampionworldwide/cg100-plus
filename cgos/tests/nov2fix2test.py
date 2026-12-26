@@ -51,7 +51,7 @@ Q9A = AP + ' 2 XTT PLUS 5 COMMA 5 XTT PLUS 1 COMMA 6 XTT PLUS 7 EXE'
 Q9C = Q9A + D(4) + ' 1 0 0 0 0 0 EXE' + ' EXE' * 4      # NOV3FIX1: past Sum Sₙ: n and the 2nd series rows
 # item 2: integrate((2x-8)ln x, x, 1, 4) from the "area" search (Q14b)
 # NOV3FIX3: "area" opens Equation > Area: Curve (2x-8)ln x, From 1, To 4, Line: x-axis (EXE opens it, EXE picks), Execute
-Q14 = '1 ' + S('area') + ' EXE LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE 1 EXE 4 EXE EXE EXE EXE'
+Q14 = '1 ' + S('area') + ' EXE LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE EXE EXE 1 EXE 4 EXE EXE'
 # item 3: factorthm with a letter (Q11a)
 Q11 = ('1 ' + S('factor theorem') + ' EXE XTT POW 3 RIGHT PLUS LPAR ALPHA FRAC PLUS 2 RPAR XTT SQUARE PLUS 2 LPAR ALPHA FRAC '
        'PLUS 2 RPAR XTT PLUS 8 COMMA XTT PLUS 2 EXE')

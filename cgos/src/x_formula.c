@@ -12,6 +12,8 @@
 #include "printed.h"
 #include "catalog.h"
 #include "x_freebody.h"
+#include "x_eqx.h"
+#include "x_solve.h"
 #include "cas.h"
 #include "distmath.h"
 
@@ -5558,8 +5560,12 @@ static bool form_keys(void)
     }
 }
 
+/* V210FIND: one Constant Acceleration and one Triangle: Solve a Question's, which has these fields, the same engine and the worked solution */
+static int question_of(int which) { return which == 0 ? XS_SUVAT : which == XF_PURE + 2 ? XS_TRIANGLE : -1; }
+
 bool x_formula_form(int which)
 {
+    if(question_of(which) >= 0) return xq_solve_only(question_of(which));
     LATE(formula);
     LANG_OURS;
     xform_load();                   /* SAVE1 */
@@ -5594,10 +5600,7 @@ bool x_formula_menu(void (*behind)(void))
         last[c] = r;
         popup_whole_frame = false;
         if(c == 0 && r == n) { xfb_load(); home = x_freebody(); xfb_save(); return home; }     /* SAVE1 */
-        xform_load();
-        home = run_form(first + r);
-        xform_save();
-        return home;
+        return x_formula_form(first + r);
     }
     popup_whole_frame = false;
     return home;

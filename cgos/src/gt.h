@@ -174,6 +174,7 @@ bool gt_store_ask(char const *title, int *list, void (*behind)(void));      /* r
 void gt_trace(void);
 void gt_sketch(int s);
 void gt_zoom(int z);
+void gt_draw_window(double const *shape);
 void gt_pan(void);
 void gt_range_check(void);
 int gt_empty_check(void);       /* CRITGRAPHFIX: nothing of any row in the window: says so, offers what shows it; 1: draw again, 2: and look again */          /* "Out of Drawing Range" */
