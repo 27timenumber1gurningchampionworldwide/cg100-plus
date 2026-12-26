@@ -559,11 +559,13 @@
 %s is in it, %s is not	%s está incluído, %s não
 %s is in it, %s is not: x can be as near to it as you like, %s ...	%s está incluído, %s não: x pode aproximar-se tanto quanto se queira, %s ...
 %s is in the interval, so it may be right: the interval gives some support for ___.	%s está no intervalo, logo pode estar certo: o intervalo apoia em parte ___.
+%s is in the range %s to %s: the value is accurate	%s está no intervalo de %s a %s: o valor é exato
 %s is inside the data (%s to %s): interpolation.	%s está dentro dos dados (%s a %s): interpolação.
 %s is left out: it is furthest from the others	%s fica de fora: é a mais afastada das outras
 %s is left: no value of %s works	Resta %s: nenhum valor de %s serve
 %s is less than\n%s	%s é menor do que\n%s
 %s is more than 0	%s é maior do que 0
+%s is negative: the other one charges it	%s é negativa: a outra carrega-a
 %s is neutral: 0	%s é neutro: 0
 %s is not %s, so the statement is false	%s não é %s, logo a afirmação é falsa
 %s is not a gas: it is not counted	%s não é um gás: não é contado
@@ -579,6 +581,7 @@
 %s is not equal to %s, so there is no stable solution	%s não é igual a %s, logo não há solução estável
 %s is not even, so the statement is false	%s não é par, logo a afirmação é falsa
 %s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s não está no intervalo (está %s dele), logo o intervalo sugere que %s não está certo: a média parece ser %s.
+%s is not in the range %s to %s	%s não está no intervalo de %s a %s
 %s is not less than %s, so the statement is false	%s não é menor do que %s, logo a afirmação é falsa
 %s is not more than %s, so the statement is false	%s não é maior do que %s, logo a afirmação é falsa
 %s is not odd, so the statement is false	%s não é ímpar, logo a afirmação é falsa
@@ -657,6 +660,7 @@
 %s to the %s: %s in place of x	%s elevado a %s: %s em vez de x
 %s to the ceiling	%s com o teto
 %s to the horizontal	%s com a horizontal
+%s to the power %d=%s	%s elevado a %d=%s
 %s top, %s bottom	%s em cima, %s em baixo
 %s total: %s	Total %s: %s
 %s total=%s×%s=%s	Total %s=%s×%s=%s
@@ -897,6 +901,7 @@
 (A-F: the top row of maths keys)	(A-F: a fila de cima das teclas de cálculo)
 (ABC, DEF: in order)	(ABC, DEF: por ordem)
 (ALPHA for letters)	(ALPHA para letras)
+(An alpha particle: 4 u, 4×1.66×10⁻²⁷ kg)	(Uma partícula alfa: 4 u, 4×1.66×10⁻²⁷ kg)
 (CO₂ and O₂)	(CO₂ e O₂)
 (Colours: 2 or more)	(Cores: 2 ou mais)
 (Don't take the mean of the means: the groups can have different sizes.)	(Não tome a média das médias: os grupos podem ter tamanhos diferentes.)
@@ -1018,6 +1023,7 @@
 (decimals: solved numerically)	(decimais: resolvido numericamente)
 (denary)	(decimal)
 (displacement)	(deslocamento)
+(diverging: -)	(divergente: -)
 (don't multiply by a bottom that can be negative)	(não multiplique por um denominador que pode ser negativo)
 (down the slope)	(inclinação abaixo)
 (e is from 0 to 1)	(e vai de 0 a 1)
@@ -1036,6 +1042,7 @@
 (empty: 0, geometric 1)	(vazio: 0, geométrica 1)
 (empty: 0, level)	(vazio: 0, ao nível)
 (empty: 0, the same)	(vazio: 0, iguais)
+(empty: 0°, as 1)	(vazio: 0°, como 1)
 (empty: 1)	(vazio: 1)
 (empty: 1, air)	(vazio: 1, ar)
 (empty: 1, the first)	(vazio: 1, o primeiro)
@@ -1043,6 +1050,8 @@
 (empty: 100 %)	(vazio: 100 %)
 (empty: 100%)	(vazio: 100%)
 (empty: 100)	(vazio: 100)
+(empty: 1; closed: odd)	(vazio: 1; fechado: ímpar)
+(empty: 1; divided: -1)	(vazio: 1; dividido: -1)
 (empty: 1; stereo: 2)	(vazio: 1; estéreo: 2)
 (empty: 1st)	(vazio: 1.°)
 (empty: 2)	(vazio: 2)
@@ -1083,6 +1092,7 @@
 (empty: at 90°)	(vazio: a 90°)
 (empty: at B)	(vazio: em B)
 (empty: at O)	(vazio: em O)
+(empty: at rest)	(vazio: em repouso)
 (empty: chosen for you)	(vazio: escolhida por si)
 (empty: critical region)	(vazio: região crítica)
 (empty: every one)	(vazio: todos)
@@ -1178,6 +1188,7 @@
 (for a number)	(para um número)
 (for a rate given)	(para uma taxa dada)
 (for a total)	(para um total)
+(for charge, energy)	(para carga, energia)
 (for df)	(para df)
 (for d²y/dx²)	(para d²y/dx²)
 (for gravity too)	(também para gravidade)
@@ -1197,8 +1208,10 @@
 (from a sketch: -2, 8)	(de um esboço: -2, 8)
 (from data)	(dos dados)
 (from n)	(a partir de n)
+(from t=0)	(desde t=0)
 (from the formula)	(da fórmula)
 (from the left end)	(desde a ponta esquerda)
+(from the question)	(do enunciado)
 (getting less: -)	(se diminui: -)
 (given: finds k)	(dado: acha k)
 (goes up: -)	(sobe: -)
@@ -1312,6 +1325,7 @@
 (once each)	(uma vez cada)
 (one cylinder)	(um cilindro)
 (one sector)	(um setor)
+(one side +)	(um lado +)
 (one unknown letter, in one or two parts	(assim pode achar-se uma letra desconhecida,
 (one value times a number: the number is squared)	(um valor vezes um número: o número vai ao quadrado)
 (one worker for each activity)	(uma pessoa por atividade)
@@ -1334,6 +1348,7 @@
 (or steepest part)	(ou parte mais inclinada)
 (or the P rows)	(ou as linhas P)
 (or the angles)	(ou os ângulos)
+(or the area)	(ou a área)
 (or the mean)	(ou a média)
 (or the same numbers in another order: the smallest is first here)	(ou os mesmos números noutra ordem: aqui primeiro o menor)
 (or the total)	(ou o total)
@@ -1352,6 +1367,7 @@
 (put F(r+1) and F(r) in and simplify to show it)	(substitua F(r+1) e F(r) e simplifique para o mostrar)
 (r: its radius)	(r: o seu raio)
 (r=1 only if the sum is na)	(r=1 só se a soma for na)
+(radar: 3E8)	(radar: 3E8)
 (reached after the point, not before it)	(atingida depois do ponto, não antes)
 (rectangle)	(retângulo)
 (reduced, + side)	(reduzido, lado +)
@@ -1405,6 +1421,7 @@
 (the other answer gives a probability below 0 or over 1)	(a outra resposta dá uma probabilidade < 0 ou > 1)
 (the other answer is not from ⑥0 to ⑥1)	(a outra resposta não está entre ⑥0 e ⑥1)
 (the other answer makes f(x) negative, or the ends the wrong way round)	(a outra resposta torna f(x) negativa, ou põe os extremos ao contrário)
+(the other side -)	(o outro lado -)
 (the population median ___)	(a mediana populacional ___)
 (the population median of the differences ___)	(a mediana populacional das diferenças ___)
 (the root more than 0)	(a raiz maior do que 0)
@@ -1447,6 +1464,7 @@
 (up 5, down -5)	(sobe 5, desce -5)
 (up the slope)	(inclinação acima)
 (use this one for samples beyond the table)	(use esta para amostras fora da tabela)
+(v/c is only rough when v is over 0.1c)	(v/c é só aproximado se v passar 0.1c)
 (valid: n is large, np and n(1-p) over 5)	(válido: n é grande, np e n(1-p) maiores do que 5)
 (value)	(valor)
 (variances add because they are independent)	(as variâncias somam-se porque são independentes)
@@ -1629,6 +1647,7 @@
 1 SD, bars of 2 SD	1 SD, barras de 2 SD
 1 The higher median (or mean): on average	1 A mediana (ou média) maior: em média
 1 a power law  2 exponential	1 potência  2 exponencial
+1 after: along %s, across %s	1 depois: ao longo %s, transversal %s
 1 changed 2 decreased 3 increased	1 diferente 2 menor 3 maior
 1 cm on the map is %s	1 cm no mapa é %s
 1 cm represents	1 cm representa
@@ -1674,6 +1693,7 @@
 100 grads	100 grados
 100: no change since the base year	100: sem variação desde o ano base
 100]×[days	100]×[dias
+12 at most	12 no máximo
 12 equal edges	12 arestas iguais
 128 bits: IPv4's 32 give too few addresses. Enough for every device to have a public one	128 bits: os 32 do IPv4 dão poucos endereços. Chega para cada dispositivo ter um público
 15 MB storage. Everything else works without it	de 15 MB do Casio Unlocked. O resto funciona sem ele
@@ -1724,6 +1744,7 @@
 1st triangle	Primeiro triângulo
 1st, 2nd, 3rd: in the order of\nthe letters (two sets only: leave\nthe 3rd empty)	1.°, 2.°, 3.°: pela ordem das\nletras (só dois conjuntos: deixe\no 3.° vazio)
 1st, real parts: ⑥0 = 0	1.a, partes reais: ⑥0 = 0
+1st, to the power	1.a, elevada a
 1st: fraction of total	1.°: fração do total
 1st: how many	1.°: quantos
 1st: its fraction of the total or its number	1.a: a fração do total ou o número
@@ -1740,6 +1761,7 @@
 2 Same width from each cut: two arcs	2 Mesma abertura de cada corte: dois arcos
 2 The smaller interquartile range (or	2 A amplitude interquartis (ou amplitude)
 2 Two of its angles are equal	2 Dois dos ângulos são iguais
+2 after: along %s-(%s)=%s	2 depois: ao longo %s-(%s)=%s
 2 and a total	2 e um total
 2 bits or more	2 bits ou mais
 2 categories or more, a row each	2 categorias ou mais, uma linha cada
@@ -1817,6 +1839,7 @@
 2nd value	Segundo valor
 2nd value measured	2.° valor medido
 2nd, real parts: ⑥0 = 0	2.a, partes reais: ⑥0 = 0
+2nd, to the power	2.a, elevada a
 2nd-Order DE	EDO de segunda ordem
 2nd-Order DE (Any)	EDO de segunda ordem (qualquer)
 2nd: % of the rest	2.°: % do resto
@@ -1897,6 +1920,7 @@
 3rd power	3.a potência
 3rd term	3.° termo
 3rd value	Terceiro valor
+3rd, to the power	3.a, elevada a
 3rd: how many	3.°: quantos
 4 Ruler: a line through the two crossings	4 Régua: uma reta pelos dois cruzamentos
 4 edges of each length	4 arestas de cada comprimento
@@ -1911,6 +1935,7 @@
 4km>R²: the root is imaginary, \x7f\x50⑤⑥0③	4km>R²: a raiz é imaginária, \x7f\x50⑤⑥0③
 4th number	Quarto número
 4th part	Quarta parte
+4th, to the power	4.a, elevada a
 4th: how many	4.°: quantos
 4u2 with a 2nd series	4u2 com uma 2.a série
 5 makes only: BMW, Ford, Toyota, Vauxhall, Volkswagen	Só 5 marcas: BMW, Ford, Toyota, Vauxhall, Volkswagen
@@ -1924,6 +1949,7 @@
 5. Send the data	5. Enviar os dados
 550 plants, 20000 seeds from each, 0.77 mg a seed, 79 % viable	550 plantas, 20000 sementes de cada, 0.77 mg por semente, 79 % viáveis
 57 % of 800 kg shared: total 800, only 57 % of it shared	57 % de 800 kg repartidos: total 800, só se reparte 57 %
+5th, to the power	5.a, elevada a
 5th: how many	5.°: quantos
 6 apart: A gap apart, 6	Separados por 6: Com um intervalo, 6
 6 are taken from the 2nd: -6	Tiram-se 6 do 2.°: -6
@@ -2117,6 +2143,7 @@ A decrease is a minus: 25 % less is -25	Uma descida é um menos: 25 % a menos é
 A decrease must be less than 100 %	Uma diminuição tem de ser menor do que 100 %
 A denominator is 0 there	Aí um denominador é 0
 A denominator would be 0	Um denominador seria 0
+A detector's area	Área de um detetor
 A diameter or a radius, not both	Um diâmetro ou um raio, não ambos
 A different network ID: not on this subnet, so the packet goes to the router (the gateway)	Outro ID de rede: não está nesta sub-rede, logo o pacote vai para o router (o gateway)
 A digit that is too big for\nits base	Um dígito grande demais\npara a sua base
@@ -2160,6 +2187,7 @@ A given B: P(A	A dado B: P(A
 A goes back when vA is negative	A volta para trás quando vA é negativa
 A goes back when ⑥0 < e ≤ 1	A volta para trás quando ⑥0 < e ≤ 1
 A graph of R against L has gradient ρ/A	Um gráfico de R em função de L tem declive ρ/A
+A graph of R against l has gradient ρ/A	Um gráfico de R em função de l tem declive ρ/A
 A graph with the same degrees may be isomorphic to this one, but need not be	Um grafo com os mesmos graus pode ser isomorfo a este, mas não tem de ser
 A group	Um grupo
 A group of order %d	Um grupo de ordem %d
@@ -2236,6 +2264,7 @@ A mean: A only	Uma média: só A
 A minimum at the start	Um mínimo no início
 A minus power is 1 over it: ①1②%s④%s②②	Um expoente negativo é o inverso: ①1②%s④%s②②
 A minus: the amount falls	Um menos: a quantidade desce
+A mixed circuit: do one part first, then use its total in the other	Um circuito misto: faça primeiro uma parte, depois use o total na outra
 A mixture in the ratio of an equation: its numbers as the moles	Uma mistura na razão de uma equação: os números como moles
 A model that gives a negative	Um modelo que dá um negativo
 A moves	A move-se
@@ -2313,6 +2342,7 @@ A point with a much bigger residual than the others may be an outlier	Um ponto c
 A point: like (1,2) or i+2j	Um ponto: como (1,2) ou i+2j
 A power 0 is 1: e⁰=1	Uma potência 0 é 1: e⁰=1
 A power comes in front	Um expoente passa para a frente
+A power has no unit: choose it	Uma potência sem unidade: escolha-a
 A power is always above 0: no value	Uma potência é sempre maior do que 0: nenhum valor
 A power of %d is even, so these are odd; they are 2 apart: consecutive odd numbers	Uma potência de %d é par, logo estes são ímpares; diferem de 2: ímpares consecutivos
 A power of M	Uma potência de M
@@ -2396,6 +2426,7 @@ A sample is not the same fraction of its group	Uma amostra não é a mesma fraç
 A sample mean in it: reject H0	Uma média amostral nela: rejeitar H0
 A sample needs more than one value	Uma amostra pede mais de um valor
 A sample scaled up to a crowd: the angles and the total of the crowd. It assumes the sample is typical	Uma amostra ampliada a uma multidão: os ângulos e o total da multidão. Supõe-se que a amostra é típica
+A scale: half a division. A digital meter: its resolution	Uma escala: meia divisão. Um medidor digital: a sua resolução
 A second box plot: the column Second. Then it compares them	Um segundo diagrama de caixa: a coluna Segundo. Depois são comparados
 A second curve or line, from\nwhere the first one ends	Uma segunda curva ou reta, a partir de\nonde acaba a primeira
 A second estimator, to compare	Um segundo estimador, para comparar
@@ -2452,10 +2483,12 @@ A straight line, gradient log b	Uma reta de declive log b
 A straight line, gradient n	Uma reta de declive n
 A stretch	Uma dilatação
 A string goes slack when T=0	Uma corda fica frouxa quando T=0
+A string in its first harmonic: f=①v②2L②	Uma corda no primeiro harmónico: f=①v②2L②
 A string is accepted if the machine is in an accepting state (two circles) when the input ends	Uma cadeia é aceite se a máquina está num estado de aceitação (dois círculos) quando a entrada acaba
 A string is longer than the depth	Uma corda é maior do que a profundidade
 A string is slack when x<0: no tension	Uma corda está frouxa se x<0: sem tensão
 A string stays taut	Uma corda fica esticada
+A string that holds it: its tension is the size of the resultant force	Um fio que o segura: a tensão é o valor da força resultante
 A string: it stops before the string is slack, then goes back	Uma corda: para antes de ela ficar frouxa e depois volta
 A subclass has all of its parent's attributes and methods, and can add or override them: is a	Uma subclasse tem todos os atributos e métodos do pai, e pode juntar ou redefinir: é um
 A subgroup of prime order is cyclic (any element but the identity has that order), so it is abelian	Um subgrupo de ordem prima é cíclico (todo o elemento exceto a identidade tem essa ordem), logo é abeliano
@@ -2488,6 +2521,7 @@ A tree is connected and has no cycles	Uma árvore é conexa e não tem ciclos
 A triangle can have only one	Um triângulo só pode ter um
 A triangle's centre is the mean of its corners	O centro de um triângulo é a média dos vértices
 A triangle, right angle on the\nfloor: its other side there	Um triângulo, ângulo reto no chão: o\noutro lado aí
+A tube closed at one end has only the odd ones: 1, 3, 5	Um tubo fechado numa ponta só tem os ímpares: 1, 3, 5
 A turning point needs y	Um extremo precisa de y
 A turns	Rotação de A
 A turns through	A roda
@@ -2574,6 +2608,7 @@ A: all are +	A: todos +
 A: binary digits	A: dígitos binários
 A: the block on the ramp or\ntable; B hangs down	A: o bloco na rampa ou na mesa;\nB está pendurado
 A=%s (stored)	A=%s (guardado)
+A=λN. One nucleus has the mass A×u, u=1.66×10⁻²⁷ kg: N=m/(Au)	A=λN. Um núcleo tem a massa A×u, u=1.66×10⁻²⁷ kg: N=m/(Au)
 AA does not live	AA não vive
 AA, homozygous: p²	AA, homozigóticos: p²
 AAABBBBBC, or 24,24,253,7,7	AAABBBBBC, ou 24,24,253,7,7
@@ -2678,11 +2713,13 @@ Above, sold for	Acima, venda
 Absolute error	Erro absoluto
 Absolute error %s	Erro absoluto %s
 Absolute magnitude M	Magnitude absoluta M
+Absolute zero	Zero absoluto
 Absolute, Relative Error	Erro absoluto, relativo
 Absorbance at point 1	Absorvância no ponto 1
 Absorbance at point 2	Absorvância no ponto 2
 Absorbance, Conc	Absorvância, conc.
 Absorbance, sample	Absorvância, amostra
+Absorption coeff. μ	Coef. de absorção μ
 Abundance	Abundância
 Abundance of %s	Abundância de %s
 Abundance of %s=100-%s=%s %	Abundância de %s=100-%s=%s %
@@ -2733,6 +2770,7 @@ Across, and up, from the air time	Horizontal e vertical, com o tempo de voo
 Across, no force: %s=%s×u, so u=%s m/s	Na horizontal, sem força: %s=%s×u, logo u=%s m/s
 Across: %s cos %s° = %s m/s all the way	Horizontal: %s cos %s° = %s m/s sempre
 Across: %s m/s all the way (no force)	Horizontal: %s m/s sempre (sem força)
+Across: %s×v₁sin(%s°)+%s×v₂sin(%s°)=%s	Transversal: %s×v₁sin(%s°)+%s×v₂sin(%s°)=%s
 Across: F=S	Horizontal: F=S
 Across: F=T sin θ	Horizontal: F=T sin θ
 Across: P = F+S (F acts away from the wall)	Horizontal: P = F+S (F afasta-se da parede)
@@ -2847,6 +2885,7 @@ After payment %d	Após o pagamento %d
 After random fertilisation: (2ₙ)²	Após fecundação ao acaso: (2ₙ)²
 After that, ratio	Depois disso, razão
 After that: %s-%s=%s times in %s-%s=%s trials	Depois disso: %s-%s=%s vezes em %s-%s=%s tentativas
+After the steps	Após os passos
 After, away from it: -e×that = \x070	Depois, a afastar-se: -e×isso = \x070
 After, away from it: v-(along) = \x070	Depois, a afastar-se: v-(ao longo) = \x070
 After, to the horizontal: up to	Depois, com a horizontal: até
@@ -2937,6 +2976,7 @@ All the pairs, one by one: the ones that count over all of them	Todos os pares, 
 All the regions add up to %s	Todas as regiões somam %s
 All the same	Todos iguais
 All the same type	Todas do mesmo tipo
+All the same: half the resolution	Todas iguais: meia resolução
 All the sides are equal	Todos os lados são iguais
 All the values are equal	Todos os valores são iguais
 All the way round	A volta toda
@@ -2994,6 +3034,7 @@ Along, coming down	Ao longo, a descer
 Along, from the middle	Ao longo, desde o meio
 Along, going up	Ao longo, a subir
 Along, to the top	Ao longo, até ao topo
+Along: %s×v₁cos(%s°)+%s×v₂cos(%s°)=%s	Ao longo: %s×v₁cos(%s°)+%s×v₂cos(%s°)=%s
 Along: v = u+at = ⑥0 cos %s+g sin %s×t = ⑥1	Ao longo: v = u+at = ⑥0 cos %s+g sin %s×t = ⑥1
 Along: v = u+at = ⑥0 cos %s-g sin %s×t = ⑥1	Ao longo: v = u+at = ⑥0 cos %s-g sin %s×t = ⑥1
 Alpha particle	Partícula alfa
@@ -3051,6 +3092,8 @@ Amounts are in	Valores em
 Amounts can't be negative	As quantidades não podem ser negativas
 Amounts must be more than 0	As quantidades têm de ser mais de 0
 Amplifier	Amplificador
+Amplitude 1	Amplitude 1
+Amplitude 2	Amplitude 2
 Amplitude and period	Amplitude e período
 An L-shape is two rectangles that add up to the area	Uma figura em L são dois retângulos cujas áreas se somam
 An abelian group	Um grupo abeliano
@@ -3066,6 +3109,7 @@ An angle: 30, or as given:\ntan(θ)=5/12	Um ângulo: 30, ou como é dado:\ntan(�
 An angle: between 0 and 180	Um ângulo: entre 0 e 180
 An area changes twice, a volume three times: 1 m²=10000 cm²	Uma área muda duas vezes, um volume três: 1 m²=10000 cm²
 An artificial variable is still not 0: there is no feasible solution	Uma variável artificial ainda não é 0: não há solução admissível
+An echo that comes back while the pulse goes out can't be told apart: a short pulse, and a short wavelength, show more	Um eco que volta enquanto o impulso sai não se distingue: um impulso curto e um comprimento de onda curto mostram mais
 An edge hidden behind\tdashed line	Uma aresta escondida\tlinha tracejada
 An edge of the small box is too long	Uma aresta da caixa pequena é demasiado comprida
 An eigenvector for each λ	Um vetor próprio para cada λ
@@ -3082,6 +3126,7 @@ An empty Number counts as 1	Um Número vazio conta como 1
 An empty place, or all looked at: it is not there	Um lugar vazio, ou todos vistos: não está lá
 An entry that is no element:\nnot closed, so not a group	Uma entrada não é um elemento:\nnão fechado, logo não é grupo
 An equation 3sin x+4cos x=2,\nan identity to prove, or a\nfunction to integrate	Uma equação 3sin x+4cos x=2,\numa identidade a demonstrar, ou uma\nfunção a integrar
+An equation can only be right when both sides have the same base units	Uma equação só pode estar certa se os dois lados tiverem as mesmas unidades de base
 An equation cancels to 0 = 0	Uma equação reduz-se a 0 = 0
 An equation has no table	Uma equação não tem tabela
 An equation in Z and W, with	Uma equação em Z e W, com
@@ -3154,6 +3199,7 @@ Angle at letter 3	Ângulo na letra 3
 Angle at the centre	Ângulo no centro
 Angle at the centre (radians)	Ângulo ao centro (radianos)
 Angle at the edge	Ângulo no bordo
+Angle beam to flow	Ângulo feixe e fluxo
 Angle below horizontal	Ângulo abaixo da horizontal
 Angle below the centre	Ângulo abaixo do centro
 Angle between the tangents	Ângulo entre as tangentes
@@ -3182,6 +3228,7 @@ Angle to Horizontal	Ângulo com a horizontal
 Angle to a line	Ângulo com uma reta
 Angle to direction 1	Ângulo com a direção 1
 Angle to find is	O ângulo a achar é
+Angle to the field	Ângulo com o campo
 Angle to the motion	Ângulo com o movimento
 Angle to the vertical	Ângulo com a vertical
 Angle turned	Ângulo rodado
@@ -3215,6 +3262,7 @@ Angle: between the force and the beam; empty is 90°	Ângulo: entre a força e a
 Angled string	Corda inclinada
 Angles are from the normal	Os ângulos medem-se a partir da normal
 Angles are from the normal: at most 90°	Os ângulos medem-se a partir da normal: no máximo 90°
+Angles are from the way the first one came: one side +, the other side -	Ângulos a partir da direção em que veio o primeiro: um lado +, o outro -
 Angles are measured from the line of centres, in the direction from A to B (0 to 180)	Os ângulos medem-se desde a linha dos centros, de A para B (0 a 180)
 Angles around a point add up to 360°	Os ângulos em torno de um ponto somam 360°
 Angles give only the shape: fill in a side or the area	Os ângulos só dão a forma: preencha um lado ou a área
@@ -3275,6 +3323,7 @@ Another letter is in it: fill in At t\nto find the letter	Há outra letra: preen
 Another letter: fill in Stationary at	Outra letra: preencha Estacionário em
 Another line there? Fill in Line 2	Outra reta aí? Preencha Reta 2
 Another number	Outro número
+Another particle: change the mass, or clear it and fill in the rest energy	Outra partícula: mude a massa, ou apague-a e dê a energia em repouso
 Another step of the cycle: its ΔH the way the arrow goes, + or -	Outro passo do ciclo: o seu ΔH no sentido da seta, + ou -
 Another step's ΔH	ΔH de outro passo
 Another subnet: sent to the router	Outra sub-rede: vai para o router
@@ -3536,6 +3585,7 @@ At	Em
 At %s% a year for %s year%s	A %1% ao ano, anos: %2
 At (⑥0, ⑥1): the tangent is upright	Em (⑥0, ⑥1): a tangente é vertical
 At (⑥0, ⑥1, ⑥2): grad g = (⑥3, ⑥4, ⑥5)	Em (⑥0, ⑥1, ⑥2): grad g = (⑥3, ⑥4, ⑥5)
+At 90° there is no change: use the angle under 90°	A 90° não há variação: use o ângulo abaixo de 90°
 At A	Em A
 At A: R up and friction F. At the wall: S straight out and friction	Em A: R para cima e atrito F. Na parede: S perpendicular e atrito
 At B	Em B
@@ -3552,6 +3602,7 @@ At an end of the range the two values of x are equal	Num extremo do contradomín
 At angle	No ângulo
 At angle: from the downward\nvertical, where it is asked	No ângulo: desde a vertical para\nbaixo, onde se pergunta
 At any angle it lands sooner at this speed	Com esta rapidez cai antes com qualquer ângulo
+At balance no current flows in the cell: it shows its emf	Em equilíbrio não passa corrente na pilha: lê-se a FEM
 At each node: smaller goes left, larger goes right	Em cada nó: menor vai para a esquerda, maior para a direita
 At equil	Em equil.
 At equilibrium [HA]=%s-%s=%s	No equilíbrio [HA]=%s-%s=%s
@@ -3657,6 +3708,7 @@ At the edge: its corner is on the circle	No bordo: o vértice está no círculo
 At the end of the half-line	Na extremidade da semirreta
 At the end: %s	No fim: %s
 At the highest point	No ponto mais alto
+At the junction I₁+I₂=I, with the same V across all three	No nó I₁+I₂=I, com a mesma V nos três
 At the lower limit	No limite inferior
 At the lowest point	No ponto mais baixo
 At the lowest point it is at rest: KE and PE lost = elastic energy	No ponto mais baixo está em repouso: E. cin. e E. pot. perdidas = energia elástica
@@ -3789,6 +3841,7 @@ BCD to Denary	BCD para decimal
 BCD: binary digits	BCD: dígitos binários
 BCD: groups of 4 bits	BCD: grupos de 4 bits
 BE per nucleon	EL por nucleão
+BE per nucleon, MeV	E por nucleão, MeV
 BS (backspace)	BS (retrocesso)
 Back Titration	Titulação por retorno
 Back Titration (list)	Por retorno
@@ -3803,6 +3856,7 @@ Back to x	De volta a x
 Back to y	De volta a y
 Back where it started: areas cancel	De volta ao início: as áreas cancelam
 Back: [TOOLS] on Casio's HOME, then [EXE]	Voltar: [TOOLS] no HOME da Casio e [EXE]
+Background Count	Contagem de fundo
 Background counts	Contagens de fundo
 Background in counts	Fundo nas contagens
 Background rate	Taxa de fundo
@@ -3834,6 +3888,7 @@ Bar 1: more than 0 cm	Barra 1: mais de 0 cm
 Bar breaks: a	Barra partida: a
 Bars with different widths or gaps	Barras com larguras ou espaços diferentes
 Bars: %s, Total: %s	Barras: %s, Total: %s
+Base Units	Unidades de base
 Base and height, with a comma	Base e altura, com vírgula
 Base angles of an isosceles triangle	Ângulos da base de um triângulo isósceles
 Base in the burette	Base na bureta
@@ -3841,6 +3896,7 @@ Base or length	Base ou comprimento
 Base pairs in a turn	Pares de bases por volta
 Base pairs in all	Pares de bases no total
 Base pairs in each	Pares de bases em cada
+Base units	Unidades de base
 Base width	Largura base
 Base x by x, height h	Base x por x, altura h
 Base x by x, height h, no lid	Base x por x, altura h, sem tampa
@@ -4037,6 +4093,8 @@ Bits off the %s end (lost): %s	Bits que saem do lado %s (perdidos): %s
 Bits per sample	Bits por amostra
 Bits, Buses, Opcodes	Bits, buses, opcodes
 Bits: 1 or more	Bits: 1 ou mais
+Black Body	Corpo negro
+Black Body Radiation	Radiação do corpo negro
 Black Hole	Buraco negro
 Blink	Piscar
 Block	Bloco
@@ -4134,6 +4192,7 @@ Bracket: as printed, with its\npower, e.g. (1+3x)³	Parêntese: como está impre
 Bracket: as printed, with its\npower, e.g. (2x-3)⁷	Parêntese: como está impresso, com\na potência, p. ex. (2x-3)⁷
 Bracket: the one to a power,\ne.g. (1-5x)⁷ (k: ALPHA K)	Parêntese: o que está elevado,\np. ex. (1-5x)⁷ (k: ALPHA K)
 Brake (output) power	Potência ao freio (saída)
+Braking distance	Distância de travagem
 Branch to which label?	Saltar para que etiqueta?
 Branches	Ramos
 Branches: each pair adds to 1	Ramos: cada par soma 1
@@ -4378,6 +4437,8 @@ Capacitor Discharge	Descarga do condensador
 Capacitor: Q, V, E	Condensador: Q, V, E
 Capacitor: Q, V, E (list)	Condensador
 Capacitors	Condensadores
+Capacitors Together	Condensadores juntos
+Caps Together	Condensadores
 Capture, Recapture	Captura, recaptura
 Carbohydrate 1.0, protein about 0.9, lipid about 0.7	Glícidos 1.0, proteínas cerca de 0.9, lípidos cerca de 0.7
 Carbon-13 NMR Table	Tabela de RMN carbono-13
@@ -4385,6 +4446,7 @@ Cardiac Output	Débito cardíaco
 Cardiac output	Débito cardíaco
 Cards 1 to 9, total even: A how many are even, B how many are odd	Cartas de 1 a 9, total par: A quantas são pares, B quantas ímpares
 Careful: an expected number is under 5, so the test is not reliable	Cuidado: um número esperado é menor do que 5, logo o teste não é fiável
+Carriers in 1 m³	Portadores em 1 m³
 Carry	Transporte
 Cars, first registered in 2002 or in 2016 only: no other year	Carros, matriculados pela primeira vez só em 2002 ou em 2016: nenhum outro ano
 Cartesian equation	Equação cartesiana
@@ -4418,6 +4480,7 @@ Cells in the original	Células no original
 Cells or colonies	Células ou colónias
 Cells taken: 2	Pilhas tomadas: 2
 Central difference	Diferença central
+Central mass	Massa central
 Centre	Centro
 Centre (⑥0, ⑥1)	Centro (⑥0, ⑥1)
 Centre (⑥0, ⑥1), radius ⑥2	Centro (⑥0, ⑥1), raio ⑥2
@@ -4465,6 +4528,7 @@ Change it, press EXE: that line and every line under it are worked out again	Alt
 Change of base	Mudança de base
 Change of energy	Variação de energia
 Change of flux	Variação do fluxo
+Change of frequency	Variação da frequência
 Change of momentum	Variação do momento
 Change of output	Variação da saída
 Change of potential	Variação do potencial
@@ -4500,8 +4564,10 @@ Charge in a Field (list)	Carga num campo
 Charge in e	Carga em e
 Charge in the middle	Carga no centro
 Charge moved	Carga movida
+Charge of each carrier	Carga de cada portador
 Charge of each, in e	Carga de cada um, em e
 Charge of ion, in e	Carga do ião, em e
+Charge on each	Carga de cada um
 Charge on it	Carga nela
 Charge then	Carga então
 Charge: %s%d on each side	Carga: %s%d de cada lado
@@ -4547,6 +4613,7 @@ Check the charges	Verifique as cargas
 Check the corners	Verifique os vértices
 Check the counts	Verifique as contagens
 Check the curve and its ends	Verifique a curva e os seus extremos
+Check the densities	Verifique as densidades
 Check the directions	Verifique as direções
 Check the distances	Verifique as distâncias
 Check the edges	Verifique as arestas
@@ -4556,6 +4623,7 @@ Check the forces	Verifique as forças
 Check the formula	Verifique a fórmula
 Check the formulae, charges and sides	Verifique as fórmulas, as cargas e os lados
 Check the fractions and numbers	Verifique as frações e os números
+Check the gradient	Verifique o declive
 Check the hypotenuse	Verifique a hipotenusa
 Check the kinetic energy lost	Verifique a energia cinética perdida
 Check the lengths	Verifique os comprimentos
@@ -4581,6 +4649,7 @@ Check the sign: combustion enthalpies are -	Verifique o sinal: as entalpias de c
 Check the signs	Verifique os sinais
 Check the signs: it would be wrong	Verifique os sinais: ficaria errado
 Check the start and equilibrium amounts	Verifique as quantidades no início e no equilíbrio
+Check the step	Verifique o passo
 Check the sums	Verifique as somas
 Check the sums: r is over 1	Verifique as somas: r passa de 1
 Check the supports	Verifique os apoios
@@ -4597,6 +4666,7 @@ Check the unit: %s K is %s °C	Verifique a unidade: %s K é %s °C
 Check the unit: T=%s K	Verifique a unidade: T=%s K
 Check the unit: ΔS is under 1 J K⁻¹ mol⁻¹	Verifique a unidade: ΔS é menor do que 1 J K⁻¹ mol⁻¹
 Check the units	Verifique as unidades
+Check the units (J or eV?)	Verifique as unidades (J ou eV?)
 Check the units (J or eV?). Near the speed of light use Relativity	Verifique as unidades (J ou eV?). Perto da velocidade da luz use Relatividade
 Check the value given	Verifique o valor dado
 Check the values	Verifique os valores
@@ -4641,6 +4711,7 @@ Choose Numbers for rows with x	Escolha Números para linhas com x
 Choose Positive if the question says so	Escolha Positivo se a questão o diz
 Choose Standard form in Accuracy if the question asks for it	Escolha Notação científica em Precisão se a questão a pedir
 Choose a letter of the formula	Escolha uma letra da fórmula
+Choose a unit	Escolha uma unidade
 Choose another letter	Escolha outra letra
 Choose at: A rate like 1.13 is	Escolha em: Uma taxa como 1.13 é
 Choose each value's unit	Escolha a unidade de cada valor
@@ -4727,6 +4798,7 @@ Clockwise from north: %s°	Do norte, sentido horário: %s°
 Clockwise: %s N m, anticlockwise: %s N m	Horário: %s N m, anti-horário: %s N m
 Close	Fechar
 Close, so a good (reliable) model	Perto, logo é um bom modelo (fiável)
+Closed at one end: a quarter of one, and only 1, 3, 5	Fechado numa ponta: um quarto, e só 1, 3, 5
 Closed, associative, an identity, an inverse for each: a group	Fechado, associativo, com identidade e inverso para cada um: um grupo
 Closer to Q than to P\tQ's side of it	Mais perto de Q do que de P\tlado de Q
 Closest Approach	Distância mínima
@@ -4779,6 +4851,7 @@ Collects, to that one	Recolhe, face a esse
 Collision	Colisão
 Collision in a Line	Colisão em linha reta
 Collisions	Colisões
+Collisions in 2D	Colisões em 2D
 Colour Depth	Profundidade de cor
 Colour depth	Profundidade de cor
 Colour depth %s bits	Profundidade de cor %s bits
@@ -5085,6 +5158,7 @@ Cost: %s. %d cells are used: %d rows + %d columns - 1	Custo: %s. Usam-se %d casa
 Cost\tfixed charge: cost at 0	Custo\ttaxa fixa: custo em 0
 Costs	Custos
 Could it be there?	Poderia estar aí?
+Coulomb law constant	Constante de Coulomb
 Count	Contar
 Count Rate	Taxa de contagem
 Count Rate, Dead Time	Contagem, tempo morto
@@ -5164,7 +5238,10 @@ Cumulative frequency	Frequência acumulada
 Cumulative frequency: points not at the	Frequência acumulada: pontos fora do
 Current	Corrente
 Current at start	Corrente no início
+Current from the first	Corrente da primeira
+Current from the second	Corrente da segunda
 Current going in	Corrente que entra
+Current in R	Corrente em R
 Current in it	Corrente nele
 Current in the line	Corrente na linha
 Current then	Corrente então
@@ -5311,6 +5388,7 @@ Dead time	Tempo morto
 Dead time: after each count the detector misses what comes	Tempo morto: após cada contagem o detetor perde o que chega
 Decay constant	Constante de decaimento
 Decay or cooling	Decaimento
+Deceleration	Desaceleração
 Decimal places	Casas decimais
 Decimal places kept	Casas decimais guardadas
 Decimal places wanted: 3, or\nthe greatest error: 0.001	Casas decimais pedidas: 3, ou\no erro máximo: 0.001
@@ -5367,7 +5445,12 @@ Density of nucleus	Densidade do núcleo
 Density of oil	Densidade do óleo
 Density of original	Densidade do original
 Density of product	Densidade do produto
+Density of the ball	Densidade da esfera
+Density of the balls	Densidade das esferas
+Density of the fluid	Densidade do fluido
+Density of the liquid	Densidade do líquido
 Density of the mix	Densidade da mistura
+Density of the object	Densidade do objeto
 Density wanted	Densidade desejada
 Density, Mass	Densidade, massa
 Density, Mass, Volume	Densidade, massa, volume
@@ -5400,7 +5483,9 @@ Diameter AC: ABCDE, AD and BC meet at E, the angle is CAD	Diâmetro AC: ABCDE, A
 Diameter inside	Diâmetro interior
 Diameter of coil	Diâmetro da bobina
 Diameter of it	O seu diâmetro
+Diameter of the beam	Diâmetro do feixe
 Diameter of the object	Diâmetro do objeto
+Diameter of the wire	Diâmetro do fio
 Diameter of tube	Diâmetro do tubo
 Diameter of wire	Diâmetro do fio
 Diameter of wire itself	Diâmetro do próprio fio
@@ -5499,6 +5584,9 @@ Direction cosines	Cossenos diretores
 Direction d	Direção d
 Direction from the right	Direção desde a direita
 Direction n₁×n₂	Direção n₁×n₂
+Direction of 1 after	Direção de 1 depois
+Direction of 2 after	Direção de 2 depois
+Direction of 2 before	Direção de 2 antes
 Direction of A after	Direção de A depois
 Direction of B after	Direção de B depois
 Direction: %s	Direção: %s
@@ -5719,6 +5807,8 @@ Draw it: a staircase	Desenhar: uma escada
 Draw the tangent, read two points on it	Desenhe a tangente, leia dois pontos nela
 Drawn on paper: bar 1's width\nand height in cm, for the other\nbars' widths and heights	Desenhado em papel: a largura e a altura da\nbarra 1 em cm, para as das outras\nbarras
 Drawn with	Desenhado com
+Drift Velocity	Vel. de deriva
+Drift velocity	Velocidade de deriva
 Driving force	Força motriz
 Dropped from	Largado de
 Dropped from the top	Largada de cima
@@ -5752,6 +5842,7 @@ E(mean)	E(média)
 E(mean) = %s, Var(mean) = %s÷%s = %s	E(média) = %s, Var(média) = %s÷%s = %s
 E(right)	E(direita)
 E(turn)	E(rot)
+E=BANω sin ωt. The emf is 0 when the linkage is greatest	E=BANω sin ωt. A FEM é 0 quando o fluxo ligado é máximo
 E=stress/strain; the gradient of stress against strain	E=tensão/extensão relativa; o declive da tensão em função da extensão
 E=①row total×column total②total of all②	E=①total linha×total coluna②total geral②
 EF=stroke volume/volume of the full ventricle	EF=volume sistólico/volume do ventrículo cheio
@@ -5777,6 +5868,7 @@ Each beside it: ①1②2③×(⑥0)²×(⑥1) = ⑥2	Cada um ao lado: ①1②2�
 Each bounce takes 2×(speed up)÷g: ⑥0e, ⑥0e²	Cada ressalto dura 2×(velocidade de subida)÷g: ⑥0e, ⑥0e²
 Each bounce: e×the speed, so e×the time, e = ⑥0	Cada ressalto: e×a velocidade, logo e×o tempo, e = ⑥0
 Each bracket: like 3x+2Y	Cada parêntese: como 3x+2Y
+Each carrier taken with an electron's charge	Cada portador com a carga de um eletrão
 Each carries 1 e, as electrons do. Doubly charged ions: 2	Cada um leva 1 e, como os eletrões. Iões de carga dupla: 2
 Each changes by	Cada um muda
 Each choice is	Cada escolha é
@@ -5815,6 +5907,7 @@ Each lasts %s	Cada um dura %s
 Each letter goes back %d; before A it goes on from Z	Cada letra recua %d; antes de A continua do Z
 Each letter goes on %d; past Z it goes on from A	Cada letra avança %d; depois de Z continua do A
 Each location holds %d bits	Cada posição guarda %d bits
+Each mass in u or in kg: LEFT and RIGHT on its row	Cada massa em u ou em kg: ESQUERDA e DIREITA na sua linha
 Each must be like 2x+3Y	Cada uma deve ser como 2x+3Y
 Each must be more than 0	Cada uma tem de ser mais de 0
 Each must be more than the background	Cada uma tem de superar o fundo
@@ -5862,6 +5955,7 @@ Each seed grows or does not grow	Cada semente germina ou não germina
 Each share split by	Cada parte dividida por
 Each side	Cada lado
 Each step halves the interval: after %d the greatest error is %s÷2%s = %s	Cada passo divide o intervalo ao meio: após %d o erro máximo é %s÷2%s = %s
+Each step takes %s=%s of what is there	Cada passo tira %s=%s do que há
 Each step's yield is a part of the one before: multiply them	O rendimento de cada passo é parte do anterior: multiplique-os
 Each step: new x = x - f(x)/f'(x)	Cada passo: novo x = x - f(x)/f'(x)
 Each string's angle	O ângulo de cada corda
@@ -5930,6 +6024,7 @@ Ejection Fraction (list)	Fração de ejeção
 Ejection fraction, EF	Fração de ejeção, EF
 Ek after	Ec depois
 Ek before	Ec antes
+Ek before: %s J, after: %s J	Ec antes: %s J, depois: %s J
 Ek(max)	Ec(máx)
 Ek=3kT/2: the same for every gas at one temperature	Ec=3kT/2: igual para todos os gases a uma temperatura
 Ek=①p④2②②2m②: the lighter one has more	Ek=①p④2②②2m②: o mais leve tem mais
@@ -5939,10 +6034,13 @@ Elastic energy E = λx²÷(2l): ⑥0 = ①⑥1×⑥2②2×⑥3③	Energia elást
 Elastic energy at the start	Energia elástica no início
 Elastic energy gained = ⑥0	Energia elástica ganha = ⑥0
 Elastic: a bigger load	Elástico: uma carga maior
+Elastic: u₁-u₂=v₂-v₁, with m₁u₁+m₂u₂=m₁v₁+m₂v₂	Elástica: u₁-u₂=v₂-v₁, com m₁u₁+m₂u₂=m₁v₁+m₂v₂
 Electric / gravity	Elétrica / gravidade
+Electric Circuits	Eletricidade
 Electric constant	Permitividade do vácuo
 Electric field	Campo elétrico
 Electricity	Eletricidade
+Electromagnetism	Eletromagnetismo
 Electron	Eletrão
 Electron charge	Carga do eletrão
 Electron magnetic moment	Momento magnético do eletrão
@@ -5962,6 +6060,7 @@ Ellipse: what is known	Elipse: o que se sabe
 Ember	Brasa
 Emf	FEM
 Emf of each	FEM de cada uma
+Emf of the second	FEM da segunda
 Emf then	FEM então
 Empirical Formula	Fórmula empírica
 Empirical formula	Fórmula empírica
@@ -5975,6 +6074,7 @@ End	Fim
 End (cross section)	Base (secção)
 End A on	A em
 End amount	Valor final
+End correction	Correção de extremidade
 End speed	Vel. final
 End value	Valor final
 End x	x do extremo
@@ -5985,6 +6085,7 @@ Ends at	Acaba em
 Ends at: a point, (3,8)	Acaba em: um ponto, (3,8)
 Ends at: the image, (3,8), to\nfind where the point was	Acaba em: a imagem, (3,8), para\nachar onde estava o ponto
 Ends counted	Bases contadas
+Ends with a node, or both open: the first harmonic is half a wavelength long	Com nós nas pontas, ou ambas abertas: o primeiro harmónico mede meio comprimento de onda
 Energetics	Energética
 Energy	Energia
 Energy & Work	Energia e trabalho
@@ -6270,6 +6371,7 @@ Exact values x	Val. exatos x
 Exact values, x²	Valores exatos, x²
 Exact values: fill in f(x),\nnot F(x)	Valores exatos: preencha f(x),\nnão F(x)
 Exact values: their P add to ⑥0	Valores exatos: os seus P somam ⑥0
+Exact, at that time	Exato, nesse instante
 Exactly	Exatamente
 Exactly %d=	Exatamente %d=
 Exactly one	Exatamente um
@@ -6382,6 +6484,7 @@ Eyepiece focal length	Focal da ocular
 F = ma, with a = d²x/dt² and v = dx/dt	F = ma, com a = d²x/dt² e v = dx/dt
 F = s%s²÷s%s², %s and %s degrees of freedom, %s% above it: %s	F = s%s²÷s%s², %s e %s graus de liberdade, %s% acima: %s
 F = μR, work done = F×d	F = μR, trabalho = F×d
+F against extension	F e alongamento
 F and a: towards	F e a: para
 F can act up or down: Motion is\nAbout to slip up, or down	F pode atuar para cima ou para baixo:\nMovimento é Prestes a deslizar para\ncima, ou para baixo
 F decreases as ⑥0 increases: everything else in it is constant	F diminui quando ⑥0 aumenta: tudo o resto é constante
@@ -6404,6 +6507,7 @@ F1, F2, F3: each force, N\n(empty: none)	F1, F2, F3: cada força, em N\n(vazio: 
 F: against T across	F: contra T na horizontal
 F: the friction	F: o atrito
 F: towards the wall	F: para a parede
+F=6π\xe6\x46rv, for a small ball that goes slowly (laminar flow)	F=6π\xe6\x46rv, para uma esfera pequena e lenta (escoamento laminar)
 F=ma along the road: %s	F=ma ao longo da estrada: %s
 F=ma along the road: D-R = ma	F=ma ao longo da estrada: D-R = ma
 F=ma along the road: D-R%smg sin %s = ma	F=ma ao longo da estrada: D-R%smg sin %s = ma
@@ -6578,6 +6682,7 @@ Fill in both From and To, or neither	Preencha De e Até, ou nenhum
 Fill in both a and b	Preencha a e b
 Fill in both concentrations and volumes	Preencha as duas concentrações e volumes
 Fill in both curves and x	Preencha as duas curvas e x
+Fill in both directions after, and leave both speeds empty	Preencha as duas direções depois, e deixe vazias as duas rapidezes
 Fill in both ends	Preencha os dois extremos
 Fill in both ends of T, or neither	Preencha os dois extremos de T, ou nenhum
 Fill in both ends of t, or neither	Preencha os dois extremos de t, ou nenhum
@@ -6586,6 +6691,7 @@ Fill in both lengths	Preencha os dois comprimentos
 Fill in both limits, or neither	Preencha os dois limites, ou nenhum
 Fill in both masses	Preencha as duas massas
 Fill in both masses (a letter if not given)	Preencha as duas massas (uma letra se não é dada)
+Fill in both masses and the speed of 1 before	Preencha as duas massas e a rapidez de 1 antes
 Fill in both means and both SDs	Preencha as duas médias e os dois SD
 Fill in both medians to compare	Preencha as duas medianas para comparar
 Fill in both percentages	Preencha as duas percentagens
@@ -6675,6 +6781,7 @@ Fill in the bars	Preencha as barras
 Fill in the bars in order	Preencha as barras por ordem
 Fill in the base and a power	Preencha a base e uma potência
 Fill in the bearing	Preencha o rumo
+Fill in the capacitors	Preencha os condensadores
 Fill in the charge and A	Preencha a carga e A
 Fill in the circle's radius	Preencha o raio do círculo
 Fill in the concentrations and volume	Preencha as concentrações e o volume
@@ -6778,6 +6885,7 @@ Fill in the sample size, or one group's sample	Preencha o tamanho da amostra, ou
 Fill in the sampling rate and the bits per sample	Preencha a taxa de amostragem e os bits por amostra
 Fill in the second percentage	Preencha a segunda percentagem
 Fill in the slope's angle	Preencha o ângulo da inclinação
+Fill in the speed and direction of 1 after, and leave those of 2 empty	Preencha a rapidez e a direção de 1 depois, e deixe vazias as de 2
 Fill in the speeds or the distance	Preencha as velocidades ou a distância
 Fill in the squares counted, and the width and height of one	Preencha os quadrados contados, e a largura e altura de um
 Fill in the stages in order	Preencha as etapas por ordem
@@ -6815,6 +6923,7 @@ Fill in three of the four	Preencha três dos quatro
 Fill in three of them (at rest: 0; falling: a is g)	Preencha três deles (em repouso: 0; em queda: a é g)
 Fill in three readings or more	Preencha três leituras ou mais
 Fill in three terms	Preencha três termos
+Fill in two capacitors or more, or the total	Preencha dois condensadores ou mais, ou o total
 Fill in two elements or more	Preencha dois elementos ou mais
 Fill in two forces or more	Preencha duas forças ou mais
 Fill in two of the first three	Preencha duas das três primeiras
@@ -7041,6 +7150,7 @@ Float	Folga
 Float = latest finish - duration - earliest start. Critical: float 0	Folga = fim mais tarde - duração - início mais cedo. Crítica: folga 0
 Floating Point	Vírgula flutuante
 Floating: a much greater range in the same bits. Fixed: simpler, faster sums, the same precision all through. Normalised: the most precision for the bits, one form for each number	Flutuante: uma gama muito maior nos mesmos bits. Fixa: contas mais simples e rápidas, a mesma precisão em tudo. Normalizada: a maior precisão para esses bits, uma só forma por número
+Floating: upthrust=weight	Flutua: impulsão=peso
 Floor angle	Ângulo chão
 Floor to wall	Chão à parede
 Flow	Fluxo
@@ -7060,6 +7170,9 @@ Flux density at start	Densidade de fluxo inicial
 Flux linkage	Fluxo ligado
 Flux linkage then	Fluxo ligado então
 Focal length	Distância focal
+Focal length together	Focal do conjunto
+Focal length, lens 1	Focal, lente 1
+Focal length, lens 2	Focal, lente 2
 Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Focos (\xe5\xbeae, 0), diretrizes x = \xe5\xbea÷e
 Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Focos (\xe5\xbeae, 0), diretrizes x = \xe5\xbea÷e, assíntotas y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Focos (\xe5\xbe⑥0, 0)
@@ -7140,6 +7253,8 @@ Force at the hinge	Força na dobradiça
 Force at the hinge: resolve	Força na dobradiça: decompor
 Force at the peg	Força no pino
 Force at the rim	Força no bordo
+Force constant k	Constante elástica k
+Force constant of each	Constante de cada mola
 Force down the slope	Força inclinação abaixo
 Force in each	Força em cada um
 Force in wire 1	Força no fio 1
@@ -7156,6 +7271,7 @@ Force there	Força aí
 Force up the slope	Força inclinação acima
 Force's angle	Ângulo força
 Force, time: impulse. Speed, time: distance. Force, extension or p, V: energy. Current, time: charge	Força, tempo: impulso. Rapidez, tempo: distância. Força, alongamento ou p, V: energia. Corrente, tempo: carga
+Force, time: impulse. Speed, time: distance. Force, extension: energy. Current, time: charge	Força, tempo: impulso. Rapidez, tempo: distância. Força, alongamento: energia. Corrente, tempo: carga
 Force/N	Força/N
 Force: F=ma	Força: F=ma
 Force: choose which way P acts	Força: escolha para onde atua P
@@ -7167,6 +7283,7 @@ Forces & Friction (down)	Forças e atrito (a descer)
 Forces F=ma	Forças F=ma
 Forces along sides: 2AB,4BC\n(2 N from A to B)	Forças pelos lados: 2AB,4BC\n(2 N de A para B)
 Forces along the table	Forças ao longo da mesa
+Forces and Motion	Forças e movimento
 Forces and a Couple	Forças e um binário
 Forces as Vectors: F=ma	Forças como vetores: F=ma
 Forces at A: resolve	Forças em A: decompor
@@ -7225,6 +7342,7 @@ Four brothers share the 2nd part equally: each share split by 4	Quatro irmãos r
 Fourth order	Quarta ordem
 Fraction	Fração
 Fraction of energy lost	Fração de energia perdida
+Fraction reflected	Fração refletida
 Fraction sampled=①%s②%s②	Fração amostrada=①%s②%s②
 Fraction that breed	Fração que se reproduz
 Fraction to Ratio	Fração em razão
@@ -7279,6 +7397,7 @@ Friction not needed to know	O atrito não é preciso
 Friction power	Potência de atrito
 Friction when it is at rest	Atrito em repouso
 Friction: it slides, so F=μR	Atrito: desliza, logo F=μR
+Fringe separation	Interfranja
 Fringe spacing	Interfranja
 From	De
 From %d: %s=	De %d: %s=
@@ -7310,6 +7429,7 @@ From a Truth Table	De uma tabela
 From a rate: for Ae^(kx) or c+Ae^(-kx)	A partir de uma taxa: para Ae^(kx) ou c+Ae^(-kx)
 From a sketch: where it crosses the axes is enough	De um esboço: basta onde corta os eixos
 From a to b: both included	De a até b: ambos incluídos
+From an end: x=A cos ωt, v=-Aω sin ωt. From the middle: x=A sin ωt	De uma ponta: x=A cos ωt, v=-Aω sin ωt. Do meio: x=A sin ωt
 From and To	De e Até
 From and To are values of y	De e Até são valores de y
 From and To, e.g. AB	De e Para, p. ex. AB
@@ -7590,6 +7710,7 @@ Game as Linear Prog	Jogo como prog. linear
 Games played	Jogos feitos
 Gametes for gene A: parent 1 %s; parent 2 %s	Gâmetas do gene A: progenitor 1 %s; progenitor 2 %s
 Gametes for gene B: parent 1 %s; parent 2 %s	Gâmetas do gene B: progenitor 1 %s; progenitor 2 %s
+Gamma Absorption	Absorção de gama
 Gantt (cascade) diagram: critical on top, floats in grey	Diagrama de Gantt: críticas em cima, folgas a cinzento
 Gap	Intervalo
 Gas Before and After	Gás antes e depois
@@ -7753,8 +7874,11 @@ Gradient of the radius: ①%s②%s②%s	Declive do raio: ①%s②%s②%s
 Gradient's uncertainty	Incerteza do declive
 Gradient, 2nd line	Declive, segunda reta
 Gradient, Area	Declive, área
+Gradient, F against x	Declive, F e x
 Gradient, F against ΔL	Declive, F em função de ΔL
+Gradient, F against Δx	Declive, F e Δx
 Gradient, R against L	Declive, R em função de L
+Gradient, R against l	Declive, R e l
 Gradient, estimate	Declive, estimativa
 Gradient, intercept: of the\nstraight line of the logs	Declive, Ordenada: da\nreta dos logaritmos
 Gradient, ln V to t	Declive, ln V em função de t
@@ -7787,6 +7911,11 @@ Graphical Method	Método gráfico
 Graphs	Grafos
 Graphs in these colours	Cores dos gráficos
 Graphs, Dijkstra	Grafos, Dijkstra
+Graphs: Circuits	Gráfico: circuitos
+Graphs: Gas and Decay	Gráfico: gás, decaimento
+Graphs: Gas, Decay	Gráfico: gás, dec.
+Graphs: Mechanics	Gráfico: mecânica
+Graphs: Waves	Gráfico: ondas
 Grating to screen	Da rede ao ecrã
 Gravitational constant	Constante gravitacional
 Gravity between them	Gravidade entre elas
@@ -8186,6 +8315,7 @@ How many rows?	Quantas linhas?
 How many sides	Quantos lados
 How many spaces	Quantos espaços
 How many springs	Quantas molas
+How many steps	Número de passos
 How many there are	Quantos há
 How many things, or a word with\nALPHA letters: LEVEL	Quantas coisas, ou uma palavra com\nletras ALPHA: LEVEL
 How many things, or the word	Quantos objetos, ou a palavra
@@ -8201,7 +8331,9 @@ How many years: the last row goes on until the end value is reached. To double: 
 How many: 'per 500'	Quantos: 'por 500'
 How many: 0 or more	Quantos: 0 ou mais
 How many: 10 sheets, or the 10\nin 10A (-2 for the 2 in X-2Y)	Quantos: 10 folhas, ou o 10\nde 10A (-2 para o 2 de X-2Y)
+How many: fill in the nucleon number of each	Quantos: preencha o número de massa de cada um
 How many: more than 0	Quantos: mais de 0
+How many: the nucleons in it, 235 for U-235	Quantos: os seus nucleões, 235 para U-235
 How many=volume needed÷volume=%s÷%s=%s	Quantos=volume necessário÷volume=%s÷%s=%s
 How many×price each=total price	Quantos×preço unitário=preço total
 How much each arc can go up, and down	Quanto cada arco pode subir, e descer
@@ -8209,6 +8341,7 @@ How much more the force at P is\nthan the force where it starts	Quanto maior é 
 How much y changes when x goes up by 1	Quanto muda y quando x aumenta 1
 How often the route is at each node	Quantas vezes o percurso passa em cada nó
 How reliable?	É fiável?
+Hubble constant	Constante de Hubble
 Hubble constant H	Constante de Hubble H
 Hubble constant used: %s	Constante de Hubble usada: %s
 Hubble's Law	Lei de Hubble
@@ -8244,6 +8377,9 @@ I(A) and I(B) are codominant, I(O) is recessive	I(A) e I(B) são codominantes, I
 I(rms)	I(ef)
 I, V, R and Power	I, V, R, potência
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Controlador de E/S: entre o processador e um dispositivo. Converte os sinais para uma forma que cada um usa, guarda dados até serem pedidos, e dá uma forma padrão de ligar
+I=Anev. The same current in a thinner wire: they drift faster	I=Anev. A mesma corrente num fio mais fino: derivam mais depressa
+I=nqvA. The same current in a thinner wire: they drift faster	I=nqvA. A mesma corrente num fio mais fino: derivam mais depressa
+I=①P②A②. A point source: the area is 4πr²	I=①P②A②. Uma fonte pontual: a área é 4πr²
 IF needs something true or false	IF precisa de algo verdadeiro ou falso
 INT needs a number	INT precisa de um número
 IP Address	Endereço IP
@@ -8362,6 +8498,7 @@ In %: 30 and not 0.3	Em %: 30 e não 0.3
 In %d-bit two's complement it does not fit: that ends at %sd	Não cabe em complemento para dois de %d bits: o limite é %sd
 In %s: %s goes to %s	Em %s: %s passa a %s
 In 3D: vectors are (3,-2,1)	Em 3D: os vetores são (3,-2,1)
+In 6 months the star's direction changes by 2θ	Em 6 meses a direção da estrela muda 2θ
 In 6 months the star's direction changes by twice the parallax	Em 6 meses a direção da estrela muda o dobro da paralaxe
 In A (whole circle)	Em A (círculo inteiro)
 In A and B: A+B+AB	Em A e B: A+B+AB
@@ -8431,7 +8568,9 @@ In order: %d! = %s	Por ordem: %d! = %s
 In order: %d!÷(%s) = %s	Por ordem: %d!÷(%s) = %s
 In order: %s	Por ordem: %s
 In order: median=%s, lower quartile=%s, upper quartile=%s	Por ordem: mediana=%s, quartil inferior=%s, quartil superior=%s
+In parallel each has the same voltage	Em paralelo cada um tem a mesma tensão
 In parallel it is less than each resistor	Em paralelo é menor do que cada resistência
+In parallel it is more than their sum	Em paralelo é mais do que a soma deles
 In parts: %s	Em partes: %s
 In payment %d	No pagamento %d
 In prime form: one row for each prime, with its power in each number	Em fatores primos: uma linha por primo, com a sua potência em cada número
@@ -8441,10 +8580,14 @@ In rad/s (turns a second × 2π)	Em rad/s (voltas por segundo × 2π)
 In ratio	Em razão
 In ratio is the ratio of how many there are	Em razão é a razão de quantos há
 In reality some energy is lost on the way, so it needs more speed at the start than the model gives	Na realidade perde-se energia pelo caminho, logo precisa de mais velocidade no início do que diz o modelo
+In series each has the same charge, and the total is less than the smallest	Em série cada um tem a mesma carga, e o total é menor do que o mais pequeno
+In series it is less than each capacitor	Em série é menos do que cada condensador
 In series it is more than their sum	Em série é mais do que a soma
 In set notation	Em notação de conjuntos
 In short: every attribute depends on the key, the whole key and nothing but the key	Em suma: cada atributo depende da chave, da chave toda e de nada mais do que a chave
 In standard form: %s	Em notação científica: %s
+In steps: fill in the time of a step and how many	Por passos: dê a duração de um passo e quantos
+In steps: the amount at the start and the constant are needed	Por passos: são precisas a quantidade inicial e a constante
 In terms of g	Em função de g
 In terms of t (x,θ,T key); with\ni, j vectors, the i part	Em função de t (tecla x,θ,T); com\nvetores i, j, a componente i
 In terms of them	Em função delas
@@ -8626,15 +8769,20 @@ Intensity (or count) 2	Intensidade (ou conta) 2
 Intensity / other one	Intensidade / a outra
 Intensity at Earth	Intensidade na Terra
 Intensity coming out	Intensidade que sai
+Intensity goes as the amplitude squared: 3 times the amplitude, 9 times the intensity	A intensidade varia com o quadrado da amplitude: 3 vezes a amplitude, 9 vezes a intensidade
 Intensity going in	Intensidade que entra
 Intensity level	Nível de intensidade
 Intensity, first	Intensidade, primeira
 Intensity, second	Intensidade, segunda
 Intercept	Ordenada
 Intercept (ln A)	Orden. na origem (ln A)
+Intercept (ln A, lg A)	Ordenada (ln A, lg A)
 Intercept (ln A, log A)	Ordenada (ln A, log A)
 Intercept c	Ordenada na origem c
+Intercept on Ek	Ordenada em Ec
+Intercept on V	Ordenada em V
 Intercept on y	Ordenada na origem
+Intercept's uncertainty	Incerteza da ordenada
 Intercept=%s y₁-gradient×%sx₁=%s	Ordenada=%s y₁-declive×%sx₁=%s
 Interest	Juros
 Interest added	Juros somados
@@ -8723,6 +8871,7 @@ Isotherm, Adiabat	Isotérmica, adiab.
 It agrees with S%s to %d decimal place%s	Coincide com S%1 até à casa decimal %2
 It assumes that none were born, died, came or left, that marks stay on and that they mixed again	Supõe-se que nenhum nasceu, morreu, chegou ou partiu, que as marcas se mantêm e que se misturaram de novo
 It avoids bias, and the theory (tests, intervals) needs it	Evita o viés, e a teoria (testes, intervalos) precisa disso
+It balances at	Equilibra a
 It can be %d: at %s=%d	Pode ser %d: em %s=%d
 It can't be 0	Não pode ser 0
 It can't be 0 here; a nucleus is +	Não pode ser 0 aqui; um núcleo é +
@@ -8782,6 +8931,7 @@ It does not settle: no limit	Não estabiliza: sem limite
 It does not slip: F ≤ μR	Não desliza: F ≤ μR
 It does not stretch, so both ends have the same speed and the same size of acceleration	Não estica, logo os dois extremos têm a mesma velocidade e o mesmo valor de aceleração
 It does not turn or spin, and there is no air resistance	Não roda sobre si mesmo, e não há resistência do ar
+It doesn't float	Não flutua
 It doesn't get there	Não chega lá
 It ends before the first division	Acaba antes da primeira divisão
 It ends in %s	Acaba em %s
@@ -8864,6 +9014,7 @@ It is at its greatest speed	Está à velocidade máxima
 It is at rest: T = ⑥0g = ⑥1	Está em repouso: T = ⑥0g = ⑥1
 It is before the start (x is negative)	É antes do início (x é negativo)
 It is between the force and the line to the pivot: 0° to 180°	Está entre a força e a reta até ao pivô: 0° a 180°
+It is denser than the fluid: it sinks	É mais denso do que o fluido: afunda
 It is false for %s=%s, so the statement is not true	É falso para %s=%s, logo a afirmação não é verdadeira
 It is far from the pattern (the ellipse or the line) of the rest	Está longe do padrão (a elipse ou a reta) dos outros
 It is from 000° to 360°	Vai de 000° a 360°
@@ -8916,6 +9067,7 @@ It is there at t=%s s (going up) and t=%s s (coming down)	Está aí em t=%s s (a
 It is there at the start	Já lá está no início
 It is there twice: on the way out and on the way back	Está lá duas vezes: na ida e na volta
 It is too fast	Vai demasiado depressa
+It is too long: nothing would be left after one	É demasiado longo: não restaria nada após um
 It is too slow	Vai demasiado devagar
 It is too small	É demasiado pequena
 It is true for n=1, so it is true for all n≥1	É verdade para n=1, logo é para todo o n≥1
@@ -8944,6 +9096,7 @@ It may be past its elastic limit, so Hooke's law may not hold: the extension wou
 It may not be: a person may get tired, or get better with practice	Pode não ser: uma pessoa pode cansar-se, ou melhorar com a prática
 It moves	Vai
 It moves along the wall, so it\ndoes not hit it	Move-se ao longo da parede,\nlogo não bate nela
+It moves at 90° to the field	Move-se a 90° do campo
 It moves down the slope: friction acts up it	Desce: o atrito é plano acima
 It moves in a straight line	Move-se em linha reta
 It moves to	Passa a
@@ -9005,6 +9158,7 @@ It slips	Escorrega
 It slips even with no load	Desliza mesmo sem carga
 It solves for x, or for the one letter in it	Resolve em ordem a x, ou à única letra que houver
 It speeds up. What slows it is -, or goes in the %s row	Acelera. O que o trava é -, ou vai na linha %s
+It starts	Começa
 It starts 11: move left 1 (1.0000...), exponent %s - 1 = %s	Começa por 11: mova 1 para a esquerda (1.0000...), expoente %s - 1 = %s
 It starts at the height given (ground level if none is given)	Parte da altura dada (do chão se não é dada)
 It starts with a <name>	Começa com um <nome>
@@ -9114,6 +9268,7 @@ Its mantissa is all 0s: no 01 or 10 to move to the front	A mantissa é toda 0: n
 Its mass	A sua massa
 Its mass (alpha: 4 u)	A sua massa (alfa: 4 u)
 Its mass from its weight	A massa a partir do peso
+Its mass: the number of molecules times the mass of one	A sua massa: o número de moléculas vezes a massa de uma
 Its matrix	A sua matriz
 Its mean and variance	A sua média e variância
 Its middle: (⑥0, ⑥1)	O seu meio: (⑥0, ⑥1)
@@ -9127,6 +9282,7 @@ Its new duration	A nova duração
 Its normal	A sua normal
 Its normal: when its equation is\ngiven, to find the letters p, q\nin the curve	A sua normal: quando a equação é dada,\npara achar as letras p, q da\ncurva
 Its nth power, to prove	A n-ésima potência, a demonstrar
+Its nucleon number	O seu número de massa
 Its number of sides	O número de lados
 Its numbers	Os seus números
 Its numbers: the proportions,\nprobabilities or expected\nfrequencies, commas between	Os seus números: as proporções,\nprobabilidades ou frequências\nesperadas, com vírgulas
@@ -9161,6 +9317,7 @@ Its size in newtons	O seu valor em newtons
 Its size is ignored, so all its weight acts at one point	Ignora-se o tamanho: todo o peso atua num ponto
 Its size is used: a - charge goes the other way	Usa-se o valor absoluto: uma carga - vai ao contrário
 Its speed	A sua rapidez
+Its speed (terminal)	A sua rapidez (limite)
 Its speed is decreasing	A velocidade diminui
 Its speed is increasing	A velocidade aumenta
 Its speed there is the speed across: %s m/s	A velocidade aí é a horizontal: %s m/s
@@ -9175,6 +9332,7 @@ Its top end is moved	Move-se o extremo
 Its total energy	A sua energia total
 Its total probability is not 1	A probabilidade total não é 1
 Its two ends: (0,0),(4,3)	Os dois extremos: (0,0),(4,3)
+Its uncertainty is	A sua incerteza
 Its unit	A sua unidade
 Its unit: kPa⁻² is kPa to the power -2	A sua unidade: kPa⁻² é kPa elevado a -2
 Its units are the value's, per second (mol dm⁻³ s⁻¹ for a concentration)	As unidades são as do valor, por segundo (mol dm⁻³ s⁻¹ para uma concentração)
@@ -9186,6 +9344,7 @@ Its values were chosen by the experimenter, so it has no probability distributio
 Its variance	A sua variância
 Its volume	O seu volume
 Its wavelength	O seu comprimento de onda
+Its weight	O seu peso
 Its weight acts at its middle (its centre of symmetry)	O peso atua no meio (o centro de simetria)
 Its whole length	O comprimento total
 J for 1 cm³ and 1 °C	J para 1 cm³ e 1 °C
@@ -9225,6 +9384,7 @@ KE gained = elastic energy lost	E. cin. ganha = energia elástica perdida
 KE gained = elastic energy lost - PE gained	E. cin. ganha = energia elástica perdida - E. pot. ganha
 KE gained = elastic energy lost - work against friction	E. cin. ganha = energia elástica perdida - trabalho contra o atrito
 KE of each particle	Ec de cada partícula
+KE(max) against f	Ec(max) e f
 KE=mv²/2 with m in kg, v=d/t	KE=mv²/2 com m em kg, v=d/t
 Ka=①[H⁺][A⁻]②[HA]② (the volume cancels: moles will do)	Ka=①[H⁺][A⁻]②[HA]② (o volume cancela-se: bastam as moles)
 Keep the one the question allows (a whole number, positive)	Fique com o que a questão permite (um inteiro, positivo)
@@ -9270,6 +9430,8 @@ Klein four-group (C₂×C₂)	Grupo de Klein (C₂×C₂)
 Kn, Trees, Degrees	Kn, árvores, graus
 Kn, Trees, Degrees (list)	Kn, árvores, graus
 Known	Conhecido
+Known after it	Conhecido depois
+Known emf	FEM conhecida
 Known root	Raiz conhecida
 Known root: a number, e.g. 2+\x7f\x50	Raiz conhecida: um número, 2+\x7f\x50
 Known root: one the question\ngives, e.g. 1+2\x7f\x50	Raiz conhecida: a que a questão\ndá, p. ex. 1+2\x7f\x50
@@ -9294,6 +9456,7 @@ LCM, if given	MMC, se dado
 LCM: the highest power of each prime: %s	MMC: a maior potência de cada primo: %s
 LED Resistor	Resistor de LED
 LED or Zener voltage	Tensão de LED ou Zener
+LED's voltage	Tensão do LED
 LEFT/RIGHT: p, n	ESQ./DIR.: p, n
 LEN needs a bracket	LEN precisa de parênteses
 LEN needs text or a list	LEN precisa de texto ou de uma lista
@@ -9327,6 +9490,7 @@ Large side (base)	Lado maior (base)
 Largest = %s × 2^%d = %s	Maior = %s × 2^%d = %s
 Largest and Smallest	Maior e menor
 Largest exponent %s = %d	Maior expoente %s = %d
+Largest it can be	Valor máximo
 Largest mantissa %s = %s	Maior mantissa %s = %s
 Largest of n values	Maior de n valores
 Largest or Smallest	Máximo ou mínimo
@@ -9473,12 +9637,15 @@ Length of the DNA	Comprimento do ADN
 Length of the beam	Comprimento da viga
 Length of the line	Comprimento do segmento
 Length of the prism	Comprimento do prisma
+Length of the pulse	Comprimento do impulso
+Length of the string	Comprimento da corda
 Length of tube	Comprimento do tubo
 Length of wire	Comprimento do fio
 Length on drawing	Comprimento no desenho
 Length on drawing (cm)	Comprimento desenho (cm)
 Length stretched	Comprimento esticado
 Length then	Compr. então
+Length to the contact	Distância ao contacto
 Length, width and height	Comprimento, largura e altura
 Length, width and height, with commas	Comprimento, largura e altura, com vírgulas
 Length, width and one more, as height (a ratio: both)	Comprimento, largura e mais um, como a altura (uma razão: os dois)
@@ -9498,6 +9665,7 @@ Lens Equation	Equação das lentes
 Lens Equation (list)	Equação das lentes
 Lens to image	Da lente à imagem
 Lens to object	Da lente ao objeto
+Lenses in Contact	Lentes em contacto
 Lesbian	Lésbica
 Lesbian Dark	Lésbica escuro
 Less Than (<)	Menor do que (<)
@@ -9698,6 +9866,7 @@ Lines Meet?	Retas concorrentes?
 Lines and Points	Retas e pontos
 Lines and Points  Equation	Retas e pontos  Equação
 Lines meet at x	As retas cortam-se em x
+Lines of the grating	Linhas da rede
 Lines: ⑥0 = ⑥1, x = ⑥2	Retas: ⑥0 = ⑥1, x = ⑥2
 Link	Ligação
 Link (I₂) in it	Ligação (I₂) nela
@@ -9822,6 +9991,8 @@ Lowercase Letters	Letras minúsculas
 Lowercase Letters: ALPHA letters show as a, b, c. They are the same memories A, B, C	Letras minúsculas: as letras de ALPHA aparecem a, b, c. São as mesmas memórias A, B, C
 Lowest	Mínimo
 Lowest common multiple = %s×%s÷%s = %s	Mínimo múltiplo comum = %s×%s÷%s = %s
+Luminosity	Luminosidade
+Luminosity 1 / lum. 2	Luminosidade 1 / lum. 2
 M and R give g=%s at the surface	M e R dão g=%s à superfície
 M first, then N	Primeiro M, depois N
 M given	M dados
@@ -9907,10 +10078,12 @@ Mass and moments, second part	Massa e momentos, segunda parte
 Mass attenuation coeff	Coef. de atenuação mássico
 Mass burned	Massa queimada
 Mass defect	Defeito de massa
+Mass deficit	Defeito de massa
 Mass each second	Massa por segundo
 Mass each second: for a continuous flow	Massa por segundo: para um fluxo contínuo
 Mass heated	Massa aquecida
 Mass hung on it	Massa pendurada
+Mass in MeV/c²: LEFT and RIGHT on its row	Massa em MeV/c²: ESQUERDA e DIREITA na sua linha
 Mass in a Solution	Massa numa solução
 Mass in a Solution (list)	Massa numa solução
 Mass in it	Massa nela
@@ -9935,10 +10108,14 @@ Mass of O=%s-%s-%s=%s g	Massa de O=%s-%s-%s=%s g
 Mass of P	Massa de P
 Mass of Q	Massa de Q
 Mass of a molecule	Massa de uma molécula
+Mass of a neutron	Massa de um neutrão
 Mass of a nucleon	Massa de um nucleão
+Mass of a proton	Massa de um protão
 Mass of acid	Massa do ácido
 Mass of alkali added	Massa de base adicionada
+Mass of an electron	Massa de um eletrão
 Mass of drug	Massa de fármaco
+Mass of each particle	Massa de cada uma
 Mass of gas	Massa de gás
 Mass of it, if pure	A massa, se pura
 Mass of one	Massa de um
@@ -9949,6 +10126,8 @@ Mass of reactant	Massa do reagente
 Mass of salt	Massa de sal
 Mass of the drop	Massa da gota
 Mass of the isotope	Massa do isótopo
+Mass of the neutron	Massa do neutrão
+Mass of the object	Massa do objeto
 Mass of the particle taken: %s (an alpha is 4 u)	Massa tomada da partícula: %s (uma alfa: 4 u)
 Mass of the sample	Massa da amostra
 Mass of the string	Massa da corda
@@ -10072,6 +10251,7 @@ Mean of x=%s, mean of y=%s	Média de x=%s, média de y=%s
 Mean of y	Média de y
 Mean power	Potência média
 Mean square of the residuals	Média dos quadrados dos resíduos
+Mean square speed	Rapidez quadrática média
 Mean titre	Volume médio
 Mean to	Média até
 Mean value	Valor médio
@@ -10133,6 +10313,7 @@ Median: read across at half of the total. Quartiles: at a quarter and three quar
 Median: the middle one in order, number ①%s+1②2②=%s	Mediana: a do meio por ordem, posição ①%s+1②2②=%s
 MedianColor	CorMediana
 Medians: %s in both, so on average the %s are the same	Medianas: %s nos dois, logo em média são iguais (%s)
+Medical Imaging	Imagiologia médica
 Medical Physics	Física médica
 Medium	Médio
 Meet again if	Voltam a encontrar-se se
@@ -10339,8 +10520,10 @@ Moments, then up = down	Momentos, depois cima = baixo
 Moments: total×centre = each part×its centre	Momentos: total×centro = cada parte×o seu centro
 Momentum	Momento linear
 Momentum along it	Momento ao longo dela
+Momentum along the line and across it are each conserved	O momento conserva-se ao longo da reta e na transversal
 Momentum along the line of centres	Momento linear na linha dos centros
 Momentum and restitution	Momento linear e restituição
+Momentum before: along %s, across %s kg m s⁻¹	Momento antes: ao longo %s, transversal %s kg m s⁻¹
 Momentum is conserved: mA uA+mB uB = mA vA+mB vB	O momento linear conserva-se: mA uA+mB uB = mA vA+mB vB
 Momentum is conserved: no external impulse	O momento linear conserva-se: sem impulso externo
 Momentum, Collisions	Momento, colisões
@@ -10350,6 +10533,7 @@ Money may be paid in or taken out	Pode depositar-se ou levantar-se dinheiro
 Money paid out is negative	O dinheiro pago é negativo
 Months in year 1	Meses no ano 1
 More	Mais
+More after than before: check the values, unless it explodes	Mais depois do que antes: verifique os valores, a não ser que expluda
 More are chosen than there are	Escolhem-se mais do que há
 More cells in mitosis than cells in all	Mais células em mitose do que células no total
 More consistent	Mais regular
@@ -10381,6 +10565,7 @@ More than 1: it can't go that far	Mais de 1: não pode chegar tão longe
 More than 1: it can't go that high	Mais de 1: não pode chegar tão alto
 More than 2 letters: Solve a Question, Further: Discrete X	Mais de 2 letras: Resolver um exercício, Avançada: X discreta
 More than a right angle: the smaller arc	Mais do que um reto: o arco menor
+More than all of it would be under the surface	Ficaria imerso mais do que todo o volume
 More than all the ways	Mais do que todas as maneiras
 More than half the gap: from the middle, it hits a plate	Mais de metade do espaço: do meio, bate numa placa
 More than n tries	Mais de n tentativas
@@ -10733,6 +10918,7 @@ Next term: from the term U before\nit (U is ALPHA 1), e.g. KU-5	Termo seguinte: 
 Next term: in U, e.g. KU-5\n(U: ALPHA and 1)	Termo seguinte: em U, p. ex. KU-5\n(U: ALPHA e 1)
 Next terms are negative: an over-estimate	Os termos seguintes são negativos: por excesso
 Next terms are positive: an under-estimate	Os termos seguintes são positivos: por defeito
+Next that resonates	Ressonância seguinte
 Next time: trials	Próxima vez: tentativas
 Next two terms	Dois termos seguintes
 Next value	Valor seguinte
@@ -11418,6 +11604,7 @@ Nothing is left over from more than 100 %	Nada sobra de mais de 100 %
 Nothing is reduced: check the charges	Nada é reduzido: verifique as cargas
 Nothing is taxed	Nada é tributado
 Nothing more	Mais nada
+Nothing moves before it	Nada se move antes
 Nothing of yours is used or changed	Nada seu é usado nem alterado
 Nothing over %s: ___ could be more	Nada acima de %s: ___ podia ser maior
 Nothing reacts without A and B	Nada reage sem A e B
@@ -11433,7 +11620,9 @@ Now B's speed after is wB, C's is wC. Momentum	A velocidade de B depois é agora
 Nowhere	Em lado nenhum
 Nuclear Physics	Física nuclear
 Nuclear Radius	Raio nuclear
+Nuclear and Particle	Núcleos e partículas
 Nuclear magneton	Magnetão nuclear
+Nuclear, Particle	Núcleo, partículas
 Nucleons A	Nucleões A
 Nucleons A at end	Nucleões A no fim
 Nucleons A at start	Nucleões A no início
@@ -11595,6 +11784,7 @@ Of kf(x)+c: k×integral + c×(width)	De kf(x)+c: k×integral + c×(largura)
 Of order 2: u₃=u₁. Of order 3: u₄=u₁. Give that term u₁'s value to find the letter	De ordem 2: u₃=u₁. De ordem 3: u₄=u₁. Dê a esse termo o valor de u₁ para achar a letra
 Of that, keep	Disso, fica
 Of the start, keep	Do início, fica
+Of the sum: \xe5\xbe=%s=%s	Da soma: \xe5\xbe=%s=%s
 Of these, before: times	Destes, antes: vezes
 Of those given only	Só entre os dados
 Of: a number, or px+q	De: um número, ou px+q
@@ -11614,6 +11804,7 @@ On a rod or a wire	Numa haste ou num arame
 On a rod: v≥0 at the top, so u²≥4gr	Numa haste: v≥0 no topo, logo u²≥4gr
 On a smooth table	Numa mesa lisa
 On a smooth table: only T pulls it in	Numa mesa lisa: só T puxa para dentro
+On a spring balance: W-U=%s N	Num dinamómetro: W-U=%s N
 On a straight line	Numa reta
 On all %s=	Em todos os %s=
 On all 5	Nos 5
@@ -11627,6 +11818,7 @@ On average, ___ is higher in the first group than in the other: mean %s > %s.	Em
 On average, ___ is lower in the first group than in the other: mean %s < %s.	Em média, ___ é menor no primeiro grupo do que no outro: média %s < %s.
 On for	Ligado durante
 On its row: LEFT and RIGHT	Na sua linha: ESQUERDA e DIREITA
+On one line: use Momentum, Collisions	Numa só reta: use Momento, colisões
 On the 2nd line, %s=%s: %s=%s	Na segunda reta, %s=%s: %s=%s
 On the circle	Na circunferência
 On the circle, centre O, radius ⑥0	No círculo de centro O e raio ⑥0
@@ -11731,6 +11923,10 @@ One logarithm	Um só logaritmo
 One logarithm, k ln(a): a	Um só logaritmo, k ln(a): a
 One logarithm, ln(a): a	Um só logaritmo, ln(a): a
 One loop	Um laço
+One loop: E₁+E₂=I(r₁+r₂+R)	Uma malha: E₁+E₂=I(r₁+r₂+R)
+One loop: E₁-E₂=I(r₁+r₂+R)	Uma malha: E₁-E₂=I(r₁+r₂+R)
+One loop: \xe6\x44₁+\xe6\x44₂=I(r₁+r₂+R)	Uma malha: \xe6\x44₁+\xe6\x44₂=I(r₁+r₂+R)
+One loop: \xe6\x44₁-\xe6\x44₂=I(r₁+r₂+R)	Uma malha: \xe6\x44₁-\xe6\x44₂=I(r₁+r₂+R)
 One lot of the ratio costs %s=%s	Um lote da razão custa %s=%s
 One mark each: give the one the question asks about	Um ponto cada: dê a que a questão pede
 One mean and variance for all,\nor one for each multiplier	Uma média e variância para todos,\nou uma por coeficiente
@@ -11778,9 +11974,11 @@ One point, with numbers	Um ponto, com números
 One point: b²-4ac=0	Um ponto: b²-4ac=0
 One power of N: (sin x)^N,\nx^N e^x, (ln x)^N, (1-x²)^N	Uma potência N: (sin x)^N,\nx^N e^x, (ln x)^N, (1-x²)^N
 One probability for each x	Uma probabilidade para cada x
+One pulse lasts	Duração de um impulso
 One quantity in a row, with \xe5\xbe or %	Uma grandeza por linha, com \xe5\xbe ou %
 One ratio in each row, each number under its letter: a : b=2 : 3 is 2 under a and 3 under b	Uma razão por linha, cada número sob a sua letra: a : b=2 : 3 é 2 sob a e 3 sob b
 One reaches the ground before\nthey meet	Um chega ao chão antes\nde se encontrarem
+One reading, or readings that are all the same: half the resolution, for a digital instrument too	Uma leitura, ou leituras todas iguais: meia resolução, também num instrumento digital
 One reading: the uncertainty is half the smallest division, or the resolution of a digital one	Uma leitura: a incerteza é metade da menor divisão, ou a resolução se é digital
 One red and two blue: write 1 and 2 under Wanted, then Find: The Wanted column	Uma vermelha e duas azuis: escreva 1 e 2 em Pedidos, depois Procurar: A coluna Pedidos
 One roll does not affect the next	Um lançamento não influencia o seguinte
@@ -11812,6 +12010,7 @@ One that turns the other way is negative	O que roda ao contrário é negativo
 One triangle at a time: 2nd shape (none)	Um triângulo de cada vez: segunda figura (nenhuma)
 One turn	Uma volta
 One turn taken	Uma só volta
+One unit in a row; divided by it: the power -1. V m⁻¹: V, then m to the power -1	Uma unidade por linha; se se divide por ela: a potência -1. V m⁻¹: V, depois m elevado a -1
 One unknown letter only	Uma só letra desconhecida
 One value is missing, so the mean is of %s values	Falta um valor, logo a média é de %s valores
 One value may be empty in a row: it is found	Um valor pode estar vazio numa linha: acha-se
@@ -12005,6 +12204,7 @@ Oscillating (either side of it)	Oscilante (de ambos os lados)
 Oscillating (sign alternates)	Oscilante (o sinal alterna)
 Oscillation, Damping	Oscil., amortecimento
 Oscillations timed	Oscilações medidas
+Oscilloscope	Osciloscópio
 Osmosis: % Change	Osmose: var. %
 Osmosis: Mass Change	Osmose: variação de massa
 Other Boards	Outros organismos
@@ -12017,6 +12217,7 @@ Other SD	Outro desvio
 Other angle	Outro ângulo
 Other circle r	r outro círculo
 Other circle: two circles that\ncross, for the perimeter of both\ntogether (give r, not θ)	Outro círculo: dois círculos que se\ncortam, para o perímetro dos dois\njuntos (dê r, não θ)
+Other emf	Outra FEM
 Other far corner	Outro vértice afastado
 Other force	Outra força
 Other force: in T, along x\n(empty: none)	Outra força: em T, segundo x\n(vazio: nenhuma)
@@ -12367,6 +12568,7 @@ Part counts as + and part as -: not one area	Uma parte conta como + e outra como
 Part discrete: X can also be\nexactly these, commas between:\n0,10, each with its own P	Em parte discreta: X também pode\nser exatamente estes: 0,10, cada\num com a sua P
 Part lost = ⑥0	Parte perdida = ⑥0
 Part of a circle: Arc and Sector	Parte de um círculo: Arco e setor
+Part under the surface	Parte imersa
 Partial Fractions	Frações parciais
 Partial application: some arguments given, the result is a function that takes the rest. Composition: one function, then another on its result	Aplicação parcial: dados alguns argumentos, o resultado é uma função que recebe o resto. Composição: uma função, depois outra sobre o resultado
 Partial derivatives	Derivadas parciais
@@ -12412,6 +12614,8 @@ Peak power	Potência de pico
 Peak to peak voltage	Tensão pico a pico
 Peak voltage	Tensão de pico
 Peak wavelength	Comprimento de onda no pico
+Peak wavelength of 1	λ no pico de 1
+Peak wavelength of 2	λ no pico de 2
 Peak, in divisions	Pico, em divisões
 Pearson's r, for a straight-line link between two measurements	r de Pearson, para uma relação linear entre duas medidas
 Peg above A	Pino sobre A
@@ -12426,6 +12630,7 @@ People (or machines)	Pessoas (ou máquinas)
 People chose themselves: only some reply	Voluntários: só alguns respondem
 People may not answer truthfully, or not answer	As pessoas podem não responder com verdade, ou não responder
 People needed	Pessoas necessárias
+Per nucleon	Por nucleão
 Percentage	Percentagem
 Percentage Change	Variação percentual
 Percentage Change (list)	Variação %
@@ -12447,6 +12652,7 @@ Percentage increase	Aumento percentual
 Percentage left	Percentagem que resta
 Percentage lost	Percentagem perdida
 Percentage of Amount	Percentagem de um valor
+Percentage of it	Em percentagem
 Percentage of the whole	Percentagem do todo
 Percentage rate	Taxa percentual
 Percentage reflected	Percentagem refletida
@@ -12512,6 +12718,7 @@ Phenotype ratio	Proporção de fenótipos
 Photocurrent	Corrente fotoelétrica
 Photoelectric	Fotoelétrico
 Photoelectric Effect	Efeito fotoelétrico
+Photoelectric effect: the gradient is h, the intercept -φ	Efeito fotoelétrico: o declive é h, a ordenada -φ
 Photoelectrons	Fotoeletrões
 Photon energy	Energia do fotão
 Photon energy hf=%s J, work function φ=%s J	Energia do fotão hf=%s J, função trabalho φ=%s J
@@ -12700,6 +12907,8 @@ Potential energy gained	Energia potencial ganha
 Potential energy lost	Energia potencial perdida
 Potential of charge 1	Potencial da carga 1
 Potential, line to line	Potencial, linha a linha
+Potentiometer	Potenciómetro
+Potentiometer Wire	Fio potenciométrico
 Potometer, Bubble	Potómetro, bolha
 Power	Potência
 Power (diverging: -)	Potência (divergente: -)
@@ -12721,6 +12930,7 @@ Power law: n log A = log(A^n)	Regra: n log A = log(A^n)
 Power lost in line	Potência perdida na linha
 Power model	Modelo de potência
 Power n	Potência n
+Power of a 3rd lens	Potência de uma 3.a
 Power of a heater	Potência do aquecedor
 Power of the lens	Potência da lente
 Power of the light	Potência da luz
@@ -12731,10 +12941,12 @@ Power of x: one term and its\ncoefficient, e.g. 7 for the x⁷\nterm (empty: the
 Power of x: the term wanted,\ne.g. 2 for the x² term	Potência de x: o termo pedido,\np. ex. 2 para o de x²
 Power on its own	Isolar a potência
 Power on that area	Potência nessa área
+Power on the detector	Potência no detetor
 Power output	Potência emitida
 Power outside	Potência de fora
 Power put in	Potência fornecida
 Power sent into line	Potência enviada
+Power together	Potência total
 Power, log y on log x	Potência, log y e log x
 Power, speed and mass are\nneeded for this	São precisas a potência, a\nvelocidade e a massa para isto
 Power-off	Desligar
@@ -12759,6 +12971,7 @@ Powers of x and numbers only	Só potências de x e números
 Powers of x: mod up to 2000	Potências de x: mod até 2000
 Powers such as 8^n and n² only	Só potências como 8^n e n²
 Powers: match M, L and T	Potências: iguale M, L e T
+Practical Skills	Experimentação
 Practise on Casio's own apps	Pratique nas aplicações da própria Casio
 Pre-order	Pré-ordem
 Pre-order: node, left, right (copying a tree). In-order: left, node, right (a search tree's items in order). Post-order: left, right, node (RPN from an expression, emptying a tree)	Pré-ordem: nó, esquerda, direita (copiar uma árvore). Em ordem: esquerda, nó, direita (os elementos de uma árvore de pesquisa por ordem). Pós-ordem: esquerda, direita, nó (RPN de uma expressão, esvaziar uma árvore)
@@ -12774,6 +12987,7 @@ Predict only inside	Prever só dentro
 Predicting outside the data	Prever fora dos dados
 Pressure Ratios	Razões de pressão
 Pressure after	Pressão depois
+Pressure at 0 °C	Pressão a 0 °C
 Pressure before	Pressão antes
 Pressure of	Pressão de
 Pressure of it all	Pressão de tudo
@@ -12787,6 +13001,7 @@ Price by area	Preço por área
 Price by volume	Preço por volume
 Price each	Preço unitário
 Price first, then +0: 2.5×2+0 for 3	Primeiro o preço, depois +0: 2.5×2+0 para 3
+Price of 1 kW h	Preço de 1 kW h
 Price of everything	Preço de tudo
 Price of one	Preço de um
 Price when new	Preço em novo
@@ -12937,6 +13152,7 @@ Pulley: one on a table	Roldana: um numa mesa
 Pulmonary Ventilation	Ventilação pulmonar
 Pulmonary ventilation	Ventilação pulmonar
 Pulse	Pulsar
+Pulse-Echo	Impulso e eco
 Pulses in a minute	Pulsos por minuto
 Pulses or beats timed	Pulsos ou batidas medidos
 Pulses: Rate, Duty	Pulsos: taxa, ciclo
@@ -12998,7 +13214,9 @@ Put notes, tables and pictures in	Ponha notas, tabelas e imagens na
 Put one equation into the other	Ponha uma equação na outra
 Put t = tan(x/2) back: ⑥0+c	Volte a pôr t = tan(x/2): ⑥0+c
 Put the given values in the equation	Ponha os valores dados na equação
+Put the gradient in with the units of your axes (LEFT and RIGHT on its row)	Dê o declive com as unidades dos seus eixos (ESQUERDA e DIREITA na sua linha)
 Put the known root in	Substitua a raiz conhecida
+Put the larger emf first: it drives the current	Ponha primeiro a FEM maior: impõe a corrente
 Put the points in y=c+Ae^(-kx)	Pôr os pontos em y=c+Ae^(-kx)
 Put the terms in uₙ\xe5\xdb₁=puₙ+q	Pôr os termos em uₙ\xe5\xdb₁=puₙ+q
 Put the two Iₙ together and divide	Junte os dois Iₙ e divida
@@ -13067,6 +13285,7 @@ Quadrats, Density	Quadrados, densidade
 Quadrats, Density (list)	Quadrados
 Quantity	Quantidade
 Quantity: to make largest or\nsmallest, in x and y, e.g. xy	Quantidade: a tornar máxima ou\nmínima, em x e y, p. ex. xy
+Quantum Physics	Física quântica
 Quarter circle: radius	Quarto de círculo: raio
 Quartiles (z=-0.6745, 0.6745): %s and %s	Quartis (z=-0.6745, 0.6745): %s e %s
 Quartiles, median: when the\nquestion gives them	Quartis, mediana: quando a\nquestão os dá
@@ -13089,6 +13308,7 @@ R = mg cos θ-P sin α, friction = μR	R = mg cos θ-P sin α, atrito = μR
 R Form	Forma R
 R Form  Calculate TOOLS	Forma R  TOOLS de Calcular
 R Form, Max, Min	Forma R, máx, mín
+R against length, a wire	R e L, um fio
 R and r are the same letter here	R e r são aqui a mesma letra
 R does act that way	R atua nesse sentido
 R does not act that way	R não atua nesse sentido
@@ -13142,10 +13362,12 @@ Radius (axle, wheel)	Raio (eixo, roda)
 Radius / m	Raio / m
 Radius 1 / radius 2	Raio 1 / raio 2
 Radius and height, or one and the volume	Raio e altura, ou um e o volume
+Radius of Earth's orbit	Raio da órbita da Terra
 Radius of its circle	Raio do seu círculo
 Radius of star 1	Raio da estrela 1
 Radius of star 2	Raio da estrela 2
 Radius of that one	Raio desse
+Radius of the ball	Raio da esfera
 Radius of the circle	Raio do círculo
 Radius of the drop	Raio da gota
 Radius of the orbit	Raio da órbita
@@ -13285,11 +13507,13 @@ Reacting ions in 1 formula: %s (Al₂(SO₄)₃ has 2 Al³⁺)	Iões que reagem 
 Reaction 1	Reação 1
 Reaction 2	Reação 2
 Reaction Energy	Energia da reação
+Reaction time	Tempo de reação
 Reactions (or tensions) in N;\nabout to tilt: 0 at the other\nsupport	Reações (ou tensões) em N;\nprestes a tombar: 0 no\noutro apoio
 Read a Tableau	Ler um quadro
 Read a Tableau (list)	Ler um quadro
 Read and write one symbol each	Ler e escrever um símbolo cada
 Read as 0.%s... For 0.0%s... type 0.0	Lido como 0.%s... Para 0.0%s... escreva 0.0
+Read from a graph per nucleon: choose BE per nucleon	Lido num gráfico por nucleão: escolha E por nucleão
 Read its width at	Leia a largura a
 Read the times from the trace: divisions×time base	Leia os tempos no traço: divisões×base de tempo
 Read x where the line crosses the curve	Leia x onde a reta corta a curva
@@ -13342,6 +13566,7 @@ Recurring Decimal	Dízima periódica
 Recurring Decimal (list)	Dízima periódica
 Recursion Settings	Definições de Recurs.
 Recursive Function	Função recursiva
+Red shift	Desvio para o vermelho
 Red shift z	Desvio para o vermelho z
 Red: the least that can come out for each %s. The best %s is at its highest point	Vermelho: o mínimo que pode sair para cada %s. O melhor %s está no ponto mais alto
 Redo	Refazer
@@ -13468,6 +13693,7 @@ Repeated % Change (list)	% sucessivas
 Repeated root m	Raiz dupla m
 Repeats allowed	Repetições permitidas
 Repeats every	Repete-se a cada
+Repeats: half the range (Mean of Readings)	Repetições: meia amplitude (Média de leituras)
 Residual	Resíduo
 Residual = observed-predicted = %s-%s = %s	Resíduo = observado-previsto = %s-%s = %s
 Residual at	Resíduo em
@@ -13483,6 +13709,7 @@ Resistance against the motion: ⑥0v	Resistência contra o movimento: ⑥0v
 Resistance at T	Resistência a T
 Resistance at T₀	Resistência a T₀
 Resistance in each	Resistência em cada uma
+Resistance in it	A sua resistência
 Resistance m₁	Resistência m₁
 Resistance m₂	Resistência m₂
 Resistance of line	Resistência da linha
@@ -13541,8 +13768,10 @@ Resultant Force	Força resultante
 Resultant force	Força resultante
 Resultant force at A	Força resultante em A
 Resultant force then: F=ma, so mass×%s N	Força resultante então: F=ma, logo massa×%s N
+Resultant force there	Força resultante aí
 Resultant force, down	Força resultante, baixo
 Resultant force, up	Força resultante, cima
+Resultant force, up +	Força resultante, cima +
 Resultant moment	Momento resultante
 Resultant of Forces	Resultante de forças
 Resultant torque	Binário resultante
@@ -14038,6 +14267,7 @@ Shortest path: %s, length %s	Caminho mais curto: %s, comprimento %s
 Shortest route: %s + %s = %s	Percurso mais curto: %s + %s = %s
 Shortest seen	O mais curto visto
 Shortest that match: %s	Mais curtas que condizem: %s
+Shortest that resonates	Ressonância mais curta
 Shortest wavelength	Comprimento de onda mínimo
 Show	Mostrar
 Show Expected & Cells	Ver esperados e células
@@ -14176,6 +14406,7 @@ Size of the data	Tamanho dos dados
 Size, angle above i	Módulo, ângulo
 Size: radius,height	Tamanho: raio,altura
 Sizes	Tamanhos
+Sizes here. As vectors F=-GMm/r² and g=-GM/r²: the - is for towards the mass	Aqui os valores. Como vetores F=-GMm/r² e g=-GM/r²: o - é para a massa
 Sizes: over 0	Tamanhos: acima de 0
 Sketch: straight lines from %s	Esboço: retas desde %s
 Skew	Enviesadas
@@ -14239,6 +14470,8 @@ Small, so %s = %s (%s)	Pequeno, logo %s = %s (%s)
 Smallest	O menor
 Smallest a=⑥0	Menor a=⑥0
 Smallest angle	Ângulo mínimo
+Smallest gap it shows	Menor distância visível
+Smallest it can be	Valor mínimo
 Smallest positive	Menor positivo
 Smallest positive normalised: 0.10...0 × 2^%s = %s	Menor positivo normalizado: 0.10...0 × 2^%s = %s
 Smallest positive, normalised: %s, exponent %s = %d	Menor positivo, normalizado: %s, expoente %s = %d
@@ -14420,6 +14653,7 @@ Sound, Images, Coding	Som, imagens, código
 Source's side	Lado da fonte
 Source's side: its nodes	Lado da fonte: os seus nós
 South	Sul
+Space	Espaço
 Spanning Tree	Árvore geradora
 Spearman's Rank	Postos de Spearman
 Spearman's Rank (list)	Postos de Spearman
@@ -14463,6 +14697,10 @@ Speed in it	Velocidade nele
 Speed in the orbit	Rapidez na órbita
 Speed is greatest in the middle, acceleration at the ends	A rapidez é máxima no meio, a aceleração nos extremos
 Speed is the gradient of distance and time. Acceleration is the gradient, and distance the area, of speed and time	A rapidez é o declive de distância e tempo. A aceleração é o declive, e a distância a área, de rapidez e tempo
+Speed of 1 after	Rapidez de 1 depois
+Speed of 1 before	Rapidez de 1 antes
+Speed of 2 after	Rapidez de 2 depois
+Speed of 2 before	Rapidez de 2 antes
 Speed of A	Velocidade de A
 Speed of A after	Velocidade de A depois
 Speed of A before	Velocidade de A antes
@@ -14479,6 +14717,9 @@ Speed of separation	Velocidade de separação
 Speed of sound	Velocidade do som
 Speed of sound in 1	Velocidade do som em 1
 Speed of sound in 2	Velocidade do som em 2
+Speed of the blood	Rapidez do sangue
+Speed of the wave	Rapidez da onda
+Speed of ultrasound	Rapidez dos ultrassons
 Speed rising	Rapidez a subir
 Speed round the circle	Rapidez no círculo
 Speed that goes straight	Rapidez que vai a direito
@@ -14487,6 +14728,7 @@ Speed there	Rapidez aí
 Speed there (v, s graph)	Rapidez aí (gráfico v, s)
 Speed there: energy	Velocidade aí: energia
 Speed there: v²=u²+2as up, the same across	Velocidade aí: v²=u²+2as na vertical, igual na horizontal
+Speed together	Rapidez juntos
 Speed up	Velocidade para cima
 Speed when it lands	Rapidez ao cair
 Speed when joined	Velocidade ao unir-se
@@ -14585,6 +14827,7 @@ Standard results	Resultados conhecidos
 Standard results for the sums of r, r², r³	Resultados conhecidos das somas de r, r², r³
 Standard: a proof to know. For a\nprime, or an interval's ends, use\nExpression and Number	Clássica: uma demonstração a saber.\nPara um primo, ou os extremos de um\nintervalo: Expressão e Número
 Standardise	Padronizar
+Standing Waves	Onda estacionária
 Star Brightness	Brilho estelar
 Star: Wien and Stefan	Estrela: Wien e Stefan
 Star: a cable each to a central switch; one fails, the others go on; no collisions; if the switch fails, all stop. Logical bus: every device sees the data	Estrela: um cabo de cada um a um switch central; se um falha, os outros continuam; sem colisões; se o switch falha, tudo para. Bus lógico: cada dispositivo vê os dados
@@ -14724,6 +14967,8 @@ Stopped after %d instructions: it does not reach HALT. Check the branches	Parado
 Stopped after %d steps: the loop does not end. Check its condition	Parado após %d passos: o ciclo não acaba. Verifique a condição
 Stopped by the USB cable after %d of %d checks.	Parado pelo cabo USB após %d de %d testes.
 Stopped with AC after %d of %d checks.	Parado com AC após %d de %d testes.
+Stopping Distance	Travagem, paragem
+Stopping distance	Distância de paragem
 Stopping potential	Potencial de paragem
 Stops after	Para após
 Stops after s	Para após s
@@ -15042,6 +15287,7 @@ Take out what both have (distributive law)	Ponha em evidência o que têm em com
 Take out ⑥0: ∫⑥1 dx	Pôr ⑥0 fora: ∫⑥1 dx
 Take the USB cable out first	Retire primeiro o cabo USB
 Take the background off a count rate first	Tire primeiro o fundo de uma taxa de contagem
+Take the background off before a half-life or a graph	Subtraia o fundo antes de uma meia-vida ou de um gráfico
 Take the imag. part	Tomar a parte imaginária
 Take the least of each column off it	Subtraia a cada coluna o seu mínimo
 Take the least of each row off it	Subtraia a cada linha o seu mínimo
@@ -15104,6 +15350,7 @@ Temperature at start	Temperatura no início
 Temperature before	Temperatura antes
 Temperature of star 1	Temperatura estrela 1
 Temperature of star 2	Temperatura estrela 2
+Temperature of the gas	Temperatura do gás
 Temperature rise	Aumento de temperatura
 Temperature, Q₁₀	Temperatura, Q₁₀
 Temperature, colder	Temperatura, mais frio
@@ -15144,8 +15391,10 @@ Term: the r-th term, in R,\ne.g. R² or 2R-1	Termo: o r-ésimo, em R,\np. ex. R�
 Term: what each nCk multiplies,\nin K and x, e.g. cos Kx	Termo: o que cada nCk multiplica,\nem K e x, p. ex. cos Kx
 Term: what is added up, in R\n(ALPHA 6), e.g. R(R+1)	Termo: o que se soma, em R\n(ALPHA 6), p. ex. R(R+1)
 Terminal pd	Tensão nos terminais
+Terminal pd of the 2nd	Tensão terminais, a 2.a
 Terminal pd, 1st	Tensão terminais, 1.°
 Terminal pd, 2nd	Tensão terminais, 2.°
+Terminal velocity: weight=upthrust+drag	Velocidade limite: peso=impulsão+arrasto
 Terms	Termos
 Terms in k	Termos em k
 Terms in order	Termos por ordem
@@ -15187,6 +15436,7 @@ Thanks to	Obrigado a
 That amount	Essa quantia
 That angle does not solve it\n(degrees: SETTINGS)	Esse ângulo não a satisfaz\n(graus: SETTINGS)
 That angle does not solve it\n(radians: SETTINGS)	Esse ângulo não a satisfaz\n(radianos: SETTINGS)
+That balances at	Essa equilibra a
 That can't be added up here	Isso não se pode somar aqui
 That can't be integrated	Não é possível integrar isso
 That can't be integrated here	Não é possível integrar isso aqui
@@ -15358,6 +15608,7 @@ The average number of calls an hour stays the same	O número médio de chamadas 
 The average rate is constant (uniform)	A taxa média é constante (uniforme)
 The average rate stays the same at %1 (for t times as long, use %1t)	A taxa média mantém-se em %1 (para t vezes mais longo, use %1t)
 The average velocity is known, but the velocity may have changed on the way	Conhece-se a velocidade média, mas a velocidade pode ter mudado pelo caminho
+The ball must be denser than the liquid to fall	A esfera tem de ser mais densa do que o líquido para cair
 The bar at the top	A barra de cima
 The bar between them breaks: T=0	A barra entre eles parte: T=0
 The bar is level: both wires, equally long, stretch the same	A barra está na horizontal: os dois fios, igualmente compridos, esticam o mesmo
@@ -15438,6 +15689,7 @@ The constant: k=%s	A constante: k=%s
 The constants	As constantes
 The constants can't be found	Não é possível achar as constantes
 The constants of y=|A sin(kt+α)|	As constantes de y=|A sin(kt+α)|
+The contact is on the wire: the output is at most the supply	O contacto está no fio: a saída não passa a fonte
 The contour	A curva de nível
 The contracted length can't be more than the proper length	O comprimento contraído não pode superar o próprio
 The control's reading is taken away from both, then the amounts are in proportion	A leitura do controlo é subtraída das duas, depois as quantidades são proporcionais
@@ -15490,7 +15742,9 @@ The determinant	O determinante
 The determinant is 0	O determinante é 0
 The diagonal of a rectangle is the hypotenuse of a right-angled triangle	A diagonal de um retângulo é a hipotenusa de um triângulo retângulo
 The dictionary has to be sent too, so a short text can get larger. Lossless: the text comes back exactly	O dicionário também tem de ser enviado, logo um texto curto pode crescer. Sem perda: o texto volta exato
+The difference is 5 % or more: not an accurate result	A diferença é de 5 % ou mais: resultado não exato
 The difference is more than the uncertainty: they don't agree	A diferença ultrapassa a incerteza: não concordam
+The difference is under 5 %: an accurate result	A diferença é inferior a 5 %: um resultado exato
 The difference is what delocalisation makes it more stable by	A diferença é a estabilidade que lhe dá a deslocalização
 The difference is within the uncertainty: they agree	A diferença está dentro da incerteza: concordam
 The differences are all the same: SD 0	As diferenças são todas iguais: SD 0
@@ -15626,6 +15880,7 @@ The function, or the values\ngiven: not both	A função, ou os valores\ndados: n
 The genes are not linked: multiply the two	Os genes não estão ligados: multiplique os dois
 The gradient at the point	O declive no ponto
 The gradient is not that of the two points	O declive não é o dos dois pontos
+The gradient itself: Gradient of a Graph	O próprio declive: Declive de um gráfico
 The gradient there	O declive aí
 The gradient there, from the normal	O declive aí, pela normal
 The gradient there, from the tangent	O declive aí, pela tangente
@@ -15645,6 +15900,7 @@ The group and the %s others: %s things%s: %s	O grupo e os outros %1: %2 objetos%
 The group table	A tabela do grupo
 The groups have %s together	Os grupos têm %s no total
 The growing term goes when its number is 0: ⑥0 = 0	O termo crescente desaparece quando o seu número é 0: ⑥0 = 0
+The harmonic is not an odd whole number	O harmónico não é um inteiro ímpar
 The heights don't fit	As alturas não condizem
 The hemisphere is too big for it	A semiesfera é demasiado grande para isso
 The highest common factor is 1 for every %s	O máximo divisor comum é 1 para todo o %s
@@ -15846,7 +16102,9 @@ The new line is horizontal	A nova reta é horizontal
 The new line is vertical	A nova reta é vertical
 The new roots' sum and product	Soma e produto das novas raízes
 The new variable	A nova variável
+The next is 3 times the shortest, or a little more	A seguinte é 3 vezes a mais curta, ou um pouco mais
 The next one = ⑥0	A seguinte = ⑥0
+The next one is longer	A seguinte é mais comprida
 The next term = ⑥0	O termo seguinte = ⑥0
 The next term by itself:\nV=3U-U²	O termo seguinte isolado:\nV=3U-U²
 The next value uses the one before: xₙ\xe5\xdb₁=%s, in Iteration	O valor seguinte usa o anterior: xₙ\xe5\xdb₁=%s, em Iteração
@@ -15902,6 +16160,7 @@ The original (x)	O original (x)
 The original values need not be Normal	Os valores originais não têm de ser normais
 The other allele	O outro alelo
 The other angles: %s° facing a, %s° facing b	Os outros ângulos: %s° em frente de a, %s° em frente de b
+The other capacitor	O outro condensador
 The other circle's angle	O ângulo do outro círculo
 The other force: ⑥0	A outra força: ⑥0
 The other mean	A outra média
@@ -15952,6 +16211,7 @@ The parts of v are in the same ratio	As partes de v estão na mesma razão
 The parts would be too big	As partes seriam demasiado grandes
 The path is too long	O caminho é demasiado longo
 The pattern is too long	O padrão é longo demais
+The pd along a uniform wire goes as its length	A tensão ao longo de um fio uniforme varia com o comprimento
 The peg's turn gives the extra extension: add any there was before	A volta da cravelha dá o alongamento extra: some o que já havia
 The percentage typed was not used	A percentagem escrita não foi usada
 The percentages add up to %s, not 100	As percentagens somam %s, não 100
@@ -16004,6 +16264,7 @@ The power is n (ALPHA 8)	A potência é n (ALPHA 8)
 The power is too high	A potência é demasiado alta
 The power wanted, 4 or -2\n(M\xe5\xca is always found)	A potência pedida, 4 ou -2\n(M\xe5\xca é sempre calculada)
 The powers	As potências
+The powers add: P=P₁+P₂+P₃. A diverging lens has a negative power	As potências somam-se: P=P₁+P₂+P₃. Uma lente divergente tem potência negativa
 The powers → 0, so uₙ → ⑥0	As potências → 0, logo uₙ → ⑥0
 The prediction is outside the years (values) of the data: extrapolation. The pattern may not continue	A previsão está fora dos anos (valores) dos dados: extrapolação. O padrão pode não continuar
 The printed equation	A equação impressa
@@ -16082,6 +16343,7 @@ The ratios have no letter in common	As razões não têm letra em comum
 The ray	O raio
 The reader sends a radio signal; its energy powers a passive tag's coil; the chip sends its data back. No line of sight, many at once, can be written; dearer, privacy	O leitor envia um sinal de rádio; a sua energia alimenta a bobina de uma etiqueta passiva; o chip devolve os dados. Sem linha de vista, muitas ao mesmo tempo, pode ser escrita; mais caro, privacidade
 The readings	As leituras
+The readings are all the same: half the resolution, %s	As leituras são todas iguais: meia resolução, %s
 The readings are the same: use the instrument's resolution	As leituras são iguais: use a resolução do instrumento
 The reciprocal is the power -1: 8⁵ has 8⁻⁵	O inverso é a potência -1: 8⁵ tem 8⁻⁵
 The region is not closed: it goes on for ever on one side	A região não é fechada: não tem fim de um lado
@@ -16150,6 +16412,7 @@ The salary is below the tax-free part	O salário é menor do que a parte isenta
 The salt: fill in its concentration and volume	O sal: preencha a concentração e o volume
 The salt: fill in its mass and Mr	O sal: preencha a massa e Mr
 The same	A mesma
+The same as	Igual a
 The same as P(X>%s): it has no memory of the time already waited	O mesmo que P(X>%s): não tem memória do tempo já esperado
 The same as a*b: commutative	O mesmo que a*b: comutativo
 The same as each other	Iguais entre si
@@ -16189,6 +16452,7 @@ The same value of k for many x	O mesmo valor de k para muitos x
 The same variance: neither is better	A mesma variância: nenhum é melhor
 The same y at x = ⑥0, so the curves meet at (⑥0, ⑥1)	O mesmo y em x = ⑥0, logo as curvas cortam-se em (⑥0, ⑥1)
 The same: associative	O mesmo: associativo
+The same: elastic	A mesma: elástica
 The sample is large, so by the Central Limit Theorem the sample mean is nearly Normal, whatever the population is	A amostra é grande, logo pelo teorema do limite central a média amostral é quase normal, seja qual for a população
 The sample is outside the two points: the line may bend there	A amostra está fora dos dois pontos: a reta pode curvar aí
 The sample is random	A amostra é aleatória
@@ -16214,6 +16478,8 @@ The secant method	O método da secante
 The second	O segundo
 The second % is of the first part, not of the rest	A segunda % é da primeira parte, não do resto
 The second has the same chance both times: independent	O 2.° tem a mesma probabilidade das duas vezes: independentes
+The second is at rest at first	O segundo está de início em repouso
+The second is being charged: its terminal pd is more than its emf	A segunda está a carregar: a tensão nos terminais supera a FEM
 The second k=⑥0=%s	O segundo k=⑥0=%s
 The second sample's data	Os dados da segunda amostra
 The second value	O segundo valor
@@ -16415,6 +16681,7 @@ The two lines are parallel, or the same	As duas retas são paralelas, ou a mesma
 The two lines do not meet once	As duas retas não se cortam uma vez
 The two parts are equal	As duas partes são iguais
 The two parts don't add up to the total	As duas partes não somam o total
+The two photons go opposite ways: the momentum before was 0	Os dois fotões saem em sentidos opostos: o momento antes era 0
 The two planes: parallel	Os dois planos: paralelos
 The two planes: the angle	Os dois planos: o ângulo
 The two points are the same, or the\ndirection is 0	Os dois pontos são iguais, ou a\ndireção é 0
@@ -16437,6 +16704,8 @@ The two vectors must have the same dimensions	Os dois vetores têm de ter a mesm
 The two wires are equally long at first	Os dois fios têm no início o mesmo comprimento
 The two without ⑥0: t = ⑥1, u = ⑥2	As duas sem ⑥0: t = ⑥1, u = ⑥2
 The unbiased one is preferred, if its variance isn't much greater	Prefere-se o não enviesado, se a sua variância não for muito maior
+The uncertainty is 5 % or more: not a precise value	A incerteza é de 5 % ou mais: valor pouco preciso
+The uncertainty is under 5 %: the readings are repeatable	A incerteza é inferior a 5 %: as leituras são repetíveis
 The unit of k comes with the answer	A unidade de k vem com a resposta
 The unit vectors that way	Os vetores unitários nessa direção
 The units cancel: no units	As unidades cancelam: sem unidades
@@ -16501,6 +16770,7 @@ The water's own H⁺ and OH⁻ count too	Os H⁺ e OH⁻ da água também contam
 The water's own H⁺ counts too	Os H⁺ da água também contam
 The water's own ions count too	Os iões da água também contam
 The way it acts (and moves from rest)	Para onde atua (e sai do repouso)
+The weight is more than the upthrust: it sinks	O peso é maior do que a impulsão: afunda
 The whole number: ⑥0 = ⑥1	O inteiro: ⑥0 = ⑥1
 The whole panel, without Casio's border	Todo o ecrã, sem a moldura da Casio
 The whole population may not be available, or not be known	Toda a população pode não estar disponível, ou não ser conhecida
@@ -16649,6 +16919,7 @@ Thermal Physics	Física térmica
 Thermal efficiency	Rendimento térmico
 Thermistor	Termístor
 Thermistor: B, R, T	Termístor: B, R, T
+Thermodynamics	Termodinâmica
 These are the cube numbers	São os cubos
 These are the square numbers	São os quadrados
 These are the triangular numbers: ①n(n+1)②2②	São os números triangulares: ①n(n+1)②2②
@@ -16724,6 +16995,7 @@ They do not meet	Não se cortam
 They do not meet there	Não se cortam aí
 They don't add up to the total	Não somam o total
 They go opposite ways, so two sides cross	Sentidos opostos: dois lados cruzam-se
+They go to the two sides of the line: one is +, the other -	Saem para os dois lados da reta: um é +, o outro -
 They happen one at a time (singly)	Ocorrem um de cada vez
 They happen randomly, independently, one at a time, at a constant average rate	Ocorrem ao acaso, de forma independente, um de cada vez, a uma taxa média constante
 They have the same length	Têm o mesmo comprimento
@@ -16750,7 +17022,10 @@ They round to the same: more exactly it is %s. With the tables' 4 decimals it is
 They settle	Estabilizam
 They wait for each other in a circle	Esperam umas pelas outras em círculo
 Thickness	Espessura
+Thickness that halves it	Espessura para metade
 Thin: the server does the work; cheap clients, easy to update; needs a fast network and a strong server	Leve: o servidor faz o trabalho; clientes baratos, fáceis de atualizar; precisa de rede rápida e servidor forte
+Thinking distance	Distância de reação
+Thinking distance goes as the speed, braking distance as its square	A distância de reação varia com a rapidez, a de travagem com o seu quadrado
 Third angle	Terceiro ângulo
 Third angle C	Terceiro ângulo C
 Third angle of the triangle	Terceiro ângulo do triângulo
@@ -16896,7 +17171,9 @@ Time: how long it moves\n(empty: in terms of t)	Tempo: quanto dura o movimento\n
 Time: up, s=ut+at²÷2	Tempo: vertical, s=ut+at²÷2
 Time=volume÷rate	Tempo=volume÷caudal
 Timed from an end: x=A at t=0	Contado desde um extremo: x=A em t=0
+Timed from the middle: x=0 at t=0, going +	Medido a partir do meio: x=0 em t=0, para +
 Times	Vezes
+Times %s: %s×%s=%s and \xe5\xbe=%s	Vezes %s: %s×%s=%s e \xe5\xbe=%s
 Times 1-%s	Vezes 1-%s
 Times 2e^y	Vezes 2e^y
 Times a year	Vezes por ano
@@ -16993,6 +17270,7 @@ To the nearest 10: type 10 and choose (nearest). To the nearest metre, in metres
 To the nearest whole one: %s	Às unidades: %s
 To the other side (a cone\npointing left): height -	Para o outro lado (um cone\npara a esquerda): altura -
 To the plane	Ao plano
+To the power	Elevado a
 To the power q: ⑥0④p③ = ⑥1④q③	À potência q: ⑥0④p③ = ⑥1④q③
 To the slope: tan = ⑥0÷⑥1, ⑥2°	Com a inclinação: tan = ⑥0÷⑥1, ⑥2°
 To the value given	Até ao valor dado
@@ -17035,6 +17313,7 @@ Too many	Demasiados
 Too many H atoms for the C atoms	Demasiados átomos de H para os de C
 Too many angles	Demasiados ângulos
 Too many brackets	Demasiados parênteses
+Too many capacitors	Demasiados condensadores
 Too many cases to write	Casos a mais para escrever
 Too many different names	Demasiados nomes diferentes
 Too many digits	Demasiados algarismos
@@ -17093,6 +17372,7 @@ Topples at α	Tomba em α
 Topples first	Tomba primeiro
 Torque	Binário
 Torque between them	Binário entre eles
+Torque of a couple: one force, and the distance between the two	Momento de um binário: uma força, e a distância entre as duas
 Total % uncertainty	% total de incerteza
 Total %s: taken as masses, not %	Total %s: tomados como massas, não %
 Total = ⑥0 (+ is anticlockwise)	Total = ⑥0 (+ é anti-horário)
@@ -17102,7 +17382,9 @@ Total Over a Time	Total no tempo
 Total amount	Valor total
 Total at the end	Total no fim
 Total before = ⑥0, so ⑥1% is lost	Total antes = ⑥0, logo perde-se ⑥1%
+Total capacitance	Capacidade total
 Total cells seen	Total de células vistas
+Total charge	Carga total
 Total cost	Custo total
 Total counted	Total contado
 Total counted in all the quadrats, or the mean in each	O total contado em todos os quadrados, ou a média em cada
@@ -17390,6 +17672,7 @@ Two in one triangle and one in the other	Dois num triângulo e um no outro
 Two in the Air	Encontro no ar
 Two independent random samples of ___	Duas amostras aleatórias independentes de ___
 Two kinds of unit	Dois tipos de unidade
+Two lengths of one tube: they are half a wavelength apart; the end correction drops out	Duas alturas de um tubo: separa-as meio comprimento de onda; a correção de extremidade anula-se
 Two letters	Duas letras
 Two letters are still unknown	Duas letras ainda são desconhecidas
 Two letters in the brackets	Duas letras nos parênteses
@@ -17647,6 +17930,9 @@ Typed is: the curve's y, or its\ndy/dx when only that is given	Escreve-se: o y d
 Typical values	Valores típicos
 Typing	Escrever
 Typing and Reading	Escrever e ler
+T² against l, pendulum	T² e l, pêndulo
+T² against m, spring	T² e m, mola
+T² against r³, orbits	T² e r³, órbitas
 T² is better	T² é melhor
 T²/r³ is the same round one mass	T²/r³ é igual em torno da mesma massa
 T²: it is unbiased	T²: não é enviesado
@@ -17667,18 +17953,23 @@ UNTIL needs something true or false	UNTIL precisa de algo verdadeiro ou falso
 UP lights an old line. LEFT or RIGHT puts the cursor in it	CIMA seleciona uma linha anterior. ESQUERDA ou DIREITA põe lá o cursor
 UP or DOWN changes the letter before the cursor: Co or CO	CIMA ou BAIXO muda a letra antes do cursor: Co ou CO
 USB Flash  Link	USB Flash  Ligação
+Ultimate tensile strength	Tensão de rotura
+Ultrasound Doppler	Eco-Doppler
 Ultrasound Reflection	Reflexão de ultrassons
 Ultrasound Scan	Ecografia
 Unbiased	Não enviesado
 Unbiased when	Não enviesado quando
 Unbiased when E(T) = ⑥0: ⑥1 = ⑥2	Não enviesado quando E(T) = ⑥0: ⑥1 = ⑥2
+Uncertainty	Incerteza
 Uncertainty (\xe5\xbe)	Incerteza (\xe5\xbe)
 Uncertainty each time	Incerteza de cada vez
 Uncertainty in result	Incerteza do resultado
 Uncertainty, ruler \xe5\xbe	Incerteza, régua \xe5\xbe
 Uncertainty, size \xe5\xbe	Incerteza, tamanho \xe5\xbe
 Uncertainty: half the range of the readings	Incerteza: metade da amplitude das leituras
+Uncertainty: half the range, or the reading furthest from the mean	Incerteza: meia amplitude, ou a leitura mais longe da média
 Uncertainty: that of the ruler, divided by the magnification	Incerteza: a da régua, dividida pela ampliação
+Uncertainty=furthest from the mean=%s-%s=%s	Incerteza=a mais longe da média=%s-%s=%s
 Uncertainty=half the range=①%s-%s②2②=%s	Incerteza=metade da amplitude=①%s-%s②2②=%s
 Undefined at the greatest or least	Não definido no máximo ou no mínimo
 Undefined at the start values	Não definido nos valores iniciais
@@ -17790,6 +18081,12 @@ Upper quartile, about	Terceiro quartil, cerca de
 Upper quartile: number 3×%s=%s: %s	Terceiro quartil: número 3×%s=%s: %s
 Upper quartile: ⑥0 = ⑥1, x = ⑥2	Quartil superior: ⑥0 = ⑥1, x = ⑥2
 Upper string: its tension \xf7\nits extension	Corda superior: a tensão \xf7\no alongamento
+Upthrust	Impulsão
+Upthrust is more than the weight: it rises	A impulsão é maior do que o peso: sobe
+Upthrust, Float	Impulsão, flut.
+Upthrust, Floating	Impulsão, flutuação
+Upthrust=weight of the fluid it pushes away	Impulsão=peso do fluido deslocado
+Upthrust=weight: it stays where it is	Impulsão=peso: fica onde está
 Upward vertical	Vertical para cima
 Upwards: R-mg = ma = -mω²x, so R = m(g-ω²x)	Para cima: R-mg = ma = -mω²x, logo R = m(g-ω²x)
 Use	Usar
@@ -17853,7 +18150,10 @@ Useful power	Potência útil
 Useful power, all of them	Potência útil, todos
 Using Y(0) and Y'(0)	Com Y(0) e Y'(0)
 Using the condition	Com a condição
+V against 1/λ, LEDs	V e 1/λ, LED
+V against I, a cell	V e I, uma pilha
 V against I: the gradient is -r, the intercept is the emf	V em função de I: o declive é -r, a ordenada na origem é a FEM
+V against I: the intercept is the emf, the gradient is -r	V em função de I: a ordenada é a FEM, o declive é -r
 V in J kg⁻¹ or in volts	V em J kg⁻¹ ou em volts
 V is about the sum of the discs from a to b	V é mais ou menos a soma dos discos de a a b
 V or H: the one whose rate is given	V ou H: a de taxa conhecida
@@ -17994,6 +18294,7 @@ Velocity 2 before	Velocidade 2 antes
 Velocity Selector	Seletor de velocidade
 Velocity Selector (list)	Sel. de velocidade
 Velocity after	Velocidade depois
+Velocity at t	Velocidade em t
 Velocity before	Velocidade antes
 Velocity graph: straight lines	Velocidade: segmentos
 Velocity just before it hits	Velocidade logo antes de bater
@@ -18033,9 +18334,14 @@ Vertices v	Vértices v
 Vertices: a number, or with x, y	Vértices: um número, ou com x, y
 Very fast: ratio near 0	Muito rápida: razão perto de 0
 Very weak	Muito fraca
+Vg=-GM/r. r is from the centre	Vg=-GM/r. r mede-se a partir do centro
 View	Ver
 Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Vírus: liga-se a um ficheiro, espalha-se quando corre. Verme: espalha-se sozinho por uma rede. Troiano: parece útil, não é
+Viscosity	Viscosidade
+Viscosity goes down as a liquid gets warmer	A viscosidade desce quando um líquido aquece
 Viscosity of air	Viscosidade do ar
+Viscosity, Stokes	Viscosidade Stokes
+Viscous drag	Arrasto viscoso
 Visit	Visita
 Visited	Visitados
 Voltage	Tensão
@@ -18095,12 +18401,14 @@ Volume of sample	Volume da amostra
 Volume of sample used	Volume de amostra usado
 Volume of solution	Volume de solução
 Volume of stock	Volume da solução-mãe
+Volume of the object	Volume do objeto
 Volume of them all	Volume de todas
 Volume of water	Volume de água
 Volume poured in	Volume vertido
 Volume scale factor ⑥0	Fator de volume ⑥0
 Volume titrated	Volume titulado
 Volume to inject	Volume a injetar
+Volume under it	Volume imerso
 Volume when full	Volume cheio
 Volume, distance\tamount at the start	Volume, distância\tquantidade no início
 Volume: cuboid	Volume: paralelepípedo
@@ -18154,6 +18462,8 @@ Wavelength in the lab	Comprimento de onda no lab
 Wavelength of light	Comprimento de onda da luz
 Wavelength seen	Comprimento de onda visto
 Wavelengths in it	Comprimentos de onda nela
+Waves	Ondas
+Waves and Light	Ondas e luz
 Waves and Optics	Ondas e ótica
 Waves in that distance	Ondas nessa distância
 Way into a fibre	Entrada numa fibra
@@ -18169,6 +18479,8 @@ Weak positive correlation	Correlação positiva fraca
 Wed Thu Fri Sat Sun Mon Tue	qua qui sex sáb dom seg ter
 Weight	Peso
 Weight (ours)	Peso
+Weight it seems, under	Peso aparente, imerso
+Weight of the ball	Peso da esfera
 Weight of the beam	Peso da viga
 Weight: in newtons, when the\nmass is not given	Peso: em newtons, quando a\nmassa não é dada
 Weights (N)	Pesos (N)
@@ -18210,6 +18522,7 @@ What stands in front of\nd²y/dx², dy/dx and y, and the\nother side: all in x	O
 What the constants mean	O que significam as constantes
 What the contributions show	O que mostram as contribuições
 What the curve is	O que é a curva
+What the gradient stands for: Graphs: Mechanics, Circuits, Waves, Gas and Decay	O que representa o declive: Gráfico: mecânica, circuitos, ondas, gás e decaimento
 What the interval says	O que diz o intervalo
 What the level means	O que significa o nível
 What the question asks you to\nexplain, state or improve	O que a questão pede para explicar,\ndizer ou melhorar
@@ -18355,6 +18668,7 @@ Whole bits: %s	Bits inteiros: %s
 Whole circles	Círculos inteiros
 Whole exam questions, part by part	Exercícios de exame, alínea a alínea
 Whole group the sample is from	Todo o grupo de onde vem a amostra
+Whole length of wire	Comprimento do fio
 Whole number	Inteiro
 Whole number\tn	Inteiro\tn
 Whole numbers	Inteiros
@@ -18419,6 +18733,7 @@ Width, base or side	Largura, base ou lado
 Width: more than 0	Amplitude: mais de 0
 Wien and Stefan	Wien e Stefan
 Wien constant	Constante de Wien
+Wien constant, m K	Constante de Wien, m K
 Wilcoxon rank-sum	Wilcoxon (postos)
 Wilcoxon table, n = %d, %s%, %s-tailed	Tabela de Wilcoxon, n = %d, %s%, caudas: %s
 Wilcoxon tables: n from 5 to 50	Tabelas de Wilcoxon: n de 5 a 50
@@ -18545,6 +18860,7 @@ Worked in degrees	Calculado em graus
 Worked in degrees, not radians	Calculado em graus, não em radianos
 Worked in radians	Feito em radianos
 Worked in radians, not degrees	Feito em radianos, não em graus
+Worked in steps of	Calculado em passos de
 Workers and Time	Trabalhadores e tempo
 Workers and Time (list)	Trabalho e tempo
 Workers available	Pessoas disponíveis
@@ -18561,6 +18877,7 @@ Working: Solver	Passos: Resolver
 Working: Tangent Line	Passos: reta tangente
 Working: solve	Passos: solve
 Worst line's gradient	Declive da pior reta
+Worst line's intercept	Ordenada da pior reta
 Write 'population', not 'data'	Escreva 'população', não 'dados'
 Write 0-9, 10-19 as 0-9.5, 9.5-19.5	Escreva 0-9, 10-19 como 0-9.5, 9.5-19.5
 Write ___ in the question's	Escreva ___ com as palavras
@@ -18622,6 +18939,7 @@ X, Y: the two things measured,\neach Normal	X, Y: as duas coisas medidas, cada u
 X, Y: the values, commas\nbetween, or the counts below	X, Y: os valores, com vírgulas,\nou as contagens em baixo
 X-ray Absorption	Absorção de raios X
 X-ray Absorption (list)	Raios X
+X-ray Attenuation	Raios X atenuados
 X-ray Tube	Tubo de raios X
 X: G(t) as printed, or X's\ndistribution to find it	X: G(t) como está impressa, ou a\ndistribuição de X para a achar
 X: from	X: de
@@ -18811,7 +19129,9 @@ a daughter	uma filha
 a decrease	uma diminuição
 a decrease of	uma diminuição de
 a depth of liquid	uma profundidade de líquido
+a divider, by its lengths	divisor, distância
 a f(x+c)+d with c	a f(x+c)+d com c
+a falling ball	uma esfera a cair
 a force on an area	uma força sobre uma área
 a from the vertex to the focus, and as far back to the directrix; e = 1	a do vértice ao foco, e outro tanto para trás até à diretriz; e = 1
 a geometric	geométrica
@@ -18858,6 +19178,7 @@ a point on the curve	um ponto da curva
 a point on the line	um ponto da reta
 a point on the line or its intercept	um ponto da reta ou a ordenada na origem
 a point on the plane	um ponto do plano
+a point source	uma fonte pontual
 a point, typed (x,y)	um ponto, escrito (x,y)
 a positive	uma associação positiva
 a positive correlation between ___ and ___	uma correlação positiva entre ___ e ___
@@ -18930,6 +19251,7 @@ a<0: it slows down, or moves the other way	a<0: abranda, ou vai no outro sentido
 a<0: the resistance can hold it, so it stays at rest	a<0: a resistência consegue segurá-lo, logo fica em repouso
 a= and b= need x in them	a= e b= têm de conter x
 a= needs x in it	a= tem de conter x
+a=-ω²x, F=-kx with k=mω²	a=-ω²x, F=-kx com k=mω²
 a=0: constant speed	a=0: velocidade constante
 a=0: it moves at a constant speed	a=0: move-se a velocidade constante
 a=dv/dt: differentiate	a=dv/dt: derivar
@@ -18957,6 +19279,7 @@ acceleration, towards the centre	aceleração, para o centro
 acceleration; 0 at its greatest speed	aceleração; 0 à velocidade máxima
 accept	aceitar
 accepted	aceite
+across %s-(%s)=%s	transversal %s-(%s)=%s
 across to y=x, up or down to y=g(x)	ao lado até y=x, suba ou desça a y=g(x)
 across, so it acts the opposite way	horizontal: atua em sentido oposto
 activities	atividades
@@ -18999,6 +19322,7 @@ all real x	todo o x real
 all real x except 0	todo o x real exceto 0
 all the same	todos iguais
 all three	os três
+all under the surface	todo debaixo de água
 all x except ⑥0	todo o x exceto ⑥0
 alternate angles are equal	ângulos alternos iguais
 always	sempre
@@ -19135,6 +19459,7 @@ at %s	em %s
 at %s° below the horizontal	a %s° abaixo da horizontal
 at A too: A to C	também em A: A a C
 at an angle (up)	em ângulo (para cima)
+at an end, x=A	numa ponta, x=A
 at angle ⑥0	com ângulo ⑥0
 at either end	em nenhuma ponta
 at height	à altura
@@ -19217,6 +19542,7 @@ both	ambos
 both 0 or more	ambos 0 ou mais
 both are 90°	os dois são 90°
 both are radii	ambos são raios
+both directions	ambas as direções
 both numbers go to 0 (both die out)	ambos os números tendem para 0 (extinguem-se)
 both pairs parallel	ambos os pares paralelos
 both pairs parallel, sides equal	ambos os pares paralelos, lados iguais
@@ -19393,6 +19719,8 @@ d is negative: it slips with no load	d é negativa: desliza sem carga
 d sin θ=nλ, d=1/(lines per metre)	d sen θ=nλ, d=1/(linhas por metro)
 d.p. cut off	d.p. truncado
 d: its direction\nVARIABLE: a vector stored in\nthe Vector tab	d: a sua direção\nVARIABLE: um vetor guardado\nno separador Vetor
+d=①r②tan θ②, r the radius of the Earth's orbit	d=①r②tan θ②, r o raio da órbita da Terra
+d=①vt②2②: there and back	d=①vt②2②: ida e volta
 dark mode	modo escuro
 dashed	tracejada
 daughter	filha
@@ -19627,6 +19955,7 @@ extension beyond the natural length	alongamento além do comprimento natural
 eyepiece divisions	divisões da ocular
 eyepiece divisions of it	as suas divisões da ocular
 f (done first): like x²+5	f (a primeira): como x²+5
+f against 1/L, a string	f e 1/L, corda
 f has a letter as well as x	f tem outra letra além de x
 f has no value at a or b	f não tem valor em a ou b
 f has no value somewhere between the limits	f não tem valor nalgum ponto entre os limites
@@ -19778,6 +20107,7 @@ from	de
 from (-1, -π÷2) up through O to (1, π÷2)	de (-1, -π÷2) sobe por O até (1, π÷2)
 from (-1, π) down through (0, π÷2) to (1, 0)	de (-1, π) desce por (0, π÷2) até (1, 0)
 from (⑥0, ⑥1)	desde (⑥0, ⑥1)
+from -9 to 9	de -9 a 9
 from A	desde A
 from a flask of	de um balão de
 from l to the diagonal	de l à diagonal
@@ -19788,6 +20118,7 @@ full (saturated)	cheio (saturado)
 full volume	volume total
 full volume(2)	volume cheio(2)
 function	função
+f² against tension, a string	f² e T, corda
 g (done second): like √x	g (a segunda): como √x
 g (or acceleration)	g (ou aceleração)
 g = ⑥0 (0 on the surface)	g = ⑥0 (0 na superfície)
@@ -19820,6 +20151,7 @@ g: as the question says	g: como diz a questão
 g: done first in fg, second in gf	g: aplica-se primeiro em fg, depois em\ngf
 g: for gf(x) and fg(x)\n(empty: only f)	g: para gf(x) e fg(x)\n(vazio: só f)
 g: more than 0	g: mais de 0
+g=GM/r², V(grav)=-GM/r. r is from the centre	g=GM/r², V(grav)=-GM/r. r mede-se a partir do centro
 g=GM/r², V=-GM/r. r is from the centre	g=GM/r², V=-GM/r. r é desde o centro
 gain	ganho
 gained	ganha
@@ -19877,7 +20209,10 @@ half A, half a	metade A, metade a
 half B, half b	metade B, metade b
 half F, half f	metade F, metade f
 half X(A), half X(a)	metade X(A), metade X(a)
+half of it at each end	metade em cada ponta
 half of x\t①x②2②	metade de x\t①x②2②
+half the range	meia amplitude
+half the resolution	meia resolução
 halt	paragem
 has a mean (Poisson)	tem uma média (Poisson)
 has a multiplier less than 1	tem um multiplicador menor do que 1
@@ -19954,6 +20289,7 @@ in radians, at	em radianos, em
 in row %d	na linha %d
 in the direction pi+qj	na direção pi+qj
 in the middle is I	do meio é I
+in the middle, x=0	no meio, x=0
 in the population, between ___ and ___	na população, entre ___ e ___
 in the table	na tabela
 in this list first	primeiro nesta lista
@@ -19991,6 +20327,7 @@ is 0: the resultant is the other one	é 0: a resultante é a outra
 is a whole number: the first is 1	é um inteiro: a primeira é 1
 is below absolute zero (-273 °C)	está abaixo do zero absoluto (-273 °C)
 is column	é a coluna
+is conserved: elastic	conserva-se: elástica
 is different from	é diferente de
 is from 0 to 1	é de 0 a 1
 is from 0 to 1 (15 % is 0.15)	é de 0 a 1 (15 % é 0.15)
@@ -20014,6 +20351,7 @@ is negative: check the tableau	é negativo: verifique o quadro
 is not	não é
 is not first x second: clear one value	não é primeiro x segundo: apague um valor
 is not in it	não está nele
+is not known	não se conhece
 is not possible	não é possível
 is outside the classes	está fora das classes
 is over the upper capacity	está acima da capacidade superior
@@ -20188,6 +20526,12 @@ litres per min (m)	litros por min (m)
 litres per s (cm)	litros por s (cm)
 litres per s (m)	litros por s (m)
 litres=%s÷%s=%s	litros=%s÷%s=%s
+ln (count) against thickness	ln (contagem), espessura
+ln A against t, decay	ln A e t
+ln V against t, RC	ln V e t, RC
+ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I ou ln Q em função de t: o declive é -1/CR
+ln V, ln I or ln Q against t: the gradient is -1/RC	ln V, ln I ou ln Q em função de t: o declive é -1/RC
+ln V=ln V₀-t/RC: the gradient of ln V against t is -1/RC. For ln I and ln Q too	ln V=ln V₀-t/RC: o declive de ln V em função de t é -1/RC. Também para ln I e ln Q
 ln and log of a negative number are not real	ln e log de um negativo não são reais
 ln k Gradient	Declive de ln k
 ln k Graph: Data	Gráfico ln k: dados
@@ -20201,6 +20545,7 @@ ln of 0 or a negative number	ln de 0 ou de um número negativo
 ln of 0 or a negative there	Aí há um ln de 0 ou de um negativo
 ln of zero	ln de zero
 ln of zero or a negative number	ln de zero ou de um número negativo
+ln y=ln A+kx, or lg y=lg A+k lg x: k is the gradient	ln y=ln A+kx, ou lg y=lg A+k lg x: k é o declive
 ln y=ln A+kx, or log y=log A+k log x: k is the gradient	ln y=ln A+kx, ou log y=log A+k log x: k é o declive
 log a+log b=log ab, all to the base %s:	log a+log b=log ab, todos na base %s:
 log base must be positive and not 1	a base do log tem de ser positiva e não 1
@@ -20270,6 +20615,7 @@ mass per length	massa por comprimento
 mass; or give Weight instead	massa; ou dê o Peso em vez dela
 mass=concentration×volume	massa=concentração×volume
 masses	massas
+masses in MeV/c²	massas em MeV/c²
 masses in kg	massas em kg
 masses in u	massas em u
 matrix	matriz
@@ -20364,6 +20710,7 @@ must be less than the voltage then	tem de ser menor do que a tensão então
 must be more than -100 %	tem de ser mais de -100 %
 must be more than 0	tem de ser maior do que 0
 must be more than 0 and less than 100 here	tem de estar entre 0 e 100 aqui
+must be more than 0 for each, in parallel	tem de ser mais de 0 em cada uma, em paralelo
 must be more than 0, and not more than the group	tem de ser mais de 0, e não mais do que o grupo
 must be more than 1 (1 in 10 is 10)	tem de ser mais de 1 (1 em 10 é 10)
 must be more than From	tem de ser mais do que De
@@ -20569,6 +20916,7 @@ none: a tie	nenhuma: empate
 none: all are gases	nenhum: todos são gases
 none: all equal	nenhuma: todos iguais
 none: each value once	nenhuma: cada valor uma vez
+none: it is a number	nenhuma: é um número
 none: it misses the x-axis	nenhuma: não toca o eixo x
 none: no point fits them all	nenhuma: nenhum ponto cumpre todas
 none: no x is rare enough	nenhuma: nenhum x é suficientemente raro
@@ -20681,11 +21029,13 @@ one is a multiple of the other, so the ratios are equal	um é múltiplo do outro
 one is dominant	um é dominante
 one is negative	um é negativo
 one item, times it	um objeto, multiplicado
+one of the velocities	uma velocidade
 one probability for each strategy	uma probabilidade por estratégia
 one product's volume	o volume de um produto
 one sample t	t de uma amostra
 one step on each line	um passo em cada linha
 one strand of DNA	uma cadeia de ADN
+one tube, two lengths	um tubo, 2 alturas
 one variance (χ²)	uma variância (χ²)
 one, or the battery	uma, ou a bateria
 ones	unidades
@@ -20707,6 +21057,7 @@ or A and B swapped	ou A e B trocados
 or Cumul	ou acum
 or Height	ou altura
 or Z%s, the smaller	ou Z%s, a menor
+or a ball's diameter	ou diâmetro de esfera
 or angle (high)	ou ângulo (alto)
 or bond dissociation	ou dissociação ligação
 or change of it	ou a sua variação
@@ -20741,6 +21092,7 @@ or ratio	ou razão
 or say a=3k, b=5k	ou ponha a=3k, b=5k
 or some files can't be reached	ou há ficheiros inacessíveis
 or the change	ou a variação
+or the wire's diameter	ou diâmetro do fio
 or this far from 2	ou a esta distância de 2
 or this much later	ou este tempo depois
 or titre / cm³	ou gasto / cm³
@@ -20777,6 +21129,10 @@ p (or mean)	p (ou média)
 p = %s: P(2 successes in 2) = p² = %s	p = %s: P(2 sucessos em 2) = p² = %s
 p = 1÷mean = %s	p = 1÷média = %s
 p = mean÷n = %s÷%s = %s	p = média÷n = %s÷%s = %s
+p against 1/V, a gas	p e 1/V, um gás
+p against 1/V: the gradient is NkT	p em função de 1/V: o declive é NkT
+p against 1/V: the gradient is nRT=NkT	p em função de 1/V: o declive é nRT=NkT
+p against °C, a gas	p e °C, um gás
 p and the target must be between 0 and 1	p e o alvo têm de estar entre 0 e 1
 p from	p a partir de
 p if H0 is true: like 0.7	p se H0 é verdadeira: como 0.7
@@ -20814,6 +21170,7 @@ p; or the try number and its\nprobability, to find p	p; ou o número da tentativ
 p=%s: no limit (not between -1 and 1)	p=%s: sem limite (não está entre -1 e 1)
 p=mean÷n=%s÷%s=%s	p=média÷n=%s÷%s=%s
 p=mole fraction×total pressure	p=fração molar×pressão total
+p=mv would make it faster than light: only its momentum here, not its speed	p=mv torná-la-ia mais rápida do que a luz: aqui só o momento, não a rapidez
 pH and [H⁺]	pH e [H⁺]
 pH at equivalence is %s: %s	O pH na equivalência é %s: %s
 pH at half-equivalence	pH na semiequivalência
@@ -20826,6 +21183,8 @@ pH of a Strong Acid	pH de um ácido forte
 pH of a Strong Base	pH de uma base forte
 pH of another	pH de outra
 pH=-log[H⁺], [H⁺] in mol dm⁻³	pH=-log[H⁺], [H⁺] em mol dm⁻³
+pV=NkT, T in kelvin	pV=NkT, T em kelvin
+pV=nRT=NkT, so k=R/NA	pV=nRT=NkT, logo k=R/NA
 page %d cut short	página %d incompleta
 page %d outside the file	página %d fora do ficheiro
 page %d: %s	página %d: %s
@@ -20898,6 +21257,7 @@ positive, two real roots: over-damped	positivo, duas raízes reais: sobreamortec
 power	potência
 power of the engine	potência do motor
 power of the source	potência da fonte
+power on an area	potência numa área
 pq even: p or q even	pq par: p ou q par
 pq-s² less than 0, a saddle point	pq-s² menor do que 0, um ponto de sela
 pq-s² more than 0, p less than 0: a maximum	pq-s² maior do que 0, p menor do que 0: um máximo
@@ -21046,6 +21406,7 @@ s %1: %2 was %3 from the mean than s	s %1: %2 estava %3 da média do que s
 s %s 0 for %s<t<%s	s %s 0 para %s<t<%s
 s %s 0 for t>%s	s %s 0 para t>%s
 s (displacement)	s (deslocamento)
+s against t², from rest	s e t², do repouso
 s falls: %s was further from the mean than s	s desce: %s estava a mais de s da média
 s is	s é
 s needs its start value: Start s	s precisa do valor inicial: s inicial
@@ -21115,6 +21476,8 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, para y de 0° a 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, logo ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ: o ângulo achado em cima)
+sin θ against n, slits	sin θ e n, rede
+sin θ can't be more than 1, already at n=1	sin θ não pode passar de 1, já com n=1
 sin θ would be %s. The highest order is %d	sen θ seria %s. A ordem maior é %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ: entre 0 e 1
 sin θ₂=①n₁sin θ₁②n₂②=%s: more than 1	sin θ₂=①n₁sin θ₁②n₂②=%s: mais de 1
@@ -21249,8 +21612,10 @@ storage is full	a memória está cheia
 straight sides	lados retos
 strain	extensão relativa
 stress	tensão
+stress against strain	tensão, extensão
 stretch parallel to the x-axis, factor ⑥0 (x × ⑥0)	dilatação paralela ao eixo x, fator ⑥0 (x × ⑥0)
 stretch parallel to the y-axis, factor ⑥0 (y × ⑥0)	dilatação paralela ao eixo y, fator ⑥0 (y × ⑥0)
+string, or open tube	corda, ou tubo aberto
 strips	faixas
 stroke volume	volume sistólico
 stroke volume(2)	volume sistólico(2)
@@ -21392,6 +21757,7 @@ the direction of line 1	a direção da reta 1
 the direction of line 2	a direção da reta 2
 the direction of the line	a direção da reta
 the divisor	o divisor
+the drag on a ball	arrasto de uma esfera
 the empty one is found	o vazio é achado
 the field is 0	o campo é 0
 the first group	o primeiro grupo
@@ -21402,6 +21768,7 @@ the first's is less	a da primeira é menor
 the formula in N	a fórmula em N
 the formula with n=k+1	a fórmula com n=k+1
 the function is	a função é
+the furthest from the mean	a mais longe da média
 the geometric model does not fit ___	o modelo geométrico não se ajusta a ___
 the geometric model fits	o modelo geométrico ajusta-se
 the given model does not fit ___	o modelo dado não se ajusta a ___
@@ -21533,6 +21900,7 @@ the way it moves	no sentido do movimento
 the whole atom	todo o átomo
 the whole change	toda a mudança
 the whole group	o grupo inteiro
+the whole resolution	toda a resolução
 the x values	os valores de x
 the y with cos y = x	o y com cos y = x
 the y with sin y = x	o y com sin y = x
@@ -21569,6 +21937,7 @@ there is positive correlation between ___ and ___	há correlação positiva entr
 thermal	térmico
 they are never in a straight line	nunca estão alinhados
 they meet	cruzam-se
+they stick together	ficam unidos
 third	terceiro
 this OS version are not known	versão do OS não são conhecidos
 this many	esta quantidade
@@ -21638,20 +22007,26 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lados 
 true	verdadeiro
 true, the point fits	verdade, o ponto condiz
 tube (hollow)	tubo (oco)
+tube, one end closed	tubo, ponta fechada
 turned	rodado
 turning point	extremo
 turns	voltas
 turns in a cycle	voltas por ciclo
 twice x, double x\t2x	o dobro de x\t2x
+two amplitudes	duas amplitudes
 two classes	duas classes
 two commas together	duas vírgulas seguidas
 two different real roots	duas raízes reais distintas
 two distances	duas distâncias
+two emfs, balanced	duas FEM, equilíbrio
 two letters, then the distance	duas letras, depois a distância
 two pieces, asymptotes x=0 and y=0	dois ramos, assíntotas x=0 e y=0
 two pieces, asymptotes x=0, y=1 and y=-1	dois ramos, assíntotas x=0, y=1 e y=-1
 two variances (F)	duas variâncias (F)
 two's complement	complemento para dois
+two, in parallel	duas, em paralelo
+two, in series	duas, em série
+two, opposed	duas, opostas
 type 1	tipo 1
 type 2	tipo 2
 type a name or a word	escreva uma palavra
@@ -21724,6 +22099,8 @@ v - e + f = %sd, not 2	v - e + f = %sd, não 2
 v - e + f = 2: it fits	v - e + f = 2: verifica-se
 v = \x070, speed = ⑥0	v = \x070, rapidez = ⑥0
 v = ku, a place at a time	v = ku, lugar a lugar
+v against d, galaxies	v e d, galáxias
+v against r², falling balls	v e r², esferas
 v has a number that is not 0: it can't be 0	v tem um número que não é 0: não pode ser 0
 v is	v é
 v is negative: the image is virtual, on the object's side	v é negativo: a imagem é virtual, do lado do objeto
@@ -21732,11 +22109,13 @@ v needs its start value: Start v	v precisa do valor inicial: v inicial
 v then	v então
 v there	v aí
 v%d: %s and %s give the same λ:	v%d: %s e %s dão o mesmo λ:
+v/c works only when v is much less than c	v/c só vale se v for muito menor do que c
 v: 0 when it is let go	v: 0 quando é largado
 v: its parts with commas	v: as componentes, com vírgulas
 v: numbers with commas	v: números com vírgulas
 v: the vector u is parallel to	v: o vetor a que u é paralelo
 v=%sc: it is always less than c	v=%sc: é sempre menor do que c
+v=Hd works only when v is less than c	v=Hd só vale se v for menor do que c
 v=\xe5\xbe%s m/s up; still %s m/s across	v=\xe5\xbe%s m/s na vertical; ainda %s m/s na horizontal
 v=ds/dt: differentiate	v=ds/dt: derivar
 v=zc and v=Hd work only when v is less than c	v=zc e v=Hd só valem se v é menor do que c
@@ -21776,8 +22155,10 @@ v² = 2g sin α×s: s = ⑥0 more	v² = 2g sin α×s: s = mais ⑥0
 v² = 2gs would give ⑥0, more than l, so the string gets tight again	v² = 2gs daria ⑥0, mais do que l, logo a corda volta a esticar
 v² = 2gs: s = ⑥0 more	v² = 2gs: s = mais ⑥0
 v² = 2gs: s = ⑥0, and the string is slack	v² = 2gs: s = ⑥0, e a corda está frouxa
+v² against s	v² em função de s
 w = \x070 is along the wall; w.w = ⑥0	w = \x070 é ao longo da parede; w.w = ⑥0
 w = u+\x7f\x50v, the bottom made real	w = u+\x7f\x50v, com o denominador real
+w against D, fringes	w e D, franjas
 w: Z² with real numbers	w: Z² com números reais
 w: a third vector, for u.(v×w),\nvolumes and u×(v×w)	w: um terceiro vetor, para u.(v×w),\nvolumes e u×(v×w)
 w: the question's other number\n(empty: none)	w: o outro número da questão\n(vazio: nenhum)
@@ -21796,6 +22177,7 @@ west	oeste
 what ay''+by'+cy equals: like 3x+2	a que é igual ay''+by'+cy: como 3x+2
 what reacted	o que reagiu
 what the interval says	o que diz o intervalo
+what the mass is of	de que é a massa
 what to integrate	o que se vai integrar
 what x tends to: like 2	para que tende x: como 2
 when t	quando t
@@ -21890,6 +22272,7 @@ x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 < 0: maximum	x = ⑥0: y = ⑥1, d²y/dx² 
 x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 > 0: minimum	x = ⑥0: y = ⑥1, d²y/dx² = ⑥2 > 0: mínimo
 x = ⑥0: y = ⑥1, d²y/dx² = ⑥2: its sign decides	x = ⑥0: y = ⑥1, d²y/dx² = ⑥2: decide o sinal
 x acute, so sin x > 0	x agudo, logo sin x > 0
+x against D, fringes	x e D, franjas
 x an hour, each minute\t①x②60②	x por hora, cada minuto\t①x②60②
 x and P(X=x) (letters: k, or c and k)	x e P(X=x) (letras: k, ou c e k)
 x and the most it can be out by:\n2.5 and 0.05	x e o máximo que pode errar:\n2.5 e 0.05
@@ -22199,6 +22582,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resolve 
 |sin| repeats every %s: k = %s÷%s = %s	|sin| repete-se a cada %s: k = %s÷%s = %s
 |w-1| times the centre to corner	|w-1| vezes a distância centro-vértice
 |z| is how far z is from O	|z| é a distância de z a O
+¹/₂mv² against f	¹/₂mv² e f
 × 100 = %s% (2 decimal places)	× 100 = %s% (2 casas decimais)
 × or ÷ by a negative number turns the sign round	× ou ÷ por um número negativo inverte o sinal
 × ⑥0, and use ⑥1	× ⑥0, e use ⑥1
@@ -22206,6 +22590,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resolve 
 ×%s: mean×%s = %s, variance×%s² = %s	×%s: média×%s = %s, variância×%s² = %s
 ×: the columns of the first must equal the rows of the second	×: as colunas da primeira têm de ser tantas como as linhas da segunda
 ÷ top and bottom by ⑥0	÷ em cima e em baixo por ⑥0
+ΔE=c²Δm. The list's proton, 1.67×10⁻²⁷ kg, has too few figures for this	ΔE=c²Δm. O protão da lista, 1.67×10⁻²⁷ kg, tem poucos algarismos para isto
 ΔG Against T Graph	Gráfico de ΔG com T
 ΔG Against T Graph (list)	Gráfico de ΔG
 ΔG at point 1	ΔG no ponto 1
@@ -22231,6 +22616,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resolve 
 ΔS (minus gradient)	ΔS (menos o declive)
 ΔS of the reaction	ΔS da reação
 ΔS=sum S products-sum S reactants	ΔS=soma S produtos-soma S reagentes
+Δm=%s MeV/c²; E=Δmc²=%s MeV	Δm=%s MeV/c²; E=Δmc²=%s MeV
 Σ  sum	Σ  soma
 Σ from	Σ de
 Σ needs whole-number limits (at most 100000 terms)	Σ pede limites inteiros (no máximo 100000 termos)
@@ -22335,6 +22721,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resolve 
 ①1②2②mv④2②=①1②2②mu④2②+mgh; the mass cancels	①1②2②mv④2②=①1②2②mu④2②+mgh; a massa cancela-se
 ①dx②dt③ = 0 first at t = ⑥0: x = ⑥1	①dx②dt③ = 0 pela primeira vez em t = ⑥0: x = ⑥1
 ①u₂②u₁③ = ①u₃②u₂③: subtract the powers	①u₂②u₁③ = ①u₃②u₂③: subtraia os expoentes
+①Δf②f②=①2v cos θ②c②: twice, as the blood hears it moving and sends it back moving	①Δf②f②=①2v cos θ②c②: duas vezes, pois o sangue recebe-o em movimento e devolve-o em movimento
 ③, put into y	③, posto em y
 ⑥0 (higher powers left out)	⑥0 (sem as potências maiores)
 ⑥0 (the only solution)	⑥0 (a única solução)

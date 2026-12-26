@@ -838,6 +838,7 @@ Vout
 Vout'
 Vpp
 W=Fs cos θ, P=Fv
+W=Fx cos θ, P=Fv
 Wanted near point: %s
 What was drawn is in Database, My files.\n
 When x = ⑥0: dy/dx = ⑥1 = ⑥2
@@ -938,6 +939,7 @@ cosh²u-1=sinh²u
 cosh²x = 1+sinh²x
 cosh²x-sinh²x = 1
 cosh²y = 1+sinh²y = 1+x²
+cost price unit electricity bill
 cos² = 1-sin²
 cos²(⑥0) = 1 - sin²(⑥0) = ⑥1
 cos²=1-sin²
@@ -1007,6 +1009,7 @@ integrate( parea( ∫(
 j part=q
 kJ K⁻¹ mol⁻¹
 kJ mol⁻¹
+kPa cm³
 kbit s⁻¹
 kbit/s
 keV
@@ -1018,8 +1021,10 @@ log
 log b=(log y2-log y1)/(x2-x1), b
 log b=log %s÷%s=%s
 log\xe5\x25s
+luminosity peak wavelength wien
 m/min
 max
+mean c²
 mg sin %s
 mg sin θ
 mg sin θ - P
@@ -1045,6 +1050,7 @@ mol⁻¹
 mol⁻¹ dm³ s⁻¹
 moment inertia point masses sum axis
 msnMSN
+muMUv
 n = Σf = %s, Σfx = %s, Σfx² = %s
 n > log(1-t)/log(1-p)
 n log ⑥1 = log ⑥3
@@ -1072,6 +1078,7 @@ ph hydrogen ion concentration convert oh hydroxide
 pressure force area depth liquid column
 primary=#103050
 probability tree diagram branch branches independent events first second both happen at least one neither exactly one win wins lose late rain given that conditional complete the tree replaces passes fails
+pulse echo ultrasound scan radar sonar distance depth time there and back resolution wavelength pulse length duration reflection
 pyramid volume height base square surface area
 r = AB tan %s = ⑥0 tan %s
 r = Sxy÷√(Sxx×Syy) = %s÷√(%s×%s) = %s
@@ -1190,6 +1197,7 @@ the mark's rows
 thermistor constant resistance temperature exponential ntc initial
 transf(f, g)
 u.v = ⑥0, cos θ = u.v÷(|u|
+ultimate strength
 v - %sd + %sd = 2
 vnwmsMcugAOh
 vplane(P, Q, R)
@@ -1243,6 +1251,7 @@ zLow
 |w-1|² = 4sin² ⑥0, |w-1| = 2sin ⑥0
 |zw| = ⑥0×⑥1 = ⑥2, arg = ⑥3+⑥4 = ⑥5
 ° (%s rad)
+ΔE=Δmc²
 ΔVout
 ΔlatH
 ΔsolH
