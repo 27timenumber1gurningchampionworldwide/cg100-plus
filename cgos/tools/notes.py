@@ -3,6 +3,8 @@
 
     cgos/tools/notes.py check FILE.md ...           what is wrong in them, and a picture of every screen of each
     cgos/tools/notes.py check cgos/notes/physics    a whole folder
+    cgos/tools/notes.py build DIR                   the calculator's files, one a subject: CGNPHYS.CGP ... (docs/NOTES.md, "The files")
+         --notes FOLDER    other notes than cgos/notes (more than one: again); --sizes: what each topic takes
          --board edexcel   as that board's students see it (without: every board the note has, one after the other)
          --theme OLED      the picture in that theme
          --cover           the picture with the answers covered
@@ -11,7 +13,7 @@
 
 Needs the simulator: cgos/sim/build.sh first. Ends with 1 when something is wrong; a WARNING is only worth a look.
 """
-import argparse, os, re, subprocess, sys
+import argparse, functools, os, re, struct, subprocess, sys, unicodedata, zlib
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -317,18 +319,344 @@ def line_of_row(r, row, line_of):
     return line_of(int(m[1])) if m else 0
 
 
+# ---- The calculator's files --------------------------------------------------------------------------------------------------
+# A part file's header and row (docs/PARTS-FORMAT.md; mark CGNOTE_1), then from byte 128, big-endian. Where each thing is: docs/NOTES.md.
+# src/notes.c reads it.
+
+FILES = {'maths': 'CGNMATHS.CGP', 'further': 'CGNFURTH.CGP', 'biology': 'CGNBIO.CGP', 'chemistry': 'CGNCHEM.CGP', 'physics': 'CGNPHYS.CGP',
+         'computing': 'CGNCS.CGP', 'gcse': 'CGNGCSE.CGP'}
+TITLES = {'maths': 'A-level Maths', 'further': 'Further Maths', 'biology': 'Biology', 'chemistry': 'Chemistry', 'physics': 'Physics',
+          'computing': 'Computer Science', 'gcse': 'GCSE Maths'}
+VERSION = '1'
+BLOCK = 24576           # texts are packed so many bytes at a time: a topic opens in a few ms, and they pack nearly as well as all together
+# what an entry of the search words says about its place: the last three bits of a posting
+W_BODY, W_BOLD, W_FIND, W_HEAD, W_TOP, W_TITLE = 1, 2, 3, 4, 5, 6
+STOP = set('a an the of to and for in on by with is are was be been it its that this which from as at or not no so if then than when where there '
+           'their they them he she his her you your we our can could will would has have had do does did but into out up down per each one two also '
+           'very more most only same other such these those how what why who any all some both between'.split())
+
+PLURALS = {}
+for _row in ('locus loci|matrix matrices|vertex vertices|index indices|axis axes|radius radii|nucleus nuclei|focus foci|formula formulae formulas|'
+             'hypothesis hypotheses|analysis analyses|stimulus stimuli|bacterium bacteria|mitochondrion mitochondria|alveolus alveoli|stoma stomata|'
+             'villus villi|antenna antennae|medium media|maximum maxima|minimum minima|vacuum vacua|datum data|criterion criteria|die dice|half halves|'
+             'leaf leaves|ovum ova|sulphate sulfate|sulphur sulfur|sulphuric sulfuric|fibre fiber|centre center|colour color|'
+             'metre meter|haemoglobin hemoglobin|oestrogen estrogen|ionise ionize|polymerise polymerize|minimise minimize|normalise normalize').split('|'):
+    for _w in _row.split():
+        PLURALS[_w] = [x for x in _row.split() if x != _w]
+
+
+@functools.lru_cache(1)
+def packer():
+    import atexit, shutil, tempfile
+    d = tempfile.mkdtemp(prefix='notes-')
+    atexit.register(shutil.rmtree, d, True)
+    subprocess.check_call(['gcc', '-O2', '-w', '-o', d + '/lzpack', HERE + '/../../lib/host/lzpack.c'])
+    return d
+
+
+def pack(raw):
+    import tempfile
+    if not raw:
+        return b''
+    with tempfile.TemporaryDirectory(dir=packer()) as d:
+        with open(d + '/in', 'wb') as f:
+            f.write(raw)
+        subprocess.check_call([packer() + '/lzpack', d + '/in', d + '/out'])
+        with open(d + '/out', 'rb') as f:
+            return f.read()
+
+
+def total(data):
+    s = 0x43472B
+    for w in struct.unpack('>%dI' % (len(data) // 4), data):
+        s = ((s << 1 | s >> 31) + w) & 0xffffffff
+    return s
+
+
+def tokens(text):
+    """the words of a text as somebody types them: small letters and digits, no accents, H₂O as h2o"""
+    t = unicodedata.normalize('NFKD', text.replace('×', ' ').replace('’', "'"))
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    t = re.sub(r"'s\b", '', t).replace("'", '')
+    return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 1 and len(w) < 32]
+
+
+def raw_names():
+    """a form's or a type's name as people type it: as the calculator has it"""
+    r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+    sys.path.insert(0, HERE)
+    import langpack
+    out = {}
+    for l in r.stdout.split(b'\n'):
+        k, _, n = l.split(b'\t')[0].partition(b' ')
+        out.setdefault((k.decode('latin-1'), langpack.readable(n)), n)
+    return out
+
+
+def ref_key(ref):
+    """0.1 first, 3.6.1.10 behind 3.6.1.9, A10 behind A9"""
+    return [(0, int(p), '') if p.isdigit() else (1, 0, p) for p in re.findall(r'\d+|[^\d.]+', ref)]
+
+
+class Compiled:
+    """one note as the calculator has it"""
+    def __init__(self, n, all_refs, raw):
+        self.n = n
+        self.mask = sum(1 << BOARDS.index(b) for b in n.boards)
+        self.words, self.sections, self.links = {}, [], []        # {(section, word): weight}, (byte, heading, mask), (kind, raw name, section)
+        out, size, on, fence, lead = [], 0, 15, False, ''
+        self.sections.append((0, None, self.mask))
+
+        def add(row):
+            nonlocal size
+            b = row if isinstance(row, bytes) else row.encode()
+            if not b.strip() and (not out or not out[-1].strip()):
+                return
+            out.append(b)
+            size += len(b) + 1
+        self.say(n.title, W_TITLE)
+        for f in n.head['find']:
+            self.say(f, W_TOP)
+        for r in n.lines:
+            if r.startswith('```'):
+                fence = not fence
+                add(r)
+                continue
+            if fence:
+                for t in re.findall(r'"([^"]*)"', r):
+                    self.say(t, W_BODY)
+                add(r)
+                continue
+            if r.startswith('@ '):
+                w = r[2:].replace(',', ' ').split()
+                on = 15 if 'all' in w else sum(1 << BOARDS.index(b) for b in set(w) if b in BOARDS)
+                if out and not out[-1].strip():
+                    size -= len(out.pop()) + 1
+                add(b'\x01' + bytes([0x30 + on]))
+                continue
+            if r.startswith('find:'):
+                self.say(r[5:], W_TOP if len(self.sections) == 1 else W_FIND)
+                continue
+            m = re.match(r'^\[([^\]]*)\]\(([a-z]+):(.*)\)\s*$', r)
+            if m:
+                t = self.link(m[1], m[2], m[3], all_refs, raw)
+                if t:
+                    add(t)
+                continue
+            if r.startswith('## '):
+                h = r[3:].strip()
+                self.sections.append((size, h, self.mask & on))
+                self.say(h, W_HEAD)
+                add(r)
+                continue
+            plain = re.sub(r'\$[^$]*\$', ' ', r)
+            for b in re.findall(r'\*\*(.+?)\*\*', plain) + re.findall(r'^([^:|]{2,60}) ::', plain):
+                self.say(b, W_BOLD)
+            self.say(plain, W_BODY)
+            if not lead and len(re.findall(r'[A-Za-z]{2,}', plain)) > 2 and r[0] != '|':
+                lead = re.sub(r'[*`]|^[+!-] |^\d+\. ', '', r).strip()
+            add(r)
+        while out and not out[-1].strip():
+            size -= len(out.pop()) + 1
+        self.data = b'\n'.join(out) + b'\n'
+        self.sections[0] = (0, lead[:90], self.mask)
+        for (s, w), v in list(self.words.items()):          # (LOCUS finds loci, MATRIX matrices)
+            for x in PLURALS.get(w, ()):
+                self.words.setdefault((s, x), v)
+
+    def say(self, text, weight):
+        for w in tokens(text):
+            if w not in STOP:
+                k = (len(self.sections) - 1, w)
+                self.words[k] = max(weight, self.words.get(k, 0))
+
+    def link(self, words, kind, what, all_refs, raw):
+        """its line; None: there is nothing to open (yet)"""
+        name, _, rest = what.partition(';')
+        if kind in ('form', 'solve'):
+            b = raw.get((kind, name.strip()))
+            if b is None or b'\n' in b:
+                return None
+            self.links.append((kind, b, len(self.sections) - 1))
+            return b'[%s](%s:%s%s)' % (words.encode(), kind.encode(), b, (';' + rest).encode() if rest else b'')
+        if kind == 'note':
+            ref, _, head = what.partition('#')
+            subject, ref = ref.split('/', 1) if '/' in ref else (self.n.subject, ref)
+            if not ref:
+                ref = next(iter(self.n.ref.values()))
+            if (subject, ref) not in all_refs:
+                return None
+            return '[%s](note:%s/%s%s)' % (words, subject, ref, '#' + head.strip() if head else '')
+        return '[%s](%s:%s)' % (words, kind, what) if kind == 'search' else None       # (practise: and show: are not on the calculator yet)
+
+
+def varint(v):
+    out = b''
+    while v > 127:
+        out += bytes([v & 127 | 128])
+        v >>= 7
+    return out + bytes([v])
+
+
+def subject_file(subject, notes, all_refs, raw):
+    """(the file, what is in it)"""
+    has = SUBJECTS[subject]
+    topics = [Compiled(n, all_refs, raw) for n in notes]
+    strings, places = bytearray(b'\0'), {'': 0}
+
+    def text(s):
+        b = s if isinstance(s, bytes) else s.encode()
+        if b not in places:
+            places[b] = len(strings)
+            strings.extend(b + b'\0')
+        return places[b]
+    places[b''] = 0
+    # the texts, in the order of the first board: what lies together is alike
+    def order(b):
+        mine = [i for i, t in enumerate(topics) if b in t.n.boards]
+        return sorted(mine, key=lambda i: (ref_key(topics[i].n.ref.get(b, '')), i))
+    lie = order(has[0])
+    lie += [i for i in range(len(topics)) if i not in lie]
+    topics = [topics[i] for i in lie]
+    blocks, where, cur = [], [], b''
+    for t in topics:
+        if cur and len(cur) + len(t.data) > BLOCK:
+            blocks.append(cur)
+            cur = b''
+        where.append((len(blocks), len(cur)))
+        cur += t.data + b'\0'
+    if cur:
+        blocks.append(cur)
+    with ThreadPoolExecutor(8) as ex:
+        packed = list(ex.map(pack, blocks))
+    body = b''.join(p + b'\0' * (-len(p) % 4) for p in packed)
+    # the index
+    first, sect = [], b''
+    ns = 0
+    for i, t in enumerate(topics):
+        first.append(ns)
+        for at, head, mask in t.sections:
+            sect += struct.pack('>HHIBB', i, at, text(head or ''), mask, 0)
+            ns += 1
+    top = b''.join(struct.pack('>IHHHHBB', text(t.n.title), where[i][0], where[i][1], len(t.data), first[i], len(t.sections), t.mask) for i, t in enumerate(topics))
+    orders, group_no = b'', {}
+    def group(t, b):
+        g, o = t.n.group.get(b, ''), t.n.by_board('option').get(b)
+        return o + ': ' + g if o and o.lower() not in g.lower() else g
+    lists = []
+    for b in has + (['all'] if len(has) > 1 else []):
+        rows = []
+        if b == 'all':
+            seen = set()
+            for x in has:
+                rows += [(i, x) for i in order(x) if i not in seen]
+                seen |= set(order(x))
+        else:
+            rows = [(i, b) for i in order(b)]
+        # (the topics of a group side by side, the groups in the order of their first; the options behind what everybody has)
+        g = {}
+        for i, x in rows:
+            g.setdefault((bool(topics[i].n.by_board('option').get(x)), group(topics[i], x)), []).append((i, x))
+        rows = [(i, x, k[1]) for k in sorted(g, key=lambda k: k[0]) for i, x in g[k]]
+        lists.append(b''.join(struct.pack('>HHII', i, 0, text(topics[i].n.ref.get(x, '')), text(h)) for i, x, h in rows))
+    # the search words: for each first letter where its words begin; a word: letters shared with the one before, its others, its places
+    by = {}
+    for i, t in enumerate(topics):
+        for (s, w), v in t.words.items():
+            by.setdefault(w, []).append((first[i] + s, v))
+    voc, letters, before = bytearray(), [], ''
+    for c in 'abcdefghijklmnopqrstuvwxyz0123456789':
+        letters.append(len(voc))
+        before = ''
+        for w in sorted(w for w in by if w[0] == c):
+            k = len(os.path.commonprefix([w, before]))
+            ps, last = b'', 0
+            for s, v in sorted(by[w]):
+                ps += varint((s - last) << 3 | v)
+                last = s
+            voc += bytes([k, len(w) - k]) + w[k:].encode() + varint(len(by[w])) + varint(len(ps)) + ps
+            before = w
+    letters.append(len(voc))
+    # the way back: the first topic that has a link to a form or a type
+    back = {}
+    for i, t in enumerate(topics):
+        for kind, name, s in t.links:
+            back.setdefault((kind, name), first[i] + s)
+    links = b''.join(struct.pack('>IHH', text(name), s, kind == 'solve') for (kind, name), s in sorted(back.items(), key=lambda x: x[1]))
+    parts = [top, sect] + lists + [b''] * (5 - len(lists)) + [struct.pack('>%dI' % len(letters), *letters), bytes(voc), links, b''.join(struct.pack('>III', a, len(p), len(b)) for a, p, b in zip(offsets(packed), packed, blocks)), bytes(strings)]
+    at, dirs = 8 + 8 * len(parts), b''
+    data = b''
+    for p in parts:
+        dirs += struct.pack('>II', at + len(data), len(p))
+        data += p + b'\0' * (-len(p) % 4)
+    index = struct.pack('>HHHBB', len(topics), ns, len(back), len(blocks), len(has)) + dirs + data
+    zi = pack(index)
+    nz = len(zi)
+    zi += b'\0' * (-nz % 4)
+    head = struct.pack('>IIIII', nz, len(index), total(zi), len(body), len(blocks))
+    head += b''.join(struct.pack('>I', total(p + b'\0' * (-len(p) % 4))) for p in packed)
+    head = struct.pack('>I', total(head)) + head
+    data = head + zi + body
+    crc = zlib.crc32(data)
+    f = b'CGPARTS\x01' + struct.pack('>II', 128 + len(data), 128) + b'CGNOTE_1' + VERSION.encode().ljust(8, b'\0')
+    f += ('Notes: ' + TITLES[subject]).encode()[:31].ljust(32, b'\0') + struct.pack('>HHI', 1, 0, crc) + b'\0' * 20
+    row = b'notes'.ljust(12, b'\0') + struct.pack('>5I', 128, len(data), len(data), crc, 2)
+    f += struct.pack('>I', zlib.crc32(f + b'\0' * 4 + row)) + row + data
+    info = {'topics': len(topics), 'sections': ns, 'words': len(by), 'text': sum(len(t.data) for t in topics), 'texts packed': len(body),
+            'index': len(index), 'index packed': len(zi), 'search words': len(voc), 'file': len(f),
+            'each': [(t.n.ref.get(t.n.boards[0], ''), t.n.title, len(t.data), len(t.sections)) for t in topics]}
+    return f, info
+
+
+def offsets(packed):
+    out, at = [], 0
+    for p in packed:
+        out.append(at)
+        at += len(p) + (-len(p) % 4)
+    return out
+
+
+def build(out, folders, sizes):
+    os.makedirs(out, exist_ok=True)
+    raw = raw_names()
+    subjects = {}
+    for s in SUBJECTS:
+        ns = [Note(os.path.join(d, s, f)) for d in folders if os.path.isdir(os.path.join(d, s)) for f in sorted(os.listdir(os.path.join(d, s))) if f.endswith('.md')]
+        subjects[s] = [n for n in ns if n.title]
+    refs = {(s, r) for s, ns in subjects.items() for n in ns for r in n.ref.values()}
+    for s, ns in subjects.items():
+        path = os.path.join(out, FILES[s])
+        if not ns:
+            if os.path.exists(path):
+                os.remove(path)
+            continue
+        f, info = subject_file(s, ns, refs, raw)
+        with open(path + '.new', 'wb') as o:
+            o.write(f)
+        os.replace(path + '.new', path)
+        print('%s: %d bytes: %d topics, %d sections, %d bytes of text packed to %d; %d words to find them, index %d packed to %d' % (
+            FILES[s], info['file'], info['topics'], info['sections'], info['text'], info['texts packed'], info['words'], info['index'], info['index packed']))
+        if sizes:
+            for ref, title, n, k in info['each']:
+                print('    %-10s %-44s %6d bytes, %2d sections' % (ref, title, n, k))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('what', choices=['check'])
+    ap.add_argument('what', choices=['check', 'build'])
     ap.add_argument('paths', nargs='+')
     ap.add_argument('--board', choices=BOARDS)
     ap.add_argument('--theme')
     ap.add_argument('--cover', action='store_true')
     ap.add_argument('--no-picture', action='store_true')
     ap.add_argument('--out', default=os.path.join(NOTES, 'build'))
+    ap.add_argument('--notes', action='append')
+    ap.add_argument('--sizes', action='store_true')
     args = ap.parse_args()
     if not os.path.exists(SIM):
         sys.exit('the simulator is not built: cgos/sim/build.sh')
+    if args.what == 'build':
+        return build(args.paths[0], args.notes or [NOTES], args.sizes)
     files = []
     for p in args.paths:
         if os.path.isdir(p):

@@ -1381,11 +1381,12 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
         int const line = rt_high();
         if(k == K_HOME) { ret = "HOME"; go_home = false; break; }
         if(k == K_BACK || k == K_AC) break;
+        if(k == K_CATALOG) { ret = "find"; break; }
         if(rt_key(k)) { if(!own_again(&scroll)) break; maxs = note_max(); if(scroll > maxs) scroll = maxs; continue; }
         if(fnd.n > 1 && (k == K_NEXTTAB || k == K_PREVTAB)) { find_step(k == K_NEXTTAB ? 1 : -1); note_to_hit(maxs); scroll = note_scroll; continue; }
         if(k == K_TOOLS) {
-            popitem_t it[4] = { { "Contents", NULL, 0 }, { nt.cover ? "Show the Answers" : "Cover the Answers", NULL, 0 }, { "Find", NULL, 0 } };
-            int m = 3;
+            popitem_t it[5] = { { "Contents", NULL, 0 }, { nt.cover ? "Show the Answers" : "Cover the Answers", NULL, 0 }, { "Find", NULL, 0 }, { "Search All Notes", NULL, 0 } };
+            int m = 4;
             if(rt_smooth()) it[m++] = rt_item();
             bool const whole = popup_whole_frame;
             popup_whole_frame = true;
@@ -1397,7 +1398,8 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
                 char w[24] = "";
                 if(popup_words("Find:", w, draw_note_again) && note_find(w, CT_SHEET, true, note_byte(scroll), draw_note_again)) { note_to_hit(maxs); scroll = note_scroll; }
             }
-            if(r == 3 && rt_choose(draw_note_again) && !own_again(&scroll)) break;
+            if(r == 3) { ret = "find"; break; }
+            if(r == 4 && rt_choose(draw_note_again) && !own_again(&scroll)) break;
             maxs = note_max();
             if(scroll > maxs) scroll = maxs;
             continue;

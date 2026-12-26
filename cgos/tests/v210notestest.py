@@ -5,6 +5,9 @@
 2. example   the page with every kind of drawing: nothing wrong in it, every step differs from the one before, the answers can be covered
 3. wrong     what the check has to find, one mistake at a time
 4. keys      the page itself: the drawing takes the keys, a link says where it goes, Contents goes there
+5. files     tools/notes.py build: the lists of a subject in its board's order, topics, links and the way back
+6. search    a question's words, other forms of them, slips and numbers find the topic, in HOME's search and in the subject's
+7. damaged   a file that is cut or changed gives a message
 Prints 'passed N of M'."""
 import scratch
 import os
@@ -87,4 +90,102 @@ a, b, c, d = [keys(STEPS, k)[0] for k in ('DOWN', 'DOWN RIGHT', 'DOWN RIGHT RIGH
 check('4. steps by keys', a != b != c and b == d)
 check('4. a link', 'LEFT form:SHM' in keys(STEPS, 'DOWN DOWN EXE')[1], keys(STEPS, 'DOWN DOWN EXE')[1])
 check('4. contents', keys(STEPS, 'TOOLS EXE 2')[0] == keys(STEPS, 'TOOLS EXE DOWN EXE')[0] != keys(STEPS, 'TOOLS EXE 1')[0])
+
+#--- 5. The calculator's files, the lists and the links, with notes of its own
+import contextlib, re, shutil
+LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
+def T(w): return ' '.join(LET[c] for c in w)
+def put(d, name, text):
+    os.makedirs(os.path.dirname(d + '/' + name), exist_ok=True)
+    open(d + '/' + name, 'w', encoding='utf-8').write(text)
+src, out = tempfile.mkdtemp(), tempfile.mkdtemp()
+put(src, 'physics/a.md', 'ref: 3.6.1.3\ngroup: Further mechanics\nfind: oscillation restoring force\n\n# Simple Harmonic Motion\n\nThe acceleration goes with the displacement and against it.\n\n'
+    '## The period\nfind: how long does one swing take, pendulum\nIt does not depend on the amplitude.\n\n[Its form](form:SHM;Period=2)\n[Not there yet](practise:SHM)\n[No such note](note:9.9)\n[Forced](note:3.6.1.4#Resonance)\n[Maths](note:maths/D1#Whole numbers)\n')
+put(src, 'physics/b.md', 'ref: 3.6.1.4\ngroup: Further mechanics\n\n# Forced Vibrations\n\nA driver gives energy to the system.\n\n## Resonance\nfind: glass shatters\nThe amplitude is greatest.\n')
+put(src, 'physics/c.md', 'ref: 3.6.1.10\ngroup: Further mechanics\n\n# The Tenth\n\nBehind the ninth of them.\n')
+put(src, 'physics/d.md', 'ref: 3.2.1.1\ngroup: Particles\nfind: quark lepton hadron\n\n# Atoms Inside\n\nProtons and neutrons are in the nucleus.\n')
+put(src, 'maths/a.md', 'ref: aqa D1, edexcel 4.1\ngroup: aqa D: Sequences and series, edexcel 4 Sequences\nfind: expansion ascending powers\n\n# Binomial Expansion\n\nMultiply the bracket out in one go.\n'
+    '@ edexcel\n## Only for Edexcel\nfind: zebra\nThis is theirs.\n@ all\n## Whole numbers\nThe powers add up to n.\n\n[Its question](solve:Binomial Expansion)\n')
+put(src, 'maths/b.md', 'ref: edexcel 9.9\ngroup: Numerical\nboards: edexcel\n\n# Trapezium Extra\n\nOnly one board has this topic here.\n')
+kinds = [n for n in notes.names()['solve'] if 'inomial' in n]
+if kinds: put(src, 'maths/a.md', open(src + '/maths/a.md', encoding='utf-8').read().replace('solve:Binomial Expansion', 'solve:' + kinds[0]))
+with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
+files = sorted(os.listdir(out))
+check('5. a file a subject', files == ['CGNMATHS.CGP', 'CGNPHYS.CGP'], files)
+raw = open(out + '/CGNPHYS.CGP', 'rb').read()
+check('5. its head', raw[:8] == b'CGPARTS\1' and raw[16:24] == b'CGNOTE_1' and int.from_bytes(raw[8:12], 'big') == len(raw))
+
+
+class Run:
+    def __init__(self, app, keys, where=None, **env):
+        e = dict(os.environ, SIM_APP=app, SIM_FULL='1', SIM_TEXTLOG='1', SIM_ROWLOG='1', **{**({'SIM_NOTES': where or out} if where != 'none' else {}), **env})
+        r = subprocess.run([notes.SIM] + keys.split(), env=e, capture_output=True, timeout=120)
+        log = r.stderr.decode('latin-1')
+        self.png, self.rc = r.stdout, r.returncode
+        last = log[max(log.rfind('\nKEY '), 0):]
+        self.text = [t for _, _, t in sorted((int(y), int(x), t) for y, x, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', last, re.M))]
+        self.all = ' | '.join(self.text)
+        found = log[log.rfind('\nFOUND ') + 1:]
+        self.rows = [tuple(x.split('|')) for x in re.findall(r'^TOPICNOTE (.*)$', found, re.M)] if '\nFOUND ' in log else []
+        self.names = [r[1] for r in self.rows]
+P, M = 'physics', {'SIM_SUBJ': 'maths=aqa,physics'}
+E = {'SIM_SUBJ': 'maths=edexcel,physics'}
+def many(l): return list(pool.map(lambda a: Run(a[0], a[1], *a[3:], **(a[2] if len(a) > 2 else M)), l))
+r = many([(P, ''), (P, '', M, 'none'), (P, 'OK'), (P, 'OK DOWN OK'), (P, 'OK DOWN OK OK'), (P, 'OK DOWN OK OK BACK'), (P, 'OK DOWN OK OK BACK BACK BACK'), (P, 'DOWN OK')])
+check('5. Notes leads the list', 'Notes' in r[0].all and 'Notes' not in r[1].all, r[0].all)
+check('5. the groups in order', r[2].all.find('Particles') >= 0 and r[2].all.find('Particles') < r[2].all.find('Further mechanics'), r[2].all)
+check('5. 3.6.1.10 is behind 3.6.1.4', 0 <= r[3].all.find('Forced Vibrations') < r[3].all.find('The Tenth'), r[3].all)
+check('5. a topic opens', '3.6.1.3 Simple Harmonic Motion' in r[4].all, r[4].all)
+check('5. BACK is its list', r[5].png == r[3].png)
+check('5. BACK twice more is the subject', r[6].png == r[0].png)
+check('5. the rows below are the forms\'', r[7].text and r[7].all == Run(P, 'OK', 'none', **M).all, r[7].all)
+#    the links: the two that lead nowhere are not shown, so the third is the maths note (the first is lit as the page opens)
+D = 'OK DOWN OK OK '
+r = many([(P, D + 'OK'), (P, D + 'OK BACK'), (P, D + 'DOWN OK'), (P, D + 'DOWN OK BACK BACK'), (P, D + 'DOWN DOWN OK'), (P, D + 'DOWN DOWN DOWN OK'), (P, D + 'CATALOG'), (P, D + 'CATALOG BACK'), (P, D)])
+check('5. a link to a form', 'SHM' in r[0].all and 'Amplitude' in r[0].all, r[0].all)
+check('5. BACK from it is the note', '3.6.1.3 Simple' in r[1].all, r[1].all)
+check('5. a link to a note', '3.6.1.4 Forced' in r[2].all, r[2].all)
+check('5. BACK from there, BACK: the list', r[3].png == Run(P, 'OK DOWN OK', **M).png)
+check('5. a link to another subject\'s note', 'D1 Binomial' in r[4].all and 'D1 Binomial' in r[5].all, r[4].all)
+check('5. CATALOG is their search, BACK the page', 'Physics' in r[6].all and r[7].png == r[8].png, r[6].all)
+#    boards
+r = many([('os', 'CATALOG %s OK OK' % T('maths notes'), M), ('os', 'CATALOG %s OK OK' % T('maths notes'), E), ('os', 'CATALOG ' + T('zebra'), M), ('os', 'CATALOG ' + T('zebra'), E),
+          ('os', 'CATALOG %s OK' % T('zebra'), E), ('os', 'CATALOG ' + T('quark'), {'SIM_SUBJ': 'maths=aqa'}), ('os', 'CATALOG ' + T('quark'), M)])
+check('5. AQA has its number and nothing of Edexcel\'s', 'D1' in r[0].all and 'Trapezium' not in r[0].all, r[0].all)
+check('5. Edexcel has its own', '4.1' in r[1].all and 'Trapezium' not in r[1].all and 'D1' not in r[1].all, r[1].all)
+check('5. a section of one board', not [n for n in r[2].names if 'Binomial' in n] and any('Binomial' in n for n in r[3].names), (r[2].rows, r[3].rows))
+check('5. opens at that section', '4.1 Binomial' in r[4].all, r[4].all)
+check('5. only subjects taken', not r[5].rows and r[6].names == ['3.2.1.1 Atoms Inside'], (r[5].rows, r[6].rows))
+
+#--- 6. The search: the question's words, other forms, slips, numbers of the specification
+SHM = '3.6.1.3 Simple Harmonic Motion'
+Q = [('simple harmonic', SHM), ('oscillations', SHM), ('oscilation', SHM), ('explain how long one swing takes', SHM), ('restoring force', SHM), ('nuclei', '3.2.1.1 Atoms Inside'), ('neutron', '3.2.1.1 Atoms Inside'),
+     ('why does glass shatter', '3.6.1.4 Forced Vibrations'), ('resonance', '3.6.1.4 Forced Vibrations'), ('ascending powers', 'D1 Binomial Expansion')]
+for (q, want), r in zip(Q, many([('os', 'CATALOG ' + T(q)) for q, _ in Q])):
+    check('6. ' + q, r.names[:1] == [want], r.rows)
+r = many([(P, 'OK CATALOG'), (P, 'OK CATALOG ALPHA 3 DOT 6'), (P, 'OK CATALOG ' + T('zzzz')), (P, 'CATALOG ' + T('pendulum')), (P, 'OK CATALOG ' + T('swing') + ' OK'), (P, 'OK CATALOG ' + T('swing') + ' OK BACK'), (P, 'OK CATALOG ' + T('swing')), ('os', 'CATALOG ' + T('notes'))])
+check('6. nothing typed: all of them', len(r[0].rows) == 4, r[0].rows)
+check('6. a number of the specification', len(r[1].rows) == 3 and all(n.startswith('3.6') for n in r[1].names), r[1].rows)
+check('6. nothing found', not r[2].rows and 'Search everywhere' in r[2].all, r[2].all)
+check('6. in the subject\'s own search', r[3].names[:1] == [SHM] and r[3].rows[0][2] == 'The period', r[3].rows)
+check('6. it opens, BACK is the list', SHM in r[4].all and r[5].png == r[6].png, r[4].all)
+check('6. the word notes', r[7].names == ['all', 'all'] and 'A-level Maths: Notes' in r[7].all, r[7].all)
+#    from the form to its topic
+r = many([(P, 'CATALOG ' + T('shm') + ' OK TOOLS'), (P, 'CATALOG ' + T('shm') + ' OK TOOLS', M, 'none')])
+check('6. a form knows its topic', 'Topic Notes' in r[0].all and 'Topic Notes' not in r[1].all, (r[0].all, r[1].all))
+
+#--- 7. A file that is not right: a message, never a stop
+bad = tempfile.mkdtemp()
+z = int.from_bytes(raw[132:136], 'big')
+for name, at, k in (('index', 160 + z // 2, 'OK'), ('text', len(raw) - 9, 'OK OK OK'), ('head', 134, 'OK'), ('mark', 18, 'OK')):
+    shutil.copytree(out, bad + '/' + name)
+    b = bytearray(raw)
+    b[at] ^= 0x41
+    open(bad + '/' + name + '/CGNPHYS.CGP', 'wb').write(b)
+    r = Run(P, k, bad + '/' + name, **M)
+    check('7. damaged: ' + name, r.rc == 0 and "Can't open" in r.all, (r.rc, r.all))
+open(bad + '/index/CGNPHYS.CGP', 'wb').write(raw[:len(raw) // 2])
+r = Run(P, 'OK DOWN OK OK', bad + '/index', **M)
+check('7. cut off', r.rc == 0 and r.png[:2] == b'P6', r.rc)
+check('7. damaged: HOME\'s search goes on', Run('os', 'CATALOG ' + T('quark'), bad + '/mark', **M).rc == 0)
 print('passed %d of %d' % (passed, total))

@@ -1,26 +1,27 @@
 /* CG100+ (V210NOTES): the subjects' notes: a topic of the specification each, read on My files' page (cudb.c), with drawings (nfig.c).
    docs/NOTES.md: how a note is written, kept and found. The texts are files beside CGOS.g3a, one a subject (CGNBIO.CGP ...), made from
-   cgos/notes/ by tools/notes.py; this file and nfig.c are the part CGNOTES.CGP */
+   cgos/notes/ by tools/notes.py; notes.c and nfig.c are the part CGNOTES.CGP */
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
+#include "notefind.h"
 
-bool notes_there(int subject);              /* (core, notesidx.c) the subject has notes on this calculator */
+/* (core, subject.c) The subject (subject.h) has a file of notes on this calculator, and the part that reads them is there. What only shows asks
+   this first: with no such file nothing of the notes is anywhere */
+bool notes_there(int subject);
+uint32_t notes_files(void);                 /* (parts.c) a bit for each subject whose file is there */
+/* The way back from a form or a type of question (its name): the note that leads to it (.src, .id, .line, as a search finds it). false: none does */
+bool notes_lead(bool solve, char const *name, note_hit_t *to);
+/* The rest is in the part: only behind notes_there */
 bool notes_run(int subject);                /* its topics in the board's order; true: HOME */
-bool notes_open(int subject, int topic, int at);        /* one of them, from byte at of its text on (-1: its start); true: HOME */
-
-/* (core, notesidx.c) A subject's file: its topics, its sections and its search words, read once and kept until notes_close */
-typedef struct {
-    uint8_t *b;                             /* the index, unpacked */
-    int nt, ns;                             /* topics, sections */
-    uint32_t board;                         /* the board's bit in this file */
-    int nb;                                 /* which of the file's boards that is */
-    int subject;
-} notes_t;
-notes_t *notes_index(int subject);          /* NULL: none, or it can't be read */
+bool notes_open(int subject, int topic, int section);   /* one of them, from a section on; true: HOME */
+bool notes_for(bool solve, char const *name, note_hit_t *to);
+/* The search: q as typed, its words w (small letters, stems) without the little ones. The best section of each topic, best first; loose: also
+   topics that have not every word. h.id the topic, h.line the section, h.s its heading (UTF-8) until notes_close */
+extern int notes_had;                       /* the most of the words that one of them had: raised by a search, set to 0 by who asks */
+int notes_search(int subject, char const *q, char const (*w)[32], int8_t const *stem, int n, bool loose, note_hit_t *out, int max);
+bool notes_asks(char const *w);             /* a question's little word: why, explain */
+char const *notes_title(int subject, int topic, bool ref);          /* in Casio's characters; ref: its number before it */
+bool notes_load(int subject);               /* its index is read (once, until notes_close); false: it can't be */
+bool notes_loaded(int subject);
 void notes_close(void);
-typedef struct { char const *ref, *title, *group; uint32_t boards; int first, sections; } ntopic_t;
-ntopic_t notes_topic(notes_t const *x, int i);
-char *notes_text(notes_t const *x, int i, int *n);      /* its text for the board in use, malloc'd */
-typedef struct { int topic, at; char const *head; } nsect_t;
-nsect_t notes_section(notes_t const *x, int i);
