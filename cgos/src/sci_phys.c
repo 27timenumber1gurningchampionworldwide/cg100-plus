@@ -210,7 +210,7 @@ static sci_field_t const unc_f[] = {
     { 'r', FOR_EO "Resolution", "resolution", NULL, SF_POS | SF_IN, .ph = "(of the instrument)" }, { 'Y', FOR_EO "Its uncertainty is", NULL, NULL, 0, .opts = "half the resolution|the whole resolution|half of it at each end" },
     { 'u', "Uncertainty (\xe5\xbe)", "uncertainty", NULL, SF_POS },
     { 'P', "Percentage uncertainty", "%", U_PC, SF_POS },
-    { 'l', FOR_EDX "Smallest it can be", "smallest", NULL, 0 }, { 'h', FOR_EDX "Largest it can be", "largest", NULL, 0 },
+    { 'l', FOR_EDX "Smallest it can be", "min", NULL, 0 }, { 'h', FOR_EDX "Largest it can be", "max", NULL, 0 },
     { 'A', "Accepted value", "accepted", NULL, 0 },
     { 'D', "Percentage difference", "% difference", U_PC, SF_GE0 },
 };
@@ -466,11 +466,11 @@ static sci_unit_t const G_FT[] = { { "Hz\xe5\xc2 N" S_1, 1, 0 }, { 0 } };
 static sci_unit_t const G_WD[] = { { "m m" S_1, 1, 0 }, { "mm m" S_1, 1e-3, 0 }, { 0 } };
 static sci_unit_t const G_VL[] = { { "V m", 1, 0 }, { "V nm", 1e-9, 0 }, { 0 } };
 static sci_field_t const phys_gw_f[] = {
-    { 'X', "Graph", NULL, NULL, 0, .opts = FOR_EDX "f against 1/L, a string|f\xe5\xc2 against tension, a string|sin " th_ " against n, slits|w against D, fringes|V against 1/" la_ ", LEDs|\xe5\xc1/\xe5\xd2mv\xe5\xc2 against f"
-        FOR_OCR "f against 1/L, a string|f\xe5\xc2 against tension, a string|sin " th_ " against n, slits|x against D, fringes|V against 1/" la_ ", LEDs|KE(max) against f" },
+    { 'X', "Graph", NULL, NULL, 0, .opts = FOR_EDX "f against 1/L, a string|f\xe5\xc2 against tension|sin " th_ " against n, slits|w against D, fringes|V against 1/" la_ ", LEDs|\xe5\xc1/\xe5\xd2mv\xe5\xc2 against f"
+        FOR_OCR "f against 1/L, a string|f\xe5\xc2 against tension|sin " th_ " against n, slits|x against D, fringes|V against 1/" la_ ", LEDs|KE(max) against f" },
     { 'm', "Gradient", "gradient", G_FL, SF_POS, .when = 'X', .on = 1 }, { 'n', "Gradient", "gradient", G_FT, SF_POS, .when = 'X', .on = 2 }, { 'o', "Gradient", "gradient", NULL, SF_POS, .when = 'X', .on = 4, .hi = 1 }, { 'p', "Gradient", "gradient", G_WD, SF_POS, .when = 'X', .on = 8, .hi = 0.5f }, { 'q', "Gradient", "gradient", G_VL, SF_POS, .when = 'X', .on = 16, .lo = 1e-7f, .hi = 1e-4f }, { 'r', "Gradient", "gradient", U_JS, SF_POS, .when = 'X', .on = 32, .lo = 1e-34f, .hi = 1e-32f },
     { 'l', "Length of the string", "L", SU_LEN, SF_POS, .when = 'X', .on = 2 }, { 'N', "Lines of the grating", "N", U_LI, SF_POS, 1, .when = 'X', .on = 4 }, { 'd', "or slit spacing d", "d", SU_LEN, SF_POS, .when = 'X', .on = 4 }, { 'a', "Slit separation", "s" FOR_OCR "a", SU_LEN, SF_POS, 2, .when = 'X', .on = 8 }, { 'I', "Intercept on Ek", "intercept", U_EV, SF_IN, 1, .ph = "(it is -)", .when = 'X', .on = 32 },
-    { 'v', "Wave speed", "v", U_V, SF_POS, .when = 'X', .on = 1 }, { 'u', "Mass per unit length", mu_, U_MU, SF_POS, .when = 'X', .on = 2 }, { 'L', "Wavelength", la_, SU_LEN, SF_POS, 4, .when = 'X', .on = 12 }, { 'h', "Planck constant h", "h", U_JS, SF_POS, .when = 'X', .on = 48 }, { 'W', "Work function " ph_, ph_, U_EV, SF_POS, 1, .when = 'X', .on = 32 }, C_C, C_E,
+    { 'v', "Wave speed", "v", U_V, SF_POS, .when = 'X', .on = 1 }, { 'u', "Mass per length", mu_, U_MU, SF_POS, .when = 'X', .on = 2 }, { 'L', "Wavelength", la_, SU_LEN, SF_POS, 4, .when = 'X', .on = 12 }, { 'h', "Planck constant h", "h", U_JS, SF_POS, .when = 'X', .on = 48 }, { 'W', "Work function " ph_, ph_, U_EV, SF_POS, 1, .when = 'X', .on = 32 }, C_C, C_E,
 };
 static char const *const phys_gw_e[] = { "X0:v=2*m", "X1:u=1/(4*l^2*n)", "X2:d=1/N", "X2:L=o*d", "X3:L=p*a", "X4:h=q*e/c", "X5:h=r", "X5:W=abs(I)", 0 };
 static bool phys_gw(void)
@@ -733,7 +733,7 @@ static sci_field_t const dbr_f[] = {
 static char const *const dbr_e[] = { "K=q*V", "K=m*v^2/2", "p=m*v", "L=h/p", 0 };
 static sci_field_t const pair_f[] = {
     { 'X', "It is", NULL, NULL, 0, .opts = "Annihilation|Pair production" },
-    { 'm', FOR_EO "Mass of each particle", "m", U_MK, SF_DEF | SF_POS, .k = K_me },
+    { 'm', FOR_EO "Mass of each", "m", U_MK, SF_DEF | SF_POS, .k = K_me },
     { 'r', "Rest energy of each", "E" s0_, U_MEV, SF_DEF | SF_POS, .def = 0.510999 },
     { 'K', "KE of each particle", "Ek", U_MEV, SF_SOFT | SF_GE0, .def = 0, .ph = "(empty: 0)", .say = "The particles taken at rest" },
     { 'E', "Energy of a photon", "E", U_MEV, SF_POS }, { 'f', "Its frequency", "f", U_F_, SF_POS }, { 'L', "Its wavelength", la_, SU_LEN, SF_POS },
@@ -1527,7 +1527,7 @@ static bool wire_r(void)
 static sci_grid_t const resi_g = { 8, 1, { "Resistance / " OM_ }, "n" };
 static sci_field_t const phys_drift_f[] = {
     { 'I', "Current", "I", U_A, SF_POS }, { 'n', "Carriers in 1 m" S3, "n", U_NV, SF_POS, .lo = 1e13f, .hi = 1e30f }, { 'A', "Cross-section area", "A", U_AR, SF_POS, 2 }, { 'd', "or the wire's diameter", "d", SU_LEN, SF_POS, 2, .lo = 1e-6f, .hi = 0.1f },
-    { 'v', "Drift velocity", "v", U_V, SF_POS, 0, .hi = 1e4f }, { 'q', "Charge of each carrier", "q" FOR_OCR "e", U_Q, GIVEN | SF_3, .k = K_e, .say = "Each carrier taken with an electron's charge" },
+    { 'v', "Drift velocity", "v", U_V, SF_POS, 0, .hi = 1e4f }, { 'q', "Charge of a carrier", "q" FOR_OCR "e", U_Q, GIVEN | SF_3, .k = K_e, .say = "Each carrier taken with an electron's charge" },
 };
 static char const *const phys_drift_e[] = { "A=pi*d^2/4", "I=n*q*v*A" FOR_OCR "I=A*n*q*v", 0 };
 
@@ -2461,7 +2461,7 @@ static bool doppler(void)
     return true;
 }
 static sci_field_t const hubb_f[] = {
-    { 'z', "Red shift z" FOR_OCR "Red shift", "z" FOR_OCR D_ la_ "/" la_, NULL, SF_POS | SF_IN }, { 'v', "Speed away", "v", U_V, SF_POS, 2, .lo = 1e3f, .hi = 1e9f }, { 'd', "Distance", "d", U_AS, SF_POS, 5, .lo = 1e16f, .hi = 1e28f }, { 'H', "Hubble constant H", "H", U_HU, SF_DEF | SF_POS, .def = 65, .say = "Hubble constant used: %s", .ph = "(from the question)" }, { 't', "Age of the Universe", "1/H", U_T, SF_POS, 7 }, C_C,
+    { 'z', "Red shift z" FOR_OCR "Red shift", "z" FOR_OCR D_ la_ "/" la_, NULL, SF_POS | SF_IN }, { 'v', "Speed away", "v", U_V, SF_POS, 2, .lo = 1e3f, .hi = 1e9f }, { 'd', "Distance", "d", U_AS, SF_POS, 5, .lo = 1e16f, .hi = 1e28f }, { 'H', "Hubble constant H" FOR_EO "Hubble constant", "H" FOR_EO "H" s0_, U_HU, SF_DEF | SF_POS, .def = 65, .say = "Hubble constant used: %s", .ph = "(from the question)" }, { 't', "Age of the Universe", "1/H", U_T, SF_POS, 7 }, C_C,
 };
 static char const *const hubb_e[] = { "v=z*c", "v=H*d", "t=1/H", 0 };
 static bool hubble(void)
@@ -2569,7 +2569,7 @@ static sci_field_t const phys_echo_f[] = {
 };
 static char const *const phys_echo_e[] = { "d=v*t/2", "l=v*T", "g=l/2", "v=f*L", 0 };
 static sci_field_t const phys_len2_f[] = {
-    { 'a', "Focal length, lens 1", "f" s1_, SU_LEN, .lo = -10, .hi = 10, .ph = "(diverging: -)" }, { 'A', "or its power", "P" s1_, U_DI, .lo = -500, .hi = 500 }, { 'b', "Focal length, lens 2", "f" s2_, SU_LEN, .lo = -10, .hi = 10, .ph = "(diverging: -)" }, { 'B', "or its power", "P" s2_, U_DI, .lo = -500, .hi = 500 },
+    { 'a', "Focal length 1", "f" s1_, SU_LEN, .lo = -10, .hi = 10, .ph = "(diverging: -)" }, { 'A', "or its power", "P" s1_, U_DI, .lo = -500, .hi = 500 }, { 'b', "Focal length 2", "f" s2_, SU_LEN, .lo = -10, .hi = 10, .ph = "(diverging: -)" }, { 'B', "or its power", "P" s2_, U_DI, .lo = -500, .hi = 500 },
     { 'D', "Power of a 3rd lens", "P\xe5\xd3", U_DI, SF_SOFT, .def = 0, .ph = "(empty: none)", .lo = -500, .hi = 500 }, { 'P', "Power together", "P", U_DI, .lo = -500, .hi = 500 }, { 'f', "Focal length together", "f", SU_LEN, .lo = -100, .hi = 100 },
 };
 static char const *const phys_len2_e[] = { "A=1/a", "B=1/b", "P=A+B+D", "P=1/f", 0 };

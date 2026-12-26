@@ -1197,7 +1197,7 @@
 (from t=0)	(vanaf t=0)
 (from the formula)	(uit de formule)
 (from the left end)	(vanaf links)
-(from the question)	(uit de opgave)
+(from the question)	(uit opgave)
 (getting less: -)	(afnemend: -)
 (given: finds k)	(gegeven: vindt k)
 (goes up: -)	(stijgt: -)
@@ -2549,6 +2549,7 @@ A ∪ B (union)	A ∪ B (vereniging)
 A': not A;  P(A	A': niet A;  P(A
 A's angle	Hoek van A
 A's speed, or a letter: U	De snelheid van A, of een letter: U
+A(nucleons)	A(nucleonen)
 A+B+C counts the overlaps twice, so take them off: %s-%s=%s	A+B+C telt de overlap dubbel, dus trek die af: %s-%s=%s
 A, B and C	A, B en C
 A, B and C are in a line	A, B en C liggen op één lijn
@@ -4523,7 +4524,7 @@ Charge in a Field (list)	Lading in een veld
 Charge in e	Lading in e
 Charge in the middle	Lading in het midden
 Charge moved	Verplaatste lading
-Charge of each carrier	Lading per drager
+Charge of a carrier	Lading van een drager
 Charge of each, in e	Lading van elk, in e
 Charge of ion, in e	Lading van ion, in e
 Charge on each	Lading van elk
@@ -7106,9 +7107,9 @@ Flux density at start	Fluxdichtheid begin
 Flux linkage	Gekoppelde flux
 Flux linkage then	Gekoppelde flux dan
 Focal length	Brandpuntsafstand
+Focal length 1	Brandpunt 1
+Focal length 2	Brandpunt 2
 Focal length together	Brandpunt samen
-Focal length, lens 1	Brandpunt, lens 1
-Focal length, lens 2	Brandpunt, lens 2
 Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Brandpunten (\xe5\xbeae, 0), richtlijnen x = \xe5\xbea÷e
 Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Brandpunten (\xe5\xbeae, 0), richtlijnen x = \xe5\xbea÷e, asymptoten y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Brandpunten (\xe5\xbe⑥0, 0)
@@ -8276,7 +8277,7 @@ How much more the force at P is\nthan the force where it starts	Hoeveel groter d
 How much y changes when x goes up by 1	Hoeveel y verandert als x 1 groter wordt
 How often the route is at each node	Hoe vaak de route bij elke knoop is
 How reliable?	Hoe betrouwbaar?
-Hubble constant	Hubbleconstante
+Hubble constant	H₀ van Hubble
 Hubble constant H	Hubbleconstante H
 Hubble constant used: %s	Gebruikte hubbleconstante: %s
 Hubble's Law	Wet van Hubble
@@ -9379,6 +9380,7 @@ Kw of Pure Water	Kw van zuiver water
 Kw of Pure Water (list)	Kw, zuiver water
 Kw taken: 1.00×10⁻¹⁴, right at 25 °C	Genomen Kw: 1.00×10⁻¹⁴, juist bij 25 °C
 Kw=[H⁺][OH⁻]; in pure water [H⁺]=[OH⁻], so Kw=[H⁺]²	Kw=[H⁺][OH⁻]; in zuiver water [H⁺]=[OH⁻], dus Kw=[H⁺]²
+L(all)	L(totaal)
 L=%s: the terms decrease to it	L=%s: de termen dalen ernaartoe
 L=%s: the terms increase to it	L=%s: de termen stijgen ernaartoe
 LC Filter, Q	LC-filter, Q
@@ -10041,14 +10043,14 @@ Mass of O=%s-%s-%s=%s g	Massa O=%s-%s-%s=%s g
 Mass of P	Massa van P
 Mass of Q	Massa van Q
 Mass of a molecule	Massa van een molecuul
-Mass of a neutron	Massa van een neutron
+Mass of a neutron	Massa neutron
 Mass of a nucleon	Massa van een nucleon
-Mass of a proton	Massa van een proton
+Mass of a proton	Massa proton
 Mass of acid	Massa zuur
 Mass of alkali added	Massa toegevoegde loog
-Mass of an electron	Massa van een elektron
+Mass of an electron	Massa elektron
 Mass of drug	Massa geneesmiddel
-Mass of each particle	Massa van elk deeltje
+Mass of each	Massa van elk
 Mass of gas	Massa gas
 Mass of it, if pure	Massa ervan, indien zuiver
 Mass of one	Massa van één
@@ -10060,7 +10062,7 @@ Mass of salt	Massa zout
 Mass of the drop	Massa van de druppel
 Mass of the isotope	Massa van de isotoop
 Mass of the neutron	Massa van het neutron
-Mass of the object	Massa van het voorwerp
+Mass of the object	Massa voorwerp
 Mass of the particle taken: %s (an alpha is 4 u)	Genomen massa van het deeltje: %s (een alfa is 4 u)
 Mass of the sample	Massa van het monster
 Mass of the string	Massa van de snaar
@@ -10070,6 +10072,7 @@ Mass on it	Massa erop
 Mass or area	Massa of oppervlakte
 Mass or charge 1	Massa of lading 1
 Mass or charge 2	Massa of lading 2
+Mass per length	Massa per m
 Mass per unit length	Massa per lengte-eenheid
 Mass that disappears	Verdwenen massa
 Mass that goes down	Massa die daalt
@@ -12334,6 +12337,7 @@ P(both happen)	P(beide gebeuren)
 P(both the same) = ΣP(X=x)² = ⑥0	P(beide gelijk) = ΣP(X=x)² = ⑥0
 P(both) = ⑥0	P(beide) = ⑥0
 P(brake)	P(rem)
+P(detector)	P(detector)
 P(every time)	P(elke keer)
 P(exactly one)	P(precies één)
 P(exactly one)=3×%s×%s×%s=%s (3 orders)	P(precies één)=3×%s×%s×%s=%s (3 volgordes)
@@ -15279,7 +15283,7 @@ Terminal pd	Klemspanning
 Terminal pd of the 2nd	Klemspanning van de 2e
 Terminal pd, 1st	Klemspanning, 1e
 Terminal pd, 2nd	Klemspanning, 2e
-Terminal velocity: weight=upthrust+drag	Eindsnelheid: gewicht=opwaartse kracht+wrijving
+Terminal velocity: weight=upthrust+drag	Eindsnelheid: W=opw. kracht+wrijving
 Terms	Termen
 Terms in k	Termen in k
 Terms in order	Termen op volgorde
@@ -17053,7 +17057,7 @@ Time: how long it moves\n(empty: in terms of t)	Tijd: hoe lang het beweegt\n(lee
 Time: up, s=ut+at²÷2	Tijd: omhoog, s=ut+at²÷2
 Time=volume÷rate	Tijd=volume÷debiet
 Timed from an end: x=A at t=0	Gemeten vanaf een uiterste: x=A bij t=0
-Timed from the middle: x=0 at t=0, going +	Gemeten vanaf het midden: x=0 op t=0, richting +
+Timed from the middle: x=0 at t=0, going +	Vanaf het midden: x=0 op t=0, naar +
 Times	Keer
 Times %s: %s×%s=%s and \xe5\xbe=%s	Keer %s: %s×%s=%s en \xe5\xbe=%s
 Times 1-%s	Keer 1-%s
@@ -18059,6 +18063,7 @@ V(stock)	V(stam)
 V(titrated)	V(getitreerd)
 V(total)	V(totaal)
 V(tube)	V(buis)
+V(under)	V(onder)
 V(used)	V(gebruikt)
 V+ input	Ingang V+
 V+ is equal to V-	V+ is gelijk aan V-
@@ -18280,7 +18285,7 @@ Volume of sample	Volume monster
 Volume of sample used	Gebruikt monstervolume
 Volume of solution	Volume oplossing
 Volume of stock	Volume stamoplossing
-Volume of the object	Volume van het voorwerp
+Volume of the object	Volume voorwerp
 Volume of them all	Volume van alle
 Volume of water	Volume water
 Volume poured in	Ingegoten volume
@@ -18306,6 +18311,7 @@ V⁺ is more than V⁻: the output is at the higher supply	V⁺ is hoger dan V�
 W = the total	W = het totaal
 W is the smaller: W = %s	W is de kleinste: W = %s
 W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W is geheel, dus tel 0.5 op: z = (%s+0.5-%s)÷√%s = %s
+W(under)	W(onder)
 W+ (above)	W+ (erboven)
 W, or number +	W, of aantal +
 W- (below)	W- (eronder)
@@ -19561,6 +19567,7 @@ cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca vraagt een waarde van 1 of 
 cosh²x-sinh²x = 1, so	cosh²x-sinh²x = 1, dus
 cosrule(a, b, C): sides a, b and the angle C between them	cosrule(a, b, C): zijden a, b en de hoek C ertussen
 cosrulea(a, b, c): three sides; the angle opposite c	cosrulea(a, b, c): drie zijden; de hoek tegenover c
+cost	kosten
 cot = cos÷sin, and c÷s = cot θ	cot = cos÷sin, en c÷s = cot θ
 couldn't be deleted	kon niet worden verwijderd
 count	aantal
@@ -19986,7 +19993,7 @@ full (saturated)	vol (verzadigd)
 full volume	volledig volume
 full volume(2)	vol volume(2)
 function	functie
-f² against tension, a string	f² tegen T, snaar
+f² against tension	f² tegen T
 g (done second): like √x	g (als tweede): zoals √x
 g (or acceleration)	g (of versnelling)
 g = ⑥0 (0 on the surface)	g = ⑥0 (0 op het oppervlak)
@@ -20022,6 +20029,7 @@ g=GM/r², V(grav)=-GM/r. r is from the centre	g=GM/r², V(grav)=-GM/r. r is vana
 g=GM/r², V=-GM/r. r is from the centre	g=GM/r², V=-GM/r. r is vanaf het midden
 gain	versterking
 gained	gewonnen
+gap	afstand
 gas after	gas erna
 gave P	gaf P
 generation	generatie
@@ -20436,6 +20444,7 @@ m is negative: check the values	m is negatief: controleer de waarden
 m or its weight: not both	m of het gewicht: niet beide
 m(added)	m(toegevoegd)
 m(alkali)	m(base)
+m(molecule)	m(molecuul)
 m(other)	m(andere)
 m(pure)	m(zuiver)
 m(salt)	m(zout)
@@ -21053,6 +21062,7 @@ paramdiff(x in T, y in T[, at])	paramdiff(x in T, y in T[, bij])
 parea(x in T, y in T, from, to)	parea(x in T, y in T, van, tot)
 part	deel
 part is left	er blijft een deel over
+part under	deel onder
 partial pressures	partiële drukken
 path difference	weglengteverschil
 payment	betaling
@@ -21098,6 +21108,7 @@ pq-s² less than 0, a saddle point	pq-s² kleiner dan 0, een zadelpunt
 pq-s² more than 0, p less than 0: a maximum	pq-s² groter dan 0, p kleiner dan 0: een maximum
 pq-s² more than 0, p more than 0: a minimum	pq-s² groter dan 0, p groter dan 0: een minimum
 pressure	druk
+price	prijs
 prices	prijzen
 prime	priem
 print(f"{x:.2f}") shows x to two decimals	print(f"{x:.2f}") toont x met twee decimalen
@@ -21434,6 +21445,7 @@ steps	stappen
 stiffness	stijfheid
 stiffness λ/l	stijfheid λ/l
 still in the CF (a repeated root): again	nog steeds homogeen (dubbele wortel): nog eens
+stopping	stop
 storage can't be written	kan niet naar het geheugen schrijven
 storage is full	het geheugen is vol
 straight sides	rechte zijden
@@ -21593,7 +21605,7 @@ the first's is less	die van de eerste is kleiner
 the formula in N	de formule in N
 the formula with n=k+1	de formule met n=k+1
 the function is	is de functie
-the furthest from the mean	de verste van het gemiddelde
+the furthest from the mean	verste van gemiddelde
 the geometric model does not fit ___	het meetkundige model past niet bij ___
 the geometric model fits	het meetkundige model past
 the given model does not fit ___	het gegeven model past niet bij ___
@@ -21763,6 +21775,7 @@ thermal	thermisch
 they are never in a straight line	ze liggen nooit op één lijn
 they meet	ze snijden
 they stick together	ze blijven samen
+thinking	reactie
 third	derde
 this OS version are not known	deze OS-versie zijn niet bekend
 this many	zoveel
@@ -21882,6 +21895,7 @@ u: the substitution given,\ne.g. x²+1	u: de gegeven substitutie,\nbijv. x²+1
 u: the substitution, in x,\ne.g. x²+1	u: de substitutie, in x,\nbijv. x²+1
 u\xe5\x25s = ⑥0, sum so far ⑥1	u\xe5\x25s = ⑥0, som tot nu toe ⑥1
 uncertainty	onzekerheid
+uncertainty of c	onzekerheid van c
 uncertainty of image	onzekerheid van het beeld
 uncertainty of size	onzekerheid van de grootte
 undefined	onbep.
@@ -22055,6 +22069,7 @@ work done by a driving force, such as an engine	arbeid van een aandrijfkracht, z
 workers than there are	werkers dan er zijn
 working hours	werkende uren
 worst	uiterste
+worst c	slechtste c
 write %s, %s	schrijf %s, %s
 w²-(sum)w+product = 0	w²-(som)w+product = 0
 w³-(sum)w²+(pairs)w-product = 0	w³-(som)w²+(paren)w-product = 0

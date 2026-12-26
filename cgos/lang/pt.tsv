@@ -559,7 +559,7 @@
 %s is in it, %s is not	%s está incluído, %s não
 %s is in it, %s is not: x can be as near to it as you like, %s ...	%s está incluído, %s não: x pode aproximar-se tanto quanto se queira, %s ...
 %s is in the interval, so it may be right: the interval gives some support for ___.	%s está no intervalo, logo pode estar certo: o intervalo apoia em parte ___.
-%s is in the range %s to %s: the value is accurate	%s está no intervalo de %s a %s: o valor é exato
+%s is in the range %s to %s: the value is accurate	%s está entre %s e %s: o valor é exato
 %s is inside the data (%s to %s): interpolation.	%s está dentro dos dados (%s a %s): interpolação.
 %s is left out: it is furthest from the others	%s fica de fora: é a mais afastada das outras
 %s is left: no value of %s works	Resta %s: nenhum valor de %s serve
@@ -581,7 +581,7 @@
 %s is not equal to %s, so there is no stable solution	%s não é igual a %s, logo não há solução estável
 %s is not even, so the statement is false	%s não é par, logo a afirmação é falsa
 %s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s não está no intervalo (está %s dele), logo o intervalo sugere que %s não está certo: a média parece ser %s.
-%s is not in the range %s to %s	%s não está no intervalo de %s a %s
+%s is not in the range %s to %s	%s não está entre %s e %s
 %s is not less than %s, so the statement is false	%s não é menor do que %s, logo a afirmação é falsa
 %s is not more than %s, so the statement is false	%s não é maior do que %s, logo a afirmação é falsa
 %s is not odd, so the statement is false	%s não é ímpar, logo a afirmação é falsa
@@ -1647,7 +1647,7 @@
 1 SD, bars of 2 SD	1 SD, barras de 2 SD
 1 The higher median (or mean): on average	1 A mediana (ou média) maior: em média
 1 a power law  2 exponential	1 potência  2 exponencial
-1 after: along %s, across %s	1 depois: ao longo %s, transversal %s
+1 after: along %s, across %s	1 depois: long. %s, transv. %s
 1 changed 2 decreased 3 increased	1 diferente 2 menor 3 maior
 1 cm on the map is %s	1 cm no mapa é %s
 1 cm represents	1 cm representa
@@ -1761,7 +1761,7 @@
 2 Same width from each cut: two arcs	2 Mesma abertura de cada corte: dois arcos
 2 The smaller interquartile range (or	2 A amplitude interquartis (ou amplitude)
 2 Two of its angles are equal	2 Dois dos ângulos são iguais
-2 after: along %s-(%s)=%s	2 depois: ao longo %s-(%s)=%s
+2 after: along %s-(%s)=%s	2 depois: long. %s-(%s)=%s
 2 and a total	2 e um total
 2 bits or more	2 bits ou mais
 2 categories or more, a row each	2 categorias ou mais, uma linha cada
@@ -2575,6 +2575,7 @@ A ∪ B (union)	A ∪ B (união)
 A': not A;  P(A	A': não A;  P(A
 A's angle	Ângulo de A
 A's speed, or a letter: U	A velocidade de A, ou uma letra: U
+A(nucleons)	A(nucleões)
 A+B+C counts the overlaps twice, so take them off: %s-%s=%s	A+B+C conta duas vezes as partes comuns, logo tire-as: %s-%s=%s
 A, B and C	A, B e C
 A, B and C are in a line	A, B e C estão alinhados
@@ -2770,7 +2771,7 @@ Across, and up, from the air time	Horizontal e vertical, com o tempo de voo
 Across, no force: %s=%s×u, so u=%s m/s	Na horizontal, sem força: %s=%s×u, logo u=%s m/s
 Across: %s cos %s° = %s m/s all the way	Horizontal: %s cos %s° = %s m/s sempre
 Across: %s m/s all the way (no force)	Horizontal: %s m/s sempre (sem força)
-Across: %s×v₁sin(%s°)+%s×v₂sin(%s°)=%s	Transversal: %s×v₁sin(%s°)+%s×v₂sin(%s°)=%s
+Across: %s×v₁sin(%s°)+%s×v₂sin(%s°)=%s	Transv.: %s×v₁sin(%s°)+%s×v₂sin(%s°)=%s
 Across: F=S	Horizontal: F=S
 Across: F=T sin θ	Horizontal: F=T sin θ
 Across: P = F+S (F acts away from the wall)	Horizontal: P = F+S (F afasta-se da parede)
@@ -3034,7 +3035,7 @@ Along, coming down	Ao longo, a descer
 Along, from the middle	Ao longo, desde o meio
 Along, going up	Ao longo, a subir
 Along, to the top	Ao longo, até ao topo
-Along: %s×v₁cos(%s°)+%s×v₂cos(%s°)=%s	Ao longo: %s×v₁cos(%s°)+%s×v₂cos(%s°)=%s
+Along: %s×v₁cos(%s°)+%s×v₂cos(%s°)=%s	Long.: %s×v₁cos(%s°)+%s×v₂cos(%s°)=%s
 Along: v = u+at = ⑥0 cos %s+g sin %s×t = ⑥1	Ao longo: v = u+at = ⑥0 cos %s+g sin %s×t = ⑥1
 Along: v = u+at = ⑥0 cos %s-g sin %s×t = ⑥1	Ao longo: v = u+at = ⑥0 cos %s-g sin %s×t = ⑥1
 Alpha particle	Partícula alfa
@@ -4564,7 +4565,7 @@ Charge in a Field (list)	Carga num campo
 Charge in e	Carga em e
 Charge in the middle	Carga no centro
 Charge moved	Carga movida
-Charge of each carrier	Carga de cada portador
+Charge of a carrier	Carga de um portador
 Charge of each, in e	Carga de cada um, em e
 Charge of ion, in e	Carga do ião, em e
 Charge on each	Carga de cada um
@@ -7170,9 +7171,9 @@ Flux density at start	Densidade de fluxo inicial
 Flux linkage	Fluxo ligado
 Flux linkage then	Fluxo ligado então
 Focal length	Distância focal
+Focal length 1	Focal 1
+Focal length 2	Focal 2
 Focal length together	Focal do conjunto
-Focal length, lens 1	Focal, lente 1
-Focal length, lens 2	Focal, lente 2
 Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Focos (\xe5\xbeae, 0), diretrizes x = \xe5\xbea÷e
 Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Focos (\xe5\xbeae, 0), diretrizes x = \xe5\xbea÷e, assíntotas y = \xe5\xbe(b÷a)x
 Foci (\xe5\xbe⑥0, 0)	Focos (\xe5\xbe⑥0, 0)
@@ -8341,7 +8342,7 @@ How much more the force at P is\nthan the force where it starts	Quanto maior é 
 How much y changes when x goes up by 1	Quanto muda y quando x aumenta 1
 How often the route is at each node	Quantas vezes o percurso passa em cada nó
 How reliable?	É fiável?
-Hubble constant	Constante de Hubble
+Hubble constant	H₀ de Hubble
 Hubble constant H	Constante de Hubble H
 Hubble constant used: %s	Constante de Hubble usada: %s
 Hubble's Law	Lei de Hubble
@@ -9447,6 +9448,7 @@ Kw of Pure Water	Kw da água pura
 Kw of Pure Water (list)	Kw da água pura
 Kw taken: 1.00×10⁻¹⁴, right at 25 °C	Kw tomada: 1.00×10⁻¹⁴, certa a 25 °C
 Kw=[H⁺][OH⁻]; in pure water [H⁺]=[OH⁻], so Kw=[H⁺]²	Kw=[H⁺][OH⁻]; em água pura [H⁺]=[OH⁻], logo Kw=[H⁺]²
+L(all)	L(total)
 L=%s: the terms decrease to it	L=%s: os termos descem para ele
 L=%s: the terms increase to it	L=%s: os termos sobem para ele
 LAct	LAtiv
@@ -9637,7 +9639,7 @@ Length of the DNA	Comprimento do ADN
 Length of the beam	Comprimento da viga
 Length of the line	Comprimento do segmento
 Length of the prism	Comprimento do prisma
-Length of the pulse	Comprimento do impulso
+Length of the pulse	Extensão do impulso
 Length of the string	Comprimento da corda
 Length of tube	Comprimento do tubo
 Length of wire	Comprimento do fio
@@ -10078,7 +10080,7 @@ Mass and moments, second part	Massa e momentos, segunda parte
 Mass attenuation coeff	Coef. de atenuação mássico
 Mass burned	Massa queimada
 Mass defect	Defeito de massa
-Mass deficit	Defeito de massa
+Mass deficit	Defeito massa
 Mass each second	Massa por segundo
 Mass each second: for a continuous flow	Massa por segundo: para um fluxo contínuo
 Mass heated	Massa aquecida
@@ -10108,14 +10110,14 @@ Mass of O=%s-%s-%s=%s g	Massa de O=%s-%s-%s=%s g
 Mass of P	Massa de P
 Mass of Q	Massa de Q
 Mass of a molecule	Massa de uma molécula
-Mass of a neutron	Massa de um neutrão
+Mass of a neutron	Massa neutrão
 Mass of a nucleon	Massa de um nucleão
-Mass of a proton	Massa de um protão
+Mass of a proton	Massa protão
 Mass of acid	Massa do ácido
 Mass of alkali added	Massa de base adicionada
-Mass of an electron	Massa de um eletrão
+Mass of an electron	Massa eletrão
 Mass of drug	Massa de fármaco
-Mass of each particle	Massa de cada uma
+Mass of each	Massa de cada uma
 Mass of gas	Massa de gás
 Mass of it, if pure	A massa, se pura
 Mass of one	Massa de um
@@ -10137,6 +10139,7 @@ Mass on it	Massa em cima
 Mass or area	Massa ou área
 Mass or charge 1	Massa ou carga 1
 Mass or charge 2	Massa ou carga 2
+Mass per length	Massa por m
 Mass per unit length	Massa por unidade de comp
 Mass that disappears	Massa que desaparece
 Mass that goes down	Massa que desce
@@ -10251,7 +10254,7 @@ Mean of x=%s, mean of y=%s	Média de x=%s, média de y=%s
 Mean of y	Média de y
 Mean power	Potência média
 Mean square of the residuals	Média dos quadrados dos resíduos
-Mean square speed	Rapidez quadrática média
+Mean square speed	v² média
 Mean titre	Volume médio
 Mean to	Média até
 Mean value	Valor médio
@@ -10523,7 +10526,7 @@ Momentum along it	Momento ao longo dela
 Momentum along the line and across it are each conserved	O momento conserva-se ao longo da reta e na transversal
 Momentum along the line of centres	Momento linear na linha dos centros
 Momentum and restitution	Momento linear e restituição
-Momentum before: along %s, across %s kg m s⁻¹	Momento antes: ao longo %s, transversal %s kg m s⁻¹
+Momentum before: along %s, across %s kg m s⁻¹	Momento antes: long. %s, transv. %s kg m s⁻¹
 Momentum is conserved: mA uA+mB uB = mA vA+mB vB	O momento linear conserva-se: mA uA+mB uB = mA vA+mB vB
 Momentum is conserved: no external impulse	O momento linear conserva-se: sem impulso externo
 Momentum, Collisions	Momento, colisões
@@ -12412,6 +12415,7 @@ P(both happen)	P(acontecem os dois)
 P(both the same) = ΣP(X=x)² = ⑥0	P(ambos iguais) = ΣP(X=x)² = ⑥0
 P(both) = ⑥0	P(ambos) = ⑥0
 P(brake)	P(travão)
+P(detector)	P(detetor)
 P(every time)	P(todas as vezes)
 P(exactly one)	P(exatamente um)
 P(exactly one)=3×%s×%s×%s=%s (3 orders)	P(exatamente um)=3×%s×%s×%s=%s (3 ordens)
@@ -18172,6 +18176,7 @@ V(start)	V(início)
 V(stock)	V(mãe)
 V(titrated)	V(titulado)
 V(tube)	V(tubo)
+V(under)	V(imerso)
 V(used)	V(usado)
 V(water)	V(água)
 V+ input	Entrada V+
@@ -18427,6 +18432,7 @@ V⁺ is more than V⁻: the output is at the higher supply	V⁺ é maior do que 
 W = the total	W = o total
 W is the smaller: W = %s	W é a menor: W = %s
 W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W é inteiro, logo some 0.5: z = (%s+0.5-%s)÷√%s = %s
+W(under)	W(imerso)
 W+ (above)	W+ (acima)
 W, or number +	W, ou n.° de +
 W- (below)	W- (abaixo)
@@ -19279,7 +19285,7 @@ acceleration, towards the centre	aceleração, para o centro
 acceleration; 0 at its greatest speed	aceleração; 0 à velocidade máxima
 accept	aceitar
 accepted	aceite
-across %s-(%s)=%s	transversal %s-(%s)=%s
+across %s-(%s)=%s	transv. %s-(%s)=%s
 across to y=x, up or down to y=g(x)	ao lado até y=x, suba ou desça a y=g(x)
 across, so it acts the opposite way	horizontal: atua em sentido oposto
 activities	atividades
@@ -19688,6 +19694,7 @@ cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca pede um valor de 1 ou mais
 cosh²x-sinh²x = 1, so	cosh²x-sinh²x = 1, logo
 cosrule(a, b, C): sides a, b and the angle C between them	cosrule(a, b, C): lados a, b e o ângulo C entre eles
 cosrulea(a, b, c): three sides; the angle opposite c	cosrulea(a, b, c): três lados; o ângulo oposto a c
+cost	custo
 cot = cos÷sin, and c÷s = cot θ	cot = cos÷sin, e c÷s = cot θ
 couldn't be deleted	eliminar o original
 count	quantidade
@@ -20118,7 +20125,7 @@ full (saturated)	cheio (saturado)
 full volume	volume total
 full volume(2)	volume cheio(2)
 function	função
-f² against tension, a string	f² e T, corda
+f² against tension	f² e T
 g (done second): like √x	g (a segunda): como √x
 g (or acceleration)	g (ou aceleração)
 g = ⑥0 (0 on the surface)	g = ⑥0 (0 na superfície)
@@ -20155,6 +20162,7 @@ g=GM/r², V(grav)=-GM/r. r is from the centre	g=GM/r², V(grav)=-GM/r. r mede-se
 g=GM/r², V=-GM/r. r is from the centre	g=GM/r², V=-GM/r. r é desde o centro
 gain	ganho
 gained	ganha
+gap	distância
 gas	gás
 gas after	gás depois
 gave P	deu P
@@ -20327,7 +20335,7 @@ is 0: the resultant is the other one	é 0: a resultante é a outra
 is a whole number: the first is 1	é um inteiro: a primeira é 1
 is below absolute zero (-273 °C)	está abaixo do zero absoluto (-273 °C)
 is column	é a coluna
-is conserved: elastic	conserva-se: elástica
+is conserved: elastic	conservada: elástica
 is different from	é diferente de
 is from 0 to 1	é de 0 a 1
 is from 0 to 1 (15 % is 0.15)	é de 0 a 1 (15 % é 0.15)
@@ -20572,6 +20580,7 @@ m is negative: check the values	m é negativa: verifique os valores
 m or its weight: not both	m ou o seu peso: não ambos
 m(added)	m(adicionada)
 m(alkali)	m(base)
+m(molecule)	m(molécula)
 m(nucleon)	m(nucleão)
 m(other)	m(outro)
 m(pure)	m(puro)
@@ -21204,6 +21213,7 @@ paramdiff(x in T, y in T[, at])	paramdiff(x em T, y em T[, em])
 parea(x in T, y in T, from, to)	parea(x em T, y em T, de, até)
 part	parte
 part is left	sobra uma parte
+part under	parte imersa
 partial pressures	pressões parciais
 path difference	diferença de percurso
 payment	pagamento
@@ -21263,6 +21273,7 @@ pq-s² less than 0, a saddle point	pq-s² menor do que 0, um ponto de sela
 pq-s² more than 0, p less than 0: a maximum	pq-s² maior do que 0, p menor do que 0: um máximo
 pq-s² more than 0, p more than 0: a minimum	pq-s² maior do que 0, p maior do que 0: um mínimo
 pressure	pressão
+price	preço
 prices	preços
 prime	primo
 print(f"{x:.2f}") shows x to two decimals	print(f"{x:.2f}") mostra x com duas casas decimais
@@ -21607,6 +21618,7 @@ steps	passos
 stiffness	rigidez
 stiffness λ/l	rigidez λ/l
 still in the CF (a repeated root): again	ainda na homogénea (raiz dupla): outra vez
+stopping	paragem
 storage can't be written	não é possível escrever na memória
 storage is full	a memória está cheia
 straight sides	lados retos
@@ -21938,6 +21950,7 @@ thermal	térmico
 they are never in a straight line	nunca estão alinhados
 they meet	cruzam-se
 they stick together	ficam unidos
+thinking	reação
 third	terceiro
 this OS version are not known	versão do OS não são conhecidos
 this many	esta quantidade
@@ -22062,6 +22075,7 @@ u: the substitution given,\ne.g. x²+1	u: a substituição dada,\np. ex. x²+1
 u: the substitution, in x,\ne.g. x²+1	u: a substituição, em x,\np. ex. x²+1
 u\xe5\x25s = ⑥0, sum so far ⑥1	u\xe5\x25s = ⑥0, soma até aí ⑥1
 uncertainty	incerteza
+uncertainty of c	incerteza de c
 uncertainty of image	incerteza da imagem
 uncertainty of size	incerteza do tamanho
 undefined	não def.
@@ -22241,6 +22255,7 @@ work done by a driving force, such as an engine	trabalho de uma força motriz, c
 workers than there are	pessoas do que há
 working hours	horas de uso
 worst	extrema
+worst c	pior c
 write %s, %s	escreve %s, %s
 w²-(sum)w+product = 0	w²-(soma)w+produto = 0
 w³-(sum)w²+(pairs)w-product = 0	w³-(soma)w²+(pares)w-produto = 0
