@@ -2461,7 +2461,7 @@ static bool doppler(void)
     return true;
 }
 static sci_field_t const hubb_f[] = {
-    { 'z', "Red shift z" FOR_OCR "Red shift", "z" FOR_OCR D_ la_ "/" la_, NULL, SF_POS | SF_IN }, { 'v', "Speed away", "v", U_V, SF_POS, 2, .lo = 1e3f, .hi = 1e9f }, { 'd', "Distance", "d", U_AS, SF_POS, 5, .lo = 1e16f, .hi = 1e28f }, { 'H', "Hubble constant H" FOR_EO "Hubble constant", "H" FOR_EO "H" s0_, U_HU, SF_DEF | SF_POS, .def = 65, .say = "Hubble constant used: %s", .ph = "(from the question)" }, { 't', "Age of the Universe", "1/H", U_T, SF_POS, 7 }, C_C,
+    { 'z', "Red shift z" FOR_OCR "Red shift", "z" FOR_OCR D_ la_ "/" la_, NULL, SF_POS | SF_IN }, { 'v', "Speed away", "v", U_V, SF_POS, 2, .lo = 1e3f, .hi = 1e9f }, { 'd', "Distance", "d", U_AS, SF_POS, 5, .lo = 1e16f, .hi = 1e28f }, { 'H', "Hubble constant H" FOR_EO "Hubble constant", "H" FOR_EO "H" s0_, U_HU, SF_DEF | SF_POS, .def = 65, .say = "Hubble constant used: %s", .ph = "(from the question)" }, { 't', "Age of the Universe", "1/H" FOR_EO "1/H" s0_, U_T, SF_POS, 7 }, C_C,
 };
 static char const *const hubb_e[] = { "v=z*c", "v=H*d", "t=1/H", 0 };
 static bool hubble(void)
