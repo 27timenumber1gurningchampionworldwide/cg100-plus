@@ -234,7 +234,7 @@ v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
 groupstest 88 88
-v200carettest 327 327
+v200carettest 331 331
 v200caretemutest 14 14
 v200dimtest 1520 1520
 menunumtest 608 608
@@ -278,3 +278,4 @@ v200langtexttest 161 161
 v200onbtest 387 387
 v200pridetest 297 297
 v200subjsearchtest 287 287
+v201homekeystest 25 25
