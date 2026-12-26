@@ -103,4 +103,4 @@ if 'big' in PARTS:
     check('big: 100,000 decimals, and a MemoryError that can be caught', ok, o[-300:])
     ms, ok, o = run('again', 'import numpy as np\nfor i in range(60): b=np.zeros(20000)+i\nif b[7]!=59: 1/0\n')
     check('big: what is no longer used is there again', ok, o[-300:])
-print('v210numpyemu: %d/%d' % (passed, total))
+print('v210numpyemutest: passed %d of %d' % (passed, total))

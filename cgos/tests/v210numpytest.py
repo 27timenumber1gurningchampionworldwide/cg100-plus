@@ -181,5 +181,5 @@ if part('build'):
     check('build: a part of its own', 'CGNUMPY.CGP=numpy' in cm and 'PART_INSIDE numpy=pyplus' in cm and info['CGNUMPY.CGP']['needs'] == ['CGPYTHON.CGP'])
     check('build: no variables that start with a value', not any(int(l.split()[1]) for f in glob.glob(O + 'objpy129/numpy_*.o') for l in subprocess.run(['size', '-A', f], capture_output=True, text=True).stdout.split('\n') if re.match(r'\.data\s', l)))
     check('build: no * in a printf', not re.search(r'"[^"\n]*%[-0-9]*\.?\*[^"\n]*"', ''.join(open(f).read() for f in glob.glob('../numpy/*.c'))))
-print('v210numpy: %d/%d' % (passed, total))
+print('v210numpytest: passed %d of %d' % (passed, total))
 sys.exit(passed != total)
