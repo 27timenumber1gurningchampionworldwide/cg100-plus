@@ -155,6 +155,9 @@ enum {
     /* V200ONEASK: 1: "What do you study?" is answered, in the installer (CGSUBJ.TXT) or here: the welcome tour doesn't ask it again. Not a row. Appended:
        older files load as 0, not answered */
     SI_SUBJASKED,
+    /* V200MENUNUM: System > CG100+ > Menu Numbers (0 Off, the default; 1 On): the numbers beside the rows of the full-screen menus (os.h,
+       menu_nums); Casio's Show Option Numbers is for its pop-up lists alone. + on only. Appended: older files load as Off */
+    SI_MENUNUM,
     SI_COUNT
 };
 
@@ -241,7 +244,7 @@ void settings_run_at(uint8_t const *items, int n, int sel, void (*draw_behind)(v
    app's Settings list with the row lit, or the System page with its row lit) and returns true
    when it was left with HOME */
 enum { SP_BACKLIGHT, SP_POWER, SP_BATTERY, SP_CSV, SP_CAPTURE, SP_LANGUAGE, SP_COUNTRY, SP_USER, SP_RESET, SP_CG, SP_DISPLAY,
-       SP_VERSION, SP_THEME, SP_CURSOR, SP_OFF, SP_CALC };    /* SP_CALC: no page of System's: Calculate's Settings, on a row of CG100+'s */
+       SP_TEST, SP_VERSION, SP_THEME, SP_CURSOR, SP_OFF, SP_CALC };    /* SP_CALC: no page of System's: Calculate's Settings, on a row of CG100+'s */
 #define CG_FULL 254          /* Display Settings' Full Screen row (not in set_v: os_full_screen) */
 #define CG_TOUR 253          /* V200UX: CG100+'s Welcome Tour and CG100+ Help rows */
 #define CG_HELP 252

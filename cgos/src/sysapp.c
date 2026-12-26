@@ -29,6 +29,7 @@
 #include "help.h"
 #include "menuanim.h"
 #include "offstyle.h"
+#include "selftest.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -809,10 +810,11 @@ static os_next_t version_page(void)
             /* V1GIAC: the licence's notice (GPL-3 section 5(d)) as one more Tools item, with the extras only
                (Casio's own list stays one item). V101TLB: in both builds (CG100+ is GPL-3 without giac too),
                a page of its own with where the source is */
-            static popitem_t const t[4] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "Supporters", NULL, 0 }, { "Exact Maths", NULL, 0 } };
-            int p = sys_list("Tools", t, os_extras ? 4 : 1, draw_version);
+            static popitem_t const t[5] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "Supporters", NULL, 0 }, { "Exact Maths", NULL, 0 }, { "Self-test", NULL, 0 } };
+            int p = sys_list("Tools", t, !os_extras ? 1 : PART_THERE(test) ? 5 : 4, draw_version);
             if(p == 0) link_update(draw_version);       /* V200CABLE: Casio's own, as Link's */
             else if(p == 3) { if(exact_page() == GO_HOME) return GO_HOME; }
+            else if(p == 4) { if(st_page()) return GO_HOME; }       /* V200SELFTEST */
             else if(p > 0) {
                 sup_top = 0;
                 if(text_page(p == 1 ? draw_licence : draw_supporters) == GO_HOME) return GO_HOME;
@@ -1142,6 +1144,7 @@ static cgrow_t const cg_all[] = {
     { "My Subjects", PG_CG, CK_PAGE, SI_SUBJ },                 /* V200SUBJ (subject.c) */
     { "Question on HOME", PG_CG, CK_TOG, SI_HOMEQ },            /* V102; here since V200UX (Sayer, 25 Dec) */
     { "Key Repeat", PG_CG, CK_TOG, SI_KEYREP },                 /* V200CATBACK (keywait.c) */
+    { "Menu Numbers", PG_CG, CK_TOG, SI_MENUNUM },              /* V200MENUNUM (popup.c, menu_number) */
     { "Welcome Tour", PG_CG, CK_PAGE, CG_TOUR },                /* V200UX: they were found by search, or a key, alone */
     { "CG100+ Help", PG_CG, CK_PAGE, CG_HELP },
     { "Level", PG_CG, CK_LIST, SI_LEVEL },
@@ -1328,7 +1331,9 @@ static void cg_scroll(void)
     int want = cg_sel;
     while(want > 0 && !cg_lit(want - 1)) want--;
     if(want < cg_top) cg_top = want;
-    if(cg_sel >= cg_top + VIS) cg_top = cg_sel - VIS + 1;
+    int end = cg_sel;                       /* (and what Advanced adds, a line that can't be lit, under it) */
+    while(end < cg_n - 1 && !cg_lit(end + 1)) end++;
+    if(end >= cg_top + VIS) cg_top = end - VIS + 1;
     if(cg_top > cg_n - VIS) cg_top = cg_n > VIS ? cg_n - VIS : 0;
     if(cg_top < 0) cg_top = 0;
     if(cg_sel < cg_top) cg_top = cg_sel;
@@ -1497,6 +1502,7 @@ os_next_t sys_open(int page, int row)
     case SP_COUNTRY:   return one_value_page(draw_country, "Country:", country_names, CTRY_COUNT, cur_country, pick_country);
     case SP_USER:      return user_page();
     case SP_RESET:     return reset_page();
+    case SP_TEST:      return st_page() ? GO_HOME : GO_QUIT;       /* V200SELFTEST */
     case SP_CG:        if(row == SI_SUBJ) return subject_page() ? GO_HOME : GO_QUIT;
                        return cg_page(PG_CG, row);
     }
