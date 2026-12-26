@@ -550,6 +550,7 @@
 %s is %s the interval	%s est %s l'intervalle
 %s is %s times as long as %s	%s est %s fois plus long que %s
 %s is %s when	%s est %s quand
+%s is Prime	%s est premier
 %s is a diameter	%s est un diamètre
 %s is a diameter of circle ABC	%s est un diamètre du cercle ABC
 %s is a whole number	%s est un entier
@@ -959,6 +960,7 @@
 (a) At rest: a=0	(a) Au repos : a=0
 (a+bx)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx)④n③ avec a = ⑥0, b = ⑥1, n = ⑥2
 (a+bx④%d③)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx④%d③)④n③ avec a = ⑥0, b = ⑥1, n = ⑥2
+(a-b)(a+b) is a²-b², because the middle terms ab and -ab cancel	(a-b)(a+b) vaut a²-b², car les termes ab et -ab s'annulent
 (about a standard deviation or more)	(environ un écart-type ou plus)
 (above the launch)	(au-dessus du départ)
 (added up)	(additionnés)
@@ -1464,6 +1466,8 @@
 (x plus a number: to the left)	(x plus un nombre : vers la gauche)
 (x typed on the right is read as t)	(x tapé à droite est lu comme t)
 (x*y)*z = x*(y*z) for every three: associative	(x*y)*z = x*(y*z) pour tout triplet : associatif
+(x+h)² is x²+2hx+h². So h is half the number in front of x, and h² has to be taken away again	(x+h)² vaut x²+2hx+h². Donc h est la moitié du nombre devant x, et il faut retrancher h²
+(x+p)(x+q) is x²+(p+q)x+pq. So p and q add to the middle number and multiply to the last one	(x+p)(x+q) vaut x²+(p+q)x+pq. La somme de p et q est le nombre du milieu, leur produit le dernier
 (x,y) or (x,y,z) of the mass, or\nof its centre or flat end	(x,y) ou (x,y,z) de la masse, ou de\nson centre ou de son bout plat
 (x,y)*(u,v) = (x+u, y+v), each place with its own mod	(x,y)*(u,v) = (x+u, y+v), chaque place avec son propre mod
 (x-axis)	(axe des x)
@@ -2116,6 +2120,7 @@ A diverging lens (-): the image is at the eye's far point	Lentille divergente (-
 A does not fit in Bits	A ne tient pas dans Bits
 A drop that rises needs the viscosity too	Une goutte qui monte demande aussi la viscosité
 A drum is charged; a laser discharges it where the image goes; toner sticks there; it rolls onto charged paper; heat and pressure fuse it	Un tambour est chargé ; un laser le décharge là où va l'image ; le toner s'y colle ; il roule sur du papier chargé ; chaleur et pression le fixent
+A factor divides exactly, with nothing left over. The other bracket is what the division gives	Un facteur divise exactement, sans reste. L'autre parenthèse est le quotient
 A fall is 100 % at most	Une baisse est de 100 % au plus
 A fall is less than 100 %	Une baisse est de moins de 100 %
 A fall: OK on Increase makes it Decrease	Une chute : OK sur Hausse la change en Baisse
@@ -2141,6 +2146,8 @@ A frequency is missing: leave it empty and type the mean	Un effectif manque : la
 A frequency needs its value	Un effectif a besoin de sa valeur
 A frustum is a large cone or pyramid with a small one taken off its top	Un tronc est un grand cône ou une grande pyramide dont on a ôté le petit du haut
 A full-duplex connection between browser and server that stays open: both can send at any time	Une connexion full-duplex entre navigateur et serveur qui reste ouverte : les deux peuvent envoyer à tout moment
+A function inside another one. Differentiate the outside with the inside as u, then multiply by the change of u	Une fonction dans une autre. On dérive l'extérieur avec l'intérieur noté u, puis on multiplie par la dérivée de u
+A function whose derivative is what is under the integral sign. +c is left out: it would cancel	Une fonction dont la dérivée est ce qu'on intègre. On omet +c : il s'annulerait
 A gap apart	À un écart donné
 A genotype that dies before birth: Offspring that live	Un génotype qui meurt avant la naissance : Descendants qui vivent
 A given B: P(A	A sachant B : P(A
@@ -2174,6 +2181,10 @@ A key is empty	Une clé est vide
 A language is regular if a regular expression, or a finite state machine, describes it	Un langage est rationnel (régulier) si une expression régulière, ou un automate fini, le décrit
 A larger p needs fewer tries: P(X≤%s)	Un p plus grand demande moins d'essais : P(X≤%s)
 A larger sample (or a lower level) makes the interval narrower	Un échantillon plus grand (ou un niveau plus bas) rend l'intervalle plus étroit
+A law of logs: ln(a^n) is n ln(a). The power counts how many times ln(a) is added	Propriété des logs : ln(a^n) vaut n ln(a). L'exposant dit combien de fois on ajoute ln(a)
+A law of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply	Propriété des logs : log(a)+log(b) vaut log(ab), car on ajoute les exposants en multipliant
+A law of logs: log(a)-log(b) is log(a/b), because powers of the base are subtracted when you divide	Propriété des logs : log(a)-log(b) vaut log(a/b), car on soustrait les exposants en divisant
+A law of logs: log(a^n) is n log(a)	Propriété des logs : log(a^n) vaut n log(a)
 A length	Une longueur
 A length can't be negative: that x is dropped	Une longueur ne peut être négative : ce x est écarté
 A length has two readings, one at each end	Une longueur a deux lectures, une à chaque bout
@@ -2184,6 +2195,7 @@ A length: above 0	Une longueur : plus de 0
 A less than B+C	A inférieur à B+C
 A less than the others: D<0	A moins que les autres : D<0
 A letter as well as z: type the known root	Une autre lettre que z : tapez la racine connue
+A letter can be replaced by anything that is equal to it	On peut remplacer une lettre par tout ce qui lui est égal
 A letter in it: fill in Its greatest is	Une lettre dedans : remplissez Son maximum est
 A letter in the rule	Une lettre dans la règle
 A letter is there twice	Une lettre y est deux fois
@@ -2201,6 +2213,8 @@ A list is stored in a list	Une liste se stocke dans une liste
 A list's length is a whole number	La longueur d'une liste est un entier
 A load in kg is its mass	Une charge en kg est sa masse
 A log is irrational	Log irrationnel
+A log or a square root of a negative is no real number. So this value can't be put in the equation you started with	Le log ou la racine d'un négatif n'est pas réel. Cette valeur ne peut pas aller dans l'équation de départ
+A log says which power of the base gives the number. So the number is the base to that power	Un log dit quel exposant de la base donne le nombre. Le nombre est donc la base à cet exposant
 A loop: end at the first point again	Une boucle : finissez de nouveau au premier point
 A loop: the way back is taken off	Une boucle : le retour est retiré
 A lower level (1%) makes this mistake less likely, but it is harder to find a real effect	Un seuil plus bas (1%) rend cette erreur moins probable, mais un effet réel est plus dur à trouver
@@ -2212,6 +2226,7 @@ A mass must be more than 0	Une masse doit dépasser 0
 A mass or an abundance can be the unknown when Ar is given	Une masse ou une abondance peut être l'inconnue quand Ar est donné
 A mass; a radius; radius,height;\nor corners (0,0),(4,0),(4,3)	Une masse ; un rayon ; rayon,hauteur ;\nou des sommets (0,0),(4,0),(4,3)
 A matrix ends with ]]	Une matrice finit par ]]
+A matrix has an inverse exactly when its determinant is not 0, because the inverse is divided by it	Une matrice a une inverse seulement si son déterminant n'est pas 0, car l'inverse est divisée par lui
 A matrix is stored in Mat or Vct	Une matrice se stocke dans Mat ou Vct
 A matrix is written [[1,2][3,4]]	Une matrice s'écrit [[1,2][3,4]]
 A matrix or vector cannot be used here	Une matrice ou un vecteur est interdit ici
@@ -2242,6 +2257,7 @@ A number compared with text	Un nombre comparé à du texte
 A number ending in 0, 2, 4, 6 or 8 is a multiple of 2, one ending in 5 is a multiple of 5	Un nombre finissant par 0, 2, 4, 6 ou 8 est multiple de 2, un finissant par 5 est multiple de 5
 A number has two decimal points	Un nombre a deux points décimaux
 A number here has over 2700 digits	Un nombre a ici plus de 2700 chiffres
+A number in front can be kept outside while you work on the rest. It multiplies the result at the end	Un nombre devant peut rester dehors pendant qu'on traite le reste. Il multiplie le résultat à la fin
 A number is prime	Nombre premier
 A number is pushed; an operator pops two (the second popped goes first) and pushes the result	Un nombre est empilé ; un opérateur en dépile deux (le second dépilé va en premier) et empile le résultat
 A number more than 0	Un nombre supérieur à 0
@@ -2298,9 +2314,11 @@ A point or vector as (4,1,0)	Un point ou vecteur : (4,1,0)
 A point to hit or pass over:\nhow far across, how high	Un point à toucher ou à survoler : à\nquelle distance, à quelle hauteur
 A point with a much bigger residual than the others may be an outlier	Un point dont le résidu est bien plus grand que les autres peut être une valeur aberrante
 A point: like (1,2) or i+2j	Un point : comme (1,2) ou i+2j
+A positive number has two square roots, because (-3)² and 3² are both 9. So there are two answers	Un nombre positif a deux racines carrées, car (-3)² et 3² valent 9. Il y a donc deux solutions
 A power 0 is 1: e⁰=1	Une puissance 0 vaut 1 : e⁰=1
 A power comes in front	Un exposant passe devant
 A power is always above 0: no value	Une puissance est toujours positive : aucune valeur
+A power means the bracket times itself that many times	Une puissance est la parenthèse multipliée autant de fois par elle-même
 A power of %d is even, so these are odd; they are 2 apart: consecutive odd numbers	Une puissance de %d est paire, donc ceux-ci sont impairs ; ils diffèrent de 2 : des impairs consécutifs
 A power of M	Une puissance de M
 A power of a power: multiply the powers (not the power of the power)	Une puissance d'une puissance : multipliez les puissances (pas la puissance de la puissance)
@@ -2350,10 +2368,12 @@ A respirometer with KOH: the oxygen taken in	Un respiromètre avec KOH : l'oxyg�
 A right angle: a semicircle on AB	Un angle droit : un demi-cercle sur AB
 A root in between	Une racine entre les deux
 A root in front of x, and too high a power	Une racine devant x, et une puissance trop haute
+A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all	Une racine est un exposant fractionnaire et 1/x est x puissance -1. Une seule règle suffit alors
 A root of a negative, a division by 0, or too big	Une racine d'un négatif, une division par 0, ou trop grand
 A rough table: the coefficient\nof friction	Une table rugueuse : le coefficient de\nfrottement
 A router joins networks: it reads the destination IP address, sends the packet on by the best way now and keeps its routing table up to date. A gateway joins networks that use different protocols and converts between them	Un routeur relie des réseaux : il lit l'adresse IP de destination, envoie le paquet par le meilleur chemin du moment et tient à jour sa table de routage. Une passerelle relie des réseaux aux protocoles différents et convertit entre eux
 A row adds up to 0	La somme d'une ligne est 0
+A row can be divided by a number (not 0), like an equation. It makes the first number of the row 1	Une ligne peut être divisée par un nombre (non nul), comme une équation. Son premier nombre devient 1
 A row for each angle: 2x+15 is 2 and 15	Une ligne par angle : 2x+15, c'est 2 et 15
 A row for each angle: 2x+15 is 2 and 15; a plain 70 is only a Number; an angle you want is 1 in Number of x	Une ligne par angle : 2x+15, c'est 2 et 15 ; un simple 70 n'est qu'un Nombre ; un angle cherché, c'est 1 dans Nombre de x
 A row for each category	Une ligne par catégorie
@@ -2418,11 +2438,14 @@ A spanning tree has n - 1 = %d edges	Un arbre couvrant a n - 1 = %d arêtes
 A speed is not negative	Une vitesse n'est pas négative
 A sphere at rest after: w=0 (it has no direction then)	Une sphère au repos après : w=0 (elle n'a alors pas de direction)
 A spring can also be compressed	Un ressort peut aussi être comprimé
+A square is 0 only when what is squared is 0. The answer counts as a repeated root	Un carré vaut 0 seulement si ce qui est au carré vaut 0. C'est une racine double
 A square is 0 or more, so this is at least %s: always positive	Un carré vaut 0 ou plus, donc ceci vaut au moins %s : toujours positif
+A square is never below 0. The curve turns where the square is 0, and the number outside is its height there	Un carré n'est jamais négatif. L'extremum est là où il vaut 0, et le nombre dehors est sa hauteur
 A square is never negative, so this is at least %s, which is %s 0	Un carré n'est jamais négatif, donc c'est au moins %s, qui est %s 0
 A square is never negative: (expression)² goes from 0 (expression 0) to %s (expression %s or −%s)	Un carré n'est jamais négatif : (expression)² va de 0 (expression 0) à %s (expression %s ou −%s)
 A square is never negative: no solutions	Un carré n'est jamais négatif : pas de solution
 A square matrix, 2x2 to 4x4	Une matrice carrée, 2x2 à 4x4
+A square means the bracket times itself. (a+b)² is not a²+b²: the middle terms are needed	Le carré est la parenthèse fois elle-même. (a+b)² n'est pas a²+b² : il faut les termes du milieu
 A square number	Un carré parfait
 A square root is not negative	Une racine carrée n'est pas négative
 A square root of a negative there	Racine carrée d'un négatif à cet endroit
@@ -2449,6 +2472,7 @@ A subgroup of prime order is cyclic (any element but the identity has that order
 A subroutine that calls itself, with a base case that stops it. Too deep: stack overflow	Un sous-programme qui s'appelle lui-même, avec un cas de base qui l'arrête. Trop profond : dépassement de pile
 A suitable x	Un x adapté
 A sum less the sum before is one term	Une somme moins la précédente donne un terme
+A sum written as a product, with the same value for every x. Multiply the brackets out to check it	Une somme écrite en produit, de même valeur pour tout x. Développez pour vérifier
 A tangent meets it once: the discriminant is 0	Une tangente la touche une fois : le discriminant vaut 0
 A tangent: its rise is the change, its run the time	Une tangente : sa montée est la variation, sa largeur le temps
 A tank deeper than %s never becomes full	Un réservoir plus profond que %s ne se remplit jamais
@@ -2739,10 +2763,13 @@ Actual size	Taille réelle
 Acute (under 90°)	Aigu (moins de 90°)
 Acute angle	Angle aigu
 Acute: ⑥0. Obtuse: ⑥1	Aigu : ⑥0. Obtus : ⑥1
+Add %d to both sides: ⑥0 = ⑥1+%d	Ajouter %d aux deux membres : ⑥0 = ⑥1+%d
 Add %s to both sides:	Ajouter %s aux deux membres :
+Add %s to both sides: %s	Ajouter %s aux deux membres : %s
 Add %s to x and take %s from y as often as needed: x = %s, y = %s	Ajouter %s à x et enlever %s à y autant de fois qu'il faut : x = %s, y = %s
 Add (T cancels)	Ajouter (T s'élimine)
 Add 1	Ajouter 1
+Add 1 to the power, divide by the new power	Ajouter 1 à l'exposant, diviser par le nouvel exposant
 Add = and the other side	Ajoutez = et l'autre membre
 Add P(X=x) for the values of x asked	Ajouter P(X=x) pour les x demandés
 Add a contact first	Ajoutez d'abord un contact
@@ -2782,6 +2809,7 @@ Added from: nth term	Ajouté depuis : n-ième terme
 Added one in it	L'ajout dedans
 Added to a binary search tree: from the root, left if smaller, right if not, until there is a gap	Ajoutés à un arbre binaire de recherche : depuis la racine, à gauche si plus petit, sinon à droite, jusqu'à une place libre
 Added together	Ajoutées ensemble
+Added up for every r, everything between the first and the last cancels	En additionnant pour chaque r, tout s'annule entre le premier et le dernier
 Added, with the sample	L'ajout, avec l'échantillon
 Adders, Flip-Flop	Additionneurs
 Adders, Flip-Flop, Laws	Additionneurs, bascule, lois
@@ -2922,6 +2950,7 @@ All the values are equal	Toutes les valeurs sont égales
 All the way round	Tout le tour
 All three	Les trois
 All three numbers (0 if there are none)	Les trois nombres (0 s'il n'y en a pas)
+All three parts are divided by the same positive number, so their order stays the same	Les trois membres sont divisés par le même nombre positif, donc leur ordre ne change pas
 All three sides different lengths	Les trois côtés de longueurs différentes
 All three sides the same length	Les trois côtés de même longueur
 All three were counted	Les trois ont été comptés
@@ -3069,6 +3098,8 @@ An equation in x and y with\nsquares, or xy	Une équation en x et y avec\ndes ca
 An equation in x and y:\nimplicit() differentiates it	Une équation en x et y :\nimplicit() la dérive
 An equation needs an = sign	Une équation a besoin d'un signe =
 An equation row cannot be used as a function	Une ligne d'équation ne peut pas servir de fonction
+An equation stays true when you do the same to both sides. Adding this cancels what was taken away	Une équation reste vraie si on fait pareil des deux côtés. Ajouter ceci annule ce qui était retranché
+An equation stays true when you do the same to both sides. Taking this away leaves the letter with less around it	Une équation reste vraie si on fait pareil des deux côtés. Enlever ceci laisse la lettre avec moins autour
 An equation, with	Une équation, avec
 An equation: with = in it	Une équation : avec = dedans
 An equation: |Z|=2, Y=x, x=1	Une équation : |Z|=2, Y=x, x=1
@@ -4027,8 +4058,12 @@ Both distances and bearings (north is 0)	Les deux distances et relèvements (le 
 Both distances from the origin, to the middle of the spot	Les deux distances depuis l'origine, jusqu'au milieu de la tache
 Both empty: the general\nsolution, with A and B	Les deux vides : la solution\ngénérale, avec A et B
 Both empty: the general\nsolution, with a constant	Les deux vides : la solution\ngénérale, avec une constante
+Both equations are true at the same time, so what one says about a letter can be used in the other	Les deux équations sont vraies ensemble, donc ce que l'une dit d'une lettre sert dans l'autre
+Both equations are true at the same time. So the value found in one can be used in the other	Les deux équations sont vraies en même temps. La valeur trouvée dans l'une sert donc dans l'autre
+Both factors change with x. So: u times the change of v, plus v times the change of u	Les deux facteurs varient avec x. Donc u fois la dérivée de v, plus v fois la dérivée de u
 Both first terms, or neither	Les deux premiers termes, ou aucun
 Both forms and E of each half-cell	Les deux formes et E de chaque demi-pile
+Both forms have the same value for every x. This one is easier to work with	Les deux formes ont la même valeur pour tout x. Celle-ci est plus commode
 Both go through %s, so %s, %s and %s are on a straight line	Les deux passent par %s, donc %s, %s et %s sont alignés
 Both have the same radius	Les deux ont le même rayon
 Both have the same sign: this shows nothing	Les deux ont le même signe : cela ne montre rien
@@ -4046,6 +4081,9 @@ Both radii	Deux rayons
 Both roots: %s changes sign for %s≤T≤%s	Les deux racines : %s change de signe pour %s≤T≤%s
 Both sides add up to the same	Les deux côtés ont la même somme
 Both sides are	Les deux membres valent
+Both sides are divided by the same positive number, so the smaller side stays the smaller one	On divise les deux membres par le même nombre positif, donc le plus petit reste le plus petit
+Both sides are multiplied by the bottom, which is not 0. So they stay equal	On multiplie les deux membres par le dénominateur, non nul. Ils restent donc égaux
+Both sides are multiplied by the whole bottom. In each part its own bracket cancels	On multiplie les deux membres par tout le dénominateur. Chaque partie se simplifie par sa parenthèse
 Both sides are the same: true for every %s	Les deux membres sont égaux : vrai pour tout %s
 Both start values, or neither	Les deux valeurs initiales, ou aucune
 Both strings are taut when S > 0	Les deux fils sont tendus quand S > 0
@@ -4314,6 +4352,7 @@ Can't work this one out	Impossible à calculer
 Can't work this one out:\nthe letter comes in squared	Impossible à calculer :\nla lettre apparaît au carré
 Can't work this out exactly	Impossible à calculer exactement
 Cancel %s:	Simplifier par %s :
+Cancel %s: %s	Simplifier par %s : %s
 Cancel: dy/dx	Simplifier : dy/dx
 Cannot Reach Form	Forme non atteinte
 Cannot make x the subject	Impossible d'isoler x
@@ -4424,6 +4463,7 @@ Change the Subject	Isoler une variable
 Change the Subject (list)	Isoler
 Change the Subject may rearrange it	Isoler une variable peut la réarranger
 Change the formula so that there is no such subtraction, or keep more figures	Transformez la formule pour éviter cette soustraction, ou gardez plus de chiffres
+Change the signs in a chessboard pattern	Changer les signes en damier
 Change to Radian	Passer en radians
 Change to base	Passer en base
 Change what you like, now or in System	Changez-les ici ou dans Paramètres
@@ -4714,6 +4754,7 @@ Coins: price each is the coin, 0.02 for 2p	Pièces : le prix unitaire est la pi�
 Col max	Max col.
 Cold temperature TC	Température froide TC
 Collect	Regrouper
+Collect like terms	Regrouper les termes semblables
 Collect the logs	Regrouper les logs
 Collect the x terms	Regrouper les termes en x
 Collect ⑥0: ⑥0×(⑥1) = ⑥2	Regrouper ⑥0 : ⑥0×(⑥1) = ⑥2
@@ -5068,6 +5109,7 @@ Critical when	Critique quand
 Critical when ⑥0 = ⑥1	Critique quand ⑥0 = ⑥1
 Critically damped	Amortissement critique
 Cross	Croix
+Cross out the row and column of a number. The determinant of what is left is its minor	Barrez la ligne et la colonne d'un nombre. Le déterminant de ce qui reste est son mineur
 Cross-multiply: %s=%s	Produit en croix : %s=%s
 Cross-section area	Aire de la section
 CrossP needs vectors of 2 or 3 elements	CrossP demande des vecteurs à 2 ou 3 composantes
@@ -5363,6 +5405,7 @@ Different Values	Valeurs différentes
 Different gametes	Gamètes différents
 Different ones, a of n are A: P(all A)	Sans remise, a sur n sont A : P(tous A)
 Different photons	Photons différents
+Different positive numbers have different logs. So if the logs are equal, the numbers are equal	Des nombres positifs différents ont des logs différents. Si les logs sont égaux, les nombres aussi
 Different things	Objets différents
 Different whole numbers	Entiers différents
 Different y values: they do not meet there	Des y différents : elles ne s'y coupent pas
@@ -5385,6 +5428,8 @@ Differentiate the top and the bottom, each on its own	Dériver le haut et le bas
 Differentiate twice (the first extension is constant)	Dériver deux fois (le premier allongement est constant)
 Differentiate x and y	Dériver x et y
 Differentiate y	Dériver y
+Differentiating a sum is done term by term, and integrating undoes it. So each term can be done on its own	On dérive une somme terme à terme, et l'intégration est l'inverse. Chaque terme se fait donc seul
+Differentiating would multiply by this number, so integrating divides by it	Dériver multiplierait par ce nombre, donc intégrer divise par lui
 Diffraction Grating	Réseau de diffraction
 Diffraction needs a wavelength near the size of the gap. An atom is about 0.1 nm wide, 1×10⁻¹⁰ m	La diffraction demande une longueur d'onde proche de la taille de l'ouverture. Un atome mesure environ 0.1 nm, 1×10⁻¹⁰ m
 Digital Sampling	Échantillonnage numérique
@@ -5506,9 +5551,15 @@ Divide By	Diviser par
 Divide all three by their common factor %s: %s \xe6\xb2 %s (mod %s)	Diviser les trois par leur facteur commun %s : %s \xe6\xb2 %s (mod %s)
 Divide all three parts	Diviser les trois membres
 Divide all three, the signs turn round	Diviser les trois : les signes changent de sens
+Divide both sides by %d: ⑥0 = ①⑥1+%d②%d③	Diviser les deux membres par %d : ⑥0 = ①⑥1+%d②%d③
+Divide both sides by %d: ⑥0 = ①⑥1-%d②%d③	Diviser les deux membres par %d : ⑥0 = ①⑥1-%d②%d③
+Divide both sides by %d: ⑥0 = ①⑥1②%d③	Diviser les deux membres par %d : ⑥0 = ①⑥1②%d③
 Divide both sides by %s:	Diviser les deux membres par %s :
+Divide both sides by %s: %s	Diviser les deux membres par %s : %s
+Divide both sides by ⑥0: ⑥1 = ⑥2	Diviser les deux membres par ⑥0 : ⑥1 = ⑥2
 Divide by	Diviser par
 Divide by %s and look at the remainder	Diviser par %s et regarder le reste
+Divide by %s, so the sign turns round: %s	Diviser par %s, donc le signe se retourne : %s
 Divide by %s:	Diviser par %s :
 Divide by %s: %s=0	Diviser par %s : %s=0
 Divide by %s: a minus turns the sign round	Diviser par %s : un moins retourne le signe
@@ -5520,11 +5571,13 @@ Divide by b-a	Diviser par b-a
 Divide by b-a, then the root	Diviser par b-a, puis la racine
 Divide by cos	Diviser par cos
 Divide by h	Diviser par h
+Divide by it	Diviser par lui
 Divide by it: ⑥0 = (⑥1)(⑥2)	Diviser par lui : ⑥0 = (⑥1)(⑥2)
 Divide by sin(⑥0) and ⑥1	Diviser par sin(⑥0) et ⑥1
 Divide by the factor	Diviser par le facteur
 Divide by the integrating factor	Diviser par le facteur intégrant
 Divide by the mass	Diviser par la masse
+Divide by the smallest prime that goes in, again and again. The primes you divided by are the factors	Divisez encore et encore par le plus petit nombre premier possible. Ces nombres sont les facteurs
 Divide by the smallest, %s: %s	Diviser par le plus petit, %s : %s
 Divide by the total: %s÷%s=%s	Diviser par le total : %s÷%s=%s
 Divide by what is in front of it	Diviser par ce qui est devant
@@ -5549,7 +5602,10 @@ Divided by	Divisé par
 Divided by 0	Divisé par 0
 Divided by n	Divisé par n
 Divides by 2^%d, rounding down: %s ÷ %s = %s	Divise par 2^%d, arrondi vers le bas : %s ÷ %s = %s
+Dividing both sides by the same number (not 0) keeps them equal. It undoes the multiplying	Diviser les deux membres par le même nombre (non nul) les laisse égaux. Cela défait la multiplication
 Dividing by a fraction: turn it upside down and multiply	Diviser par une fraction : la renverser et multiplier
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So both signs turn round	Diviser par un nombre négatif change l'ordre : 2 < 3, mais -2 > -3. Les deux signes se retournent
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So the sign has to turn round	Diviser par un nombre négatif change l'ordre : 2 < 3, mais -2 > -3. Le signe doit donc se retourner
 Dividing by a number that was rounded down gives more	Diviser par un nombre arrondi au-dessous donne plus
 Divisibility Tests	Divisibilité
 Divisible by	Divisible par
@@ -5728,6 +5784,8 @@ Each location holds %d bits	Chaque case contient %d bits
 Each must be like 2x+3Y	Chacune doit être comme 2x+3Y
 Each must be more than 0	Chacune doit dépasser 0
 Each must be more than the background	Chacun doit dépasser le bruit de fond
+Each number of the top row times the determinant left without its row and column, with signs + - +	Chaque nombre de la première ligne fois le déterminant restant sans sa ligne ni sa colonne, signes + - +
+Each number's minor (cross out its row and column)	Mineur de chaque nombre (barrer sa ligne et sa colonne)
 Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Chacun de 1, 2, ..., ⑥0 a la probabilité ①1②⑥0③
 Each one	Chacun
 Each one changes by its number×x	Chacun varie de son nombre×x
@@ -5737,6 +5795,7 @@ Each one produces	Chacun produit
 Each one, with x	Chacun, avec x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Chaque paquet a adresse source et destination, numéro de séquence, somme de contrôle, durée de vie. Le récepteur les vérifie et les remet en ordre, redemande ceux qui sont perdus
 Each pair fits: choose the one the question allows	Chaque paire convient : choisissez celle que l'énoncé permet
+Each pair has a common factor. The bracket left over is the same both times, so it can be taken out too	Chaque paire a un facteur commun. La parenthèse restante est la même, donc elle se met aussi en facteur
 Each pair is counted twice: ①%s②2②=%s	Chaque paire est comptée deux fois : ①%s②2②=%s
 Each part can be drawn so	Chaque partie peut se dessiner ainsi
 Each part is a particle at its own centre of mass	Chaque partie est un point matériel en son centre de masse
@@ -5778,14 +5837,17 @@ Each step: new x = x - f(x)/f'(x)	Chaque étape : nouveau x = x - f(x)/f'(x)
 Each string's angle	L'angle de chaque fil
 Each string's length	La longueur de chaque fil
 Each tail	1 queue
+Each term by the rule for its kind. A power: multiply by it, then make it 1 less. A plain number has gradient 0	Chaque terme selon sa règle. Une puissance : multiplier par l'exposant, puis 1 de moins. Un nombre seul : 0
 Each term from the one before	Chaque terme à partir du précédent
 Each term is the one before ×%s: %s÷%s=%s	Chaque terme est le précédent ×%s : %s÷%s=%s
 Each term is the two before it added	Chaque terme est la somme des deux précédents
+Each term times each term	Chaque terme fois chaque terme
 Each time x goes up by 1, y is multiplied by %s: %s% %s	Chaque fois que x augmente de 1, y est multiplié par %s : %s% %s
 Each trial has two outcomes: ___ or not	Chaque épreuve a deux issues : ___ ou non
 Each trial has two outcomes: success or failure	Chaque épreuve a deux issues : succès ou échec
 Each try is independent of the others, and the probability of success is the same each time	Chaque essai est indépendant des autres, et la probabilité de succès est la même à chaque fois
 Each value counted once	Chaque valeur comptée une fois
+Each value of U is put back to find x. U was only a short name	On remplace chaque valeur de U pour trouver x. U n'était qu'un nom court
 Each x once	Chaque x une fois
 Each year	Chaque année
 Each ≥ v becomes v - (...) + slack = 0	Chaque ≥ v devient v - (...) + variable d'écart = 0
@@ -5972,6 +6034,7 @@ Equal at x	Égaux en x
 Equal differences\nfor every value	Différences égales\npour toute valeur
 Equal for every value	Égales pour toute valeur
 Equal lengths added	Longueurs égales ajoutées
+Equal positive numbers have equal logs. A log brings the unknown down from the power	Des nombres positifs égaux ont des logs égaux. Le log fait descendre l'inconnue de l'exposant
 Equal radii: a direct impact	Rayons égaux : un choc direct
 Equal roots	Racines égales
 Equal roots (one repeated, it touches): b²-4ac = 0	Racines égales (racine double, elle touche) : b²-4ac = 0
@@ -5981,6 +6044,8 @@ Equal sides	Côtés égaux
 Equal sides: Area=①1②2②a④2②sin C, turned round	Côtés égaux : Aire=①1②2②a④2②sin C, retournée
 Equal steps: each step is one part	Pas égaux : chaque pas est une part
 Equal tangents	Tangentes égales
+Equal things added to equal things are equal. The letter with opposite signs cancels	Des égaux ajoutés à des égaux restent égaux. La lettre de signes opposés s'annule
+Equal things taken from equal things leave equal things. The letter with the same number in front cancels	Des égaux retranchés d'égaux laissent des égaux. La lettre de même coefficient s'annule
 Equal to it	Égal à lui
 Equal to the printed form	Égal à la forme imprimée
 Equal to the value given	Égale à la valeur donnée
@@ -6139,8 +6204,13 @@ Every row and every column adds up to its total	Chaque ligne et chaque colonne d
 Every row gives %d	Chaque ligne donne %d
 Every row needs a % or a ratio	Chaque ligne demande un % ou un rapport
 Every row needs the same number of entries	Toutes les lignes doivent avoir autant d'éléments
+Every row starts with a 1, further right each time, and the rest of that column is 0. Nothing is left to do	Chaque ligne commence par un 1, toujours plus à droite, et le reste de la colonne est 0. C'est fini
+Every row starts with a 1, further right each time, with only 0 below it. Nothing is left to do	Chaque ligne commence par un 1, toujours plus à droite, avec des 0 dessous. C'est fini
 Every side, with commas	Chaque côté, avec des virgules
+Every step can be read backwards too. So this value solves the equation, and nothing else does	Chaque étape se lit aussi à l'envers. Cette valeur est donc solution, et c'est la seule
 Every term after the first is negative here, the ones left out too	Ici chaque terme après le premier est négatif, les omis aussi
+Every term can be divided by it, so it goes in front of a bracket	Chaque terme se divise par lui, donc il passe devant une parenthèse
+Every term can be divided by it, so it goes in front of a bracket. Multiply out to check	Chaque terme se divise par lui, donc il passe devant une parenthèse. Développez pour vérifier
 Every term has the same dimensions, so the formula is dimensionally consistent	Chaque terme a les mêmes dimensions, donc la formule est homogène
 Every term is 0	Chaque terme est 0
 Every term is positive here, the ones left out too	Ici chaque terme est positif, les omis aussi
@@ -6148,6 +6218,7 @@ Every term is the same	Tous les termes sont égaux
 Every term is the same: order 1, so not this value	Tous les termes sont égaux : ordre 1, donc pas cette valeur
 Every term left out is negative	Tous les termes omis sont négatifs
 Every term left out is positive	Tous les termes omis sont positifs
+Every term of the first bracket multiplies every term of the second one. None may be left out	Chaque terme de la première parenthèse multiplie chaque terme de la seconde. Aucun ne doit manquer
 Every term × the small bottom	Chaque terme × le petit dénominateur
 Every time it is %s	C'est chaque fois %s
 Every two are adjacent: the complete graph K%d	Tous sont adjacents deux à deux : le graphe complet K%d
@@ -6156,6 +6227,7 @@ Every value is between %s and %s: no outliers.	Toutes les valeurs sont entre %s 
 Every value that both sides have an answer for	Toute valeur où les deux membres existent
 Every value works	Toute valeur convient
 Every way of making the	Toutes les façons d'obtenir le
+Every x has to be written with U before integrating, and dx too	Chaque x doit être écrit avec U avant d'intégrer, et dx aussi
 Every x is on it, or none	Chaque x est dessus, ou aucun
 Every x: the function takes any number	Tout x : la fonction accepte tout nombre
 Every y is on it, or none	Chaque y est dessus, ou aucun
@@ -6163,9 +6235,11 @@ Everyone	Tout le monde
 Everyone (total)	Tout le monde (total)
 Everyone has the same chance to be	Chacun a la même probabilité d'être
 Everyone is taken to work at the same rate	On suppose que chacun travaille à la même vitesse
+Everything else has been moved to the other side, the same on both. Now the angle can be found	Tout le reste est passé de l'autre côté, pareil des deux côtés. On peut trouver l'angle
 Everything in cosh	Tout en cosh
 Everything in sinh	Tout en sinh
 Everything on one side	Tout du même côté
+Everything with x is now written with U, dx too. The value of the integral stays the same	Tout ce qui a x est écrit avec U, dx aussi. La valeur de l'intégrale ne change pas
 Exact	Exacte
 Exact 0: no relative error	Exact 0 : pas d'erreur relative
 Exact Maths	Maths exactes
@@ -6206,6 +6280,7 @@ Expand Brackets	Développer des parenthèses
 Expand Brackets (list)	Développer
 Expand along the top row	Développer selon la première ligne
 Expand the brackets	Développer les parenthèses
+Expand the brackets and collect like terms	Développer et regrouper les termes semblables
 Expand the top	Développer le numérateur
 Expand what is left: ⑥0	Développer ce qui reste : ⑥0
 Expand, all on one side	Développer, tout d'un côté
@@ -6349,6 +6424,7 @@ Factor: like x-3 or 2x+1	Facteur : comme x-3 ou 2x+1
 Factor: the one the question\nnames, e.g. x-3 or 2x+1	Facteur : celui que nomme\nl'énoncé, par ex. x-3 ou 2x+1
 Factorise	Factoriser
 Factorise Determinant	Factoriser un dét.
+Factorise in pairs	Factoriser par paires
 Factorise the left side	Factoriser le membre de gauche
 Factorise the top and the bottom	Factoriser le numérateur et le dénominateur
 Factorise the top and the bottom, then cancel	Factorisez le numérateur et le dénominateur, puis simplifiez
@@ -6892,6 +6968,8 @@ First at t = %s	Pour la première fois à t = %s
 First at x = ⑥0 when t = ⑥1	Pour la première fois en x = ⑥0 quand t = ⑥1
 First data - second data%s	Premières données - secondes%s
 First date	Première date
+First every term in the bracket is multiplied, then the terms of the same kind are added together	On multiplie d'abord chaque terme de la parenthèse, puis on additionne les termes semblables
+First everything else is moved away from the power, the same on both sides. Then the power can be undone	On isole d'abord la puissance, en faisant pareil des deux côtés. On peut ensuite la défaire
 First fall: t	Première chute : t
 First five terms	Cinq premiers termes
 First its constant: the fact the\nquestion gives	D'abord sa constante : la donnée\nde l'énoncé
@@ -6994,6 +7072,7 @@ For T from	Pour T de
 For T from, to: the range of T\nthe question gives (empty: none)	Pour T de, à : l'intervalle de T\nde l'énoncé (vide : aucun)
 For a better estimate n must be greater	Pour une meilleure estimation, n doit
 For a biomass use the other formula	Pour une biomasse, prenez l'autre formule
+For a fraction u/v. It is the product rule for u times 1/v, written over one bottom	Pour une fraction u/v. C'est la règle du produit pour u fois 1/v, sur un seul dénominateur
 For a part of a circle: name it in Test event 1, 2	Pour une partie de cercle : nommez-la dans Événement 1, 2
 For a range in degrees: Settings > Angle > Degree	Pour un intervalle en degrés : Réglages > Angle > Degré
 For a range in radians: Settings > Angle > Radian	Pour un intervalle en radians : Réglages > Angle > Radian
@@ -7841,6 +7920,7 @@ HTTP 80, HTTPS 443: web pages. FTP 20, 21: files. SSH 22: remote login. SMTP 25:
 Half ab sin C	Moitié de ab sin C
 Half angle	Moitié de l'angle
 Half its width	La moitié de sa largeur
+Half of %s is %s: %s	La moitié de %s est %s : %s
 Half of %s is %s: (%s)④2②-%s④2②%s	La moitié de %s est %s : (%s)④2②-%s④2②%s
 Half of %s is %s: it starts %s	La moitié de %s est %s : elle commence par %s
 Half of 4πr④2②	La moitié de 4πr④2②
@@ -8036,6 +8116,7 @@ How far from the mean	À quelle distance de la moyenne
 How far it goes: at rest again	Jusqu'où il va : de nouveau au repos
 How far out it can be	L'erreur possible
 How far the circle is below a\ncone's top (a ring: below A)	De combien le cercle est sous le\nsommet du cône (un anneau : sous A)
+How fast one thing changes with another, multiplied along the chain. Two of the rates give the third	La vitesse de variation de l'un selon l'autre, multipliée le long de la chaîne. Deux donnent la troisième
 How fast: the ratio of differences	Vitesse : le rapport des écarts
 How good is it?	Est-ce bon ?
 How it moves	Comment il bouge
@@ -8192,11 +8273,13 @@ If hours: %d h %d min	En heures : %d h %d min
 If it can be turned over (a ring of beads): ÷2 = %s	S'il peut être retourné (un collier de perles) : ÷2 = %s
 If it does not slide, F≤μR	S'il ne glisse pas, F≤μR
 If it gives E(X), fill in E(X) given	Si l'énoncé donne E(X), remplissez E(X) donné
+If it is 0 the matrix squashes the plane or space flat and has no inverse	S'il vaut 0, la matrice écrase le plan ou l'espace et n'a pas d'inverse
 If it is fair the probability is ①1②%s②=%s	Si c'est équilibré, la probabilité est ①1②%s②=%s
 If it is friction: F = μR	Si c'est du frottement : F = μR
 If it is given: 3.1+0.7x	Si elle est donnée : 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Sinon (ou si on l'ignore), l'intervalle ne pourrait être trouvé : l'échantillon est trop petit pour le théorème central limite
 If it runs at a constant speed: %s÷%s=%s m/s	S'il court à vitesse constante : %s÷%s=%s m/s
+If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Si aucun facteur n'était nul, le produit ne le serait pas non plus. On essaie donc chaque facteur
 If not equal: not independent	Sinon : non indépendants
 If not: the same data is stored more than once, which wastes space; one copy may be changed and not the other (inconsistent); something can't be added, or is lost, with another record	Sinon : la même donnée est stockée plusieurs fois, ce qui gaspille de la place ; une copie peut changer et pas l'autre (incohérence) ; on ne peut ajouter une chose, ou elle est perdue, sans un autre enregistrement
 If one pipe could be larger	Si une conduite pouvait être plus grande
@@ -8221,6 +8304,7 @@ If the y-axis is log y (base 10), the points are on that line	Si l'axe y est log
 If they are parallel	Si elles sont parallèles
 If they join together (e=0)	S'ils restent collés (e=0)
 If they meet at right angles	Si elles se coupent à angle droit
+If two sides are equal, their squares are equal. It can bring in extra answers, so put each one in the equation	Si deux membres sont égaux, leurs carrés aussi. Des solutions en trop peuvent apparaître : vérifiez-les
 If x=0 is Year 1	Si x=0 est l'année 1
 If you want bounds: over 90°, a larger angle makes the area smaller	S'il vous faut des bornes : au-delà de 90°, un angle plus grand donne une aire plus petite
 Ignore repeats; go on until %1 different numbers	Ignorez les répétitions ; continuez jusqu'à %1 nombres différents
@@ -8513,6 +8597,7 @@ Integrate the first %d terms	Intégrer les %d premiers termes
 Integrated	Intégré
 Integrating factor	Facteur intégrant
 Integrating factor e^∫Pdx	Facteur intégrant e^∫Pdx
+Integrating undoes differentiating. Differentiate the right side and you get what was inside	Intégrer défait la dérivation. Dérivez le membre de droite et vous retrouvez ce qui était dedans
 Integration	Intégration
 Integration (+ constant)	Intégration (+ constante)
 Integration Methods	Méthodes d'intégration
@@ -8569,6 +8654,7 @@ Invariant lines	Droites invariantes
 Invariant points: x'=x, y'=y gives only (0, 0)	Points invariants : x'=x, y'=y ne donne que (0, 0)
 Inverse (Letters)	Inverse (lettres)
 Inverse = (1/det) × adjugate (cofactors, transposed)	Inverse = (1/det) × transposée de la comatrice
+Inverse = (1/det) × this	Inverse = (1/det) × ceci
 Inverse Function	Fonction réciproque
 Inverse Square Law	Loi en inverse du carré
 Inverse Square Law (list)	Loi en 1/r²
@@ -8741,6 +8827,7 @@ It is 1-λ+λg'(root) = %s	C'est 1-λ+λg'(racine) = %s
 It is 2 more than a multiple of 4: a difference of two squares never is	C'est un multiple de 4 plus 2 : jamais une différence de deux carrés
 It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	C'est MicroPython 1.29, plus récent que celui de Casio. Les scripts écrits pour le Python de Casio fonctionnent comme avant
 It is a	C'est
+It is a derivative you know, read backwards. The formula booklet has a list of them	C'est une dérivée connue, lue à l'envers. Le formulaire en donne la liste
 It is a factor	C'est un facteur
 It is a factor, so f=0	C'est un facteur, donc f=0
 It is a particle: its size does not matter and it does not spin	C'est un point matériel : sa taille ne compte pas et il ne tourne pas
@@ -8761,12 +8848,15 @@ It is at its greatest speed	Il est à sa vitesse maximale
 It is at rest: T = ⑥0g = ⑥1	Elle est au repos : T = ⑥0g = ⑥1
 It is before the start (x is negative)	C'est avant le départ (x est négatif)
 It is between the force and the line to the pivot: 0° to 180°	Il est entre la force et la droite vers le pivot : 0° à 180°
+It is completing the square done once for all a, b and c. It works for every quadratic equation	C'est la forme canonique faite une fois pour tous a, b et c. Elle marche pour toute équation du 2d degré
 It is false for %s=%s, so the statement is not true	C'est faux pour %s=%s, donc l'énoncé est faux
 It is far from the pattern (the ellipse or the line) of the rest	Il est loin de la forme (l'ellipse ou la droite) des autres
 It is from 000° to 360°	Il va de 000° à 360°
 It is g'(root) = %s	C'est g'(racine) = %s
 It is giac, by Bernard Parisse: CGGIAC.CGP	C'est giac, de Bernard Parisse : CGGIAC.CGP
 It is heated, so θ₂ is the higher. If it cools: swap	Il chauffe, donc θ₂ est la plus haute. S'il refroidit : inversez
+It is in echelon form already	Elle est déjà échelonnée
+It is in the list every course uses. It is proved once and then used	Elle est dans la liste que tous les cours utilisent. On la démontre une fois, puis on s'en sert
 It is in the plane	Elle est dans le plan
 It is in volts, eg -0.76	Il est en volts, par ex. -0.76
 It is inextensible (does not stretch), so both objects have the same acceleration	Il est inextensible, donc les deux objets ont la même accélération
@@ -8799,8 +8889,10 @@ It is only a sample, so it may not represent all cars	Ce n'est qu'un échantillo
 It is planar with 1 face: %d - %d + 1 = 2	Il est planaire avec 1 face : %d - %d + 1 = 2
 It is positive	Elle est positive
 It is real	Il est réel
+It is reduced already	Elle est déjà réduite
 It is rigid: it does not bend	Elle est rigide : elle ne plie pas
 It is shorter by	Elle est plus courte de
+It is simpler than the one before, because u has lost a power. So the same rule is used once more	Elle est plus simple que la précédente, car u a perdu un exposant. On réutilise donc la règle
 It is slack ⑥0 above the rest position	Il est détendu à ⑥0 au-dessus de la position de repos
 It is so at every time	C'est le cas à tout moment
 It is symmetrical about the y-axis, so \xc2 = 0	Elle est symétrique par rapport à l'axe y, donc \xc2 = 0
@@ -8901,6 +8993,7 @@ It slides up the slope	Il glisse vers le haut de la pente
 It slips	Elle glisse
 It slips even with no load	Elle glisse même sans charge
 It solves for x, or for the one letter in it	La résolution se fait en x, ou dans la seule lettre présente
+It solves the squared or rearranged equation, but not the one you started with. Put it in to see	Elle vérifie l'équation élevée au carré ou transformée, mais pas celle de départ. Essayez-la
 It speeds up. What slows it is -, or goes in the %s row	Il accélère. Ce qui le ralentit est -, ou va dans la ligne %s
 It starts 11: move left 1 (1.0000...), exponent %s - 1 = %s	Il commence par 11 : décaler de 1 à gauche (1.0000...), exposant %s - 1 = %s
 It starts at the height given (ground level if none is given)	Il part de la hauteur donnée (du sol si aucune n'est donnée)
@@ -8931,6 +9024,7 @@ It touches the circle (a tangent) when b²-4ac = 0	Elle touche le cercle (tangen
 It turns	Il tourne
 It turns at (%s, %s)	Elle a un extremum en (%s, %s)
 It turns through ⑥0°	Il tourne de ⑥0°
+It undoes the rule for differentiating a power. Differentiate the result to check it	C'est l'inverse de la dérivée d'une puissance. Dérivez le résultat pour vérifier
 It works for every x	Elle est valable pour tout x
 It would be negative	Ce serait négatif
 It would divide by 0, or root a negative	Cela diviserait par 0, ou prendrait la racine d'un négatif
@@ -9256,6 +9350,9 @@ Launch speed	Vitesse de lancement
 Launch to top, straight	Du départ au sommet, droit
 Launched	Lancé
 Lavender	Lavande
+Laws of logs: a sum of logs is the log of the product, a difference is the log of the quotient	Propriétés des logs : une somme de logs est le log du produit, une différence celui du quotient
+Laws of logs: k log(a) is log(a^k), and log(a)+log(b) is log(ab)	Propriétés des logs : k log(a) vaut log(a^k), et log(a)+log(b) vaut log(ab)
+Laws of logs: n log(a) is log(a^n), and log(a)+log(b) is log(ab)	Propriétés des logs : n log(a) vaut log(a^n), et log(a)+log(b) vaut log(ab)
 Least	minimal
 Least Distance: Dijkstra	Distance min. : Dijkstra
 Least R	R minimale
@@ -10320,6 +10417,7 @@ Move %s; %s leaves	Déplacer %s ; %s sort
 Move a Graph	Déplacer une courbe
 Move a Graph (list)	Translation
 Move across first, then reflect, then move up or down	Déplacer d'abord en travers, puis réfléchir, puis monter ou descendre
+Move everything to one side	Tout passer d'un côté
 Move is L or R (N: stay)	Le sens est L ou R (N : rester)
 Move it, then put it down	Déplacez, puis posez
 Move the bits %d left: %s	Décaler les bits de %d à gauche : %s
@@ -10387,6 +10485,7 @@ Multiplies by 2^%d: %s × %s = %s	Multiplie par 2^%d : %s × %s = %s
 Multiply	Multiplier
 Multiply both sides by	Multiplier les deux membres par
 Multiply both sides by %s:	Multiplier les deux membres par %s :
+Multiply both sides by %s: %s	Multiplier les deux membres par %s : %s
 Multiply both sides by M\xe5\xca, on the left	Multiplier les deux membres par M\xe5\xca, à gauche
 Multiply both sides out. The numbers in front of x², x and on their own must match	Développez les deux membres. Les nombres devant x², x et seuls doivent être les mêmes
 Multiply by	Multiplier par
@@ -10397,6 +10496,7 @@ Multiply by ⑥0 (never negative)	Multiplier par ⑥0 (jamais négatif)
 Multiply by ⑥0 (positive)	Multiplier par ⑥0 (positif)
 Multiply by ⑥0 (positive): ⑥1 %s ⑥2	Multiplier par ⑥0 (positif) : ⑥1 %s ⑥2
 Multiply by ⑥0 and the bottoms: ⑥1 = 0	Multiplier par ⑥0 et les dénominateurs : ⑥1 = 0
+Multiply each term by %s: %s	Multiplier chaque terme par %s : %s
 Multiply each way round	Multiplier dans les deux ordres
 Multiply every term by M\xe5\xca	Multiplier chaque terme par M\xe5\xca
 Multiply mod n	Multiplier mod n
@@ -10410,13 +10510,16 @@ Multiply the ones that add up to %s: %s \xe6\xb2 %s	Multiplier celles dont la so
 Multiply the probabilities	Multiplier les probabilités
 Multiply the second ratio by ①%s②%s②=%s	Multipliez le second rapport par ①%s②%s②=%s
 Multiply the three: %s	Multiplier les trois : %s
+Multiply this by the matrix: ad-bc comes out on the diagonal and 0 elsewhere. So it only has to be divided by ad-bc	Multipliez ceci par la matrice : ad-bc sur la diagonale, 0 ailleurs. Il reste à diviser par ad-bc
 Multiply to	Ont pour produit
 Multiply top and bottom by	Multiplier numérateur et dénominateur par
 Multiply top and bottom by %s:	Multiplier numérateur et dénominateur par %s :
 Multiply top and bottom by -1	Multiplier numérateur et dénominateur par -1
 Multiply up: ⑥0 = ⑥2	Chasser le dénominateur : ⑥0 = ⑥2
 Multiply up: ⑥1 = ⑥2	Chasser le dénominateur : ⑥1 = ⑥2
+Multiplying both sides by the same thing (not 0) keeps them equal. It gets rid of the fraction	Multiplier les deux membres par la même chose (non nulle) les laisse égaux. La fraction disparaît
 Multiplying or dividing: the percentages add, each times its power	Produit ou quotient : les pourcentages s'additionnent, chacun fois sa puissance
+Multiplying top and bottom by the same thing is multiplying by 1, so the value stays the same	Multiplier en haut et en bas par la même chose, c'est multiplier par 1 : la valeur ne change pas
 Muon magnetic moment	Moment magnétique du muon
 Muon mass	Masse du muon
 Must Know	À savoir par cœur
@@ -11306,6 +11409,7 @@ Nothing here in Degree\nfrom x=%s to %s.	Rien ici en degrés\nde x=%s à %s.
 Nothing in this window	Rien dans cette fenêtre
 Nothing is left	Il ne reste rien
 Nothing is left over from more than 100 %	Il ne reste rien au-delà de 100 %
+Nothing is left over, so the bracket divides exactly: it is a factor	Il ne reste rien, donc la parenthèse divise exactement : c'est un facteur
 Nothing is reduced: check the charges	Rien n'est réduit : vérifiez les charges
 Nothing is taxed	Rien n'est imposé
 Nothing more	Rien de plus
@@ -11446,9 +11550,11 @@ OK changes the side	OK change de côté
 OK on Number makes it a percentage	OK sur Nombre en fait un pourcentage
 OK on Side changes it	OK sur Côté le change
 OK on Side changes it. One kind of particle in a row	OK sur Côté le change. Une sorte de particule par ligne
+OK on a line there says why	OK sur une ligne dit pourquoi
 OK on their row opens the table	OK sur leur ligne ouvre le tableau
 OK or EXE on an old calculation or answer copies it into the new line. SETTINGS, Old Calculations can make it Work Out Again, as Casio does	OK ou EXE sur un ancien calcul ou résultat le copie dans la nouvelle ligne. SETTINGS, Anciens calculs permet de le recalculer, comme Casio
 OK: I study this	OK : j'étudie cette matière
+OK: Why?	OK : pourquoi ?
 OK: words  \xbb: <-	OK : mots  \xbb: <-
 OK: words  \xbb: F(XS)	OK : mots  \xbb: F(XS)
 OR Mask	Masque OR
@@ -11556,6 +11662,7 @@ One allele	Un allèle
 One at a time, less the pairs%s: %s	Un à la fois, moins les paires%s : %s
 One bag, tin covers	Un sac, pot couvre
 One battery (more: change Cells)	Une batterie (plusieurs : changez Piles)
+One bracket must be 0	Une des parenthèses vaut 0
 One bracket must be a sum\n(positive), like 3x+2Y	Une parenthèse doit être une somme\n(positive), comme 3x+2Y
 One call does not make another more or less likely	Un appel ne rend pas un autre plus ou moins probable
 One channel taken (stereo has 2)	Un canal pris (la stéréo en a 2)
@@ -11578,6 +11685,7 @@ One for each part: 1,2. A part\ncut away: -1	Une par partie : 1,2. Une partie\ne
 One force in a row; leave out what you want to find	Une force par ligne ; omettez ce que vous cherchez
 One formula in a row. OK on Side changes it to Product	Une formule par ligne. OK sur Côté la change en Produit
 One fraction	Une seule fraction
+One fraction split into a sum of simpler ones with the same value. Put them over one bottom to check	Une fraction séparée en une somme de plus simples, de même valeur. Réduisez-les pour vérifier
 One frequency for each class:\none fewer than the class ends	Un effectif par classe : un de\nmoins que les bornes
 One from each set	Un de chaque série
 One gene hides other	Un gène masque l'autre
@@ -11637,6 +11745,8 @@ One move: see below	Une transformation : voir ci-dessous
 One need not make the other happen	L'un ne provoque pas forcément l'autre
 One new case every 30 s: One more every, for a year of 365 days (31536000 s)	Un nouveau cas toutes les 30 s : Un de plus tous les, pour une année de 365 jours (31536000 s)
 One number for each species, 2 or more	Un nombre par espèce, 2 ou plus
+One number from this part was tried and fits. The sign does not change inside a part, so all of it fits	Un nombre de cette partie convient. Le signe ne change pas dans une partie, donc toute la partie convient
+One number from this part was tried and it is no solution. The sign stays the same inside a part, so none of it is	Un nombre de cette partie ne convient pas. Le signe n'y change pas, donc rien dans cette partie ne convient
 One number is enough: the total, a fraction's number or a part's	Un nombre suffit : le total, celui d'une fraction ou celui d'une partie
 One number is needed: the total or a part's	Il faut un nombre : le total ou celui d'une partie
 One odd, one even	Un impair, un pair
@@ -11738,6 +11848,7 @@ Only a matrix or vector can be stored in Mat or Vct	Seul une matrice ou un vecte
 Only a small sample of %1: hard to reach a conclusion	Petit échantillon de %1 seulement : difficile de conclure
 Only a statistical test (a t-test) can show whether it is significant	Seul un test statistique (un test t) peut montrer si elle est significative
 Only an estimate: all %s in %s could be on one side of %s	Une estimation seulement : les %s de %s pourraient tous être d'un côté de %s
+Only answers in the range that was asked for count	Seules les solutions dans l'intervalle demandé comptent
 Only brackets, powers and + - ×	Seulement parenthèses, puissances et + - ×
 Only digits here	Seulement des chiffres ici
 Only for a hydrocarbon burned completely	Seulement pour un hydrocarbure brûlé complètement
@@ -12643,6 +12754,7 @@ Precision: steps of %s (1 ÷ 2^%d)	Précision : pas de %s (1 ÷ 2^%d)
 Predict only for x from %1 to %2; outside is extrapolation, unreliable	Prédisez seulement pour x de %1 à %2 ; dehors c'est de l'extrapolation, peu fiable
 Predict only inside	Ne prévoir que dans
 Predicting outside the data	Prévoir hors des données
+Press TOOLS on an answer	Appuyez sur TOOLS sur un résultat
 Pressure Ratios	Rapports pression
 Pressure after	Pression après
 Pressure before	Pression avant
@@ -13412,6 +13524,7 @@ Results may not be independent (e.g. the same teaching)	Les résultats peuvent n
 Retro	Rétro
 Reverse Polish	Polonaise inverse
 Reverse Polish (RPN)	Polonaise inverse (RPN)
+Reverse chain rule	Dérivée composée à l'envers
 Rf Value	Valeur Rf
 Rf is never above 1	Rf ne dépasse jamais 1
 Rhesus as well	Rhésus aussi
@@ -14162,6 +14275,7 @@ So some are in both: not mutually exclusive	Donc certains sont dans les deux : p
 So the %s does not meet the curve again	Donc la %s ne recoupe pas la courbe
 So the area is in %d parts:	L'aire est donc en %d parties :
 So the assumption is wrong: %s is %s	Donc la supposition est fausse : %s est %s
+So the bracket is 0	Donc la parenthèse vaut 0
 So the data are not a sample from a bivariate Normal population: no test on r	Donc les données ne sont pas un échantillon d'une population normale à deux variables : pas de test sur r
 So the expansion can't be used for this integral	Le développement ne convient donc pas pour cette intégrale
 So the gradient	Donc le coefficient directeur
@@ -14182,6 +14296,7 @@ So triangles %s and %s are congruent (%s)	Donc les triangles %s et %s sont égau
 So use N(np, np(1-p)) = N(%1, %3)	Donc on prend N(np, np(1-p)) = N(%1, %3)
 So valid for	Donc valable pour
 So write u > (or ≥) the value found, not u = it	Écrivez donc u > (ou ≥) la valeur trouvée, pas u =
+So x = ⑥0 and dU/dx = ⑥1	Donc x = ⑥0 et dU/dx = ⑥1
 So x = ⑥0 is the only real root	Donc x = ⑥0 est la seule racine réelle
 So x can be more than %s.	Donc x peut dépasser %s.
 So μ found from F=μR may be wrong: it is the least value μ can have	Donc le μ tiré de F=μR peut être faux : c'est la plus petite valeur possible de μ
@@ -14257,6 +14372,7 @@ Someone runs from rest to\ncatch it: when they set off	Quelqu'un court du repos 
 Someone throwing at a target gets better with practice, so p changes	Celui qui vise une cible progresse en s'exerçant, donc p change
 Something across R₂: first combine it with R₂ (Resistors Together)	Quelque chose aux bornes de R₂ : combinez-le d'abord avec R₂ (Association de résistances)
 Something else takes part too: add it, the equations are not written	Autre chose y participe aussi : ajoutez-le, les équations ne sont pas écrites
+Something in the equation has no value here, such as a division by 0. So it can't be a solution	Quelque chose dans l'équation n'existe pas ici, comme une division par 0. Ce n'est pas une solution
 Something is in the wrong place	Quelque chose est mal placé
 Something is left over at the end	Il reste quelque chose à la fin
 Something is missing	Il manque quelque chose
@@ -14380,6 +14496,7 @@ Split at: two values of X, one\nless than this, the other\ngreater	Séparer à :
 Split in half until each list has one item	Couper en deux jusqu'à avoir un élément par liste
 Split it into two equations	Séparez-la en deux équations
 Split off a square: ⑥0 = ⑥1×⑥2²	Détacher un carré : ⑥0 = ⑥1×⑥2²
+Split the middle term	Séparer le terme du milieu
 Split where the inside of |..| is 0: x	Couper où l'intérieur de |..| est nul : x
 Split ⑥0 as ⑥1×⑥2	Décomposer ⑥0 en ⑥1×⑥2
 Split: between a and b	Coupure : entre a et b
@@ -14692,7 +14809,9 @@ Substitute	Remplacer
 Substituting gives a value	En remplaçant, on obtient une valeur
 Substitution: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)	Substitution : x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z : ALPHA)
 Subtract	Soustraire
+Subtract %d from both sides: ⑥0 = ⑥1-%d	Soustraire %d des deux membres : ⑥0 = ⑥1-%d
 Subtract %s from both sides:	Soustraire %s des deux membres :
+Subtract %s from both sides: %s	Soustraire %s des deux membres : %s
 Subtract by adding -B: flip B's bits, add 1	Soustraire en ajoutant -B : inverser les bits de B, ajouter 1
 Subtract from all three parts	Soustraire des trois membres
 Subtract them	Les soustraire
@@ -14784,6 +14903,7 @@ Surface area:volume	Surface:volume
 Surface temperature	Température de surface
 Surface: in x, Y, Z (ALPHA),\ne.g. Z=x²Y-3Y or\nx²+Y²-Z²=4	Surface : en x, Y, Z (ALPHA),\npar ex. Z=x²Y-3Y ou\nx²+Y²-Z²=4
 Swap From/To	Échanger De/À
+Swap a and d, change the signs of b and c	Échanger a et d, changer les signes de b et c
 Swap the letters: y is now x	Échanger les lettres : y devient x
 Swap the parts and change one sign: along \x070	Échanger les parties et changer un signe : selon \x070
 Swaps	Échanges
@@ -14844,6 +14964,7 @@ TOOLS > Formula Solver: Mechanics, Normal Distribution and Pure forms. Fill in w
 TOOLS > Graph draws the number line	TOOLS > Graphe trace la droite graduée
 TOOLS > Modify: a slider for each letter in y= (a, b, c). LEFT/RIGHT move it; the words at the top name the transformation	TOOLS > Modifier : un curseur pour chaque lettre de y= (a, b, c). GAUCHE/DROITE le déplacent ; les mots en haut nomment la transformation
 TOOLS in a row has < ≤ > ≥	TOOLS dans une ligne a < ≤ > ≥
+TOOLS on an answer: Show Working, line by line, as in an exam	TOOLS sur un résultat : les étapes, ligne par ligne, comme à l'examen
 TOOLS, Graph on the result: the frequency polygon	TOOLS, Graphe sur le résultat : le polygone des effectifs
 TOOLS: Graph draws it	TOOLS : Graphe le dessine
 TOOLS: Graph draws the curve	TOOLS : Graphe trace la courbe
@@ -14885,9 +15006,11 @@ Take ln: ⑥0 = ①ln %s②ln %s③ = %s	Prendre ln : ⑥0 = ①ln %s②ln %s③
 Take logs	Prendre les logs
 Take off whole turns of 360°: %s°	Retirer les tours entiers de 360° : %s°
 Take one circle from the other	Soustraire un cercle de l'autre
+Take out %s: %s	Sortir %s : %s
 Take out -1: ⑥0 = -(⑥1)	Sortir -1 : ⑥0 = -(⑥1)
 Take out a wrong value (clean the data) before finding a mean	Retirez une valeur fausse (nettoyez les données) avant de calculer une moyenne
 Take out factors by rows and columns	Sortir les facteurs par lignes et colonnes
+Take out the common factor %s: %s	Mettre %s en facteur : %s
 Take out the factor	Sortir le facteur
 Take out the number	Sortir le nombre
 Take out what both have (distributive law)	Mettre en facteur ce qu'ils ont en commun (distributivité)
@@ -14905,7 +15028,10 @@ Take them away, add them	Les soustraire, les ajouter
 Take them away: %s, which has nth term %s	Les retirer : %s, de n-ième terme %s
 Taken: just enough of what has no volume	On suppose juste assez de ce qui n'a pas de volume
 Taken: the weak acid gives 1 H⁺	Pris : l'acide faible donne 1 H⁺
+Taking a multiple of one row from another is what elimination does with equations. It makes the column 0	Retrancher un multiple d'une ligne d'une autre, c'est l'élimination des équations. La colonne devient 0
 Taking flow off	Retirer du flot
+Taking the right side away from both sides leaves 0 there. A product that is 0 can be solved bracket by bracket	Retrancher le membre de droite laisse 0 à droite. Un produit nul se résout parenthèse par parenthèse
+Taking the right side away from both sides leaves 0 there. Then it can be factorised or put in the formula	Retrancher le membre de droite laisse 0 à droite. On peut alors factoriser ou utiliser la formule
 Tangent	Tangente
 Tangent and Normal	Tangente et normale
 Tangent and radius	Tangente et rayon
@@ -15004,6 +15130,7 @@ Terms in order	Termes dans l'ordre
 Terms in x: ⑥0 = 0	Termes en x : ⑥0 = 0
 Terms needed from	Termes nécessaires de
 Terms that are equal or added have the same dimensions	Des termes égaux ou ajoutés ont les mêmes dimensions
+Terms with the same letter and power count the same thing, so they can be added: 2x + 3x = 5x	Les termes de même lettre et même exposant s'additionnent : 2x + 3x = 5x
 Terms%s: %s, ...	Termes%s : %s, ...
 Terms: a number, or up to: x²	Termes : un nombre, ou jusqu'à : x²
 Terms: a whole number 1 to 12	Termes : un entier de 1 à 12
@@ -15257,6 +15384,7 @@ The centre	Le centre
 The centre (O is 0, 0)	Le centre (O est 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Le centre est (0, 0) : r④2②=%s④2②+%s④2②=%s
 The centre then moves by (⑥0, ⑥1)	Le centre se déplace alors de (⑥0, ⑥1)
+The chain rule read backwards. The inside becomes U, and dx is replaced by dU over the derivative of U	La dérivée composée à l'envers. L'intérieur devient U, et dx devient dU sur la dérivée de U
 The change divided by the original value	La variation divisée par la valeur d'origine
 The change is	La transformation est
 The change is 0 at more than one place: draw the graph	La variation est 0 en plus d'un endroit : tracez le graphe
@@ -15340,6 +15468,7 @@ The derivatives	Les dérivées
 The derivatives in t	Les dérivées en t
 The determinant	Le déterminant
 The determinant is 0	Le déterminant vaut 0
+The determinant of a 2 by 2 matrix. It is how many times bigger the matrix makes an area	Le déterminant d'une matrice 2 par 2. Il dit par combien la matrice multiplie une aire
 The diagonal of a rectangle is the hypotenuse of a right-angled triangle	La diagonale d'un rectangle est l'hypoténuse d'un triangle rectangle
 The dictionary has to be sent too, so a short text can get larger. Lossless: the text comes back exactly	Le dictionnaire doit aussi être envoyé, donc un texte court peut grossir. Sans perte : le texte revient exactement
 The difference is more than the uncertainty: they don't agree	L'écart dépasse l'incertitude : elles ne concordent pas
@@ -15412,6 +15541,7 @@ The eye has	L'œil a
 The eye needs no lens: it sees further than that	L'œil n'a pas besoin de lentille : il voit plus loin que cela
 The eye needs no lens: it sees nearer than that	L'œil n'a pas besoin de lentille : il voit de plus près que cela
 The fact: both numbers	La donnée : les deux nombres
+The factor theorem: if x = a makes a polynomial 0, then x-a is a factor of it	Théorème du facteur : si x = a annule un polynôme, alors x-a est un facteur
 The facts	L'essentiel
 The facts are not\nlinear in the letters	Les données ne sont pas\nlinéaires dans les lettres
 The facts don't fit\ntogether	Les données ne vont pas\nensemble
@@ -15440,6 +15570,7 @@ The first term doesn't fit	Le premier terme ne convient pas
 The first terms	Les premiers termes
 The first terms don't fit	Les premiers termes ne conviennent pas
 The first two	Les deux premières
+The first two brackets	Les deux premières parenthèses
 The first two values are given	Les deux premières valeurs sont données
 The first value (named as\nStart as says)	La première valeur (nommée comme\nl'indique Départ nommé)
 The first value is x₁; if the paper starts from x₀, choose that	La première valeur est x₁ ; si le sujet part de x₀, choisissez-le
@@ -15458,6 +15589,7 @@ The form the question gives,\nto check (empty: none)	La forme que donne l'énonc
 The formula	La formule
 The formula gives ⑥0	La formule donne ⑥0
 The formula is	La formule est
+The formula needs the square root of this number. No real number has a negative square	La formule demande la racine carrée de ce nombre. Aucun réel n'a un carré négatif
 The formula with n=1 (n put in as 1)	La formule avec n=1
 The formula with n=k+1	La formule avec n=k+1
 The formula with n=k+1: ⑥0	La formule avec n=k+1 : ⑥0
@@ -15478,6 +15610,7 @@ The function, or the values\ngiven: not both	La fonction, ou les valeurs\ndonné
 The genes are not linked: multiply the two	Les gènes ne sont pas liés : multiplier les deux
 The gradient at the point	La pente au point
 The gradient is not that of the two points	La pente n'est pas celle des deux points
+The gradient of a sum is the sum of the gradients. So each term can be done on its own	La dérivée d'une somme est la somme des dérivées. Chaque terme se fait donc seul
 The gradient there	La pente là
 The gradient there, from the normal	La pente là, d'après la normale
 The gradient there, from the tangent	La pente là, d'après la tangente
@@ -15512,12 +15645,17 @@ The image is at infinity	L'image est à l'infini
 The image is upside down: the scale factor is negative	L'image est à l'envers : le rapport est négatif
 The image of each corner: MN	L'image de chaque sommet : MN
 The index would be over 1	L'indice dépasserait 1
+The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	L'intérieur s'appelle u, donc l'extérieur est une fonction simple de u. On la dérive à part
 The integral has no limit there	L'intégrale n'y a pas de limite
 The integral has no value	L'intégrale n'a pas de valeur
+The integral in U, by the usual rules. Then U is replaced by what it stands for	L'intégrale en U, par les règles usuelles. On remplace ensuite U par ce qu'il représente
 The integral in t	L'intégrale en t
 The integral is between M and T: one is too great, the other too small, if the curve bends one way only	L'intégrale est entre M et T : l'un est trop grand, l'autre trop petit, si la courbe ne se courbe que d'un côté
 The integral is ⑥0, not ⑥1	L'intégrale est ⑥0, pas ⑥1
+The integral left, by parts again	L'intégrale restante, encore par parties
 The integral to find	L'intégrale à trouver
+The integral up to b less the one up to a leaves what lies between. A constant would cancel	L'intégrale jusqu'à b moins celle jusqu'à a laisse ce qui est entre les deux. Une constante s'annulerait
+The integral up to the top number less the one up to the bottom number leaves what lies between	L'intégrale jusqu'à la borne haute moins celle jusqu'à la borne basse laisse ce qui est entre les deux
 The integral's limits: is it valid?	Les bornes de l'intégrale : est-ce valable ?
 The integrals the question gives:\nthe bottom number, the top\nnumber, its value	Les intégrales de l'énoncé : le\nnombre du bas, celui du haut,\nla valeur
 The interest rate may change	Le taux d'intérêt peut changer
@@ -15525,7 +15663,9 @@ The interval's end: a number	Le bout de l'intervalle : un nombre
 The interval's other end	L'autre bout de l'intervalle
 The inverse	La réciproque
 The inverse from it	L'inverse à partir d'elle
+The inverse key gives this one angle. The symmetry of the graph gives the others	La touche inverse donne cet angle. La symétrie du graphe donne les autres
 The inverse takes the + root	La réciproque prend la racine +
+The inverse times the matrix is the identity, so the unknowns are left alone. The order matters for matrices	L'inverse fois la matrice donne l'identité, donc les inconnues restent seules. L'ordre compte
 The inverse undoes f	La réciproque défait f
 The inverse undoes f: solve f(x)=the value	La réciproque défait f : résoudre f(x)=la valeur
 The iterates grow: it diverges	Les termes grandissent : ça diverge
@@ -15635,11 +15775,15 @@ The mass would be negative	La masse serait négative
 The mass, or M	La masse, ou M
 The masses' letter cancels: it can't\nbe found from these	La lettre des masses s'élimine : on ne\npeut pas la trouver ainsi
 The masses, or letters for\nthem: M, 2M	Les masses, ou des lettres :\nM, 2M
+The matching root undoes a power. An odd power has exactly one real root	La racine correspondante défait une puissance. Un exposant impair n'a qu'une racine réelle
+The matching root undoes a power. With an even power there are two, plus and minus	La racine correspondante défait une puissance. Avec un exposant pair il y en a deux, plus et moins
+The matrix	La matrice
 The matrix could not be stored	La matrice n'a pas pu être enregistrée
 The matrix for the column player	La matrice du joueur des colonnes
 The matrix for the column player: turned round, every sign changed	La matrice du joueur des colonnes : transposée, tous les signes changés
 The matrix has no column with that number	La matrice n'a pas de colonne de ce numéro
 The matrix is too big for the memory	La matrice est trop grande pour la mémoire
+The matrix times this gives det on the diagonal and 0 elsewhere. Dividing by det leaves the identity	La matrice fois ceci donne det sur la diagonale et 0 ailleurs. Diviser par det laisse l'identité
 The matrix: 2 rows of 2	La matrice : 2 lignes de 2
 The maximum is above the x-axis, the minimum below it	Le maximum est au-dessus de l'axe x, le minimum en dessous
 The mean	La moyenne
@@ -15710,6 +15854,7 @@ The nth power: its rows, in N\n(ALPHA 8), e.g. 2^N,0	La puissance n-ième : ses 
 The nth term	Le n-ième terme
 The number	Le nombre
 The number in front	Le nombre devant
+The number in front multiplies every term in the bracket, not only the first one	Le nombre devant multiplie chaque terme de la parenthèse, pas seulement le premier
 The number in front of each X:\n1/4,1/4,1/2 (a letter to find\ntoo)	Le nombre devant chaque X :\n1/4,1/4,1/2 (une lettre à trouver\naussi)
 The number of seeds planted is fixed	Le nombre de graines plantées est fixé
 The number of sides must be whole, 3 or more	Le nombre de côtés doit être entier, 3 ou plus
@@ -15849,6 +15994,7 @@ The population of ___ is symmetrical about its median, and the sample is random.
 The position s	La position s
 The power	La puissance
 The power as N (ALPHA 8),\ne.g. cos(x)^N	L'exposant est N (ALPHA 8),\npar ex. cos(x)^N
+The power comes to the front	L'exposant passe devant
 The power function	La fonction puissance
 The power is a whole number	La puissance est un entier
 The power is empty	La puissance est vide
@@ -15874,6 +16020,8 @@ The probability of ___ is the same each time	La probabilité de ___ est la même
 The probability of a 6 is the same every roll	La probabilité d'un 6 est la même à chaque lancer
 The probability of growing is the same for every seed	La probabilité de germer est la même pour chaque graine
 The probability of success is the same every time: p = %1	La probabilité de succès est toujours la même : p = %1
+The product rule read backwards. u is chosen so that it gets simpler when it is differentiated	La règle du produit à l'envers. On choisit u pour qu'il se simplifie en dérivant
+The product rule read backwards: the integral of u dv/dx is uv minus the integral of v du/dx	La règle du produit à l'envers : l'intégrale de u dv/dx est uv moins l'intégrale de v du/dx
 The program says how, step by step. Object-oriented: classes, with inheritance, encapsulation, polymorphism. Functional: functions applied to arguments, no changing state	Le programme dit comment, pas à pas. Orienté objet : des classes, avec héritage, encapsulation, polymorphisme. Fonctionnel : des fonctions appliquées à des arguments, sans état qui change
 The pull acts	La traction agit
 The pull acts the way it moves	La traction agit dans le sens du mouvement
@@ -15894,6 +16042,7 @@ The question gives	L'énoncé donne
 The question gives: the total, one person's share, or how much more one gets than another	L'énoncé donne : le total, la part d'une personne, ou combien l'une a de plus qu'une autre
 The question must say which allele is the more common	L'énoncé doit dire quel allèle est le plus fréquent
 The question's other facts choose	Les autres données de l'énoncé tranchent
+The quotient rule. The order on top matters: v du/dx comes first, u dv/dx is taken away	Dérivée d'un quotient. L'ordre en haut compte : v du/dx d'abord, puis on retranche u dv/dx
 The radius first, then an angle under 360°	D'abord le rayon, puis un angle inférieur à 360°
 The radius is flat: the tangent is upright	Le rayon est horizontal : la tangente est verticale
 The radius is level, so the tangent is upright: x=%s	Le rayon est horizontal, donc la tangente est verticale : x=%s
@@ -15987,6 +16136,7 @@ The route starts at %s and ends at %s: those two must be odd, all others even	Le
 The row and the column of %s are the header: the identity is %s	La ligne et la colonne de %s sont l'en-tête : le neutre est %s
 The rows are A, B, C in their order: price, and for how many, how much or how many grams	Les lignes sont A, B, C dans l'ordre : le prix, et pour combien d'objets, de quantité ou de grammes
 The rows are more than the total	Les lignes dépassent le total
+The rows can stand for equations, and the order of equations doesn't matter. This brings a good number to the front	Les lignes sont comme des équations, dont l'ordre ne compte pas. Un nombre commode vient devant
 The rows don't add up to the totals	Les lignes ne donnent pas les totaux
 The rows don't agree	Les lignes se contredisent
 The rows don't fix every order	Les lignes ne fixent pas tous les ordres
@@ -15994,6 +16144,7 @@ The rows have no gap	Les lignes sont sans vide
 The rows under P	Les lignes sous P
 The rule	La règle
 The rule does not give that one	La règle ne donne pas celle-là
+The rule for powers: x^n has the gradient n x^(n-1). A number in front stays there	Règle des puissances : la dérivée de x^n est n x^(n-1). Un nombre devant reste devant
 The rule has no value for some\nof them	La règle n'a pas de valeur pour\ncertains d'entre eux
 The rule must give whole\nnumbers	La règle doit donner\ndes nombres entiers
 The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	La règle : (MN)\xe5\xca = N\xe5\xcaM\xe5\xca
@@ -16007,6 +16158,7 @@ The same as P(X>%s): it has no memory of the time already waited	Comme P(X>%s) :
 The same as a*b: commutative	Pareil que a*b : commutatif
 The same as each other	Tous identiques
 The same as the left side: shown	Pareil que le membre de gauche : démontré
+The same base to two different powers gives different numbers. So the powers must be equal	La même base à deux exposants différents donne des nombres différents. Les exposants sont donc égaux
 The same centre: they never cross	Même centre : ils ne se coupent jamais
 The same difference: %s-%s=%s-%s	La même différence : %s-%s=%s-%s
 The same difference: 2nd-1st = 3rd-2nd	La même différence : 2e-1er = 3e-2e
@@ -16018,6 +16170,11 @@ The same for each letter, so %s divides it whatever the digits are	Pareil pour c
 The same for every n: arithmetic	Pareil pour tout n : arithmétique
 The same for every n: geometric	Pareil pour tout n : géométrique
 The same gas, none lost	Le même gaz, sans perte
+The same is added to all three parts, so their order stays the same	On ajoute pareil aux trois membres, donc leur ordre ne change pas
+The same is added to both sides, so the smaller side stays the smaller one	On ajoute pareil des deux côtés, donc le plus petit reste le plus petit
+The same is done to both sides, so they stay equal. The letter you want ends up on its own	On fait pareil des deux côtés, donc ils restent égaux. La lettre cherchée finit seule
+The same is taken from all three parts, so their order stays the same	On enlève pareil aux trois membres, donc leur ordre ne change pas
+The same is taken from both sides, so the smaller side stays the smaller one	On enlève pareil des deux côtés, donc le plus petit reste le plus petit
 The same k: they are never equal, or always	Même k : jamais égaux, ou toujours
 The same line	La même droite
 The same line: it is invariant	La même droite : elle est invariante
@@ -16025,6 +16182,7 @@ The same lines both ways	Les mêmes droites des deux façons
 The same money for less in the box: fill in the old and the new price; To go back is how much less	Le même prix pour moins dans la boîte : remplissez l'ancien et le nouveau prix ; Pour revenir dit combien en moins
 The same network ID: on the same subnet, so the packet goes straight there	Le même ID réseau : sur le même sous-réseau, donc le paquet y va directement
 The same number of each: %s÷%s=%s	Autant de chacun : %s÷%s=%s
+The same part appears more than once. One letter in its place makes the equation a simpler one	La même partie apparaît plusieurs fois. Une lettre à sa place rend l'équation plus simple
 The same plane	Le même plan
 The same point	Le même point
 The same primes, but not in the same proportions: they can't be equal (a number is a product of primes in one way only)	Les mêmes facteurs premiers, mais pas dans les mêmes proportions : ils ne peuvent être égaux (un nombre se décompose en facteurs premiers d'une seule façon)
@@ -16066,6 +16224,7 @@ The screen behind an open menu	L'écran derrière un menu ouvert
 The secant method	La méthode de la sécante
 The second	Le second
 The second % is of the first part, not of the rest	Le second % porte sur la première partie, pas sur le reste
+The second derivative is the gradient of the gradient. It says how the curve bends	La dérivée seconde est la dérivée de la dérivée. Elle dit comment la courbe s'incurve
 The second has the same chance both times: independent	Le 2e a la même probabilité les deux fois : indépendants
 The second k=⑥0=%s	Le deuxième k=⑥0=%s
 The second sample's data	Les données du second échantillon
@@ -16085,6 +16244,8 @@ The side with %s is even, the side with %s is odd	Le membre avec %s est pair, ce
 The sides are in the same ratio, so the shapes are similar	Les côtés sont dans le même rapport, donc les figures sont semblables
 The sides to keep have nothing in common	Les côtés à garder n'ont rien en commun
 The sign	Le signe
+The sign can only change where the two sides are equal or have no value. So one test in each part is enough	Le signe ne change que là où les membres sont égaux ou n'existent pas. Un essai par partie suffit
+The signs go + - + like a chessboard. They are the signs each number has when the determinant is expanded	Les signes alternent + - + comme un damier. Ce sont ceux de chaque nombre quand on développe le déterminant
 The sine of the angle would be more than 1	Le sinus de l'angle dépasserait 1
 The size is too small	La taille est trop petite
 The size of the sample	La taille de l'échantillon
@@ -16266,6 +16427,7 @@ The two lines	Les deux droites
 The two lines are	Les deux droites sont
 The two lines are parallel, or the same	Les deux droites sont parallèles, ou confondues
 The two lines do not meet once	Les deux droites n'ont pas un seul point commun
+The two parts add up to the middle term, so nothing has changed. Now it can be factorised in pairs	La somme des deux parties est le terme du milieu, rien n'a changé. On peut factoriser par paires
 The two parts are equal	Les deux parts sont égales
 The two parts don't add up to the total	Les deux parties ne donnent pas le total
 The two planes: parallel	Les deux plans : parallèles
@@ -16362,6 +16524,7 @@ The wire taken at 90° to the field	Le fil est pris à 90° du champ
 The worst is ⑥0 = ⑥1: F = ⑥2	Le pire cas est ⑥0 = ⑥1 : F = ⑥2
 The x given, e.g. x≥0: from 0\n(empty: found)	Les x donnés, par ex. x≥0 : de 0\n(vide : calculés)
 The x is the same: the line is upright, x=%s	Le x est le même : la droite est verticale, x=%s
+The x terms are written as one square, so x is in one place only. What was added is taken away again	Les termes en x forment un seul carré, donc x n'apparaît qu'une fois. On retranche ce qu'on a ajouté
 The y is the same: %s=%s	Le y est le même : %s=%s
 The y values of a table, in\norder: 1.2,3.4,5	Les y d'un tableau, dans\nl'ordre : 1.2,3.4,5
 The y-direction makes %s with the vertical, the x-direction %s	La direction y fait %s avec la verticale, la direction x %s
@@ -16436,6 +16599,7 @@ Theoretical mass	Masse théorique
 Theoretical, if fair	Théorique, si équilibré
 Theory of Computation	Théorie du calcul
 There F	F y vaut
+There OK lights a line, UP and DOWN light another, OK again says why it is allowed	Là, OK choisit une ligne, UP et DOWN en choisissent une autre, OK encore dit pourquoi elle est permise
 There are more files than this list shows	Il y a plus de fichiers que cette liste n'en montre
 There are more types than picks	Il y a plus de types que de tirages
 There are n pairs: 2S = n(2a+(n-1)d)	Il y a n paires : 2S = n(2a+(n-1)d)
@@ -16640,6 +16804,7 @@ This is one triangle, not two	C'est un seul triangle, pas deux
 This is the equivalence point	C'est le point d'équivalence
 This is the printed form	C'est la forme imprimée
 This is true: they meet again	C'est vrai : ils se retrouvent
+This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots	C'est ce qui est sous la racine. Positif : deux racines, 0 : une double, négatif : pas de racine réelle
 This is ①%s③%s②: 1 when they are the same	C'est ①%s③%s② : 1 quand ils sont pareils
 This letter is not in it	Cette lettre n'y est pas
 This list is empty	Cette liste est vide
@@ -16666,6 +16831,7 @@ Those two are in one line	Ces deux-là sont sur une même droite
 Three (A, B, C)	Trois (A, B, C)
 Three Alleles, ABO	Trois allèles, ABO
 Three Planes	Trois plans
+Three brackets are done two at a time. The order makes no difference to the result	Trois parenthèses se font deux par deux. L'ordre ne change pas le résultat
 Three corners of the shape, each with the corner it went to	Trois sommets de la figure, chacun avec le sommet où il est allé
 Three different real roots	Trois racines réelles distinctes
 Three stages with the same chance each time	Trois étapes, la même probabilité à chaque fois
@@ -16776,6 +16942,8 @@ Times more H⁺ in it	Fois plus de H⁺ dedans
 Times r: rS = ar + ar² + ... + ar④n③	Fois r : rS = ar + ar² + ... + ar④n③
 Times r: r²=x²+y², r cos θ=x, r sin θ=y	Fois r : r²=x²+y², r cos θ=x, r sin θ=y
 Times the bottom	Multiplier par le dénominateur
+Times the next bracket	Fois la parenthèse suivante
+Times the power, then 1 less	Fois l'exposant, puis 1 de moins
 Times the rate: not 0	Fois le taux : non nul
 Times there	Passages
 Times there = (degree with the repeats) / 2: each visit uses two arcs	Passages = (degré avec les répétitions) / 2 : chaque visite utilise deux arêtes
@@ -16932,6 +17100,7 @@ Tools > Which Test?	Outils > Quel test ?
 Top	Numérateur
 Top - bottom	Dessus - dessous
 Top 0: x = ⑥0	Numérateur 0 : x = ⑥0
+Top and bottom are divided by the same factor. That is allowed where the factor is not 0	On divise en haut et en bas par le même facteur. C'est permis là où il n'est pas nul
 Top and bottom times the conjugate	Haut et bas fois le conjugué
 Top end moved: its acceleration\nupwards, in T, e.g. KT	Bout du haut mobile : son accélération\nvers le haut, en T, par ex. KT
 Top is not 0 but the bottom is: no finite limit	Numérateur non nul, dénominateur nul : pas de limite finie
@@ -17126,6 +17295,7 @@ True whatever the letter is	Vrai quelle que soit la lettre
 True%s: they are three terms of %s sequence	Vrai%s : ce sont trois termes d'une suite %s
 Truncated to 1 d.p.: d.p. cut off	Tronqué à 1 d.p. : d.p. tronqué
 Truth Table	Table de vérité
+Try %s = %s: it gives 0, so %s is a factor	Essayer %s = %s : on trouve 0, donc %s est un facteur
 Try %s = 1, 2, 3, ...	Essayer %s = 1, 2, 3, ...
 Try %s=%s	Essayer %s=%s
 Try %s=%s, %s=%s	Essayer %s=%s, %s=%s
@@ -17145,6 +17315,7 @@ Turn	Tourner
 Turn both sides upside down	Inverser les deux membres
 Turn by 2π÷%d = ⑥0 about the centre: times w	Tourner de 2π÷%d = ⑥0 autour du centre : fois w
 Turn is the angle the direction of motion turns through	Déviation est l'angle dont tourne la direction du mouvement
+Turn rows into columns	Échanger lignes et colonnes
 Turned	Tournée
 Turned over the same: %s	Retourné, le même : %s
 Turned over: the flux changes from B to -B	Retournée : le flux passe de B à -B
@@ -17261,7 +17432,9 @@ Two nearly equal numbers: the first digits go and the error stays, so the relati
 Two nodes have the same name	Deux sommets ont le même nom
 Two numbers in a region:\ntype their sum, 0.08+0.25	Deux nombres dans une région :\ntapez leur somme, 0.08+0.25
 Two numbers only	Deux nombres seulement
+Two numbers that multiply to %s and add to %s: %s and %s	Deux nombres de produit %s et de somme %s : %s et %s
 Two numbers that multiply to %sd and add to %sd: %sd and %sd	Deux nombres de produit %sd et de somme %sd : %sd et %sd
+Two numbers that multiply to 0: at least one of them is 0. So each bracket gives an answer	Si le produit de deux nombres est 0, l'un des deux est 0. Chaque parenthèse donne donc une solution
 Two numbers with values of different signs: say change of sign	Deux nombres dont les valeurs sont de signes différents : dites changement de signe
 Two numbers, or the rearranged form	Deux nombres, ou la forme réarrangée
 Two numbers: 4 more, 5 less is 4, -5	Deux nombres : 4 de plus, 5 de moins, c'est 4, -5
@@ -17297,6 +17470,7 @@ Two points say how it moves	Deux points disent comment il bouge
 Two points, and the ratio AB : BC	Deux points, et le rapport AB : BC
 Two points: both in one row, (1,3),(4,9)	Deux points : tous deux sur une ligne, (1,3),(4,9)
 Two points: the radius is between these	Deux points : le rayon est entre ceux-ci
+Two polynomials that are equal for every x have the same number in front of each power	Deux polynômes égaux pour tout x ont le même nombre devant chaque puissance
 Two positive roots	Deux positives
 Two radii and the arc	Deux rayons et l'arc
 Two real roots	Deux racines réelles
@@ -18046,6 +18220,7 @@ What is heated	Ce qui est chauffé
 What is in it	Ce qu'il contient
 What is measured is Normal;\nor fill in P(below), P(above)	Ce qu'on mesure suit une loi normale ; ou\nremplissez P(en dessous), P(au-dessus)
 What is selected	Ce qui est sélectionné
+What is true for every x is true for this one. It is chosen so that all but one letter disappear	Ce qui est vrai pour tout x l'est pour celui-ci. Il est choisi pour qu'il ne reste qu'une lettre
 What it assumes	Ce qu'il suppose
 What it is used for	À quoi il sert
 What kind of motion	Quel type de mouvement
@@ -18056,6 +18231,7 @@ What stands in front of\nd²y/dx², dy/dx and y, and the\nother side: all in x	C
 What the constants mean	Ce que signifient les constantes
 What the contributions show	Ce que montrent les contributions
 What the curve is	Ce qu'est la courbe
+What the first brackets gave is multiplied by the next one, every term by every term	Le résultat des premières parenthèses est multiplié par la suivante, chaque terme par chaque terme
 What the interval says	Ce que dit l'intervalle
 What the level means	Ce que veut dire le seuil
 What the question asks you to\nexplain, state or improve	Ce que l'énoncé demande d'expliquer,\nde dire ou d'améliorer
@@ -18192,6 +18368,7 @@ Which way it would move next: with\na push, choose it	Dans quel sens elle bouger
 Which way the wall or floor\nlies	Comment est placé le mur ou\nle sol
 Which way, and why	Dans quel sens, et pourquoi
 Which year	Quelle année
+While x moves a little, u and v both change. Each change is multiplied by the other factor, then they are added	Quand x bouge un peu, u et v changent. Chaque variation est multipliée par l'autre facteur, puis on ajoute
 Who catches it: from rest, constant a	Qui la rattrape : depuis le repos, a constante
 Who gives	Qui donne
 Whole	Tout
@@ -18247,6 +18424,7 @@ Why: cut it into thin discs across the x-axis, each δx thick	Pourquoi : le coup
 Why: cut it into thin discs across the y-axis, each δy thick	Pourquoi : le couper en disques minces en travers de l'axe y, d'épaisseur δy
 Why: it is as far from both lines	Pourquoi : elle est aussi loin des deux côtés
 Why: they keep that distance from P	Pourquoi : ils gardent cette distance à P
+Why?	Pourquoi ?
 Why\teach second brings the same volume	Pourquoi\tchaque seconde apporte le même volume
 WiFi, Transmission	WiFi, transmission
 Wide part\theight goes up slowly	Partie large\tmonte lentement
@@ -18283,6 +18461,7 @@ With Letters	Avec des lettres
 With P(A)=x: ⑥0 = ⑥1	Avec P(A)=x : ⑥0 = ⑥1
 With P(first)=p: %s×p+%s×(1-p)=%s, so p=%s	Avec P(1er)=p : %s×p+%s×(1-p)=%s, donc p=%s
 With U and θ leave the air time,\nR and H empty: they are found	Avec U et θ, laissez la durée de vol,\nR et H vides : ils sont trouvés
+With U in place of the repeated part it is an ordinary quadratic. Afterwards U is put back	Avec U à la place de la partie répétée, c'est une équation du 2d degré. On remplace U ensuite
 With U, leave the landing speed\nempty: it is found	Avec U, laissez la vitesse à l'arrivée\nvide : elle est trouvée
 With Yates' correction (AQA)	Avec la correction de Yates (AQA)
 With Z²: x=k, Y=k or |Z|=k	Avec Z² : x=k, Y=k ou |Z|=k
@@ -18292,6 +18471,7 @@ With a large sample even a small r is significant	Avec un grand échantillon, m�
 With a letter in the question, R and F are found: leave them empty	Avec une lettre dans l'énoncé, on trouve R et F : laissez-les vides
 With a letter, type\n3 terms	Avec une lettre, tapez\n3 termes
 With a line: numbers in the point	Avec une droite : des nombres dans le point
+With a number in front of x² they multiply to first times last. Then the middle term splits into pairs with one bracket	Avec un nombre devant x², le produit est premier fois dernier. Le terme du milieu se sépare alors en paires
 With a ratio type the total without x	Avec un rapport, tapez le total sans x
 With a slack variable for each ≤	Avec une variable d'écart pour chaque ≤
 With a small sample (10, say): if the population is Normally distributed, the t distribution can be used	Avec un petit échantillon (10, par exemple) : si la population suit une loi normale, la loi de Student convient
@@ -18309,8 +18489,10 @@ With n=%s the last term is %s, below 0: if that can't be, n=%s	Avec n=%s le dern
 With nCr	Avec nCr
 With no acceleration it never gets there	Sans accélération il n'y arrive jamais
 With one number: the HCF and the LCM	Avec un seul nombre : le PGCD et le PPCM
+With only one of sin, cos and tan left, the equation can be solved like one in x	Avec un seul de sin, cos et tan, l'équation se résout comme une équation en x
 With only the x from %s it would have one	Avec seulement les x à partir de %s elle en aurait une
 With outliers or skew, use the median and IQR	Avec des valeurs aberrantes ou une asymétrie, prenez la médiane et l'écart interquartile
+With rows and columns swapped, the matrix times this has the determinant on its diagonal and 0 elsewhere	Lignes et colonnes échangées, la matrice fois ceci a le déterminant sur la diagonale et 0 ailleurs
 With that ω	Avec ce ω
 With the %s-axis: %s°C	Avec l'axe %s : %s°C
 With the greatest height: v=0	Avec la hauteur maximale : v=0
@@ -18398,6 +18580,7 @@ Workers, Histogram	Ouvriers, histogramme
 Workers, Histogram (list)	Ouvriers
 Workers: a whole number	Ouvriers : un entier
 Working	Étapes
+Working  TOOLS	Étapes  TOOLS
 Working values	Valeurs provisoires
 Working: Free Body	Étapes : bilan des forces
 Working: Normal Line	Étapes : normale
@@ -18412,6 +18595,7 @@ Write 0-9, 10-19 as 0-9.5, 9.5-19.5	Écrivez 0-9, 10-19 comme 0-9.5, 9.5-19.5
 Write ___ in the question's	Écrivez ___ avec les mots
 Write ___ in the question's words	Écrivez ___ avec les mots de l'énoncé
 Write as	Écrire avec
+Write as a power	Écrire comme une puissance
 Write as: the acceleration as	Écrire avec : l'accélération sous la forme
 Write c=cos θ, s=sin θ. Expand	Posons c=cos θ, s=sin θ. Développer
 Write in e^x	Écrire avec e^x
@@ -18422,11 +18606,13 @@ Write it as 2×(integer)+1	L'écrire 2×(entier)+1
 Write it as a column, the 1st number on top	L'écrire en colonne, le premier nombre en haut
 Write it as the number times an integer	L'écrire comme ce nombre fois un entier
 Write it as ⑥0÷(⑥1)	L'écrire ⑥0÷(⑥1)
+Write it twice	L'écrire deux fois
 Write it with its letter, e.g. k/x	Écrivez-le avec sa lettre, par ex. k/x
 Write it with tan	L'écrire avec tan
 Write out the combinations	Écrire les combinaisons
 Write out the terms	Écrire les termes
 Write the bracket left over as (⑥0) times the rest: part of it is Iₙ again	Écrire la parenthèse restante comme (⑥0) fois le reste : une partie redonne Iₙ
+Write the brackets out	Écrire toutes les parenthèses
 Write the rate with the other letter	Écrire le taux avec l'autre lettre
 Write the term as a difference	Écrire le terme comme une différence
 Write the theorem's words as the working shows them: they are a mark	Écrivez les mots du théorème comme dans les étapes : ils valent un point
@@ -19081,8 +19267,10 @@ byte s⁻¹	octet s⁻¹
 bytes	octets
 b²-4ac < 0: no angle reaches it	b²-4ac < 0 : aucun angle ne l'atteint
 b²-4ac = ⑥0 < 0: dy/dx = 0 has no real roots	b²-4ac = ⑥0 < 0 : dy/dx = 0 n'a pas de racine réelle
+b²-4ac is under the root in the quadratic formula. Above 0: two roots, 0: one, below 0: no real roots	b²-4ac est sous la racine dans la formule. Positif : deux racines, 0 : une, négatif : pas de racine réelle
 b²-4ac<0: no real roots	b²-4ac<0 : pas de racine réelle
 c is the end of the critical region%s.	c est le bord de la région critique%s.
+c stands for any number. It is there because the derivative of a number is 0, so any number could be added	c est un nombre quelconque. La dérivée d'un nombre est 0, donc on peut ajouter n'importe lequel
 c(acid)	c(acide)
 c(added)	c(ajouté)
 c(before)	c(avant)
@@ -19260,6 +19448,7 @@ det=0: no inverse	det=0 : pas d'inverse
 det=0: singular, no inverse	det=0 : singulière, pas d'inverse
 det\xe6\x930: it has an inverse	det\xe6\x930 : elle a un inverse
 detank(volume, flow in, flow out, solute in[, printed])	detank(volume, débit entrant, sortant, soluté entrant[, imprimé])
+det≠0: it has an inverse	det≠0 : elle a une inverse
 df = (rows - 1)(columns - 1)	ddl = (lignes - 1)(colonnes - 1)
 df: degrees of freedom	df : degrés de liberté
 df=%s (%s estimated)	df=%s (%s estimés)
@@ -19292,6 +19481,8 @@ distance of support X from end P	distance de l'appui X au bout P
 distance of support Y from end Q	distance de l'appui Y au bout Q
 distance travelled	la distance parcourue
 distance² to the centre = ⑥0, r² = ⑥1	distance² au centre = ⑥0, r² = ⑥1
+divide by %s, the number in front of %s	diviser par %s, le nombre devant %s
+divide by %s⑥0, the number in front of %s	diviser par %s⑥0, le nombre devant %s
 division time	temps de division
 divisor	diviseur
 do not agree: clear one of them	ne s'accordent pas : videz l'un d'eux
@@ -20024,6 +20215,7 @@ ln y=ln A+kx, or log y=log A+k log x: k is the gradient	ln y=ln A+kx, ou log y=l
 log a+log b=log ab, all to the base %s:	log a+log b=log ab, tous en base %s :
 log base must be positive and not 1	la base du log doit être positive et ≠ 1
 log of a product: add. Of a quotient: subtract	log d'un produit : ajouter. D'un quotient : soustraire
+log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b	Le log de b en base a vaut ln(b)/ln(a) : les deux disent combien de fois multiplier a pour avoir b
 log of zero or a negative number	log de zéro ou d'un nombre négatif
 logarithmic	logarithmique
 log₁₀ of it	son log₁₀
@@ -20917,6 +21109,8 @@ sin θ₂=①n₁sin θ₁②n₂②=%s: more than 1	sin θ₂=①n₁sin θ₁�
 sin(angle between them) = %s	sin(angle entre elles) = %s
 sin(half the angle)	sin(moitié de l'angle)
 sin(half the angle) = ①r②d③ = ⑥0, half = %s°	sin(demi-angle) = ①r②d③ = ⑥0, moitié = %s°
+sin, cos and tan repeat, so there are more answers than the calculator key gives. The range says which count	sin, cos et tan se répètent : il y a plus de solutions que la touche n'en donne. L'intervalle dit lesquelles
+sin, cos and tan take each value again at other angles. The symmetry of the graph shows where	sin, cos et tan reprennent chaque valeur à d'autres angles. La symétrie du graphe montre où
 sin, cos: at most 1	sin, cos : au plus 1
 sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca : valeur de -1 à 1
 singular	non inversible
@@ -21853,6 +22047,7 @@ y at that x	y en ce x
 y at the start	y au départ
 y can be any value	y peut prendre toute valeur
 y can't be found from it: Y=xZ	Impossible d'en tirer y : Y=xZ
+y changes dy/du times as fast as u, and u changes du/dx times as fast as x. So the rates are multiplied	y varie dy/du fois plus vite que u, et u du/dx fois plus vite que x. On multiplie donc les deux
 y data	données y
 y decreases by	y diminue de
 y does not change with x	y ne change pas avec x

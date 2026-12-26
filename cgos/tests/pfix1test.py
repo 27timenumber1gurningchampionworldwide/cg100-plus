@@ -95,7 +95,7 @@ CAS = [  # (name, command, angle, vanilla, must contain, must not contain)
     ('integrate 4x sin 2x: Take out 4, + c (AQA 7357/1 Jun25 Q14)', 'integrate(4xsin(2x))', 'deg', False,
      [' Take out 4: ', ' = \x872%scos(2%s)+sin(2%s)+c' % (X, X, X), 'By parts: u= x'], []),
     ('integrate 4x sin 2x from 0 to pi: Take out 4, no c', 'integrate(4xsin(2x),x,0,pi)', 'rad', False, [' Take out 4: ', 'F(b)-F(a)= ((-2)*pi)'], ['+c']),
-    ('integrate x^2: + c', 'integrate(x^(2))', 'deg', False, ['Standard integral', ' = (%s%s)/(3)+c' % (X, '\xe5\xc3')], []),
+    ('integrate x^2: + c', 'integrate(x^(2))', 'deg', False, ['Add 1 to the power, divide by the new power', ' = (%s%s)/(3)+c' % (X, '\xe5\xc3')], []),
     ('integrate between limits: no c', 'integrate(x^(2),x,0,1)', 'deg', False, ['F(b)-F(a)='], ['+c']),
 ]
 def norm(s):            # the fraction bar as cas_work_row_text writes it

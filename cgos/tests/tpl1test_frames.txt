@@ -8,14 +8,14 @@ trig tools f2431487edf19da8
 trig input descriptions 5ffceb683974b9d4
 trig input descriptions, down 3 5eaab02f1d440822
 trig result sin2x=cos x 20cebae800111e4a
-trig result rejected 0 and 360 ec188157517ad9ad
-trig result rejected, FORMAT ec188157517ad9ad
+trig result rejected 0 and 360 48f972f2ce442961
+trig result rejected, FORMAT 48f972f2ce442961
 trig result Radian exact 3086bb6988fb98d2
 trig result Radian decimal 753ad13fbde63cba
 trig result theta, -180 to 180 e6d3a999c42fa5e0
 trig no solution 3f77d24e7ae86f34
 trig result tools b13d4261e3929e22
-trig working 8211bb90b5fff924
+trig working 2aa879382a42b34b
 trig missing equation c1c8fa05c2c9d03f
 trig syntax error 66f04680cd4df2a4
 simultaneous setup a2dbf5f05619d26a

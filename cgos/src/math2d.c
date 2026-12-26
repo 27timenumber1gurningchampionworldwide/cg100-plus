@@ -386,6 +386,7 @@ expr_t *m2_copy(expr_t const *e, expr_t *parent, int parent_item)
 {
     expr_t *d = m2_new(parent, parent_item, e->small);
     if(!d) return NULL;
+    d->why = e->why;
     if(e->n) {
         d->it = malloc(e->n * sizeof *d->it);
         if(!d->it) { free(d); return NULL; }

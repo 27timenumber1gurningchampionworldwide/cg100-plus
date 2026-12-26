@@ -6,6 +6,7 @@
    test's. A part that can't be done stops the solution with the tool's own reason: a wrong answer is
    worse than none. */
 #include "txtadd.h"
+#include "cas_steps.h"
 #include "x_solve_in.h"
 #include "formio.h"
 #include "lang.h"
@@ -832,11 +833,19 @@ static void one_ln(char const *ans)
     if(den > 1) snprintf(w, sizeof w, "=%sln(%s/%s)", pt, sn, sd); else snprintf(w, sizeof w, "=%sln(%s)", pt, sn);
     answer_text(w);
 }
+/* partfrac: without the CAS's own identity lines when pfrac_identity writes them (no letters but x): not the same twice */
+static bool pfrac_cmd(char const *c, char const *f)
+{
+    cas_steps_own_identity = !strpbrk(f, "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    bool const got = cmd(c, 0);
+    cas_steps_own_identity = false;
+    return got;
+}
 static bool t_pfrac(A, uint8_t const *ch)
 {
     char c[700], p[400];
     snprintf(c, sizeof c, "partfrac(%s)", a[0]);
-    if(!cmd(c, 0)) return false;
+    if(!pfrac_cmd(c, a[0])) return false;
     head("Partial fractions");
     cas_work_reset();
     if(!pfrac_typed(a[0], cas_last, p, sizeof p)) {     /* EDXFIX2 */

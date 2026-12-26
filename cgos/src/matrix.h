@@ -47,6 +47,10 @@ void mat_finish(value_t v);
 void mat_show(value_t v, int mode, expr_t *out);
 
 //--- Calls from calc.c --------------------------------------------------------
+/* v210work: what the line asked of a matrix, when it was one thing: for its Working (kept until the next line) */
+enum { MAT_DET = 1, MAT_REF, MAT_RREF, MAT_INV };
+extern int mat_asked;                   /* 0: nothing, or more than one thing */
+extern ev_mat_t const *mat_asked_of;
 /* True if the last ev_line's answer was a matrix (or list): *v is
    then a copy that the caller owns and frees with mat_drop */
 bool mat_take_result(value_t *v);

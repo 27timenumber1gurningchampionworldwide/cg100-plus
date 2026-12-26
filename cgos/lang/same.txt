@@ -4,6 +4,7 @@
  - P sin α
  = 2cos nθ
  Animations
+ and add to
  and not
  and not | and not | and not | and not | and not
  cos %s°
@@ -12,8 +13,10 @@
  cot θ
  cot θ=μ×
  cot θ≤μ×
+ from both sides
  gra
  import *
+ is a factor
  rad
  rad (%s°)
  rad)
@@ -21,6 +24,7 @@
  sin θ
  tan θ
  tan θ−
+ to both sides
 # Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
 #Big Data
 #Von Neumann, Harvard
@@ -61,11 +65,13 @@
 %s\xbb%sd
 %sd - %sd + f = 2
 %sd - e + %sd = 2
+%sd is prime
 %sd%s %s %dθ
 %sd%s %s θ
 %sd/%d
 %sd/%sd
 %sd\xbb%sd
+%sd\xbb%sd = %sd
 %sd°%sd'%sd
 %sd×%s=%sd
 %sy = %sd
@@ -85,6 +91,7 @@
 * SHELL Initialized *
 +%dd
 +T cos θ
+, so the sign turns round
 ,theta
 -P sin θ
 -cosech² x
@@ -121,6 +128,7 @@
 2nd time: v
 30 Min
 5 Min
+: it gives 0, so
 <digit>::=0
 = %s × %d = %s bit/s
 = 2-2cos ⑥0 (cos²+sin² = 1)
@@ -140,6 +148,7 @@ A and B: %s, P(%s)=%s
 A and B: whole numbers
 A before: u
 A probability: 0 to 1
+A product is 0 when
 AA: p²N=%s, Aa: 2pqN=%s, aa: q²N=%s
 AB = r÷tan %s+r÷tan %s, r = ⑥0
 ABCri
@@ -159,7 +168,9 @@ Across: %s×%s=%s m
 Activity: its letter
 Actual significance level: %s
 Acute angle: 180°-%s°
+Add 1 to the power
 Add them: ⑥0
+Add to all three
 Add-in
 After: 2nd part
 After: v
@@ -238,6 +249,7 @@ Bottom = ⑥0
 Bottom = ⑥0+
 Bottom: power
 Bottom: ⑥0→0
+By parts
 C = cos\xe5\xca(⑥0) = ⑥1%s
 CAS  App
 CAS (Experimental)
@@ -250,6 +262,9 @@ Casio Unlocked
 Cayley-Hamilton
 Centre: x
 Centre: y
+Chain rule
+Chain rule: d
+Change the signs in
 Change: no such activity
 Change=%s-%s=%s
 Check: %s %s %s = %s
@@ -329,6 +344,9 @@ Discriminant ⑥0
 Distance across = ⑥0 sin %s×t = ⑥1
 Distance: a whole number
 Divide By: 2 or more
+Divide all three, the signs
+Divide both sides by
+Divide by -
 Divide: %s÷%s=e^(%sx-%s x)
 Divide: e^(-%sk)=%s÷%s
 Divided by: e.g. 9, 11 or 12
@@ -338,6 +356,7 @@ Domain: %s
 Domain: all real x
 E(1 mol)
 E(Y) = aE(X)+b = ⑥0, Var(Y) = a²Var(X) = ⑥1
+Each number's minor
 Each term is the two before it added: %s
 Each year=[PV-FV
 Edexcel
@@ -359,9 +378,11 @@ Everything on one side: %s=0
 Exact value: %s
 Exact values: numbers
 Exam Aid
+Expand the brackets and collect
 Express: in θ, e.g. sin(θ)⁵
 Express: sin(θ)⁵, or sin(5θ)
 F = μR = μmg = ⑥0
+Factorise by trying
 Femboy
 Fibonacci\t1, 1, 2, 3, 5, 8, 13
 File "%s", line 
@@ -412,6 +433,7 @@ Greatest speed = aω = ⑥0
 Greatest |z| = ⑥0+⑥1 = ⑥2
 Greatest: %s + %s = ⑥0, so %s = %s
 Greatest: %s+%s-%s
+Half of
 Hardy-Weinberg
 Height = ⑥0
 Height above the lowest point = r+r×⑥0 = ⑥1
@@ -443,6 +465,7 @@ Interest=P×[r
 Interquartile range=%s-%s=%s
 Intersection=Intsect
 Intg
+Inverse = (1/det)
 Italiano
 Its length = ⑥0
 Its new duration: a number
@@ -479,6 +502,8 @@ Mass of C=%s×12.0=%s g
 Mass of one ion=Mr/1000/L
 Mass: in kg, e.g. 2
 Mat %s
+Mat A
+Mat B
 Mat_%s
 Mat_Ans
 Max P(A∩B)
@@ -517,6 +542,8 @@ Mono
 Mpc
 Multiplied out: %s = %s
 Multiplied: %s=%s
+Multiply both sides by M
+Multiply each term by
 Multiply: %s=%s
 My files
 My files: %s
@@ -596,6 +623,7 @@ Pqdx
 Probability: 0 to 1
 Probability: Multiply
 Probability: top
+Product rule
 Pt-Rd-(change in PE) = ①1②2③mv²-①1②2③mu²
 Put it in: ⑥0
 Put it in: ⑥0 = 0
@@ -643,11 +671,14 @@ Real length=%s×%s=%s %s
 Real roots: b²-4ac ≥ 0
 Real value: a number
 Rec
+Rejected (does not fit
+Rejected (outside the domain
 Rejected: %s < 0
 Rejected: %s = 0
 Rejected: %s > 1
 Relative error = %s ÷ %s = %s
 Relative error = %s ÷ %s = %s (%s%)
+Remainder 0
 Reset OK?\nInitialize All
 Reset OK?\nMain Memory
 Reset OK?\nMain Memory\nStorage Memory
@@ -664,6 +695,8 @@ R×cos (θ-π\xbb2)=P
 R×cos θ=P
 SI_SUBJ has no number left
 Salary=%s+%s=%s
+Same base: k log
+Same log both sides
 Sample mean: a number
 Sampling: Design
 Sampling: Simple Random
@@ -686,6 +719,9 @@ Slant height: Pythagoras
 Slope angle: 0 to 90°
 Small angles: %s=0
 Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1
+So cos
+So sin
+So tan
 Solarized Dark
 Solarized Light
 Spearman, rs
@@ -704,6 +740,7 @@ Steps: a whole number
 Stopped by the USB cable
 Stopped with AC
 Substitution: U
+Subtract from all three
 Subtract: %s = (%s+%s)×%s÷√n
 Subtract: %s=%sσ
 Sum = F(n+1)-F(⑥0)
@@ -717,6 +754,8 @@ Sum to infinity: a/(1-r)
 Sum( CellSum(
 Sum: %s=%s
 Surface area=%sk④2②=%s, k④2②=%s, k=%s
+Swap R
+Swap a and d
 Sxx
 Sxx = Sxy÷b = %s÷%s = %s
 Sxx = Σ(x-\xc2)² or Σx² - (Σx)² ÷ n
@@ -733,6 +772,8 @@ Syy=%s
 T = ⑥0 cos %s+⑥1×⑥2×sin %s
 T cos %s = mg: cos %s = ⑥0
 Table Size: 1 to 50
+Take out
+Take out the common factor
 Tangent: %s
 Tape: %s
 Teksten van CG100+ in Engels
@@ -749,6 +790,7 @@ The number: 1 to 200
 The number: a whole number
 The one left=1-%s=%s
 The other one=%d×%s-(%s)=%s
+The others
 The rest: %s-%s=%s
 The rest: 100-%s=%s %
 The rest: 360-%s=%s °
@@ -781,6 +823,7 @@ Trans
 Triangle: |AB|
 True: %s is %s
 Two different real roots: b²-4ac > 0
+Two numbers that multiply to
 Two points: b²-4ac>0
 Two real roots: b²-4ac>0
 T₁=(cos %s°÷cos %s°)T₂=%sT₂
@@ -975,6 +1018,7 @@ det = ⑥0
 det M
 det#
 det(M-λI) = 0
+det≠
 distance=|AP×d|/
 dm³ min⁻¹
 dm³ mol⁻¹
@@ -1287,5 +1331,3 @@ zLow
 ⑥0tan²α-⑥1tan α+⑥2 = 0
 ⑥0×⑥1 cos α = ⑥2
 ⑥3×cos %s×⑥4
-Mat A
-Mat B

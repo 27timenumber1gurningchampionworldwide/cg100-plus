@@ -540,6 +540,7 @@
 %s is %s the interval	%s ligt %s het interval
 %s is %s times as long as %s	%s is %s keer zo lang als %s
 %s is %s when	%s is %s als
+%s is Prime	%s is een priemgetal
 %s is a diameter	%s is een middellijn
 %s is a diameter of circle ABC	%s is een middellijn van cirkel ABC
 %s is a whole number	%s is een geheel getal
@@ -950,6 +951,7 @@
 (a) At rest: a=0	(a) In rust: a=0
 (a+bx)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx)④n③ met a = ⑥0, b = ⑥1, n = ⑥2
 (a+bx④%d③)④n③ with a = ⑥0, b = ⑥1, n = ⑥2	(a+bx④%d③)④n③ met a = ⑥0, b = ⑥1, n = ⑥2
+(a-b)(a+b) is a²-b², because the middle terms ab and -ab cancel	(a-b)(a+b) is a²-b², want de termen ab en -ab vallen weg
 (about a standard deviation or more)	(ongeveer een st.afw. of meer)
 (above the launch)	(boven de start)
 (added up)	(opgeteld)
@@ -1458,6 +1460,8 @@
 (x plus a number: to the left)	(x plus een getal: naar links)
 (x typed on the right is read as t)	(x aan de rechterkant wordt gelezen als t)
 (x*y)*z = x*(y*z) for every three: associative	(x*y)*z = x*(y*z) voor elk drietal: associatief
+(x+h)² is x²+2hx+h². So h is half the number in front of x, and h² has to be taken away again	(x+h)² is x²+2hx+h². Dus h is de helft van het getal voor x, en h² moet er weer af
+(x+p)(x+q) is x²+(p+q)x+pq. So p and q add to the middle number and multiply to the last one	(x+p)(x+q) is x²+(p+q)x+pq. Dus de som van p en q is het middelste getal, het product het laatste
 (x,y) or (x,y,z) of the mass, or\nof its centre or flat end	(x,y) of (x,y,z) van de massa, of van\nhet midden of platte eind
 (x,y)*(u,v) = (x+u, y+v), each place with its own mod	(x,y)*(u,v) = (x+u, y+v), elke plaats met een eigen mod
 (x-axis)	(x-as)
@@ -2105,6 +2109,7 @@ A diverging lens (-): the image is at the eye's far point	Een holle lens (-): he
 A does not fit in Bits	A past niet in Bits
 A drop that rises needs the viscosity too	Een stijgende druppel heeft ook de viscositeit nodig
 A drum is charged; a laser discharges it where the image goes; toner sticks there; it rolls onto charged paper; heat and pressure fuse it	Een trommel wordt geladen; een laser ontlaadt die waar het beeld komt; toner plakt daar; die rolt op geladen papier; hitte en druk smelten het vast
+A factor divides exactly, with nothing left over. The other bracket is what the division gives	Een factor deelt precies, zonder rest. Tussen de andere haakjes staat het quotiënt
 A fall is 100 % at most	Een daling is hoogstens 100 %
 A fall is less than 100 %	Een daling is minder dan 100 %
 A fall: OK on Increase makes it Decrease	Een daling: OK op Toename maakt er Afname van
@@ -2130,6 +2135,8 @@ A frequency is missing: leave it empty and type the mean	Een frequentie ontbreek
 A frequency needs its value	Bij een frequentie hoort een waarde
 A frustum is a large cone or pyramid with a small one taken off its top	Een afgeknotte kegel of piramide is een grote waar een kleine van de top af is
 A full-duplex connection between browser and server that stays open: both can send at any time	Een full-duplexverbinding tussen browser en server die open blijft: beide kunnen altijd zenden
+A function inside another one. Differentiate the outside with the inside as u, then multiply by the change of u	Een functie in een andere. Differentieer de buitenste met de binnenste als u, dan keer de afgeleide van u
+A function whose derivative is what is under the integral sign. +c is left out: it would cancel	Een functie met als afgeleide wat onder het integraalteken staat. +c valt weg en is weggelaten
 A gap apart	Met een tussenafstand
 A genotype that dies before birth: Offspring that live	Een genotype dat voor de geboorte sterft: Levende nakomelingen
 A given B: P(A	A gegeven B: P(A
@@ -2163,6 +2170,10 @@ A key is empty	Een sleutel is leeg
 A language is regular if a regular expression, or a finite state machine, describes it	Een taal is regulier als een reguliere expressie, of een eindige automaat, die beschrijft
 A larger p needs fewer tries: P(X≤%s)	Een grotere p vraagt minder pogingen: P(X≤%s)
 A larger sample (or a lower level) makes the interval narrower	Een grotere steekproef (of een lager niveau) maakt het interval smaller
+A law of logs: ln(a^n) is n ln(a). The power counts how many times ln(a) is added	Rekenregel voor logs: ln(a^n) is n ln(a). De exponent telt hoe vaak ln(a) wordt opgeteld
+A law of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply	Rekenregel voor logs: log(a)+log(b) is log(ab), want bij vermenigvuldigen telt u exponenten op
+A law of logs: log(a)-log(b) is log(a/b), because powers of the base are subtracted when you divide	Rekenregel voor logs: log(a)-log(b) is log(a/b), want bij delen trekt u exponenten af
+A law of logs: log(a^n) is n log(a)	Rekenregel voor logs: log(a^n) is n log(a)
 A length	Een lengte
 A length can't be negative: that x is dropped	Een lengte kan niet negatief zijn: die x valt af
 A length has two readings, one at each end	Een lengte heeft twee aflezingen, één aan elk eind
@@ -2173,6 +2184,7 @@ A length: above 0	Een lengte: boven 0
 A less than B+C	A kleiner dan B+C
 A less than the others: D<0	A minder dan de andere: D<0
 A letter as well as z: type the known root	Nog een letter naast z: typ de bekende wortel
+A letter can be replaced by anything that is equal to it	Een letter mag u vervangen door alles wat eraan gelijk is
 A letter in it: fill in Its greatest is	Er zit een letter in: vul Grootste waarde in
 A letter in the rule	Een letter in de regel
 A letter is there twice	Een letter staat er twee keer
@@ -2190,6 +2202,8 @@ A list is stored in a list	Een lijst slaat u op in een lijst
 A list's length is a whole number	De lengte van een lijst is een geheel getal
 A load in kg is its mass	Een last in kg is de massa ervan
 A log is irrational	Irrationale log
+A log or a square root of a negative is no real number. So this value can't be put in the equation you started with	Een log of wortel van een negatief getal is niet reëel. Deze waarde mag niet in de eerste vergelijking
+A log says which power of the base gives the number. So the number is the base to that power	Een log zegt welke macht van het grondtal het getal geeft. Het getal is dus het grondtal tot die macht
 A loop: end at the first point again	Een lus: eindig weer bij het eerste punt
 A loop: the way back is taken off	Een lus: de terugweg gaat eraf
 A lower level (1%) makes this mistake less likely, but it is harder to find a real effect	Een lager niveau (1%) maakt deze fout minder waarschijnlijk, maar een echt effect is moeilijker te vinden
@@ -2201,6 +2215,7 @@ A mass must be more than 0	Een massa moet meer dan 0 zijn
 A mass or an abundance can be the unknown when Ar is given	Een massa of een voorkomen mag onbekend zijn als Ar gegeven is
 A mass; a radius; radius,height;\nor corners (0,0),(4,0),(4,3)	Een massa; een straal; straal,hoogte;\nof hoekpunten (0,0),(4,0),(4,3)
 A matrix ends with ]]	Een matrix eindigt met ]]
+A matrix has an inverse exactly when its determinant is not 0, because the inverse is divided by it	Een matrix heeft alleen een inverse als de determinant niet 0 is, want de inverse wordt erdoor gedeeld
 A matrix is stored in Mat or Vct	Een matrix slaat u op in Mat of Vct
 A matrix is written [[1,2][3,4]]	Een matrix schrijft u als [[1,2][3,4]]
 A matrix or vector cannot be used here	Hier kan geen matrix of vector staan
@@ -2231,6 +2246,7 @@ A number compared with text	Een getal vergeleken met tekst
 A number ending in 0, 2, 4, 6 or 8 is a multiple of 2, one ending in 5 is a multiple of 5	Een getal dat eindigt op 0, 2, 4, 6 of 8 is een veelvoud van 2, op 5 een veelvoud van 5
 A number has two decimal points	Een getal heeft twee decimaaltekens
 A number here has over 2700 digits	Een getal heeft hier meer dan 2700 cijfers
+A number in front can be kept outside while you work on the rest. It multiplies the result at the end	Een getal ervoor kan buiten blijven terwijl u de rest doet. Aan het eind vermenigvuldigt het de uitkomst
 A number is prime	Een getal is priem
 A number is pushed; an operator pops two (the second popped goes first) and pushes the result	Een getal gaat op de stapel; een operator haalt er twee af (de tweede komt eerst) en zet het resultaat terug
 A number more than 0	Een getal groter dan 0
@@ -2287,9 +2303,11 @@ A point or vector as (4,1,0)	Een punt of vector als (4,1,0)
 A point to hit or pass over:\nhow far across, how high	Een punt om te raken of over te gaan:\nhoe ver, hoe hoog
 A point with a much bigger residual than the others may be an outlier	Een punt met een veel groter residu dan de andere kan een uitschieter zijn
 A point: like (1,2) or i+2j	Een punt: zoals (1,2) of i+2j
+A positive number has two square roots, because (-3)² and 3² are both 9. So there are two answers	Een positief getal heeft twee wortels, want (-3)² en 3² zijn allebei 9. Er zijn dus twee oplossingen
 A power 0 is 1: e⁰=1	Een macht 0 is 1: e⁰=1
 A power comes in front	Een exponent komt ervoor
 A power is always above 0: no value	Een macht is altijd boven 0: geen waarde
+A power means the bracket times itself that many times	Een macht is de haakjes zo vaak met zichzelf vermenigvuldigd
 A power of %d is even, so these are odd; they are 2 apart: consecutive odd numbers	Een macht van %d is even, dus deze zijn oneven; ze verschillen 2: opeenvolgende oneven getallen
 A power of M	Een macht van M
 A power of a power: multiply the powers (not the power of the power)	Een macht van een macht: vermenigvuldig de machten (niet de macht van de macht)
@@ -2339,10 +2357,12 @@ A respirometer with KOH: the oxygen taken in	Een respirometer met KOH: de opgeno
 A right angle: a semicircle on AB	Een rechte hoek: een halve cirkel op AB
 A root in between	Een wortel ertussen
 A root in front of x, and too high a power	Een wortel voor x, en een te hoge macht
+A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all	Een wortel is een breuk als exponent en 1/x is x tot de macht -1. Dan is één regel genoeg
 A root of a negative, a division by 0, or too big	Een wortel van een negatief getal, delen door 0, of te groot
 A rough table: the coefficient\nof friction	Een ruwe tafel: de\nwrijvingscoëfficiënt
 A router joins networks: it reads the destination IP address, sends the packet on by the best way now and keeps its routing table up to date. A gateway joins networks that use different protocols and converts between them	Een router verbindt netwerken: die leest het doel-IP-adres, stuurt het pakket langs de beste weg van dat moment en houdt de routetabel bij. Een gateway verbindt netwerken met verschillende protocollen en zet om
 A row adds up to 0	Een rij is samen 0
+A row can be divided by a number (not 0), like an equation. It makes the first number of the row 1	Een rij mag u door een getal (niet 0) delen, zoals een vergelijking. Het eerste getal wordt 1
 A row for each angle: 2x+15 is 2 and 15	Een rij per hoek: 2x+15 is 2 en 15
 A row for each angle: 2x+15 is 2 and 15; a plain 70 is only a Number; an angle you want is 1 in Number of x	Een rij per hoek: 2x+15 is 2 en 15; een gewone 70 is alleen een Getal; een gezochte hoek is 1 bij Aantal x
 A row for each category	Een rij per categorie
@@ -2407,11 +2427,14 @@ A spanning tree has n - 1 = %d edges	Een opspannende boom heeft n - 1 = %d kante
 A speed is not negative	Een snelheid is niet negatief
 A sphere at rest after: w=0 (it has no direction then)	Een bol die erna stilligt: w=0 (hij heeft dan geen richting)
 A spring can also be compressed	Een veer kan ook ingedrukt worden
+A square is 0 only when what is squared is 0. The answer counts as a repeated root	Een kwadraat is alleen 0 als wat gekwadrateerd is 0 is. Het is een dubbele oplossing
 A square is 0 or more, so this is at least %s: always positive	Een kwadraat is 0 of meer, dus dit is minstens %s: altijd positief
+A square is never below 0. The curve turns where the square is 0, and the number outside is its height there	Een kwadraat is nooit onder 0. De top is waar het 0 is, en het getal erbuiten is de hoogte daar
 A square is never negative, so this is at least %s, which is %s 0	Een kwadraat is nooit negatief, dus dit is minstens %s, en dat is %s 0
 A square is never negative: (expression)² goes from 0 (expression 0) to %s (expression %s or −%s)	Een kwadraat is nooit negatief: (expressie)² loopt van 0 (expressie 0) tot %s (expressie %s of −%s)
 A square is never negative: no solutions	Een kwadraat is nooit negatief: geen oplossingen
 A square matrix, 2x2 to 4x4	Een vierkante matrix, 2x2 tot 4x4
+A square means the bracket times itself. (a+b)² is not a²+b²: the middle terms are needed	Een kwadraat is de haakjes keer zichzelf. (a+b)² is niet a²+b²: de middelste termen horen erbij
 A square number	Een kwadraatgetal
 A square root is not negative	Een wortel is niet negatief
 A square root of a negative there	Daar staat een wortel uit een negatief getal
@@ -2438,6 +2461,7 @@ A subgroup of prime order is cyclic (any element but the identity has that order
 A subroutine that calls itself, with a base case that stops it. Too deep: stack overflow	Een subroutine die zichzelf aanroept, met een basisgeval dat stopt. Te diep: stack overflow
 A suitable x	Een geschikte x
 A sum less the sum before is one term	Een som min de vorige som is één term
+A sum written as a product, with the same value for every x. Multiply the brackets out to check it	Een som als product geschreven, met dezelfde waarde voor elke x. Werk de haakjes uit als controle
 A tangent meets it once: the discriminant is 0	Een raaklijn raakt één keer: de discriminant is 0
 A tangent: its rise is the change, its run the time	Een raaklijn: de stijging is de verandering, de breedte de tijd
 A tank deeper than %s never becomes full	Een tank dieper dan %s raakt nooit vol
@@ -2729,10 +2753,13 @@ Actual size	Werkelijke grootte
 Acute (under 90°)	Scherp (onder 90°)
 Acute angle	Scherpe hoek
 Acute: ⑥0. Obtuse: ⑥1	Scherp: ⑥0. Stomp: ⑥1
+Add %d to both sides: ⑥0 = ⑥1+%d	Tel %d op bij beide kanten: ⑥0 = ⑥1+%d
 Add %s to both sides:	Tel aan beide kanten %s op:
+Add %s to both sides: %s	Tel %s op bij beide kanten: %s
 Add %s to x and take %s from y as often as needed: x = %s, y = %s	Tel %s op bij x en trek %s af van y zo vaak als nodig: x = %s, y = %s
 Add (T cancels)	Tel op (T valt weg)
 Add 1	1 optellen
+Add 1 to the power, divide by the new power	Exponent 1 hoger, deel door de nieuwe exponent
 Add = and the other side	Voeg = en de andere kant toe
 Add P(X=x) for the values of x asked	Tel P(X=x) op voor de gevraagde x
 Add a contact first	Voeg eerst een contact toe
@@ -2772,6 +2799,7 @@ Added from: nth term	Opgeteld vanaf: n-de term
 Added one in it	Het toegevoegde erin
 Added to a binary search tree: from the root, left if smaller, right if not, until there is a gap	Toegevoegd aan een binaire zoekboom: vanaf de wortel, links als kleiner, anders rechts, tot er een gat is
 Added together	Bij elkaar opgeteld
+Added up for every r, everything between the first and the last cancels	Opgeteld voor elke r valt alles tussen de eerste en de laatste weg
 Added, with the sample	Toegevoegde, met monster
 Adders, Flip-Flop	Optellers, flipfl.
 Adders, Flip-Flop, Laws	Optellers, flipflop, wetten
@@ -2912,6 +2940,7 @@ All the values are equal	Alle waarden zijn gelijk
 All the way round	Helemaal rond
 All three	Alle drie
 All three numbers (0 if there are none)	Alle drie de getallen (0 als er geen zijn)
+All three parts are divided by the same positive number, so their order stays the same	De drie delen worden door hetzelfde positieve getal gedeeld, dus de volgorde blijft gelijk
 All three sides different lengths	Alle drie de zijden verschillend
 All three sides the same length	Alle drie de zijden even lang
 All three were counted	Alle drie zijn geteld
@@ -3058,6 +3087,8 @@ An equation in x and y with\nsquares, or xy	Een vergelijking in x en y met\nkwad
 An equation in x and y:\nimplicit() differentiates it	Een vergelijking in x en y:\nimplicit() differentieert die
 An equation needs an = sign	Een vergelijking heeft een = teken nodig
 An equation row cannot be used as a function	Een vergelijkingsrij kan niet als functie dienen
+An equation stays true when you do the same to both sides. Adding this cancels what was taken away	Een vergelijking blijft waar als u links en rechts hetzelfde doet. Optellen heft het aftrekken op
+An equation stays true when you do the same to both sides. Taking this away leaves the letter with less around it	Een vergelijking blijft waar als u links en rechts hetzelfde doet. Zo staat er minder om de letter
 An equation, with	Een vergelijking, met
 An equation: with = in it	Een vergelijking: met = erin
 An equation: |Z|=2, Y=x, x=1	Een vergelijking: |Z|=2, Y=x, x=1
@@ -4040,8 +4071,12 @@ Both distances and bearings (north is 0)	Beide afstanden en koershoeken (noord i
 Both distances from the origin, to the middle of the spot	Beide afstanden vanaf de startlijn, tot het midden van de vlek
 Both empty: the general\nsolution, with A and B	Beide leeg: de algemene\noplossing, met A en B
 Both empty: the general\nsolution, with a constant	Beide leeg: de algemene\noplossing, met een constante
+Both equations are true at the same time, so what one says about a letter can be used in the other	Beide vergelijkingen gelden tegelijk, dus wat de ene over een letter zegt mag in de andere
+Both equations are true at the same time. So the value found in one can be used in the other	Beide vergelijkingen gelden tegelijk. De waarde uit de ene mag dus in de andere
+Both factors change with x. So: u times the change of v, plus v times the change of u	Beide factoren veranderen met x. Dus: u keer de afgeleide van v, plus v keer die van u
 Both first terms, or neither	Beide eerste termen, of geen
 Both forms and E of each half-cell	Beide vormen en E van elke halfcel
+Both forms have the same value for every x. This one is easier to work with	Beide vormen hebben voor elke x dezelfde waarde. Deze werkt makkelijker
 Both go through %s, so %s, %s and %s are on a straight line	Beide gaan door %s, dus %s, %s en %s liggen op één lijn
 Both have the same radius	Beide hebben dezelfde straal
 Both have the same sign: this shows nothing	Beide hebben hetzelfde teken: dit toont niets aan
@@ -4059,6 +4094,9 @@ Both radii	Beide stralen
 Both roots: %s changes sign for %s≤T≤%s	Beide wortels: %s wisselt van teken voor %s≤T≤%s
 Both sides add up to the same	Beide kanten zijn samen gelijk
 Both sides are	Beide kanten zijn
+Both sides are divided by the same positive number, so the smaller side stays the smaller one	Beide kanten worden door hetzelfde positieve getal gedeeld, dus de kleinste blijft de kleinste
+Both sides are multiplied by the bottom, which is not 0. So they stay equal	Beide kanten worden met de noemer vermenigvuldigd, die niet 0 is. Ze blijven dus gelijk
+Both sides are multiplied by the whole bottom. In each part its own bracket cancels	Beide kanten worden met de hele noemer vermenigvuldigd. In elk deel vallen de eigen haakjes weg
 Both sides are the same: true for every %s	Beide kanten zijn gelijk: waar voor elke %s
 Both start values, or neither	Beide beginwaarden, of geen
 Both strings are taut when S > 0	Beide koorden staan strak als S > 0
@@ -4323,6 +4361,7 @@ Can't work this one out	Kan dit niet uitrekenen
 Can't work this one out:\nthe letter comes in squared	Kan dit niet uitrekenen:\nde letter komt in het kwadraat voor
 Can't work this out exactly	Kan dit niet exact berekenen
 Cancel %s:	Streep %s weg:
+Cancel %s: %s	Streep %s weg: %s
 Cancel: dy/dx	Wegstrepen: dy/dx
 Cannot Reach Form	Vorm niet bereikt
 Cannot make x the subject	Kan x niet vrijmaken
@@ -4436,6 +4475,7 @@ Change the Subject	Variabele vrijmaken
 Change the Subject (list)	Vrijmaken
 Change the Subject may rearrange it	Variabele vrijmaken kan hem herschrijven
 Change the formula so that there is no such subtraction, or keep more figures	Schrijf de formule om zodat die aftrekking er niet is, of houd meer cijfers aan
+Change the signs in a chessboard pattern	Verander de tekens als een schaakbord
 Change to Radian	Naar radialen
 Change to base	Naar grondtal
 Change what you like, now or in System	Wijzig wat u wilt, nu of in Systeem
@@ -4733,6 +4773,7 @@ Col. 2	Kol. 2
 Col. 3	Kol. 3
 Cold temperature TC	Lage temperatuur TC
 Collect	Neem samen
+Collect like terms	Gelijksoortige termen samennemen
 Collect the logs	Neem de logs samen
 Collect the x terms	Neem de x-termen samen
 Collect ⑥0: ⑥0×(⑥1) = ⑥2	Verzamel ⑥0: ⑥0×(⑥1) = ⑥2
@@ -5095,6 +5136,7 @@ Critical when	Kritisch als
 Critical when ⑥0 = ⑥1	Kritisch als ⑥0 = ⑥1
 Critically damped	Kritisch gedempt
 Cross	Kruis
+Cross out the row and column of a number. The determinant of what is left is its minor	Streep de rij en kolom van een getal weg. De determinant van de rest is zijn minor
 Cross-multiply: %s=%s	Kruislings vermenigvuldigen: %s=%s
 Cross-section area	Oppervlakte doorsnede
 CrossP needs vectors of 2 or 3 elements	CrossP vraagt vectoren met 2 of 3 componenten
@@ -5388,6 +5430,7 @@ Different Values	Verschillende waarden
 Different gametes	Verschillende gameten
 Different ones, a of n are A: P(all A)	Zonder teruglegging, a van n zijn A: P(alle A)
 Different photons	Verschillende fotonen
+Different positive numbers have different logs. So if the logs are equal, the numbers are equal	Verschillende positieve getallen hebben verschillende logs. Zijn de logs gelijk, dan ook de getallen
 Different things	Verschillende dingen
 Different whole numbers	Verschillende gehele getallen
 Different y values: they do not meet there	Verschillende y: ze snijden daar niet
@@ -5410,6 +5453,8 @@ Differentiate the top and the bottom, each on its own	Differentieer teller en no
 Differentiate twice (the first extension is constant)	Differentieer twee keer (de eerste uitrekking is constant)
 Differentiate x and y	Differentieer x en y
 Differentiate y	Differentieer y
+Differentiating a sum is done term by term, and integrating undoes it. So each term can be done on its own	Een som differentieert u per term, en integreren doet dat terug. Elke term kan dus apart
+Differentiating would multiply by this number, so integrating divides by it	Differentiëren zou met dit getal vermenigvuldigen, dus integreren deelt erdoor
 Diffraction	Diffractie
 Diffraction Grating	Tralie
 Diffraction needs a wavelength near the size of the gap. An atom is about 0.1 nm wide, 1×10⁻¹⁰ m	Voor buiging is een golflengte nodig van ongeveer de grootte van de opening. Een atoom is zo'n 0.1 nm breed, 1×10⁻¹⁰ m
@@ -5546,9 +5591,15 @@ Divide By	Delen door
 Divide all three by their common factor %s: %s \xe6\xb2 %s (mod %s)	Deel alle drie door de gemeenschappelijke factor %s: %s \xe6\xb2 %s (mod %s)
 Divide all three parts	Deel alle drie de delen
 Divide all three, the signs turn round	Deel alle drie: de tekens klappen om
+Divide both sides by %d: ⑥0 = ①⑥1+%d②%d③	Deel beide kanten door %d: ⑥0 = ①⑥1+%d②%d③
+Divide both sides by %d: ⑥0 = ①⑥1-%d②%d③	Deel beide kanten door %d: ⑥0 = ①⑥1-%d②%d③
+Divide both sides by %d: ⑥0 = ①⑥1②%d③	Deel beide kanten door %d: ⑥0 = ①⑥1②%d③
 Divide both sides by %s:	Deel beide kanten door %s:
+Divide both sides by %s: %s	Deel beide kanten door %s: %s
+Divide both sides by ⑥0: ⑥1 = ⑥2	Deel beide kanten door ⑥0: ⑥1 = ⑥2
 Divide by	Deel door
 Divide by %s and look at the remainder	Deel door %s en kijk naar de rest
+Divide by %s, so the sign turns round: %s	Deel door %s, dus het teken klapt om: %s
 Divide by %s:	Deel door %s:
 Divide by %s: %s=0	Deel door %s: %s=0
 Divide by %s: a minus turns the sign round	Deel door %s: een min keert het teken om
@@ -5560,11 +5611,13 @@ Divide by b-a	Deel door b-a
 Divide by b-a, then the root	Deel door b-a, dan de wortel
 Divide by cos	Deel door cos
 Divide by h	Deel door h
+Divide by it	Deel erdoor
 Divide by it: ⑥0 = (⑥1)(⑥2)	Deel daardoor: ⑥0 = (⑥1)(⑥2)
 Divide by sin(⑥0) and ⑥1	Deel door sin(⑥0) en ⑥1
 Divide by the factor	Deel door de factor
 Divide by the integrating factor	Deel door de integrerende factor
 Divide by the mass	Deel door de massa
+Divide by the smallest prime that goes in, again and again. The primes you divided by are the factors	Deel steeds door het kleinste priemgetal dat past. Die priemgetallen zijn de factoren
 Divide by the smallest, %s: %s	Deel door het kleinste, %s: %s
 Divide by the total: %s÷%s=%s	Deel door het totaal: %s÷%s=%s
 Divide by what is in front of it	Deel door wat ervoor staat
@@ -5589,7 +5642,10 @@ Divided by	Gedeeld door
 Divided by 0	Gedeeld door 0
 Divided by n	Gedeeld door n
 Divides by 2^%d, rounding down: %s ÷ %s = %s	Deelt door 2^%d, naar beneden afgerond: %s ÷ %s = %s
+Dividing both sides by the same number (not 0) keeps them equal. It undoes the multiplying	Beide kanten door hetzelfde getal (niet 0) delen houdt ze gelijk. Het heft de vermenigvuldiging op
 Dividing by a fraction: turn it upside down and multiply	Delen door een breuk: keer die om en vermenigvuldig
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So both signs turn round	Delen door een negatief getal draait de volgorde om: 2 < 3, maar -2 > -3. Beide tekens klappen om
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So the sign has to turn round	Delen door een negatief getal draait de volgorde om: 2 < 3, maar -2 > -3. Het teken klapt dus om
 Dividing by a number that was rounded down gives more	Delen door een naar beneden afgerond getal geeft meer
 Divisibility Tests	Deelbaarheidsregels
 Divisible	Deelbaar
@@ -5768,6 +5824,8 @@ Each location holds %d bits	Elke geheugenplaats bevat %d bits
 Each must be like 2x+3Y	Elk moet zijn zoals 2x+3Y
 Each must be more than 0	Elk moet meer dan 0 zijn
 Each must be more than the background	Elk moet meer dan de achtergrond zijn
+Each number of the top row times the determinant left without its row and column, with signs + - +	Elk getal van de bovenste rij keer de determinant zonder zijn rij en kolom, met tekens + - +
+Each number's minor (cross out its row and column)	De minor van elk getal (streep rij en kolom weg)
 Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Elk van 1, 2, ..., ⑥0 heeft kans ①1②⑥0③
 Each one	Elk
 Each one changes by its number×x	Elk verandert met zijn getal×x
@@ -5777,6 +5835,7 @@ Each one produces	Elk brengt voort
 Each one, with x	Elk, met x
 Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Elk pakket heeft bron- en doeladres, volgnummer, controlesom, levensduur (TTL). De ontvanger controleert en ordent ze, vraagt verloren pakketten opnieuw
 Each pair fits: choose the one the question allows	Elk paar klopt: kies het paar dat de vraag toelaat
+Each pair has a common factor. The bracket left over is the same both times, so it can be taken out too	Elk paar heeft een gemene factor. Wat tussen haakjes overblijft is gelijk, dus dat kan er ook uit
 Each pair is counted twice: ①%s②2②=%s	Elk paar is dubbel geteld: ①%s②2②=%s
 Each part can be drawn so	Elk deel is zo te tekenen
 Each part is a particle at its own centre of mass	Elk deel is een puntmassa in zijn eigen zwaartepunt
@@ -5818,14 +5877,17 @@ Each step: new x = x - f(x)/f'(x)	Elke stap: nieuwe x = x - f(x)/f'(x)
 Each string's angle	De hoek van elk koord
 Each string's length	De lengte van elk koord
 Each tail	1 staart
+Each term by the rule for its kind. A power: multiply by it, then make it 1 less. A plain number has gradient 0	Elke term volgens zijn regel. Een macht: keer de exponent, dan die 1 lager. Een los getal: 0
 Each term from the one before	Elke term uit de vorige
 Each term is the one before ×%s: %s÷%s=%s	Elke term is de vorige ×%s: %s÷%s=%s
 Each term is the two before it added	Elke term is de som van de twee ervoor
+Each term times each term	Elke term keer elke term
 Each time x goes up by 1, y is multiplied by %s: %s% %s	Telkens als x 1 omhoog gaat, wordt y vermenigvuldigd met %s: %s% %s
 Each trial has two outcomes: ___ or not	Elke poging heeft twee uitkomsten: ___ of niet
 Each trial has two outcomes: success or failure	Elke poging heeft twee uitkomsten: succes of mislukking
 Each try is independent of the others, and the probability of success is the same each time	Elke poging is onafhankelijk van de andere, en de kans op succes is elke keer gelijk
 Each value counted once	Elke waarde één keer geteld
+Each value of U is put back to find x. U was only a short name	Elke waarde van U gaat terug om x te vinden. U was alleen een korte naam
 Each x once	Elke x één keer
 Each year	Elk jaar
 Each ≥ v becomes v - (...) + slack = 0	Elke ≥ v wordt v - (...) + speling = 0
@@ -6010,6 +6072,7 @@ Equal at x	Gelijk bij x
 Equal differences\nfor every value	Gelijke verschillen\nvoor elke waarde
 Equal for every value	Gelijk voor elke waarde
 Equal lengths added	Gelijke lengten erbij
+Equal positive numbers have equal logs. A log brings the unknown down from the power	Gelijke positieve getallen hebben gelijke logs. De log haalt de onbekende uit de exponent
 Equal radii: a direct impact	Gelijke stralen: een rechte botsing
 Equal roots	Gelijke wortels
 Equal roots (one repeated, it touches): b²-4ac = 0	Gelijke wortels (één dubbele, raakt): b²-4ac = 0
@@ -6019,6 +6082,8 @@ Equal sides	Gelijke zijden
 Equal sides: Area=①1②2②a④2②sin C, turned round	Gelijke zijden: Opp.=①1②2②a④2②sin C, omgewerkt
 Equal steps: each step is one part	Gelijke stappen: elke stap is één deel
 Equal tangents	Gelijke raaklijnen
+Equal things added to equal things are equal. The letter with opposite signs cancels	Gelijk plus gelijk is gelijk. De letter met tegengestelde tekens valt weg
+Equal things taken from equal things leave equal things. The letter with the same number in front cancels	Gelijk min gelijk is gelijk. De letter met hetzelfde getal ervoor valt weg
 Equal to it	Gelijk eraan
 Equal to the printed form	Gelijk aan de gedrukte vorm
 Equal to the value given	Gelijk aan de gegeven waarde
@@ -6175,8 +6240,13 @@ Every row and every column adds up to its total	Elke rij en elke kolom is samen 
 Every row gives %d	Elke rij geeft %d
 Every row needs a % or a ratio	Elke rij heeft een % of verhouding nodig
 Every row needs the same number of entries	Elke rij moet evenveel elementen hebben
+Every row starts with a 1, further right each time, and the rest of that column is 0. Nothing is left to do	Elke rij begint met een 1, steeds verder naar rechts, en de rest van die kolom is 0. Klaar
+Every row starts with a 1, further right each time, with only 0 below it. Nothing is left to do	Elke rij begint met een 1, steeds verder naar rechts, met alleen 0 eronder. Klaar
 Every side, with commas	Elke zijde, met komma's
+Every step can be read backwards too. So this value solves the equation, and nothing else does	Elke stap geldt ook andersom. Deze waarde is dus de oplossing, en niets anders
 Every term after the first is negative here, the ones left out too	Hier is elke term na de eerste negatief, ook de weggelaten termen
+Every term can be divided by it, so it goes in front of a bracket	Elke term is erdoor deelbaar, dus het komt voor de haakjes
+Every term can be divided by it, so it goes in front of a bracket. Multiply out to check	Elke term is erdoor deelbaar, dus het komt voor de haakjes. Werk uit als controle
 Every term has the same dimensions, so the formula is dimensionally consistent	Elke term heeft dezelfde dimensies, dus de formule klopt dimensioneel
 Every term is 0	Elke term is 0
 Every term is positive here, the ones left out too	Hier is elke term positief, ook de weggelaten termen
@@ -6184,6 +6254,7 @@ Every term is the same	Elke term is gelijk
 Every term is the same: order 1, so not this value	Elke term is gelijk: orde 1, dus niet deze waarde
 Every term left out is negative	Elke weggelaten term is negatief
 Every term left out is positive	Elke weggelaten term is positief
+Every term of the first bracket multiplies every term of the second one. None may be left out	Elke term van de eerste haakjes keer elke term van de tweede. Er mag er geen ontbreken
 Every term × the small bottom	Elke term × de kleine noemer
 Every time it is %s	Elke keer is het %s
 Every two are adjacent: the complete graph K%d	Elke twee zijn aangrenzend: de volledige graaf K%d
@@ -6192,6 +6263,7 @@ Every value is between %s and %s: no outliers.	Elke waarde ligt tussen %s en %s:
 Every value that both sides have an answer for	Elke waarde waarvoor beide kanten bestaan
 Every value works	Elke waarde voldoet
 Every way of making the	Elke manier om te krijgen: de
+Every x has to be written with U before integrating, and dx too	Elke x moet met U geschreven zijn voor u integreert, en dx ook
 Every x is on it, or none	Elke x ligt erop, of geen
 Every x: the function takes any number	Elke x: de functie neemt elk getal
 Every y is on it, or none	Elke y ligt erop, of geen
@@ -6199,9 +6271,11 @@ Everyone	Iedereen
 Everyone (total)	Iedereen (totaal)
 Everyone has the same chance to be	Iedereen heeft dezelfde kans om
 Everyone is taken to work at the same rate	Aangenomen: iedereen werkt even snel
+Everything else has been moved to the other side, the same on both. Now the angle can be found	Al het andere is naar de andere kant, links en rechts hetzelfde. Nu is de hoek te vinden
 Everything in cosh	Alles in cosh
 Everything in sinh	Alles in sinh
 Everything on one side	Alles naar één kant
+Everything with x is now written with U, dx too. The value of the integral stays the same	Alles met x is nu met U geschreven, dx ook. De waarde van de integraal blijft gelijk
 Exact 0: no relative error	Exact 0: geen relatieve fout
 Exact Maths	Exact rekenen
 Exact Values	Exacte waarden
@@ -6241,6 +6315,7 @@ Expand Brackets	Haakjes wegwerken
 Expand Brackets (list)	Haakjes wegwerken
 Expand along the top row	Ontwikkel naar de bovenste rij
 Expand the brackets	Werk de haakjes uit
+Expand the brackets and collect like terms	Haakjes wegwerken en termen samennemen
 Expand the top	Werk de teller uit
 Expand what is left: ⑥0	Werk uit wat overblijft: ⑥0
 Expand, all on one side	Werk uit, alles naar één kant
@@ -6380,6 +6455,7 @@ Factor: like x-3 or 2x+1	Factor: zoals x-3 of 2x+1
 Factor: the one the question\nnames, e.g. x-3 or 2x+1	Factor: die de vraag noemt,\nbijv. x-3 of 2x+1
 Factorise	Ontbind
 Factorise Determinant	Determinant ontbinden
+Factorise in pairs	Ontbind in paren
 Factorise the left side	Ontbind de linkerkant
 Factorise the top and the bottom	Ontbind de teller en de noemer
 Factorise the top and the bottom, then cancel	Ontbind teller en noemer, streep dan weg
@@ -6925,6 +7001,8 @@ First at t = %s	Voor het eerst op t = %s
 First at x = ⑥0 when t = ⑥1	Voor het eerst bij x = ⑥0 als t = ⑥1
 First data - second data%s	Eerste gegevens - tweede%s
 First date	Eerste datum
+First every term in the bracket is multiplied, then the terms of the same kind are added together	Eerst wordt elke term tussen de haakjes vermenigvuldigd, dan worden gelijke soorten opgeteld
+First everything else is moved away from the power, the same on both sides. Then the power can be undone	Eerst gaat al het andere weg bij de macht, links en rechts hetzelfde. Dan kan de macht worden opgeheven
 First fall: t	Eerste val: t
 First five terms	Eerste vijf termen
 First its constant: the fact the\nquestion gives	Eerst de constante: het gegeven\nuit de vraag
@@ -7027,6 +7105,7 @@ For T from	Voor T van
 For T from, to: the range of T\nthe question gives (empty: none)	Voor T van, tot: het bereik van T\nin de vraag (leeg: geen)
 For a better estimate n must be greater	Voor een betere schatting moet n groter
 For a biomass use the other formula	Gebruik voor een biomassa de andere formule
+For a fraction u/v. It is the product rule for u times 1/v, written over one bottom	Voor een breuk u/v. Het is de productregel voor u keer 1/v, onder één noemer
 For a part of a circle: name it in Test event 1, 2	Voor een deel van een cirkel: noem het bij Gebeurtenis 1, 2
 For a range in degrees: Settings > Angle > Degree	Voor een interval in graden: Instellingen > Hoek > Graad
 For a range in radians: Settings > Angle > Radian	Voor een interval in radialen: Instellingen > Hoek > Radiaal
@@ -7888,6 +7967,7 @@ HTTP 80, HTTPS 443: web pages. FTP 20, 21: files. SSH 22: remote login. SMTP 25:
 Half ab sin C	Halve ab sin C
 Half angle	Halve hoek
 Half its width	De helft van de breedte
+Half of %s is %s: %s	De helft van %s is %s: %s
 Half of %s is %s: (%s)④2②-%s④2②%s	De helft van %s is %s: (%s)④2②-%s④2②%s
 Half of %s is %s: it starts %s	De helft van %s is %s: die begint met %s
 Half of 4πr④2②	De helft van 4πr④2②
@@ -8079,6 +8159,7 @@ How far from the mean	Hoe ver van het gemiddelde
 How far it goes: at rest again	Hoe ver het gaat: weer in rust
 How far out it can be	Hoeveel het kan schelen
 How far the circle is below a\ncone's top (a ring: below A)	Hoe ver de cirkel onder de top van de\nkegel ligt (ring: onder A)
+How fast one thing changes with another, multiplied along the chain. Two of the rates give the third	Hoe snel het ene met het andere verandert, vermenigvuldigd langs de ketting. Twee ervan geven de derde
 How fast: the ratio of differences	Hoe snel: de verhouding van de verschillen
 How good is it?	Hoe goed is het?
 How it moves	Hoe het beweegt
@@ -8235,11 +8316,13 @@ If hours: %d h %d min	Als uren: %d h %d min
 If it can be turned over (a ring of beads): ÷2 = %s	Als het omgekeerd mag (een kralenketting): ÷2 = %s
 If it does not slide, F≤μR	Als het niet glijdt, F≤μR
 If it gives E(X), fill in E(X) given	Is E(X) gegeven, vul dan E(X) gegeven in
+If it is 0 the matrix squashes the plane or space flat and has no inverse	Is hij 0, dan drukt de matrix het vlak of de ruimte plat en is er geen inverse
 If it is fair the probability is ①1②%s②=%s	Als het eerlijk is, is de kans ①1②%s②=%s
 If it is friction: F = μR	Als het wrijving is: F = μR
 If it is given: 3.1+0.7x	Als die gegeven is: 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Zo niet (of als we het niet weten), dan is het interval niet te vinden: de steekproef is te klein voor de centrale limietstelling
 If it runs at a constant speed: %s÷%s=%s m/s	Bij een constante snelheid: %s÷%s=%s m/s
+If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Als geen factor 0 was, kon het product ook niet 0 zijn. Dus elke factor wordt apart bekeken
 If not equal: not independent	Niet gelijk: niet onafhankelijk
 If not: the same data is stored more than once, which wastes space; one copy may be changed and not the other (inconsistent); something can't be added, or is lost, with another record	Zo niet: dezelfde data staat er vaker, dat kost ruimte; één kopie kan wijzigen en de andere niet (inconsistent); iets kan niet worden toegevoegd, of gaat verloren, met een ander record
 If one pipe could be larger	Als één leiding groter kon
@@ -8264,6 +8347,7 @@ If the y-axis is log y (base 10), the points are on that line	Als de y-as log y 
 If they are parallel	Als ze evenwijdig zijn
 If they join together (e=0)	Als ze aan elkaar blijven (e=0)
 If they meet at right angles	Als ze loodrecht snijden
+If two sides are equal, their squares are equal. It can bring in extra answers, so put each one in the equation	Zijn twee kanten gelijk, dan ook hun kwadraten. Er kunnen oplossingen bij komen: controleer ze allemaal
 If x=0 is Year 1	Als x=0 jaar 1 is
 If you want bounds: over 90°, a larger angle makes the area smaller	Als u grenzen wilt: boven 90° maakt een grotere hoek de oppervlakte kleiner
 Ignore repeats; go on until %1 different numbers	Sla herhalingen over; ga door tot %1 verschillende getallen
@@ -8557,6 +8641,7 @@ Integrate the first %d terms	Integreer de eerste %d termen
 Integrated	Geïntegreerd
 Integrating factor	Integrerende factor
 Integrating factor e^∫Pdx	Integrerende factor e^∫Pdx
+Integrating undoes differentiating. Differentiate the right side and you get what was inside	Integreren is het omgekeerde van differentiëren. Differentieer rechts en u krijgt wat erin stond
 Integration	Integreren
 Integration (+ constant)	Integratie (+ constante)
 Integration Methods	Integratiemethoden
@@ -8612,6 +8697,7 @@ Invariant lines	Invariante lijnen
 Invariant points: x'=x, y'=y gives only (0, 0)	Invariante punten: x'=x, y'=y geeft alleen (0, 0)
 Inverse (Letters)	Inverse (letters)
 Inverse = (1/det) × adjugate (cofactors, transposed)	Inverse = (1/det) × geadjungeerde (cofactoren, getransponeerd)
+Inverse = (1/det) × this	Inverse = (1/det) × dit
 Inverse Function	Inverse functie
 Inverse Square Law	Kwadratenwet
 Inverse Square Law (list)	Kwadratenwet
@@ -8785,6 +8871,7 @@ It is 1-λ+λg'(root) = %s	Het is 1-λ+λg'(wortel) = %s
 It is 2 more than a multiple of 4: a difference of two squares never is	Het is 2 meer dan een veelvoud van 4: een verschil van twee kwadraten is dat nooit
 It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	Dit is MicroPython 1.29, nieuwer dan dat van Casio. Scripts voor de Python van Casio werken als voorheen
 It is a	Het is
+It is a derivative you know, read backwards. The formula booklet has a list of them	Het is een bekende afgeleide, andersom gelezen. Het formuleblad heeft er een lijst van
 It is a factor	Het is een factor
 It is a factor, so f=0	Het is een factor, dus f=0
 It is a particle: its size does not matter and it does not spin	Het is een puntmassa: de grootte telt niet en het tolt niet
@@ -8805,12 +8892,15 @@ It is at its greatest speed	Het heeft de grootste snelheid
 It is at rest: T = ⑥0g = ⑥1	Die is in rust: T = ⑥0g = ⑥1
 It is before the start (x is negative)	Dat is voor het begin (x is negatief)
 It is between the force and the line to the pivot: 0° to 180°	Die ligt tussen de kracht en de lijn naar het draaipunt: 0° tot 180°
+It is completing the square done once for all a, b and c. It works for every quadratic equation	Het is kwadraat afsplitsen, één keer voor alle a, b en c. Het werkt voor elke kwadratische vergelijking
 It is false for %s=%s, so the statement is not true	Het is onwaar voor %s=%s, dus de bewering klopt niet
 It is far from the pattern (the ellipse or the line) of the rest	Het ligt ver van het patroon (de ellips of de lijn) van de rest
 It is from 000° to 360°	Die loopt van 000° tot 360°
 It is g'(root) = %s	Het is g'(wortel) = %s
 It is giac, by Bernard Parisse: CGGIAC.CGP	Het is giac, van Bernard Parisse: CGGIAC.CGP
 It is heated, so θ₂ is the higher. If it cools: swap	Het warmt op, dus θ₂ is de hoogste. Koelt het af: verwissel
+It is in echelon form already	Hij is al in rijtrapvorm
+It is in the list every course uses. It is proved once and then used	Hij staat in de lijst die elke cursus gebruikt. Eén keer bewezen, daarna gebruikt
 It is in the plane	Ligt in het vlak
 It is in volts, eg -0.76	Die is in volt, bijv. -0.76
 It is inextensible (does not stretch), so both objects have the same acceleration	Het is onrekbaar, dus beide voorwerpen hebben dezelfde versnelling
@@ -8843,8 +8933,10 @@ It is only a sample, so it may not represent all cars	Het is maar een steekproef
 It is planar with 1 face: %d - %d + 1 = 2	Hij is planair met 1 vlak: %d - %d + 1 = 2
 It is positive	Die is positief
 It is real	Het is reëel
+It is reduced already	Hij is al gereduceerd
 It is rigid: it does not bend	Die is star: buigt niet
 It is shorter by	Het is korter met
+It is simpler than the one before, because u has lost a power. So the same rule is used once more	Hij is eenvoudiger dan de vorige, want u is een macht kwijt. Dus nog eens dezelfde regel
 It is slack ⑥0 above the rest position	Het is slap op ⑥0 boven de rustpositie
 It is so at every time	Dat is op elk moment zo
 It is symmetrical about the y-axis, so \xc2 = 0	Symmetrisch in de y-as, dus \xc2 = 0
@@ -8945,6 +9037,7 @@ It slides up the slope	Het glijdt de helling op
 It slips	Hij glijdt weg
 It slips even with no load	Hij glijdt weg, zelfs zonder last
 It solves for x, or for the one letter in it	Er wordt opgelost naar x, of naar de enige letter die erin staat
+It solves the squared or rearranged equation, but not the one you started with. Put it in to see	Hij past in de gekwadrateerde of herschreven vergelijking, niet in de eerste. Vul hem in en zie
 It speeds up. What slows it is -, or goes in the %s row	Het versnelt. Wat het afremt is -, of hoort in de rij %s
 It starts 11: move left 1 (1.0000...), exponent %s - 1 = %s	Het begint met 11: schuif 1 naar links (1.0000...), exponent %s - 1 = %s
 It starts at the height given (ground level if none is given)	Het begint op de gegeven hoogte (de grond als er geen gegeven is)
@@ -8975,6 +9068,7 @@ It touches the circle (a tangent) when b²-4ac = 0	Die raakt de cirkel (raaklijn
 It turns	Het draait
 It turns at (%s, %s)	Er is een top in (%s, %s)
 It turns through ⑥0°	Het draait ⑥0°
+It undoes the rule for differentiating a power. Differentiate the result to check it	Het is de machtsregel andersom. Differentieer de uitkomst als controle
 It works for every x	Geldt voor elke x
 It would be negative	Het zou negatief zijn
 It would divide by 0, or root a negative	Dat deelt door 0, of neemt de wortel van een negatief getal
@@ -9295,6 +9389,9 @@ Launch speed	Lanceersnelheid
 Launch to top, straight	Start tot top, recht
 Launched	Gelanceerd
 Lavender	Lavendel
+Laws of logs: a sum of logs is the log of the product, a difference is the log of the quotient	Rekenregels voor logs: een som van logs is de log van het product, een verschil die van het quotiënt
+Laws of logs: k log(a) is log(a^k), and log(a)+log(b) is log(ab)	Rekenregels voor logs: k log(a) is log(a^k), en log(a)+log(b) is log(ab)
+Laws of logs: n log(a) is log(a^n), and log(a)+log(b) is log(ab)	Rekenregels voor logs: n log(a) is log(a^n), en log(a)+log(b) is log(ab)
 Least	Kleinste
 Least Distance: Dijkstra	Kortste afstand: Dijkstra
 Least R	Kleinste R
@@ -10358,6 +10455,7 @@ Move %s; %s leaves	Verplaats %s; %s gaat eruit
 Move a Graph	Grafiek verschuiven
 Move a Graph (list)	Verschuiven
 Move across first, then reflect, then move up or down	Eerst opzij schuiven, dan spiegelen, dan omhoog of omlaag
+Move everything to one side	Alles naar één kant brengen
 Move is L or R (N: stay)	Beweging is L of R (N: blijf)
 Move it, then put it down	Verplaats en zet neer
 Move the bits %d left: %s	Schuif de bits %d naar links: %s
@@ -10424,6 +10522,7 @@ Multiplies by 2^%d: %s × %s = %s	Vermenigvuldigt met 2^%d: %s × %s = %s
 Multiply	Vermenigvuldig
 Multiply both sides by	Vermenigvuldig beide kanten met
 Multiply both sides by %s:	Vermenigvuldig beide kanten met %s:
+Multiply both sides by %s: %s	Vermenigvuldig beide kanten met %s: %s
 Multiply both sides by M\xe5\xca, on the left	Vermenigvuldig beide kanten links met M\xe5\xca
 Multiply both sides out. The numbers in front of x², x and on their own must match	Werk beide kanten uit. De getallen voor x², x en de losse moeten gelijk zijn
 Multiply by	Vermenigvuldig met
@@ -10434,6 +10533,7 @@ Multiply by ⑥0 (never negative)	Vermenigvuldig met ⑥0 (nooit negatief)
 Multiply by ⑥0 (positive)	Vermenigvuldig met ⑥0 (positief)
 Multiply by ⑥0 (positive): ⑥1 %s ⑥2	Vermenigvuldigen met ⑥0 (positief): ⑥1 %s ⑥2
 Multiply by ⑥0 and the bottoms: ⑥1 = 0	Vermenigvuldig met ⑥0 en de noemers: ⑥1 = 0
+Multiply each term by %s: %s	Vermenigvuldig elke term met %s: %s
 Multiply each way round	Vermenigvuldig in beide volgordes
 Multiply every term by M\xe5\xca	Vermenigvuldig elke term met M\xe5\xca
 Multiply mod n	Vermenigvuldigen mod n
@@ -10447,13 +10547,16 @@ Multiply the ones that add up to %s: %s \xe6\xb2 %s	Vermenigvuldig die samen %s 
 Multiply the probabilities	Vermenigvuldig de kansen
 Multiply the second ratio by ①%s②%s②=%s	Vermenigvuldig de tweede verhouding met ①%s②%s②=%s
 Multiply the three: %s	Vermenigvuldig de drie: %s
+Multiply this by the matrix: ad-bc comes out on the diagonal and 0 elsewhere. So it only has to be divided by ad-bc	Vermenigvuldig dit met de matrix: ad-bc op de diagonaal en verder 0. Dus alleen nog delen door ad-bc
 Multiply to	Hebben als product
 Multiply top and bottom by	Vermenigvuldig teller en noemer met
 Multiply top and bottom by %s:	Vermenigvuldig teller en noemer met %s:
 Multiply top and bottom by -1	Vermenigvuldig teller en noemer met -1
 Multiply up: ⑥0 = ⑥2	Vermenigvuldig met de noemer: ⑥0 = ⑥2
 Multiply up: ⑥1 = ⑥2	Vermenigvuldig met de noemer: ⑥1 = ⑥2
+Multiplying both sides by the same thing (not 0) keeps them equal. It gets rid of the fraction	Beide kanten met hetzelfde (niet 0) vermenigvuldigen houdt ze gelijk. De breuk verdwijnt
 Multiplying or dividing: the percentages add, each times its power	Vermenigvuldigen of delen: de percentages tellen op, elk keer de macht
+Multiplying top and bottom by the same thing is multiplying by 1, so the value stays the same	Boven en onder met hetzelfde vermenigvuldigen is keer 1, dus de waarde blijft gelijk
 Muon magnetic moment	Magnetisch moment muon
 Muon mass	Massa van het muon
 Must Know	Uit het hoofd
@@ -11346,6 +11449,7 @@ Nothing here in Degree\nfrom x=%s to %s.	Hier niets in graden\nvan x=%s tot %s.
 Nothing in this window	Niets in dit venster
 Nothing is left	Er blijft niets over
 Nothing is left over from more than 100 %	Er blijft niets over van meer dan 100 %
+Nothing is left over, so the bracket divides exactly: it is a factor	Er blijft niets over, dus de haakjes delen precies: het is een factor
 Nothing is reduced: check the charges	Niets wordt gereduceerd: controleer de ladingen
 Nothing is taxed	Er is niets belast
 Nothing more	Verder niets
@@ -11484,9 +11588,11 @@ OK changes the side	OK wisselt van kant
 OK on Number makes it a percentage	OK op Getal maakt er een percentage van
 OK on Side changes it	OK op Kant wijzigt die
 OK on Side changes it. One kind of particle in a row	OK op Kant wijzigt die. Eén soort deeltje per rij
+OK on a line there says why	OK op een regel zegt waarom
 OK on their row opens the table	OK op die rij opent de tabel
 OK or EXE on an old calculation or answer copies it into the new line. SETTINGS, Old Calculations can make it Work Out Again, as Casio does	OK of EXE op een eerdere berekening of uitkomst kopieert die naar de nieuwe regel. Met SETTINGS, Oude berekeningen wordt die opnieuw berekend, zoals bij Casio
 OK: I study this	OK: ik volg dit vak
+OK: Why?	OK: waarom?
 OK: words  \xbb: <-	OK: woorden  \xbb: <-
 OK: words  \xbb: F(XS)	OK: woorden  \xbb: F(XS)
 OR Mask	OR-masker
@@ -11594,6 +11700,7 @@ One allele	Eén allel
 One at a time, less the pairs%s: %s	Eén tegelijk, min de paren%s: %s
 One bag, tin covers	Eén zak, blik dekt
 One battery (more: change Cells)	Eén batterij (meer: wijzig Cellen)
+One bracket must be 0	Een van de haakjes moet 0 zijn
 One bracket must be a sum\n(positive), like 3x+2Y	Eén haakje moet een som zijn\n(positief), zoals 3x+2Y
 One call does not make another more or less likely	Het ene telefoontje maakt een ander niet meer of minder waarschijnlijk
 One channel taken (stereo has 2)	Eén kanaal genomen (stereo heeft er 2)
@@ -11616,6 +11723,7 @@ One for each part: 1,2. A part\ncut away: -1	Eén per deel: 1,2. Een weggesneden
 One force in a row; leave out what you want to find	Eén kracht per rij; laat weg wat u zoekt
 One formula in a row. OK on Side changes it to Product	Eén formule per rij. OK op Kant maakt er Product van
 One fraction	Eén breuk
+One fraction split into a sum of simpler ones with the same value. Put them over one bottom to check	Eén breuk gesplitst in een som van eenvoudigere, met dezelfde waarde. Neem ze samen als controle
 One frequency for each class:\none fewer than the class ends	Eén frequentie per klasse: één\nminder dan de grenzen
 One from each set	Eén uit elke reeks
 One gene hides other	Eén gen verbergt het andere
@@ -11675,6 +11783,8 @@ One move: see below	Eén stap: zie hieronder
 One need not make the other happen	De een hoeft de ander niet te veroorzaken
 One new case every 30 s: One more every, for a year of 365 days (31536000 s)	Elke 30 s een nieuw geval: Eén meer per, voor een jaar van 365 dagen (31536000 s)
 One number for each species, 2 or more	Eén getal per soort, 2 of meer
+One number from this part was tried and fits. The sign does not change inside a part, so all of it fits	Eén getal uit dit deel voldoet. Binnen een deel wisselt het teken niet, dus het hele deel voldoet
+One number from this part was tried and it is no solution. The sign stays the same inside a part, so none of it is	Eén getal uit dit deel voldoet niet. Binnen een deel wisselt het teken niet, dus niets ervan voldoet
 One number is enough: the total, a fraction's number or a part's	Eén aantal is genoeg: het totaal, dat van een breuk of van een deel
 One number is needed: the total or a part's	Er is één aantal nodig: het totaal of dat van een deel
 One odd, one even	Eén oneven, één even
@@ -11776,6 +11886,7 @@ Only a matrix or vector can be stored in Mat or Vct	In Mat of Vct kan alleen een
 Only a small sample of %1: hard to reach a conclusion	Slechts een kleine steekproef van %1: moeilijk te concluderen
 Only a statistical test (a t-test) can show whether it is significant	Alleen een statistische toets (een t-toets) kan tonen of het significant is
 Only an estimate: all %s in %s could be on one side of %s	Maar een schatting: alle %s in %s kunnen aan één kant van %s liggen
+Only answers in the range that was asked for count	Alleen oplossingen in het gevraagde interval tellen
 Only brackets, powers and + - ×	Alleen haakjes, machten en + - ×
 Only digits here	Alleen cijfers hier
 Only for a hydrocarbon burned completely	Alleen voor een volledig verbrande koolwaterstof
@@ -12701,6 +12812,7 @@ Precision: steps of %s (1 ÷ 2^%d)	Precisie: stappen van %s (1 ÷ 2^%d)
 Predict only for x from %1 to %2; outside is extrapolation, unreliable	Voorspel alleen voor x van %1 tot %2; daarbuiten is extrapolatie, onbetrouwbaar
 Predict only inside	Voorspel alleen binnen
 Predicting outside the data	Buiten de gegevens
+Press TOOLS on an answer	Druk op TOOLS bij een antwoord
 Pressure Ratios	Drukverhoudingen
 Pressure after	Druk erna
 Pressure before	Druk ervoor
@@ -13467,6 +13579,7 @@ Resultant: resolve both ways	Resultante: ontbind in beide richtingen
 Results may not be independent (e.g. the same teaching)	De resultaten zijn misschien niet onafhankelijk (bijv. dezelfde lessen)
 Reverse Polish	Omgekeerd Pools
 Reverse Polish (RPN)	Omgekeerd Pools (RPN)
+Reverse chain rule	Kettingregel omgekeerd
 Rf Value	Rf-waarde
 Rf is never above 1	Rf is nooit boven 1
 Rhesus as well	Ook resus
@@ -14215,6 +14328,7 @@ So some are in both: not mutually exclusive	Dus sommige zitten in beide: ze slui
 So the %s does not meet the curve again	Dus de %s snijdt de kromme niet nog eens
 So the area is in %d parts:	Dus de oppervlakte bestaat uit %d delen:
 So the assumption is wrong: %s is %s	Dus de aanname is onjuist: %s is %s
+So the bracket is 0	Dus de haakjes zijn 0
 So the data are not a sample from a bivariate Normal population: no test on r	Dus de gegevens zijn geen steekproef uit een bivariaat normale populatie: geen toets op r
 So the expansion can't be used for this integral	Dus de ontwikkeling is voor deze integraal niet bruikbaar
 So the gradient	Dus de richtingscoëfficiënt
@@ -14235,6 +14349,7 @@ So triangles %s and %s are congruent (%s)	Dus driehoeken %s en %s zijn congruent
 So use N(np, np(1-p)) = N(%1, %3)	Gebruik dus N(np, np(1-p)) = N(%1, %3)
 So valid for	Dus geldig voor
 So write u > (or ≥) the value found, not u = it	Schrijf dus u > (of ≥) de gevonden waarde, niet u =
+So x = ⑥0 and dU/dx = ⑥1	Dus x = ⑥0 en dU/dx = ⑥1
 So x = ⑥0 is the only real root	Dus x = ⑥0 is de enige reële wortel
 So x can be more than %s.	Dus x kan meer dan %s zijn.
 So μ found from F=μR may be wrong: it is the least value μ can have	Dus de μ uit F=μR kan onjuist zijn: het is de kleinste waarde die μ kan hebben
@@ -14313,6 +14428,7 @@ Someone runs from rest to\ncatch it: when they set off	Iemand rent vanuit rust o
 Someone throwing at a target gets better with practice, so p changes	Wie op een doel gooit wordt beter door oefening, dus p verandert
 Something across R₂: first combine it with R₂ (Resistors Together)	Iets over R₂: combineer het eerst met R₂ (Weerstanden samen)
 Something else takes part too: add it, the equations are not written	Er doet nog iets mee: voeg het toe, de vergelijkingen zijn niet geschreven
+Something in the equation has no value here, such as a division by 0. So it can't be a solution	Iets in de vergelijking heeft hier geen waarde, zoals delen door 0. Het kan geen oplossing zijn
 Something is in the wrong place	Er staat iets op de verkeerde plaats
 Something is left over at the end	Er blijft iets over aan het eind
 Something is missing	Er ontbreekt iets
@@ -14436,6 +14552,7 @@ Split at: two values of X, one\nless than this, the other\ngreater	Splitsen bij:
 Split in half until each list has one item	Splits in tweeën tot elke lijst één item heeft
 Split it into two equations	Splits het in twee vergelijkingen
 Split off a square: ⑥0 = ⑥1×⑥2²	Splits een kwadraat af: ⑥0 = ⑥1×⑥2²
+Split the middle term	Splits de middelste term
 Split where the inside of |..| is 0: x	Splits waar de binnenkant van |..| 0 is: x
 Split ⑥0 as ⑥1×⑥2	Splits ⑥0 in ⑥1×⑥2
 Split: between a and b	Splitsing: tussen a en b
@@ -14745,7 +14862,9 @@ Substituting gives a value	Invullen geeft een waarde
 Substitution	Substitutie
 Substitution: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)	Substitutie: x=e^T, Y=xZ,\nZ=1/Y, Z=x+Y ...\n(T, Y, Z: ALPHA)
 Subtract	Aftrekken
+Subtract %d from both sides: ⑥0 = ⑥1-%d	Trek %d af van beide kanten: ⑥0 = ⑥1-%d
 Subtract %s from both sides:	Trek aan beide kanten %s af:
+Subtract %s from both sides: %s	Trek %s af van beide kanten: %s
 Subtract by adding -B: flip B's bits, add 1	Trek af door -B op te tellen: keer de bits van B om, tel 1 op
 Subtract from all three parts	Trek af van alle drie de delen
 Subtract them	Trek ze af
@@ -14839,6 +14958,7 @@ Surface temperature	Oppervlaktetemperatuur
 Surface z=f(x,y)	Oppervlak z=f(x,y)
 Surface: in x, Y, Z (ALPHA),\ne.g. Z=x²Y-3Y or\nx²+Y²-Z²=4	Oppervlak: in x, Y, Z (ALPHA),\nbijv. Z=x²Y-3Y of\nx²+Y²-Z²=4
 Swap From/To	Van/Tot omwisselen
+Swap a and d, change the signs of b and c	Wissel a en d, verander het teken van b en c
 Swap the letters: y is now x	Verwissel de letters: y is nu x
 Swap the parts and change one sign: along \x070	Wissel de delen en verander één teken: langs \x070
 Swaps	Wissels
@@ -14899,6 +15019,7 @@ TOOLS > Formula Solver: Mechanics, Normal Distribution and Pure forms. Fill in w
 TOOLS > Graph draws the number line	TOOLS > Grafiek tekent de getallenlijn
 TOOLS > Modify: a slider for each letter in y= (a, b, c). LEFT/RIGHT move it; the words at the top name the transformation	TOOLS > Wijzigen: een schuif voor elke letter in y= (a, b, c). LINKS/RECHTS verschuiven hem; bovenaan staat de naam van de transformatie
 TOOLS in a row has < ≤ > ≥	TOOLS in een rij heeft < ≤ > ≥
+TOOLS on an answer: Show Working, line by line, as in an exam	TOOLS bij een antwoord: de uitwerking, regel voor regel, zoals op een examen
 TOOLS, Graph on the result: the frequency polygon	TOOLS, Grafiek bij het resultaat: de frequentiepolygoon
 TOOLS: Graph draws it	TOOLS: Grafiek tekent hem
 TOOLS: Graph draws the curve	TOOLS: Grafiek tekent de kromme
@@ -14939,9 +15060,11 @@ Take ln: ⑥0 = ①ln %s②ln %s③ = %s	Neem ln: ⑥0 = ①ln %s②ln %s③ = %
 Take logs	Neem logaritmen
 Take off whole turns of 360°: %s°	Trek hele omwentelingen van 360° af: %s°
 Take one circle from the other	Trek de ene cirkel van de andere af
+Take out %s: %s	Haal %s eruit: %s
 Take out -1: ⑥0 = -(⑥1)	Haal -1 buiten haakjes: ⑥0 = -(⑥1)
 Take out a wrong value (clean the data) before finding a mean	Haal een foute waarde weg (schoon de gegevens op) voor u een gemiddelde bepaalt
 Take out factors by rows and columns	Haal factoren eruit via rijen en kolommen
+Take out the common factor %s: %s	Haal de factor %s buiten haakjes: %s
 Take out the factor	Haal de factor buiten haakjes
 Take out the number	Haal het getal ervoor
 Take out what both have (distributive law)	Haal buiten haakjes wat beide hebben (distributieve wet)
@@ -14959,7 +15082,10 @@ Take them away, add them	Trek ze af, tel ze op
 Take them away: %s, which has nth term %s	Trek ze af: %s, met n-de term %s
 Taken: just enough of what has no volume	Aangenomen: precies genoeg van wat geen volume heeft
 Taken: the weak acid gives 1 H⁺	Genomen: het zwakke zuur geeft 1 H⁺
+Taking a multiple of one row from another is what elimination does with equations. It makes the column 0	Een veelvoud van een rij van een andere aftrekken is elimineren, zoals bij vergelijkingen. De kolom wordt 0
 Taking flow off	Stroom weghalen
+Taking the right side away from both sides leaves 0 there. A product that is 0 can be solved bracket by bracket	Trek de rechterkant af, dan staat daar 0. Een product dat 0 is lost u per paar haakjes op
+Taking the right side away from both sides leaves 0 there. Then it can be factorised or put in the formula	Trek de rechterkant af, dan staat daar 0. Dan kunt u ontbinden of de formule gebruiken
 Tangent	Raaklijn
 Tangent and Normal	Raaklijn en normaal
 Tangent and radius	Raaklijn en straal
@@ -15048,6 +15174,7 @@ Terms in order	Termen op volgorde
 Terms in x: ⑥0 = 0	Termen met x: ⑥0 = 0
 Terms needed from	Benodigde termen uit
 Terms that are equal or added have the same dimensions	Termen die gelijk zijn of opgeteld worden hebben dezelfde dimensies
+Terms with the same letter and power count the same thing, so they can be added: 2x + 3x = 5x	Termen met dezelfde letter en macht zijn van één soort, dus u mag ze optellen: 2x + 3x = 5x
 Terms%s: %s, ...	Termen%s: %s, ...
 Terms: a number, or up to: x²	Termen: een getal, of tot en met: x²
 Terms: a whole number 1 to 12	Termen: een geheel getal van 1 tot 12
@@ -15301,6 +15428,7 @@ The centre	Het midden
 The centre (O is 0, 0)	Het midden (O is 0, 0)
 The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Het middelpunt is (0, 0): r④2②=%s④2②+%s④2②=%s
 The centre then moves by (⑥0, ⑥1)	Het midden verplaatst dan over (⑥0, ⑥1)
+The chain rule read backwards. The inside becomes U, and dx is replaced by dU over the derivative of U	De kettingregel andersom. De binnenkant wordt U, en dx wordt dU gedeeld door de afgeleide van U
 The change divided by the original value	De verandering gedeeld door de oude waarde
 The change is	De verandering is
 The change is 0 at more than one place: draw the graph	De verandering is op meer dan één plaats 0: teken de grafiek
@@ -15384,6 +15512,7 @@ The derivatives	De afgeleiden
 The derivatives in t	De afgeleiden in t
 The determinant	De determinant
 The determinant is 0	De determinant is 0
+The determinant of a 2 by 2 matrix. It is how many times bigger the matrix makes an area	De determinant van een 2 bij 2 matrix. Zo veel keer groter maakt de matrix een oppervlakte
 The diagonal of a rectangle is the hypotenuse of a right-angled triangle	De diagonaal van een rechthoek is de schuine zijde van een rechthoekige driehoek
 The dictionary has to be sent too, so a short text can get larger. Lossless: the text comes back exactly	Het woordenboek moet ook mee, dus een korte tekst kan groter worden. Zonder verlies: de tekst komt exact terug
 The difference is more than the uncertainty: they don't agree	Het verschil is groter dan de onzekerheid: ze komen niet overeen
@@ -15456,6 +15585,7 @@ The eye has	Het oog heeft
 The eye needs no lens: it sees further than that	Het oog heeft geen lens nodig: het ziet verder dan dat
 The eye needs no lens: it sees nearer than that	Het oog heeft geen lens nodig: het ziet dichterbij dan dat
 The fact: both numbers	Het gegeven: beide getallen
+The factor theorem: if x = a makes a polynomial 0, then x-a is a factor of it	De factorstelling: maakt x = a een veelterm 0, dan is x-a er een factor van
 The facts	De feiten
 The facts are not\nlinear in the letters	De gegevens zijn niet\nlineair in de letters
 The facts don't fit\ntogether	De gegevens passen niet\nbij elkaar
@@ -15484,6 +15614,7 @@ The first term doesn't fit	De eerste term past niet
 The first terms	De eerste termen
 The first terms don't fit	De eerste termen passen niet
 The first two	De eerste twee
+The first two brackets	De eerste twee haakjes
 The first two values are given	De eerste twee waarden zijn gegeven
 The first value (named as\nStart as says)	De eerste waarde (naam zoals\nbij Begin als staat)
 The first value is x₁; if the paper starts from x₀, choose that	De eerste waarde is x₁; begint het examen bij x₀, kies dat dan
@@ -15502,6 +15633,7 @@ The form the question gives,\nto check (empty: none)	De vorm uit de vraag, om te
 The formula	De formule
 The formula gives ⑥0	De formule geeft ⑥0
 The formula is	De formule is
+The formula needs the square root of this number. No real number has a negative square	De formule vraagt de wortel van dit getal. Geen reëel getal heeft een negatief kwadraat
 The formula with n=1 (n put in as 1)	De formule met n=1
 The formula with n=k+1	De formule met n=k+1
 The formula with n=k+1: ⑥0	De formule met n=k+1: ⑥0
@@ -15522,6 +15654,7 @@ The function, or the values\ngiven: not both	De functie, of de gegeven\nwaarden:
 The genes are not linked: multiply the two	De genen zijn niet gekoppeld: vermenigvuldig de twee
 The gradient at the point	De helling in het punt
 The gradient is not that of the two points	De helling is niet die van de twee punten
+The gradient of a sum is the sum of the gradients. So each term can be done on its own	De afgeleide van een som is de som van de afgeleiden. Elke term kan dus apart
 The gradient there	De helling daar
 The gradient there, from the normal	De helling daar, uit de normaal
 The gradient there, from the tangent	De helling daar, uit de raaklijn
@@ -15556,12 +15689,17 @@ The image is at infinity	Het beeld ligt in het oneindige
 The image is upside down: the scale factor is negative	Het beeld staat ondersteboven: de schaalfactor is negatief
 The image of each corner: MN	Het beeld van elk hoekpunt: MN
 The index would be over 1	De index zou boven 1 zijn
+The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	De binnenkant heet u, dus de buitenkant is een makkelijke functie van u. Die kan apart
 The integral has no limit there	De integraal heeft daar geen limiet
 The integral has no value	De integraal heeft geen waarde
+The integral in U, by the usual rules. Then U is replaced by what it stands for	De integraal in U, met de gewone regels. Dan wordt U vervangen door waar hij voor staat
 The integral in t	De integraal in t
 The integral is between M and T: one is too great, the other too small, if the curve bends one way only	De integraal ligt tussen M en T: de ene is te groot, de andere te klein, als de kromme maar één kant op buigt
 The integral is ⑥0, not ⑥1	De integraal is ⑥0, niet ⑥1
+The integral left, by parts again	De integraal die overblijft, weer partieel
 The integral to find	De gezochte integraal
+The integral up to b less the one up to a leaves what lies between. A constant would cancel	De integraal tot b min die tot a laat over wat ertussen ligt. Een constante zou wegvallen
+The integral up to the top number less the one up to the bottom number leaves what lies between	De integraal tot de bovengrens min die tot de ondergrens laat over wat ertussen ligt
 The integral's limits: is it valid?	De grenzen van de integraal: is het geldig?
 The integrals the question gives:\nthe bottom number, the top\nnumber, its value	De integralen uit de vraag: het\nonderste getal, het bovenste,\nde waarde
 The interest rate may change	De rente kan veranderen
@@ -15569,7 +15707,9 @@ The interval's end: a number	Het eind van het interval: een getal
 The interval's other end	Het andere eind van het interval
 The inverse	De inverse
 The inverse from it	De inverse daaruit
+The inverse key gives this one angle. The symmetry of the graph gives the others	De inverse toets geeft deze ene hoek. De symmetrie van de grafiek geeft de andere
 The inverse takes the + root	De inverse neemt de + wortel
+The inverse times the matrix is the identity, so the unknowns are left alone. The order matters for matrices	De inverse keer de matrix is de eenheidsmatrix, dus de onbekenden blijven over. De volgorde telt
 The inverse undoes f	De inverse maakt f ongedaan
 The inverse undoes f: solve f(x)=the value	De inverse maakt f ongedaan: los f(x)=de waarde op
 The iterates grow: it diverges	De waarden groeien: het divergeert
@@ -15679,11 +15819,15 @@ The mass would be negative	De massa zou negatief zijn
 The mass, or M	De massa, of M
 The masses' letter cancels: it can't\nbe found from these	De letter van de massa's valt weg:\ndie is hieruit niet te vinden
 The masses, or letters for\nthem: M, 2M	De massa's, of letters\nervoor: M, 2M
+The matching root undoes a power. An odd power has exactly one real root	De bijbehorende wortel heft een macht op. Een oneven exponent heeft precies één reële wortel
+The matching root undoes a power. With an even power there are two, plus and minus	De bijbehorende wortel heft een macht op. Bij een even exponent zijn er twee, plus en min
+The matrix	De matrix
 The matrix could not be stored	De matrix kon niet worden opgeslagen
 The matrix for the column player	De matrix voor de kolomspeler
 The matrix for the column player: turned round, every sign changed	De matrix voor de kolomspeler: gespiegeld, elk teken omgekeerd
 The matrix has no column with that number	De matrix heeft geen kolom met dat nummer
 The matrix is too big for the memory	De matrix is te groot voor het geheugen
+The matrix times this gives det on the diagonal and 0 elsewhere. Dividing by det leaves the identity	De matrix keer dit geeft det op de diagonaal en verder 0. Delen door det laat de eenheidsmatrix over
 The matrix: 2 rows of 2	De matrix: 2 rijen van 2
 The maximum is above the x-axis, the minimum below it	Het maximum ligt boven de x-as, het minimum eronder
 The mean	Het gemiddelde
@@ -15754,6 +15898,7 @@ The nth power: its rows, in N\n(ALPHA 8), e.g. 2^N,0	De n-de macht: de rijen, in
 The nth term	De n-de term
 The number	Het getal
 The number in front	Het getal ervoor
+The number in front multiplies every term in the bracket, not only the first one	Het getal ervoor vermenigvuldigt elke term tussen de haakjes, niet alleen de eerste
 The number in front of each X:\n1/4,1/4,1/2 (a letter to find\ntoo)	Het getal voor elke X:\n1/4,1/4,1/2 (ook een onbekende\nletter)
 The number of seeds planted is fixed	Het aantal geplante zaden ligt vast
 The number of sides must be whole, 3 or more	Het aantal zijden moet geheel zijn, 3 of meer
@@ -15893,6 +16038,7 @@ The population of ___ is symmetrical about its median, and the sample is random.
 The position s	De positie s
 The power	De macht
 The power as N (ALPHA 8),\ne.g. cos(x)^N	De exponent als N (ALPHA 8),\nbijv. cos(x)^N
+The power comes to the front	De exponent komt naar voren
 The power function	De functie van het onderscheidend vermogen
 The power is a whole number	De macht is een geheel getal
 The power is empty	De macht is leeg
@@ -15918,6 +16064,8 @@ The probability of ___ is the same each time	De kans op ___ is elke keer gelijk
 The probability of a 6 is the same every roll	De kans op een 6 is bij elke worp gelijk
 The probability of growing is the same for every seed	De kans op ontkiemen is voor elk zaadje gelijk
 The probability of success is the same every time: p = %1	De kans op succes is steeds gelijk: p = %1
+The product rule read backwards. u is chosen so that it gets simpler when it is differentiated	De productregel andersom gelezen. u is zo gekozen dat hij bij differentiëren eenvoudiger wordt
+The product rule read backwards: the integral of u dv/dx is uv minus the integral of v du/dx	De productregel andersom: de integraal van u dv/dx is uv min de integraal van v du/dx
 The program says how, step by step. Object-oriented: classes, with inheritance, encapsulation, polymorphism. Functional: functions applied to arguments, no changing state	Het programma zegt hoe, stap voor stap. Objectgericht: klassen, met overerving, inkapseling, polymorfie. Functioneel: functies toegepast op argumenten, geen veranderende toestand
 The pull acts	De trekkracht werkt
 The pull acts the way it moves	De trekkracht werkt met de beweging mee
@@ -15938,6 +16086,7 @@ The question gives	De vraag geeft
 The question gives: the total, one person's share, or how much more one gets than another	De vraag geeft: het totaal, het aandeel van één persoon, of hoeveel meer de een krijgt dan de ander
 The question must say which allele is the more common	De vraag moet zeggen welk allel het vaakst voorkomt
 The question's other facts choose	De andere gegevens beslissen
+The quotient rule. The order on top matters: v du/dx comes first, u dv/dx is taken away	De quotiëntregel. De volgorde boven telt: eerst v du/dx, daar gaat u dv/dx af
 The radius first, then an angle under 360°	Eerst de straal, dan een hoek onder 360°
 The radius is flat: the tangent is upright	De straal is horizontaal: de raaklijn is verticaal
 The radius is level, so the tangent is upright: x=%s	De straal is horizontaal, dus de raaklijn is verticaal: x=%s
@@ -16031,6 +16180,7 @@ The route starts at %s and ends at %s: those two must be odd, all others even	De
 The row and the column of %s are the header: the identity is %s	De rij en de kolom van %s zijn de kop: de identiteit is %s
 The rows are A, B, C in their order: price, and for how many, how much or how many grams	De rijen zijn A, B, C op volgorde: prijs, en voor hoeveel stuks of gram
 The rows are more than the total	De rijen zijn meer dan het totaal
+The rows can stand for equations, and the order of equations doesn't matter. This brings a good number to the front	De rijen zijn als vergelijkingen, en de volgorde daarvan telt niet. Zo komt er een handig getal vooraan
 The rows don't add up to the totals	De rijen zijn samen niet de totalen
 The rows don't agree	De rijen kloppen niet samen
 The rows don't fix every order	De rijen leggen niet elke orde vast
@@ -16038,6 +16188,7 @@ The rows have no gap	De rijen hebben geen gat
 The rows under P	De rijen onder P
 The rule	De regel
 The rule does not give that one	De regel geeft die niet
+The rule for powers: x^n has the gradient n x^(n-1). A number in front stays there	De machtsregel: x^n heeft de afgeleide n x^(n-1). Een getal ervoor blijft staan
 The rule has no value for some\nof them	De regel heeft voor sommige\ngeen waarde
 The rule must give whole\nnumbers	De regel moet gehele\ngetallen geven
 The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	De regel: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca
@@ -16051,6 +16202,7 @@ The same as P(X>%s): it has no memory of the time already waited	Hetzelfde als P
 The same as a*b: commutative	Gelijk aan a*b: commutatief
 The same as each other	Onderling gelijk
 The same as the left side: shown	Gelijk aan de linkerkant: aangetoond
+The same base to two different powers gives different numbers. So the powers must be equal	Hetzelfde grondtal met andere exponenten geeft andere getallen. De exponenten zijn dus gelijk
 The same centre: they never cross	Hetzelfde middelpunt: ze snijden nooit
 The same difference: %s-%s=%s-%s	Hetzelfde verschil: %s-%s=%s-%s
 The same difference: 2nd-1st = 3rd-2nd	Hetzelfde verschil: 2e-1e = 3e-2e
@@ -16062,6 +16214,11 @@ The same for each letter, so %s divides it whatever the digits are	Voor elke let
 The same for every n: arithmetic	Voor elke n gelijk: rekenkundig
 The same for every n: geometric	Voor elke n gelijk: meetkundig
 The same gas, none lost	Hetzelfde gas, niets verloren
+The same is added to all three parts, so their order stays the same	Bij alle drie de delen komt hetzelfde, dus de volgorde blijft gelijk
+The same is added to both sides, so the smaller side stays the smaller one	Links en rechts komt hetzelfde erbij, dus de kleinste kant blijft de kleinste
+The same is done to both sides, so they stay equal. The letter you want ends up on its own	Links en rechts gebeurt hetzelfde, dus ze blijven gelijk. De gezochte letter komt alleen te staan
+The same is taken from all three parts, so their order stays the same	Van alle drie de delen gaat hetzelfde af, dus de volgorde blijft gelijk
+The same is taken from both sides, so the smaller side stays the smaller one	Links en rechts gaat hetzelfde eraf, dus de kleinste kant blijft de kleinste
 The same k: they are never equal, or always	Dezelfde k: nooit gelijk, of altijd
 The same line	Dezelfde lijn
 The same line: it is invariant	Dezelfde lijn: die is invariant
@@ -16069,6 +16226,7 @@ The same lines both ways	Op beide manieren dezelfde lijnen
 The same money for less in the box: fill in the old and the new price; To go back is how much less	Hetzelfde geld voor minder in de doos: vul de oude en nieuwe prijs in; Om terug te gaan is hoeveel minder
 The same network ID: on the same subnet, so the packet goes straight there	Hetzelfde netwerk-ID: op hetzelfde subnet, dus het pakket gaat er direct heen
 The same number of each: %s÷%s=%s	Van elk evenveel: %s÷%s=%s
+The same part appears more than once. One letter in its place makes the equation a simpler one	Hetzelfde stuk komt vaker voor. Eén letter in plaats daarvan maakt de vergelijking eenvoudiger
 The same plane	Hetzelfde vlak
 The same point	Hetzelfde punt
 The same primes, but not in the same proportions: they can't be equal (a number is a product of primes in one way only)	Dezelfde priemgetallen, maar niet in dezelfde verhouding: ze kunnen niet gelijk zijn (een getal is maar op één manier een product van priemgetallen)
@@ -16110,6 +16268,7 @@ The screen behind an open menu	Het scherm achter een open menu
 The secant method	De secantmethode
 The second	De tweede
 The second % is of the first part, not of the rest	Het tweede % is van het eerste deel, niet van de rest
+The second derivative is the gradient of the gradient. It says how the curve bends	De tweede afgeleide is de afgeleide van de afgeleide. Hij zegt hoe de grafiek buigt
 The second has the same chance both times: independent	De 2e heeft beide keren dezelfde kans: onafhankelijk
 The second k=⑥0=%s	De tweede k=⑥0=%s
 The second sample's data	De gegevens van de tweede steekproef
@@ -16129,6 +16288,8 @@ The side with %s is even, the side with %s is odd	De kant met %s is even, de kan
 The sides are in the same ratio, so the shapes are similar	De zijden staan in dezelfde verhouding, dus de figuren zijn gelijkvormig
 The sides to keep have nothing in common	De te houden kanten hebben niets gemeen
 The sign	Het teken
+The sign can only change where the two sides are equal or have no value. So one test in each part is enough	Het teken wisselt alleen waar beide kanten gelijk zijn of geen waarde hebben. Eén test per deel is genoeg
+The signs go + - + like a chessboard. They are the signs each number has when the determinant is expanded	De tekens gaan + - + als op een schaakbord. Het zijn die van elk getal bij het uitwerken van de determinant
 The sine of the angle would be more than 1	De sinus van de hoek zou meer dan 1 zijn
 The size is too small	De grootte is te klein
 The size of the sample	De grootte van de steekproef
@@ -16310,6 +16471,7 @@ The two lines	De twee lijnen
 The two lines are	De twee lijnen zijn
 The two lines are parallel, or the same	De twee lijnen zijn evenwijdig, of dezelfde
 The two lines do not meet once	De twee lijnen snijden niet één keer
+The two parts add up to the middle term, so nothing has changed. Now it can be factorised in pairs	De twee delen zijn samen de middelste term, er is niets veranderd. Nu kunt u in paren ontbinden
 The two parts are equal	De twee delen zijn gelijk
 The two parts don't add up to the total	De twee delen zijn samen niet het totaal
 The two planes: parallel	De twee vlakken: evenwijdig
@@ -16406,6 +16568,7 @@ The wire taken at 90° to the field	De draad is onder 90° met het veld genomen
 The worst is ⑥0 = ⑥1: F = ⑥2	Het ergste geval is ⑥0 = ⑥1: F = ⑥2
 The x given, e.g. x≥0: from 0\n(empty: found)	De gegeven x, bijv. x≥0: van 0\n(leeg: berekend)
 The x is the same: the line is upright, x=%s	De x is gelijk: de lijn is verticaal, x=%s
+The x terms are written as one square, so x is in one place only. What was added is taken away again	De x-termen worden één kwadraat, dus x staat op één plaats. Wat erbij kwam gaat er weer af
 The y is the same: %s=%s	De y is gelijk: %s=%s
 The y values of a table, in\norder: 1.2,3.4,5	De y-waarden van een tabel, op\nvolgorde: 1.2,3.4,5
 The y-direction makes %s with the vertical, the x-direction %s	De y-richting maakt %s met de verticaal, de x-richting %s
@@ -16480,6 +16643,7 @@ Theoretical mass	Theoretische massa
 Theoretical, if fair	Theoretisch, indien eerlijk
 Theory of Computation	Berekenbaarheidstheorie
 There F	Daar F
+There OK lights a line, UP and DOWN light another, OK again says why it is allowed	Daar kiest OK een regel, UP en DOWN een andere, nog eens OK zegt waarom het mag
 There are more files than this list shows	Er zijn meer bestanden dan deze lijst toont
 There are more types than picks	Er zijn meer soorten dan trekkingen
 There are n pairs: 2S = n(2a+(n-1)d)	Er zijn n paren: 2S = n(2a+(n-1)d)
@@ -16682,6 +16846,7 @@ This is one triangle, not two	Dit is één driehoek, geen twee
 This is the equivalence point	Dit is het equivalentiepunt
 This is the printed form	Dit is de gedrukte vorm
 This is true: they meet again	Dit is waar: ze treffen elkaar weer
+This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots	Dit staat onder de wortel in de formule. Boven 0: twee oplossingen, 0: één dubbele, onder 0: geen reële
 This is ①%s③%s②: 1 when they are the same	Dit is ①%s③%s②: 1 als ze gelijk zijn
 This letter is not in it	Deze letter staat er niet in
 This list is empty	Deze lijst is leeg
@@ -16708,6 +16873,7 @@ Those two are in one line	Die twee liggen op één lijn
 Three (A, B, C)	Drie (A, B, C)
 Three Alleles, ABO	Drie allelen, ABO
 Three Planes	Drie vlakken
+Three brackets are done two at a time. The order makes no difference to the result	Drie paar haakjes doet u twee aan twee. De volgorde maakt niet uit
 Three corners of the shape, each with the corner it went to	Drie hoekpunten van de figuur, elk met het hoekpunt waar het heen ging
 Three different real roots	Drie verschillende reële wortels
 Three stages with the same chance each time	Drie stappen, elke keer dezelfde kans
@@ -16818,6 +16984,8 @@ Times more H⁺ in it	Keer meer H⁺ erin
 Times r: rS = ar + ar² + ... + ar④n③	Keer r: rS = ar + ar² + ... + ar④n③
 Times r: r²=x²+y², r cos θ=x, r sin θ=y	Keer r: r²=x²+y², r cos θ=x, r sin θ=y
 Times the bottom	Vermenigvuldig met de noemer
+Times the next bracket	Keer de volgende haakjes
+Times the power, then 1 less	Keer de exponent, dan 1 minder
 Times the rate: not 0	Keer de snelheid: niet 0
 Times there	Keer daar
 Times there = (degree with the repeats) / 2: each visit uses two arcs	Keer daar = (graad met de herhalingen) / 2: elk bezoek gebruikt twee kanten
@@ -16974,6 +17142,7 @@ Tools > Which Test?	Extra > Welke toets?
 Top	Teller
 Top - bottom	Boven - onder
 Top 0: x = ⑥0	Teller 0: x = ⑥0
+Top and bottom are divided by the same factor. That is allowed where the factor is not 0	Boven en onder worden door dezelfde factor gedeeld. Dat mag waar die factor niet 0 is
 Top and bottom times the conjugate	Teller en noemer keer de geconjugeerde
 Top end moved: its acceleration\nupwards, in T, e.g. KT	Bewegend boveneinde: de versnelling\nomhoog, in T, bijv. KT
 Top is not 0 but the bottom is: no finite limit	Teller niet 0, noemer wel: geen eindige limiet
@@ -17174,6 +17343,7 @@ True whatever the letter is	Waar, wat de letter ook is
 True%s: they are three terms of %s sequence	Waar%s: het zijn drie termen van %s rij
 Truncated to 1 d.p.: d.p. cut off	Afgekapt op 1 d.p.: d.p. afgekapt
 Truth Table	Waarheidstabel
+Try %s = %s: it gives 0, so %s is a factor	Probeer %s = %s: dat geeft 0, dus %s is een factor
 Try %s = 1, 2, 3, ...	Probeer %s = 1, 2, 3, ...
 Try %s=%s	Probeer %s=%s
 Try %s=%s, %s=%s	Probeer %s=%s, %s=%s
@@ -17193,6 +17363,7 @@ Turn	Draaien
 Turn both sides upside down	Keer beide kanten om
 Turn by 2π÷%d = ⑥0 about the centre: times w	Draai 2π÷%d = ⑥0 om het middelpunt: keer w
 Turn is the angle the direction of motion turns through	Draaiing is de hoek waarover de bewegingsrichting draait
+Turn rows into columns	Maak van rijen kolommen
 Turned	Gedraaid
 Turned over the same: %s	Omgekeerd gelijk: %s
 Turned over: the flux changes from B to -B	Omgedraaid: de flux gaat van B naar -B
@@ -17309,7 +17480,9 @@ Two nearly equal numbers: the first digits go and the error stays, so the relati
 Two nodes have the same name	Twee knopen hebben dezelfde naam
 Two numbers in a region:\ntype their sum, 0.08+0.25	Twee getallen in een gebied:\ntyp hun som, 0.08+0.25
 Two numbers only	Maar twee getallen
+Two numbers that multiply to %s and add to %s: %s and %s	Twee getallen met product %s en som %s: %s en %s
 Two numbers that multiply to %sd and add to %sd: %sd and %sd	Twee getallen met product %sd en som %sd: %sd en %sd
+Two numbers that multiply to 0: at least one of them is 0. So each bracket gives an answer	Is het product van twee getallen 0, dan is er minstens één 0. Elk paar haakjes geeft een oplossing
 Two numbers with values of different signs: say change of sign	Twee getallen met waarden van verschillend teken: zeg tekenwisseling
 Two numbers, or the rearranged form	Twee getallen, of de herschreven vorm
 Two numbers: 4 more, 5 less is 4, -5	Twee getallen: 4 meer, 5 minder is 4, -5
@@ -17345,6 +17518,7 @@ Two points say how it moves	Twee punten zeggen hoe die beweegt
 Two points, and the ratio AB : BC	Twee punten, en de verhouding AB : BC
 Two points: both in one row, (1,3),(4,9)	Twee punten: beide in één rij, (1,3),(4,9)
 Two points: the radius is between these	Twee punten: de straal ligt hiertussen
+Two polynomials that are equal for every x have the same number in front of each power	Twee veeltermen die voor elke x gelijk zijn hebben voor elke macht hetzelfde getal
 Two positive roots	Twee positieve
 Two radii and the arc	Twee stralen en de boog
 Two real roots	Twee reële wortels
@@ -18093,6 +18267,7 @@ What is heated	Wat wordt verwarmd
 What is in it	Wat erin staat
 What is measured is Normal;\nor fill in P(below), P(above)	Wat gemeten wordt is normaal verdeeld; of\nvul P(eronder), P(erboven) in
 What is selected	Wat geselecteerd is
+What is true for every x is true for this one. It is chosen so that all but one letter disappear	Wat voor elke x geldt, geldt ook voor deze. Hij is zo gekozen dat er één letter overblijft
 What it assumes	Wat het aanneemt
 What it is used for	Waarvoor het dient
 What kind of motion	Wat voor beweging
@@ -18103,6 +18278,7 @@ What stands in front of\nd²y/dx², dy/dx and y, and the\nother side: all in x	W
 What the constants mean	Wat de constanten betekenen
 What the contributions show	Wat de bijdragen laten zien
 What the curve is	Wat de kromme is
+What the first brackets gave is multiplied by the next one, every term by every term	Wat de eerste haakjes gaven gaat keer de volgende, elke term keer elke term
 What the interval says	Wat het interval zegt
 What the level means	Wat het niveau betekent
 What the question asks you to\nexplain, state or improve	Wat u moet uitleggen, noemen of\nverbeteren
@@ -18239,6 +18415,7 @@ Which way it would move next: with\na push, choose it	Welke kant het op zou gaan
 Which way the wall or floor\nlies	Hoe de muur of de vloer\nligt
 Which way, and why	Welke kant op, en waarom
 Which year	Welk jaar
+While x moves a little, u and v both change. Each change is multiplied by the other factor, then they are added	Als x iets verandert, veranderen u en v. Elke verandering gaat keer de andere factor, dan optellen
 Who catches it: from rest, constant a	Wie hem vangt: vanuit rust, constante a
 Who gives	Wie geeft
 Whole	Geheel
@@ -18294,6 +18471,7 @@ Why: cut it into thin discs across the x-axis, each δx thick	Waarom: snijd het 
 Why: cut it into thin discs across the y-axis, each δy thick	Waarom: snijd het in dunne schijven dwars op de y-as, elk δy dik
 Why: it is as far from both lines	Waarom: die ligt even ver van beide lijnen
 Why: they keep that distance from P	Waarom: ze houden die afstand tot P
+Why?	Waarom?
 Why\teach second brings the same volume	Waarom\telke seconde hetzelfde volume erbij
 WiFi, Transmission	WiFi, transmissie
 Wide part\theight goes up slowly	Breed deel\tstijgt langzaam
@@ -18330,6 +18508,7 @@ With Letters	Met letters
 With P(A)=x: ⑥0 = ⑥1	Met P(A)=x: ⑥0 = ⑥1
 With P(first)=p: %s×p+%s×(1-p)=%s, so p=%s	Met P(1e)=p: %s×p+%s×(1-p)=%s, dus p=%s
 With U and θ leave the air time,\nR and H empty: they are found	Laat bij U en θ de vluchttijd, R en H\nleeg: die worden gevonden
+With U in place of the repeated part it is an ordinary quadratic. Afterwards U is put back	Met U in plaats van het herhaalde stuk is het een gewone kwadratische vergelijking. Daarna gaat U terug
 With U, leave the landing speed\nempty: it is found	Laat bij U de landingssnelheid leeg:\ndie wordt gevonden
 With Yates' correction (AQA)	Met de correctie van Yates (AQA)
 With Z²: x=k, Y=k or |Z|=k	Met Z²: x=k, Y=k of |Z|=k
@@ -18339,6 +18518,7 @@ With a large sample even a small r is significant	Met een grote steekproef is ze
 With a letter in the question, R and F are found: leave them empty	Met een letter in de vraag worden R en F gevonden: laat ze leeg
 With a letter, type\n3 terms	Typ met een letter\n3 termen
 With a line: numbers in the point	Met een lijn: getallen in het punt
+With a number in front of x² they multiply to first times last. Then the middle term splits into pairs with one bracket	Met een getal voor x² is het product eerste keer laatste. Dan splitst de middelste term in paren
 With a ratio type the total without x	Typ bij een verhouding het totaal zonder x
 With a slack variable for each ≤	Met een spelingsvariabele voor elke ≤
 With a small sample (10, say): if the population is Normally distributed, the t distribution can be used	Met een kleine steekproef (10, bijvoorbeeld): als de populatie normaal verdeeld is, mag de t-verdeling
@@ -18356,8 +18536,10 @@ With n=%s the last term is %s, below 0: if that can't be, n=%s	Bij n=%s is de la
 With nCr	Met nCr
 With no acceleration it never gets there	Zonder versnelling komt het er nooit
 With one number: the HCF and the LCM	Met één getal: de GGD en het KGV
+With only one of sin, cos and tan left, the equation can be solved like one in x	Met nog maar één van sin, cos en tan lost u de vergelijking op zoals een in x
 With only the x from %s it would have one	Met alleen de x vanaf %s zou die er wel zijn
 With outliers or skew, use the median and IQR	Gebruik bij uitschieters of scheefheid de mediaan en de kwartielafstand
+With rows and columns swapped, the matrix times this has the determinant on its diagonal and 0 elsewhere	Met rijen en kolommen verwisseld heeft de matrix keer dit de determinant op de diagonaal en verder 0
 With that ω	Met die ω
 With the %s-axis: %s°C	Met de %s-as: %s°C
 With the greatest height: v=0	Met de grootste hoogte: v=0
@@ -18445,6 +18627,7 @@ Workers, Histogram	Werkers, histogram
 Workers, Histogram (list)	Werkers, histogram
 Workers: a whole number	Werkers: een geheel getal
 Working	Uitwerking
+Working  TOOLS	Uitwerking  TOOLS
 Working values	Werkwaarden
 Working: Free Body	Uitwerking: krachtendiagram
 Working: Normal Line	Uitwerking: normaal
@@ -18459,6 +18642,7 @@ Write 0-9, 10-19 as 0-9.5, 9.5-19.5	Schrijf 0-9, 10-19 als 0-9.5, 9.5-19.5
 Write ___ in the question's	Schrijf ___ in de woorden
 Write ___ in the question's words	Schrijf ___ in de woorden van de vraag
 Write as	Schrijf als
+Write as a power	Schrijf als macht
 Write as: the acceleration as	Schrijf als: de versnelling als
 Write c=cos θ, s=sin θ. Expand	Stel c=cos θ, s=sin θ. Werk uit
 Write in e^x	Schrijf in e^x
@@ -18469,11 +18653,13 @@ Write it as 2×(integer)+1	Schrijf het als 2×(geheel getal)+1
 Write it as a column, the 1st number on top	Schrijf het als kolom, het eerste getal bovenaan
 Write it as the number times an integer	Schrijf het als dat getal keer een geheel getal
 Write it as ⑥0÷(⑥1)	Schrijf het als ⑥0÷(⑥1)
+Write it twice	Schrijf het twee keer
 Write it with its letter, e.g. k/x	Schrijf het met de letter, bijv. k/x
 Write it with tan	Schrijf het met tan
 Write out the combinations	Schrijf de combinaties uit
 Write out the terms	Schrijf de termen uit
 Write the bracket left over as (⑥0) times the rest: part of it is Iₙ again	Schrijf het overgebleven haakje als (⑥0) keer de rest: een deel is weer Iₙ
+Write the brackets out	Schrijf alle haakjes uit
 Write the rate with the other letter	Schrijf de snelheid met de andere letter
 Write the term as a difference	Schrijf de term als een verschil
 Write the theorem's words as the working shows them: they are a mark	Schrijf de woorden van de stelling zoals in de uitwerking: ze zijn een punt waard
@@ -19131,8 +19317,10 @@ but ⑥0 ≠ ⑥1 × ⑥2	maar ⑥0 ≠ ⑥1 × ⑥2
 byte s⁻¹	
 b²-4ac < 0: no angle reaches it	b²-4ac < 0: geen hoek komt er
 b²-4ac = ⑥0 < 0: dy/dx = 0 has no real roots	b²-4ac = ⑥0 < 0: dy/dx = 0 heeft geen reële wortels
+b²-4ac is under the root in the quadratic formula. Above 0: two roots, 0: one, below 0: no real roots	b²-4ac staat onder de wortel in de formule. Boven 0: twee oplossingen, 0: één, onder 0: geen reële
 b²-4ac<0: no real roots	b²-4ac<0: geen reële wortels
 c is the end of the critical region%s.	c is de grens van het kritieke gebied%s.
+c stands for any number. It is there because the derivative of a number is 0, so any number could be added	c is een willekeurig getal. De afgeleide van een getal is 0, dus er kan elk getal bij
 c(acid)	c(zuur)
 c(added)	c(toegevoegd)
 c(before)	c(voor)
@@ -19314,6 +19502,7 @@ det=0: no inverse	det=0: geen inverse
 det=0: singular, no inverse	det=0: singulier, geen inverse
 det\xe6\x930: it has an inverse	det\xe6\x930: er is een inverse
 detank(volume, flow in, flow out, solute in[, printed])	detank(volume, instroom, uitstroom, stof in[, gedrukt])
+det≠0: it has an inverse	det≠0: hij heeft een inverse
 df = (rows - 1)(columns - 1)	df = (rijen - 1)(kolommen - 1)
 df: degrees of freedom	df: vrijheidsgraden
 df=%s (%s estimated)	df=%s (%s geschat)
@@ -19350,6 +19539,8 @@ distance of support Y from end Q	afstand van steunpunt Y tot eind Q
 distance travelled	afgelegde afstand
 distances	afstanden
 distance² to the centre = ⑥0, r² = ⑥1	afstand² tot het middelpunt = ⑥0, r² = ⑥1
+divide by %s, the number in front of %s	deel door %s, het getal voor %s
+divide by %s⑥0, the number in front of %s	deel door %s⑥0, het getal voor %s
 division time	delingstijd
 divisions	hokjes
 divisor	deler
@@ -20084,6 +20275,7 @@ ln y=ln A+kx, or log y=log A+k log x: k is the gradient	ln y=ln A+kx, of log y=l
 log a+log b=log ab, all to the base %s:	log a+log b=log ab, alle met grondtal %s:
 log base must be positive and not 1	grondtal van log: positief en niet 1
 log of a product: add. Of a quotient: subtract	log van een product: optellen. Van een quotiënt: aftrekken
+log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b	De log van b met grondtal a is ln(b)/ln(a): beide vragen hoe vaak u a vermenigvuldigt om b te krijgen
 log of zero or a negative number	log van nul of een negatief getal
 log(⑥0) = 1, base ⑥1	log(⑥0) = 1, grondtal ⑥1
 logarithmic	logaritmisch
@@ -20963,6 +21155,8 @@ sin θ₂=①n₁sin θ₁②n₂②=%s: more than 1	sin θ₂=①n₁sin θ₁�
 sin(angle between them) = %s	sin(hoek ertussen) = %s
 sin(half the angle)	sin(halve hoek)
 sin(half the angle) = ①r②d③ = ⑥0, half = %s°	sin(halve hoek) = ①r②d③ = ⑥0, helft = %s°
+sin, cos and tan repeat, so there are more answers than the calculator key gives. The range says which count	sin, cos en tan herhalen zich: er zijn meer oplossingen dan de toets geeft. Het interval zegt welke tellen
+sin, cos and tan take each value again at other angles. The symmetry of the graph shows where	sin, cos en tan nemen elke waarde weer aan bij andere hoeken. De symmetrie van de grafiek toont waar
 sin, cos: at most 1	sin, cos: hoogstens 1
 sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca: waarde van -1 tot 1 nodig
 singular	singulier
@@ -21893,6 +22087,7 @@ y at that x	y bij die x
 y at the start	y aan het begin
 y can be any value	y kan elke waarde zijn
 y can't be found from it: Y=xZ	y is er niet uit te halen: Y=xZ
+y changes dy/du times as fast as u, and u changes du/dx times as fast as x. So the rates are multiplied	y verandert dy/du keer zo snel als u, en u du/dx keer zo snel als x. Dus vermenigvuldigen
 y data	y-gegevens
 y decreases by	y neemt af met
 y does not change with x	y verandert niet met x

@@ -1109,6 +1109,7 @@ static int words_score(int (*one)(int, char const *), int i, char const *q)
    Solver, Calculate's TOOLS forms), types a hint's keys (cot x = 1/tan x: no key), or says where the screen is.
    G3a: SC_TOPIC says where (or gives the fact) like SC_SAY, but is listed with the screens that open, ahead of
    typed commands found only by a keyword (PLAN rule 2: SIGNIFICAN finds Hypothesis Test before binomtest()) */
+#define WORKING_ROW "Working  TOOLS"         /* V210WORK (all_own) */
 enum { SC_FORM, SC_CALC, SC_TYPE, SC_SAY, SC_EQN, SC_APP, SC_LINES, SC_TRIG, SC_AREA, SC_TOPIC, SC_SOLVE, SC_TOUR, SC_LEARN };   /* V110LEARN: SC_LEARN Database > Formulae (a: its row) */   /* V1ONB: SC_TOUR the welcome tour */     /* V1SOLVE: SC_SOLVE Solve a Question */     /* NOV3FIX3: SC_AREA Area */     /* NOV3FIX1: SC_TRIG Trig Solve */     /* NOV0FIX2: SC_EQN Numerical Methods' screen a, SC_APP Recursion; NOV2FIX3: SC_LINES Lines and Points */
 typedef struct { char const *label, *keys; int kind, a, b; char const *l2, *l3; } cat_screen_t;
 static cat_screen_t const screens[] = {
@@ -1360,6 +1361,9 @@ static cat_screen_t const screens[] = {
       "Lists, matrices, sheets, tables:", "TOOLS > CSV > Save As > My files" },
     { "Open a CSV  My files", "csv open load import file files computer", SC_SAY, 0, 0,
       "Database > My files opens it;", "TOOLS > CSV > Load reads it in" },
+    /* V210WORK: an answer's lines and why each is allowed. Not "show" (Show That) */
+    { WORKING_ROW, "working workings steps why", SC_SAY, 0, 0,
+      "Press TOOLS on an answer.", "OK on a line there says why" },
     /* V110EDEXCEL: the booklet's tables: last, only with a board that prints them (NSCREENS) */
     { "Statistical Tables  Formulae", "tables table percentage cumulative|statistical statistics points normal binomial pmcc correlation critical values value random numbers distribution",
       SC_LEARN, 6, 0, 0, 0 },
@@ -1461,8 +1465,31 @@ static int search_score1(int i, char const *q)
     return w >= 2 ? 3 : k >= 2 ? 4 : w ? 5 : k ? 6 : 255;
 }
 static bool query_has(char const *q, char const *words);
+/* V210WORK: a row for its own words only: every word of q is one of keys, whole, or a small one ("show my working") */
+static bool all_own(char const *q, char const *keys)
+{
+    static char const small[] = "show my the of an answer step full to how do i";
+    bool led = false;
+    for(char const *p = q; *p; ) {
+        while(*p == ' ') p++;
+        size_t n = strcspn(p, " ");
+        if(!n) break;
+        bool in = false;
+        for(int j = 0; j < 2 && !in; j++)
+            for(char const *w = j ? small : keys; *w && !in; w += strspn(w, " ")) {
+                size_t m = strcspn(w, " ");
+                in = m == n && !strncmp(w, p, n);
+                led |= in && !j;
+                w += m;
+            }
+        if(!in) return false;
+        p += n;
+    }
+    return led;
+}
 static int screen_score(int s, char const *q)
 {
+    if(screens[s].kind == SC_SAY && !strcmp(screens[s].label, WORKING_ROW)) return all_own(q, screens[s].keys) || !strncmp(q, "step by", 7) ? 0 : 255;
     int r = words_score(screen_score1, s, q);
     /* V110LEARN: Database > Formulae's rows: every word one of its keys, and one a lead word (before the |) */
     if(screens[s].kind == SC_LEARN && r != 255) {
@@ -1541,6 +1568,7 @@ static bool searchable(int i)
 /* EX1: a question's word whose tool would otherwise come below a command that only has the word inside its
    name ("area under the curve": parea() matched "area" first): the item to list first */
 static struct { char const *word, *item; } const topic_first[] = { { "integral", "integrate()" },    /* NOV3FIX3: "area": the Area screen */
+    { "gaussian", "Rref()" },           /* V210WORK: its Working is the row operations */
     { "prime", "factor()" } };      /* V110AUDITMATHS: factor(360)=2^3×3^2×5; it listed cexample() alone */
 /* NOV3FIX2: every word given: "gradient of the curve" (an equation in x and y, AQA 7357/1 Jun21 Q12a) lists implicit()
    first; "gradient of C" (a parametric C) does not */
@@ -3286,7 +3314,7 @@ static int search_fill(char const *q, uint16_t *found)
     if(fill_cut) return 0;
     for(unsigned t = 0; t < sizeof topic_first / sizeof *topic_first; t++)
         if(topic_word(q, topic_first[t].word))
-            for(int i = CAT_ALG_FIRST; i < CAT_ITEMS; i++)
+            for(int i = topic_first[t].item[0] == 'R' ? 0 : CAT_ALG_FIRST; i < CAT_ITEMS; i++)
                 if(searchable(i) && !strcmp(item_label(i), topic_first[t].item)) score[i] = 0;   /* NOV1FIX1: even when its keys need the whole word (NOV0FIX2) */
     for(unsigned t = 0; t < sizeof topic_all / sizeof *topic_all; t++) {
         bool all = true;

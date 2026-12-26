@@ -27,8 +27,14 @@ static bool assigned;                   /* the line only copied a variable */
 
 //--- Values --------------------------------------------------------------------
 
+int mat_asked;                          /* v210work: matrix.h */
+ev_mat_t const *mat_asked_of;
+static int nasked;
+static void asked(int op, ev_mat_t const *m) { mat_asked = nasked++ ? 0 : op; mat_asked_of = m; }
+
 void mat_begin(void)
 {
+    mat_asked = nasked = 0;
     while(temps) {
         ev_mat_t *n = temps->next;
         free(temps);
@@ -311,7 +317,7 @@ value_t mat_pow(value_t a, value_t b)
     }
     if(x->rows != x->cols) return dim_error("Powers and the inverse need a square matrix");
     ev_mat_t *r;
-    if(n < 0) r = inverse(x);
+    if(n < 0) { asked(MAT_INV, x); r = inverse(x); }
     else {
         r = identity(x->rows);
         ev_mat_t const *base = x;
@@ -347,6 +353,7 @@ static value_t fn_det(value_t const *a, int n)
     (void)n; NEED_MAT(0);
     NEED_SQUARE(mat_of(a[0]));
     ev_want_exact();
+    asked(MAT_DET, mat_of(a[0]));
     return determinant(mat_of(a[0]));
 }
 
@@ -376,6 +383,7 @@ static value_t fn_identity(value_t const *a, int n)
 static value_t ref_of(value_t const *a, bool reduced)
 {
     NEED_MAT(0);
+    asked(reduced ? MAT_RREF : MAT_REF, mat_of(a[0]));
     ev_mat_t *r = copy_of(mat_of(a[0]));
     if(!r) return nothing();
     echelon(r, reduced, r->cols, NULL);

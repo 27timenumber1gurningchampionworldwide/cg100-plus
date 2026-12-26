@@ -1453,3 +1453,17 @@ V(tube)
 V(used)
 V(water)
 c(stock)×V(stock)=c(wanted)×V(total).
+Subtract %s from both sides: %s
+Add %s to both sides: %s
+Divide both sides by %s: %s
+Multiply both sides by %s: %s
+Divide by %s, so the sign turns round: %s
+Multiply each term by %s: %s
+Two numbers that multiply to %s and add to %s: %s and %s
+Take out the common factor %s: %s
+Take out %s: %s
+Try %s = %s: it gives 0, so %s is a factor
+Half of %s is %s: %s
+Cancel %s: %s
+%s is Prime
+divide by %s, the number in front of %s
