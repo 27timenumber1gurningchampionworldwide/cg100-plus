@@ -73,7 +73,7 @@ Q = [
      ["Mean=np=48×0.175=8.4", "Variance=6.93", "P(X<10)=0.6741566225", "P(X≥6)=0.8675191509"]),
     ("Jun24 q15e, f binomial model", "CATALOG 7 SQUARE XTT 8 DOT 2 XTT 6 COS XTT 8 SQRT SQUARE DOT FRAC COS 8 9 7 COS XTT RPAR OK 4 8 EXE 0 DOT 1 7 5 EXE DOWN DOWN DOWN DOWN DOWN 9 EXE 1 5 EXE NEXTTAB",
      ["P(9≤X≤15)=0.4623000209", "one doesn't affect the next", "groups together: not independent", "n: not always 48 of them (not full)"]),
-    ("Jun24 q16 correlation test", "CATALOG SQRT 9 6 6 SQUARE RPAR XTT DIV COS 9 8 DOWN DOWN OK MINUS 0 DOT 4 5 EXE 5 0 EXE DOWN 2 DOT 5 EXE 0 DOT 2 7 8 7 EXE NEXTTAB",
+    ("Jun24 q16 correlation test", "CATALOG SQRT 9 6 6 SQUARE RPAR XTT DIV COS 9 8 DOWN DOWN DOWN OK MINUS 0 DOT 4 5 EXE 5 0 EXE DOWN 2 DOT 5 EXE 0 DOT 2 7 8 7 EXE NEXTTAB",
      ["H0: ρ=0", "H1: ρ<0", "-0.45 < -0.2787", "Reject H0.", "a negative correlation between", "It may still be wrong: there is a 2.5% chance of rejecting H0 when it is true"]),
     ("Jun24 q17a the Normal curve", "HOME 0 8 9 6 7 XTT RPAR DOT POW COS MUL DIV 6 COS FRAC 1 DIV COS 9 8 OK 5 0 EXE 4 EXE NEXTTAB",
      ["Changes its bend (inflection) at μ-σ=46 and μ+σ=54", "X is continuous", "About 95% is within 2σ: 42 to 58"]),

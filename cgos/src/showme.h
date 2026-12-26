@@ -53,7 +53,7 @@ bool show_page(int lesson);             /* the lesson's page: true: HOME was pre
 bool show_list(void);                   /* all of them */
 bool show_form(int t, void const *typed, int n);        /* from type t's form */
 void show_back(void);                   /* main.c, at the start after a lesson */
-int home_app_key(int a);                /* home.c: the key that opens app a (apps.c), in the student's country */
+int home_app_key(int a) __attribute__((weak));                /* home.c: the key that opens app a (apps.c), in the student's country */
 /* theme.c (sim.c): rows y0.. of the panel from line(), one after the other */
 void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) ST_WEAK;
 /* x_eqx.c: type t's form with what was typed in it (NULL: empty) */

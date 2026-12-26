@@ -136,10 +136,10 @@ v110mergetest 36 36
 v110filestest 42 42
 v110merge2test 56 56
 v101geomtest 735 789
-v110geomtest 78 78
+v110geomtest 98 98
 v101geom3test 25 25
 v101conictest 1059 1182
-v110conictest 112 112
+v110conictest 122 122
 v110linktest 54 54
 v110idletest 54 54
 v110ontest 25 25
@@ -212,10 +212,10 @@ packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
 partstest 350 350
-partsgiactest 206 206
+partsgiactest 242 242
 noparttest 99 99
 v200cstest 1933 1933
-latecalltest 21 21
+latecalltest 22 22
 partscachetest 53 53
 v200powertest 181 181
 v200crashtest 71 71

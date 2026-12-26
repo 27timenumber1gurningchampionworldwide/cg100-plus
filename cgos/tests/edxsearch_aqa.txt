@@ -37,7 +37,7 @@ dy dx	diff()  dy/dx: Differentiate	dsolve()  Solve dy/dx = ...	implicit()  Impli
 maximum sum	Stationary Points  Question	Mean, SD from sums	sumseries()  Series Sum	Arithmetic Series  Formula Solver	Geometric Series  Formula Solver
 inversely proportional	Normal Distribution  Question	inverse()  Inverse Function	minv()  Inverse (Letters)	deprop()  Form DE: Proportional	Inverse Binomial Cumulative Dist
 range of values	fnrange()  Domain and Range	inverse()  Inverse Function	compose()  Composite gf(x)	pcart()  Parametric to Cartesian	Range  Graph Solve
-integration	integrate()  Integral \xe6\xbb	By Parts  Integration	By Substitution  Integration	\xe6\xbb(,,)  Integration (\xe6\xbb)	parea()  Parametric Area
+integration	integrate()  Integral \xe6\xbb	Show Me: Definite Integral	By Parts  Integration	By Substitution  Integration	\xe6\xbb(,,)  Integration (\xe6\xbb)
 factor constant	Factor Theorem  Question
 decreasing	Stationary Points  Question	Sequence Behaviour  Recursion	Connected Rates of Change
 intersects distinct	Lines and Points  Equation	Discriminant: How Many Roots	Simultaneous (Any)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
@@ -145,7 +145,7 @@ solve	solve()  Solve Exact	Solve(,)	SolveN()  Solve Equation (SolveN)	Solver  Eq
 range	fnrange()  Domain and Range	inverse()  Inverse Function	compose()  Composite gf(x)	pcart()  Parametric to Cartesian	Range  Graph Solve
 parallel	Lines and Points  Equation	Forces as Vectors: F=ma  Question	Points: Parallel, Which Shape?	Further: Matrices  Question	Further: 3D Lines and Planes
 speed	Speed of light  Constants	Animation Speed	Power Mode  Power Properties	Constant Acceleration  Question	Velocity-Time Graph  Question
-maximum	FMax(,,)  Function Maximum	maxX  X-Data Maximum	maxY  Y-Data Maximum	statpts()  Stationary Points	Stationary Points  Question
+maximum	FMax(,,)  Function Maximum	Show Me: Maximum and Minimum	maxX  X-Data Maximum	maxY  Y-Data Maximum	statpts()  Stationary Points
 test	Hypothesis Test	Binomial Test  Statistics	1-Sample Z Test  Statistics	binomtest()  Binomial Test	Binomial Hypothesis Test
 assumption	Assumptions, Comment on a Model	Further: Explain, Mechanics	Binomial  Distribution	Further: Explain, Comment
 venn diagram	Venn Diagram: Three Sets	\xe6\xc4 \xe6\xc3 ' |  Venn symbols
