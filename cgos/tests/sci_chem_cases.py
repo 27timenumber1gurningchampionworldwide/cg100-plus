@@ -479,6 +479,8 @@ CASES = [
  ('Kc', 'Volume=0.250', {'Kc': '0.0400 mol2 dm-6'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0500'], ['1', '', '0.0500']], work=['Kc=[C][D]'], unit='Volume=250 cm3')),       # .2^2
  ('Kc', 'Kc=0.0400', {'Volume': '0.250 dm3'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0500'], ['1', '', '0.0500']])),
  ('Kc', 'The table is in=mol dm; Kc=0.0400', {'Concentration of D': '0.160 mol dm-3'}, dict(table=[['0', '', ''], ['0', '', ''], ['1', '', '0.250'], ['1', '', '']])),
+ ('Oxidation State', 'Formula=CH2O', {'Oxidation state of C': '0'}, dict(work=['The total is the charge, 0', 'C=0-(0)=0'])),
+ ('Oxidation State', 'Formula=H2SO4', {'Oxidation state of S': '+6'}, dict(work=['S=0-(-6)=+6'])),
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',

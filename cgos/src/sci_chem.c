@@ -2193,17 +2193,24 @@ static void ox_part(char const *s, char const *end, double k)
         s = p;
     }
 }
+/* a charge or a total in the working: +2, -1, 0 */
+static char const *signed_n(char *t, double v)
+{
+    snprintf(t, 12, v ? "%+.0f" : "%.0f", fabs(v) < 0.5 ? 0 : v);
+    return t;
+}
 static bool ox_complex(char const *s, int charge)
 {
+    char c[3][12];
     memset(&oxg, 0, sizeof oxg);
     char const *e = strchr(s, '^');
     oxg.s = s;
     ox_part(s, e ? e : s + strlen(s), 1);
     if(oxg.bad || !oxg.z) return sci_fail("More than one is unknown", "The rules don't fix this formula");
     double x = (charge - oxg.sum) / oxg.nm;
-    sci_line("The total is the charge, %+d", charge);
-    if(oxg.nm == 1) sci_line("%s=%+d-(%+.0f)=%+.0f", sci_el(oxg.z), charge, oxg.sum, x);
-    else sci_line("%s=" SFRAC("%+d-(%+.0f)", "%s") "=%s", sci_el(oxg.z), charge, oxg.sum, sci_n(oxg.nm, 0), sci_n(x, 3));
+    sci_line(charge ? "The total is the charge, %+d" : "The total is the charge, %d", charge);
+    if(oxg.nm == 1) sci_line("%s=%s-(%s)=%s", sci_el(oxg.z), signed_n(c[0], charge), signed_n(c[1], oxg.sum), signed_n(c[2], x));
+    else sci_line("%s=" SFRAC("%s-(%s)", "%s") "=%s", sci_el(oxg.z), signed_n(c[0], charge), signed_n(c[1], oxg.sum), sci_n(oxg.nm, 0), sci_n(x, 3));
     if(x < 0 || x > 8 || fabs(x - round(x)) > 1e-6) return sci_fail("Check the formula:", "The metal would not have a usual state");
     char p[40], t[12];
     snprintf(p, sizeof p, "Oxidation state of %s", sci_el(oxg.z));
@@ -2242,12 +2249,13 @@ static bool oxidation(void)
     }
     if(left > 1) return ox_complex(s, m.charge);
     double x = 0;
+    char c[3][12];
     if(left) {
         x = (m.charge - sum) / m.n[u];
         for(int i = 0; i < m.nel; i++) if(known[i]) sci_line("%s is %+d: %s" S_X "(%+d)=%+.0f", sci_el(m.z[i]), st[i], sci_n(m.n[i], 0), st[i], st[i] * m.n[i]);
-        sci_line("The total is the charge, %+d", m.charge);
-        if(m.n[u] == 1) sci_line("%s=%+d-(%+.0f)=%+.0f", sci_el(m.z[u]), m.charge, sum, x);
-        else sci_line("%s=" SFRAC("%+d-(%+.0f)", "%s") "=%s", sci_el(m.z[u]), m.charge, sum, sci_n(m.n[u], 0), sci_n(x, 3));
+        sci_line(m.charge ? "The total is the charge, %+d" : "The total is the charge, %d", m.charge);
+        if(m.n[u] == 1) sci_line("%s=%s-(%s)=%s", sci_el(m.z[u]), signed_n(c[0], m.charge), signed_n(c[1], sum), signed_n(c[2], x));
+        else sci_line("%s=" SFRAC("%s-(%s)", "%s") "=%s", sci_el(m.z[u]), signed_n(c[0], m.charge), signed_n(c[1], sum), sci_n(m.n[u], 0), sci_n(x, 3));
         if(fabs(x - round(x)) > 1e-6) sci_line("Not whole: the atoms of %s are not all in the same state", sci_el(m.z[u]));
         if(fabs(x) > 8) return sci_fail("Check the formula:", "No oxidation state is above 8");
     }
