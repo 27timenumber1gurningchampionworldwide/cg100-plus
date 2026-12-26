@@ -710,6 +710,14 @@ static char const *run_name(int i, bool list)
     }
     return run_names[i];
 }
+#ifdef M2_HOST
+void learn_fit_all(void)
+{
+    char const *const *const t[] = { items, word_names, stat_names };
+    int const n[] = { 7, 2, 4 };
+    for(int k = 0; k < 3; k++) for(int i = 0; i < n[k]; i++) { run_names = t[k]; menu_name_fit(run_name(i, false), run_name(i, true)); }
+}
+#endif
 static bool list_run(char const *title, char const *const *names, int n, bool (*open)(int))
 {
     int at = list_at, top = 0;

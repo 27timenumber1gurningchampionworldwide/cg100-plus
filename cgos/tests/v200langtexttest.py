@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """V200LANGTEXT: CG100+'s own words in French, Spanish, Portuguese, Italian and Dutch (lang/*.tsv).
     tests/v200langtexttest.py [-v]          COST_SIM=path: another build      ROUTES=n: every n-th screen route (3)
-1. every form of Solve a Question and every row of the search, for both boards: nothing cut (SIM_FITALL);
+1. every form of Solve a Question, every row of the search and every name in a subject's lists, for both boards: nothing cut (SIM_FITALL);
 2. routes of crashhunt's through all the apps, half of them in Full Screen: no text over another one or off the screen where
    the English one is not (SIM_FITLOG), and no English sentence left (SIM_LANGMISS) but those in LEFT_OK;
 3. every pattern of the tables, its holes filled with numbers: each number is in the translation, and nothing of the pattern;
@@ -54,7 +54,7 @@ def forms(a):
 jobs = [(l, b) for l in LANGS for b in '01']
 with ThreadPoolExecutor(10) as ex:
     for (l, b), bad in zip(jobs, ex.map(forms, jobs)):
-        check('%s, board %s: every form and search row fits' % (l, b), bad)
+        check('%s, board %s: every form, search row and list name fits' % (l, b), bad)
 
 # 2. screens
 FIT_OK = {                          # looked at: they touch what they may (the form's grey hint, a tab, a drawing), and can be read

@@ -1857,6 +1857,7 @@
 3 times (a multiple of 3)	3 veces (un múltiplo de 3)
 3 values or more	3 valores o más
 3-D: Line and Base	3D: recta y base
+3-D: Line and Base (list)	3D: recta y base
 3. CIR takes the MBR's value	3. El CIR toma el valor del MBR
 3. Drag files into the "My files"	3. Arrastre archivos a la carpeta
 3. Eject. The files are listed here	3. Expulse. Los archivos salen aquí
@@ -2874,6 +2875,7 @@ Algebra	Álgebra
 Algebra Fractions	Fracc. algebraica
 Algebraic Fractions	Fracciones algebraicas
 Algebraic Proof	Demostración algebraica
+Algebraic Proof (list)	Demostración
 Algorithms	Algoritmos
 Alkali takes out the CO₂: what is left is oxygen	El álcali absorbe el CO₂: lo que queda es oxígeno
 All %d of one kind	Los %d de la misma clase
@@ -2947,6 +2949,7 @@ All, with others	Todos, con otros
 Allele A (dominant), p	Alelo A (dominante), p
 Allele A, p	Alelo A, p
 Allele Frequencies	Frecuencias alélicas
+Allele Frequencies (list)	Frec. alélicas
 Allele I(A), p	Alelo I(A), p
 Allele I(B), q	Alelo I(B), q
 Allele I(O), r	Alelo I(O), r
@@ -3139,6 +3142,7 @@ Angle C	Ángulo C
 Angle CAB=180-%s-%s=%s°	Ángulo CAB=180-%s-%s=%s°
 Angle From It (0: None)	Ángulo con ella (0: ninguno)
 Angle Reasons	Justificar ángulos
+Angle Reasons (list)	Justificar ángulos
 Angle above horizontal	Ángulo sobre la horizontal
 Angle above the centre	Ángulo sobre el centro
 Angle at centre	Ángulo en el centro
@@ -3232,6 +3236,7 @@ Angles, Circles	Ángulos, círculos
 Angles: total 360 (quadrilateral) or 180 (triangle), the known ones as numbers, the rest in the ratio	Ángulos: total 360 (cuadrilátero) o 180 (triángulo), los conocidos como números, el resto en la razón
 Angular Acceleration	Aceleración angular
 Angular Impulse	Impulso angular
+Angular Impulse (list)	Impulso angular
 Angular Motion	Movimiento angul.
 Angular acceleration	Aceleración angular
 Angular frequency	Frecuencia angular
@@ -3336,6 +3341,7 @@ Arcs: ⑥0 and 2×(⑥1)	Arcos: ⑥0 y 2×(⑥1)
 Arctic	Ártico
 Are A, B and C in one line?	¿Están A, B y C alineados?
 Are They Equal?	¿Son iguales?
+Are They Equal? (list)	¿Son iguales?
 Are both in the same unit, or % of the same amount?	¿Están ambos en la misma unidad, o en % de la misma cantidad?
 Are equal	Son iguales
 Area	Área
@@ -3345,6 +3351,7 @@ Area = ⑥0, centre (⑥1, ⑥2)	Área = ⑥0, centro (⑥1, ⑥2)
 Area ABC	Área ABC
 Area Between	Área entre curvas
 Area Under a Graph	Área bajo una gráfica
+Area Under a Graph (list)	Área bajo gráfica
 Area and moments	Área y momentos
 Area and moments, second part	Área y momentos, segunda parte
 Area factor=%s÷%s=%s	Factor de área=%s÷%s=%s
@@ -3355,6 +3362,7 @@ Area inside the loop	Área dentro del ciclo
 Area it falls on	Área que recibe
 Area known	Área conocida
 Area of a Shape	Área de una figura
+Area of a Shape (list)	Área de una figura
 Area of a plate	Área de una placa
 Area of all three	Área de los tres
 Area of base	Área de la base
@@ -3386,6 +3394,7 @@ Area under the graph = distance	Área bajo la gráfica = distancia
 Area under the line	Área bajo la recta
 Area, estimate	Área, estimación
 Area, to find one y	Área, para hallar una y
+Area: 1/2 ab sin C (list)	Área: ab sen C /2
 Area: add the two	Área: sume las dos
 Area: fill in both x values	Área: rellene ambos valores de x
 Area: integrate	Área: integrar
@@ -3419,6 +3428,7 @@ Arithmetic: the same difference	Aritmética: la misma diferencia
 Around a point	En torno a un punto
 Arrange in a row	Ordenar en fila
 Arrhenius Equation	Ecuación de Arrhenius
+Arrhenius Equation (list)	Arrhenius
 Arrhenius constant A	Constante de Arrhenius A
 Arrhenius: Two k	Arrhenius: dos k
 Arrives at	Llega a las
@@ -3480,6 +3490,7 @@ Ascending	Ascendente
 Ask	Preguntar
 Assembler: assembly to machine code, one to one. Compiler: all at once into object code that runs alone and fast and hides the source. Interpreter: a line at a time, source needed each run, slower, easier to find errors	Ensamblador: de ensamblador a máquina, uno a uno. Compilador: todo de una vez a código objeto, que corre solo y rápido y oculta el fuente. Intérprete: línea a línea, necesita el fuente cada vez, más lento, errores más fáciles de hallar
 Assembly Language	Lenguaje ensamblador
+Assembly Language (list)	Ensamblador
 Association: χ² Test	Asociación: prueba χ²
 Associative	Asociativo
 Associativity	Asociatividad
@@ -3680,6 +3691,7 @@ Atom Economy	Economía atómica
 Atom economy	Economía atómica
 Atomic (proton) number	Número atómico (protones)
 Atomic Structure	Estructura atómica
+Atomic Structure (list)	Estructura atómica
 Atomic mass constant	Constante de masa atómica
 Atomisation %s: taken for 1 atom. If it is the bond of X₂, use its own row	Atomización %s: tomada para 1 átomo. Si es el enlace de X₂, use su propia fila
 Atomisation (6 C atoms: 6 and its value) or vaporisation of a reactant takes heat in: put it with Broken. A product that condenses: with Made	La atomización (6 átomos de C: 6 y su valor) o la vaporización de un reactivo absorbe calor: póngala con Rotos. Un producto que condensa: con Formados
@@ -3703,6 +3715,7 @@ Average speed	Rapidez media
 Average torque	Par medio
 Averages and Charts	Promedios y gráficas
 Averages and Range	Promedios y rango
+Averages and Range (list)	Promedios y rango
 Averages, Charts	Promedios, gráf.
 Away from it: the rest, \x070	Alejándose: el resto, \x070
 Away from it: v = ⑥0 sin %s-g cos %s×t = ⑥1	Alejándose: v = ⑥0 sin %s-g cos %s×t = ⑥1
@@ -3775,6 +3788,7 @@ BCD: groups of 4 bits	BCD: grupos de 4 bits
 BE per nucleon	EE por nucleón
 BS (backspace)	BS (retroceso)
 Back Titration	Valoración por retroceso
+Back Titration (list)	Por retroceso
 Back at that height	De vuelta a esa altura
 Back at that height: 0 = ⑥0 cos %s×t-①1②2③gt²	De vuelta a esa altura: 0 = ⑥0 cos %s×t-①1②2③gt²
 Back at the top end its speed is ⑥0 again	De vuelta en el extremo superior su velocidad es otra vez ⑥0
@@ -3805,6 +3819,7 @@ Bandwidth, that width	Ancho de banda, ese ancho
 Bandwidth: the width at 0.71 of the peak voltage (half of the power), not at half its height	Ancho de banda: el ancho a 0.71 de la tensión de pico (la mitad de la potencia), no a media altura
 Banked track or road	Curva, peralte
 Banked, Vertical	Peraltado, vertical
+Banked, Vertical (list)	Peralte, vertical
 Bar %d height=%s cm	Barra %d altura=%s cm
 Bar %d width=%s cm	Barra %d anchura=%s cm
 Bar %d: width %s×%s=%s cm, height %s×%s=%s cm	Barra %d: anchura %s×%s=%s cm, altura %s×%s=%s cm
@@ -3947,12 +3962,14 @@ Big-M	Gran M
 Big-M: each artificial variable costs M, a very large number	Gran M: cada variable artificial cuesta M, un número muy grande
 Big-O	O grande
 Big-O, Complexity	O grande, complejidad
+Big-O, Complexity (list)	O grande
 Bigger IQR or range: more spread	Mayor rango: más dispersión
 Bigger SD/IQR (Q3-Q1): more spread	Mayor desv. típica o rango (Q3-Q1): más dispersión
 Bigger mean/Med: higher on average	Media/Med mayor: más alto en promedio
 Bigger minus smaller	Mayor menos menor
 Biggest	El mayor
 Bin Packing	Empaquetado en cajas
+Bin Packing (list)	Llenar cajas
 Bin holds	Capacidad de la caja
 Binary	Binario
 Binary %s	Binario %s
@@ -4020,6 +4037,7 @@ Blink	Parpadeo
 Block	Bloque
 Blocks and Pulley	Bloques y polea
 Blood Group Cross	Cruce de grupos sanguíneos
+Blood Group Cross (list)	Grupo sanguíneo
 Blue twice as likely as green: x lots 2 and 1. A ratio 5:4 of what is left: x lots 5 and 4	Azul el doble de probable que verde: veces x 2 y 1. Una razón 5:4 de lo que queda: veces x 5 y 4
 Blueprint	Plano azul
 Body 1	Cuerpo 1
@@ -4028,12 +4046,14 @@ Body mass	Masa corporal
 Body mass in	Masa corporal en
 Boiling or melting, by a heater: What is heated, The substance. ΔH=+q/n, heat=power×time	Hervir o fundir, con un calentador: Qué se calienta, La sustancia. ΔH=+q/n, calor=potencia×tiempo
 Bond Enthalpies	Entalpías de enlace
+Bond Enthalpies (list)	Entalp. de enlace
 Bond enthalpies are positive	Las entalpías de enlace son positivas
 Bond enthalpy	Entalpía de enlace
 Bonds	Bonos
 Bonds  Financial	Bonos  Mat. financ.
 Boolean Algebra	Álgebra de Boole
 Born-Haber Cycle	Ciclo de Born-Haber
+Born-Haber Cycle (list)	Born-Haber
 Both >5: the Normal approximation is fine	Ambos >5: la aproximación normal es válida
 Both A and B	A y B a la vez
 Both Together	Ambos juntos
@@ -4267,6 +4287,7 @@ Calorific value and flow: both by mass (kg) or both by volume (m³)	Poder calor�
 Calorimeter	Calorímetro
 Calorimeter: Energy	Calorímetro: energía
 Calorimetry q=mcΔT	Calorimetría q=mcΔT
+Calorimetry q=mcΔT (list)	Calorimetría
 Can it be at	¿Posible en?
 Can it get this far along level\nground?	¿Puede llegar tan lejos en suelo\nhorizontal?
 Can't Solve	No se puede resolver
@@ -4353,6 +4374,7 @@ Capacitance then	Capacidad entonces
 Capacitance, sphere	Capacidad, esfera
 Capacitor Discharge	Descarga del condensador
 Capacitor: Q, V, E	Condensador: Q, V, E
+Capacitor: Q, V, E (list)	Condensador
 Capacitors	Condensadores
 Capture, Recapture	Captura, recaptura
 Carbohydrate 1.0, protein about 0.9, lipid about 0.7	Glúcidos 1.0, proteínas aprox. 0.9, lípidos aprox. 0.7
@@ -4447,12 +4469,14 @@ Change of potential	Cambio de potencial
 Change of temperature	Cambio de temperatura
 Change of wavelength	Cambio de longitud de onda
 Change the Subject	Despejar una variable
+Change the Subject (list)	Despejar
 Change the Subject may rearrange it	Despejar una variable puede reordenarla
 Change the formula so that there is no such subtraction, or keep more figures	Cambie la fórmula para que no haya tal resta, o guarde más cifras
 Change these any time in System	Cámbielo cuando quiera en Sistema
 Change to Radian	Cambiar a Radián
 Change to base	Pasar a base
 Change, %, Ratio	Cambio, %, razón
+Change, %, Ratio (list)	Cambio, %, razón
 Change, difference	Cambio, diferencia
 Changes its bend (inflection) at μ-σ=%s and μ+σ=%s	Puntos de inflexión en μ-σ=%s y μ+σ=%s
 Channels	Canales
@@ -4470,6 +4494,7 @@ Charge 2	Carga 2
 Charge at start	Carga al inicio
 Charge counted: %s	Carga contada: %s
 Charge in a Field	Carga en un campo
+Charge in a Field (list)	Carga en un campo
 Charge in e	Carga en e
 Charge in the middle	Carga en el centro
 Charge moved	Carga movida
@@ -4646,13 +4671,16 @@ Circle (outside)	Círculo (fuera)
 Circle Angle	Ángulo, círculo
 Circle Theorem Angle	Ángulo en un círculo
 Circle Theorems	Teoremas del círculo
+Circle Theorems (list)	Teoremas: círculo
 Circle Through 3 Points	Circunferencia por 3 puntos
 Circle's equation	Ecuación del círculo
 Circle, Inequality	Circunferencia, inecuación
 Circle, Inequality  Function tab	Circunferencia, Inecuación  Pestaña Función
 Circle, Tangent	Circunferencia, tangente
+Circle, Tangent (list)	Circunferencia
 Circle, centre O, radius	Círculo, centro O, radio
 Circle: 3 Points	Círculo: 3 puntos
+Circle: Area (list)	Círculo: área
 Circle: Centre, Radius	Circunferencia: centro, radio
 Circle: Centre, Radius, Points	Circunferencia: centro, radio
 Circle: Equation	Círculo: Ecuación
@@ -4660,6 +4688,7 @@ Circle: radius	Círculo: radio
 Circle: the row that is an\nevent (the others: column A\nand H, the %)	Círculo: la fila que es un suceso\n(los otros: la columna A y H, el %)
 Circles	Círculos
 Circular Motion	Movimiento circular
+Circular Motion (list)	Mov. circular
 Circular Motion, SHM	Circular, armónico
 Circular Shift Left	Rotación a la izquierda
 Circular Shift Right	Rotación a la derecha
@@ -4778,10 +4807,12 @@ Columns' event	Suceso col.
 Columns' event: the same for a\ncolumn; more than one: 2,3	Suceso de columna: igual para una\ncolumna; más de una: 2,3
 Combine Logs	Agrupar logaritmos
 Combine Two Ratios	Combinar dos razones
+Combine Two Ratios (list)	Combinar
 Combine Uncertainties	Combinar incertidumbres
 Combine the logs	Unir los logaritmos
 Combine: a	Combinar: a
 Combined Mean	Media combinada
+Combined Mean (list)	Media combinada
 Combustion Analysis	Análisis por combustión
 Combustion Data	Datos combustión
 Comes to rest: 0	Queda en reposo: 0
@@ -4916,9 +4947,11 @@ Confidence Interval	Interv. de confianza
 Confidence interval	Intervalo de confianza
 Confidence level	Nivel de confianza
 Congruence Proof	Demostrar congruencia
+Congruence Proof (list)	Congruencia
 Congruences, mod n	Congruencias, mod n
 Congruent shapes: give the matching side the same vector	Figuras congruentes: dé al lado homólogo el mismo vector
 Congruent, Similar	Congruentes, semejantes
+Congruent, Similar (list)	Congruencia, sem.
 Conic Graphs Settings	Configuración de Gráf. cónic.
 Conics	Cónicas
 Connected Particles	Cuerpos enlazados
@@ -4981,8 +5014,10 @@ Convert PDFs on a PC with Casio Unlocked	PDF: convertir con Casio Unlocked (PC)
 Convert Rates	Convertir tasas
 Convert Rates  Financial	Convertir tasas  Mat. financ.
 Convert Units	Convertir unidades
+Convert Units (list)	Convertir unidades
 Convert a Number	Convertir un número
 Convert a Unit	Convertir una unidad
+Convert a Unit (list)	Unidades
 Convert rates	Convertir tasas
 Convex	Convexa
 Convex (%s>0): 	Convexa (%s>0): 
@@ -5062,6 +5097,7 @@ Counter-Example	Contraejemplo
 Counters from a bag: Picking Counters	Fichas de una bolsa: Extraer fichas
 Counting	Conteo
 Counting Cells	Contar células
+Counting Cells (list)	Contar células
 Counts	Cuenta
 Counts (add the runs)	Cuentas (sume las series)
 Counts if	Cuenta si
@@ -5220,6 +5256,7 @@ DHCP gives out addresses from a pool, with mask, DNS server and gateway. A serve
 DNA Fragments	Fragmentos ADN
 DNA bases	Bases de ADN
 DNA to Amino Acids	Del ADN a los aminoácidos
+DNA to Amino Acids (list)	ADN a proteína
 DNA, base pairs	ADN, pares de bases
 DNA: % of Bases	ADN: % de bases
 DNA: %s counted as pairs. Bases of both strands: halve them first	ADN: %s contadas como pares. Bases de ambas cadenas: divídalas antes entre 2
@@ -5234,6 +5271,7 @@ Data (estimate)	Datos (estimado)
 Data Bits	Bits de datos
 Data Bits: binary digits	Bits de datos: dígitos binarios
 Data Structures	Estructuras de datos
+Data Structures (list)	Estructuras
 Data about the file: width, height, colour depth, date	Datos sobre el archivo: ancho, alto, profundidad de color, fecha
 Data from	Datos desde
 Data from, to: the first and\nlast point on the diagram\n(is the estimate inside?)	Datos desde, hasta: el primer y el\núltimo punto del diagrama\n(¿está dentro la estimación?)
@@ -5274,6 +5312,7 @@ Decimal places kept	Decimales que se guardan
 Decimal places wanted: 3, or\nthe greatest error: 0.001	Decimales pedidos: 3, o\nel error máximo: 0.001
 Decision Tree	Árbol de decisión
 Decision Tree, EMV	Árbol de decisión, EMV
+Decision Tree, EMV (list)	Árbol de decisión
 Decrease	Disminución
 Decrease each year	Disminución cada año
 Decrease in total	Disminución total
@@ -5346,6 +5385,7 @@ Derivative n	Derivada n
 Descending	Descendente
 Describe	Describir
 Describe the Move	Describir la transformación
+Describe the Move (list)	Transformación
 Design	Diseño
 Determinant (Letters)	Determinante (letras)
 Diagonal of base	Diagonal de la base
@@ -5417,6 +5457,7 @@ Diffraction	Difracción
 Diffraction Grating	Red de difracción
 Diffraction needs a wavelength near the size of the gap. An atom is about 0.1 nm wide, 1×10⁻¹⁰ m	La difracción necesita una longitud de onda parecida al tamaño del hueco. Un átomo mide unos 0.1 nm, 1×10⁻¹⁰ m
 Digital Sampling	Muestreo digital
+Digital Sampling (list)	Muestreo digital
 Digits 0-9 only	Solo dígitos 0-9
 Digits before the dots	Cifras antes del período
 Digits that recur	Cifras que se repiten
@@ -5431,12 +5472,14 @@ Dilution factor	Factor de dilución
 Dilution factor counted: %s	Factor de dilución contado: %s
 Dilution factor: 100 for 1 in 100, 10000 for 10⁻⁴	Factor de dilución: 100 para 1 en 100, 10000 para 10⁻⁴
 Dilution, Stock	Dilución, disolución madre
+Dilution, Stock (list)	Dilución
 Dim( needs Mat or Vct and a letter	Dim( pide Mat o Vct y una letra
 Dimensionally consistent	Dimensionalmente coherente
 Dimensions of %s	Dimensiones de %s
 Dimmer star's magnitude	Magnitud, menos brillante
 Diploid number, 2n	Número diploide, 2n
 Direct and Inverse	Proporción directa, inv.
+Direct and Inverse (list)	Proporcionalidad
 Direct: an address from 0 to %s	Directo: una dirección de 0 a %s
 Directed (arrows)	Dirigido (flechas)
 Direction %d: %s°	Dirección %d: %s°
@@ -5633,8 +5676,10 @@ Don't mix masses of nuclei and of atoms	No mezcle masas de núcleos y de átomos
 Done	Listo
 Done [OK]	Listo [OK]
 Doppler, Red Shift	Doppler, corrimiento al rojo
+Doppler, Red Shift (list)	Doppler
 Dose	Dosis
 Dose for Body Mass	Dosis por masa corporal
+Dose for Body Mass (list)	Dosis por masa
 Double NOT: the two bars cancel	Doble NOT: las dos barras se anulan
 Double Slit	Doble rendija
 Double angle	Ángulo doble
@@ -5705,6 +5750,7 @@ EMF is positive: the reaction is feasible this way round	La FEM es positiva: la 
 EMF of the cell	FEM de la pila
 EMF, Internal R	FEM, R interna
 EMF: Two Readings	FEM: dos lecturas
+EMF: Two Readings (list)	FEM: dos lecturas
 EMF=E(right)-E(left). The more positive electrode is reduced	FEM=E(derecha)-E(izquierda). El electrodo más positivo se reduce
 EMF=E(right)-E(left)=%s-(%s)=%s V	FEM=E(derecha)-E(izquierda)=%s-(%s)=%s V
 ENDFOR is missing	Falta ENDFOR
@@ -5846,6 +5892,7 @@ Edges %sk, %sk, %sk	Aristas %sk, %sk, %sk
 Edges could be	Aristas posibles
 Edges e	Aristas e
 Edges in a Ratio	Aristas en una razón
+Edges in a Ratio (list)	Razón de aristas
 Edges: a number, or with x, y	Aristas: un número, o con x, y
 Edges: m x n = %d	Aristas: m x n = %d
 Edges: n(n - 1)/2 = %d x %d/2 = %d	Aristas: n(n - 1)/2 = %d x %d/2 = %d
@@ -5869,6 +5916,7 @@ Either	O bien
 Either can be first: 2×⑥0×⑥1 = ⑥2	Cualquiera puede ser la primera: 2×⑥0×⑥1 = ⑥2
 Either or both: P(%s∪%s)	Uno o ambos: P(%s∪%s)
 Ejection Fraction	Fracción de eyección
+Ejection Fraction (list)	Fracc. de eyección
 Ejection fraction, EF	Fracción de eyección, EF
 Ek after	Ec después
 Ek before	Ec antes
@@ -5889,6 +5937,7 @@ Electron charge	Carga del electrón
 Electron magnetic moment	Momento magnético del electrón
 Electron mass	Masa del electrón
 Electron's e/m	e/m del electrón
+Electron's e/m (list)	e/m del electrón
 Electronics	Electrónica
 Electrons	Electrones
 Electrons (or ions)	Electrones (o iones)
@@ -5932,6 +5981,7 @@ Energy Conservation	Conservación de la energía
 Energy Conserved	Conserv. energía
 Energy Levels	Niveles de energía
 Energy Transfers	Transferencias de energía
+Energy Transfers (list)	Transf. de energía
 Energy available	Energía disponible
 Energy change ΔE	Cambio de energía ΔE
 Energy conserved	Energía conservada
@@ -5968,6 +6018,7 @@ Energy transferred	Energía transferida
 Energy: work and moments too	Energía: también trabajo y momentos
 Energy=binding energy after-before=%s MeV	Energía=energía de enlace después-antes=%s MeV
 Engine Power	Potencia de un motor
+Engine Power (list)	Potencia (motor)
 Engine size in cm³, mass in kg (with a 75 kg driver), CO2, CO, NOx, particulates and hydrocarbons in g/km	Cilindrada en cm³, masa en kg (con un conductor de 75 kg), CO2, CO, NOx, partículas e hidrocarburos en g/km
 Engineering	Ingeniería
 English only: the texts of	Solo inglés: los textos de
@@ -5981,6 +6032,7 @@ Enthalpy change ΔH	Cambio de entalpía ΔH
 Enthalpy of Solution	Entalpía de disolución
 Entropies are positive	Las entropías son positivas
 Entropy Change	Cambio de entropía
+Entropy Change (list)	Cambio de entropía
 Entropy S	Entropía S
 Entropy change ΔS	Cambio de entropía ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Ec1: una ecuación en x e Y,\np. ej. Y=2x+1
@@ -6048,6 +6100,7 @@ Equation: with = in it	Ecuación: con =
 Equations	Ecuaciones
 Equations of motion: F=ma	Ecuaciones del movimiento: F=ma
 Equations, Proof	Ecuaciones, demostración
+Equations, Proof (list)	Ecuaciones
 Equations: of the two curves (or\none equation to have roots),\nthe unknown letter as K	Ecuaciones: de las dos curvas (o una\necuación con raíces), la letra\ndesconocida como K
 Equidistant	Equidistante
 Equidistant from P and Q (as far)	Equidistante de P y Q (igual de lejos)
@@ -6059,6 +6112,7 @@ Equivalence: moles of base=moles of acid=%s×%s=%s	Equivalencia: moles de base=m
 Equivalence: neutral	Equivalencia: neutro
 Error Checking	Control de errores
 Error Interval	Intervalo de error
+Error Interval (list)	Intervalo de error
 Error Reasons	Causas de error
 Error Reasons: a line under Math ERROR that says why	Causas de error: una línea bajo ERROR Matemático dice por qué
 Error in f(x)	Error en f(x)
@@ -6223,6 +6277,7 @@ Exit CG100+  HOME TOOLS	Salir de CG100+  TOOLS de HOME
 Exit CG100+?	¿Salir de CG100+?
 Expand	Desarrollar
 Expand Brackets	Desarrollar paréntesis
+Expand Brackets (list)	Desarrollar
 Expand along the top row	Desarrollar por la primera fila
 Expand the brackets	Desarrolle los paréntesis
 Expand the top	Desarrollar el numerador
@@ -6238,6 +6293,7 @@ Expected Aa	Aa esperados
 Expected Cells	Celdas esperadas
 Expected Frequencies	Frecuencias esperadas
 Expected Pay-off	Pago esperado
+Expected Pay-off (list)	Pago esperado
 Expected Profit	Beneficio esperado
 Expected aa	aa esperados
 Expected by Hardy-Weinberg (N=%s):	Esperados por Hardy-Weinberg (N=%s):
@@ -6373,6 +6429,7 @@ Factorise: ⑥0 = 0	Factorice: ⑥0 = 0
 Factorised	Factorizado
 Factorize	Factorizar
 Facts to Learn	Datos para memorizar
+Facts to Learn (list)	Para memorizar
 Fade	Fundido
 Fade and Pulse are off	Fundido y Pulso desactivados
 Faeces and urine, F	Heces y orina, F
@@ -6425,6 +6482,7 @@ File In	Archivo en
 File Size	Tamaño de archivo
 File Size and Units	Tamaño de archivo y unidades
 File Size, Units	Tamaño de archivo, unidades
+File Size, Units (list)	Tamaño, unidades
 File damaged	Archivo dañado
 File missing	Falta el archivo
 File too big	Archivo muy grande
@@ -6885,6 +6943,7 @@ Fine-structure constant	Constante de estructura fina
 Finish	Final
 Finish: one of the nodes	Final: uno de los nodos
 Finite State Machine	Autómata finito
+Finite State Machine (list)	Autómata finito
 Finite: its items can be counted off 0, 1, 2... to an end. Countably infinite: they can be counted off with no end, as N. The real numbers cannot be counted	Finito: sus elementos se pueden contar 0, 1, 2... hasta un final. Infinito numerable: se pueden contar sin fin, como N. Los reales no se pueden contar
 First	Primero
 First %	Primer %
@@ -6894,6 +6953,7 @@ First 12 Digits	12 primeros dígitos
 First 400	Primeros 400
 First 9 Digits	9 primeros dígitos
 First Law, W=pΔV	Primer principio, W=pΔV
+First Law, W=pΔV (list)	1.er principio
 First Order	Primer orden
 First Order DE	EDO de primer orden
 First Position	Primera posición
@@ -6972,6 +7032,7 @@ Flow out	Caudal salida
 Floyd: every pair	Floyd: cada par
 Flux	Flujo
 Flux and Linkage	Flujo y concatenado
+Flux and Linkage (list)	Flujo concatenado
 Flux density	Densidad de flujo
 Flux density at end	Densidad de flujo final
 Flux density at start	Densidad de flujo inicial
@@ -7068,6 +7129,7 @@ Force on P from the surface	Fuerza de la superficie sobre P
 Force on P from the wire: towards the centre	Fuerza del alambre sobre P: hacia el centro
 Force on P: towards the centre	Fuerza sobre P: hacia el centro
 Force on a Wire	Fuerza sobre un hilo
+Force on a Wire (list)	Fuerza en un hilo
 Force on it	Fuerza sobre ella
 Force there	Fuerza ahí
 Force up the slope	Fuerza pendiente arriba
@@ -7329,6 +7391,7 @@ Front elevation\twidth × height	Alzado\tancho × alto
 Front, m₁	Delante, m₁
 Front, m₁: no T pulls it back, so its acceleration goes up to %s m/s²	Delante, m₁: ninguna T lo frena, así que su aceleración sube a %s m/s²
 Frustum	Tronco
+Frustum (list)	Tronco
 Frustum cut from it? Subtract the volumes	¿Es un tronco cortado? Reste los volúmenes
 Frustum-hemisphere	Tronco-semiesfera
 Fuel flow rate	Caudal de combustible
@@ -7520,6 +7583,7 @@ Gas: Before, After	Gas: antes,después
 Gay Dark	Gay oscuro
 Gene F is not linked. Mother: %s; father: %s	El gen F no está ligado. Madre: %s; padre: %s
 Gene Technology	Tecnología genética
+Gene Technology (list)	Tecnología gén.
 General purpose registers: very fast storage for the values instructions work on and their results; the programmer chooses what each is for	Registros de propósito general: almacenamiento muy rápido para los valores con que trabajan las instrucciones y sus resultados; el programador elige para qué es cada uno
 General solution	Solución general
 General term: %s	Término general: %s
@@ -7530,6 +7594,7 @@ Generations, x Number	Generaciones, x número
 Generators	Generadores
 Genes, Populations	Genes, población
 Genetic Cross	Cruce genético
+Genetic Cross (list)	Cruce genético
 Genetics, Populations	Genética, poblaciones
 Genotypes	Genotipos
 Geo(%s): mean 1÷p = %s, variance (1-p)÷p² = %s	Geo(%s): media 1÷p = %s, varianza (1-p)÷p² = %s
@@ -7546,8 +7611,10 @@ Geostationary: 24 h, above the equator	Geoestacionario: 24 h, sobre el ecuador
 Gets less steep\twider towards the top	Menos empinada\tmás ancho hacia arriba
 Gets steeper\tnarrower towards the top	Más empinada\tmás estrecho hacia arriba
 Gibbs Free Energy	Energía libre de Gibbs
+Gibbs Free Energy (list)	Energía de Gibbs
 Gibbs change ΔG	Cambio de Gibbs ΔG
 Gibbs from a Table	Gibbs con una tabla
+Gibbs from a Table (list)	Gibbs: tabla
 Give ((row),(row)): 2 x 2 or 3 x 3	Dé ((fila),(fila)): 2 x 2 o 3 x 3
 Give ((row),(row)): a square of up to 4 x 4	Dé ((fila),(fila)): un cuadrado de hasta 4 x 4
 Give 2 or 3 equations in as many unknowns	Dé 2 o 3 ecuaciones con otras tantas incógnitas
@@ -7619,6 +7686,7 @@ Given: what the question says of\nthe strings	Dado: lo que la pregunta dice de\n
 Given: ⑥0 is %s. To show: %s is %s	Dado: ⑥0 es %s. A demostrar: %s es %s
 Gives	Da
 Glasses for an Eye	Gafas para un ojo
+Glasses for an Eye (list)	Gafas para un ojo
 Glitch	Interferencia
 Go from A along n, at right angles to the plane	Vaya desde A según n, perpendicular al plano
 Go on year by year	Siga año a año
@@ -7907,6 +7975,7 @@ Head At: 1 is the first	Cabezal en: 1 es el primer
 Head: %d   Tail: %s	Cabeza: %d   Cola: %s
 Heart rate	Frecuencia cardíaca
 Heat Engine, COP	Máquina térmica, COP
+Heat Engine, COP (list)	Máquina térmica
 Heat capacity	Capacidad calorífica
 Heat capacity, colder	Calor esp., más frío
 Heat capacity, hotter	Calor esp., más caliente
@@ -7917,6 +7986,7 @@ Heat released	Calor liberado
 Heater's current	Corriente del calentador
 Heater's voltage	Tensión del calentador
 Heating, Melting	Calentar, fundir
+Heating, Melting (list)	Calentar, fundir
 Heavy damping (no oscillation)	Amortiguamiento fuerte (sin oscilación)
 Heavy damping: it does not oscillate	Amortiguamiento fuerte: no oscila
 Height	Altura
@@ -8148,6 +8218,7 @@ IF needs something true or false	IF necesita algo verdadero o falso
 INT needs a number	INT necesita un número
 IP Address	Dirección IP
 IP Address, Subnet	Dirección IP, subred
+IP Address, Subnet (list)	Dirección IP
 IP Address: four numbers	Dirección IP: cuatro números
 IP address	Dirección IP
 IP and Subnet Mask	IP y máscara de subred
@@ -8385,6 +8456,7 @@ Include friction at the pulley, or use a more accurate g	Incluya el rozamiento d
 Include the mass and the stretch of the string	Incluya la masa y el estiramiento de la cuerda
 Include the rope's mass	Incluya la masa de la cuerda
 Income Tax	Impuesto sobre la renta
+Income Tax (list)	Impuesto (renta)
 Increase	Aumento
 Increase each year	Aumento cada año
 Increase in total	Aumento total
@@ -8415,6 +8487,7 @@ Index Numbers	Números índice
 Index number now	Índice ahora
 Index number=①value now②value in the base year②×100	Número índice=①valor actual②valor del año base②×100
 Index of Diversity	Índice de diversidad
+Index of Diversity (list)	Índice diversidad
 Index of diversity	Índice de diversidad
 Indicated power	Potencia indicada
 Induced EMF	FEM inducida
@@ -8429,6 +8502,7 @@ Inequalities: Region	Inecuaciones: región
 Inequality	Inecuación
 Inequality Region	Región (inec.)
 Inequality Signs	Signos de desigualdad
+Inequality Signs (list)	Desigualdades
 Inextensible string	Cuerda inextensible
 Infinitely Many Solutions	Infinitas soluciones
 Infinitely many primes	Infinitos primos
@@ -8437,6 +8511,7 @@ Infix to RPN	Infija a RPN
 Inflection	Inflexión
 Inflection %s=	Inflexión %s=
 Infrared Table	Tabla de infrarrojo
+Infrared Table (list)	Infrarrojo
 Ingested food, I	Alimento ingerido, I
 Initial / cm³	Inicial / cm³
 Initial tableau	Tabla inicial
@@ -8567,6 +8642,7 @@ Inverse (Letters)	Inversa (letras)
 Inverse = (1/det) × adjugate (cofactors, transposed)	Inversa = (1/det) × adjunta (cofactores, traspuesta)
 Inverse Function	Función inversa
 Inverse Square Law	Ley del inverso cuadrado
+Inverse Square Law (list)	Ley de 1/r²
 Inverse normal	Normal inversa
 Inverse normal: P(Z<z)=%s, z=%s	Normal inversa: P(Z<z)=%s, z=%s
 Inverse of %s: put y=%s and make x the subject	Inversa de %s: ponga y=%s y despeje x
@@ -9087,7 +9163,9 @@ Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec	ene feb mar abr may jun jul ago 
 Join or take away the integrals	Una o reste las integrales
 Join the two points on the curve	Una los dos puntos de la curva
 Joined Flywheels	Volantes acoplados
+Joined Flywheels (list)	Volantes acoplados
 Joined Shapes	Figuras unidas
+Joined Shapes (list)	Figuras unidas
 Joined along	Unidas por
 Joined along: a semicircle on a side of 8 shares 8. Or Arc only, and the outside edges as Straight sides	Unidas por: un semicírculo en un lado de 8 comparte 8. O Solo el arco, y los bordes exteriores como Lados rectos
 Joined so far	Unidos hasta ahora
@@ -9159,6 +9237,7 @@ Kinetics	Cinética
 Kite\t1 pair of opposite angles equal	Cometa\t1 par de ángulos opuestos iguales
 Klein four-group (C₂×C₂)	Grupo de Klein (C₂×C₂)
 Kn, Trees, Degrees	Kn, árboles, grados
+Kn, Trees, Degrees (list)	Kn, árboles
 Known	Conocido
 Known root	Raíz conocida
 Known root: a number, e.g. 2+\x7f\x50	Raíz conocida: un número, 2+\x7f\x50
@@ -9172,6 +9251,7 @@ Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: arista
 Kruskal: shortest first	Kruskal: primero la más corta
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw es 1.00×10⁻¹⁴ a 25 °C: escriba la de la pregunta si da una
 Kw of Pure Water	Kw del agua pura
+Kw of Pure Water (list)	Kw del agua pura
 Kw taken: 1.00×10⁻¹⁴, right at 25 °C	Kw tomada: 1.00×10⁻¹⁴, correcta a 25 °C
 Kw=[H⁺][OH⁻]; in pure water [H⁺]=[OH⁻], so Kw=[H⁺]²	Kw=[H⁺][OH⁻]; en agua pura [H⁺]=[OH⁻], así que Kw=[H⁺]²
 L=%s: the terms decrease to it	L=%s: los términos bajan hacia él
@@ -9383,6 +9463,7 @@ Lengths: all in the same letter	Longitudes: todas con la misma letra
 Length²	Longitud²
 Length×sin θ = ⑥0×⑥1 = ⑥2	Longitud×sin θ = ⑥0×⑥1 = ⑥2
 Lens Equation	Ecuación de la lente
+Lens Equation (list)	Ec. de la lente
 Lens to image	De la lente a la imagen
 Lens to object	De la lente al objeto
 Less Than (<)	Menor que (<)
@@ -9539,6 +9620,7 @@ Line and plane	Recta y plano
 Line and plane 1	Recta y plano 1
 Line and plane 2	Recta y plano 2
 Line at Right Angles	Recta perpendicular
+Line at Right Angles (list)	Perpendicular
 Line misses circle	Recta exterior al círculo
 Line of invariant points	Recta de puntos invariantes
 Line of symmetry	Eje de simetría
@@ -9566,6 +9648,7 @@ Line: y=%s	Recta: y=%s
 Line: y=%s\x90%s	Recta: y=%s\x90%s
 Line: y=, and fill in Line y	Recta: y=, y rellene Recta y
 Linear Programming	Programación lineal
+Linear Programming (list)	Prog. lineal
 Linear Search	Búsqueda lineal
 Linear interpolation	Interpolación lineal
 Linear programme	Programa lineal
@@ -9762,10 +9845,12 @@ Mantissa Bits	Bits de mantisa
 Mantissa: 2 to 24 binary digits	Mantisa: de 2 a 24 dígitos binarios
 Mantissa: its point goes	Mantisa: su coma va
 Map Scale	Escala de un mapa
+Map Scale (list)	Escala de un mapa
 Map: %s %s=%s cm	Mapa: %s %s=%s cm
 Marble %s	Canica %s
 Margin	Margen
 Mark and Recapture	Captura y recaptura
+Mark and Recapture (list)	Recaptura
 Marked / all = marked in the sample / sample	Marcados / todos = marcados en la muestra / muestra
 Marked among those	Marcados entre ellos
 Marked in the second	Marcados en la muestra 2
@@ -9793,6 +9878,7 @@ Mass each second: for a continuous flow	Masa cada segundo: para un flujo continu
 Mass heated	Masa calentada
 Mass hung on it	Masa colgada
 Mass in a Solution	Masa en una disolución
+Mass in a Solution (list)	Masa disuelta
 Mass in it	Masa en ella
 Mass in kg, or a letter: M	Masa en kg, o una letra: M
 Mass in orbit	Masa en órbita
@@ -9910,6 +9996,7 @@ Mean 1	Media 1
 Mean 2	Media 2
 Mean KE of a molecule	Ec media de una molécula
 Mean Titre	Volumen medio gastado
+Mean Titre (list)	Volumen medio
 Mean Value	Valor medio
 Mean Value of f	Valor medio de f
 Mean and SD	Media y SD
@@ -9935,6 +10022,7 @@ Mean of A	Media de A
 Mean of B	Media de B
 Mean of Grouped Data	Media de datos agrupados
 Mean of Readings	Media de lecturas
+Mean of Readings (list)	Media de lecturas
 Mean of X	Media de X
 Mean of Y	Media de Y
 Mean of d=%s, SD of d=%s, n=%d	Media de d=%s, SD de d=%s, n=%d
@@ -10220,6 +10308,7 @@ Momentum and restitution	Cantidad de movimiento y restitución
 Momentum is conserved: mA uA+mB uB = mA vA+mB vB	Se conserva la cantidad de movimiento: mA uA+mB uB = mA vA+mB vB
 Momentum is conserved: no external impulse	Se conserva la cantidad de movimiento: sin impulso externo
 Momentum, Collisions	Momento, choques
+Momentum, Collisions (list)	Momento, choques
 Money in and out	Entradas y salidas
 Money may be paid in or taken out	Se puede ingresar o sacar dinero
 Money paid out is negative	El dinero pagado es negativo
@@ -10302,6 +10391,7 @@ Motor's voltage	Tensión del motor
 Move	Mover
 Move %s; %s leaves	Mueva %s; %s sale
 Move a Graph	Mover una gráfica
+Move a Graph (list)	Mover una gráfica
 Move across first, then reflect, then move up or down	Primero mueva en horizontal, luego refleje, luego suba o baje
 Move is L or R (N: stay)	Mover es L o R (N: quedarse)
 Move it, then put it down	Muévalo y suéltelo
@@ -10315,10 +10405,12 @@ Moved by then	Se ha movido
 Moved by: a translation, (2,-3)	Desplazada: una traslación, (2,-3)
 Moved by: the vector, 7,0	Movido por: el vector, 7,0
 Moves and Vectors	Movimientos y vectores
+Moves and Vectors (list)	Movimientos
 Moving	Movimiento
 Moving at right angles to it	Cuando va perpendicular a él
 Moving down	Se mueve hacia abajo
 Moving in a Field	Moverse en un campo
+Moving in a Field (list)	Mover en un campo
 Moving parallel to it	Cuando va paralela a él
 Moving up	Se mueve hacia arriba
 Moving: friction acts against it.\nFrom rest: the way it goes is found	Movimiento: el rozamiento se opone.\nDesde el reposo: se halla el sentido
@@ -10494,12 +10586,15 @@ Nerves and Responses	Nervios y respuestas
 Net production, N	Producción neta, N
 Net production, NPP	Producción neta, NPP
 Network Flows	Flujos en redes
+Network Flows (list)	Flujos en redes
 Network ID %s	ID de red %s
 Network ID: %d bits. Host ID: %d bits	ID de red: %d bits. ID de host: %d bits
 Network as	Red como
 Networks	Redes
 Networks, Ciphers	Redes, cifrados
+Networks, Ciphers (list)	Redes, cifrados
 Networks, Internet	Redes, Internet
+Networks, Internet (list)	Redes, Internet
 Neutralisation is for 1 mol of water formed: H₂SO₄ makes 2	La neutralización es para 1 mol de agua formada: H₂SO₄ da 2
 Neutron	Neutrón
 Neutron magnetic moment	Momento magnético del neutrón
@@ -11364,6 +11459,7 @@ Numbers	Números
 Numbers (one letter at most)	Números (como máximo una letra)
 Numbers added	N.° sumados
 Numbers and Bounds	Números y límites
+Numbers and Bounds (list)	Números y límites
 Numbers are needed after it\nbreaks	Hacen falta números cuando\nse rompe
 Numbers are needed to find the\npull's angle	Hacen falta números para hallar\nel ángulo del tirón
 Numbers are needed to find θ	Hacen falta números para hallar θ
@@ -11825,6 +11921,7 @@ Or: one variable is not random (its values were chosen), so it has no probabilit
 Orbit radius of 1	Radio de órbita de 1
 Orbit radius of 2	Radio de órbita de 2
 Orbits, Satellites	Órbitas, satélites
+Orbits, Satellites (list)	Órbitas, satélites
 Order %d: %s	Orden %d: %s
 Order %s	Orden %s
 Order about %s	Orden aprox. %s
@@ -11837,6 +11934,7 @@ Order of each element	Orden de cada elemento
 Order taken: 1	Orden tomado: 1
 Order: %s	Orden: %s
 Orders from Rates	Órdenes por velocidades
+Orders from Rates (list)	Hallar el orden
 Orders used: rate=%s	Órdenes usados: velocidad=%s
 Ordinary Number	Número normal
 Ordinary number	Número normal
@@ -11935,6 +12033,7 @@ Overlap	Parte común
 Overlap's perimeter: the two minor arcs	Perímetro de la parte común: los dos arcos menores
 Own rule a*b	Regla propia a*b
 Oxidation State	Número de oxidación
+Oxidation State (list)	Núm. de oxidación
 Oxidation state of %s	Número de oxidación de %s
 Oxidised	Oxidado
 Oxidised and Reduced are the wrong way round	Oxidado y Reducido están al revés
@@ -12113,6 +12212,7 @@ P=%s+% lost×P=%s W	P=%s+% perdido×P=%s W
 P=0.5 is the mean: no SD from it	P=0.5 es la media: no da la desviación típica
 P=Fv with F the driving force	P=Fv con F la fuerza motriz
 PCR: Copies of DNA	PCR: copias de ADN
+PCR: Copies of DNA (list)	PCR: copias de ADN
 PDF pages can't be	páginas PDF no se pueden
 PDFs and pictures: only by their title	PDF e imágenes: solo por su título
 PDFs need converting	Los PDF deben convertirse
@@ -12268,8 +12368,10 @@ People may not answer truthfully, or not answer	La gente puede no responder con 
 People needed	Personas necesarias
 Percentage	Porcentaje
 Percentage Change	Variación porcentual
+Percentage Change (list)	Variación %
 Percentage Error	Error porcentual
 Percentage Points	Puntos porcentuales
+Percentage Points (list)	Puntos porcent.
 Percentage absorbed	Porcentaje absorbido
 Percentage by mass	Porcentaje en masa
 Percentage change	Cambio porcentual
@@ -12365,6 +12467,7 @@ Picked at Random	Extracción al azar
 Picked at Random: Two or More	Al azar: dos o más
 Picked: how many are taken	Extraídos: cuántos se sacan
 Picking Counters	Extraer fichas
+Pie Chart (list)	Gráf. circular
 Pipe shut	Tubería cerrada
 Pipe shut: no such arc	Tubería cerrada: no hay tal arco
 Pipes	Tuberías
@@ -12395,7 +12498,9 @@ Planes %d and %d are parallel	Los planos %d y %d son paralelos
 Planes: as printed, in x, Y, Z,\nletters too: Kx+Y+2Z=3	Planos: como están impresos, en x, Y,\nZ, también con letras: Kx+Y+2Z=3
 Planet or star	Planeta o estrella
 Plans, Elevations	Planta y alzado
+Plans, Elevations (list)	Planta y alzado
 Plate Capacitor	Condensador de placas
+Plate Capacitor (list)	Cond. de placas
 Plates	Placas
 Plates apart	Separación de placas
 Platters spin; an arm moves the head to the track; magnetised spots are 0s and 1s, in tracks and sectors. Large, cheap for each byte, moving parts	Los platos giran; un brazo lleva el cabezal a la pista; puntos magnetizados son ceros y unos, en pistas y sectores. Grande, barato por byte, partes móviles
@@ -12432,6 +12537,7 @@ Point C	Punto C
 Point C (empty: none)	Punto C (vacío: ninguno)
 Point C: with A and B, their\nplane, normal and triangle	Punto C: con A y B, su\nplano, normal y triángulo
 Point Charges	Cargas puntuales
+Point Charges (list)	Cargas puntuales
 Point D (empty: none)	Punto D (vacío: ninguno)
 Point P	Punto P
 Point Q	Punto Q
@@ -12490,7 +12596,9 @@ Population	Población
 Population (census	Población (censo
 Population (census: all of it)	Población (censo)
 Population Density	Densidad de población
+Population Density (list)	Densidad (pob.)
 Population Growth	Crecimiento de población
+Population Growth (list)	Crecimiento (pob.)
 Population bivariate Normal: scatter roughly elliptical	Población normal bivariante: dispersión más o menos elíptica
 Population density	Densidad de población
 Population size	Tamaño de la población
@@ -12519,6 +12627,7 @@ Positive: increasing	Positiva: aumenta
 Positive: orientation kept	Positivo: orientación conservada
 Post-order	Postorden
 Potential Divider	Divisor de tensión
+Potential Divider (list)	Divisor de tensión
 Potential V	Potencial V
 Potential at end	Potencial al final
 Potential at start	Potencial al inicio
@@ -12537,6 +12646,7 @@ Power = driving force×speed: D = P÷v	Potencia = fuerza motriz×velocidad: D = 
 Power = driving force×speed: P = Dv	Potencia = fuerza motriz×velocidad: P = Dv
 Power = force along the motion×speed	Potencia = fuerza según el movimiento×velocidad
 Power Lines	Líneas eléctricas
+Power Lines (list)	Líneas eléctricas
 Power Mode	Modo de energía
 Power and add laws	Reglas de potencias y sumas
 Power delivered	Potencia suministrada
@@ -12579,6 +12689,7 @@ Powers and roots stay as they are	Potencias y raíces quedan como están
 Powers and the inverse need a square matrix	Las potencias y la inversa piden una matriz cuadrada
 Powers of 2\t1, 2, 4, 8, 16, 32	Potencias de 2\t1, 2, 4, 8, 16, 32
 Powers of One Base	Potencias de una misma base
+Powers of One Base (list)	Potencias
 Powers of t	Potencias de t
 Powers of x and numbers only	Solo potencias de x y números
 Powers of x: mod up to 2000	Potencias de x: mod hasta 2000
@@ -12634,6 +12745,7 @@ Printed form	Forma impresa
 Prism (tent shape)	Prisma (forma de tienda)
 Prism on the triangle u, v: ①1②2③ of it = ⑥0	Prisma sobre el triángulo u, v: ①1②2③ de eso = ⑥0
 Prism, Cuboid	Prisma, ortoedro
+Prism, Cuboid (list)	Prisma, ortoedro
 Prob Sim Settings	Configuración de Simula prob.
 Probabilities	Probabilidades
 Probabilities (table, Venn) add to 1	Las probabilidades (tabla, Venn) suman 1
@@ -12643,6 +12755,7 @@ Probabilities: the coefficients	Probabilidades: los coeficientes
 Probabilities: they must add\nup to 1	Probabilidades: deben sumar 1
 Probability	Probabilidad
 Probability Table	Tabla de probabilidades
+Probability Table (list)	Tabla de prob.
 Probability for X	Probabilidad de X
 Probability from counts (table)	Probabilidad con recuentos
 Probability of	Probabilidad de
@@ -12669,9 +12782,11 @@ Profit on each: sold for - costs	Beneficio por unidad: precio de venta - costes
 Profit: original is the cost price, new is the selling price	Beneficio: el original es el precio de coste, el nuevo el de venta
 Programming	Programación
 Programming, OOP	Programación, objetos
+Programming, OOP (list)	Programación
 Projected	Lanzado
 Projectile	Proyectil
 Projectile Motion	Tiro parabólico
+Projectile Motion (list)	Tiro parabólico
 Projectile, Slope	Proyectil, pendiente
 Projectiles	Proyectiles
 Proof	Demostración
@@ -12706,6 +12821,7 @@ Protected file	Archivo protegido
 Protected: CG100+ needs this file	Protegido: CG100+ necesita este archivo
 Proton	Protón
 Proton NMR Table	Tabla de RMN de protón
+Proton NMR Table (list)	RMN de protón
 Proton magnetic moment	Momento magnético del protón
 Proton mass	Masa del protón
 Protons	Protones
@@ -12758,6 +12874,7 @@ Pulse	Pulso
 Pulses in a minute	Pulsos por minuto
 Pulses or beats timed	Pulsos o latidos medidos
 Pulses: Rate, Duty	Pulsos: tasa, ciclo
+Pulses: Rate, Duty (list)	Pulsos
 Pure	Mat. pura
 Pure water is 0; every solution is negative	El agua pura es 0; toda disolución es negativa
 Push	Empujar
@@ -12785,6 +12902,7 @@ Put in %s and d%s:	Sustituir %s y d%s:
 Put in %s:	Sustituir %s:
 Put in %s=	Sustituir %s=
 Put in Order	Ordenar
+Put in Order (list)	Ordenar
 Put in the exponentials	Sustituya las exponenciales
 Put in the first terms	Ponga los primeros términos
 Put in the limits	Sustituya los límites
@@ -12871,6 +12989,7 @@ QC, cold side	QC, lado frío
 QH, hot side	QH, lado caliente
 Quadratic	Cuadrática
 Quadratic Graph	Gráfica cuadrática
+Quadratic Graph (list)	Gráfica cuadrática
 Quadratic formula	Fórmula cuadrática
 Quadratic: Vertex	Cuadrática: vértice
 Quadratic: half of the second difference is the number in front of n²	Cuadrática: la mitad de la segunda diferencia es el número delante de n²
@@ -12878,6 +12997,7 @@ Quadratic\t2nd differences same	Cuadrática\tsegundas diferencias iguales
 Quadrats counted: %s	Cuadrantes contados: %s
 Quadrats or fields	Cuadrantes o campos
 Quadrats, Density	Cuadrantes, densidad
+Quadrats, Density (list)	Cuadrantes
 Quantity	Cantidad
 Quantity: to make largest or\nsmallest, in x and y, e.g. xy	Cantidad: que se hace máxima o\nmínima, en x e y, p. ej. xy
 Quarter circle: radius	Cuarto de círculo: radio
@@ -13014,6 +13134,7 @@ Ranks of Y	Rangos de Y
 Rate	Tasa
 Rate (FP and DB)	Tasa (FP y DB)
 Rate Equation	Ecuación de velocidad
+Rate Equation (list)	Ec. de velocidad
 Rate In	Tasa en
 Rate and time and radius: how full it is	Caudal, tiempo y radio: cuánto está lleno
 Rate at the higher T	Tasa a la T mayor
@@ -13025,6 +13146,7 @@ Rate constant k	Constante de velocidad k
 Rate each year	Tasa anual
 Rate for each	Tasa por cada uno
 Rate from a Graph	Velocidad con una gráfica
+Rate from a Graph (list)	Velocidad: gráfica
 Rate in	Tasa de entrada
 Rate in experiment %d	Velocidad en experimento %d
 Rate is d%s/d%s: type it in %s and %s	La tasa es d%1/d%2: escríbala con %3 y %4
@@ -13068,6 +13190,7 @@ Ratio of how many	Razón de cantidades
 Ratio of the third	Razón de lo tercero
 Ratio of total prices	Razón de precios totales
 Ratio on a Line	Razón en una recta
+Ratio on a Line (list)	Razón en una recta
 Ratio r	Razón r
 Ratio's %s part	Parte del %s en la razón
 Ratio, Price, Total	Razón, precio, total
@@ -13095,6 +13218,7 @@ Reaction 2	Reacción 2
 Reaction Energy	Energía reacción
 Reactions (or tensions) in N;\nabout to tilt: 0 at the other\nsupport	Reacciones (o tensiones) en N;\na punto de volcar: 0 en el\notro apoyo
 Read a Tableau	Leer una tabla símplex
+Read a Tableau (list)	Leer una tabla
 Read and write one symbol each	Leer y escribir un símbolo cada uno
 Read as 0.%s... For 0.0%s... type 0.0	Leído como 0.%s... Para 0.0%s... escriba 0.0
 Read its width at	Lea su ancho a
@@ -13146,6 +13270,7 @@ Rectangular: e = √2	Equilátera: e = √2
 Recurrence	Recurrencia
 Recurrence Relation	Recurrencia uₙ
 Recurring Decimal	Decimal periódico
+Recurring Decimal (list)	Decimal periódico
 Recursion Settings	Configuración de Recursión
 Recursive Function	Función recursiva
 Red shift z	Corrimiento al rojo z
@@ -13190,6 +13315,7 @@ Refraction	Refracción
 Refraction, Critical	Refracción, crítico
 Refractive index	Índice de refracción
 Refractory Period	Período refractario
+Refractory Period (list)	Per. refractario
 Refractory period	Período refractario
 Region	Región
 Region R	Región R
@@ -13203,7 +13329,9 @@ Regression can still be used: only the line of y on x, where x is the one chosen
 Regression line of x on y	Recta de regresión de x sobre y
 Regression line of y on x	Recta de regresión de y sobre x
 Regular Expression	Expresión regular
+Regular Expression (list)	Expresión regular
 Regular Polygon	Polígono regular
+Regular Polygon (list)	Polígono regular
 Regular payment	Pago periódico
 Regular polygon	Polígono regular
 Regular polygon: n triangles, each ①1②2②a×height	Polígono regular: n triángulos, cada uno ①1②2②a×altura
@@ -13237,6 +13365,7 @@ Rejecting H0 when it is true (p = %s)	Rechazar H0 cuando es cierta (p = %s)
 Relative %s	Relativo %s
 Relative Atomic Mass	Masa atómica relativa
 Relative Frequency	Frecuencia relativa
+Relative Frequency (list)	Frec. relativa
 Relative atomic mass	Masa atómica relativa
 Relative error	Error relativo
 Relative error %s = %s%	Error relativo %s = %s%
@@ -13266,6 +13395,7 @@ Remove %s	Quitar %s
 Remove a Value	Quitar un valor
 Rename it on a computer	Renómbrelo en un ordenador
 Repeated % Change	Variación % repetida
+Repeated % Change (list)	% sucesivos
 Repeated root m	Raíz doble m
 Repeats allowed	Se permite repetir
 Repeats every	Se repite cada
@@ -13294,10 +13424,12 @@ Resistance: a constant force, N	Resistencia: una fuerza constante, N
 Resistance: e.g. 3V or KV^2	Resistencia: p. ej. 3V o KV^2
 Resistance: in N, or in V: KV,\n120+2V	Resistencia: en N, o en V: KV,\n120+2V
 Resistivity	Resistividad
+Resistivity (list)	Resistividad
 Resistor R₂	Resistencia R₂
 Resistor R₃	Resistencia R₃
 Resistor for an LED	Resistencia para un LED
 Resistors Together	Resistencias combinadas
+Resistors Together (list)	Resistencias
 Resize	Cambiar tamaño
 Resolution	Resolución
 Resolution: the bits for one sample; Hz: samples a second	Resolución: los bits de una muestra; Hz: muestras por segundo
@@ -13398,6 +13530,7 @@ Root (modulus, argument)	Raíz (módulo, argumento)
 Root Pattern (Vieta)	Patrón de raíces (Vieta)
 Root Patterns	Patrones de raíces
 Root and Rearrange	Raíz y reordenar
+Root and Rearrange (list)	Raíz y reordenar
 Root at %s	Raíz en %s
 Root by Iteration	Raíz por iteración
 Root found: %s=%s	Raíz hallada: %s=%s
@@ -13428,6 +13561,7 @@ Rotation about x-axis	Rotación en torno al eje x
 Rotation about y-axis	Rotación en torno al eje y
 Rotation about z-axis	Rotación en torno al eje z
 Rotational Energy	Energía de rotación
+Rotational Energy (list)	En. de rotación
 Rough ground	Suelo rugoso
 Rough, not smooth	Rugoso, no liso
 Round a circle	En círculo
@@ -13446,6 +13580,7 @@ Rounding error: can't be stored exactly in the bits there are. Underflow: so clo
 Rounding or chopping	Redondeo, truncado
 Route	Ruta
 Route Inspection	Inspección de rutas
+Route Inspection (list)	Cartero chino
 Route max	Máx de ruta
 Route min	Mín de ruta
 Route: the next node on the way from the row's to the column's. Read again from there	Ruta: el siguiente nodo yendo del de la fila al de la columna. Lea otra vez desde ahí
@@ -13594,6 +13729,7 @@ Sample total: when the question\ngives that, not the mean	Total muestral: cuando
 Sample%s	Muestra%s
 Samples and Estimates	Muestras y estimaciones
 Samples, Estimates	Muestras, estimaciones
+Samples, Estimates (list)	Muestras
 Sampling	Muestreo
 Sampling (the last row)	Muestreo (la última fila)
 Sampling its cars	Muestrear sus coches
@@ -13626,6 +13762,7 @@ Scalar: one number	Escalar: un solo número
 Scale 1	Escala 1
 Scale Bar	Barra de escala
 Scale Drawing, Map	Dibujo a escala, mapa
+Scale Drawing, Map (list)	Escala, mapa
 Scale bar, its label	Barra de escala, rótulo
 Scale bar, measured	Barra de escala, medida
 Scale factor	Factor de escala
@@ -13633,12 +13770,14 @@ Scale factor, %s to %s	Factor de escala, %s a %s
 Scale up to	Ampliar a
 Scaled up	Ampliado al total
 Scatter Graphs	Diagramas de dispersión
+Scatter Graphs (list)	Dispersión
 Screen Receiver  Link	Screen Receiver  Conexión
 Screen Receiver is on	Screen Receiver está activo
 Screen Receiver: connected	Screen Receiver: conectado
 Screen Receiver: waiting	Screen Receiver: esperando
 Scroll: use the arrows	Desplazar: use las flechas
 Search a List	Buscar en una lista
+Search a List (list)	Buscar en lista
 Search my files for %s	Buscar %s en mis archivos
 Search my files for this	Buscar esto en mis archivos
 Searched 0 to 2π: for more use From, To	Buscado de 0 a 2π: para más, Desde y Hasta
@@ -13731,6 +13870,7 @@ Sequence: Terms in k	Sucesión: términos en k
 Sequence: p and q, Limit, Sum Sₙ	Sucesión: p y q, límite, suma Sₙ
 Sequences, f(x)	Sucesiones, f(x)
 Serial Dilution	Diluciones seriadas
+Serial Dilution (list)	Dil. seriadas
 Serial: a bit at a time on one line; no skew or crosstalk, long distances, cheaper. Parallel: several at once on several lines, short distances	Serie: un bit cada vez por una línea; sin desfase ni diafonía, distancias largas, más barato. Paralelo: varios a la vez por varias líneas, distancias cortas
 Serialisation: one after another. Timestamp ordering: each transaction gets a timestamp, each record keeps the times of its last read and write, and a transaction that would break the order is stopped. Commitment ordering: by dependency and time	Serialización: una tras otra. Orden por marca de tiempo: cada transacción recibe una marca, cada registro guarda la hora de su última lectura y escritura, y se para una transacción que rompería el orden. Orden de compromiso: por dependencia y tiempo
 Series	Serie
@@ -13770,6 +13910,7 @@ Several together: only with x,\nno powers	Varias a la vez: solo con x,\nsin pote
 Several values	Varios valores
 Several, in Order	Varias, en orden
 Sex-Linked Cross	Cruce ligado al sexo
+Sex-Linked Cross (list)	Ligado al sexo
 Shade above it: greater angles	Sombree encima: ángulos mayores
 Shade below it: smaller angles	Sombree debajo: ángulos menores
 Shade between the	Sombree entre los
@@ -13790,6 +13931,7 @@ Shapes and Scale	Figuras y escala
 Shapes with x	Figuras con x
 Share %d	Reparto %d
 Share in a Ratio	Reparto en una razón
+Share in a Ratio (list)	Reparto
 Share into boxes	Repartir en cajas
 Share of 1=①m₂②m₁+m₂②=①%s②%s②=%s %	Parte de 1=①m₂②m₁+m₂②=①%s②%s②=%s %
 Shared side	Lado común
@@ -13805,6 +13947,7 @@ Shear, y-axis fixed	Cizalladura, eje y fijo
 Shear, y-axis fixed, (1, 0) goes to (1, %s)	Cizalla, eje y fijo, (1, 0) va a (1, %s)
 Shift, in divisions	Desfase, en divisiones
 Shifts and Masks	Desplazamientos y máscaras
+Shifts and Masks (list)	Desplazamientos
 Ship 1 and ship 2 leave the same port: both lines start at A	El barco 1 y el 2 salen del mismo puerto: ambos tramos empiezan en A
 Shorten one by	Acortar una en
 Shorter by	Más corto en
@@ -13891,6 +14034,7 @@ Significant: reject H0	Significativo: rechazar H0
 Signs	Signos
 Similar	Semejantes
 Similar Shapes	Figuras semejantes
+Similar Shapes (list)	Figuras semejantes
 Similar solids: the lengths are in the same ratio	Sólidos semejantes: las longitudes están en la misma razón
 Simple Harmonic	Armónico simple
 Simple Random	Aleatorio simple
@@ -13903,9 +14047,11 @@ Simple, v and e	Simple, v y e
 Simple: no loops, no two edges between the same vertices	Simple: sin lazos, sin dos aristas entre los mismos vértices
 Simplest form	Forma más simple
 Simplex Algorithm	Algoritmo símplex
+Simplex Algorithm (list)	Algoritmo símplex
 Simplified	Simplificada
 Simplified, both sides are the same: true for every %s where they have a value	Simplificados, ambos lados son iguales: cierto para todo %s donde tienen valor
 Simplify a Ratio	Simplificar una razón
+Simplify a Ratio (list)	Simplificar
 Simpson's differences go down by 1÷16 each time: %s + %s÷15 = %s	Las diferencias de Simpson se dividen entre 16 cada vez: %s + %s÷15 = %s
 Simpson's rule	Regla de Simpson
 Simpson's rule: an even number\nof strips (odd ordinates)	Regla de Simpson: número par de\nfranjas (ordenadas impares)
@@ -14124,6 +14270,7 @@ Solve Line 1 and Line 2 together	Resolver juntas Recta 1 y Recta 2
 Solve M×(x, y, z) = N	Resuelva M×(x, y, z) = N
 Solve a Question	Resolver un ejercicio
 Solve an Equation	Resolver una ecuación
+Solve an Equation (list)	Una ecuación
 Solve an Equation factorises it	Resolver una ecuación la factoriza
 Solve dy/dx	Resolver dy/dx
 Solve each side on its own:\nkeep where both are true	Resolver cada lado por separado:\nquedarse donde ambas son ciertas
@@ -14184,6 +14331,7 @@ Sorted: %s	Ordenada: %s
 Sorting	Ordenación
 Sound File Size	Tamaño de archivo de sonido
 Sound Level in dB	Nivel sonoro en dB
+Sound Level in dB (list)	Nivel sonoro en dB
 Sound, Images	Sonido, imágenes
 Sound, Images, Coding	Sonido, imágenes, código
 Source's side	Lado de la fuente
@@ -14191,11 +14339,13 @@ Source's side: its nodes	Lado de la fuente: sus nodos
 South	Sur
 Spanning Tree	Árbol generador
 Spearman's Rank	Rangos de Spearman
+Spearman's Rank (list)	Rangos de Spearman
 Spearman's Rank Test	Prueba de Spearman
 Spearman's coefficient	Coeficiente de Spearman
 Spearman's rank needs 5 pairs or more	Spearman necesita 5 pares o más
 Spearman's tables: n from 4 to 60	Tablas de Spearman: n de 4 a 60
 Special Sequences	Sucesiones especiales
+Special Sequences (list)	Sucesiones
 Specific Charge	Carga específica
 Specific charge	Carga específica
 Specific charge e/m	Carga específica e/m
@@ -14204,6 +14354,7 @@ Specific heat capacity	Calor específico
 Specific latent heat	Calor latente específico
 Speed	Velocidad
 Speed (Impulse)	Velocidad (impulso)
+Speed (Impulse) (list)	Impulso: rapidez
 Speed U	Velocidad U
 Speed after	Velocidad después
 Speed and time	Rapidez y tiempo
@@ -14236,7 +14387,9 @@ Speed of B	Velocidad de B
 Speed of B after	Velocidad de B después
 Speed of B before	Velocidad de B antes
 Speed of Light	Velocidad de la luz
+Speed of Light (list)	Vel. de la luz
 Speed of Molecules	Rapidez de las moléculas
+Speed of Molecules (list)	Rapidez (moléc.)
 Speed of light	Velocidad de la luz
 Speed of light c	Velocidad de la luz c
 Speed of separation	Velocidad de separación
@@ -14278,6 +14431,7 @@ Speeds, densities and pressures change their unit on their own forms	Rapideces, 
 Speeds: one way is +, the other\nway -	Velocidades: un sentido es +, el otro\n-
 Speeds: towards the wall or C\nis +. A letter too: U	Velocidades: hacia la pared o C es +.\nTambién una letra: U
 Sphere, Hemisphere	Esfera, semiesfera
+Sphere, Hemisphere (list)	Esfera, semiesfera
 Sphere\tcircle; circle	Esfera\tcírculo; círculo
 Split an Instruction	Dividir una instrucción
 Split at	Separar en
@@ -14328,6 +14482,7 @@ Stage divisions	Divisiones de la platina
 Stage: arcs still to go. Bellman: a part of the best route is itself the best	Etapa: arcos que quedan. Bellman: una parte de la mejor ruta es a su vez la mejor
 Standard	Clásico
 Standard Form	Notación científica
+Standard Form (list)	Not. científica
 Standard deviation	Desviación típica (SD)
 Standard deviation = √Var(X) = %s	Desviación típica = √Var(X) = %s
 Standard deviation = √variance = √%1 = %2	Desviación típica = √varianza = √%1 = %2
@@ -14418,6 +14573,7 @@ Static: fixed size, memory may be wasted. Dynamic: grows on the heap, needs poin
 Stationary	Estacionario
 Stationary Points	Puntos estacionarios
 Stationary Waves	Ondas estacionarias
+Stationary Waves (list)	Ondas estacion.
 Stationary at	Estacion. en
 Stationary at that x: dy/dx=0	Estacionaria en ese x: dy/dx=0
 Stationary at that y: dy/dx=0	Estacionaria en ese y: dy/dx=0
@@ -14434,9 +14590,12 @@ Stationary: the points where\ndy/dx=0	Estacionarios: los puntos donde\ndy/dx=0
 Stations that fit	Emisoras que caben
 Statistical Tables	Tablas estadísticas
 Statistical Tables  Formulae	Tablas estadísticas  Formulario
+Statistical Tables (list)	Tablas de estad.
 Statistical Tests	Pruebas estadísticas
+Statistical Tests (list)	Pruebas
 Statistical test	Prueba estadística
 Statistics Help	Ayuda estadística
+Statistics Help (list)	Ayuda estadística
 Statistics Settings	Configuración de Estadística
 Statistics and Distribution	Estadística y Distribución
 Statistics in Words	Estadística: textos
@@ -14492,6 +14651,7 @@ Storage full, or the	Memoria llena, o el
 Storage full?	¿Memoria llena?
 Storage is reset by	La memoria se reinicia con
 Storage, Devices	Almacenamiento, aparatos
+Storage, Devices (list)	Almacenamiento
 Store one in Statistics	Guarde una en Estadística
 Store one in the Vector tab	Guarde uno en la pestaña Vector
 Store {rows,columns} into Dim(	Guarde {filas,columnas} en Dim(
@@ -14528,6 +14688,7 @@ Strand 2: T	Cadena 2: T
 Strata (List): %1 (N=%2)	Estratos (List): %1 (N=%2)
 Stratified	Estratificado
 Stratified Sample	Muestra estratificada
+Stratified Sample (list)	Estratificada
 Stratified: each group has the same share of the sample as of everyone; inside a group pick at random	Estratificada: cada grupo tiene la misma parte de la muestra que del total; dentro de un grupo elija al azar
 Stratified: each group sampled in proportion to its size	Estratificado: cada grupo muestreado en proporción a su tamaño
 Stratified: the same groups, but each in proportion to its size, and picked at random	Estratificada: los mismos grupos, pero cada uno en proporción a su tamaño, y elegidos al azar
@@ -14575,6 +14736,7 @@ Strips: how many strips (n),\none fewer than the ordinates	Franjas: cuántas (n)
 Stroke volume	Volumen sistólico
 Strong	Fuerte
 Strong Acid + Base	Ácido fuerte + base
+Strong Acid + Base (list)	Ác. fuerte + base
 Strong negative correlation	Correlación negativa fuerte
 Strong positive correlation	Correlación positiva fuerte
 Strong: the points are close to a line	Fuerte: los puntos están cerca de una recta
@@ -16680,6 +16842,7 @@ Tina (3rd) gives 3/7 of hers to Andy (1st), then 12.5 % of the rest to Luke (2nd
 Title	Título
 Titration	Valoración
 Titration Curve	Curva de valoración
+Titration Curve (list)	Curva (valorac.)
 Titre	Volumen gastado
 Titre %d=%s-%s=%s cm³	Ensayo %d=%s-%s=%s cm³
 To	Hasta
@@ -16934,6 +17097,7 @@ Towards the centre: weight's part-R = mv²÷r	Hacia el centro: parte del peso-R 
 Towards the wall	Hacia la pared
 Towards the wall is +, so B now has minus that speed	Hacia la pared es +, así que B tiene ahora esa velocidad con signo menos
 Trace Tables	Tablas de traza
+Trace Tables (list)	Tablas de traza
 Trace stops on roots, turning points, intercepts, crossings and asymptotes as it passes them, and names them	Rastrear se detiene en raíces, extremos, cortes con los ejes, intersecciones y asíntotas al pasar, y los nombra
 Tractable: polynomial time or better. Intractable: no polynomial time solution is known, so use a heuristic	Tratable: tiempo polinómico o mejor. Intratable: no se conoce solución en tiempo polinómico, así que use una heurística
 Trajectory	Trayectoria
@@ -16962,6 +17126,7 @@ Trapezium\t2 pairs side by side: 180°	Trapecio\t2 pares contiguos: 180°
 Travelling Salesperson	Viajante de comercio
 Tree	Árbol
 Tree Diagram	Diagrama de árbol
+Tree Diagram (list)	Diagrama de árbol
 Tree with n vertices	Árbol con n vértices
 Tree: connected, undirected, no cycles. Rooted: one node is the root	Árbol: conexo, no dirigido, sin ciclos. Con raíz: un nodo es la raíz
 Trees	Árboles
@@ -17071,6 +17236,7 @@ Two Bearings	Dos rumbos
 Two Bodies	Dos cuerpos
 Two Densities, Ratios	Dos densidades, razones
 Two Equations	Dos ecuaciones
+Two Equations (list)	Dos ecuaciones
 Two Events A, B	Dos sucesos A, B
 Two Means	Dos medias
 Two Normals Both, Assumption	Dos normales: ambos, hipótesis
@@ -17079,12 +17245,17 @@ Two Orbits Compared	Dos órbitas comparadas
 Two Pressures, Ratios	Dos presiones, razones
 Two Right Triangles	Dos triángulos rectángulos
 Two Solids Joined	Dos sólidos unidos
+Two Solids Joined (list)	Dos sólidos unidos
 Two Sources: Path	Dos fuentes: camino
+Two Sources: Path (list)	Dos fuentes
 Two Speeds, Ratios	Dos rapideces, razones
+Two Speeds, Ratios (list)	Dos rapideces
 Two Stars Compared	Dos estrellas comparadas
+Two Stars Compared (list)	Dos estrellas
 Two Strings	Dos cuerdas
 Two Uncertainties	2 incertidumbres
 Two Wires, One Bar	Dos hilos, una barra
+Two Wires, One Bar (list)	Dos hilos, barra
 Two abundances can be unknown, with Ar given	Dos abundancias pueden ser incógnitas, si se da Ar
 Two activities are called	Dos actividades se llaman
 Two angles are equal, so the triangle is isosceles	Dos ángulos son iguales, así que el triángulo es isósceles
@@ -17237,6 +17408,7 @@ Two's Complement	Compl. a 2
 Two's complement: -%s to %s	Complemento a dos: -%s a %s
 Two, put back	Dos, devolviendo
 Two-Way Table	Tabla de contingencia
+Two-Way Table (list)	Tabla de conting.
 Two-Way Table, Venn	Tabla cruzada, Venn
 Two-Way Table: Probability	Tabla conting.: probabilidad
 Two-part trip: And then=2nd part of the trip. Its average speed is total distance÷total time	Viaje en dos partes: Y luego=segunda parte del viaje. Su rapidez media es distancia total÷tiempo total
@@ -17624,6 +17796,7 @@ Value in base year	Valor en el año base
 Value measured	Valor medido
 Value now	Valor ahora
 Value of a Cut	Valor de un corte
+Value of a Cut (list)	Valor de un corte
 Value of an RPN	Valor de una RPN
 Value of the cut = %s	Valor del corte = %s
 Value of the game: %s	Valor del juego: %s
@@ -17700,6 +17873,7 @@ Velocity 1 before	Velocidad 1 antes
 Velocity 2 after	Velocidad 2 después
 Velocity 2 before	Velocidad 2 antes
 Velocity Selector	Selector de velocidad
+Velocity Selector (list)	Sel. de velocidad
 Velocity after	Velocidad después
 Velocity before	Velocidad antes
 Velocity graph: straight lines	Velocidad: tramos rectos
@@ -17873,6 +18047,7 @@ Wb turns	Wb vueltas
 Weak	Débil
 Weak (as ammonia)	Débil (como amoníaco)
 Weak Acid: Ka, pH	Ácido débil: Ka, pH
+Weak Acid: Ka, pH (list)	Ácido débil
 Weak negative correlation	Correlación negativa débil
 Weak positive correlation	Correlación positiva débil
 Wed Thu Fri Sat Sun Mon Tue	mié jue vie sáb dom lun mar
@@ -17891,6 +18066,7 @@ West	Oeste
 What %s does	Lo que hace %s
 What %s means	Qué significa %s
 What Graphs Mean	Interpretar gráficas
+What Graphs Mean (list)	Leer gráficas
 What Is ≥0	Qué es ≥0
 What P Means	Qué significa P
 What a bond costs and what it earns	Lo que cuesta y rinde un bono
@@ -18203,6 +18379,7 @@ Word Length	Longitud de palabra
 Word Length: bits in a location	Longitud de palabra: bits por posición
 Words in pictures and	Las palabras de imágenes y
 Words to Algebra	De palabras a álgebra
+Words to Algebra (list)	Pasar a álgebra
 Work Out Again=Redo	Recalcular
 Work W	Trabajo W
 Work against R	Trabajo de R
@@ -18250,8 +18427,10 @@ Worked in degrees, not radians	Calculado en grados, no en radianes
 Worked in radians	Hecho en radianes
 Worked in radians, not degrees	Hecho en radianes, no en grados
 Workers and Time	Obreros y tiempo
+Workers and Time (list)	Obreros y tiempo
 Workers available	Obreros disponibles
 Workers, Histogram	Obreros, histograma
+Workers, Histogram (list)	Obreros
 Workers: a whole number	Obreros: un entero
 Working	Pasos
 Working values	Valores provisionales
@@ -18322,6 +18501,7 @@ X, Y: the two samples, or n,\nmean and variance of each	X, Y: las dos muestras, 
 X, Y: the two things measured,\neach Normal	X, Y: las dos cosas medidas, cada una\nnormal
 X, Y: the values, commas\nbetween, or the counts below	X, Y: los valores, con comas,\no los conteos de abajo
 X-ray Absorption	Absorción de rayos X
+X-ray Absorption (list)	Rayos X
 X-ray Tube	Tubo de rayos X
 X: G(t) as printed, or X's\ndistribution to find it	X: G(t) como está impresa, o la\ndistribución de X para hallarla
 X: from	X: desde
@@ -18377,6 +18557,7 @@ You chose multipliers: 1.2 for 20 % more	Eligió multiplicadores: 1.2 para 20 % 
 You divided by zero	Se ha dividido entre cero
 You move with it at	Usted se mueve a
 Young Modulus	Módulo de Young
+Young Modulus (list)	Módulo de Young
 Young modulus	Módulo de Young
 Young modulus, wire 1	Módulo de Young, hilo 1
 Young modulus, wire 2	Módulo de Young, hilo 2
@@ -18395,6 +18576,7 @@ Z%s, the larger	Z%s, la mayor
 Z%s=%s, %s % reflected	Z%s=%s, %s % reflejado
 Z\talternate angles are equal	Z\tángulos alternos iguales
 Zero Field Point	Punto de campo cero
+Zero Field Point (list)	Campo cero
 Zero to a negative power	Cero elevado a una potencia negativa
 Zero-Sum Game	Juego de suma cero
 Zoom Box: put a corner	Zoom de cuadro: ponga una esquina
@@ -19875,6 +20057,7 @@ litres=%s÷%s=%s	litros=%s÷%s=%s
 ln and log of a negative number are not real	ln y log de un negativo no son reales
 ln k Gradient	Pendiente de ln k
 ln k Graph: Data	Gráfica ln k: datos
+ln k Graph: Data (list)	ln k: datos
 ln k Graph: Gradient	Gráfica ln k: pendiente
 ln k against 1/T	ln k frente a 1/T
 ln k at point 1	ln k en el punto 1
@@ -20481,6 +20664,7 @@ pH at the start	pH al inicio
 pH of Strong Acid	pH, ácido fuerte
 pH of Strong Base	pH, base fuerte
 pH of a Solution	pH de una disolución
+pH of a Solution (list)	pH de disolución
 pH of a Strong Acid	pH de un ácido fuerte
 pH of a Strong Base	pH de una base fuerte
 pH of another	pH de otra
@@ -20947,7 +21131,9 @@ t, n-1 degrees of freedom	t, n-1 grados de libertad
 t, pooled variance	t, varianza conjunta
 t, u: numbers	t, u: números
 t-Test, Paired	Prueba t, pareada
+t-Test, Paired (list)	Prueba t, pareada
 t-Test, Unpaired	Prueba t, no pareada
+t-Test, Unpaired (list)	t no pareada
 t-test	prueba t
 t: 0 or more	t: 0 o más
 t: any whole number	t: cualquier entero
@@ -21853,6 +22039,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve resuelve
 ×: the columns of the first must equal the rows of the second	×: las columnas de la primera deben ser tantas como las filas de la segunda
 ÷ top and bottom by ⑥0	÷ arriba y abajo por ⑥0
 ΔG Against T Graph	Gráfica de ΔG frente a T
+ΔG Against T Graph (list)	Gráfica de ΔG
 ΔG at point 1	ΔG en el punto 1
 ΔG at point 2	ΔG en el punto 2
 ΔG is above 0 at every T: never feasible	ΔG es mayor que 0 a toda T: nunca viable

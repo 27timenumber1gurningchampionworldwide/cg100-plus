@@ -939,6 +939,16 @@ static cs_topic_t const *lt;
 static char const *topic_name(int i, bool list) { return list ? TOPIC(i)->list : TOPIC(i)->name; }
 static char const *tool_name(int i, bool list) { return list ? lt->t[i].list : lt->t[i].name; }
 
+#ifdef M2_HOST
+void cs_fit_all(void)
+{
+    for(int k = 0; k < 2; k++, sub = &dm_subject) for(int i = 0; i < NTOPICS; i++) {
+        menu_name_fit(TOPIC(i)->name, TOPIC(i)->list);
+        for(int j = 0; j < TOPIC(i)->n; j++) menu_name_fit(TOPIC(i)->t[j].name, TOPIC(i)->t[j].list);
+    }
+    sub = NULL;
+}
+#endif
 static bool run_subject(char const *title)
 {
     static int g, gt, at, top, deep;     /* (gt, top: the lists' first rows on show) HOME left it in the topics, in a topic, in a tool */

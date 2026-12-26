@@ -88,7 +88,10 @@ def table(lang):
         c = l.split('\t')
         if len(c) != 2: sys.exit('%s.tsv:%d: %d columns, not 2' % (lang, i + 1, len(c)))
         en, tr = (casio(x, '%s.tsv:%d' % (lang, i + 1)) for x in c)
-        if not HOLE.search(en): en, tr = bare(en), bare(tr)
+        if not HOLE.search(en):
+            k = bare(en)
+            end = en[len(k):]
+            en, tr = k, bare(tr) if b'.' in end or not tr.endswith(b'.') else tr       # ("Snelheid, dichth." keeps its own full stop)
         if en in seen: sys.exit('%s.tsv:%d: the line %d again' % (lang, i + 1, seen[en]))
         seen[en] = i + 1
         rows.append((en, tr))

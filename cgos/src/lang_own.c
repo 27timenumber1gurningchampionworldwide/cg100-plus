@@ -144,7 +144,7 @@ static int whole(char const *s, int n, char *o, int size)
         int k = 0;
         for(; *r && k < size - 8; r++) o[k++] = *r;
         if(t && s[n - t] == ':' && lang_cur == LANG_FR) o[k++] = ' ';
-        for(int j = n - t; j < n; j++) o[k++] = s[j];
+        for(int j = n - t + (t && k && o[k - 1] == '.' && s[n - t] == '.'); j < n; j++) o[k++] = s[j];       /* (an abbreviation's full stop is the sentence's too) */
         o[k] = 0;
         return k;
     }
@@ -454,5 +454,11 @@ char const *lang_own(char const *en, int lang)
     if((t = joined(en, lang))) return t;
     missed[h & 255] = h;
     return NULL;
+}
+char const *lang_short(char const *en)
+{
+    char key[64], *o;
+    int n = snprintf(key, sizeof key, "%s (list)", en);
+    return pack && lang_cur != LANG_EN && n < (int)sizeof key && (o = out()) && whole(key, n, o, OUT) >= 0 ? o : NULL;
 }
 void lang_own_forget(void) { memset(missed, 0, sizeof missed); }

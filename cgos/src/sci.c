@@ -2364,6 +2364,14 @@ static sci_group_t const *lg;
 static char const *group_name(int i, bool list) { return list ? ls->groups[i].list : ls->groups[i].name; }
 static char const *form_name(int i, bool list) { return list ? lg->forms[i].list : lg->forms[i].name; }
 #ifdef M2_HOST
+void sci_fit_all(void)
+{
+    for(int k = 0; k < NSUBJ; k++) for(int g = 0; g < subj[k].s->ngroups; g++) {
+        sci_group_t const *p = &subj[k].s->groups[g];
+        menu_name_fit(p->name, p->list);
+        for(int j = 0; j < p->n; j++) menu_name_fit(p->forms[j].name, p->forms[j].list);
+    }
+}
 /* for tests/scitest.py: every form's fields, options and units, as the table has them */
 static void dump(void)
 {

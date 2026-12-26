@@ -2530,7 +2530,7 @@ int main(int argc, char **argv)
         }
         return 0;
     }
-    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); return 0; }
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); extern void sci_fit_all(void) __attribute__((weak)); extern void cs_fit_all(void) __attribute__((weak)); extern void learn_fit_all(void) __attribute__((weak)); if(sci_fit_all) sci_fit_all(); if(cs_fit_all) cs_fit_all(); if(learn_fit_all) learn_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */

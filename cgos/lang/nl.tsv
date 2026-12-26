@@ -1835,6 +1835,7 @@
 3 times (a multiple of 3)	3 keer verstuurd (een veelvoud van 3)
 3 values or more	3 waarden of meer
 3-D: Line and Base	3D: lijn en grondvlak
+3-D: Line and Base (list)	3D: lijn, vlak
 3. CIR takes the MBR's value	3. CIR krijgt de waarde van het MBR
 3. Drag files into the "My files"	3. Sleep bestanden naar de map
 3. Eject. The files are listed here	3. Werp uit. De bestanden staan dan hier
@@ -2842,6 +2843,7 @@ Air time: until it lands	Vluchttijd: tot het neerkomt
 Algebra Fractions	Algebra: breuken
 Algebraic Fractions	Algebraïsche breuken
 Algebraic Proof	Algebraïsch bewijs
+Algebraic Proof (list)	Algebraïsch bewijs
 Algorithms	Algoritmen
 Alkali takes out the CO₂: what is left is oxygen	Loog haalt de CO₂ weg: wat overblijft is zuurstof
 All %d of one kind	Alle %d van één soort
@@ -2915,6 +2917,7 @@ All, with others	Alle, met andere
 Allele A (dominant), p	Allel A (dominant), p
 Allele A, p	Allel A, p
 Allele Frequencies	Allelfrequenties
+Allele Frequencies (list)	Allelfrequenties
 Allele I(A), p	Allel I(A), p
 Allele I(B), q	Allel I(B), q
 Allele I(O), r	Allel I(O), r
@@ -3104,6 +3107,7 @@ Angle C	Hoek C
 Angle CAB=180-%s-%s=%s°	Hoek CAB=180-%s-%s=%s°
 Angle From It (0: None)	Hoek ermee (0: geen)
 Angle Reasons	Hoeken verklaren
+Angle Reasons (list)	Hoeken verklaren
 Angle above horizontal	Hoek met horizontaal
 Angle above the centre	Hoek boven het midden
 Angle at centre	Hoek bij middelpunt
@@ -3197,6 +3201,7 @@ Angles, Circles	Hoeken, cirkels
 Angles: total 360 (quadrilateral) or 180 (triangle), the known ones as numbers, the rest in the ratio	Hoeken: totaal 360 (vierhoek) of 180 (driehoek), de bekende als aantallen, de rest in de verhouding
 Angular Acceleration	Hoekversnelling
 Angular Impulse	Stootmoment
+Angular Impulse (list)	Stootmoment
 Angular Motion	Hoekbeweging
 Angular acceleration	Hoekversnelling
 Angular frequency	Hoekfrequentie
@@ -3300,6 +3305,7 @@ Arcs: ⑥0 and 2×(⑥1)	Bogen: ⑥0 en 2×(⑥1)
 Arctic	Arctisch
 Are A, B and C in one line?	Liggen A, B en C op één lijn?
 Are They Equal?	Zijn ze gelijk?
+Are They Equal? (list)	Zijn ze gelijk?
 Are both in the same unit, or % of the same amount?	Zijn beide in dezelfde eenheid, of % van dezelfde hoeveelheid?
 Are equal	Zijn gelijk
 Area	Oppervlakte
@@ -3309,6 +3315,7 @@ Area = ⑥0, centre (⑥1, ⑥2)	Oppervlakte = ⑥0, midden (⑥1, ⑥2)
 Area ABC	Oppervlakte ABC
 Area Between	Oppervlakte tussen
 Area Under a Graph	Oppervlakte onder grafiek
+Area Under a Graph (list)	Opp. onder grafiek
 Area and moments	Oppervlakte en momenten
 Area and moments, second part	Oppervlakte en momenten, tweede deel
 Area factor=%s÷%s=%s	Oppervlaktefactor=%s÷%s=%s
@@ -3319,6 +3326,7 @@ Area inside the loop	Oppervlakte in de lus
 Area it falls on	Oppervlak dat het raakt
 Area known	Oppervlakte bekend
 Area of a Shape	Oppervlakte van een figuur
+Area of a Shape (list)	Opp. van figuur
 Area of a plate	Oppervlakte van een plaat
 Area of all three	Oppervlakte van alle drie
 Area of base	Oppervlakte grondvlak
@@ -3350,6 +3358,7 @@ Area under the graph = distance	Oppervlakte onder de grafiek = afstand
 Area under the line	Oppervlakte onder de lijn
 Area, estimate	Oppervlakte, schatting
 Area, to find one y	Oppervlakte, voor één y
+Area: 1/2 ab sin C (list)	Opp.: ab sin C /2
 Area: add the two	Oppervlakte: tel beide op
 Area: fill in both x values	Oppervlakte: vul beide x-waarden in
 Area: integrate	Oppervlakte: integreer
@@ -3382,6 +3391,7 @@ Arithmetic: the same difference	Rekenkundig: hetzelfde verschil
 Around a point	Rond een punt
 Arrange in a row	In een rij zetten
 Arrhenius Equation	Arrheniusvergelijking
+Arrhenius Equation (list)	Arrhenius
 Arrhenius constant A	Arrheniusconstante A
 Arrhenius: Two k	Arrhenius: twee k
 Arrives at	Komt aan om
@@ -3443,6 +3453,7 @@ Ascending	Oplopend
 Ask	Vragen
 Assembler: assembly to machine code, one to one. Compiler: all at once into object code that runs alone and fast and hides the source. Interpreter: a line at a time, source needed each run, slower, easier to find errors	Assembler: assembly naar machinecode, één op één. Compiler: alles ineens naar objectcode, die zelfstandig en snel draait en de bron verbergt. Interpreter: regel voor regel, bron telkens nodig, trager, fouten makkelijker te vinden
 Assembly Language	Assembleertaal
+Assembly Language (list)	Assembleertaal
 Association: χ² Test	Verband: χ²-toets
 Associative	Associatief
 Associativity	Associativiteit
@@ -3643,6 +3654,7 @@ Atom Economy	Atoomeconomie
 Atom economy	Atoomeconomie
 Atomic (proton) number	Atoomnummer (protonen)
 Atomic Structure	Atoombouw
+Atomic Structure (list)	Atoombouw
 Atomic mass constant	Atomaire massaconstante
 Atomisation %s: taken for 1 atom. If it is the bond of X₂, use its own row	Atomisatie %s: genomen voor 1 atoom. Is het de binding van X₂, gebruik dan die rij
 Atomisation (6 C atoms: 6 and its value) or vaporisation of a reactant takes heat in: put it with Broken. A product that condenses: with Made	Atomisatie (6 C-atomen: 6 en de waarde) of verdamping van een beginstof neemt warmte op: zet die bij Verbroken. Een product dat condenseert: bij Gevormd
@@ -3666,6 +3678,7 @@ Average speed	Gemiddelde snelheid
 Average torque	Gemiddeld koppel
 Averages and Charts	Gemiddelden en diagrammen
 Averages and Range	Gemiddelden en spreiding
+Averages and Range (list)	Gemiddelden
 Averages, Charts	Gemidd., grafiek
 Away from it: the rest, \x070	Ervandaan: de rest, \x070
 Away from it: v = ⑥0 sin %s-g cos %s×t = ⑥1	Ervandaan: v = ⑥0 sin %s-g cos %s×t = ⑥1
@@ -3736,6 +3749,7 @@ BCD to Denary	BCD naar decimaal
 BCD: binary digits	BCD: binaire cijfers
 BCD: groups of 4 bits	BCD: groepen van 4 bits
 Back Titration	Terugtitratie
+Back Titration (list)	Terugtitratie
 Back at that height	Terug op die hoogte
 Back at that height: 0 = ⑥0 cos %s×t-①1②2③gt²	Terug op die hoogte: 0 = ⑥0 cos %s×t-①1②2③gt²
 Back at the top end its speed is ⑥0 again	Terug bij het bovenste punt is de snelheid weer ⑥0
@@ -3766,6 +3780,7 @@ Bandwidth, that width	Bandbreedte, die breedte
 Bandwidth: the width at 0.71 of the peak voltage (half of the power), not at half its height	Bandbreedte: de breedte bij 0.71 van de piekspanning (de helft van het vermogen), niet op halve hoogte
 Banked track or road	Hellende bocht
 Banked, Vertical	Schuine bocht, verticaal
+Banked, Vertical (list)	Bocht, verticaal
 Bar %d height=%s cm	Staaf %d hoogte=%s cm
 Bar %d width=%s cm	Staaf %d breedte=%s cm
 Bar %d: width %s×%s=%s cm, height %s×%s=%s cm	Staaf %d: breedte %s×%s=%s cm, hoogte %s×%s=%s cm
@@ -3909,12 +3924,14 @@ Big-M	Grote M
 Big-M: each artificial variable costs M, a very large number	Grote M: elke kunstmatige variabele kost M, een heel groot getal
 Big-O	Grote O
 Big-O, Complexity	Grote O, complexiteit
+Big-O, Complexity (list)	Grote O
 Bigger IQR or range: more spread	Grotere spreidingsbreedte: meer spreiding
 Bigger SD/IQR (Q3-Q1): more spread	Grotere st.afw. of Q3-Q1: meer spreiding
 Bigger mean/Med: higher on average	Groter gem./Med: gemiddeld hoger
 Bigger minus smaller	Grootste min kleinste
 Biggest	Grootste
 Bin Packing	Bin packing
+Bin Packing (list)	Bin packing
 Bin holds	Inhoud van een bak
 Binary	Binair
 Binary %s	Binair %s
@@ -3982,6 +3999,7 @@ Blink	Knipperen
 Block	Blok
 Blocks and Pulley	Blokken en katrol
 Blood Group Cross	Kruising met bloedgroepen
+Blood Group Cross (list)	Bloedgroepen
 Blue twice as likely as green: x lots 2 and 1. A ratio 5:4 of what is left: x lots 5 and 4	Blauw twee keer zo waarschijnlijk als groen: keer x 2 en 1. Een verhouding 5:4 van de rest: keer x 5 en 4
 Blueprint	Blauwdruk
 Body 1	Lichaam 1
@@ -3990,12 +4008,14 @@ Body mass	Lichaamsmassa
 Body mass in	Lichaamsmassa in
 Boiling or melting, by a heater: What is heated, The substance. ΔH=+q/n, heat=power×time	Koken of smelten, met een verwarmer: Wat wordt verwarmd, De stof. ΔH=+q/n, warmte=vermogen×tijd
 Bond Enthalpies	Bindingsenthalpieën
+Bond Enthalpies (list)	Bindingsenthalpie
 Bond enthalpies are positive	Bindingsenthalpieën zijn positief
 Bond enthalpy	Bindingsenthalpie
 Bonds	Obligaties
 Bonds  Financial	Obligaties  Financieel
 Boolean Algebra	Booleaanse algebra
 Born-Haber Cycle	Born-Haberkringloop
+Born-Haber Cycle (list)	Born-Haber
 Both >5: the Normal approximation is fine	Beide >5: de normale benadering is goed
 Both A and B	Zowel A als B
 Both Together	Beide samen
@@ -4224,6 +4244,7 @@ Calorific value	Verbrandingswaarde
 Calorific value and flow: both by mass (kg) or both by volume (m³)	Verbrandingswaarde en debiet: beide per massa (kg) of beide per volume (m³)
 Calorimeter: Energy	Calorimeter: energie
 Calorimetry q=mcΔT	Calorimetrie q=mcΔT
+Calorimetry q=mcΔT (list)	Calorimetrie
 Can it be at	Kan het op
 Can it get this far along level\nground?	Komt het zo ver over vlakke\ngrond?
 Can't Solve	Kan niet oplossen
@@ -4310,6 +4331,7 @@ Capacitance then	Capaciteit dan
 Capacitance, sphere	Capaciteit, bol
 Capacitor Discharge	Condensator ontladen
 Capacitor: Q, V, E	Condensator: Q, V, E
+Capacitor: Q, V, E (list)	Condensator
 Capacitors	Condensatoren
 Capture, Recapture	Vangst, hervangst
 Carbohydrate 1.0, protein about 0.9, lipid about 0.7	Koolhydraat 1.0, eiwit ongeveer 0.9, vet ongeveer 0.7
@@ -4404,12 +4426,14 @@ Change of potential	Potentiaalverandering
 Change of temperature	Temperatuurverandering
 Change of wavelength	Golflengteverandering
 Change the Subject	Variabele vrijmaken
+Change the Subject (list)	Vrijmaken
 Change the Subject may rearrange it	Variabele vrijmaken kan hem herschrijven
 Change the formula so that there is no such subtraction, or keep more figures	Schrijf de formule om zodat die aftrekking er niet is, of houd meer cijfers aan
 Change these any time in System	Altijd te wijzigen in Systeem
 Change to Radian	Naar radialen
 Change to base	Naar grondtal
 Change, %, Ratio	Verandering, %, verhouding
+Change, %, Ratio (list)	Verandering, %
 Change, difference	Verandering, verschil
 Changes its bend (inflection) at μ-σ=%s and μ+σ=%s	Buigpunten bij μ-σ=%s en μ+σ=%s
 Channels	Kanalen
@@ -4427,6 +4451,7 @@ Charge 2	Lading 2
 Charge at start	Lading begin
 Charge counted: %s	Lading geteld: %s
 Charge in a Field	Lading in een veld
+Charge in a Field (list)	Lading in een veld
 Charge in e	Lading in e
 Charge in the middle	Lading in het midden
 Charge moved	Verplaatste lading
@@ -4603,19 +4628,23 @@ Circle (outside)	Cirkel (buiten)
 Circle Angle	Hoek in cirkel
 Circle Theorem Angle	Hoek in een cirkel
 Circle Theorems	Cirkelstellingen
+Circle Theorems (list)	Cirkelstellingen
 Circle Through 3 Points	Cirkel door 3 punten
 Circle's equation	Vergelijking van de cirkel
 Circle, Inequality	Cirkel, ongelijkheid
 Circle, Inequality  Function tab	Cirkel, Ongelijkheid  Tab Functie
 Circle, Tangent	Cirkel, raaklijn
+Circle, Tangent (list)	Cirkel, raaklijn
 Circle, centre O, radius	Cirkel, middelpunt O, straal
 Circle: 3 Points	Cirkel: 3 punten
+Circle: Area (list)	Cirkel: opp.
 Circle: Centre, Radius	Cirkel: middelpunt, straal
 Circle: Centre, Radius, Points	Cirkel: middelpunt, straal
 Circle: radius	Cirkel: straal
 Circle: the row that is an\nevent (the others: column A\nand H, the %)	Cirkel: de rij die een gebeurtenis is\n(de andere: kolom A en H, het %)
 Circles	Cirkels
 Circular Motion	Cirkelbeweging
+Circular Motion (list)	Cirkelbeweging
 Circular Motion, SHM	Cirkel, harmonisch
 Circular Shift Left	Rotatie links
 Circular Shift Right	Rotatie rechts
@@ -4737,10 +4766,12 @@ Columns' event	Gebeurt. kolom
 Columns' event: the same for a\ncolumn; more than one: 2,3	Gebeurtenis kolom: net zo voor een\nkolom; meer dan één: 2,3
 Combine Logs	Logaritmen samenvoegen
 Combine Two Ratios	Verhoudingen combineren
+Combine Two Ratios (list)	Combineren
 Combine Uncertainties	Onzekerheden combineren
 Combine the logs	Neem de logs samen
 Combine: a	Combineer: a
 Combined Mean	Gecombineerd gemiddelde
+Combined Mean (list)	Gecomb. gemiddelde
 Combustion Analysis	Verbrandingsanalyse
 Combustion Data	Verbrandingsdata
 Comes to rest: 0	Komt tot stilstand: 0
@@ -4872,9 +4903,11 @@ Confidence Interval	Betr.interval
 Confidence interval	Betrouwbaarheidsinterval
 Confidence level	Betrouwbaarheidsniveau
 Congruence Proof	Congruentie bewijzen
+Congruence Proof (list)	Congruentiebewijs
 Congruences, mod n	Congruenties, mod n
 Congruent shapes: give the matching side the same vector	Congruente figuren: geef de overeenkomstige zijde dezelfde vector
 Congruent, Similar	Congruent, gelijkvormig
+Congruent, Similar (list)	Congruentie
 Conic Graphs Settings	Instellingen Con. grafiek
 Conics	Kegelsneden
 Connected Particles	Verbonden massa's
@@ -4935,8 +4968,10 @@ Convert PDFs on a PC with Casio Unlocked	Zet pdf's op een pc om met Casio Unlock
 Convert Rates	Rentes omrekenen
 Convert Rates  Financial	Rentes omrekenen  Financieel
 Convert Units	Eenheden omrekenen
+Convert Units (list)	Eenheden omrekenen
 Convert a Number	Een getal omrekenen
 Convert a Unit	Een eenheid omrekenen
+Convert a Unit (list)	Eenheden
 Convert rates	Rente omrekenen
 Convex curve (like a cup, d²y/dx²>0): the tops of the trapezia are above it: an overestimate	Convexe kromme (als een kom, d²y/dx²>0): de bovenkanten van de trapezia liggen erboven: overschatting
 Convex for every x (d²y/dx² > 0)	Convex voor elke x (d²y/dx² > 0)
@@ -5013,6 +5048,7 @@ Counter-Example	Tegenvoorbeeld
 Counters from a bag: Picking Counters	Fiches uit een zak: Fiches trekken
 Counting	Tellen
 Counting Cells	Cellen tellen
+Counting Cells (list)	Cellen tellen
 Counts	Telt
 Counts (add the runs)	Tellingen (tel samen)
 Counts if	Telt als
@@ -5169,6 +5205,7 @@ DHCP gives out addresses from a pool, with mask, DNS server and gateway. A serve
 DNA Fragments	DNA-fragmenten
 DNA bases	DNA-basen
 DNA to Amino Acids	Van DNA naar aminozuren
+DNA to Amino Acids (list)	DNA naar eiwit
 DNA, base pairs	DNA, basenparen
 DNA: % of Bases	DNA: % basen
 DNA: %s counted as pairs. Bases of both strands: halve them first	DNA: %s geteld als paren. Basen van beide strengen: eerst halveren
@@ -5183,6 +5220,7 @@ Data (estimate)	Gegevens (geschat)
 Data Bits	Databits
 Data Bits: binary digits	Databits: binaire cijfers
 Data Structures	Datastructuren
+Data Structures (list)	Datastructuren
 Data about the file: width, height, colour depth, date	Gegevens over het bestand: breedte, hoogte, kleurdiepte, datum
 Data from	Gegevens van
 Data from, to: the first and\nlast point on the diagram\n(is the estimate inside?)	Gegevens van, tot: het eerste en\nlaatste punt in het diagram\n(ligt de schatting erbinnen?)
@@ -5223,6 +5261,7 @@ Decimal places kept	Decimalen die blijven
 Decimal places wanted: 3, or\nthe greatest error: 0.001	Gewenste decimalen: 3, of\nde grootste fout: 0.001
 Decision Tree	Beslisboom
 Decision Tree, EMV	Beslisboom, EMV
+Decision Tree, EMV (list)	Beslisboom, EMV
 Decrease	Afname
 Decrease each year	Afname per jaar
 Decrease in total	Totale afname
@@ -5295,6 +5334,7 @@ Derivative n	Afgeleide n
 Descending	Aflopend
 Describe	Beschrijf
 Describe the Move	Beschrijf de verplaatsing
+Describe the Move (list)	Welke verplaatsing
 Design	Opzet
 Determinant (Letters)	Determinant (letters)
 Diagonal of base	Diagonaal grondvlak
@@ -5365,6 +5405,7 @@ Diffraction	Diffractie
 Diffraction Grating	Tralie
 Diffraction needs a wavelength near the size of the gap. An atom is about 0.1 nm wide, 1×10⁻¹⁰ m	Voor buiging is een golflengte nodig van ongeveer de grootte van de opening. Een atoom is zo'n 0.1 nm breed, 1×10⁻¹⁰ m
 Digital Sampling	Digitaal bemonsteren
+Digital Sampling (list)	Bemonsteren
 Digits 0-9 only	Alleen cijfers 0-9
 Digits before the dots	Cijfers voor de herhaling
 Digits that recur	Cijfers die herhalen
@@ -5379,12 +5420,14 @@ Dilution factor	Verdunningsfactor
 Dilution factor counted: %s	Verdunningsfactor meegeteld: %s
 Dilution factor: 100 for 1 in 100, 10000 for 10⁻⁴	Verdunningsfactor: 100 voor 1 op 100, 10000 voor 10⁻⁴
 Dilution, Stock	Verdunning, stamoplossing
+Dilution, Stock (list)	Verdunning
 Dim( needs Mat or Vct and a letter	Dim( vraagt Mat of Vct en een letter
 Dimensionally consistent	Klopt dimensioneel
 Dimensions of %s	Dimensies van %s
 Dimmer star's magnitude	Magnitude, zwakste ster
 Diploid number, 2n	Diploïd aantal, 2n
 Direct and Inverse	Recht/omgekeerd evenredig
+Direct and Inverse (list)	Evenredigheid
 Direct: an address from 0 to %s	Direct: een adres van 0 tot %s
 Directed (arrows)	Gericht (pijlen)
 Direction %d: %s°	Richting %d: %s°
@@ -5579,8 +5622,10 @@ Don't mix masses of nuclei and of atoms	Meng geen massa's van kernen en van atom
 Done	Klaar
 Done [OK]	Klaar [OK]
 Doppler, Red Shift	Doppler, roodverschuiving
+Doppler, Red Shift (list)	Doppler
 Dose	Dosis
 Dose for Body Mass	Dosis naar lichaamsmassa
+Dose for Body Mass (list)	Dosis naar massa
 Double NOT: the two bars cancel	Dubbele NOT: de twee strepen heffen elkaar op
 Double Slit	Dubbele spleet
 Double angle	Dubbele hoek
@@ -5650,6 +5695,7 @@ EMF is positive: the reaction is feasible this way round	De EMK is positief: de 
 EMF of the cell	EMK van de cel
 EMF, Internal R	EMK, inwendige R
 EMF: Two Readings	EMK: twee metingen
+EMF: Two Readings (list)	EMK: twee metingen
 EMF=E(right)-E(left). The more positive electrode is reduced	EMK=E(rechts)-E(links). De positiefste elektrode wordt gereduceerd
 EMF=E(right)-E(left)=%s-(%s)=%s V	EMK=E(rechts)-E(links)=%s-(%s)=%s V
 ENDFOR is missing	ENDFOR ontbreekt
@@ -5791,6 +5837,7 @@ Edges %sk, %sk, %sk	Ribben %sk, %sk, %sk
 Edges could be	Mogelijke ribben
 Edges e	Kanten e
 Edges in a Ratio	Ribben in een verhouding
+Edges in a Ratio (list)	Ribbenverhouding
 Edges: a number, or with x, y	Kanten: een getal, of met x, y
 Edges: m x n = %d	Kanten: m x n = %d
 Edges: n(n - 1)/2 = %d x %d/2 = %d	Kanten: n(n - 1)/2 = %d x %d/2 = %d
@@ -5813,6 +5860,7 @@ Either	Of
 Either can be first: 2×⑥0×⑥1 = ⑥2	Elk van beide kan eerst: 2×⑥0×⑥1 = ⑥2
 Either or both: P(%s∪%s)	Eén of beide: P(%s∪%s)
 Ejection Fraction	Ejectiefractie
+Ejection Fraction (list)	Ejectiefractie
 Ejection fraction, EF	Ejectiefractie, EF
 Ek after	Ek erna
 Ek before	Ek ervoor
@@ -5833,6 +5881,7 @@ Electron charge	Lading elektron
 Electron magnetic moment	Magnetisch moment elektron
 Electron mass	Massa van het elektron
 Electron's e/m	e/m van het elektron
+Electron's e/m (list)	e/m, elektron
 Electronics	Elektronica
 Electrons	Elektronen
 Electrons (or ions)	Elektronen (of ionen)
@@ -5875,6 +5924,7 @@ Energy Conservation	Behoud van energie
 Energy Conserved	Energiebehoud
 Energy Levels	Energieniveaus
 Energy Transfers	Energieoverdracht
+Energy Transfers (list)	Energieoverdracht
 Energy available	Beschikbare energie
 Energy change ΔE	Energieverandering ΔE
 Energy conserved	Energie behouden
@@ -5911,6 +5961,7 @@ Energy transferred	Overgedragen energie
 Energy: work and moments too	Energie: ook arbeid en momenten
 Energy=binding energy after-before=%s MeV	Energie=bindingsenergie na-voor=%s MeV
 Engine Power	Motorvermogen
+Engine Power (list)	Motorvermogen
 Engine size in cm³, mass in kg (with a 75 kg driver), CO2, CO, NOx, particulates and hydrocarbons in g/km	Cilinderinhoud in cm³, massa in kg (met een bestuurder van 75 kg), CO2, CO, NOx, fijnstof en koolwaterstoffen in g/km
 Engineering	Techniek
 English only: the texts of	Alleen Engels: de teksten van
@@ -5924,6 +5975,7 @@ Enthalpy change ΔH	Enthalpieverandering ΔH
 Enthalpy of Solution	Oplosenthalpie
 Entropies are positive	Entropieën zijn positief
 Entropy Change	Entropieverandering
+Entropy Change (list)	Entropie
 Entropy S	Entropie S
 Entropy change ΔS	Entropieverandering ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Verg1: een vergelijking in x en Y,\nbijv. Y=2x+1
@@ -5991,6 +6043,7 @@ Equation: with = in it	Vergelijking: met = erin
 Equations	Vergelijkingen
 Equations of motion: F=ma	Bewegingsvergelijkingen: F=ma
 Equations, Proof	Vergelijkingen, bewijs
+Equations, Proof (list)	Vergelijkingen
 Equations: of the two curves (or\none equation to have roots),\nthe unknown letter as K	Vergelijkingen: van de twee krommen (of\néén vergelijking met wortels), de\nonbekende letter als K
 Equidistant	Even ver
 Equidistant from P and Q (as far)	Even ver van P en Q
@@ -6003,6 +6056,7 @@ Equivalence: neutral	Equivalentie: neutraal
 Error %s	Fout %s
 Error Checking	Foutcontrole
 Error Interval	Foutinterval
+Error Interval (list)	Foutinterval
 Error Reasons	Uitleg bij fouten
 Error Reasons: a line under Math ERROR that says why	Uitleg bij fouten: een regel onder Wiskundige fout zegt waarom
 Error in f(x)	Fout in f(x)
@@ -6167,6 +6221,7 @@ Exit CG100+  HOME TOOLS	CG100+ afsluiten  TOOLS van HOME
 Exit CG100+?	CG100+ afsluiten?
 Expand	Uitwerken
 Expand Brackets	Haakjes wegwerken
+Expand Brackets (list)	Haakjes wegwerken
 Expand along the top row	Ontwikkel naar de bovenste rij
 Expand the brackets	Werk de haakjes uit
 Expand the top	Werk de teller uit
@@ -6182,6 +6237,7 @@ Expected Aa	Aa verwacht
 Expected Cells	Verwachte cellen
 Expected Frequencies	Verwachte frequenties
 Expected Pay-off	Verwachte uitbetaling
+Expected Pay-off (list)	Verwachte winst
 Expected Profit	Verwachte winst
 Expected aa	aa verwacht
 Expected by Hardy-Weinberg (N=%s):	Verwacht volgens Hardy-Weinberg (N=%s):
@@ -6312,6 +6368,7 @@ Factorise: ⑥0 = 0	Ontbind: ⑥0 = 0
 Factorised	Ontbonden
 Factorize	Ontbinden
 Facts to Learn	Feiten om te leren
+Facts to Learn (list)	Feiten om te leren
 Fade	Vervagen
 Fade and Pulse are off	Vervagen en Pulseren staan uit
 Faeces and urine, F	Ontlasting en urine, F
@@ -6364,6 +6421,7 @@ File In	Bestand in
 File Size	Bestandsgrootte
 File Size and Units	Bestandsgrootte en eenheden
 File Size, Units	Bestandsgrootte, eenheden
+File Size, Units (list)	Bestandsgrootte
 File damaged	Bestand beschadigd
 File missing	Bestand ontbreekt
 File too big	Bestand te groot
@@ -6826,6 +6884,7 @@ Fine-structure constant	Fijnstructuurconstante
 Finish	Einde
 Finish: one of the nodes	Einde: een van de knopen
 Finite State Machine	Eindige automaat
+Finite State Machine (list)	Eindige automaat
 Finite: its items can be counted off 0, 1, 2... to an end. Countably infinite: they can be counted off with no end, as N. The real numbers cannot be counted	Eindig: de elementen zijn af te tellen 0, 1, 2... tot een eind. Aftelbaar oneindig: af te tellen zonder eind, zoals N. De reële getallen zijn niet aftelbaar
 First	Eerste
 First %	1e %
@@ -6835,6 +6894,7 @@ First 12 Digits	Eerste 12 cijfers
 First 400	Eerste 400
 First 9 Digits	Eerste 9 cijfers
 First Law, W=pΔV	Eerste hoofdwet, W=pΔV
+First Law, W=pΔV (list)	1e hoofdwet, W=pΔV
 First Order	Eerste orde
 First Order DE	DV van orde 1
 First Position	Eerste positie
@@ -6912,6 +6972,7 @@ Flow in, Flow out: liquid in\nand out per unit of time T	Instroom, Uitstroom: vl
 Flow out	Uitstroom
 Floyd: every pair	Floyd: elk paar
 Flux and Linkage	Flux en gekoppelde flux
+Flux and Linkage (list)	Gekoppelde flux
 Flux density	Fluxdichtheid
 Flux density at end	Fluxdichtheid eind
 Flux density at start	Fluxdichtheid begin
@@ -7008,6 +7069,7 @@ Force on P from the surface	Kracht van het oppervlak op P
 Force on P from the wire: towards the centre	Kracht van de draad op P: naar het midden
 Force on P: towards the centre	Kracht op P: naar het midden
 Force on a Wire	Kracht op een draad
+Force on a Wire (list)	Kracht op draad
 Force on it	Kracht erop
 Force there	Kracht daar
 Force up the slope	Kracht de helling op
@@ -7269,6 +7331,7 @@ Front elevation\twidth × height	Vooraanzicht\tbreedte × hoogte
 Front, m₁	Voor, m₁
 Front, m₁: no T pulls it back, so its acceleration goes up to %s m/s²	Voor, m₁: geen T trekt terug, dus de versnelling stijgt naar %s m/s²
 Frustum	Afgeknotte kegel
+Frustum (list)	Afgeknotte kegel
 Frustum cut from it? Subtract the volumes	Afgeknot? Trek de inhouden af
 Frustum-hemisphere	Afgeknot deel-halve bol
 Fuel flow rate	Brandstofdebiet
@@ -7460,6 +7523,7 @@ Gas: Before, After	Gas: voor, na
 Gay Dark	Gay donker
 Gene F is not linked. Mother: %s; father: %s	Gen F is niet gekoppeld. Moeder: %s; vader: %s
 Gene Technology	Gentechnologie
+Gene Technology (list)	Gentechnologie
 General purpose registers: very fast storage for the values instructions work on and their results; the programmer chooses what each is for	Algemene registers: zeer snelle opslag voor de waarden waar instructies mee werken en hun resultaten; de programmeur kiest waarvoor elk dient
 General solution	Algemene oplossing
 General term: %s	Algemene term: %s
@@ -7470,6 +7534,7 @@ Generations, x Number	Generaties, x aantal
 Generators	Voortbrengers
 Genes, Populations	Genen, populaties
 Genetic Cross	Genetische kruising
+Genetic Cross (list)	Kruising
 Genetics, Populations	Genetica, populaties
 Genotypes	Genotypen
 Geo(%s): mean 1÷p = %s, variance (1-p)÷p² = %s	Geo(%s): gemiddelde 1÷p = %s, variantie (1-p)÷p² = %s
@@ -7486,8 +7551,10 @@ Geostationary: 24 h, above the equator	Geostationair: 24 h, boven de evenaar
 Gets less steep\twider towards the top	Wordt minder steil\tbreder naar boven
 Gets steeper\tnarrower towards the top	Wordt steiler\tsmaller naar boven
 Gibbs Free Energy	Vrije energie van Gibbs
+Gibbs Free Energy (list)	Gibbsenergie
 Gibbs change ΔG	Gibbsverandering ΔG
 Gibbs from a Table	Gibbs uit een tabel
+Gibbs from a Table (list)	Gibbs: tabel
 Give ((row),(row)): 2 x 2 or 3 x 3	Geef ((rij),(rij)): 2 x 2 of 3 x 3
 Give ((row),(row)): a square of up to 4 x 4	Geef ((rij),(rij)): een vierkant van max. 4 x 4
 Give 2 or 3 equations in as many unknowns	Geef 2 of 3 vergelijkingen met evenveel onbekenden
@@ -7559,6 +7626,7 @@ Given: what the question says of\nthe strings	Gegeven: wat de vraag over de\ntou
 Given: ⑥0 is %s. To show: %s is %s	Gegeven: ⑥0 is %s. Te tonen: %s is %s
 Gives	Geeft
 Glasses for an Eye	Bril voor een oog
+Glasses for an Eye (list)	Bril voor een oog
 Glitch	Storing
 Go from A along n, at right angles to the plane	Ga vanuit A langs n, loodrecht op het vlak
 Go on year by year	Ga jaar voor jaar verder
@@ -7846,6 +7914,7 @@ Head At: 1 is the first	Kop op: 1 is het eerste
 Head: %d   Tail: %s	Kop: %d   Staart: %s
 Heart rate	Hartfrequentie
 Heat Engine, COP	Warmtemotor, COP
+Heat Engine, COP (list)	Warmtemotor, COP
 Heat capacity	Warmtecapaciteit
 Heat capacity, colder	Soort. warmte, koudste
 Heat capacity, hotter	Soort. warmte, warmste
@@ -7856,6 +7925,7 @@ Heat released	Vrijgekomen warmte
 Heater's current	Stroom verwarmer
 Heater's voltage	Spanning verwarmer
 Heating, Melting	Verwarmen, smelten
+Heating, Melting (list)	Verwarmen, smelten
 Heavy damping (no oscillation)	Sterke demping (geen trilling)
 Heavy damping: it does not oscillate	Sterke demping: het trilt niet
 Height	Hoogte
@@ -8087,6 +8157,7 @@ IF needs something true or false	IF heeft iets nodig dat waar of onwaar is
 INT needs a number	INT heeft een getal nodig
 IP Address	IP-adres
 IP Address, Subnet	IP-adres, subnet
+IP Address, Subnet (list)	IP-adres, subnet
 IP Address: four numbers	IP-adres: vier getallen
 IP address	IP-adres
 IP and Subnet Mask	IP en subnetmasker
@@ -8323,6 +8394,7 @@ Include friction at the pulley, or use a more accurate g	Neem de wrijving van de
 Include the mass and the stretch of the string	Neem de massa en de rek van het koord mee
 Include the rope's mass	Neem de massa van het touw mee
 Income Tax	Inkomstenbelasting
+Income Tax (list)	Inkomstenbelasting
 Increase	Toename
 Increase each year	Toename per jaar
 Increase in total	Totale toename
@@ -8352,6 +8424,7 @@ Index Numbers	Indexcijfers
 Index number now	Indexcijfer nu
 Index number=①value now②value in the base year②×100	Indexcijfer=①waarde nu②waarde in het basisjaar②×100
 Index of Diversity	Diversiteitsindex
+Index of Diversity (list)	Diversiteitsindex
 Index of diversity	Diversiteitsindex
 Indicated power	Geïndiceerd vermogen
 Induced EMF	Geïnduceerde EMK
@@ -8366,6 +8439,7 @@ Inequalities: Region	Ongelijkheden: gebied
 Inequality	Ongelijkheid
 Inequality Region	Gebied (ongelijk.)
 Inequality Signs	Ongelijkheidstekens
+Inequality Signs (list)	Ongelijkheden
 Inextensible string	Onrekbaar koord
 Infinitely Many Solutions	Oneindig veel oplossingen
 Infinitely many primes	Oneindig veel priem
@@ -8373,6 +8447,7 @@ Infix to RPN	Infix naar RPN
 Inflection	Buigpunt
 Inflection %s=	Buigpunt %s=
 Infrared Table	Infraroodtabel
+Infrared Table (list)	Infraroodtabel
 Ingested food, I	Opgenomen voedsel, I
 Initial / cm³	Begin / cm³
 Initial tableau	Begintableau
@@ -8505,6 +8580,7 @@ Inverse (Letters)	Inverse (letters)
 Inverse = (1/det) × adjugate (cofactors, transposed)	Inverse = (1/det) × geadjungeerde (cofactoren, getransponeerd)
 Inverse Function	Inverse functie
 Inverse Square Law	Kwadratenwet
+Inverse Square Law (list)	Kwadratenwet
 Inverse normal	Inverse normale
 Inverse normal: P(Z<z)=%s, z=%s	Inverse normaal: P(Z<z)=%s, z=%s
 Inverse of %s: put y=%s and make x the subject	Inverse van %s: stel y=%s en maak x vrij
@@ -9023,7 +9099,9 @@ Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec	jan feb mrt apr mei jun jul aug 
 Join or take away the integrals	Voeg de integralen samen of trek ze af
 Join the two points on the curve	Verbind de twee punten op de kromme
 Joined Flywheels	Gekoppelde vliegwielen
+Joined Flywheels (list)	Twee vliegwielen
 Joined Shapes	Samengestelde figuren
+Joined Shapes (list)	Samengesteld
 Joined along	Samen langs
 Joined along: a semicircle on a side of 8 shares 8. Or Arc only, and the outside edges as Straight sides	Samen langs: een halve cirkel op een zijde van 8 deelt 8. Of Alleen de boog, en de buitenranden als Rechte zijden
 Joined so far	Tot nu toe verbonden
@@ -9095,6 +9173,7 @@ Kinetics	Kinetiek
 Kite\t1 pair of opposite angles equal	Vlieger\t1 paar overstaande hoeken gelijk
 Klein four-group (C₂×C₂)	Viergroep van Klein (C₂×C₂)
 Kn, Trees, Degrees	Kn, bomen, graden
+Kn, Trees, Degrees (list)	Kn, bomen, graden
 Known	Bekend
 Known root	Bekende wortel
 Known root: a number, e.g. 2+\x7f\x50	Bekende wortel: een getal, 2+\x7f\x50
@@ -9108,6 +9187,7 @@ Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: kanten
 Kruskal: shortest first	Kruskal: kortste eerst
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw is 1.00×10⁻¹⁴ bij 25 °C: typ die van de vraag als die er een geeft
 Kw of Pure Water	Kw van zuiver water
+Kw of Pure Water (list)	Kw, zuiver water
 Kw taken: 1.00×10⁻¹⁴, right at 25 °C	Genomen Kw: 1.00×10⁻¹⁴, juist bij 25 °C
 Kw=[H⁺][OH⁻]; in pure water [H⁺]=[OH⁻], so Kw=[H⁺]²	Kw=[H⁺][OH⁻]; in zuiver water [H⁺]=[OH⁻], dus Kw=[H⁺]²
 L=%s: the terms decrease to it	L=%s: de termen dalen ernaartoe
@@ -9318,6 +9398,7 @@ Lengths: all in the same letter	Lengten: allemaal in dezelfde letter
 Length²	Lengte²
 Length×sin θ = ⑥0×⑥1 = ⑥2	Lengte×sin θ = ⑥0×⑥1 = ⑥2
 Lens Equation	Lenzenformule
+Lens Equation (list)	Lenzenformule
 Lens to image	Lens tot beeld
 Lens to object	Lens tot voorwerp
 Less Than (<)	Kleiner dan (<)
@@ -9472,6 +9553,7 @@ Line and plane	Lijn en vlak
 Line and plane 1	Lijn en vlak 1
 Line and plane 2	Lijn en vlak 2
 Line at Right Angles	Lijn loodrecht erop
+Line at Right Angles (list)	Loodrechte lijn
 Line misses circle	Lijn mist de cirkel
 Line of invariant points	Lijn van invariante punten
 Line of symmetry	Symmetrieas
@@ -9499,6 +9581,7 @@ Line: y=%s	Lijn: y=%s
 Line: y=%s\x90%s	Lijn: y=%s\x90%s
 Line: y=, and fill in Line y	Lijn: y=, en vul Lijn y in
 Linear Programming	Lineair programmeren
+Linear Programming (list)	Lin. programmeren
 Linear Search	Lineair zoeken
 Linear interpolation	Lineaire interpolatie
 Linear programme	Lineair programma
@@ -9694,10 +9777,12 @@ Mantissa Bits	Mantissebits
 Mantissa: 2 to 24 binary digits	Mantisse: 2 tot 24 binaire cijfers
 Mantissa: its point goes	Mantisse: de komma komt
 Map Scale	Schaal van een kaart
+Map Scale (list)	Kaartschaal
 Map: %s %s=%s cm	Kaart: %s %s=%s cm
 Marble %s	Knikker %s
 Margin	Marge
 Mark and Recapture	Vangst-hervangst
+Mark and Recapture (list)	Vangst-hervangst
 Marked / all = marked in the sample / sample	Gemerkt / alle = gemerkt in de steekproef / steekproef
 Marked among those	Gemerkte daarvan
 Marked in the second	Gemerkt in steekproef 2
@@ -9725,6 +9810,7 @@ Mass each second: for a continuous flow	Massa per seconde: bij een doorlopende s
 Mass heated	Verwarmde massa
 Mass hung on it	Massa die eraan hangt
 Mass in a Solution	Massa in een oplossing
+Mass in a Solution (list)	Opgeloste massa
 Mass in it	Massa erin
 Mass in kg, or a letter: M	Massa in kg, of een letter: M
 Mass in orbit	Massa in de baan
@@ -9837,6 +9923,7 @@ Mean 1	Gemiddelde 1
 Mean 2	Gemiddelde 2
 Mean KE of a molecule	Gemiddelde Ek per molecuul
 Mean Titre	Gemiddeld titervolume
+Mean Titre (list)	Gem. titervolume
 Mean Value	Gemiddelde waarde
 Mean Value of f	Gemiddelde waarde van f
 Mean and SD	Gemiddelde en SD
@@ -9862,6 +9949,7 @@ Mean of A	Gemiddelde van A
 Mean of B	Gemiddelde van B
 Mean of Grouped Data	Gemiddelde van klassen
 Mean of Readings	Gemiddelde van metingen
+Mean of Readings (list)	Gem. van metingen
 Mean of X	Gem. van X
 Mean of Y	Gem. van Y
 Mean of d=%s, SD of d=%s, n=%d	Gemiddelde van d=%s, SD van d=%s, n=%d
@@ -10142,6 +10230,7 @@ Momentum and restitution	Impuls en restitutie
 Momentum is conserved: mA uA+mB uB = mA vA+mB vB	Behoud van impuls: mA uA+mB uB = mA vA+mB vB
 Momentum is conserved: no external impulse	De impuls blijft behouden: geen stoot van buiten
 Momentum, Collisions	Impuls, botsingen
+Momentum, Collisions (list)	Impuls, botsingen
 Money in and out	Geld in en uit
 Money may be paid in or taken out	Er kan geld worden gestort of opgenomen
 Money paid out is negative	Betaald geld is negatief
@@ -10224,6 +10313,7 @@ Motor's voltage	Spanning van de motor
 Move	Schuif
 Move %s; %s leaves	Verplaats %s; %s gaat eruit
 Move a Graph	Grafiek verschuiven
+Move a Graph (list)	Verschuiven
 Move across first, then reflect, then move up or down	Eerst opzij schuiven, dan spiegelen, dan omhoog of omlaag
 Move is L or R (N: stay)	Beweging is L of R (N: blijf)
 Move it, then put it down	Verplaats en zet neer
@@ -10237,10 +10327,12 @@ Moved by then	Dan verplaatst
 Moved by: a translation, (2,-3)	Verschoven over: een translatie, (2,-3)
 Moved by: the vector, 7,0	Verplaatst over: de vector, 7,0
 Moves and Vectors	Bewegingen en vectoren
+Moves and Vectors (list)	Verplaatsingen
 Moving	Beweging
 Moving at right angles to it	Als het er loodrecht op gaat
 Moving down	Beweegt omlaag
 Moving in a Field	Bewegen in een veld
+Moving in a Field (list)	Beweging in veld
 Moving parallel to it	Als het er evenwijdig aan gaat
 Moving up	Beweegt omhoog
 Moving: friction acts against it.\nFrom rest: the way it goes is found	Beweging: wrijving werkt tegen.\nVanuit rust: de richting volgt
@@ -10414,12 +10506,15 @@ Nerves and Responses	Zenuwen en reacties
 Net production, N	Netto productie, N
 Net production, NPP	Netto productie, NPP
 Network Flows	Netwerkstromen
+Network Flows (list)	Netwerkstromen
 Network ID %s	Netwerk-ID %s
 Network ID: %d bits. Host ID: %d bits	Netwerk-ID: %d bits. Host-ID: %d bits
 Network as	Netwerk als
 Networks	Netwerken
 Networks, Ciphers	Netwerken, versleuteling
+Networks, Ciphers (list)	Netwerken
 Networks, Internet	Netwerken, internet
+Networks, Internet (list)	Netwerken
 Neutralisation is for 1 mol of water formed: H₂SO₄ makes 2	Neutralisatie is voor 1 mol gevormd water: H₂SO₄ maakt er 2
 Neutron magnetic moment	Magnetisch moment neutron
 Neutron mass	Massa van het neutron
@@ -11288,6 +11383,7 @@ Numbers	Getallen
 Numbers (one letter at most)	Getallen (hoogstens één letter)
 Numbers added	Aantal erbij
 Numbers and Bounds	Getallen en grenzen
+Numbers and Bounds (list)	Getallen, grenzen
 Numbers are needed after it\nbreaks	Na het breken zijn\ngetallen nodig
 Numbers are needed to find the\npull's angle	Getallen zijn nodig om de hoek\nvan de trekkracht te vinden
 Numbers are needed to find θ	Getallen zijn nodig om θ te vinden
@@ -11746,6 +11842,7 @@ Or: one variable is not random (its values were chosen), so it has no probabilit
 Orbit radius of 1	Baanstraal van 1
 Orbit radius of 2	Baanstraal van 2
 Orbits, Satellites	Banen, satellieten
+Orbits, Satellites (list)	Banen, satellieten
 Order %d: %s	Orde %d: %s
 Order %s	Orde %s
 Order about %s	Orde ongeveer %s
@@ -11758,6 +11855,7 @@ Order of each element	Orde van elk element
 Order taken: 1	Orde genomen: 1
 Order: %s	Volgorde: %s
 Orders from Rates	Orden uit snelheden
+Orders from Rates (list)	Orde bepalen
 Orders used: rate=%s	Gebruikte orden: snelheid=%s
 Ordinary Number	Gewoon getal
 Ordinary number	Gewoon getal
@@ -11856,6 +11954,7 @@ Overflow: two numbers of the same sign gave an answer of the other sign	Overflow
 Overlap's perimeter: the two minor arcs	Omtrek van de overlap: de twee kleine bogen
 Own rule a*b	Eigen regel a*b
 Oxidation State	Oxidatiegetal
+Oxidation State (list)	Oxidatiegetal
 Oxidation state of %s	Oxidatiegetal van %s
 Oxidised	Geoxideerd
 Oxidised and Reduced are the wrong way round	Geoxideerd en Gereduceerd zijn verwisseld
@@ -12036,6 +12135,7 @@ P=%s+% lost×P=%s W	P=%s+% verlies×P=%s W
 P=0.5 is the mean: no SD from it	P=0.5 is het gemiddelde: geen st.afw. daaruit
 P=Fv with F the driving force	P=Fv met F de aandrijfkracht
 PCR: Copies of DNA	PCR: kopieën van DNA
+PCR: Copies of DNA (list)	PCR: DNA-kopieën
 PDF pages can't be	pdf-pagina's zijn niet
 PDFs and pictures: only by their title	Pdf's en foto's: alleen op titel
 PDFs need converting	Pdf's moeten worden omgezet
@@ -12189,8 +12289,10 @@ People chose themselves: only some reply	Vrijwilligers: maar enkelen antwoorden
 People may not answer truthfully, or not answer	Mensen antwoorden misschien niet eerlijk, of niet
 People needed	Benodigde mensen
 Percentage Change	Procentuele verandering
+Percentage Change (list)	Verandering in %
 Percentage Error	Procentuele fout
 Percentage Points	Percentagepunten
+Percentage Points (list)	Percentagepunten
 Percentage absorbed	Percentage opgenomen
 Percentage by mass	Massapercentage
 Percentage change	Procentuele verandering
@@ -12287,6 +12389,7 @@ Picked at Random	Willekeurig trekken
 Picked at Random: Two or More	Willekeurig: twee of meer
 Picked: how many are taken	Getrokken: hoeveel u er neemt
 Picking Counters	Fiches trekken
+Pie Chart (list)	Cirkeldiagram
 Pipe shut	Leiding dicht
 Pipe shut: no such arc	Leiding dicht: geen zo'n kant
 Pipes	Leidingen
@@ -12317,7 +12420,9 @@ Planes %d and %d are parallel	De vlakken %d en %d zijn evenwijdig
 Planes: as printed, in x, Y, Z,\nletters too: Kx+Y+2Z=3	Vlakken: zoals gedrukt, in x, Y, Z,\nook met letters: Kx+Y+2Z=3
 Planet or star	Planeet of ster
 Plans, Elevations	Aanzichten
+Plans, Elevations (list)	Aanzichten
 Plate Capacitor	Vlakke condensator
+Plate Capacitor (list)	Vlakke condensator
 Plates	Platen
 Plates apart	Afstand platen
 Platters spin; an arm moves the head to the track; magnetised spots are 0s and 1s, in tracks and sectors. Large, cheap for each byte, moving parts	Platen draaien; een arm brengt de kop naar het spoor; gemagnetiseerde plekken zijn nullen en enen, in sporen en sectoren. Groot, goedkoop per byte, bewegende delen
@@ -12353,6 +12458,7 @@ Point C	Punt C
 Point C (empty: none)	Punt C (leeg: geen)
 Point C: with A and B, their\nplane, normal and triangle	Punt C: met A en B hun vlak,\nnormaal en driehoek
 Point Charges	Puntladingen
+Point Charges (list)	Puntladingen
 Point D (empty: none)	Punt D (leeg: geen)
 Point P	Punt P
 Point Q	Punt Q
@@ -12411,7 +12517,9 @@ Population	Bevolking
 Population (census	Populatie (volkstelling
 Population (census: all of it)	Populatie (volkstelling)
 Population Density	Bevolkingsdichtheid
+Population Density (list)	Bevolkingsdichth.
 Population Growth	Populatiegroei
+Population Growth (list)	Populatiegroei
 Population bivariate Normal: scatter roughly elliptical	Bivariaat normale populatie: puntenwolk ongeveer een ellips
 Population density	Bevolkingsdichtheid
 Population size	Populatiegrootte
@@ -12439,6 +12547,7 @@ Positive: heavy damping, no oscillation	Positief: sterke demping, geen trilling
 Positive: increasing	Positief: neemt toe
 Positive: orientation kept	Positief: oriëntatie blijft
 Potential Divider	Spanningsdeler
+Potential Divider (list)	Spanningsdeler
 Potential V	Potentiaal V
 Potential at end	Potentiaal eind
 Potential at start	Potentiaal begin
@@ -12457,6 +12566,7 @@ Power = driving force×speed: D = P÷v	Vermogen = aandrijfkracht×snelheid: D = 
 Power = driving force×speed: P = Dv	Vermogen = aandrijfkracht×snelheid: P = Dv
 Power = force along the motion×speed	Vermogen = kracht langs de beweging×snelheid
 Power Lines	Hoogspanningslijnen
+Power Lines (list)	Hoogspanning
 Power Mode	Energiemodus
 Power and add laws	Machts- en somregels
 Power delivered	Geleverd vermogen
@@ -12499,6 +12609,7 @@ Powers and roots stay as they are	Machten en wortels blijven zoals ze zijn
 Powers and the inverse need a square matrix	Machten en de inverse vragen een vierkante matrix
 Powers of 2\t1, 2, 4, 8, 16, 32	Machten van 2\t1, 2, 4, 8, 16, 32
 Powers of One Base	Machten met één grondtal
+Powers of One Base (list)	Machten
 Powers of t	Machten van t
 Powers of x and numbers only	Alleen machten van x en getallen
 Powers of x: mod up to 2000	Machten van x: mod tot 2000
@@ -12553,6 +12664,7 @@ Printed form	Gedrukte vorm
 Prism (tent shape)	Prisma (tentvorm)
 Prism on the triangle u, v: ①1②2③ of it = ⑥0	Prisma op driehoek u, v: ①1②2③ daarvan = ⑥0
 Prism, Cuboid	Prisma, balk
+Prism, Cuboid (list)	Prisma, balk
 Prob Sim Settings	Instellingen Kans sim
 Probabilities	Kansen
 Probabilities (table, Venn) add to 1	Kansen (tabel, Venn) zijn samen 1
@@ -12562,6 +12674,7 @@ Probabilities: the coefficients	Kansen: de coëfficiënten
 Probabilities: they must add\nup to 1	Kansen: samen moeten ze 1 zijn
 Probability	Kans
 Probability Table	Kanstabel
+Probability Table (list)	Kanstabel
 Probability for X	Kans voor X
 Probability from counts (table)	Kans uit aantallen (tabel)
 Probability of	Kans op
@@ -12585,9 +12698,11 @@ Profit on each: sold for - costs	Winst per stuk: verkoopprijs - kosten
 Profit: original is the cost price, new is the selling price	Winst: oud is de inkoopprijs, nieuw de verkoopprijs
 Programming	Programmeren
 Programming, OOP	Programmeren, objecten
+Programming, OOP (list)	Programmeren
 Projected	Afgeschoten
 Projectile	Projectiel
 Projectile Motion	Projectielbeweging
+Projectile Motion (list)	Projectielbeweging
 Projectile, Slope	Projectiel, helling
 Projectiles	Projectielen
 Proof	Bewijs
@@ -12621,6 +12736,7 @@ Proportional, increasing (K>0): dN/dT=KN	Evenredig, stijgend (K>0): dN/dT=KN
 Protected file	Beveiligd bestand
 Protected: CG100+ needs this file	Beveiligd: CG100+ heeft dit bestand nodig
 Proton NMR Table	Proton-NMR-tabel
+Proton NMR Table (list)	Proton-NMR-tabel
 Proton magnetic moment	Magnetisch moment proton
 Proton mass	Massa van het proton
 Protons	Protonen
@@ -12672,6 +12788,7 @@ Pulse	Pulseren
 Pulses in a minute	Pulsen per minuut
 Pulses or beats timed	Getimede pulsen, slagen
 Pulses: Rate, Duty	Pulsen: tempo, duty
+Pulses: Rate, Duty (list)	Pulsen
 Pure	Zuivere wisk.
 Pure water is 0; every solution is negative	Zuiver water is 0; elke oplossing is negatief
 Push	Duwen
@@ -12699,6 +12816,7 @@ Put in %s and d%s:	Vul %s en d%s in:
 Put in %s:	Vul %s in:
 Put in %s=	Vul in %s=
 Put in Order	Op volgorde zetten
+Put in Order (list)	Op volgorde zetten
 Put in the exponentials	Vul de e-machten in
 Put in the first terms	Vul de eerste termen in
 Put in the limits	Vul de grenzen in
@@ -12784,6 +12902,7 @@ QC, cold side	QC, koude kant
 QH, hot side	QH, warme kant
 Quadratic	Kwadratisch
 Quadratic Graph	Kwadratische grafiek
+Quadratic Graph (list)	Parabool
 Quadratic formula	abc-formule
 Quadratic: Vertex	Kwadratisch: top
 Quadratic: half of the second difference is the number in front of n²	Kwadratisch: de helft van het tweede verschil is het getal voor n²
@@ -12791,6 +12910,7 @@ Quadratic\t2nd differences same	Kwadratisch\t2e verschillen gelijk
 Quadrats counted: %s	Kwadranten geteld: %s
 Quadrats or fields	Kwadranten of velden
 Quadrats, Density	Kwadranten, dichtheid
+Quadrats, Density (list)	Kwadranten
 Quantity	Grootheid
 Quantity: to make largest or\nsmallest, in x and y, e.g. xy	Grootheid: zo groot of klein\nmogelijk, in x en y, bijv. xy
 Quarter circle: radius	Kwart cirkel: straal
@@ -12923,6 +13043,7 @@ Ranks of Y	Rangnummers van Y
 Rate	Snelheid
 Rate (FP and DB)	Percentage (FP en DB)
 Rate Equation	Snelheidsvergelijking
+Rate Equation (list)	Snelheidsverg.
 Rate In	Snelheid in
 Rate and time and radius: how full it is	Debiet, tijd en straal: hoe vol het is
 Rate at the higher T	Snelheid bij hogere T
@@ -12934,6 +13055,7 @@ Rate constant k	Snelheidsconstante k
 Rate each year	Rente per jaar
 Rate for each	Snelheid per stuk
 Rate from a Graph	Snelheid uit een grafiek
+Rate from a Graph (list)	Snelheid: grafiek
 Rate in	Snelheid in
 Rate in experiment %d	Snelheid in experiment %d
 Rate is d%s/d%s: type it in %s and %s	Snelheid is d%1/d%2: typ die met %3 en %4
@@ -12977,6 +13099,7 @@ Ratio of how many	Verhouding aantallen
 Ratio of the third	Verhouding van de derde
 Ratio of total prices	Verhouding totale prijzen
 Ratio on a Line	Verhouding op een lijn
+Ratio on a Line (list)	Verhouding, lijn
 Ratio r	Reden r
 Ratio's %s part	%s deel van verhouding
 Ratio, Price, Total	Verhouding, prijs, totaal
@@ -13004,6 +13127,7 @@ Reaction 2	Reactie 2
 Reaction Energy	Reactie-energie
 Reactions (or tensions) in N;\nabout to tilt: 0 at the other\nsupport	Reacties (of spankrachten) in N;\nop het punt te kantelen: 0 bij\nhet andere steunpunt
 Read a Tableau	Een tableau lezen
+Read a Tableau (list)	Een tableau lezen
 Read and write one symbol each	Lees en schrijf elk één symbool
 Read as 0.%s... For 0.0%s... type 0.0	Gelezen als 0.%s... Typ voor 0.0%s... 0.0
 Read its width at	Lees de breedte af bij
@@ -13056,6 +13180,7 @@ Rectangular: e = √2	Orthogonaal: e = √2
 Recurrence	Recursie
 Recurrence Relation	Recurrente betrekking
 Recurring Decimal	Repeterend decimaal getal
+Recurring Decimal (list)	Repeterend getal
 Recursion Settings	Instellingen Recursie
 Recursive Function	Recursieve functie
 Red shift z	Roodverschuiving z
@@ -13100,6 +13225,7 @@ Refraction	Breking
 Refraction, Critical	Breking, grenshoek
 Refractive index	Brekingsindex
 Refractory Period	Refractaire periode
+Refractory Period (list)	Refractaire tijd
 Refractory period	Refractaire periode
 Region	Gebied
 Region R	Gebied R
@@ -13111,7 +13237,9 @@ Regression can still be used: only the line of y on x, where x is the one chosen
 Regression line of x on y	Regressielijn van x op y
 Regression line of y on x	Regressielijn van y op x
 Regular Expression	Reguliere expressie
+Regular Expression (list)	Reguliere expr.
 Regular Polygon	Regelmatige veelhoek
+Regular Polygon (list)	Reg. veelhoek
 Regular payment	Vaste betaling
 Regular polygon	Regelmatige veelhoek
 Regular polygon: n triangles, each ①1②2②a×height	Regelmatige veelhoek: n driehoeken, elk ①1②2②a×hoogte
@@ -13145,6 +13273,7 @@ Rejecting H0 when it is true (p = %s)	H0 verwerpen terwijl die waar is (p = %s)
 Relative %s	Relatief %s
 Relative Atomic Mass	Relatieve atoommassa
 Relative Frequency	Relatieve frequentie
+Relative Frequency (list)	Rel. frequentie
 Relative atomic mass	Relatieve atoommassa
 Relative error	Relatieve fout
 Relative error %s = %s%	Relatieve fout %s = %s%
@@ -13174,6 +13303,7 @@ Remove %s	%s weglaten
 Remove a Value	Een waarde weglaten
 Rename it on a computer	Hernoem het op een computer
 Repeated % Change	Herhaalde % verandering
+Repeated % Change (list)	Herhaalde %
 Repeated root m	Dubbele wortel m
 Repeats allowed	Herhaling mag
 Repeats every	Herhaalt zich elke
@@ -13202,10 +13332,12 @@ Resistance: a constant force, N	Weerstand: een constante kracht, N
 Resistance: e.g. 3V or KV^2	Weerstand: bijv. 3V of KV^2
 Resistance: in N, or in V: KV,\n120+2V	Weerstand: in N, of in V: KV,\n120+2V
 Resistivity	Soortelijke weerstand
+Resistivity (list)	Soort. weerstand
 Resistor R₂	Weerstand R₂
 Resistor R₃	Weerstand R₃
 Resistor for an LED	Weerstand voor een led
 Resistors Together	Weerstanden samen
+Resistors Together (list)	Weerstanden samen
 Resize	Formaat wijzigen
 Resolution	Resolutie
 Resolution: the bits for one sample; Hz: samples a second	Resolutie: de bits voor één sample; Hz: samples per seconde
@@ -13304,6 +13436,7 @@ Root (modulus, argument)	Wortel (modulus, argument)
 Root Pattern (Vieta)	Wortelpatroon (Viète)
 Root Patterns	Wortelpatronen
 Root and Rearrange	Oplossing en omwerken
+Root and Rearrange (list)	Wortel, iteratie
 Root at %s	Wortel bij %s
 Root by Iteration	Wortel met iteratie
 Root found: %s=%s	Gevonden oplossing: %s=%s
@@ -13334,6 +13467,7 @@ Rotation about x-axis	Rotatie om de x-as
 Rotation about y-axis	Rotatie om de y-as
 Rotation about z-axis	Rotatie om de z-as
 Rotational Energy	Rotatie-energie
+Rotational Energy (list)	Rotatie-energie
 Rough ground	Ruwe grond
 Rough, not smooth	Ruw, niet glad
 Round a circle	In een kring
@@ -13351,6 +13485,7 @@ Rounded: up to \xe5\xbe%s	Afgerond: tot \xe5\xbe%s
 Rounding error: can't be stored exactly in the bits there are. Underflow: so close to 0 that 0 is stored. Overflow: too large for the bits there are	Afrondingsfout: niet precies op te slaan in die bits. Underflow: zo dicht bij 0 dat 0 wordt opgeslagen. Overflow: te groot voor die bits
 Rounding or chopping	Afronden of afkappen
 Route Inspection	Route-inspectie
+Route Inspection (list)	Route-inspectie
 Route: the next node on the way from the row's to the column's. Read again from there	Route: de volgende knoop op weg van die van de rij naar die van de kolom. Lees opnieuw vanaf daar
 Row %d	Rij %d
 Row %d total	Totaal rij %d
@@ -13497,6 +13632,7 @@ Sample total: when the question\ngives that, not the mean	Steekproeftotaal: als 
 Sample%s	Steekproef%s
 Samples and Estimates	Steekproeven, schattingen
 Samples, Estimates	Steekproeven, schatting
+Samples, Estimates (list)	Steekproeven
 Sampling	Steekproeven
 Sampling (the last row)	Steekproeven (de laatste rij)
 Sampling its cars	Auto's eruit trekken
@@ -13529,6 +13665,7 @@ Scalar: one number	Scalair: één getal
 Scale 1	Schaal 1
 Scale Bar	Schaalbalk
 Scale Drawing, Map	Schaaltekening, kaart
+Scale Drawing, Map (list)	Schaal, kaart
 Scale bar, its label	Schaalbalk, opschrift
 Scale bar, measured	Schaalbalk, gemeten
 Scale factor	Schaalfactor
@@ -13536,12 +13673,14 @@ Scale factor, %s to %s	Schaalfactor, %s naar %s
 Scale up to	Opschalen naar
 Scaled up	Opgeschaald
 Scatter Graphs	Spreidingsdiagrammen
+Scatter Graphs (list)	Spreiding (graf.)
 Screen Receiver  Link	Screen Receiver  Verbinden
 Screen Receiver is on	Screen Receiver staat aan
 Screen Receiver: connected	Screen Receiver: verbonden
 Screen Receiver: waiting	Screen Receiver: wacht
 Scroll: use the arrows	Scrollen: met de pijlen
 Search a List	In een lijst zoeken
+Search a List (list)	Zoeken in lijst
 Search my files for %s	%s zoeken in mijn bestanden
 Search my files for this	Dit zoeken in mijn bestanden
 Searched 0 to 2π: for more use From, To	Gezocht van 0 tot 2π: voor meer Van, Tot
@@ -13634,6 +13773,7 @@ Sequence: Terms in k	Rij: termen in k
 Sequence: p and q, Limit, Sum Sₙ	Rij: p en q, limiet, som Sₙ
 Sequences, f(x)	Rijen, f(x)
 Serial Dilution	Seriële verdunning
+Serial Dilution (list)	Seriële verdunning
 Serial: a bit at a time on one line; no skew or crosstalk, long distances, cheaper. Parallel: several at once on several lines, short distances	Serieel: één bit tegelijk over één lijn; geen skew of overspraak, lange afstanden, goedkoper. Parallel: meerdere tegelijk over meerdere lijnen, korte afstanden
 Serialisation: one after another. Timestamp ordering: each transaction gets a timestamp, each record keeps the times of its last read and write, and a transaction that would break the order is stopped. Commitment ordering: by dependency and time	Serialisatie: een voor een. Tijdstempelvolgorde: elke transactie krijgt een tijdstempel, elk record houdt de tijd van de laatste lees- en schrijfactie bij, en een transactie die de volgorde zou breken stopt. Commitvolgorde: op afhankelijkheid en tijd
 Series	Reeks
@@ -13674,6 +13814,7 @@ Several together: only with x,\nno powers	Meerdere samen: alleen met x,\nzonder 
 Several values	Meer waarden
 Several, in Order	Meerdere, op volgorde
 Sex-Linked Cross	X-gebonden kruising
+Sex-Linked Cross (list)	X-gebonden
 Shade above it: greater angles	Arceer erboven: grotere hoeken
 Shade below it: smaller angles	Arceer eronder: kleinere hoeken
 Shade between the	Arceer tussen de
@@ -13694,6 +13835,7 @@ Shapes and Scale	Figuren en schaal
 Shapes with x	Figuren met x
 Share %d	Aandeel %d
 Share in a Ratio	Verdelen in een verhouding
+Share in a Ratio (list)	Verdelen
 Share into boxes	Verdelen over dozen
 Share of 1=①m₂②m₁+m₂②=①%s②%s②=%s %	Deel van 1=①m₂②m₁+m₂②=①%s②%s②=%s %
 Shared side	Gedeelde zijde
@@ -13709,6 +13851,7 @@ Shear, y-axis fixed	Afschuiving, y-as vast
 Shear, y-axis fixed, (1, 0) goes to (1, %s)	Afschuiving, y-as vast, (1, 0) gaat naar (1, %s)
 Shift, in divisions	Verschuiving, in hokjes
 Shifts and Masks	Schuiven en maskers
+Shifts and Masks (list)	Schuiven, maskers
 Ship 1 and ship 2 leave the same port: both lines start at A	Schip 1 en 2 verlaten dezelfde haven: beide lijnen beginnen bij A
 Shorten one by	Eén korter maken met
 Shorter by	Korter met
@@ -13795,6 +13938,7 @@ Significant: reject H0	Significant: verwerp H0
 Signs	Tekens
 Similar	Gelijkvormig
 Similar Shapes	Gelijkvormige figuren
+Similar Shapes (list)	Gelijkvormigheid
 Similar solids: the lengths are in the same ratio	Gelijkvormige lichamen: de lengten staan in dezelfde verhouding
 Simple Harmonic	Harmonisch
 Simple Random	Enkelvoudig aselect
@@ -13807,9 +13951,11 @@ Simple, v and e	Enkelvoudig, v en e
 Simple: no loops, no two edges between the same vertices	Enkelvoudig: geen lussen, geen twee kanten tussen dezelfde knopen
 Simplest form	Eenvoudigste vorm
 Simplex Algorithm	Simplexalgoritme
+Simplex Algorithm (list)	Simplexalgoritme
 Simplified	Vereenvoudigd
 Simplified, both sides are the same: true for every %s where they have a value	Vereenvoudigd zijn beide kanten gelijk: waar voor elke %s waar ze een waarde hebben
 Simplify a Ratio	Verhouding vereenvoudigen
+Simplify a Ratio (list)	Vereenvoudigen
 Simpson's differences go down by 1÷16 each time: %s + %s÷15 = %s	De verschillen bij Simpson worden steeds door 16 gedeeld: %s + %s÷15 = %s
 Simpson's rule	Regel van Simpson
 Simpson's rule: an even number\nof strips (odd ordinates)	Regel van Simpson: een even aantal\nstroken (oneven aantal ordinaten)
@@ -14029,6 +14175,7 @@ Solve Line 1 and Line 2 together	Los Lijn 1 en Lijn 2 samen op
 Solve M×(x, y, z) = N	Los M×(x, y, z) = N op
 Solve a Question	Opgave oplossen
 Solve an Equation	Een vergelijking oplossen
+Solve an Equation (list)	Een vergelijking
 Solve an Equation factorises it	Een vergelijking oplossen ontbindt hem
 Solve dy/dx	dy/dx oplossen
 Solve each side on its own:\nkeep where both are true	Los elke kant apart op:\nneem waar beide waar zijn
@@ -14089,6 +14236,7 @@ Sorted: %s	Gesorteerd: %s
 Sorting	Sorteren
 Sound File Size	Grootte geluidsbestand
 Sound Level in dB	Geluidsniveau in dB
+Sound Level in dB (list)	Geluidsniveau, dB
 Sound, Images	Geluid, beeld
 Sound, Images, Coding	Geluid, beeld, codering
 Source's side	Kant van de bron
@@ -14096,11 +14244,13 @@ Source's side: its nodes	Kant van de bron: de knopen
 South	Zuid
 Spanning Tree	Opspannende boom
 Spearman's Rank	Spearmans rangcorrelatie
+Spearman's Rank (list)	Spearman
 Spearman's Rank Test	Toets van Spearman
 Spearman's coefficient	Coëfficiënt van Spearman
 Spearman's rank needs 5 pairs or more	Spearman vraagt 5 of meer paren
 Spearman's tables: n from 4 to 60	Spearman-tabellen: n van 4 tot 60
 Special Sequences	Bijzondere rijen
+Special Sequences (list)	Bijzondere rijen
 Specific Charge	Soortelijke lading
 Specific charge	Soortelijke lading
 Specific charge e/m	Soortelijke lading e/m
@@ -14109,6 +14259,7 @@ Specific heat capacity	Soortelijke warmte
 Specific latent heat	Soortelijke fasewarmte
 Speed	Snelheid
 Speed (Impulse)	Snelheid (impuls)
+Speed (Impulse) (list)	Snelheid (impuls)
 Speed U	Snelheid U
 Speed after	Snelheid erna
 Speed and time	Snelheid en tijd
@@ -14141,7 +14292,9 @@ Speed of B	Snelheid van B
 Speed of B after	Snelheid van B erna
 Speed of B before	Snelheid van B ervoor
 Speed of Light	Lichtsnelheid
+Speed of Light (list)	Lichtsnelheid
 Speed of Molecules	Snelheid van moleculen
+Speed of Molecules (list)	Snelheid (molec.)
 Speed of light	Lichtsnelheid
 Speed of light c	Lichtsnelheid c
 Speed of separation	Snelheid van uiteengaan
@@ -14183,6 +14336,7 @@ Speeds, densities and pressures change their unit on their own forms	Snelheden, 
 Speeds: one way is +, the other\nway -	Snelheden: de ene kant op is +, de\nandere -
 Speeds: towards the wall or C\nis +. A letter too: U	Snelheden: naar de muur of C is +.\nOok een letter: U
 Sphere, Hemisphere	Bol, halve bol
+Sphere, Hemisphere (list)	Bol, halve bol
 Sphere\tcircle; circle	Bol\tcirkel; cirkel
 Split an Instruction	Een instructie splitsen
 Split at	Splitsen bij
@@ -14233,6 +14387,7 @@ Stage divisions	Delen objectmicrometer
 Stage: arcs still to go. Bellman: a part of the best route is itself the best	Fase: kanten nog te gaan. Bellman: een deel van de beste route is zelf de beste
 Standard	Klassiek
 Standard Form	Wetenschappelijke notatie
+Standard Form (list)	Wetensch. notatie
 Standard deviation	Standaardafwijking (SD)
 Standard deviation = √Var(X) = %s	Standaardafwijking = √Var(X) = %s
 Standard deviation = √variance = √%1 = %2	Standaardafwijking = √variantie = √%1 = %2
@@ -14323,6 +14478,7 @@ Static: fixed size, memory may be wasted. Dynamic: grows on the heap, needs poin
 Stationary	Stationair
 Stationary Points	Stationaire punten
 Stationary Waves	Staande golven
+Stationary Waves (list)	Staande golven
 Stationary at	Stationair bij
 Stationary at that x: dy/dx=0	Stationair bij die x: dy/dx=0
 Stationary at that y: dy/dx=0	Stationair bij die y: dy/dx=0
@@ -14339,9 +14495,12 @@ Stationary: the points where\ndy/dx=0	Stationair: de punten waar\ndy/dx=0
 Stations that fit	Zenders die passen
 Statistical Tables	Statistiektabellen
 Statistical Tables  Formulae	Statistische tabellen  Formuleblad
+Statistical Tables (list)	Statistiektabellen
 Statistical Tests	Statistische toetsen
+Statistical Tests (list)	Toetsen
 Statistical test	Statistische toets
 Statistics Help	Hulp bij statistiek
+Statistics Help (list)	Statistiekhulp
 Statistics Settings	Instellingen Statistiek
 Statistics and Distribution	Statistiek en Verdeling
 Statistics in Words	Statistiek: teksten
@@ -14397,6 +14556,7 @@ Storage full, or the	Geheugen vol, of de
 Storage full?	Geheugen vol?
 Storage is reset by	Het geheugen wist u met
 Storage, Devices	Opslag, apparaten
+Storage, Devices (list)	Opslag, apparaten
 Store one in Statistics	Sla er een op in Statistiek
 Store one in the Vector tab	Sla er een op in het tabblad Vector
 Store {rows,columns} into Dim(	Sla {rijen,kolommen} op in Dim(
@@ -14432,6 +14592,7 @@ Strand 2: G	Streng 2: G
 Strand 2: T	Streng 2: T
 Stratified	Gestratificeerd
 Stratified Sample	Gestratif. steekproef
+Stratified Sample (list)	Gestratificeerd
 Stratified: each group has the same share of the sample as of everyone; inside a group pick at random	Gestratificeerd: elke groep heeft hetzelfde aandeel in de steekproef als in het geheel; kies binnen een groep willekeurig
 Stratified: each group sampled in proportion to its size	Gestratificeerd: elke groep naar verhouding van de omvang
 Stratified: the same groups, but each in proportion to its size, and picked at random	Gestratificeerd: dezelfde groepen, maar elk naar verhouding van de grootte, en aselect gekozen
@@ -14477,6 +14638,7 @@ Strips: how many strips (n),\none fewer than the ordinates	Stroken: hoeveel (n),
 Stroke volume	Slagvolume
 Strong	Sterk
 Strong Acid + Base	Sterk zuur + base
+Strong Acid + Base (list)	Sterk zuur + base
 Strong negative correlation	Sterke negatieve correlatie
 Strong positive correlation	Sterke positieve correlatie
 Strong: the points are close to a line	Sterk: de punten liggen dicht bij een lijn
@@ -16565,6 +16727,7 @@ Tina (3rd) gives 3/7 of hers to Andy (1st), then 12.5 % of the rest to Luke (2nd
 Title	Titel
 Titration	Titratie
 Titration Curve	Titratiecurve
+Titration Curve (list)	Titratiecurve
 Titre	Titratievolume
 Titre %d=%s-%s=%s cm³	Titratie %d=%s-%s=%s cm³
 To	Tot
@@ -16821,6 +16984,7 @@ Towards the centre: weight's part-R = mv²÷r	Naar het midden: deel van het gewi
 Towards the wall	Naar de muur
 Towards the wall is +, so B now has minus that speed	Naar de muur toe is +, dus B heeft nu min die snelheid
 Trace Tables	Traceertabellen
+Trace Tables (list)	Traceertabellen
 Trace stops on roots, turning points, intercepts, crossings and asymptotes as it passes them, and names them	Traceren stopt bij nulpunten, toppen, snijpunten met de assen, snijpunten en asymptoten, en noemt ze
 Tractable: polynomial time or better. Intractable: no polynomial time solution is known, so use a heuristic	Handelbaar: polynomiale tijd of beter. Onhandelbaar: geen oplossing in polynomiale tijd bekend, dus gebruik een heuristiek
 Trajectory	Baan
@@ -16848,6 +17012,7 @@ Trapezium\t2 pairs side by side: 180°	Trapezium\t2 paren naast elkaar: 180°
 Travelling Salesperson	Handelsreiziger
 Tree	Boom
 Tree Diagram	Boomdiagram
+Tree Diagram (list)	Boomdiagram
 Tree with n vertices	Boom met n knopen
 Tree: connected, undirected, no cycles. Rooted: one node is the root	Boom: samenhangend, ongericht, zonder cycli. Geworteld: één knoop is de wortel
 Trees	Bomen
@@ -16957,6 +17122,7 @@ Two Bearings	Twee koersen
 Two Bodies	Twee lichamen
 Two Densities, Ratios	Dichtheden, verhouding
 Two Equations	Twee vergelijkingen
+Two Equations (list)	2 vergelijkingen
 Two Events A, B	Gebeurtenissen A, B
 Two Means	Twee gemiddelden
 Two Normals Both, Assumption	Twee normale: beide, aanname
@@ -16965,12 +17131,17 @@ Two Orbits Compared	Twee banen vergeleken
 Two Pressures, Ratios	Twee drukken, verhouding
 Two Right Triangles	2 rechthoekige driehoeken
 Two Solids Joined	Twee lichamen samen
+Two Solids Joined (list)	Twee lichamen
 Two Sources: Path	Twee bronnen: weglengte
+Two Sources: Path (list)	Twee bronnen
 Two Speeds, Ratios	Twee snelheden, verhouding
+Two Speeds, Ratios (list)	Twee snelheden
 Two Stars Compared	Twee sterren vergeleken
+Two Stars Compared (list)	Twee sterren
 Two Strings	Twee touwen
 Two Uncertainties	2 onzekerheden
 Two Wires, One Bar	Twee draden, één staaf
+Two Wires, One Bar (list)	Draden en staaf
 Two abundances can be unknown, with Ar given	Twee abundanties mogen onbekend zijn, met Ar gegeven
 Two activities are called	Twee activiteiten heten
 Two angles are equal, so the triangle is isosceles	Twee hoeken zijn gelijk, dus de driehoek is gelijkbenig
@@ -17123,6 +17294,7 @@ Two's Complement	Two's complement
 Two's complement: -%s to %s	Two's complement: -%s tot %s
 Two, put back	Twee, teruggelegd
 Two-Way Table	Kruistabel
+Two-Way Table (list)	Kruistabel
 Two-Way Table, Venn	Kruistabel, Venn
 Two-part trip: And then=2nd part of the trip. Its average speed is total distance÷total time	Reis in twee delen: En dan=2e deel van de reis. De gemiddelde snelheid is totale afstand÷totale tijd
 Two-stage	Twee fasen
@@ -17513,6 +17685,7 @@ Value in base year	Waarde in het basisjaar
 Value measured	Gemeten waarde
 Value now	Waarde nu
 Value of a Cut	Waarde van een snede
+Value of a Cut (list)	Waarde van snede
 Value of an RPN	Waarde van een RPN
 Value of the cut = %s	Waarde van de snede = %s
 Value of the game: %s	Waarde van het spel: %s
@@ -17591,6 +17764,7 @@ Velocity 1 before	Snelheid 1 ervoor
 Velocity 2 after	Snelheid 2 erna
 Velocity 2 before	Snelheid 2 ervoor
 Velocity Selector	Snelheidsfilter
+Velocity Selector (list)	Snelheidsfilter
 Velocity after	Snelheid erna
 Velocity before	Snelheid ervoor
 Velocity graph: straight lines	Snelheidsgrafiek: rechte lijnen
@@ -17761,6 +17935,7 @@ Wb turns	Wb wind
 Weak	Zwak
 Weak (as ammonia)	Zwak (zoals ammoniak)
 Weak Acid: Ka, pH	Zwak zuur: Ka, pH
+Weak Acid: Ka, pH (list)	Zwak zuur: Ka, pH
 Weak negative correlation	Zwakke negatieve correlatie
 Weak positive correlation	Zwakke positieve correlatie
 Wed Thu Fri Sat Sun Mon Tue	wo do vr za zo ma di
@@ -17778,6 +17953,7 @@ Well-known port: reserved for one service, so a client knows which one to ask fo
 What %s does	Wat %s doet
 What %s means	Wat %s betekent
 What Graphs Mean	Grafieken lezen
+What Graphs Mean (list)	Grafieken lezen
 What Is ≥0	Wat is ≥0
 What P Means	Wat P betekent
 What a bond costs and what it earns	Wat een obligatie kost en opbrengt
@@ -18090,6 +18266,7 @@ Word Length	Woordlengte
 Word Length: bits in a location	Woordlengte: bits per geheugenplaats
 Words in pictures and	Woorden in foto's en
 Words to Algebra	Woorden naar algebra
+Words to Algebra (list)	Tekst naar algebra
 Work Out Again=Redo	Herberekenen
 Work W	Arbeid W
 Work against R	Arbeid tegen R
@@ -18137,8 +18314,10 @@ Worked in degrees, not radians	Gerekend in graden, niet in radialen
 Worked in radians	In radialen gerekend
 Worked in radians, not degrees	In radialen gerekend, niet in graden
 Workers and Time	Werkers en tijd
+Workers and Time (list)	Werkers en tijd
 Workers available	Werkers beschikbaar
 Workers, Histogram	Werkers, histogram
+Workers, Histogram (list)	Werkers, histogram
 Workers: a whole number	Werkers: een geheel getal
 Working	Uitwerking
 Working values	Werkwaarden
@@ -18208,6 +18387,7 @@ X, Y: the two samples, or n,\nmean and variance of each	X, Y: de twee steekproev
 X, Y: the two things measured,\neach Normal	X, Y: de twee gemeten dingen, elk\nnormaal verdeeld
 X, Y: the values, commas\nbetween, or the counts below	X, Y: de waarden, met komma's,\nof de aantallen hieronder
 X-ray Absorption	Absorptie röntgenstraling
+X-ray Absorption (list)	Röntgenstraling
 X-ray Tube	Röntgenbuis
 X: G(t) as printed, or X's\ndistribution to find it	X: G(t) zoals gedrukt, of de\nverdeling van X om die te vinden
 X: from	X: van
@@ -18263,6 +18443,7 @@ You chose multipliers: 1.2 for 20 % more	U koos factoren: 1.2 voor 20 % meer
 You divided by zero	Er is door nul gedeeld
 You move with it at	U beweegt mee met
 Young Modulus	Elasticiteitsmodulus
+Young Modulus (list)	Elasticiteitsmod.
 Young modulus	Elasticiteitsmodulus
 Young modulus, wire 1	E-modulus, draad 1
 Young modulus, wire 2	E-modulus, draad 2
@@ -18281,6 +18462,7 @@ Z%s, the larger	Z%s, de grootste
 Z%s=%s, %s % reflected	Z%s=%s, %s % teruggekaatst
 Z\talternate angles are equal	Z\tZ-hoeken zijn gelijk
 Zero Field Point	Punt zonder veld
+Zero Field Point (list)	Punt zonder veld
 Zero to a negative power	Nul tot een negatieve macht
 Zero-Sum Game	Nulsomspel
 Zoom Box: put a corner	Zoomkader: zet een hoek
@@ -19746,6 +19928,7 @@ litres=%s÷%s=%s	liter=%s÷%s=%s
 ln and log of a negative number are not real	ln en log van een negatief getal zijn niet reëel
 ln k Gradient	Helling van ln k
 ln k Graph: Data	Grafiek ln k: gegevens
+ln k Graph: Data (list)	ln k: gegevens
 ln k Graph: Gradient	Grafiek ln k: helling
 ln k against 1/T	ln k tegen 1/T
 ln k at point 1	ln k bij punt 1
@@ -20344,6 +20527,7 @@ pH at the start	pH aan het begin
 pH of Strong Acid	pH, sterk zuur
 pH of Strong Base	pH, sterke base
 pH of a Solution	pH van een oplossing
+pH of a Solution (list)	pH van oplossing
 pH of a Strong Acid	pH van een sterk zuur
 pH of a Strong Base	pH van een sterke base
 pH of another	pH van een andere
@@ -20791,7 +20975,9 @@ t, n-1 degrees of freedom	t, n-1 vrijheidsgraden
 t, pooled variance	t, gepoolde variantie
 t, u: numbers	t, u: getallen
 t-Test, Paired	t-toets, gepaard
+t-Test, Paired (list)	t-toets, gepaard
 t-Test, Unpaired	t-toets, ongepaard
+t-Test, Unpaired (list)	t-toets, ongepaard
 t-test	t-toets
 t: 0 or more	t: 0 of meer
 t: any whole number	t: elk geheel getal
@@ -21684,6 +21870,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 ×: the columns of the first must equal the rows of the second	×: de eerste moet evenveel kolommen hebben als de tweede rijen
 ÷ top and bottom by ⑥0	÷ teller en noemer door ⑥0
 ΔG Against T Graph	Grafiek van ΔG tegen T
+ΔG Against T Graph (list)	Grafiek van ΔG
 ΔG at point 1	ΔG bij punt 1
 ΔG at point 2	ΔG bij punt 2
 ΔG is above 0 at every T: never feasible	ΔG is bij elke T boven 0: kan nooit
