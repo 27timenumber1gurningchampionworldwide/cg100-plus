@@ -201,7 +201,14 @@ static char const cdata[] =
     "Josephson constant (1990)\0\0"
     "Von Klitzing constant (1990)\0\0"
     "Standard gravity\0g gravity acceleration free fall\0";
-static char const *cstr(int k) { char const *s = cdata; while(k--) s += strlen(s) + 1; return s; }
+static char const *cstr(int k)
+{
+    static int at;                          /* V103PERF: (they are asked for in a row: on from the one before, not from the first each time) */
+    static char const *s = cdata;
+    if(k < at) { at = 0; s = cdata; }
+    for(; at < k; at++) s += strlen(s) + 1;
+    return s;
+}
 char const *hs_const_name(int i) { return i >= 0 && i < HS_NCONST ? cstr(2 * i) : ""; }
 char const *hs_const_keys(int i) { return i >= 0 && i < HS_NCONST ? cstr(2 * i + 1) : ""; }
 
