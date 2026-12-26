@@ -52,7 +52,7 @@ Working	wraps	228	cas_cmd.c:2003	From the values as x grows
 Working	wraps	351	cas_cmd.c:2010	From the values close to it on both sides
 Working	wraps	186	cas_cmd.c:2037	The inverse undoes f:
 Working	wraps	232	cas_cmd.c:2037	x = f\xe5\xca(\x060) means f(x) = \x060
-Working	wraps	47	cas_cmd.c:2038 cas_trig.c:1087 cas_trig.c:1389 +2	Solve
+Working	wraps	47	cas_cmd.c:2038 cas_trig.c:1087 cas_trig.c:1389 +3	Solve
 Working	wraps	293	cas_cmd.c:2044	More than one: f's domain decides
 Working	wraps	223	cas_cmd.c:2056	No surd left in the bottom
 Working	wraps	416	cas_cmd.c:2090	f is not continuous between them: no conclusion
@@ -146,7 +146,7 @@ Working	wraps	129	cas_series.c:385	To first order:
 Working	wraps	145	cas_series.c:386	To second order:
 Working	wraps	174	cas_series.c:531	Take out the factor:
 Working	wraps	245	cas_series.c:611	\x060 (higher powers left out):
-Working	wraps	62	cas_series.c:665 x_solve.c:1282 x_solve.c:1326	Expand
+Working	wraps	62	cas_series.c:665 fits.c:649 x_solve.c:1282 +1	Expand
 Working	wraps	483	cas_series.c:694	n is not a positive whole number, so the terms never end
 Working	wraps	97	cas_series.c:695	Valid while
 Working	wraps	110	cas_series.c:813 cas_series.c:872 cas_series.c:873 +1	Coefficient:
@@ -348,7 +348,7 @@ Working	wraps	80	cas_tools.c:4611 cas_tools.c:6756 cas_tools.c:6757	Integral:
 Working	wraps	169	cas_tools.c:4613	Between the limits:
 Working	wraps	372	cas_tools.c:4620	Part counts as + and part as -: not one area
 Working	wraps	556	cas_tools.c:4622	It is minus: x goes right to left, or the curve is below the x-axis
-Working	wraps	49	cas_tools.c:4623 gt_graph.c:4441 x_ecalc.inc:890 +9	Area=
+Working	wraps	49	cas_tools.c:4623 gt_graph.c:4542 x_ecalc.inc:890 +9	Area=
 Working	wraps	72	cas_tools.c:4648	Iterate:
 Working	wraps	343	cas_tools.c:4655	g has no value here: the iteration stops
 Working	wraps	230	cas_tools.c:4673	The values settle on a root
@@ -2185,7 +2185,6 @@ help	wraps	716	x_basen.c:1384	Weights 10, 9, ..., 2; the total with the check di
 help	wraps	891	x_basen.c:1498	One more address line: twice the memory. A wider data bus: more bits moved at a time, not more memory
 help	wraps	1002	x_basen.c:1515	number base bases convert conversion decimal hexadecimal two's twos complement sign magnitude unsigned signed
 help	wraps	912	x_basen.c:1516	binary addition subtraction multiplication add subtract multiply two's twos complement carry overflow
-help	wraps	121	x_ecalc.inc:227 x_solve.c:369 x_solve.c:533	Differentiate
 help	wraps	175	x_ecalc.inc:552	Points of inflection
 help	wraps	283	x_ecalc.inc:560	Increasing, decreasing, concave
 help	wraps	218	x_ecalc.inc:624 x_solve.c:594	Tangent: y-y\xe5\xd1=m(x-x\xe5\xd1)
@@ -2197,7 +2196,6 @@ help	wraps	151	x_ecalc.inc:877	Left: line - curve
 help	wraps	160	x_ecalc.inc:881	Right: line - curve
 help	wraps	150	x_ecalc.inc:887	Area: add the two
 help	wraps	166	x_ecalc.inc:904	Use the value given
-help	wraps	85	x_ecalc.inc:942 x_ecalc.inc:1392 x_eqx.c:449 +3	Integrate
 help	wraps	168	x_ecalc.inc:961 x_eqx.c:449 x_eqx.c:2049 +1	Binomial expansion
 help	wraps	188	x_ecalc.inc:997	Cartesian: sec=1+tan
 help	wraps	168	x_ecalc.inc:1015	Cartesian equation
@@ -2719,8 +2717,10 @@ line, maths font	19 characters	147	x_formula.c:2608	Solution %d / %d
 line, maths font	19 characters	162	x_formula.c:2667 x_formula.c:4179	No sum to infinity:
 line, maths font	19 characters	99	x_formula.c:2669	it diverges
 message	wraps	234	apps.c:24	Coming in a future update.
-message	wraps	243	calc.c:3382	No working for this answer.
-message	wraps	243	calc.c:3382	solve(), diff() ... have it.
+message	wraps	181	calc.c:3415	Graph&Table is full.
+message	wraps	237	calc.c:3415	Delete a graph there first.
+message	wraps	243	calc.c:3606	No working for this answer.
+message	wraps	243	calc.c:3606	solve(), diff() ... have it.
 message	wraps	283	catalog.c:4036	Bigger IQR or range: more spread
 message	wraps	214	cudb.c:201	to look inside the files.
 message	wraps	83	cudb.c:707 textedit.c:527	Not found
@@ -2743,15 +2743,15 @@ message	wraps	250	explorer.c:378	or has letters the calculator
 message	wraps	281	explorer.c:378	lacks. Rename it on a computer.
 message	wraps	186	fin_cards.inc:273	Fill in this row first:
 message	wraps	209	gt_func.c:896	Add = and the other side
-message	wraps	74	gt_func.c:947 x_eqx.c:6259	No Graph
-message	wraps	208	gt_func.c:947 x_eqx.c:6259	Type a y= function first
-message	wraps	151	gt_func.c:1705	Cannot solve this
-message	wraps	160	gt_func.c:1705	equation exactly.
-message	wraps	228	gt_graph.c:5305	No maximum in this window
-message	wraps	226	gt_graph.c:5305	No minimum in this window
-message	wraps	146	gt_graph.c:5345	No exact working
-message	wraps	133	gt_graph.c:5345	for this point.
-message	wraps	136	gt_graph.c:5814	No points found
+message	wraps	74	gt_func.c:947 x_eqx.c:6267	No Graph
+message	wraps	208	gt_func.c:947 x_eqx.c:6267	Type a y= function first
+message	wraps	151	gt_func.c:1746	Cannot solve this
+message	wraps	160	gt_func.c:1746	equation exactly.
+message	wraps	228	gt_graph.c:5406	No maximum in this window
+message	wraps	226	gt_graph.c:5406	No minimum in this window
+message	wraps	146	gt_graph.c:5446	No exact working
+message	wraps	133	gt_graph.c:5446	for this point.
+message	wraps	136	gt_graph.c:5915	No points found
 message	wraps	241	matrix_ui.c:758	A square matrix, 2x2 to 4x4
 message	wraps	173	matrix_ui.c:809	Inverse: 2x2 or 3x3
 message	wraps	140	memory.c:349	Use the OS's own
@@ -3353,31 +3353,31 @@ row	250	129	board.c:19 board.c:23	Formulae: GCSE
 row	250	131	board.c:19 board.c:19	Formulae Sheet
 row	250	87	board.c:19 board.c:23	Must Know
 row	250	75	board.c:23 board.c:23	Exam Aid
-row	250	132	calc.c:99 equation.c:1080 equation.c:1081 +4	TOOLS: Working
-row	250	105	calc.c:659 fin_work.c:204 gt_exact.c:326 +2	Working: %s
-row	250	127	calc.c:660	Working: solve
-row	250	69	calc.c:661 cs.c:279 dm_more.c:502 +3	Working
-row	250	43	calc.c:2218 calc.c:2232	with 
-row	250	78	calc.c:2226	its value
-row	250	39	calc.c:2235 numineq.c:234 numineq.c:239 +9	 and 
-row	250	111	calc.c:2238	 from memory
-row	250	105	calc.c:2371 calc.c:2378	Tangent: %s
-row	250	190	calc.c:2431 cas_cmd.c:1184	\xe6O inside %s: radians
-row	250	86	calc.c:2568	%d digits
-row	250	308	calc.c:2689	A number here has over 2700 digits
-row	250	194	calc.c:2690	Ans is 10^100 or more
-row	250	165	calc.c:2710	The line is too long
-row	250	310	calc.c:2712	A \xa910 exponent has at most 2 digits
-row	250	115	calc.c:3339 calc.c:3489 equation.c:1381 +7	Show Working
-row	250	179	calc.c:3343 x_eqx.c:6187	Integration Methods
-row	250	99	calc.c:3343 x_eqx.c:6187	Expansions
-row	250	143	calc.c:3343 catalog.c:1367 onboard.c:180 +2	Solve a Question
-row	250	55	calc.c:3344 x_eqx.c:356 x_eqx.c:356	R Form
-row	250	85	calc.c:3344 catalog.c:1867 catalog.c:1870 +6	Show That
-row	250	131	calc.c:3344 x_eqx.c:367 x_eqx.c:6211	Complex Series
-row	250	108	calc.c:3344 home.c:533 sysapp.c:1146	CG100+ Help
-row	250	125	calc.c:3520 sci_gcse_num.inc:2510	Standard Form
-row	250	144	calc.c:3520	Ordinary Number
+row	250	132	calc.c:100 equation.c:1080 equation.c:1081 +4	TOOLS: Working
+row	250	105	calc.c:660 fin_work.c:204 gt_exact.c:326 +2	Working: %s
+row	250	127	calc.c:661	Working: solve
+row	250	69	calc.c:662 cs.c:279 dm_more.c:502 +3	Working
+row	250	43	calc.c:2219 calc.c:2233	with 
+row	250	78	calc.c:2227	its value
+row	250	39	calc.c:2236 numineq.c:234 numineq.c:239 +9	 and 
+row	250	111	calc.c:2239	 from memory
+row	250	105	calc.c:2372 calc.c:2379	Tangent: %s
+row	250	190	calc.c:2432 cas_cmd.c:1184	\xe6O inside %s: radians
+row	250	86	calc.c:2569	%d digits
+row	250	308	calc.c:2690	A number here has over 2700 digits
+row	250	194	calc.c:2691	Ans is 10^100 or more
+row	250	165	calc.c:2711	The line is too long
+row	250	310	calc.c:2713	A \xa910 exponent has at most 2 digits
+row	250	115	calc.c:3542 calc.c:3713 equation.c:1381 +8	Show Working
+row	250	179	calc.c:3546 x_eqx.c:6195	Integration Methods
+row	250	99	calc.c:3546 x_eqx.c:6195	Expansions
+row	250	143	calc.c:3546 catalog.c:1367 onboard.c:180 +2	Solve a Question
+row	250	55	calc.c:3547 fits.c:651 x_eqx.c:356 +1	R Form
+row	250	85	calc.c:3547 catalog.c:1867 catalog.c:1870 +6	Show That
+row	250	131	calc.c:3547 x_eqx.c:367 x_eqx.c:6219	Complex Series
+row	250	108	calc.c:3547 home.c:533 sysapp.c:1146	CG100+ Help
+row	250	125	calc.c:3725 fits.c:654 sci_gcse_num.inc:2510	Standard Form
+row	250	144	calc.c:3725	Ordinary Number
 row	250	161	capture.c:104	Capt\\Capt%d.bmp
 row	250	66	capture.c:114	Capt%d
 row	250	73	capture.c:115	Not Capt
@@ -6264,6 +6264,29 @@ row	250	34	fin_work.c:176	Sell
 row	250	59	fin_work.c:177	Margin
 row	250	83	fin_work.c:183 sci_gcse_num.inc:311	Each year
 row	250	55	fin_work.c:184	Year 1
+row	250	86	fits.c:649 homesearch.c:663 sci_gcse_alg.inc:3883 +1	Factorise
+row	250	77	fits.c:649	Solve = 0
+row	250	170	fits.c:650	Trig Solve: From, To
+row	250	176	fits.c:650	Complete the Square
+row	250	121	fits.c:650 x_ecalc.inc:227 x_solve.c:369 +1	Differentiate
+row	250	85	fits.c:650 x_ecalc.inc:942 x_ecalc.inc:1392 +4	Integrate
+row	250	156	fits.c:651 x_eqx.c:427 x_eqx.c:427 +2	Stationary Points
+row	250	153	fits.c:651 x_eqx.c:447 x_eqx.c:447 +2	Partial Fractions
+row	250	168	fits.c:652 x_eqx.c:337 x_eqx.c:453 +3	Binomial Expansion
+row	250	115	fits.c:652	Combine Logs
+row	250	102	fits.c:652	Rationalise
+row	250	93	fits.c:652	Solve for y
+row	250	156	fits.c:653	Centre and Radius
+row	250	121	fits.c:653	Prime Factors
+row	250	67	fits.c:653 sci_gcse_num.inc:2162	Decimal
+row	250	94	fits.c:653	Exact Form
+row	250	117	fits.c:654	Mixed Number
+row	250	90	fits.c:654	Transpose
+row	250	90	fits.c:655 fits.c:655	Magnitude
+row	250	169	fits.c:655	Standard Deviation
+row	250	70	fits.c:656	Modulus
+row	250	88	fits.c:656	Conjugate
+row	250	71	fits.c:667	StdDev_
 row	250	407	fn_cplx.c:29	r and the angle of r<theta must be real numbers
 row	250	75	fn_cplx.c:243	?r?theta
 row	250	36	fn_cplx.c:245 math2d.c:1831	`ang
@@ -6371,15 +6394,15 @@ row	250	46	geom_box.inc:396	Build
 row	250	51	geom_box.inc:397	Use it
 row	250	84	geom_box.inc:397	Next page
 row	250	91	gt_func.c:965 homesearch.c:644	Key Points
-row	250	116	gt_graph.c:4428	Crosses at x=
-row	250	187	gt_graph.c:5303	(asymptote at x = %s)
-row	250	98	gt_graph.c:5512	Drawn with 
-row	250	104	gt_graph.c:5793	Trig Window
-row	250	146	gt_graph.c:5793	Change to Radian
-row	250	195	gt_graph.c:5797	Nothing here in Degree
-row	250	153	gt_graph.c:5797	from x=%s to %s.
-row	250	129	gt_graph.c:5808	Show the graph
-row	250	197	gt_graph.c:5809	Nothing in this window
+row	250	116	gt_graph.c:4529	Crosses at x=
+row	250	187	gt_graph.c:5404	(asymptote at x = %s)
+row	250	98	gt_graph.c:5613	Drawn with 
+row	250	104	gt_graph.c:5894	Trig Window
+row	250	146	gt_graph.c:5894	Change to Radian
+row	250	195	gt_graph.c:5898	Nothing here in Degree
+row	250	153	gt_graph.c:5898	from x=%s to %s.
+row	250	129	gt_graph.c:5909	Show the graph
+row	250	197	gt_graph.c:5910	Nothing in this window
 row	250	136	gt_setup.c:188 sci_gcse_geo.inc:1819 x_eqx.c:387 +1	Transformation
 row	250	90	gt_setup.c:190 x_eqx.c:404	Composite
 row	250	94	gt_sketch.c:311	Line: x=%s
@@ -6485,7 +6508,6 @@ row	250	105	homesearch.c:662 sci_gcse_num.inc:2514	Put in Order
 row	250	170	homesearch.c:662 sci_gcse_num.inc:2518	HCF and LCM, Primes
 row	250	191	homesearch.c:662 sci_gcse_num.inc:2520	Product Rule Counting
 row	250	144	homesearch.c:663 sci_gcse_alg.inc:3881	Expand Brackets
-row	250	86	homesearch.c:663 sci_gcse_alg.inc:3883 x_ecalc.inc:1981	Factorise
 row	250	175	homesearch.c:663 sci_gcse_alg.inc:3885	Algebraic Fractions
 row	250	166	homesearch.c:664 sci_gcse_alg.inc:3887	Change the Subject
 row	250	93	homesearch.c:664 sci_gcse_alg.inc:1628 sci_gcse_alg.inc:1643 +3	Inequality
@@ -6644,8 +6666,8 @@ row	250	95	parts.c:346 sci_gcse.c:36 subject.c:43 +1	GCSE Maths
 row	250	173	parts.c:346	Geometry, Financial
 row	250	122	parts.c:346 subject.c:38	Further Maths
 row	250	119	parts.c:346 subject.c:37	A-level Maths
-row	250	64	popup.c:1221	Invalid
-row	250	34	popup.c:1221	Too 
+row	250	64	popup.c:1224	Invalid
+row	250	34	popup.c:1224	Too 
 row	250	58	powertime.c:14 powertime.c:16	2 Min.
 row	250	58	powertime.c:14 powertime.c:17	5 Min.
 row	250	70	powertime.c:14	15 Min.
@@ -10666,7 +10688,6 @@ row	250	282	sci_gcse_num.inc:2153	Type a fraction, a decimal or a %
 row	250	76	sci_gcse_num.inc:2160 sci_gcse_num.inc:2240	Fraction
 row	250	151	sci_gcse_num.inc:2161	%s%d and %d/%d
 row	250	117	sci_gcse_num.inc:2161	Mixed number
-row	250	67	sci_gcse_num.inc:2162	Decimal
 row	250	224	sci_gcse_num.inc:2165	Percentage: %s100=%s %
 row	250	162	sci_gcse_num.inc:2167 sci_gcse_num.inc:2168	Reciprocal (1 \xb9 it)
 row	250	360	sci_gcse_num.inc:2169	Reciprocal: the fraction upside down, %s
@@ -14236,17 +14257,16 @@ row	250	307	x_eqx.c:314	u: the substitution, in x,\ne.g. x+1
 row	250	72	x_eqx.c:316 x_eqx.c:316 x_eqx.c:464 +1	By Parts
 row	250	176	x_eqx.c:317	e.g. x sin x or x ln x
 row	250	458	x_eqx.c:318 x_eqx.c:466	u: the part to differentiate\n(empty: chosen for you)
-row	250	110	x_eqx.c:320 x_eqx.c:320 x_eqx.c:6177	Match a Form
+row	250	110	x_eqx.c:320 x_eqx.c:320 x_eqx.c:6185	Match a Form
 row	250	199	x_eqx.c:321	f(x): what to integrate
 row	250	169	x_eqx.c:322 x_eqx.c:1045 x_eqx.c:1051	From, To: the limits
 row	250	48	x_eqx.c:324 x_eqx.c:360 x_eqx.c:588 +1	Form:
-row	250	93	x_eqx.c:325 x_eqx.c:325 x_eqx.c:6178	Mean Value
+row	250	93	x_eqx.c:325 x_eqx.c:325 x_eqx.c:6186	Mean Value
 row	250	155	x_eqx.c:326 x_eqx.c:331 x_eqx.c:1144	f(x): the function
 row	250	188	x_eqx.c:327 x_eqx.c:332	From, To: the interval
 row	250	95	x_eqx.c:329 x_eqx.c:334	Show it is=
 row	250	487	x_eqx.c:329 x_eqx.c:334	Show it is: the answer the\nquestion gives (empty: none)
-row	250	83	x_eqx.c:330 x_eqx.c:330 x_eqx.c:6178	RMS Value
-row	250	168	x_eqx.c:337 x_eqx.c:453 x_eqx.c:453 +2	Binomial Expansion
+row	250	83	x_eqx.c:330 x_eqx.c:330 x_eqx.c:6186	RMS Value
 row	250	78	x_eqx.c:338 x_eqx.c:454 x_eqx.c:460 +1	Bracket=
 row	250	452	x_eqx.c:338	Bracket: as printed, with its\npower, e.g. (2x-3)\xe5\xc7
 row	250	61	x_eqx.c:339 x_eqx.c:452 x_eqx.c:455 +2	Terms=
@@ -14260,13 +14280,13 @@ row	250	520	x_eqx.c:343 x_eqx.c:461	In front: a bracket multiplying\nit, e.g. 3+
 row	250	76	x_eqx.c:344 x_eqx.c:344	One Term
 row	250	386	x_eqx.c:345	f(x): a bracket to a power,\ne.g. (2x+1/x)\xe5\xc3
 row	250	438	x_eqx.c:346	Power of x: the term wanted,\ne.g. 2 for the x term
-row	250	86	x_eqx.c:347 x_eqx.c:6180	Maclaurin
+row	250	86	x_eqx.c:347 x_eqx.c:6188	Maclaurin
 row	250	147	x_eqx.c:347 x_eqx.c:950	Maclaurin Series
 row	250	161	x_eqx.c:348	f(x): the function,
 row	250	194	x_eqx.c:348	e.g. sin 3x or ln(1+x)
 row	250	110	x_eqx.c:349 x_eqx.c:352 x_eqx.c:952 +2	Up to power=
 row	250	397	x_eqx.c:349	Up to power: the last power\nof x kept, 1 to 12
-row	250	167	x_eqx.c:350 x_eqx.c:350 x_eqx.c:6181	From Known Results
+row	250	167	x_eqx.c:350 x_eqx.c:350 x_eqx.c:6189	From Known Results
 row	250	502	x_eqx.c:351	f(x): built from known series,\ne.g. ln(1+2x) or 1/(1-2x)
 row	250	385	x_eqx.c:352	Up to power: the last power\nof x kept, 1 to 8
 row	250	125	x_eqx.c:353 x_eqx.c:456 x_eqx.c:953 +3	Estimate at x=
@@ -14280,7 +14300,7 @@ row	250	78	x_eqx.c:360 x_eqx.c:588 x_eqx.c:2129 +1	R sin(x-)
 row	250	80	x_eqx.c:360 x_eqx.c:588 x_eqx.c:2129 +1	R cos(x+)
 row	250	80	x_eqx.c:360 x_eqx.c:588 x_eqx.c:2129 +1	R cos(x-)
 row	250	65	x_eqx.c:363	Target:
-row	250	129	x_eqx.c:364 x_eqx.c:364 x_eqx.c:6182	Identity Check
+row	250	129	x_eqx.c:364 x_eqx.c:364 x_eqx.c:6190	Identity Check
 row	250	88	x_eqx.c:365 x_eqx.c:1020	Left side:
 row	250	97	x_eqx.c:366 x_eqx.c:1022	Right side:
 row	250	187	x_eqx.c:366	e.g. sinx+cosx and 1
@@ -14288,7 +14308,7 @@ row	250	51	x_eqx.c:368 x_eqx.c:372 x_eqx.c:375 +4	Term=
 row	250	65	x_eqx.c:369	From k=
 row	250	253	x_eqx.c:369	From k: the first k (empty: 0)
 row	250	446	x_eqx.c:370	To k: the last k, e.g. N\n(empty: it goes on for ever)
-row	250	72	x_eqx.c:371 x_eqx.c:6209	With nCr
+row	250	72	x_eqx.c:371 x_eqx.c:6217	With nCr
 row	250	171	x_eqx.c:371	Complex Series: nCr
 row	250	477	x_eqx.c:372	Term: what each nCk multiplies,\nin K and x, e.g. cos Kx
 row	250	178	x_eqx.c:373	n: k goes from 0 to n,
@@ -14323,7 +14343,6 @@ row	250	428	x_eqx.c:406	Inner, f: the one done first,\nput in place of x in g
 row	250	86	x_eqx.c:416	Accuracy:
 row	250	482	x_eqx.c:416	Accuracy: as the question asks,\ne.g. 3 s.f. or 5 d.p.
 row	250	84	x_eqx.c:416	All digits
-row	250	156	x_eqx.c:427 x_eqx.c:427 x_eqx.c:2026 +1	Stationary Points
 row	250	446	x_eqx.c:428	Curve: its equation as printed,\ne.g. x\xe5\xc3-3x-9x+5
 row	250	122	x_eqx.c:429	Goes through=
 row	250	223	x_eqx.c:430	Where dy/dx is 0, if given
@@ -14344,7 +14363,6 @@ row	250	119	x_eqx.c:442 x_eqx.c:442	Trig Equation
 row	250	423	x_eqx.c:443	Eq: the equation, in x or ,\ne.g. 2sinx-sin x-1=0
 row	250	197	x_eqx.c:444	From, To: the range the
 row	250	92	x_eqx.c:446	Show it is:
-row	250	153	x_eqx.c:447 x_eqx.c:447 x_eqx.c:2047 +1	Partial Fractions
 row	250	86	x_eqx.c:448 x_eqx.c:2048	Fraction=
 row	250	185	x_eqx.c:448 x_eqx.c:2048	Fraction: as printed,
 row	250	47	x_eqx.c:449 x_eqx.c:1131 x_eqx.c:1765 +1	Then:
@@ -18268,7 +18286,7 @@ search words	-	248	homesearch.c:133	chi association contingency
 search words	-	129	homesearch.c:134	anova analysis
 search words	-	133	homesearch.c:135 homesearch.c:136	student sample
 search words	-	171	homesearch.c:143 homesearch.c:145	confidence student
-search words	-	74	popup.c:1221	does not
+search words	-	74	popup.c:1224	does not
 search words	-	170	sci.c:2301	2nd value measured
 search words	-	111	sci_bio.c:75	per 10 years
 search words	-	103	sci_bio.c:156	amino acids

@@ -6065,6 +6065,14 @@ bool xq_trig_form(void)                 /* NOV3FIX1: from search (solve, trig, i
     return home;
 }
 
+bool xq_trig_with(expr_t const *e)      /* V210FIND: from Calculate's TOOLS: this equation, From and To still to type */
+{
+    LATE(solve);
+    for(int k = 0; k < MAXF; k++) { m2_free(fx[X_TRIG][k]); fx[X_TRIG][k] = NULL; }
+    fx[X_TRIG][0] = m2_copy(e, NULL, 0);
+    return xq_trig_form();
+}
+
 /* V1SOLVE: Solve a Question. Its type picked by the question's words (catalog_solve_pick), then its setup;
    BACK from the setup goes back to the types. A new type starts with its fields empty. True: HOME */
 #ifdef M2_HOST

@@ -39,6 +39,7 @@ bool xq_dist_tool(int k, double p, void (*behind)(void));
 bool xq_calc(int tool, expr_t **paste, void (*behind)(void));
 bool xq_calc_form(int tool, int item, expr_t **paste);
 bool xq_area_form(void);                /* NOV3FIX3: Equation > Area (search: area, shaded, region, enclosed) */
+bool xq_trig_with(struct expr const *e);     /* V210FIND: the same with its equation in it */
 bool xq_trig_form(void);                /* NOV3FIX1: Equation > Trig Solve (search: solve, trig, interval, sin ...) */
 bool xq_lines_form(void);               /* NOV2FIX3: Equation > Lines and Points (search: closest, midpoint ...) */
 bool xq_num_form(int r);                /* NOV0FIX2: Sign Change, Newton-Raphson, Fixed-Point, Trapezium (search by topic) */     /* PFIX4: one form, no popup (search by topic) */

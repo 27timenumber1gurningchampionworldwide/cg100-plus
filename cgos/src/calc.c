@@ -44,6 +44,7 @@
 #include "fn_prep.h"
 #include "help.h"
 #include "x_eqx.h"
+#include "fits.h"
 #include "working.h"
 #include "art.h"          /* OPT1: the shared pictures (art.c) */
 #include <ctype.h>
@@ -1214,7 +1215,7 @@ static void error_popup(char const *msg)
    first row while another row is lit (measured, OS 02.20) */
 static void rule_above(int i, int y, bool s)
 {
-    if(i == 0 && !s)
+    if(i == 0 && !s && !popup_lead)
         for(int x = 32; x <= 344; x += 2) gint_vram[DWIDTH * (OS_Y + y - 4) + OS_X + x] = OS_BLACK;
 }
 
@@ -3233,6 +3234,208 @@ static int list_letter(int k)       /* the row of the letter typed: 0-25, 26 Ans
     return i;
 }
 
+/* FORMAT (Toggle): exact <-> decimal */
+static void format_toggle(entry_t *h)
+{
+    if(h->symbolic) {
+        if(h->exact) {
+            m2_free(h->res);
+            h->res = h->exact;
+            h->exact = NULL;
+            h->decimal = false;
+            h->area_alt = false;            /* PFIX3 */
+        }
+        else {
+            expr_t *d = m2_new(NULL, 0, false);
+            if(d && cas_here() && cas_expr_decimal(h->res, d)) { h->exact = h->res; h->res = d; h->decimal = true; h->rscroll = 0; }
+            else if(d) m2_free(d);          /* (no number in it to turn) */
+            h->area_alt = true;             /* PFIX3: the area's decimals too */
+        }
+        return;
+    }
+    if(h->big) { big_format(h); return; }
+    if(h->exact) {                          /* Exact ln and e: exact <-> decimal */
+        h->decimal = !h->decimal;
+        h->area_alt = h->decimal;           /* EX1: the area line's decimals with the answer's (PFIX3) */
+        if(h->decimal) ev_show(h->val, 2, h->res);
+        else { m2_free(h->res); h->res = m2_copy(h->exact, NULL, 0); }
+        return;
+    }
+    h->decimal = !h->decimal;
+    h->eng = false;
+    h->area_alt = !h->area_alt;             /* PFIX3: the area's row follows */
+    ev_show(h->val, h->decimal ? 2 : 1, h->res);
+}
+
+//--- V210FIND: TOOLS' first rows: what fits the line typed, or the answer (fits.c) ----------
+
+/* The line lit, the one typed in or, with nothing typed, the last answer. *h: the answer it is, or NULL */
+static expr_t *fit_subject(entry_t **h)
+{
+    *h = NULL;
+    if(edit >= 0) return hist[edit].expr;
+    if(sel >= 0 && sel < 2 * nhist) { if(sel & 1) *h = &hist[sel / 2]; return sel & 1 ? hist[sel / 2].res : hist[sel / 2].expr; }
+    if(!m2_empty(line) || !nhist) return line;
+    *h = &hist[nhist - 1];
+    return (*h)->res;
+}
+
+bool gt_draw_these(expr_t *const *e, int n, int type, int rel, double const *shape);     /* gt_func.c */
+void gt_close_brackets(expr_t *e);
+enum { GT_Y_ROW = 0, GT_EQ_ROW = 4 };           /* (gt.h's types; its names are Statistics' and Calculate's too) */
+static void fit_add(fits_t *f, int fit) { if(f->n < FITS_MAX) f->fit[f->n++] = (uint8_t)fit; }
+
+static bool not_decimal(expr_t const *e)        /* a fraction, a root, pi or a log in it: it has a decimal to show */
+{
+    for(int i = 0; i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        if(it->kind == IT_FRAC || it->kind == IT_SQRT || it->kind == IT_NROOT || it->kind == IT_LOGB) return true;
+        if(it->kind == IT_CHAR && (it->code == 0xE64F || it->code == TOK_LN || it->code == TOK_LOG)) return true;
+    }
+    return false;
+}
+
+static void fit_answer(entry_t const *h, fits_t *f)
+{
+    fits_t a = { .rel = -1 };
+    bool const set = h->res->n && h->res->it[0].kind == IT_CHAR && h->res->it[0].code == '{';
+    memset(f, 0, sizeof *f);
+    f->rel = -1;
+    if(h->nwork) fit_add(f, FIT_WORK);
+    if(h->big) return;
+    if(h->symbolic) {                       /* (x = 2 or 3 is no list to take the mean of) */
+        if(!set) fits_find(h->res, &a);
+        if(!a.n && (h->exact || not_decimal(h->res))) fit_add(f, h->exact ? FIT_EXACT : FIT_DECIMAL);
+    }
+    else if(h->val.kind) fits_find(h->res, &a);
+    else if(h->val.im != 0) { fit_add(f, FIT_MOD); fit_add(f, FIT_ARG); fit_add(f, FIT_CONJ); f->b = (int16_t)h->res->n; }
+    else {
+        double const v = h->val.d, m = fabs(v);
+        if(fits_composite(v)) fit_add(f, FIT_PRIME);
+        else if(h->exact ? !h->decimal : not_decimal(h->res)) {
+            fit_add(f, FIT_DECIMAL);
+            if(!h->exact && !h->mixed && h->res->n && h->res->it[0].kind == IT_FRAC && h->res->n == 1 && h->val.exact && h->val.n == 1 && h->val.t[0].s == 1 && !h->val.t[0].pi && m > 1)
+                fit_add(f, FIT_MIXED);
+        }
+        else if(h->exact) fit_add(f, FIT_EXACT);
+        else if(m != 0 && v != floor(v)) {
+            expr_t *x = m2_new(NULL, 0, false);
+            if(x) { ev_show(h->val, 1, x); if(not_decimal(x)) fit_add(f, FIT_EXACT); m2_free(x); }
+        }
+        if((m >= 1e5 && m < 1e10) || (m > 0 && m < 1e-2)) fit_add(f, FIT_STANDARD);
+    }
+    if(a.n) { memcpy(f->view, a.view, sizeof f->view); f->a = a.a; f->b = a.b; f->rel = a.rel; f->letter = a.letter; }
+    for(int i = 0; i < a.n; i++) {
+        if(f->n == FITS_MAX - 1 && a.fit[a.n - 1] == FIT_DRAW) { fit_add(f, FIT_DRAW); break; }     /* (Draw stays the last one) */
+        fit_add(f, a.fit[i]);
+    }
+}
+
+/* the heading: what the rows are about, on one line */
+static void fit_heading(expr_t const *e, char *t, int size)
+{
+    m2_to_label(e, t, size);
+    if(os_text_raw_width(OSF_MENU, t) <= 280) return;
+    int n = 0;
+    while(t[n]) {
+        int step = (uint8_t)t[n] == 0xE5 || (uint8_t)t[n] == 0xE6 || (uint8_t)t[n] == 0xE7 || (uint8_t)t[n] == 0x7F || (uint8_t)t[n] == 0xF7 || (uint8_t)t[n] == 0xF9 ? 2 : 1;
+        char was[4];
+        if(n + step + 3 > size) break;
+        memcpy(was, t + n + step, 3);
+        strcpy(t + n + step, "\xe5\x94");
+        bool fits = os_text_raw_width(OSF_MENU, t) <= 280;
+        if(!fits) { strcpy(t + n, "\xe5\x94"); return; }
+        memcpy(t + n + step, was, 3);
+        n += step;
+    }
+}
+
+/* e's letter as x, for a graph */
+static void fit_as_x(expr_t *e, char letter)
+{
+    for(int i = 0; i < e->n; i++) {
+        item_t *it = &e->it[i];
+        if(it->kind == IT_CHAR && it->code == (letter == '@' ? 0xE647 : (uint8_t)letter)) it->code = 0x90;
+        expr_t *const part[4] = { it->a, it->b, it->c, it->d };
+        for(int k = 0; k < 4; k++) if(part[k]) fit_as_x(part[k], letter);
+    }
+}
+
+/* nl is worked out as if it had been typed. What was in the line is there again after it: after an error, or if it was another line's row */
+static void fit_execute(expr_t *nl, bool typed)
+{
+    expr_t *was = line;
+    sel = -1;
+    if(edit >= 0) leave_edit();
+    line = nl;
+    cur = (cursor_t){ line, line->n };
+    execute();
+    bool const failed = line == nl;
+    if(failed || !typed) {
+        if(!m2_empty(was) || failed) { m2_free(line); line = was; }
+        else m2_free(was);
+    }
+    else m2_free(was);
+    cur = (cursor_t){ line, line->n };
+    hscroll = 0;
+}
+
+/* Row fit for e (h: it is this answer). True: HOME */
+static bool fit_run(int fit, fits_t const *f, expr_t const *e, entry_t *h)
+{
+    bool const typed = e == line;
+    if(fit == FIT_WORK) { show_working(h); return false; }
+    if(fit == FIT_PRIME || fit == FIT_DECIMAL || fit == FIT_EXACT || fit == FIT_MIXED || fit == FIT_STANDARD) {
+        if(!h) {                            /* a number typed: its answer first */
+            int const n = nhist;
+            entry_t const *last = nhist ? &hist[nhist - 1] : NULL;
+            expr_t const *lr = last ? last->res : NULL;
+            fit_execute(m2_copy(e, NULL, 0), typed);
+            if(!nhist || (nhist == n && hist[nhist - 1].res == lr)) return false;       /* an error */
+            h = &hist[nhist - 1];
+        }
+        if(fit == FIT_PRIME) { int const lit = sel; sel = 2 * (int)(h - hist) + 1; hist_prime_factor(); sel = lit; }
+        else if(fit == FIT_STANDARD) gcse_form(h->val.d, false, h->res);
+        else if(fit == FIT_MIXED) { h->mixed = true; h->decimal = false; ev_show(h->val, 3, h->res); }
+        else if(h->symbolic || h->exact || h->decimal != (fit == FIT_DECIMAL)) format_toggle(h);
+        return false;
+    }
+    if(fit == FIT_DRAW) {
+        expr_t *row[2] = { NULL, NULL };
+        int n = 1, type = GT_Y_ROW, rel = 0;
+        bool const y = f->letter == 'x' && f->rel >= 0 && ((f->a == 0 && f->b == f->rel) || f->a == f->rel + 1);
+        if(f->rel < 0 || y) row[0] = m2_copy_range(e, f->a, f->b);
+        else if(f->fit[0] != FIT_SOLVE) { row[0] = m2_copy(e, NULL, 0); type = GT_EQ_ROW; }       /* x and y mixed */
+        else if(f->b == f->rel) row[0] = m2_copy_range(e, 0, f->rel);                         /* T²-4 = 0 */
+        else { row[0] = m2_copy_range(e, 0, f->rel); row[1] = m2_copy_range(e, f->rel + 1, e->n); n = 2; }
+        if(y && f->a) { int const c = e->it[f->rel].code; rel = c == '>' ? 1 : c == '<' ? 2 : c == 0x12 ? 3 : c == 0x10 ? 4 : 0; }
+        for(int i = 0; i < n; i++) if(row[i] && type == GT_Y_ROW && f->letter != 'x') fit_as_x(row[i], f->letter);
+        bool ok = row[0] && (n < 2 || row[1]) && gt_draw_these(row, n, type, rel, f->view);
+        for(int i = 0; i < n; i++) if(row[i]) m2_free(row[i]);
+        if(!ok) { popup_message("Graph&Table is full.", "Delete a graph there first.", draw_behind); return false; }
+        hist_save();
+        int const app = os_cur_app, r = home_open_app(4);          /* Graph&Table (apps.c) */
+        os_cur_app = app;
+        vars_app_hook(hist_save);
+        return r == HS_HOME;
+    }
+    bool const whole = fit == FIT_SOLVE || fit == FIT_TRIG;         /* the equation, not the side that is a function */
+    expr_t *x = m2_copy_range(e, whole ? 0 : f->a, whole ? e->n : f->b), *nl = m2_new(NULL, 0, false);
+    if(!x || !nl) { m2_free(x); m2_free(nl); return false; }
+    gt_close_brackets(x);
+    if(fit == FIT_TRIG) { m2_free(nl); bool const home = xq_trig_with(x); m2_free(x); return home; }
+    cursor_t c = { nl, 0 };
+    if(fits_command(fit)) catalog_insert_name(&c, fits_command(fit));
+    if(fit == FIT_SOLVE && f->letter == '@') catalog_insert_name(&c, "solve()");        /* (EXE alone solves for x and A to Z) */
+    m2_insert_expr(&c, x);
+    if(fit == FIT_SOLVE0) m2_insert_string(&c, "=0");
+    if(fit == FIT_SOLVEY) m2_insert_string(&c, ",Y");
+    m2_free(x);
+    gt_close_brackets(nl);
+    fit_execute(nl, typed);
+    return false;
+}
+
 os_next_t calc_run(void)
 {
     if(!line) {
@@ -3343,13 +3546,34 @@ os_next_t calc_run(void)
                 { "Integration Methods", NULL, 0 }, { "Expansions", NULL, 0 }, { "Solve a Question", NULL, 0 },
                 { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 } };
             /* HOMES4: Complex Series in a+bi only; c is the item's index in items[] */
-            popitem_t it[12];
-            int n = 0, id[12];
+            popitem_t it[12 + FITS_MAX];
+            int n = 0, id[12 + FITS_MAX];
+            /* V210FIND: under a heading of their own, before the usual rows, what fits the line or the answer */
+            fits_t fits = { 0 };
+            entry_t *fh = NULL;
+            expr_t *fe = NULL;
+            char fhead[160];
+            if(os_extras) {
+                fe = fit_subject(&fh);
+                if(fh) fit_answer(fh, &fits); else fits_find(fe, &fits);
+                if(fits.n) {
+                    fit_heading(fe, fhead, sizeof fhead);
+                    for(int i = 0; i < fits.n; i++) { id[n] = 100 + i; it[n++] = (popitem_t){ fits_name(fits.fit[i]), NULL, 0 }; }
+                }
+            }
+            int const lead = n;
             for(int i = 0; i < 12 && os_extras; i++) if(i != 10 || ev_complex == 1) { id[n] = i; it[n++] = items[i]; }
             /* NOV1FIX1: the answer the grey row "TOOLS: Working" is under: the list opens on Show Working */
             int at = os_extras && nhist > 0 && hist[menu_entry()].nwork > 0 ? 4 : 0;
-            int c = os_extras ? calc_popup_at("Tools", it, n, at) : calc_popup("Tools", items, 4);
+            popup_lead = lead;
+            popup_head = fhead;
+            int c = os_extras ? calc_popup_at("Tools", it, n, lead ? 0 : at) : calc_popup("Tools", items, 4);
+            popup_lead = 0;
             if(c >= 0 && os_extras) c = id[c];
+            if(c >= 100) {
+                if(fit_run(fits.fit[c - 100], &fits, fe, fh)) { mod = MOD_NONE; hist_save(); return GO_HOME; }
+                continue;
+            }
             if(c == 11 && os_extras) { help_run(); continue; }
             if(c == 7 && os_extras) {
                 if(xq_solve(draw_behind)) { mod = MOD_NONE; hist_save(); return GO_HOME; }
@@ -3491,29 +3715,10 @@ os_next_t calc_run(void)
                     if(f == 1) { show_working(h); continue; }
                     if(f != 0) continue;
                 }
-                if(h->exact) {
-                    m2_free(h->res);
-                    h->res = h->exact;
-                    h->exact = NULL;
-                    h->decimal = false;
-                    h->area_alt = false;            /* PFIX3 */
-                }
-                else {
-                    expr_t *d = m2_new(NULL, 0, false);
-                    if(d && cas_here() && cas_expr_decimal(h->res, d)) { h->exact = h->res; h->res = d; h->decimal = true; h->rscroll = 0; }
-                    else if(d) m2_free(d);          /* (no number in it to turn) */
-                    h->area_alt = true;             /* PFIX3: the area's decimals too */
-                }
+                format_toggle(h);
                 continue;
             }
-            if(h->big) { big_format(h); continue; }
-            if(h->exact) {                         /* Exact ln and e: exact <-> decimal */
-                h->decimal = !h->decimal;
-                h->area_alt = h->decimal;           /* EX1: the area line's decimals with the answer's (PFIX3) */
-                if(h->decimal) ev_show(h->val, 2, h->res);
-                else { m2_free(h->res); h->res = m2_copy(h->exact, NULL, 0); }
-                continue;
-            }
+            if(h->big || h->exact) { format_toggle(h); continue; }
             if(fmt_menu) {
                 static popitem_t const fm[7] = { { "\x02" "0", NULL, 0 }, { "\x02" "1", NULL, 0 },
                     { "Sexagesimal", NULL, 0 }, { "ENG Notation", NULL, 0 }, { "Reverse ENG Notation", NULL, 0 },
@@ -3527,10 +3732,7 @@ os_next_t calc_run(void)
                 if(f >= 2) ev_show(h->val, f + 2, h->res);
                 continue;
             }
-            h->decimal = !h->decimal;
-            h->eng = false;
-            h->area_alt = !h->area_alt;             /* PFIX3: the area's row follows */
-            ev_show(h->val, h->decimal ? 2 : 1, h->res);
+            format_toggle(h);
             continue;
         }
         if(k == K_UP) {

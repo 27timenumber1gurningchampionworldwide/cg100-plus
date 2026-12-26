@@ -288,6 +288,8 @@ int popup_exit_also;
 bool popup_ask_letters;
 bool (*popup_ask_off)(void);
 bool popup_art_rule;            /* V110FILES: popup_art draws only a rule (Large Text: os.h) */
+int popup_lead;                 /* V210FIND: os.h */
+char const *popup_head;
 
 static uint32_t const toggle_off_bits[17] = { 0x07fffe00, 0x1c000380, 0x300000c0, 0x63e00060,
     0x47f00020, 0xcff80030, 0x9ffc0010, 0x9ffc0010, 0x9ffc0010, 0x9ffc0010, 0x9ffc0010,
@@ -475,6 +477,7 @@ static void draw_rows(char const *title, popitem_t const *items, int n, int sel,
                 if((chevron_bits[r] >> (7 - b)) & 1) px(x + w1 + 7 + b, 49 + r, OS_BLACK);
         os_text(OS_X + x + w1 + 20, OS_Y + 45, OSF_MENU, OS_BLACK, gt + 3);
     }
+    else if(sel < popup_lead) os_text_raw(OS_X + 191 - os_text_raw_width(OSF_MENU, popup_head) / 2, OS_Y + 45, OSF_MENU, 0x001f, popup_head);
     else if(popup_title_left && popup_title_more) {
         os_text(OS_X + 43, OS_Y + 45, OSF_MENU, 0x001f, title);
         os_text(OS_X + 45 + os_text_width(OSF_MENU, title), OS_Y + 45, OSF_MENU, OS_BLACK, popup_title_more);
@@ -511,7 +514,7 @@ list:;
             for(int x = 31; x <= POP_BAR_END; x++) px(x, y + 21, OS_WHITE);
             if((it->flags & POP_PILL) ? i < n - 1
                : (i + 1 != sel || (items[sel].flags & POP_PILL)) && k < POP_ROWS - 1 && !(popup_fit && i == n - 1))
-                for(int x = 32; x <= rule_end; x += 2) px(x, y + 21, OS_BLACK);
+                for(int x = 32; x <= rule_end; x += popup_lead && i == popup_lead - 1 ? 1 : 2) px(x, y + 21, OS_BLACK);
             continue;
         }
         if(rows != ROWS_ALL) {
@@ -535,7 +538,7 @@ list:;
             popup_row(y, true, false, false);
         }
         else if((i + 1 != sel || (items[sel].flags & POP_PILL)) && k < POP_ROWS - 1 && !(popup_fit && i == n - 1)) {
-            for(int x = 32; x <= rule_end; x += 2)
+            for(int x = 32; x <= rule_end; x += popup_lead && i == popup_lead - 1 ? 1 : 2)
                 px(x, y + 21, OS_BLACK);
         }
         /* a list that scrolls also has the line above its first row */
@@ -545,7 +548,7 @@ list:;
         /* (measured: a toggle's row is not indented for the check column) */
         int bx = popup_whole_frame && (it->flags & (POP_TOGGLE_ON | POP_TOGGLE_OFF)) ? popup_num_dx() : dx;
         if(items[sel].flags & POP_VALUE) badge_grey(BADGE_X + bx, y - 2, i, s);
-        else if(!popup_key) badge(BADGE_X + bx, y - 2, i, s);
+        else if(!popup_key && i >= popup_lead) badge(BADGE_X + bx, y - 2, i - popup_lead, s);
         if(it->flags & POP_CHECK)
             for(int r = 0; r < 7; r++)
                 for(int b = 0; b < 10; b++)
@@ -757,7 +760,7 @@ int popup_list_top(char const *title, popitem_t const *items, int n, int sel, in
     int menu = menu_key(title);
     if(popup_closing && (popup_closing == K_AC || menu == popup_closing) && closed++ < 8) { popup_exit_key = K_AC; return -1; }
     closed = 0;
-    int top = *at, was = ROWS_ALL, was_top = 0;
+    int top = *at, was = ROWS_ALL, was_top = 0, was_sel = 0;
     if(sel < 0 || sel >= n) sel = 0;
     if(n == 0) sel = -1;
     if(top < 0 || top > n - POP_ROWS) top = n > POP_ROWS ? n - POP_ROWS : 0;
@@ -779,12 +782,12 @@ int popup_list_top(char const *title, popitem_t const *items, int n, int sel, in
         }
         if(was >= 0 && (top != was_top || ((items[sel].flags ^ items[was].flags) & POP_VALUE))) was = ROWS_LIST;
         /* (art that draws outside its own row: the whole panel again, not the screen behind) */
-        if(popup_art_whole && was != ROWS_ALL) { was = ROWS_ALL; popup_keep_under = true; }
+        if((popup_art_whole || (was != ROWS_ALL && (was_sel < popup_lead) != (sel < popup_lead))) && was != ROWS_ALL) { was = ROWS_ALL; popup_keep_under = true; }     /* (V210FIND: the title changes) */
         if(!behind && drawn) popup_keep_under = true;       /* V200DIM: (over what is on the screen: that is dimmed already) */
         draw_rows(title, items, n, sel, top, behind, OS_SLOW ? ROWS_ALL : was);
         popup_keep_under = false;
         drawn = true;
-        was = sel; was_top = top;
+        was = was_sel = sel; was_top = top;
         int k = key_wait();
         after_mod = mod_was;
         mod_was = k == K_ALPHA && mod_was != 2 ? 2 : k == K_SHIFT && mod_was != 1 ? 1 : 0;
@@ -813,8 +816,8 @@ int popup_list_top(char const *title, popitem_t const *items, int n, int sel, in
                 if(i & POP_TOP) top = sel > n - POP_ROWS ? n > POP_ROWS ? n - POP_ROWS : 0 : sel;
             }
         }
-        else for(int i = 0; i < n && i < (os_extras ? PICKS : BADGES); i++)
-            if(k == pick_key(i) && (!after_mod || (after_mod == 2 && i >= 10))) { keypad_mod_clear(); sel = i; goto done; }
+        else for(int i = 0; i < n - popup_lead && i < (os_extras ? PICKS : BADGES); i++)
+            if(k == pick_key(i) && (!after_mod || (after_mod == 2 && i >= 10))) { keypad_mod_clear(); sel = i + popup_lead; goto done; }
         if(popup_exit_also && k == popup_exit_also) { sel = -1; popup_exit_key = k; break; }
         /* V110AUDITGRAPH: AC in a list with another title closes the ones it came from too */
         if((menu && k == menu) || k == K_AC) { popup_closing = k; sel = -1; popup_exit_key = k; break; }
