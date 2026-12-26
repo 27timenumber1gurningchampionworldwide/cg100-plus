@@ -46,6 +46,7 @@ search) and `GLOSSARY.md` (one word per idea and language: keep to it). `tools/l
 A new English text needs a line in each of the five files, or in `same.txt`: `tools/langpack.py --check` lists what is missing, and
 `tests/v200langtest.py` fails until it is there. Until then it shows in English.
 - Write whole sentences with `%s` and `%d` in them, not pieces: "The %s is %s" can be put in another order, "The " + word + " is " can't.
+- Casio's table is asked first. Where its word means something else on CG100+'s own screens ("Period" is a full stop there), add the word to `our_sense()` in lang.c and a line `Period (ours)`.
 - A name in a subject's list has 18 letters of room. Where a translation is longer, add a line `Name (list)` with a short form.
 - `LANG_RAW("x")` around a text that is the same in every language; `os_text_raw()` draws without looking anything up.
 - Never split a translated text at `'\n'` or `'\t'` with `strchr()`: Casio's é is E6 0A and its è E6 09. `lang_break()` finds a real line end.

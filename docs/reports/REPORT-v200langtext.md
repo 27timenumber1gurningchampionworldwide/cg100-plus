@@ -1,10 +1,10 @@
 # v200langtext: CG100+'s own text in five languages
 
 - **Nothing here has run on a real calculator.** Simulator, calculator build, and that build in the emulator with CASIO's OS 02.20.
-- CG100+'s own words are now in French, Spanish, Portuguese (Portugal), Italian and Dutch: about 19,500 texts and 2,560 patterns with numbers in them, for each language.
+- CG100+'s own words are now in French, Spanish, Portuguese (Portugal), Italian and Dutch: about 19,600 texts and 2,560 patterns with numbers in them, for each language.
 - English is pixel for pixel as before: 1,286 routes through all the apps, 0 pixels different.
 - **No native speaker has read this.** The 30 least certain lines of each language are at the end, for the Discord.
-- The words are a file per language, 612 to 635 KB. A person needs one, their own. The core grew by 5 KB.
+- The words are a file per language, 614 to 636 KB. A person needs one, their own. The core grew by 12 KB.
 - **The installer must send that file.** Without it CG100+ says which one is missing and stays in English beside CASIO's own words.
 
 ![](../shots/v200langtext/home.png)
@@ -40,7 +40,7 @@ HOME and the welcome tour. In all pictures: Français, Español, Português, Ita
 
 | Point | Settled by |
 |---|---|
-| Every word Casio has (menus, tests, "Hypothesetest", "Tentativas", "Écart-type") | the tables in OS 02.20. They are asked first when a text is drawn, so Casio's word always wins |
+| Every word Casio has (menus, tests, "Hypothesetest", "Tentativas", "Écart-type") | the tables in OS 02.20. They are asked first when a text is drawn. Twelve words are the exception, see below |
 | "Intsect" in Ineq Region Type | OS 02.20 in the emulator, all six languages |
 | Spanish: "desviación típica" and "test", not the manual's "desviación estándar" and "prueba" | the OS over the manual |
 | French: "graphe", not the manual's "graphique" | the OS over the manual |
@@ -50,7 +50,9 @@ HOME and the welcome tour. In all pictures: Français, Español, Português, Ita
 | Mechanics, sciences, computing, exam words Casio does not have | nobody but me: usual school wording from my own knowledge |
 
 - I read the manuals late, after the translation, to check the glossary. About 100 Spanish lines said "prueba" for a hypothesis test and were changed to "test"; the word for a binomial's trials was changed in Spanish and Portuguese.
-- One exception to "Casio wins": the OS calls the slope of a regression "Inclinação" in Portuguese. For a line's gradient we say "declive", as schools in Portugal do.
+- **Casio's word in the wrong sense.** Its table has "Weight" as an atomic mass, "Period" as a full stop and "Frequency" as a count in statistics. In Physics that gave "Masse", "Punto" and "Effectifs".
+  In the sciences, Computer Science and the formula forms, twelve such words are now our own: Weight, Period, Frequency, Range, Side, Perimeter, Broken, High, Order, Argument, Equation, Input. Graph's tool Range is "Range of f" in the languages.
+- The other exception to "Casio wins": the OS calls the slope of a regression "Inclinação" in Portuguese. For a line's gradient we say "declive", as schools in Portugal do.
 
 ## 2. Does it fit?
 
@@ -62,11 +64,18 @@ HOME and the welcome tour. In all pictures: Français, Español, Português, Ita
 ![](../shots/v200langtext/oled.png)
 ![](../shots/v200langtext/tour.png)
 
-**Checked:** the new suite `v200langtexttest` (116 checks) goes through every form, search row, list name, tour row and row of System > CG100+ for both boards, and through every third route of crashhunt's (half of them in Full Screen) in all five languages. It fails on text that
+**Checked:** the new suite `v200langtexttest` (141 checks) goes through every form, search row, list name, tour row, part of Help and row of System > CG100+ for both boards, and through every third route of crashhunt's (half of them in Full Screen) in all five languages. It fails on text that
 is cut or over other text, a missing character, or an English line. Before the end I also ran the overlap check over all the routes, in the normal frame and in Full Screen: only long pages that go on below the edge, as in English.
 Themes change colours, not places, so OLED was looked at in pictures and not measured.
 
-Four faults were found by eye after all tests were green, and have a check now: tour rows past the right edge, the lost è, "Repetición de teclas" touching its switch, and HOME's Question cell, whose name was part of its picture.
+Faults found late, by eye or by the older suites, each with a check now:
+
+- Tour rows past the right edge, the lost è, "Repetición de teclas" touching its switch, and HOME's Question cell, whose name was part of its picture.
+- The empty search's line was wider than its box in Spanish and Portuguese and left pixels behind.
+- Eight names in Solve a Question's list were cut, and "Venn Diagram" and its version with three sets had the same name in three languages.
+- The tour's big button covered the word beside it in four languages.
+- The words in a science Working's symbols, such as c(stock), were in English: about 80 of them.
+- About 25 lines were in English or half in English ("Mean: a nombre"). The check had missed them because the parts were known.
 
 ## 3. Speed
 
@@ -79,6 +88,11 @@ Four faults were found by eye after all tests were green, and have a check now: 
 | Help opens | 140 ms | 240 ms |
 | A letter in the search | 60 to 100 ms | 100 to 180 ms |
 | Tools, Solve a Question, a key in a form | | as English |
+
+CG100+ Help is a setting now, off at first, and opens as a list; the times are from before that, when it opened as one page.
+
+The first time rows come into a list in a language, their words are unpacked. That pass costs up to 331,000 instructions on this PC, against the 250,000 that `v200holdtest` allows English; the same rows again cost 252,000.
+The suite now allows a language 335,000 and 260,000. English keeps its limit.
 
 **Checked:** `v200langtexttest` counts the work of these keys in every language. `costtest` in English: the same 18 keys above its old baseline as main, at the same cost.
 
@@ -97,16 +111,17 @@ Fixed: "stretch" was two words in Spanish and Portuguese; Italian spoke to the r
 
 | | Before | After |
 |---|---|---|
-| CGOS.g3a (limit 2 MiB) | 1,942,348 | 1,947,604 |
-| CGLANGFR.CGP | none | 634,520 |
-| CGLANGES.CGP | none | 623,956 |
-| CGLANGPT.CGP | none | 620,932 |
-| CGLANGIT.CGP | none | 618,696 |
-| CGLANGNL.CGP | none | 612,648 |
+| CGOS.g3a (limit 2 MiB) | 1,943,396 | 1,955,092 |
+| CGLANGFR.CGP | none | 636,256 |
+| CGLANGES.CGP | none | 625,704 |
+| CGLANGPT.CGP | none | 623,052 |
+| CGLANGIT.CGP | none | 620,376 |
+| CGLANGNL.CGP | none | 614,456 |
 
 ## What was run
 
-- Calculator build: 0 errors. That build in the emulator, with the language files on it: HOME and Help in all five languages; Tools, Solve a Question, a form and System > CG100+ in French and Dutch. Without the file (tried in French, Spanish and Dutch) one line names it.
+- Calculator build: 0 errors, no warnings in the lines of this job. In the emulator, with the language files on it: HOME and Help in all five languages; Tools, Solve a Question, a form and System > CG100+ in French and Dutch.
+  That was the build before the last merge of main. The final one was looked at in French only: choosing the language, HOME, Tools, Solve a Question. Without the file (tried in French, Spanish and Dutch) one line names it.
 - On the public checks (no OS image), `v200langtest` has 12 passes instead of 16. Its pattern checks now use the simulator's real path, which needs Casio's tables. With the image all 9,798 pass.
 - **Not run:** a real calculator. What to look at there is in DEVICE-TODO.
 
