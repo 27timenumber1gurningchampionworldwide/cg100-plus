@@ -1671,6 +1671,12 @@ static void in_x(char *t, int size, double k, int num, int den)
     else if(!n || fabs(k) > 1e-9) snprintf(t, size, "%s%s%s", sci_n(fabs(k) > 1e-9 ? k : 0, -7), n ? neg ? "-" : "+" : "", c);
     else snprintf(t, size, "%s%s", neg ? "-" : "", c);
 }
+/* a/b as it is written: nothing over 1, 1 for nothing (only solids on that side) */
+static char const *over(char *t, int size, char const *a, char const *b)
+{
+    snprintf(t, size, b[0] ? SFRAC("%s", "%s") : "%s", a[0] ? a : "1", b);
+    return t;
+}
 /* the table with x in it: x the change, or what is there of one of them at equilibrium */
 static bool table_in_x(double const *s, double const *e, int const *nu, int z, char const *u, char const *top, char const *bot, bool kp)
 {
@@ -1703,7 +1709,8 @@ static bool table_in_x(double const *s, double const *e, int const *nu, int z, c
     }
     in_x(t, sizeof t, k, num, r < 0 ? 1 : nu[r]);
     if(kp) sci_line("Total=%s, mole fraction=" SFRAC("amount", "total"), t);
-    sci_line("%s=" SFRAC("%s", "%s"), kp ? "Kp" : "Kc", top, bot);
+    char ex[180];
+    sci_line("%s=%s", kp ? "Kp" : "Kc", over(ex, sizeof ex, top, bot));
     return true;
 }
 static bool equilibrium(void)
@@ -1712,7 +1719,7 @@ static bool equilibrium(void)
     static char const *const pu[] = { "kPa", "Pa", "MPa", "atm" };
     double s[5], e[5], x = NAN, K = sci_v('K');
     int nu[5], dn = 0, ne = 0, last = -1, any = 0;
-    bool startgiven = false, was[5];
+    bool none = true, startgiven = false, was[5];
     for(int i = 0; i < 5; i++) {
         double c = sci_num(i, 0);
         s[i] = sci_num(i, 1);
@@ -1724,11 +1731,13 @@ static bool equilibrium(void)
         if(s[i] < 0 || e[i] < 0) return sci_fail("Check the table:", "Amounts can't be negative");
         nu[i] = on ? (i < 2 ? -1 : 1) * (int)c : 0;
         dn += nu[i];
-        any |= nu[i] ? (i < 2 ? 1 : 2) : 0;
+        any |= on ? (i < 2 ? 1 : 2) : 0;       /* (Number 0: a solid, it is in the equation and not in K) */
+        none &= !nu[i];
         startgiven |= on && !isnan(s[i]);
         was[i] = !isnan(e[i]);
     }
-    if(any != 3) return sci_fail("Not enough values", "Fill in a reactant and a product");
+    if(any != 3 && !none) return sci_fail("Fill in a reactant and a product", "Only solids there? Number 0 for them");
+    if(none) return sci_fail("Not enough values", "Fill in a reactant and a product");
     static char const L[] = "ABCDE";
     char const *u = kp && !amounts ? pu[sci_opt('U')] : amounts ? "mol" : "mol dm" S_3;
     /* the change, from a substance with both */
@@ -1778,6 +1787,7 @@ static bool equilibrium(void)
     }
     for(int i = 0; i < 5; i++) if(nu[i] && isnan(e[i])) { ne++; last = i; }
     char const *Kn = kp ? "Kp" : "Kc";
+    char ex[180], ey[300];
     /* scale: what turns an amount into a concentration or a partial pressure */
     double scale = 1, tot = 0;
     bool hasscale = !amounts || dn == 0;
@@ -1794,8 +1804,8 @@ static bool equilibrium(void)
             for(int i = 0; i < 5; i++) if(nu[i] && i != last) { k *= pow(e[i] * scale, nu[i]); if(e[i] <= 0) return sci_fail("Check the table:", "Amounts must be more than 0"); }
             double c = pow(K / k, 1.0 / nu[last]);
             for(int i = 0; i < 5; i++) if(nu[i] && i != last) snprintf(p1 + strlen(p1), sizeof p1 - strlen(p1), "%s%c=%s", p1[0] ? ", " : "", L[i], sci_n(e[i] * scale, 0));
-            sci_line("%s=" SFRAC("%s", "%s"), Kn, top, bot);
-            sci_line("%s (%s)", p1, cu);
+            sci_line("%s=%s", Kn, over(ex, sizeof ex, top, bot));
+            if(p1[0]) sci_line("%s (%s)", p1, cu);
             int g = abs(nu[last]);
             double cg = pow(c, g);
             char const *w = kp ? "p" : "";
@@ -1810,7 +1820,7 @@ static bool equilibrium(void)
                 }
                 char *kt = prod ? num : den;
                 snprintf(kt + strlen(kt), 80 - strlen(kt), "%s%s", kt[0] ? S_X : "", sci_n(K, 0));
-                sci_line("(%s%c)\xe5%c=" SFRAC("%s", "%s") "=%s", w, L[last], 0xc0 + g, num, den[0] ? den : "1", sci_n(cg, -6));
+                sci_line("(%s%c)\xe5%c=%s=%s", w, L[last], 0xc0 + g, over(ex, sizeof ex, num, den), sci_n(cg, -6));
             }
             sci_line("%s%c=%s %s", w, L[last], sci_n(c, -7), cu);
             char nm[48];
@@ -1848,8 +1858,8 @@ static bool equilibrium(void)
             if(s[i] == 0) snprintf(sx, sizeof sx, "%sx", gx); else snprintf(sx, sizeof sx, "%s%s%sx", sci_n(s[i] * scale, 0), nu[i] < 0 ? "-" : "+", gx);
             snprintf(t + strlen(t), 120 - strlen(t), g == 1 && !t[0] && s[i] == 0 ? "%s%s" : "(%s)%s", sx, g == 1 ? "" : g == 2 ? S2 : S3);
         }
-        sci_line("Let x be the change in concentration (%s)", cu);
-        sci_line("%s=" SFRAC("%s", "%s") "=" SFRAC("%s", "%s") "=%s", Kn, top, bot, t2[0], t2[1], sci_n(K, 0));
+        sci_line(kp ? "Let x be the change in pressure (%s)" : "Let x be the change in concentration (%s)", cu);
+        sci_line("%s=%s=%s=%s", Kn, over(ex, sizeof ex, top, bot), over(ey, sizeof ey, t2[0], t2[1]), sci_n(K, 0));
         sci_line("Solve: x=%s", sci_n(x * scale, -7));
         for(int i = 0; i < 5; i++) if(nu[i]) {
             char nm[48];
@@ -1884,7 +1894,7 @@ static bool equilibrium(void)
         if(isnan(P) && dn) {                    /* P from Kp */
             double q = eq_quot(mf, nu, 1, 0);
             P = pow(K / q, 1.0 / dn);
-            sci_line("Kp=" SFRAC("%s", "%s") ", with p=mole fraction" S_X "P", top, bot);
+            sci_line("Kp=%s, with p=mole fraction" S_X "P", over(ex, sizeof ex, top, bot));
             char pw[8] = "", kt[60];
             if(dn != 1) snprintf(pw, sizeof pw, "\4%d\2", dn);
             snprintf(kt, sizeof kt, "%s", sci_n(q, 0));
@@ -1905,7 +1915,7 @@ static bool equilibrium(void)
         if(startgiven) return true;             /* the amounts were the question */
         if(isnan(K)) return sci_fail("Not enough values", "Fill in the volume");
         double q = eq_quot(e, nu, 1, 0), V = pow(q / K, 1.0 / dn);
-        sci_line("Kc=" SFRAC("%s", "%s") ", with [ ]=" SFRAC("moles", "V"), top, bot);
+        sci_line("Kc=%s, with [ ]=" SFRAC("moles", "V"), over(ex, sizeof ex, top, bot));
         sci_line("V=%s dm" S3, sci_n(V, -7));
         sci_ans("Volume", V, "dm" S3, 0);
         return true;
@@ -1923,8 +1933,8 @@ static bool equilibrium(void)
         snprintf(t + strlen(t), 140 - strlen(t), "%s%s%s%s%s", t[0] ? S_X : "", g > 1 || strstr(sci_n(e[i] * scale, 0), S_X) ? "(" : "", sci_n(e[i] * scale, 0), g > 1 || strstr(sci_n(e[i] * scale, 0), S_X) ? ")" : "", pw);
     }
     char const *ku = sci_unit_pow(cu, dn);
-    sci_line("%s=" SFRAC("%s", "%s"), Kn, top, bot);
-    sci_line("  =" SFRAC("%s", "%s") "=%s %s", t2[0], t2[1], sci_n(Kq, -7), ku);
+    sci_line("%s=%s", Kn, over(ex, sizeof ex, top, bot));
+    sci_line("  =%s=%s %s", over(ey, sizeof ey, t2[0], t2[1]), sci_n(Kq, -7), ku);
     if(!kp && dn == 0 && amounts && !sci_has('V')) sci_line("(the volume cancels)");
     if(dn == 0) sci_line("The units cancel: no units");
     sci_ans(Kn, Kq, ku, 0);
@@ -2759,9 +2769,9 @@ static sci_form_t const kinet[] = {
 };
 static sci_form_t const equil[] = {
     SCI_FORM("Kc", "kc equilibrium homogeneous equilibrium constant concentration amount moles mixture units start initial terms x change", kc_f, NULL, .calc = equilibrium, .grid = &eq_g, .arg = 0,
-        .note = "Number: the one in front in the equation; empty is 1.|Start and one equilibrium amount: the others are found.|A product with no start counts as 0.|A reactant's start empty: found from what was made of a product (its start 0).|Leave out water or a solid that is not in Kc."),
+        .note = "Number: the one in front in the equation; empty is 1.|Start and one equilibrium amount: the others are found.|A product with no start counts as 0.|A reactant's start empty: found from what was made of a product (its start 0).|Leave out water or a solid that is not in Kc.|Only solids on one side: Number 0 for them."),
     SCI_FORM("Kp", "kp equilibrium constant partial pressure mole fraction total pressure gas units start initial terms x", kp_f, NULL, .calc = equilibrium, .grid = &eq_g, .arg = 1,
-        .note = "Number: the one in front in the equation; empty is 1.|Start and one equilibrium amount: the others are found.|p=mole fraction" S_X "total pressure."),
+        .note = "Number: the one in front in the equation; empty is 1.|Start and one equilibrium amount: the others are found.|p=mole fraction" S_X "total pressure.|Only solids on one side: Number 0 for them."),
     SCI_FORM("K of Another Equation", "kc kp equilibrium constant reverse reversed halved equation new reverse equation reversed reaction", krel_f, NULL, .calc = k_related, .note = "Halved equation: 0.5.|Its unit: kPa\xe5\xcc\xe5\xc2 is kPa to the power -2.", .list = "K of New Equation"),
 };
 static sci_form_t const acids[] = {

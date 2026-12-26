@@ -470,6 +470,15 @@ CASES = [
  ('Precise Mr', 'Precise Mr=62.9956', {'Molecular formula': 'HNO3'}, dict(bad='Precise Mr=78.0236')),     # (a chloropropane)
  ('Precise Mr', 'Precise Mr=60.0216; Precise Ar of O=15.9949', {'Molecular formula': 'C2H4O2'}, dict(work=['H=1.00794 here'])),
  ('Precise Mr', 'Precise Mr=138.0652', {}, dict(work=['More than one fits', 'C3H10N2O4: ', 'C4H6N6: '])),        # 36+10.0794+28.0062+63.9796; 48+6.0470+84.0186=138.0656
+ ('Kp', 'The table=partial', {'Kp': '23.0 kPa'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '23.0']], work=['Kp=(pC)', '=23=23 kPa'], miss=[['', '', ''], ['', '', ''], ['1', '', '23.0']])),
+ ('Kp', 'Total pressure=60.0', {'Partial pressure of C': '30.0 kPa', 'Kp': '900 kPa2'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.300'], ['1', '', '0.300']], bad=[['0', '', ''], ['', '', ''], ['1', '', '-0.300'], ['1', '', '0.300']])),
+ ('Kp', 'Total pressure=9.00', {'Partial pressure of C': '6.00 kPa', 'Partial pressure of D': '3.00 kPa', 'Kp': '108 kPa3'}, dict(table=[['0', '', ''], ['', '', ''], ['2', '', '0.200'], ['1', '', '0.100']])),       # 36*3
+ ('Kp', 'The table=partial; Pressures=Pa; Kp=3600', {'Partial pressure of C': '60.0 Pa', 'Partial pressure of D': '60.0 Pa'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '0', ''], ['1', '0', '']], work=['Let x be the change in pressure (Pa)'])),
+ ('Kp', 'The table=partial; Kp=0.0500', {'Partial pressure of A': '20.0 kPa'}, dict(table=[['1', '30.0', ''], ['', '', ''], ['0', '', '']], work=['={1}/{(30-x)}=0.05'])),       # 1/20
+ ('Kc', 'The table is in=mol dm', {'Kc': '2500 mol-2 dm6'}, dict(table=[['2', '', '0.0200'], ['', '', ''], ['0', '', '']], work=['Kc={1}/{[A]2}'], zero=[['2', '', '0'], ['', '', ''], ['0', '', '']], miss=[['2', '', '0.0200'], ['', '', ''], ['', '', '']], bad=[['0', '', ''], ['', '', ''], ['0', '', '']])),
+ ('Kc', 'Volume=0.250', {'Kc': '0.0400 mol2 dm-6'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0500'], ['1', '', '0.0500']], work=['Kc=[C][D]'], unit='Volume=250 cm3')),       # .2^2
+ ('Kc', 'Kc=0.0400', {'Volume': '0.250 dm3'}, dict(table=[['0', '', ''], ['', '', ''], ['1', '', '0.0500'], ['1', '', '0.0500']])),
+ ('Kc', 'The table is in=mol dm; Kc=0.0400', {'Concentration of D': '0.160 mol dm-3'}, dict(table=[['0', '', ''], ['0', '', ''], ['1', '', '0.250'], ['1', '', '']])),
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',

@@ -9278,7 +9278,7 @@ Known x	x conhecido
 Known x, its probability: to\nfind an empty mean or SD	x conhecido, a sua probabilidade:\npara achar a média ou o desvio\npadrão vazio
 Known: finds t (or a letter, at\nthe time above) from this	Conhecido: acha t (ou uma letra, no\ntempo de cima) com isto
 Kp needs an amount at equilibrium of each	Kp precisa da quantidade de cada um no equilíbrio
-Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, com p=fração molar×P
+Kp=%s, with p=mole fraction×P	Kp=%s, com p=fração molar×P
 Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: arestas desde a %s, deixando a que faz um ciclo
 Kruskal: shortest first	Kruskal: primeiro a mais curta
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw é 1.00×10⁻¹⁴ a 25 °C: escreva a da questão se der uma
@@ -9542,6 +9542,7 @@ Let u = e④x③, multiply up: ⑥0 = 0	Seja u = e④x③, multiplique: ⑥0 = 0
 Let u = ⑥0	Seja u = ⑥0
 Let v = the value of the game, and	Seja v = o valor do jogo, e
 Let x be the change in concentration (%s)	Seja x a variação de concentração (%s)
+Let x be the change in pressure (%s)	Seja x a variação de pressão (%s)
 Let y=(x+%s)÷2, halfway from x to %s.	Seja y=(x+%s)÷2, a meio caminho de x a %s.
 Let y=f(x), make x the subject, swap	Seja y=f(x), isole x, troque
 Letter Sequence	Sequência: letras
@@ -11886,6 +11887,8 @@ Only powers of x	Só potências de x
 Only powers of x and numbers	Só potências de x e números
 Only powers with whole numbers	Só potências com números inteiros
 Only real root	Única raiz real
+Only solids on one side: Number 0 for them	Só sólidos de um lado: Número 0 para eles
+Only solids there? Number 0 for them	Só sólidos aí? Número 0 para eles
 Only that coordinate changes sign	Só essa coordenada muda de sinal
 Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Só que os valores são independentes. Usa os sinais, não o tamanho das diferenças, logo é menos potente do que um teste de Wilcoxon
 Only the %s parts change:	Só mudam as partes %s:
