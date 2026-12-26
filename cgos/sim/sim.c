@@ -2435,7 +2435,7 @@ int main(int argc, char **argv)
         return 0;
     }
     keys = argv + 1; nkeys = argc - 1;
-    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void); xq_fit_all(); return 0; }
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */

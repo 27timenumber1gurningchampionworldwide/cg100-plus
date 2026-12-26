@@ -288,6 +288,8 @@ char const *lang_find(char const *s)
     int n = trimmed(s);
     char const *t = in_table(s, n, want);
     if(t) return t;
+    char const *c = strchr(s, ':');
+    if(c && !c[1] && (t = composed(s))) return t;       /* the OS's word before CG100+'s own: "Donn\xe6\x0a" "es:", as it writes it */
     if((t = lang_own(s, lang_cur)) || (t = composed(s))) return t;
 #ifdef M2_HOST
     sim_lang_miss(s);

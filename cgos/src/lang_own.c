@@ -151,6 +151,36 @@ static int whole(char const *s, int n, char *o, int size)
     return -1;
 }
 
+/* lang/words.tsv, a text for each first letter: "derivada=derivative differentiate|...". The word itself, or else one it begins,
+   its plural (two letters more) or its other gender */
+int lang_search(char const *w, char (*to)[32], int most)
+{
+    int n = (int)strlen(w), got = 0;
+    if(!pack || n < 3) return 0;
+    int at = find(xhash, nx, step(step(SEED, '\x1e'), w[0]));
+    char const *t = at < 0 ? NULL : text_at(be(xloc + at));
+    for(int pass = 0; t && pass < 2 && !got; pass++) for(char const *p = t; *p; ) {
+        char const *eq = strchr(p, '='), *end = eq ? eq : p + strlen(p);
+        while(*end && *end != '|') end++;
+        int m = eq ? (int)(eq - p) : 0, k = 0;
+        while(k < m && k < n && p[k] == w[k]) k++;
+        bool hit = !pass ? k == m && k == n : (k == n && n >= 4) || (k == m && m >= 4 && n - m <= 2) || (m == n && n >= 5 && k == n - 1);
+        for(char const *e = eq + 1; hit && e < end && got < most; ) {
+            int l = 0;
+            while(e + l < end && e[l] != ' ') l++;
+            char one[32];
+            if(l > 31) break;
+            memcpy(one, e, (size_t)l); one[l] = 0;
+            bool had = !strcmp(one, w);
+            for(int i = 0; i < got; i++) had |= !strcmp(one, to[i]);
+            if(!had) strcpy(to[got++], one);
+            e += l + (e + l < end);
+        }
+        p = *end ? end + 1 : end;
+    }
+    return got;
+}
+
 /* s against pattern p; the pieces' places in at. true: it matches */
 static bool match(char const *p, char const *s, char const *end, char const **at, int *len, int n)
 {

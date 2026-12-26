@@ -123,8 +123,21 @@ def pack_block(raw):
     return open(_packer + '/out', 'rb').read()
 
 
+def search_words(lang):
+    """lang/words.tsv: what the search looks for where a word of the language is typed: a text for each first letter (lang_search)"""
+    k, by = CODES.index(lang), {}
+    for l in open(os.path.join(LANG, 'words.tsv'), encoding='utf-8'):
+        c = l.rstrip('\n').split('\t')
+        if l[0] == '\x23' or len(c) != 6: continue
+        for w in c[k].split():
+            d = by.setdefault(w[0], {}).setdefault(w, [])
+            d += [e for e in c[0].split() if e not in d]
+    return [(b'\x1e' + a.encode(), '|'.join('%s=%s' % (w, ' '.join(e)) for w, e in sorted(d.items())).encode()) for a, d in sorted(by.items())]
+
+
 def build(lang):
     rows = table(lang)
+    rows += search_words(lang)
     blocks, cur, exact, pats = [], b'', [], []
     for en, tr in rows:
         wrong = holes_wrong(en, tr)

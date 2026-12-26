@@ -53,6 +53,8 @@ int lang_os(void);                      /* the OS's own language, -1 unknown */
 char const *lang_own(char const *en, int lang);
 bool lang_own_load(int l);              /* false: no file, or not a whole one */
 bool lang_own_there(void);
+/* The English words the search looks for where w (small letters, no accents) was typed: into to, at most most; how many */
+int lang_search(char const *w, char (*to)[32], int most);
 void lang_own_forget(void);
 bool lang_joins(char const *s);         /* maths with "or", "so", "at" and the like in it, and no other word */
 char const *lang_os_word(char const *s);        /* the OS's word for s, NULL: it has none */

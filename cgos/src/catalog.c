@@ -1017,11 +1017,12 @@ static int stem_len(char const *w, int n)
    5 letters or more (sign is not significance, sec not second or intersect) */
 /* OPT1: the query's words, split and checked against the filler list once per query (words_score was
    asked for every item and screen, and split the query twice each time). V110FMMECH: and each one's length and stem */
-static struct { char q[80]; int n; char w[40][32]; int8_t len[40], stem[40]; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
+/* V200LANGTEXT: after the n words, up to na: the English ones CG100+ looks for where a word of another language was typed (of: which) */
+static struct { char q[80]; int n, na; char w[44][32]; int8_t len[44], stem[44], of[4]; uint8_t lang; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
 static int find_in(char const *s, int n, char const *q, bool kw)
 {
     uintptr_t at = ((uintptr_t)q - (uintptr_t)wq.w) / 32;
-    bool own = at < (uintptr_t)wq.n;      /* one of those words (never the inside of one) */
+    bool own = at < (uintptr_t)wq.na;     /* one of those words (never the inside of one) */
     int ql = own ? wq.len[at] : (int)strlen(q), qs = own ? wq.stem[at] : stem_len(q, ql), best = 0;
     int q0 = ql && qs ? q[0] | 32 : -1;     /* V110FMMECH: most words fail at their first letter: nothing more of them is looked at */
     for(int i = 0; i < n && best < 2; ) {      /* (3 is only for the first word, so nothing after a 2 is better) */
@@ -1064,7 +1065,7 @@ static bool stop_word(char const *w)
 #define MISSES 6
 static void words_split(char const *q)
 {
-    if(!strcmp(wq.q, q)) return;
+    if(!strcmp(wq.q, q) && wq.lang == lang_cur) return;
     int named = 0, k = 0;
     static char w[40][32];
     static bool stop[40];
@@ -1088,6 +1089,14 @@ static void words_split(char const *q)
             wq.stem[wq.n] = (int8_t)stem_len(w[j], wq.len[wq.n]);
             wq.n++;
         }
+    wq.na = wq.n;
+    wq.lang = lang_cur;
+    if(lang_cur && os_extras) for(int j = 0; j < wq.n; j++) for(int m = lang_search(wq.w[j], &wq.w[wq.na], wq.n + 4 - wq.na); m > 0; m--) {
+        wq.of[wq.na - wq.n] = (int8_t)j;
+        wq.len[wq.na] = (int8_t)strlen(wq.w[wq.na]);
+        wq.stem[wq.na] = (int8_t)stem_len(wq.w[wq.na], wq.len[wq.na]);
+        wq.na++;
+    }
     snprintf(wq.q, sizeof wq.q, "%s", q);
 }
 static __attribute__((noinline)) int lang_score(int (*one)(int, char const *), int i, char const *q);
@@ -1101,7 +1110,7 @@ static uint8_t *kept_score(kept_t *m, int i, char const *q)
     static uint8_t none;
     if(i > 255) { none = 0; return &none; }
     uintptr_t n0 = ((uintptr_t)q - (uintptr_t)wq.w) / 32;       /* (one of the search's words, nearly always) */
-    bool own = n0 < 8 && n0 < (uintptr_t)wq.n;
+    bool own = n0 < 8 && n0 < (uintptr_t)wq.na;
     if(m->gen != wq.gen) { m->gen = wq.gen; memset(m->of, -1, sizeof m->of); }
     if(own && m->of[n0] >= 0) return &m->s[m->of[n0]][i];
     if(strlen(q) > 31) { none = 0; return &none; }
@@ -1128,6 +1137,7 @@ static int split_score(int (*one)(int, char const *), int i)       /* (words_spl
         all++;
         int s = one(i, wq.w[j]);
         if(lang_cur && s) { int v = lang_score(one, i, wq.w[j]); if(v < s) s = v; }      /* V200LANG */
+        for(int k = wq.n; k < wq.na && s; k++) if(wq.of[k - wq.n] == j) { int v = one(i, wq.w[k]); if(v < s) s = v; }
         if(s == 255) continue;
         hit++;
         words_hit |= 1u << (j & 31);

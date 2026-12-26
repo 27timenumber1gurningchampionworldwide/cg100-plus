@@ -2366,10 +2366,10 @@ static void put_hint(int x, int y, bool lit, char const *g)
         char s[80];
         if(!in || strlen(in) > sizeof s - 2) return;
         snprintf(s, sizeof s, "(%s", in + 2);
-        if(os_text_raw_width(OSF_MENU, s) <= room) os_text_raw(FR_X + x, FR_Y + y, OSF_MENU, c, s);
+        if(os_text_raw_width(OSF_MENU, s) <= room) os_text_raw(x, y, OSF_MENU, c, s);
         return;
     }
-    os_text(FR_X + x, FR_Y + y, OSF_MENU, c, g);
+    os_text(x, y, OSF_MENU, c, g);
 }
 
 /* F_CHOICE: option k of tag */
