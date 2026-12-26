@@ -2427,6 +2427,21 @@ static wx run_assume(wx c)
     if(!show) return math("a>0, a<0, a\x12""0 or n,integer");
     return word("Assumed");
 }
+/* a number added to a row of values, or such a row squared: giac adds it to the last of them (a polynomial's constant), or multiplies the row by
+   itself. On Calculate it is an error too */
+static bool only_number(wx a) { if(wn[a].op == W_LIST || wn[a].op == W_CALL || wn[a].op == W_WORD || wn[a].op == W_REL) return false; W_KIDS(k, a) if(!only_number(k)) return false; return true; }
+static bool mixes(wx a)
+{
+    bool row = false, num = false;
+    if(wn[a].op == W_POW && wn[wn[a].kid].op == W_LIST && wn[wn[a].kid].kid && wn[wn[wn[a].kid].kid].op != W_LIST) return true;
+    W_KIDS(k, a) {
+        if(mixes(k)) return true;
+        wx const v = wn[k].op == W_NEG ? wn[k].kid : k;
+        if(wn[v].op == W_LIST) row = true;
+        else num |= only_number(v);
+    }
+    return wn[a].op == W_ADD && row && num;
+}
 void cw_work(wx a, expr_t const *typed, cw_out_t *r)
 {
     (void)typed;
@@ -2440,6 +2455,7 @@ void cw_work(wx a, expr_t const *typed, cw_out_t *r)
     wx v = 0;
     if(w_is(a, "assume")) v = run_assume(a);
     else if(wn[a].op == W_STO) no(CW_SYNTAX, NULL);
+    else if(mixes(a)) no(CW_MATH, "A number and a list don't go together");
     else {
         wx f = cw_filled(a);
         if(!f) dead();

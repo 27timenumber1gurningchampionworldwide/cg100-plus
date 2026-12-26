@@ -55,6 +55,8 @@ wx w_read(char const *t);                   /* giac's text; 0: it can't be read 
 /* a typed line. 0: a Syntax ERROR, *at where */
 wx w_line(expr_t const *e, cursor_t *at);
 extern char w_unknown[24];                  /* ... because this name before a bracket is no command; "": something else */
+void cwd_put(char const *name, char *w, int size);      /* cw_calc.c: what a command chosen by its name types */
+extern uint32_t w_funcs;                    /* letters defined as functions: p(3) is no product */
 extern wx (*w_ans)(void);                   /* what Ans is */
 void w_show(wx a, expr_t *out);             /* 2D, appended to out */
 wx w_tidy(wx a);                            /* one fraction for each term, whole numbers multiplied out and cancelled: the same value */
