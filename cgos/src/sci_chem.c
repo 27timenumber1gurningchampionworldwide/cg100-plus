@@ -1711,7 +1711,8 @@ static char const *const lnk_e[] = { "X0:M=-E/R", "X1:G=(v-y)/(u-x)", "X1:G=-E/R
 static sci_grid_t const lnt_g = { 8, 2, { "T / K" FOR_TWO "Temperature", "k" FOR_TWO "k, rate or time" }, "nn" };
 static char const *const ln_name[] = { "ln k", "ln k", "ln(rate)", "ln(1/t)" };
 static sci_field_t const lnt_f[] = {
-    { 'X', "Second column is", NULL, NULL, 0, .opts = "k|ln k" FOR_TWO "k|ln k|rate|time (rate is 1/t)" },
+    { 'X', FOR_AQA "Second column is", NULL, NULL, 0, .opts = "k|ln k" },
+    { 'Y', FOR_TWO "Second column is", NULL, NULL, 0, .opts = "k|ln k|rate|time (rate is 1/t)" },
     { 'D', FOR_TWO "Temperatures in", NULL, NULL, 0, .opts = "K|\x9c" "C" },
     { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .k = K_R, .lo = 8, .hi = 9 },
 };
@@ -1719,7 +1720,7 @@ static double lx[8], ly[8], lm, lc;
 static int lnn, lnw;
 static bool ln_table(void)
 {
-    int const X = lnw = sci_opt('X');
+    int const X = lnw = sci_opt('X') + sci_opt('Y');          /* (the one that is not there is 0) */
     double sx = 0, sy = 0, sxx = 0, sxy = 0;
     lnn = 0;
     for(int r = 0; r < 8; r++) {
@@ -3034,8 +3035,8 @@ static sci_form_t const acids[] = {
     SCI_FORM("Titration Curve", "titration ph curve end point equivalence indicator half graph weak strong", curve_f, NULL, .calc = curve, .graph = curve_graph),
 };
 static sci_form_t const redox[] = {
-    SCI_FORM("Cell EMF" FOR_EDX "Standard Emf of a Cell" FOR_OCR "Cell Potential", "emf cell electrode potential standard ecell electrochemical voltage half cell potential", emf_f, emf_e, .calc = emf, .note = "EMF=E(right)-E(left). The more positive electrode is reduced."
-            FOR_EDX "E(cell)=E(right)-E(left). The more positive electrode is reduced." FOR_OCR "E(cell)=E(positive electrode)-E(negative electrode). The more positive one is reduced.", .list = "Cell EMF" FOR_EDX "Standard Emf" FOR_OCR "Cell Potential"),
+    SCI_FORM("Cell EMF" FOR_EDX "Standard Emf" FOR_OCR "Cell Potential", "emf cell electrode potential standard ecell electrochemical voltage half cell potential", emf_f, emf_e, .calc = emf, .note = "EMF=E(right)-E(left). The more positive electrode is reduced."
+            FOR_EDX "E(cell)=E(right)-E(left). The more positive electrode is reduced." FOR_OCR "E(cell)=E(positive electrode)-E(negative electrode). The more positive one is reduced."),
     SCI_FORM("Cell from Half-Cells", "cell representation notation conventional half cells emf electrode potentials reacts reduced oxidised oxidising reducing agent feasible equation overall species fuel", no_f, NULL, .calc = cell_from, .grid = &hc_g,
         .note = "One half-equation in a row, without the electrons, H\xe5\xcb and H\xe5\xd2O (they are added, as in acid): Fe^3+ and Fe^2+, or Cr2O7^2- and Cr^3+.|The more positive E goes on the right and is reduced.|A phase boundary is |, the salt bridge ||. Pt where there is no metal."
             FOR_OCR "One half-equation in a row, without the electrons, H\xe5\xcb and H\xe5\xd2O (they are added, as in acid): Fe^3+ and Fe^2+, or Cr2O7^2- and Cr^3+.|The more positive E is reduced, at the + electrode.", .list = "Cell: Half-Cells"),
