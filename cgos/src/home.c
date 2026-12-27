@@ -42,9 +42,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_subj;
+extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_notes, img_home_subj;
 #include "x_eqx.h"
 #include "subject.h"
+#include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
 
@@ -93,12 +94,18 @@ static int app_place(int a)
 #define SUBJ_CELL (-16)                 /* + the subject */
 static uint8_t taken[NSJ];
 static int ntaken;
+/* V210NOTES: + on, Notes, the last cell of all, behind the add-ins too: no other icon is anywhere else because of it. Only with notes on the calculator
+   (notes.h), and while System > CG100+ > Notes on HOME is On, as it is at first */
+#define NOTES_CELL (-4)
+static bool notes_n;
 static bool taken_update(bool look)     /* false: they are what they were. look: also whether each one's part is there (storage is searched) */
 {
     uint8_t now[NSJ];
     int n = 0;
     for(int s = 0; s < NSJ; s++) if(subjects[s].cell && (look ? subject_on(s) : subject_taken(s))) now[n++] = (uint8_t)s;
-    if(n == ntaken && !memcmp(now, taken, (size_t)n)) return false;
+    bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
+    if(n == ntaken && !memcmp(now, taken, (size_t)n) && nt == notes_n) return false;
+    notes_n = nt;
     memcpy(taken, now, sizeof taken);
     ntaken = n;
     return true;
@@ -108,8 +115,10 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 /* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS on HOME, Off by default) */
 #define CAS_CELL (-3)
 static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
+static int cells_n(void);
 static int cell_item(int c)
 {
+    if(notes_n && c == cells_n() - 1) return NOTES_CELL;
     if(solve_n() && c == SOLVE_AT) return SOLVE_CELL;
     if(solve_n() && c > SOLVE_AT) c--;
     if(c < APPS) return place_app(c);
@@ -130,7 +139,8 @@ static int subj_cell(int s)             /* -1: it has none */
     for(int i = 0; i < ntaken; i++) if(taken[i] == s) return solve_n() + APPS + i;
     return -1;
 }
-#define CELLS (APPS + ntaken + cas_n() + os_extras + nadd + solve_n())
+#define CELLS (APPS + ntaken + cas_n() + os_extras + nadd + solve_n() + notes_n)
+static int cells_n(void) { return CELLS; }
 #define TOTAL_ROWS ((CELLS + COLS - 1) / COLS)
 #define MAX_SCROLL (TOTAL_ROWS - ROWS)
 
@@ -181,6 +191,7 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, char
 }
 static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, "Link"); }
 static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, "CAS"); }     /* tools/mkcas.py */
+static void draw_notes(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_notes, "Notes"); }     /* tools/mknotes.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -368,6 +379,7 @@ static void draw_item(int i, int x, int y)
     if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
     else if(it == LINK_CELL) draw_link(x, y, i == sel);
     else if(it == CAS_CELL) draw_cas(x, y, i == sel);
+    else if(it == NOTES_CELL) draw_notes(x, y, i == sel);
     else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
     else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
     else draw_cell(it, x, y, i == sel);
@@ -460,7 +472,7 @@ int home_open_app(int a)
 /* INP1: the app opened without HOME (a resume after SHIFT+AC): lit when HOME comes back */
 /* V200SNAP: which tile is lit and how far the page has scrolled, kept over a long off (keepscr.c) */
 int home_place(void) { return scroll << 8 | sel; }
-void home_place_set(int p) { taken_update(false); if((p & 255) < CELLS && p >> 8 < TOTAL_ROWS) { sel = p & 255; scroll = p >> 8; } }
+void home_place_set(int p) { taken_update(false); if((p & 255) >= CELLS) taken_update(true); if((p & 255) < CELLS && p >> 8 < TOTAL_ROWS) { sel = p & 255; scroll = p >> 8; } }
 /* V200UX: Question put on HOME or taken off it (System > CG100+, the tour): the lit cell stays the one it was */
 static int8_t had = -1;
 static void solve_moved(void)
@@ -490,6 +502,25 @@ static void subject_open(int s)
     db_resume = left == s;
     left = subjects[s].run() ? (int8_t)s : -1;
     db_resume = false;
+    db_img_free();
+    os_cur_app = os_cur_subject = -1;
+    os_home_clear();
+    ELOG(elog_app, NULL);
+    os_last_app = 11;
+    vars_app_leave();
+    hs_files_forget();
+}
+/* V210NOTES: the same for Notes */
+static void notes_app_open(void)
+{
+    if(!python_leave(draw_screen)) return;
+    os_cur_app = 11;
+    os_cur_subject = NOTES_PLACE;
+    ELOG(elog_app, "Notes");
+    memory_app_opened(11);
+    parts_look_again();
+    os_key_last = -1;
+    notes_home();
     db_img_free();
     os_cur_app = os_cur_subject = -1;
     os_home_clear();
@@ -530,6 +561,12 @@ void home_resume_subject(int s)
         return;
     }
     taken_update(true);
+    if(s == NOTES_PLACE) {                  /* V210NOTES */
+        if(!notes_n) return;
+        sel = CELLS - 1;
+        notes_app_open();
+        return;
+    }
     if(subj_cell(s) < 0) return;
     sel = subj_cell(s);
     subject_open(s);
@@ -631,9 +668,10 @@ static int home_pick(void)
         }
         if(k == K_OK || k == K_EXE) {
             int it = cell_item(sel);
-            if(IS_SUBJ(it)) {
+            if(IS_SUBJ(it) || it == NOTES_CELL) {
                 catalog_home_exit = search_lit = -1;
-                subject_open(it - SUBJ_CELL);
+                if(it == NOTES_CELL) notes_app_open();
+                else subject_open(it - SUBJ_CELL);
                 if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;     /* V200SUBJSEARCH: its search went on everywhere */
                 link_watch(true);
                 key_wait_release();

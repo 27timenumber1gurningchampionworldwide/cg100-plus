@@ -76,7 +76,7 @@ CAS pages open as before: TOOLS, CAS Pages, or My files. The app's lines, letter
 
 - `run.sh --touched` on the merged tree is the last step of this job, after this report was committed; the commit it ran on is the branch's last.
 
-Merged with main of 26 Dec (59be89efa). The other 2.1 jobs that change CAS and documents were not on main then: whoever lands second keeps `cas_on` in `calc.c`, and gives a new CAS command a place at the end of `casnames.c`.
+Merged with main of 27 Dec (94db37298, with v210notes: its item kind and the CAS's limit are side by side in `math2d.h`). The other 2.1 jobs that change CAS and documents were not on main then: whoever lands second keeps `cas_on` in `calc.c`, and gives a new CAS command a place at the end of `casnames.c`.
 
 Not run: a real calculator. How long a sum takes there, and how the screen feels, are for the device list.
 
