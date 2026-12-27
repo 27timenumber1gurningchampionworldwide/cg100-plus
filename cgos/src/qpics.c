@@ -1,6 +1,7 @@
 /* V200KINBIG: the pictures of Question's list, after Kin1009's idea and style, drawn smaller so that five rows stay on
    the screen (tools/mkqpics.py, which makes qpics.h). They are unpacked together when the list first draws one (QPIC_N
-   x 374 bytes of heap), and one is drawn only with its row: a list that moves copies the others. */
+   x 374 bytes of heap), and one is drawn only with its row: a list that moves copies the others.
+   In Solve a Question's part (CMakeLists.txt, solve): only its list draws them, and it is open then. */
 #include <gint/display.h>
 #include <stdlib.h>
 #include "os.h"

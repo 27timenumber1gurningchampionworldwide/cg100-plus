@@ -7,6 +7,7 @@
 #include "elog.h"
 #include "menuanim.h"
 #include "memroom.h"
+#include "formio.h"
 #include "theme.h"
 #include "python.h"
 #include <stdio.h>
@@ -29,10 +30,10 @@ static __attribute__((unused)) void can_not(char const *title, int why, void (*b
 {
     void popup_message(char const *l1, char const *l2, void (*behind)(void));
     static char t[48];
-    if(part_told) return;
+    if(part_told && !FIO_ON) return;
     snprintf(t, sizeof t, why == PART_DAMAGED ? "%s is damaged" : "Can't open %s", title);
     popup_message(t, why == PART_DAMAGED ? PART_REPAIR : part_why(why), behind);
-    part_told = true;           /* (after it: the message waits for a key itself) */
+    part_told = !FIO_ON;             /* (whoever fills a form in gets the first words said: formio.h) */           /* (after it: the message waits for a key itself) */
 }
 
 #ifdef CG_LATE_TEST
@@ -137,7 +138,7 @@ char *part_texts(part_kept_t const *k, int *len)
 }
 extern part_t const part_list[];
 extern char const part_set[];           /* "CGSET:1a2b3c4d" */
-enum { PARTS_MAX = 24, PAGE = 4096, HEAD = 96, ROW = 32 };
+enum { PARTS_MAX = 32, PAGE = 4096, HEAD = 96, ROW = 32 };        /* (a bit each in users and missed; coldlink.py stops a build with more) */
 enum { READ_PIECE = 64 * 1024 };      /* about 36 ms on the calculator */
 enum { PIECES = 16, LEAST = 5 * PAGE, IO = 32 * 1024 };
 static struct { void *raw, **more; uint32_t used; bool vars; } open_[PARTS_MAX];        /* more: the blocks of a part that is in pieces */
@@ -319,13 +320,8 @@ static int open_part(int i)
     part_t const *q = &part_list[i];
     uint32_t size = ((uint32_t)q->len + PAGE - 1) & ~(uint32_t)(PAGE - 1);
     uint32_t at = (uint32_t)(q->len + (q->zlen >> 8) + 64 - q->zlen + 3) & ~3u, all = at + (uint32_t)q->zlen;
-    /* V200DIM: the variables of every part at the first opening of any, side by side while the memory is still empty. Taken one by one,
-       those of a part opened late lay in the place A-level Maths had left, and its 1.5 MB fitted nowhere any more: "Not enough memory" */
-    static bool all_vars;
-    if(!all_vars) {
-        all_vars = true;
-        for(int k = 0; k < PARTS_MAX && part_list[k].pack; k++) if(k != i) vars(k);
-    }
+    /* (V200DIM took the variables of every part at the first opening of any, 246 KB, as one taken later lay in the way of a part in one block.
+       V210PARTERR: it can be in several now, and nobody pays for what isn't opened) */
     uint32_t const most = all > size ? all : size;
     uint8_t *raw = NULL, *io = NULL;
     if(vars(i)) while(1) {
@@ -427,8 +423,8 @@ bool part_quiet_(late_t const *p, char const *name)
    there would not be that much, they go now, the one used least recently first */
 static void trim(void)
 {
-    #define FORMS_(i) (!strcmp(part_list[i].file, "CGMATHS.CGP") || !strcmp(part_list[i].file, "CGFURTH.CGP"))
-    uint32_t need = 176 * 1024;         /* (with Formulas, which it doesn't open: 256 KB of work, and some) */
+    #define FORMS_(i) (!strcmp(part_list[i].name, "solve") || !strcmp(part_list[i].name, "furth") || !strcmp(part_list[i].name, "cas"))
+    uint32_t need = 344 * 1024;         /* (256 KB of work, what lies between the blocks, and some) */
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
         if(open_[i].raw && busy(&part_list[i])) return;
         if(FORMS_(i)) need += (uint32_t)part_list[i].len;
@@ -537,7 +533,7 @@ bool part_there_(late_t const *p, char const *name) { (void)p; return why_not(na
 bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 {
     int why = part_open_(p, name);
-    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : "A-level Maths", why, behind);
+    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : "A-level Maths", why, behind);
     return !why;
 }
 bool part_need(late_t const *p) { (void)p; return true; }
