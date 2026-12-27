@@ -1,5 +1,6 @@
 ref: aqa D5, edexcel 4.5, ocr 4.08a, mei Ps3
 group: Further Algebra and Functions
+find: mei Ps4 Ps5
 find: ocr 4.08b
 find: maclaurin series expansion power series general term standard series range of validity McLaurin mclaurin macluarin approximation
 find: aqa D6, edexcel 4.6, find the first three non-zero terms in the series expansion of, in ascending powers of x

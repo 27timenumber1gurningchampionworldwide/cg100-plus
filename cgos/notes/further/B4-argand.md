@@ -1,5 +1,6 @@
 ref: aqa B4, edexcel 2.4, ocr 4.02k, mei Pj9
 group: Complex Numbers
+find: mei Pj6 Pj7 Pj10
 find: ocr 4.02l
 find: argand diagram modulus argument arg z mod z polar form modulus-argument form principal argument r cos theta + i sin theta quadrant
 find: aqa B5 convert to modulus argument form, represent on an argand diagram, exact argument in terms of pi

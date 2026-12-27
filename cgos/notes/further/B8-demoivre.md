@@ -1,5 +1,6 @@
 ref: aqa B8, edexcel 2.8, ocr 4.02q, mei Pj13
 group: Complex Numbers
+find: mei Pj12
 find: de moivre's theorem demoivre powers of complex numbers multiple angle formula cos 4 theta sin 5 theta tan 3 theta in terms of powers express
 find: express cos^4 theta in terms of multiple angles, show that sin 5 theta =, integrate sin^5, hence solve
 

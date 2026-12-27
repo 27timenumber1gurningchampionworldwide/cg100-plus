@@ -2,6 +2,7 @@ ref: aqa C10, edexcel FP2 3.1, mei Xm1
 boards: aqa edexcel mei
 option: edexcel FP2, mei Extra Pure
 group: Matrices
+find: mei Xm2 Xm6
 find: eigenvalue eigenvector characteristic equation det(M - lambda I) = 0 invariant line direction eigen value vector lambda
 find: find the eigenvalues and corresponding eigenvectors of the matrix, geometrical significance of eigenvectors
 

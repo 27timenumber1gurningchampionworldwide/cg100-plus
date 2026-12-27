@@ -1,5 +1,6 @@
 ref: aqa B6, edexcel 2.6, ocr 4.02m, mei Pj8
 group: Complex Numbers
+find: mei Pj18
 find: multiply divide modulus-argument form multiply moduli add arguments rotation enlargement argand geometric effect of multiplying by i
 find: describe the transformation when z is multiplied by
 

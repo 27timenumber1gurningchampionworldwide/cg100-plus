@@ -2,6 +2,7 @@ ref: mei Ne1
 boards: mei
 group: Numerical Methods
 option: mei Numerical Methods
+find: mei NQ1 NQ2
 find: solution of equations roots bisection false position linear interpolation secant method fixed point iteration Newton-Raphson relaxation staircase cobweb diagram mei Ne2 Ne3 Ne4 Ne5 newton raphson
 find: use the secant method, use the method of false position, explain why the iteration fails to converge, use a relaxed iteration with λ =
 

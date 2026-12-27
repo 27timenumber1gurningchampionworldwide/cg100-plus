@@ -1,5 +1,6 @@
 ref: aqa C6, edexcel 3.6, ocr 4.03n, mei Pm11
 group: Matrices
+find: mei Pm12 Pm13 Pm14 Pm15
 find: ocr 4.03o, ocr 4.03p, ocr 4.03q
 find: inverse matrix singular non-singular 2x2 3x3 minors cofactors transpose adjugate (AB)^-1 = B^-1 A^-1 solve matrix equation
 find: find the inverse of the matrix, given that AB = C find B, reverse the transformation

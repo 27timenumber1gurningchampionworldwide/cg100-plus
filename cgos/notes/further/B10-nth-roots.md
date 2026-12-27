@@ -1,5 +1,6 @@
 ref: aqa B10, edexcel 2.10, ocr 4.02r, mei Pj16
 group: Complex Numbers
+find: mei Pj15 Pj17
 find: nth roots of a complex number cube roots fourth roots fifth roots solve z^n= regular polygon vertices roots on argand diagram
 find: solve z^3 = 8i, find the five roots of, give your answers in the form r e^i theta
 

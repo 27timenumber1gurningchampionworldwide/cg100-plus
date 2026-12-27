@@ -1,5 +1,6 @@
 ref: aqa B11, edexcel 2.11, ocr 4.02s, mei Pj20
 group: Complex Numbers
+find: mei Pj19
 find: roots of unity omega cube root of unity sum of roots is zero equilateral triangle square hexagon vertices rotate vertex polygon geometry
 find: 1 + omega + omega^2 = 0, find the other vertices of the regular polygon, triangle is equilateral
 

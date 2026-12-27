@@ -1,5 +1,6 @@
 ref: aqa B2, edexcel 2.2, ocr 4.02e, mei Pj4
 group: Complex Numbers
+find: mei Pj1 Pj5
 find: aqa B3, ocr 4.02a, ocr 4.02b, ocr 4.02c, ocr 4.02f, ocr 4.02h
 find: add subtract multiply divide complex numbers real part imaginary part conjugate z star z* compare real and imaginary equate i squared
 find: write in the form a+bi, find the complex number z, imaginery

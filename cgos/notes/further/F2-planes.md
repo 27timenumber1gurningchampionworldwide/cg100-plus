@@ -1,5 +1,6 @@
 ref: aqa F2, edexcel 6.2, ocr 4.04b, mei Pv2
 group: Further Vectors
+find: mei Pv3
 find: equation of a plane normal vector scalar product form cartesian equation r.n = d parametric form three points
 find: find the cartesian equation of the plane containing the points A B and C
 

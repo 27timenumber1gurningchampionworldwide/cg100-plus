@@ -2,6 +2,7 @@ ref: edexcel FP2 6.1, ocr 8.01a, mei Xs2
 boards: edexcel ocr mei
 group: Recurrence Relations
 option: edexcel FP2, ocr Additional Pure, mei Extra Pure
+find: mei Xs1 Xs3 Xs4 Xs9
 find: ocr 8.01b, ocr 8.01c, ocr 8.01d, ocr 8.01h, ocr 8.01i
 find: recurrence relation first order second order auxiliary equation complementary function particular solution closed form u_(n+1) u_(n+2) edexcel D2 6.1 FP2 6.2 6.3 ocr 8.01f 8.01g mei Xs5 Xs6 Xs7 Xs8 recurrance difference equation
 find: solve the recurrence relation to find a closed form for u_n, prove by induction that the closed form, long-term behaviour of the sequence
