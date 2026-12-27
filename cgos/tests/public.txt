@@ -119,7 +119,7 @@ recurtest 2413 49 157 image
 rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1808 0 131
-scitest 11535 2 316 image
+scitest 11602 2 316 image
 searchtest 690 2 17 image
 seriestest 372 0 24
 sertest 16 0 75
