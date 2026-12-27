@@ -31,6 +31,8 @@ find: interior angle is 162 how many sides
 ! 360 ÷ 162. Use the **exterior** angle.
 > Interior is 8 times the exterior: 9e = 180, e = 20, n = **18**.
 
+Interior **smaller** than exterior: only the triangle (60° and 120°). In a square they are equal.
+
 ## Names
 | Sides | Name | Sum | Regular |
 |---|---|---|---|
