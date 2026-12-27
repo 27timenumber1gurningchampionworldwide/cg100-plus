@@ -276,7 +276,7 @@ gibbs('Find=T; Enthalpy=-92.2; SS=-198.8', lambda b: {'Temperature': (92.2 / .19
 gibbs('GG=-33.0; SS=-199; Temperature=298', lambda b: {'Enthalpy change DH': (-33.0 - 298 * .199, 3, kJ)})
 gibbs('GG=-818; Enthalpy=-890; Temperature=298', lambda b: {GS: ((-890 + 818) / 298 * 1000, 3, JK)}, work=['is negative: feasible'])
 gibbs('Enthalpy=100; SS=200; Temperature=500', lambda b: {GG: (0, 3, kJ)}, work=['becomes feasible'])
-gibbs('Enthalpy=-55.8; SS=0; Temperature=310', lambda b: {GG: (-55.8, '.0', kJ)}, bad='Find=T; Enthalpy=-55.8; SS=0')
+gibbs('Enthalpy=-55.8; SS=0; Temperature=310', lambda b: {GG: (-55.8, 3, kJ)}, bad='Find=T; Enthalpy=-55.8; SS=0')
 c('EO', 'Gibbs from a Table', 'Temperature=298', lambda b: {'DG': (-2 * 45.9 + .298 * 197.8, '.1', kJ), 'DH': (-91.8, '.1', kJ), SYS: (2 * 192.8 - 191.6 - 3 * 130.6, '.1', JK)}, table=T('R,1,0.0,191.6;R,3,0.0,130.6;P,2,-45.9,192.8'), miss=T('R,1,0.0,;P,2,-45.9,192.8'), zero='Temperature=0')
 c('EO', 'Gibbs from a Table', 'Temperature=1200', lambda b: {'DG': (-635.1 - 393.5 + 1206.9 - 1.2 * (39.7 + 213.6 - 92.9), '.1', kJ)}, table=T('R,1,-1206.9,92.9;P,1,-635.1,39.7;P,1,-393.5,213.6'), work=['is negative: feasible'])
 c('EO', 'Gibbs from a Table', 'or DH=-484; Temperature=500', lambda b: {'DG': (-484 + .5 * 88.8, '.0', kJ), SYS: (2 * 188.7 - 2 * 130.6 - 205.0, '.1', JK)}, table=T('R,2,,130.6;R,1,,205.0;P,2,,188.7'))
@@ -533,6 +533,25 @@ c('O', 'Calibration Curve', CC % ('0', '0.050', '2.00 mmol dm-3', '0.850') + 'Re
 c('O', 'Calibration Curve', CC % ('0.0100', '0.800', '0.0500', '0.200') + 'Reading, sample=0.350', lambda b: {'Conc. of the sample': (.04, 3, MD)})
 c('O', 'Calibration Curve', CC % ('0.0100', '0.200', '0.0400', '0.800') + 'Reading, sample=1.00', lambda b: {'Conc. of the sample': (.05, 3, MD)}, work=['outside the two points'])
 
+# ---- added after the awkward input was tried: more orders, and what the rows above did not show
+OR = 'Orders from Rates'
+c('EO', OR, '', lambda b: {'Order for A': '1', 'Order for B': '2', 'Rate constant k': (4.8e-3 / (.2 * .1 ** 2), 3, 'dm6 mol-2 s-1')}, table=T('0.200,0.100,,4.80e-3;0.400,0.100,,9.60e-3;0.200,0.300,,4.32e-2'))
+c('EO', OR, '', lambda b: {'Order for A': '2', 'Order for B': '1', 'Rate constant k': (1.5e-4 / (.01 ** 2 * .02), 3, 'dm6 mol-2 s-1')}, table=T('0.0100,0.0200,,1.50e-4;0.0300,0.0200,,1.35e-3;0.0300,0.0400,,2.70e-3'))      # the 3rd against the 2nd
+c('EO', OR, '', lambda b: {'Order for A': '1', 'Order for B': '0', 'Order for C': '1', 'Rate constant k': (2e-5 / (.1 * .1), 3, 'dm3 mol-1 s-1')}, table=T('0.100,0.100,0.100,2.00e-5;0.200,0.100,0.100,4.00e-5;0.100,0.200,0.100,2.00e-5;0.100,0.100,0.300,6.00e-5'), bad=T('0.100,0.100,,2.00e-5;0.100,0.100,,4.00e-5'))
+note('Titration Curve and Buffer: pH from the charge balance, solved by halving; [H+]=Ka[HA]/[A-] is only good while [H+] is small beside [A-]')
+STEEP = 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=6.30e-3; Base=Strong; Conc. of base=0.100'
+c('EO', 'Titration Curve', STEEP + '; Volume added=12.0', lambda b: {'pH': (-log(6.3e-3 * 13 / 12), '.2')})                        # the simple formula, as the course works it out (exactly: 2.30)
+c('EO', 'Titration Curve', STEEP + '; Volume added=1.00', lambda b: {'pH': (cpH(.1, 25, .1, 1, 6.3e-3), '.2')})
+c('EO', 'Titration Curve', WK + '; Volume added=0.100', lambda b: {'pH': (cpH(.1, 25, .125, .1, 1.74e-5), '.2')})
+c('EO', 'Buffer', 'Ka=6.30e-3; Conc. of weak acid=0.100; Volume of acid=25.0; Conc. of alkali=0.100; Its volume=1.00', lambda b: {'pH': (cpH(.1, 25, .1, 1, 6.3e-3), '.2')})
+c('EO', 'Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', lambda b: {'Volume at equivalence': (2.5 / .102, 3, 'cm3')})
+c('O', 'Mean Titre', '', lambda b: {'Mean titre': ((24.25 + 24.30) / 2, '.2', 'cm3')}, table=T('24.35,0.10,24.25;,,24.30'), bad=T('24.35,0.10,24.90;,,24.30'))
+c('EO', WA, 'pH=3.40; Concentration=0.0500', lambda b: {'Ka': (10 ** -6.8 / .05, 3, MD)}, bad='pH=8.00; Concentration=0.0500')
+c('EO', WA, 'Ka=1.74e-5; Conc. before=0.400; Volume before=25.0; Total volume=250', lambda b: {'pH': (-log(math.sqrt(1.74e-5 * .04)), '.2')}, bad='Ka=1.74e-5; Conc. before=0.400; Volume before=250; Total volume=25.0')
+c('EO', 'pH of a Strong Base', 'Conc. before=0.400; Volume before=25.0; Total volume=100', lambda b: {'pH': (13, '.2')}, bad='Conc. before=0.400; Volume before=250; Total volume=25.0')
+c('EO', 'Rate from a Graph', RG % ('a conc', '0', '0.300', '100', '0.200'), lambda b: {'Rate': (.001, 3, 'mol dm-3 s-1')}, bad=RG % ('a conc', '0', '-0.100', '100', '0.200'))
+c('EO', 'Protons and Electrons', 'Atomic=92; Mass number=238', lambda b: {'Protons': '92', 'Neutrons': '146', 'Electrons': '92'}, bad='Atomic=130')
+
 # ==== writing, comparing, playing ============================================================================
 HEAD = '''"""The independent check's cases of Chemistry at Edexcel and OCR A, for scitest.py (written as sci_chem_cases.py says).
 Every expected value is worked out in v210chemind_check.py, from the definition and the boards' own data sheets, before CG100+ was asked:
@@ -541,14 +560,30 @@ A case marked FAULT shows a fault of CG100+: the value is the right one and stay
 SUBJECT = 'Chemistry'
 CASES = [
 '''
-FAULTS = {}
+# the text over a case that fails because of CG100+: (form, start of the rows typed, or of the table) -> what is wrong
+FAULTS = [
+    ('Arrhenius Equation', 'Rate constant k=2.500e-3 dm3', "A has the unit of k; it is given in s-1"),
+    ('Arrhenius Equation', 'Rate constant k=1.50e-2 dm6', "A has the unit of k; it is given in s-1"),
+    ('Titration Curve', STEEP + '; Volume added=1.00', "pH 0.82, below the pH before any alkali (1.65): [H+] is not small beside [A-] (to refuse would be right too)"),
+    ('Titration Curve', WK + '; Volume added=0.100', "pH 2.46, below the pH before any alkali (2.88): the same (to refuse would be right too)"),
+    ('Buffer', 'Ka=6.30e-3; Conc. of weak acid=0.100', "pH 0.82, more acid than a strong acid of this concentration: the same (to refuse would be right too)"),
+    ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', "the volume is rounded to 25 cm3, by the 2 figures of Ka, which is not in it"),
+    ('Gibbs Free Energy', 'Enthalpy=-55.8; Entropy', "-56: the 0 typed for the entropy change takes a figure away"),
+    ('Mean Titre', T('24.35,0.10,24.25'), "bad: the readings say 24.25, the titre typed 24.90; the readings are left out and nothing is said"),
+    ('Weak Acid: Ka, pH', 'pH=3.40', "bad: an acid's solution can't have pH 8"),
+    ('Weak Acid: Ka, pH', 'Ka=1.74e-5; Conc. before=0.400', "bad: the total volume after dilution is less than the volume before"),
+    ('pH of a Strong Base', 'Conc. before=0.400; Volume before=25.0; Total volume=100', "bad: the total volume after dilution is less than the volume before"),
+    ('Rate from a Graph', RG % ('a conc', '0', '0.300', '100', '0.200'), "bad: a concentration can't be negative"),
+    ('Protons and Electrons', 'Atomic=92', "bad: there is no element 130"),
+]
+def fault(l): return next((t for f, v, t in FAULTS if f == l[0] and (l[1].startswith(v) if isinstance(v, str) else l[3].get('table', [])[:1] == v)), None)
 def dump(l): return ' (%s, %s, %s, %s),' % (repr(l[0]), repr(l[1]), repr(l[2]), 'dict(%s)' % ', '.join('%s=%r' % x for x in l[3].items()))
 def write():
     with open(CASEFILE, 'w') as f:
         f.write(HEAD)
         for l in LIST:
             if isinstance(l, str): f.write(' # %s\n' % l); continue
-            w = FAULTS.get((l[0], l[1])) or FAULTS.get((l[0], l[1], l[3]['board']))
+            w = fault(l)
             if w: f.write(' # FAULT: %s\n' % w)
             f.write(dump(l) + '\n')
         f.write(']\n')
@@ -561,13 +596,44 @@ def compare():
         if tuple(a) != tuple(b): print('differs: %s\n    %s' % (a, b))
     print('passed %d of %d' % (ok, max(len(mine), len(s.CASES))))
 def played():
+    """what a case can't say: the program's Ar values, and a table with a wrong value typed, then put right, gives what the table typed right gives"""
     sys.path.insert(0, HERE)
     import sciplay
-    ok = n = 0
-    for b in (E, O):                    # each element's Ar, as Mr from a Formula says it
-        for z in b.ar:
-            got = sciplay.play('Mr from a Formula', [('Formula', z)], subject='Chemistry', board=b.name)[0].get('Mr', '')
-            n += 1; good = got and abs(float(got) - b.ar[z]) < 1e-9; ok += bool(good)
-            if not good: print('Ar of %s at %s: %s, the sheet has %s' % (z, b.name, got, b.ar[z]))
-    print('passed %d of %d' % (ok, n))
+    from concurrent.futures import ThreadPoolExecutor
+    for b in (E, O): sciplay.load(b.name)
+    def screen(keys, board):            # the texts of the last screen
+        p, log = sciplay.sim(keys, board)
+        return p.returncode, [l for l in sciplay.plain(log[log.rfind('\nKEY '):]).split('\n') if l.startswith('TEXT')]
+    def ar(j):
+        b, z = j
+        got = sciplay.play('Mr from a Formula', [('Formula', z)], subject='Chemistry', board=b.name)[0].get('Mr', '')
+        return None if got and abs(float(got) - b.ar[z]) < 1e-9 else 'Ar of %s at %s: %s, the sheet has %s' % (z, b.name, got, b.ar[z])
+    def mended(l):                      # each way of putting it right, for the first and for a later number of the table
+        form, vals, _, m = l
+        rows = [tuple(x.strip().split('=', 1)) for x in vals.split(';') if x.strip()]
+        keys = sciplay.play(form, rows, m['table'], subject='Chemistry', board=m['board'], run=False)
+        right = screen(keys + ['NEXTTAB'], m['board'])
+        G = sciplay.form(form, 'Chemistry', m['board'])['grid']
+        first = min(i for i, k in enumerate(G['kind']) if k != 's')
+        cells = [(r, k) for r, row in enumerate(m['table']) for k, v in enumerate(row) if k >= first and re.match(r'[-\d.]', v)]
+        out, seen = [], []
+        for r, k in {cells[0], cells[len(cells) // 2], cells[-1]}:
+            v = sciplay.num(m['table'][r][k])
+            back = ['PGUP'] * 9 + ['LEFT'] * 5 + ['DOWN'] * r + ['RIGHT'] * k
+            for wrong in (['7', '7', 'EXE'], ['DEL']):                # another number over it, the result looked at, and typed again; or the cell emptied and typed again
+                w = screen(keys + back + wrong + ['NEXTTAB'], m['board'])
+                seen.append(w[1] != right[1])
+                got = screen(keys + back + wrong + (['NEXTTAB', 'PREVTAB'] + back if 'EXE' in wrong else []) + v + ['EXE', 'NEXTTAB'], m['board'])
+                if got != right: out.append('%s at %s, %s %s: row %d, column %d put right (%s): %s' % (form, m['board'], vals, m['table'], r + 1, k + 1, ' '.join(wrong), got))
+        if not any(seen): out.append('%s at %s, %s %s: no change of the table changed the result' % (form, m['board'], vals, m['table']))
+        return out
+    tables = [l for l in LIST if not isinstance(l, str) and 'table' in l[3]]
+    with ThreadPoolExecutor(4) as ex:
+        a = list(ex.map(ar, [(b, z) for b in (E, O) for z in b.ar]))
+        t = list(ex.map(mended, tables))
+    for x in a: x and print(x)
+    for x in t:
+        for y in x: print(y[:600])
+    print('passed %d of %d: Ar of an element, as the periodic table has it' % (a.count(None), len(a)))
+    print('passed %d of %d: a table put right in 3 of its cells, 2 ways each' % (t.count([]), len(t)))
 if __name__ == '__main__': write() if '--write' in sys.argv else played() if '--play' in sys.argv else compare()
