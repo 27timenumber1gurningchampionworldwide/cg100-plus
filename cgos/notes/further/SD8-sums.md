@@ -9,7 +9,12 @@ find: given that X and Y are independent find the variance of, find the probabil
 
 > E(X + Y) = E(X) + E(Y)
 > Var(X + Y) = Var(X) + Var(Y), if X and Y are **independent**
-It holds for discrete and continuous ones. Learn it.
+It holds for discrete and continuous ones.
+@ aqa mei
+Learn it.
+@ edexcel ocr
+Given, in the form with aX and bY below.
+@ all
 
 ## With numbers in front
 find: Var(aX + bY), variance of a difference
@@ -29,7 +34,6 @@ find: difference between 2X and X1 + X2
 | **X₁ + X₂**: two items | 2μ | **2σ²** |
 
 "The total weight of 6 bags" is six different ones: 6μ and 6σ².
-@ edexcel ocr mei
 
 ## Normal ones
 find: linear combination of independent normal variables
@@ -38,7 +42,6 @@ If X and Y are normal and independent, so is aX + bY, with the mean and variance
 Bags N(5, 0.04), box N(1, 0.01): four bags and the box: mean 21, variance 4 × 0.04 + 0.01 = 0.17.
 P(total > 21.5) = P(Z > 0.5/√0.17) = P(Z > 1.213) = **0.113**
 + "X is more than Y" means X − Y > 0.
-@ all
 
 ## Go on
 [Work one out](solve:Further: Total of Normal Values)

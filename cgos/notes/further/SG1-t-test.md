@@ -10,9 +10,7 @@ find: test whether the mean differs from, stating any assumption you make about 
 For the mean of a **normal** population when σ is **not known**: use s from the sample.
 $$t=(bar(x)-μ)/(s/sqrt(n))$$
 Degrees of freedom **ν = n − 1**.
-@ aqa
-The statistic is given; n − 1 has to be known.
-@ all
+The statistic is given, with its n − 1 degrees of freedom.
 
 ## z or t?
 find: when to use the t distribution, normal or t

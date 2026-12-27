@@ -9,8 +9,13 @@ find: prove that the variance of the discrete uniform distribution is (n^2 - 1)/
 # Discrete Uniform
 
 X takes 1, 2, …, n, each with probability **1/n**.
+@ aqa
 $$E(X)=(n+1)/2$$ learn
 $$Var(X)=(n^2-1)/12$$ learn
+@ ocr mei
+$$E(X)=(n+1)/2$$ given
+$$Var(X)=(n^2-1)/12$$ given
+@ all
 Fair dice, n = 6: mean 3.5, variance 35/12.
 
 ## When is it a model?
@@ -36,6 +41,4 @@ Write them as aX + b. 5, 10, …, 50 is 5X with n = 10: mean 5 × 5.5 = 27.5, va
 
 ## Go on
 [Work one out](solve:Further: Uniform Distribution)
-@ aqa ocr
 [Continuous uniform](note:SD7)
-@ all

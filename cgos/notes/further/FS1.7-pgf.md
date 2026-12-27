@@ -7,7 +7,7 @@ find: find the probability generating function of X, use the pgf to find the var
 
 # Generating Functions
 
-$$G(t)=E(t^X)=∑P(X=x)*t^x$$ learn
+$$G(t)=E(t^X)=∑P(X=x)*t^x$$ given
 The probability of X = k is the **coefficient of tᵏ**.
 | From G | |
 |---|---|
@@ -15,6 +15,8 @@ The probability of X = k is the **coefficient of tᵏ**.
 | G′(1) | = **E(X)** |
 | G″(1) + G′(1) − (G′(1))² | = **Var(X)** |
 | G(0) | = P(X = 0) |
+
+The lines for E(X) and Var(X) are given.
 
 ## The four
 find: pgf of binomial poisson geometric negative binomial prove
@@ -26,6 +28,7 @@ find: pgf of binomial poisson geometric negative binomial prove
 | Geo(p) | pt/(1 − (1 − p)t) |
 | NB(r, p) | (pt/(1 − (1 − p)t))ʳ |
 
+All four are given, but a **proof** may be asked.
 **Prove Poisson:** Σe^(−λ)λˣtˣ/x! = e^(−λ)Σ(λt)ˣ/x! = e^(−λ)e^(λt).
 **Prove geometric:** Σp(1 − p)ˣ⁻¹tˣ is a geometric series, first term pt, ratio (1 − p)t.
 
@@ -41,7 +44,7 @@ G(t) = k(1 + 2t)³
 ## Sums
 find: pgf of X + Y, aX + b
 
-X, Y **independent**: the function of X + Y is the two **multiplied**.
+X, Y **independent**: the function of X + Y is the two **multiplied** (given).
 aX + b: **tᵇ G(tᵃ)**
 Po(λ) and Po(μ): e^(λ(t − 1))e^(μ(t − 1)) is the function of Po(λ + μ). Same function, same distribution.
 

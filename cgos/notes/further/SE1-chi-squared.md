@@ -40,10 +40,14 @@ find: expected frequency less than 5, combine rows or columns
 find: expected frequency less than 5, combine rows or columns
 
 If an **E** is less than 5, join two rows or columns that belong together, and count ν from the **new** table.
-@ ocr mei
+@ ocr
 find: expected frequency less than 5, combine rows or columns
 
 If an **E** is less than 5, join two rows or columns that belong together, and count ν from the **new** table.
+@ mei
+find: expected frequency less than 5, combine rows or columns
+
+If an **E** is small, cells are often joined. The question does it for you; count ν from the **new** table.
 @ all
 ! Looking at O. It is E that counts.
 @ aqa ocr

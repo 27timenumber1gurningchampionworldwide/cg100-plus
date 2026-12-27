@@ -1,5 +1,4 @@
-ref: aqa SD7, edexcel FS2 2.4, ocr 5.03
-boards: aqa edexcel ocr
+ref: aqa SD7, edexcel FS2 2.4, ocr 5.03, mei SR19b
 group: Statistics: Continuous Variables, edexcel FS2: Continuous Variables
 option: Statistics, edexcel FS2
 find: rectangular distribution continuous uniform distribution U(a,b) mean variance proof rounding error
@@ -8,9 +7,16 @@ find: prove that the variance of the rectangular distribution is (b-a)^2/12, sta
 # Rectangular Distribution
 
 The same density everywhere between a and b (also called **continuous uniform**):
-$$f(x)=1/(b-a)$$ learn
+$$f(x)=1/(b-a)$$
 > E(X) = ½(a + b)
 > Var(X) = (b − a)²/12
+@ aqa
+Learn all three.
+@ edexcel ocr
+All three are given.
+@ mei
+The mean and variance are given.
+@ all
 ```fig 84
 line 30 66 330 66
 box 90 26 170 40 "area 1" blue fill:blue

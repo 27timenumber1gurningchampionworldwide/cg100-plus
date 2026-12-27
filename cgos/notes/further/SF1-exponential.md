@@ -8,10 +8,17 @@ find: prove that the mean of the exponential distribution is 1/lambda, find the 
 # Exponential Distribution
 
 The **time between** events that happen at random at an average rate λ.
+@ aqa
 $$f(x)=λ*e^(-λ*x)$$ learn
+@ ocr
+$$f(x)=λ*e^(-λ*x)$$ given
+@ all
 > F(x) = 1 − e^(−λx), for x ≥ 0
 > **P(X > x) = e^(−λx)**
 Mean 1/λ, variance 1/λ², SD 1/λ.
+@ ocr
+The mean and variance are given too.
+@ all
 ```fig 92
 slider L 1 0.5 2 0.5 "λ"
 view 40 4 300 84 -0.2 5 -0.15 2.1

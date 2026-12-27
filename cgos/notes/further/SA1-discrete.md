@@ -9,7 +9,12 @@ find: find E(X) and Var(X), find the value of k, find E(5X^3)
 
 > E(X) = Σxp, E(X²) = Σx²p
 > Var(X) = E(X²) − (E(X))²
-Mean μ = E(X), standard deviation = √Var(X). All probabilities add up to **1**. Learn these.
+Mean μ = E(X), standard deviation = √Var(X). All probabilities add up to **1**.
+@ aqa
+Learn these.
+@ edexcel ocr mei
+E(X) and Var(X) are given.
+@ all
 
 ## Worked example
 | x | 0 | 1 | 2 | 3 |
@@ -19,7 +24,7 @@ Mean μ = E(X), standard deviation = √Var(X). All probabilities add up to **1*
 1. E(X) = 0 + 0.3 + 0.8 + 0.6 = **1.7**
 2. E(X²) = 0 + 0.3 + 1.6 + 1.8 = 3.7
 3. Var(X) = 3.7 − 1.7² = **0.81**, SD = 0.9
-4. **Mode** 2 (most likely). **Median** 2: the first x where the running total reaches 0.5 (0.1, 0.4, **0.8**).
+4. **Mode** 2 (most likely). **Median** 2: the first x where the running total reaches 0.5 (0.1, 0.4, **0.8**). If the total is **exactly** 0.5 at some x, take the middle between that x and the next.
 ! Forgetting to take away the mean **squared**.
 
 ## Given as a function

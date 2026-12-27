@@ -28,7 +28,13 @@ find: confidence interval with t distribution example
 
 **z:** mean 52.3, σ = 6, n = 36, 95%: 52.3 ± 1.96 × 6/6 = **(50.3, 54.3)**
 **t:** mean 12.4, s = 1.5, n = 8, 95%, ν = 7, t = 2.365: 12.4 ± 2.365 × 1.5/√8 = **(11.1, 13.7)**
-+ 95% means 2.5% in each tail: look for **0.975** in the table.
+@ aqa
++ 95% means 2.5% in each tail: look for **0.975** in the table of t. Its last row, ν = ∞, has the values of z.
+@ edexcel
++ 95% means 2.5% in each tail: look for **0.025** in the table of t.
+@ mei
++ 95% leaves 5% for both tails together: look for **5%** in the table of t.
+@ all
 ! z for a small sample with s.
 
 ## What it means
@@ -53,6 +59,9 @@ Width = 2z σ/√n. Smaller with a larger n, larger with more confidence. Half t
 find: central limit theorem
 
 For a large sample the sample mean is about normal whatever the population is (central limit theorem). So no normal assumption is needed there.
+@ aqa
+Large: n is 30 or more.
+@ all
 
 ## Go on
 [Work one out](solve:Further: Confidence Interval)

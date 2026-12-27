@@ -9,9 +9,9 @@ find: find the probability that the first six is on the fourth throw, more than 
 # Geometric Distribution
 
 X = the number of trials **up to and including the first success**. X ~ Geo(p), x = 1, 2, 3, …
-$$P(X=x)=(1-p)^(x-1)*p$$
+$$P(X=x)=(1-p)^(x-1)*p$$ given
 > P(X > x) = (1 − p)ˣ (the first x all fail)
-> Mean 1/p, variance (1 − p)/p²
+> Mean 1/p, variance (1 − p)/p² (given)
 
 **Conditions:** independent trials, two outcomes, the same p each time.
 
@@ -34,8 +34,8 @@ After a failures it starts again: P(X > a + b | X > a) = P(X > b).
 find: negative binomial distribution rth success
 
 X = the trial with the **r-th** success, x = r, r + 1, …
-$$P(X=x)=C(x-1,r-1)*p^r*(1-p)^(x-r)$$
-> Mean r/p, variance r(1 − p)/p²
+$$P(X=x)=C(x-1,r-1)*p^r*(1-p)^(x-r)$$ given
+> Mean r/p, variance r(1 − p)/p² (given)
 r − 1 successes somewhere in the first x − 1, then a success.
 Third six on the 10th throw: ⁹C₂ (1/6)³(5/6)⁷ = **0.0465**
 ! ¹⁰C₃: the last trial is fixed.

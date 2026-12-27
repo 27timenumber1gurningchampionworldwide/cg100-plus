@@ -32,15 +32,15 @@ Why pairs: the differences between the people drop out.
 ## z
 find: difference of means known variances large samples
 
-$$z=(bar(x)-bar(y)-(μ_x-μ_y))/sqrt(σ_x^2/n_x+σ_y^2/n_y)$$
+$$z=(bar(x)-bar(y)-(μ_x-μ_y))/sqrt(σ_x^2/n_x+σ_y^2/n_y)$$ given
 Variances **add**. H₀ usually: the difference of the means = 0; "at least 5 more" gives 5.
 Unknown variances, large samples: s² for σ². The central limit theorem makes both means nearly normal, s² is close to σ².
 
 ## Pooled t
 find: pooled estimate of variance two sample t test
 
-$$s^2=((n_1-1)s_1^2+(n_2-1)s_2^2)/(n_1+n_2-2)$$
-$$t=(bar(x)-bar(y))/(s*sqrt(1/n_1+1/n_2))$$
+$$s^2=((n_1-1)s_1^2+(n_2-1)s_2^2)/(n_1+n_2-2)$$ given
+$$t=(bar(x)-bar(y))/(s*sqrt(1/n_1+1/n_2))$$ given
 ν = n₁ + n₂ − 2. Conditions: normal, independent, **equal variances** (test it with F).
 **Example:** n 8 and 10, means 24.5 and 22.1, s² 4.2 and 5.1
 1. s² = (7 × 4.2 + 9 × 5.1)/16 = 4.706
