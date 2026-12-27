@@ -248,7 +248,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 22 image
 v200langtexttest 43 118 77 image
 v200notefindtest 48 0 5
-v200onbtest 385 0 23
+v200onbtest 389 0 22
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
@@ -279,7 +279,7 @@ v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
 v210notesemutest 0 0 0 image
-v210notestest 106 0 5
+v210notestest 118 0 6
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

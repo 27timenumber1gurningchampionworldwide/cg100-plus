@@ -81,12 +81,13 @@ void subject_answered(void)
 char const *const notes_file[NSJ] = { [SJ_MATHS] = "CGNMATHS.CGP", [SJ_FURTHER] = "CGNFURTH.CGP", [SJ_BIO] = "CGNBIO.CGP", [SJ_CHEM] = "CGNCHEM.CGP",
     [SJ_PHYS] = "CGNPHYS.CGP", [SJ_CS] = "CGNCS.CGP", [SJ_GCSE] = "CGNGCSE.CGP" };
 bool notes_there(int s) { return os_extras && s >= 0 && s < NSJ && notes_files() >> s & 1 && PART_THERE(nview); }
-bool notes_lead(bool solve, char const *name, note_hit_t *to)
+bool notes_home_can(void)
 {
     bool any = false;
     for(int s = 0; s < NSJ; s++) any |= subject_taken(s) && notes_there(s);
-    return any && notes_for(solve, name, to);
+    return any;
 }
+bool notes_lead(bool solve, char const *name, note_hit_t *to) { return notes_home_can() && notes_for(solve, name, to); }
 
 static int8_t using = SJ_MATHS;
 int subject_use(int s) { int was = using; using = (int8_t)s; return was; }

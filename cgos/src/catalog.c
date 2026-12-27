@@ -4322,8 +4322,8 @@ static int topic_rows(char const *q, char const (*w)[32], int8_t const *stem, in
     ntopics = notes_had = 0;
     if(!subj) return n;
     /* "notes", "biology notes": the lists themselves */
-    int said = -1, others = 0;
-    for(int j = 0; j < k; j++) if(!strcmp(w[j], "note") || !strcmp(w[j], "notes")) said = j; else others++;
+    int said = -1;
+    for(int j = 0; j < k; j++) if(!strcmp(w[j], "note") || !strcmp(w[j], "notes")) said = j;
     for(int s = 0; s < NSJ && said >= 0; s++) if(subj >> s & 1) {
         bool all = true;
         for(int j = 0; j < k; j++) all &= j == said || begins(subjects[s].name, w[j], (int)strlen(w[j])) || begins(subjects[s].keys, w[j], (int)strlen(w[j]));
@@ -4348,7 +4348,7 @@ static int topic_rows(char const *q, char const (*w)[32], int8_t const *stem, in
     }
     int at = scope ? n : 0, rows = 0;
     bool const titled = ntopics && notes[0].id >= 0 && in_name(notes_title(notes[0].src - NS_TOPIC, notes[0].id, false), q);
-    if(said >= 0) at = 0;
+    if(said >= 0 && ntopics && notes[0].id < 0) at = 0;
     else if(!scope) for(int r, some = 0; at < n && (r = row_has(found[at], mw, mstem, mk, titled)) && (r > 1 || some++ < (titled ? 2 : 5)); ) at++;
     for(int i = 0; i < ntopics; i++) rows += 1 + (notes[i].len != 0);
     memmove(found + at + rows, found + at, (size_t)(n - at) * sizeof *found);
@@ -4615,7 +4615,7 @@ again:
         int mod = home ? shift ? 1 : amode == 2 ? 2 : 0 : 0;
         if(mod != home_mod) { home_mod = mod; cat_under = true; }
         if(!fresh) draw_search(q, found, n, sel, top);
-        if(home && !sc && nq > 1 && !fresh && os_extras) while(!search_ahead() && (note_ready(note_sources()) || topics_ready())) {}     /* V200SUBJSEARCH */
+        if(home && !sc && nq && !fresh && os_extras) while(!search_ahead() && ((nq > 1 && note_ready(note_sources())) || topics_ready())) {}     /* V200SUBJSEARCH (V210NOTES: the topics are looked for from two letters on, so read behind the first) */
         int k = key_wait(), l = letter_of(k);
         if(home) {
             if(os_type_again()) amode = amode_was;

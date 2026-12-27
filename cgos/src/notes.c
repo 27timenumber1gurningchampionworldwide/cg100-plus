@@ -564,3 +564,21 @@ bool notes_run(int s)
     notes_close();
     return home;
 }
+
+/* HOME's icon: the subjects */
+static uint8_t home_s[NSJ];
+static char const *home_name(int i, bool list) { (void)list; return subjects[home_s[i]].name; }
+bool notes_home(void)
+{
+    LATE(nview);
+    static int at, top;
+    int n = 0;
+    for(int s = 0; s < NSJ; s++) if(subject_taken(s) && notes_there(s)) home_s[n++] = (uint8_t)s;
+    if(n < 2) return n && notes_run(*home_s);
+    if(at >= n) at = top = 0;
+    while(1) {
+        int const p = menu_list("Notes", home_name, n, &at, &top);
+        if(p < 0) return p == -2;
+        if(notes_run(home_s[at])) return true;
+    }
+}
