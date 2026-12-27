@@ -51,6 +51,7 @@ r = last(PAGE + 'DOWN DOWN')
 check('page: Exit Key: what it does', "From any page straight to Casio's HOME." in r and 'Your work is saved.' in r, r)
 for w in ('KEY', 'SHORTCUT', 'KEYBIND', 'TOOLS', 'EXIT', 'ADD IN MENU', 'CASIO HOME', 'HOTKEY'):
     check('search: ' + w, any(x.startswith('Shortcut Keys  System > CG100+') for x in said(sim(Q(w) + ' ' + 'DOWN ' * 12)[1])))
+for w in ('CUT', 'CUTS', 'VARIABLE', 'LEAVE'): check('search: not in front of the maths: ' + w, not any('Shortcut' in x for x in said(sim(Q(w) + ' ' + 'DOWN ' * 12)[1])))
 r = last(PAGE, SIM_KEYCAPS=1)
 check('an OS image from before: no Extra Key', 'TOOLS Key' in r and 'Extra Key' not in r and 'Exit Key' in r, r)
 r = last(PAGE, SIM_KEYCAPS=0)

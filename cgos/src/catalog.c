@@ -1567,6 +1567,7 @@ static int set_score1(int i, char const *q)
     if(strlen(q) < 4 && strcmp(q, "aqa") && !strcmp(l, "Exam Board")) return 255;
     int w = find_in(l, (int)strlen(l), q, false);
     if(w >= 2) return 3 - w;
+    if(w && !strcmp(l, "Shortcut Keys")) w = 0;       /* V210KEYS: CUT is a circle's or a network's */
     if(*k && find_in(k, (int)strlen(k), q, true) >= 2) return 2;
     if(any_hit) return 3;
     return w ? 4 : 255;

@@ -378,7 +378,7 @@ bool settings_flush_step(void)
     if(save_busy(&cfg_file)) save_step(&cfg_file);
     else if(cfg_dirty) { cfg_dirty = false; cfg_write(); }
     else if(subject_took) subject_take_done();      /* V200SUBJ: the installer's answers are in the settings now */
-    else if(files_dirty) { files_dirty = false; keys_due = hook_due = true; settings_start_sync(); }
+    else if(files_dirty) { files_dirty = false; hook_due = true; settings_start_sync(); keys_due = true; }
     else if(keys_due) { keys_due = false; keys_sync(); }
     else if(hook_due) { hook_due = false; oshook_begin(); }
     else return oshook_step();
@@ -949,7 +949,7 @@ static srow_t const sys_rows[] = {
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
     { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "Notes on HOME", "System > CG100+", "home icon cell", W_CG, SP_CG, SI_NOTESHOME },   /* V210NOTES (without notes: none) */
-    { "Shortcut Keys", "System > CG100+", "key keybind keybinds keybinding shortcut hotkey tools exit leave add-in addin menu casio home catalog variable", W_CG, SP_CG, SI_TOOLSOPEN },   /* V210KEYS */
+    { "Shortcut Keys", "System > CG100+", "key keybind keybinds keybinding shortcut hotkey tools exit add-in addin menu casio home catalog", W_CG, SP_CG, SI_TOOLSOPEN },   /* V210KEYS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
 #define NPAGE 13
