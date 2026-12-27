@@ -27,6 +27,8 @@ A.build()
 D = A.WORK + '/packs'
 os.makedirs(D, exist_ok=True)
 with contextlib.redirect_stdout(io.StringIO()): notes.build(D, [os.path.join(HERE, '..', 'notes')], False)
+for f in os.listdir(D):                                 # (physics alone, in the simulator as on the calculator)
+    if f.startswith('CGN') and f != 'CGNPHYS.CGP': os.remove(D + '/' + f)
 P = D + '/CGNPHYS.CGP'
 b = bytearray(open(P, 'rb').read())
 b[-9] ^= 0x41
