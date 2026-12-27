@@ -25,8 +25,8 @@ arrow 75 59 53.3 71.5 red thick
 arrow 75 59 96.7 96.5 green thick
 arrow 69 48.6 53 21 blue thick
 text 40 101 "θ"
-text 62 112 "mg" bold
-text 30 60 "mg sin θ" red bold c
+text 51 97 "mg" bold
+text 28 48 "mg sin θ" red bold c
 text 128 90 "mg cos θ" green bold c
 text 64 22 "R" bold
 text 200 24 "Along: mg sin θ" red bold
@@ -38,6 +38,9 @@ text 200 104 "pushes on the slope)"
 > 5 kg on a smooth slope of 30°, g = 9.8
 - Along: 5g sin 30° = 5a, a = **4.9 m s⁻²** (the mass cancels)
 - Across: R = 5g cos 30° = **42.4 N**
+@ aqa
+- With g = 9.8 write 2 s.f.: 42 N.
+@ all
 ! Along the slope it is **sin** when θ is the angle with the horizontal.
 Going up: weight's part and friction both act down the slope.
 

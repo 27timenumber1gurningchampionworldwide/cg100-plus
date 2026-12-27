@@ -21,10 +21,10 @@ text 106 66 "a" c green
 text 34 54 "T"
 text 84 44 "T"
 line 140 60 232 60 grey thick
-circle 240 66 7 grey thick
+circle 240 57 7 grey thick
 box 160 38 28 22 "m" fill:blue
 line 188 50 240 50 thick
-line 247 66 247 84 thick
+line 247 57 247 84 thick
 box 236 84 22 20 "M" fill:red
 text 210 40 "T" c
 text 256 74 "T"
@@ -46,8 +46,11 @@ find: two masses hanging, 5 kg and 3 kg, released from rest
 1. 5 kg goes down: 5g − T = 5a
 2. 3 kg goes up: T − 3g = 3a
 3. Add: 2g = 8a, **a = 2.45 m s⁻²**
-4. T = 3g + 3a = **36.75 N**
+4. T = 3g + 3a = 36.75, so **36.8 N**
 5. **Force on the pulley:** 2T = 73.5 N down
+@ aqa
+With g = 9.8 write 2 s.f.: 2.5 m s⁻², 37 N, 74 N.
+@ all
 ! The two move in **different** directions: don't treat them as one body.
 **The string goes slack** when one lands: then the other has only its weight, a = −g. Its first speed is the v at that moment.
 
@@ -63,6 +66,9 @@ When braking T can come out negative: the bar **pushes** (thrust). A rope can't.
 find: lift accelerating upwards, reaction between person and floor, scale reading
 
 **70 kg, the lift accelerates up at 0.5:** R − 70g = 70 × 0.5, R = **721 N**. Down: R is less than 70g.
+@ aqa
+To 2 s.f.: 720 N.
+@ all
 
 ## What the words let you say
 find: light, inextensible, smooth, particle, rough, assumption, modelling

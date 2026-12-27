@@ -11,7 +11,7 @@ find: draw a force diagram, show all the forces, explain why the forces are bala
 |---|---|
 | **weight** mg | straight down |
 | **normal reaction** R | at right angles to the surface |
-| **tension** T | along the string, pulls |
+| **tension** T | along a string or bar, pulls |
 | **thrust** (compression) | along a rod, pushes |
 | **friction** F | along the surface, against sliding |
 | **resistance** | against the motion |

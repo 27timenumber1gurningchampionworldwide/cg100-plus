@@ -7,7 +7,7 @@ find: find the coefficient of friction, show that the block does not move, find 
 
 **F ≤ μR** (learn). R is the normal reaction, μ the coefficient of friction.
 - **Moving, or about to move** (limiting): **F = μR**
-- **At rest:** F is only as large as it must be, up to μR.
+- **At rest:** F is only as large as it must be, up to μR. So μ is **at least F/R**.
 - It acts **against** the sliding, or against the way it would slide.
 ! R is not always mg. Resolve at right angles to the surface first.
 
@@ -19,6 +19,9 @@ find: rope at an angle above the horizontal, normal reaction less than weight
 2. F = 0.3 × 80.9 = 24.3 N
 3. Across: 50 cos 20° − 24.3 = 10a
 4. **a = 2.27 m s⁻²**
+@ aqa
+With g = 9.8 write 2 s.f.: 2.3 m s⁻².
+@ all
 Pulling up makes R smaller, pushing down makes it larger.
 
 ## Does it move?
@@ -36,6 +39,9 @@ find: rough inclined plane, slides down, on the point of slipping, tan theta = m
 - **Goes up** (thrown): both pull it back: −mg sin θ − μmg cos θ = ma
 - **Just about to slip** under its own weight: **μ = tan θ**
 **θ = 25°, μ = 0.3:** a = 9.8(sin 25° − 0.3 cos 25°) = **1.48 m s⁻²**
+@ aqa
+To 2 s.f.: 1.5 m s⁻².
+@ all
 After it has stopped on the way up: compare tan θ with μ. tan θ > μ: it slides back.
 
 ## Pulled up a slope by a rope
