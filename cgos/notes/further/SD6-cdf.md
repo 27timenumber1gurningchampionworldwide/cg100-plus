@@ -1,4 +1,4 @@
-ref: aqa SD6, edexcel FS2 2.2, ocr 5.03e, mei SR25
+ref: aqa SD6, edexcel FS2 2.2, ocr 5.03e, mei SR24
 group: Statistics: Continuous Variables, edexcel FS2: Continuous Variables
 option: Statistics, edexcel FS2
 find: cumulative distribution function cdf F(x) relationship between f(x) and F(x) piecewise ocr 5.03f 5.03g percentile

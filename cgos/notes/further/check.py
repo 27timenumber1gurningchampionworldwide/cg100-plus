@@ -353,5 +353,32 @@ for i in range(20): fb.append(fb[-1] + fb[-2]); lu.append(lu[-1] + lu[-2])
 ph = (1 + sqrt(5)) / 2; ps_ = (1 - sqrt(5)) / 2
 ok('8.01e', all(simplify(expand(ph ** i - ps_ ** i) / sqrt(5)) == fb[i] and simplify(expand(ph ** i + ps_ ** i)) == lu[i] for i in range(1, 7)), all(sum(fb[1:i + 1]) == fb[i + 2] - 1 and fb[i - 1] * fb[i + 1] - fb[i] ** 2 == (-1) ** i and sum(v * v for v in fb[1:i + 1]) == fb[i] * fb[i + 1] and lu[i] == fb[i - 1] + fb[i + 1] for i in range(1, 12)), expand(ph ** 5 - 5 * ph - 3) == 0)
 ok('8.02a', int('2013', 5) == 258, int('202', 7) == 100, int('45', 7) + int('36', 7) == int('114', 7) == 60)
+# more statistics
+q_ = .7
+ok('FS1.3', near(.8 ** 2 * .2, .128), near(.8 ** 5, .328), near(.8 ** 4, .41), near(comb(9, 2) * (1 / 6) ** 3 * (5 / 6) ** 7, .0465), near(q_ ** 8, .0576), near(q_ ** 9, .0404), q_ ** 8 > .05 > q_ ** 9)
+ok('FS1.5', near(.4 / .06 ** .5, 1.633), near(1 - phi(1.633), .0512), near(.9 / (6.4 / 40) ** .5, 2.25))
+O_ = [18, 32, 28, 14, 6, 2]; lam = sum(i * v for i, v in enumerate(O_)) / 100
+import math
+E_ = [100 * math.exp(-lam) * lam ** i / math.factorial(i) for i in range(4)]; E_.append(100 - sum(E_)); Oc = O_[:4] + [8]
+ok('FS1.6', lam == 1.64, all(near(a_, b_, d=.002) for a_, b_ in zip(E_, (19.40, 31.81, 26.09, 14.26, 8.44))), abs(sum((o - e) ** 2 / e for o, e in zip(Oc, E_)) - .27) < .006, sum((o - 10) ** 2 for o in (8, 12, 9, 14, 6, 11)) == 42)
+Gt = (1 + 2 * t) ** 3 / 27
+ok('FS1.7', expand(Gt).coeff(t, 2) == R_(4, 9), diff(Gt, t).subs(t, 1) == 2, diff(Gt, t, 2).subs(t, 1) == R_(8, 3), R_(8, 3) + 2 - 4 == R_(2, 3))
+X5, Y5 = [1, 2, 3, 4, 5], [2, 3, 5, 6, 9]
+ok('FS2.1', sum((a_ - 3) * (b_ - 5) for a_, b_ in zip(X5, Y5)) == 17, sum((b_ - 5) ** 2 for b_ in Y5) == 30, near(sum((b_ - 1.7 * a_ + .1) ** 2 for a_, b_ in zip(X5, Y5)), 1.1), expand(3 + 2 * (x - 50) / 10 - (x / 5 - 7)) == 0)
+ok('FS2.3', near(17 / 300 ** .5, .981), near(1 - 60 / (8 * 63), .881), sum((a_ - b_) ** 2 for a_, b_ in zip(range(1, 9), (2, 1, 3, 5, 4, 8, 6, 7))) == 10)
+ok('FS2.5', near((290 - 52 ** 2 / 10) / 9, 2.18))
+sp2 = (7 * 4.2 + 9 * 5.1) / 16; se = (sp2 * (1 / 8 + 1 / 10)) ** .5
+D6 = [3, 1, 4, -1, 2, 3]
+ok('FS2.7', near(sp2, 4.706), near(2.4 / se, 2.33), near(se, 1.029), near(2.4 - 2.120 * se, .22, d=.02), near(2.4 + 2.120 * se, 4.58), sum(D6) == 12, near(sum((v - 2) ** 2 for v in D6) / 5, 3.2), near(2 / (3.2 / 6) ** .5, 2.74), near(tcd(2.120, 16), .975), near(tcd(2.015, 5), .95))
+ok('FS2.6', near(37.8 / 19.023, 1.99), near(37.8 / 2.7, 14.0), near(1.987 ** .5, 1.41), near(14 ** .5, 3.74), near(9.6 / 3.1, 3.10))
+chi = lambda v, k: float(uppergamma(R_(k, 2), v / 2.) / gamma(R_(k, 2)))
+ok('chi tables', near(chi(19.023, 9), .025), near(chi(2.7, 9), .975), near(chi(16.919, 9), .05), near(chi(11.07, 5), .05), near(chi(7.815, 3), .05))
+from mpmath import betainc
+ok('F table', abs(1 - float(betainc(4, 5, 0, 8 * 3.07 / (8 * 3.07 + 10), regularized=True)) - .05) < .0006)
+ws = [sum(i for i in range(1, 9) if m_ >> (i - 1) & 1) for m_ in range(256)]
+ok('5.07', sum(v <= 5 for v in ws) / 256 <= .05 < sum(v <= 6 for v in ws) / 256, 1 + 2 == 3, near((1 + 8 + 28) / 256, .145), 30 * 31 / 4 == 232.5, 30 * 31 * 61 / 24 == 2363.75, near(-92 / 2363.75 ** .5, -1.89))
+rs_ = [sum(v) for v in combinations(range(1, 10), 4)]
+ok('5.07e', sum(v <= 12 for v in rs_) / 126 <= .05 < sum(v <= 13 for v in rs_) / 126, 12 * 28 / 2 == 168, 12 * 15 * 28 / 12 == 420, near(-37.5 / 420 ** .5, -1.83))
+ok('SZ1', near(37 / 500, .074))
 #NEXT
 print('%d facts, all right' % done)
