@@ -20,7 +20,7 @@ One list, with these names and in this order. It is the same list as in CG100+ (
 | further | Further Maths | aqa, edexcel, ocr, mei, all | CGFURTH.CGP, CGDISC.CGP |
 | biology | Biology | aqa, edexcel, ocr | CGBIO.CGP |
 | chemistry | Chemistry | aqa, edexcel, ocr | CGCHEM.CGP |
-| physics | Physics | none: "Made for AQA" | CGPHYS.CGP |
+| physics | Physics | aqa, edexcel, ocr | CGPHYS.CGP |
 | computing | Computer Science | none: "Made for AQA" | CGCS.CGP |
 | gcse | GCSE Maths | aqa, edexcel | CGGCSE.CGP |
 Boards are shown as AQA, Edexcel, OCR, OCR MEI, All boards. In a science OCR is OCR A: say so beside the choice, for somebody on OCR B would take it for theirs.
@@ -180,6 +180,7 @@ are still in the language, and choosing it in System > Language says which file 
 - v210check (for 2.1): CGMATHS.CGP has a pack more, Check My Working.
 - 27 Dec (v210sciengine): CGFORMS.CGP is new: the engine of the sciences' and GCSE Maths' forms, until now in the core. "required": true, so an installer that reads parts.json
   sends it to everyone and shows no tick; the four subjects have it in "needs". Without it they count as not installed. The format did not change; 27 packs now.
+- 27 Dec (v210phys): Physics has three boards too.
 - 27 Dec (v210bio): Biology has three boards too; its edexcel is both of Edexcel's courses, A (9BN0) and B (9BI0).
 - 27 Dec (v210chem): Chemistry has three boards, aqa, edexcel and ocr (OCR A). A line "chemistry" without a board is AQA, as before. The format did not change.
 - 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into

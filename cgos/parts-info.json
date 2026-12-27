@@ -89,7 +89,7 @@
   },
   "CGPHYS.CGP": {
    "title": "Physics",
-   "about": "Physics on HOME: AQA A-level (7408)",
+   "about": "Physics on HOME: A-level, AQA (7408), Edexcel (9PH0) and OCR A (H556)",
    "default": true,
    "required": false,
    "needs": [
@@ -98,7 +98,9 @@
    "subject": "physics",
    "level": "A-level",
    "boards": [
-    "aqa"
+    "aqa",
+    "edexcel",
+    "ocr"
    ]
   },
   "CGGCSE.CGP": {

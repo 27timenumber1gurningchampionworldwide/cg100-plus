@@ -45,7 +45,7 @@ def boards(r):
     return {n: r['t'][i + 1] if r['t'][i + 1] in list(SHOWN.values()) + ['Made for AQA', 'Not installed'] else '' for i, n in at}
 def cells(r): return [x for x in r['t'] if x in CELLS]
 MADE = 'Made for AQA'
-BOARDED = ['Biology', 'Chemistry']                     # the sciences with Edexcel and OCR too
+BOARDED = ['Biology', 'Chemistry', 'Physics']                     # the sciences with Edexcel and OCR too
 def want(maths='', further='', gcse='', home=()):
     """the page: home: the subjects with an icon that are taken, each with AQA"""
     p = dict(zip(NAMES, [maths, further, MADE, MADE, MADE, MADE, gcse]))
@@ -144,7 +144,7 @@ check('... and BACK is Settings again', 'Exam Board' in run('HOME 1 SETTINGS ' +
 
 #--- 3. boards --------------------------------------------------------------------------------------------------------
 src = open('../src/subject.c').read()
-for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel'], ['AQA', 'Edexcel', 'OCR', 'OCR MEI', 'All boards'], ['AQA', 'Edexcel', 'OCR'], ['AQA', 'Edexcel', 'OCR'], None, None, ['AQA', 'Edexcel']])):
+for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel'], ['AQA', 'Edexcel', 'OCR', 'OCR MEI', 'All boards'], ['AQA', 'Edexcel', 'OCR'], ['AQA', 'Edexcel', 'OCR'], ['AQA', 'Edexcel', 'OCR'], None, ['AQA', 'Edexcel']])):
     r = run(PAGE + 'DOWN ' * i + 'OK', SIM_SUBJ='none')
     pop = [x for x in r['t'][r['t'].index(n + ':') + 1:]] if n + ':' in r['t'] else None
     check(n + ': the boards it offers', pop == w, (r['t'], w))
