@@ -5,7 +5,7 @@ drawn the way Casio drew the ones next to them (measured on assets/eq_icons.png 
    same weight), black, the constants blue 006DEE; lit: white and 9CD2FF. Shapes as Distribution's.
  Distribution: black axes 2 px thick (row 38-39, columns 5-66), a blue 006DEE outline 2 px thick, blended, the inside
    9CD2FF; lit: white axes, the two blues the other way round.
-Rows of 84 x 48: Trig Solve, Simultaneous (Curves), Circle, Numerical Methods, Lines and Points, Area, Differential
+Rows of 84 x 48: Trig Solve, Simultaneous (Any), Circle, Numerical Methods, Lines and Points, Area, Differential
 Equation, the same lit; then Discrete (Table), Continuous pdf (72 wide), the same lit.
     python3 tools/mkxqicons.py"""
 import math, os

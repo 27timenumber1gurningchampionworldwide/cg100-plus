@@ -16,7 +16,9 @@ CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.
 
 
 def inputs(app):
-    for top in ('src', 'assets', 'sim', 'mpy', 'mpy129'):
+    yield os.path.join(app, 'tools/lessoncheck.py')
+    yield os.path.join(app, 'tools/mklessons.py')
+    for top in ('src', 'assets', 'sim', 'mpy', 'mpy129', 'lessons'):
         for folder, sub, names in os.walk(os.path.join(app, top)):
             sub[:] = sorted(d for d in sub if not d.startswith('build') and d != '__pycache__')
             for n in sorted(names):
@@ -53,6 +55,11 @@ def make(app):
     r = subprocess.run([os.path.join(app, 'sim/build.sh')], env=env(SIM_OUT='build-st'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if r.returncode:
         sys.exit('selftest-sums.py: the simulator does not build\n' + r.stdout.decode(errors='replace')[-3000:])
+    # V210SHOW: and every lesson of Show Me gets to the answer it says
+    r = subprocess.run([sys.executable, os.path.join(app, 'tools/lessoncheck.py'), sim], env=env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if r.returncode:
+        sys.exit('a lesson of Show Me (cgos/lessons/) does not end as it says\n' + r.stdout)
+    print('lessons:', r.stdout.strip())
     checks = wanted(app)
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('CG_JOBS', 8))) as ex:
         # (OS 02.00: its HOME has one app less; its fonts are 02.20's, byte for byte: src/osfont.c)
