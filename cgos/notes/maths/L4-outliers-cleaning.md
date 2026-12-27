@@ -16,7 +16,7 @@ find: worked example, boundaries, limits for outliers
 1. IQR = 13, 1.5 × 13 = 19.5
 2. Upper limit 24 + 19.5 = 43.5
 3. 45 > 43.5, so **yes**. (Lower limit: 11 − 19.5 = −8.5.)
-**Mean 5.4, SD 1.69, rule 2 SD:** 5.4 ± 3.38 is 2.02 to 8.78.
+**Mean 5.4, SD 1.69, rule 2 SD:** 5.4 ± 3.37 is 2.03 to 8.77.
 + Work out the limit, **compare**, then say it.
 
 ## Leave it out?

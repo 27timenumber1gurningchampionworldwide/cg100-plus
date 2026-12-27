@@ -66,7 +66,7 @@ text 309 80 "two groups" c
 find: interpret the correlation in context, what does r = 0.87 tell you
 
 "There is a **strong positive** correlation: cars with a **larger mass** tend to have **higher CO₂**."
-+ "Tends to", and both quantities by name. Strong/weak and positive/negative.
++ "Tends to", and both quantities by name. Strong, moderate or weak, and positive or negative.
 ! r = 0 can still be a curve. r says nothing about the gradient.
 **Groups:** two clusters may be two kinds of thing (petrol and diesel). Inside each there may be no correlation.
 **An outlier** pulls r and the line towards it.

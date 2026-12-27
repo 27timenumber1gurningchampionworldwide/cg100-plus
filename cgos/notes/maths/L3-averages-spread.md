@@ -56,7 +56,7 @@ Go back to **totals**. The 10 values above and an 11th, 12: Σx = 66, mean 66/11
 ## Coding
 find: coded data, y = (x - a)/b, effect of coding on mean and standard deviation
 
-**y = (x − a)/b:** mean of x = b × mean of y + a, and **σₓ = b × σ_y**. Adding or taking away doesn't change the spread.
+**y = (x − a)/b:** mean of x = b × mean of y + a, and **SD of x = b × SD of y**. Adding or taking away doesn't change the spread.
 
 ## Median from a grouped table
 find: linear interpolation, percentile, interpercentile range, estimate the median, Sxx

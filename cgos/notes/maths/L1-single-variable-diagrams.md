@@ -22,9 +22,9 @@ text 53 74 "Q₁ 11" c
 text 76 24 "median 16" c
 text 113 74 "Q₃ 24" c
 text 160 68 "34" c
-text 205 48 "×" c red
-text 202 30 "outlier" c red
-text 205 68 "45" c red
+text 211 48 "×" c red
+text 208 30 "outlier" c red
+text 211 68 "45" c red
 view 242 14 354 88 0 40 0 6
 axes "" "density"
 poly 5 0 10 0 10 2.4 5 2.4 fill:blue blue
@@ -48,7 +48,7 @@ The histogram above: density 3 for 15 ≤ x < 25.
 ! The height is **not** the frequency. Bars of different widths need the area.
 + "Why frequency density?" Because the classes have **different widths**.
 When the vertical scale is missing: find what one square stands for from a bar you know.
-**Classes like 10–14, 15–19 (rounded to whole numbers)** go from 9.5 to 14.5: width 5.
+**Classes like 10–14, 15–19 (rounded to whole numbers)** go from 9.5 to 14.5: width 5. **Ages** 15–24 go from 15 to 25, because you are 24 until your birthday: width 10.
 
 ## Skew
 find: positive skew negative skew symmetrical, mean greater than median, Q3 - Q2 > Q2 - Q1
