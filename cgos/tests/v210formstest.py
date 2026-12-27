@@ -87,7 +87,8 @@ def sci_script(n, f, values, grid, acc, how=0):
     opt, let = [int(x['d']) for x in f['f']], []
     at = lambda i: base + sum(not x['flags'] & sciplay.HIDE for x in f['f'][:i])
     G = f['grid']
-    if G and G['more'] and any(v == f['f'][0]['opts'][1] or f['f'][0]['opts'][1].startswith(v) for _, v in values): s.append(('set', at(0), '#1')); opt[0] = 1
+    kind, k = sciplay.table_of(f, values) if G else ('', None)
+    if k and k != opt[0]: s.append(('set', at(0), '#%d' % k)); opt[0] = k
     if grid is not None and G:
         side, now, rows = 'R', 0, []
         for row in grid:
@@ -96,7 +97,7 @@ def sci_script(n, f, values, grid, acc, how=0):
                 if row[0] != side: now ^= 1
                 side = row[0]
                 row[0] = '#%d' % now
-            rows.append('\t'.join(c if c[:1] == '#' or G['kind'][i] in 'ftv' else number_of(c) for i, c in enumerate(row)))
+            rows.append('\t'.join(c if c[:1] == '#' or G['kind'][i] in 'ftv' else number_of(c) for i, c in enumerate(row[:len(kind)])))
         s.append(('set', 0, '\n'.join(rows)))
     on = lambda x: x['when'] < 0 or on(f['f'][x['when']]) and x['on'] >> opt[x['when']] & 1       # (as sciplay's)
     show = lambda: [i for i, x in enumerate(f['f']) if not x['flags'] & sciplay.HIDE and on(x) and (not x['flags'] & sciplay.LETTER or x['on'] < len(let))]

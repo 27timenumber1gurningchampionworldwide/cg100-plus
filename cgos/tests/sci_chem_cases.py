@@ -1,7 +1,7 @@
 """Chemistry's cases for scitest.py. One tuple a case:
     (form, values, what must be in the result {answer: 'as shown'}, more)
 values: 'Field=value unit; ...' with a field's first letters; more: table=, work=[lines the working must have], zero=/miss=/bad=
-(a field, or a whole other list of values) that must give a message and no number, unit=(values in other units: same answer).
+(a field, or a whole other list of values) that must give a message and no number (says=: miss's message has it), unit=(values in other units: same answer).
 Expected values are from mark schemes or worked by hand (the arithmetic is beside them), never from the forms."""
 SUBJECT = 'Chemistry'
 OPTIONS = True
@@ -486,6 +486,7 @@ CASES = [
  ('Kc', 'The table is in=mol dm; Kc=0.0400', {'Concentration of D': '0.160 mol dm-3'}, dict(table=[['0', '', ''], ['0', '', ''], ['1', '', '0.250'], ['1', '', '']])),
  ('Oxidation State', 'Formula=CH2O', {'Oxidation state of C': '0'}, dict(work=['The total is the charge, 0', 'C=0-(0)=0'])),
  ('Oxidation State', 'Formula=H2SO4', {'Oxidation state of S': '+6'}, dict(work=['S=0-(-6)=+6'])),
+ ('Moles', 'Moles=0.75-0.25; Mr=44.0', {'Mass': '22.0 g'}, dict(work=['=(0.75-0.25)x44'])),       # a difference as typed stands in brackets
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',

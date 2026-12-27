@@ -415,6 +415,20 @@ CASES = [
  ('Which Test?', 'The data=2 measured; The link=a straight; Number of pairs=14', {'Statistical test': 'Correlation coefficient (r)', 'Degrees of freedom': '12'}, dict(bad='The data=2 measured; The link=a straight; Number of pairs=2')),
  ('Which Test?', 'The data=2 measured; The link=only; Number of pairs=9', {'Statistical test': 'Correlation coefficient (rs)'}, dict(work=['Look up n=9 pairs'])),
  ('Which Test?', 'The data=measurements; The two=the same; The data=2 measured; The link=a straight; Number of pairs=14', {'Degrees of freedom': '12'}, {}),      # the row of the choice before has gone
+ # --- After real papers were sat with the boards' tools (Dec 2026)
+ # a difference typed as a value stands in brackets beside x, / and a power: it read 100x36500-9125
+ ('Percentage', 'Part=36500-9125; Whole=48000', {'Percentage': '57.0 %'}, dict(work=['={100x(36500-9125)}/{48000}'])),       # 27375/48000
+ ('Percentage', 'Part=24; Whole=250-10', {'Percentage': '10 %'}, dict(work=['={100x24}/{250-10}'])),
+ ('Percentage', 'Part=2.4E-3; Whole=1.6E-2', {'Percentage': '15.0 %'}, dict(work=['={100x2.4x10-3}/{1.6x10-2}'])),
+ ('Percentage Change', 'Original=62.5-12.5; New=80-16.4', {'Change': '13.6', 'Percentage change': '27.2 %'}, dict(work=['=80-16.4-(62.5-12.5)=13.6'])),
+ ('Hardy-Weinberg', 'Recessive feature=20-4', {'Aa, carriers: 2pq': '48.0 %', 'Dominant feature': '84.00 %'}, dict(work=['=100-(20-4)=84', 'p2 (%)=100xp^{2}', '2pq (%)=100x2xpxq'])),       # q=.4
+ ('Log Scale', 'Number=2500; log10 of that=1.7', {'log10 of it': '3.40', 'Another number': '50.1', 'First/second': '49.9'}, dict(work=['log N1=log(N1)', 'N2=10^{log N2}'])),       # 10^1.7=50.119
+ # with "none" there is no second column: EXE goes to the next row, and nothing can be typed that isn't counted
+ ('Chi2: Ratio', 'Second column=none: all equal', {'Chi-squared': '4.400', 'Degrees of freedom': '3', 'Result': 'not significant'}, dict(table=[['24'], ['31'], ['17'], ['28']])),       # (1+36+64+9)/25
+ # the change is there and no time: the time is asked for, not the amounts
+ ('Rate', 'or the change=5.5; Time=2.0', {'Rate': '2.8 cm3 min-1'}, dict(miss='or the change=5.5', says='Time taken')),       # 2.75
+ ('How Many Times', 'The greater one=14; The other one=18', {'Times greater (ratio)': '0.8 : 1', 'to 2 s.f., as the data': None}, dict(acc=4)),
+ ('t-Test, Unpaired', 'Data=means and SDs; Mean 1=5; SD 1=1; Number in 1=9; Mean 2=6; SD 2=1.2; Number in 2=8', {'t': '1.853'}, dict(table=[['1', '2'], ['3', '5']], work=['Not used: the table'])),       # 1/sqrt(1/9+1.44/8)
 ]
 # a question's words, and a form that they must find
 WORDS = {'pcr': 'PCR: Copies of DNA', 'amplified': 'PCR: Copies of DNA', 'polymerase chain reaction': 'PCR: Copies of DNA', 'cycles': 'PCR: Copies of DNA', 'copies': 'PCR: Copies of DNA',

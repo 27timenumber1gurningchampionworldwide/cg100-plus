@@ -606,6 +606,10 @@ c('Test a Relationship', 'Is it=y^2', {'The readings': 'fit', 'Least k': '4.00'}
 c('Gas Before and After', 'The same=volume; Pressure before=1.50e5; Temperature before=300; Pressure after=1.07e5', {'Change of temperature': '-86 K'})
 c('Energy Levels', 'Levels=4', {'Different photons': '6'}, zero='Levels', bad='Levels=2.5')
 c('Induced EMF', 'Number of turns=50; Diameter=0.040; Flux density at start=0.30; Flux density at end=0; Time=0.20', {'Induced emf': a(50*pi*.02**2*.3/.2, 2, 'V')}, zero='Diameter', miss='Diameter=0.04; Flux density at start=0.3; Time=0.2')
+CASES += [      # a difference as typed stands in brackets; a table that isn't used is named
+ ('Kinetic Energy', 'Mass=8-2; Speed=7-2', {'Kinetic energy': '75.0 J', 'Momentum': '30.0 kg m s-1'}, dict(work=['={(8-2)x(7-2)^{2}}/{2}'])),
+ ('Area Under a Graph', 'Area from=counted squares; Squares=20; Width=2; Height=0.5', {'Area': '20'}, dict(table=[['1', '2']], work=['Not used: the table'])),
+]
 WORDS = {'mev': 'Kinetic Energy', 'kilowatt hour': 'Current, V, R, Power', 'mica': 'Capacitor: Q, V, E', 'core cladding': 'Refraction, Critical', 'spacecraft': 'Moving in a Field', 'oven': 'Speed of Molecules', 'deceleration': 'Constant Acceleration',
  'electrostatic': 'Point Charges', 'efficient': 'Work and Efficiency', 'tritium': 'Activity', 'pellet': 'E=mc2', 'supernova': 'Magnitude, Distance', 'mosfet': 'Current, V, R, Power', 'protractor': '% Uncertainty', 'moment of inertia': 'Rotational Energy',
  'stationary waves': 'Stationary Waves', 'de broglie': 'de Broglie Wavelength', 'duty cycle': 'Pulses: Rate, Duty', 'parallax': 'Parallax', 'light intensity': 'Inverse Square Law', 'count rate': 'Count Rate, Dead Time', 'dead time': 'Count Rate, Dead Time',

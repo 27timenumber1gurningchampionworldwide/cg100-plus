@@ -831,10 +831,10 @@ static char const *const last_e[] = { "t=a/r", 0 };
 //=== Genetics and populations (3.7) ========================================================================
 
 static sci_field_t const hw_f[] = {
-    { 'Q', "Recessive feature, aa", "q" S2, U_GEN, SF_PCT, .say = "!%s taken as: recessive feature, aa" },
+    { 'Q', "Recessive feature, aa", "q" S2 " (%)", U_GEN, SF_PCT, .say = "!%s taken as: recessive feature, aa" },
     { 'D', "Dominant feature", "dominant", U_GEN, SF_PCT, .say = "!%s taken as: dominant feature, AA or Aa" },
-    { 'H', "Aa, carriers: 2pq", "2pq", U_GEN, SF_PCT },
-    { 'P', "AA, homozygous: p" S2, "p" S2, U_GEN, SF_PCT },
+    { 'H', "Aa, carriers: 2pq", "2pq (%)", U_GEN, SF_PCT },
+    { 'P', "AA, homozygous: p" S2, "p" S2 " (%)", U_GEN, SF_PCT },
     { 'q', "Allele a (recessive), q", "q", U_ALL, SF_GE0 },
     { 'p', "Allele A (dominant), p", "p", U_ALL, SF_GE0 },
     { 'N', "Number in population", "N", NULL, SF_POS | SF_EXACT | SF_CNT, .ph = "(if given)" },
@@ -1265,10 +1265,10 @@ static bool kgrow(void)                     /* AQA: natural logs (June 2021 pape
 }
 
 static sci_field_t const logs_f[] = {
-    { 'x', "Number", "N(1)", NULL, SF_POS },
-    { 'L', "log\xe5\xd1\xe5\xd0 of it", "log\xe5\xd1\xe5\xd0(1)", NULL, SF_EXACT },
-    { 'y', "Another number", "N(2)", NULL, SF_POS },
-    { 'M', "log\xe5\xd1\xe5\xd0 of that", "log\xe5\xd1\xe5\xd0(2)", NULL, SF_EXACT },
+    { 'x', "Number", "N\xe5\xd1", NULL, SF_POS },
+    { 'L', "log\xe5\xd1\xe5\xd0 of it", "log N\xe5\xd1", NULL, SF_EXACT },
+    { 'y', "Another number", "N\xe5\xd2", NULL, SF_POS },
+    { 'M', "log\xe5\xd1\xe5\xd0 of that", "log N\xe5\xd2", NULL, SF_EXACT },
     { 'R', "First/second", "ratio", NULL, SF_POS },
     { 'P', "First, % of second", "%", U_GEN, SF_POS },
 };
@@ -1338,7 +1338,7 @@ static void test_answers(char const *stat, double s, double df, double c, double
     if(!isnan(p)) { if(p < 0.0001) sci_ans_text("P", "less than 0.0001"); else sci_ans("P", p, "", 3); }
 }
 
-static sci_grid_t const chir_g = { 9, 2, { "Observed", "Expected, or ratio" }, "xx" };
+static sci_grid_t const chir_g = { 9, 2, { "Observed", "Expected, or ratio" }, "xx", .more = 'X', .without = 2 };
 static sci_field_t const chir_f[] = {
     { 'X', "Second column", NULL, NULL, 0, .opts = "a ratio (9:3:3:1)|expected numbers|none: all equal" },
     { 'l', "Probability", NULL, NULL, 0, .opts = LEVELS },
@@ -1445,6 +1445,8 @@ static bool t_unpaired(void)
     st_two_t z = { 0 };
     if(sci_opt('X')) {
         for(char const *p = "msnMSN"; *p; p++) if(!sci_has(*p)) return sci_fail("Not enough values", "Mean, SD and number of both groups");
+        double v[SCI_ROWS];
+        if(column(0, v) || column(1, v)) sci_check("Not used: the table");
         z = (st_two_t){ { sci_v('m'), sci_v('M') }, { sci_v('s'), sci_v('S') }, { sci_v('n'), sci_v('N') }, { 0 } };
     }
     else for(int c = 0; c < 2; c++) {
@@ -1717,7 +1719,7 @@ static bool times(void)
     if(!sci_solve_eqs()) return false;
     int s = sci_sf('a') < sci_sf('b') ? sci_sf('a') : sci_sf('b');
     double r = sci_v('R');
-    if(s == 2 && fabs(r - strtod(sci_n(r, 2), NULL)) > 1e-9 * r) sci_ans("to 2 s.f., as the data", r, ": 1", 2);
+    if(s == 2 && sci_as_data() && fabs(r - strtod(sci_n(r, 2), NULL)) > 1e-9 * r) sci_ans("to 2 s.f., as the data", r, ": 1", 2);
     sci_check("Are both in the same unit, or %% of the same amount?");
     return true;
 }

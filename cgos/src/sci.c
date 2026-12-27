@@ -574,11 +574,13 @@ static char tb[240];
 static int tn;
 static void tx(char const *s) { while(*s && tn < (int)sizeof tb - 2) tb[tn++] = *s++; tb[tn] = 0; }
 static bool given(int i) { return !isnan(S->v[i]); }
+static bool one_number(char const *s) { char *e; strtod(s, &e); return e != s && !*e; }
+static bool difference(char const *s) { return !one_number(s) && strspn(s, "0123456789.-") == strlen(s); }        /* 245-49: as typed, (245-49) beside x, / and a power */
 static void val_text(int i, char *t, int size)       /* field i's value as a line puts it in */
 {
     sci_unit_t const *u = F->f[i].units ? &F->f[i].units[S->unit[i]] : NULL;
     bool size_of = S->txt[i][0] == '-' && val[i] == -S->v[i];       /* a calc took its size (a - charge): without its - */
-    if(shown(i) && given(i) && S->txt[i][0] && (!u || (u->k == 1 && !u->a)) && strspn(S->txt[i], "0123456789.E-") == strlen(S->txt[i]) && (size_of || val[i] == S->v[i]))
+    if(shown(i) && given(i) && S->txt[i][0] && (!u || (u->k == 1 && !u->a)) && (one_number(S->txt[i]) || (difference(S->txt[i]) && !size_of)) && (size_of || val[i] == S->v[i]))
         typed_text(S->txt[i] + size_of, t, size);
     else num_text(val[i], 0, t, size);
 }
@@ -600,7 +602,7 @@ static void tree(int n, bool num, int prec)
         char t[64];
         if(!num) { tx(sh_of(i, t, sizeof t)); return; }
         val_text(i, t, sizeof t);
-        bool wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X));
+        bool wrap = ((t[0] == '-' || difference(t)) && prec > 0) || (prec > 2 && strstr(t, S_X));
         if(wrap) tx("(");
         tx(t);
         if(wrap) tx(")");
@@ -709,6 +711,7 @@ void sci_set(char sym, double v) { int i = field_of(sym); if(i >= 0) { val[i] = 
 int sci_opt(char sym) { int i = field_of(sym); return i < 0 ? 0 : (int)S->v[i]; }
 char const *sci_unit(char sym) { int i = field_of(sym); return i < 0 || !F->f[i].units ? "" : F->f[i].units[S->unit[i]].name; }
 int sci_sf(char sym) { int i = field_of(sym); return i < 0 || isnan(S->v[i]) ? 0 : S->sf[i]; }
+bool sci_as_data(void) { return !S->acc; }
 char const *sci_typed(char sym) { int i = field_of(sym); if(i < 0) return ""; seen |= 1u << i; return S->txt[i]; }
 char const *sci_alg(char sym) { int i = field_of(sym); if(i < 0 || !shown(i) || isnan(S->v[i])) return ""; seen |= 1u << i; return ex_of(i); }
 char const *sci_sum(char sym)
@@ -831,7 +834,7 @@ static void convert_line(int i)                         /* a typed value in the 
     if(u->k == 1 && !u->a) return;
     while(b->name && (b->k != 1 || b->a)) b++;
     typed_text(S->txt[i], t, sizeof t);
-    if(strspn(S->txt[i], "0123456789.E-") != strlen(S->txt[i])) num_text(S->v[i], 0, t, sizeof t);
+    if(!one_number(S->txt[i])) num_text(S->v[i], 0, t, sizeof t);
     if(u->a) sci_line("%s=%s+%.10g=%s %s", sh, t, u->a, sci_n(val[i], -7), b->name ? b->name : "");
     else sci_line("%s=%s %s=%s %s", sh, t, u->name, sci_n(val[i], -7), b->name ? b->name : "");
 }
@@ -930,7 +933,7 @@ void sci_conv(char const *syms) { for(; *syms; syms++) { int i = field_of(*syms)
 static void not_enough(void)
 {
     /* the equation nearest to being usable: name what is missing in it */
-    int best = 99;
+    int best = 199;
     char b[80] = "Fill in one more value";
     for(int e = 0; F->eq && F->eq[e]; e++) {
         bool on;
@@ -940,6 +943,8 @@ static void not_enough(void)
         if(!on || soft) continue;
         int n = symbols(body, &all), names = 0, o;
         if(n < 2 || !(all & real)) continue;
+        o = isalpha((unsigned char)body[1]) ? -1 : field_of(*body);                /* (of two alike the one that leads on: the change filled in, not where it started) */
+        n = 2 * n + (o >= 0 && !isnan(val[o]));
         char t[80];
         o = snprintf(t, sizeof t, "Also fill in: ");
         for(int i = 0; i < F->nf; i++) if((all >> i & 1) && isnan(val[i]) && shown(i) && !(F->f[i].flags & SF_SOFT) && o < 60)
@@ -971,7 +976,7 @@ static bool doubt(int i, double lo, double hi)
     if(lo == hi || (val[i] >= lo && val[i] <= hi)) return false;
     char t[40], w[44] = "";
     typed_text(S->txt[i], t, sizeof t);
-    if(!given(i) || strspn(S->txt[i], "0123456789.E-") != strlen(S->txt[i])) snprintf(t, sizeof t, "%s", sci_n(in_unit(i), 3));
+    if(!given(i) || !one_number(S->txt[i])) snprintf(t, sizeof t, "%s", sci_n(in_unit(i), 3));
     /* the units that would make it usual */
     if(given(i) && f->units) for(int k = 0, n = 0; f->units[k].name && n < 4; k++) {
         double x = S->v[i] * f->units[k].k + f->units[k].a;
@@ -1122,7 +1127,7 @@ enum { I_HEAD, I_GRID, I_FIELD, I_ACC, I_EXEC };
 static struct { uint8_t t, i; } it[SCI_NF + SCI_ROWS + 4];
 static int nit, line, col, off;
 
-static int grid_cols(void) { return F->grid->cols - (F->grid->more && !sci_opt(F->grid->more)); }
+static int grid_cols(void) { return F->grid->cols - (F->grid->more && sci_opt(F->grid->more) == F->grid->without); }
 static bool row_filled(int r)
 {
     for(int c = 0; c < grid_cols(); c++) if(F->grid->kind[c] != 's' && S->row[r].cell[c][0]) return true;
@@ -1965,7 +1970,7 @@ static int enter_number(char *txt, double *v, uint8_t *sf, int first)
     }
     else if(!isnan(*v)) {
         char t[40], *x;
-        if(strspn(txt, "0123456789.E-") == strlen(txt)) snprintf(t, sizeof t, "%s", txt); else snprintf(t, sizeof t, "%.10g", *v);
+        if(one_number(txt) || difference(txt)) snprintf(t, sizeof t, "%s", txt); else snprintf(t, sizeof t, "%.10g", *v);
         x = strpbrk(t, "Ee");
         if(x) *x = 0;
         neg(t);
@@ -2501,7 +2506,7 @@ static void dump(void)
         s = subj[k].s;
         sci_form_t const *f = &s->groups[g].forms[j];
         fprintf(stderr, "SCI\t%s\t%d\t%d\t%s\t%s\t%d\n", s->name, g, j, f->name, f->keys, f->page != NULL);
-        if(f->grid) fprintf(stderr, "SCIG\t%d\t%s\t%d\t%s\t%c\n", f->grid->rows, f->grid->kind, f->grid->names != NULL, f->grid->sides ? f->grid->sides : "", f->grid->more ? f->grid->more : f->grid->down ? '+' : '-');
+        if(f->grid) fprintf(stderr, "SCIG\t%d\t%s\t%d\t%s\t%c\t%d\n", f->grid->rows, f->grid->kind, f->grid->names != NULL, f->grid->sides ? f->grid->sides : "", f->grid->more ? f->grid->more : f->grid->down ? '+' : '-', f->grid->without);
         for(int i = 0; i < f->nf; i++) {
             sci_field_t const *q = &f->f[i];
             if(!q->sym) continue;
