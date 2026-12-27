@@ -242,7 +242,7 @@ and no installer is told of the part.
 **To try them** in the simulator, as on a calculator that has the files:
 
     cgos/tools/notes.py build /tmp/notes
-    SIM_APP=os SIM_NOTES=/tmp/notes SIM_FULL=1 SIM_SUBJ=maths=edexcel,physics cgos/sim/build/sim CATALOG 1 COS 8 EXE > screen.ppm     # (S, H, M by their keys)
+    SIM_APP=os SIM_NOTES=/tmp/notes SIM_FULL=1 SIM_SUBJ=maths=edexcel,physics cgos/sim/build/sim CATALOG MUL SIN 7 > screen.ppm     # (S, H, M by their keys)
 
 A file has the topics' texts in blocks of 24 KB, packed, and an index: the lists, the headings, the links and every word with the sections it stands in. The index of a
 subject is read once, in a moment without keys after the search is opened; a block when a topic in it is opened. A topic takes 1.1 to 1.6 KB with its share of the index. The index of

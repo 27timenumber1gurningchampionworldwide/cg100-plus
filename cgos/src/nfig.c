@@ -564,6 +564,8 @@ static char const *cell(char const *p, char const *e, int *n)       /* the cell 
     *n = (int)(z - p);
     return p;
 }
+/* its headings, and its first column if it has more than two */
+static bool bold_cell(nfig_t const *f, int r, int c) { return !r || (!c && f->ncol > 2); }
 static void table_size(nfig_t *f)
 {
     int most[NCOL] = { 0 }, least[NCOL] = { 0 }, all = 0, low = 0;
@@ -573,11 +575,21 @@ static void table_size(nfig_t *f)
             char const *s = cell(p, e, &n);
             if(n < 0) break;
             if(c >= f->ncol) f->ncol = (uint8_t)(c + 1);
+            p = s + n;
+            while(*p != '|') p++;
+            p++;
+        }
+    }
+    for(int r = 0; r < f->n; r++) {
+        char const *e = line_end(f->ln[r].p), *p = strchr(f->ln[r].p, '|') + 1;
+        for(int c = 0, n; c < NCOL; c++) {
+            char const *s = cell(p, e, &n);
+            if(n < 0) break;
             char t[160];
             int mw, mu, md;
             expr_t *x = cell_math(s, n, &mw, &mu, &md);
             cell_text(s, n, t, sizeof t);
-            int const w = (x ? mw : rt_width(t, !r)) + 12;
+            int const w = (x ? mw : rt_width(t, bold_cell(f, r, c))) + 12;
             if(w > most[c]) most[c] = w;
             if(x) { if(w > least[c]) least[c] = w; m2_free(x); }
             else for(int i = 0, k = 0; i <= n; i++) if(i == n || s[i] == ' ') {      /* its longest word */
@@ -607,7 +619,7 @@ static void table_size(nfig_t *f)
             if(n < 0) break;
             int mw, mu, md;
             expr_t *x = cell_math(s, n, &mw, &mu, &md);
-            int const l = x ? mu + md + 2 : wrap(s, n, 0, 0, f->colw[c] - 10, 0, !r, false) * rt_high();
+            int const l = x ? mu + md + 2 : wrap(s, n, 0, 0, f->colw[c] - 10, 0, bold_cell(f, r, c), false) * rt_high();
             if(x) m2_free(x);
             if(l > high) high = l;
             p = s + n;
@@ -725,7 +737,7 @@ static void draw_table(nfig_t *f, int x, int y)
             if(m) { m2_draw(m, cx + 6 - FR_X, y + 3 + mu + (h - 6 - mu - md) / 2 - FR_Y, NULL); m2_free(m); }
             else {
                 if(memchr(s, '$', (size_t)n)) { char w[60]; int k = n > 59 ? 59 : n; memcpy(w, s, (size_t)k); w[k] = 0; wrong("maths in a table: a cell that is one formula, $...$", w); }
-                wrap(s, n, cx + 6, y + 3, f->colw[c] - 10, OS_BLACK, !r || (!c && f->ncol > 2), true);
+                if(wrap(s, n, cx + 6, y + 3, f->colw[c] - 10, OS_BLACK, bold_cell(f, r, c), true) * rt_high() > h) wrong("a table's row is too low", "");
             }
             cx += f->colw[c];
             p = s + n;
