@@ -20,8 +20,8 @@ text 184 70 "a side and its own angle:"
 text 184 86 "sine rule"
 ```
 $$a/sin(A)=b/sin(B)$$ learn
-$$a^2=b^2+c^2-2b*c*cos(A)$$ learn
-$$Area=1/2*a*b*sin(C)$$ learn
+$$a^2=b^2+c^2-2b*c×cos(A)$$ learn
+$$Area=1/2*a*b×sin(C)$$ learn
 C is the angle **between** a and b.
 For an angle from three sides:
 $$cos(A)=(b^2+c^2-a^2)/(2b*c)$$
@@ -94,9 +94,8 @@ find: unit circle definition, sine and cosine of any angle, quadrants
 On a circle of radius 1, turn θ anticlockwise from the x-axis. The point is **(cos θ, sin θ)**, and tan θ is the gradient of the line.
 ```fig 128
 slider A 45 0 360 5 "θ"
-let S=48
 view 22 8 118 104 -1 1 -1 1
-circle 70 56 48 grey
+circle 0 0 48 grey
 line -1.15 0 1.15 0
 line 0 -1.1 0 1.1
 line 0 0 cos(A*0.0174533) sin(A*0.0174533) blue thick

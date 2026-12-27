@@ -6,15 +6,15 @@ find: sketch the graph of y = sin x, exact value of sin 60, exact value of cos 3
 # Trig Graphs, Exact Values
 
 ```fig 128
-view 14 10 350 62 -360 360 -1.15 1.15
+view 22 10 350 62 -360 360 -1.15 1.15
 axes "" ""
 plot sin(x*0.0174533) -360 360 blue thick
 plot cos(x*0.0174533) -360 360 red thick
-tick x -180 "−180"
-tick x 180 "180"
-tick x 360 "360"
-tick x -360 "−360"
-view 14 78 350 126 -360 360 -4 4
+tick x -180 "−180°"
+tick x 180 "180°"
+tick x 360 "360°"
+tick x -360 "−360°"
+view 22 78 350 126 -360 360 -4 4
 axes "" ""
 plot tan(x*0.0174533) -360 -286 green thick
 plot tan(x*0.0174533) -254 -106 green thick
@@ -87,9 +87,9 @@ axes "" ""
 plot sin(x*0.0174533) 0 360 grey dash
 plot A*sin(B*x*0.0174533) 0 360 blue thick
 tick x 90
-tick x 180 "180"
+tick x 180 "180°"
 tick x 270
-tick x 360 "360"
+tick x 360 "360°"
 view
 text 200 14 "y = a sin(bx)" blue bold
 ```
