@@ -53,6 +53,16 @@ Write z = −3 + √3 i in modulus-argument form.
 3. z is top left, so θ = π − π/6 = 5π/6
 4. z = 2√3(cos 5π/6 + i sin 5π/6)
 
+## Reflect and turn
+find: reflection in the imaginary axis, reflection in the real axis, minus z star
+
+| | The point |
+|---|---|
+| z* | reflected in the real axis |
+| −z* | reflected in the **imaginary** axis |
+| −z | turned by 180° about O |
+| iz | turned by 90° anticlockwise |
+
 ## Adding on the diagram
 find: represent sum and difference on argand diagram, distance between two complex numbers
 

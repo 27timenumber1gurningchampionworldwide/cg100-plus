@@ -18,6 +18,8 @@ Use the formula with √(−36) = 6i. Solve z² − 4z + 13 = 0.
 1. $z=(4±sqrt(16-52))/2$
 2. $z=(4±6i)/2$ so z = 2 ± 3i
 
+No real roots means **b² − 4ac < 0**. For x² + 6x + c: 36 − 4c < 0, so c > 9.
+
 ## Cubics
 find: solve cubic with one real root, factor theorem
 

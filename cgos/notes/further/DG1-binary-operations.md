@@ -30,6 +30,7 @@ x ∗ y = x + y + xy on the real numbers except −1.
 **Associative:** (x ∗ y) ∗ z = x + y + z + xy + xz + yz + xyz, and x ∗ (y ∗ z) gives the same.
 **Identity:** x ∗ e = x: e + xe = 0, e(1 + x) = 0 for all x: **e = 0**
 **Inverse:** x + y + xy = 0: y = **−x/(1 + x)**
++ Elements can be pairs or matrices: the same steps. For an inverse write (a, b) ∗ (x, y) = e and solve for x and y.
 + Not commutative? Then check e and the inverse on **both** sides.
 
 ## Cayley table

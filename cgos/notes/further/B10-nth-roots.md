@@ -39,6 +39,16 @@ The roots of zⁿ = 1 are e^(2πki/n) for k = 0, 1, ..., n − 1. This line is *
 ! Giving only one root, or forgetting 2πk until after the root is taken.
 + Check: the roots of zⁿ = a (n ≥ 2) add up to 0.
 
+## z above and below
+find: (z/(z+1))^3 = 1, equation with z on both sides, (z+1)^n = z^n
+
+Solve (z/(z + 1))³ = 1.
+1. z/(z + 1) = ω with ω = 1, e^(2πi/3), e^(−2πi/3)
+2. z = ω(z + 1), so z = ω/(1 − ω)
+3. ω = 1 gives **no** solution (z = z + 1). Two are left.
+4. |z| = |z + 1|: z is as far from 0 as from −1, so **Re z = −½**.
+Here z = −½ ± (√3/6)i.
+
 ## Go on
 [Work one out](solve:Further: Complex Equation)
 [Draw the polygon](solve:Further: Regular Polygon)

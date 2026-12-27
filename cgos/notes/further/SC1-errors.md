@@ -11,6 +11,8 @@ Type I error :: rejecting H₀ when H₀ is **true**
 Type II error :: **not** rejecting H₀ when it is **false**
 **Power** = 1 − P(Type II) = P(rejecting H₀ when it is false).
 
+H₀ rejected: only a Type I error is possible. Not rejected: only a Type II.
+
 ## In context
 Say what is claimed **and** what is really so: "to conclude that the mean number of calls has increased when it has not".
 ! Only the definition. It needs the words of the question.

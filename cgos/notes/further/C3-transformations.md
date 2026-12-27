@@ -71,6 +71,14 @@ $$[[1,0],[0,-1]][[0,-1],[1,0]]$$
 $$=[[0,-1],[-1,0]]$$
 A single transformation: reflection in y = −x.
 
+## Turn and enlarge
+find: rotation followed by an enlargement, power of a rotation matrix, matrix and complex number a+bi
+
+$$[[a,-b],[b,a]]$$
+is a rotation through θ and an enlargement × r, in any order: r = √(a² + b²), θ = arg(a + bi). It does the same as multiplying x + iy by **a + bi = re^(iθ)**.
+Its nth power: enlargement **rⁿ**, rotation **nθ**. The inverse: 1/r, −θ.
+**Example:** a = b = 1: r = √2, θ = 45°. M⁸: 16 and 360°, so M⁸ = 16I.
+
 ## Describe it fully
 find: describe fully the transformation, marks for describing
 

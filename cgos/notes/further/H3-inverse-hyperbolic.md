@@ -48,11 +48,13 @@ find: derive the logarithmic form of arcosh x
 The same with +1: eʸ = x ± √(x² − 1). The two are 1 over each other, so their logs are ±. arcosh is the one with **y ≥ 0**: take +.
 
 ## Prove artanh
-find: derive the logarithmic form of artanh x
+find: derive the logarithmic form of artanh x, coth^-1 x arcoth
 
 1. x = (e²ʸ − 1)/(e²ʸ + 1)
 2. x(e²ʸ + 1) = e²ʸ − 1
 3. e²ʸ = (1 + x)/(1 − x), so y = ½ ln((1 + x)/(1 − x))
+
+**arcoth x** = ½ ln((x + 1)/(x − 1)) for |x| > 1. The same way from x = (e²ʸ + 1)/(e²ʸ − 1).
 
 ## Values
 arsinh ¾ = ln(¾ + 5/4) = ln 2. arcosh(5/3) = ln 3. artanh ½ = ½ ln 3.

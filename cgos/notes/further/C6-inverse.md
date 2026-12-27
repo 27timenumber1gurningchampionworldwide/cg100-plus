@@ -39,6 +39,15 @@ find: solve AX = B for X, pre-multiply post-multiply
 | AX = B | on the **left** | A⁻¹B |
 | XA = B | on the **right** | BA⁻¹ |
 
+## When AB = 0
+find: find a non-zero matrix B such that AB = 0
+
+If det A = 0 there are vectors v ≠ 0 with Av = 0. Make each column of B such a vector.
+$$A=[[2,-1],[-4,2]]$$
+2x − y = 0: v = (1, 2). So for example
+$$B=[[1,3],[2,6]]$$
+If det A ≠ 0, only B = 0 works: multiply by A⁻¹.
+
 ## Go on
 [Work one out](solve:Further: Matrices)
 [Three equations](note:C7)

@@ -25,6 +25,13 @@ $$M=[[3,1],[2,2]]$$
 + Put n = 1 in: you must get M back.
 ! Eigenvalues in D in another order than the columns of U.
 
+## n without end
+find: limit of M^n as n tends to infinity
+
+Look at each number λⁿ in Dⁿ: 1 stays **1**, |λ| < 1 goes to **0**, |λ| > 1 or λ = −1 has no limit. Eigenvalues 1 and ½:
+$$D^n→[[1,0],[0,0]]$$
+Then the limit is U times that times U⁻¹.
+
 ## When does it work?
 find: can the matrix be diagonalised, distinct eigenvalues
 

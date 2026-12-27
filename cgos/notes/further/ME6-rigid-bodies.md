@@ -59,6 +59,14 @@ find: reduce to a single force, line of action
 If the total force is not 0, the system is one force R. Its line: moment of the system about O = Rd.
 + A force R together with a couple G is the same force moved sideways by G/R.
 
+## Moment as a vector
+find: moment of a force about the origin vector r x F magnitude of the moment
+
+Moment about O = **r × F**, r from O to any point on the force's line.
+F = (2, −1, 3) acts at (1, 2, 0): (1, 2, 0) × (2, −1, 3) = (6, −3, −5), size √70 = 8.37 N m.
+! F × r has the wrong sign.
+[Vector product](note:F5)
+
 ## Three forces
 A body in equilibrium under just three forces that aren't parallel: their lines meet in **one point**. Often quicker than moments.
 

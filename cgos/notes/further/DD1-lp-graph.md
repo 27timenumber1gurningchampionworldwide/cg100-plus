@@ -64,6 +64,8 @@ Objective parallel to an edge: every point of that edge is best.
 find: integer solutions
 
 If the best vertex isn't whole, try whole points near it **inside** the region. Rounding can leave the region.
+
+**Why the profit may be wrong:** not everything made is sold, prices and times change, some of it is spoilt.
 @ ocr
 
 ## Branch and bound

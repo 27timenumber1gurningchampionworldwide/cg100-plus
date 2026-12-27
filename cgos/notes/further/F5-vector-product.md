@@ -36,6 +36,9 @@ find: a x b = -b x a, a x a = 0, parallel vectors
 
 **Direction:** right hand, fingers curl from a to b, the thumb is a × b.
 
+$$abs(a×b)^2+(a·b)^2=abs(a)^2*abs(b)^2$$ learn
+As sin² + cos² = 1. With |a × b| = 6, a·b = 8, |a| = 5: 36 + 64 = 25|b|², |b| = 2.
+
 ## Areas
 find: area of a triangle using the vector product
 

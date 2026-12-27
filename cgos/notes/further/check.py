@@ -285,5 +285,14 @@ ok('DG12', orders((1, 3, 5, 7), m8, 1) == {1: 1, 3: 2, 5: 2, 7: 2}, [2 ** k % 5 
 mul = lambda p, q: tuple(q[i] for i in p)
 r_, q_ = (1, 2, 0), (0, 2, 1); r2 = mul(r_, r_); tri = {(0, 1, 2), r_, r2, q_, mul(q_, r_), mul(q_, r2)}
 ok('DG7 triangle', len(tri) == 6, mul(r_, q_) == mul(q_, r2), sorted(orders(tri, mul, (0, 1, 2)).values()) == [1, 2, 2, 2, 3, 3])
+# from the June 2025 papers
+z_ = [exp(2 * pi * I * k / 3) for k in (1, -1)]
+ok('B10 both', all(simplify(expand_complex(q / (1 - q)) - (-R_(1, 2) + s_ * sqrt(3) / 6 * I)) == 0 for q, s_ in zip(z_, (1, -1))))
+ok('C3 turn', Matrix([[1, -1], [1, 1]]) ** 8 == 16 * eye(2))
+ok('C6 zero', Matrix([[2, -1], [-4, 2]]) * Matrix([[1, 3], [2, 6]]) == zeros(2))
+ok('F5 lagrange', 36 + 64 == 25 * 4)
+ok('ME6 moment', Matrix([1, 2, 0]).cross(Matrix([2, -1, 3])) == Matrix([6, -3, -5]), near(sqrt(70), 8.37))
+t_ = symbols('t_', positive=True)
+ok('H3 arcoth', simplify(((t_ + 1 / t_) / (t_ - 1 / t_)) - (t_ ** 2 + 1) / (t_ ** 2 - 1)) == 0, near(log((3 + 1) / (3 - 1.)) / 2, atanh(1 / 3.)))
 #NEXT
 print('%d facts, all right' % done)
