@@ -29,10 +29,10 @@ arg(z − a) − arg(z − b) = β: from z the distance ab is seen under the ang
 view 60 4 300 116 -3.6 8.4 -0.6 5.0
 axes "Re" "Im"
 arc 2 2 56.6 -45 225 blue thick
-dot 0 0 3 red
-dot 4 0 3 red
-line 0 0 4.24 3.72 grey
-line 4 0 4.24 3.72 grey
+line 0.13 0.11 4.24 3.72 grey
+line 4.01 0.17 4.24 3.72 grey
+circle 0 0 3 red
+circle 4 0 3 red
 dot 4.24 3.72 3
 dot 2 2 2 grey
 view
