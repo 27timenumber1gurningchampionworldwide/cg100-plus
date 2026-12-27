@@ -140,6 +140,7 @@
 !As ABCDE: diameter AC; AD and BC meet at E	!Als ABCDE: diameter AC; AD en BC snijden in E
 !Check the %s: %s=%s %s	!Controleer %s: %s=%s %s
 !Check the values: %s	!Controleer de waarden: %s
+!For 1 mol of what reacted. Neutralisation: choose water formed	!Voor 1 mol van wat reageerde. Neutralisatie: kies gevormd water
 !From %d corner%s: right if the shape has not turned, flipped or changed size	!Uit %1 hoekpunt(en): juist als de figuur niet gedraaid, omgeklapt of van grootte veranderd is
 !In equilibrium if they act at one point: else the moments must balance too	!In evenwicht als ze in één punt werken: anders moeten ook de momenten in evenwicht zijn
 !In equilibrium, if the forces left and right balance too	!In evenwicht, als de krachten naar links en rechts elkaar ook opheffen
@@ -304,6 +305,7 @@
 % absorbed	% opgenomen
 % atom economy	% atoomeconomie
 % atom economy=①Mr of desired product②sum of Mr of all reactants②×100	% atoomeconomie=①Mr van gewenst product②som van Mr van alle reactanten②×100
+% atom economy=①Mr of desired product②sum of Mr of products②×100	% atoomeconomie=①Mr van gewenst product②som van Mr van producten②×100
 % change	% verandering
 % change at %s	% verandering bij %s
 % difference	% verschil
@@ -537,6 +539,7 @@
 %s flow: %s %s %s = %s	Stroom %s: %s %s %s = %s
 %s for %s, so 1 of area is %s÷%s=%s	%s voor %s, dus 1 aan oppervlakte is %s÷%s=%s
 %s for:	%s voor:
+%s formulas fit: the nearest Mr is first	%s formules passen: de dichtstbijzijnde Mr eerst
 %s from %s: %sC%s = %s	%s uit %s: %sC%s = %s
 %s from the first fact: %s=%s, %s=%s	%s uit het eerste gegeven: %s=%s, %s=%s
 %s gets larger for ever, which is not realistic: the model can't be right in the long run.	%s wordt eeuwig groter, dat is niet realistisch: het model kan op den duur niet kloppen.
@@ -910,6 +913,7 @@
 (2nd titration)	(2e titratie)
 (3,-2) or 3\x7f\x50-2J; or\n(speed, angle to line of centres)	(3,-2) of 3\x7f\x50-2J; of\n(snelheid, hoek met de lijn)
 (3x+2Y)(2x-5Y)=28: its brackets\nand number. 4P²-Q²=25: all of the\nleft side in Bracket 1	(3x+2Y)(2x-5Y)=28: de haakjes en het\ngetal. 4P²-Q²=25: de hele linkerkant\nin Haakjes 1
+(4, 6 or empty)	(4, 6 of leeg)
 (40 characters at most)	(maximaal 40 tekens)
 (64 KB at most)	(maximaal 64 KB)
 (< CATALOG), SETTINGS 4 Intersection	(< CATALOG), SETTINGS 4 Doorsnede
@@ -1239,6 +1243,7 @@
 (higher differences left out, so it is near the points, not through all of them)	(hogere differenties weggelaten: dus dicht bij de punten, niet door alle)
 (how many?)	(hoeveel?)
 (i, if given)	(i, als gegeven)
+(if any) eg SO₄	(als er is) bv. SO₄
 (if asked)	(als gevraagd)
 (if by mass)	(indien met massa)
 (if diluted)	(indien verdund)
@@ -1253,6 +1258,7 @@
 (if one more is given)	(als er nog één is)
 (if only a part)	(als maar een deel)
 (if printed)	(indien gedrukt)
+(if tablets)	(bij tabletten)
 (if the question says)	(als de vraag dat zegt)
 (if the question wants the minimum of Q = -P: %s, at the same place)	(als de vraag het minimum van Q = -P wil: %s, op dezelfde plaats)
 (if there is one)	(als die er is)
@@ -2052,8 +2058,61 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, dan de lijst
 >1, not possible	>1, niet mogelijk
 ? Find this	? Dit vinden
+A coordination number is 12 at most	Een coördinatiegetal is hoogstens 12
+A mass: Reacting Mass, Yield, with the overall yield	Een massa: Massa, opbrengst, met de totale opbrengst
 A-level Maths is damaged:\n%s	A-level Maths is beschadigd\n%s
+Bonds from ligand 1	Bindingen ligand 1
+Bonds from ligand 2	Bindingen ligand 2
+Check the Mr and the ligands	Controleer de Mr en de liganden
+Check the Mr, the ligands and the coordination number	Controleer de Mr, de liganden en het coördinatiegetal
+Clear the one to find ([DEL])	Wis wat je zoekt ([DEL])
+Combustion enthalpies are negative (-)	Verbrandingsenthalpieën zijn negatief (-)
+Complex Formula	Complexformule
+Coordination number	Coördinatiegetal
+Coordination number empty: up to 12 bonds were tried	Coördinatiegetal leeg: tot 12 bindingen geprobeerd
+Density of fuel	Dichtheid brandstof
+Each link loses Mr %s (18: water)	Elke schakel verliest Mr %s (18: water)
+Energy from a Fuel	Energie uit brandstof
+Energy per dm³	Energie per dm³
+Energy per gram	Energie per gram
+Enthalpy of combustion	Verbrandingsenthalpie
+Fill in the bonds from a ligand: 1 or 2	Vul de bindingen van een ligand in: 1 of 2
+Fill in the metal and ligand 1	Vul het metaal en ligand 1 in
+Fill in the molecule lost: 18 for water	Vul het verloren molecuul in: 18 voor water
+Formula %d	Formule %d
+Formula of a Complex	Formule van complex
+It is made by	Gemaakt door
+K is for the equation as typed. With all its numbers doubled it is K²	K hoort bij de getypte vergelijking. Met alle getallen verdubbeld is het K²
+Ligand 1	Ligand 1
+Ligand 2	Ligand 2
+Ligands: %s-%s=%s	Liganden: %s-%s=%s
+Links in the chain: 2n-1=%s	Schakels in de keten: 2n-1=%s
+Links in the chain: n-1=%s	Schakels in de keten: n-1=%s
+Mass in one tablet	Massa per tablet
+Mass of fuel	Massa brandstof
+Metal and rest are already more than the Mr	Metaal en rest zijn al meer dan de Mr
+Metal, ligands and rest, eg Cr, NH₃, Cl	Metaal, liganden en rest, bv. Cr, NH₃, Cl
+Molecules lost	Verloren moleculen
+Moles of fuel	Mol brandstof
+Mr of 2nd monomer	Mr van 2e monomeer
+Mr of a Polymer	Mr van een polymeer
+Mr of molecule lost	Mr verloren molecuul
+Mr of the fuel	Mr van de brandstof
+Mr of the monomer	Mr van het monomeer
+Mr of the polymer	Mr van het polymeer
+Mr(2nd monomer)	Mr(2e monomeer)
+Nothing is reduced: type the charges, eg Fe^3+	Er wordt niets gereduceerd: typ de ladingen, bv. Fe^3+
+Only one can be empty: a monomer, n or the polymer	Maar één mag leeg zijn: een monomeer, n of het polymeer
 Repair it with Casio Unlocked	Herstel het met Casio Unlocked
+Repeat unit in the chain=%s-%s×%s=%s	Herhaaleenheid in de keten=%s-%s×%s=%s
+Repeat units n	Herhaaleenheden n
+Rest of the formula	Rest van de formule
+Tablets in the sample	Aantal tabletten
+The monomer is lighter than what it loses	Het monomeer is lichter dan wat het verliest
+The other monomer is already more than that	Het andere monomeer is al meer dan dat
+The polymer is lighter than one repeat unit	Het polymeer is lichter dan één herhaaleenheid
+Volume of fuel	Volume brandstof
+With the chain's two ends: %s more than n repeat units	Met de twee uiteinden van de keten: %s meer dan n herhaaleenheden
 [CATALOG]: Search	[CATALOG]: Zoeken
 [H⁺]=[A⁻], and [HA] stays what it was at the start: so Ka=[H⁺]²/[HA]	[H⁺]=[A⁻], en [HA] blijft wat die in het begin was: dus Ka=[H⁺]²/[HA]
 A (reactant)	A (beginstof)
@@ -5865,6 +5924,7 @@ Does the model work for every x?	Werkt het model voor elke x?
 Does x reach 0?	Bereikt x 0?
 Does y reach 0?	Bereikt y 0?
 Doesn't follow	Klopt niet
+condensation of 2	condensatie van 2
 doesn't suit	is ongeschikt
 Doing one after another is associative	Na elkaar uitvoeren is associatief
 Domain	Domein
@@ -6501,6 +6561,7 @@ Exact 0: no relative error	Exact 0: geen relatieve fout
 Exact Form	Exacte vorm
 Exact Maths	Exact rekenen
 Exact Solution	Exacte oplossing
+energy per dm³	energie per dm³
 exact over 10 %	exact boven 10 %
 Exact Values	Exacte waarden
 Exact Values  Database	Exacte waarden  Database
@@ -11557,6 +11618,8 @@ None in this range	Geen in dit interval
 None left empty, by inclusion-exclusion: %s = %s	Geen leeg, met inclusie-exclusie: %s = %s
 None makes the project shorter: another critical path stays as long	Geen maakt het project korter: een ander kritiek pad blijft even lang
 None of the facts is\nlinear in a and d	Geen gegeven is\nlineair in a en d
+n is %s: a mean, or check the values	n is %s: een gemiddelde, of controleer de waarden
+n=①Mr(polymer)-%s②repeat unit②=①%s②%s②=%s	n=①Mr(polymeer)-%s②herhaaleenheid②=①%s②%s②=%s
 none of the list	geen van de lijst
 None over %s	Geen boven %s
 None through O when it is negative	Geen door O als die negatief is

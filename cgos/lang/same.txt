@@ -1129,6 +1129,7 @@ e:#Area
 e:#Coefficient
 e:#Gradient
 effective biological physical half life tracer
+elemental analysis
 entropy change absolute s standard entropy
 eulerian semi-eulerian hamiltonian planar graph simple-connected kuratowski ore theorem bipartite complement adjacency matrix degree vertex vertices edges faces simple connected tree k5 k3,3 subdivision
 f'(x) = lim (h→0) (⑥0) = ⑥1
@@ -1208,6 +1209,7 @@ mol dm⁻³ min⁻¹
 mol dm⁻³ s⁻¹
 mol kg⁻¹
 mol/dm³
+moles produced
 mol² dm⁻⁶
 mol⁻² dm⁶ s⁻¹
 mol⁻¹
@@ -1247,6 +1249,7 @@ pH=-log[H⁺]=%s
 passes through point points find value of k a b c p r w exponential graph sketch y=ab④x② k④x② x²+c equation form constants lies on check substitute
 peak integration gas chromatogram external standard
 ph hydrogen ion concentration convert oh hydroxide
+polymer condensation addition monomer repeat units chain
 practise\x00practice\x00practising\x00quiz\x00quizzes\x00test me\x00revise\x00revision\x00revising\x00exercises\x00homework\x00
 pressure force area depth liquid column
 primary=#103050
@@ -1322,6 +1325,7 @@ sin²x + cos²x = 1
 sin²y = 1-cos²y = 1-x²
 sin²θ = 1-cos²θ
 sin²θ=⑥0
+solute prepare
 specific charge nucleus ion mass ratio particle
 speed angular impulse momentum change torque time
 start-anim

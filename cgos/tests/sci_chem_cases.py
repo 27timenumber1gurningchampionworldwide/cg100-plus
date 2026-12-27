@@ -833,7 +833,10 @@ _BOTH = {'half life': 'Half-Life', 'half lives': 'Half-Life', 'concentration tim
  'clock': 'ln k Graph: Data', 'order of reaction': 'Orders from', 'rate constant': 'Rate Equation', 'ln k': 'ln k Graph: Gradient', 'pre exponential': 'Arrhenius Eq', 'cooling curve': 'Temp.-Time',
  'extrapolate': 'Temp.-Time', 'enthalpy of neutralisation': 'Calorimetry', 'peak area': 'NMR Peak', 'integration': 'NMR Peak', 'splitting': 'NMR Peak', 'ionic formula': 'Formula from Ions',
  'successive ionisation': 'Ionisation', 'oxidation number': 'Oxidation Number', 'oxidation state': 'Oxidation Number', 'rtp': 'Gas Volume', 'atom economy': 'Atom Economy',
- 'percentage error': '% Uncertainty', 'kw': 'Kw of', 'indicator': 'Titration Curve', 'electron configuration': 'Protons'}
+ 'percentage error': '% Uncertainty', 'kw': 'Kw of', 'indicator': 'Titration Curve', 'electron configuration': 'Protons',
+ 'elemental analysis': 'Empirical', 'polymer': 'Mr of a Polymer', 'condensation polymer': 'Mr of a Polymer', 'addition polymer': 'Mr of a Polymer', 'monomer': 'Mr of a Polymer',
+ 'ligand': 'Formula of a Complex', 'coordination number': 'Formula of a Complex', 'fuel': 'Energy from', 'energy density': 'Energy from', 'fuel cell': 'Cell from', 'moles produced': 'Reacting Mass',
+ 'prepare solution': 'Moles', 'minimum temperature': 'Gibbs'}
 BOARD_WORDS = {'Edexcel': {**_BOTH, 'total entropy': 'Total Entropy', 'surroundings': 'Total Entropy', 'feasible': 'Gibbs', 'lattice energy': 'Born-Haber', 'emf': 'Standard Emf', 'electrode potential': 'Standard Emf',
  'diatomic': 'Mass Spec', 'mass spectrum': 'Mass Spec', 'pkw': 'Kw of', 'equilibrium': 'DG and K'},
  'OCR': {**_BOTH, 'lattice enthalpy': 'Born-Haber', 'cell potential': 'Cell Potential', 'electrode potential': 'Cell Potential', 'gas chromatography': 'Gas Chrom', 'retention time': 'Gas Chrom',

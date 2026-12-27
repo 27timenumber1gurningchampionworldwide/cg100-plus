@@ -143,6 +143,7 @@
 !As ABCDE: diameter AC; AD and BC meet at E	!Come ABCDE: diametro AC; AD e BC si incontrano in E
 !Check the %s: %s=%s %s	!Controllare %s: %s=%s %s
 !Check the values: %s	!Controllare i valori: %s
+!For 1 mol of what reacted. Neutralisation: choose water formed	!Per 1 mol di ciò che ha reagito. Neutralizzazione: scegliere acqua formata
 !From %d corner%s: right if the shape has not turned, flipped or changed size	!Da %1 vertici: giusto se la figura non è ruotata, ribaltata o cambiata di misura
 !In equilibrium if they act at one point: else the moments must balance too	!In equilibrio se agiscono in un punto: altrimenti anche i momenti devono equilibrarsi
 !In equilibrium, if the forces left and right balance too	!In equilibrio, se anche le forze a sinistra e a destra si equilibrano
@@ -309,6 +310,7 @@
 % atom economy	% di economia atomica
 % atom economy=①Mr of desired product②sum of Mr of all products②×100	% economia atomica=①Mr del prodotto voluto②somma degli Mr dei prodotti②×100
 % atom economy=①Mr of desired product②sum of Mr of all reactants②×100	% di economia atomica=①Mr del prodotto voluto②somma delle Mr di tutti i reagenti②×100
+% atom economy=①Mr of desired product②sum of Mr of products②×100	% economia atomica=①Mr del prodotto voluto②somma degli Mr dei prodotti②×100
 % change	% di variazione
 % change at %s	% di variazione a %s
 % difference	% differenza
@@ -545,6 +547,7 @@
 %s flow: %s %s %s = %s	Flusso %s: %s %s %s = %s
 %s for %s, so 1 of area is %s÷%s=%s	%s per %s, quindi 1 di area è %s÷%s=%s
 %s for:	%s per:
+%s formulas fit: the nearest Mr is first	%s formule vanno bene: prima la Mr più vicina
 %s from %s: %sC%s = %s	%s da %s: %sC%s = %s
 %s from the first fact: %s=%s, %s=%s	%s dal primo dato: %s=%s, %s=%s
 %s gets larger for ever, which is not realistic: the model can't be right in the long run.	%s cresce per sempre, il che non è realistico: il modello non può essere giusto a lungo andare.
@@ -920,6 +923,7 @@
 (2nd titration)	(2° titolazione)
 (3,-2) or 3\x7f\x50-2J; or\n(speed, angle to line of centres)	(3,-2) o 3\x7f\x50-2J; o\n(velocità, angolo con la linea)
 (3x+2Y)(2x-5Y)=28: its brackets\nand number. 4P²-Q²=25: all of the\nleft side in Bracket 1	(3x+2Y)(2x-5Y)=28: le parentesi e il\nnumero. 4P²-Q²=25: tutto il membro\nsinistro in Parentesi 1
+(4, 6 or empty)	(4, 6 o vuoto)
 (40 characters at most)	(40 caratteri al massimo)
 (64 KB at most)	(64 KB al massimo)
 (< CATALOG), SETTINGS 4 Intersection	(< CATALOG), SETTINGS 4 Intersezione
@@ -1251,6 +1255,7 @@
 (higher differences left out, so it is near the points, not through all of them)	(senza le differenze superiori: passa vicino ai punti, non per tutti)
 (how many?)	(quanti?)
 (i, if given)	(i, se dato)
+(if any) eg SO₄	(se c'è) es. SO₄
 (if asked)	(se richiesta)
 (if by mass)	(se in massa)
 (if diluted)	(se diluita)
@@ -1265,6 +1270,7 @@
 (if one more is given)	(se ne è dato un altro)
 (if only a part)	(se solo una parte)
 (if printed)	(se stampato)
+(if tablets)	(se compresse)
 (if the question says)	(se il quesito lo dice)
 (if the question wants the minimum of Q = -P: %s, at the same place)	(se il quesito vuole il minimo di Q = -P: %s, nello stesso punto)
 (if there is one)	(se c'è)
@@ -2079,8 +2085,61 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, poi l'elenco
 >1, not possible	>1, impossibile
 ? Find this	? Trova
+A coordination number is 12 at most	Un numero di coordinazione è 12 al massimo
+A mass: Reacting Mass, Yield, with the overall yield	Una massa: Massa, resa, con la resa complessiva
 A-level Maths is damaged:\n%s	A-level Maths: file danneggiato\n%s
+Bonds from ligand 1	Legami del legante 1
+Bonds from ligand 2	Legami del legante 2
+Check the Mr and the ligands	Controllare la Mr e i leganti
+Check the Mr, the ligands and the coordination number	Controllare la Mr, i leganti e il numero di coordinazione
+Clear the one to find ([DEL])	Svuotare quello da trovare ([DEL])
+Combustion enthalpies are negative (-)	Le entalpie di combustione sono negative (-)
+Complex Formula	Formula complesso
+Coordination number	N. di coordinazione
+Coordination number empty: up to 12 bonds were tried	Numero di coordinazione vuoto: provati fino a 12 legami
+Density of fuel	Densità combustibile
+Each link loses Mr %s (18: water)	Ogni legame perde Mr %s (18: acqua)
+Energy from a Fuel	Energia di carburante
+Energy per dm³	Energia per dm³
+Energy per gram	Energia per grammo
+Enthalpy of combustion	Entalpia di combustione
+Fill in the bonds from a ligand: 1 or 2	Inserire i legami di un legante: 1 o 2
+Fill in the metal and ligand 1	Inserire il metallo e il legante 1
+Fill in the molecule lost: 18 for water	Inserire la molecola persa: 18 per l'acqua
+Formula %d	Formula %d
+Formula of a Complex	Formula di complesso
+It is made by	Si ottiene per
+K is for the equation as typed. With all its numbers doubled it is K²	K vale per l'equazione digitata. Con tutti i numeri raddoppiati è K²
+Ligand 1	Legante 1
+Ligand 2	Legante 2
+Ligands: %s-%s=%s	Leganti: %s-%s=%s
+Links in the chain: 2n-1=%s	Legami nella catena: 2n-1=%s
+Links in the chain: n-1=%s	Legami nella catena: n-1=%s
+Mass in one tablet	Massa per compressa
+Mass of fuel	Massa di combustibile
+Metal and rest are already more than the Mr	Il metallo e il resto superano già la Mr
+Metal, ligands and rest, eg Cr, NH₃, Cl	Metallo, leganti e resto, es. Cr, NH₃, Cl
+Molecules lost	Molecole perse
+Moles of fuel	Moli di combustibile
+Mr of 2nd monomer	Mr del 2° monomero
+Mr of a Polymer	Mr di un polimero
+Mr of molecule lost	Mr molecola persa
+Mr of the fuel	Mr del combustibile
+Mr of the monomer	Mr del monomero
+Mr of the polymer	Mr del polimero
+Mr(2nd monomer)	Mr(2° monomero)
+Nothing is reduced: type the charges, eg Fe^3+	Nulla si riduce: digitare le cariche, es. Fe^3+
+Only one can be empty: a monomer, n or the polymer	Solo uno può essere vuoto: un monomero, n o il polimero
 Repair it with Casio Unlocked	Ripararlo con Casio Unlocked
+Repeat unit in the chain=%s-%s×%s=%s	Unità ripetuta nella catena=%s-%s×%s=%s
+Repeat units n	Unità ripetute n
+Rest of the formula	Resto della formula
+Tablets in the sample	Compresse usate
+The monomer is lighter than what it loses	Il monomero è più leggero di ciò che perde
+The other monomer is already more than that	L'altro monomero è già più di così
+The polymer is lighter than one repeat unit	Il polimero è più leggero di un'unità ripetuta
+Volume of fuel	Volume di combustibile
+With the chain's two ends: %s more than n repeat units	Con i due estremi della catena: %s in più di n unità ripetute
 [CATALOG]: Search	[CATALOG]: Cerca
 [H⁺]=[A⁻], and [HA] stays what it was at the start: so Ka=[H⁺]²/[HA]	[H⁺]=[A⁻], e [HA] resta quella iniziale: quindi Ka=[H⁺]²/[HA]
 A (reactant)	A (reagente)
@@ -5909,6 +5968,7 @@ Does the model work for every x?	Il modello funziona per ogni x?
 Does x reach 0?	x arriva a 0?
 Does y reach 0?	y arriva a 0?
 Doesn't follow	Errato
+condensation of 2	condensazione di 2
 doesn't suit	non va bene
 Doing one after another is associative	Fare una dopo l'altra è associativo
 Domain	Dominio
@@ -6556,6 +6616,7 @@ Exact Values	Valori esatti
 Exact Values  Database	Valori esatti  Database
 Exact ln and e	ln ed e esatti
 Exact ln and e: answers like ln(2) and e^2 stay exact	ln ed e esatti: risposte come ln(2) ed e^2 restano esatte
+energy per dm³	energia per dm³
 exact over 10 %	esatto oltre il 10 %
 Exact sin, cos, tan	sin, cos, tan esatti
 Exact value	Valore esatto
@@ -11639,6 +11700,8 @@ None in this range	Nessuno in questo intervallo
 None left empty, by inclusion-exclusion: %s = %s	Nessuno vuoto, per inclusione-esclusione: %s = %s
 None makes the project shorter: another critical path stays as long	Nessuna accorcia il progetto: un altro cammino critico resta lungo uguale
 None of the facts is\nlinear in a and d	Nessun dato è\nlineare in a e d
+n is %s: a mean, or check the values	n è %s: una media, o controllare i valori
+n=①Mr(polymer)-%s②repeat unit②=①%s②%s②=%s	n=①Mr(polimero)-%s②unità ripetuta②=①%s②%s②=%s
 none of the list	nessuno dell'elenco
 None over %s	Nessuno sopra %s
 None through O when it is negative	Nessuna per O quando è negativo

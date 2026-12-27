@@ -142,6 +142,7 @@
 !As ABCDE: diameter AC; AD and BC meet at E	!Como ABCDE: diámetro AC; AD y BC se cortan en E
 !Check the %s: %s=%s %s	!Compruebe %s: %s=%s %s
 !Check the values: %s	!Compruebe los valores: %s
+!For 1 mol of what reacted. Neutralisation: choose water formed	!Para 1 mol de lo que reaccionó. Neutralización: elija agua formada
 !From %d corner%s: right if the shape has not turned, flipped or changed size	!Con %1 vértice(s): correcto si la figura no ha girado, ni se ha reflejado, ni ha cambiado de tamaño
 !In equilibrium if they act at one point: else the moments must balance too	!En equilibrio si actúan en un punto: si no, los momentos también deben equilibrarse
 !In equilibrium, if the forces left and right balance too	!En equilibrio, si las fuerzas a izquierda y derecha también se equilibran
@@ -314,6 +315,7 @@
 % atom economy	% de economía atómica
 % atom economy=①Mr of desired product②sum of Mr of all products②×100	% economía atómica=①Mr del producto deseado②suma de Mr de los productos②×100
 % atom economy=①Mr of desired product②sum of Mr of all reactants②×100	% de economía atómica=①Mr del producto deseado②suma de las Mr de todos los reactivos②×100
+% atom economy=①Mr of desired product②sum of Mr of products②×100	% de economía atómica=①Mr del producto deseado②suma de los Mr de los productos②×100
 % change	% de cambio
 % change at %s	% de cambio a %s
 % difference	% diferencia
@@ -547,6 +549,7 @@
 %s flow: %s %s %s = %s	Flujo %s: %s %s %s = %s
 %s for %s, so 1 of area is %s÷%s=%s	%s para %s, así que 1 de área es %s÷%s=%s
 %s for:	%s para:
+%s formulas fit: the nearest Mr is first	%s fórmulas encajan: primero la Mr más cercana
 %s from %s: %sC%s = %s	%s de %s: %sC%s = %s
 %s from the first fact: %s=%s, %s=%s	%s del primer dato: %s=%s, %s=%s
 %s gets larger for ever, which is not realistic: the model can't be right in the long run.	%s crece para siempre, lo que no es realista: el modelo no puede valer a la larga.
@@ -923,6 +926,7 @@
 (2nd titration)	(2.° valoración)
 (3,-2) or 3\x7f\x50-2J; or\n(speed, angle to line of centres)	(3,-2) o 3\x7f\x50-2J; o\n(velocidad, ángulo con la línea)
 (3x+2Y)(2x-5Y)=28: its brackets\nand number. 4P²-Q²=25: all of the\nleft side in Bracket 1	(3x+2Y)(2x-5Y)=28: sus paréntesis y su\nnúmero. 4P²-Q²=25: todo el lado\nizquierdo en Paréntesis 1
+(4, 6 or empty)	(4, 6 o vacío)
 (40 characters at most)	(40 caracteres como máximo)
 (64 KB at most)	(64 KB como máximo)
 (< CATALOG), SETTINGS 4 Intersection	(< CATALOG), SETTINGS 4 Intersección
@@ -1254,6 +1258,7 @@
 (higher differences left out, so it is near the points, not through all of them)	(sin las diferencias superiores: pasa cerca de los puntos, no por todos)
 (how many?)	(¿cuántos?)
 (i, if given)	(i, si se da)
+(if any) eg SO₄	(si hay) p. ej. SO₄
 (if asked)	(si se pide)
 (if by mass)	(si es por masa)
 (if diluted)	(si se diluye)
@@ -1268,6 +1273,7 @@
 (if one more is given)	(si se da uno más)
 (if only a part)	(si solo una parte)
 (if printed)	(si está impreso)
+(if tablets)	(si son pastillas)
 (if the question says)	(si la pregunta lo dice)
 (if the question wants the minimum of Q = -P: %s, at the same place)	(si la pregunta quiere el mínimo de Q = -P: %s, en el mismo lugar)
 (if there is one)	(si lo hay)
@@ -2079,8 +2085,61 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG y la lista
 >1, not possible	>1, imposible
 ? Find this	? Hallar esto
+A coordination number is 12 at most	Un número de coordinación es 12 como máximo
+A mass: Reacting Mass, Yield, with the overall yield	Una masa: Masa, rendimiento, con el rendimiento global
 A-level Maths is damaged:\n%s	A-level Maths: archivo dañado\n%s
+Bonds from ligand 1	Enlaces del ligando 1
+Bonds from ligand 2	Enlaces del ligando 2
+Check the Mr and the ligands	Compruebe la Mr y los ligandos
+Check the Mr, the ligands and the coordination number	Compruebe la Mr, los ligandos y el número de coordinación
+Clear the one to find ([DEL])	Borre el que se busca ([DEL])
+Combustion enthalpies are negative (-)	Las entalpías de combustión son negativas (-)
+Complex Formula	Fórmula complejo
+Coordination number	N.° de coordinación
+Coordination number empty: up to 12 bonds were tried	Número de coordinación vacío: se probaron hasta 12 enlaces
+Density of fuel	Densidad combustible
+Each link loses Mr %s (18: water)	Cada enlace pierde Mr %s (18: agua)
+Energy from a Fuel	Energía de combustible
+Energy per dm³	Energía por dm³
+Energy per gram	Energía por gramo
+Enthalpy of combustion	Entalpía de combustión
+Fill in the bonds from a ligand: 1 or 2	Rellene los enlaces de un ligando: 1 o 2
+Fill in the metal and ligand 1	Rellene el metal y el ligando 1
+Fill in the molecule lost: 18 for water	Rellene la molécula perdida: 18 para el agua
+Formula %d	Fórmula %d
+Formula of a Complex	Fórmula de complejo
+It is made by	Se obtiene por
+K is for the equation as typed. With all its numbers doubled it is K²	K es para la ecuación tecleada. Con todos sus números al doble es K²
+Ligand 1	Ligando 1
+Ligand 2	Ligando 2
+Ligands: %s-%s=%s	Ligandos: %s-%s=%s
+Links in the chain: 2n-1=%s	Enlaces en la cadena: 2n-1=%s
+Links in the chain: n-1=%s	Enlaces en la cadena: n-1=%s
+Mass in one tablet	Masa por pastilla
+Mass of fuel	Masa de combustible
+Metal and rest are already more than the Mr	El metal y el resto ya superan la Mr
+Metal, ligands and rest, eg Cr, NH₃, Cl	Metal, ligandos y resto, p. ej. Cr, NH₃, Cl
+Molecules lost	Moléculas perdidas
+Moles of fuel	Moles de combustible
+Mr of 2nd monomer	Mr del 2.° monómero
+Mr of a Polymer	Mr de un polímero
+Mr of molecule lost	Mr molécula perdida
+Mr of the fuel	Mr del combustible
+Mr of the monomer	Mr del monómero
+Mr of the polymer	Mr del polímero
+Mr(2nd monomer)	Mr(2.° monómero)
+Nothing is reduced: type the charges, eg Fe^3+	Nada se reduce: teclee las cargas, p. ej. Fe^3+
+Only one can be empty: a monomer, n or the polymer	Solo uno puede estar vacío: un monómero, n o el polímero
 Repair it with Casio Unlocked	Repárelo con Casio Unlocked
+Repeat unit in the chain=%s-%s×%s=%s	Unidad repetida en la cadena=%s-%s×%s=%s
+Repeat units n	Unidades repetidas n
+Rest of the formula	Resto de la fórmula
+Tablets in the sample	Pastillas usadas
+The monomer is lighter than what it loses	El monómero es más ligero que lo que pierde
+The other monomer is already more than that	El otro monómero ya es más que eso
+The polymer is lighter than one repeat unit	El polímero es más ligero que una unidad repetida
+Volume of fuel	Volumen de combustible
+With the chain's two ends: %s more than n repeat units	Con los dos extremos de la cadena: %s más que n unidades repetidas
 [CATALOG]: Search	[CATALOG]: Buscar
 [H⁺]=[A⁻], and [HA] stays what it was at the start: so Ka=[H⁺]²/[HA]	[H⁺]=[A⁻], y [HA] sigue como al principio: así Ka=[H⁺]²/[HA]
 A (reactant)	A (reactivo)
@@ -5919,6 +5978,7 @@ Does the model work for every x?	¿Funciona el modelo para todo x?
 Does x reach 0?	¿Llega x a 0?
 Does y reach 0?	¿Llega y a 0?
 Doesn't follow	Incorrecto
+condensation of 2	condensación de 2
 doesn't suit	no sirve
 Doing one after another is associative	Hacer una tras otra es asociativo
 Domain	Dominio
@@ -6558,6 +6618,7 @@ Exact 0: no relative error	Exacto 0: sin error relativo
 Exact Form	Forma exacta
 Exact Maths	Cálculo exacto
 Exact Solution	Solución exacta
+energy per dm³	energía por dm³
 exact over 10 %	exacto sobre 10 %
 Exact Values	Valores exactos
 Exact Values  Database	Valores exactos  Base datos
@@ -11638,6 +11699,8 @@ None in this range	Ninguno en este intervalo
 None left empty, by inclusion-exclusion: %s = %s	Ninguno vacío, por inclusión-exclusión: %s = %s
 None makes the project shorter: another critical path stays as long	Ninguna acorta el proyecto: otro camino crítico sigue igual de largo
 None of the facts is\nlinear in a and d	Ningún dato es\nlineal en a y d
+n is %s: a mean, or check the values	n es %s: una media, o compruebe los valores
+n=①Mr(polymer)-%s②repeat unit②=①%s②%s②=%s	n=①Mr(polímero)-%s②unidad repetida②=①%s②%s②=%s
 none of the list	ninguno de la lista
 None over %s	Ninguno por encima de %s
 None through O when it is negative	Ninguna por O cuando es negativo
