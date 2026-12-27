@@ -810,8 +810,8 @@ static void find_hint(char const *title)
     os_text(FR_X + x, FR_Y + (by ? 27 : 3), OSF_MENU, by ? 0x8410 : OS_WHITE, h);
 }
 bool (*menu_find)(void);
-/* V210NOTES: a list of long names (a subject's topics): the letters of the pop-up lists, rows of 20; what is before a tab (a topic's number)
-   in a column of its own. No name is too long for it */
+/* V210NOTES: a list of long names (a subject's topics): the letters of the pop-up lists, rows of 20 (24 with the circled numbers, as every
+   list); what is before a tab (a topic's number) in a column of its own. No name is too long for it */
 bool menu_small;
 static int small_col(menu_name_t name, int n)
 {
@@ -832,7 +832,7 @@ static void small_words(int y, bool lit, char const *s, int col, bool sb)
     char t[120];
     snprintf(t, sizeof t, "%s", s);
     char *tab = strchr(t, '\t');
-    int const x = FR_X + 10;
+    int const x = FR_X + (menu_nums() ? MENU_X : 10);
     uint16_t const c = lit ? OS_WHITE : OS_BLACK;
     if(tab) { *tab = 0; os_text_raw(x, y, OSF_MENU, lit ? OS_WHITE : 0x7bef, t); }
     char *l = tab ? tab + 1 : t;
@@ -843,7 +843,7 @@ static void small_words(int y, bool lit, char const *s, int col, bool sb)
 int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
 {
     bool const small = menu_small;
-    int const Y = 48, H = small ? 20 : 24;
+    int const Y = 48, H = small && !menu_nums() ? 20 : 24;
     menu_small = false;
     bool (*const find)(void) = os_extras ? menu_find : NULL;
     menu_find = NULL;
@@ -862,8 +862,8 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
                 drect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + H - 1, OS_BLACK);
                 theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + H - 1);
             }
-            if(small) { small_words(FR_Y + y + 1, lit, name(r, false), col, sb); continue; }
             menu_number(y, H, r, lit);
+            if(small) { small_words(FR_Y + y + (H - 18) / 2, lit, name(r, false), col, sb); continue; }
             menu_words(y, lit, name(r, false), name(r, true));
             db_chevron(y, lit ? OS_WHITE : OS_BLACK);
         }
