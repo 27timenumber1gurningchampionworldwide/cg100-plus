@@ -20,6 +20,7 @@ except ImportError:
     py = os.path.expanduser('~/dev/cg100/venv/bin/python3')
     if os.path.exists(py) and sys.executable != py: os.execv(py, [py] + sys.argv)
     raise
+import scratch
 import v210pract_read as rd, v210pract_sci as sci, v210pract_maths as mt
 A = sys.argv[1:]
 V = '-v' in A
@@ -299,7 +300,7 @@ if on('screens'):
 # ---------------------------------------------------------------- due today
 if on('due'):
     DAY0 = 9839 * 86400 + 20 * 3600         # (an evening: days are dates)
-    st = tempfile.mkdtemp(prefix='v210pract_')
+    st = tempfile.mkdtemp(prefix='v210pract_', dir=scratch.DIR)
     qs = {q.seed: q for q in rd.maths(dump(12)) if (q.type, q.way) == (0, 0)}
     PG = word('practise') + ' EXE '
     def day(d, keys='', seed=3, **e): return run(PG + keys, seed=seed, SIM_STORE=st, SIM_RTC=DAY0 + d * 86400, **e)

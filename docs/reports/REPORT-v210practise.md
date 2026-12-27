@@ -2,7 +2,7 @@
 
 For 2.1. A question with new numbers, an answer typed in, a verdict, the Working, the next one a little harder. How it is made and how to add a question: [PRACTISE.md](../PRACTISE.md).
 
-**In short:** 548 ways to ask: 482 on 170 science and GCSE Maths forms, 66 on 37 types of A-level Maths and Further Maths. What was wrong comes back after one, three and seven days.
+**In short:** 552 ways to ask: 482 on 170 science and GCSE Maths forms, 70 on 37 types of A-level Maths and Further Maths. What was wrong comes back after one, three and seven days.
 Every answer agrees with a formula or SymPy that sees only the question's words. **Nothing here has run on a real calculator.**
 
 Pictures: [Amber](../shots/v210practise/amber.png), [Femboy Dark](../shots/v210practise/femboydark.png), [OLED](../shots/v210practise/oled.png).
@@ -53,7 +53,7 @@ At most 64 kinds of question are kept, one line each, in CG100P.VAR.
 
 - **Science:** 40 seeds of all 482 ways, 19,280 questions, against a formula of the test's own for each way; and no value outside what is sensible (a person of 40 to 100 kg, and so on).
 - **Maths:** 60 seeds, 2587 different questions, against SymPy or a formula from the question's words alone: none disagrees, neither the answer nor the way it is shown. The suite does 24 seeds each time.
-- **The judge:** 70 typed maths answers and 41 numbers written out by hand; every figure of 400 random numbers; every maths question's own answer typed back (right), and with 1 added, x added or the other sign (never right).
+- **The judge:** 70 typed maths answers and 39 numbers written out by hand; every figure of 400 random numbers; every maths question's own answer typed back (right), and with 1 added, x added or the other sign (never right).
 - **Screens, by keys from HOME**, and Due Today over days with the simulator's clock: midnight, a week unopened, the clock set back a month, wrong again, learnt.
 - **New suite** `v210practest`, 1923 checks; it runs without the OS image, so GitHub runs it too.
 - **Builds:** CG100+, with giac, the codemap test and hwbig: no errors.
