@@ -52,6 +52,11 @@ find: key, median from a stem and leaf diagram
 ## Frequency polygon
 Points at the **midpoint** of each group, at the height of the frequency, joined with straight lines.
 
+## Is the claim right?
+find: total profit, target met on average, show that overall
+Add up what you need, then compare **two numbers** in a sentence.
+> 1260 chairs, 84 workers: 1260 ÷ 84 = 15 each. "15 is more than 14, so the target was met."
+
 ## Go on
 [Pie Chart](form:Pie Chart)
 [Charts and Averages](form:Charts and Averages)
