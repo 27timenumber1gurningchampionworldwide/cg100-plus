@@ -28,8 +28,12 @@ typedef enum {
    limits, with d it is d of that letter; IT_DERIV with d is d/d of that letter (code: how many times, 2 to 9), without b not at a point;
    IT_SUM with code 1 is a product */
 enum { M2_INT = 32, M2_INTLIM, M2_DIFF, M2_DIFFAT, M2_PROD };
-enum { ND_BAR, ND_DOT, ND_DOTS, ND_LINE, ND_SUB, ND_LIM, ND_DET };      /* a line, a dot, two dots over a; a line under it (a vector); a below the
+enum { ND_BAR, ND_DOT, ND_DOTS, ND_LINE, ND_SUB, ND_LIM, ND_DET,       /* a line, a dot, two dots over a; a line under it (a vector); a below the
                                                                            line; lim and a under it; a matrix between the bars of a determinant */
+       ND_COL, ND_CASES,                                                /* V210TYPESET: a matrix between round brackets (a column vector), behind one brace */
+       ND_INT, ND_SUM, ND_PROD, ND_ENDS };                              /* the sign alone, from b to c (NULL: none); a in square brackets, from b to c */
+bool m2_notes_face(bool on);            /* maths is drawn as in a note (letters set close, room round = and +), not as Casio does; what it was */
+int m2_sign_kind(uint16_t code);        /* 2: = and what stands like it, 1: + and the like, 0: neither */
 
 /* Tokens: several characters typed and deleted as one (sin(, Ans...) */
 #define TOK_BASE 0xF000
@@ -85,6 +89,7 @@ extern bool m2_look;                    /* (true: signs are looked at; not for e
 extern uint16_t m2_blank;               /* V210NSEARCH: a sign that was drawn without a picture for it; the simulator's */
 #endif
 void m2_insert_note(cursor_t *c, int nd, expr_t const *a);        /* an IT_NOTE; the cursor goes behind it */
+void m2_insert_ends(cursor_t *c, int nd, expr_t const *a, expr_t const *lo, expr_t const *hi);     /* ... with ends (each may be NULL) */
 /* A rows x cols matrix template (at most 255 each); the cursor goes in its first entry */
 void m2_insert_grid(cursor_t *c, int rows, int cols);
 expr_t *m2_grid_cell(item_t const *grid, int i);           /* row by row */
@@ -97,6 +102,7 @@ bool m2_down(cursor_t *c);
 
 /* Layout: width, rows above and below the main line's top L */
 void m2_measure(expr_t const *e, int *w, int *up, int *down);
+int m2_x_of(expr_t const *e, int i);            /* where item i's ink begins */
 /* Rows really drawn above L (a fraction with a flat numerator: one less) */
 int m2_ink_up(expr_t const *e);
 int m2_operand_start(expr_t const *e, int i);   /* start of the operand ending before item i */

@@ -756,7 +756,7 @@ static bool find_take(char const *w, cudb_hit_t *hits, int n, void (*behind)(voi
 //--- note / sheet --------------------------------------------------------------------
 
 typedef struct { int32_t at; int16_t len; uint8_t kind; uint8_t font; int16_t w; int16_t math; } atom_t;
-typedef struct { int32_t a0; int16_t na; uint8_t kind; uint8_t first; int16_t h, base; int32_t y, at; int16_t blk; } vrow_t;      /* base: the letters' base line from its top; at: its line's first byte */
+typedef struct { int32_t a0; int16_t na; uint8_t kind; uint8_t first; int16_t h, base; int32_t y, at; int16_t blk, x; } vrow_t;      /* base: the letters' base line from its top; at: its line's first byte */
 
 static char *nb;                    /* the text */
 static int nn;
@@ -794,7 +794,7 @@ static void casio_of(int at, int len, char *out, int size)
 static int indent_of(int kind) { return kind == ML_BULLET || kind == ML_TICK || kind == ML_CROSS ? 20 : kind == ML_QUOTE || kind == ML_LINK ? 14 : kind == ML_NUMBER ? 4 : 4; }
 static int row_h(int kind) { int const h = rt_high(); return kind == ML_H1 ? h + 4 : kind == ML_H2 ? h + 2 + 4 * nt.on : kind == ML_LINK ? h + 6 : kind == ML_GAP ? h * 2 / 5 : kind == ML_RULE ? 10 : h; }
 #define MATH_BASE 20                        /* the base line of the maths font, from its line's top */
-static int math_base(int i) { return maths[i]->small ? 15 : MATH_BASE; }         /* (V210NOTES: a subject's note has its maths in lines of words small) */
+static int math_base(int i) { return maths[i]->small ? 15 - nt.on : MATH_BASE; }         /* (V210NOTES: a subject's note has its maths in lines of words small) */
 
 static int row_at, row_base;                /* for the rows added now */
 static bool add_row(int a0, int na, int kind, bool first, int h)
@@ -854,7 +854,7 @@ static void line_atoms(int at, int n, bool sheet, int kind)
                 if(nt.on) m2_set_small(x);
                 m2_measure(x, &w, &up, &down);
                 maths[nmaths] = x;
-                add_atom(s, runs[r].len, F_MATH, (int16_t)(w + 4), nmaths++);
+                add_atom(s, runs[r].len, F_MATH, (int16_t)(w + (nt.on ? 2 : 4)), nmaths++);       /* (a note's letters have their room themselves) */
                 continue;
             }
             if(x) m2_free(x);
@@ -960,9 +960,113 @@ static int own_kind(char const *s, int n, int kind, int *body)
 /* "s⁻¹": stays with the word before it */
 static bool unit_at(int i)
 {
+    if(i && atoms[i - 1].font == F_MATH && atoms[i].font != F_MATH && atoms[i].at == atoms[i - 1].at + atoms[i - 1].len + 1 && strchr(",.;:)?!", nb[atoms[i].at])) return true;     /* "$x$," */
     if(atoms[i].font == F_MATH || atoms[i].len > 12) return false;
     for(int k = 0; k + 2 < atoms[i].len; k++) if(!memcmp(nb + atoms[i].at + k, "\xe2\x81\xbb", 3)) return true;
     return false;
+}
+
+/* V210TYPESET: lines of maths ($$) in a subject's note. One wider than the page is in small letters, then goes on in the next row, before its last = or + that
+   fits; and lines that begin with = are the steps of what is above them: their = stand under each other, as on paper */
+#define MATHS_W (VIEW_W - 12)
+#define GO_ON 24                            /* how far a line that goes on is set in */
+static int split_at(expr_t const *x, int width)
+{
+    int best = 0, plus = 0, depth = 0;
+    for(int i = 0; i < x->n; i++) {
+        item_t const *it = &x->it[i];
+        if(it->kind == IT_NOTE && it->code == ND_INT) depth++;              /* (an integral stays whole up to its dx) */
+        if(it->kind != IT_CHAR) continue;
+        if(it->code == 'd' && i + 1 < x->n && x->it[i + 1].kind == IT_CHAR && depth) depth--;
+        depth += m2_opens(it->code) - (it->code == ')');
+        int const kind = m2_sign_kind(it->code);
+        if(i < 2 || depth > 0 || !kind) continue;
+        if(m2_x_of(x, i) > width) break;
+        if(kind == 2) best = i;
+        else plus = i;
+    }
+    return best && (!plus || m2_x_of(x, best) > width / 2) ? best : plus;
+}
+static bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* takes x */
+{
+    int w, up, down, a0 = natoms;
+    if(!grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) { m2_free(x); return false; }
+    m2_measure(x, &w, &up, &down);
+    maths[nmaths] = x;
+    if(!add_atom(at, len, F_MATH, w, nmaths++) || !add_row(a0, 1, ML_MATH, first, up + down + 6 + (mark && w > MATHS_W - GIVEN_W) * 18)) return false;
+    vrows[nvrows - 1].x = (int16_t)((VIEW_W - w) / 2);
+    if(mark) vrows[nvrows - 1].blk = (int16_t)mark;
+    return true;
+}
+static bool maths_rows(expr_t *x, int at, int len, int mark)
+{
+    int w, up, down, i;
+    bool first = true;
+    m2_measure(x, &w, &up, &down);
+    if(w > MATHS_W) { m2_set_small(x); m2_measure(x, &w, &up, &down); }
+    while(w > MATHS_W - !first * GO_ON && (i = split_at(x, MATHS_W - !first * GO_ON)) != 0) {
+        expr_t *a = m2_copy_range(x, 0, i), *b = m2_copy_range(x, i, x->n);
+        m2_free(x);
+        if(!a || !b) { if(a) m2_free(a); if(b) m2_free(b); return false; }
+        m2_set_small(a); m2_set_small(b);
+        if(!maths_row(a, at, len, first, first ? mark : 0)) { m2_free(b); return false; }
+        first = false;
+        x = b;
+        m2_measure(x, &w, &up, &down);
+    }
+    return maths_row(x, at, len, first, first ? mark : 0);
+}
+static expr_t *row_maths(int r) { return vrows[r].kind == ML_MATH && vrows[r].na == 1 ? maths[atoms[vrows[r].a0].math] : NULL; }
+static bool goes_on(int r)                  /* a step of the line above: it begins with = */
+{
+    expr_t const *x = row_maths(r);
+    return x && (!vrows[r].first || (x->it[0].kind == IT_CHAR && m2_sign_kind(x->it[0].code) == 2));
+}
+static void line_up(void)
+{
+    for(int r = 0, last; r < nvrows; r = last + 1) {
+        last = r;
+        if(!row_maths(r)) continue;
+        for(int q = r + 1; q < nvrows; q++) {       /* (words between two steps say what is done) */
+            int const k = vrows[q].kind;
+            if(goes_on(q)) last = q;
+            else if(k == ML_MATH || k == ML_H1 || k == ML_H2 || k == ML_RULE || k == ML_BLOCK || k == ML_LINK) break;
+        }
+        if(last == r) continue;
+        bool small = false;
+        int left = 0, right = 0, off = 0;
+        for(int q = r; q <= last; q++) if(row_maths(q)) small |= row_maths(q)->small;
+        for(int q = r; q <= last; q++) {            /* all in letters of one size */
+            expr_t *x = row_maths(q);
+            if(!x) continue;
+            int w, up, down, o = 0;
+            if(small && !x->small) {
+                m2_set_small(x);
+                m2_measure(x, &w, &up, &down);
+                atoms[vrows[q].a0].w = (int16_t)w;
+                vrows[q].h = (int16_t)(up + down + 6);
+            }
+            w = atoms[vrows[q].a0].w;
+            if(!vrows[q].first) o = -GO_ON;
+            else if(q == r) for(int i = 1, depth = 0; i < x->n; i++) if(x->it[i].kind == IT_CHAR) {
+                depth += m2_opens(x->it[i].code) - (x->it[i].code == ')');
+                if(!depth && m2_sign_kind(x->it[i].code) == 2) { o = m2_x_of(x, i); break; }
+            }
+            if(q == r) off = o;
+            if(o > left) left = o;
+            if(w - o > right) right = w - o;
+        }
+        int const mark = vrows[r].blk == BK_GIVEN || vrows[r].blk == BK_LEARN ? GIVEN_W : 0, page = MATHS_W - mark;
+        int eq = left + right <= page ? 4 + (page - left - right) / 2 + left : 4 + (page > right ? page - right : 0);
+        for(int q = r; q <= last; q++) {
+            if(!row_maths(q)) continue;
+            int const w = atoms[vrows[q].a0].w;
+            int x = eq - (q == r ? off : !vrows[q].first ? -GO_ON : 0);
+            if(x + w > 4 + MATHS_W) x = 4 + MATHS_W - w;
+            vrows[q].x = (int16_t)(x < 4 ? 4 : x);
+        }
+    }
+    for(int r = 1; r < nvrows; r++) vrows[r].y = vrows[r - 1].y + vrows[r - 1].h;
 }
 
 /* lay out the whole text: atoms, then rows of at most the width */
@@ -982,22 +1086,15 @@ static bool note_layout(bool sheet, bool cut)
         if(nt.on) kind = own_kind(nb + at, e - at, kind, &body);
         if(kind == ML_GAP || kind == ML_RULE) { if(!add_row(natoms, 0, kind, true, row_h(kind))) return false; }
         else if(kind == ML_MATH) {
-            int a0 = natoms, end = e;
+            int end = e;
             while(end > at && nb[end - 1] != '$') end--;
             int s = at + body, len = end - 2 - s;
             expr_t *x = len > 0 && len <= CUDB_MATH_MAX ? cudb_math(nb + s, len) : NULL;
-            if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
-                int w, up, down;
-                m2_measure(x, &w, &up, &down);
-                bool const mark = nt.on && end < e;
-                if(nt.on && w > VIEW_W - 12) { m2_set_small(x); m2_measure(x, &w, &up, &down); }
-                maths[nmaths] = x;
-                add_atom(s, len, F_MATH, w, nmaths++);
-                if(!add_row(a0, 1, ML_MATH, true, up + down + 6 + (mark && w > VIEW_W - 12 - GIVEN_W) * 18)) return false;
-                if(nt.on && end < e) vrows[nvrows - 1].blk = nb[e - 1] == 'n' ? BK_LEARN + (nb[e - 2] != 'r') * (BK_GIVEN - BK_LEARN) : -1;
+            if(x) {
+                int const mark = nt.on && end < e && nb[e - 1] == 'n' ? nb[e - 2] == 'r' ? BK_LEARN : BK_GIVEN : 0;
+                if(!(nt.on ? maths_rows(x, s, len, mark) : maths_row(x, s, len, true, 0))) return false;
             }
             else {
-                if(x) m2_free(x);
                 kind = ML_TEXT;
                 body = 0;
                 goto text;
@@ -1050,6 +1147,7 @@ text:;
         (void)note;
         add_row(natoms, 0, ML_GAP, true, 20);
     }
+    if(nt.on) line_up();
     return true;
 }
 
@@ -1111,6 +1209,72 @@ static void given_mark(int y, bool given)
     rt_label(pxx(x), pxy(y - 7), given ? GREY : BLUE, s, false);
 }
 
+/* V210TYPESET: where a page of a subject's note may begin and end: between two rows, two rows of a table, two lines of code, and anywhere in a drawing, never
+   in a line or a formula. stop_at: the nearest such place from y on, down (d 1) or up (d -1) */
+static int note_high(void) { return nvrows ? vrows[nvrows - 1].y + vrows[nvrows - 1].h : 0; }
+static int row_of(int y)
+{
+    int lo = 0, hi = nvrows - 1;
+    while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].y <= y) lo = m; else hi = m - 1; }
+    return lo;
+}
+static nfig_t *drawing_at(int r) { return vrows[r].kind == ML_BLOCK && nfig_stop(blocks[vrows[r].blk], 5, 1) == 5 ? blocks[vrows[r].blk] : NULL; }
+static int stop_at(int y, int d)
+{
+    if(y <= 0 || !nvrows) return 0;
+    if(y >= note_high()) return note_high();
+    vrow_t const *v = &vrows[row_of(y)];
+    if(y == v->y || (v->h > VIEW_H && v->kind != ML_BLOCK)) return y;
+    if(v->kind == ML_BLOCK) {
+        int const in = nfig_stop(blocks[v->blk], y - v->y - 2, d);
+        return d < 0 && in <= 0 ? v->y : d > 0 && in >= v->h ? v->y + v->h : v->y + in + 2;
+    }
+    return d < 0 ? v->y : v->y + v->h;
+}
+/* "4. Integrate:", and the formula is under it: they stay together */
+static bool says_next(int r)
+{
+    vrow_t const *v = &vrows[r];
+    if(!v->na || row_maths(r) || r + 1 >= nvrows || !row_maths(r + 1)) return false;
+    atom_t const *a = &atoms[v->a0 + v->na - 1];
+    int e = a->at + a->len;
+    while(e > a->at && (nb[e - 1] == ' ' || nb[e - 1] == '*')) e--;
+    return e > a->at && nb[e - 1] == ':';
+}
+/* where the page that begins at scroll ends: what is only partly on it is on the next one. A heading goes with what is under it */
+static int page_end(int scroll)
+{
+    if(scroll + VIEW_H >= note_high()) return scroll + VIEW_H;
+    int end = stop_at(scroll + VIEW_H, -1);
+    if(end <= scroll) return scroll + VIEW_H;
+    int r = row_of(end);
+    if(vrows[r].y != end) return end;
+    if(r && says_next(r - 1)) { int q = r - 1; while(q && !vrows[q].first) q--; if(vrows[q].y - scroll > VIEW_H / 2) r = q; }
+    while(r > 0 && (vrows[r - 1].kind == ML_H2 || vrows[r - 1].kind == ML_H1 || vrows[r - 1].kind == ML_GAP)) r--;
+    while(vrows[r].y < end && vrows[r].kind == ML_GAP) r++;
+    return vrows[r].y > scroll ? vrows[r].y : end;
+}
+static int note_max(void)
+{
+    int const total = note_high();
+    return total <= VIEW_H ? 0 : nt.on ? stop_at(total - VIEW_H, 1) : total - VIEW_H;
+}
+static int next_page(int scroll)
+{
+    int y = stop_at(page_end(scroll), 1), r = row_of(y);       /* (down: past the line that closes a table) */
+    if(y > vrows[r].y && drawing_at(r)) y = vrows[r].y > scroll ? vrows[r].y : y - rt_high();      /* (a drawing that was cut: from its top) */
+    else if(y == vrows[r].y) while(r < nvrows - 1 && vrows[r].kind == ML_GAP) y = vrows[++r].y;
+    int const max = note_max();
+    return y > max ? max : y;
+}
+static int page_before(int scroll)
+{
+    int y = stop_at(scroll - VIEW_H, 1), r = row_of(y);
+    if(y > vrows[r].y && drawing_at(r) && vrows[r].y + vrows[r].h < scroll) y = vrows[r].y + vrows[r].h;
+    while(page_end(y) < scroll && r < nvrows) { int const z = stop_at(y + 1, 1); if(z >= scroll || z <= y) break; y = z; }
+    return y < scroll ? y : stop_at(scroll - rt_high(), -1);
+}
+
 static void draw_note(int scroll, bool cut)
 {
     rt_page();
@@ -1122,10 +1286,13 @@ static void draw_note(int scroll, bool cut)
     int lo = 0, hi = nvrows - 1;
     while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].y <= scroll) lo = m; else hi = m - 1; }
     m2_clip(pxy(TOP), pxy(FR_H - 1));
+    int const end = nt.on ? TOP + page_end(scroll) - scroll : FR_H;
+    bool over = false;                      /* a table goes on below the page's end */
     for(int r = lo; r < nvrows; r++, page_row_end()) {
         vrow_t const *v = &vrows[r];
         int y = TOP + v->y - scroll;
-        if(y >= FR_H) break;
+        if(y >= end) break;
+        over = y + v->h > end + 1;
         if(!page_row(y, v->h, TOP, TO_PAGE)) continue;
         int x = indent_of(v->kind) + (nt.on && v->kind == ML_NUMBER && !v->first) * NUMBER_IN;
         if(v->kind == ML_RULE) { if(y + 5 >= TOP) fill(4, y + 5, width, y + 5, GREY); continue; }
@@ -1139,7 +1306,7 @@ static void draw_note(int scroll, bool cut)
             atom_t const *a = &atoms[v->a0];
             int w, up, down;
             m2_measure(maths[a->math], &w, &up, &down);
-            int mx = (VIEW_W - w) / 2;
+            int mx = v->x;
             if((v->blk == BK_GIVEN || v->blk == BK_LEARN) && w <= VIEW_W - 12 - GIVEN_W && mx + w > VIEW_W - 8 - GIVEN_W) mx = VIEW_W - 8 - GIVEN_W - w;      /* (beside its mark) */
             if(fnd.n) draw_marks(a, NULL, mx - 2, y, v->h - 1, 0);
             m2_draw(maths[a->math], mx, y + 3 + up, NULL);
@@ -1169,13 +1336,15 @@ static void draw_note(int scroll, bool cut)
             x += a->w;
         }
     }
+    if(over && end < FR_H - 1) fill(0, end + 1, VIEW_W - 1, FR_H - 1, OS_WHITE);
     if(cut && nvrows) {
         int y = TOP + vrows[nvrows - 1].y - scroll;
         if(y >= TOP && y < FR_H) os_text(pxx(4), pxy(y + 1), OSF_MENU, GREY, "(cut: over 64 KB)");
     }
     m2_clip(0, DHEIGHT - 1);
     if(note_empty()) os_text(pxx(12), pxy(TOP + 8), OSF_MENU, GREY, "This note is empty.");
-    int total = nvrows ? vrows[nvrows - 1].y + vrows[nvrows - 1].h : 0;
+    int total = note_high();
+    if(nt.on && total > VIEW_H && note_max() + VIEW_H > total) total = note_max() + VIEW_H;       /* (the last page may end before the screen does) */
     if(total > VIEW_H) scrollbar(total, scroll, VIEW_H, TOP + 2, VIEW_H - 4);
     rt_sign();
 }
@@ -1222,7 +1391,7 @@ static void note_to_hit(int maxs)
     while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].a0 <= a) lo = m; else hi = m - 1; }
     while(lo > 0 && (!vrows[lo].na || a < vrows[lo].a0)) lo--;
     vrow_t const *v = &vrows[lo];
-    if(v->y < note_scroll || v->y + v->h > note_scroll + VIEW_H) note_scroll = v->y - VIEW_H / 3;
+    if(v->y < note_scroll || v->y + v->h > note_scroll + VIEW_H) note_scroll = nt.on ? stop_at(v->y - VIEW_H / 3, 1) : v->y - VIEW_H / 3;
     if(note_scroll > maxs) note_scroll = maxs;
     if(note_scroll < 0) note_scroll = 0;
 }
@@ -1246,11 +1415,6 @@ static bool note_find(char const *w, int type, bool all, int from, void (*behind
     return true;
 }
 
-static int note_max(void)
-{
-    int const total = nvrows ? vrows[nvrows - 1].y + vrows[nvrows - 1].h : 0;
-    return total > VIEW_H ? total - VIEW_H : 0;
-}
 /* V210DOC: a line that is worked out ("= ") makes a note a live document: doc.c shows it, and changes any .md */
 static bool is_live(void)
 {
@@ -1363,13 +1527,15 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
     bool const lower = m2_lower, mid = m2_small_mid, line = m2_small_line;
     m2_lower = false;                       /* T is not t here, whatever Lowercase Letters says */
     m2_small_mid = m2_small_line = true;    /* a small fraction's bar is level with the words */
+    bool const face = m2_notes_face(true);
     nb = text;
     nn = n;
     vtitle = title;
     note_cut = false;
     find_forget();
-    if(!note_layout(true, false)) { nt.on = false; m2_lower = lower; m2_small_mid = mid; m2_small_line = line; note_free(); say("Not enough memory", NULL); return NULL; }
+    if(!note_layout(true, false)) { nt.on = false; m2_lower = lower; m2_small_mid = mid; m2_small_line = line; m2_notes_face(face); note_free(); say("Not enough memory", NULL); return NULL; }
     int maxs = note_max(), scroll = at >= 0 ? note_y(at) : p->y;
+    scroll = stop_at(scroll, -1);           /* (the place kept is from before other letters) */
     if(scroll > maxs) scroll = maxs;
     if(p->cover) cover_all(true);
     if(at < 0 && p->lit >= 0 && p->lit < nvrows && row_lights(p->lit)) nt.lit = p->lit;
@@ -1431,10 +1597,10 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
         if(d) {
             int const next = lit_from(nt.lit < 0 ? d > 0 ? -1 : nvrows : nt.lit, d, scroll);
             if(next >= 0 && nt.lit >= 0) { nt.lit = next; continue; }
-            scroll += d * line;
+            scroll = stop_at(scroll + d * line, d);
         }
-        if(k == K_RIGHT || k == K_PGDOWN) scroll += VIEW_H - line, d = 1;
-        if(k == K_LEFT || k == K_PGUP) scroll -= VIEW_H - line, d = -1;
+        if(k == K_RIGHT || k == K_PGDOWN) scroll = next_page(scroll), d = 1;
+        if(k == K_LEFT || k == K_PGUP) scroll = page_before(scroll), d = -1;
         if(scroll > maxs) scroll = maxs;
         if(scroll < 0) scroll = 0;
         lit_again(scroll, d);
@@ -1447,6 +1613,7 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
     note_free();
     memset(&nt, 0, sizeof nt);
     m2_lower = lower; m2_small_mid = mid; m2_small_line = line;
+    m2_notes_face(face);
     return ret;
 }
 /* tools/notes.py: what is wrong in the note, how high it is, and one picture of it (SIM_NOTESHOT="scroll" or "scroll row step") */
@@ -1467,6 +1634,7 @@ static void own_dump(void)
     if(scroll < 0) {                        /* (the list of it) */
         int bad = 0;
         fprintf(stderr, "NOTE rows %d high %d view %d line %d\n", nvrows, note_max() + VIEW_H, VIEW_H, rt_high());
+        for(int y = 0, was = -1; y > was; was = y, y = next_page(y)) fprintf(stderr, "PAGE %d to %d\n", y, page_end(y));
         for(int r = 0; r < nvrows; r++) {
             if(vrows[r].kind == ML_BLOCK) {
                 char w[40];
@@ -1485,7 +1653,8 @@ static void own_dump(void)
         for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { char w[41]; snprintf(w, sizeof w, "%s", nb + atoms[i].at); fprintf(stderr, "WRONG maths can't be read near byte %d: %s\n", atoms[i].at, w); }
         for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) {
             atom_t const *a = &atoms[vrows[r].a0 + i];
-            if(a->font == F_MATH && a->w > VIEW_W - 12 - indent_of(vrows[r].kind)) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, VIEW_W - 12 - indent_of(vrows[r].kind), a->at);
+            int const wide = MATHS_W - (nt.on && vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind));      /* (a formula's own row is placed, not indented) */
+            if(a->font == F_MATH && a->w > wide) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, wide, a->at);
         }
         m2_look = true;
         m2_blank = 0;
@@ -2183,6 +2352,7 @@ static bool at(mp_t *p, char const *w)
 
 static expr_t *seq(mp_t *p, char stop);
 static expr_t *strip(expr_t *x);
+static bool operand(mp_t *p, expr_t *e, bool *group);
 
 static void put(expr_t *e, uint16_t code) { cursor_t c = { e, e->n }; m2_insert_char(&c, code); }
 static void put_expr(expr_t *dst, expr_t const *src) { cursor_t c = { dst, dst->n }; m2_insert_expr(&c, src); }
@@ -2236,6 +2406,50 @@ static uint16_t sign_at(mp_t *p, int *len, bool *op)
     return c;
 }
 
+/* V210TYPESET: _lo and ^hi behind a big sign or a square bracket, in either order: its ends, drawn above each other. Each is one thing or in ( ) */
+static void ends(mp_t *p, expr_t **lo, expr_t **hi)
+{
+    *lo = *hi = NULL;
+    for(;;) {
+        skip(p);
+        expr_t **const to = p->s < p->e && *p->s == '_' && !*lo ? lo : p->s < p->e && *p->s == '^' && !*hi ? hi : NULL;
+        bool group;
+        if(!to || p->bad) return;
+        p->s++;
+        skip(p);
+        bool const minus = p->s < p->e && (*p->s == '-' || at(p, "\xe2\x88\x92"));        /* (^-1 too) */
+        if(minus) p->s += *p->s == '-' ? 1 : 3;
+        *to = m2_new(NULL, 0, false);
+        if(!*to) { p->bad = true; return; }
+        if(minus) put(*to, '-');
+        if(!operand(p, *to, &group)) p->bad = true;
+        else if(group) *to = strip(*to);
+    }
+}
+static void put_ends(expr_t *e, int nd, expr_t const *a, expr_t const *lo, expr_t const *hi) { cursor_t c = { e, e->n }; m2_insert_ends(&c, nd, a, lo, hi); }
+/* int(f,u,0,2), int(f,u), int(f,0,2) for x; sum(f,r,1,n): the sign with its ends, then f, in brackets when it is a sum itself */
+static void put_big(expr_t *e, int nd, expr_t **v, int n)
+{
+    expr_t *lo = NULL;
+    int const from = n == 4 ? 2 : 1;
+    if(nd == ND_SUM) {                      /* r=1 */
+        lo = m2_new(NULL, 0, false);
+        if(lo) { put_expr(lo, v[1]); put(lo, '='); put_expr(lo, v[2]); }
+    }
+    put_ends(e, nd, NULL, nd == ND_SUM ? lo : n > 2 ? v[from] : NULL, n > 2 ? v[from + 1] : NULL);
+    if(lo) m2_free(lo);
+    bool many = false;
+    for(int i = 0, depth = 0; i < v[0]->n; i++) if(v[0]->it[i].kind == IT_CHAR) {
+        uint16_t const c = v[0]->it[i].code;
+        depth += m2_opens(c) - (c == ')');
+        many |= i && !depth && (c == '+' || c == '-');
+    }
+    if(many) put(e, '(');
+    put_expr(e, v[0]);
+    if(many) put(e, ')');
+    if(nd == ND_INT) { put(e, 'd'); if(n == 3) put(e, 0x90); else put_expr(e, v[1]); }
+}
+
 /* the last thing in e gets a bar or dots over it */
 static void on_last(expr_t *e, int nd)
 {
@@ -2255,12 +2469,23 @@ static bool grid(mp_t *p, expr_t *e)
     p->s++;
     skip(p);
     if(p->s >= p->e || *p->s != '[') {
+        int const from = e->n;
         put(e, '[');
         expr_t *in = seq(p, ']');
         while(!p->bad && in && p->s < p->e && *p->s == ',') { put_expr(e, in); put(e, ','); put(e, ' '); m2_free(in); p->s++; in = seq(p, ']'); }
         if(p->bad || p->s >= p->e || *p->s != ']') p->bad = true;
         else { put_expr(e, in); put(e, ']'); p->s++; }
         if(in) m2_free(in);
+        skip(p);
+        if(!p->bad && p->s < p->e && *p->s == '_') {        /* [x^2]_0^2: what is left after integrating */
+            expr_t *lo, *hi, *a = m2_copy_range(e, from + 1, e->n - 1);
+            ends(p, &lo, &hi);
+            m2_delete_range(e, from, e->n);
+            if(a && !p->bad) put_ends(e, ND_ENDS, a, lo, hi); else p->bad = true;
+            if(a) m2_free(a);
+            if(lo) m2_free(lo);
+            if(hi) m2_free(hi);
+        }
         return !p->bad;
     }
     while(!p->bad && p->s < p->e && *p->s == '[') {
@@ -2310,6 +2535,22 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
         return true;
     }
     if(c == '[') return grid(p, e);
+    if(at(p, "\xe2\x88\x9a")) {              /* V210TYPESET: √2, √x, √(l/g): the root goes over the one thing behind it */
+        char const *const back = p->s;
+        expr_t *x = m2_new(NULL, 0, false);
+        bool in;
+        p->s += 3;
+        skip(p);
+        if(x && p->s < p->e && *p->s != '|' && operand(p, x, &in) && !p->bad) {
+            if(in) x = strip(x);
+            put_tpl(e, IT_SQRT, x, NULL, NULL, NULL);
+            m2_free(x);
+            return true;
+        }
+        if(x) m2_free(x);
+        if(p->bad) return false;
+        p->s = back;
+    }
     if(c == '|' || c == '\'') { p->s++; put(e, (uint8_t)c); return true; }        /* P(A|B), f'(x) */
     static struct { char const *utf; char of; uint8_t nd; } const over[] = { { "\xe1\xba\x8b", 'x', ND_DOT }, { "\xe1\xba\x8d", 'x', ND_DOTS },
         { "\xe1\xba\x8f", 'y', ND_DOT }, { "\xc3\xbf", 'y', ND_DOTS }, { "\xc8\xb3", 'y', ND_BAR } };       /* x and y with a dot, two dots, a bar */
@@ -2341,6 +2582,15 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
         }
         if(op) return false;
         p->s += len;
+        int const big = code == 0xE6BB ? ND_INT : code == 0xE551 ? ND_SUM : code == 0xE54F ? ND_PROD : -1;
+        if(big >= 0) {
+            expr_t *lo, *hi;
+            ends(p, &lo, &hi);
+            if(!p->bad) put_ends(e, big, NULL, lo, hi);
+            if(lo) m2_free(lo);
+            if(hi) m2_free(hi);
+            return !p->bad;
+        }
         put(e, code);
         return true;
     }
@@ -2359,12 +2609,40 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
         m2_free(in);
         return true;
     }
-    static struct { char const *name; uint8_t nd; } const notes[] = { { "bar(", ND_BAR }, { "vec(", ND_LINE }, { "dot(", ND_DOT }, { "ddot(", ND_DOTS }, { "det(", ND_DET }, { "lim(", ND_LIM } };
+    static struct { char const *name; uint8_t nd; } const notes[] = { { "bar(", ND_BAR }, { "vec(", ND_LINE }, { "dot(", ND_DOT }, { "ddot(", ND_DOTS }, { "det(", ND_DET }, { "lim(", ND_LIM }, { "cases(", ND_CASES }, { "col(", ND_COL } };
+    if(c == '"') {                              /* "words" */
+        for(p->s++; p->s < p->e && *p->s != '"'; ) {
+            int len;
+            bool op;
+            uint16_t const code = (uint8_t)*p->s < 0x80 ? (uint8_t)*p->s : sign_at(p, &len, &op);
+            if(!code) { p->bad = true; return false; }
+            p->s += (uint8_t)*p->s < 0x80 ? 1 : len;
+            put(e, code == 'x' ? 0x90 : code);
+        }
+        if(p->s >= p->e) { p->bad = true; return false; }
+        p->s++;
+        return true;
+    }
     for(unsigned i = 0; i < sizeof notes / sizeof *notes; i++) if(at(p, notes[i].name)) {
-        expr_t *v[2] = { 0 };
+        expr_t *v[8] = { 0 };
+        int const nd = notes[i].nd;
         p->s += strlen(notes[i].name);
-        int const n = args(p, v, 2);
-        if(n > 1 && notes[i].nd != ND_LIM) p->bad = true;
+        int const n = args(p, v, nd == ND_COL ? 8 : 2);
+        if(n > 1 && nd != ND_LIM && nd != ND_COL) p->bad = true;
+        if(nd == ND_CASES && !p->bad && !(v[0]->n == 1 && v[0]->it[0].kind == IT_GRID)) p->bad = true;
+        for(int k = 0; nd == ND_COL && k < n; k++) if(!v[k] || !v[k]->n) p->bad = true;
+        if(nd == ND_COL && !p->bad) {               /* col(1,2,3): a column between round brackets; col([[a,b],[c,d]]): a matrix */
+            expr_t *g = v[0]->n == 1 && v[0]->it[0].kind == IT_GRID && n == 1 ? v[0] : m2_new(NULL, 0, false);
+            if(g && g != v[0]) {
+                cursor_t c2 = { g, 0 };
+                m2_insert_grid(&c2, n, 1);
+                for(int k = 0; k < n && g->n; k++) { expr_t *to = m2_grid_cell(&g->it[0], k); if(to) put_expr(to, v[k]); }
+            }
+            if(g) put_ends(e, ND_COL, g, NULL, NULL); else p->bad = true;
+            if(g != v[0] && g) m2_free(g);
+            free_all(v, n);
+            return !p->bad;
+        }
         if(!p->bad) {
             cursor_t c2 = { e, e->n };
             if(notes[i].nd == ND_DET && !(v[0]->n == 1 && v[0]->it[0].kind == IT_GRID)) {     /* det(M-λI): the word; bars only round a matrix's own entries */
@@ -2388,7 +2666,8 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
         int n = args(p, v, 4);
         if(p->bad) { free_all(v, n); return false; }
         int kind = tpls[i].kind;
-        if(kind == IT_LOGB && n == 1) {            /* log(x): the token */
+        if((kind == IT_INTEG && n > 1) || (kind == IT_SUM && n == 4)) put_big(e, kind == IT_SUM ? ND_SUM : ND_INT, v, n);
+        else if(kind == IT_LOGB && n == 1) {            /* log(x): the token */
             put(e, TOK_LOG);
             put_expr(e, v[0]);
             put(e, ')');
@@ -2484,23 +2763,17 @@ static expr_t *term(mp_t *p)
 }
 /* how many of t's items stay in front of a fraction it is the top of: ∑(O-E)^2/E is the sum of (O-E)^2/E, ∫1/x*dx the integral of 1/x. (∑x)/n is
    the sum over n, and so is a sum over a sum (∑fx/∑f) */
-static uint16_t const big_signs[] = { 0xE551, 0xE6BB };
-static int big_sign(expr_t const *t, int i)
-{
-    for(int k = 0; k < 2; k++) if(t->it[i].kind == IT_CHAR && t->it[i].code == big_signs[k]) return k + 1;
-    return 0;
-}
+static int big_sign(expr_t const *t, int i) { return t->it[i].kind == IT_NOTE && t->it[i].code >= ND_INT && t->it[i].code < ND_ENDS ? t->it[i].code : 0; }
 static int in_front(expr_t const *t, expr_t const *d)
 {
     int depth = 0, n = 0, sign = 0;
     for(int i = 0; i < t->n; i++) {
+        if(!depth && big_sign(t, i)) { n = i + 1; sign = big_sign(t, i); }      /* (its ends are its own) */
         if(t->it[i].kind != IT_CHAR) continue;
         if(m2_opens(t->it[i].code)) depth++;
         else if(t->it[i].code == ')') depth--;
-        else if(!depth && big_sign(t, i)) { n = i + 1; sign = big_sign(t, i); }
     }
     if(!n || (d->n && big_sign(d, 0) == sign)) return 0;
-    while(n < t->n && (t->it[n].kind == IT_POW || (t->it[n].kind == IT_NOTE && t->it[n].code == ND_SUB))) n++;      /* (its limits) */
     return n < t->n ? n : 0;
 }
 
@@ -2629,7 +2902,8 @@ static void math_tree(expr_t const *e)
 {
     static char const *const name[] = { [IT_FRAC] = "frac", [IT_SQRT] = "sqrt", [IT_NROOT] = "root", [IT_POW] = "^", [IT_LOGB] = "log", [IT_POWB] = "powb",
         [IT_ABS] = "abs", [IT_INTEG] = "int", [IT_DERIV] = "deriv", [IT_SUM] = "sum", [IT_LIM] = "limit", [IT_GRID] = "grid", [IT_CELL] = "" };
-    static char const *const over[] = { [ND_BAR] = "bar", [ND_DOT] = "dot", [ND_DOTS] = "ddot", [ND_LINE] = "vec", [ND_SUB] = "_", [ND_LIM] = "lim", [ND_DET] = "det" };
+    static char const *const over[] = { [ND_BAR] = "bar", [ND_DOT] = "dot", [ND_DOTS] = "ddot", [ND_LINE] = "vec", [ND_SUB] = "_", [ND_LIM] = "lim", [ND_DET] = "det",
+        [ND_COL] = "col", [ND_CASES] = "cases", [ND_INT] = "int", [ND_SUM] = "sum", [ND_PROD] = "prod", [ND_ENDS] = "ends" };
     for(int i = 0; e && i < e->n; i++) {
         item_t const *it = &e->it[i];
         if(it->kind == IT_CHAR) {
