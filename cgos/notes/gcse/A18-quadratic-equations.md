@@ -18,7 +18,7 @@ First make one side **0**.
 2. (x − 5)(x + 3) = 0
 3. **x = 5 or x = −3**
 > 2x² + 5x − 3 = 0: (2x − 1)(x + 3) = 0, **x = 1/2 or −3**
-! Stopping at the brackets, or changing no sign: x = −5, 3.
+! Reading x = −5, 3 from (x − 5)(x + 3). Each bracket is 0: x = 5, −3.
 ! x² = 6x, so x = 6. Dividing by x loses x = 0.
 
 ## The formula
