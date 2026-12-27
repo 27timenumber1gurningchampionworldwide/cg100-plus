@@ -45,6 +45,15 @@ find: line and circle intersect, points of intersection
 Put the line into the circle: simultaneous equations.
 [Line and curve](note:A19)
 
+## Another centre
+find: centre of the circle is (2,1) find the tangent at A, circle not centred at the origin
+The radius goes from the **centre**, so take away the centre first.
+> Centre (2, 1), tangent at (5, 5).
+1. Radius: (5 − 1)/(5 − 2) = 4/3
+2. Tangent: −3/4
+3. 5 = −3/4 × 5 + c, c = 35/4
+4. y = −(3/4)x + 35/4, or **3x + 4y − 35 = 0**
+
 ## Go on
 [Circle, Tangent](form:Circle, Tangent)
 [Perpendicular lines](note:A9b)
