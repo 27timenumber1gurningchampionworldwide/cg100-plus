@@ -69,20 +69,22 @@ At most 64 kinds of question are kept, one line each, in CG100P.VAR.
 
 ## Size and merging
 
-| bytes | v210forms | this |
+| bytes, before the last merge of main | v210forms | this |
 |---|---|---|
 | CGOS.g3a | 2,020,792 | 2,023,792 |
-| CGPRACT.CGP | | 30,496 |
+| CGPRACT.CGP | | 30,500 |
+
+With main of 27 December (the notes, the forms) CGOS.g3a is 2,041,520 bytes, 55,632 under its limit. `sizes.txt` was raised for v210forms' adapters and this part.
 
 Shared files have small hooks: `x_eqx.c` (the TOOLS row, at the place where v210show adds its own), `sci.c`, `catalog.c`, `vars.h` (`VA_APP_PRACT` is 26: 23 is taken by both v210units and v210de).
 No branches in other repositories.
 
-The inbox's notes: no full run before 2.0.0 was out; main merged after it.
+The inbox's notes: no full run before 2.0.0 was out; main merged after it. Practise at a given topic, for the subject notes' links: `practise_form(FIO_ID(engine, n))`, and `practise_has()` says whether there are questions.
+Merged with the notes: a form's TOOLS now has Practise and Topic Notes, both.
 
 ## Seen on the way
 
 - **`formtest`** has no baseline and gives 318 of 486; it isn't in the list of suites. Not touched.
-- **`latetest`**: one check, "every pack was used by some of these", fails where the documents app's packs aren't used. It isn't from this job; the suite is above its baseline.
 
 ## For Criftal
 

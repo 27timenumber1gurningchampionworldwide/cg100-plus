@@ -69,4 +69,6 @@ bool subject_take(void);
 bool subject_take_text(char const *t);
 void subject_take_done(void);
 extern bool subject_took;           /* it is due */
+/* V210NOTES: its file of notes (notes.h), one name a subject */
+extern char const *const notes_file[NSJ];
 #endif

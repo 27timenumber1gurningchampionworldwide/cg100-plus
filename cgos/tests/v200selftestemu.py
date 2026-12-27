@@ -14,7 +14,7 @@ somebody who has files, variables, a history, a dark theme and another country (
 8. parts    without Physics, and with giac's file: what needs Physics is named as that, nothing is called wrong
     python3 tests/v200selftestemu.py [-v] [part ...]
 PRIVATE: the emulator's states are Casio's. Prints 'passed N of M'."""
-import os, re, shutil, struct, subprocess, sys, time
+import json, os, re, shutil, struct, subprocess, sys, time
 import scratch
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -151,7 +151,11 @@ if want('good') or want('AC') or want('battery') or want('cable'):
 
 def on_200():
     out = tmp('200')
-    keys = 'boot wait=2000 put=%s:mpm.bin %s put=%s:CGOS.g3a launch=CGOS.g3a wait=2500 %s wait=1000 ' % (E.MPM, ' '.join(partfiles.puts(G3A)), G3A, ' '.join(E.TOUR_START_OFF))
+    # (its storage is the 4.7 MB one, and all the parts fill it to the last sector: then Calculate can't keep its history, which is an error that
+    # the self-test tells. Those that are still being made stay out of it, as in an installer: parts-info.json, "listed")
+    made = {f for f, i in json.load(open('../parts-info.json'))['parts'].items() if not i.get('listed', True)}
+    puts = ['put=%s:%s' % f for f in partfiles.of(G3A) if f[1] not in made]
+    keys = 'boot wait=2000 put=%s:mpm.bin %s put=%s:CGOS.g3a launch=CGOS.g3a wait=2500 %s wait=1000 ' % (E.MPM, ' '.join(puts), G3A, ' '.join(E.TOUR_START_OFF))
     return usbemu.drv(usb.result(), W, F200, keys + START + 'wait=200000 own=%s.png:%s' % (out, usbemu.symbol('../build-cg/cgos', '_gint_vram')))      # (its display is black in the emulator)
 
 
@@ -186,7 +190,7 @@ if want('good'):
     after = files(tmp('good'))
     check('good: all %d screens as expected' % SCREENS, first(tmp('good'))[:1] == ['All %d screens are as expected.' % SCREENS], (first(tmp('good')), said[-300:]))
     check('good: the page says it', os.path.exists(tmp('good') + '.png'))
-    check('good: the build and the OS are named', re.search(r'\nCG100\+ \d+\.\d+\.\d+ \S+-[0-9a-f]{7}\S*\nOS 02\.20\.', log_of(tmp('good'))), log_of(tmp('good'))[:300])
+    check('good: the build and the OS are named', re.search(r'\nCG100\+ \d+\.\d+\.\d+ \S+-g?[0-9a-f]{7}\S*\nOS 02\.20\.', log_of(tmp('good'))), log_of(tmp('good'))[:300])
     lines = [l for l in log_of(tmp('good')).split('\n') if re.match(r'\d+ .*: as expected, (\d+)/\1, \d+\.\d\d s, \d+ \d+, 0$', l)]
     check('good: a line for each check, its time and memory', len(lines) == len(CHECKS), (len(lines), log_of(tmp('good'))[-300:]))
     check('good: the battery before and after', re.search(r'\nbattery \d+, then \d+;', log_of(tmp('good'))))

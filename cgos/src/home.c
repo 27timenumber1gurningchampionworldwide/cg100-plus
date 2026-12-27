@@ -42,9 +42,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_subj;
+extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_notes, img_home_subj;
 #include "x_eqx.h"
 #include "subject.h"
+#include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
 
@@ -93,12 +94,18 @@ static int app_place(int a)
 #define SUBJ_CELL (-16)                 /* + the subject */
 static uint8_t taken[NSJ];
 static int ntaken;
+/* V210NOTES: + on, Notes, the last cell of all, behind the add-ins too: no other icon is anywhere else because of it. Only with notes on the calculator
+   (notes.h), and while System > CG100+ > Notes on HOME is On, as it is at first */
+#define NOTES_CELL (-4)
+static bool notes_n;
 static bool taken_update(bool look)     /* false: they are what they were. look: also whether each one's part is there (storage is searched) */
 {
     uint8_t now[NSJ];
     int n = 0;
     for(int s = 0; s < NSJ; s++) if(subjects[s].cell && (look ? subject_on(s) : subject_taken(s))) now[n++] = (uint8_t)s;
-    if(n == ntaken && !memcmp(now, taken, (size_t)n)) return false;
+    bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
+    if(n == ntaken && !memcmp(now, taken, (size_t)n) && nt == notes_n) return false;
+    notes_n = nt;
     memcpy(taken, now, sizeof taken);
     ntaken = n;
     return true;
@@ -108,8 +115,10 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 /* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS on HOME, Off by default) */
 #define CAS_CELL (-3)
 static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
+static int cells_n(void);
 static int cell_item(int c)
 {
+    if(notes_n && c == cells_n() - 1) return NOTES_CELL;
     if(solve_n() && c == SOLVE_AT) return SOLVE_CELL;
     if(solve_n() && c > SOLVE_AT) c--;
     if(c < APPS) return place_app(c);
@@ -130,7 +139,8 @@ static int subj_cell(int s)             /* -1: it has none */
     for(int i = 0; i < ntaken; i++) if(taken[i] == s) return solve_n() + APPS + i;
     return -1;
 }
-#define CELLS (APPS + ntaken + cas_n() + os_extras + nadd + solve_n())
+#define CELLS (APPS + ntaken + cas_n() + os_extras + nadd + solve_n() + notes_n)
+static int cells_n(void) { return CELLS; }
 #define TOTAL_ROWS ((CELLS + COLS - 1) / COLS)
 #define MAX_SCROLL (TOTAL_ROWS - ROWS)
 
@@ -181,6 +191,7 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, char
 }
 static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, "Link"); }
 static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, "CAS"); }     /* tools/mkcas.py */
+static void draw_notes(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_notes, "Notes"); }     /* tools/mknotes.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -219,6 +230,54 @@ static int const badge_keys[APP_COUNT] = {
     K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP,
     K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
 };
+
+/* V201HOMEKEYS (Sayer, 26 Dec: "the letters only go up to L"): + on, the letters go on in CG100+'s own cells after Casio's (the
+   subjects, CAS, Link) and the add-ins, by place: ALPHA and the letter opens one (M is on the 7, which opens place 7 without it).
+   An add-in's own picture gets no badge */
+static uint8_t const letter_keys[26] = { K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
+    K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0 };
+static int letter_cell(int k)           /* the cell after Casio's that ALPHA and this key open; -1: none */
+{
+    for(int l = 0; l < 26; l++)
+        if(letter_keys[l] == k) return 9 + l >= APPS && 9 + l + solve_n() < CELLS ? 9 + l + solve_n() : -1;
+    return -1;
+}
+/* cell c's badge, drawn as Casio's are (measured: a 12 x 13 box at 72, 7, its corners rounded, a letter of 7 x 9 in it) */
+static void draw_letter(int c, int x, int y, bool selected)
+{
+    static uint8_t const marks[14][9] = {
+        { 0x63, 0x77, 0x7f, 0x7f, 0x6b, 0x63, 0x63, 0x63, 0x63 },   /* M */
+        { 0x63, 0x73, 0x73, 0x7b, 0x6b, 0x6f, 0x67, 0x67, 0x63 },   /* N */
+        { 0x1c, 0x3e, 0x63, 0x63, 0x63, 0x63, 0x63, 0x3e, 0x1c },   /* O */
+        { 0x3e, 0x3f, 0x33, 0x33, 0x3f, 0x3e, 0x30, 0x30, 0x30 },   /* P */
+        { 0x1c, 0x3e, 0x63, 0x63, 0x63, 0x6b, 0x6f, 0x3e, 0x1b },   /* Q */
+        { 0x3e, 0x3f, 0x33, 0x33, 0x3f, 0x3e, 0x36, 0x33, 0x33 },   /* R */
+        { 0x1e, 0x3f, 0x30, 0x38, 0x1e, 0x07, 0x03, 0x3f, 0x3e },   /* S */
+        { 0x3f, 0x3f, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c },   /* T */
+        { 0x63, 0x63, 0x63, 0x63, 0x63, 0x63, 0x63, 0x3e, 0x1c },   /* U */
+        { 0x63, 0x63, 0x63, 0x36, 0x36, 0x36, 0x1c, 0x1c, 0x1c },   /* V */
+        { 0x63, 0x63, 0x63, 0x6b, 0x6b, 0x7f, 0x7f, 0x77, 0x22 },   /* W */
+        { 0x63, 0x63, 0x36, 0x1c, 0x1c, 0x1c, 0x36, 0x63, 0x63 },   /* X */
+        { 0x33, 0x33, 0x33, 0x1e, 0x1e, 0x0c, 0x0c, 0x0c, 0x0c },   /* Y */
+        { 0x3f, 0x3f, 0x03, 0x06, 0x0c, 0x18, 0x30, 0x3f, 0x3f },   /* Z */
+    };
+    int l = c - solve_n() - 9;
+    if(l < 11 || l > 25) return;
+    int bg = selected ? OS_WHITE : OS_BLACK, fg = selected ? OS_BLACK : OS_WHITE;
+    /* a row's solid pixels, and the grey one at each end that is not a whole one (r 2 and 10: at the right end only) */
+    static uint8_t const row[13][2] = { { 2, 8 }, { 1, 9 }, { 0, 10 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 11 }, { 0, 10 },
+        { 1, 9 }, { 2, 8 } };
+    for(int r = 0; r < 13; r++) {
+        int a = x + 72 + row[r][0], b = x + 72 + row[r][1], yy = y + 7 + r;
+        int grey = r == 1 || r == 11 ? (selected ? C_RGB(15, 15, 15) : C_RGB(17, 17, 17)) : selected ? C_RGB(10, 10, 10) : C_RGB(21, 21, 21);
+        drect(a, yy, b, yy, bg);
+        if(row[r][0]) dpixel(a - 1, yy, grey);
+        if(row[r][1] < 11) dpixel(b + 1, yy, grey);
+    }
+    for(int r = 0; r < 9; r++)
+        for(int i = 0; i < 7; i++)
+            if(l == 11 ? (r < 7 ? i == 1 || i == 2 : i > 0 && i < 6) : marks[l - 12][r] >> (6 - i) & 1) dpixel(x + 74 + i, y + 9 + r, fg);
+}
 
 static int sel = 0, scroll = 0;
 
@@ -314,6 +373,19 @@ static void country_check(void)
     shown = country_cur;
 }
 
+static void draw_item(int i, int x, int y)
+{
+    int it = cell_item(i);
+    if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
+    else if(it == LINK_CELL) draw_link(x, y, i == sel);
+    else if(it == CAS_CELL) draw_cas(x, y, i == sel);
+    else if(it == NOTES_CELL) draw_notes(x, y, i == sel);
+    else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
+    else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
+    else draw_cell(it, x, y, i == sel);
+    if(it < 0 && it != SOLVE_CELL) draw_letter(i, x, y, i == sel);
+}
+
 static void draw_screen(void)
 {
     theme_blend_tidy();         /* V200SMOOTH */
@@ -330,13 +402,7 @@ static void draw_screen(void)
         int col = i % COLS, row = i / COLS - scroll;
         int x = FR_X + CELL_W * col + FR_DR * col / (COLS - 1);
         int y = FR_Y + 24 + CELL_H * row + FR_DB * row / (ROWS - 1);
-        int it = cell_item(i);
-        if(it == SOLVE_CELL) { draw_solve(x, y, i == sel); continue; }
-        if(it == LINK_CELL) { draw_link(x, y, i == sel); continue; }
-        if(it == CAS_CELL) { draw_cas(x, y, i == sel); continue; }
-        if(IS_SUBJ(it)) { draw_subject(it - SUBJ_CELL, x, y, i == sel); continue; }
-        if(it >= APP_COUNT) { draw_addin(it - APP_COUNT, x, y, i == sel); continue; }
-        draw_cell(it, x, y, i == sel);
+        draw_item(i, x, y);
     }
 
     /* Track 190 rows from y = 24; the thumb covers the visible share. */
@@ -364,13 +430,7 @@ static void cells(int was)
         int i = n ? sel : was, col = i % COLS, row = i / COLS - scroll;
         int x = FR_X + CELL_W * col + FR_DR * col / (COLS - 1);
         int y = FR_Y + 24 + CELL_H * row + FR_DB * row / (ROWS - 1);
-        int it = cell_item(i);
-        if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
-        else if(it == LINK_CELL) draw_link(x, y, i == sel);
-        else if(it == CAS_CELL) draw_cas(x, y, i == sel);
-        else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
-        else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
-        else draw_cell(it, x, y, i == sel);
+        draw_item(i, x, y);
     }
     dupdate();
 }
@@ -412,7 +472,7 @@ int home_open_app(int a)
 /* INP1: the app opened without HOME (a resume after SHIFT+AC): lit when HOME comes back */
 /* V200SNAP: which tile is lit and how far the page has scrolled, kept over a long off (keepscr.c) */
 int home_place(void) { return scroll << 8 | sel; }
-void home_place_set(int p) { taken_update(false); if((p & 255) < CELLS && p >> 8 < TOTAL_ROWS) { sel = p & 255; scroll = p >> 8; } }
+void home_place_set(int p) { taken_update(false); if((p & 255) >= CELLS) taken_update(true); if((p & 255) < CELLS && p >> 8 < TOTAL_ROWS) { sel = p & 255; scroll = p >> 8; } }
 /* V200UX: Question put on HOME or taken off it (System > CG100+, the tour): the lit cell stays the one it was */
 static int8_t had = -1;
 static void solve_moved(void)
@@ -442,6 +502,25 @@ static void subject_open(int s)
     db_resume = left == s;
     left = subjects[s].run() ? (int8_t)s : -1;
     db_resume = false;
+    db_img_free();
+    os_cur_app = os_cur_subject = -1;
+    os_home_clear();
+    ELOG(elog_app, NULL);
+    os_last_app = 11;
+    vars_app_leave();
+    hs_files_forget();
+}
+/* V210NOTES: the same for Notes */
+static void notes_app_open(void)
+{
+    if(!python_leave(draw_screen)) return;
+    os_cur_app = 11;
+    os_cur_subject = NOTES_PLACE;
+    ELOG(elog_app, "Notes");
+    memory_app_opened(11);
+    parts_look_again();
+    os_key_last = -1;
+    notes_home();
     db_img_free();
     os_cur_app = os_cur_subject = -1;
     os_home_clear();
@@ -482,6 +561,12 @@ void home_resume_subject(int s)
         return;
     }
     taken_update(true);
+    if(s == NOTES_PLACE) {                  /* V210NOTES */
+        if(!notes_n) return;
+        sel = CELLS - 1;
+        notes_app_open();
+        return;
+    }
     if(subj_cell(s) < 0) return;
     sel = subj_cell(s);
     subject_open(s);
@@ -508,6 +593,7 @@ static int home_pick(void)
     keep_visible();
     hs_files_forget();          /* V110SEARCH: after an app, the search reads My files again */
     link_watch(true);
+    bool alpha = false;         /* ALPHA was the last key */
     while(1) {
         cas_free();
         if(set_full_waits && !cg_screen_on()) { link_full_back(); was = -1; }      /* V200CASIOLINK */
@@ -532,6 +618,20 @@ static int home_pick(void)
             if(python_leave(draw_screen)) link_box(draw_screen);
             was = -1;
             continue;
+        }
+        if(k == K_ALPHA && os_extras) { alpha = !alpha; was = sel; continue; }
+        if(alpha) {                 /* V201HOMEKEYS: as OK on that cell */
+            int c = letter_cell(k);
+            alpha = false;
+            if(c >= 0) {
+                sel = c;
+                keep_visible();
+                draw();
+                k = K_OK;
+            }
+            /* (a letter no cell has: nothing opens; A to L are Casio's cells, with ALPHA or without) */
+            else for(int l = 12; l < 26; l++) if(letter_keys[l] == k) k = K_ALPHA;
+            if(k == K_ALPHA) { was = sel; continue; }
         }
         if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
             if(python_leave(draw_screen)) link_run(-1);
@@ -568,9 +668,10 @@ static int home_pick(void)
         }
         if(k == K_OK || k == K_EXE) {
             int it = cell_item(sel);
-            if(IS_SUBJ(it)) {
+            if(IS_SUBJ(it) || it == NOTES_CELL) {
                 catalog_home_exit = search_lit = -1;
-                subject_open(it - SUBJ_CELL);
+                if(it == NOTES_CELL) notes_app_open();
+                else subject_open(it - SUBJ_CELL);
                 if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;     /* V200SUBJSEARCH: its search went on everywhere */
                 link_watch(true);
                 key_wait_release();

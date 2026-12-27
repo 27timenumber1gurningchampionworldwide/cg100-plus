@@ -9,6 +9,7 @@
 #include "theme.h"
 #include "settings.h"
 #include "subject.h"
+#include "notes.h"
 #include "caret.h"
 #include "math2d.h"
 #include "batt.h"
@@ -1212,6 +1213,7 @@ static cgrow_t const cg_all[] = {
     { "Power Mode", PG_POWER, CK_LIST, SI_POWERMODE, TG(TG_EXTRA, 4), "Fast: quicker answers, more battery use" },
     { "Start in CG100+", PG_POWER, CK_TOG, SI_BOOTSTART, TG(TG_EXTRA, 5), "The calculator switches on in CG100+" },
     { "CAS (Experimental)", PG_CG, CK_TOG, SI_CASHOME, 0, NULL },        /* V210CAS (cw_doc.c) */
+    { "Notes on HOME", PG_CG, CK_TOG, SI_NOTESHOME, 0, NULL },           /* V210NOTES (home.c): only with notes on the calculator */
     { "Level", PG_CG, CK_LIST, SI_LEVEL, 0, NULL },
     { NULL, PG_CG, CK_LINE, 0, 0, NULL },        /* what Advanced adds (advanced.c): only when it adds something */
 };
@@ -1256,6 +1258,7 @@ static char const *choice_name(int item, int v, char const *name)
 {
     if((item == SI_OFFANIM && v == ST_OWN) || (item == SI_STARTANIM && v == SU_OWN)) return "Your Own File";
     if(item == SI_CARETBLINK && v == BLINK_SOLID) return "Solid (least power)";
+    if(item == SI_STARTANIM && v == SU_NONE) return "Your Screen (no animation)";
     return name;
 }
 typedef struct { uint8_t item, n; char const *const *names; char const *title; } cglist_t;
@@ -1475,6 +1478,7 @@ static void cg_rows_build(int item)
         if(r->item == SI_LEVEL && r->kind == CK_LIST && !adv_count()) continue;
         if(r->item == SI_ANIMSPEED && !set_v[SI_MENUANIM] && !set_v[SI_SELANIM]) continue;     /* V200ANIM */
         if(r->item == CG_HELP && r->kind == CK_PAGE && !set_v[SI_HELP]) continue;
+        if(r->item == SI_NOTESHOME && r->kind == CK_TOG && !notes_home_can()) continue;
         if(r->item == SI_OFFFX && !off_pair(off_style(), FX_CRT)) continue; /* (Casio, Off: nothing of ours) */
         if(r->kind != CK_LINE || adv_summary()) cg_rows[cg_n++] = r;
     }
@@ -1546,6 +1550,8 @@ static os_next_t cg_page(int page, int item)
         if(r->kind == CK_FULL || r->kind == CK_TOG) {
             if(k == K_RIGHT) continue;                       /* (a switch: OK, as Full Screen's was) */
             if(r->item == SI_BOOTSTART && set_v[SI_BOOTSTART] != 1 && sys_start_no(draw_cg)) continue;      /* V103POWER: it stays Off */
+            /* V201HOMEKEYS (Sayer, 26 Dec: "i can enable the CAS option but i dont actually have it"): it stays Off, and says why */
+            if(r->item == SI_CASHOME && set_v[SI_CASHOME] != 1 && !PART_READY(casapp, draw_cg)) continue;
             if(r->kind == CK_FULL) link_full_toggle();
             else set_v[r->item] = set_v[r->item] != 1;
             if(r->item == SI_BOOTSTART) settings_files_later();     /* (and the start hook's entry) */
