@@ -77,28 +77,26 @@ The pages are drawn and packed before the session, so no code of CG100+ has to r
 - `v200usbtest` (163): holds CG100+ on Casio's pages, by one byte in a gap of Casio's code that nothing runs, so the way out stays tested.
 - `v200screenemu` (37): the comparison above asks for real answers now.
 
-### Two checks that are below their baseline
+### A lost key, found on the way and mended
 
-`run.sh --touched` picks every suite for this change (`lib/`). All pass but one check each in two, so **this is not at baseline**. Neither was changed or lowered:
+`v200catbacktest`, "slow the first letter, then BACK", fell below its baseline on this branch: with a storage 20 times slower than the emulator's, BACK tapped while
+HOME's search first reads the storage was lost at 6 moments; 3 are allowed. It hung on where CGOS.g3a lies in the storage, not on the USB pages: `main` with 6,200 idle bytes more did it too.
 
-- **`v200selftestemu`, "02.00: all screens as expected" (93 of 94):** plain `main` (e7bb2b43a) fails it too, with the same number. Not from here.
-- **`v200catbacktest`, "slow the first letter, then BACK" (148 of 149):** with a storage 20 times slower than the emulator's, BACK tapped while HOME's search first reads the storage is lost at 6
-  moments; 3 are allowed. `main` passes. It hangs on where CGOS.g3a lies in the storage, not on this code: idle bytes were added to both and nothing else.
+Why: opening a folder took 84 ms and closing it 73, in one call of the OS. A tap is shorter than the two together, and no key is seen inside a call. Now they are calls of their own, and a
+long folder is read 32 names at a time (`lib/files.c`, `file_find`). The keys are looked at in between, as after every call. None is lost at the 24 moments tried now, and the check passes with
+600, 2,500, 5,000 and 6,200 idle bytes added as well. A single call that is longer than the tap would still hide it.
 
-| Idle bytes added | 0 | 100 | 300 | 600 | 1,200 | 1,800 | 2,500 | 3,200 | 5,000 | 5,604 | 6,200 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| this branch, moments lost | 6 | 6 | 3 | 0 | 0 | 0 | 3 | 3 | | | |
-| `main`, moments lost | 0 | | | 0 | 0 | | | | 0 | 3 | **6** |
+### One check below its baseline, not from here
 
-  So the next few KB on `main` bring it there as well. The mend belongs in the key handling: a key pressed and let go wholly inside one long call of the OS is seen by nobody. A job of its own.
+`v200selftestemu`, "02.00: all screens as expected" (93 of 94): plain `main` (e7bb2b43a) fails it too, with the same number. The job `mend4` has it.
 
 ## Size
 
-The core is 3,076 bytes bigger: 2,045,548 with `main` of 27 Dec, 51,604 left. During a session about 35 KB of memory for USB Flash, less for OS Update.
+The core is 3,176 bytes bigger: 2,045,648 with `main` of 27 Dec, 51,504 left. During a session about 35 KB of memory for USB Flash, less for OS Update.
 
 ## For the SDK
 
-`lib/usbflash.c`, `lib/usbflash.h` and the new `lib/usbpages.S` belong there too. An add-in that has no `cg_usb_page()` keeps Casio's pages.
+`lib/usbflash.c`, `lib/usbflash.h`, the new `lib/usbpages.S` and the change in `lib/files.c` belong there too. An add-in that has no `cg_usb_page()` keeps Casio's pages.
 
 ## Inbox, other repositories, For Criftal
 

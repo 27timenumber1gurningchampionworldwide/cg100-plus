@@ -46,7 +46,10 @@ typedef struct {
     int result;
     uint16_t found[0x10b];          /* OP_FIND */
     struct BFile_FileInfo info;     /* OP_FIND */
+    int step, handle, rc;           /* OP_FINDALL: a call of the OS each */
 } job_t;
+enum { FIND_FIRST, FIND_NEXT, FIND_CLOSE, FIND_DONE };
+#define FIND_NAMES 32               /* names a call */
 
 static job_t *g_job;      /* P1 */
 /* V200GIAC: int BFile_Block(int fd, int offset, void **p): where the 4 KiB of an open file that hold offset are in flash. gint has no
@@ -333,10 +336,22 @@ static int os_job(void *arg)
     }
 
     case OP_FINDALL: {
-        /* V1APPS: every entry, folders too, in the OS's order (the CSV file lists) */
-        int h = -1, n = 0;
-        rc = BFile_FindFirst(j->path, &h, j->found, &j->info);
-        while(rc == 0 && n < j->size) {
+        /* V1APPS: every entry, folders too, in the OS's order (the CSV file lists).
+           In pieces: opening and closing a folder can take 80 ms each, and in one call a key tapped meanwhile was seen by nobody */
+        if(j->step == FIND_FIRST) {
+            j->handle = -1;
+            j->rc = BFile_FindFirst(j->path, &j->handle, j->found, &j->info);
+            j->step = j->rc == 0 ? FIND_NEXT : FIND_CLOSE;
+            break;
+        }
+        if(j->step == FIND_CLOSE) {
+            BFile_FindClose(j->handle);
+            j->step = FIND_DONE;
+            break;
+        }
+        int n = j->result, names = 0;
+        rc = j->rc;
+        while(rc == 0 && n < j->size && names++ < FIND_NAMES) {
             int k = 0, wide = 0;
             while(k < 0x10a && j->found[k]) { if(j->found[k] > 0xff) wide = 1; k++; }
             /* (a longer name could not be opened here: V101FILES file_find_all lists it, cut) */
@@ -350,10 +365,11 @@ static int os_job(void *arg)
                 e->cut = k > FILE_NAME_MAX ? 1 : wide ? 2 : 0;
                 n++;
             }
-            rc = BFile_FindNext(h, j->found, &j->info);
+            rc = BFile_FindNext(j->handle, j->found, &j->info);
         }
-        BFile_FindClose(h);
+        j->rc = rc;
         j->result = n;
+        if(rc != 0 || n >= j->size) j->step = FIND_CLOSE;
         break;
     }
 
@@ -767,8 +783,8 @@ static int find_all(char const *pattern, file_find_t *out, int max, bool cut)
     g_job->offset = cut;
     g_job->buf = buf;
     g_job->size = max;
-    g_job->result = -1;
-    os_call(g_job);
+    g_job->result = 0;
+    for(g_job->step = FIND_FIRST; g_job->step != FIND_DONE; ) os_call(g_job);
     int rc = g_job->result;
     if(rc > 0) memcpy(out, buf, rc * sizeof(file_find_t));
     kfree(buf);
