@@ -243,7 +243,7 @@ void cw_type(cursor_t *c, char const *t)
 static void app_line(char const *l)
 {
     static expr_t *ans;
-    static char const *const errs[] = { "OK", "SYNTAX", "MATH", "MEMORY", "STOP" };
+    static char const *const errs[] = { "OK", "SYNTAX", "MATH", "MEMORY", "STOP", "NONREAL" };
     char s[4000] = "", v[4000] = "";
     if(!cas_defs) cas_defs = calloc(CWD_LETTERS, sizeof *cas_defs);
     if(!strcmp(l, "#new")) {
@@ -319,6 +319,17 @@ int cw_batch(char const *path)
                 printf("\t%s\n", word);
                 m2_free(e);
             }
+            continue;
+        }
+        if(!strncmp(l, "#spelled ", 9)) {   /* these letters typed one by one: as they are drawn (the variable x: *) */
+            expr_t *e = m2_new(NULL, 0, false);
+            cursor_t c = { e, 0 };
+            for(char const *p = l + 9; *p; p++) m2_insert_char(&c, *p == 'x' ? 0x90 : *p == 'i' ? 0x7F50 : low(*p) ? (uint16_t)(*p - 32) : (uint8_t)*p);
+            m2_lower = m2_sum_letter = true;
+            for(int j = 0; j < e->n; j++) { int k = m2_shown_code(e, j); putchar(k == 0x90 ? '*' : k == 0x7F50 ? '$' : k); }
+            m2_sum_letter = false;
+            printf("\n");
+            m2_free(e);
             continue;
         }
         if(!strcmp(l, "#menus")) {          /* every row of the menus and every example: its place, how it is typed, as the page's file has it */

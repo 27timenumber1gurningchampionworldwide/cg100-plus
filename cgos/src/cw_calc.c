@@ -7,6 +7,7 @@
 #include "cas.h"
 #include "parts.h"
 #include "giac_run.h"
+#include "eval.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -288,6 +289,7 @@ bool cwd_line(expr_t const *e, expr_t const *ans, cas_line_t *o)
     }
     wx a = ready(e, ans, o, &set);
     if(a) {
+        cw_cplx = ev_complex != 0;
         if(each && changed && wn[a].op == W_LIST) {         /* (after x=2 or x=3: one after the other, each written as short as it goes) */
             wx all = w_new(W_LIST, 0, 0, 0);
             r.err = 0;
@@ -296,7 +298,12 @@ bool cwd_line(expr_t const *e, expr_t const *ans, cas_line_t *o)
         }
         else cw_work(a, e, &r);
         cw_leave();
-        if(r.err) {
+        cw_cplx = false;
+        if(!r.err && !ev_complex && w_has(r.val, WS_I) && !w_has(a, WS_I) && cw_ordinary(a)) {      /* the root of -4: as Calculate says it */
+            o->err = CL_NONREAL;
+            snprintf(o->why, sizeof o->why, "It has i: set Complex Mode\nto a+bi in SETTINGS, then EXE");
+        }
+        else if(r.err) {
             static char const *const t[] = { [CW_ABSENT] = "Needs giac: CGGIAC.CGP isn't here", [CW_LONG] = "The answer has too many parts", [CW_SLOW] = "Stopped after a minute: too hard" };
             o->err = r.err == CW_SYNTAX ? CL_SYNTAX : r.err == CW_MEMORY ? CL_MEMORY : r.err == CW_STOP ? CL_STOP : CL_MATH;
             snprintf(o->why, sizeof o->why, "%s", r.err != CW_MATH && r.err < (int)(sizeof t / sizeof *t) && t[r.err] ? t[r.err] : r.why);
@@ -376,8 +383,9 @@ bool cwd_word(cursor_t *c)
         n++;
     }
     for(int i = 0; i < n; i++) { int k = e->it[c->pos - n + i].code; t[i] = (char)(k == 0x90 ? 'x' : k == 0x7F50 ? 'i' : k); }
-    for(int k = 0; n - k >= 3; k++) {
+    for(int k = 0; n - k >= 2; k++) {
         if(t[k] >= '0' && t[k] <= '9') continue;
+        if(n - k == 2 && ((k && !(t[k - 1] >= '0' && t[k - 1] <= '9')) || (t[k] | 32) != 'l' || (t[k + 1] | 32) != 'n')) break;      /* (ln is the one of two letters nobody means as a product) */
         char const *name = cw_known(t + k, n - k, false);
         if(!name) continue;
         cwd_put(name, w, sizeof w);

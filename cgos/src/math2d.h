@@ -174,8 +174,9 @@ extern bool m2_small_line;              /* V110MATHS1: a Working line: fractions
 char const *m2_token_text(uint16_t code);
 /* V210CASUI (casnames.c): a CAS command, "factor(", as one item: the Catalog's where it has one, else one of these; 0: there is none */
 #define TOK_CAS 0xF400
-extern bool m2_sum_letter;     /* V210CASUI: a sum's letter is passed and replaced as an integral's is (in the CAS; Casio's Σ has a box like any other) */
+extern bool m2_sum_letter;     /* V210CASUI: the CAS app is open: a command's letters are drawn as its name (cas_spelled); a sum's letter is passed and replaced as an integral's is (in the CAS; Casio's Σ has a box like any other) */
 uint16_t cas_token(char const *name, int n);                /* name[0..n-1]: without its bracket */
+uint32_t cas_spelled(char const *t, int n);                 /* which of these letters spell a command, or its beginning: a bit each */
 char const *cas_token_name(uint16_t code);                  /* ... of one of TOK_CAS's; NULL: there is none */
 int m2_small_ink(uint16_t code, int *x0);                         /* V101SHEET: a glyph's inked columns */
 void m2_small_char(int x, int y, uint16_t code, uint16_t c);     /* BASEN1: the small maths font, cell top left at x, y (frame) */        /* a token's letters (sin( ...) */

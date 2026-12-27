@@ -252,7 +252,7 @@ giacparttest 53 53
 v210cg50test 70 70
 v210doctest 87 87
 v210docemutest 7 7
-v210castest 1077 1077
+v210castest 1350 1350
 v210casemutest 20 20
 v200keyreptest 302 302
 v200catbacktest 149 149

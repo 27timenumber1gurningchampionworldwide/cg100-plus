@@ -17,7 +17,7 @@ Three ways were weighed:
 v210cas had turned the first way down so that Calculate stays exactly CASIO's. That is kept by tests: with the + off, and in Calculate itself, every picture is as it was.
 
 Pictures: [before](../shots/v210casui/before1.png), [before, 2](../shots/v210casui/before2.png); [after](../shots/v210casui/after1.png), [after, 2](../shots/v210casui/after2.png), each beside Calculate;
-[the signs](../shots/v210casui/signs.png); [themes, large text, French](../shots/v210casui/themes.png).
+[the third pass](../shots/v210casui/after3.png); [the signs](../shots/v210casui/signs.png); [themes, large text, French](../shots/v210casui/themes.png).
 
 ## What was different from Calculate, and what became of it
 
@@ -63,19 +63,39 @@ Found and mended:
 - `u(x)=u(x-1)` was taken for a product.
 - 6,600 random walks of 70 keys in a build that checks memory: no fault left. By hand, before them: `product(`, and typing into a menu's template, ended the app.
 
+## A third pass, on the finished thing
+
+By someone who had not built it, with first tries of their own, beside Calculate. [Before and after](../shots/v210casui/after3.png). Found and mended:
+
+- **A command being typed was a jumble until its bracket**: `dEsolvE`, `sERIEs`, `IntEgRat` (E, I, R and X are kept capital, being variables). From the fourth letter on it is drawn as the name it spells.
+  Only the drawing: `abcde` is still a product of five letters.
+- **`ln(` typed as letters was l times n**, and `ln(-1` was answered with -ln. It is ln now.
+- A long answer broke after `x=`. A row ends after "or" or a comma first, and a sign stays with what it belongs to.
+- x³=2 was answered with 2 to the power 1/3; it is the cube root of 2, as in Calculate. ∛8÷24 stayed as it was typed: 1/12 now; ∛16 is 2∛2.
+- **Complex Mode did nothing.** Real: √-4 is a Non-Real ERROR, as in Calculate, and it says which setting to change. a+bi: x²+1=0 has i and -i, in `solve(` too. r∠θ gives a+bi here.
+- ln(-1) had "No answer that passed CG100+'s check", whatever the setting: the check took it for -iπ.
+- √π Result off did nothing: √8 is 2.828427125 then, and FORMAT gives the root. Solutions keep their roots, as in Calculate.
+
+280 more random walks through the changed code, in the build that checks memory: no fault.
+
+Seen and left:
+
+- x⁴=2 in a+bi writes one of its four solutions as -√(-√2). Right, but not how anybody writes it.
+- Fix and Sci don't reach the decimals of a solution (x=2.828427125 in Fix 2). Calculate doesn't do it either.
+
 ## What people have saved
 
 CAS pages open as before: TOOLS, CAS Pages, or My files. The app's lines, letters, functions and Ans are kept through HOME, an off, and an off in the middle of a line.
 
 ## Tests
 
-- v210castest: 485 to 1077. The 93 that walked through the old screen were rewritten for the new one; new are the app line by line, its keys, and how each of the menus' rows and commands is drawn. The sums and their answers from SymPy are unchanged and all pass.
+- v210castest: 485 to 1350 (273 of them from the third pass: each command's name as it is spelled, roots, the settings, the rows of a long answer). The 93 that walked through the old screen were rewritten for the new one; new are the app line by line, its keys, and how each of the menus' rows and commands is drawn. The sums and their answers from SymPy are unchanged and all pass.
 - latetest is 2664 with the CAS app's trips. It had a check that could not pass with documents and CAS off: CAS is off by default and it never switched it on. It does now, and goes through the app too.
 - `sizes.txt` is updated: the core grew by 12 KB here (Calculate's CAS mode, the signs, the commands' names) and 17 KB with v210notes. What only CAS needs is in its part.
 - v200caretemutest: one frame of seven came a panel refresh (16 ms) later with the typing cursor on. The frames themselves take what they took on main, to 0.1 ms; which one falls just past a refresh
   changes with where the linker puts things. The check leaves out one such frame, never two.
 - Three new texts, in all five languages. `groups.txt` knows the language files now (partstest, which packs them): a new text asked for every slow suite.
-- The core is 2,041,708 bytes (limit 2,097,152), about 12 KB of it from this job.
+- The core is 2,042,480 bytes (limit 2,097,152), about 13 KB of it from this job.
 
 - `run.sh --touched` on the merged tree is the last step of this job, after this report was committed; the commit it ran on is the branch's last.
 

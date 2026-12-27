@@ -567,6 +567,9 @@ def app_lines():
     lines_app('Ans', ['2x=6', 'Ans*2', 'x^2=16', 'Ans+1', 'x^2=16', 'Ans^2', 'expand((x+1)^2)', 'diff(Ans,x)', 'isprime(7)', 'Ans', 'x+y=3,x-y=1', 'assume(A>0)', 'sqrt(A^2)', '1/0', 'Ans'],
               (0, 'x=3'), (1, '6'), (3, r'\[-3,5\]'), (5, r'\[16,16\]'), (7, r'2x\+2|2\(x\+1\)'), (8, 'Prime'), (9, r'2x\+2|2\(x\+1\)'), (10, r'x=2 and Y=1'), (11, 'Assumed'), (12, 'A'), (13, no('ndefined')), (14, 'A'))
     lines_app('a number and a list', ['[1,2]+1', '[1,2]^2', '[1,2]+[3,4]', '2[1,2]', '[[1,2],[3,4]]^2'], (0, no('list')), (1, no('list')), (2, r'\[4,6\]'), (3, r'\[2,4\]'), (4, r'.*7,10.*15,22.*'))
+    lines_app('roots have their sign', ['2^(1/3)', 'Ans^3', 'x^3=2', 'x^4=2', 'x^(1/2)', 'diff(x^(1/3),x)', 'subst(Ans,x=8)', 'root(3,8)/24', 'root(3,-8)/24', 'root(3,16)', 'root(4,81)+1', '(-8)^(2/3)', 'x^(-1/3)', 'root(3,x)', 'subst(Ans,x=-8)', '8^(1/3)/24', '16^(1/3)', 'root(3,24)+root(3,3)', 'root(3,1/8)', 'root(5,-32)', 'root(3,1000000)', 'root(3,16)*root(3,4)', '2*root(3,54)-root(3,16)'],
+              (0, r'root\(3,2\)|2?.*root.*'), (1, '2'), (2, r'x=.*root.*'), (3, r'x=-.*root.* or x=.*root.*'), (4, r'sqrt\(x\)'), (6, r'\(\(1\)/\(12\)\)'), (7, r'\(\(1\)/\(12\)\)'), (8, r'-\(\(1\)/\(12\)\)'), (9, r'2.?root\(3,2\)'), (10, '4'), (11, '4'), (14, '-2'), (15, r'\(\(1\)/\(12\)\)'), (16, r'2\*?root\(3,2\)'), (17, r'3\*?root\(3,3\)'),
+              (18, r'\(\(1\)/\(2\)\)'), (19, '-2'), (20, '100'), (21, '4'), (22, r'4\*?root\(3,2\)'))
     lines_app('what is no line', ['1+', 'facter(x)', '2)', '(1', ''][:4], (0, lambda g: g[0] == 'SYNTAX'), (1, lambda g: g[0] == 'SYNTAX' and 'There is no command facter' in g[1]), (2, lambda g: g[0] == 'SYNTAX'), (3, '1'))
 
 
@@ -641,6 +644,25 @@ def app():
     on('... OK the command, its help under it', 'SHIFT CATALOG RPAR XTT 4 OK', lambda s: 'laplace(,T,S)' in s[-1] and 'Example: laplace' in s[-1])
     on('... and EXE answers it', 'SHIFT CATALOG RPAR XTT 4 FORMAT EXE', lambda s: re.search(r'MATH \d+ \d+ .*S\+2', s[-1]))
     on('... a name with a digit in it, by its letters', 'SHIFT CATALOG ' + ' '.join(LET[c] for c in 'SYMBPO'), lambda s: 'symb2poly' in s[-1])
+    # Settings do here what they do in Calculate
+    C = 'SETTINGS 1 2 BACK '
+    minus4 = 'SQRT SHIFT MINUS 4 EXE'
+    on('Complex Mode Real: no i that nobody asked for', minus4, lambda s: 'Non-Real ERROR' in s[-1] and 'Complex Mode' in s[-1])
+    on('... ln(-1) neither', word('ln') + 'SHIFT MINUS 1 EXE', lambda s: 'Non-Real ERROR' in s[-1])
+    on('... but where the command says so', word('csolve') + 'XTT SQUARE PLUS 4 EXE', lambda s: '\x7fP' in answers(s)[-1] or '\\x7fP' in answers(s)[-1])
+    on('Complex Mode a+bi: the root of -4', C + minus4, lambda s: 'ERROR' not in s[-1] and answers(s)[-1].startswith('2'))
+    on('... ln(-1)', C + word('ln') + 'SHIFT MINUS 1 EXE', lambda s: 'ERROR' not in s[-1] and answers(s))
+    on('... an equation has all its solutions', C + 'XTT POW 3 RIGHT SHIFT LPAR 8 EXE', lambda s: s[-1].count('\\x90=') == 3 or s[-1].count('\x90=') == 3)
+    on('... sin(x)=1/2 as before', C + 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE', lambda s: ''.join(answers(s)).count('=') == 2)
+    on('roots and pi in results, off: a decimal', 'SETTINGS 5 BACK SQRT 8 EXE', '2.828427125')
+    on('... FORMAT: the root', 'SETTINGS 5 BACK SQRT 8 EXE FORMAT', lambda s: '2.828' not in s[-1] and answers(s))
+    on('... solutions keep theirs, as in Calculate', 'SETTINGS 5 BACK XTT SQUARE SHIFT LPAR 8 EXE', lambda s: '2.828' not in s[-1] and ' or ' in s[-1])
+    # a long answer: a row ends after "or", never after the = of a solution
+    for name, k_ in (('ax2+bx+c=0', 'ALPHA XTT XTT SQUARE PLUS ALPHA FRAC XTT PLUS ALPHA SQRT SHIFT LPAR 0 EXE'), ('sin(x)=1/2', 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE')):
+        rows = on('two solutions, a row each: ' + name, k_)
+        rows = [t_.strip() for x_, t_ in last(rows) if int(x_) > 20 and t_.strip()]
+        check('app: ... ' + name, len(rows) == 2 and rows[0].endswith(' or') and all(r_.count('=') == 1 for r_ in rows), rows)
+    on('ln typed as letters is ln', word('ln') + '1 EXE', '0')
     # kept: HOME, an off, another start; and Calculate has its own lines, letters and Ans
     d_ = store()
     keys('OK 5 SHIFT XTT ALPHA FRAC EXE 8 EXE HOME ' + A + 'ALPHA FRAC SHIFT LPAR 7 EXE ALPHA EXP LPAR XTT RPAR SHIFT LPAR XTT SQUARE EXE XTT PLUS XTT EXE HOME SHIFT AC', d_)
@@ -667,6 +689,15 @@ def drawn():
     open(f, 'w').write('#items\n')
     rows = [l.split('\t') for l in subprocess.run([SIMG, '--cw', f], capture_output=True, env=ENV).stdout.decode('latin-1').split('\n') if l.count('\t') == 3]
     check('drawn: every row and every command is looked at', len(rows) >= 180, len(rows))
+    # typed one by one: the letters of a command are its name from the fourth on, those of a product stay variables
+    names = [r_[0] for r_ in (l.split('(') for l in open('../src/cw_names.c').read().split('{ "')[1:]) for r_ in [[r_[0].split('"')[0]]] if re.fullmatch('[a-z0-9]{4,}', r_[0])]
+    whole = sorted(set(names) & set(re.findall(r'[a-z0-9]{4,}', ' '.join(p_[1] for p_ in rows))))
+    ask = whole + [w[:-1] for w in whole if len(w) > 4] + ['3solve', 'solvex', 'abe', 'xe', 'hello', 'abcde', 'rex']
+    open(f, 'w').write(''.join('#spelled %s\n' % w for w in ask))
+    got = subprocess.run([SIMG, '--cw', f], capture_output=True, env=ENV).stdout.decode('latin-1').split('\n')
+    want = whole + [w[:-1] for w in whole if len(w) > 4] + ['3solve', 'solve*', 'abE', '*E', 'hEllo', 'abcdE', 'RE*']
+    check('drawn: there are names to spell', len(whole) >= 60, len(whole))
+    for w, g in zip(want, got): check('drawn: spelled %s' % w, g == w, g)
     sign = {'integrate': 'INTEG', 'diff': 'DERIV', 'limit': 'LIM', 'sum': 'SUM', 'product': 'SUM', 'sqrt': 'SQRT', 'root': 'NROOT', 'abs': 'ABS', 'logb': 'LOGB', 'exp': 'POW'}
     for name, put, items, letters in rows:
         w_ = [w for w in sign if re.search(r'(?<![A-Za-z0-9_])%s\(' % w, put)]

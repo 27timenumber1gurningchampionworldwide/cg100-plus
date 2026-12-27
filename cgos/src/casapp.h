@@ -22,7 +22,7 @@ typedef struct { uint8_t nargs, arg[4]; expr_t *e; } cas_def_t;     /* a letter'
 extern cas_def_t *cas_defs;                         /* CWD_LETTERS of them (0-25 A-Z, 26 x, 27 theta, 28 r) */
 extern uint8_t cas_assumed[CWD_LETTERS];
 bool calc_cas(void);                                /* calc.c: the app. true: HOME was pressed */
-enum { CL_OK, CL_SYNTAX, CL_MATH, CL_MEMORY, CL_STOP };
+enum { CL_OK, CL_SYNTAX, CL_MATH, CL_MEMORY, CL_STOP, CL_NONREAL };
 typedef struct {
     int err;
     char why[72], note[72];

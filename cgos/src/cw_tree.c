@@ -1131,6 +1131,9 @@ static void show(wx a, int lv)
         if(wn[b].op == W_DIV && wn[wn[b].kid].op == W_NUM && !strcmp(w_name(wn[b].kid), "1") && wn[wn[wn[b].kid].next].op == W_NUM && !strcmp(w_name(wn[wn[b].kid].next), "2")) {
             m2_insert_template(&C, IT_SQRT); show(k, LV_SEQ); m2_right(&C); break;
         }
+        if(wn[b].op == W_DIV && wn[wn[b].kid].op == W_NUM && !strcmp(w_name(wn[b].kid), "1") && wn[wn[wn[b].kid].next].op == W_NUM && strlen(w_name(wn[wn[b].kid].next)) < 3 && !strchr(w_name(wn[wn[b].kid].next), '.')) {
+            m2_insert_template(&C, IT_NROOT); show(wn[wn[b].kid].next, LV_SEQ); m2_right(&C); show(k, LV_SEQ); m2_right(&C); break;     /* (as Calculate has it) */
+        }
         boxed(k, LV_POW, pow_like(k));
         m2_insert_template(&C, IT_POW);
         show(top, LV_SEQ);
@@ -1215,7 +1218,7 @@ static cz zdiv(cz a, cz b)
     return Z((a.re * x + a.im * y) / d, (a.im * x - a.re * y) / d);
 }
 static cz zexp(cz a) { double m = exp(a.re); return a.im ? Z(m * cos(a.im), m * sin(a.im)) : Z(m, 0); }
-static cz zln(cz a) { return Z(log(hypot(a.re, a.im)), a.im || a.re < 0 ? atan2(a.im, a.re) : 0); }
+static cz zln(cz a) { return Z(log(hypot(a.re, a.im)), a.im || a.re < 0 ? atan2(a.im ? a.im : 0, a.re) : 0); }       /* (-1 has the imaginary part -0: ln(-1) is i pi, not -i pi) */
 static cz zpow(cz a, cz b)
 {
     if(!b.im && b.re == floor(b.re) && fabs(b.re) <= 64) {
@@ -1332,7 +1335,7 @@ static bool call_val(wx a, cz *r)
         else if(F("re")) *r = Z(x.re, 0);
         else if(F("im")) *r = Z(x.im, 0);
         else if(F("conj")) *r = Z(x.re, -x.im);
-        else if(F("arg")) *r = Z(atan2(x.im, x.re), 0);
+        else if(F("arg")) *r = Z(atan2(x.im ? x.im : 0, x.re), 0);
         else if(F("erf")) *r = Z(re ? erf(x.re) : NAN, 0);
         else if(F("Gamma")) *r = Z(re ? tgamma(x.re) : NAN, 0);
         else if(F("Heaviside")) *r = Z(re ? x.re >= 0 : NAN, 0);

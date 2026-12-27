@@ -99,6 +99,8 @@ typedef struct {
     bool approx;                /* a decimal that is no exact answer */
     bool own;                   /* CG100+'s own symbolic maths answered */
 } cw_out_t;
+extern bool cw_cplx;                                        /* Complex Mode isn't Real (the CAS app's): a polynomial's equation has all its solutions */
+bool cw_ordinary(wx a);                                     /* no command in it, only functions of numbers */
 void cw_work(wx line, expr_t const *typed, cw_out_t *r);     /* between work_begin() and work_end() */
 wx cw_decimal(wx a);                                        /* 10 figures; 0: none */
 /* CG100+'s own Working for a line with that answer, if it does the same sum: cas_work_rows (cas.h) holds it. */

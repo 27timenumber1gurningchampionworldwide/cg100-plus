@@ -90,9 +90,25 @@ int m2_shown_letter(int c)
     if(!m2_lower || !os_extras || c < 'A' || c > 'Z' || c == 'X' || c == 'E' || c == 'I' || c == 'R') return c;
     return c + 32;
 }
+/* V210CASUI: a letter or a digit of a name, as the name has it; 0: something else */
+static char name_char(uint16_t k)
+{
+    return k == 0x90 ? 'x' : k == 0x7F50 ? 'i' : k >= 'A' && k <= 'Z' ? (char)(k + 32) : k == 'e' || k == 'r' || (k >= '0' && k <= '9') ? (char)k : 0;
+}
+static uint16_t spelled(expr_t const *e, int i)
+{
+    char t[31];
+    int s = i, n = 0;
+    if(!name_char(code_at(e, i))) return 0;
+    while(s > 0 && name_char(code_at(e, s - 1))) s--;
+    while(n < 30 && (t[n] = name_char(code_at(e, s + n))) != 0) n++;
+    return n >= 4 && i - s < n && cas_spelled(t, n) >> (i - s) & 1 ? (uint8_t)t[i - s] : 0;
+}
 uint16_t m2_shown_code(expr_t const *e, int i)
 {
     uint16_t k = e->it[i].code;
+    if(m2_sum_letter && (k = spelled(e, i)) != 0) return k;
+    k = e->it[i].code;
     if(k == 0x7F50 && low_ascii(e, i + 1) && (low_ascii(e, i - 1) || (low_ascii(e, i + 2) && low_ascii(e, i + 3)))) return 'i';     /* V210CAS: in a command's name it is a letter: eigenvalues( */
     if(m2_shown_letter(k) == k) return k;
     /* a word: a small letter before it, or one after it that is not the constant e or polar r on its own */

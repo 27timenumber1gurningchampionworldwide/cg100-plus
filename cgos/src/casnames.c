@@ -35,6 +35,39 @@ static char const names[] =
     "vpotential\0" "weibulld\0" "weibulld_cdf\0" "weibulld_icdf\0" "when\0" "zeros\0" "a2q\0" "acos2asin\0" "acos2atan\0" "asin2acos\0" "asin2atan\0" "atan2acos\0"
     "atan2asin\0" "atrig2ln\0" "cos2sintan\0" "halftan_hyp2exp\0" "rassembler_trigo\0";
 
+/* Letters typed one by one that spell a command, or have begun to (4 of them and more): which ones, a bit each. solve is so drawn as a word
+   from there on, not as s, o, l, v and the variable E. t: small letters and digits, n of them */
+static bool begins(char const *name, char const *t, int n, int *same)
+{
+    int i = 0;
+    while(i < n && name[i] && name[i] != '(' && (name[i] >= 'A' && name[i] <= 'Z' ? name[i] + 32 : name[i]) == t[i]) i++;
+    *same = i;
+    return i >= 4 && (i == n || !name[i] || name[i] == '(');
+}
+uint32_t cas_spelled(char const *t, int n)
+{
+    static struct { char t[31]; uint32_t bits; } kept[4];     /* (every frame asks about the same few) */
+    static uint8_t next;
+    if(n < 4 || n > 30) return 0;
+    for(int i = 0; i < 4; i++) if(!strncmp(kept[i].t, t, (size_t)n) && !kept[i].t[n]) return kept[i].bits;
+    uint32_t bits = 0;
+    int same;
+    for(int k = 0; k + 4 <= n; k++) {
+        if(t[k] >= '0' && t[k] <= '9') continue;
+        int most = 0;
+        for(char const *p = names; *p; p += strlen(p) + 1) if((*p | 32) == t[k] && begins(p, t + k, n - k, &same) && same > most) most = same;
+        for(int c = 0xF100; c < 0xF100 + 482; c++) {
+            char const *s = m2_token_text((uint16_t)c);
+            if(*s == t[k] && begins(s, t + k, n - k, &same) && same > most) most = same;
+        }
+        if(most) { bits |= ((1u << most) - 1) << k; k += most - 1; }
+    }
+    memcpy(kept[next].t, t, (size_t)n);
+    kept[next].t[n] = 0;
+    kept[next].bits = bits;
+    next = (next + 1) & 3;
+    return bits;
+}
 char const *cas_token_name(uint16_t code)
 {
     if(code < TOK_CAS) return NULL;

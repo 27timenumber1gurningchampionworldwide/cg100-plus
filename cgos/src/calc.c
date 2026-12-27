@@ -281,6 +281,7 @@ static bool row_can_start(expr_t const *e, int i, bool list, bool outer)
         return depth <= 1;
     }
     if(list) return false;                 /* a list breaks only between its elements */
+    if(cas_on && p->kind == IT_CHAR && (p->code == '=' || p->code == '(' || p->code == 0xA9)) return false;       /* V210CASUI: the sign of what follows: x=-3 stays together */
     return t->kind == IT_CHAR && (t->code == '+' || t->code == '-' || t->code == 0x89 || t->code == 0x99);
 }
 static int part_w(expr_t const *e, int a, int b)
@@ -308,12 +309,15 @@ static int term_rows(expr_t const *e, int *start)
         if(pass == 2) list = false;        /* V210CASUI: ... and inside its elements */
         rows = 0; a = 0;
         while(a < e->n && rows < MAXROWS - 1) {
-            int best = -1;
+            int best = -1, whole = -1;
             for(int b = a + 1; b <= e->n; b++) {
                 if(b < e->n && !row_can_start(e, b, list, outer)) continue;
                 if(best < 0 || part_w(e, a, b) <= RIGHT) best = b;
                 else break;
+                item_t const *t = &e->it[b - 1];
+                if(t->kind == IT_CHAR && (t->code == ' ' || t->code == ',') && part_w(e, a, b) <= RIGHT) whole = b;
             }
+            if(cas_on && whole > 0 && best < e->n) best = whole;      /* V210CASUI: x=.. or x=..: a row ends after "or" before it ends inside a solution */
             if(part_w(e, a, best) > RIGHT) over = true;
             start[++rows] = a = best;
         }
@@ -2741,9 +2745,11 @@ static bool cas_sum(expr_t const *e, expr_t *res)
     return res->n > 0;
 }
 
+static int surds(expr_t const *e);
+static bool cas_decimal(entry_t *h);
 static int cas_evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active)
 {
-    static uint8_t const code[] = { [CL_SYNTAX] = EV_SYNTAX, [CL_MATH] = EV_MATH, [CL_MEMORY] = EV_MEMORY, [CL_STOP] = EV_STOP };
+    static uint8_t const code[] = { [CL_SYNTAX] = EV_SYNTAX, [CL_MATH] = EV_MATH, [CL_MEMORY] = EV_MEMORY, [CL_STOP] = EV_STOP, [CL_NONREAL] = EV_NONREAL };
     expr_t *res = m2_new(NULL, 0, false);
     cas_line_t o;
     memset(&o, 0, sizeof o);
@@ -2801,6 +2807,7 @@ static int cas_evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active)
     }
     snprintf(h->note, sizeof h->note, "%s", o.note);
     if(!h->noans) cas_ans_of(h);
+    if(!set_v[SI_PIRT] && h->symbolic && surds(h->res) == 1) h->decimal = cas_decimal(h);     /* (Settings: roots and pi in results, off) */
     return EV_OK;
 }
 
@@ -2815,6 +2822,19 @@ static bool cas_decimal(entry_t *h)
     h->decimal = true;
     h->rscroll = 0;
     return true;
+}
+/* 1: a root or pi anywhere in it, and 2: a letter or = (solutions and formulas keep their roots, as in Calculate) */
+static int surds(expr_t const *e)
+{
+    int r = 0;
+    for(int i = 0; e && i < e->n; i++) {
+        item_t const *t = &e->it[i];
+        int const c = t->kind == IT_CHAR ? t->code : 0;
+        if(t->kind == IT_SQRT || t->kind == IT_NROOT || c == 0xE64F) r |= 1;
+        if((c >= 'A' && c <= 'Z') || c == 0x90 || c == 0xE647 || c == 'r' || c == '=') r |= 2;
+        r |= surds(t->a) | surds(t->b) | surds(t->c) | surds(t->d);
+    }
+    return r;
 }
 /* TOOLS, Show Working: worked out when it is asked for */
 static void cas_show_working(entry_t *h)
