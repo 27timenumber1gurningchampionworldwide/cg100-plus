@@ -1,7 +1,8 @@
 # V210CHEM: A-level Chemistry for Edexcel (9CH0) and OCR A (H432)
 
-The two boards are a setting of the subject that AQA has. `subject.c` still offers AQA only, so nothing changes on the calculator yet. In the simulator:
-`SIM_NEWBOARDS=1 SIM_SUBJ=chemistry=ocr` (or `edexcel`).
+The two boards are a setting of the subject that AQA has: My Subjects and the welcome tour offer AQA, Edexcel and OCR for Chemistry, the installer's list
+(`parts-info.json`) too. In the simulator: `SIM_SUBJ=chemistry=ocr` (or `edexcel`). OCR has two courses in Chemistry, A and B (Salters), and this is A: the bottom line
+of My Subjects says "OCR here is OCR A, not OCR B" while Chemistry is lit and OCR is picked. The tour has the same list without that line.
 
 ## What each board has
 
@@ -66,6 +67,24 @@ With `main` 2.1, `sci-aqa-fixes` and `sci-aqa-chem` merged in (27 December): CGO
 - **Percentage error** says difference/accepted value. **Ionisation Energies** has numbered rows and names a missing energy. **Mass Spectrum of X₂:** the label of a low
   peak stands above the axis.
 - Left as it is: the figures of [H⁺] from a pH, a convention.
+
+## Switched on (27 December, with `sci-boards` and `sci-aqa-chem` merged in)
+
+- **Forms with another name.** Practise and the notes find a form by AQA's name. The lookup that they use now gives that name at every board (`sci_known` in
+  `sci_core.c`), so nothing in Practise or the notes had to change: Calorimetry Q=mcΔT (Edexcel), Standard Emf (Edexcel) and Cell Potential (OCR), Oxidation Number
+  (both), Calibration Curve (OCR). The question has the board's name over it. Practise's own list still shows AQA's short name; that is in `practise.c`.
+- **Practise's questions** are written for AQA's rows. All of them were asked at both boards. One form's don't fit: Enthalpy of Solution chooses between lattice formation
+  and dissociation, which these boards don't, and it said "Memory ERROR". It isn't offered there now (`NOT_ASKED` in its search words, `sci.h`). For a question at these boards
+  `practise_sci.inc` needs a recipe of its own.
+- **Notes.** `tools/notes.py` has lists for AQA only. With notes made from today's table the row Notes stood at Edexcel and OCR too, its list was empty, and OK on it opened
+  AQA's first topic. `notes_there` (`subject.c`) now says that a science at another board has no notes: no row Notes, no Topic Notes in TOOLS, nothing in the searches.
+  Whoever makes notes for these boards takes `noted()` away. The simulator shows them with `SIM_NOTESBOARDS=1`.
+- **Changing the board** in My Subjects while CG100+ runs: 828 times, from each board to each other one and back, a form opened before and after: the same picture as after a
+  fresh start, and what was typed at the first board is there again on the way back.
+- **AQA** against `sci-aqa-chem`: 3432 runs (every form, cases, searches, menus, five themes and languages, random keys), 0 different in picture or text.
+- `run.sh --public`, 24 suites at their numbers: scitest 15347 of 15349 (the two need CASIO's image), scitabletest 1812, sciboardtest 251, v210formstest 8942, v200subjtest
+  385 of 387 (the same), v210practest, v210notestest, latetest, noparttest, the languages, the searches and others.
+- CGOS.g3a 2043404, CGCHEM.CGP 92140, CGFORMS.CGP 44396; `sci-boards` has 2038736, 67148 and 44060.
 
 ## Not done, not known
 
