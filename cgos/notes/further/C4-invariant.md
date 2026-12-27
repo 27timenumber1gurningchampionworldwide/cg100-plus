@@ -31,6 +31,12 @@ $$M=[[3,1],[2,2]]$$
 6. m = −2: c = 0. **y = −2x**
 Invariant points: 3x + y = x and 2x + 2y = y both give y = −2x. So y = −2x is a **line of invariant points**, but y = x + c are only invariant lines.
 
+## Image of a line
+find: transformation maps the line L1 to the line L2, image of a line under a matrix, image of a plane
+
+Line r = a + λb: its image is **Ma + λMb**. So take one point and the direction through M. The image of a plane r = a + λb + μc the same way.
+Line y = mx + c: take the point (t, mt + c) through M, then get rid of t.
+
 ## Quick facts
 find: invariant lines of a reflection, rotation
 

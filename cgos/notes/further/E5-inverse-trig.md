@@ -44,6 +44,11 @@ find: integrate by completing the square, number in front of x^2
 **Split the top:** (2x + 5)/(x² + 9) gives ln(x² + 9) + (5/3) arctan(x/3) + c
 ! Dividing by a for arcsin. Only arctan has 1/a.
 
+**By parts,** with 1 as the other factor:
+∫arctan x dx = x arctan x − ½ ln(1 + x²) + c
+∫arcsin x dx = x arcsin x + √(1 − x²) + c
+"Hence" after a derivative: d/dx(x² arctan x) = 2x arctan x + x²/(1 + x²), so ∫2x arctan x dx = x² arctan x − ∫x²/(1 + x²) dx = **x² arctan x − x + arctan x** + c
+
 ## Substitutions
 find: which substitution, x = a sin theta, x = a tan theta
 

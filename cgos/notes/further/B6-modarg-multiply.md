@@ -34,6 +34,15 @@ z = 2(cos π/3 + i sin π/3), w = 3(cos π/4 + i sin π/4)
 2. |z/w| = 2/3, arg z/w = π/3 − π/4 = π/12
 ! Forgetting to bring the argument back: 5π/4 must be written −3π/4.
 
+## Exact values, real powers
+find: show that tan pi/12 = 2 - sqrt 3, exact value of cos 5pi/12, smallest n for which z^n is real
+
+Work a product or quotient out twice: with the arguments and as a + bi, then compare.
+z = 1 + √3 i (π/3), w = 1 + i (π/4): z/w has argument π/12.
+z/w = (1 + √3 i)(1 − i)/2 = ((√3 + 1) + (√3 − 1)i)/2
+So tan π/12 = (√3 − 1)/(√3 + 1) = **2 − √3**
+**zⁿ is real** when n × arg z is a multiple of **π**, imaginary when it is an odd multiple of π/2. arg z = π/5: n = 5, 10, …
+
 ## Why it works
 find: prove arg(zw) = arg z + arg w, show that
 

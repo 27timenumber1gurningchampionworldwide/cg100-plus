@@ -40,6 +40,11 @@ find: one complex root of a quartic given, find the other three roots
 + Unknown coefficients: multiply the factors out and compare, or use the sum and product of the roots.
 ! Using conjugate pairs when a coefficient is complex.
 
+## How many real roots?
+find: polynomial of odd degree has at least one real root, how many real roots can a quintic have
+
+Degree n: n roots with repeats counted. With real coefficients the ones that aren't real come in twos. So an **odd** degree has at least one real root; degree 5 can have 1, 3 or 5.
+
 ## Go on
 [Work one out](solve:Further: Complex Equation)
 [Sums and products of roots](note:D1)

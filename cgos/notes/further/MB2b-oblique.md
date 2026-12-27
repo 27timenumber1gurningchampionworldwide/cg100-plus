@@ -33,6 +33,8 @@ text 190 28 "across: e u sin α = v sin β"
 + Say why the part along the wall stays: "the wall is smooth, so there is no impulse along it".
 ! Taking the angle with the wall for the angle with the normal. Mark it in the sketch.
 
+**A wall that isn't smooth:** friction gives an impulse **along** the wall too. The part along it gets smaller, the total impulse larger: √(I² + J²).
+
 ## With vectors
 find: collision with a wall vectors i j, wall parallel to i
 

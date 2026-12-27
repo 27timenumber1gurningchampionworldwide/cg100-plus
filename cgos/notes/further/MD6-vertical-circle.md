@@ -57,6 +57,8 @@ From rest at the top, α from the **upward** vertical:
 + F = mv²/r along the radius, all forces.
 + The condition in words: "for complete circles T ≥ 0 at the top".
 
++ In real life there is air resistance: energy is lost, so the starting speed must be **greater** than the model says. Give an inequality.
+
 ## Go on
 [Work one out](solve:Further: Vertical Circle)
 [Energy](note:MC1)

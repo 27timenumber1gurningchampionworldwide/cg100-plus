@@ -294,5 +294,9 @@ ok('F5 lagrange', 36 + 64 == 25 * 4)
 ok('ME6 moment', Matrix([1, 2, 0]).cross(Matrix([2, -1, 3])) == Matrix([6, -3, -5]), near(sqrt(70), 8.37))
 t_ = symbols('t_', positive=True)
 ok('H3 arcoth', simplify(((t_ + 1 / t_) / (t_ - 1 / t_)) - (t_ ** 2 + 1) / (t_ ** 2 - 1)) == 0, near(log((3 + 1) / (3 - 1.)) / 2, atanh(1 / 3.)))
+# from the June 2024 papers
+ok('B6 exact', simplify((1 + sqrt(3) * I) / (1 + I) - ((sqrt(3) + 1) + (sqrt(3) - 1) * I) / 2) == 0, radsimp((sqrt(3) - 1) / (sqrt(3) + 1)) == 2 - sqrt(3), near(tan(pi / 12), 2 - sqrt(3)))
+x_ = symbols('x_', real=True)
+ok('E5 parts', simplify(diff(x_ * atan(x_) - log(1 + x_ ** 2) / 2, x_) - atan(x_)) == 0, simplify(diff(x_ * asin(x_) + sqrt(1 - x_ ** 2), x_) - asin(x_)) == 0, simplify(diff(x_ ** 2 * atan(x_) - x_ + atan(x_), x_) - 2 * x_ * atan(x_)) == 0)
 #NEXT
 print('%d facts, all right' % done)
