@@ -38,20 +38,29 @@ def signed(head, body):
     return bytes(h) + body + total
 
 
+FIELDS = {0x0e, *range(0x10, 0x15), 0x16, 0x17, *range(0x20, 0x24), *range(0x2e, 0x32), *range(0x5c, 0x60)}      # (what signed() writes)
+
+
 def head_of(g3a):
     """the stub's words (main.c), or None if this add-in isn't packed"""
     h = g3a[HEADER + HEAD:HEADER + HEAD + 32]
     return struct.unpack('>8I', h)[1:] if h[:4] == MARK else None
 
 
+def blocks_of(g3a):
+    """[(where in the image, bytes packed, sum)] of a packed one"""
+    _, _, stub, _, n, _, _ = head_of(g3a)
+    body = g3a[HEADER:]
+    t = struct.unpack('>I', body[stub - 4:stub])[0]
+    v = struct.unpack('>%dI' % (3 * n), body[t:t + 12 * n])
+    return list(zip(v[::3], v[1::3], v[2::3]))
+
+
 def unpack(g3a):
     """the add-in as it was linked"""
-    h = head_of(g3a)
-    if not h: return g3a
-    size, _, stub, _, n, _, _ = h
+    if not head_of(g3a): return g3a
     body, out = g3a[HEADER:-4], b''
-    table = struct.unpack('>%dI' % (3 * n + 1), body[(t := struct.unpack('>I', body[stub - 4:stub])[0]):t + 12 * n + 4])
-    for at, length, s in zip(table[::3], table[1::3], table[2::3]):
+    for at, length, s in blocks_of(g3a):
         if word_sum(body[at:at + (length + 3) // 4 * 4]) != s: raise ValueError('packcore: a block is damaged')
         out = unwords(body[at:at + length], out)
     return signed(g3a[:HEADER], out)
@@ -84,14 +93,17 @@ def picture():
     return w, p.height, p.convert('1', dither=0).tobytes()
 
 
-def stub_code(d, block):
+def tool(name):
     tc = os.environ.get('CG_TOOLCHAIN') or os.environ.get('CG100_TOOLCHAIN') or os.path.expanduser('~/.local/share/cg100-toolchain')
-    tc = tc + '/bin/sh-elf-' if os.path.exists(tc + '/bin/sh-elf-gcc') else 'sh-elf-'
+    return tc + '/bin/sh-elf-' + name if os.path.exists(tc + '/bin/sh-elf-gcc') else 'sh-elf-' + name
+
+
+def stub_code(d, block):
     w, h, bits = picture()
     with open(d + '/message.h', 'w') as f: f.write('enum { MSG_W = %d, MSG_H = %d };\nstatic uint8_t const msg[] = { %s };\n' % (w, h, ','.join(map(str, bits))))
-    subprocess.check_call([tc + 'gcc', '-m4-nofpu', '-mb', '-Os', '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-tree-loop-distribute-patterns', '-nostdlib', '-I' + d,
+    subprocess.check_call([tool('gcc'), '-m4-nofpu', '-mb', '-Os', '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-tree-loop-distribute-patterns', '-nostdlib', '-I' + d,
         '-Wl,-T,' + STUB + '/stub.ld', '-Wl,--gc-sections', STUB + '/stub.S', STUB + '/main.c', STUB + '/unlzw.S', '-lgcc', '-o', d + '/stub.elf'])
-    subprocess.check_call([tc + 'objcopy', '-O', 'binary', d + '/stub.elf', d + '/stub.bin'])
+    subprocess.check_call([tool('objcopy'), '-O', 'binary', d + '/stub.elf', d + '/stub.bin'])
     return open(d + '/stub.bin', 'rb').read()
 
 
