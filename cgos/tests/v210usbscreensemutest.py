@@ -23,11 +23,11 @@ for d in (os.environ.get('CG_REAL_EMU'), os.path.expanduser('~/dev/casio-cg100-v
         os.environ['CG_EMU_GO'] = d
         break
 sys.path.insert(0, HERE)
-import usbemu
+import scratch, usbemu
 import v101emu as E, partfiles
 E.WORK = W = os.environ.get('CG_V210USB_WORK', os.path.join(HERE, 'out', 'v210usbscreens'))
 F200 = os.environ.get('CG_V200_FLASH', os.path.expanduser('~/dev/cg100/v200kinfix/flash-200.bin'))
-V, N = '-v' in sys.argv, 0
+V, N = '-v' in sys.argv, 77
 passed = total = 0
 
 
@@ -42,7 +42,7 @@ def check(name, ok, why=''):
 miss = E.missing() + [p for p in (E.EMU_GO + '/usb.go', E.NORMAL, E.GIAC, F200) if not os.path.exists(p)]
 if miss:
     print('not run: missing', *miss)
-    print('v210usbscreensemutest: passed 0 of 1')
+    print('v210usbscreensemutest: passed 0 of %d' % N)
     sys.exit(1)
 
 # ---- Casio's functions, from the add-in's own table
@@ -164,8 +164,8 @@ jobs['casio'] = (E.FLASH, C0 % (CASIO, '', P('casio-on'), P('casio-end')))
 # a computer that asks who this is
 jobs['pc'] = (E.FLASH, 'load=%s ' % ST['n'] + LINK + 'usb=0:1 wait=1000 ' + bps(A) + 'EXE wait=8000 panel=%s usb=off wait=6000 usblog panel=%s' % (P('pc-on'), P('pc-box')) + tail('pc'))
 jobs['pc-casio'] = (E.FLASH, 'load=%s wait=500 usb=0:1 wait=300 event=756A wait=2000 EXE wait=8000 usb=off wait=6000 usblog' % CASIO)
-# a byte of the session's block that isn't the known one (02.20 0x802A76C0, the end of the function before it, which doesn't run here)
-jobs['unknown'] = (E.FLASH, 'load=%s ' % ST['n'] + START + 'poke=802A76C0:0009 mark=choice EXE wait=4000 os=%s cable=0 wait=5000 os=%s' % (P('unknown-on'), P('unknown-end')) + tail('unknown'))
+# a byte of the session's block that isn't the known one (02.20 0x802A77EA, a filler that nothing runs or reads)
+jobs['unknown'] = (E.FLASH, 'load=%s ' % ST['n'] + START + 'poke=802A77EA:0009 mark=choice EXE wait=4000 os=%s cable=0 wait=5000 os=%s' % (P('unknown-on'), P('unknown-end')) + tail('unknown'))
 # OS 02.00 (the emulator has no panel of it: its screen buffer)
 AT = usbemu.symbol('../build-cg/cgos', '_gint_vram')
 own = lambda n: 'own=%s:%s ' % (P('200-' + n), AT)

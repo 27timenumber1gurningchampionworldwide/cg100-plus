@@ -102,7 +102,8 @@ static void usb_page_draw(cg_usb_kind_t kind, int page)
     assets_unpack_img(&img_link_pics);
     os_clear();
     os_status(&img_sys_status);
-    os_text(FR_X, FR_Y + 24, OSF_MATH, 0x001f, kind == CG_USB_FLASH ? "USB Flash" : "OS Update");
+    char const *title = kind == CG_USB_FLASH ? "USB Flash" : "OS Update";       /* (Portuguese: Atualizar sistema operativo) */
+    os_text(FR_X, FR_Y + 24, os_text_width(OSF_MATH, title) > OS_W ? OSF_LARGE : OSF_MATH, 0x001f, title);
     dsubimage((DWIDTH - 84) / 2, FR_Y + 66, &img_link_pics, 0, (kind == CG_USB_FLASH ? 0 : 96) + 6, 84, 36, DIMAGE_NONE);
     for(int i = 0; i < 2; i++) os_text((DWIDTH - os_text_width(OSF_MENU, t[i])) / 2, FR_Y + 118 + 22 * i, OSF_MENU, OS_BLACK, t[i]);
     if(kind == CG_USB_FLASH) return;
