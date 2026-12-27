@@ -1478,7 +1478,7 @@ static void draw_form(void)
         if(isnan(S->v[i])) {            /* the hint: as a value, a long one starts further left; no room, none */
             int w = f->ph ? maths_width(OSF_MENU, f->ph) : 0;
             if(x + w > room) x = room - w;
-            if(w && x >= le) put_maths(x, y + 3, OSF_MENU, lit ? fg : GREY, f->ph, true);
+            if(w && x >= le - 5) put_maths(x, y + 3, OSF_MENU, lit ? fg : GREY, f->ph, true);
             continue;
         }
         if(f->flags & (SF_EXPR | SF_ALG)) { bool lw = m2_lower; m2_lower &= !(f->flags & SF_CAPS); ex_flat(ex_of(i), t, sizeof t); m2_lower = lw; }
