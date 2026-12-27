@@ -16,9 +16,7 @@ find: aqa E6, edexcel 5.6, ocr 4.08h, mei Pc6, use the substitution x = a sin th
 | 1/√(a² − x²) | arcsin(x/a) |
 | 1/(a² + x²) | (1/a) arctan(x/a) |
 
-@ aqa ocr mei
 All five are **given**.
-@ all
 
 ## Prove a derivative
 find: derive the derivative of arcsin x, arctan x

@@ -12,10 +12,11 @@ dy/dx = f(x, y). Go along the tangent, a step h at a time:
 $$y_(r+1)=y_r+h*f(x_r,y_r)$$ given
 **Improved:** start one step back, use the slope in the **middle**.
 $$y_(r+1)=y_(r-1)+2h*f(x_r,y_r)$$ given
+The question may print another improved formula. Then use that one.
 @ edexcel
-$$y_1=y_0+h*(dy/dx)_0$$
+$$y_1=y_0+h*(dy/dx)_0$$ learn
 **Midpoint:** start one step back, use the slope in the **middle**.
-$$y_1=y_(-1)+2h*(dy/dx)_0$$
+$$y_1=y_(-1)+2h*(dy/dx)_0$$ learn
 @ all
 
 ## Worked example
@@ -57,7 +58,7 @@ The curve bends up and the tangents stay below it: Euler gives **too small** a v
 ## Second order
 find: numerical solution second order differential equation
 
-$$d^2*y/dx^2≈(y_1-2y_0+y_(-1))/h^2$$
+$$d^2*y/dx^2≈(y_1-2y_0+y_(-1))/h^2$$ learn
 Put it into the equation at x₀ to get y₁ from y₀ and y₋₁.
 @ all
 

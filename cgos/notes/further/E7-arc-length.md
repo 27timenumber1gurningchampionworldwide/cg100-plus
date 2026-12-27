@@ -7,10 +7,16 @@ find: find the length of the arc of the curve between, find the area of the surf
 
 # Arc Length, Surface Area
 
+@ aqa edexcel ocr
 $$s=∫sqrt(1+(dy/dx)^2)*dx$$ given
 $$s=∫sqrt(dot(x)^2+dot(y)^2)*dt$$ given
 The same root goes into the surface area about the x-axis:
 $$S=∫2π*y*sqrt(1+(dy/dx)^2)*dx$$ given
+@ mei
+$$s=∫sqrt(1+(dy/dx)^2)*dx$$
+$$s=∫sqrt(dot(x)^2+dot(y)^2)*dt$$
+Not in the booklet: the question gives the formula. MEI asks for arc length only, not for surface area.
+@ all
 
 ## Why
 find: derive the arc length
@@ -40,7 +46,11 @@ x = 3t², y = 3t − t³, t from 0 to 1
 ## Polar curves
 find: arc length in polar coordinates
 
+@ edexcel
+$$s=∫sqrt(r^2+(dr/dθ)^2)*dθ$$ given
+@ mei
 $$s=∫sqrt(r^2+(dr/dθ)^2)*dθ$$
+@ edexcel mei
 r = 1 + cos θ all the way round: r² + r′² = 2 + 2 cos θ = 4 cos²(θ/2), so s = 2∫2 cos(θ/2) dθ from 0 to π = **8**
 @ all
 

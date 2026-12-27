@@ -28,6 +28,27 @@ x dy/dx + 2y = x², y = 1 at x = 1
 - e^(2 ln x) is x², not 2x: bring the 2 inside, ln x².
 ! + c added at the end, after dividing. It becomes c/x².
 
+@ edexcel
+## Family of solution curves
+find: sketch members of the family of solution curves
+
+Each c gives one curve. Sketch a few: c = 0, some positive, some negative. dy/dx + y = 1 has y = 1 + ce⁻ˣ.
+```fig 120
+view 60 4 300 112 -1.2 4 -1.6 3.6
+axes "x" "y"
+plot 1+2*e^(-x) -0.26 4 blue thick
+plot 1+e^(-x) -0.95 4 blue thick
+plot 1 -1.2 4 red thick
+plot 1-e^(-x) -0.95 4 green thick
+plot 1-2*e^(-x) -0.26 4 green thick
+view
+text 312 20 "c = 2, 1" blue
+text 312 56 "c = 0" red
+text 312 102 "c = −1, −2" green
+```
++ Mark what they share: here the asymptote y = 1. Two curves of the family never cross.
+@ all
+
 ## Useful factors
 find: integrating factor sec x, cos x, e^(ln)
 
@@ -39,6 +60,19 @@ find: integrating factor sec x, cos x, e^(ln)
 | tan x | sec x |
 | cot x | sin x |
 | 2x | e^(x²) |
+
+@ aqa
+## After a substitution
+find: use the substitution to transform the differential equation, non-linear equation
+
+The question gives it. Differentiate it, replace y and dy/dx, and the equation becomes linear.
+dy/dx + y/x = y² with z = 1/y
+1. dz/dx = −(1/y²) dy/dx
+2. Divide the equation by −y²: dz/dx − z/x = −1
+3. I = 1/x: d/dx(z/x) = −1/x, so z = x(c − ln x)
+4. Back to y: **y = 1/(x(c − ln x))**
+! Stopping at z. The answer is y.
+@ all
 
 ## When is it the way?
 find: which method to solve differential equation, separate variables

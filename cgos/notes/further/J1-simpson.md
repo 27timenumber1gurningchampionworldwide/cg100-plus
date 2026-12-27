@@ -8,11 +8,11 @@ find: use Simpson's rule with five ordinates, use the mid-ordinate rule with fou
 # Simpson, Mid-ordinate
 
 @ aqa
-$$h/3*((y_0+y_n)+4*odd+2*even)$$ given
+$$h/3*(y_0+y_n+4*odd+2*even)$$ given
 **odd** = y₁ + y₃ + …, **even** = y₂ + y₄ + … (without the ends). h = (b − a)/n, and n must be **even**.
 Mid-ordinate rule: **h × (sum of the heights at the middle of each strip)**, given.
 @ edexcel
-$$h/3*((y_0+y_n)+4*odd+2*even)$$
+$$h/3*(y_0+y_n+4*odd+2*even)$$ learn
 **odd** = y₁ + y₃ + …, **even** = y₂ + y₄ + … (without the ends). h = (b − a)/n, and n must be **even**.
 @ all
 
@@ -49,6 +49,7 @@ dot 0.375 1.151 2
 dot 0.625 1.4779 2
 dot 0.875 2.1503 2
 ```
++ The curve bends **up**: the mid-ordinate rule gives too little, as here (the integral is 1.4627). Bends **down**: too much.
 @ all
 
 ## Better, and how good?

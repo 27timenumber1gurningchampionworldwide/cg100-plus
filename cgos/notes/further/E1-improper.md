@@ -19,6 +19,16 @@ find: integral from 0 to infinity, exponential
 + Write the limit line. It has its own mark, even when the answer is easy.
 + Quote: xᵏe⁻ˣ → 0 as x → ∞.
 
+@ aqa
+## Prove the limit
+find: prove that x^k e^-x tends to 0, show that the limit is 0
+
+Show that xᵏe⁻ˣ → 0 as x → ∞, for k > 0. Take a whole number n > k.
+1. For x > 0 every term of the series of eˣ is positive, so eˣ > xⁿ/n!
+2. 0 < xᵏe⁻ˣ < xᵏ × n!/xⁿ = n!/xⁿ⁻ᵏ
+3. n − k > 0, so the right side → 0. What lies between has to go to 0 too.
+@ all
+
 ## Undefined at an end
 find: ln x between 0 and 1, 1/sqrt(x)
 

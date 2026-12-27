@@ -5,10 +5,8 @@ find: find the mean value of f(x) over the interval, hence deduce the mean value
 
 # Mean Value
 
-@ aqa
+@ aqa edexcel
 $$1/(b-a)*∫_a^b f(x)*dx$$ learn
-@ edexcel
-$$1/(b-a)*∫_a^b f(x)*dx$$
 @ ocr mei
 $$1/(b-a)*∫_a^b f(x)*dx$$ given
 @ all
@@ -34,7 +32,7 @@ If the mean value of f(x) on [a, b] is m, then on the same interval:
 | kf(x) | km |
 | 4 − 3f(x) | 4 − 3m |
 
-! The average of f(a) and f(b). That is right only for a straight line.
+! Taking the average of f(a) and f(b). That is right for a straight line, not in general.
 ! Forgetting to divide by b − a.
 
 ## Go on

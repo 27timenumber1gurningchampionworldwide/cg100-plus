@@ -19,6 +19,8 @@ dx/dt = x + 2y, dy/dt = 2x + y, x = 4 and y = 2 at t = 0
 ! New constants for y. It uses the **same** A and B: get y from step 1, not from a new second-order equation.
 + x′ at t = 0 comes from the first equation: 4 + 2 × 2 = 8.
 
+- With f(t) or g(t) on the right as well, the steps are the same. The second-order equation gets a right side: find a particular integral, as in the note at the end.
+
 ## A shorter way for the equation
 x′ = ax + by, y′ = cx + dy always gives
 **x″ − (a + d)x′ + (ad − bc)x = 0**. Use it to check; show the steps.
