@@ -2108,6 +2108,7 @@ A curve has no value there	Een kromme heeft daar geen waarde
 A curved graph, at one time: draw a tangent, use Gradient of a Graph	Een kromme grafiek, op één moment: teken een raaklijn, gebruik Helling van een grafiek
 A daughter	Een dochter
 A decay or cooling model	Een model voor verval of afkoeling
+A decay's gradient is -: its size is used	Verval: helling is -, teken telt niet
 A decrease	Een afname
 A decrease is a minus: 25 % less is -25	Een daling is een min: 25 % minder is -25
 A decrease must be less than 100 %	Een afname moet minder dan 100 % zijn
@@ -3915,6 +3916,7 @@ Before, into it: that÷(-e) = \x070	Ervoor, erin: dat÷(-e) = \x070
 Before: %d characters × %d = %d bits	Eerst: %d tekens × %d = %d bits
 Before: %d values × %d = %d bits	Eerst: %d waarden × %d = %d bits
 Before: %d × %d = %d bits	Eerst: %d × %d = %d bits
+Before: %s, after: %s. Is one left out, or a digit wrong?	Ervoor: %s, erna: %s. Ontbreekt er een, of is een cijfer fout?
 Before: %sx and %sx	Eerst: %sx en %sx
 Before: 1st part	Ervoor: 1e deel
 Before: into it ⑥0, along it ⑥1	Ervoor: erin ⑥0, erlangs ⑥1
@@ -4646,6 +4648,7 @@ Check the times	Controleer de tijden
 Check the total	Controleer het totaal
 Check the two sides	Controleer beide kanten
 Check the two terms	Controleer de twee termen
+Check the unit	Controleer de eenheid
 Check the unit: %s K is %s °C	Controleer de eenheid: %s K is %s °C
 Check the unit: T=%s K	Controleer de eenheid: T=%s K
 Check the unit: ΔS is under 1 J K⁻¹ mol⁻¹	Controleer de eenheid: ΔS is onder 1 J K⁻¹ mol⁻¹
@@ -15641,6 +15644,7 @@ The change is never 0: no point of no change	De verandering is nooit 0: geen pun
 The change of velocity is at right angles to a smooth wall	De snelheidsverandering staat loodrecht op een gladde muur
 The changes in x and y:\n(0.01,-0.02), with z=f(x,y)	De veranderingen in x en y:\n(0.01,-0.02), met z=f(x,y)
 The characteristic equation	De karakteristieke vergelijking
+The charge is far less than e. If it is in C, choose C on its row	De lading is veel kleiner dan e. Is ze in C, kies dan C op haar rij
 The charge is more than the protons	De lading is meer dan de protonen
 The charges don't balance: is an ionisation energy, an electron affinity or a number missing?	De ladingen kloppen niet: ontbreekt een ionisatie-energie, een elektronenaffiniteit of een getal?
 The child is	Het kind is
@@ -16108,6 +16112,7 @@ The normal is along the radius	De normaal ligt langs de straal
 The normal or the tangent, not both	De normaal of de raaklijn, niet beide
 The nth power: its rows, in N\n(ALPHA 8), e.g. 2^N,0	De n-de macht: de rijen, in N\n(ALPHA 8), bijv. 2^N,0
 The nth term	De n-de term
+The nucleons don't balance	De nucleonen kloppen niet
 The number	Het getal
 The number in front	Het getal ervoor
 The number in front multiplies every term in the bracket, not only the first one	Het getal ervoor vermenigvuldigt elke term tussen de haakjes, niet alleen de eerste
@@ -16216,6 +16221,7 @@ The perpendicular from O to the line	De loodlijn uit O op de lijn
 The perpendicular from the centre	De loodlijn vanuit het middelpunt
 The perpendicular through %s:	De loodlijn door %s:
 The person measuring knows which group ___ is in, so what they expect may affect what they write down	Wie meet weet in welke groep ___ zit, dus de verwachting kan invloed hebben op wat wordt opgeschreven
+The photon has just the rest energy	Het foton heeft net de rustenergie
 The pieces added: ⑥0	De stukken opgeteld: ⑥0
 The place must be between the two	De plek moet tussen de twee liggen
 The plane they are both in	Het vlak waar beide in liggen
@@ -19165,7 +19171,7 @@ a load on the beam; 0 if there is none	een last op de balk; 0 als die er niet is
 a loop	een lus
 a loop counts 2	een lus telt als 2
 a mass on a spring	een massa aan een veer
-a mass swung on a string	een massa aan een koord
+a mass on a string	massa aan koord
 a matrix	een matrix
 a matrix, typed ((a,b),(c,d))	een matrix, getypt als ((a,b),(c,d))
 a measurement	een meting
@@ -19577,7 +19583,7 @@ both numbers go to 0 (both die out)	beide aantallen gaan naar 0 (beide sterven u
 both pairs parallel	beide paren evenwijdig
 both pairs parallel, sides equal	beide paren evenwijdig, zijden gelijk
 bottom	onder
-bottom of one, or a dip	onderin, of een kuil
+bottom, or a dip	onderin, of een kuil
 bracket	haakjes
 braking	remkoppel
 branch	tak
@@ -20734,6 +20740,7 @@ must be more than -100 %	moet meer dan -100 % zijn
 must be more than 0	moet meer dan 0 zijn
 must be more than 0 and less than 100 here	moet hier tussen 0 en 100 liggen
 must be more than 0, and not more than the group	moet meer dan 0 zijn, en niet meer dan de groep
+must be more than 0: it has no log	moet meer dan 0 zijn: er is geen log van
 must be more than 1 (1 in 10 is 10)	moet meer dan 1 zijn (1 op 10 is 10)
 must be more than From	moet meer dan Van zijn
 must be more than the amount invested	moet meer dan de inleg zijn
@@ -21984,7 +21991,7 @@ tonnes	ton
 too big	te groot
 too small	te klein
 top	boven
-top of a vertical circle	top van verticale cirkel
+top of a circle	top van een cirkel
 topples	kantelt
 total	totaal
 total %	totaal %

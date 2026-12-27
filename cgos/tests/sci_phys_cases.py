@@ -606,6 +606,39 @@ c('Test a Relationship', 'Is it=y^2', {'The readings': 'fit', 'Least k': '4.00'}
 c('Gas Before and After', 'The same=volume; Pressure before=1.50e5; Temperature before=300; Pressure after=1.07e5', {'Change of temperature': '-86 K'})
 c('Energy Levels', 'Levels=4', {'Different photons': '6'}, zero='Levels', bad='Levels=2.5')
 c('Induced EMF', 'Number of turns=50; Diameter=0.040; Flux density at start=0.30; Flux density at end=0; Time=0.20', {'Induced emf': a(50*pi*.02**2*.3/.2, 2, 'V')}, zero='Diameter', miss='Diameter=0.04; Flux density at start=0.3; Time=0.2')
+
+# --- what the check of Physics for Edexcel and OCR A found, and AQA had too
+for _f, _v in (('Uniform Field', 'Voltage across=250; Plates=0.0080'), ('Charge in a Field', 'Speed=2.0e6; Flux=0.25'), ('Deflected by Plates', 'Speed=3.0e6; Length=4.0; Voltage across=60; Plates apart=1.5'), ('de Broglie Wavelength', 'Accelerated=450')):
+    _p = 'Particle=Another; Mass=%s; Charge=%s; '
+    c(_f, _p % ('6.64e-27', '3.2e-19 C') + _v, {}, bad=_p % ('6.64e-27', '3.2e-19') + _v)
+c('Uniform Field', 'Particle=Another; Mass=5.0e-27; Charge=0.33; Field strength=2.0e4', {'Force on it': a(.33*e*2e4, 2, 'N')}, bad='Particle=Another; Mass=5.0e-27; Charge=1e-19; Field strength=2.0e4')       # a quark's
+c('Uniform Field', 'Particle=Another; Mass=5.0e-27; Charge=-0.67; Field strength=2.0e4', {'Force on it': a(.67*e*2e4, 2, 'N')}, bad='Particle=Another; Mass=5.0e-27; Charge=-3.2e-19; Field strength=2.0e4')
+c('Point Charges', 'Charge 1=1.6e-19 C; Charge 2=-1.6e-19 C; Distance=2.0e-10', {'Force': a(-e*e/(4*pi*eps*4e-20), 2, 'N')}, bad='Charge 1=1.6e-19; Charge 2=-1.6e-19; Distance=2.0e-10')      # (the rows start in nC)
+c('Moving in a Field', 'The field is=electric, V known; Potential at start=0; Potential at end=250; Charge moved=1 e', {'Work done': '4.0e-17 J'}, bad='The field is=electric, V known; Potential at start=0; Potential at end=250; Charge moved=1.6e-19 e')
+_r = [['R', '1', '239.0522'], ['R', '1', '1.0087'], ['P', '1', '133.9054'], ['P', '1', '102.9266']]
+c('Energy of a Reaction', '', {'Energy released': a((239.0522-133.9054-102.9266-2*1.0087)*931.5, 3, 'MeV')}, table=_r + [['P', '3', '1.0087']], bad=_r)                    # the neutrons left out
+c('Energy of a Reaction', '', {'Energy released': a((1.00867-1.00728-.00055)*931.5, 3, 'MeV')}, table=[['R', '1', '1.00867'], ['P', '1', '1.00728'], ['P', '1', '0.00055']], bad=[['R', '1', '2.0141'], ['R', '1', '20.141'], ['P', '1', '3.0160'], ['P', '1', '1.0087']])
+c('Energy of a Reaction', '', {'Energy released': a((26*1.00728+30*1.00867-55.92068)*931.5, 3, 'MeV')}, table=[['R', '26', '1.00728'], ['R', '30', '1.00867'], ['P', '1', '55.92068']])       # a nucleus put together: far more, and right
+c('Energy of a Reaction', '', {'Energy released': a((2*1.00728-2.01355-.00055)*931.5, 3, 'MeV')}, table=[['R', '2', '1.00728'], ['P', '1', '2.01355'], ['P', '1', '0.00055']])                 # a positron (the neutrino has no mass)
+c('Energy of a Reaction', 'The table=masses in kg', {'Energy released': '17.7 MeV'}, table=[['R', '1', '3.3436e-27'], ['R', '1', '5.0074e-27'], ['P', '1', '6.6447e-27'], ['P', '1', '1.6749e-27']], bad=[['R', '1', '3.3436e-27'], ['R', '1', '5.0074e-27'], ['P', '1', '6.6447e-27']])
+c('Energy of a Reaction', 'The table=binding', {'Energy released': a(134*8.4+103*8.5-239*7.56, 3, 'MeV')}, table=[['R', '239', '7.56'], ['P', '134', '8.4'], ['P', '103', '8.5']], bad=[['R', '1', '7.56'], ['P', '134', '8.4'], ['P', '103', '8.5']])
+c('Energy of a Reaction', 'Energy=3.27', {'Mass': a(2*2.0141-3.27/931.5-1.0087, 5, 'u')}, table=[['R', '2', '2.0141'], ['P', '1', ''], ['P', '1', '1.0087']])                                # as many decimals as the table has
+c('Annihilation, Pairs', 'Energy of a photon=0.511', {'KE of each particle': '0 MeV', 'Its frequency': a(.511*1.6e-13/h, 3, 'Hz')}, work=['just the rest energy'], bad='Energy of a photon=0.42')
+c('Annihilation, Pairs', 'It is=Pair; Energy of a photon=1.02', {'KE of each particle': '0 MeV', 'Its frequency': a(1.02*1.6e-13/h, 3, 'Hz')}, bad='It is=Pair; Energy of a photon=0.98')
+c('Annihilation, Pairs', 'It is=Pair; Its wavelength=1.22e-12', {'KE of each particle': '0 MeV'})
+c('Annihilation, Pairs', 'It is=Pair; Energy of a photon=3.00', {'KE of each particle': a(1.5-.510999, 3, 'MeV')})
+c('Mean of Readings', 'Use=Root', {'Root mean square': a(sqrt((36+4+16)/3), 2)}, table=[['-6.0'], ['2.0'], ['-4.0']], work=['{(-6)^{2}+2^{2}+(-4)^{2}}'])
+c('Mean of Readings', '', {'Mean': '-0.30'}, table=[['0.5'], ['-1.1'], ['-0.3']], work=['{0.5+(-1.1)+(-0.3)}', '{0.5-(-1.1)}'])
+c('Area Under a Graph', '', {'Area under the line': '-9.0'}, table=[['0', '-1.0'], ['3.0', '-5.0']], work=['{-1+(-5)}/{2}'])
+c('Two Stars Compared', 'Radius of star 1=3.0e9; Temperature of star 1=4000; Radius of star 2=1.5e9; Temperature of star 2=4000', {'Power 1 / power 2': '4.0'}, work=['(r1/r2)^{2}'])
+c('Capacitor Discharge', 'It is=charging; Resistance=2.0e4; Capacitance=50; Time=1.5; Voltage then=4.8', {'Supply voltage': a(4.8/(1-exp(-1.5)), 2, 'V')})
+c('Capacitor Discharge', 'It is=charging; Resistance=2.0e4; Capacitance=50; Time=1.5; Voltage at start=1.0; Voltage then=4.8', {'Supply voltage': a((4.8-exp(-1.5))/(1-exp(-1.5)), 2, 'V')}, bad='It is=charging; Voltage at start=5; Voltage then=4.8')
+c('Capacitor Discharge', 'Gradient=0.040; Capacitance=220', {'Time constant': '25 s'}, work=['gradient is -'])
+c('Half-Life and Decay', 'or gradient=0.0125', {'Half-life': a(log(2)/.0125, 3, 's')}, work=['gradient is -'])
+c('Binding Energy', 'Protons=20; Nucleons=40; The mass=the nucleus; Mass=39.95162', {'Binding energy': a((20*1.00728+20*1.00867-39.95162)*931.5, 5, 'MeV')}, work=['20x1.00728+(40-20)x1.00867-39.95162'])
+c('Exponential, Log-Log', 'The law=y=Ax; A=3.0; k=2.0; x=4.0', {'y': '48'}, bad='The law=y=Ax; A=3.0; k=2.0; x=-4.0')
+c('Doppler, Red Shift', 'Wavelength in the lab=486.1; Wavelength seen=489.4', {'Red shift z': a(3.3/486.1, 3), 'Speed away': a(3.3/486.1*C, 3, 'm s-1')})
+c('Doppler, Red Shift', 'Wavelength in the lab=486.1; Red=0.00679', {'Wavelength seen': '489.4 nm'})
 WORDS = {'mev': 'Kinetic Energy', 'kilowatt hour': 'Current, V, R, Power', 'mica': 'Capacitor: Q, V, E', 'core cladding': 'Refraction, Critical', 'spacecraft': 'Moving in a Field', 'oven': 'Speed of Molecules', 'deceleration': 'Constant Acceleration',
  'electrostatic': 'Point Charges', 'efficient': 'Work and Efficiency', 'tritium': 'Activity', 'pellet': 'E=mc2', 'supernova': 'Magnitude, Distance', 'mosfet': 'Current, V, R, Power', 'protractor': '% Uncertainty', 'moment of inertia': 'Rotational Energy',
  'stationary waves': 'Stationary Waves', 'de broglie': 'de Broglie Wavelength', 'duty cycle': 'Pulses: Rate, Duty', 'parallax': 'Parallax', 'light intensity': 'Inverse Square Law', 'count rate': 'Count Rate, Dead Time', 'dead time': 'Count Rate, Dead Time',

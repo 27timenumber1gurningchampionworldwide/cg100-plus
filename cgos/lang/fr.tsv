@@ -2119,6 +2119,7 @@ A curve has no value there	Une courbe n'y a pas de valeur
 A curved graph, at one time: draw a tangent, use Gradient of a Graph	Un graphe courbe, à un instant : tracez une tangente, prenez Pente d'un graphe
 A daughter	Une fille
 A decay or cooling model	Un modèle de décroissance ou de refroidissement
+A decay's gradient is -: its size is used	Décroissance : pente -, prise sans signe
 A decrease	Une baisse
 A decrease is a minus: 25 % less is -25	Une baisse est un moins : 25 % de moins, c'est -25
 A decrease must be less than 100 %	Une baisse doit être inférieure à 100 %
@@ -3902,6 +3903,7 @@ Before, into it: that÷(-e) = \x070	Avant, vers lui : cela÷(-e) = \x070
 Before: %d characters × %d = %d bits	Avant : %d caractères × %d = %d bits
 Before: %d values × %d = %d bits	Avant : %d valeurs × %d = %d bits
 Before: %d × %d = %d bits	Avant : %d × %d = %d bits
+Before: %s, after: %s. Is one left out, or a digit wrong?	Avant : %s, après : %s. Un oublié, ou un chiffre faux ?
 Before: %sx and %sx	Avant : %sx et %sx
 Before: 1st part	Avant : 1re part
 Before: into it ⑥0, along it ⑥1	Avant : vers elle ⑥0, le long ⑥1
@@ -4631,6 +4633,7 @@ Check the times	Vérifiez les durées
 Check the total	Vérifiez le total
 Check the two sides	Vérifiez les deux membres
 Check the two terms	Vérifiez les deux termes
+Check the unit	Vérifiez l'unité
 Check the unit: %s K is %s °C	Vérifiez l'unité : %s K, c'est %s °C
 Check the unit: T=%s K	Vérifiez l'unité : T=%s K
 Check the unit: ΔS is under 1 J K⁻¹ mol⁻¹	Vérifiez l'unité : ΔS est sous 1 J K⁻¹ mol⁻¹
@@ -15597,6 +15600,7 @@ The change is never 0: no point of no change	La variation n'est jamais 0 : pas d
 The change of velocity is at right angles to a smooth wall	La variation de vitesse est perpendiculaire à un mur lisse
 The changes in x and y:\n(0.01,-0.02), with z=f(x,y)	Les variations de x et y :\n(0.01,-0.02), avec z=f(x,y)
 The characteristic equation	L'équation caractéristique
+The charge is far less than e. If it is in C, choose C on its row	La charge est bien plus petite que e. Si elle est en C, choisissez C sur sa ligne
 The charge is more than the protons	La charge dépasse le nombre de protons
 The charges don't balance: is an ionisation energy, an electron affinity or a number missing?	Les charges ne s'équilibrent pas : manque-t-il une énergie d'ionisation, une affinité électronique ou un nombre ?
 The child is	L'enfant est
@@ -16064,6 +16068,7 @@ The normal is along the radius	La normale est portée par le rayon
 The normal or the tangent, not both	La normale ou la tangente, pas les deux
 The nth power: its rows, in N\n(ALPHA 8), e.g. 2^N,0	La puissance n-ième : ses lignes, en N\n(ALPHA 8), par ex. 2^N,0
 The nth term	Le n-ième terme
+The nucleons don't balance	Les nucléons ne s'équilibrent pas
 The number	Le nombre
 The number in front	Le nombre devant
 The number in front multiplies every term in the bracket, not only the first one	Le nombre devant multiplie chaque terme de la parenthèse, pas seulement le premier
@@ -16172,6 +16177,7 @@ The perpendicular from O to the line	La perpendiculaire de O à la droite
 The perpendicular from the centre	La perpendiculaire issue du centre
 The perpendicular through %s:	La perpendiculaire par %s :
 The person measuring knows which group ___ is in, so what they expect may affect what they write down	La personne qui mesure sait dans quel groupe est ___, donc son attente peut influencer ce qu'elle note
+The photon has just the rest energy	Le photon n'a que l'énergie au repos
 The pieces added: ⑥0	Les morceaux ajoutés : ⑥0
 The place must be between the two	L'endroit doit être entre les deux
 The plane they are both in	Le plan qui les contient tous deux
@@ -19120,7 +19126,7 @@ a load on the beam; 0 if there is none	une charge sur la poutre ; 0 s'il n'y en 
 a loop	une boucle
 a loop counts 2	une boucle compte pour 2
 a mass on a spring	une masse sur un ressort
-a mass swung on a string	une masse qui tourne au bout d'un fil
+a mass on a string	masse sur un fil
 a matrix	une matrice
 a matrix, typed ((a,b),(c,d))	une matrice, tapée ((a,b),(c,d))
 a measurement	une mesure
@@ -19528,7 +19534,7 @@ both numbers go to 0 (both die out)	les deux nombres tendent vers 0 (extinction)
 both pairs parallel	côtés opposés parallèles
 both pairs parallel, sides equal	côtés opposés parallèles, côtés égaux
 bottom	bas
-bottom of one, or a dip	bas d'un cercle, ou un creux
+bottom, or a dip	bas, ou un creux
 bracket	parenthèse
 braking	freinage
 branch	branche
@@ -20674,6 +20680,7 @@ must be more than -100 %	doit dépasser -100 %
 must be more than 0	doit être supérieur à 0
 must be more than 0 and less than 100 here	doit être entre 0 et 100 ici
 must be more than 0, and not more than the group	doit dépasser 0, sans dépasser le groupe
+must be more than 0: it has no log	doit être supérieur à 0 : il n'a pas de log
 must be more than 1 (1 in 10 is 10)	doit dépasser 1 (1 pour 10, c'est 10)
 must be more than From	doit dépasser De
 must be more than the amount invested	doit dépasser le montant placé
@@ -21940,7 +21947,7 @@ to the x-axis	à l'axe x
 too big	trop grande
 too small	trop petite
 top	haut
-top of a vertical circle	haut d'un cercle vertical
+top of a circle	haut d'un cercle
 topples	bascule
 total	total
 total %	% total

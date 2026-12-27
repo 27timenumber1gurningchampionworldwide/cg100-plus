@@ -574,13 +574,18 @@ static char tb[240];
 static int tn;
 static void tx(char const *s) { while(*s && tn < (int)sizeof tb - 2) tb[tn++] = *s++; tb[tn] = 0; }
 static bool given(int i) { return !isnan(S->v[i]); }
+static bool cancels;                            /* a small difference of large terms: 5 figures of them would not give it */
 static void val_text(int i, char *t, int size)       /* field i's value as a line puts it in */
 {
     sci_unit_t const *u = F->f[i].units ? &F->f[i].units[S->unit[i]] : NULL;
     bool size_of = S->txt[i][0] == '-' && val[i] == -S->v[i];       /* a calc took its size (a - charge): without its - */
     if(shown(i) && given(i) && S->txt[i][0] && (!u || (u->k == 1 && !u->a)) && strspn(S->txt[i], "0123456789.E-") == strlen(S->txt[i]) && (size_of || val[i] == S->v[i]))
         typed_text(S->txt[i] + size_of, t, size);
-    else num_text(val[i], 0, t, size);
+    else {
+        char b[24];
+        snprintf(b, sizeof b, "%.4e", val[i]);
+        num_text(val[i], cancels && fabs(strtod(b, NULL) - val[i]) > 1e-9 * fabs(val[i]) ? -8 : 0, t, size);
+    }
 }
 /* V200LANGTEXT: field i as the Working writes it, its word in the language ("c(stock)"); in t: the lookup's own place is taken again soon */
 static char const *sh_of(int i, char *t, int size)
@@ -598,7 +603,14 @@ static void tree(int n, bool num, int prec)
     if(p->op == 's') {
         int i = field_of(p->s);
         char t[64];
-        if(!num) { tx(sh_of(i, t, sizeof t)); return; }
+        if(!num) {
+            char const *w = sh_of(i, t, sizeof t);
+            bool wrap = prec > 3 && strchr(w, '/');         /* (r1/r2)^2 */
+            if(wrap) tx("(");
+            tx(w);
+            if(wrap) tx(")");
+            return;
+        }
         val_text(i, t, sizeof t);
         bool wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X));
         if(wrap) tx("(");
@@ -675,7 +687,7 @@ static void load(void)
     for(int i = 0; i < F->nf; i++) {
         sci_field_t const *f = &F->f[i];
         gdep[i] = sdep[i] = 0;
-        if(f->flags & SF_3) three |= 1u << i;
+        if(f->flags & SF_3 && f->def) three |= 1u << i;
         fig[i] = (fig_t){ .ex = true, .mr = f->units && (f->flags & SF_DEF) };       /* (24 dm3 for 1 mol is a constant, not 24 of them) */
         fsf[i] = 0;
         if(f->opts) { val[i] = S->v[i]; continue; }
@@ -794,7 +806,7 @@ static bool do_eq(int e, char const *body, uint32_t all)
     real |= 1u << u;
     for(int i = 0; i < F->nf; i++) if((all >> i & 1) && i != u) { gdep[u] |= gdep[i]; sdep[u] |= sdep[i]; }
     sdep[u] |= 1u << nstep;
-    if(all & three) three |= 1u << u;
+    if(all & three || (F->f[u].flags & SF_3 && !F->f[u].def)) three |= 1u << u;
     step[nstep].eq = (uint8_t)e;
     step[nstep].f = (uint8_t)u;
     step[nstep++].v = v;
@@ -907,7 +919,9 @@ static void step_lines(int k, bool final)
     else sci_line("%s: %s=%s", F->f[u].name, sh, tb);
     tn = 0;
     tb[0] = 0;
+    cancels = widest(t) > 20 * fabs(keep);
     if(nd[t].op != 's') { tree(t, true, 0); tx("="); }
+    cancels = false;
     char v[40], a[34];
     num_text(keep, final ? -7 : -5, v, sizeof v);
     bool conv = w && (w->k != 1 || w->a) && shown(u);
@@ -1512,6 +1526,25 @@ static bool two_rows(int i)
     char u[36];                             /* 370 for 365.5: two figures lose so much that the fuller value gets its room */
     return fuller(i, 3, u, sizeof u) && fuller(i, 4, u, sizeof u) && w + 10 + os_text_width(OSF_MENU, u) > at_right(372);
 }
+/* a line whose fractions are wider than the screen: (a+b)/c with a division sign, which breaks where any line does */
+static void unstack(char const *s, char *d, char const *end)
+{
+    char what[12] = "";                         /* what each \2 ends: 1 a numerator, 3 a denominator (+4: a number, no brackets), 0 a root, a power, a fraction in one */
+    int n = 0;
+    for(; *s && d < end - 3; s++) {
+        bool num = s[1 + strspn(s + 1, "0123456789.")] == 2;
+        if(*s == 1 && !n) { what[++n] = num ? 5 : 1; if(!num) *d++ = '('; }
+        else if(*s >= 1 && *s <= 4 && *s != 2 && n < 10) { *d++ = *s; what[++n] = 0; if(*s == 1) what[++n] = 0; }
+        else if(*s == 2 && n) {
+            char w = what[n--];
+            if(!w) *d++ = *s;
+            else if(w < 4) *d++ = ')';
+            if(w && !(w & 2)) { *d++ = '\xb9'; what[++n] = num ? 7 : 3; if(!num) *d++ = '('; }
+        }
+        else { *d++ = *s; if((uint8_t)*s >= 0xe5 && s[1]) *d++ = *++s; }
+    }
+    *d = 0;
+}
 static void lines_to_rows(int from, int to)
 {
     bool lw = m2_lower;
@@ -1522,6 +1555,14 @@ static void lines_to_rows(int from, int to)
         nrex++;
         wvline_t L[8];
         int n = wv_wrap(e, L, 0, 8, FR_W - 20);
+        for(int j = 0; j < n; j++) if(wv_line_w(&L[j]) > FR_W - 10 && strchr(ln_t[i], 1)) {
+            char t[400];
+            unstack(ln_t[i], t, t + sizeof t);
+            m2_free(e);
+            if(!(e = rex[nrex - 1] = coded(t))) { nrex--; n = 0; break; }
+            n = wv_wrap(e, L, 0, 8, FR_W - 20);
+            break;
+        }
         for(int j = 0; j < n && nrr < 240; j++) { rr[nrr].a = -1; rr[nrr].h = (uint8_t)wv_line_h(&L[j]); rr[nrr++].w = L[j]; }
     }
     m2_lower = lw;

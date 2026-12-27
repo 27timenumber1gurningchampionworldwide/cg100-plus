@@ -2135,6 +2135,7 @@ A curve has no value there	Una curva no tiene valor ahí
 A curved graph, at one time: draw a tangent, use Gradient of a Graph	Una gráfica curva, en un instante: trace una tangente, use Pendiente de una gráfica
 A daughter	Una hija
 A decay or cooling model	Un modelo de decaimiento o enfriamiento
+A decay's gradient is -: its size is used	Desintegración: pendiente -, sin signo
 A decrease	Una disminución
 A decrease is a minus: 25 % less is -25	Una bajada es un menos: 25 % menos es -25
 A decrease must be less than 100 %	Una disminución debe ser menor del 100 %
@@ -3953,6 +3954,7 @@ Before, into it: that÷(-e) = \x070	Antes, hacia ella: eso÷(-e) = \x070
 Before: %d characters × %d = %d bits	Antes: %d caracteres × %d = %d bits
 Before: %d values × %d = %d bits	Antes: %d valores × %d = %d bits
 Before: %d × %d = %d bits	Antes: %d × %d = %d bits
+Before: %s, after: %s. Is one left out, or a digit wrong?	Antes: %s, después: %s. ¿Falta uno, o hay una cifra mal?
 Before: %sx and %sx	Antes: %sx y %sx
 Before: 1st part	Antes: primera parte
 Before: into it ⑥0, along it ⑥1	Antes: hacia ella ⑥0, a lo largo ⑥1
@@ -4689,6 +4691,7 @@ Check the times	Compruebe los tiempos
 Check the total	Compruebe el total
 Check the two sides	Compruebe los dos lados
 Check the two terms	Compruebe los dos términos
+Check the unit	Compruebe la unidad
 Check the unit: %s K is %s °C	Compruebe la unidad: %s K es %s °C
 Check the unit: T=%s K	Compruebe la unidad: T=%s K
 Check the unit: ΔS is under 1 J K⁻¹ mol⁻¹	Compruebe la unidad: ΔS es menor que 1 J K⁻¹ mol⁻¹
@@ -15756,6 +15759,7 @@ The change is never 0: no point of no change	El cambio nunca es 0: no hay punto 
 The change of velocity is at right angles to a smooth wall	El cambio de velocidad es perpendicular a una pared lisa
 The changes in x and y:\n(0.01,-0.02), with z=f(x,y)	Los cambios en x e y:\n(0.01,-0.02), con z=f(x,y)
 The characteristic equation	La ecuación característica
+The charge is far less than e. If it is in C, choose C on its row	La carga es mucho menor que e. Si está en C, elija C en su fila
 The charge is more than the protons	La carga es mayor que los protones
 The charges don't balance: is an ionisation energy, an electron affinity or a number missing?	Las cargas no se compensan: ¿falta una energía de ionización, una afinidad electrónica o un número?
 The child is	El hijo es
@@ -16223,6 +16227,7 @@ The normal is along the radius	La normal va por el radio
 The normal or the tangent, not both	La normal o la tangente, no ambas
 The nth power: its rows, in N\n(ALPHA 8), e.g. 2^N,0	La n-ésima potencia: sus filas, en N\n(ALPHA 8), p. ej. 2^N,0
 The nth term	El n-ésimo término
+The nucleons don't balance	Los nucleones no cuadran
 The number	El número
 The number in front	El número de delante
 The number in front multiplies every term in the bracket, not only the first one	El número de delante multiplica cada término del paréntesis, no solo el primero
@@ -16331,6 +16336,7 @@ The perpendicular from O to the line	La perpendicular desde O a la recta
 The perpendicular from the centre	La perpendicular desde el centro
 The perpendicular through %s:	La perpendicular por %s:
 The person measuring knows which group ___ is in, so what they expect may affect what they write down	Quien mide sabe en qué grupo está ___, así que lo que espera puede afectar a lo que anota
+The photon has just the rest energy	El fotón solo tiene la energía en reposo
 The pieces added: ⑥0	Los trozos sumados: ⑥0
 The place must be between the two	El lugar debe estar entre los dos
 The plane they are both in	El plano que contiene a ambas
@@ -19284,7 +19290,7 @@ a load on the beam; 0 if there is none	una carga en la viga; 0 si no hay
 a loop	un lazo
 a loop counts 2	un lazo cuenta 2
 a mass on a spring	una masa en un muelle
-a mass swung on a string	una masa que gira en una cuerda
+a mass on a string	masa en una cuerda
 a matrix	una matriz
 a matrix, typed ((a,b),(c,d))	una matriz, escrita ((a,b),(c,d))
 a measurement	una medida
@@ -19696,7 +19702,7 @@ both numbers go to 0 (both die out)	ambos números tienden a 0 (se extinguen)
 both pairs parallel	ambos pares paralelos
 both pairs parallel, sides equal	ambos pares paralelos, lados iguales
 bottom	abajo
-bottom of one, or a dip	lo bajo de uno, o un badén
+bottom, or a dip	bajo, o un badén
 bracket	paréntesis
 braking	frenado
 branch	rama
@@ -20872,6 +20878,7 @@ must be more than -100 %	debe ser más de -100 %
 must be more than 0	debe ser mayor que 0
 must be more than 0 and less than 100 here	debe estar entre 0 y 100 aquí
 must be more than 0, and not more than the group	debe ser más de 0, y no más que el grupo
+must be more than 0: it has no log	debe ser mayor que 0: no tiene logaritmo
 must be more than 1 (1 in 10 is 10)	debe ser más de 1 (1 en 10 es 10)
 must be more than From	debe ser más que Desde
 must be more than the amount invested	debe ser más que el capital invertido
@@ -22148,7 +22155,7 @@ tonnes	toneladas
 too big	demasiado grande
 too small	demasiado pequeña
 top	arriba
-top of a vertical circle	lo alto de un círculo vertical
+top of a circle	alto de un círculo
 topples	vuelca
 total	total
 total %	% total
