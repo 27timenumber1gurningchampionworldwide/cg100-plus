@@ -37,8 +37,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-extern bopti_image_t img_calc_status, img_calc_status_deg, img_calc_status_gra;
-extern bopti_image_t img_eq_status_abi, img_eq_tabs, img_eq_icons;
+extern bopti_image_t img_eq_status_abi, img_eq_icons;
 extern bopti_image_t img_mod_shift, img_mod_alpha, img_mod_alock;
 bool keypad_type(cursor_t *c, int k);
 int keypad_mod(void);
@@ -88,45 +87,15 @@ static int res_y;               /* the rows' scroll, in pixels */
 
 //--- Drawing helpers -----------------------------------------------------------
 
-void eq_bar(int x0, int y0, int x1, int y1, uint16_t c)
-{
-    drect(FR_X + x0, FR_Y + y0, FR_X + x1, FR_Y + y1, c);
-}
-
 /* THEME1: a lit row or cell takes the theme's selection colours */
 static void eq_sel(int x0, int y0, int x1, int y1)
 {
     theme_sel_rect(FR_X + x0, FR_Y + y0, FR_X + x1, FR_Y + y1);
 }
 
-int eq_put(int x, int y, osfont_t f, uint16_t c, char const *s)
-{
-    return os_text(FR_X + x, FR_Y + y, f, c, s) - FR_X;
-}
-
 static void part(int x, int y, bopti_image_t const *img, int left, int top, int w, int h)
 {
     dsubimage(FR_X + x, FR_Y + y, img, left, top, w, h, DIMAGE_NONE);
-}
-
-void eq_blank(void)
-{
-    os_clear();
-    os_status(&img_calc_status);
-    if(ev_angle != ANGLE_RAD)
-        part(77, 0, ev_angle == ANGLE_DEG ? &img_calc_status_deg : &img_calc_status_gra,
-             77, 0, 25, 23);
-    keypad_mod_icon(FR_X + 16, FR_Y);      /* KEYS1: SHIFT, ALPHA, alpha lock or CLIP */
-}
-
-void eq_tab_bar(int which)
-{
-    os_strip_rows(at_bottom(193), &img_eq_tabs, 23 * which, 23, OS_SPLIT);
-}
-
-void eq_error(char const *l1, char const *l2, void (*behind)(void))
-{
-    popup_message(l1, l2, behind);
 }
 
 /* e in the maths font, its bottom on row 188 (a plain number's top row is

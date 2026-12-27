@@ -339,14 +339,6 @@ static void describe(int i)
     key_wait_release();
 }
 
-char db_letter_of(int k)
-{
-    static int const keys[26] = { K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS,
-        K_TAN, K_LPAR, K_RPAR, K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0 };
-    for(int i = 0; i < 26; i++) if(keys[i] == k) return (char)('A' + i);
-    return 0;
-}
-
 /* "Store Alpha Mem." / "[A~Z]:": the letter, or 0 */
 char db_ask_letter(void (*behind)(void))
 {
