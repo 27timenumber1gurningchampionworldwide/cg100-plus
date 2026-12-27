@@ -151,7 +151,9 @@ if want('good') or want('AC') or want('battery') or want('cable'):
 
 def on_200():
     out = tmp('200')
-    keys = 'boot wait=2000 put=%s:mpm.bin %s put=%s:CGOS.g3a launch=CGOS.g3a wait=2500 %s wait=1000 ' % (E.MPM, ' '.join(partfiles.puts(G3A)), G3A, ' '.join(E.TOUR_START_OFF))
+    # (all the parts together don't fit in the 4.5 MiB of a calculator without the storage unlock: those the self-test has no screen of stay out)
+    puts = [p for p in partfiles.puts(G3A) if p.split(':')[-1] not in ('CGDOCS.CGP', 'CGCAS.CGP', 'CGUNITS.CGP', 'CGNUMPY.CGP')]
+    keys = 'boot wait=2000 put=%s:mpm.bin %s put=%s:CGOS.g3a launch=CGOS.g3a wait=2500 %s wait=1000 ' % (E.MPM, ' '.join(puts), G3A, ' '.join(E.TOUR_START_OFF))
     return usbemu.drv(usb.result(), W, F200, keys + START + 'wait=200000 own=%s.png:%s' % (out, usbemu.symbol('../build-cg/cgos', '_gint_vram')))      # (its display is black in the emulator)
 
 

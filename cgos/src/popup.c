@@ -453,20 +453,24 @@ static bool large_items(char const *const *items, int n, int x)
     return true;
 }
 
+static bool new_title;
 static void draw_rows(char const *title, popitem_t const *items, int n, int sel, int top,
                  void (*behind)(void), int rows)
 {
     int rule_end = FILE_LIST ? 342 : 344;
     /* The screen behind the popup (drawn without dupdate), dimmed, then the panel */
     int page = !strncmp(title, "Settings", 8) ? LANG_SETTINGS : !strncmp(title, "Catalog", 7) ? LANG_CATALOG : LANG_APP;
-    if(rows != ROWS_ALL) goto list;
-    if(!popup_keep_under || (OS_SLOW && behind)) {
+    if(rows != ROWS_ALL && !new_title) goto list;
+    if(new_title)           /* V210FIND: another title over the same rows: only its strip is drawn again */
+        os_fill(OS_X + 31, OS_Y + 43, OS_X + POP_BAR_END, OS_Y + 63, OS_WHITE);
+    else if(!popup_keep_under || (OS_SLOW && behind)) {
         pop_dy = 0;
         if(behind) behind();
         popup_dim();
     }
     pop_dy = popup_drop;
-    if(popup_whole_frame) {
+    if(new_title) ;
+    else if(popup_whole_frame) {
         popup_frame(POP_Y, popup_fit > 0 && popup_fit < POP_ROWS ? POP_H - PITCH * (POP_ROWS - popup_fit) : POP_H);
         if(sel != top && !(items[top].flags & POP_PILL)) title_rule();   /* under the title (measured: none over a button) */
     }
@@ -916,10 +920,11 @@ int popup_list_top(char const *title, popitem_t const *items, int n, int sel, in
         }
         if(was >= 0 && (top != was_top || ((items[sel].flags ^ items[was].flags) & POP_VALUE))) was = ROWS_LIST;
         /* (art that draws outside its own row: the whole panel again, not the screen behind) */
-        if((popup_art_whole || (was != ROWS_ALL && (was_sel < popup_lead) != (sel < popup_lead))) && was != ROWS_ALL) { was = ROWS_ALL; popup_keep_under = true; }     /* (V210FIND: the title changes) */
+        if(popup_art_whole && was != ROWS_ALL) { was = ROWS_ALL; popup_keep_under = true; }
+        new_title = was != ROWS_ALL && !OS_SLOW && (was_sel < popup_lead) != (sel < popup_lead);
         if(!behind && drawn) popup_keep_under = true;       /* V200DIM: (over what is on the screen: that is dimmed already) */
         draw_rows(title, items, n, sel, top, behind, OS_SLOW ? ROWS_ALL : was);
-        popup_keep_under = false;
+        popup_keep_under = new_title = false;
         drawn = true;
         was = was_sel = sel; was_top = top;
         int k = key_wait();
