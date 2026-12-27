@@ -1,7 +1,7 @@
 ref: A15
 group: A: Algebra
 find: gradient of a curve area under a curve tangent chord estimate instantaneous rate of change average rate of change trapezium strips R15 R14
-find: estimate the gradient at, work out an estimate for the acceleration at t = 5, use 4 strips of equal width, is your answer an overestimate or an underestimate, interpret your answer
+find: estimate the gradient at, work out an estimate for the acceleration at t = 5, use 4 strips of equal width, is your answer an overestimate or an underestimate, interpret your answer, rate of increase, rate of change at
 
 # Gradient and Area of a Curve
 
