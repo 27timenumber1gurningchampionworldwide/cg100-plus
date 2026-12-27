@@ -246,7 +246,7 @@ static bool diluted(void)                   /* 0.001 typed for 1 in 1000 would m
 {
     if(sci_peek('D') < 1 || sci_peek('F') < 1) return sci_fail("Dilution factor", "must be 1 or more (1 in 1000 is 1000)");
     if(!sci_solve_eqs()) return false;
-    return sci_peek('D') < 1 - 1e-9 || sci_peek('F') < 1 - 1e-9 ? sci_fail("Check the values:", "The dilution factor would be under 1") : true;
+    return sci_peek('D') < 1 - 1e-9 || sci_peek('F') < 1 - 1e-9 ? sci_fail("Check the values:", "They give a dilution factor under 1") : true;
 }
 
 #define ANY_CONC "mol dm" S_3 "|g dm" S_3 "|%|cells per cm" S3 "|units"
@@ -771,7 +771,7 @@ static bool chromosomes(void)
 /* one column, so that EXE goes from a value to the next; the frequencies are asked for */
 static sci_grid_t const mean_g = { 15, 2, { "Value", "Frequency" }, "nx", .more = 'F' };
 static sci_field_t const mean_f[] = { { 'F', "Frequencies", NULL, NULL, 0, .opts = "none: each value once|in a second column" } };
-/* the figures of v that end at decimal place dp. A mean, a median, a range: one place more than the data. The SD has 3 figures, as in the boards'
+/* the figures of v that end at decimal place dp: one place more than the data for a mean and a median, the same for a range. The SD has 3 figures, as in the boards'
    examples (OCR's handbook: 2.53 from whole numbers) */
 static int places(double v, int dp)
 {
@@ -822,7 +822,7 @@ static bool mean_sd(void)
         sci_ans_text("Mode", t);
     }
     else sci_ans_text("Mode", "none");
-    sci_ans("Range", o->max - o->min, "", places(o->max - o->min, d + 1));
+    sci_ans("Range", o->max - o->min, "", places(o->max - o->min, d));
     free(o);
     return true;
 }

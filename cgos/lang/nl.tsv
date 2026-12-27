@@ -15728,7 +15728,6 @@ The differences are all the same: SD 0	De verschillen zijn alle gelijk: SD 0
 The differences get larger: it does not settle down	De verschillen worden groter: de rij komt niet tot rust
 The differences to come are d×r, d×r², ...: they add up to dr÷(1-r)	De volgende verschillen zijn d×r, d×r², ...: samen dr÷(1-r)
 The digit's code is not its value: '%s' = %d	De code van het cijfer is niet de waarde ervan: '%s' = %d
-The dilution factor would be under 1	De verdunningsfactor zou onder 1 zijn
 The dimensions are not the same, so the formula is not dimensionally consistent	De dimensies zijn niet gelijk, dus de formule klopt dimensioneel niet
 The directions are multiples: parallel	De richtingen zijn veelvouden: evenwijdig
 The disk spins faster when the head is near the middle, so the track passes at the same speed. Slower and holds less than SSD or the cloud, easily scratched	De schijf draait sneller als de kop dicht bij het midden is, zodat het spoor even snel langskomt. Trager en minder ruimte dan SSD of cloud, snel bekrast
@@ -17006,6 +17005,7 @@ They do not have the same	Ze hebben niet evenveel
 They do not meet	Ze snijden niet
 They do not meet there	Ze snijden daar niet
 They don't add up to the total	Samen zijn ze niet het totaal
+They give a dilution factor under 1	Ze geven een verdunningsfactor onder 1
 They go opposite ways, so two sides cross	Tegengesteld gericht: twee zijden kruisen elkaar
 They happen one at a time (singly)	Ze gebeuren één tegelijk
 They happen randomly, independently, one at a time, at a constant average rate	Ze gebeuren willekeurig, onafhankelijk, één tegelijk, met een constant gemiddelde
