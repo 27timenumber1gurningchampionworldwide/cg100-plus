@@ -58,7 +58,7 @@ a +ₙ b, a ×ₙ b: add or multiply, keep the **remainder** after dividing by n
 
 @ mei
 ## Sets
-find: mei XS1 XS2, set notation subset rational irrational numbers
+find: mei XS1 XS2, set notation set difference complement empty set subset rational irrational numbers
 
 | Write | Meaning |
 |---|---|
@@ -67,6 +67,7 @@ find: mei XS1 XS2, set notation subset rational irrational numbers
 | A ⊆ B | everything in A is in B (A = B allowed) |
 | A ⊂ B | the same, but A ≠ B |
 | A′, A \ B | not in A; in A but not in B |
+| ∅ | the empty set, a subset of every set |
 | n(A) | how many elements A has |
 
 Rational + irrational is always **irrational**. Irrational + irrational can be either: √2 + (1 − √2) = 1.
