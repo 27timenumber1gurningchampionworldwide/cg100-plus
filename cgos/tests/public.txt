@@ -287,6 +287,7 @@ v210findtest 835 0 17
 v210formstest 7436 0 163
 v210landtest 22 0 201
 v210matrixtest 90 0 5
+v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
 v210notestest 159 0 9
 v210numpyemutest 0 0 0 image

@@ -39,9 +39,9 @@ The scenes and the start follow Animations: off, there are none. Any key ends on
 
 ## Cost
 
-- **CGOS.g3a is 2,096,652 bytes: 500 left of the 2,097,152 that fit.** Main was 2,089,300 here just before (7,852 left), so the theme takes 7,352. It did not fit at first (976 bytes
-  over); its points, forms and letters are now kept deflated with the texts. **Whoever adds to the core next has to make room first**: #185 (the forms' engine in a part
-  of its own) gives back about 50 KB. ROM_K is as it was.
+- **CGOS.g3a is 2,092,248 bytes: 4,904 left of the 2,097,152 that fit**, on main with v210newcore (15374642), which is 2,084,652 by its report: the theme takes about 7,600. On the main before
+  that only 500 were left: how well the core packs moves by thousands. The theme's points, forms and letters are kept deflated with the texts. **Whoever adds much to the core next has to make
+  room first**: #185 (the forms' engine in a part of its own) gives back about 50 KB. ROM_K is as it was.
 - A row of the picture is made again only when something in it changes. A whole picture is estimated at 40 to 50 ms on the calculator, from a measurement on a Mac; it has not been measured on one.
 
 ## Changed outside its own files
@@ -61,6 +61,7 @@ The scenes and the start follow Animations: off, there are none. Any key ends on
 - **theme2test has two failures more there (84), v110polishtest one (72)**, and public.txt says so now. They are this theme's own rows of checks that fail for every theme without the counter of
   instructions and CASIO's photos: "instructions a frame" twice, "an element's photo behind Tools" once. Nobody has seen these three pass for this theme.
 - `baseline.txt` has only the new suite. The others have more checks now, but how many pass with the OS image is not known here.
+- These ran on main 6a25f585. After merging 15374642: both builds, greatsagetest, themetest, v103theme2test, crithomefixtest, sizetest, v200langtexttest and v210newcoretest again, as they should be.
 - latetest: 2809 of 2810. "No pointer into a pack that goes is kept outside its files" fails on main (6a25f585) in the same way here.
 - 220 screens in ten other themes are pixel for pixel those of a main of a few days before (776e7100), half of them in Full Screen.
 - **To do where the OS image is:** the full run; `opt1test` has the theme list recorded, which has a row more now (look at it, then `--update`); `langpack.py --check` (the theme's texts are in
