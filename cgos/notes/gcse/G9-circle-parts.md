@@ -1,7 +1,7 @@
 ref: G9
 group: G: Geometry and measures
 find: parts of a circle radius diameter chord tangent arc sector segment circumference name
-find: write down the mathematical name of, shade a segment, what is a chord
+find: write down the mathematical name of, shade a segment, what is a chord, draw the circle, draw a circle with diameter, compasses
 
 # Parts of a Circle
 
