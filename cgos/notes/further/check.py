@@ -481,5 +481,18 @@ ok('DE5 two workers', sum(dur.values()) == 23, math.ceil(23 / 14) == 2, all(beg[
 ok('DB4 short cut', 4 + 5 + 6 == 15, 15 + 7 == 22)
 ok('NU7 places', round(.746827, 3) == round(.746855, 3) == .747, round(.746827, 4) != round(.746855, 4))
 ok('DG1 sets', simplify(sqrt(2) + 1 - sqrt(2)) == 1)
-#NEXT
+ok('MD1 bowl', ab(math.sqrt(.5 ** 2 - .3 ** 2), .4, 1e-9), ab(math.sqrt(.4 * 9.8 * 4 / 3), 2.29))
+hc, ta = symbols('hc ta', positive=True)
+ok('MD1 cone', simplify((hc * ta) * 9.8 / ta - 9.8 * hc) == 0)
+M4 = Matrix([[2, 1, 1], [1, 2, 1], [1, 1, 2]])
+ok('C10 repeated', M4.eigenvals() == {1: 2, 4: 1}, *[M4 * Matrix(v_) == l_ * Matrix(v_) for l_, v_ in ((1, (1, -1, 0)), (1, (1, 0, -1)), (4, (1, 1, 1)))])
+ok('I7 two springs', expand(-k * (a + x) + k * (a - x)) == -2 * k * x)
+val = lambda p, q, r, s: Rational(p * s - q * r, p + s - q - r)
+ok('DF5 turned', val(3, -1, -2, 4) == 1, val(-3, 2, 1, -4) == -1)
+# What the calculator draws otherwise than it is meant: det() without a matrix shows nothing, a limit loses its infinity, a sum goes over the whole fraction
+import glob, os, re
+trap = re.compile(r'det\([^\[]|lim\([^,]*∞|[∑Σ]\([^()]*(\([^()]*\)[^()]*)?\)\^2/|d\^2\*[a-z]/d')
+for p_ in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '*.md')):
+    for l_ in open(p_, encoding='utf-8'):
+        for f_ in re.findall(r'\$+([^$]+)\$+', l_): assert not trap.search(f_), (p_, l_)
 print('%d facts, all right' % done)
