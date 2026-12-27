@@ -15,13 +15,16 @@ n: how many places the digits move. Big number +, less than 1 −.
 ! 47 × 10³: the right size, but 47 is not below 10.
 
 ## Multiply and divide
-find: multiply standard form without a calculator, divide
+find: multiply standard form without a calculator, divide, power of a number in standard form
 
 Numbers together, powers together. Then mend A.
 > (6 × 10⁵) × (4 × 10⁻²)
 1. 6 × 4 = 24, 10⁵⁻² = 10³
 2. 24 × 10³ = **2.4 × 10⁴**
 > (3 × 10⁴) ÷ (6 × 10⁷) = 0.5 × 10⁻³ = **5 × 10⁻⁴**
+
+A power goes to both parts:
+> (2 × 10³)⁴ = 2⁴ × 10¹² = 16 × 10¹² = **1.6 × 10¹³**
 
 ## Add and subtract
 find: add numbers in standard form, subtract
