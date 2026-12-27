@@ -34,12 +34,12 @@ Each note opens with the short answer, then the formulas (marked Given or Learn)
 
 ## Found by the search?
 
-244 searches on HOME in the simulator, with the words of those papers, wrong spellings and names of methods: **220 have the right note as the first note, nearly all the others as the second.** 17 more for Edexcel: 15 first.
+244 searches on HOME in the simulator, with the words of those papers, wrong spellings and names of methods: **220 have the right note as the first note, 15 as the second, 3 further down, and 6 find none** (below). 17 more for Edexcel: 15 first.
 The `find:` lines were mended after a first round (208 of 244). The searches were written by the same job.
 
 ![The search](../shots/v210nmaths-private/search.png)
 
-Three kinds of search find no note, and no `find:` line can mend them (written to v210notes' inbox):
+The 6 are of three kinds, and no `find:` line can mend them (written to v210notes' inbox):
 
 - "hence", "fully justify", "show that": the command words are left out of the search even when nothing else is typed. "command words" finds the note.
 - "p value": the single letter p is not in the index, but the search still asks for it. The same for words like "each".
