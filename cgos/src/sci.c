@@ -2468,6 +2468,13 @@ static void next_cell(void)
 static int left_line, left_col;            /* where HOME left a form, and that it showed its result (database.h, db_resume) */
 static bool left_result, back_in;
 static state_t *kept[SCI_MAX];
+/* what was typed into form id, F: new the first time and at another board (its table may have more rows there) */
+static state_t *kept_for(int id)
+{
+    if(kept[id] && kept[id]->course != course) { free(kept[id]); kept[id] = NULL; }
+    if(!kept[id] && (kept[id] = malloc(state_size()))) { S = kept[id]; state_new(); }
+    return kept[id];
+}
 /* id: its number in the index; from: a line of its notes, or of the table it is, to read; -1: the form itself */
 static bool run_form(sci_form_t const *f, int id, int from)
 {
@@ -2483,13 +2490,8 @@ static bool run_form(sci_form_t const *f, int id, int from)
         return h;
     }
     form_id = id;
-    if(!kept[id]) {
-        kept[id] = malloc(state_size());
-        if(!kept[id]) { view_free(v); eq_error("Memory ERROR", NULL, NULL); return false; }
-        kept[id]->course = 0;
-    }
-    S = kept[id];
-    if(S->course != course) state_new();    /* (new, or typed for another board) */
+    S = kept_for(id);
+    if(!S) { view_free(v); F = NULL; eq_error("Memory ERROR", NULL, NULL); return false; }
     if(f->sync) f->sync();
     line = off = 0;
     col = F->grid ? first_col() : 0;
@@ -2907,7 +2909,9 @@ static bool over_this(bool (*open)(void *), void *arg)
     if(!sci_open_now(s)) return true;
     look_at(s);
     if(course != own) return true;          /* (another board was picked from there: what is open here is the old one's) */
-    lg = lg0; F = F0; S = S0; form_id = id;
+    lg = lg0; F = F0; form_id = id;
+    S = F && !F->page ? kept_for(id) : S0;  /* (the other board may have been picked and left again: S0 is gone then) */
+    if(!S && F) return true;
     line = line0; col = col0; off = off0;
     if(result && !home) { items(); execute(); line = line0; rtop = top0; }
     return home;

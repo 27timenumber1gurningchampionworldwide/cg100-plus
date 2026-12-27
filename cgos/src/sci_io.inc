@@ -194,15 +194,10 @@ static int io_open(int n, int how)      /* its number + 1; 0: not opened */
     look_at(s);
     io.v = view(f);
     if(io.v) F = &io.v->f;
-    state_t *mine = !io.v || how == FIO_FRESH ? NULL : kept[n];
-    if(io.v && !mine) {
-        mine = malloc(state_size());
-        if(mine) mine->course = 0;
-        if(mine && how == FIO_MINE) kept[n] = mine;
-    }
+    state_t *mine = !io.v ? NULL : how == FIO_FRESH ? malloc(state_size()) : kept_for(n);
     if(!mine) { view_free(io.v); F = io.F; ls = io.ls; sn = io.sn; course = io.course; fio_said("Memory ERROR", NULL, NULL); return false; }
     S = mine;
-    if(S->course != course) state_new();
+    if(how == FIO_FRESH) state_new();
     rows_free();
     out_clear();
     line = col = off = 0;
