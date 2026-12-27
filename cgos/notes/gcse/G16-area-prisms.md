@@ -55,6 +55,13 @@ find: litres, how long to fill, mass from density
 - mass = density × volume
 ! Metres and centimetres mixed. Change them first.
 
+## Cubes, and one on top of another
+find: surface area of a cube find the side length, cube on top of a cuboid, solid made from two shapes
+- Cube, side s: surface **6s²**, volume s³.
+> Surface 150 cm²: one face is 150 ÷ 6 = 25, side **5 cm**, volume 125 cm³.
+> A cube of side 3 stands on a cuboid 8 by 5 by 4. Surface: 184 for the cuboid + **4** faces of 9 = **220**. The top of the cube makes up for the part it covers.
+! Adding both whole surfaces. The faces that touch are inside.
+
 ## Go on
 [Area of a Shape](form:Area of a Shape)
 [Joined Shapes](form:Joined Shapes)
