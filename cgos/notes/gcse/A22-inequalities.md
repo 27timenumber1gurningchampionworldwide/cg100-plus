@@ -61,6 +61,14 @@ text 232 60 "< 0: between" red
 For > 0: **x < −3 or x > 4**.
 ! x² > 9 gives x > 3 only. Also x < −3.
 
+## Two that must both be true
+find: find the set of values for which both inequalities, x^2 - 16 > 0 and
+Solve each, put both on **one** number line, take the part they share.
+> x² − 16 > 0 and x² − 4x − 12 < 0
+1. x < −4 or x > 4
+2. (x − 6)(x + 2) < 0: −2 < x < 6
+3. Both: **4 < x < 6**
+
 ## Set notation
 | Inequality | Set |
 |---|---|
