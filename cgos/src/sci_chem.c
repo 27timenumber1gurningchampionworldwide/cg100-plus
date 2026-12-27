@@ -1451,7 +1451,7 @@ static int sum_sf(double v, int c)
         int k = p ? (int)strlen(p + 1) : 0;
         if(k < dp) dp = k;
     }
-    if(dp == 9 && sci_has('H')) return sf_2to7(lead_of(sci_v('H') - (sci_has('F') ? sci_v('F') : 0)) - (int)fmax(place_of('H'), sci_has('F') ? place_of('F') : -99));
+    if(dp == 9 && sci_has('H')) return sf_2to7(lead - (int)fmax(place_of('H'), sci_has('F') ? place_of('F') : -99));
     return sf_2to7(lead + (dp == 9 ? 0 : dp));
 }
 static bool cycle(void)
