@@ -189,7 +189,7 @@ v110maths2test 119 119
 imp2test 306 306
 sertest 16 16
 v200holdtest 202 202
-py129test 149 149
+py129test 150 150
 pycmptest 797 797
 py129libtest 93 93
 py129safetest 69 69
@@ -221,7 +221,7 @@ v201cachetest 8 8
 v200powertest 182 182
 v200crashtest 71 71
 v200kinfixtest 140 140
-memfilestest 262 262
+memfilestest 267 267
 v200usbtest 163 163
 v200screentest 82 82
 v200screenemu 37 37
@@ -259,7 +259,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 234 234
+crithomefixtest 236 236
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -277,7 +277,7 @@ v200readingtest 1209 1209
 costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 391 391
+v200onbtest 398 398
 v210workingtest 47 47
 v210whytest 1026 1026
 v210matrixtest 90 90
@@ -303,3 +303,5 @@ v210notestest 159 159
 v210notesemutest 9 9
 v210landtest 22 22
 v210newcoretest 64 64
+v210keystest 338 338
+v210keysemutest 96 96
