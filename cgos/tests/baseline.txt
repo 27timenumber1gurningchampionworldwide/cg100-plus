@@ -166,7 +166,7 @@ v200animtest 204 204
 edxstatstest 90 90
 lettertest 3818 3818
 edxmechtest 132 132
-scitest 11374 11374
+scitest 11537 11537
 scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
