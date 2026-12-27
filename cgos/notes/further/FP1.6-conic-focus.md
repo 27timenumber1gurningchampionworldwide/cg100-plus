@@ -18,6 +18,8 @@ A conic is all points P with **SP = e × PM**: S the focus, PM the distance to t
 | Directrix | x = ±a/e | x = ±a/e | x = −a |
 | Points | (a cos t, b sin t) | (a sec t, b tan t) or (±a cosh t, b sinh t) | (at², 2at) |
 
+The table is given. Learn SP = e × PM.
+
 ## See it
 ```fig 120
 slider T 50 10 350 20 "Angle t / °"
