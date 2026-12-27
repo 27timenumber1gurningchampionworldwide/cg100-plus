@@ -7,7 +7,7 @@ find: X ~ B(n,p), find P(X >= 8), state two assumptions, find the value of k, mo
 
 **X ~ B(n, p):** the number of successes in n trials.
 **It fits when:** a **fixed number** n of trials; each is **success or failure**; the **same p** each time; trials are **independent**.
-$$P(X=x)=nCx*p^x*(1-p)^(n-x)$$ given
+$$P(X=x)=nCx×p^x*(1-p)^(n-x)$$ given
 Mean **np**, variance **np(1 − p)** (given).
 
 ```fig 132
