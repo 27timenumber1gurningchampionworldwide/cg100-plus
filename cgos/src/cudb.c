@@ -34,26 +34,15 @@
 #include "doc.h"
 #include <stdio.h>
 #include "nfig.h"
+#include "notepage.h"
 #include <stdlib.h>
 #include <string.h>
 
 extern bopti_image_t img_sys_status;
 void db_status(char const *text);           /* database.c: the status bar with text */
 
-#define BLUE    0x001f
-#define GREY    0x8410
-#define LIGHT   0xce79
-#define TOP     23                          /* the first row under the status bar (frame) */
-#define VIEW_H  (FR_H - TOP)                /* rows a viewer has */
-#define VIEW_W  FR_W
-#define TABLE_W (VIEW_W - 12)      /* a note's table: from the words' left edge to their right one (nfig.c begins it 8 further left than a drawing) */
-
-static int pxx(int x) { return FR_X + x; }
-static int pxy(int y) { return FR_Y + y; }
-static void fill(int x0, int y0, int x1, int y1, uint16_t c) { drect(pxx(x0), pxy(y0), pxx(x1), pxy(y1), c); }
-
 /* a message in the OS's error panel over what is on the screen; any key closes it */
-static void say(char const *l1, char const *l2) { popup_message(l1, l2, NULL); }
+void say(char const *l1, char const *l2) { popup_message(l1, l2, NULL); }
 
 //--- Files ---------------------------------------------------------------------------
 
@@ -91,7 +80,7 @@ typedef struct { int32_t at; char line[CUDB_LINE]; } found_t;
 static found_t *inside;
 static bool from_home;                      /* the search is HOME's: BACK goes back there */
 static int sel, top;
-static bool go_home;
+bool go_home;
 
 /* a folder's INDEX.TXT: its entries go on the list; the count, or CUDB_NOT_INDEX / CUDB_NEWER / 0 */
 static int add_index(int where)
@@ -362,7 +351,6 @@ static void cut_to(char *s, int w)
     strcpy(s + n, DOTS);
 }
 
-enum { F_TEXT, F_BOLD, F_MATH };
 /* bold: the menu font drawn twice, a pixel apart (OSF_BOLD has no space or brackets) */
 static int text_w(char const *casio, int font)
 {
@@ -663,7 +651,7 @@ int cudb_search_titles(char ***out)
 
 //--- Viewers: shared -----------------------------------------------------------------
 
-static char const *vtitle;
+char const *vtitle;
 static void status_title(char const *more)
 {
     char t[96];
@@ -673,7 +661,7 @@ static void status_title(char const *more)
     db_status(t);
 }
 
-static int view_key(void)
+int view_key(void)
 {
     int k = key_wait();
     if(k == K_HOME) go_home = true;
@@ -683,10 +671,10 @@ static int view_key(void)
 /* V200NOTEFIND: Find in what is open. what: as typed; hits: its places in order; now: the one shown (-1: none) */
 static char open_at_word[CUDB_WHAT];        /* the viewer opens at this word ("": as always), from byte open_at on */
 static int32_t open_at;
-static struct { char what[CUDB_WHAT]; cudb_hit_t *hits; int n, now; } fnd;
+struct note_found fnd;
 #define MARK 0x9e9f                         /* a place found: Casio's icons' light blue; the one shown: black */
 
-static void find_forget(void)
+void find_forget(void)
 {
     free(fnd.hits);
     memset(&fnd, 0, sizeof fnd);
@@ -736,7 +724,7 @@ static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *mo
     memset(w, 0, 24);
     return popup_words("Find:", w, behind) ? 2 : 0;
 }
-static void find_step(int d) { fnd.now = (fnd.now + d + fnd.n) % fnd.n; }
+void find_step(int d) { fnd.now = (fnd.now + d + fnd.n) % fnd.n; }
 /* a search's answer: its places (n of them) are the ones marked, or it says there are none; true: marked */
 static bool find_take(char const *w, cudb_hit_t *hits, int n, void (*behind)(void))
 {
@@ -755,24 +743,23 @@ static bool find_take(char const *w, cudb_hit_t *hits, int n, void (*behind)(voi
 
 //--- note / sheet --------------------------------------------------------------------
 
-typedef struct { int32_t at; int16_t len; uint8_t kind; uint8_t font; int16_t w; int16_t math; } atom_t;
-typedef struct { int32_t a0; int16_t na; uint8_t kind; uint8_t first; int16_t h, base; int32_t y, at; int16_t blk, x; } vrow_t;      /* base: the letters' base line from its top; at: its line's first byte */
-
-static char *nb;                    /* the text */
-static int nn;
-static atom_t *atoms;
-static int natoms, cap_atoms;
-static vrow_t *vrows;
-static int nvrows, cap_vrows;
-static expr_t **maths;
+char *nb;                    /* the text */
+int nn;
+atom_t *atoms;
+int natoms;
+static int cap_atoms;
+vrow_t *vrows;
+int nvrows;
+static int cap_vrows;
+expr_t **maths;
 static int nmaths, cap_maths;
 
 /* V210NOTES: drawings and tables, one row each (vrow_t.blk; -1: none; a formula's: BK_GIVEN, BK_LEARN), and a subject's note's own things:
    on: this page is one; lit: the row the keys are for; cover: the words to know are covered, up to those shown (group: an atom's, from 1 on) */
-enum { BK_GIVEN = -3, BK_LEARN = -2 };
-static nfig_t **blocks;
-static int nblocks, cap_blocks;
-static struct { bool on, cover; int lit, group, shown; } nt;
+nfig_t **blocks;
+int nblocks;
+static int cap_blocks;
+struct note_own nt;
 
 static bool grow(void **p, int *cap, int n, int size)
 {
@@ -791,7 +778,7 @@ static void casio_of(int at, int len, char *out, int size)
     cudb_text(nb + at, len, out, size);
 }
 
-static int indent_of(int kind) { return kind == ML_BULLET || kind == ML_TICK || kind == ML_CROSS ? 20 : kind == ML_QUOTE || kind == ML_LINK ? 14 : kind == ML_NUMBER ? 4 : 4; }
+int indent_of(int kind) { return kind == ML_BULLET || kind == ML_TICK || kind == ML_CROSS ? 20 : kind == ML_QUOTE || kind == ML_LINK ? 14 : kind == ML_NUMBER ? 4 : 4; }
 static int row_h(int kind) { int const h = rt_high(); return kind == ML_H1 ? h + 4 : kind == ML_H2 ? h + 2 + 4 * nt.on : kind == ML_LINK ? h + 6 : kind == ML_GAP ? h * 2 / 5 : kind == ML_RULE ? 10 : h; }
 #define MATH_BASE 20                        /* the base line of the maths font, from its line's top */
 static int math_base(int i) { return maths[i]->small ? 15 - nt.on : MATH_BASE; }         /* (V210NOTES: a subject's note has its maths in lines of words small) */
@@ -836,7 +823,7 @@ static int word_part(int s, int e, int font, int width)
     return k > s ? k : e;
 }
 
-static int groups;                          /* V210NOTES: how many places can be covered */
+int groups;                          /* V210NOTES: how many places can be covered */
 /* one source line's atoms: words (a word with the spaces after it) and maths */
 static void line_atoms(int at, int n, bool sheet, int kind)
 {
@@ -885,7 +872,7 @@ static void layout_free(void)
     maths = NULL; atoms = NULL; vrows = NULL;
     nmaths = natoms = nvrows = cap_maths = cap_atoms = cap_vrows = 0;
 }
-static void note_free(void)
+void note_free(void)
 {
     layout_free();
     free(nb);
@@ -915,7 +902,6 @@ static bool table_row(int at)
 static int block_at(int at)
 {
     int kind = NF_FIG, s, e, a = at + 3;
-    #define EOL(i) while(i < nn && nb[i] != '\n') i++
     bool const code = nt.on && nn - at > 7 && !memcmp(nb + at, FENCE "code", 7);
     if(code || (nn - at > 6 && !memcmp(nb + at, FENCE "fig", 6))) {
         kind = code ? NF_CODE : NF_FIG;
@@ -955,7 +941,6 @@ static int own_kind(char const *s, int n, int kind, int *body)
     return kind;
 }
 
-#define GIVEN_W 60                          /* what the mark "Given" takes at the right */
 #define NUMBER_IN 16                        /* a note's numbered line goes on under its words */
 /* "s⁻¹": stays with the word before it */
 static bool unit_at(int i)
@@ -966,28 +951,7 @@ static bool unit_at(int i)
     return false;
 }
 
-/* V210TYPESET: lines of maths ($$) in a subject's note. One wider than the page is in small letters, then goes on in the next row, before its last = or + that
-   fits; and lines that begin with = are the steps of what is above them: their = stand under each other, as on paper */
-#define MATHS_W (VIEW_W - 12)
-#define GO_ON 24                            /* how far a line that goes on is set in */
-static int split_at(expr_t const *x, int width)
-{
-    int best = 0, plus = 0, depth = 0;
-    for(int i = 0; i < x->n; i++) {
-        item_t const *it = &x->it[i];
-        if(it->kind == IT_NOTE && it->code == ND_INT) depth++;              /* (an integral stays whole up to its dx) */
-        if(it->kind != IT_CHAR) continue;
-        if(it->code == 'd' && i + 1 < x->n && x->it[i + 1].kind == IT_CHAR && depth) depth--;
-        depth += m2_opens(it->code) - (it->code == ')');
-        int const kind = m2_sign_kind(it->code);
-        if(i < 2 || depth > 0 || !kind) continue;
-        if(m2_x_of(x, i) > width) break;
-        if(kind == 2) best = i;
-        else plus = i;
-    }
-    return best && (!plus || m2_x_of(x, best) > width / 2) ? best : plus;
-}
-static bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* takes x */
+bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* takes x */
 {
     int w, up, down, a0 = natoms;
     if(!grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) { m2_free(x); return false; }
@@ -998,79 +962,8 @@ static bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* t
     if(mark) vrows[nvrows - 1].blk = (int16_t)mark;
     return true;
 }
-static bool maths_rows(expr_t *x, int at, int len, int mark)
-{
-    int w, up, down, i;
-    bool first = true;
-    m2_measure(x, &w, &up, &down);
-    if(w > MATHS_W) { m2_set_small(x); m2_measure(x, &w, &up, &down); }
-    while(w > MATHS_W - !first * GO_ON && (i = split_at(x, MATHS_W - !first * GO_ON)) != 0) {
-        expr_t *a = m2_copy_range(x, 0, i), *b = m2_copy_range(x, i, x->n);
-        m2_free(x);
-        if(!a || !b) { if(a) m2_free(a); if(b) m2_free(b); return false; }
-        m2_set_small(a); m2_set_small(b);
-        if(!maths_row(a, at, len, first, first ? mark : 0)) { m2_free(b); return false; }
-        first = false;
-        x = b;
-        m2_measure(x, &w, &up, &down);
-    }
-    return maths_row(x, at, len, first, first ? mark : 0);
-}
-static expr_t *row_maths(int r) { return vrows[r].kind == ML_MATH && vrows[r].na == 1 ? maths[atoms[vrows[r].a0].math] : NULL; }
-static bool goes_on(int r)                  /* a step of the line above: it begins with = */
-{
-    expr_t const *x = row_maths(r);
-    return x && (!vrows[r].first || (x->it[0].kind == IT_CHAR && m2_sign_kind(x->it[0].code) == 2));
-}
-static void line_up(void)
-{
-    for(int r = 0, last; r < nvrows; r = last + 1) {
-        last = r;
-        if(!row_maths(r)) continue;
-        for(int q = r + 1; q < nvrows; q++) {       /* (words between two steps say what is done) */
-            int const k = vrows[q].kind;
-            if(goes_on(q)) last = q;
-            else if(k == ML_MATH || k == ML_H1 || k == ML_H2 || k == ML_RULE || k == ML_BLOCK || k == ML_LINK) break;
-        }
-        if(last == r) continue;
-        bool small = false;
-        int left = 0, right = 0, off = 0;
-        for(int q = r; q <= last; q++) if(row_maths(q)) small |= row_maths(q)->small;
-        for(int q = r; q <= last; q++) {            /* all in letters of one size */
-            expr_t *x = row_maths(q);
-            if(!x) continue;
-            int w, up, down, o = 0;
-            if(small && !x->small) {
-                m2_set_small(x);
-                m2_measure(x, &w, &up, &down);
-                atoms[vrows[q].a0].w = (int16_t)w;
-                vrows[q].h = (int16_t)(up + down + 6);
-            }
-            w = atoms[vrows[q].a0].w;
-            if(!vrows[q].first) o = -GO_ON;
-            else if(q == r) for(int i = 1, depth = 0; i < x->n; i++) if(x->it[i].kind == IT_CHAR) {
-                depth += m2_opens(x->it[i].code) - (x->it[i].code == ')');
-                if(!depth && m2_sign_kind(x->it[i].code) == 2) { o = m2_x_of(x, i); break; }
-            }
-            if(q == r) off = o;
-            if(o > left) left = o;
-            if(w - o > right) right = w - o;
-        }
-        int const mark = vrows[r].blk == BK_GIVEN || vrows[r].blk == BK_LEARN ? GIVEN_W : 0, page = MATHS_W - mark;
-        int eq = left + right <= page ? 4 + (page - left - right) / 2 + left : 4 + (page > right ? page - right : 0);
-        for(int q = r; q <= last; q++) {
-            if(!row_maths(q)) continue;
-            int const w = atoms[vrows[q].a0].w;
-            int x = eq - (q == r ? off : !vrows[q].first ? -GO_ON : 0);
-            if(x + w > 4 + MATHS_W) x = 4 + MATHS_W - w;
-            vrows[q].x = (int16_t)(x < 4 ? 4 : x);
-        }
-    }
-    for(int r = 1; r < nvrows; r++) vrows[r].y = vrows[r - 1].y + vrows[r - 1].h;
-}
-
 /* lay out the whole text: atoms, then rows of at most the width */
-static bool note_layout(bool sheet, bool cut)
+bool note_layout(bool sheet, bool cut)
 {
     int at = 0;
     int width = VIEW_W - 10;
@@ -1209,73 +1102,13 @@ static void given_mark(int y, bool given)
     rt_label(pxx(x), pxy(y - 7), given ? GREY : BLUE, s, false);
 }
 
-/* V210TYPESET: where a page of a subject's note may begin and end: between two rows, two rows of a table, two lines of code, and anywhere in a drawing, never
-   in a line or a formula. stop_at: the nearest such place from y on, down (d 1) or up (d -1) */
 static int note_high(void) { return nvrows ? vrows[nvrows - 1].y + vrows[nvrows - 1].h : 0; }
-static int row_of(int y)
-{
-    int lo = 0, hi = nvrows - 1;
-    while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].y <= y) lo = m; else hi = m - 1; }
-    return lo;
-}
-static nfig_t *drawing_at(int r) { return vrows[r].kind == ML_BLOCK && nfig_stop(blocks[vrows[r].blk], 5, 1) == 5 ? blocks[vrows[r].blk] : NULL; }
-static int stop_at(int y, int d)
-{
-    if(y <= 0 || !nvrows) return 0;
-    if(y >= note_high()) return note_high();
-    vrow_t const *v = &vrows[row_of(y)];
-    if(y == v->y || (v->h > VIEW_H && v->kind != ML_BLOCK)) return y;
-    if(v->kind == ML_BLOCK) {
-        int const in = nfig_stop(blocks[v->blk], y - v->y - 2, d);
-        return d < 0 && in <= 0 ? v->y : d > 0 && in >= v->h ? v->y + v->h : v->y + in + 2;
-    }
-    return d < 0 ? v->y : v->y + v->h;
-}
-/* "4. Integrate:", and the formula is under it: they stay together */
-static bool says_next(int r)
-{
-    vrow_t const *v = &vrows[r];
-    if(!v->na || row_maths(r) || r + 1 >= nvrows || !row_maths(r + 1)) return false;
-    atom_t const *a = &atoms[v->a0 + v->na - 1];
-    int e = a->at + a->len;
-    while(e > a->at && (nb[e - 1] == ' ' || nb[e - 1] == '*')) e--;
-    return e > a->at && nb[e - 1] == ':';
-}
-/* where the page that begins at scroll ends: what is only partly on it is on the next one. A heading goes with what is under it */
-static int page_end(int scroll)
-{
-    if(scroll + VIEW_H >= note_high()) return scroll + VIEW_H;
-    int end = stop_at(scroll + VIEW_H, -1);
-    if(end <= scroll) return scroll + VIEW_H;
-    int r = row_of(end);
-    if(vrows[r].y != end) return end;
-    if(r && says_next(r - 1)) { int q = r - 1; while(q && !vrows[q].first) q--; if(vrows[q].y - scroll > VIEW_H / 2) r = q; }
-    while(r > 0 && (vrows[r - 1].kind == ML_H2 || vrows[r - 1].kind == ML_H1 || vrows[r - 1].kind == ML_GAP)) r--;
-    while(vrows[r].y < end && vrows[r].kind == ML_GAP) r++;
-    return vrows[r].y > scroll ? vrows[r].y : end;
-}
-static int note_max(void)
+int note_max(void)
 {
     int const total = note_high();
     return total <= VIEW_H ? 0 : nt.on ? stop_at(total - VIEW_H, 1) : total - VIEW_H;
 }
-static int next_page(int scroll)
-{
-    int y = stop_at(page_end(scroll), 1), r = row_of(y);       /* (down: past the line that closes a table) */
-    if(y > vrows[r].y && drawing_at(r)) y = vrows[r].y > scroll ? vrows[r].y : y - rt_high();      /* (a drawing that was cut: from its top) */
-    else if(y == vrows[r].y) while(r < nvrows - 1 && vrows[r].kind == ML_GAP) y = vrows[++r].y;
-    int const max = note_max();
-    return y > max ? max : y;
-}
-static int page_before(int scroll)
-{
-    int y = stop_at(scroll - VIEW_H, 1), r = row_of(y);
-    if(y > vrows[r].y && drawing_at(r) && vrows[r].y + vrows[r].h < scroll) y = vrows[r].y + vrows[r].h;
-    while(page_end(y) < scroll && r < nvrows) { int const z = stop_at(y + 1, 1); if(z >= scroll || z <= y) break; y = z; }
-    return y < scroll ? y : stop_at(scroll - rt_high(), -1);
-}
-
-static void draw_note(int scroll, bool cut)
+void draw_note(int scroll, bool cut)
 {
     rt_page();
     os_clear();
@@ -1350,20 +1183,20 @@ static void draw_note(int scroll, bool cut)
 }
 /* the byte of the note that is at the top of the screen, and the row's top that has a byte */
 static int row_byte(int r) { return vrows[r].na ? atoms[vrows[r].a0].at : vrows[r].at; }
-static int note_byte(int scroll)
+int note_byte(int scroll)
 {
     int r = 0;
     while(r < nvrows - 1 && vrows[r].y + vrows[r].h <= scroll) r++;
     return scroll && nvrows ? row_byte(r) : 0;
 }
-static int note_y(int at)
+int note_y(int at)
 {
     int r = nvrows - 1;
     while(r > 0 && row_byte(r) > at) r--;
     return at && nvrows ? vrows[r].y : 0;
 }
 /* V200FONT: other letters: laid out again, and what was at the top of the screen is there again. false: no memory for it */
-static bool note_again(bool sheet, bool cut, int *scroll)
+bool note_again(bool sheet, bool cut, int *scroll)
 {
     int const at = rt_hold(note_byte(*scroll));
     layout_free();
@@ -1373,9 +1206,10 @@ static bool note_again(bool sheet, bool cut, int *scroll)
 }
 
 /* V200NOTEFIND: the open note: what its popups are drawn over, and Find in it */
-static int note_scroll;
-static bool note_cut;
-static void draw_note_again(void) { draw_note(note_scroll, note_cut); }
+int note_scroll;
+bool note_cut;
+void draw_note_again(void) { draw_note(note_scroll, note_cut); }
+bool ask_word(char w[24]) { return popup_words("Find:", w, draw_note_again); }
 
 /* the last atom that starts at byte at or before */
 static int atom_at(int at)
@@ -1385,7 +1219,7 @@ static int atom_at(int at)
     return lo;
 }
 /* the place shown is on the screen: a third down when it was not */
-static void note_to_hit(int maxs)
+void note_to_hit(int maxs)
 {
     int a = atom_at(fnd.hits[fnd.now].at), lo = 0, hi = nvrows - 1;
     while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].a0 <= a) lo = m; else hi = m - 1; }
@@ -1396,7 +1230,7 @@ static void note_to_hit(int maxs)
     if(note_scroll < 0) note_scroll = 0;
 }
 /* w looked for; the place shown: the first from byte from on. all: every word must be there (else what there is) */
-static bool note_find(char const *w, int type, bool all, int from, void (*behind)(void))
+bool note_find(char const *w, int type, bool all, int from, void (*behind)(void))
 {
     cudb_query_t q;
     cudb_hit_t *h;
@@ -1427,269 +1261,6 @@ static bool is_live(void)
     }
     return false;
 }
-//--- V210NOTES: a subject's note (docs/NOTES.md) on the same page ----------------------------------------------------------------------
-
-static bool row_seen(int r, int scroll)     /* all of it (of a very high one its top) is on the screen */
-{
-    int const y = vrows[r].y - scroll;
-    return y >= 0 && (y + vrows[r].h <= VIEW_H + 4 || (y < 24 && vrows[r].h > VIEW_H - 24));
-}
-static bool row_lights(int r) { return vrows[r].kind == ML_LINK || (vrows[r].kind == ML_BLOCK && nfig_lights(blocks[vrows[r].blk])); }
-/* the next one from r on (d: 1, -1) that keys do something with and is on the screen; -1: none */
-static int lit_from(int r, int d, int scroll)
-{
-    for(r += d; r >= 0 && r < nvrows; r += d) if(row_lights(r) && row_seen(r, scroll)) return r;
-    return -1;
-}
-static void lit_again(int scroll, int d) { if(nt.lit < 0 || nt.lit >= nvrows || !row_seen(nt.lit, scroll)) nt.lit = d < 0 ? lit_from(nvrows, -1, scroll) : lit_from(-1, 1, scroll); }
-/* covered words: the next one's row, or -1 when all are out */
-static int covered_row(void)
-{
-    if(!nt.cover || nt.shown >= groups) return -1;
-    for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) if(atoms[vrows[r].a0 + i].kind == nt.shown + 1) return r;
-    return -1;
-}
-static void cover_all(bool on)
-{
-    nt.cover = on;
-    nt.shown = 0;
-    for(int i = 0; i < nblocks; i++) nfig_cover(blocks[i], on);
-}
-static int heading_pick(int scroll)         /* "Contents": the row gone to, -1 none */
-{
-    static char t[16][44];
-    popitem_t it[16];
-    int row[16], n = 0, now = 0;
-    for(int r = 0; r < nvrows && n < 16; r++) if(vrows[r].kind == ML_H2 && vrows[r].first && vrows[r].na) {
-        int const a = atoms[vrows[r].a0].at;
-        int e = a;
-        EOL(e);
-        cudb_text(nb + a, e - a, t[n], sizeof *t);
-        if(vrows[r].y <= scroll + VIEW_H / 2) now = n;
-        row[n] = r;
-        it[n] = (popitem_t){ t[n], NULL, 0 };
-        n++;
-    }
-    if(!n) return -1;
-    bool const whole = popup_whole_frame;
-    popup_whole_frame = true;
-    int const p = popup_list("Contents", it, n, now, draw_note_again);
-    popup_whole_frame = whole;
-    return p < 0 ? -1 : row[p];
-}
-static bool own_again(int *scroll)          /* laid out again; what was chosen in its drawings stays */
-{
-    int const n = nblocks, lit = nt.lit >= 0 ? vrows[nt.lit].at : -1;
-    nfig_state_t *s = malloc((size_t)(n + 1) * sizeof *s);
-    for(int i = 0; s && i < n; i++) nfig_keep(blocks[i], s + i);
-    bool const ok = note_again(true, false, scroll);
-    for(int i = 0; s && i < n && i < nblocks; i++) nfig_put(blocks[i], s + i);
-    free(s);
-    nt.lit = -1;
-    for(int r = 0; r < nvrows && lit >= 0; r++) if(vrows[r].at == lit && row_lights(r)) { nt.lit = r; break; }
-    return ok;
-}
-/* the lit drawing moves: only it is drawn, until a key comes */
-static int lit_key(int scroll)
-{
-    if(nt.lit < 0 || vrows[nt.lit].kind != ML_BLOCK) return view_key();
-    vrow_t const *v = &vrows[nt.lit];
-    nfig_t *f = blocks[v->blk];
-    int const y = TOP + v->y - scroll;
-    uint32_t last = cg_ms();
-    while(nfig_ms(f)) {
-        int const due = (int)(last + (uint32_t)nfig_ms(f) - cg_ms());
-        int const k = key_wait_timeout(due > 1 ? due : 1);
-        if(k >= 0) { if(k == K_HOME) go_home = true; return k; }
-        uint32_t const now = cg_ms();
-        nfig_tick(f, (int)(now - last));
-        last = now;
-        m2_clip(pxy(TOP), pxy(FR_H - 1));
-        if(page_row(y, v->h, TOP, TO_PAGE)) {
-            fill(4, y, VIEW_W - 8, y + v->h - 1, OS_WHITE);
-            nfig_draw(f, pxx(12), pxy(y + 2), true);
-            page_row_end();
-        }
-        m2_clip(0, DHEIGHT - 1);
-        os_update_rows(pxy(y < TOP ? TOP : y), pxy(y + v->h > FR_H ? FR_H - 1 : y + v->h - 1), pxx(4), pxx(VIEW_W - 8));
-    }
-    return view_key();
-}
-
-static void own_dump(void);
-char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_place_t *p)
-{
-    static char to[160];
-    char const *ret = NULL;
-    memset(&nt, 0, sizeof nt);
-    nt.on = true;
-    nt.lit = -1;
-    bool const lower = m2_lower, mid = m2_small_mid, line = m2_small_line;
-    m2_lower = false;                       /* T is not t here, whatever Lowercase Letters says */
-    m2_small_mid = m2_small_line = true;    /* a small fraction's bar is level with the words */
-    bool const face = m2_notes_face(true);
-    nb = text;
-    nn = n;
-    vtitle = title;
-    note_cut = false;
-    find_forget();
-    if(!note_layout(true, false)) { nt.on = false; m2_lower = lower; m2_small_mid = mid; m2_small_line = line; m2_notes_face(face); note_free(); say("Not enough memory", NULL); return NULL; }
-    int maxs = note_max(), scroll = at >= 0 ? note_y(at) : p->y;
-    scroll = stop_at(scroll, -1);           /* (the place kept is from before other letters) */
-    if(scroll > maxs) scroll = maxs;
-    if(p->cover) cover_all(true);
-    if(at < 0 && p->lit >= 0 && p->lit < nvrows && row_lights(p->lit)) nt.lit = p->lit;
-    own_dump();
-    while(1) {
-        lit_again(scroll, 1);
-        note_scroll = scroll;
-        draw_note(scroll, false);
-        dupdate();
-        int k = lit_key(scroll);
-        int const line = rt_high();
-        if(k == K_HOME) { ret = "HOME"; go_home = false; break; }
-        if(k == K_BACK || k == K_AC) break;
-        if(k == K_CATALOG) { ret = "find"; break; }
-        if(rt_key(k)) { if(!own_again(&scroll)) break; maxs = note_max(); if(scroll > maxs) scroll = maxs; continue; }
-        if(fnd.n > 1 && (k == K_NEXTTAB || k == K_PREVTAB)) { find_step(k == K_NEXTTAB ? 1 : -1); note_to_hit(maxs); scroll = note_scroll; continue; }
-        if(k == K_TOOLS) {
-            popitem_t it[5] = { { "Contents", NULL, 0 }, { nt.cover ? "Show the Answers" : "Cover the Answers", NULL, 0 }, { "Find", NULL, 0 }, { "Search All Notes", NULL, 0 } };
-            int m = 4;
-            if(rt_smooth()) it[m++] = rt_item();
-            bool const whole = popup_whole_frame;
-            popup_whole_frame = true;
-            int const r = popup_list("Tools", it, m, 0, draw_note_again);
-            popup_whole_frame = whole;
-            if(r == 0) { int const h = heading_pick(scroll); if(h >= 0) { scroll = vrows[h].y; nt.lit = -1; } }
-            if(r == 1) cover_all(!nt.cover);
-            if(r == 2) {
-                char w[24] = "";
-                if(popup_words("Find:", w, draw_note_again) && note_find(w, CT_SHEET, true, note_byte(scroll), draw_note_again)) { note_to_hit(maxs); scroll = note_scroll; }
-            }
-            if(r == 3) { ret = "find"; break; }
-            if(r == 4 && rt_choose(draw_note_again) && !own_again(&scroll)) break;
-            maxs = note_max();
-            if(scroll > maxs) scroll = maxs;
-            continue;
-        }
-        nfig_t *const f = nt.lit >= 0 && vrows[nt.lit].kind == ML_BLOCK ? blocks[vrows[nt.lit].blk] : NULL;
-        if(k == K_OK || k == K_EXE) {
-            int const r = covered_row();
-            if(f && nt.cover && nfig_show(f)) continue;
-            if(r >= 0 && (row_seen(r, scroll) || nt.lit < 0)) {
-                nt.shown++;
-                if(!row_seen(r, scroll)) scroll = vrows[r].y > maxs ? maxs : vrows[r].y;
-                continue;
-            }
-            if(f) { nfig_key(f, K_OK); continue; }
-            if(nt.lit >= 0) {
-                int a = vrows[nt.lit].at, e = a;
-                EOL(e);
-                while(a < e && !(nb[a] == ']' && nb[a + 1] == '(')) a++;
-                while(e > a && nb[e - 1] != ')') e--;
-                int const l = e - a - 3 < (int)sizeof to - 1 ? e - a - 3 : (int)sizeof to - 1;
-                if(l > 0) { memcpy(to, nb + a + 2, (size_t)l); to[l] = 0; ret = to; break; }
-            }
-            continue;
-        }
-        if((k == K_LEFT || k == K_RIGHT) && f && nfig_key(f, k)) continue;
-        int d = k == K_DOWN ? 1 : k == K_UP ? -1 : 0;
-        if(d) {
-            int const next = lit_from(nt.lit < 0 ? d > 0 ? -1 : nvrows : nt.lit, d, scroll);
-            if(next >= 0 && nt.lit >= 0) { nt.lit = next; continue; }
-            scroll = stop_at(scroll + d * line, d);
-        }
-        if(k == K_RIGHT || k == K_PGDOWN) scroll = next_page(scroll), d = 1;
-        if(k == K_LEFT || k == K_PGUP) scroll = page_before(scroll), d = -1;
-        if(scroll > maxs) scroll = maxs;
-        if(scroll < 0) scroll = 0;
-        lit_again(scroll, d);
-        page_on(k, scroll, maxs + 1);
-    }
-    p->y = scroll;
-    p->lit = (int16_t)nt.lit;
-    p->cover = nt.cover;
-    find_forget();
-    note_free();
-    memset(&nt, 0, sizeof nt);
-    m2_lower = lower; m2_small_mid = mid; m2_small_line = line;
-    m2_notes_face(face);
-    return ret;
-}
-/* tools/notes.py: what is wrong in the note, how high it is, and one picture of it (SIM_NOTESHOT="scroll" or "scroll row step") */
-#ifdef M2_HOST
-static void blank_sign(int at)              /* V210NSEARCH: a sign of the formula at that byte left no picture (math2d.c) */
-{
-    char w[41];
-    snprintf(w, sizeof w, "%s", nb + at);
-    if(m2_blank) fprintf(stderr, "WRONG maths with a sign that is not drawn near byte %d: %s\n", at, w);
-    m2_blank = 0;
-}
-static void own_dump(void)
-{
-    char const *s = getenv("SIM_NOTESHOT");
-    if(!s) return;
-    int scroll = 0, row = -1, step = 0;
-    sscanf(s, "%d %d %d", &scroll, &row, &step);
-    if(scroll < 0) {                        /* (the list of it) */
-        int bad = 0;
-        fprintf(stderr, "NOTE rows %d high %d view %d line %d\n", nvrows, note_max() + VIEW_H, VIEW_H, rt_high());
-        for(int y = 0, was = -1; y > was; was = y, y = next_page(y)) fprintf(stderr, "PAGE %d to %d\n", y, page_end(y));
-        for(int r = 0; r < nvrows; r++) {
-            if(vrows[r].kind == ML_BLOCK) {
-                char w[40];
-                snprintf(w, sizeof w, "drawing at byte %d", vrows[r].at);
-                bad += nfig_check(blocks[vrows[r].blk], w);
-                int steps = 1;
-                nfig_state_t a, b;
-                nfig_keep(blocks[vrows[r].blk], &a);
-                while(nfig_key(blocks[vrows[r].blk], K_RIGHT)) { nfig_keep(blocks[vrows[r].blk], &b); if(b.step < steps) break; steps = b.step + 1; }
-                nfig_put(blocks[vrows[r].blk], &a);
-                fprintf(stderr, "ROWAT %d %d\n", r, vrows[r].at);
-                fprintf(stderr, "BLOCK %d y %d h %d steps %d\n", r, vrows[r].y, vrows[r].h, steps);
-            }
-            else if(vrows[r].kind == ML_H2 && vrows[r].first) fprintf(stderr, "HEAD %d y %d at %d\n", r, vrows[r].y, vrows[r].at);
-        }
-        for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { char w[41]; snprintf(w, sizeof w, "%s", nb + atoms[i].at); fprintf(stderr, "WRONG maths can't be read near byte %d: %s\n", atoms[i].at, w); }
-        for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) {
-            atom_t const *a = &atoms[vrows[r].a0 + i];
-            int const wide = MATHS_W - (nt.on && vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind));      /* (a formula's own row is placed, not indented) */
-            if(a->font == F_MATH && a->w > wide) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, wide, a->at);
-        }
-        m2_look = true;
-        m2_blank = 0;
-        for(int i = 0; i < natoms; i++) if(atoms[i].font == F_MATH) { m2_draw(maths[atoms[i].math], 0, 60, NULL); blank_sign(atoms[i].at); }
-        exit(0);
-    }
-    if(row >= 0 && row < nvrows) {
-        nt.lit = row;
-        for(int i = 0; i < step; i++) nfig_key(blocks[vrows[row].blk], K_RIGHT);
-        scroll = vrows[row].y;
-    }
-    if(row < 0) nt.lit = -1;
-    draw_note(scroll, false);
-    dupdate();
-    void sim_dump(void);
-    sim_dump();
-}
-void sim_note(void)
-{
-    FILE *f = fopen(getenv("SIM_NOTE") ? getenv("SIM_NOTE") : "", "rb");
-    if(!f) { fprintf(stderr, "SIM_NOTE: no file\n"); exit(2); }
-    char *t = malloc(300000);
-    int n = (int)fread(t, 1, 299999, f);
-    fclose(f);
-    cudb_place_t p = { 0, -1, getenv("SIM_NOTECOVER") != NULL };
-    char const *u = getenv("SIM_NOTETITLE") ? getenv("SIM_NOTETITLE") : "Note";
-    char title[96];
-    cudb_text(u, (int)strlen(u), title, sizeof title);      /* (as notes_title gives it) */
-    char const *go = cudb_view_text(t, n, title, -1, &p);
-    fprintf(stderr, "LEFT %s\n", go ? go : "(back)");
-    free(t);
-}
-#else
-static void own_dump(void) { }
-#endif
 
 static bool ends_in(char const *name, char const *ext)
 {

@@ -2,11 +2,18 @@
 
 ## A better path
 
-**The core is nearly full: CGOS.g3a is 2,092,952 bytes of 2,097,152 (4,200 left; it was 2,084,640 before this job).** What draws the notes' maths is in
-the core, because `cudb.c` (the viewer, the page layout, the maths parser) serves My files as well as the notes, and `math2d.c` serves Calculate. The next
-job here, v210tex, brings letters of its own: they, and what only a subject's note needs (the steps under each other, the page stops, the
-`notes_face` table), belong in `CGNOTES.CGP`. The seam for that is `m2_notes_face(true)`, called once when a note opens. I did not move code in this job:
-the parser keeps its state in `cudb.c` and My files must still work without the part, so that is a job of its own, and it should come first in v210tex.
+**The core is nearly full, and the test-only build fills it first.** `tools/build-codemap-test.sh` makes a CG100+ about 7 KB larger than the normal one, under the same
+limit. With all of this job in the core it was 1,620 bytes too large, so what only a subject's note needs moved to the notes' part (`CGNOTES.CGP`): a new
+file, `cgos/src/notepage.c` (the note's keys and links, the page stops, the steps under each other), with `notepage.h` for what it shares with `cudb.c`.
+
+| | main | now | free |
+|---|---|---|---|
+| CGOS.g3a | 2,084,640 | 2,086,840 | 10,312 |
+| CGOS-cmtest.g3a | | 2,094,492 | 2,660 |
+| CGNOTES.CGP | 25,516 | 30,772 | no limit |
+
+For v210tex: its letters belong in `CGNOTES.CGP` too, or that build is over its limit again. The maths parser (about 8 KB) is the next thing that could go, but My files'
+sheets need it and that part is not offered by the installer yet, so it stayed in the core.
 
 ## What was wrong, what changed, how it was checked
 
@@ -14,7 +21,7 @@ The same page before and after: ![before and after](../shots/v210typeset/before-
 
 | Wanted | It was | Now | Checked by |
 |---|---|---|---|
-| Nothing cut by the edge | A page turn moved by the screen's height, through formulas and table rows | A page ends before the first row, formula, table row or line of code that doesn't fit whole; the next page begins with it. A heading is not left alone at the bottom. A drawing taller than the page still scrolls | `v210notestest`: 12 formulas of different heights, words and a table; every page's edges, Full Screen on and off |
+| Nothing cut by the edge | A page turn moved by the screen's height, through formulas and table rows | A page ends before the first row, formula, table row or line of code that doesn't fit whole; the next page begins with it. A heading is not left alone at the bottom. A drawing may show its upper part at the bottom; the next page begins at its top | `v210notestest`: 12 formulas of different heights, words and a table; every page's edges, Full Screen on and off |
 | Integrals and sums with ends | `int(f,u,0,2)` stood as typed; only x worked | `int(f,u,a,b)`, `int(f,u)`, `∫_0^2`, `sum(f,r,1,n)`, `∑_(r=1)^n`, `∏`; `[ ... ]_0^2` with its ends at the bracket | the drawn tree of each form against a written one |
 | Steps under each other | Each line centred by itself | Lines that begin with = have it in one column, also with words between; a heading ends the column | the = signs are found in the picture |
 | Other shapes | | `cases([[...],[...]])`, `col(...)`, tall bars, ≠ ≈ ⇒, `"words"` in a formula, `√2` and `√(l/g)` as real roots | as above |
@@ -45,6 +52,8 @@ isn't there, a table too wide), and 1,944 lines of typed-out maths. Those are th
 
 - In `v210notesemutest` the third page of Simple Harmonic Motion is compared below the drawing only: the page now stops with the whole drawing in view, so it is
   moving. That it moves is checked too.
+- `latetest` counts a check for each function the core calls in a part, and moving the code made those fewer. It now also turns pages, covers the answers and finds a
+  word in a note. That found a fault of the move at once (the label "Find:" was kept by `popup.c` after its part had closed), which is mended.
 - Three of the 225 checks in `v210notestest` measure Casio's letters and need the OS image; GitHub skips them.
 - `√|a|` keeps a plain √: write `sqrt(abs(a))`.
 - Not run on a real calculator. What to look at is in the list of device checks.
