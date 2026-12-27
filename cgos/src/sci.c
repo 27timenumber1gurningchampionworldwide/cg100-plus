@@ -2744,7 +2744,7 @@ static bool over_this(bool (*open)(void *), void *arg)
     sci_form_t const *F0 = F;
     sci_group_t const *lg0 = lg;
     state_t *S0 = S;
-    int const line0 = line, col0 = col, off0 = off, top0 = rtop, id0 = form_id;
+    int const line0 = line, col0 = col, off0 = off, top0 = rtop;
     bool const result = rr != NULL;
     rows_free();
     out_clear();
