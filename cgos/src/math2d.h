@@ -55,6 +55,7 @@ struct expr {
     expr_t *parent;         /* NULL for a line */
     int parent_item;        /* index of the template in the parent */
     bool small;             /* drawn in the small font (exponents, indices) */
+    uint8_t why;            /* a line of a Working: 1 + its reason's place in cas_why.c's table, 0: not looked up */
 };
 
 typedef struct { expr_t *e; int pos; } cursor_t;

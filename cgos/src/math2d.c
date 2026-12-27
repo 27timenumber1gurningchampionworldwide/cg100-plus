@@ -426,6 +426,7 @@ expr_t *m2_copy(expr_t const *e, expr_t *parent, int parent_item)
 {
     expr_t *d = m2_new(parent, parent_item, e->small);
     if(!d) return NULL;
+    d->why = e->why;
     if(e->n) {
         d->it = malloc(e->n * sizeof *d->it);
         if(!d->it) { free(d); return NULL; }
@@ -2005,6 +2006,7 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
         { 0x10, "<=" }, { 0x11, "<>" }, { 0x12, ">=" },      /* WA1: not-equal "<>": "3! = 4" is "3!=4" */
         { 0x9C, "`dg" }, { 0xAC, "`rd" }, { 0xBC, "`gr" },          /* CX1: the angle marks (fn_cplx.c) */
         { 0xBB, "/" },                       /* the linear fraction mark (matrix_ui.c) */
+        { 0xE5BE, "`pm" },                   /* V210CHECK: x=±3 (chk.c); a Syntax ERROR to everything else, as "?" was */
         /* typed from the Catalog */
         { 0xB5, "10" }, { 0xE5B1, "nPr" }, { 0x1C, "nCr" },
     };
@@ -2067,6 +2069,7 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
             if(m2_frac_mark && it->code == 0xE5C2) s = "^(+2)";     /* V110KEYS: a one-line field: before the ^ to its left (sheet_calc.c) */
             if(m2_frac_mark && it->code == 0xE5CA) s = "^(+-1)";
             if(m2_frac_mark && it->code == TOK_FEXP) s = "`e(";
+            if(!s && it->code == 0xE69E) s = "`to";            /* V210UNITS: here, as each row of map costs every character */
             if(s) n = put(out, n, size, s);
             else if(it->code < 0x80) { char t[2] = { (char)it->code, 0 }; n = put(out, n, size, t); }
             else n = put(out, n, size, "?");

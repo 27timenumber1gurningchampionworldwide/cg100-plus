@@ -13,9 +13,9 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS, UNITS = 'cas,solve,formula', 'python,pyplus,numpy', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs', 'units'
 FURTH = 'furth'
-ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS))
+ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, 'diff', APP2, DOCS, UNITS))
 def run(keys, no='', board=0, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_BOARD=str(board), **env)
@@ -97,6 +97,17 @@ check("Discrete not installed: not in Question's list", 'Further: Discrete, Deci
 a, b = run(find('TURING')), run(find('TURING'), DISC)
 check('... Computer Science without it is as with it', a['img'] == b['img'] and run(find('HASH TABLE') + ['OK'], DISC)['img'] == run(find('HASH TABLE') + ['OK'])['img'])
 
+#--- Slope Field: a row of Equation > Differential Equation and of the search; it works things out with the symbolic maths
+DE = 'HOME 2 ' + 'DOWN ' * 9 + 'EXE'
+a, b = run(DE), run(DE, 'diff')
+check("Slope Field not installed: not in Equation's list", 'Slope Field, Phase Plane' in a['t'] and b['rc'] == 0 and not any('Slope' in x for x in b['t']) and [x for x in a['t'] if 'Slope' not in x] == b['t'], j(b))
+check('... the other differential equations are as with it', run(DE + ' EXE', 'diff')['img'] == run(DE + ' EXE')['img'])
+for w, name in (('SLOPE FIELD', 'Slope Field'), ('PHASE PLANE', 'Phase Plane')):
+    a, b = run(find(w)), run(find(w), 'diff')
+    check('%s: in the search with it, not without' % w, any(name in x for x in a['t'][1:]) and b['rc'] == 0 and not any(name in x for x in b['t'][1:]), j(b))
+r = run(find('SLOPE FIELD') + ['OK'], MATHS)
+check('... without A-level Maths: no crash', r['rc'] == 0, j(r))
+
 #--- Geometry and Financial: apps of Casio's that are in a part of their own (V200KIN173)
 for k, name in (('EXP', 'Financial'), ('COMMA', 'Geometry')):
     for van in ({}, {'SIM_VANILLA': '1'}):
@@ -117,9 +128,18 @@ with tempfile.TemporaryDirectory() as st:
     check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
     a, b = run(L + 'OK', SIM_STORE=st, **CAS), run(L + 'OK', DOCS, SIM_STORE=st, **CAS)
     check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
-    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
+    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 9
     a, b = run(down, **CAS), run(down, DOCS, **CAS)
     check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
+
+#--- Units in Calculate (V210UNITS)
+r = run('HOME 1 5 SHIFT VARIABLE', UNITS)
+check('Units not installed: said', "Can't open Units" in r['t'] and "It isn't installed" in r['t'], j(r))
+a, b = run('HOME 1 TOOLS UP UP UP UP UP UP'), run('HOME 1 TOOLS UP UP UP UP UP UP', UNITS)
+check("... not in Calculate's Tools", 'Units' in a['t'] and 'Units' not in b['t'], j(a) + ' / ' + j(b))
+a, b = run(find('UNITS')), run(find('UNITS'), UNITS)
+check('... nor in the search', any(x.startswith('Units') for x in a['t'][1:]) and not any(x.startswith('Units') for x in b['t'][1:]), j(a) + ' / ' + j(b))
+check('... sums are as with it', run('HOME 1 5 MUL 2 0 EXE', UNITS)['img'] == run('HOME 1 5 MUL 2 0 EXE')['img'])
 
 #--- none of them: the + off is Casio's OS as before; every app opens
 WALK = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME SQRT', 'HOME 2', 'HOME 5']

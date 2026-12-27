@@ -10,7 +10,7 @@
     tear/          Tear: what the panel says about its refresh, and pictures sent in step with it or not (lib/panel.c)
     cucheck/ hwbig/ voxel/ badapple/    test and demo add-ins
     tools/         get-toolchain.sh, get-os-image.py, build-giac.sh, mkfont.py, ...
-    docs/          PLAN.md, ARCHITECTURE.md, THEMES.md, ANIMATIONS.md, PYTHON.md, cudb.md (My files' format), PARTS-FORMAT.md,
+    docs/          PLAN.md, ARCHITECTURE.md, FORMS.md (one way to talk to every form), THEMES.md, ANIMATIONS.md, PYTHON.md, cudb.md (My files' format), PARTS-FORMAT.md,
                    img/ (the README's pictures), reports/ and shots/ (one per finished job)
 
 Rules and checks for changes: ../AGENTS.md. Hardware background: cgdoom-cg100's

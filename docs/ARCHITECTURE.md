@@ -7,8 +7,9 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | file | what | needs |
 |---|---|---|
 | `CGOS.g3a` | the core | |
-| `CGMATHS.CGP` | A-level Maths: the symbolic maths (exact answers, equations, the Working), Solve a Question, the formula forms | |
+| `CGMATHS.CGP` | A-level Maths: the symbolic maths (exact answers, equations, the Working), Solve a Question, the formula forms, Check My Working (`chk.c`) | |
 | `CGPYTHON.CGP` | Python: MicroPython 1.29, and Casio's 1.9.4 with the + off (only the tests have it off) | |
+| `CGNUMPY.CGP` | numpy for scripts of the + 's Python (1.29): opened by their `import numpy`, held until the script ends | `CGPYTHON.CGP` |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
 | `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
 | `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
@@ -16,11 +17,15 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
-| `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations and CAS pages: `CGMATHS.CGP` |
+| `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations, CAS pages and pages that check working: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
+| `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |
+| `CGUNITS.CGP` | Units in Calculate: their arithmetic, lists, conversions (`units.c`; the letters' and Ans's units and what a line needs to know of them are `unit.c`, in the core) | |
 | `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). Not finished: `"listed": false` in parts-info.json keeps it out of `parts.json`, so no installer offers it | |
 | `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
+| `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
+| `CGPRACT.CGP` | Practise: questions with new numbers each time, a verdict on the answer, the Working (docs/PRACTISE.md) | what it asks about: the sciences' parts, `CGMATHS.CGP` |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 | `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
 
@@ -36,6 +41,11 @@ a tick is what somebody *wants* to see: what isn't ticked is in no list, and at 
 CG100+ whose files are all in memory. The build works out what each screen should be with its own simulator (`tools/selftest-sums.py`), so a changed
 screen needs nothing done. A new app gets a check: `tests/v200selftest.py` counts the parts. Look at a check's screens with
 `SIM_SELFTEST=number SIM_STDIR=folder cgos/sim/build/sim` (`SIM_SELFTEST=list`: all of them).
+
+**Show Me** (`showme.c`, `showme.h`) is a fresh start of the same kind: a mark in RAM says which lesson, what is open is saved as SHIFT AC saves it, and the
+lesson's CG100+ has all its files in memory, so nothing of the student's can change. The next start opens what was open. The lessons are text files in
+`cgos/lessons/` (docs/LESSONS.md); every build plays all of them and stops if one doesn't get to its answer.
+`SIM_SHOW=number[,turn] cgos/sim/build/sim PLAY` plays one (`PLAY=3 EXE LEFT`: three keys, then the student's).
 
 ## Languages
 
@@ -85,7 +95,10 @@ A part has no limit but the storage. If the core is at its limit, something in i
 
 ## Which parts belong together
 
-A part may call another one's functions; then it needs that file.
+A part may call another one's functions; then it needs that file. One that is only ever used from inside another (numpy, from the interpreter of
+Python 1.29) is named in `CMakeLists.txt` as `PART_INSIDE numpy=pyplus`: it uses that one's functions, constants and variables directly, with no
+stub in the core for each, and anybody else who calls it is an error when the add-in is linked. The core opens it, once, and holds it (`PART_HOLD`)
+until the script ends.
 
 | | calls | without it |
 |---|---|---|
@@ -96,6 +109,7 @@ A part may call another one's functions; then it needs that file.
 | Computer Science | the core only | Base-N's TOOLS says so |
 | GCSE Maths | the symbolic maths | My Subjects says that it isn't installed |
 | Discrete | Computer Science's screens (`cs_run_for`: it hands over its topics for the length of the call) | no Further: Discrete |
+| Slope Field | the symbolic maths (it reads the equations and solves the exact ones) | no row for it in Equation's Differential Equation, none in the search |
 | Geometry, Financial | the core only | the app says so; its rows are in no search |
 
 An AQA A-level student needs the core and A-level Maths. Further Maths, the sciences, Computer Science, GCSE and Python are choices. **The default is all of them:**

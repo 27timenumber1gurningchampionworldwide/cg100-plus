@@ -174,6 +174,7 @@ bool gt_store_ask(char const *title, int *list, void (*behind)(void));      /* r
 void gt_trace(void);
 void gt_sketch(int s);
 void gt_zoom(int z);
+void gt_draw_window(double const *shape);
 void gt_pan(void);
 void gt_range_check(void);
 int gt_empty_check(void);       /* CRITGRAPHFIX: nothing of any row in the window: says so, offers what shows it; 1: draw again, 2: and look again */          /* "Out of Drawing Range" */
@@ -199,6 +200,7 @@ void gt_pointer_move(int k, int *col, int *row);     /* the arrows, and the numb
 bool gt_ask_x(char const *label, double *v, int first, void (*under)(void));
 uint32_t gt_picture_key(void);      /* V110AUDITGRAPH: what the graph is drawn from (not a ∫dx's shading) */
 bool gt_modify_run(void);           /* false: no formula on has a letter */
+extern uint32_t gt_mod_letters;     /* V210DE: Modify's letters when it isn't the rows' (Slope Field): the curves are gt_data_draw's */
 typedef struct { bool on, prev, fast; int fi; double old[26]; } gt_modify_t;     /* fi: the one graph, or -1; fast: V110SLIDER (gt_graph.c) */
 bool gt_slides(int i);                 /* CRITGRAPHFIX: a row Modify can move */
 bool gt_moves(int i);                  /* V110SLIDER: a y= graph on with a letter or another graph in it */
