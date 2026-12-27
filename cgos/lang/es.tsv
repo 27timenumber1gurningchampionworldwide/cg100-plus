@@ -11407,6 +11407,21 @@ Not with exact values:\nleave this empty	No con valores exactos:\ndeje esto vac�
 Note (.md)	Nota (.md)
 Notes	Notas
 Notes in these letters	Notas con estas letras
+%s: Notes	%s: notas
+%s  %s notes	%s  Notas %s
+  Notes	  Notas
+Can't open this	No se puede abrir
+Topic Notes	Notas del tema
+Learn	Saber
+Contents	Contenido
+Show the Answers	Mostrar respuestas
+Cover the Answers	Tapar las respuestas
+Search All Notes	Buscar en las notas
+Can't open this note	No se puede abrir esta nota
+Can't open the notes	No se pueden abrir las notas
+Its file is damaged, or there is	Su archivo está dañado, o hay
+Their file is damaged, or there is	Su archivo está dañado, o hay
+Note	Nota
 Nothing	Nada
 Nothing else	Nada más
 Nothing found from this formula	No se halló nada con esta fórmula
@@ -18678,6 +18693,7 @@ Young modulus, wire 2	Módulo de Young, hilo 2
 Your Own	Propio
 Your Own File	Su archivo
 Your Screen	Su pantalla
+Your Screen (no animation)	Su pantalla (sin animación)
 Your Screen needs no file	Su pantalla no necesita archivo
 Your exam board's large data set\nis another one: this is the cars	El large data set de su junta de\nexamen es otro: este es el de los\ncoches
 Your subjects (%s)	Sus asignaturas (%s)
