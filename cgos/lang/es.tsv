@@ -19623,7 +19623,7 @@ a load on the beam; 0 if there is none	una carga en la viga; 0 si no hay
 a loop	un lazo
 a loop counts 2	un lazo cuenta 2
 a mass on a spring	una masa en un muelle
-a mass on a string	masa en una cuerda
+a mass on a string	masa en un hilo
 a matrix	una matriz
 a matrix, typed ((a,b),(c,d))	una matriz, escrita ((a,b),(c,d))
 a measurement	una medida
