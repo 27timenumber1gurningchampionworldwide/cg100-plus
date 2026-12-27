@@ -46,6 +46,8 @@ def boards(r):
 def cells(r): return [x for x in r['t'] if x in CELLS]
 MADE = 'Made for AQA'
 BOARDED = ['Biology', 'Chemistry', 'Physics']                     # the sciences with Edexcel and OCR too
+def tick(n): return 'OK OK ' if n in BOARDED else 'OK '                     # (the list of boards opens on AQA)
+def untick(n): return 'OK DOWN DOWN DOWN OK ' if n in BOARDED else 'OK '
 def want(maths='', further='', gcse='', home=()):
     """the page: home: the subjects with an icon that are taken, each with AQA"""
     p = dict(zip(NAMES, [maths, further, MADE, MADE, MADE, MADE, gcse]))
@@ -64,7 +66,7 @@ pool = ThreadPoolExecutor(8)
 
 #--- 1. settings of every version ------------------------------------------------------------------------------------
 with tempfile.TemporaryDirectory() as st:
-    run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK', SIM_STORE=st, SIM_SUBJ='maths')         # (something is written)
+    run(PAGE + 'DOWN DOWN DOWN DOWN ' + tick('Physics') + 'BACK', SIM_STORE=st, SIM_SUBJ='maths')         # (something is written)
     now = open(st + '/CG100P.CFG', 'rb').read()
 check('the file has its second part', len(now) == 128 and now[123] > SUBJ - 80, (len(now), now[96:].hex()))
 def cfg(board, count=80, more=None, subj=None):
@@ -129,12 +131,12 @@ with tempfile.TemporaryDirectory() as d:
     check('... a restart later', boards(run(PAGE, SIM_STORE=d)) == want('Edexcel'))
     run(PAGE + 'OK DOWN OK BACK', SIM_STORE=d)      # (the list opens on Edexcel)
     check('"Not taken" is under its boards', saved(d)[0][0] == 1, saved(d))
-    r = run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK BACK HOME HOME UP', SIM_STORE=d)
+    r = run(PAGE + 'DOWN DOWN DOWN DOWN ' + tick('Physics') + 'BACK BACK HOME HOME UP', SIM_STORE=d)
     check('Physics ticked: on HOME at once', cells(r) == ['Physics'], r['t'])
     check('... saved', saved(d)[0] == [1, 1, 1, 1, 2, 1, 1], saved(d))
     r = run(PAGE + 'UP OK DOWN OK BACK BACK HOME HOME UP', SIM_STORE=d)
     check('GCSE Edexcel beside it', cells(r) == ['Physics', 'GCSE Maths'] and saved(d) == ([1, 1, 1, 1, 2, 1, 3], 2), (r['t'], saved(d)))
-    run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK', SIM_STORE=d)
+    run(PAGE + 'DOWN DOWN DOWN DOWN ' + untick('Physics') + 'BACK', SIM_STORE=d)
     check('unticked again', saved(d)[0] == [1, 1, 1, 1, 1, 1, 3], saved(d))
 for k in ('BACK', 'LEFT', 'AC'): check(k + ' leaves it', 'My Subjects  System > CG100+' in run(PAGE + k)['t'], k)
 check('HOME leaves it', not run(PAGE + 'HOME')['t'])
@@ -279,7 +281,7 @@ CASES = [
     ('not in it: not taken', H + b'chemistry\n', want(), ['Chemistry']),
     ('lines of a newer installer', H + b'maths=edexcel\nmusic=aqa\n# hello\n\nphysics=ocr\n', want('Edexcel'), ['Physics']),
     ('a board it has not', H + b'maths=ocr\ncomputing\n', want('AQA'), ['Comp Science']),
-    ('Chemistry with a board', H + b'chemistry=ocr\n', {**want(), 'Chemistry': 'OCR'}, ['Chemistry']),
+    ('Chemistry with a board', H + b'chemistry=ocr\n', want(), ['Chemistry']),
     ('... and one it has not', H + b'chemistry=mei\n', want(), ['Chemistry']),
     ('nothing it knows: no change', H + b'music\n', want('AQA'), []),
     ('another file: no change', b'physics\nbiology\n', want('AQA'), []),
@@ -287,7 +289,7 @@ CASES = [
     ('... and empty lines', H + b'\r\n\n', want(), []),
     ('... cut off in it: no change', H[:-1], want('AQA'), []),
 ]
-for c in CASES: c[2].update({n: 'AQA' for n in BOARDED if n in c[3] and not c[2][n]})
+for c in CASES: c[2].update({n: 'OCR' if (n.lower() + '=ocr').encode() in c[1] else 'AQA' for n in BOARDED if n in c[3]})
 for (name, text, page, home), a, b in zip(CASES, pool.map(lambda c: answers(c[1]), CASES), pool.map(lambda c: answers(c[1], 'HOME UP'), CASES)):
     check('CGSUBJ.TXT, %s: the page' % name, boards(a[0]) == page, (boards(a[0]), page))
     check('... HOME', cells(b[0]) == home, b[0]['t'])
@@ -333,9 +335,9 @@ for name, before, text, n in (
     check('asked %d times in three starts and a tour opened by hand: %s' % (n, name), got[:2] == [n == 1, False] and (got[2] is False or name.startswith('this tour seen, by')), got)
 rs, a, s = there(None, None, ['BACK', 'HOME TOOLS DOWN DOWN OK ' + GO, 'HOME TOOLS DOWN DOWN OK ' + GO])
 check('the tour skipped, not answered: only a tour opened by hand asks, until it is answered', [ASK in r['all'] for r in rs] == [False, True, False] and a == 1, a)
-rs, a, s = there(None, None, ['OK OK OK OK OK DOWN DOWN DOWN OK BACK', 'HOME TOOLS DOWN DOWN OK ' + GO])
+rs, a, s = there(None, None, ['OK OK OK OK OK DOWN DOWN DOWN ' + tick('Biology') + 'BACK', 'HOME TOOLS DOWN DOWN OK ' + GO])
 check('ticked, then BACK: answered', ASK not in rs[1]['all'] and a == 1 and s == [2, 1, 2, 1, 1, 1, 1], (a, s))
-rs, a, s = there(None, None, ['BACK', PAGE + 'DOWN DOWN OK BACK', 'HOME TOOLS DOWN DOWN OK ' + GO])
+rs, a, s = there(None, None, ['BACK', PAGE + 'DOWN DOWN ' + tick('Biology') + 'BACK', 'HOME TOOLS DOWN DOWN OK ' + GO])
 check('changed in My Subjects: answered', ASK not in rs[2]['all'] and a == 1, a)
 rs, a, s = there(None, None, ['BACK', PAGE + 'DOWN DOWN BACK'])
 check('... only looked at: not', a == 0, a)
@@ -347,7 +349,7 @@ with tempfile.TemporaryDirectory() as d:
     run('BACK', SIM_STORE=d, SIM_ONBOARD='1')
     check('skipped: A-level Maths, AQA', saved(d) == ([2, 1, 1, 1, 1, 1, 1], 0), saved(d))
 with tempfile.TemporaryDirectory() as d:
-    r = run('OK OK OK OK OK DOWN OK DOWN OK DOWN DOWN OK UP UP UP UP', SIM_STORE=d, SIM_ONBOARD='1')     # (V200UX: Next is lit first)
+    r = run('OK OK OK OK OK DOWN OK DOWN OK DOWN DOWN ' + tick('Biology') + 'UP UP UP UP', SIM_STORE=d, SIM_ONBOARD='1')     # (V200UX: Next is lit first)
     check('answered: Edexcel and Biology', saved(d)[0] == [3, 1, 2, 1, 1, 1, 1], (saved(d), r['t']))
 def seen(v, keys):
     b = bytearray(cfg(1, more=OLD)[:92]); b[12 + WELCOME] = v

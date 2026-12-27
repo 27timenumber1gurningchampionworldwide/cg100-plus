@@ -63,7 +63,10 @@ With 2.1 and #179's successor (`sci-aqa-fixes2`) merged in: core 2094276, CGBIO 
   (Edexcel) and Ventilation Rate (OCR), Trophic Efficiency and Lincoln Index (Edexcel), Simpson's Index (OCR).
 - **Practise's questions** are written for AQA's rows and don't fit two forms: Mitotic Index (both boards: the index is a % there) and Transfer Efficiency (OCR: it starts
   with biomass). Practise doesn't offer them there (`NOT_ASKED`). At Edexcel Trophic Efficiency has its questions.
-RESULTS
+- `run.sh --public`, 24 suites at their numbers: scitest 19177 of 19179 and v200subjtest 389 of 391 (the rest need CASIO's image), scitabletest 1812, sciboardtest 289,
+  v210formstest 10306, v210practest, v210notestest, latetest, noparttest, the languages, the searches and others.
+- AQA against `sci-aqa-chem`: 3432 runs, 0 different in picture or text. The board changed in My Subjects while CG100+ runs: 864 times, 0 different from a fresh start.
+- CGOS.g3a 2047196 (`v210chem` 2043404, `sci-boards` 2038736), CGBIO.CGP 55512, CGFORMS.CGP 44416.
 
 ## Seen at AQA, not changed
 
