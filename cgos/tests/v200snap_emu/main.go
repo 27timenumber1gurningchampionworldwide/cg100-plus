@@ -260,6 +260,10 @@ func main() {
 		case "wait":
 			ms, _ := strconv.Atoi(v)
 			run(e, time.Duration(ms)*time.Millisecond)
+		case "waitus":
+			// V210LAND: wait in microseconds (a key at one place between two instructions of a key wait)
+			us, _ := strconv.Atoi(v)
+			run(e, time.Duration(us)*time.Microsecond)
 		case "long":
 			// SEC seconds of calculator time in 1 s slices (an off long enough for the OS's deep branch)
 			sec, _ := strconv.Atoi(v)
