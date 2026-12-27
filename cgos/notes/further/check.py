@@ -180,5 +180,28 @@ ok('ME3', integrate(x**3, (x, 0, 2))/integrate(x**2, (x, 0, 2)) == Rational(3, 2
    simplify(integrate(x*(r**2 - x**2), (x, 0, r))/integrate(r**2 - x**2, (x, 0, r)) - 3*r/8) == 0)
 ok('ME5', near(atan(1.8/2.6)/rad, 34.7, .001), near(atan(.4)/rad, 21.8, .001), near(atan(.5)/rad, 26.6, .002))
 ok('ME6', near(1/(2*tan(60*rad)), .289, .002))
+# Statistics (no scipy: normal and t by integration)
+from mpmath import mp, quad, exp as mexp, sqrt as msqrt, pi as mpi, gamma as mgamma, inf
+phi = lambda q: float(quad(lambda s_: mexp(-s_*s_/2)/msqrt(2*mpi), [-40, q])) if q > -40 else 0.
+tcd = lambda q, nu: .5 + float(quad(lambda s_: mgamma((nu + 1)/2)/(msqrt(nu*mpi)*mgamma(nu/2))*(1 + s_*s_/nu)**(-(nu + 1)/2), [0, q]))
+po = lambda l, i: float(exp(-l)*l**i/factorial(i))
+poc = lambda l, i: sum(po(l, j) for j in range(i + 1))
+px = {0: .1, 1: .3, 2: .4, 3: .2}
+ex = lambda g: sum(g(i)*p for i, p in px.items())
+ok('SA1', near(ex(lambda i: i), 1.7), near(ex(lambda i: i*i), 3.7), near(3.7 - 1.7**2, .81), near(3*1.7 - 2, 3.1), near(9*.81, 7.29))
+ok('SA6', simplify(summation(r**2, (r, 1, n))/n - ((n+1)/2)**2 - (n**2-1)/12) == 0, Rational(35, 12) == Rational(36 - 1, 12), near(25*99/12, 206.25), near(99/12, 8.25))
+ok('SB1', near(po(2.5, 3), .214, .002), near(poc(2.5, 1), .287, .002), near(1 - poc(2.5, 3), .242, .002), near(poc(2.5, 5) - poc(2.5, 1), .671, .001))
+ok('SB5', near(1 - poc(6, 10), .0426, .001), near(1 - poc(6, 9), .0839, .001))
+ok('SC1', near(poc(10, 10), .583, .001), near(phi((50 + 1.645*2 - 55)/2), .196, .003), near(50 + 1.645*2, 53.29, 1e-9))
+f_ = 3*x**2/8
+ok('SD1', integrate(f_, (x, 0, 2)) == 1, integrate(f_, (x, 1, 2)) == Rational(7, 8), integrate(x*f_, (x, 0, 2)) == Rational(3, 2), integrate(x*x*f_, (x, 0, 2)) == Rational(12, 5), integrate(f_/x, (x, 0, 2)) == Rational(3, 4),
+   Rational(12, 5) - Rational(9, 4) == Rational(3, 20), near(4**(1/3), 1.59, .003), near(.4*8/3, 16/15, 1e-9), near(16/15 - .64, .427, .001))
+ok('SD6', integrate(x/4, (x, 0, 2)) + Rational(1, 2) == 1, near(2.5/2 - .5, .75), simplify(diff(y_**Rational(3, 2)/8, y_) - 3*sqrt(y_)/16) == 0, integrate(3*sqrt(y_)/16, (y_, 0, 4)) == 1, 1.5**2/8 < .5)
+ok('SD7', simplify(integrate(x*x/(b-a), (x, a, b)) - ((a+b)/2)**2 - (b-a)**2/12) == 0, near(1/sqrt(12), .289, .002))
+ok('SD8', 2*5 - 3*3 == 1, 4*4 + 9*1 == 25, near(4*.04 + .01, .17), near(.5/sqrt(.17), 1.213, .001), near(1 - phi(1.2127), .113, .005))
+ok('SE1', near(100/20*2 + 100/30*2, 16.7, .003), near(2*20.25/10 + 2*20.25/15, 6.75), near(1 - exp(-5.991/2), .95, .0001), near(2*phi(sqrt(3.841)) - 1, .95, .0001))
+ok('SF1', near(exp(-1.5), .223, .002), near(1 - exp(-1), .632, .001))
+ok('SG1', near(-1.8/(2.5/sqrt(10)), -2.28, .002), near(tcd(1.833, 9), .95, .0002))
+ok('SH1', near(52.3 - 1.96, 50.3, .001), near(52.3 + 1.96, 54.3, .001), near(tcd(2.365, 7), .975, .0002), near(12.4 - 2.365*1.5/sqrt(8), 11.1, .005), near(12.4 + 2.365*1.5/sqrt(8), 13.7, .005), near((1.96*6)**2, 138.3, .001), near(phi(1.96), .975, 1e-4), near(phi(1.645), .95, 1e-4), near(phi(2.576), .995, 1e-4))
 #NEXT
 print('%d facts, all right' % done)

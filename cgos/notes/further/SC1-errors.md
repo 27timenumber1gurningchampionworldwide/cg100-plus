@@ -1,0 +1,72 @@
+ref: aqa SC1, edexcel FS1 8.1
+boards: aqa edexcel
+group: Statistics: Errors in Tests, edexcel FS1: Quality of Tests
+option: Statistics, edexcel FS1
+find: type I error type II error power of a test significance level aqa SC2 type 1 type 2 probability of error size of a test
+find: state in context what is meant by a Type I error, find the probability of a Type II error, calculate the power of the test
+
+# Errors and Power
+
+Type I error :: rejecting H₀ when H₀ is **true**
+Type II error :: **not** rejecting H₀ when it is **false**
+**Power** = 1 − P(Type II) = P(rejecting H₀ when it is false).
+
+## In context
+Say what is claimed **and** what is really so: "to conclude that the mean number of calls has increased when it has not".
+! Only the definition. It needs the words of the question.
+
+## Type I
+find: probability of a type I error
+
+= P(being in the critical region, **with the value in H₀**).
+| Test | P(Type I) |
+|---|---|
+| normal, t | the significance level exactly |
+| binomial, Poisson | the **actual** level, below it |
+
+H₀: λ = 6, critical region X ≥ 11: P(Type I) = 0.0426.
+
+## Type II and power
+find: calculate probability of type II error given the true mean
+
+You need the **true** value.
+1. Write the region where H₀ is **not** rejected: X ≤ 10
+2. Take the true value, say λ = 10
+3. P(Type II) = P(X ≤ 10 when λ = 10) = **0.583**
+4. Power = 1 − 0.583 = **0.417**
+
+## With a normal mean
+find: type II error normal distribution critical value sample mean
+
+σ = 10, n = 25, H₀: μ = 50, H₁: μ > 50, 5%. Really μ = 55.
+1. Critical value: 50 + 1.645 × 10/√25 = 53.29
+2. P(Type II) = P(mean < 53.29 when μ = 55)
+3. z = (53.29 − 55)/2 = −0.855: **0.196**
+4. Power **0.804**
+```fig 112
+view 20 8 350 92 43 62 -0.02 0.47
+plot 0.4*e^(-(x-50)^2/8) 43 62 blue thick
+plot 0.4*e^(-(x-55)^2/8) 53.29 62 yellow fill:yellow
+plot 0.4*e^(-(x-55)^2/8) 43 53.29 red fill:red
+plot 0.4*e^(-(x-50)^2/8) 53.29 62 blue full:blue
+plot 0.4*e^(-(x-55)^2/8) 43 62 red thick
+line 43 0 62 0
+line 53.29 0 53.29 0.45 dash
+view
+text 146 8 "H₀" blue c
+text 236 8 "true" red c
+text 200 104 "53.29" c
+text 60 104 "red: Type II" red
+text 300 104 "blue: Type I" blue c
+```
+
+## Make the test better
+find: how to increase the power, reduce type II error
+
++ A **larger sample**: more power, the same P(Type I).
++ A higher significance level: more power, but **more** Type I errors.
++ The further the true value is from H₀, the greater the power.
+
+## Go on
+[Work one out](solve:Further: Test, Type I and II)
+[Poisson test](note:SB5)
