@@ -221,6 +221,16 @@ def ui(u): return on_page(u[1], u[2], **({'SIM_NOPART': 'check'} if 'without' in
 with ThreadPoolExecutor(8) as ex: res = list(ex.map(ui, UI))
 for (name, k, text, has, hasnt, kept), (rc, t, files) in zip(UI, res):
     check('page: ' + name, rc == 0 and all(flat(h) in t for h in has) and not any(flat(h) in t for h in hasnt) and (not kept or any(kept in f for f in files.values())), (rc, t[-400:], files))
+# with CAS (Experimental) off, as it is at first, no search has the page's row, however it is typed; with it on both have it
+def rows(k, **more):
+    e = {a: b for a, b in os.environ.items() if not a.startswith('SIM_')}
+    p = subprocess.run([SIM] + keys(k).split(), capture_output=True, timeout=240, env=dict(e, SIM_APP='os', SIM_TEXTLOG='1', SIM_SLOW='1', **more))
+    return p.stderr.decode('latin-1')
+for where in ('', '1'):
+    for q in ('M', 'MANY', 'CHECK', 'CHECK MANY', 'CHECK MANY LINES', 'LINES'):
+        k = where + '{SHIFT CATALOG}"%s"' % q
+        check('search %s%s: no page with CAS off' % (where, q), 'Check Many' not in rows(k))
+    check('search %s: the page with CAS on' % where, 'Check Many' in rows(where + '{SHIFT CATALOG}"CHECK MANY"', SIM_CASHOME='1'))
 shutil.rmtree(TMP)
 print('v210checktest: passed %d of %d' % (passed, total))
 sys.exit(passed != total)

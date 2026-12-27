@@ -118,7 +118,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
 
-All of it without giac and languages: 4.9 MB (4,896,540 bytes without CGNOTES.CGP). A calculator without the 15 MB unlock holds 4,718,592, whatever else is on it included: **all of it does not fit there**, so its owner has to leave something out. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+All of it without giac and languages: 4.9 MB (4,896,704 bytes without CGNOTES.CGP). A calculator without the 15 MB unlock holds 4,718,592, whatever else is on it included: **all of it does not fit there**, so its owner has to leave something out. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language

@@ -3522,7 +3522,8 @@ static int row_width(int item, char const *t) { return os_text_width(OSF_MENU, l
 static int installed(uint16_t *found, int n)
 {
     bool const q = PART_THERE(solve), fin = PART_THERE(apps), de = PART_THERE(diff), un = PART_THERE(units);
-    if(!os_extras || (q && fin && de && un)) return n;
+    bool const many = DOCS_ON && PART_THERE(check);         /* (V210CHECK: a page that checks lines is a document) */
+    if(!os_extras || (q && fin && de && un && many)) return n;
     int k = 0;
     for(int i = 0; i < n; i++) {
         int it = found[i], s = it - SCREEN0, r = it - HROW0;
@@ -3531,6 +3532,7 @@ static int installed(uint16_t *found, int n)
         else if(r >= 0 && r < hs_nrows) { int d = hs_rows[r].kind; gone = d == HS_XDIST || d == HS_XEQ || d == HS_FORM || d == HS_FMENU || d == HS_FREEBODY || d == HS_CALCF; }
         gone = (gone && !q) || (r >= 0 && r < hs_nrows && ((hs_rows[r].kind == HS_FIN && !fin) || (hs_rows[r].kind == HS_DIFF && !de)));
         if(s >= 0 && s < NSCREENS && screens[s].kind == SC_SAY && screens[s].a == SAY_UNITS) gone = !un;
+        if(!many && s >= 0 && s < NSCREENS && screens[s].kind == SC_CALC && screens[s].a == 3) gone = true;
         if(!gone) found[k++] = (uint16_t)it;
     }
     return k;

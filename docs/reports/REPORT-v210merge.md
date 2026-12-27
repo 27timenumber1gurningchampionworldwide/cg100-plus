@@ -6,11 +6,11 @@ All nine are in, in the order asked: v210forms, v210simany, v210show, v210work, 
 ## A better path
 
 **Everything together no longer fits a calculator without the 15 MB unlock.** Its storage holds 4,718,592 bytes (emulated OS 02.00). The core and all parts, without giac, languages
-and the unfinished notes part, are 4,896,540. When it is nearly full, Calculate can't save its history any more. So 2.1 needs a choice before it is released:
+and the unfinished notes part, are 4,896,704. When it is nearly full, Calculate can't save its history any more. So 2.1 needs a choice before it is released:
 
 - **Recommended:** the installer adds up the sizes and ticks by default only what fits: the core, A-level Maths and the subjects the owner takes. CGCAS.CGP and CGDOCS.CGP (140 KB) start unticked,
   because CAS is off by default anyway.
-- The core has 19,768 bytes left of its 2 MiB, and these branches and Notes took 77 KB. The next bigger thing has to go in a part.
+- The core has 19,772 bytes left of its 2 MiB, and these branches and Notes took 77 KB. The next bigger thing has to go in a part.
 
 ## What each branch adds
 
@@ -43,6 +43,7 @@ and the unfinished notes part, are 4,896,540. When it is nearly full, Calculate 
 - **Rows on a document's page** broke after é: the second half of its code was read as a new line.
 - **TOOLS redrew the whole list** when the lit row left the rows that fit. Now only its title.
 - "Check My Working" came up for "straight line graph" and "continuity correction". It doesn't now.
+- **"Check Many Lines" came up in Calculate's search with CAS off**, and would have opened a document. It is only there with CAS on; `v210checktest` looks at every way to type it.
 
 ## What is different from the branches
 
@@ -55,8 +56,8 @@ and the unfinished notes part, are 4,896,540. When it is nearly full, Calculate 
 
 | bytes | main | with the nine | |
 |---|---|---|---|
-| CGOS.g3a (limit 2,097,152) | 2,012,076 | 2,077,384 | +65,308 |
-| with its parts, no giac or languages | 4,610,036 | 4,921,600 | +311,564 |
+| CGOS.g3a (limit 2,097,152) | 2,012,076 | 2,077,380 | +65,304 |
+| with its parts, no giac or languages | 4,610,036 | 4,921,744 | +311,708 |
 
 **The installer must also send** CGSHOW.CGP (19 KB), CGDIFF.CGP (34 KB), CGUNITS.CGP (21 KB), CGNUMPY.CGP (45 KB). [PARTS-FORMAT.md](../PARTS-FORMAT.md) has them.
 
