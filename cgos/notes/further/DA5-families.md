@@ -72,5 +72,9 @@ A vertex with degree d has degree n − 1 − d in the complement.
 
 ## Go on
 [Count them](form:Kn, Trees, Degrees)
+@ aqa edexcel ocr
 [Planar?](note:DA3)
+@ all
+@ aqa edexcel ocr
 [Isomorphic?](note:DA7)
+@ all

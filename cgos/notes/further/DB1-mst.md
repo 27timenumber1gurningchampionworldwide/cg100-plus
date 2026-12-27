@@ -85,4 +85,6 @@ An edge **must** be in: put it in first, then go on with Kruskal. One can't be u
 
 ## Go on
 [Do one](form:Minimum Spanning Tree)
+@ aqa edexcel ocr
 [Bounds for a tour](note:DB4)
+@ all

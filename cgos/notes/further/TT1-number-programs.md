@@ -90,5 +90,5 @@ Look at both sides modulo 3, 4 or 8. Squares are 0 or 1 (mod 4), so x² + y² = 
 Every whole number > 1 is a product of primes in **one** way only (order aside).
 
 ## Go on
-[Congruences](note:FP2.5b)
-[Fermat](note:FP2.5c)
+[Congruences](note:FP2 5.3)
+[Fermat](note:FP2 5.4)

@@ -61,4 +61,4 @@ find: shade the region, inequalities p ≤ Re z ≤ q
 
 ## Go on
 [First loci](note:B7)
-[w-plane](note:FP2.4b)
+[w-plane](note:FP2 4.2)

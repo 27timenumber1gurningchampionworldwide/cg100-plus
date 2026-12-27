@@ -46,4 +46,4 @@ t = 2y/(3a), so x = ½a × 4y²/(9a²): **y² = (9/2)ax**, a parabola.
 
 ## Go on
 [Work one out](solve:Further: Conic from its Focus)
-[Focus and directrix](note:FP1.6)
+[Focus and directrix](note:FP1 4.2)

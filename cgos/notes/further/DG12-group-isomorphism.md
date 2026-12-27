@@ -1,6 +1,7 @@
 ref: aqa DG12, edexcel FP2 1.5, ocr 8.03l, mei Xa8
 group: Discrete: Groups, edexcel Groups, ocr Groups, mei Groups
 option: Discrete, edexcel FP2, ocr Additional Pure, mei Y436
+find: ocr 8.03j, ocr 8.03m
 find: isomorphic groups isomorphism Klein four group cyclic group order 4 order 6 structure same G ≅ H ocr 8.03i mei Xa7
 find: determine whether the groups are isomorphic, state the name of a group which is isomorphic to G, comment on whether H is isomorphic to G
 

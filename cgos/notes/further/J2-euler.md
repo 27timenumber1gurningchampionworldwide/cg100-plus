@@ -57,7 +57,7 @@ The curve bends up and the tangents stay below it: Euler gives **too small** a v
 ## Second order
 find: numerical solution second order differential equation
 
-$$(d^2*y/dx^2)_0=(y_1-2y_0+y_(-1))/h^2$$ about.
+$$d^2*y/dx^2≈(y_1-2y_0+y_(-1))/h^2$$
 Put it into the equation at x₀ to get y₁ from y₀ and y₋₁.
 @ all
 

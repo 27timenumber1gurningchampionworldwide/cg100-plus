@@ -1,5 +1,6 @@
 ref: aqa C3, edexcel 3.3, ocr 4.03d, mei Pm4
 group: Matrices
+find: ocr 4.03e
 find: matrix transformation reflection rotation enlargement stretch shear successive transformations combined single transformation describe fully transfomation
 find: describe the single transformation represented by the matrix, find the matrix that represents a rotation followed by a reflection
 

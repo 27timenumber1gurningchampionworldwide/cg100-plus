@@ -44,4 +44,4 @@ u = x² − y², v = 2xy. Line x = 1: u = 1 − y², v = 2y, so **v² = 4(1 − 
 
 ## Go on
 [Work one out](solve:Further: w=f(z), w-Plane)
-[Loci](note:FP2.4)
+[Loci](note:FP2 4.1)

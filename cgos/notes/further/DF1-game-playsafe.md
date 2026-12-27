@@ -2,6 +2,7 @@ ref: aqa DF1, edexcel D2 5.1, ocr 7.08a
 boards: aqa edexcel ocr
 group: Discrete: Game Theory, edexcel D2: Game Theory
 option: Discrete, edexcel D2
+find: ocr 7.08d
 find: game theory zero-sum game pay-off matrix play-safe strategy stable solution saddle point value of the game dominated strategy dominance aqa DF2 DF3 DF4 ocr 7.08b 7.08c payoff
 find: explain what is meant by a zero-sum game, show that the game does not have a stable solution, determine the play-safe strategy for each player
 

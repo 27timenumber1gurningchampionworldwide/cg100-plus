@@ -50,5 +50,5 @@ Large n: s² may stand for σ². Small n, normal population, σ² unknown: t.
 
 ## Go on
 [Normal in Calculate](search:Normal CD)
-[Confidence intervals](note:SH1)
-[Estimates](note:FS2.5)
+[Confidence intervals](note:SI7)
+[Estimates](note:FS2 5.1)

@@ -1,5 +1,6 @@
 ref: aqa B1, edexcel 2.1, ocr 4.02g, mei Pj2
 group: Complex Numbers
+find: ocr 4.02i, ocr 4.02j
 find: quadratic no real roots complex roots conjugate pair cubic quartic one root is given solve f(z)=0 polynomial real coefficients
 find: given that 2+3i is a root, find the other roots, find the values of a and b
 

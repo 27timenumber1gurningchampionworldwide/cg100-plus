@@ -29,4 +29,4 @@ Start at x = a, not 0: powers of (x − a).
 
 ## Go on
 [Work one out](solve:Further: Series Solution of a DE)
-[Taylor series](note:FP1.2)
+[Taylor series](note:FP1 2.1)

@@ -1,6 +1,7 @@
 ref: aqa DD3, edexcel D1 5.3, ocr 7.07a, mei AL5
 group: Discrete: Linear Programming, edexcel D1: Linear Programming
 option: Discrete, edexcel D1, mei Modelling with Algorithms
+find: ocr 7.07d, ocr 7.07e, ocr 7.07f
 find: simplex algorithm tableau slack variable pivot iteration optimal theta values ratio test basic variable aqa DD4 ocr 7.07b 7.07c maximise minimise simplecks
 find: complete the initial simplex tableau, perform one iteration of the simplex algorithm, explain why the tableau is optimal
 
@@ -55,6 +56,16 @@ find: interpret a simplex tableau, basic variables
 - Slack > 0: that much is left over. Slack = 0: that limit is used up.
 - Last P row: P + 1.4r + 0.2s = 17. r, s ≥ 0, so P can't be above 17.
 
+@ ocr mei
+## Why it works
+find: basic feasible solution, non-basic variable, edges of the polygon, geometric interpretation of the simplex iteration
+
+A **basic feasible solution** is a vertex: non-basic variables are 0, basic ones ≥ 0. One iteration goes along an **edge** to the next vertex: here (0, 0) → (5, 0) → (3, 4).
+- Pivot column: the variable that will grow from 0. The most negative number: P grows fastest per unit.
+- Smallest ratio: the limit that is reached first. A larger one would make another variable negative.
+- Multiples of the pivot row: only equations added to equations, so the solutions stay the same.
+@ all
+
 ## Minimise
 find: minimise with the simplex algorithm
 
@@ -75,4 +86,6 @@ x + y ≥ 6 becomes x + y − s + a = 6: s a **surplus**, a an **artificial** va
 [Do it](form:Simplex Algorithm)
 [What a tableau says](form:Read a Tableau)
 [With a graph](note:DD1)
+@ aqa edexcel ocr
 [Games](note:DF6)
+@ all

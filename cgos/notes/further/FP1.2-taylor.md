@@ -41,4 +41,4 @@ Take the a where you know the exact values, close to the x you want: for sin 31Â
 [Work one out](solve:Further: Taylor Series)
 [Maclaurin](note:D5)
 [Limits](note:D7)
-[Equations by series](note:FP1.4)
+[Equations by series](note:FP1 3.1)

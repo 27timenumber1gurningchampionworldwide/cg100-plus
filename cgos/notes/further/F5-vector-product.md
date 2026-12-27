@@ -1,6 +1,7 @@
 ref: aqa F5, edexcel FP1 5.1, ocr 4.04g, mei Pv7
 option: edexcel FP1
 group: Further Vectors
+find: ocr 8.04a, ocr 8.04b, ocr 8.04c, ocr 8.04d, ocr 8.04e
 find: vector product cross product a x b perpendicular vector area of a triangle parallelogram right hand rule mei Pv8 ocr 8.04 crossproduct
 find: find a vector perpendicular to both, find the exact area of triangle ABC
 

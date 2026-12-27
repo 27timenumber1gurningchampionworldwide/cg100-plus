@@ -446,5 +446,12 @@ from math import gcd as g_
 ph = lambda n: sum(g_(m, n) == 1 for m in range(1, n + 1))
 ok('TT1', ph(12) == 4, ph(1000) == 400, ph(100) == 40, ph(360) == 96, pow(7, 2026, 100) == 49, pow(7, 4, 100) == 1, 3 ** 2 - 2 * 4 == 1, 17 ** 2 - 2 * 144 == 1, 99 ** 2 - 2 * 70 ** 2 == 1, math.factorial(12) % 13 == 12)
 ok('TC1', expand((x ** 2 + 1) - (x + 1) * (x - 1) - 2) == 0, solve(diff(y - t * x + t ** 2, t), t) == [x / 2])
+bp = lambda p: (1 - p) ** 9 * (1 + 9 * p)
+ok('SC1 power', ab(bp(.3), .149, 6e-4), ab(bp(.1), .736, 6e-4))
+ok('SR10', ab(20 * .15 * .85, 2.55), ab(2.55 ** .5, 1.60), ab(1 - .85 ** 20, .961, 6e-4))
+sn, cs = math.sin(math.radians(25)), math.cos(math.radians(25))
+ok('Md1', ab(39.2 * cs, 35.5, .05), ab(.3 * 39.2 * cs, 10.66), ab(39.2 * sn, 16.57), ab(9.8 * (sn - .3 * cs), 1.48), ab(98 - 25, 73), ab((50 * math.cos(math.pi / 6) - 29.2) / 10, 1.41), ab(20 * math.cos(math.pi / 6), 17.3, .05), ab(10 * math.cos(math.pi / 6), 20 * math.cos(math.pi / 6) * .5))
+for a_, best in ((2 / 3, 10), (4, 20), (3, 17)):
+    ok('DD1 range', ab(max(a_ * x_ + 2 * y_ for x_, y_ in ((0, 0), (5, 0), (3, 4), (0, 5))), best, 1e-9), ab(3 * a_ + 8, best, 1e-9))
 #NEXT
 print('%d facts, all right' % done)

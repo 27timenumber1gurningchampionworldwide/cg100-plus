@@ -40,5 +40,5 @@ find: normal probability plot straight line, p-value above 0.05
 
 ## Go on
 [Work one out](solve:Further: Simulation, Estimate P)
-[Wilcoxon](note:5.07)
-[Central limit theorem](note:FS1.5)
+[Wilcoxon](note:5.07a)
+[Central limit theorem](note:FS1 5.1)

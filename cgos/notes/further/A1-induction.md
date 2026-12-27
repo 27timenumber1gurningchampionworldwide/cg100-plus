@@ -1,5 +1,6 @@
 ref: aqa A1, edexcel 1.1, ocr 4.01, mei Pp4
 group: Proof
+find: ocr 4.01a, ocr 4.01b, ocr 8.01b
 find: induction inductive proof by induction prove by induction base case assume true for n=k hypothesis conclusion inducton indution
 find: prove that for all positive integers n, prove by mathematical induction
 

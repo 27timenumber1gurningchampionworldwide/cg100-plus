@@ -54,5 +54,5 @@ $$t=(bar(x)-bar(y))/(s*sqrt(1/n_1+1/n_2))$$
 [Work one out](solve:Further: Difference of Two Means)
 [One mean, t](note:SG1)
 @ edexcel
-[Equal variances?](note:FS2.6)
+[Equal variances?](note:FS2 6.1)
 @ all

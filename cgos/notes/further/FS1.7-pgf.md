@@ -47,4 +47,4 @@ Po(λ) and Po(μ): e^(λ(t − 1))e^(μ(t − 1)) is the function of Po(λ + μ)
 
 ## Go on
 [Work one out](solve:Further: Generating Function)
-[Geometric](note:FS1.3)
+[Geometric](note:FS1 3.1)

@@ -44,5 +44,5 @@ With a very large sample even r = 0.05 is significant. Then ask how **big** the 
 
 ## Go on
 [Work one out](solve:Further: r and Regression Line)
-[Spearman](note:FS2.3b)
-[Regression](note:FS2.1)
+[Spearman](note:FS2 3.2)
+[Regression](note:FS2 1.1)

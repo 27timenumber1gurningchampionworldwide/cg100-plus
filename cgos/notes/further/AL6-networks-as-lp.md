@@ -75,5 +75,5 @@ find: interpret spreadsheet solver output
 ## Go on
 [LP by graph](note:DD1)
 [Simplex](note:DD3)
-[Shortest path by hand](note:D1.2.2)
+[Shortest path by hand](note:D1 2.2)
 [Maximum flow](note:DC5)

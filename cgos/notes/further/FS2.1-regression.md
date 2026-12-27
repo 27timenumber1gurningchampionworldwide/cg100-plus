@@ -69,4 +69,4 @@ Find the line in the coded letters, then put the codes in and make y the subject
 [Work one out](solve:Further: r and Regression Line)
 [RSS](solve:Further: RSS, Line from Sxx)
 [Estimate](solve:Further: Estimate from a Line)
-[Correlation](note:FS2.3)
+[Correlation](note:FS2 3.1)

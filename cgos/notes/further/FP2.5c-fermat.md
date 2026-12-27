@@ -43,4 +43,4 @@ find: (a+b)^p = a^p + b^p mod p binomial
 
 ## Go on
 [Work one out](solve:Further: Remainders, Fermat)
-[Congruences](note:FP2.5b)
+[Congruences](note:FP2 5.3)

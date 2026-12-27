@@ -54,5 +54,7 @@ x² ≡ a (mod p), p an odd prime, a not 0: two solutions ±x, or none.
 
 ## Go on
 [Work one out](solve:Further: Congruences, mod n)
-[Euclid](note:FP2.5)
-[Fermat](note:FP2.5c)
+@ edexcel ocr
+[Euclid](note:FP2 5.1)
+@ all
+[Fermat](note:FP2 5.4)

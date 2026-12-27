@@ -40,4 +40,4 @@ s² = (Σx² − n × mean²)/(n − 1): the **unbiased** estimate. On the calcu
 
 ## Go on
 [Work one out](solve:Further: t Test, Wilcoxon Test)
-[Confidence intervals](note:SH1)
+[Confidence intervals](note:SI7)

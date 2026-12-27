@@ -1,6 +1,7 @@
 ref: aqa DE1, edexcel D1 4.1, ocr 7.05a, mei AN8
 group: Discrete: Critical Path Analysis, edexcel D1: Critical Path Analysis
 option: Discrete, edexcel D1, mei Modelling with Algorithms
+find: ocr 7.05c
 find: critical path analysis activity network precedence earliest start time latest finish time float critical activity minimum completion time duration activity on node aqa DE2 DE3 ocr 7.05b mei AN9
 find: find the earliest start time and the latest finish time for each activity, write down the critical path, determine the float of activity
 

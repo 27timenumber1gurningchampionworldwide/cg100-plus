@@ -38,4 +38,4 @@ hcf = 1: **coprime**. If d divides b and c, it divides **bx + cy** for all whole
 
 ## Go on
 [Work one out](solve:Further: Euclid's Algorithm, HCF)
-[Congruences](note:FP2.5b)
+[Congruences](note:FP2 5.3)

@@ -1,6 +1,7 @@
 ref: aqa DD1, edexcel D1 5.1, ocr 7.06a, mei AL1
 group: Discrete: Linear Programming, edexcel D1: Linear Programming
 option: Discrete, edexcel D1, mei Modelling with Algorithms
+find: ocr 7.06b
 find: linear programming formulate constraints objective function decision variables feasible region objective line vertex method maximise minimise profit integer solution optimal aqa DD2 edexcel D1 5.2 ocr 7.06d
 find: formulate the problem as a linear programming problem, use a graphical method to find the optimal, at least at most twice as many
 
@@ -59,6 +60,15 @@ find: write down the constraints, define the variables
 
 + Show the vertices **or** one objective line: without either the method isn't seen.
 Objective parallel to an edge: every point of that edge is best.
+
+## Change the profit
+find: effect of changing a coefficient in the objective, range of values for which the vertex stays optimal, ocr 7.06c ocr 7.06e
+
+P = ax + 2y instead: for which a is (3, 4) still best? The objective line must stay **between** the two edges that meet there.
+1. Edges: 2x + y = 10, gradient −2; x + 3y = 15, gradient −⅓
+2. −2 ≤ −a/2 ≤ −⅓
+3. **⅔ ≤ a ≤ 4**. Beyond 4: (5, 0). Below ⅔: (0, 5).
+Or compare with the neighbours: 3a + 8 ≥ 5a and 3a + 8 ≥ 10.
 
 ## Whole numbers
 find: integer solutions

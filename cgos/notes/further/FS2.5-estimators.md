@@ -43,5 +43,5 @@ Also 2 × the sample mean is unbiased, with a larger variance (for n > 1).
 
 ## Go on
 [Work one out](solve:Further: Estimators, Bias)
-[Central limit theorem](note:FS1.5)
-[Confidence interval](note:SH1)
+[Central limit theorem](note:FS1 5.1)
+[Confidence interval](note:SI7)

@@ -1,5 +1,6 @@
 ref: aqa C5, edexcel 3.5, ocr 4.03h, mei Pm7
 group: Matrices
+find: ocr 4.03i, ocr 4.03j, ocr 4.03k, ocr 4.03l, ocr 4.03m
 find: determinant det 2x2 3x3 area scale factor volume scale factor orientation reversed singular ad-bc determinent
 find: find the area of the image, find the values of k for which the matrix is singular, minors expand along a row
 

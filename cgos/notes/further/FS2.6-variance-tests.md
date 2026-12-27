@@ -39,4 +39,4 @@ Lower point: 1 ÷ (upper point with the two numbers swapped).
 
 ## Go on
 [Work one out](solve:Further: Variance, F Test)
-[Two means](note:FS2.7)
+[Two means](note:FS2 5.4)

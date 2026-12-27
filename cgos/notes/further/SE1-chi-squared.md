@@ -70,5 +70,5 @@ Look for the **largest** (O − E)²/E. Here Town A, car and walk, 5 each: "in T
 ## Go on
 [Work one out](solve:Further: Association, χ² Test)
 @ edexcel ocr mei
-[Goodness of fit](note:FS1.6)
+[Goodness of fit](note:FS1 6.1b)
 @ all

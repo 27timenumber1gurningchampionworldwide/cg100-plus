@@ -2,6 +2,7 @@ ref: aqa DA3, edexcel D1 1.4, ocr 7.02l
 boards: aqa edexcel ocr
 group: Discrete: Graphs, edexcel D1: Algorithms and Graphs
 option: Discrete, edexcel D1
+find: ocr 7.02o
 find: planar graph Euler's formula v - e + f = 2 faces regions Kuratowski's theorem K5 K3,3 subdivision not planar aqa DA4 ocr 7.02m 7.02n
 find: show that the graph is planar by redrawing it, use Kuratowski's theorem to show that the graph is not planar
 

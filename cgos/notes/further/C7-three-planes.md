@@ -1,5 +1,6 @@
 ref: aqa C7, edexcel 3.7, ocr 4.03r, mei Pv5
 group: Matrices
+find: ocr 4.03s, ocr 4.03t
 find: simultaneous equations three unknowns three planes sheaf prism parallel consistent inconsistent unique solution no solutions infinitely many solutions
 find: aqa C8 interpret geometrically, how are the planes arranged, find the value of k for which the equations have no unique solution
 

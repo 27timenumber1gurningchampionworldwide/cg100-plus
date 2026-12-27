@@ -54,5 +54,4 @@ Hyperbola's asymptotes: y = ±(b/a)x.
 
 ## Go on
 [Work one out](solve:Further: Conic from its Focus)
-[Tangents, normals, loci](note:FP1.7)
-[Moving conics](note:D16)
+[Tangents, normals, loci](note:FP1 4.3)

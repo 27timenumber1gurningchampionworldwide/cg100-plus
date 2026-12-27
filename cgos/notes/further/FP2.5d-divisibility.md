@@ -51,4 +51,4 @@ N = 10a + b (b the last digit). Find k with 10k ≡ 1 (mod p). Then p divides N 
 
 ## Go on
 [Work one out](solve:Further: Divisibility, Digits)
-[Congruences](note:FP2.5b)
+[Congruences](note:FP2 5.3)

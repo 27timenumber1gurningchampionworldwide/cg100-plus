@@ -1,5 +1,6 @@
 ref: aqa B7, edexcel 2.7, ocr 4.02o, mei Pj11
 group: Complex Numbers
+find: ocr 4.02p
 find: locus loci argand diagram circle perpendicular bisector half line region shade |z-a|=r |z-a|=|z-b| arg(z-a)=theta
 find: sketch the locus, shade the region, greatest value of arg z, least value of |z|, maximum minimum modulus
 
@@ -80,6 +81,6 @@ Put z = x + iy. |z − 3 − 4i| = 2 becomes (x − 3)² + (y − 4)² = 4.
 
 ## Go on
 [Draw one](solve:Further: Argand Diagram, Loci)
-@ edexcel mei
-[Loci with a ratio](note:FP2.4)
+@ edexcel
+[Loci with a ratio](note:FP2 4.1)
 @ all

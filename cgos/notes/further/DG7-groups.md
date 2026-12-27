@@ -1,6 +1,7 @@
 ref: aqa DG7, edexcel FP2 1.2, ocr 8.03c, mei Xa2
 group: Discrete: Groups, edexcel Groups, ocr Groups, mei Groups
 option: Discrete, edexcel FP2, ocr Additional Pure, mei Y436
+find: ocr 8.03d, ocr 8.03h
 find: group axioms closure associativity identity inverses abelian finite infinite order period of an element cyclic symmetries of a regular polygon dihedral aqa DG8 DG9 ocr 8.03e 8.03g mei Xa3 Xa4 edexcel FP2 1.3
 find: show that the set forms a group under, state the conditions necessary to form a group, find the order of G, explain why it is not a group
 

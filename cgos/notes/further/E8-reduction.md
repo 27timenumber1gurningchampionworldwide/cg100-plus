@@ -1,4 +1,5 @@
-ref: aqa E8, edexcel FP2 2.1, ocr 8.06aboards: aqa edexcel ocr
+ref: aqa E8, edexcel FP2 2.1, ocr 8.06a
+boards: aqa edexcel ocr
 option: edexcel FP2, ocr Additional Pure
 group: Further Calculus
 find: reduction formula reduction formulae I_n in terms of I_(n-1) I_(n-2) integration by parts recurrence

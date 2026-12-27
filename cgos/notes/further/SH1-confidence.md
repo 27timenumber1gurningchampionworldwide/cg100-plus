@@ -55,4 +55,6 @@ For a large sample the sample mean is about normal whatever the population is (c
 
 ## Go on
 [Work one out](solve:Further: Confidence Interval)
+@ aqa edexcel mei
 [t test](note:SG1)
+@ all

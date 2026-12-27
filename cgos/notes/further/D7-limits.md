@@ -1,4 +1,5 @@
-ref: aqa D7, edexcel FP1 2.4boards: aqa edexcel
+ref: aqa D7, edexcel FP1 2.4
+boards: aqa edexcel
 option: edexcel FP1
 group: Further Algebra and Functions
 find: limit limits l'hopital's rule l'Hospital hopital lhopital indeterminate form 0/0 tends to zero maclaurin limit

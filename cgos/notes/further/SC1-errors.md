@@ -62,6 +62,30 @@ text 60 104 "red: Type II" red
 text 300 104 "blue: Type I" blue c
 ```
 
+@ edexcel
+## Power function
+find: size of a test, power function, compare two tests edexcel FS1 8.2
+
+**Size** = P(Type I). **Power function** = P(rejecting H₀) as a function of the true parameter.
+H₀: p = 0.3, reject when X ≤ 1, X ~ B(10, p):
+1. Power = (1 − p)¹⁰ + 10p(1 − p)⁹ = **(1 − p)⁹(1 + 9p)**
+2. Size: p = 0.3 gives **0.149**
+3. True p = 0.1: power **0.736**
+```fig 100
+view 30 6 250 86 0 0.52 0 1.12
+axes "p" "power"
+tick x 0.1 "0.1"
+tick x 0.3 "0.3"
+plot (1-x)^9*(1+9*x) 0 0.5 blue thick
+line 0.3 0 0.3 0.149 red dash
+line 0.1 0 0.1 0.736 green dash
+view
+text 262 34 "size 0.149" red l
+text 262 54 "power 0.736" green l
+```
+Two tests of the same size: take the one with the greater power for the values that matter.
+@ all
+
 ## Make the test better
 find: how to increase the power, reduce type II error
 

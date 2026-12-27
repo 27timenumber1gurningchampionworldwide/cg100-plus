@@ -1,5 +1,6 @@
 ref: aqa B9, edexcel 2.9, ocr 4.02d, mei Pj14
 group: Complex Numbers
+find: ocr 4.02n
 find: exponential form re^i theta euler's formula e^i pi = -1 euler relation cos theta sin theta in terms of e exponential
 find: write in the form r e^(i theta), express in exponential form, show that cos theta = half e^i theta + e^-i theta
 

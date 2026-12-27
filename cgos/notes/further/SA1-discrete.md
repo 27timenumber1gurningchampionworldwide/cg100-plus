@@ -44,5 +44,7 @@ E(5X²) = 5 × 3.7 = 18.5. Var(6/X) = 36 × (E(1/X²) − (E(1/X))²).
 
 ## Go on
 [Work one out](solve:Further: Discrete X: E, Var)
+@ aqa ocr mei
 [Uniform](note:SA6)
+@ all
 [Sum of two](note:SD8)

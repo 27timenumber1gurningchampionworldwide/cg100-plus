@@ -35,4 +35,6 @@ Write them as aX + b. 5, 10, …, 50 is 5X with n = 10: mean 5 × 5.5 = 27.5, va
 
 ## Go on
 [Work one out](solve:Further: Uniform Distribution)
+@ aqa ocr
 [Continuous uniform](note:SD7)
+@ all

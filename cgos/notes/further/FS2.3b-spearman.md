@@ -71,4 +71,4 @@ Give each the **mean** of the places: two in places 3 and 4 get 3.5 each. Then w
 
 ## Go on
 [Work one out](solve:Further: Spearman's Rank Test)
-[Correlation](note:FS2.3)
+[Correlation](note:FS2 3.1)

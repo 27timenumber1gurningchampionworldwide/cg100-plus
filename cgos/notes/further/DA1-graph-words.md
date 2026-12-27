@@ -1,6 +1,7 @@
 ref: aqa DA1, edexcel D1 1.3, ocr 7.02a, mei AN1
 group: Discrete: Graphs, edexcel D1: Algorithms and Graphs, mei Modelling with Algorithms: Networks
 option: Discrete, edexcel D1, mei Modelling
+find: ocr 7.02b, ocr 7.02k, ocr 7.02p, ocr 7.02r
 find: graph theory language vertex edge degree trail cycle path walk connected subgraph subdivision loop multiple edge simple graph tree handshaking aqa DA6 ocr 7.02c vertices arcs nodes
 find: explain what is meant by, state the definition of a tree, explain why it is impossible to draw a graph with
 
@@ -67,5 +68,7 @@ A tree with n vertices has **n − 1** edges. Take one away: not connected. Add 
 
 ## Go on
 [Check a graph](form:Properties of a Graph)
+@ aqa edexcel ocr
 [Eulerian?](note:DA2)
+@ all
 [Families of graphs](note:DA5)

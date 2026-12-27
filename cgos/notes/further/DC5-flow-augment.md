@@ -76,4 +76,6 @@ They change the network to one source, one sink. They do **not** make the larges
 ## Go on
 [Largest flow](form:Maximum Flow)
 [Cuts](note:DC1)
+@ aqa edexcel
 [Lower limits](note:DC6)
+@ all

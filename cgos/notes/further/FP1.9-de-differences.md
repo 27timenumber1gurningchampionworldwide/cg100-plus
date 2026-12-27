@@ -1,4 +1,4 @@
-ref: edexcel FP1 6.1
+ref: edexcel FP1 6.1b
 boards: edexcel
 group: FP1: Differential Equations, Numerical
 option: edexcel FP1

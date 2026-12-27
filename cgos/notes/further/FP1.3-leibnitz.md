@@ -39,4 +39,4 @@ find: differentiate the equation n times, recurrence between derivatives, maclau
 
 ## Go on
 [Work one out](solve:Further: Leibnitz's Theorem)
-[Series for equations](note:FP1.4)
+[Series for equations](note:FP1 3.1)

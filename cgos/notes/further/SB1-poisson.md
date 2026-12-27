@@ -1,6 +1,7 @@
 ref: aqa SB1, edexcel FS1 2.1, ocr 5.02i, mei SR11
 group: Statistics: Poisson Distribution, edexcel FS1: Poisson, Binomial
 option: Statistics, edexcel FS1
+find: ocr 5.02l, ocr 5.02m, ocr 5.02n
 find: poisson distribution Po(lambda) mean equals variance conditions independent random constant rate sum of independent poisson aqa SB2 SB3 SB4 ocr 5.02j 5.02k poison
 find: state two conditions for a Poisson distribution to be a suitable model, find the probability that at least
 
@@ -58,5 +59,9 @@ B(n, p) with n large and p small is about **Po(np)**.
 
 ## Go on
 [Work one out](solve:Further: Poisson Distribution)
+@ aqa edexcel
 [Test a mean](note:SB5)
+@ all
+@ aqa ocr
 [Time between events](note:SF1)
+@ all

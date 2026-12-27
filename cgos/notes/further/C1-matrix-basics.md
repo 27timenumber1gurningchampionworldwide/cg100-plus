@@ -1,5 +1,6 @@
 ref: aqa C1, edexcel 3.1, ocr 4.03b, mei Pm1
 group: Matrices
+find: ocr 4.03a, ocr 4.03c
 find: add subtract multiply matrices conformable order of a matrix scalar identity matrix zero matrix not commutative matrixes AB BA
 find: aqa C2 work out AB, find the value of k such that, which products exist
 
