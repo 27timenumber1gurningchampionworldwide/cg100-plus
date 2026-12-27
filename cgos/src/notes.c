@@ -195,8 +195,11 @@ bool notes_asks(char const *w)
 {
     static char const words[] = " what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare "
         "define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they "
-        "happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will ";
+        "happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will "
+        "a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each "
+        "also very more most only same other such any all both ";
     char t[36];
+    if(w[0] && !w[1]) return true;          /* (a letter: P value, a point C) */
     snprintf(t, sizeof t, " %s ", w);
     return strstr(words, t) != NULL;
 }
@@ -235,7 +238,7 @@ static int word_in(nindex_t const *x, char const *w, int l, int stem, uint8_t *o
     uint32_t const a = be32(L), b = be32(L + 4);
     if(b > (uint32_t)x->len[P_WORDS] || a > b) return 0;
     int have = 0;
-    for(int slips = 0; slips < 2 && !have; slips++) {           /* (a slip only when no word is right) */
+    for(int slips = 0; slips < 1 + (stem > 0) && !have; slips++) {           /* (a slip only when no word is right; stem 0: never) */
         uint8_t const *p = V + a, *const e = V + b;
         char t[34];
         while(p + 2 < e) {
@@ -308,16 +311,31 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
     }
     /* (a question's little words come last: they count for a topic that has them, COMPLETE the square, but none needs them) */
     int use[NW], nu = 0, must = 0;
-    for(int pass = 0; pass < 2; pass++) { for(int j = 0; j < nw && j < NW; j++) if(notes_asks(w[j]) == pass) use[nu++] = j; if(!pass) must = nu; }
-    if(!must) must = nu;
-    uint8_t *v = nu ? part_malloc((size_t)(nu * x->ns)) : NULL;
+    if(nw > NW) nw = NW;
+    uint8_t *v = nw ? part_malloc((size_t)(nw * x->ns)) : NULL;
     if(!v) return 0;
+    memset(v, 0, (size_t)x->ns);
+    bool little[NW];
+    char pair[32];                          /* P VALUE: the index has PVALUE for it, too (tools/notes.py, tokens) */
+    int first = -1;
+    for(int j = 0; j < nw; j++) {
+        little[j] = notes_asks(w[j]);
+        if(first >= 0 || w[j][1] || *w[j] == 'a' || j + 1 >= nw || strlen(w[j + 1]) > 30) continue;
+        pair[0] = *w[j];
+        strcpy(pair + 1, w[j + 1]);
+        int const l = (int)strlen(pair);
+        if(l > 3 && word_in(x, pair, l, 0, v)) { first = j; little[j] = false; }
+    }
+    for(int pass = 0; pass < 2; pass++) { for(int j = 0; j < nw; j++) if(little[j] == pass) use[nu++] = j; if(!pass) must = nu; }
+    if(!must) must = nu;
     memset(v, 0, (size_t)(nu * x->ns));
     int idf[NW], all = 0;
     for(int j = 0; j < nu; j++) {
-        int const l = (int)strlen(w[use[j]]), have = word_in(x, w[use[j]], l, stem[use[j]], v + j * x->ns);
+        char const *const wj = use[j] == first ? pair : w[use[j]];
+        int const l = (int)strlen(wj), have = word_in(x, wj, l, wj == pair ? 0 : stem[use[j]], v + j * x->ns);
         idf[j] = 2;                         /* a word that is in few sections says more */
         for(int k = x->ns; j < must && k > (have ? have : 1); k >>= 1) idf[j]++;
+        if(!have && notes_asks(wj)) idf[j] = 0;          /* (SHOW THAT: no index has THAT, tools/notes.py STOP) */
         if(j < must) all += idf[j];
     }
     uint32_t const mine = my_boards(s);

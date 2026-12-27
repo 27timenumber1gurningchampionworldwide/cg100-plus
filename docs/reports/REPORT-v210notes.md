@@ -21,12 +21,13 @@ Pictures: `docs/shots/v210notes/` (light, Amber, Femboy Dark, OLED; the same nin
 | The check | `cgos/tools/notes.py check`: characters the calculator hasn't got, maths it can't read, what is wider than the page (without Full Screen too), links that lead nowhere, text outside a drawing. It makes a picture of every screen | each kind of mistake, one at a time |
 | The files | `notes.py build`: one a subject, packed. 1.1 to 1.6 KB a topic with its index | sums, damaged and cut files: a message, never a stop |
 | The lists | "Notes" first in a subject, the groups and topics in the board's own order; only the board that is chosen | two boards, two orders, a topic of one board |
-| The search | HOME's, the subject's and the notes' own: any words of the question, other forms of them, slips, numbers of the specification. It opens the note at the section that has them | 38 phrases from questions with the notes of three subjects: 36 have the right topic first or second |
+| The search | HOME's, the subject's and the notes' own: any words of the question, other forms of them, slips, numbers of the specification. It opens the note at the section that has them | 38 phrases from questions with the notes of three subjects: 35 have the right topic first or second |
 | The way back | A form that a note links to has TOOLS > Topic Notes; a link opens a form or a question type, BACK is the note where it was | `v210notestest` 5 and 6 |
 
 ## Mended on the way
 - **Outlines beside their fills** when Full Screen is off: 6 pixels to the right. The simulator's runs all had it on. The emulator showed it; the check now looks at both widths.
 - **A table's first column** was measured in thin letters and drawn in bold: a wrapped row was too low and ran into the next.
+- **A stray line** from the page's corner, when a corner of a drawing lay exactly on the edge of what is drawn (`lines.c`, so a graph's line could have it too).
 - **x²/2!** was drawn as x²/2, then "!". This was in My files too: `!` now belongs to what stands before it.
 - A formula was the search's line for a note that begins with one. It takes the first line of words.
 
@@ -36,8 +37,13 @@ Pictures: `docs/shots/v210notes/` (light, Amber, Femboy Dark, OLED; the same nin
   there, a page with a drawing in 64 to 83. A real calculator is slower.
 
 ## Tests
-- `v210notestest` (94): the only suite that runs when only notes change. `v210notesemutest` (8): the same pages in the emulator, times.
+- `v210notestest` (106): the only suite that runs when only notes change. `v210notesemutest` (8): the same pages in the emulator, times.
 - `latetest` 2362 -> 2472: the notes and every other part take each other's place in memory. `partstest`, `noparttest`, `sizetest`, `costtest`, `v200selftest` at baseline.
+- Three checks of other suites changed, because CG100+ has one part more:
+  - `v101tlbtest` had 2048 pages as the most a table of the giac build can hold; the parts' addresses end higher now (0xD00 pages).
+  - `v200selftestemu` on OS 02.00: all parts and CGNOTES.CGP fill its 4.7 MB of storage, and Calculate can't save its history. It now installs what an installer would, without the
+    parts that are listed nowhere yet. **All parts of 2.1 together may not fit on an OS 02.00 calculator with files of its own.**
+  - `v103perftest`, Memory, second page: NEWMS ms, was 81.5: its list of files has one more. With CGNOTES.CGP away it is as before.
 - 300 random walks of 60 keys through the notes with the address and undefined-behaviour sanitizers: no fault.
 - **Not run on a real calculator.** `run.sh --touched` is run last, on the commit that has this report.
 
@@ -54,4 +60,5 @@ Pictures: `docs/shots/v210notes/` (light, Amber, Femboy Dark, OLED; the same nin
 
 ## Notes from the inbox that were followed
 The change of plan (format first, one topic, no maps), the format in `docs/NOTES.md` for outside writers, the short answer first, a notes-only change runs one suite; the requests of the three writing
-jobs: code lines, bars, matrices, given and learn, wide formulas, links with signs in their names, `|` in text and cells, a stray dashed line, integrals in the manual. Refused: a small raised θ (no such letter).
+jobs: code lines, bars, matrices, given and learn, wide formulas, links with signs in their names, `|` in text and cells, a stray dashed line, integrals in the manual, "p value", "ln", "show that" and "fully justify" in the search, z*, a colon in a definition's line, a warning for
+a matrix under a fraction's line, for a raised capital and for a line of a drawing that is too long. Refused: a small raised θ (no such letter).

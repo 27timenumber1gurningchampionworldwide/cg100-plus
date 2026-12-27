@@ -18,7 +18,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 #define NSL 4                               /* numbers to change */
-#define NTOK 48
+#define NTOK 144                            /* (a curve of 64 points, with its colours) */
 #define NPTS 420
 #define NNODE 26
 #define NCOL 6
@@ -50,7 +50,7 @@ static void wrong(char const *what, char const *w)
 static char *tok[NTOK];
 static bool quoted[NTOK];
 static int ntok;
-static char scratch[520];
+static char scratch[1100];
 static void split(char const *p)
 {
     int k = 0;
@@ -67,6 +67,8 @@ static void split(char const *p)
         scratch[k++] = 0;
         if(k > (int)sizeof scratch - 3) break;
     }
+    while(*p == ' ') p++;
+    if(*p && *p != '\n' && **tok != '#') wrong("the line is too long: its end is not drawn. Two lines, or fewer points", p);
 }
 /* "120", "-3.5" by hand (most of them), the rest by Calculate's evaluator: letters A to Z, x, pi, sqrt( ... */
 static double number(char const *t)
@@ -231,6 +233,7 @@ static int places(int from, float *x, float *y, int max)
 {
     int n = 0;
     for(int i = from; i + 1 < ntok && n < max; i += 2) { x[n] = (float)nx(i); y[n++] = (float)ny(i + 1); }
+    if(n == max && from + 2 * n + 1 < ntok) wrong("only 64 points a line", tok[0]);
     return n;
 }
 
