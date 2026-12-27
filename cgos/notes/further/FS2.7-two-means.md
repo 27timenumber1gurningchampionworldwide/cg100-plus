@@ -39,7 +39,8 @@ Unknown variances, large samples: s² for σ². The central limit theorem makes 
 ## Pooled t
 find: pooled estimate of variance two sample t test
 
-$$s^2=((n_1-1)s_1^2+(n_2-1)s_2^2)/(n_1+n_2-2)$$ given
+The two samples together give one estimate **s²** of the variance:
+$$((n_1-1)s_1^2+(n_2-1)s_2^2)/(n_1+n_2-2)$$ given
 $$t=(bar(x)-bar(y))/(s*sqrt(1/n_1+1/n_2))$$ given
 ν = n₁ + n₂ − 2. Conditions: normal, independent, **equal variances** (test it with F).
 **Example:** n 8 and 10, means 24.5 and 22.1, s² 4.2 and 5.1
