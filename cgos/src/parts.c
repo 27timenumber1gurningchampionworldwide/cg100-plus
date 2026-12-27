@@ -126,7 +126,7 @@ char *part_texts(part_kept_t const *k, int *len)
 }
 extern part_t const part_list[];
 extern char const part_set[];           /* "CGSET:1a2b3c4d" */
-enum { PARTS_MAX = 32, PAGE = 4096, HEAD = 96, ROW = 32 };        /* (a bit each in users and missed; coldlink.py stops a build with more) */
+enum { PARTS_MAX = 64, PAGE = 4096, HEAD = 96, ROW = 32 };        /* (a bit each in users; coldlink.py stops a build with more) */
 enum { READ_PIECE = 64 * 1024 };      /* about 36 ms on the calculator */
 static struct { void *raw; uint32_t used; bool vars; } open_[PARTS_MAX];
 uint32_t parts_turn;
@@ -135,7 +135,7 @@ uint32_t parts_turn;
 static uint8_t part_failed[PARTS_MAX];
 static uint8_t part_seen[PARTS_MAX];        /* its file: 1 there, 2 not; 0 nobody asked yet */
 static uint8_t giac_seen;                   /* the same for giac's */
-static uint32_t missed;                     /* V200SELFTEST: those that were asked for and not there */
+static bool missed[PARTS_MAX];              /* V200SELFTEST: those that were asked for and not there */
 
 static int index_of(late_t const *p)
 {
@@ -160,7 +160,7 @@ static uint32_t sum(uint8_t const *p, int n)
 /* Is anything running in it, or in a part that calls it? The stubs count the calls (coldlink.py, stubs) */
 static bool busy(part_t const *q)
 {
-    for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) if((q->users >> i & 1) && part_list[i].pack->done[1]) return true;
+    for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) if((q->users[i >> 5] >> (i & 31) & 1) && part_list[i].pack->done[1]) return true;
     return false;
 }
 bool part_uses(late_t const *p, int more)
@@ -230,7 +230,7 @@ int parts_missed(char *t, int size)
     int n = 0, k = 0;
     t[0] = 0;
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++)
-        if(missed >> i & 1) { if(k < size) k += snprintf(t + k, (size_t)(size - k), "%s%s", n ? ", " : "", part_list[i].title); n++; }
+        if(missed[i]) { if(k < size) k += snprintf(t + k, (size_t)(size - k), "%s%s", n ? ", " : "", part_list[i].title); n++; }
     return n;
 }
 
@@ -306,7 +306,7 @@ int part_open_(late_t const *p, char const *name)
     if(!*p->done) {
         int why = open_part(i);
         part_failed[i] = why == PART_MEMORY ? 0 : (uint8_t)why;      /* (there may be memory the next time, and asking for it reads nothing) */
-        if(why == PART_MISSING) { part_seen[i] = 2; missed |= 1u << i; }
+        if(why == PART_MISSING) { part_seen[i] = 2; missed[i] = true; }
         if(why) return why;
     }
     open_[i].used = ++parts_turn;
@@ -375,7 +375,7 @@ bool part_there_(late_t const *p, char const *name)
     int i = index_of(p);
     if(i < 0 || *p->done) return true;
     if(!part_seen[i]) look();
-    if(part_seen[i] != 1) missed |= 1u << i;
+    if(part_seen[i] != 1) missed[i] = true;
     return part_seen[i] == 1;
 }
 /* most have no giac: "not there" is kept when a search opens (parts_look_again), or each one would ask the OS, which also takes a computer
@@ -430,7 +430,8 @@ bool part_there_(late_t const *p, char const *name) { (void)p; return why_not(na
 bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 {
     int why = part_open_(p, name);
-    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : "A-level Maths", why, behind);
+    static char const casio[] = "graph solid stat sheet data prob";         /* (CGCASIO.CGP's) */
+    if(why) can_not(strstr(casio, name) ? "Casio's apps" : name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : "A-level Maths", why, behind);
     return !why;
 }
 bool part_need(late_t const *p) { (void)p; return true; }

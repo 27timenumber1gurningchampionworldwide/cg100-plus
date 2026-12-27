@@ -3863,7 +3863,6 @@ static bool check_lines(void)
 }
 
 bool gt_draw_these(expr_t *const *e, int n, int type, int rel, double const *shape);     /* gt_func.c */
-void gt_close_brackets(expr_t *e);
 enum { GT_Y_ROW = 0, GT_EQ_ROW = 4 };           /* (gt.h's types; its names are Statistics' and Calculate's too) */
 static void fit_add(fits_t *f, int fit) { if(f->n < FITS_MAX) f->fit[f->n++] = (uint8_t)fit; }
 

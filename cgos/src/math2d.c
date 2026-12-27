@@ -2307,6 +2307,29 @@ bool m2_in_exp10(cursor_t const *c)
     return p && p->it[i].kind == IT_POW && i > 0 && p->it[i - 1].kind == IT_CHAR && p->it[i - 1].code == 0xE6F5;
 }
 
+/* V1APPS3 (measured, OS 02.20): an entered row has its open brackets closed at its end:
+   sin(x+cos(x becomes sin(x+cos(x)), cos(T becomes cos(T) */
+void gt_close_brackets(expr_t *e)
+{
+    if(!e) return;
+    int depth = 0;
+    for(int k = 0; k < e->n; k++) {
+        item_t const *it = &e->it[k];
+        if(it->a) gt_close_brackets(it->a);
+        if(it->b) gt_close_brackets(it->b);
+        if(it->c) gt_close_brackets(it->c);
+        if(it->d) gt_close_brackets(it->d);
+        if(it->kind != IT_CHAR) continue;
+        if(it->code == '(') depth++;
+        else if(it->code == ')') { if(depth) depth--; }
+        else if(it->code >= TOK_BASE || (it->code >= 0xD000 && it->code < 0xE000)) {
+            char const *t = m2_token_text(it->code);
+            if(t && *t && t[strlen(t) - 1] == '(') depth++;
+        }
+    }
+    cursor_t c = { e, e->n };
+    while(depth-- > 0) m2_insert_char(&c, ')');
+}
 /* V110AUDITGRAPH (measured, Graph&Table and Dyna Graph, OS 02.20): an entered row is kept with its ÷ as fractions and
    its ×10 numbers in brackets: 1÷x+1 is 1/x + 1, x÷2x is x/(2x), 1÷2×x is 1/2 × x, 1÷2÷x is (1/2)/x, 2×x÷3 is
    (2×x)/3, (x+1)÷(x-1) loses its brackets, x-÷2 is x-□/2, 2×10□3 is (2×10□3). The top is all of the term

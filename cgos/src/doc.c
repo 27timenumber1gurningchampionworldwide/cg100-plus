@@ -28,7 +28,7 @@
 #include <string.h>
 
 void db_status(char const *text);           /* database.c */
-bool eq_types_something(int k);             /* equation.c */
+bool eq_types_something(int k);             /* popup.c */
 
 #define BLUE    0x001f
 #define GREY    0x8410

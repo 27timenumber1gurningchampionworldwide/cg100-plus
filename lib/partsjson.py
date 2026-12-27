@@ -7,8 +7,8 @@ import hashlib, json, os, re, sys
 src, g3a, build, out = sys.argv[1:]
 def digest(f): b = open(f, 'rb').read(); return {'size': len(b), 'sha256': hashlib.sha256(b).hexdigest()}
 j = json.load(open(src))
-marks = re.findall(rb'CGSET:([0-9a-f]{8})', open(g3a, 'rb').read())
-if marks != [j['set'].encode()]: sys.exit('partsjson: %s has the marks %s, the parts %s' % (g3a, marks, j['set']))
+marks = set(re.findall(rb'CGSET:([0-9a-f]{8})', open(g3a, 'rb').read()))       # (a packed one may have it twice: cgos/tools/packcore.py)
+if marks != {j['set'].encode()}: sys.exit('partsjson: %s has the marks %s, the parts %s' % (g3a, marks, j['set']))
 # (those that are used in place: files with a mark of their own, which fit more than one build. Only what is there: they need a library that not
 # everybody who builds this has)
 for f, info in json.load(open('parts-info.json')).get('in_place', {}).items() if os.path.exists('parts-info.json') else ():

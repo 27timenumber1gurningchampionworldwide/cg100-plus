@@ -1299,7 +1299,7 @@ static int kind(void)
     return r;
 }
 
-bool eq_types_something(int k);         /* equation.c: a key that types */
+bool eq_types_something(int k);         /* popup.c: a key that types */
 static bool arrow(int k) { return k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT || k == K_PGUP || k == K_PGDOWN; }
 static bool moves(int k)
 {

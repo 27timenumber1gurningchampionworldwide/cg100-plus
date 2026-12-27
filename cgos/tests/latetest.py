@@ -25,11 +25,11 @@ def check(name, ok, info=''):
     passed += bool(ok)
     if not ok or VERB: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, info))
 
-LATE = dict(x.split('=') for x in re.search(r'\n  LATE (.*)', open('../CMakeLists.txt').read()).group(1).replace('${CGOS_PYPLUS}', 'pyplus=mpy129/*.obj').split())
+LATE = dict(x.split('=') for x in re.search(r'\n  LATE (.*)', open('../CMakeLists.txt').read()).group(1).replace('${CGOS_PYPLUS}', 'pyplus=mpy129/*.obj').split())       # (and mpy/py/formatfloat.c, below)
 SHARE = [n for x in re.search(r'\n  PARTS (.*)', open('../CMakeLists.txt').read()).group(1).split() for n in x.split('=')[1].split(',')]      # (the parts: src/parts.h)
 SRC = {n: sorted(f for q in p.split(',') for f in glob.glob('../' + q[:-4] + ('' if q.endswith('.c.obj') else '.c'))) for n, p in LATE.items()}
-SRC['python'] += glob.glob('../mpy/py/*.c')
-SRC['pyplus'] = sorted(glob.glob('../mpy129/*.c') + glob.glob('../mpy129/py/*.c') + glob.glob('../mpy129/extmod/*.c') + glob.glob('../mpy129/shared/*/*.c'))
+SRC['python'] += [f for f in glob.glob('../mpy/py/*.c') if not f.endswith('/formatfloat.c')]
+SRC['pyplus'] = sorted(glob.glob('../mpy129/*.c') + glob.glob('../mpy129/py/*.c') + glob.glob('../mpy129/extmod/*.c') + glob.glob('../mpy129/shared/*/*.c')) + ['../mpy/py/formatfloat.c']
 NUMPY = lambda f: '/numpy/' in f            # (V210NUMPY: compiled as 1.29's own files, sim/build.sh)
 objpath = lambda f: 'py129_numpy_' + os.path.basename(f) if NUMPY(f) else ('py129_' + f[len('../mpy129/'):].replace('/', '_')) if '/mpy129/' in f else ('py_' if '/mpy/' in f else '') + os.path.basename(f)
 READ = {('x_solve.c', 'xf_forms')}

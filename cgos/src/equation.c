@@ -104,11 +104,6 @@ int eq_put(int x, int y, osfont_t f, uint16_t c, char const *s)
     return os_text(FR_X + x, FR_Y + y, f, c, s) - FR_X;
 }
 
-void eq_title(char const *s)
-{
-    eq_put(0, 24, os_text_width(OSF_MATH, s) > FR_W ? OSF_LARGE : OSF_MATH, EQ_BLUE, s);
-}
-
 static void part(int x, int y, bopti_image_t const *img, int left, int top, int w, int h)
 {
     dsubimage(FR_X + x, FR_Y + y, img, left, top, w, h, DIMAGE_NONE);
@@ -132,21 +127,6 @@ void eq_tab_bar(int which)
 void eq_error(char const *l1, char const *l2, void (*behind)(void))
 {
     popup_message(l1, l2, behind);
-}
-
-bool eq_types_something(int k)
-{
-    switch(k) {
-    case K_UP: case K_DOWN: case K_LEFT: case K_RIGHT: case K_OK: case K_EXE: case K_BACK:
-    case K_HOME: case K_ON: case K_TOOLS: case K_SETTINGS: case K_CATALOG: case K_VARIABLE:
-    case K_PGUP: case K_PGDOWN: case K_PREVTAB: case K_NEXTTAB: case K_AC:
-    case K_DEL: case K_UNDO: case K_REDO: case K_SHIFT: case K_ALPHA:
-        return false;
-    case K_FORMAT:
-        return keypad_mod() == 2 /* MOD_ALPHA */;      /* V110KEYS (measured): Ans */
-    default:
-        return !keypad_types_none(k);
-    }
 }
 
 /* e in the maths font, its bottom on row 188 (a plain number's top row is

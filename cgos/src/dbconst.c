@@ -191,13 +191,6 @@ static void sym(int i, int y, bool lit)
     }
 }
 
-/* V110LEARN: shared with dblearn.c (database.h) */
-void db_title(char const *t)
-{
-    os_status(&img_sys_status);
-    eq_title(t);
-}
-
 static void lit_bar(int y)
 {
     drect(FR_X, FR_Y + y, FR_X + list_end(nrows > 7), FR_Y + y + 23, OS_BLACK);       /* V101FIX */
@@ -207,16 +200,6 @@ void db_lit_bar(int y)          /* V110LEARN: a row of a list without a scrollba
 {
     drect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23, OS_BLACK);
     theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23);
-}
-
-/* the chevron (measured: 10 rows from 7 down, 3 px strokes at x 366) */
-void db_chevron(int y, uint16_t fg)
-{
-    static uint8_t const cs[10] = { 0, 0, 1, 2, 3, 3, 2, 1, 0, 0 }, cl[10] = { 2, 3, 3, 3, 3, 3, 3, 3, 3, 2 };
-    for(int k = 0; k < 10; k++) {
-        int x = FR_X + at_right(366) + cs[k];
-        drect(x, FR_Y + y + 7 + k, x + cl[k] - 1, FR_Y + y + 7 + k, fg);
-    }
 }
 
 void db_badge_at(int x, int y)

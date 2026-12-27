@@ -141,7 +141,20 @@ a, b = run(find('UNITS')), run(find('UNITS'), UNITS)
 check('... nor in the search', any(x.startswith('Units') for x in a['t'][1:]) and not any(x.startswith('Units') for x in b['t'][1:]), j(a) + ' / ' + j(b))
 check('... sums are as with it', run('HOME 1 5 MUL 2 0 EXE', UNITS)['img'] == run('HOME 1 5 MUL 2 0 EXE')['img'])
 
-#--- none of them: the + off is Casio's OS as before; every app opens
+#--- Casio's apps (V210PACK): the installer puts their file beside the core; without it each says so, and what is the core's stays
+CASIO = 'graph,solid,stat,sheet,data,prob'
+HAS = dict(zip('2 3 4 5 6 7 8 9 XTT FRAC SQRT SIN'.split(), 'Equation Distribution Statistics Graph NumIneq Recursion Conics 3D Dynamic Spreadsheet Database ProbSim'.split()))
+for van in ({}, {'SIM_VANILLA': '1'}):
+    off = ', + off too' if van else ''
+    with ThreadPoolExecutor(8) as ex:
+        for (k, name), r, back, home in zip(HAS.items(), ex.map(lambda k: run('HOME ' + k, CASIO, **van), HAS), ex.map(lambda k: run('HOME %s BACK' % k, CASIO, **van), HAS), ex.map(lambda k: run('HOME %s HOME' % k, **van), HAS)):
+            check('%s without its file: said%s' % (name, off), r['rc'] == 0 and "Can't open Casio's apps" in r['t'] and "It isn't installed" in r['t'], j(r))
+            check('... and BACK is HOME again, on its cell', back['img'] == home['img'])
+        KEEP = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME POW', 'HOME SQUARE', 'HOME EXP', 'HOME COMMA', 'HOME COS', 'HOME TAN'] + ([] if van else ['HOME 0', 'HOME 0 OK', 'HOME CATALOG', 'HOME 1 5 EXE SHIFT FORMAT UP'])
+        for k, a, b in zip(KEEP, ex.map(lambda k: run(k, CASIO, **van), KEEP), ex.map(lambda k: run(k, **van), KEEP)):
+            check("%s: as with Casio's apps%s" % (k, off), a['rc'] == 0 and a['img'] == b['img'], j(a))
+
+#--- none of the others: the + off is Casio's OS as before; every app opens
 WALK = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME SQRT', 'HOME 2', 'HOME 5']
 with ThreadPoolExecutor(8) as ex:
     for k, a, b in zip(WALK, ex.map(lambda k: run(k, ALL, SIM_VANILLA='1'), WALK), ex.map(lambda k: run(k, SIM_VANILLA='1'), WALK)):

@@ -34,8 +34,16 @@
   },
   "CGPYTHON.CGP": {
    "title": "Python",
-   "about": "The Python app: Casio's MicroPython 1.9.4, and 1.29 with CG100+ extras on",
+   "about": "The Python app: MicroPython 1.29",
    "default": true,
+   "required": false,
+   "needs": []
+  },
+  "CGPY194.CGP": {
+   "title": "Python",
+   "about": "Casio's MicroPython 1.9.4, for the tests against Casio's OS: a calculator never has the + off",
+   "listed": false,
+   "default": false,
    "required": false,
    "needs": []
   },
@@ -128,6 +136,13 @@
     "mei",
     "all"
    ]
+  },
+  "CGCASIO.CGP": {
+   "title": "Casio's apps",
+   "about": "Graph & Table, Statistics, Distribution, Spreadsheet, Equation, 3D Graph, Conics, Recursion, Matrix, My files and Prob Sim",
+   "default": true,
+   "required": true,
+   "needs": []
   },
   "CGAPPS.CGP": {
    "title": "Geometry, Financial",

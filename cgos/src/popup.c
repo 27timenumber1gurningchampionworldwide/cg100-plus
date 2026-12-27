@@ -26,7 +26,7 @@
 #include "menuanim.h"
 #include "database.h"
 #include <stdlib.h>
-bool eq_types_something(int k);         /* equation.c: a key that types */
+#include "eqapp.h"
 bool keypad_type(cursor_t *c, int k);
 extern bool keypad_flat, keypad_line;   /* calc.c */
 
@@ -839,6 +839,41 @@ static void small_words(int y, bool lit, char const *s, int col, bool sb)
     for(int k = (int)strlen(l); k > 4 && os_text_width(OSF_MENU, l) > room; ) { while(k > 4 && l[k - 1] != ' ') k--; while(k > 4 && l[k - 1] == ' ') k--; strcpy(l + k, "..."); }
     os_text(x + col, y, OSF_MENU, c, l);
 }
+/* V210PACK: what menus and the key wait need of Equation's and Database's files, which are a part (CGCASIO.CGP) */
+void eq_title(char const *s)
+{
+    os_text(FR_X, FR_Y + 24, os_text_width(OSF_MATH, s) > FR_W ? OSF_LARGE : OSF_MATH, EQ_BLUE, s);
+}
+extern bopti_image_t img_sys_status;
+void db_title(char const *t)
+{
+    os_status(&img_sys_status);
+    eq_title(t);
+}
+/* the chevron (measured: 10 rows from 7 down, 3 px strokes at x 366) */
+void db_chevron(int y, uint16_t fg)
+{
+    static uint8_t const cs[10] = { 0, 0, 1, 2, 3, 3, 2, 1, 0, 0 }, cl[10] = { 2, 3, 3, 3, 3, 3, 3, 3, 3, 2 };
+    for(int k = 0; k < 10; k++) {
+        int x = FR_X + at_right(366) + cs[k];
+        drect(x, FR_Y + y + 7 + k, x + cl[k] - 1, FR_Y + y + 7 + k, fg);
+    }
+}
+bool eq_types_something(int k)
+{
+    switch(k) {
+    case K_UP: case K_DOWN: case K_LEFT: case K_RIGHT: case K_OK: case K_EXE: case K_BACK:
+    case K_HOME: case K_ON: case K_TOOLS: case K_SETTINGS: case K_CATALOG: case K_VARIABLE:
+    case K_PGUP: case K_PGDOWN: case K_PREVTAB: case K_NEXTTAB: case K_AC:
+    case K_DEL: case K_UNDO: case K_REDO: case K_SHIFT: case K_ALPHA:
+        return false;
+    case K_FORMAT:
+        return keypad_mod() == 2 /* MOD_ALPHA */;      /* V110KEYS (measured): Ans */
+    default:
+        return !keypad_types_none(k);
+    }
+}
+
 int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
 {
     bool const small = menu_small;

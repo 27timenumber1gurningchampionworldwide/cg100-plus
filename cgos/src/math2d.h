@@ -151,6 +151,7 @@ extern int m2_sel_a, m2_sel_b;
 expr_t *m2_copy_range(expr_t const *e, int a, int b);
 void m2_delete_range(expr_t *e, int a, int b);
 bool m2_opens(int code);                        /* "(", or a function's name with it: sin( */
+void gt_close_brackets(expr_t *e);              /* an entered row's open brackets closed at its end */
 void m2_as_stored(expr_t *e);                   /* V110AUDITGRAPH: a formula as Graph&Table keeps it once entered (a/b for a÷b) */
 bool m2_in_exp10(cursor_t const *c);            /* the cursor is in a ×10 number's exponent box (digits only) */
 
