@@ -545,6 +545,8 @@ c('EO', 'Titration Curve', STEEP + '; Volume added=1.00', lambda b: {'pH': (cpH(
 c('EO', 'Titration Curve', WK + '; Volume added=0.100', lambda b: {'pH': (cpH(.1, 25, .125, .1, 1.74e-5), '.2')})
 c('EO', 'Buffer', 'Ka=6.30e-3; Conc. of weak acid=0.100; Volume of acid=25.0; Conc. of alkali=0.100; Its volume=1.00', lambda b: {'pH': (cpH(.1, 25, .1, 1, 6.3e-3), '.2')})
 c('EO', 'Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', lambda b: {'Volume at equivalence': (2.5 / .102, 3, 'cm3')})
+c('EO', 'Titration Curve', 'Acid=Strong; Conc. of acid=0.100; Volume of acid=24.6; Base=Strong; Conc. of base=0.100; Indicator=6.0; to pH=7.6', lambda b: {'Volume at equivalence': (24.6, 3, 'cm3'), 'The indicator': 'suits'})
+arr('Rate constant k=3.000e-3 dm3 mol-1 s-1; AA=? dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', lambda b: {AN: (3e-3 * exp(84200 / b.R / 350), 4, 'dm3 mol-1 s-1')}, work=['x1010 dm3 mol-1 s-1'])
 c('O', 'Mean Titre', '', lambda b: {'Mean titre': ((24.25 + 24.30) / 2, '.2', 'cm3')}, table=T('24.35,0.10,24.25;,,24.30'), bad=T('24.35,0.10,24.90;,,24.30'))
 c('EO', WA, 'pH=3.40; Concentration=0.0500', lambda b: {'Ka': (10 ** -6.8 / .05, 3, MD)}, bad='pH=8.00; Concentration=0.0500')
 c('EO', WA, 'Ka=1.74e-5; Conc. before=0.400; Volume before=25.0; Total volume=250', lambda b: {'pH': (-log(math.sqrt(1.74e-5 * .04)), '.2')}, bad='Ka=1.74e-5; Conc. before=0.400; Volume before=250; Total volume=25.0')
@@ -564,6 +566,8 @@ CASES = [
 FAULTS = [
     ('Arrhenius Equation', 'Rate constant k=2.500e-3 dm3', "A has the unit of k; it is given in s-1"),
     ('Arrhenius Equation', 'Rate constant k=1.50e-2 dm6', "A has the unit of k; it is given in s-1"),
+    ('Arrhenius Equation', 'Rate constant k=3.000e-3 dm3', "the answer has the unit chosen for A, the last line of the working says s-1"),
+    ('Titration Curve', 'Acid=Strong; Conc. of acid=0.100; Volume of acid=24.6', "the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it"),
     ('Titration Curve', STEEP + '; Volume added=1.00', "pH 0.82, below the pH before any alkali (1.65): [H+] is not small beside [A-] (to refuse would be right too)"),
     ('Titration Curve', WK + '; Volume added=0.100', "pH 2.46, below the pH before any alkali (2.88): the same (to refuse would be right too)"),
     ('Buffer', 'Ka=6.30e-3; Conc. of weak acid=0.100', "pH 0.82, more acid than a strong acid of this concentration: the same (to refuse would be right too)"),

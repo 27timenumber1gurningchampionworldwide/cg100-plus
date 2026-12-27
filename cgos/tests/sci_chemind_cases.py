@@ -623,6 +623,14 @@ CASES = [
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', {'Volume at equivalence': '24.5 cm3'}, dict(board='Edexcel')),
  # FAULT: the volume is rounded to 25 cm3, by the 2 figures of Ka, which is not in it
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', {'Volume at equivalence': '24.5 cm3'}, dict(board='OCR')),
+ # FAULT: the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it
+ ('Titration Curve', 'Acid=Strong; Conc. of acid=0.100; Volume of acid=24.6; Base=Strong; Conc. of base=0.100; Indicator=6.0; to pH=7.6', {'Volume at equivalence': '24.6 cm3', 'The indicator': 'suits'}, dict(board='Edexcel')),
+ # FAULT: the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it
+ ('Titration Curve', 'Acid=Strong; Conc. of acid=0.100; Volume of acid=24.6; Base=Strong; Conc. of base=0.100; Indicator=6.0; to pH=7.6', {'Volume at equivalence': '24.6 cm3', 'The indicator': 'suits'}, dict(board='OCR')),
+ # FAULT: the answer has the unit chosen for A, the last line of the working says s-1
+ ('Arrhenius Equation', 'Rate constant k=3.000e-3 dm3 mol-1 s-1; Constant A=? dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', {'Constant A': '1.121x1010 dm3 mol-1 s-1'}, dict(work=['x1010 dm3 mol-1 s-1'], board='Edexcel')),
+ # FAULT: the answer has the unit chosen for A, the last line of the working says s-1
+ ('Arrhenius Equation', 'Rate constant k=3.000e-3 dm3 mol-1 s-1; Pre-exp. A=? dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', {'Pre-exp. A': '1.106x1010 dm3 mol-1 s-1'}, dict(work=['x1010 dm3 mol-1 s-1'], board='OCR')),
  # FAULT: bad: the readings say 24.25, the titre typed 24.90; the readings are left out and nothing is said
  ('Mean Titre', '', {'Mean titre': '24.28 cm3'}, dict(table=[['24.35', '0.10', '24.25'], ['', '', '24.30']], bad=[['24.35', '0.10', '24.90'], ['', '', '24.30']], board='OCR')),
  # FAULT: bad: an acid's solution can't have pH 8
