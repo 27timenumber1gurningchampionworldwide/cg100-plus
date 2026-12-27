@@ -36,8 +36,8 @@ line -1.4 0.4 4.4 4.267 red thick
 dot -1 5 3
 dot 3 -1 3
 dot 1 2 3 red
-text -0.7 5.2 "A"
-text 3.3 -0.9 "B"
+text -1.9 5 "A"
+text 3.5 -1 "B"
 text 1.2 1.2 "M"
 view
 text 190 22 "Midpoint of AB: M(1, 2)"
