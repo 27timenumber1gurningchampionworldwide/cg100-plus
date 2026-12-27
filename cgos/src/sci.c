@@ -2523,8 +2523,8 @@ static bool find_here(void)
     return home;
 }
 /* V210NOTES: the subject's notes, the first row of its list while they are there; and the topic a form belongs to, in its TOOLS */
-static bool open_notes(void *s) { return notes_run(*(int *)s); }
-static bool open_topic(void *h) { note_hit_t const *const n = h; return notes_open(n->src - NS_TOPIC, n->id, n->line); }
+static bool open_notes(void *s) { return sci_notes_run(*(int *)s); }
+static bool open_topic(void *h) { note_hit_t const *const n = h; return sci_notes_open(n->src - NS_TOPIC, n->id, n->line); }
 static bool topic_here(note_hit_t *h) { return over_this(open_topic, h); }
 static char const *group_row(int i, bool list) { return i ? group_name(i - 1, list) : "Notes"; }
 bool sci_run(sci_subject_t const *which)

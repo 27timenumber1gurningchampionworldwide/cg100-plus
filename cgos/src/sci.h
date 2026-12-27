@@ -256,5 +256,7 @@ part_kept_t const *sci_forms_of(int s);
 int sci_subject_of(sci_subject_t const *s); /* its row in sci_subj; NSUBJ: none */
 int sci_first_id(int s);                    /* the number of its first form; of NSUBJ: how many there are */
 bool sci_there(int s);                      /* it can be opened: its part and the engine's are installed */
-bool sci_practise(int id);                  /* Practise on form id; true: HOME */
+bool sci_practise(int id);                  /* Practise on form id; true: HOME. It and the next two: other parts, called by way of the core */
+bool sci_notes_run(int subject);
+bool sci_notes_open(int subject, int topic, int section);
 #endif
