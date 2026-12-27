@@ -33,12 +33,13 @@ names the file. Everybody gets it because it is smaller than what the core lost.
 
 - The same keys in the simulators of `main` and of this branch: 3,424 runs, 85,977 keys (every form, solved cases, menus over them, searches, Practise, French and Italian, two themes, + off,
   random keys). No picture and no drawn text differs.
+- Every suite as far as it goes without CASIO's OS, on GitHub's PC: 265 suites, 143,838 checks passed, `main` 143,811. No suite has fewer than on `main`; the 27 more are new checks.
 - `latetest` closes and opens the engine between the screens of all other parts; new there: a search leaves it closed. `noparttest`, `v200subjtest`: CG100+ without the file.
 - **Not run:** `partstest` has the new file's cases (missing, damaged, cut off, of another build), but needs the emulator, as `latecodetest` does. The time to open the first form is not measured.
 
-**`latetest` itself had three mistakes that this brought out.** It took for a kept pointer what lies in small blocks that were freed (the line that mends it is `sci-boards`' own), and on a Mac
-also what is in Rosetta's memory: `main` fails there for that. It also wanted each subject itself to push Solve a Question out; now the engine often does that first, and either counts. A
-pointer planted on purpose is still found.
+**`latetest` itself had four mistakes that this brought out.** It took for a kept pointer what lies in small blocks that were freed (the line that mends it is `sci-boards`' own), and on a Mac
+also what is in Rosetta's memory: `main` fails there for that. It also wanted each subject itself to push Solve a Question out; now the engine often does that first, and either counts. And
+on some processors it never closed the engine, for it took what its own fault handler leaves on the stack for a call in progress. A pointer planted on purpose is still found.
 
 ## For the merge of sci-boards
 
