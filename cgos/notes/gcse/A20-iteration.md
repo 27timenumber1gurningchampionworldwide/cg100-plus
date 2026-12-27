@@ -12,7 +12,7 @@ Put a value in, use the answer as the next value.
 | x₂ | 2.5713 |
 | x₃ | 2.4817 |
 | x₄ | 2.4622 |
-On the calculator: type 3 =, then the formula with **Ans** for xₙ, and press = again and again.
+On the calculator: 3 and EXE, then the formula with **Ans** for xₙ, and EXE again and again.
 + Write each value with at least 4 decimals.
 ! Starting again from x₁ each time.
 
