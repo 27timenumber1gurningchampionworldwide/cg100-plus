@@ -811,6 +811,7 @@ static void mod_patch(uint16_t *buf, bool get)
 bool os_mod_own;                /* V1APPS: the screen draws its own (File Name) */
 /* V110GEOM: ALPHA is a command there (Geometry's Select Figure): no ALPHA indicator after it */
 void os_alpha_off(void) { alpha_on = alpha_lock_key = false; }
+static bool alpha_last;                    /* V210KEYS: ALPHA was the last key, there too; not its lock */
 int os_key_last = -1;           /* V110SEARCH: os.h */
 bool os_from_search;                       /* V110SEARCH: an app opened by HOME's search (home.c home_open_app) */
 static void mod_indicator(void)
@@ -878,11 +879,15 @@ void os_wait_begin(void)
 #define HOME_TRIES 40
 static int home_due;
 static bool home_nest;
+static bool leave_due;          /* V210KEYS (os.h) */
+bool os_leave_take(void) { bool const b = leave_due; leave_due = false; return b; }
+void os_leave_drop(void) { leave_due = false; }
 int os_home_forced(void)
 {
     if(!home_due || (os_cur_app < 0 && !home_nest)) return -1;
-    if(++home_due > HOME_TRIES) { home_due = 0; return -1; }
-    return K_HOME;
+    if(++home_due > HOME_TRIES) { home_due = 0; leave_due = false; return -1; }
+    /* V210KEYS: Casio's Catalog, Variable and dialogs don't take HOME (as on the OS): on the way out BACK closes them */
+    return leave_due && home_due > 6 && home_due % 3 == 0 ? K_BACK : K_HOME;
 }
 void os_home_clear(void) { home_due = 0; work_left(); }
 /* a screen HOME opens over itself (Solve a Question, the search): HOME there comes back to HOME too */
@@ -968,6 +973,10 @@ int os_key_filter(int k)
     repeat_as_pressed(k);
     line_live = m2_line_live || (line_live && shift_on);
     if(!os_extras && shift_on && k == K_HOME) { shift_on = false; os_shift_unused = true; return K_SHIFT; }
+    if(k == K_HOME) {           /* V210KEYS: (ALPHA's lock is for typing: not that) */
+        leave_due = os_extras && (set_v[SI_OUTKEY] == 1 ? shift_on : set_v[SI_OUTKEY] == 2 && alpha_last);
+        if(leave_due) { shift_on = alpha_on = alpha_last = shift_held = false; keypad_mod_clear(); }
+    }
     if(k == K_HOME && (os_cur_app >= 0 || home_nest)) home_due = 1;      /* V110DAILY */
     /* V110DAILY: SHIFT 0 on an answer an app offers (calc.c clip_offer): SHIFT is held back from the app
        (its indicator shown) until the next key; 0 then opens Clipboard > Copy, anything else (SHIFT again too)
@@ -1033,6 +1042,7 @@ int os_key_filter(int k)
     if(k == K_SHIFT || k == K_ALPHA) mod_before = keypad_mod();
     alpha_lock_key = k == K_ALPHA && shift_on;
     alpha_on = k == K_ALPHA ? (alpha_lock_key || !alpha_on) : false;
+    alpha_last = alpha_on && !alpha_lock_key;
     shift_on = k == K_SHIFT ? !shift_on : false;
     cg_clock_work();            /* CLK1: a key starts work: Fast raises the clock (lib/clock.c) */
     os_key_last = k;            /* V110SEARCH */

@@ -146,8 +146,8 @@ jobs = {
     'gone': session('gone', 'del=CGOS.g3a', CASIO) + w('EXE', 1500) + 'panel=%s ' % P('gone-9'),
     'parts': session('parts', put(CSOTHER, 'CGCS.CGP'), CASIO) + HOMEKEYS + cs('parts'),
     'own-same': session('own-same', '') + 'EXE wait=1500 panel=%s ' % P('own-same-9'),
-    # what runs is another build than the file: a letter of its name. (Set twice: a poke needs the page mapped, and where the name lies moves with every build)
-    'own-new': session('own-new', '', 'poke=%s:58 ' % ID).replace('wait=500 ', 'poke=%s:58 wait=500 ' % ID, 1),
+    # (at its place in RAM: its page may not have been used yet, and is in no TLB then; the loader puts the file's code under the 64 KB before 8C7F0000)
+    'own-new': session('own-new', '', 'poke=%x:58 ' % (((0x8C7F0000 - (os.path.getsize(G3A) - 0x7000)) & ~0xFFFF) + int(ID, 16) - 0x300000)),              # (what runs is another build than the file: a letter of its name)
     'time': 'load=%s wait=500 ' % S + w(LINK) + 'cable=1 wait=700 EXE wait=5000 who=%s who=%s cable=0 wait=4000' % (usbemu.symbol(ELF, '_file_pages'), usbemu.symbol(ELF, '_os_status')),
     'casio': 'load=%s wait=500 os=%s' % (E.base(), P('casio')),
 }
@@ -166,7 +166,6 @@ check('own-same: "Complete!" as ever', box(pic('own-same-after')) and (pic('own-
 at = {a: [float(x) for x in re.findall(r'^who 0*%s ([\d.]+)' % usbemu.symbol(ELF, a).lstrip('0'), out['time'], re.M)] for a in ('_file_pages', '_os_status')}
 look = min(at['_os_status'], default=1e9) - min(at['_file_pages'], default=0)
 check('the look at the file takes under 250 ms (154 on 27 Dec), after a page that is up for a second', 0 < look < 250, look)
-if out['own-new'].count('poke %s: TLB miss' % ID) > 1: print('own-new: its name could not be changed, so the checks below fail')
 for k in ('new', 'coreonly', 'own-new'):
     check(k + ': the build in the storage runs', ids(k) == (MINE if k == 'own-new' else OTHER), ids(k))
     shots = [pic(f[:-4]) for f in seq(k)]
