@@ -69,7 +69,7 @@ for name, body, says in (
     t = wrong(body)
     check('3. ' + name, says in t, t or 'nothing found')
 check('3. nothing wrong', not wrong('All is well. $a=F/m$'), wrong('All is well. $a=F/m$'))
-for good in ('[[1,2],[3,4]][[x],[y]]', 'det([[a,b],[c,d]])=ad-bc', 'bar(A·B)=bar(A)+bar(B)', 'ẍ=-ω^2x', 'x\u0304=5', 'u_(n+1)=2u_n', 'P(A|B)', "f'(x)", 'lim(h→0,f(h))', 'vec(r)=vec(a)', '(4-2cos(θ))/(5-4cos(θ))', '(1, 2)', 'A⊕B'):
+for good in ('[[1,2],[3,4]][[x],[y]]', 'det([[a,b],[c,d]])=ad-bc', 'bar(A·B)=bar(A)+bar(B)', 'ẍ=-ω^2x', 'x\u0304=5', 'u_(n+1)=2u_n', 'P(A|B)', "f'(x)", 'lim(h→0,f(h))', 'vec(r)=vec(a)', '$ẍ+4x=0$', '(4-2cos(θ))/(5-4cos(θ))', '(1, 2)', 'A⊕B'):
     t = wrong('$%s$' % good)
     check('3. maths ' + good, not t, t)
 check('3. words with bars', not wrong('|x| = 2\n|z − a| = r'))
@@ -87,6 +87,7 @@ def keys(body, k):
     return r.stdout, r.stderr.decode('utf-8', 'replace')
 STEPS = 'Words\n```fig 60\nline 5 5 9 9\nstep 2\ncircle 50 30 9\nstep 3\nbox 80 9 20 20\n```\n[Go](form:SHM)\n## One\n' + 'text\n' * 30 + '## Two\nend\n' + 'more\n' * 30
 a, b, c, d = [keys(STEPS, k)[0] for k in ('DOWN', 'DOWN RIGHT', 'DOWN RIGHT RIGHT', 'DOWN RIGHT RIGHT LEFT')]
+check('4. x^2/2! is over 2!', keys('$x^2/2!*y+n!/(r!(n-r)!)$', 'UP')[0] == keys('$(x^2)/(2!)*y+(n!)/(r!(n-r)!)$', 'UP')[0] != keys('$x^2/2*y$', 'UP')[0])
 check('4. steps by keys', a != b != c and b == d)
 check('4. a link', 'LEFT form:SHM' in keys(STEPS, 'DOWN DOWN EXE')[1], keys(STEPS, 'DOWN DOWN EXE')[1])
 check('4. contents', keys(STEPS, 'TOOLS EXE 2')[0] == keys(STEPS, 'TOOLS EXE DOWN EXE')[0] != keys(STEPS, 'TOOLS EXE 1')[0])
