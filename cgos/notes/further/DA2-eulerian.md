@@ -1,7 +1,7 @@
-ref: aqa DA2, ocr 7.02g
-boards: aqa ocr
-group: Discrete: Graphs
-option: Discrete
+ref: aqa DA2, edexcel D1 1.3b, ocr 7.02g
+boards: aqa edexcel ocr
+group: Discrete: Graphs, edexcel D1: Algorithms and Graphs
+option: Discrete, edexcel D1
 find: Eulerian semi-Eulerian Hamiltonian cycle Euler trail circuit traversable odd vertices even degree Ore's theorem ocr 7.02h 7.02i
 find: explain why the graph is Eulerian, is the graph semi-Eulerian, find a Hamiltonian cycle
 

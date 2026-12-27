@@ -1,7 +1,7 @@
-ref: aqa DA7, ocr 7.02j
-boards: aqa ocr
-group: Discrete: Graphs
-option: Discrete
+ref: aqa DA7, edexcel D1 1.3d, ocr 7.02j
+boards: aqa edexcel ocr
+group: Discrete: Graphs, edexcel D1: Algorithms and Graphs
+option: Discrete, edexcel D1
 find: isomorphic graphs isomorphism same graph drawn differently correspondence between vertices isomorfic
 find: explain why the graphs are not isomorphic, show that the two graphs are isomorphic
 

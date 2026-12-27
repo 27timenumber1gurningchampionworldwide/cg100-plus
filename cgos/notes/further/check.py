@@ -392,5 +392,20 @@ ok('Mv6', near(slope(20, 30, 40)[0], 3.03), near(slope(20, 30, 40)[1], 23.9, d=.
 qa = (9.8 * 900 / 1250); dd = (900 - 4 * qa * (qa + 10)) ** .5
 ok('Mv3', near(qa, 7.056), near((30 - dd) / 2 / qa, .676), near((30 + dd) / 2 / qa, 3.576), near(math.degrees(math.atan((30 - dd) / 2 / qa)), 34.1, d=.05), near(math.degrees(math.atan((30 + dd) / 2 / qa)), 74.4, d=.05), near(145 ** .5, 12.04))
 ok('I7 string', near(49 / .5, 98), near((98 * (.0625 - .01)) ** .5, 2.27), near(98 * (.0525) / 19.6, .263))
+# algorithms
+ok('D1.1', .2 * 50 ** 2 == 500, near(.2 * (1000 * 3) / (100 * 2), 3), 12 + 48 + 96 == 156 == 13 * 12)
+ok('D1.2b', sum((5, 8, 3, 7, 4, 6, 2, 5)) == 40)
+from itertools import permutations
+HC = [[11, 9, 12, 5], [10, 7, 9, 8], [13, 8, 5, 11], [10, 14, 7, 6]]
+ok('D2.2', min((sum(HC[i][p[i]] for i in range(4)), p) for p in permutations(range(4))) == (27, (3, 1, 2, 0)))
+tcs = [7, 4, 6, 5, 8, 9, 6, 5, 3]
+def tcost(a, b, c_, d):  # AX, AY, BX, BY free, whole tens and fives enough: vertices are multiples of 5
+    q = [a, b, 20 - a - b, c_, d, 30 - c_ - d, 25 - a - c_, 35 - b - d, 0]; q[8] = 25 - q[6] - q[7]
+    return sum(u * v for u, v in zip(q, tcs)) if min(q) >= 0 and q[2] + q[5] + q[8] == 15 else 1e9
+ok('D2.1', min(tcost(a, b, c_, d) for a in range(0, 21, 5) for b in range(0, 21, 5) for c_ in range(0, 31, 5) for d in range(0, 31, 5)) == 340, 20 * 7 + 25 + 200 + 50 + 45 == 460)
+P_, Q_, RR = [0, 4, 6, 7], [0, 3, 7, 9], [0, 5, 6, 10]
+ok('D2.4', max(P_[a] + Q_[b] + RR[3 - a - b] for a in range(4) for b in range(4 - a)) == 12 == Q_[2] + RR[1] == P_[1] + Q_[1] + RR[1])
+ok('D2.7', near(.6 * 80 - .4 * 30, 36), near(60 ** .5, 7.75), near(.6 * 110 ** .5, 6.29))
+ways = {'SAT': 3 + 7, 'SABT': 3 + 1 + 4, 'SBT': 9}; ok('AL6', min(ways.values()) == 8 == ways['SABT'], max(ways.values()) == 10 == ways['SAT'], 3 + 4 == 7)
 #NEXT
 print('%d facts, all right' % done)

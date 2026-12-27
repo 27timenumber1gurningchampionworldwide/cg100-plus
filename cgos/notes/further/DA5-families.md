@@ -1,7 +1,6 @@
-ref: aqa DA5, ocr 7.02d
-boards: aqa ocr
-group: Discrete: Graphs
-option: Discrete
+ref: aqa DA5, edexcel D1 1.3c, ocr 7.02d, mei AN2
+group: Discrete: Graphs, edexcel D1: Algorithms and Graphs, mei Modelling with Algorithms: Networks
+option: Discrete, edexcel D1, mei Modelling
 find: complete graph Kn bipartite graph Km,n adjacency matrix complement of a graph number of edges ocr 7.02e 7.02f 7.02q
 find: find the number of edges in K_n, draw the complement of the graph, write down the adjacency matrix
 
@@ -62,12 +61,14 @@ Row i, column j: how many edges join i and j. A loop counts **2** in an undirect
 + Symmetric for an undirected graph. Row total = degree.
 + 0s down the diagonal: no loops. Only 0s and 1s as well: simple.
 
+@ aqa ocr
 ## Complement
 find: complement of a graph
 
 The same vertices; joined exactly when they are **not** joined in G.
 > edges of G + edges of the complement = ½n(n − 1)
 A vertex with degree d has degree n − 1 − d in the complement.
+@ all
 
 ## Go on
 [Count them](form:Kn, Trees, Degrees)

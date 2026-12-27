@@ -1,7 +1,6 @@
-ref: aqa DA1, ocr 7.02a
-boards: aqa ocr
-group: Discrete: Graphs
-option: Discrete
+ref: aqa DA1, edexcel D1 1.3, ocr 7.02a, mei AN1
+group: Discrete: Graphs, edexcel D1: Algorithms and Graphs, mei Modelling with Algorithms: Networks
+option: Discrete, edexcel D1, mei Modelling
 find: graph theory language vertex edge degree trail cycle path walk connected subgraph subdivision loop multiple edge simple graph tree handshaking aqa DA6 ocr 7.02c vertices arcs nodes
 find: explain what is meant by, state the definition of a tree, explain why it is impossible to draw a graph with
 
@@ -40,6 +39,17 @@ Simple graph :: no loops and no multiple edges
 Subgraph :: some of the vertices and edges of a graph
 Subdivision :: new vertices of degree 2 put **on** edges
 Tree :: connected, with no cycles
+@ edexcel ocr mei
+Network :: a graph with a number (weight) on each edge
+Digraph :: every edge has a direction: an arrow
+@ edexcel ocr
+Tour :: a walk that visits every vertex and comes back
+@ ocr
+Indegree, outdegree :: how many arrows arrive, how many leave. All indegrees add up to all outdegrees: the number of arcs
+Simply connected :: simple and connected
+@ mei
+Node, arc :: other words for vertex, edge. The **order** of a node is its degree
+@ all
 
 ## Degrees
 find: sum of the degrees, handshaking lemma, number of odd vertices is even
