@@ -66,7 +66,7 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 18 0 3
-latetest 2362 0 248
+latetest 2664 0 352
 lettertest 3264 542 233 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -277,7 +277,7 @@ v210casemutest 0 0 0 image
 v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
-v210doctest 87 0 7
+v210doctest 87 0 6
 v210notesemutest 0 0 0 image
 v210notestest 118 0 6
 vartest 122 31 31 image
