@@ -127,5 +127,35 @@ ok('G1', simplify((6/(1 + cos(t)) - (6 - 6*cos(t)/(1 + cos(t))))) == 0, expand((
 ok('G2', simplify(diff((1 + cos(t))*sin(t), t) - cos(t) - cos(2*t)) == 0, cos(pi/3) + cos(2*pi/3) == 0, 1 + cos(pi/3) == Rational(3, 2))
 ok('G3', integrate((1 + cos(t))**2, (t, 0, pi)) == 3*pi/2, integrate(cos(2*t)**2, (t, -pi/4, pi/4))/2 == pi/8, same(integrate((1 + cos(t))**2, (t, 0, pi/3)) + integrate(9*cos(t)**2, (t, pi/3, pi/2)), 5*pi/4),
    same(integrate(9*cos(t)**2 - (1 + cos(t))**2, (t, -pi/3, pi/3))/2, pi), same(diff(3*t/2 + 2*sin(t) + sin(2*t)/4, t), (1 + cos(t))**2))
+# H
+def rx(e): return simplify(e.rewrite(exp))
+ok('H1', rx(sinh(ln(3))) == Rational(4, 3), rx(cosh(ln(3))) == Rational(5, 3), rx(tanh(x) - (exp(2*x) - 1)/(exp(2*x) + 1)) == 0)
+ok('H2', rx(diff(sinh(2*x)/4 - x/2, x) - sinh(x)**2) == 0, rx(diff(ln(cosh(x)), x) - tanh(x)) == 0, rx(diff(sech(x), x) + sech(x)*tanh(x)) == 0, rx(diff(coth(x), x) + csch(x)**2) == 0, rx(diff(csch(x), x) + csch(x)*coth(x)) == 0,
+   rx(exp(x)*sinh(x) - (exp(2*x) - 1)/2) == 0, rx(diff(x*sinh(x) - cosh(x), x) - x*cosh(x)) == 0, rx(diff(x*sinh(x)**2, x) - sinh(x)**2 - 2*x*sinh(x)*cosh(x)) == 0)
+ok('H3', near(asinh(Rational(3, 4)), ln(2), 1e-12), near(acosh(Rational(5, 3)), ln(3), 1e-12), near(atanh(Rational(1, 2)), ln(3)/2, 1e-12))
+ok('H5', near(integrate(1/sqrt(x**2 + 9), (x, 0, 4)), ln(3), 1e-9), simplify(diff(asinh((x+2)/3), x)**2 - 1/(x**2+4*x+13)) == 0, near(diff(acosh(2*x)/2, x).subs(x, 2), 1/sqrt(15), 1e-9),
+   simplify(diff(x*sqrt(x**2+1)/2 + asinh(x)/2, x) - sqrt(x**2+1)) == 0, simplify(diff(sqrt(x**2+9) + 5*asinh(x/3), x) - (x+5)/sqrt(x**2+9)).subs(x, 2).evalf() < 1e-12)
+hy = lambda q: cosh(2*q) - 3*sinh(q) - 3
+ok('H6', abs(hy(ln(2 + sqrt(5))).evalf()) < 1e-12, abs(hy(ln((sqrt(5) - 1)/2)).evalf()) < 1e-12, all(rx((5*cosh(x) - 3*sinh(x)).subs(x, q)) == 5 for q in (0, ln(4))), rx(coth(x)**2 - 1 - csch(x)**2) == 0, rx(1 - tanh(x)**2 - sech(x)**2) == 0)
+# I
+ok('I1', *[simplify(x*diff(q, x) + 2*q - x**2) == 0 and q.subs(x, 1) == 1 for q in (x**2/4 + 3/(4*x**2),)])
+def solves(q, al, be, rhs): return simplify(expand(diff(q, x, 2) + al*diff(q, x) + be*q - rhs)) == 0
+ok('I2', solves(a*exp(x) + b*exp(2*x), -3, 2, 0), solves((a + b*x)*exp(-3*x), 6, 9, 0), solves(exp(-2*x)*(a*cos(3*x) + b*sin(3*x)), 4, 13, 0), solves(a*cos(3*x) + b*sin(3*x), 0, 9, 0))
+q = exp(x) + exp(2*x) + 2*exp(3*x)
+ok('I5', solves(q, -3, 2, 4*exp(3*x)), q.subs(x, 0) == 4, diff(q, x).subs(x, 0) == 9, solves(-x*exp(x), -3, 2, exp(x)), solves(x*sin(2*x)/4, 0, 4, cos(2*x)), solves(2*x, 3, 0, 6))
+q = (5*(100 + t)**3 - 5000000)/(100 + t)**2
+ok('I3', simplify(diff(q, t) - 15 + 2*q/(100 + t)) == 0, q.subs(t, 0) == 0)
+ok('I7', near(2*sqrt(.25 - .09), .8, 1e-9), near(pi/12, .262, .002), near(sin(2*pi/12)/2, .25, 1e-9))
+q = exp(-t)*(3*cos(3*t) + sin(3*t))
+ok('I8', simplify(diff(q, t, 2) + 2*diff(q, t) + 10*q) == 0, q.subs(t, 0) == 3, diff(q, t).subs(t, 0) == 0, 8**2 == 4*2*8)
+X_, Y_ = 3*exp(3*t) + exp(-t), 3*exp(3*t) - exp(-t)
+ok('I9', simplify(diff(X_, t) - X_ - 2*Y_) == 0, simplify(diff(Y_, t) - 2*X_ - Y_) == 0, X_.subs(t, 0) == 4, Y_.subs(t, 0) == 2)
+g_ = lambda q: exp(Rational(q)**2).evalf(20)
+Q4 = Rational(1, 4)
+simp = g_(0) + g_(1) + 4*(g_(Q4) + g_(3*Q4)) + 2*g_(2*Q4)
+mid = [g_(Q4*(i + Rational(1, 2))) for i in range(4)]
+ok('J1', abs(simp - 17.56453) < 6e-6, '%.4g' % (simp/12) == '1.464', '%.4g' % (sum(mid)/4) == '1.449', all(abs(p - q) < 6e-7 for p, q in zip(mid, (1.015748, 1.150993, 1.477904, 2.150338))), all(abs(g_(p) - q) < 6e-7 for p, q in ((Q4, 1.064494), (2*Q4, 1.284025), (3*Q4, 1.755055))))
+q = 2*exp(x) - x - 1
+ok('J2', simplify(diff(q, x) - x - q) == 0, q.subs(x, 0) == 1, '%.4f' % q.subs(x, Rational(1, 5)).evalf() == '1.2428', near(1.4 + .4*(.4 + 1.4), 2.12, 1e-9))
 #NEXT
 print('%d facts, all right' % done)
