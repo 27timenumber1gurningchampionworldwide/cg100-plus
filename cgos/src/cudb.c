@@ -1486,6 +1486,7 @@ static void own_dump(void)
             atom_t const *a = &atoms[vrows[r].a0 + i];
             if(a->font == F_MATH && a->w > VIEW_W - 12 - indent_of(vrows[r].kind)) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, VIEW_W - 12 - indent_of(vrows[r].kind), a->at);
         }
+        m2_look = true;
         m2_blank = 0;
         for(int i = 0; i < natoms; i++) if(atoms[i].font == F_MATH) { m2_draw(maths[atoms[i].math], 0, 60, NULL); blank_sign(atoms[i].at); }
         exit(0);
@@ -2645,6 +2646,7 @@ static void math_tree(expr_t const *e)
 int cudb_math_cli(void)
 {
     char in[600];
+    m2_look = true;
     while(fgets(in, sizeof in, stdin)) {
         expr_t *e = cudb_math(in, (int)strcspn(in, "\n"));
         if(!e) { puts("?"); continue; }

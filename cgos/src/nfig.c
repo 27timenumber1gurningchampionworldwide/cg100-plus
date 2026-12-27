@@ -914,9 +914,15 @@ void nfig_put(nfig_t *f, nfig_state_t const *from)
 int nfig_check(nfig_t *f, char const *where)
 {
     bad = 0;
+#ifdef M2_HOST
+    m2_look = true;
+#endif
     bad_at = where;
     for(int i = 0; i < f->steps; i++) { f->step = (uint8_t)i; nfig_draw(f, FR_X + 6, FR_Y + 23, false); }
     f->step = 0;
     bad_at = NULL;
+#ifdef M2_HOST
+    m2_look = false;
+#endif
     return bad;
 }

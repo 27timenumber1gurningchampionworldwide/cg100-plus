@@ -70,8 +70,9 @@ in the Chemistry notes. It shows all its columns, with broken words, and is bett
 ## Tests
 
 - `v210notestest` has 39 new checks, for all three items: 157, before 118. Its line in `baseline.txt` and `public.txt` went up; GitHub can run all 157.
-- 17 more suites on search, notes, reading pages, forms, tour and speed were run and are at their baselines. `run.sh --touched` is run on the finished commit, after this report was
-  written, so its result isn't here.
+- 17 more suites on search, notes, reading pages, forms, tour and speed were run and are at their baselines. `run.sh --touched` first failed one check
+  each in `opt1test` (looking for signs without a picture cost 0.4 % on typing, in the simulator only; now it looks only while a note is checked) and `v200langtest` (the new messages
+  of `notes.py check` were not in `lang/same.txt`). Both are mended. It is run again on the finished commit, after this report was written, so that result isn't here.
 - All four calculator builds pass. CGOS.g3a is 2,046,712 bytes; the limit is 2,097,152.
 
 ## Also found, not changed

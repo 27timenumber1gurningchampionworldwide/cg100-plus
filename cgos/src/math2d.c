@@ -294,6 +294,7 @@ static int code_width(uint16_t code, int small)
 }
 
 #ifdef M2_HOST
+bool m2_look;
 uint16_t m2_blank;                      /* V210NSEARCH: the last sign that its font has no picture for (tools/notes.py) */
 static void is_blank(uint8_t const *g, int n, uint16_t code) { while(n--) if(*g++) return; if(code != ' ') m2_blank = code; }
 #endif
@@ -326,7 +327,7 @@ static void glyph1(int x, int y, uint16_t code, int small)
     if(!small) {
         uint8_t const *g = rom_at(0x8049b184u + 72 * cell);
 #ifdef M2_HOST
-        is_blank(g, 72, code);
+        if(m2_look) is_blank(g, 72, code);
 #endif
         for(int r = 0; r < 24; r++, g += 3) {
             uint32_t b = (g[0] << 16) | (g[1] << 8) | g[2];
@@ -363,7 +364,7 @@ static void glyph1(int x, int y, uint16_t code, int small)
         else if(code > 0xD8) { ink = saved; return; }
         uint8_t const *g = rom_at(0x804ae804u + 36 * code);
 #ifdef M2_HOST
-        is_blank(g, 36, was);
+        if(m2_look) is_blank(g, 36, was);
 #endif
         for(int r = 0; r < 18; r++, g += 2) {
             unsigned b = (g[0] << 8) | g[1];

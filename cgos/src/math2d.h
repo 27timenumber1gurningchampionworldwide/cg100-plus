@@ -80,6 +80,7 @@ void m2_insert_expr(cursor_t *c, expr_t const *src);
 void m2_insert_sqrt(cursor_t *c);
 void m2_insert_pow(cursor_t *c, char const *exp);         /* exp NULL: empty */
 #ifdef M2_HOST
+extern bool m2_look;                    /* (true: signs are looked at; not for every key, SIM_COST counts it) */
 extern uint16_t m2_blank;               /* V210NSEARCH: a sign that was drawn without a picture for it; the simulator's */
 #endif
 void m2_insert_note(cursor_t *c, int nd, expr_t const *a);        /* an IT_NOTE; the cursor goes behind it */
