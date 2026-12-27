@@ -69,7 +69,9 @@ def calls(x):
             if d: break                                                 # (the delay slot of the end has been read)
             last = 1 if gone or h == 0xA or o == 0x000B or o == 0x002B or o & 0xF0FF in (0x402B, 0x0023) else 0  # bra, rts, rte, jmp, braf
             a += 2
-    return [c for c in found if c[0] not in table]
+    # (nor is half of a function's address, in a table whose loads weren't come by: what is behind a switch is not followed)
+    whole = lambda a: struct.unpack_from('>I', f, off + (a & ~3) - base)[0]
+    return [c for c in found if c[0] not in table and whole(c[0]) not in known]
 
 for x in sorted(where):
     n, wrong, at = [0, 0], [], sorted(starts[x])
