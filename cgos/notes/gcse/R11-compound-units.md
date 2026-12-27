@@ -1,7 +1,7 @@
 ref: R11
 group: R: Ratio and proportion
 find: speed distance time density mass volume pressure force area average speed population density rate of pay compound measures units
-find: work out the average speed for the whole journey, work out the mass, density of the mixture, pressure in N/m2, how long does it take
+find: work out the average speed for the whole journey, work out the mass, density of the mixture, pressure in N/m2, how long does it take, density of a cylinder
 
 # Speed, Density, Pressure
 
