@@ -19996,7 +19996,6 @@ change in y for each 1 of x	verandering van y per 1 van x
 changed	veranderd
 changed (%s)	veranderd (%s)
 changes state	verandert van fase
-changes temperature	verandert van temperatuur
 channels	kanalen
 charge	lading
 charges it in time	laadt op in tijd
@@ -22573,6 +22572,7 @@ w: a third vector, for u.(v×w),\nvolumes and u×(v×w)	w: een derde vector, voo
 w: the question's other number\n(empty: none)	w: het andere getal in de vraag\n(leeg: geen)
 w=0: the only root is 0	w=0: de enige wortel is 0
 waiting time	wachttijd
+warms or cools	warmer of kouder
 water formed	gevormd water
 wavelength	golflengte
 waves	golven
