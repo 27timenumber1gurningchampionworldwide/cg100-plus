@@ -11,6 +11,8 @@
    (db_os.c): nothing of Casio's is in CG100+. */
 #include "os.h"
 #include "osfont.h"
+#include "slide.h"
+#include <stdio.h>
 #include "theme.h"
 #include "menuanim.h"
 #include "db_assets.h"
@@ -143,26 +145,19 @@ void db_blit_rect(int id, int x, int y, int sx, int sy, int w, int h)
 }
 
 /* the status bar (System's), with text in white after the battery */
-void db_status(char const *text)
+void db_status_more(char const *title, char const *more)
 {
+    char t[200];
+    bool const two = more && *more;
+    int const x = FR_X + 39, y = FR_Y + 3, room = at_right(380) - 39;
     os_status(&img_sys_status);
-    if(text && text[0]) {
-        /* cut to the bar */
-        char t[80];
-        int n = text[0] == LANG_MARK && text[1] == LANG_MARK ? 2 : 0, w = 0;     /* V200LANG: LANG_RAW: a file's own title */
-        while(text[n] && n < (int)sizeof t - 1) {
-            int k = cudb_char_len(text + n);
-            char one[3] = { text[n], k > 1 ? text[n + 1] : 0, 0 };
-            int cw = os_text_width(OSF_MENU, one);
-            if(40 + w + cw > at_right(380)) break;
-            w += cw;
-            n += k;
-        }
-        memcpy(t, text, n);
-        t[n] = 0;
-        os_text(FR_X + 39, FR_Y + 3, OSF_MENU, OS_WHITE, t);
-    }
+    snprintf(t, sizeof t, two ? "%s  %s" : "%s", title, more);
+    if(!two || os_text_raw_width(OSF_MENU, t) <= room) { row_fit_raw(x, y, OSF_MENU, OS_WHITE, t, room, ROW_TITLE); return; }
+    int const w = os_text_raw_width(OSF_MENU, more);
+    row_fit_raw(x, y, OSF_MENU, OS_WHITE, title, room - w - 10, ROW_TITLE);
+    os_text_raw(x + room - w, y, OSF_MENU, OS_WHITE, more);
 }
+void db_status(char const *text) { db_status_more(text ? TR(text) : "", NULL); }
 
 //--- The menu ------------------------------------------------------------------------
 

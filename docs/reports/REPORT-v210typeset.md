@@ -2,18 +2,19 @@
 
 ## A better path
 
-**The core is nearly full, and the test-only build fills it first.** `tools/build-codemap-test.sh` makes a CG100+ about 7 KB larger than the normal one, under the same
-limit. With all of this job in the core it was 1,620 bytes too large, so what only a subject's note needs moved to the notes' part (`CGNOTES.CGP`): a new
-file, `cgos/src/notepage.c` (the note's keys and links, the page stops, the steps under each other), with `notepage.h` for what it shares with `cudb.c`.
+**Notes-only code belongs in the notes' part, and the test-only build fills the core first.** `tools/build-codemap-test.sh` makes a CG100+ 6 to 8 KB larger than the normal
+one, under the same limit. With all of this job in the core that build was 1,620 bytes too large, so what only a subject's note needs moved to `CGNOTES.CGP`: a
+new file, `cgos/src/notepage.c` (the note's keys and links, the page stops, the steps under each other), with `notepage.h` for what it shares with `cudb.c`.
+`main` has since taken the sciences' engine out of the core, so together there is room again:
 
-| | main | now | free |
-|---|---|---|---|
-| CGOS.g3a | 2,084,640 | 2,086,840 | 10,312 |
-| CGOS-cmtest.g3a | | 2,094,492 | 2,660 |
-| CGNOTES.CGP | 25,516 | 30,772 | no limit |
+| | with today's main | free of 2,097,152 |
+|---|---|---|
+| CGOS.g3a | 2,038,264 | 58,888 |
+| CGOS-cmtest.g3a | 2,044,344 | 52,808 |
+| CGNOTES.CGP | 30,772 | (no limit) |
 
-For v210tex: its letters belong in `CGNOTES.CGP` too, or that build is over its limit again. The maths parser (about 8 KB) is the next thing that could go, but My files'
-sheets need it and that part is not offered by the installer yet, so it stayed in the core.
+For v210tex: its letters belong in `CGNOTES.CGP` too. The maths parser (about 8 KB) could go there once the installer offers that part; until then My files' sheets need it in
+the core.
 
 ## What was wrong, what changed, how it was checked
 
