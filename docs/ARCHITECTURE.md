@@ -149,9 +149,15 @@ opens nothing; the first equation opens the symbolic maths.
 
 ## When core and parts don't fit
 
-The core and its parts carry the same mark (8 hex digits, made from the code of all of them), and the core knows each part's length and sum. A file from another
-build, a damaged or a cut-off one is never run: “It's from another version of CG100+” or “A-level Maths is damaged / Repair it with Casio Unlocked”, and CG100+ goes on. This also covers a file that
+The core and its parts carry the same mark (8 hex digits, made from the code of all parts), and the core knows each part's length and sum. A file from another
+build, a damaged or a cut-off one is never run: “A-level Maths is from another version of CG100+”, with what helps, or “A-level Maths is damaged / Repair it with Casio Unlocked”, and CG100+ goes on. This also covers a file that
 is replaced, moved or deleted while CG100+ runs (a cable, the Memory app): what is open goes on, and what is opened next is checked.
+
+**The core itself replaced in a USB Flash session** (`core_look`, `cgos/src/usblink.c`): what runs is a copy in RAM and doesn't change. So after each session CG100+ looks at
+`CGOS.g3a` where it lies in flash: its size and the sum of all its bytes against its header (0.15 s in the emulator), then the mark and the build's name against its own.
+The same: nothing. Whole and another build: “CG100+ was updated. It starts again now.”, and out with code 3, at which the loader starts the file anew without Casio's HOME; nothing
+is written after the session. The name is compared too, as the mark is the parts' and a build may differ in the core only. Cut off, damaged or gone: it stays in the
+one that runs and says so. Files that come over CG100+'s own link need none of this: every upload ends in a restart (`put_end`, lib/remote.c).
 
 An update copies the parts first and the core last. Cable out in between: the old core still starts and says that the new parts are of another version.
 By hand: copy all the files, in any order. The file format is in `lib/coldlink.py` (`write_parts`); the installer reads `parts.json`, which the build writes.

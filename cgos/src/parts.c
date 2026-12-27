@@ -29,10 +29,11 @@ bool part_told;
 static __attribute__((unused)) void can_not(char const *title, int why, void (*behind)(void))
 {
     void popup_message(char const *l1, char const *l2, void (*behind)(void));
-    static char t[48];
+    static char t[72];
     if(part_told && !FIO_ON) return;
-    snprintf(t, sizeof t, why == PART_DAMAGED ? "%s is damaged" : "Can't open %s", title);
-    popup_message(t, why == PART_DAMAGED ? PART_REPAIR : part_why(why), behind);
+    snprintf(t, sizeof t, why == PART_DAMAGED ? "%s is damaged" : why == PART_OTHER ? "%s is from another version of CG100+" : "Can't open %s", title);
+    /* V210NEWCORE: a file that was replaced while CG100+ runs is right at its next start; one that isn't then is for the app */
+    popup_message(t, why == PART_DAMAGED ? PART_REPAIR : why == PART_OTHER ? PART_AGAIN : part_why(why), behind);
     part_told = !FIO_ON;             /* (whoever fills a form in gets the first words said: formio.h) */           /* (after it: the message waits for a key itself) */
 }
 

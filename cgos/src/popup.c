@@ -1361,12 +1361,12 @@ static char const *const *message_lines(char const *const *l)
 
 static bool message_long(char const *const *l)
 {
-    char t[6][64];
+    char t[7][64];
     int n = 0, wide = 0;
     for(int i = 0; i < 3; i++) if(l[i] && (lang_break(l[i]) || os_text_raw_width(OSF_MENU, l[i]) > MSG_W)) wide++;
     if(!wide) return false;
     for(int i = 0; i < 3; i++)
-        for(char const *s = l[i]; s && *s && n < 6; n++) {
+        for(char const *s = l[i]; s && *s && n < 7; n++) {
             char const *nl = lang_break(s);
             int len = nl ? (int)(nl - s) : (int)strlen(s);        /* (a break of its own: it was drawn as a P) */
             if(len > 63) len = 63;
@@ -1395,10 +1395,18 @@ static bool message_long(char const *const *l)
     for(int i = 0; i < n; i++) os_text_raw(OS_X + 72, y + 18 * i, OSF_MENU, OS_BLACK, t[i]);
     return true;
 }
+int popup_brief;
 static void message_wait(void)
 {
     popup_tip = false;
     dupdate();
+#ifndef M2_HOST                 /* (the simulator's waits for a key, so that it can be looked at) */
+    if(popup_brief) {           /* (no key wait: that would save, and turn off) */
+        for(int t = popup_brief; t > 0 && !key_any_down(); t -= 50) cg_sleep_ms(50);
+        popup_brief = 0;
+        return;
+    }
+#endif
     os_type_stop();
     os_message_wait();          /* V110AUDITMATHS: SHIFT and ALPHA leave it up (measured) */
     key_wait_release();
