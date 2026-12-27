@@ -119,10 +119,18 @@ static int tok_item(uint16_t code)
     return code >= CAT_TOK_FN ? code - CAT_TOK_FN : code - CAT_TOK_VALUE;
 }
 
+/* the names that are not in the catalog's part: CAS's words (V210CASUI) and the units (V210UNITS) */
+static bool core_token_text(uint16_t code, char *out, int size)
+{
+    if(code >= TOK_CAS) { char const *t = cas_token_name(code); snprintf(out, (size_t)size, t ? "%s(" : "", t); }
+    else if(code >= UNIT_TOK && code < UNIT_END) unit_text(code, out, size);
+    else return false;
+    return true;
+}
+
 void cat_token_text(uint16_t code, char *out, int size)
 {
-    if(code >= TOK_CAS) { char const *t = cas_token_name(code); snprintf(out, (size_t)size, t ? "%s(" : "", t); return; }        /* V210CASUI */
-    if(code >= UNIT_TOK && code < UNIT_END) { unit_text(code, out, size); return; }        /* V210UNITS */
+    if(core_token_text(code, out, size)) return;
     LATE(catalog);
     int i = tok_item(code), open, n = 0;
     out[0] = 0;
