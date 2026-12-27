@@ -71,8 +71,11 @@ CAS pages open as before: TOOLS, CAS Pages, or My files. The app's lines, letter
 
 - v210castest: 485 to 1077. The 93 that walked through the old screen were rewritten for the new one; new are the app line by line, its keys, and how each of the menus' rows and commands is drawn. The sums and their answers from SymPy are unchanged and all pass.
 - latetest is 2664 with the CAS app's trips. It had a check that could not pass with documents and CAS off: CAS is off by default and it never switched it on. It does now, and goes through the app too.
+- `sizes.txt` is updated: the core grew by 12 KB here (Calculate's CAS mode, the signs, the commands' names) and 17 KB with v210notes. What only CAS needs is in its part.
+- v200caretemutest: one frame of seven came a panel refresh (16 ms) later with the typing cursor on. The frames themselves take what they took on main, to 0.1 ms; which one falls just past a refresh
+  changes with where the linker puts things. The check leaves out one such frame, never two.
 - Three new texts, in all five languages. `groups.txt` knows the language files now (partstest, which packs them): a new text asked for every slow suite.
-- The core is 2,041,708 bytes (limit 2,097,152), about 13 KB of it from this job.
+- The core is 2,041,708 bytes (limit 2,097,152), about 12 KB of it from this job.
 
 - `run.sh --touched` on the merged tree is the last step of this job, after this report was committed; the commit it ran on is the branch's last.
 
