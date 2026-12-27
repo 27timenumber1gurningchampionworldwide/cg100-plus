@@ -63,6 +63,15 @@ find: 6 men take 4 days, how long would 8 take, pumps
 2. 24 ÷ 8 = **3 days**
 More people, **less** time. Assumption: all work at the same rate.
 
+## Two rules in one question
+find: y is proportional to x and x is inversely proportional to t, find a formula for y in terms of t
+Find **both** formulas, each with its own k, then put one into the other.
+> y ∝ x², y = 18 when x = 3. x is inversely proportional to t, x = 3 when t = 2.
+1. y = kx²: 18 = 9k, y = 2x²
+2. x = c/t: c = 6, x = 6/t
+3. y = 2 × (6/t)² = **72/t²**
+∝ means "is proportional to".
+
 ## Go on
 [Direct and Inverse](form:Direct and Inverse)
 [Workers and Time](form:Workers and Time)
