@@ -29,7 +29,7 @@ Vertical line: x = a (no gradient). Horizontal line: y = b (gradient 0).
 find: perpendicular bisector of AB, equidistant from two points
 
 ```fig 118
-view 20 10 170 104 -2 5 -2 6
+view 50 10 132.25 104 -2 5 -2 6
 axes "x" "y"
 line -1 5 3 -1 blue thick
 line -1.4 0.4 4.4 4.267 red thick

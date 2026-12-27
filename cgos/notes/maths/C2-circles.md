@@ -18,6 +18,9 @@ line 18 56 106 56
 poly 18 56 84 18 106 56 red
 line 77.6 21.7 81.3 28.1 87.7 24.4 red
 dot 62 56
+text 6 56 "A"
+text 111 56 "B"
+text 88 9 "C"
 text 62 114 "90° here" c
 circle 181 56 44 blue thick
 line 143 78 219 78 red thick
@@ -34,7 +37,7 @@ dot 300 56
 line 324.5 31.1 318.1 24.8 324.4 18.4
 text 300 114 "tangent" c
 ```
-1. The angle in a **semicircle** is 90°. So if angle C is 90°, AB is a **diameter**.
+1. The angle in a **semicircle** is 90°. And back: A, B, C on the circle and angle C = 90°, then AB is a **diameter**.
 2. The perpendicular from the centre to a **chord** cuts it in half.
 3. The **tangent** is perpendicular to the **radius** where it touches.
 
