@@ -28,7 +28,7 @@ text 196 84 "Near 0 all three are one line."
 ## Worked example
 find: show that approximately equal, simplify the fraction, neglect powers
 
-**θ is small. Show (1 − cos 4θ)/(θ sin 2θ) ≈ 4.**
+> θ is small. Show (1 − cos 4θ)/(θ sin 2θ) ≈ 4.
 1. cos 4θ ≈ 1 − (4θ)²/2 = 1 − 8θ²
 2. sin 2θ ≈ 2θ
 3. (1 − (1 − 8θ²))/(θ × 2θ) = 8θ²/2θ² = **4**

@@ -15,13 +15,13 @@ find: prove that, show that sin 2x / (1 + cos 2x) = tan x, cosec x - sin x, henc
 ## Two examples
 find: worked example, common denominator
 
-**cosec θ − sin θ ≡ cos θ cot θ**
+> cosec θ − sin θ ≡ cos θ cot θ
 1. = 1/sin θ − sin θ
 2. = (1 − sin²θ)/sin θ
 3. = cos²θ/sin θ
 4. = cos θ × cos θ/sin θ = **cos θ cot θ**
 
-**(1 − cos 2θ)/sin 2θ ≡ tan θ**
+> (1 − cos 2θ)/sin 2θ ≡ tan θ
 1. = (1 − (1 − 2 sin²θ))/(2 sin θ cos θ)
 2. = 2 sin²θ/(2 sin θ cos θ)
 3. = sin θ/cos θ = **tan θ**

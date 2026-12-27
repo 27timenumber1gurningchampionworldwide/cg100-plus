@@ -24,7 +24,7 @@ $$int(3x^2-2,1,3)$$
 ## Find the curve
 find: gradient function, passes through the point, find c
 
-**f'(x) = 6x² − 4x and the curve goes through (1, 5).**
+> f'(x) = 6x² − 4x and the curve goes through (1, 5).
 1. f(x) = 2x³ − 2x² + c
 2. 5 = 2 − 2 + c, so c = 5
 3. **f(x) = 2x³ − 2x² + 5**

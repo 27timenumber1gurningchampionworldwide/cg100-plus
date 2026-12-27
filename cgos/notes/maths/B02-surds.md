@@ -27,7 +27,7 @@ It works because (a + √b)(a − √b) = a² − b: the roots cancel.
 ## Worked example
 find: write in the form a + b root c where a b and c are integers
 
-**Write (5 + √3)/(2 − √3) in the form a + b√3.**
+> Write (5 + √3)/(2 − √3) in the form a + b√3.
 1. Multiply top and bottom by 2 + √3.
 2. Bottom: 2² − 3 = 1.
 3. Top: 10 + 5√3 + 2√3 + 3 = 13 + 7√3.

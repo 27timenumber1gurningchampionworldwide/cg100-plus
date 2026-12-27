@@ -77,7 +77,7 @@ It **converges** when the curve is less steep than y = x there: **|g'(x)| < 1** 
 ## Newton-Raphson
 find: worked example, tangent, second approximation
 
-**f(x) = x³ + 2x − 5, x₁ = 1.3**
+> f(x) = x³ + 2x − 5, x₁ = 1.3
 1. f'(x) = 3x² + 2
 2. x₂ = 1.3 − (−0.203)/7.07 = **1.3287**
 3. x₃ = **1.3283**

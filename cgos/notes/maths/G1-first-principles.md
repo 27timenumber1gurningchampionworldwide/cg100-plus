@@ -28,7 +28,7 @@ num 220 82 "chord: " 0.6+0.3*H 3
 ## Differentiate from first principles
 find: worked example x^2 x^3, show every step, limit as h tends to 0
 
-**f(x) = x³**
+> f(x) = x³
 1. (f(x + h) − f(x))/h = ((x + h)³ − x³)/h
 2. = (x³ + 3x²h + 3xh² + h³ − x³)/h
 3. = 3x² + 3xh + h²
@@ -39,7 +39,7 @@ find: worked example x^2 x^3, show every step, limit as h tends to 0
 ## sin x and cos x
 find: first principles sin x, cos x, small angle, compound angle
 
-**f(x) = sin x**
+> f(x) = sin x
 1. (sin(x + h) − sin x)/h
 2. = (sin x cos h + cos x sin h − sin x)/h
 3. = sin x × (cos h − 1)/h + cos x × (sin h)/h

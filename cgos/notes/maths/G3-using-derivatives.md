@@ -29,7 +29,7 @@ text 214 74 "minimum (3, 1)" red
 ## Stationary points
 find: worked example, nature, second derivative test, first derivative test, sign of dy/dx either side
 
-**y = x³ − 6x² + 9x + 1**
+> y = x³ − 6x² + 9x + 1
 1. dy/dx = 3x² − 12x + 9 = 3(x − 1)(x − 3) = 0: x = 1 or 3
 2. y = 5 or 1: **(1, 5) and (3, 1)**
 3. d²y/dx² = 6x − 12
@@ -67,7 +67,7 @@ find: optimisation, open box, cylinder, show that S =, minimum surface area, use
 4. Prove max or min with the second derivative.
 5. **Answer the question**: the value, with units.
 
-**A closed cylinder holds 500 cm³. Least surface?**
+> A closed cylinder holds 500 cm³. Least surface?
 1. S = 2πr² + 2πrh and πr²h = 500
 2. h = 500/(πr²), so S = 2πr² + 1000/r
 3. dS/dr = 4πr − 1000/r² = 0: r³ = 250/π, **r = 4.30 cm**

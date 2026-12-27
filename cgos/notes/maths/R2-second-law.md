@@ -35,7 +35,7 @@ text 200 68 "Across: mg cos θ" green bold
 text 200 88 "= R (if nothing else"
 text 200 104 "pushes on the slope)"
 ```
-**5 kg on a smooth slope of 30°, g = 9.8**
+> 5 kg on a smooth slope of 30°, g = 9.8
 - Along: 5g sin 30° = 5a, a = **4.9 m s⁻²** (the mass cancels)
 - Across: R = 5g cos 30° = **42.4 N**
 ! Along the slope it is **sin** when θ is the angle with the horizontal.

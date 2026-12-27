@@ -27,7 +27,7 @@ text 210 44 "sin: opposite the angle"
 ## Two forces
 find: resultant of two forces, worked example
 
-**6 N to the right and 10 N at 30° above it**
+> 6 N to the right and 10 N at 30° above it
 1. X = 6 + 10 cos 30° = 14.66
 2. Y = 10 sin 30° = 5
 3. Size √(14.66² + 5²) = **15.5 N**, angle tan⁻¹(5/14.66) = **18.8°** above the 6 N
@@ -43,7 +43,7 @@ The force that **balances** a resultant has the same size, bearing ± 180°.
 ## Hung on two strings
 find: two strings, tensions, weight suspended, equilibrium
 
-**2 kg on two strings at 30° and 60° to the horizontal**
+> 2 kg on two strings at 30° and 60° to the horizontal
 1. Across: S cos 60° = T cos 30°, so S = 1.732T
 2. Up: T sin 30° + S sin 60° = 2g
 3. 0.5T + 1.5T = 19.6: **T = 9.8 N, S = 17.0 N**

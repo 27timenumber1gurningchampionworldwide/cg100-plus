@@ -30,7 +30,7 @@ Say "where n is an integer". Two numbers that are not linked need **two** letter
 ## Deduction
 find: prove that the difference of squares of consecutive odd numbers is a multiple of 8, prove always positive
 
-**Prove that the difference between the squares of two consecutive odd numbers is a multiple of 8.**
+> Prove that the difference between the squares of two consecutive odd numbers is a multiple of 8.
 1. Let them be 2n − 1 and 2n + 1, n an integer.
 2. (2n + 1)² − (2n − 1)²
 3. = (4n² + 4n + 1) − (4n² − 4n + 1)
@@ -45,7 +45,7 @@ n² − 6n + 10 = (n − 3)² + 1. A square is never negative, so this is at lea
 find: prove for all integers, check all cases, n cubed minus n, odd and even cases
 
 A short list: work out every one. All integers: split them into **types**.
-**Prove that n² + n is even for every integer n.**
+> Prove that n² + n is even for every integer n.
 | n is | n² + n = n(n + 1) | so |
 |---|---|---|
 | even, 2k | 2k(2k + 1) | even |
@@ -56,7 +56,7 @@ Every integer is even or odd, so every case is done.
 ## Counter example
 find: disprove, show that the statement is false, not true for all values
 
-**Show that "n² + n + 41 is prime for every positive integer n" is false.**
+> Show that "n² + n + 41 is prime for every positive integer n" is false.
 n = 40: 40² + 40 + 41 = 1681 = 41 × 41. It is not prime, so the statement is false.
 + Give the value, work it out **and** say why it breaks the statement.
 Good ones to try: 0, 1, 2, negative numbers, fractions, √2.
@@ -115,7 +115,7 @@ find: prove there are infinitely many prime numbers, infinity of primes, no larg
 ## Rational and irrational
 find: sum of rational and irrational number is irrational, prove that a+b is irrational
 
-**r is rational and x is irrational. Prove that r + x is irrational.**
+> r is rational and x is irrational. Prove that r + x is irrational.
 1. Assume r + x is rational. Then r + x = a/b and r = c/d, all integers.
 2. x = a/b − c/d = (ad − bc)/(bd), a fraction of integers.
 3. So x is rational: a contradiction. So r + x is irrational.

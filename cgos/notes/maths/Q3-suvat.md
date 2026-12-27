@@ -20,7 +20,7 @@ All five are given. s displacement, u first velocity, v last velocity, a acceler
 ## Up and down
 find: thrown upwards, g = 9.8, negative displacement, hits the ground, greatest height
 
-**A ball is thrown up at 14.7 m s⁻¹ from 19.6 m above the ground. When does it land? How fast? (g = 9.8)**
+> A ball is thrown up at 14.7 m s⁻¹ from 19.6 m above the ground. When does it land? How fast? (g = 9.8)
 1. **Up is positive:** u = 14.7, a = **−9.8**, s = **−19.6**
 2. −19.6 = 14.7t − 4.9t²
 3. t² − 3t − 4 = 0: t = 4 or −1. **t = 4 s**
@@ -46,7 +46,7 @@ A constant acceleration would make the speed grow **for ever**. A real car reach
 find: r = ut + half at squared, vector suvat, velocity vector, position vector after t seconds
 
 **v = u + at**, **r = r₀ + ut + ½at²**, each part on its own. There is no vector v² = u² + 2as.
-**u = 3i + 4j, a = 2i − j, t = 2**
+> u = 3i + 4j, a = 2i − j, t = 2
 - v = (3 + 4)i + (4 − 2)j = **7i + 2j**, speed √53 = 7.28 m s⁻¹
 - displacement = 6i + 8j + ½(2i − j) × 4 = **10i + 6j**
 "Moving parallel to i": the j part of **v** is 0.

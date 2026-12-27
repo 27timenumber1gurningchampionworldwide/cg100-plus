@@ -21,7 +21,7 @@ A plain number k becomes log(10ᵏ), or logₐ(aᵏ).
 ## Solve an equation with logs
 find: solve log2 x + log2 (x-2) = 3, reject a solution, invalid answer
 
-**log₂ x + log₂(x − 2) = 3**
+> log₂ x + log₂(x − 2) = 3
 1. log₂(x(x − 2)) = 3
 2. x(x − 2) = 2³ = 8
 3. x² − 2x − 8 = 0: x = 4 or x = −2

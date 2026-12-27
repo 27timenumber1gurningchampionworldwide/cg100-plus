@@ -13,7 +13,7 @@ find: hence find the exact value of the integral, in the form ln k, a + ln b
 ## Worked example
 find: 5x+1 over (x-1)(x+2), combine logs, exact answer
 
-**∫ (5x + 1)/((x − 1)(x + 2)) dx from 2 to 4**
+> ∫ (5x + 1)/((x − 1)(x + 2)) dx from 2 to 4
 1. = 2/(x − 1) + 3/(x + 2)
 2. [2 ln|x − 1| + 3 ln|x + 2|]
 3. = (2 ln 3 + 3 ln 6) − (2 ln 1 + 3 ln 4)

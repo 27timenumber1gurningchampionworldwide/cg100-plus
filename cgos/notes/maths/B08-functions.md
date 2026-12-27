@@ -37,7 +37,7 @@ text 190 86 "Range: 1 ≤ f(x) ≤ 5" bold
 ## Composite functions
 find: composite function, gf(x), ff(x), do g first, order of functions
 
-**f(x) = x² + 1 and g(x) = 2x − 3**
+> f(x) = x² + 1 and g(x) = 2x − 3
 - fg(x) = f(2x − 3) = (2x − 3)² + 1
 - gf(x) = g(x² + 1) = 2(x² + 1) − 3 = 2x² − 1
 - fg(2) = f(1) = 2
@@ -47,7 +47,7 @@ find: composite function, gf(x), ff(x), do g first, order of functions
 ## Inverse functions
 find: find the inverse function, show that f is self inverse, f inverse of x
 
-**f(x) = (3x + 1)/(x − 2), x ≠ 2. Find f⁻¹(x).**
+> f(x) = (3x + 1)/(x − 2), x ≠ 2. Find f⁻¹(x).
 1. y = (3x + 1)/(x − 2)
 2. y(x − 2) = 3x + 1
 3. xy − 3x = 2y + 1, so x(y − 3) = 2y + 1

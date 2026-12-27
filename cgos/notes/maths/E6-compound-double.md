@@ -25,7 +25,7 @@ find: exact value of cos 15, sin 75, power reducing, half angles, sin squared in
 ## R sin(x + α)
 find: harmonic form, a sin x + b cos x, find R and alpha, wave form, combine
 
-**Write 3 sin x + 4 cos x as R sin(x + α), R > 0, 0° < α < 90°.**
+> Write 3 sin x + 4 cos x as R sin(x + α), R > 0, 0° < α < 90°.
 1. R sin(x + α) = R cos α sin x + R sin α cos x
 2. Match: R cos α = 3 and R sin α = 4
 3. **R** = √(3² + 4²) = **5**

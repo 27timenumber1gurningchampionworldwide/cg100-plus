@@ -35,7 +35,7 @@ text 236 72 "or z < −1.96"
 ## Worked example
 find: mean mass of packets, sample of 25, sigma known, one tailed
 
-**Packets: σ = 12 g, mean should be 500 g. 25 packets have the mean 504.5 g. Is the mean higher? 5%.**
+> Packets: σ = 12 g, mean should be 500 g. 25 packets have the mean 504.5 g. Is the mean higher? 5%.
 1. H₀: μ = 500, H₁: μ > 500
 2. z = (504.5 − 500)/(12/√25) = 4.5/2.4 = **1.875**
 3. 1.875 > 1.645: **reject H₀**

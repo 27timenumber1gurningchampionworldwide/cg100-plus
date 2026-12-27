@@ -18,7 +18,7 @@ acceleration :: how fast the velocity changes: a vector
 ## Example
 find: there and back
 
-**100 m forward in 20 s, then 40 m back in 10 s**
+> 100 m forward in 20 s, then 40 m back in 10 s
 - Distance 140 m, displacement 60 m
 - Average speed 140/30 = 4.67 m s⁻¹
 - Average velocity 60/30 = 2 m s⁻¹

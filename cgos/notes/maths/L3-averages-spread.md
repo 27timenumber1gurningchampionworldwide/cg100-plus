@@ -14,7 +14,7 @@ On the calculator: Statistics, enter the list, 1-Variable: $bar(x)$, Σx, Σx² 
 ## From totals
 find: summary statistics, given sum x and sum x^2, sum of (x - mean)^2
 
-**n = 10, Σx = 54, Σx² = 320**
+> n = 10, Σx = 54, Σx² = 320
 1. Mean = 54/10 = **5.4**
 2. Variance = 320/10 − 5.4² = 2.84
 3. **σ** = √2.84 = **1.69**

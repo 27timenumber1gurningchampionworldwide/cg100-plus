@@ -32,7 +32,7 @@ text 236 86 "Area = distance" blue bold
 ## Worked example
 find: area of a trapezium, distance from the graph
 
-**The graph above**
+> The graph above
 1. Trapezium, parallel sides 13 and 6: ½(13 + 6) × 12
 2. Distance = **114 m**
 3. Average speed 114/13 = 8.77 m s⁻¹

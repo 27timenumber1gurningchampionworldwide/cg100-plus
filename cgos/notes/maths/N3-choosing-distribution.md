@@ -16,7 +16,7 @@ find: explain why the normal distribution may not be appropriate, state a suitab
 ## Both in one question
 find: probability from normal used as p in binomial, 5 are chosen at random, exactly 2 of them weigh more than
 
-**Apples ~ N(120, 15²) g. Of 8, exactly 2 are over 140 g?**
+> Apples ~ N(120, 15²) g. Of 8, exactly 2 are over 140 g?
 1. Normal: P(X > 140) = 0.0912
 2. Binomial: Y ~ B(8, 0.0912)
 3. P(Y = 2) = **0.131**

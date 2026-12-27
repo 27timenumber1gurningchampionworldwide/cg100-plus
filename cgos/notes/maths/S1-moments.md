@@ -37,7 +37,7 @@ text 284 54 "10 kg at B."
 ## Reactions at two supports
 find: beam on two supports, worked example, take moments to eliminate a force
 
-**The beam above, supports at A and C**
+> The beam above, supports at A and C
 1. Moments about **A** (R has no moment there): S × 3 = 20g × 2 + 10g × 4
 2. 3S = 80g, **S = 261 N** (g = 9.8)
 3. Up = down: R + S = 30g, **R = 32.7 N**
@@ -87,7 +87,7 @@ text 200 24 "Up: R = W"
 text 200 44 "Across: N = F"
 text 200 64 "Moments about the foot"
 ```
-**Uniform, length 2a, at θ = 60°, about to slip**
+> Uniform, length 2a, at θ = 60°, about to slip
 1. Up: R = W. Across: N = F
 2. Moments about the foot: N × 2a sin θ = W × a cos θ
 3. N = W/(2 tan 60°) = 0.289W

@@ -40,7 +40,7 @@ find: mutually exclusive, independent, difference, how to show, test for indepen
 |---|---|---|
 | **Mutually exclusive** | can't both happen | P(A ∩ B) = 0 |
 | **Independent** | one doesn't change the chance of the other | P(A ∩ B) = P(A) × P(B) |
-**P(A) = 0.4, P(B) = 0.5, P(A ∪ B) = 0.7. Independent?**
+> P(A) = 0.4, P(B) = 0.5, P(A ∪ B) = 0.7. Independent?
 1. P(A ∩ B) = 0.4 + 0.5 − 0.7 = 0.2
 2. P(A) × P(B) = 0.4 × 0.5 = 0.2
 3. Equal, so **independent**.

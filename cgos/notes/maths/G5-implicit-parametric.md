@@ -17,7 +17,7 @@ $$dy/dx=(dy/dt)/(dx/dt)$$ learn
 ## Implicit: worked example
 find: x^2 + xy + y^2 = 12, collect the dy/dx terms, factorise
 
-**x² + xy + y² = 12**
+> x² + xy + y² = 12
 1. 2x + (x dy/dx + y) + 2y dy/dx = 0
 2. (x + 2y) dy/dx = −2x − y
 3. **dy/dx = −(2x + y)/(x + 2y)**
@@ -34,7 +34,7 @@ find: tangent parallel to the x-axis, parallel to the y-axis, maximum value of y
 ## Parametric: worked example
 find: x = t^2, y = 2t, tangent at t = 2, cartesian equation of the tangent
 
-**x = t², y = 2t. The tangent at t = 2.**
+> x = t², y = 2t. The tangent at t = 2.
 1. dx/dt = 2t, dy/dt = 2
 2. dy/dx = 2/(2t) = 1/t = 1/2
 3. The point: (4, 4)

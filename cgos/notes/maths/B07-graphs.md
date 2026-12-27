@@ -79,7 +79,7 @@ text 200 88 "x = 1 and x = 3"
 ## Solve with a modulus
 find: solve |2x-3| = x, modulus equation, modulus inequality, solve |x| <
 
-**Solve |2x − 3| = x.**
+> Solve |2x − 3| = x.
 1. Right part: 2x − 3 = x, so x = 3
 2. Left part: −(2x − 3) = x, so x = 1
 3. **Check** both in the first equation: 3 = 3 and 1 = 1. Both are right.

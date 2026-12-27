@@ -13,7 +13,7 @@ find: find the coordinates of the points where the line meets the curve, solve a
 ## Worked example
 find: line and circle, one linear and one quadratic
 
-**Solve y = x + 1 and x² + y² = 25.**
+> Solve y = x + 1 and x² + y² = 25.
 1. x² + (x + 1)² = 25
 2. 2x² + 2x − 24 = 0, so x² + x − 12 = 0
 3. (x + 4)(x − 3) = 0, so x = −4 or x = 3
@@ -42,7 +42,7 @@ text 180 102 "= 0: touches" c
 text 300 102 "< 0: none" c
 ```
 Put the line into the curve. The **discriminant** of that quadratic decides.
-**Example: y = 2x + k is a tangent to y = x² + 3. Find k.**
+> Example: y = 2x + k is a tangent to y = x² + 3. Find k.
 1. x² + 3 = 2x + k, so x² − 2x + (3 − k) = 0
 2. Touches once: 4 − 4(3 − k) = 0
 3. **k = 2**

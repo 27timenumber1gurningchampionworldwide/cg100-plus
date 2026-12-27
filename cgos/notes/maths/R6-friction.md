@@ -14,7 +14,7 @@ find: find the coefficient of friction, show that the block does not move, find 
 ## Pulled at an angle
 find: rope at an angle above the horizontal, normal reaction less than weight
 
-**10 kg, μ = 0.3, pulled with 50 N at 20° above the horizontal, g = 9.8**
+> 10 kg, μ = 0.3, pulled with 50 N at 20° above the horizontal, g = 9.8
 1. Up: R + 50 sin 20° = 98, R = 80.9 N
 2. F = 0.3 × 80.9 = 24.3 N
 3. Across: 50 cos 20° − 24.3 = 10a

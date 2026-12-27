@@ -18,7 +18,7 @@ The parameter is **time**. x(t) is how far across, y(t) how high.
 ## Worked example
 find: ball thrown, x = 4t y = 3t - 4.9t^2, equation of the trajectory
 
-**A ball moves so that x = 8t and y = 2 + 5t − 5t², in metres and seconds.**
+> A ball moves so that x = 8t and y = 2 + 5t − 5t², in metres and seconds.
 1. **Start:** t = 0 gives (0, 2): 2 m above the ground.
 2. **Greatest height:** dy/dt = 5 − 10t = 0, t = 0.5, y = 3.25 m.
 3. **Lands:** 5t² − 5t − 2 = 0, so t = 1.31 s (the other, −0.31, is before the start).

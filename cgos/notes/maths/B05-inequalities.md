@@ -37,7 +37,7 @@ For x² − x − 6 **<** 0 the answer is −2 < x < 3.
 find: inequality with x in the denominator, 1/x > 2, multiply by x squared
 
 ! Don't multiply by x: it could be negative. Multiply by **x²**, which is positive.
-**Solve 6/x > 2, x ≠ 0.**
+> Solve 6/x > 2, x ≠ 0.
 1. Times x²: 6x > 2x²
 2. 2x² − 6x < 0, so 2x(x − 3) < 0
 3. Between the roots: **0 < x < 3**

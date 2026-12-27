@@ -45,7 +45,7 @@ text 240 48 "in length."
 text 240 72 "Red B is"
 text 240 90 "180° − green B"
 ```
-**A = 30°, a = 6, b = 10**
+> A = 30°, a = 6, b = 10
 1. sin B = 10 sin 30°/6 = 0.8333
 2. B = 56.4° or 180° − 56.4° = **123.6°**
 3. Keep an angle only if A + B < 180°. Here both do.

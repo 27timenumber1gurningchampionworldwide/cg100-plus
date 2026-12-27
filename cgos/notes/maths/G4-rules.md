@@ -47,7 +47,7 @@ dy/dx = x² × 3e³ˣ + 2x × e³ˣ = **xe³ˣ(3x + 2)**
 ## Connected rates of change
 find: rate of change of radius, area, volume with time, dV/dt, sphere, balloon, cone, water level
 
-**A sphere's volume grows at 50 cm³/s. How fast does r grow when r = 5 cm?**
+> A sphere's volume grows at 50 cm³/s. How fast does r grow when r = 5 cm?
 1. Known: dV/dt = 50. Asked: dr/dt
 2. V = (4/3)πr³, so dV/dr = 4πr² = 100π
 3. dr/dt = dr/dV × dV/dt = (1/(100π)) × 50

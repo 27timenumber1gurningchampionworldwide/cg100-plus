@@ -32,7 +32,7 @@ num 214 72 "height: " (20*sin(R))^2/19.6 3 " m"
 ## Worked example
 find: kicked at 20 m/s at 30 degrees, from the ground
 
-**u = 20, θ = 30°, from the ground, g = 9.8**
+> u = 20, θ = 30°, from the ground, g = 9.8
 1. Across 20 cos 30° = 17.32, up 20 sin 30° = 10
 2. **Greatest height** (up speed 0): 0 = 10² − 19.6h, h = **5.10 m**
 3. **Time of flight** (y = 0): 10t − 4.9t² = 0, t = **2.04 s**
@@ -64,7 +64,10 @@ Use sec²θ = 1 + tan²θ to find θ: a quadratic in tan θ, often with two angl
 ## General formulas
 find: derive range formula, maximum range at 45 degrees, time of flight 2u sin theta / g
 
-From the ground: time = 2u sin θ/g, height = u² sin²θ/(2g), **range = u² sin 2θ/g**. The range is greatest at θ = 45°. **Derive** them if you use them: they are not given.
+From the ground: time = 2u sin θ/g, height = u² sin²θ/(2g), **range = u² sin 2θ/g**. The range is greatest at θ = 45°. They are not given: **derive** them.
+1. **Time:** y = 0: u sin θ × t − ½gt² = 0, so t = 2u sin θ/g
+2. **Height:** up speed 0: 0 = (u sin θ)² − 2gh
+3. **Range:** u cos θ × t = 2u² sin θ cos θ/g = u² sin 2θ/g
 
 ## Assumptions
 find: assumptions of the model, air resistance, particle, limitation

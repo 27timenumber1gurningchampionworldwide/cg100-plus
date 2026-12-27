@@ -16,7 +16,7 @@ find: find the maximum height, the first time when, how long is the depth more t
 ## Worked example
 find: tide, harbour, depth of water at time t hours
 
-**Depth h = 6 + 2.5 cos(30t − 60)° metres, t hours after midnight.**
+> Depth h = 6 + 2.5 cos(30t − 60)° metres, t hours after midnight.
 1. **Greatest:** 6 + 2.5 = 8.5 m, when 30t − 60 = 0: t = 2, 2 am
 2. **Cycle:** 360/30 = 12 hours
 3. **When is it first 7 m?** cos(30t − 60)° = 0.4

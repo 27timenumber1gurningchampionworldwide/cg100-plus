@@ -16,7 +16,7 @@ One fraction split into simpler ones. The bottom decides the form:
 ## Two brackets
 find: worked example partial fractions, substitute values of x, find the constants A and B
 
-**(7x − 1)/((x + 1)(x − 3))**
+> (7x − 1)/((x + 1)(x − 3))
 1. ≡ A/(x + 1) + B/(x − 3)
 2. Multiply by the bottom: 7x − 1 ≡ A(x − 3) + B(x + 1)
 3. x = 3 makes A's bracket 0: 20 = 4B, so B = 5
@@ -28,7 +28,7 @@ Check with x = 0: left (−1)/(−3) = 1/3. Right 2 − 5/3 = 1/3.
 ## A repeated bracket
 find: repeated linear factor, squared term in the denominator, compare coefficients
 
-**(5x + 1)/((x − 1)²(x + 2))**
+> (5x + 1)/((x − 1)²(x + 2))
 1. ≡ A/(x − 1) + B/(x − 1)² + C/(x + 2)
 2. 5x + 1 ≡ A(x − 1)(x + 2) + B(x + 2) + C(x − 1)²
 3. x = 1: 6 = 3B, so B = 2

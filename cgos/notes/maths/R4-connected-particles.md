@@ -42,7 +42,7 @@ text 316 48 "T" c
 ## Over a pulley
 find: two masses hanging, 5 kg and 3 kg, released from rest
 
-**5 kg and 3 kg, g = 9.8**
+> 5 kg and 3 kg, g = 9.8
 1. 5 kg goes down: 5g − T = 5a
 2. 3 kg goes up: T − 3g = 3a
 3. Add: 2g = 8a, **a = 2.45 m s⁻²**
@@ -54,7 +54,7 @@ find: two masses hanging, 5 kg and 3 kg, released from rest
 ## Car and trailer
 find: tow bar, rope, driving force, thrust when braking
 
-**Car 1000 kg, trailer 500 kg, driving force 2400 N, resistances 400 N and 200 N**
+> Car 1000 kg, trailer 500 kg, driving force 2400 N, resistances 400 N and 200 N
 1. Both together: 2400 − 600 = 1500a, **a = 1.2 m s⁻²**
 2. The trailer alone: T − 200 = 500 × 1.2, **T = 800 N**
 When braking T can come out negative: the bar **pushes** (thrust). A rope can't.

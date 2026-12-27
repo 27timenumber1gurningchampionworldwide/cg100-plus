@@ -14,7 +14,7 @@ find: show that (x - 2) is a factor, hence factorise fully, show that the equati
 ## Factorise a cubic
 find: factorise completely, divide by, quotient, compare coefficients, solve the cubic equation
 
-**f(x) = 2x³ − x² − 13x − 6. Show that (x − 3) is a factor, then factorise fully.**
+> f(x) = 2x³ − x² − 13x − 6. Show that (x − 3) is a factor, then factorise fully.
 1. f(3) = 54 − 9 − 39 − 6 = 0, so (x − 3) is a factor.
 2. f(x) = (x − 3)(2x² + bx + 2). The ends give 2x² and 2, because −3 × 2 = −6.
 3. The x² terms: b − 6 = −1, so b = 5.
@@ -33,7 +33,7 @@ find: show that there is only one real solution, quadratic factor has no real ro
 ## Find a missing letter
 find: given that (x+1) is a factor find the value of k, find a and b
 
-**(x + 2) is a factor of x³ + kx² − 4x + 12. Find k.**
+> (x + 2) is a factor of x³ + kx² − 4x + 12. Find k.
 1. f(−2) = 0: −8 + 4k + 8 + 12 = 0
 2. 4k = −12, so **k = −3**
 Two letters need two facts: two equations, solved together.

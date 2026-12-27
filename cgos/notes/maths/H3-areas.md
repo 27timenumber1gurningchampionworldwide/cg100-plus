@@ -34,7 +34,7 @@ text 300 110 "∫ y dx" c
 ## Above and below
 find: split the integral at the root, total area, integral is zero but the area is not
 
-**y = x² − 2x from x = 0 to 3**
+> y = x² − 2x from x = 0 to 3
 1. It crosses at x = 0 and x = 2
 2. 0 to 2: [x³/3 − x²] = 8/3 − 4 = −4/3
 3. 2 to 3: (9 − 9) − (8/3 − 4) = 4/3
@@ -44,7 +44,7 @@ find: split the integral at the root, total area, integral is zero but the area 
 ## Between a line and a curve
 find: area enclosed between y = x^2 and y = x+2, subtract, triangle or trapezium minus integral
 
-**y = x + 2 and y = x²**
+> y = x + 2 and y = x²
 1. x² = x + 2: (x − 2)(x + 1) = 0, x = −1 or 2
 2. ∫ (x + 2 − x²) dx from −1 to 2
 3. = [x²/2 + 2x − x³/3]
@@ -56,7 +56,7 @@ A line with the axes makes a **triangle** or trapezium: often quicker than an in
 find: area under a parametric curve, y dx/dt dt, change the limits to t
 
 $$∫y*dx/dt*dt$$ learn
-**x = t², y = 2t, from x = 0 to x = 9 (above the axis)**
+> x = t², y = 2t, from x = 0 to x = 9 (above the axis)
 1. dx/dt = 2t. Limits: x = 0 is t = 0, x = 9 is t = 3
 2. ∫ 2t × 2t dt = ∫ 4t² dt from 0 to 3
 3. = [4t³/3] = **36**

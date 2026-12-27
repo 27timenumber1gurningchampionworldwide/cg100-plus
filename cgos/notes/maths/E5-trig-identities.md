@@ -26,7 +26,7 @@ sin²θ is (sin θ)². On the calculator type (sin θ)² with its bracket.
 ## One ratio from another
 find: given sin theta = 3/5 and theta is obtuse find cos theta tan theta, exact value without a calculator
 
-**sin θ = 5/13 and θ is obtuse. Find cos θ and tan θ.**
+> sin θ = 5/13 and θ is obtuse. Find cos θ and tan θ.
 1. cos²θ = 1 − 25/169 = 144/169
 2. cos θ = ±12/13. Obtuse: cos is negative, so **−12/13**
 3. tan θ = (5/13)/(−12/13) = **−5/12**

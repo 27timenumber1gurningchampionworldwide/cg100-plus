@@ -13,7 +13,7 @@ find: solve the differential equation, given that y = 2 when x = 0, find y in te
 ## Worked example
 find: dy/dx = xy, exponential of both sides, A = e^c
 
-**dy/dx = xy, y = 2 when x = 0 (y > 0)**
+> dy/dx = xy, y = 2 when x = 0 (y > 0)
 1. ∫ (1/y) dy = ∫ x dx
 2. ln y = x²/2 + c
 3. ln 2 = 0 + c, so c = ln 2
@@ -25,7 +25,7 @@ find: dy/dx = xy, exponential of both sides, A = e^c
 ## With a k in it
 find: cooling, dT/dt = -k(T - 20), find k from a second condition, newton's law of cooling
 
-**dT/dt = −k(T − 20), T = 90 at t = 0**
+> dT/dt = −k(T − 20), T = 90 at t = 0
 1. ∫ 1/(T − 20) dT = ∫ −k dt
 2. ln(T − 20) = −kt + c, and c = ln 70
 3. **T = 20 + 70e⁻ᵏᵗ**

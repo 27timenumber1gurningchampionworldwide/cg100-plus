@@ -37,7 +37,7 @@ text 226 84 "0.98 × 0.04 = 0.0392" red
 ## Backwards through a tree
 find: positive test probability ill given positive, false positive, reverse conditional
 
-**2% are ill. The test is + for 95% of the ill and 4% of the well. P(ill | +)?**
+> 2% are ill. The test is + for 95% of the ill and 4% of the well. P(ill | +)?
 1. P(+) = 0.019 + 0.0392 = 0.0582
 2. P(ill ∩ +) = 0.019
 3. P(ill | +) = 0.019/0.0582 = **0.326**
@@ -63,7 +63,7 @@ The number after "given" is the total of its row or column.
 ## Pick two, no replacement
 find: without replacement, both red, one of each colour, at least one
 
-**5 red and 3 blue, take 2**
+> 5 red and 3 blue, take 2
 - Both red: 5/8 × 4/7 = **5/14**
 - One of each: 5/8 × 3/7 + 3/8 × 5/7 = **15/28**. Two orders!
 - **At least one** blue: 1 − P(none) = 1 − 5/14 = **9/14**

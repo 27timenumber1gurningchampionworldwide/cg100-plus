@@ -13,7 +13,7 @@ n! = n × (n − 1) × ... × 1, and 0! = 1. (n over r) in tall brackets, ⁿC�
 ## Expand a bracket
 find: find in ascending powers of x up to and including the term in x^2, first four terms
 
-**First three terms of (2 − 3x)⁵**
+> First three terms of (2 − 3x)⁵
 | Term | Work out | |
 |---|---|---|
 | 1st | 2⁵ | 32 |
@@ -36,7 +36,7 @@ find: coefficient of x^4, only one term needed, constant term, term independent 
 ## Two brackets
 find: (1+x)(2-x)^5, coefficient in a product, expand and multiply
 
-**Coefficient of x² in (3 + x)(1 + 2x)⁵**
+> Coefficient of x² in (3 + x)(1 + 2x)⁵
 1. (1 + 2x)⁵ = 1 + 10x + 40x² + ...
 2. The ways to make x²: 3 × 40 and 1 × 10
 3. **130**
@@ -44,7 +44,7 @@ find: (1+x)(2-x)^5, coefficient in a product, expand and multiply
 ## Find a letter
 find: given that the coefficient of x^2 is 90 find k, find the values of n and a
 
-**The coefficient of x² in (1 + kx)⁶ is 135. Find k.**
+> The coefficient of x² in (1 + kx)⁶ is 135. Find k.
 1. ⁶C₂k² = 15k² = 135
 2. k² = 9, so **k = 3 or k = −3**. Look for a word such as "positive".
 To find n: ⁿC₂ = n(n − 1)/2.

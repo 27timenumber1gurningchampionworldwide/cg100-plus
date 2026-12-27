@@ -13,7 +13,7 @@ x and y are both given by a third letter, the **parameter** t (or θ). Each t gi
 ## Get rid of t
 find: eliminate the parameter, express t in terms of x
 
-**x = 2t + 1, y = t² − 3**
+> x = 2t + 1, y = t² − 3
 1. t = (x − 1)/2
 2. **y = ((x − 1)/2)² − 3**
 **x = t + 1/t, y = t − 1/t:** square both and take away: x² − y² = 4.
@@ -21,7 +21,7 @@ find: eliminate the parameter, express t in terms of x
 ## With trig
 find: x = 3cos t y = 2 sin t, circle in parametric form, double angle parametric, use an identity to
 
-**x = 2 + 5cos θ, y = −1 + 5sin θ**
+> x = 2 + 5cos θ, y = −1 + 5sin θ
 1. cos θ = (x − 2)/5 and sin θ = (y + 1)/5
 2. Square and add: **(x − 2)² + (y + 1)² = 25**, a circle.
 

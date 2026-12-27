@@ -7,7 +7,7 @@ find: show that the equation has a root between 1.3 and 1.4, explain why the cha
 
 If f is **continuous** and f(a) and f(b) have **opposite signs**, there is a **root between a and b**.
 
-**Show x³ + 2x − 5 = 0 has a root between 1.3 and 1.4**
+> Show x³ + 2x − 5 = 0 has a root between 1.3 and 1.4
 1. f(x) = x³ + 2x − 5 (all on one side)
 2. f(1.3) = −0.203, f(1.4) = 0.544
 3. "**Change of sign** and f is **continuous**, so there is a root between 1.3 and 1.4."

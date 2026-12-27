@@ -15,7 +15,7 @@ $$(a+b*x)^n=a^n(1+(b*x)/a)^n$$ learn
 ## Worked example
 find: (4+x)^(1/2), square root expansion, take out a factor, expand 1/(2-x)^2
 
-**(4 − 3x)^(1/2), up to x²**
+> (4 − 3x)^(1/2), up to x²
 1. Take 4 out: 4^(1/2) (1 − 3x/4)^(1/2) = 2(1 − 3x/4)^(1/2)
 2. n = 1/2, and "x" is −3x/4:
 3. 2(1 + (1/2)(−3x/4) + ((1/2)(−1/2)/2)(−3x/4)²)
@@ -42,7 +42,7 @@ Split the fraction, expand each part, add the terms.
 ## Approximate a number
 find: use a suitable value of x to find an approximation, explain why it is not valid when x =, percentage error
 
-**From above: √3.97 is (4 − 3x)^(1/2) with x = 0.01.**
+> From above: √3.97 is (4 − 3x)^(1/2) with x = 0.01.
 2 − 0.0075 − 0.0000140625 = 1.9924859
 - Choose the x that makes the bracket the number you want, and check that it is in the valid range.
 + "Why can't x = 2 be used?" Because |2| is not less than 4/3, so the expansion is **not valid** (it doesn't converge).

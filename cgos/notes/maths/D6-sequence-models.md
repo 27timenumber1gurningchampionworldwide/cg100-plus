@@ -22,7 +22,7 @@ Write what n = 1 means. Pay of £20 000 in year 1 with 3% more each year is 20 0
 ## Worked example
 find: compare two models, savings plan, which is better after 10 years
 
-**Plan A: £200 in month 1, £20 more each month. Plan B: £200, 6% more each month. Total after 24 months?**
+> Plan A: £200 in month 1, £20 more each month. Plan B: £200, 6% more each month. Total after 24 months?
 A: S = 12(400 + 23 × 20) = **£10 320**
 B: S = 200(1.06²⁴ − 1)/0.06 = **£10 163** to the nearest pound
 A has the larger total by then. B grows faster later.

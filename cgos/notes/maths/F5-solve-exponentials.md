@@ -9,7 +9,7 @@ find: solve 3^(2x+1) = 5, solve e^2x - 5e^x + 6 = 0, 3 significant figures, exac
 2. The power comes down: **x ln a = ln b**
 3. **x = ln b/ln a**
 
-**3²ˣ⁺¹ = 20**
+> 3²ˣ⁺¹ = 20
 1. (2x + 1) ln 3 = ln 20
 2. 2x + 1 = ln 20/ln 3 = 2.7268...
 3. **x = 0.863**
@@ -18,7 +18,7 @@ find: solve 3^(2x+1) = 5, solve e^2x - 5e^x + 6 = 0, 3 significant figures, exac
 ## Different bases
 find: 2^(x+1) = 5^x, x on both sides, collect the x terms
 
-**2ˣ⁺¹ = 5ˣ**
+> 2ˣ⁺¹ = 5ˣ
 1. (x + 1) ln 2 = x ln 5
 2. ln 2 = x ln 5 − x ln 2 = x(ln 5 − ln 2)
 3. **x = ln 2/ln 2.5** = 0.756
@@ -26,7 +26,7 @@ find: 2^(x+1) = 5^x, x on both sides, collect the x terms
 ## A hidden quadratic
 find: quadratic in e^x, let y = e^x, substitution, 2^(2x), 9^x
 
-**e²ˣ − 5eˣ + 6 = 0**
+> e²ˣ − 5eˣ + 6 = 0
 1. e²ˣ = (eˣ)². Let y = eˣ: y² − 5y + 6 = 0
 2. y = 2 or y = 3
 3. **x = ln 2 or x = ln 3**

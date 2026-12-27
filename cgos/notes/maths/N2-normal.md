@@ -31,7 +31,7 @@ text 236 70 "red: inflections" red
 ## Find a probability
 find: normal cd, lower upper, calculator, P(X<55), between
 
-**X ~ N(50, 4²)**
+> X ~ N(50, 4²)
 - P(X < 55) = **0.894**
 - P(45 < X < 55) = **0.789**
 - P(X > 55) = 1 − 0.894 = **0.106**
@@ -41,7 +41,7 @@ Calculator: Distribution, Normal CD. No lower end: a very small number, such as 
 ## Find the value
 find: inverse normal, given probability find k, top 10 percent, percentile
 
-**P(X > k) = 0.1 for N(50, 4²)**
+> P(X > k) = 0.1 for N(50, 4²)
 1. The calculator's Inverse Normal wants the area to the **left**: 0.9
 2. **k = 55.1**
 **Quartiles:** inverse normal with 0.25 and 0.75: μ ± 0.674σ. So the **IQR is 1.35σ**, here 5.40.
@@ -55,7 +55,7 @@ How many standard deviations above the mean. Z ~ N(0, 1).
 ## Find μ or σ
 find: unknown mean, unknown standard deviation, simultaneous equations, two probabilities
 
-**P(X < 20) = 0.1 and P(X > 35) = 0.2**
+> P(X < 20) = 0.1 and P(X > 35) = 0.2
 1. z with 0.1 to its left: −1.2816. With 0.8 to its left: 0.8416
 2. 20 = μ − 1.2816σ and 35 = μ + 0.8416σ
 3. Take away: 15 = 2.1232σ, **σ = 7.06**

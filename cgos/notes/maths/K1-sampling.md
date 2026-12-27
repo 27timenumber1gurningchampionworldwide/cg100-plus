@@ -45,7 +45,7 @@ find: advantages and disadvantages, criticise the method, why use stratified, ch
 ## Take a simple random sample
 find: describe how, 3 marks, random number generator, ignore repeats
 
-**20 out of 350 students**
+> 20 out of 350 students
 1. Get a list of all 350 and number them **1 to 350**.
 2. Make random numbers from 1 to 350, **leave out repeats**, until there are 20.
 3. Take the students with these numbers.

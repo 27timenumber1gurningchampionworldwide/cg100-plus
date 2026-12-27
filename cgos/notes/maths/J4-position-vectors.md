@@ -28,7 +28,7 @@ text 222 52 "Then to B: +b"
 ## Distance and midpoint
 find: distance between two points in 3D, length of AB, middle
 
-**A(1, 2, 3), B(3, 4, 4)**
+> A(1, 2, 3), B(3, 4, 4)
 - **AB** = 2i + 2j + k
 - **Distance** = |AB| = √(4 + 4 + 1) = **3**
 - **Midpoint:** ½(a + b) = (2, 3, 3.5)

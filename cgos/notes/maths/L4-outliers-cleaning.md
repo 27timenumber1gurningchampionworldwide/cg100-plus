@@ -12,7 +12,7 @@ find: show that is an outlier, determine whether there are any outliers, explain
 ## Show it
 find: worked example, boundaries, limits for outliers
 
-**Q₁ = 11, Q₃ = 24: is 45 an outlier?**
+> Q₁ = 11, Q₃ = 24: is 45 an outlier?
 1. IQR = 13, 1.5 × 13 = 19.5
 2. Upper limit 24 + 19.5 = 43.5
 3. 45 > 43.5, so **yes**. (Lower limit: 11 − 19.5 = −8.5.)

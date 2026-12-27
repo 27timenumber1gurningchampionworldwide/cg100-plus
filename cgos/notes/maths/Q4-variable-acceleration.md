@@ -25,7 +25,7 @@ $$a=dv/dt=d^2r/dt^2$$ learn
 ## Worked example
 find: total distance, turns round, displacement, split the integral
 
-**v = 3t² − 12t + 9 (m s⁻¹), 0 ≤ t ≤ 4, at O when t = 0**
+> v = 3t² − 12t + 9 (m s⁻¹), 0 ≤ t ≤ 4, at O when t = 0
 1. **At rest:** 3(t − 1)(t − 3) = 0: t = 1 and t = 3
 2. **a** = 6t − 12. At t = 1: −6 m s⁻²
 3. **Displacement:** s = t³ − 6t² + 9t + c, and c = 0

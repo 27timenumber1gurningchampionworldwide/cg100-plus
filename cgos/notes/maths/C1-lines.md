@@ -16,7 +16,7 @@ $$y-y₁=m(x-x₁)$$ learn
 ## Equation of a line
 find: line through two points, integers a b and c, line perpendicular to, line through a point
 
-**Through A(−1, 5) and B(3, −1), in the form ax + by + c = 0**
+> Through A(−1, 5) and B(3, −1), in the form ax + by + c = 0
 1. m = (−1 − 5)/(3 − (−1)) = −6/4 = −3/2
 2. y − 5 = −(3/2)(x + 1)
 3. Times 2: 2y − 10 = −3x − 3

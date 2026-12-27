@@ -48,7 +48,7 @@ text 250 48 "no limit" l
 ## Find a and r
 find: divide the equations, 2nd term is 12 and 5th term is, two values of r
 
-**The 2nd term is 12 and the 5th is 40.5.**
+> The 2nd term is 12 and the 5th is 40.5.
 1. ar = 12 and ar⁴ = 40.5
 2. Divide: r³ = 3.375, so **r = 1.5**
 3. a = 12/1.5 = **8**
@@ -58,7 +58,7 @@ find: divide the equations, 2nd term is 12 and 5th term is, two values of r
 ## How many terms?
 find: least value of n, logs, first term greater than, sum exceeds, use logarithms
 
-**8, 12, 18, ...: the first term over 1000**
+> 8, 12, 18, ...: the first term over 1000
 1. 8 × 1.5ⁿ⁻¹ > 1000
 2. 1.5ⁿ⁻¹ > 125
 3. n − 1 > ln 125/ln 1.5 = 11.9...

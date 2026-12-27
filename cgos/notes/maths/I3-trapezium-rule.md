@@ -30,7 +30,7 @@ text 264 103 "concave: too small" c bold
 ## Worked example
 find: worked example, table of values, 4 strips, 5 ordinates
 
-**∫ ln x dx from 1 to 3 with 4 strips**
+> ∫ ln x dx from 1 to 3 with 4 strips
 1. h = (3 − 1)/4 = 0.5
 2. The table:
 | x | 1 | 1.5 | 2 | 2.5 | 3 |

@@ -44,7 +44,7 @@ text 300 108 "b² − 4ac < 0" c
 find: completing the square, write in the form a(x+b)^2+c, vertex coordinates, least value, greatest value
 
 $$x^2+bx=(x+b/2)^2-(b/2)^2$$ learn
-**Example: 2x² − 12x + 7**
+> Example: 2x² − 12x + 7
 1. Take the 2 out of the x terms: 2(x² − 6x) + 7
 2. Half of −6 is −3: 2((x − 3)² − 9) + 7
 3. Multiply out: **2(x − 3)² − 11**
@@ -55,7 +55,7 @@ $$x^2+bx=(x+b/2)^2-(b/2)^2$$ learn
 ## Find k from the number of roots
 find: find the possible values of k, set of values of k, for which the equation has real roots, does not intersect
 
-**x² + kx + (k + 3) = 0 has two distinct real roots. Find the range of k.**
+> x² + kx + (k + 3) = 0 has two distinct real roots. Find the range of k.
 1. a = 1, b = k, c = k + 3
 2. b² − 4ac > 0: k² − 4(k + 3) > 0
 3. k² − 4k − 12 > 0, so (k − 6)(k + 2) > 0
@@ -74,7 +74,7 @@ One part is the square of another. Call the smaller one u.
 | e²ˣ − 5eˣ + 6 = 0 | eˣ |
 | 2sin²x − sin x − 1 = 0 | sin x |
 
-**e²ˣ − 5eˣ + 6 = 0**
+> e²ˣ − 5eˣ + 6 = 0
 1. u = eˣ: u² − 5u + 6 = 0, so u = 2 or u = 3.
 2. eˣ = 2 or eˣ = 3, so **x = ln 2 or x = ln 3**.
 ! Go back to x. And throw out what can't be: eˣ is never negative, sin x is between −1 and 1. Say so.

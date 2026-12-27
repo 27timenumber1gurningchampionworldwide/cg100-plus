@@ -29,7 +29,7 @@ text 214 68 "k > 0: up. k < 0: down"
 ## Worked example
 find: mass of a radioactive substance, half-life, how long until 10 grams
 
-**80 g decays to 50 g in 6 days: m = 80e⁻ᵏᵗ.**
+> 80 g decays to 50 g in 6 days: m = 80e⁻ᵏᵗ.
 1. 50 = 80e⁻⁶ᵏ, so e⁻⁶ᵏ = 0.625
 2. k = −(ln 0.625)/6 = **0.0783**
 3. **Half-life:** 0.5 = e⁻ᵏᵗ, t = ln 2/k = **8.85 days**

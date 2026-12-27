@@ -17,7 +17,7 @@ l :: the last term
 ## Find a and d
 find: simultaneous equations, 5th term is and 12th term is, sum of the first 10 terms is
 
-**The 4th term is 11 and the sum of the first 10 terms is 155.**
+> The 4th term is 11 and the sum of the first 10 terms is 155.
 1. a + 3d = 11
 2. (10/2)(2a + 9d) = 155, so 2a + 9d = 31
 3. 2 × (1) gives 2a + 6d = 22. Take away: 3d = 9, **d = 3**
@@ -27,7 +27,7 @@ find: simultaneous equations, 5th term is and 12th term is, sum of the first 10 
 ## How many terms?
 find: least value of n, sum exceeds, sum is greater than 1000, find the number of terms
 
-**2 + 5 + 8 + ...: how many terms until the sum is more than 1000?**
+> 2 + 5 + 8 + ...: how many terms until the sum is more than 1000?
 1. (n/2)(4 + 3(n − 1)) > 1000
 2. 3n² + n − 2000 > 0
 3. n = 25.65... or n = −25.99...

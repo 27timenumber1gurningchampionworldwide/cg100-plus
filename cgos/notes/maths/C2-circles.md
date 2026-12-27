@@ -41,7 +41,7 @@ text 300 114 "tangent" c
 ## Find the centre and radius
 find: x^2 + y^2 + 6x - 4y = 3, complete the square for x and y, write in the form (x-a)^2+(y-b)^2
 
-**x² + y² − 6x + 4y − 12 = 0**
+> x² + y² − 6x + 4y − 12 = 0
 1. (x − 3)² − 9 + (y + 2)² − 4 − 12 = 0
 2. (x − 3)² + (y + 2)² = 25
 3. **Centre (3, −2), radius 5**
@@ -53,7 +53,7 @@ If the right side comes out negative, there is no such circle.
 ## Tangent at a point
 find: equation of the tangent to the circle at the point, normal to a circle, gradient of the radius
 
-**Tangent to (x − 3)² + (y + 2)² = 25 at P(6, 2)**
+> Tangent to (x − 3)² + (y + 2)² = 25 at P(6, 2)
 1. Gradient of the radius: (2 − (−2))/(6 − 3) = 4/3
 2. Tangent: −3/4, because it is perpendicular to the radius
 3. **y − 2 = −(3/4)(x − 6)**, or 3x + 4y − 26 = 0

@@ -38,12 +38,15 @@ Not rejected: "There is **insufficient evidence** to suggest that ..."
 ## Correlation test
 find: test for correlation, rho, critical value from table, r, n = 10, evidence of positive correlation
 
-**n = 10 pairs, r = 0.62, 5%, critical value 0.5494. Positive correlation?**
+> n = 10 pairs, r = 0.62, 5%, critical value 0.5494. Positive correlation?
 1. H₀: ρ = 0, H₁: ρ > 0. ρ is the correlation in the **population**.
 2. 0.62 > 0.5494
 3. Reject H₀: there is sufficient evidence to suggest a positive correlation between the two (name them).
 Negative correlation: H₁: ρ < 0, reject when r < −0.5494. "Any correlation": ρ ≠ 0, two tails.
 With a **p-value** instead: reject when it is below the level.
+@ edexcel
+**r from data:** Statistics, both lists, regression y = a + bx. r stands with a and b.
+@ all
 
 ## Go on
 [Correlation Hypothesis Test](solve:Correlation Hypothesis Test)

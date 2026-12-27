@@ -17,7 +17,7 @@ $$∫u*dv/dx*dx=u*v-∫v*du/dx*dx$$ given
 ## Substitution
 find: worked example, u = root x, replace dx, change limits
 
-**∫ 1/(1 + √x) dx from 0 to 4 with u = √x**
+> ∫ 1/(1 + √x) dx from 0 to 4 with u = √x
 1. x = u², so dx/du = 2u: **dx = 2u du**
 2. **Limits:** x = 0 is u = 0, x = 4 is u = 2
 3. ∫ 2u/(1 + u) du = ∫ (2 − 2/(1 + u)) du
@@ -30,7 +30,7 @@ No u given? Take what is under the root, in the bracket or in the power.
 ## By parts
 find: integrate x e^(2x), which is u, LATE, choose dv/dx
 
-**∫ x e²ˣ dx**
+> ∫ x e²ˣ dx
 1. u = x, dv/dx = e²ˣ
 2. du/dx = 1, v = ½e²ˣ
 3. = ½x e²ˣ − ∫ ½e²ˣ dx

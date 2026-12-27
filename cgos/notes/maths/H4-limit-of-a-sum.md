@@ -31,7 +31,7 @@ text 200 84 "More of them: closer."
 ## In a question
 find: limit sigma 2x delta x, write as an integral
 
-**The limit of Σ 2x δx, from x = 1 to x = 4, as δx → 0**
+> The limit of Σ 2x δx, from x = 1 to x = 4, as δx → 0
 = ∫ 2x dx from 1 to 4 = [x²] = 16 − 1 = **15**
 + The integral sign with its limits and "dx" is the first mark. The value is the second.
 The Σ has gone, so there is no "lim" and no δx in the integral.

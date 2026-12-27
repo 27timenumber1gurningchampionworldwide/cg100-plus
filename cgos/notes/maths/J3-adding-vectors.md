@@ -33,7 +33,7 @@ find: scalar multiple, find k so that the vectors are parallel
 ## On one line
 find: collinear points, show that A, B and C lie on a straight line
 
-**A(1, 2), B(3, 5), C(7, 11)**
+> A(1, 2), B(3, 5), C(7, 11)
 1. AB = 2i + 3j, BC = 4i + 6j
 2. BC = 2 AB, so they are **parallel**
 3. **B is on both**, so A, B and C are on one line.

@@ -55,7 +55,7 @@ text 150 80 "as the graph. Use either."
 ## A changed angle: 2x, x + 30
 find: sin 2x = , cos(3x - 20), multiple angles, change the interval, multiply the range
 
-**sin(2x − 30°) = 0.5 for 0° ≤ x ≤ 360°**
+> sin(2x − 30°) = 0.5 for 0° ≤ x ≤ 360°
 1. **Change the range first:** 2x − 30° goes from −30° to 690°
 2. 2x − 30° = 30°, 150°, 390°, 510°
 3. Add 30°: 60°, 180°, 420°, 540°
@@ -65,7 +65,7 @@ find: sin 2x = , cos(3x - 20), multiple angles, change the interval, multiply th
 ## A quadratic
 find: 2 cos^2 x + 3 sin x = 3, factorise, quadratic equation in sin x, tan squared
 
-**2 cos²x + 3 sin x = 3 for 0° ≤ x ≤ 360°**
+> 2 cos²x + 3 sin x = 3 for 0° ≤ x ≤ 360°
 1. cos²x = 1 − sin²x: 2 − 2 sin²x + 3 sin x = 3
 2. 2 sin²x − 3 sin x + 1 = 0
 3. (2 sin x − 1)(sin x − 1) = 0
@@ -90,7 +90,7 @@ find: which identity to use, different angles, sin and cos in one equation, neve
 ## With R sin(x + α)
 find: solve 3 sin x + 4 cos x = 2
 
-**3 sin x + 4 cos x = 2, 0° ≤ x ≤ 360°**
+> 3 sin x + 4 cos x = 2, 0° ≤ x ≤ 360°
 1. 5 sin(x + 53.13°) = 2, so sin(x + 53.13°) = 0.4
 2. x + 53.13° goes from 53.13° to 413.13°
 3. In that range: 156.42° and 383.58° (23.58° is too small)

@@ -18,7 +18,7 @@ find: find the first four terms, show that the sequence is periodic, find the li
 ## Terms of a recurrence
 find: work out u2 u3 u4, calculate terms, use the previous term
 
-**uₙ₊₁ = 3uₙ − 4, u₁ = 3**
+> uₙ₊₁ = 3uₙ − 4, u₁ = 3
 u₂ = 3 × 3 − 4 = 5, u₃ = 11, u₄ = 29
 On the calculator: 3, EXE, then 3 × Ans − 4, and EXE again and again.
 
@@ -34,7 +34,7 @@ find: repeating sequence, sum of a periodic sequence, find u_100, order 2 order 
 find: sequence converges to L, find the limit as n tends to infinity, fixed point
 
 At the limit the terms stop changing, so uₙ₊₁ = uₙ = L.
-**uₙ₊₁ = 0.4uₙ + 9**
+> uₙ₊₁ = 0.4uₙ + 9
 1. L = 0.4L + 9
 2. 0.6L = 9
 3. **L = 15**

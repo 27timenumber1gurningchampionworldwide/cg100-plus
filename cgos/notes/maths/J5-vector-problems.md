@@ -17,7 +17,7 @@ find: find the position vector of D such that ABCD is a parallelogram, find angl
 ## Worked example
 find: triangle in 3D, right angled isosceles, area
 
-**A(1, 2, 3), B(3, 4, 4), C(2, 0, 5)**
+> A(1, 2, 3), B(3, 4, 4), C(2, 0, 5)
 1. AB = (2, 2, 1), length 3
 2. AC = (1, −2, 2), length 3
 3. BC = (−1, −4, 1), length √18

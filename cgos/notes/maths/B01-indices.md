@@ -22,7 +22,7 @@ $$x^(1/n)=root(n,x)$$ learn
 $$x^(m/n)=(root(n,x))^m$$ learn
 Bottom number: the **root**. Top number: the **power**. Minus: **one over**.
 
-**Example: work out 27^(−2/3).**
+> Example: work out 27^(−2/3).
 1. Cube root of 27 is 3.
 2. Square it: 9.
 3. Minus sign, one over: 1/9.
@@ -40,7 +40,7 @@ Calculus needs every term as a number times a power of x.
 | 5/√x | 5x^(−1/2) |
 | x√x | x^(3/2) |
 
-**Example: write (x² + 6)/(2√x) as powers of x.**
+> Example: write (x² + 6)/(2√x) as powers of x.
 Divide each term by 2x^(1/2):
 $$(1/2)*x^(3/2)+3*x^(-1/2)$$
 ! 1/(4x³) is **not** 4x⁻³. Only the x³ gets the minus sign.
@@ -48,7 +48,7 @@ $$(1/2)*x^(3/2)+3*x^(-1/2)$$
 ## Make the bases the same
 find: solve 8^x = 4, equation with powers, express as a power of 2, 2^x = 32, 9^x in terms of 3^x
 
-**Example: solve 8ˣ = 4ˣ⁺¹.**
+> Example: solve 8ˣ = 4ˣ⁺¹.
 1. 8 = 2³ and 4 = 2², so 2³ˣ = 2²ˣ⁺².
 2. Same base, so the powers are equal: 3x = 2x + 2.
 3. x = 2. Check: 64 = 64.

@@ -25,7 +25,7 @@ text 214 96 "0 < a < 1: goes down"
 ## Changed graphs
 find: y = 3e^(2x) - 5, transformations of e^x, y intercept, new asymptote, range
 
-**y = 3e²ˣ − 5**
+> y = 3e²ˣ − 5
 1. x = 0: y = 3 − 5 = −2. It crosses at (0, −2), not at (0, 3).
 2. For x going to −∞, e²ˣ goes to 0: **asymptote y = −5**.
 3. y = 0: e²ˣ = 5/3, so x = ½ ln(5/3).

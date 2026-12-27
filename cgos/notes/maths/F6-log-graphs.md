@@ -31,7 +31,7 @@ text 270 111 "x stays x" c
 ## Show it is a straight line
 find: show that log y = , explain why linear, compare with y = mx + c
 
-**y = axⁿ**
+> y = axⁿ
 1. log y = log(axⁿ) = log a + log xⁿ
 2. **log y = n log x + log a**
 3. This is Y = mX + c with Y = log y, X = log x, m = n, c = log a.
@@ -39,7 +39,7 @@ find: show that log y = , explain why linear, compare with y = mx + c
 ## Find the numbers
 find: line passes through, find a and n, find k and b, undo the log
 
-**log₁₀ y against x: a line through (0, 0.7) and (5, 1.9)**
+> log₁₀ y against x: a line through (0, 0.7) and (5, 1.9)
 1. Gradient (1.9 − 0.7)/5 = 0.24 = log b, so b = 10⁰·²⁴ = **1.74**
 2. Intercept 0.7 = log k, so k = 10⁰·⁷ = **5.01**
 3. **y = 5.01 × 1.74ˣ**
@@ -49,7 +49,7 @@ find: line passes through, find a and n, find k and b, undo the log
 ## With a level: T = 25 − Ae⁻ᵏᵗ
 find: linearise cooling model, ln(21 - T) against t, rearrange to obtain ln, show that ln(c - y) = -kt + ln A
 
-**T = 25 − Ae⁻ᵏᵗ**
+> T = 25 − Ae⁻ᵏᵗ
 1. Ae⁻ᵏᵗ = 25 − T
 2. ln(25 − T) = ln A + ln e⁻ᵏᵗ = **ln A − kt**
 3. Plot ln(25 − T) against t: gradient **−k**, intercept **ln A**.

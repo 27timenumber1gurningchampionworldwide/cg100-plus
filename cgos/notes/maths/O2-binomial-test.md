@@ -42,7 +42,7 @@ text 246 80 "less than 5%"
 ## Worked example
 find: has the proportion increased, 10 out of 20, one tailed test
 
-**30% liked the old recipe. Of 20 people, 10 like the new one. Has it increased? 5% level.**
+> 30% liked the old recipe. Of 20 people, 10 like the new one. Has it increased? 5% level.
 1. p is the proportion that like it. H₀: p = 0.3, H₁: p > 0.3
 2. X ~ B(20, 0.3)
 3. P(X ≥ 10) = 1 − P(X ≤ 9) = **0.0480**
@@ -54,7 +54,7 @@ find: has the proportion increased, 10 out of 20, one tailed test
 ## Critical region
 find: find the critical region, critical value, actual level of significance, probability of incorrectly rejecting
 
-**The same test: which X reject H₀?**
+> The same test: which X reject H₀?
 1. P(X ≥ 9) = 0.1133, too big
 2. P(X ≥ 10) = 0.0480, the first below 0.05
 3. **Critical region X ≥ 10.** 10 is the critical value.
@@ -65,7 +65,7 @@ find: find the critical region, critical value, actual level of significance, pr
 ## Two tails
 find: has changed, two-tailed binomial, 2.5% each tail
 
-**H₁: p ≠ 0.3, 5%: at most 0.025 at each end**
+> H₁: p ≠ 0.3, 5%: at most 0.025 at each end
 - P(X ≤ 1) = 0.0076, P(X ≤ 2) = 0.0355: lower part **X ≤ 1**
 - P(X ≥ 11) = 0.0171, P(X ≥ 10) = 0.0480: upper part **X ≥ 11**
 - Actual level: 0.0076 + 0.0171 = 0.0248 (with all the digits)

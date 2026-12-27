@@ -49,7 +49,7 @@ The calculator's cumulative gives **P(X ≤ x)**. Turn every question into that.
 ## Worked example
 find: X ~ B(20, 0.3), calculate probabilities
 
-**X ~ B(20, 0.3)**
+> X ~ B(20, 0.3)
 - P(X = 5) = **0.179**
 - P(X ≤ 5) = **0.416**
 - P(X ≥ 8) = 1 − P(X ≤ 7) = 1 − 0.7723 = **0.228**
@@ -59,7 +59,7 @@ find: X ~ B(20, 0.3), calculate probabilities
 ## Two harder kinds
 find: find the smallest n, at least one, probability greater than 0.95, binomial inside a binomial
 
-**Least n with P(at least one) > 0.95, p = 0.1**
+> Least n with P(at least one) > 0.95, p = 0.1
 1. 1 − 0.9ⁿ > 0.95, so 0.9ⁿ < 0.05
 2. n > ln 0.05/ln 0.9 = 28.4, **n = 29**
 **"In 3 of the next 5 weeks":** the answer for one week is the new p: Y ~ B(5, that p).
