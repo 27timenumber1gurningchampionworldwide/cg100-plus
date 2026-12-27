@@ -146,7 +146,7 @@ are still in the language, and choosing it in System > Language says which file 
   size: offer one button that sends the missing or wrong files again.
 - By hand: copy all the files to the drive, any order; it is right once all are there.
 - CG100+ open while it is updated (USB Flash chosen in it): from 2.1 on it sees the new CGOS.g3a when the drive is ejected and starts again by itself. 2.0.x goes on
-  running the old one until it is left: [TOOLS] on HOME, Exit CG100+, then [EXE] on its icon. Nothing is lost by it, but parts say "It's from another version" until then.
+  running the old one until it is left: [TOOLS] on HOME, Exit CG100+, then open it again. Nothing is lost by it, but parts say "It's from another version" until then.
 
 ## Changes
 - 23 Dec 23:43: first version.
