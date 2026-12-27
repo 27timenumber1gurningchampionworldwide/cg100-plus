@@ -7659,6 +7659,7 @@ From the first: y = %s	Da primeira: y = %s
 From the first: y = ①x'-(⑥0)②⑥1③	Da primeira: y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Desde o ponto fixo (taça: o\nraio). Anel, duas partes: 5,3
 From the left: %d; from the right: %d	Da esquerda: %d; da direita: %d
+From the middle: x=0 at t=0, going +	Desde o meio: x=0 em t=0, para +
 From the new equation	Da nova equação
 From the old asymptotes, transformed	Das assíntotas antigas, transformadas
 From the sketch: gradient and y=k	Do esboço: declive e y=k
@@ -17593,7 +17594,6 @@ Time: how long it moves\n(empty: in terms of t)	Tempo: quanto dura o movimento\n
 Time: up, s=ut+at²÷2	Tempo: vertical, s=ut+at²÷2
 Time=volume÷rate	Tempo=volume÷caudal
 Timed from an end: x=A at t=0	Contado desde um extremo: x=A em t=0
-Timed from the middle: x=0 at t=0, going +	Medido a partir do meio: x=0 em t=0, para +
 Times	Vezes
 Times %s: %s×%s=%s and \xe5\xbe=%s	Vezes %s: %s×%s=%s e \xe5\xbe=%s
 Times 1-%s	Vezes 1-%s
@@ -21059,13 +21059,13 @@ litres per min (m)	litros por min (m)
 litres per s (cm)	litros por s (cm)
 litres per s (m)	litros por s (m)
 litres=%s÷%s=%s	litros=%s÷%s=%s
-ln (count) against x	ln (contagem) e x
 ln A against t, decay	ln A e t
 ln V against t, RC	ln V e t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I ou ln Q em função de t: o declive é -1/CR
 ln V, ln I or ln Q against t: the gradient is -1/RC	ln V, ln I ou ln Q em função de t: o declive é -1/RC
 ln V=ln V₀-t/RC: the gradient of ln V against t is -1/RC. For ln I and ln Q too	ln V=ln V₀-t/RC: o declive de ln V em função de t é -1/RC. Também para ln I e ln Q
 ln and log of a negative number are not real	ln e log de um negativo não são reais
+ln count against x	ln contagem e x
 ln k Gradient	Declive de ln k
 ln k Graph: Data	Gráfico ln k: dados
 ln k Graph: Data (list)	ln k: dados
@@ -22596,7 +22596,7 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lados 
 true	verdadeiro
 true, the point fits	verdade, o ponto condiz
 tube (hollow)	tubo (oco)
-tube, one end shut	tubo, ponta fechada
+tube, one end shut	tubo semifechado
 turned	rodado
 turning point	extremo
 turns	voltas

@@ -7655,6 +7655,7 @@ From the first: y = %s	De la primera: y = %s
 From the first: y = ①x'-(⑥0)②⑥1③	De la primera: y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Desde el punto fijo (cuenco: su\nradio). Anilla, dos partes: 5,3
 From the left: %d; from the right: %d	Desde la izquierda: %d; desde la derecha: %d
+From the middle: x=0 at t=0, going +	Desde el centro: x=0 en t=0, hacia +
 From the new equation	De la nueva ecuación
 From the old asymptotes, transformed	De las asíntotas anteriores, transformadas
 From the sketch: gradient and y=k	Del esbozo: pendiente e y=k
@@ -17593,7 +17594,6 @@ Time: how long it moves\n(empty: in terms of t)	Tiempo: cuánto dura el movimien
 Time: up, s=ut+at²÷2	Tiempo: vertical, s=ut+at²÷2
 Time=volume÷rate	Tiempo=volumen÷caudal
 Timed from an end: x=A at t=0	Medido desde un extremo: x=A en t=0
-Timed from the middle: x=0 at t=0, going +	Medido desde el centro: x=0 en t=0, hacia +
 Times	Por
 Times %s: %s×%s=%s and \xe5\xbe=%s	Por %s: %s×%s=%s y \xe5\xbe=%s
 Times 1-%s	Por 1-%s
@@ -19681,7 +19681,7 @@ a third ball C	otra bola C
 a trapezium	un trapecio
 a trapezium (one pair parallel)	un trapecio (un par paralelo)
 a tree	un árbol
-a tube, 2 lengths	un tubo, 2 longitudes
+a tube, 2 lengths	tubo, 2 longitudes
 a type 1a supernova	una supernova tipo 1a
 a value of X	un valor de X
 a value or an expression	un valor o una expresión
@@ -21053,13 +21053,13 @@ litres per min (m)	litros por min (m)
 litres per s (cm)	litros por s (cm)
 litres per s (m)	litros por s (m)
 litres=%s÷%s=%s	litros=%s÷%s=%s
-ln (count) against x	ln (cuentas) y x
 ln A against t, decay	ln A frente a t
 ln V against t, RC	ln V frente a t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I o ln Q frente a t: la pendiente es -1/CR
 ln V, ln I or ln Q against t: the gradient is -1/RC	ln V, ln I o ln Q frente a t: la pendiente es -1/RC
 ln V=ln V₀-t/RC: the gradient of ln V against t is -1/RC. For ln I and ln Q too	ln V=ln V₀-t/RC: la pendiente de ln V frente a t es -1/RC. También para ln I y ln Q
 ln and log of a negative number are not real	ln y log de un negativo no son reales
+ln count against x	ln cuentas y x
 ln k Gradient	Pendiente de ln k
 ln k Graph: Data	Gráfica ln k: datos
 ln k Graph: Data (list)	ln k: datos
@@ -22024,7 +22024,7 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, para y de 0° a 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, así que ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ: el ángulo hallado arriba)
-sin θ against n	sin θ frente a n, red
+sin θ against n	sin θ frente a n
 sin θ can't be more than 1, already at n=1	sin θ no puede superar 1, ya con n=1
 sin θ would be %s. The highest order is %d	sen θ sería %s. El orden mayor es %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ: entre 0 y 1
@@ -22585,7 +22585,7 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lados 
 true	verdadero
 true, the point fits	cierto, el punto encaja
 tube (hollow)	tubo (hueco)
-tube, one end shut	tubo, extremo cerrado
+tube, one end shut	tubo semicerrado
 turned	girado
 turning point	extremo
 turns	vueltas

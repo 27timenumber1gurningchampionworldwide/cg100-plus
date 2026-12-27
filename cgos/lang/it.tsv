@@ -7652,6 +7652,7 @@ From the first: y = %s	Dalla prima: y = %s
 From the first: y = ①x'-(⑥0)②⑥1③	Dalla prima: y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Dal punto fisso (coppa: il\nraggio). Anello, due parti: 5,3
 From the left: %d; from the right: %d	Da sinistra: %d; da destra: %d
+From the middle: x=0 at t=0, going +	Dal centro: x=0 a t=0, verso +
 From the new equation	Dalla nuova equazione
 From the old asymptotes, transformed	Dai vecchi asintoti, trasformati
 From the sketch: gradient and y=k	Dal disegno: pendenza e y=k
@@ -17597,7 +17598,6 @@ Time: how long it moves\n(empty: in terms of t)	Tempo: quanto dura il moto\n(vuo
 Time: up, s=ut+at²÷2	Tempo: verticale, s=ut+at²÷2
 Time=volume÷rate	Tempo=volume÷portata
 Timed from an end: x=A at t=0	Misurato da un estremo: x=A a t=0
-Timed from the middle: x=0 at t=0, going +	Misurato dal centro: x=0 a t=0, verso +
 Times	Per
 Times %s: %s×%s=%s and \xe5\xbe=%s	Per %s: %s×%s=%s e \xe5\xbe=%s
 Times 1-%s	Per 1-%s
@@ -19701,7 +19701,7 @@ a third ball C	una terza palla C
 a trapezium	un trapezio
 a trapezium (one pair parallel)	un trapezio (una coppia parallela)
 a tree	un albero
-a tube, 2 lengths	un tubo, 2 lunghezze
+a tube, 2 lengths	tubo, 2 lunghezze
 a type 1a supernova	una supernova di tipo 1a
 a value of X	un valore di X
 a value or an expression	un valore o un'espressione
@@ -21079,13 +21079,13 @@ litres per min (m)	litri al min (m)
 litres per s (cm)	litri al s (cm)
 litres per s (m)	litri al s (m)
 litres=%s÷%s=%s	litri=%s÷%s=%s
-ln (count) against x	ln (conteggi) e x
 ln A against t, decay	ln A e t
 ln V against t, RC	ln V e t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I o ln Q rispetto a t: la pendenza è -1/CR
 ln V, ln I or ln Q against t: the gradient is -1/RC	ln V, ln I o ln Q rispetto a t: la pendenza è -1/RC
 ln V=ln V₀-t/RC: the gradient of ln V against t is -1/RC. For ln I and ln Q too	ln V=ln V₀-t/RC: la pendenza di ln V rispetto a t è -1/RC. Anche per ln I e ln Q
 ln and log of a negative number are not real	ln e log di un negativo non sono reali
+ln count against x	ln conteggi e x
 ln k Gradient	Pendenza di ln k
 ln k Graph: Data	Grafico ln k: dati
 ln k Graph: Data (list)	Grafico ln k: dati
@@ -22606,7 +22606,7 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lati a
 true	vero
 true, the point fits	vero, il punto va bene
 tube (hollow)	tubo (cavo)
-tube, one end shut	tubo chiuso a un capo
+tube, one end shut	tubo semichiuso
 turned	ruotato
 turning point	estremo
 turns	giri

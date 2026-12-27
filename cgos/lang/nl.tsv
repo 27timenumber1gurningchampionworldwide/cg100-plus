@@ -7595,6 +7595,7 @@ From the first: y = %s	Uit de eerste: y = %s
 From the first: y = ①x'-(⑥0)②⑥1③	Uit de eerste: y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Vanaf het vaste punt (kom: de\nstraal). Ring, twee delen: 5,3
 From the left: %d; from the right: %d	Van links: %d; van rechts: %d
+From the middle: x=0 at t=0, going +	Vanuit het midden: x=0 bij t=0, naar +
 From the new equation	Uit de nieuwe vergelijking
 From the old asymptotes, transformed	Uit de oude asymptoten, getransformeerd
 From the sketch: gradient and y=k	Uit de schets: helling en y=k
@@ -17475,7 +17476,6 @@ Time: how long it moves\n(empty: in terms of t)	Tijd: hoe lang het beweegt\n(lee
 Time: up, s=ut+at²÷2	Tijd: omhoog, s=ut+at²÷2
 Time=volume÷rate	Tijd=volume÷debiet
 Timed from an end: x=A at t=0	Gemeten vanaf een uiterste: x=A bij t=0
-Timed from the middle: x=0 at t=0, going +	Vanaf het midden: x=0 op t=0, naar +
 Times	Keer
 Times %s: %s×%s=%s and \xe5\xbe=%s	Keer %s: %s×%s=%s en \xe5\xbe=%s
 Times 1-%s	Keer 1-%s
@@ -19562,7 +19562,7 @@ a third ball C	een derde bal C
 a trapezium	een trapezium
 a trapezium (one pair parallel)	een trapezium (één paar evenwijdig)
 a tree	een boom
-a tube, 2 lengths	één buis, 2 lengten
+a tube, 2 lengths	buis, 2 lengten
 a type 1a supernova	een type 1a-supernova
 a value of X	een waarde van X
 a value or an expression	een waarde of een expressie
@@ -20922,13 +20922,13 @@ litres per min (m)	liter per min (m)
 litres per s (cm)	liter per s (cm)
 litres per s (m)	liter per s (m)
 litres=%s÷%s=%s	liter=%s÷%s=%s
-ln (count) against x	ln (telling) tegen x
 ln A against t, decay	ln A tegen t, verval
 ln V against t, RC	ln V tegen t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I of ln Q tegen t: de helling is -1/CR
 ln V, ln I or ln Q against t: the gradient is -1/RC	ln V, ln I of ln Q tegen t: de helling is -1/RC
 ln V=ln V₀-t/RC: the gradient of ln V against t is -1/RC. For ln I and ln Q too	ln V=ln V₀-t/RC: de helling van ln V tegen t is -1/RC. Ook voor ln I en ln Q
 ln and log of a negative number are not real	ln en log van een negatief getal zijn niet reëel
+ln count against x	ln telling tegen x
 ln k Gradient	Helling van ln k
 ln k Graph: Data	Grafiek ln k: gegevens
 ln k Graph: Data (list)	ln k: gegevens
@@ -21861,7 +21861,7 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, voor y van 0° tot 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, dus ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ: de hoek hierboven)
-sin θ against n	sin θ tegen n, tralie
+sin θ against n	sin θ tegen n
 sin θ can't be more than 1, already at n=1	sin θ kan niet groter dan 1 zijn, al bij n=1
 sin θ would be %s. The highest order is %d	sin θ zou %s zijn. De hoogste orde is %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ: tussen 0 en 1

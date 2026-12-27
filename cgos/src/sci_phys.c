@@ -507,7 +507,7 @@ static sci_unit_t const G_PV[] = { { "Pa m" S3, 1, 0 }, { "kPa m" S3, 1e3, 0 }, 
 static sci_unit_t const G_PT[] = { { "Pa " DG "C" S_1, 1, 0 }, { "kPa " DG "C" S_1, 1e3, 0 }, { 0 } };
 static sci_unit_t const G_KEP[] = { { "s\xe5\xc2 m" S_3, 1, 0 }, { 0 } };
 static sci_field_t const phys_gn_f[] = {
-    { 'X', "Graph", NULL, NULL, 0, .opts = "p against 1/V, a gas|p against " DG "C, a gas|ln A against t, decay|ln (count) against x|v against d, galaxies|T\xe5\xc2 against r\xe5\xc3, orbits" },
+    { 'X', "Graph", NULL, NULL, 0, .opts = "p against 1/V, a gas|p against " DG "C, a gas|ln A against t, decay|ln count against x|v against d, galaxies|T\xe5\xc2 against r\xe5\xc3, orbits" },
     { 'm', "Gradient", "gradient", G_PV, SF_POS, .when = 'X', .on = 1 }, { 'n', "Gradient", "gradient", G_PT, SF_POS, .when = 'X', .on = 2 }, { 'o', "Gradient", "gradient", U_PS, 0, .when = 'X', .on = 4 }, { 'p', "Gradient", "gradient", U_IM, 0, .when = 'X', .on = 8 }, { 'q', "Gradient", "gradient", U_HU, SF_POS, .when = 'X', .on = 16 }, { 'r', "Gradient", "gradient", G_KEP, SF_POS, .when = 'X', .on = 32 },
     { 'c', "Pressure at 0 " DG "C", "intercept", SU_PRES, SF_POS | SF_IN, .when = 'X', .on = 2 }, { 'T', "Temperature of the gas", "T", SU_TEMP, SF_POS, .when = 'X', .on = 1 },
     { 'N', "Number of molecules", "N", NULL, SF_POS, .when = 'X', .on = 1 }, { 'M', FOR_OCR "Moles", "n", SU_MOL, SF_POS, .when = 'X', .on = 1 }, { 'z', "Absolute zero", th_ "(p=0)", U_TC, 0, .when = 'X', .on = 2 }, { 'l', "Decay constant", la_, U_PS, SF_POS, .when = 'X', .on = 4 }, { 't', "Half-life", "T\xe5\xc1/\xe5\xd2", U_T, SF_POS, .when = 'X', .on = 4 },
@@ -1788,7 +1788,7 @@ static bool shm(void)
     if(!sci_solve_eqs()) return false;
     if(!ft && sci_has('t')) sci_line("t is the first time it is there; it is there again each swing");
     if(!ft && !fx && sci_has('x') && sci_v('x') != 0) sci_line("x can be + or -: it has that speed on both sides");
-    if(sci_has('t') && sci_has('w')) sci_check(sci_opt('X') ? FOR_EO "Timed from the middle: x=0 at t=0, going +" : "Timed from an end: x=A at t=0");
+    if(sci_has('t') && sci_has('w')) sci_check(sci_opt('X') ? FOR_EO "From the middle: x=0 at t=0, going +" : "Timed from an end: x=A at t=0");
     return true;
 }
 
@@ -1840,7 +1840,7 @@ static sci_field_t const gas_f[] = {
     { 'R', "Gas constant", "R", NULL, CONST, .k = K_R }, { 'A', "Avogadro constant", "NA", NULL, CONST, .k = K_NA }, { 'B', "Boltzmann constant", "k", NULL, CONST, .k = K_k },
 };
 /* Edexcel's list has neither R nor the Avogadro constant: the number of molecules and k alone */
-static char const *const gas_e[] = { FOR_EDX "p*V=N*B*T", FOR_EDX "m=N*u", FOR_EDX "p*u=D*B*T", FOR_AQA "n=N/A", FOR_AO "n=m/M", "D=m/V", FOR_AO "p*V=n*R*T", FOR_OCR "p*V=N*B*T", FOR_OCR "n=N/A", FOR_AO "p*M=D*R*T", FOR_AO "l=abs(P-p)*V/(R*T)", FOR_AO "M=k/l", 0 };
+static char const *const gas_e[] = { FOR_EDX "p*V=N*B*T", FOR_EDX "m=N*u", FOR_EDX "D=p*u/(B*T)", FOR_AQA "n=N/A", FOR_AO "n=m/M", "D=m/V", FOR_AO "p*V=n*R*T", FOR_OCR "p*V=N*B*T", FOR_OCR "n=N/A", FOR_AO "p*M=D*R*T", FOR_AO "l=abs(P-p)*V/(R*T)", FOR_AO "M=k/l", 0 };
 
 static sci_field_t const gas2_f[] = {
     { 'X', "The same", NULL, NULL, 0, .opts = "mass of gas only|temperature|pressure|volume" },

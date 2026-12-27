@@ -7549,6 +7549,7 @@ From the first: y = %s	De la première : y = %s
 From the first: y = ①x'-(⑥0)②⑥1③	De la première : y = ①x'-(⑥0)②⑥1③
 From the fixed point (a bowl: its\nradius). Ring, two parts: 5,3	Depuis le point fixe (un bol : son\nrayon). Anneau, deux parties : 5,3
 From the left: %d; from the right: %d	Depuis la gauche : %d ; depuis la droite : %d
+From the middle: x=0 at t=0, going +	Départ du milieu : x=0 à t=0, vers +
 From the new equation	D'après la nouvelle équation
 From the old asymptotes, transformed	D'après les anciennes asymptotes, transformées
 From the sketch: gradient and y=k	D'après le schéma : pente et y=k
@@ -17433,7 +17434,6 @@ Time: how long it moves\n(empty: in terms of t)	Temps : durée du mouvement\n(vi
 Time: up, s=ut+at²÷2	Temps : vertical, s=ut+at²÷2
 Time=volume÷rate	Temps=volume÷débit
 Timed from an end: x=A at t=0	Compté depuis une extrémité : x=A à t=0
-Timed from the middle: x=0 at t=0, going +	Chronométré du milieu : x=0 à t=0, vers +
 Times	Fois
 Times %s: %s×%s=%s and \xe5\xbe=%s	Fois %s : %s×%s=%s et \xe5\xbe=%s
 Times 1-%s	Fois 1-%s
@@ -19517,7 +19517,7 @@ a third ball C	une boule C
 a trapezium	un trapèze
 a trapezium (one pair parallel)	un trapèze (une paire de côtés parallèles)
 a tree	un arbre
-a tube, 2 lengths	un tube, 2 longueurs
+a tube, 2 lengths	tube, 2 longueurs
 a type 1a supernova	une supernova de type 1a
 a value of X	une valeur de X
 a value or an expression	une valeur ou une expression
@@ -20862,13 +20862,13 @@ litres per min (cm)	litres par min (cm)
 litres per min (m)	litres par min (m)
 litres per s (cm)	litres par s (cm)
 litres per s (m)	litres par s (m)
-ln (count) against x	ln (coups) selon x
 ln A against t, decay	ln A selon t
 ln V against t, RC	ln V selon t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I ou ln Q selon t : la pente est -1/CR
 ln V, ln I or ln Q against t: the gradient is -1/RC	ln V, ln I ou ln Q selon t : la pente est -1/RC
 ln V=ln V₀-t/RC: the gradient of ln V against t is -1/RC. For ln I and ln Q too	ln V=ln V₀-t/RC : la pente de ln V selon t est -1/RC. Pour ln I et ln Q aussi
 ln and log of a negative number are not real	ln et log d'un négatif ne sont pas réels
+ln count against x	ln coups selon x
 ln k Gradient	Pente de ln k
 ln k Graph: Data	Graphe ln k : données
 ln k Graph: Data (list)	ln k: données
@@ -21815,7 +21815,7 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, pour y de 0° à 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, donc ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ : l'angle trouvé ci-dessus)
-sin θ against n	sin θ selon n, réseau
+sin θ against n	sin θ selon n
 sin θ can't be more than 1, already at n=1	sin θ ne peut dépasser 1, déjà pour n=1
 sin θ would be %s. The highest order is %d	sin θ serait %s. L'ordre le plus haut est %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ : entre 0 et 1
