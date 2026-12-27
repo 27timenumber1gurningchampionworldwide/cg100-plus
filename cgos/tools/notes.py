@@ -476,7 +476,8 @@ class Compiled:
         while out and not out[-1].strip():
             size -= len(out.pop()) + 1
         self.data = b'\n'.join(out) + b'\n'
-        self.sections[0] = (0, lead[:90], self.mask)
+        if len(lead) > 90: lead = lead[:88].rsplit(' ', 1)[0].rstrip(' ,;:') + ' ...'        # (all of it slides past on the lit row: it ends at a word)
+        self.sections[0] = (0, lead, self.mask)
         for (s, w), v in list(self.words.items()):          # (LOCUS finds loci, MATRIX matrices)
             for x in PLURALS.get(w, ()):
                 self.words.setdefault((s, x), v)

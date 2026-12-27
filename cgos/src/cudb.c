@@ -21,6 +21,7 @@
    whatever cannot be shown says what is wrong in a message. */
 #include "os.h"
 #include "osfont.h"
+#include "slide.h"
 #include "math2d.h"
 #include "vars.h"
 #include "theme.h"
@@ -39,6 +40,7 @@
 
 extern bopti_image_t img_sys_status;
 void db_status(char const *text);           /* database.c: the status bar with text */
+void db_status_more(char const *title, char const *more);
 
 #define BLUE    0x001f
 #define GREY    0x8410
@@ -345,23 +347,6 @@ static char const *in_capitals(char const *s)
     t[n] = 0;
     return t;
 }
-/* s cut to w pixels of the menu font, with the OS's dots where it is cut */
-static void cut_to(char *s, int w)
-{
-    if(os_text_raw_width(OSF_MENU, s) <= w) return;
-    w -= os_text_raw_width(OSF_MENU, DOTS);
-    int n = 0, at = 0;
-    while(s[n]) {
-        int k = cudb_char_len(s + n);
-        char one[3] = { s[n], k == 2 ? s[n + 1] : 0, 0 };
-        at += os_text_raw_width(OSF_MENU, one);
-        if(at > w) break;
-        n += k;
-    }
-    while(n && s[n - 1] == ' ' && !(n > 1 && (uint8_t)s[n - 2] >= 0xe5)) n--;       /* (the second byte of Casio's y with two dots is a space's) */
-    strcpy(s + n, DOTS);
-}
-
 enum { F_TEXT, F_BOLD, F_MATH };
 /* bold: the menu font drawn twice, a pixel apart (OSF_BOLD has no space or brackets) */
 static int text_w(char const *casio, int font)
@@ -375,14 +360,12 @@ static void text_bold(int x, int y, uint16_t col, char const *s)
 }
 
 /* the line a word stands in, under the file's title: the words of the search in blue */
-static void draw_line(char const *line, int y, bool lit)
+static void line_words(int x, int y, char const *t, bool lit)
 {
-    char t[CUDB_LINE + 4], part[CUDB_LINE + 4];
+    char part[2 * CUDB_TITLE > CUDB_LINE ? 2 * CUDB_TITLE + 4 : CUDB_LINE + 4];
     cudb_query_t q;
-    snprintf(t, sizeof t, "%s", line);
-    cut_to(t, (total_h > LIST_H ? LIST_SB_X - 6 : FR_W - 6) - 28);
     cudb_query(word, &q);
-    int x = 28, i = 0, end = 0, n = (int)strlen(t);
+    int i = 0, end = 0, n = (int)strlen(t);
     while(i < n) {
         int m = cudb_mark(t, i, &q, &end), to = m < 0 ? n : m > i ? m : end;
         bool hit = m == i;
@@ -390,11 +373,20 @@ static void draw_line(char const *line, int y, bool lit)
         memcpy(part, t + i, to - i);
         part[to - i] = 0;
         /* (on the lit row in bold: it reads in every theme) */
-        if(hit && lit) text_bold(pxx(x), pxy(y), OS_WHITE, part);
-        else os_text_raw(pxx(x), pxy(y), OSF_MENU, hit ? BLUE : lit ? OS_WHITE : GREY, part);
+        if(hit && lit) text_bold(x, y, OS_WHITE, part);
+        else os_text_raw(x, y, OSF_MENU, hit ? BLUE : lit ? OS_WHITE : GREY, part);
         x += text_w(part, hit && lit ? F_BOLD : F_TEXT);
         i = to;
     }
+}
+static void lit_words(int x, int y, char const *t) { line_words(x, y, t, true); }
+static void draw_line(char const *line, int y, bool lit)
+{
+    char t[CUDB_LINE + 4];
+    int const w = (total_h > LIST_H ? LIST_SB_X - 6 : FR_W - 6) - 28;
+    text_cut(t, sizeof t, OSF_MENU, line, w);
+    line_words(pxx(28), pxy(y), t, lit);
+    if(lit) SLIDE(slide_line)(pxx(28), pxy(y), OSF_MENU, OS_WHITE, line, w, 0, ROW_UNDER, lit_words);
 }
 
 #define MORE_FILES "There are more files than this list shows."
@@ -408,10 +400,7 @@ static void draw_list(void)
     else snprintf(t, sizeof t, word[0] ? "My files:" : "My files");
     os_text_raw(pxx(0), pxy(24), OSF_MATH, BLUE, t);        /* (the word is the user's; the name is the same in every language) */
     if(strlen(word) > 11) {                 /* V200NOTEFIND: more than the maths font has room for */
-        char l[CUDB_WHAT + 4];
-        snprintf(l, sizeof l, "%s", w);
-        cut_to(l, FR_W - 180);
-        os_text_raw(pxx(172), pxy(27), OSF_MENU, BLUE, l);
+        row_fit_raw(pxx(172), pxy(27), OSF_MENU, BLUE, w, FR_W - 180, ROW_TITLE);
     }
     if(!word[0] && nent) {                  /* V200NOTEFIND: a letter key searches: said, as HOME's search says what to type */
         char const *hint = "Type a word to search";
@@ -452,10 +441,7 @@ static void draw_list(void)
             theme_sel_rect(pxx(0), pxy(y), pxx(list_end(sb)), pxy(y + h - 1));
         }
         icon(ent[i].type, 4, y + 4, lit);
-        char name[2 * CUDB_TITLE + 4];      /* (CRITSUBJECTSFIX: a wide one ends in dots, not at the edge) */
-        snprintf(name, sizeof name, "%s", ent[i].title);
-        cut_to(name, (sb ? LIST_SB_X - 6 : FR_W - 4) - 28);
-        os_text_raw(pxx(28), pxy(y + 3), OSF_MENU, lit ? OS_WHITE : OS_BLACK, name);
+        row_fit_raw(pxx(28), pxy(y + 3), OSF_MENU, lit ? OS_WHITE : OS_BLACK, ent[i].title, (sb ? LIST_SB_X - 6 : FR_W - 4) - 28, lit);
         if(foot && r == nshown - 1) os_text(pxx(12), pxy(y + h + 4), OSF_MENU, GREY, MORE_FILES);
         if(h > 24) draw_line(inside[i].line, y + 23, lit);
     }
@@ -529,8 +515,7 @@ static void delete_lit(void)
 {
     static char const *const ok[2] = { "OK", "Cancel" };
     char name[2 * CUDB_TITLE + 4], ask[2 * CUDB_TITLE + 16];
-    snprintf(name, sizeof name, "%s", ent[shown[sel]].title);
-    cut_to(name, 270);
+    text_cut(name, sizeof name, OSF_MENU, ent[shown[sel]].title, 270);
     snprintf(ask, sizeof ask, "[%s]\nDelete?", name);
     if(popup_ask(ask, ok, 2, redraw_list) != 0) return;
     delete_entry(&ent[shown[sel]]);
@@ -666,11 +651,7 @@ int cudb_search_titles(char ***out)
 static char const *vtitle;
 static void status_title(char const *more)
 {
-    char t[96];
-    int n = lang_cur ? snprintf(t, sizeof t, LANG_RAW("")) : 0;     /* V200LANG: (a file's own title) */
-    if(more && more[0]) snprintf(t + n, sizeof t - n, "%s  %s", vtitle, more);
-    else snprintf(t + n, sizeof t - n, "%s", vtitle);
-    db_status(t);
+    db_status_more(vtitle, more);           /* V200LANG: (a file's own title) */
 }
 
 static int view_key(void)
@@ -700,8 +681,7 @@ static void find_status(void)
     int k = snprintf(tail, sizeof tail, "  %s", TR(of));
     if(fnd.n > 1) snprintf(tail + k, sizeof tail - k, "  %s", TR("[OK]:Next"));
     char w[CUDB_WHAT + 4];
-    snprintf(w, sizeof w, "%s", in_capitals(fnd.what));
-    cut_to(w, at_right(376) - 40 - os_text_raw_width(OSF_MENU, tail));
+    text_cut(w, sizeof w, OSF_MENU, in_capitals(fnd.what), at_right(376) - 40 - os_text_raw_width(OSF_MENU, tail));
     snprintf(t, sizeof t, LANG_RAW("%s%s"), w, tail);
     db_status(t);
 }

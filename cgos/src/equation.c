@@ -21,6 +21,7 @@
    Result: rows 24 apart from 54; cells x 51-122 (51-218 with a complex
    root) with the value ending at x1 + 1, brackets at x 39 and x1 + 7; the
    selected value exactly at the bottom right (ending at x 384). */
+#include "slide.h"
 #include "equation.h"
 #include "theme.h"
 #include "catalog.h"
@@ -106,7 +107,7 @@ int eq_put(int x, int y, osfont_t f, uint16_t c, char const *s)
 
 void eq_title(char const *s)
 {
-    eq_put(0, 24, os_text_width(OSF_MATH, s) > FR_W ? OSF_LARGE : OSF_MATH, EQ_BLUE, s);
+    row_fit(FR_X, FR_Y + 24, os_text_width(OSF_MATH, s) > FR_W ? OSF_LARGE : OSF_MATH, EQ_BLUE, s, FR_W, ROW_TITLE);
 }
 
 static void part(int x, int y, bopti_image_t const *img, int left, int top, int w, int h)

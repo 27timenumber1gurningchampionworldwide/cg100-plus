@@ -17,6 +17,12 @@ Animation On, so nothing looks different after the update.
 **Animation Speed** is Fast, Normal or Relaxed, for both; the row is there while one of them is on. An animation never holds you up: press
 the next key and it ends at once. Battery Saver and the + switched off show none at all.
 
+## Long names
+
+A name or a line that is too long for its row ends in `···`. Stay on it: after 0.4 s it slides past, to its end, waits there for a second and
+starts again, three times. The title of a page does it once, when the page opens. Any key puts it back and is acted on at once. With Selector
+Animation off, or with Battery Saver, it shows its end after a second instead of sliding. A row that fits never moves.
+
 ## The typing cursor
 
 **Cursor** has a page of its own, with a line that types by itself and shows what you choose. Search on HOME: "cursor", "caret",
