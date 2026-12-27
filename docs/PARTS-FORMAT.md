@@ -4,7 +4,7 @@ For whoever writes an installer. State: 24 Dec 2026. FIXED: the structure, the h
 The sizes and the list still move: read them from parts.json, never from this page. Changes are noted at the bottom.
 
 ## In short
-- CGOS.g3a is the core: HOME, Calculate, graphs, search, settings. It starts on its own, with any Casio Unlocked loader
+- CGOS.g3a is the core: HOME, Calculate, search, settings. Casio's other apps are in CGCASIO.CGP, which is always sent with it. The core starts on its own, with any Casio Unlocked loader
   that starts 1.0.x (it is under the loader's 0x370000 bytes, so it is copied to RAM as before). No new mpm.bin, no OS write.
 - Each subject is a file of its own beside it, in the root of the storage: CG*.CGP (8.3 names). The loader's menu doesn't list them.
 - There is one build. People differ only in which .CGP files are on the calculator, and in the subjects and exam boards they take.
@@ -56,7 +56,7 @@ A text file in the root of the storage, beside the parts. At most 400 bytes, ASC
 By hand, without an installer: copy all the files. CG100+ asks at the first start, and everything works.
 
 ## The set id
-- In CGOS.g3a: the ASCII text "CGSET:" and 8 lower-case hex digits, once, anywhere in the file (search for it). Next to it
+- In CGOS.g3a: the ASCII text "CGSET:" and 8 lower-case hex digits (search for it, and take the first: since 2.1 the file is packed, and a second copy may follow). Next to it
   as before: "CGBUILD:" and the build's name. No "CGSET:" in the file = CG100+ 1.0.x or older, one file, no parts.
 - In a part file: at 0x10.
 - Same set id = they belong together. Different = never run together (CG100+ checks that itself, and each part's CRC too).
@@ -123,7 +123,7 @@ All of it without giac and languages: 4.96 MB, and 4.81 MB of what is "default":
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
-One file per language (FR, ES, PT, IT, NL), the header and one row as above with the mark `CGLANG_1` where a part has its set id: words have no
+One file per language (FR, ES, PT, IT, NL), the header and one row as above with the mark `CGLANG_2` (2.0.x: `CGLANG_1`, which 2.1 does not read) where a part has its set id: words have no
 addresses in them, so a file fits every build and nothing is deleted or refused because its mark is not "CGSET:"'s. What follows byte 128:
 `cgos/tools/langpack.py`. Send the one the person's calculator is set to (more do no harm). Without it CG100+'s own words are in English, Casio's
 are still in the language, and choosing it in System > Language says which file is missing.
@@ -165,6 +165,10 @@ are still in the language, and choosing it in System > Language says which file 
 - v210de (for 2.1): CGDIFF.CGP, Slope Field, is new. The format is the same. It writes no file of its own.
 - v210units (for 2.1): CGUNITS.CGP, Units in Calculate, is new. The format did not change.
 
+- v210pack (for 2.1): **CGCASIO.CGP is new and required**: Casio's apps, which were in the core. An installer that sends only CGOS.g3a and what is ticked leaves a CG100+ whose Graph&Table says
+  "It isn't installed"; so: send every part with "required": true, as above. CGOS.g3a is packed: its size and SHA-256 are the file's as it is, the marks are readable as before, and it is
+  0.85 MB smaller. The languages' files are a fifth smaller and have the mark CGLANG_2: send the language with the update. A part file's format did not change.
+
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.
 - "mark": what the file has at 0x10 INSTEAD of the set id. So don't compare it with the core's CGSET. It is right when its 0x10 is the "mark" of the parts.json
@@ -177,7 +181,7 @@ are still in the language, and choosing it in System > Language says which file 
   they are of another version), as before.
 - Room: from the giac build it needs none more: 7.5 MB before and after.
 - 26 Dec 07:00 (v200font): CGFONT.CGP is new, no subject's, ticked by default. Without it those pages are in Casio's letters. The format did not change.
-- v210numpy (for 2.1): CGNUMPY.CGP is new. Its pack is only opened from inside CGPYTHON.CGP's; an installer sends it like any other. There can be 32 packs in all the parts together (26 now).
+- v210numpy (for 2.1): CGNUMPY.CGP is new. Its pack is only opened from inside CGPYTHON.CGP's; an installer sends it like any other. There can be 64 packs in all the parts together (V210PACK; it was 32).
 - v210check (for 2.1): CGMATHS.CGP has a pack more, Check My Working.
 - 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into
   CGMATHS.CGP, which only its list draws. The format did not change.

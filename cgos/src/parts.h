@@ -31,6 +31,17 @@ bool part_quiet_(late_t const *p, char const *name);
 int part_state_(late_t const *p, char const *name);     /* PART_OK, or why it wouldn't open */
 /* Is its file there? One look at storage, kept until parts_look_again(): for lists and searches, which leave out what isn't installed */
 bool part_there_(late_t const *p, char const *name);
+/* V210PACK: Casio's apps (CGCASIO.CGP, CGAPPS.CGP), while HOME waits for a key: opens the next block of them, each once after a start, so that the app a key
+   opens is there already, as it was when they were in the core. false: there is no more to open, or not the memory */
+bool parts_ahead(void);
+/* f(), which may be a function of a part that nothing runs in any more, by its address and not through its stub (an app's state is packed as it is
+   left: vars.c): the part is opened if it was closed, and stays open until f is back */
+#if defined CG_COLD && !defined M2_HOST
+void part_run(void (*f)(void));
+#else
+static inline void part_run(void (*f)(void)) { f(); }
+#endif
+extern bool parts_ahead_on;                             /* HOME's wait: it is wanted; false again when there is no more (keywait.c) */
 void parts_look_again(void);                            /* files may have come or gone (a cable, the Memory app) */
 
 /* What the core has of a part that is closed or not installed: the texts of one of its tables (names and key words, for the lists and

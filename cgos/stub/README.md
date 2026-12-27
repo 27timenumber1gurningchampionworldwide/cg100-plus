@@ -40,7 +40,7 @@ add-in, HOME's first picture against the unpacked file's (emulated calculator, 4
 | | packed | HOME later by |
 |---|---|---|
 | bytes, the parts' format (`lib/host/lzpack.c`) | the smallest of the two | 369 ms: too much |
-| **words (`lib/host/lzwords.c`)** | about 6 % larger | **8 to 18 ms** |
+| **words (`lib/host/lzwords.c`)** | 13 % larger: 1,194,758 bytes for 1,056,021 | **14 ms** |
 
 And 0.5 s *sooner* where storage is as slow as was measured on a calculator, because there is 0.9 MB less to read.
 

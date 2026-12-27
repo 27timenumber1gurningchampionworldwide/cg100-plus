@@ -613,7 +613,11 @@ static int home_pick(void)
         }
     wait:;
         /* V200KINFIX: a cable put in while HOME is showing: "Select Connection Mode", as on Casio's HOME */
+        static bool ahead = true;
+        parts_ahead_on = ahead;
         int k = link_watched() ? os_key_wait_watch(link_look()) : key_wait();
+        ahead = parts_ahead_on;
+        parts_ahead_on = false;
         if(k < 0) {
             if(set_full_waits && !cg_screen_on()) { link_watch(false); continue; }
             if(!link_watched() || !link_watch(false)) goto wait;

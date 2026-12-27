@@ -6,9 +6,11 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 
 | file | what | needs |
 |---|---|---|
-| `CGOS.g3a` | the core | |
+| `CGOS.g3a` | the core; packed, it unpacks itself ("The core is packed", below) | `CGCASIO.CGP`: always sent |
+| `CGCASIO.CGP` | Casio's apps but Calculate, Memory and System: Graph&Table, Dyna Graph, Statistics, Distribution, Recursion, Equation, Num Ineq, Spreadsheet, Database with My files, Prob Sim, 3D Graph, Conic Graphs, in six packs | |
 | `CGMATHS.CGP` | A-level Maths: the symbolic maths (exact answers, equations, the Working), Solve a Question, the formula forms, Check My Working (`chk.c`) | |
-| `CGPYTHON.CGP` | Python: MicroPython 1.29, and Casio's 1.9.4 with the + off (only the tests have it off) | |
+| `CGPYTHON.CGP` | Python: MicroPython 1.29 | |
+| `CGPY194.CGP` | Casio's MicroPython 1.9.4, which is Python with the + off. Only the tests have it off, so no installer is told of it (`"listed": false`) | |
 | `CGNUMPY.CGP` | numpy for scripts of the + 's Python (1.29): opened by their `import numpy`, held until the script ends | `CGPYTHON.CGP` |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
 | `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
@@ -104,7 +106,7 @@ until the script ends.
 |---|---|---|
 | Solve a Question, formula forms | the symbolic maths, each other | in one file for that reason |
 | Further Maths | Solve a Question's helpers | its types are in no list |
-| Python 1.29 | Casio's 1.9.4 (the shell's helpers) | in one file |
+| Python 1.29 | the core only | |
 | Chemistry, Biology, Physics | the core only | |
 | Computer Science | the core only | Base-N's TOOLS says so |
 | GCSE Maths | the symbolic maths | My Subjects says that it isn't installed |
@@ -119,6 +121,16 @@ Discrete is a file of its own, not a piece of Further Maths': it needs Computer 
 **A part that isn't installed is not an error.** Its rows are in no list, menu or search. What needs it all the same says one plain line
 (“Can't open Python / It isn't installed”). A subject can be ticked without its part: My Subjects says that it isn't installed, HOME has no icon for it, and the tick
 stays. Copy the file to the calculator and it is there the next time its list is opened: nothing to switch on.
+
+## The core is packed
+
+What `build.sh` puts in `cgos/CGOS.g3a` is a stub of 9 KB and the linked core in blocks of 64 KB, packed (V210PACK; `cgos/stub/README.md`: the ways that were compared, the
+format, what the stub does). The loader copies it to RAM like any add-in; the stub unpacks the core to where the loader would have put it and starts it, so the
+core can't tell, and no loader needs renewing. HOME comes 14 ms later in the emulated calculator, and sooner than before where storage is slow: there is 0.85 MB less to
+read. A file that was cut off or damaged is never started: the stub says so, and AC goes back.
+
+The core as it was linked is `cgos/build-cg/CGOS.g3a`: the limits below are about that one, and its addresses are the ones in the ELF. `cgos/tools/packcore.py` packs and unpacks.
+`CGBUILD:` and `CGSET:` are plain text in the first 16 KB behind the header; a second copy may be further on, so take the first.
 
 ## How a part gets into memory
 
@@ -143,6 +155,13 @@ be open at once and call each other, for no part ever lies where another one is 
 A part's variables have addresses behind its code. They get memory from the heap at its first opening, set to 0, and keep it: they have their values while the
 part is closed. (The core's own are in static RAM, which has 512 KiB for the add-in and gint together. The few variables of a part that something else names are
 there too: lib/coldlink.py finds them.)
+
+**Casio's apps are opened ahead** (`parts_ahead`): while HOME waits and no key has come for 0.4 s, it opens a block of `CGCASIO.CGP` or `CGAPPS.CGP` at a time, each once after a start, as long
+as 1 MB of the heap stays free in one piece. All are open 0.7 s after HOME, so an app opens as fast as when it was in the core. Whoever chooses one sooner waits for its
+block (10 to 60 ms). They are closed like any other when memory runs short.
+
+**A function of a part that the core calls by its address** (an app's state is packed when it is left: `vars_app_hook`) goes through `part_run()`: no stub counts such a call, and the
+part could be closed under it.
 
 File calls hand control to the OS, so a part is read once, when it is opened, never at a key or a frame. A plain sum in Calculate
 opens nothing; the first equation opens the symbolic maths.

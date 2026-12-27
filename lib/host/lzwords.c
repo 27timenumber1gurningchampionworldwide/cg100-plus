@@ -1,4 +1,4 @@
-/* V210PACK: packs CGOS.g3a's image (cgos/tools/packcore.py) in 16 bit words: a tenth bigger than lzpack.c's bytes, unpacked four times as fast,
+/* V210PACK: packs CGOS.g3a's image (cgos/tools/packcore.py) in 16 bit words: an eighth bigger than lzpack.c's bytes, unpacked four times as fast,
    which counts at every start. cgos/stub/unlzw.S unpacks it on the calculator, unwords() in unlz.py on the PC.
    A program for the PC: lzwords IN OUT BLOCK PRICE: a stream for each BLOCK bytes, whose matches may lie in the blocks before it; how long each is,
    is printed. PRICE: a token costs so many 16ths of a byte more than it is long: fewer and longer ones

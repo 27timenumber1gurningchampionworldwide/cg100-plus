@@ -1,6 +1,7 @@
 /* V200SIZE: packs a part (lib/coldlink.py), the smallest its format can say: every way to cut the bytes into literals and matches is
-   weighed. cgos/src/unlz.S unpacks it on the calculator, lib/host/unlz.py on the PC. A program for the PC: lzpack IN OUT [BLOCK PRICE]
+   weighed. cgos/src/unlz.S unpacks it on the calculator, lib/host/unlz.py on the PC. A program for the PC: lzpack IN OUT [BLOCK PRICE [KNOWN]]
    BLOCK (V210PACK, cgos/tools/packcore.py): a stream for each BLOCK bytes, whose matches may lie in the blocks before it; how long each is, is printed.
+   KNOWN (cgos/tools/langpack.py): so many bytes at the beginning are there already when it is unpacked: they are not packed, only matched
    PRICE: a token costs so many 16ths of a byte more than it is long: fewer and longer ones, which are unpacked sooner
 
    The format is LZ4's idea with three things that suit parts (up to 1.5 MB of code, 65 KB back is not far): a match may lie 256 KB
@@ -25,12 +26,12 @@ static int same(uint8_t const *a, uint8_t const *b, int max) { int l = 0; while(
 
 int main(int argc, char **argv)
 {
-    FILE *f = argc == 3 || argc == 5 ? fopen(argv[1], "rb") : NULL;
+    FILE *f = argc == 3 || argc == 5 || argc == 6 ? fopen(argv[1], "rb") : NULL;
     if(!f) return 2;
     fseek(f, 0, SEEK_END);
     int n = (int)ftell(f);
     rewind(f);
-    int block = argc == 5 ? atoi(argv[3]) : n, price = B + (argc == 5 ? atoi(argv[4]) : 0);         /* (of a token) */
+    int block = argc >= 5 ? atoi(argv[3]) : n, price = B + (argc >= 5 ? atoi(argv[4]) : 0), known = argc == 6 ? atoi(argv[5]) : 0;       /* (price: of a token) */
     if(block < 1) block = 1;
     uint8_t *d = calloc(1, n + 8), *z = malloc(n + n / 100 + 64 + 8 * (n / block));
     if(fread(d, 1, n, f) != (size_t)n) return 2;
@@ -41,7 +42,7 @@ int main(int argc, char **argv)
     step *at = malloc(sizeof(step) * (n + 1)), *way = malloc(sizeof(step) * (n + 1));
     o = z;
     for(int first = 0, end; first == 0 || first < n; first = end) {
-    end = n - first < block ? n : first + block;
+    end = first < known ? known : n - first < block ? n : first + block;
     for(int i = first; i <= end; i++) at[i].cost = NONE;
     at[first] = (step){ 0, 0, 0, 0 };
     /* the cheapest ways here that end in one literal, in two, in three or more (those cost length bytes): how many, the distance before them */
@@ -112,7 +113,8 @@ int main(int argc, char **argv)
     put_more(tail, 3);
     memcpy(o, from, tail);
     o += tail;
-    if(argc == 5) printf("%d\n", (int)(o - began));
+    if(first < known) o = began;
+    else if(argc >= 5) printf("%d\n", (int)(o - began));
     }
     FILE *g = fopen(argv[2], "wb");
     return !g || fwrite(z, 1, o - z, g) != (size_t)(o - z) || fclose(g);

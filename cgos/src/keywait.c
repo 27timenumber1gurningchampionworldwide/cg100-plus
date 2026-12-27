@@ -1314,11 +1314,32 @@ static bool idle_step(void)
     return watch_take();
 }
 
+#define LATE_MS 60          /* no key for so long: time to unpack a pack (up to 30 ms) before the next */
+#define AHEAD_MS 400        /* ... at HOME: to open a block of Casio's apps (parts_ahead: 20 to 70 ms, a key in it counts) */
+
+/* What is made ready while no key comes: the late packs, then at HOME Casio's apps. How long until the next (-1: there is none) */
+static int quiet_wait(void) { return !late_quiet ? LATE_MS : parts_ahead_on ? AHEAD_MS : -1; }
+static int quiet_left(void)
+{
+    int w = quiet_wait(), left = w - (int)(cg_ms() - key_at);
+    return w < 0 ? -1 : left > 20 ? left : 20;          /* (20: a look at the keys between two) */
+}
+static bool quiet_due(void) { int w = quiet_wait(); return w >= 0 && (int)(cg_ms() - key_at) >= w; }
+static void quiet_step(void)
+{
+    if(!late_quiet) { late_step(); return; }
+    /* the reads are nobody's: no busy icon, and the cable's link comes back after them */
+    cg_remote_hold();
+    busy_quiet = true;
+    parts_ahead_on = parts_ahead();
+    busy_quiet = false;
+    cg_remote_release();
+}
+
 /* INP2: the cursor of any input line blinks here (math2d.h, m2_blink), 0.5 s
    off, 0.5 s on, as on the OS; with no cursor drawn since the last key
    (a list, a popup, a result) there is no timer at all */
 #define BLINK_MS 500
-#define LATE_MS 60          /* no key for so long: time to unpack a pack (up to 30 ms) before the next */
 int os_key_wait(void)
 {
     if(st_on) return st_key(-1);        /* V200SELFTEST */
@@ -1347,16 +1368,18 @@ int os_key_wait(void)
         if(blink && left < next) t = left;
         else blink = false;
         if(!late_quiet && t > LATE_MS) t = LATE_MS;
+        int soon = late_quiet ? quiet_left() : -1;
+        if(soon >= 0 && t > soon) t = soon;
         int k = taken(key_wait_timeout(t));
         uint8_t down = 0;       /* V200DIM: a key that came this very moment is the wait's: "seen" here, a short tap was lost */
-        if(k == -1 && !late_quiet) {                    /* (coldstr.h: the search's and the formulas' tables) */
+        if(k == -1 && (!late_quiet || quiet_due())) {     /* (coldstr.h: the search's and the formulas' tables) */
             uint8_t now[12];
             keys_raw(now);
             for(int r = 0; r < 12; r++) down |= now[r];
             if(!down) {
                 watch_on();
                 by_now = TR_APP;
-                late_step();
+                quiet_step();
                 if(watch_take()) return wait_leave(K_SHIFT);
                 continue;
             }
@@ -1396,8 +1419,21 @@ int os_key_wait_timeout(int ms)
         int glide = caret_next(), t = still || next < left ? next : left, gone = (int)(cg_ms() - t0);
         bool demo = !still && glide < 0 && caret_demo && m2_blink_live() && m2_blink.text, soft = demo && caret_blink_style() != BLINK_CASIO;
         int look = glide >= 0 ? glide : soft ? caret_blink_left(gone) : demo ? BLINK_MS - gone % BLINK_MS : t;
+        int soon = os_wait_live ? quiet_left() : -1;    /* V210PACK: (HOME's wait, which looks for a cable too, made nothing ready since V200KINFIX) */
+        if(soon >= 0 && soon < look) look = soon;
         int k = taken(key_wait_timeout(look < t ? look : t));
         if(k == -2) continue;
+        if(k == -1 && soon >= 0 && quiet_due()) {
+            uint8_t now[12], down = 0;
+            keys_raw(now);
+            for(int r = 0; r < 12; r++) down |= now[r];
+            if(!down) {
+                watch_on();
+                by_now = TR_APP;
+                quiet_step();
+                if(watch_take()) return wait_leave(K_SHIFT);
+            }
+        }
         if(k == -1 && glide >= 0) caret_step();
         else if(k == -1 && soft) caret_blink((int)(cg_ms() - t0));
         else if(k == -1 && demo && (gone = (int)(cg_ms() - t0) / BLINK_MS & 1) != m2_blink.off) m2_blink_set(gone);

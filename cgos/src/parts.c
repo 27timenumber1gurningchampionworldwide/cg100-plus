@@ -26,6 +26,8 @@ char const *part_why(int why)
    those make of it ("Memory ERROR", "No Solution") isn't so: popup.c and calc.c show nothing until the next key wait (os_wait_begin) */
 bool part_told;
 
+bool parts_ahead_on;
+
 static __attribute__((unused)) void can_not(char const *title, int why, void (*behind)(void))
 {
     void popup_message(char const *l1, char const *l2, void (*behind)(void));
@@ -412,6 +414,33 @@ int part_state_(late_t const *p, char const *name)
     if(!part_there_(p, name)) return PART_MISSING;
     return part_failed[i] ? part_failed[i] : PART_MEMORY;
 }
+void part_run(void (*f)(void))
+{
+    for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
+        late_t const *p = part_list[i].pack;
+        if((uint32_t)f - (uint32_t)p->ram >= (uint32_t)part_list[i].len) continue;
+        if(part_open_(p, "")) return;
+        p->done[1]++;
+        f();
+        p->done[1]--;
+        return;
+    }
+    f();
+}
+bool parts_ahead(void)
+{
+    enum { SPARE = 1024 * 1024 };           /* (what a script takes: nothing has to be closed for it) */
+    static int at;
+    while(at < PARTS_MAX && part_list[at].pack) {
+        part_t const *q = &part_list[at++];
+        mem_area_t a;
+        if(*q->pack->done || (strcmp(q->file, "CGCASIO.CGP") && strcmp(q->file, "CGAPPS.CGP")) || !part_there_(q->pack, "")) continue;
+        if(!mem_big(&a) || a.largest < (uint32_t)q->len + SPARE) break;
+        if(part_open_(q->pack, "") == PART_OK) return true;
+    }
+    at = PARTS_MAX;
+    return false;
+}
 bool part_quiet_(late_t const *p, char const *name)
 {
     int i = index_of(p);
@@ -542,6 +571,7 @@ bool part_need(late_t const *p) { (void)p; return true; }
 void parts_make_room(uint32_t size) { (void)size; }
 bool parts_close_one(void) { return false; }
 uint32_t parts_idle(void) { return 0; }
+bool parts_ahead(void) { return false; }
 int parts_open_names(char *t, int size) { (void)size; t[0] = 0; return 0; }
 #ifdef CG_LATE_TEST
 bool part_is_open_(late_t const *p) { return late_test_is_open(p); }
