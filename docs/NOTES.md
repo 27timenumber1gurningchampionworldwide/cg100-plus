@@ -50,7 +50,7 @@ short name: 3.6.1.3-shm.md. A new file is all it takes. There is no list to add 
 | Line | What it is |
 |---|---|
 | ref: | The number in the board's specification. It is shown with the title, puts the topic in the board's order, and is found when typed |
-| group: | The heading it stands under in the subject's list. Topics with the same words here stand together, in the order of their numbers |
+| group: | The heading it stands under in the subject's list. Topics with the same words here stand together, in the order of their numbers. The board's letter or number before it ("B: Algebra") is left out: the list numbers its rows |
 | find: | Words that should find this topic and are not on the page: other names, wrong spellings, how a question puts it. As many lines as you like |
 | boards: | Only if not every board of the subject has the topic: boards: aqa edexcel |
 | option: | Only for an option: its name, as the board writes it: option: Mechanics |

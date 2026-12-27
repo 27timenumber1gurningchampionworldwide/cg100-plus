@@ -274,6 +274,13 @@ open(bad + '/index/CGNPHYS.CGP', 'wb').write(raw[:len(raw) // 2])
 r = Run(P, 'OK DOWN OK OK', bad + '/index', **M)
 check('7. cut off', r.rc == 0 and r.png[:2] == b'P6', r.rc)
 check('7. damaged: HOME\'s search goes on', Run('os', 'CATALOG ' + T('quark'), bad + '/mark', **M).rc == 0)
+# v210circles: the subject's lists have the circled numbers of every other list, and the board's own letter isn't in front of a name
+r = many([('os', 'LEFT OK OK', dict(M, SIM_MENUNUM=n)) for n in '10'])
+i = [Image.open(io.BytesIO(x.png)).convert('RGB') for x in r]
+check('7. circles: a group\'s name without the board\'s letter', 'Sequences and series' in r[0].text and 'D: ' not in r[0].all, r[0].all)
+disc = [[x.crop((9, y, 33, y + 22)).tobytes() for y in (49, 73)] for x in i]
+check('7. circles: 1 and 2 in front of the rows, only with Menu Numbers', disc[0][0] != disc[1][0] and disc[0][1] != disc[1][1] and disc[0][0] != disc[0][1])
+
 #--- 8. HOME's icon: the last one (here the first of a row of its own, so HOME is a row further down), only with notes and while its setting is On; no other icon is anywhere else because of it
 def names(r): return [t for t in r.text if t in ('Notes', 'Link', 'E-CON5', 'Physics', 'HOME', 'System')]
 none, S = {'SIM_NOTES': '/nowhere'}, 'CATALOG ' + T('notes on home')
