@@ -298,5 +298,33 @@ ok('H3 arcoth', simplify(((t_ + 1 / t_) / (t_ - 1 / t_)) - (t_ ** 2 + 1) / (t_ *
 ok('B6 exact', simplify((1 + sqrt(3) * I) / (1 + I) - ((sqrt(3) + 1) + (sqrt(3) - 1) * I) / 2) == 0, radsimp((sqrt(3) - 1) / (sqrt(3) + 1)) == 2 - sqrt(3), near(tan(pi / 12), 2 - sqrt(3)))
 x_ = symbols('x_', real=True)
 ok('E5 parts', simplify(diff(x_ * atan(x_) - log(1 + x_ ** 2) / 2, x_) - atan(x_)) == 0, simplify(diff(x_ * asin(x_) + sqrt(1 - x_ ** 2), x_) - asin(x_)) == 0, simplify(diff(x_ ** 2 * atan(x_) - x_ + atan(x_), x_) - 2 * x_ * atan(x_)) == 0)
+# Edexcel FP1
+t, th, x, y, n_, aa, bb, cc = symbols('t th x y n_ aa bb cc', positive=True)
+ok('FP1.1', all(abs(N_(2 * cos(v) + 3 * sin(v) - 3)) < 1e-9 for v in (pi / 2, 2 * atan(R_(1, 5)))), near(2 * atan(.2), .395), near(Integral(1 / (5 + 4 * cos(x)), (x, 0, pi / 2)).evalf(), .2145), near(2 * atan(1 / 3.) / 3, .2145))
+ser = sum(diff(sqrt(x), x, k).subs(x, 4) / factorial(k) * (x - 4) ** k for k in range(4))
+ok('FP1.2', expand(ser - (2 + (x - 4) / 4 - (x - 4) ** 2 / 64 + (x - 4) ** 3 / 512)) == 0, abs(ser.subs(x, 4.1) - 2.024846) < 1e-6, near(sqrt(4.1), 2.024846))
+ok('FP1.3', all(simplify(diff(x ** 2 * exp(3 * x), x, k) - 3 ** (k - 2) * exp(3 * x) * (9 * x ** 2 + 6 * k * x + k * (k - 1))) == 0 for k in (1, 2, 3, 5)),
+   all(simplify((1 - x ** 2) * diff(asin(x), x, k + 2) - (2 * k + 1) * x * diff(asin(x), x, k + 1) - k ** 2 * diff(asin(x), x, k)) == 0 for k in (1, 2, 3)),
+   simplify(diff(sin(aa * x), x, 3) - aa ** 3 * sin(aa * x + 3 * pi / 2)) == 0)
+ys = 1 + x + x ** 2 / 2 - x ** 3 / 6 - x ** 4 / 8
+ok('FP1.4', all(expand(diff(ys, x, 2) + 2 * x * diff(ys, x) - ys).coeff(x, k) == 0 for k in range(3)))
+CC = symbols('CC')
+yb = 1 / (x + 1 + CC * exp(x)); yh = sqrt(2 * x ** 2 * (log(x) + CC))
+ok('FP1.5', simplify(diff(yb, x) + yb - x * yb ** 2) == 0, simplify(x * yh * diff(yh, x) - x ** 2 - yh ** 2) == 0, expand(x ** 2 * 2 - 2 * x * 2 * x + 2 * x ** 2) == 0)
+e_ = Rational(4, 5)
+ok('FP1.6', 25 * (1 - e_ ** 2) == 9, 5 * e_ == 4, 5 / e_ == R_(25, 4), simplify(sqrt((5 * cos(t) - 4) ** 2 + 9 * sin(t) ** 2) ** 2 - (5 - 4 * cos(t)) ** 2) == 0)
+def tn(X, Y, T_, N_l):
+    m = diff(Y, t) / diff(X, t)
+    return simplify(T_.subs({x: X, y: Y})) == 0 and simplify(-diff(T_, x) / diff(T_, y) - m) == 0 and simplify(N_l.subs({x: X, y: Y})) == 0 and simplify(-diff(N_l, x) / diff(N_l, y) + 1 / m) == 0
+ok('FP1.7', tn(aa * t ** 2, 2 * aa * t, t * y - x - aa * t ** 2, y + t * x - 2 * aa * t - aa * t ** 3),
+   tn(aa * cos(t), bb * sin(t), bb * x * cos(t) + aa * y * sin(t) - aa * bb, aa * x * sin(t) - bb * y * cos(t) - (aa ** 2 - bb ** 2) * sin(t) * cos(t)),
+   tn(aa / cos(t), bb * tan(t), bb * x / cos(t) - aa * y * tan(t) - aa * bb, aa * x * sin(t) + bb * y - (aa ** 2 + bb ** 2) * tan(t)),
+   tn(cc * t, cc / t, x + t ** 2 * y - 2 * cc * t, t ** 3 * x - t * y - cc * (t ** 4 - 1)))
+m, k_, p, q = symbols('m k_ p q')
+dis = lambda e: discriminant(expand(e), x)
+ok('FP1.7 touch', simplify(dis((m * x + aa / m) ** 2 - 4 * aa * x)) == 0, simplify(dis(x ** 2 / aa ** 2 + (m * x + sqrt(aa ** 2 * m ** 2 + bb ** 2)) ** 2 / bb ** 2 - 1)) == 0, simplify(dis(x ** 2 / aa ** 2 - (m * x + sqrt(aa ** 2 * m ** 2 - bb ** 2)) ** 2 / bb ** 2 - 1)) == 0,
+   all(expand((p + q) * 2 * aa * s_ - 2 * aa * s_ ** 2 - 2 * aa * p * q) == 0 for s_ in (p, q)), all(expand(s_ * aa * (p + q) - aa * p * q - aa * s_ ** 2) == 0 for s_ in (p, q)), expand((R_(3, 2) * aa * t) ** 2 - R_(9, 2) * aa * aa * t ** 2 / 2) == 0)
+ok('FP1.8', near(deg(acos(2 / 3.)), 48.2), near(deg(acos(-1 / 3.)), 109.5), R_(1, 4) + R_(1, 2) + R_(1, 4) == 1)
+ok('FP1.9', near(2 * 1.1 - 1 + .01 * 1.2, 1.212, d=1e-6), near((.2 + 2.01) / 2, 1.105, d=1e-6))
 #NEXT
 print('%d facts, all right' % done)
