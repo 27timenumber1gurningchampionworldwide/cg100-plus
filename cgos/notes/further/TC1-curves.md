@@ -62,10 +62,10 @@ plot -x^1.5 0 1.35 blue thick
 dot 0 0 3 red
 view 200 4 350 100 -3 3 -2.2 2.6
 axes "x" "y"
-line -2.6 -2.2 2.2 2.6 grey
+line 0.1 -2.1 3 2.25 grey
 plot x^2/4 -2.9 2.9 red thick
 line -1 -2 3 2 grey
-line -3 0.5 3 -1 grey
+line -3 -1.75 3 1.25 grey
 line -3 1.25 1 -0.75 grey
 line -3 2 1.4 -2.4 grey
 text -0.2 1.7 "envelope" red c
@@ -81,7 +81,7 @@ Lines y = px − p²: f = y − px + p², −x + 2p = 0, p = x/2, so **y = ¼x²
 With a parameter hard to remove: give x and y in terms of p.
 
 ## Arc length
-Give the integral first (formulas given), then the value from the software.
+Give the integral first (the question prints the formula, the booklet doesn't), then the value from the software.
 [Arc length](note:E7)
 
 ## Go on
