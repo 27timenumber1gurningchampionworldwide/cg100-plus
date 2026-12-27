@@ -11,10 +11,10 @@ text editor, and come back. Without the part `CGDOCS.CGP` My files shows the sam
 
 ## On the calculator
 
-- **Make one:** My files, TOOLS, New Document: blank, one of three examples, or a CAS page. Or in Calculate: TOOLS, Copy to Document.
+- **Make one:** My files, TOOLS, New Document: blank, one of three examples, a CAS page, or Check My Working. Or in Calculate: TOOLS, Copy to Document.
 - **UP, DOWN** go from line to line. **EXE** changes the line. Typing puts a new line of maths under it; on a plain number it changes the number.
 - **LEFT, RIGHT** move a slider, else a page. **OK** opens a graph over the whole screen, or follows a link. **DEL** deletes the line.
-- **TOOLS:** Insert, Answer (decimal, figures, places), From, To, Step, Edit as Text, Move Line, Delete Line, Headings, Find, Angle, Letters, Undo.
+- **TOOLS:** Insert, Answer (decimal, figures, places), From, To, Step, Edit as Text, Move Line, Delete Line, Headings, Find, Angle, Page (what kind it is), Undo.
 - It is saved by itself: when the page is left, when the calculator goes off, when HOME is pressed. If the storage is full it says so and asks.
 
 ## The lines
@@ -31,6 +31,7 @@ text editor, and come back. Without the part `CGDOCS.CGP` My files shows the sam
 | `= if p < 0.05: Reject H0. \| Do not reject H0.` | one of two texts |
 | `= degrees`, `= radians` | the angle unit of the document; degrees if no line says |
 | `= letters` | a CAS page (below) |
+| `= check` | a page that checks your working (below) |
 | `![Set-up](Photo.png)` | a picture of My files |
 | `[Forces](Forces.md)`, `[Results](#Results)` | a link to another document, to a heading of this one |
 
@@ -51,12 +52,27 @@ An equation with sin, cos or tan has answers in every turn: without from and to 
 
 ## A CAS page: letters stay letters
 
-With the line `= letters` (TOOLS, Letters) the page is exact. A letter without a value stays a letter: `= (a+b)^2 - a^2` gives `2ab + b^2`.
+With the line `= letters` (TOOLS, Page) the page is exact. A letter without a value stays a letter: `= (a+b)^2 - a^2` gives `2ab + b^2`.
 
 - The page is read downwards: a name has the value given above it, and nothing below changes a line above.
 - An equation is solved for x, or for the letter after `for`; the other letters stay in the answer. It doesn't give x a value.
 - An inequality is solved. `diff(f,x)`, `integrate(f,x)`, `factor( )`, `expand( )` and Calculate's other commands work, in radians.
 - A graph, a table and an if need numbers: every letter but x has to have a value.
+
+## The CAS app: Calculate's screen, where letters stay letters
+
+HOME's CAS icon (off by default, Experimental) is not a page. It is Calculate's own screen (`calc.c`, `cas_on`): its line, cursor, history, AC, UP, Ans, FORMAT, TOOLS and errors.
+`calc_cas()` puts Calculate's lines, letters and Ans aside, runs the same loop, and puts them back. What is different is in one block of `calc.c`, "the CAS app", and in `cw_calc.c`:
+
+- Plain sums of numbers go to Calculate's own evaluator, at once, without giac. Everything else goes to `cwd_line`.
+- `A=5`, `5→A`, `A:=5` give a letter a value, `f(x)=x^2` makes a function. VARIABLE shows them, and clears them. A bare equation is solved for x, or for its one letter.
+- After `x=2 or x=3` Ans is both: `Ans+1` is worked out for each.
+- A command typed letter by letter becomes the command at its bracket: `integrate(` is ∫. In a sign's box "," is the next box and ")" is past it.
+- CATALOG has the sums by task, SHIFT CATALOG all commands. Always radians; 30° is typed as such. There are no tabs, and no Angle in SETTINGS.
+- What was typed is kept with Calculate's variables (`vars.c`, T_CAS). The CAS pages people have from before are in TOOLS, CAS Pages.
+
+How a command is drawn: `math2d.h` has the signs (`IT_LIM`, `M2_INT` ...); `casnames.c` has the names of all others as one item each, upright. **Files hold these numbers: a new name goes at the end.**
+`v210castest.py` looks at every menu row and every command: its sign, or one word.
 
 ## The engine of a CAS page (for whoever works on it)
 
@@ -94,4 +110,28 @@ astray starts giac afresh (4 ms) and tells it what is assumed; when a page is do
 
 **Stopping.** AC ends any sum. giac also ends at 8 seconds for making an answer look nicer (the plain one is shown), at a minute for the sum itself, and when it goes too deep.
 
-A page of a further kind ("check my lines") is the same: a line that switches it, like `= letters`, and its own function in `work_out()` of `doc_calc.c`.
+## A page that checks your working
+
+With the line `= check` (TOOLS, Page) nothing is worked out: each formula is compared with the one above it, and the page says **Follows**, **Doesn't follow** or
+**Can't tell**. The first wrong line has a red box and the reason under it: a value that shows it, the answer that was lost, the slip if it has a name
+(a forgotten ±, no +c, a sign, an inequality not turned round). Found by the words "check working" too, as Check Many Lines.
+
+| line | what it is |
+|---|---|
+| `= 2x = 8` | the next line of the working |
+| `= x = 0, x = 5` or `= x = 0 or x = 5` | answers |
+| `= derivative: 2x` | line above differentiated |
+| `= integral: x^2 + C` | line above integrated |
+| `= 2sin(x) = 1 from 0 to 360` | the question's range: for this line and those under it |
+| `# Question 2` | a heading: a new question starts. Other words are only words |
+
+- A letter is a letter, whatever stands on the page: `x = 3` gives x no value. Angles are in degrees unless a line says `= radians`.
+- After a wrong line the next ones are still compared with the line above each: "Follows, from a wrong line".
+- Squaring can add an answer: that follows, and the page says which was added. Leaving it out later is right; if it is still there at the end, the page says to try each answer.
+- An answer left out because the story rules it out (a negative time) is lost as far as the equation goes, and the page says so. Write why beside it.
+
+**For whoever works on it:** `check_page()` in `doc_calc.c` is the page; `chk.c` (`chk.h`, in `CGMATHS.CGP`) compares two lines, for Calculate's Check My Working as well.
+It reads the lines by itself, not with the symbolic maths, which simplifies while it reads and would lose what is to be found. "Doesn't follow" is only said with a number that shows it, "Follows" only when nothing is left open.
+`tests/v210check_pairs.txt` has pairs with their verdicts, `v210check_truth.py` works those out by another way.
+
+A page of a further kind is made the same way: a line that switches it, like `= letters`, and its own function in `doc_calc.c`.

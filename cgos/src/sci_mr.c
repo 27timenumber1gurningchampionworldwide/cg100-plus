@@ -112,6 +112,7 @@ void sci_mr_sum(sci_mol_t const *m, char *out, int size)
 /* the small numbers below the line are \xe5\xd0.., above \xe5\xc0.. */
 void sci_pretty(char const *s, char *out, int size)
 {
+    LATE(sci);
     int o = 0;
     char last = 0;
     bool sup = false;

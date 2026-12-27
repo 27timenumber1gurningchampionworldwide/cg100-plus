@@ -928,6 +928,22 @@ static void cut_art(int i, int y, bool sel)
     }
 }
 
+/* V210NUMPY: numpy's rows say what each word is, and TOOLS shows an example */
+static void np_art(int i, int y, bool sel) { popup_art_whole = false; ring_art(i, y, sel); py_np_line(i, y, sel); }
+static char const *np_example;          /* picked there */
+static bool np_left;                    /* AC or HOME there: all of it closes */
+static int np_key(int k)
+{
+    if(k != K_TOOLS) return ring_key(k);
+    int i = popup_from, r;
+    popup_art = NULL; popup_key = NULL;
+    np_example = py_np_example(i, screen_behind, &r);
+    np_left = r < 0 && !stay();
+    popup_art = np_art; popup_key = np_key;
+    popup_art_whole = true;             /* (all of the list again, over that one) */
+    return np_example || np_left ? i | POP_PICK : i;
+}
+
 static bool catalog(py_word_t *out)
 {
     static struct { char const *name; int mask; } const groups[] = { { "Built-in", PW_BUILTIN }, { "math", PW_MATH }, { "random", PW_RANDOM },
@@ -936,21 +952,26 @@ static bool catalog(py_word_t *out)
         { "os", PW_OS }, { "time", PW_TIME }, { "statistics", PW_STATISTICS }, { "fractions", PW_FRACTIONS }, { "itertools", PW_ITERTOOLS },
         { "datetime", PW_DATETIME }, { "cmath", PW_CMATH }, { "array", PW_ARRAY }, { "binascii", PW_BINASCII },
         { "collections", PW_COLLECTIONS }, { "errno", PW_ERRNO }, { "functools", PW_FUNCTOOLS }, { "gc", PW_GC }, { "heapq", PW_HEAPQ },
-        { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS } };
+        { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS },
+        { "kandinsky", PW_KANDINSKY }, { "ion", PW_ION }, { "numpy", 0 } };
     enum { GROUPS = sizeof groups / sizeof *groups };
-    int const n_groups = os_extras ? GROUPS : 8;
+    bool const np = py_np_there();
+    int const n_groups = os_extras ? GROUPS - !np : 8;
+    #define GROUP_AT(i) (!np || (i) < 10 ? (i) : (i) == 10 ? GROUPS - 1 : (i) - 1)     /* (numpy after os and time) */
+    int gr = 0;
     if(!py_words()) { popup_message("Needs OS 02.20", NULL, screen_behind); return false; }
-    popitem_t root[GROUPS], *it = malloc(py_words() * sizeof *it);
+    popitem_t root[GROUPS], *it = malloc((py_words() + 200) * sizeof *it);
     char low[26][2];
     found = malloc(py_words() * sizeof *found);
     bool ok = false, leave = !it || !found;
     int g = 0, lt = 0;
-    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[i].name, NULL, POP_CHEVRON };
+    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[GROUP_AT(i)].name, NULL, POP_CHEVRON };
     popup_exit_also = K_CATALOG;
     popup_whole_frame = true;           /* (the titles' chevrons) */
     while(!leave) {
-        g = popup_list("Catalog", root, n_groups, g, screen_behind);
-        if(g < 0) break;
+        gr = popup_list("Catalog", root, n_groups, gr, screen_behind);
+        if(gr < 0) break;
+        g = GROUP_AT(gr);
         lt = 0;
         while(1) {
             char title[48];
@@ -979,7 +1000,18 @@ static bool catalog(py_word_t *out)
             }
             else snprintf(title, sizeof title, "Catalog > %s", groups[g].name);
             n_found = 0;
-            for(int i = 0; i < py_words(); i++) {
+            bool const nps = g == GROUPS - 1;
+            np_example = NULL;
+            np_left = false;
+            if(nps) {
+                py_word_t *w;
+                free(found);
+                n_found = py_np_words(&w);
+                found = w;
+                for(int i = 0; i < n_found && i < py_words() + 200; i++) it[i] = (popitem_t){ w[i].all, NULL, POP_RAW };
+                if(!w) { popup_message("Memory ERROR", NULL, screen_behind); found = malloc(py_words() * sizeof *found); if(!found) leave = true; break; }
+            }
+            else for(int i = 0; i < py_words(); i++) {
                 py_word_t w;
                 py_word(i, &w);
                 if(w.mask & PW_HIDDEN || !(l >= 0 ? in_all(&w) : w.mask & groups[g].mask) || (l >= 0 && first_letter(w.all) != l)) continue;
@@ -991,14 +1023,18 @@ static bool catalog(py_word_t *out)
                 found[n_found++] = w;
             }
             bool rings = l < 0 && g != 6;
-            popup_art = rings ? ring_art : number_art;
-            popup_key = rings ? ring_key : number_key;
+            popup_art = nps ? np_art : rings ? ring_art : number_art;
+            popup_key = nps ? np_key : rings ? ring_key : number_key;
             int r = popup_list(title, it, n_found, 0, screen_behind);
             popup_art = NULL; popup_key = NULL;
+            popup_art_whole = false;
             free(cut_name);
             cut_name = NULL;
+            if(nps && np_example) { *out = (py_word_t){ np_example, "", "", "", 0 }; ok = leave = true; break; }
+            if(np_left) r = -1;
             if(r >= 0) { *out = found[r]; ok = leave = true; break; }
-            leave = !stay();
+            if(nps && !(found = realloc(found, (py_words() + n_found) * sizeof *found))) leave = true;
+            leave |= !stay();
             if(leave || l < 0) break;
         }
     }
@@ -1173,7 +1209,7 @@ static void editor(void)
         return;
     case K_AC: delete_all(); return;
     case K_TOOLS: editor_tools(); return;
-    case K_CATALOG: if(catalog(&w)) type_word(w.pre, w.post); return;
+    case K_CATALOG: if(catalog(&w)) { ed[ed_n] = 0; type_word(py_np_pre(w.pre, ed, cur), w.post); } return;
     case K_VARIABLE:
         if(!variables(name)) return;
         if(strchr(name, '(')) { char *p = strchr(name, '(') + 1; char post[40]; strcpy(post, p); *p = 0; type_word(name, post); }
@@ -1607,6 +1643,7 @@ static void close_app(void)
     shell_forget();
     free(ed); free(start); free(open_str); free(undo_buf); free(clip_text);
     py_words_free();
+    py_np_free();
     ed = NULL; start = NULL; open_str = NULL; undo_buf = NULL; clip_text = NULL;
     undo_forget();
     is_open = dirty = running = false;
