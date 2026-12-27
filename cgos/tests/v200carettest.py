@@ -161,12 +161,21 @@ if want('keys'):
                 b = play(n, long + ' ' + keys, caret=2, blink=1, SIM_DRAWMS=draw)
                 check('%s, %s held, %s ms a frame: the same line, frames and times' % (n, keys, draw), a.rc == b.rc == 0 and a.raw == b.raw and held(a, a.way + 28) == held(b, b.way + 28)
                       and sum(map(len, held(a, a.way + 28))) > 12 and a.err.count('LATE') == b.err.count('LATE') and a.shots[-1] == b.shots[-1], (a.rc, b.rc, a.err.count('LATE'), b.err.count('LATE'), held(a, a.way + 28), held(b, b.way + 28)))
+    # V201HOLD: between a held key's repeats it goes at one speed (18 px in 50 ms), and never falls behind; the first two are the press
+    for keys, draw in (('9:1200', '12'), ('9:1200', '25'), ('9 ' * 16 + 'DEL:1100', '25'), ('9 ' * 20 + 'LEFT:1100', '12')):
+        c = [(e[7], e[2]) for e in carets(play('Calculate', keys, caret=2, SIM_DRAWMS=draw)) if e[7]]
+        c = [x for x in c if x[0] >= c[-1][0] - 550][:-2]
+        off = [round(abs(x - a) - 18 * (t - s) / 50, 1) for (s, a), (t, x) in zip(c, c[1:])]
+        check('%s, %s ms a frame: an even speed' % (keys[-8:], draw), len(off) >= 8 and max(map(abs, off)) <= 2.5, off)
+    r = play('Calculate', '1 2 PLUS 3 EXE', caret=2)
+    c = [e for e in carets(r) if e[0] == r.way + 4]
+    check('EXE: it glides to the new line', len(c) >= 3 and all(a[2] > b[2] and a[3] < b[3] for a, b in zip(c, c[1:])) and c[-1][2] == 0, c)
     b = play('Calculate', long + ' LEFT:1500', caret=2)
     check('held LEFT: it glides between the repeats', len(carets(b)) > 20, len(carets(b)))
 
 if want('jumps'):
     for what, n, keys in (('LEFT at the start: to the end', 'Calculate', '1 2 LEFT LEFT LEFT'), ('RIGHT at the end: to the start', 'Calculate', '1 2 3 RIGHT'),
-                          ('AC', 'Calculate', '1 2 3 4 AC'), ('EXE: a new line', 'Calculate', '1 2 EXE'), ('a table\'s next cell', 'a table cell', '1 2 EXE'),
+                          ('AC', 'Calculate', '1 2 3 4 AC'), ('a table\'s next cell', 'a table cell', '1 2 EXE'),
                           ('a form\'s next field', 'a form', '1 2 EXE'), ('TOOLS, a popup over it', 'Calculate', '1 2 TOOLS'), ('HOME', 'Calculate', '1 2 HOME')):
         r = play(n, keys, caret=2)
         last = r.way + len(keys.split()) - 1
@@ -251,7 +260,7 @@ if want('pages'):
     check('... Shape\'s', [x for x in t if x in SHAPES][-5:] == SHAPES, t)
     st = new()
     v0, d0 = cfg(st)
-    check('the file: 80 values where they were, the rest after them (12 are kept for My Subjects, then Key Repeat, Selector Animation, whether they were asked for, Menu Numbers, Smooth Text, Text Size, CG100+ Help, CAS)', len(d0) == 128 and d0[5] == 80 and d0[123] == SI.index('SI_SUBJ') + 20 - 80 and csum(d0[:92]) == d0[92:96], (len(d0), d0[5], d0[123:124]))
+    check('the file: 80 values where they were, the rest after them (12 are kept for My Subjects, then Key Repeat, Selector Animation, whether they were asked for, Menu Numbers, Smooth Text, Text Size, CG100+ Help, CAS, Notes on HOME)', len(d0) == 128 and d0[5] == 80 and d0[123] == SI.index('SI_SUBJ') + 21 - 80 and csum(d0[:92]) == d0[92:96], (len(d0), d0[5], d0[123:124]))
     for what, keys, si, val in (('Smooth Cursor: Fast', 'OK DOWN OK', 'SI_CARET', 3), ('Smooth Cursor: Off', 'OK UP UP OK', 'SI_CARET', 0), ('Blink: Solid', 'DOWN OK DOWN DOWN OK', 'SI_CARETBLINK', 3),
                                 ('Shape: Underline', 'DOWN DOWN OK UP OK', 'SI_CARETSHAPE', 4)):
         s2 = tempfile.mkdtemp()
@@ -321,8 +330,8 @@ if want('startup'):
     import v200animlib as A
     START, OFF = DISP + 'DOWN DOWN DOWN DOWN ', DISP + 'DOWN DOWN DOWN OK '
     t = rows(run(START + 'OK', SIM_STARTANIM=0))
-    own = [x for x in t if x in ('Your Screen', 'CG100+', 'Fade', 'CRT', 'Your Own File')]
-    check('Start-up Animation: Your Screen first, no "None"', own[-5:] == ['Your Screen', 'CG100+', 'Fade', 'CRT', 'Your Own File'] and 'None' not in t and 'Your Own' not in t, t)
+    own = [x for x in t if x in ('Your Screen (no animation)', 'CG100+', 'Fade', 'CRT', 'Your Own File')]
+    check('Start-up Animation: Your Screen first, no "None"', own[-5:] == ['Your Screen (no animation)', 'CG100+', 'Fade', 'CRT', 'Your Own File'] and 'None' not in t and 'Your Own' not in t, t)
     t = rows(run(OFF + 'OK'))
     check('Power-off Style: Your Own File', 'Your Own File' in t and 'Your Own' not in t, t)
     check('a new CG100+: Your Screen', 'Your Screen' in rows(run(START, **SV)), rows(run(START, **SV)))
