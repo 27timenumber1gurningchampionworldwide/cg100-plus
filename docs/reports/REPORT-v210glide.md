@@ -93,7 +93,7 @@ One more thing this showed: the notes' search files kept the first 90 letters of
   measured many times over.
 - Tests that changed with it: opt1test (two headings stand 3 and 4 pixels further left), critpythonfixtest (`···` where `...` was), py129test (one
   word of Casio's has a letter more with the + on), bat2test (looks a little further down theme.c).
-- The core: 2,092,096 bytes, 2,804 more than before, 5,056 under its limit.
+- The core: 2,804 bytes more than without it; with today's main 2,087,444 bytes, 9,708 under its limit.
 
 Not on a real calculator: only the simulator and the emulator. What to look at there is in the maintainer's list (sharpness of moving text on the
 panel, tearing).
