@@ -14,6 +14,7 @@
 #include "x_formula.h"
 #include "x_freebody.h"
 #include "help.h"
+#include "de.h"
 #include "catalog.h"
 #include "cudb.h"
 #include "parts.h"
@@ -121,6 +122,11 @@ hs_row_t const hs_rows[] = {
     { "Link", "usb cable connect connection transfer computer", HS_LINK, 0, -1, 0 },
     { "USB Flash  Link", "usb cable connect drive transfer computer files", HS_LINK, 0, 0, 0 },
     { "Screen Receiver  Link", "usb cable connect computer projector mirror", HS_LINK, 0, 2, 0 },
+
+    /* V210DE: differential equations drawn */
+    { "Slope Field  Equation", "tangent direction field isocline ap calculus", HS_DIFF, HSF_KEYS, DEW_FIRST, 0 },
+    { "Phase Plane  Equation", "portrait trajectory equilibrium predator prey spiral saddle", HS_DIFF, 0, DEW_PHASE, 0 },
+    { "Examples  Slope Field", "epidemic sir pendulum oscillator cooling logistic competing species", HS_DIFF, 0, DEW_EXAMPLES, 0 },
     /* Link's other rows, lit there: what is under them isn't started by a search */
     { "OS Update  Link", "", HS_LINK, 0, LINK_LIT + 1, 0 },
     { "When plugged in  Link", "remote", HS_LINK, 0, LINK_LIT + 3, 0 },
@@ -752,6 +758,7 @@ static int hs_open1(int r, void (*behind)(void))
     case HS_FIN:
         if(!PART_READY(apps, behind)) return HS_BACK;
         fin_preset(h->a); return home_open_app(14);
+    case HS_DIFF: return home_of(PART_READY(diff, behind) && de_open(h->a, behind));
     case HS_LINK: return home_of(link_run(h->a));
     case HS_CAS: return home_of(cas_app_open());
     case HS_HELP: help_run(); return home_of(os_key_last == K_HOME);

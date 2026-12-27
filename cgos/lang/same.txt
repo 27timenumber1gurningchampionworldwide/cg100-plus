@@ -689,6 +689,7 @@ Right side = ⑥0
 Rnd
 RndFix
 Rod's weight: in N
+Runge-Kutta 4
 R×cos (θ-(3π)\xbb2)=P
 R×cos (θ-π)=P
 R×cos (θ-π\xbb2)=P

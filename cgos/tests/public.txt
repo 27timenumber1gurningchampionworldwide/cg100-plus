@@ -296,6 +296,7 @@ v210whytest 239 0 2
 v210workingtest 47 0 1
 v210worksweep 675 0 18
 v210findtest 835 0 18
+v210detest 137 0 16
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

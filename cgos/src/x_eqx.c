@@ -53,6 +53,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include "coldstr.h"
 #include "cs.h"              /* dm_run */
 #include "parts.h"
+#include "de.h"
 #include <stddef.h>
 #include "txtadd.h"
 #include "formio.h"
@@ -6068,10 +6069,12 @@ bool xq_run(int k, void (*behind)(void))
     }
     if(k == 6) {
         /* HOMES3 */
-        static popitem_t const it[3] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 } };
-        int r = popup_list("Differential Equation", it, 3, last_d, behind);
+        static popitem_t const it[4] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 },
+            { "Slope Field, Phase Plane", NULL, 0 } };          /* V210DE: drawn (de.c), a part of its own */
+        int r = popup_list("Differential Equation", it, PART_THERE(diff) ? 4 : 3, last_d, behind);
         if(r < 0) return false;
         last_d = r;
+        if(r == 3) return de_open(0, behind);
         return run_form(X_DE1 + r);
     }
     static popitem_t const it[4] = { { "Sign Change", NULL, 0 }, { "Newton-Raphson", NULL, 0 },
@@ -6302,6 +6305,18 @@ bool xq_solve_at(int t, void (*behind)(void))
     if(t < 0 || t >= XS_N) return false;
     if(xq_solve_form(t)) { carry_live = xs_carry_curve(); return true; }
     return xq_solve(behind);
+}
+
+/* V210DE: a type's setup filled in by another app */
+bool xq_solve_filled(int t, int choice, expr_t **e, int n)
+{
+    LATE(solve);
+    for(int k = 0; k < MAXF; k++) { m2_free(fx[X_SOLVE][k]); fx[X_SOLVE][k] = k < n ? e[k] : NULL; }
+    memset(ch[X_SOLVE], 0, sizeof ch[X_SOLVE]);
+    memset(carried, 0, sizeof carried);
+    ch[X_SOLVE][0] = choice;
+    solve_t = t;
+    return xq_solve_only(t);
 }
 
 /* V110SEARCH: a type's setup alone (HOME's search: BACK is its results, not the types) */

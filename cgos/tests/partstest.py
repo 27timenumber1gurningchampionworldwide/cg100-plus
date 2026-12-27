@@ -28,7 +28,7 @@ A.build()
 def sym(n):
     try: return A.sym(n, ELF)
     except KeyError: return min((not k.startswith(n + '.lto_priv'), v) for k, v in A._sym[ELF].items() if k.startswith(n + '.'))[1]      # (link-time optimised: name.lto_priv.0, before a function's own static name.2)
-FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP', 'show': 'CGSHOW.CGP'}
+FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'diff': 'CGDIFF.CGP', 'apps': 'CGAPPS.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP', 'show': 'CGSHOW.CGP'}
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     import onbcfg
     return onbcfg.settings().index(n)
@@ -66,13 +66,14 @@ OPEN = {'python': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],
         'gcse': ['poke=%x:02' % (sym('set_v') + setting('SI_SUBJ') + 6)] + word('TAGGED') + ['press=OK', 'wait=2500'],       # (GCSE Maths is taken, with AQA)
         'cs': word('TURING') + ['press=OK', 'wait=2500'],
         'disc': word('KRUSKAL') + ['press=OK', 'wait=2500'],
+        'diff': word('EPIDEMIC') + ['press=OK', 'wait=2500'],
         'apps': ['press=COMMA', 'wait=2500'],
         'font': word('HELP') + ['press=OK', 'wait=1500', 'press=OK', 'wait=700', 'press=DOWN', 'wait=700', 'press=OK', 'wait=900', 'press=OK', 'wait=2500'],
         'show': word('INTEGRAL') + ['press=DOWN', 'wait=600', 'press=OK', 'wait=2500'],
         'test': word('SELF') + ['press=OK', 'wait=2500'],
         'docs': CASON + [x for k in 'SQRT DOWN DOWN OK TOOLS 4'.split() for x in ('press=' + k, 'wait=1500')],
         'cas': CASON + word('CAS') + ['press=OK', 'wait=2500']}
-PACK = {'python': 'pyplus', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'apps': 'apps', 'font': 'rfn', 'test': 'test', 'docs': 'docs', 'cas': 'casapp', 'show': 'show'}
+PACK = {'python': 'pyplus', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'diff': 'diff', 'apps': 'apps', 'font': 'rfn', 'test': 'test', 'docs': 'docs', 'cas': 'casapp', 'show': 'show'}
 DONE = ['peek=%x:4' % sym('late_%s_done' % n) for n, _ in packs]
 WHYS = ['peek=%x:%d' % (sym('part_failed'), len(packs))]
 def peeks(o): return [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
@@ -126,7 +127,7 @@ def run_other(name, which):
 for a in ((), (False,), (True, False), (False, False)): state(*a)
 names = ['there', 'missing', 'other', 'damaged'] + ([] if GIAC else ['short', 'empty'])
 jobs = [('py', n, p, 'right') for n in names for p in ((1,) if GIAC and n != 'there' else (1, 0))] + [('py', 'there', p, 'wrong') for p in (1, 0)]
-jobs += [('of', n, w) for n in names for w in ('maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'apps', 'font', 'test', 'docs', 'cas', 'show') if n != 'missing']
+jobs += [('of', n, w) for n in names for w in ('maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'diff', 'apps', 'font', 'test', 'docs', 'cas', 'show') if n != 'missing']
 ex = ThreadPoolExecutor(int(os.environ.get('CG_PARTS_JOBS', '4')))
 for job, (v, o) in zip(jobs, ex.map(lambda a: (run_python if a[0] == 'py' else run_other)(*a[1:]), jobs)):
     kind, name, arg, *script = job

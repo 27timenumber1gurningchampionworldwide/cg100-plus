@@ -37,6 +37,7 @@
 #include "popup_panel.h"
 #include "onboard.h"         /* V1ONB: the welcome tour */
 #include "database.h"        /* V110LEARN: Formulae */
+#include "de.h"
 #include "homesearch.h"      /* V110SEARCH: HOME's own rows */
 #include "cudb.h"            /* V200CHARS: a title in plain letters */
 #include "country.h"         /* V200COUNTRY: the lists' order */
@@ -2015,7 +2016,14 @@ static __attribute__((noinline)) void home_scores(char const *q)
     q_alone = wq.n == 1;
     hn = nk = 0;
     home_add(hrow_score1, HROW0, 0, hs_nrows, 256, q);
-    for(int j = 0; j < hn; j++) if((hs_rows[hid(j) - HROW0].flags & HSF_KEYS) && (!query_has(q, hs_rows[hid(j) - HROW0].keys) || (hs_rows[hid(j) - HROW0].kind == HS_CAS && (strlen(q) < 3 || !set_v[SI_CASHOME])))) hsc[j] = 255;
+    for(int j = 0; j < hn; j++) {
+        hs_row_t const *h = &hs_rows[j];                /* (nothing but them so far: hid(j) is HROW0 + j) */
+        if(!(h->flags & HSF_KEYS)) continue;
+        /* (V210DE: Slope Field: not under "direction" or "fields" alone: forces, the electric field) */
+        bool const de = h->kind == HS_DIFF;
+        if((!query_has(q, de ? "slope tangent isocline calculus" : h->keys) && !(de && query_has(q, "direction") && query_has(q, "field")))
+           || (hs_rows[hid(j) - HROW0].kind == HS_CAS && (strlen(q) < 3 || !set_v[SI_CASHOME]))) hsc[j] = 255;
+    }
     home_add(solve_score1, SOLVE0, 0, xs_shown(), XS_N, q);
     home_add(addin_score1, ADDIN0, 0, home_addins ? home_addins() : 0, 16, q);
     home_add(elem_score1, ELEM0, 1, hs_elements() + 1, 119, q);
@@ -3500,15 +3508,15 @@ static int row_width(int item, char const *t) { return os_text_width(OSF_MENU, l
 /* V200CORE: the rows that open Question's solver, the formula forms and Financial's calculations go when those are not installed (parts.h) */
 static int installed(uint16_t *found, int n)
 {
-    bool const q = PART_THERE(solve), fin = PART_THERE(apps);
-    if(!os_extras || (q && fin)) return n;
+    bool const q = PART_THERE(solve), fin = PART_THERE(apps), de = PART_THERE(diff);
+    if(!os_extras || (q && fin && de)) return n;
     int k = 0;
     for(int i = 0; i < n; i++) {
         int it = found[i], s = it - SCREEN0, r = it - HROW0;
         bool gone = it >= SOLVE0 && it < SOLVE0 + XS_N;
         if(s >= 0 && s < NSCREENS) { int d = screens[s].kind; gone = d == SC_FORM || d == SC_CALC || d == SC_EQN || d == SC_LINES || d == SC_ASK || d == SC_SOLVE; }
         else if(r >= 0 && r < hs_nrows) { int d = hs_rows[r].kind; gone = d == HS_XDIST || d == HS_XEQ || d == HS_FORM || d == HS_FMENU || d == HS_FREEBODY || d == HS_CALCF; }
-        gone = (gone && !q) || (r >= 0 && r < hs_nrows && hs_rows[r].kind == HS_FIN && !fin);
+        gone = (gone && !q) || (r >= 0 && r < hs_nrows && ((hs_rows[r].kind == HS_FIN && !fin) || (hs_rows[r].kind == HS_DIFF && !de)));
         if(!gone) found[k++] = (uint16_t)it;
     }
     return k;
@@ -4836,7 +4844,7 @@ static char const *const solve_keys[XS_N] = {
     [XS_FARC] = "arc length curve surface area revolution rotated parametric generated polar cardioid cycloid catenary",
     [XS_FRED] = "reduction formula formulae integral show that n integers",
     [XS_FSIMP] = "simpson simpsons rule mid ordinate ordinates strips numerical integration estimate approximate",
-    [XS_FEUL] = "euler eulers method improved step length numerical differential equation estimate approximate formula second midpoint modified runge kutta k1 k2 order",
+    [XS_FEUL] = "euler eulers method improved heun step length numerical differential equation estimate approximate formula second midpoint modified runge kutta k1 k2 order",
     [XS_FOSC] = "bungee rope damping damped critical heavy light underdamped overdamped oscillation oscillations simple harmonic motion spring string elastic hooke amplitude period differential equation",
     [XS_FPTEST] = "poisson hypothesis test mean critical region acceptance type 1 2 i ii error errors binomial proportion normal significance level probability tries until success sample size function",
     [XS_FEXPO] = "exponential distribution rate mean waiting time between events memoryless probability density median poisson",

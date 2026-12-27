@@ -1916,6 +1916,7 @@
 6. The receiver sends an acknowledgement (ACK)	6. De ontvanger stuurt een bevestiging (ACK)
 68 % of 800 people, 2 cups each, 10.6 g a cup: whole 800, percentage 68, then multiply by 2×10.6	68 % van 800 mensen, elk 2 koppen, 10.6 g per kop: geheel 800, percentage 68, dan vermenigvuldigen met 2×10.6
 7. No CTS or no ACK in time: wait a random time and start again	7. Geen CTS of geen ACK op tijd: wacht een willekeurige tijd en begin opnieuw
+8 curves at most	Hoogstens 8 krommen
 8 use A and B but not C: the row A and B, not C	8 gebruiken A en B maar niet C: de rij A en B, niet C
 80 % of the 70 % who said yes: whole 100, percentage 70, then 80 %	80 % van de 70 % die ja zei: geheel 100, percentage 70, dan 80 %
 9.8 (g if m is a letter)	9.8 (g als m een letter is)
@@ -2762,6 +2763,7 @@ Add 1	1 optellen
 Add 1 to the power, divide by the new power	Exponent 1 hoger, deel door de nieuwe exponent
 Add = and the other side	Voeg = en de andere kant toe
 Add P(X=x) for the values of x asked	Tel P(X=x) op voor de gevraagde x
+Add Starting Point	Beginpunt toevoegen
 Add a contact first	Voeg eerst een contact toe
 Add a point first	Voeg eerst een punt toe
 Add a rough contact first	Voeg eerst een ruw contact toe
@@ -2860,6 +2862,8 @@ Again if f >	Opnieuw als f >
 Against %s always: play %s, pay-off %s	Tegen altijd %s: speel %s, uitbetaling %s
 Against an earlier interval: a narrower one, a smaller SD or a centre nearer %s means more accurate now.	Vergeleken met een eerder interval: een smaller, een kleinere st.afw. of een midden dichter bij %s betekent nu nauwkeuriger.
 Against it: anti-virus, software kept up to date, firewall, downloads only from known sources with their signature checked, email filtered, macros off, few access rights, users trained	Ertegen: antivirus, software bijwerken, firewall, alleen downloads van bekende bronnen met gecontroleerde handtekening, e-mail filteren, macro's uit, weinig rechten, gebruikers opleiden
+Against the Time	Tegen de tijd
+Against x	Tegen x
 Age of the Universe	Leeftijd van het heelal
 Ages in 5 years: 5 in both rows	Leeftijden over 5 jaar: 5 in beide rijen
 Aim %	Doel %
@@ -4485,6 +4489,8 @@ Change, %, Ratio	Verandering, %, verhouding
 Change, %, Ratio (list)	Verandering, %
 Change, difference	Verandering, verschil
 Changes its bend (inflection) at μ-σ=%s and μ+σ=%s	Buigpunten bij μ-σ=%s en μ+σ=%s
+Changes too fast after %s=%s	Verandert te snel na %s=%s
+Changes too fast before %s=%s	Verandert te snel voor %s=%s
 Channels	Kanalen
 Char. equation	Kar. verg.
 Character	Teken
@@ -4645,6 +4651,7 @@ Choose Numbers for rows with x	Kies Getallen voor rijen met x
 Choose Positive if the question says so	Kies Positief als de vraag dat zegt
 Choose Standard form in Accuracy if the question asks for it	Kies Wetensch. notatie bij Nauwkeurigheid als de vraag die wil
 Choose a letter of the formula	Kies een letter uit de formule
+Choose a row below	Kies een rij eronder
 Choose another letter	Kies een andere letter
 Choose at: A rate like 1.13 is	Kies bij: Een waarde als 1.13 is
 Choose each value's unit	Kies de eenheid van elke waarde
@@ -4870,6 +4877,7 @@ Compared with the other points, its ___ is lower (higher) than expected for its 
 Compared: full	Vergeleken: vol
 Compared: stroke vol	Vergeleken: slagvolume
 Comparisons	Vergelijkingen
+Competing Species	Concurrerende soorten
 Complement: %d - %d = %d edges: %s	Complement: %d - %d = %d kanten: %s
 Complement: %d edges	Complement: %d kanten
 Complementary function	Homogene oplossing
@@ -5109,6 +5117,7 @@ Counts if: at least once is at\nleast 1	Telt als: minstens één keer is\nminste
 Couple	Koppel
 Couple %s	Koppel %s
 Coupled DEs	Gekoppelde DV's
+Coupled Equations	Gekoppelde vergelijkingen
 Coupon per year	Coupon per jaar
 Crate, box, car	Krat, doos, auto
 Critical Path	Kritieke pad
@@ -5266,6 +5275,7 @@ DNA: % of Bases	DNA: % basen
 DNA: %s counted as pairs. Bases of both strands: halve them first	DNA: %s geteld als paren. Basen van beide strengen: eerst halveren
 DOWN: conclusion	DOWN: conclusie
 D^(⑥0): each λ to that power	D^(⑥0): elke λ tot die macht
+Damped Oscillation	Gedempte trilling
 Dark	Donker
 Dark again at	Weer donker bij
 Darken	Donkerder
@@ -5936,6 +5946,9 @@ Efficiency 3	Rendement 3
 Efficiency, N of I	Rendement, N van I
 Eggs: %s. Sperm: half %s, half Y	Eicellen: %s. Zaadcellen: half %s, half Y
 Eigenvalues	Eigenwaarden
+Eigenvalues %s+%si, %s-%si	Eigenwaarden %s+%si, %s-%si
+Eigenvalues %s, %s	Eigenwaarden %s, %s
+Eigenvalues %si, -%si	Eigenwaarden %si, -%si
 Eigenvectors the question\ngives: 1,0,3 (then their λ)	Eigenvectoren uit de vraag:\n1,0,3 (dan hun λ)
 Eigenvectors, if they are given	Eigenvectoren, als ze gegeven zijn
 Eigenvectors: v1 first	Eigenvectoren: eerst v1
@@ -6061,6 +6074,7 @@ Entropy Change	Entropieverandering
 Entropy Change (list)	Entropie
 Entropy S	Entropie S
 Entropy change ΔS	Entropieverandering ΔS
+Epidemic (SIR)	Epidemie (SIR)
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Verg1: een vergelijking in x en Y,\nbijv. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Vgl2: de andere,\nbijv. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Verg3: alleen bij drie letters;\nlaat anders leeg
@@ -6136,6 +6150,8 @@ Equations: of the two curves (or\none equation to have roots),\nthe unknown lett
 Equidistant	Even ver
 Equidistant from P and Q (as far)	Even ver van P en Q
 Equilibria	Evenwichten
+Equilibrium Point	Evenwichtspunt
+Equilibrium Points	Evenwichtspunten
 Equilibrium: R=0	Evenwicht: R=0
 Equilibrium: the force that balances	Evenwicht: de kracht die compenseert
 Equivalence: moles of OH⁻=moles of H⁺=%s×%s=%s	Equivalentie: mol OH⁻=mol H⁺=%s×%s=%s
@@ -6284,6 +6300,7 @@ Everything with x is now written with U, dx too. The value of the integral stays
 Exact 0: no relative error	Exact 0: geen relatieve fout
 Exact Form	Exacte vorm
 Exact Maths	Exact rekenen
+Exact Solution	Exacte oplossing
 Exact Values	Exacte waarden
 Exact Values  Database	Exacte waarden  Database
 Exact ln and e	Exacte ln en e
@@ -6296,6 +6313,7 @@ Exact values x	Exacte x
 Exact values, x²	Exacte waarden, x²
 Exact values: fill in f(x),\nnot F(x)	Exacte waarden: vul f(x) in,\nniet F(x)
 Exact values: their P add to ⑥0	Exacte waarden: hun P zijn samen ⑥0
+Exact y	Exacte y
 Exactly	Precies
 Exactly %d=	Precies %d=
 Exactly one	Precies één
@@ -6308,6 +6326,8 @@ Exactly: r (pmcc) of the ranks = Sxy÷√(Sxx×Syy) = %s÷√(%s×%s) = %s	Exact
 Exactly: ⑥0 = ⑥1 = %s	Exact: ⑥0 = ⑥1 = %s
 Exam Board	Exameninstantie
 Example	Voorbeeld
+Examples	Voorbeelden
+Examples  Slope Field	Voorbeelden  Richtingsveld
 Excess %s=%s-%s=%s mol	Overmaat %s=%s-%s=%s mol
 Excess OH⁻=%s-%s=%s mol	Overmaat OH⁻=%s-%s=%s mol
 Exchange	Uitwisseling
@@ -6365,6 +6385,7 @@ Exponent Bits	Exponentbits
 Exponent Bits: 2 to 8	Exponentbits: 2 tot 8
 Exponent: 2 to 8 binary digits	Exponent: 2 tot 8 binaire cijfers
 Exponential	Exponentieel
+Exponential Growth	Exponentiële groei
 Exponential Model	Exponentieel model
 Exponential model	Exponentieel model
 Exponential, Log-Log	Exponentieel, log-log
@@ -7189,6 +7210,7 @@ Force: F=ma	Kracht: F=ma
 Force: choose which way P acts	Kracht: kies hoe P werkt
 Force: constant, or in T\n(ALPHA + key), e.g. 3T^2	Kracht: constant, of in T\n(ALPHA + toets), bijv. 3T^2
 Force=change of momentum/time: the area under a force-time graph is the impulse	Kracht=impulsverandering/tijd: de oppervlakte onder een kracht-tijdgrafiek is de stoot
+Forced Oscillation	Gedwongen trilling
 Forces	Krachten
 Forces & Friction	Krachten en wrijving
 Forces & Friction (down)	Krachten en wrijving (omlaag)
@@ -7745,6 +7767,7 @@ Go to End	Naar einde
 Go to Start	Naar begin
 Goes	Gaat
 Goes through	Gaat door
+Goes to infinity near %s=%s	Gaat naar oneindig bij %s=%s
 Going down	Omlaag
 Going down, f'(x)<0	Dalend, f'(x)<0
 Going down\tgetting less	Daalt\twordt minder
@@ -7803,7 +7826,7 @@ Graph as	Graaf als
 Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working	Tab Grafiek, TOOLS > Grafiek oplosser: nulpunt, maximum, minimum, snijpunt, x-Cal en y-Cal tonen de exacte waarde in blauw boven de decimalen van Casio. TOOLS bij een resultaat: Toon uitwerking
 Graph%d	Grafiek%d
 Graph&Table Settings	Instellingen Graf&Tabel
-Graph&Table is full	Grafieken & tabellen is vol
+Graph&Table is full	Graf&Tabel is vol
 Graph&Table, Function tab: TOOLS >	Graf&Tabel, tab Functie: TOOLS >
 Graph&Table, Function tab: type	Graf&Tabel, tab Functie: typ
 Graph&Table, Graph tab: TOOLS >	Graf&Tabel, tab Grafiek: TOOLS >
@@ -8380,6 +8403,7 @@ Implicit dy/dx	Impliciete dy/dx
 Improper: the function has no value at ⑥0 = ⑥1	Oneigenlijk: de functie heeft geen waarde bij ⑥0 = ⑥1
 Improper: the top limit is infinite	Oneigenlijk: de bovengrens is oneindig
 Improve the model (pulleys)	Model verbeteren (katrollen)
+Improved Euler (Heun)	Verbeterde Euler (Heun)
 Impulse	Stoot
 Impulse (along %s)=	Stoot (langs %s)=
 Impulse = change in momentum	Stoot = verandering van impuls
@@ -8819,6 +8843,7 @@ It does not turn or spin, and there is no air resistance	Het draait niet, en er 
 It doesn't get there	Het komt er niet
 It ends before the first division	Het eindigt voor de eerste deling
 It ends in %s	Eindigt in %s
+It ends where it starts	Het eindigt waar het begint
 It fails here	Hier mislukt het
 It fails here: f'(x)=0	Hier mislukt het: f'(x)=0
 It falls for longer than that:\ncheck the values	Het valt langer dan dat:\ncontroleer de waarden
@@ -9807,6 +9832,7 @@ Logical Shift Left	Logische schuif links
 Logical Shift Right	Logische schuif rechts
 Logical left: 0s come in on the right	Logisch links: rechts komen er nullen bij
 Logical right: 0s come in on the left	Logisch rechts: links komen er nullen bij
+Logistic Growth	Logistische groei
 Logs	Logaritmen
 Logs in Terms of a and b	Logaritmen in a en b
 Logs in a and b	Logs in a en b
@@ -10202,6 +10228,8 @@ Memory %d: %s	Geheugen %d: %s
 Memory %s has no value yet	Geheugen %s heeft nog geen waarde
 Memory app for this	Geheugen van het OS zelf
 Memory from Address Bus	Geheugen uit adresbus
+Memory full after %s=%s	Geheugen vol na %s=%s
+Memory full before %s=%s	Geheugen vol voor %s=%s
 Memory: address=value	Geheugen: adres=waarde
 Menu Numbers	Menunummers
 Merge Sort	Mergesort
@@ -10224,6 +10252,7 @@ Middle: add the points, halve each	Midden: tel de punten op, halveer elk
 Midnight	Middernacht
 Midpoint	Midden
 Midpoint (%s)	Midden (%s)
+Midpoint Formula	Middelpuntformule
 Midpoint of AB	Midden van AB
 Midpoints	Klassenmiddens
 Midpoint×frequency for each class	Midden×frequentie voor elke klasse
@@ -10709,6 +10738,7 @@ New Roots 1/α	Wortels 1/α
 New Roots kα	Wortels kα
 New Roots α+k	Wortels α+k
 New Roots α²	Wortels α²
+New Starting Point	Nieuw beginpunt
 New Theme	Nieuw thema
 New [A]=%s×%s=%s mol dm⁻³	Nieuwe [A]=%s×%s=%s mol dm⁻³
 New amount	Nieuw bedrag
@@ -10747,6 +10777,7 @@ Newton II towards the centre	2e wet van Newton naar het midden
 Newton II, with F = P ÷ v	2e wet van Newton, met F = P ÷ v
 Newton II, with F = μR	2e wet van Newton, met F = μR
 Newton's 2nd Law	2e wet van Newton
+Newton's Law of Cooling	Afkoeling volgens Newton
 Newton's Second Law	Tweede wet van Newton
 Newton's forward difference	Voorwaartse differenties van Newton
 Newton's needs equal steps in x:\nuse Lagrange's	Newton heeft gelijke stappen in x\nnodig: gebruik Lagrange
@@ -10821,6 +10852,7 @@ No critical region: n is too small	Geen kritiek gebied: n is te klein
 No critical value	Geen kritieke waarde
 No critical value: n is too small to reject H0 at this level	Geen kritieke waarde: n is te klein om H0 op dit niveau te verwerpen
 No critical value: the samples are too small	Geen kritieke waarde: de steekproeven zijn te klein
+No curve yet	Nog geen kromme
 No cycle	Geen cykel
 No delay	Geen vertraging
 No derivative found	Geen afgeleide gevonden
@@ -10843,6 +10875,7 @@ No exact method: found numerically	Geen exacte methode: numeriek gevonden
 No exact method: found numerically by a sign change search	Geen exacte methode: numeriek gevonden via een tekenwisseling
 No exact or sure decimal area	Geen exacte of zekere decimale oppervlakte
 No exact root found	Geen exacte wortel gevonden
+No exact solution	Geen exacte oplossing
 No exact solution found	Geen exacte oplossing gevonden
 No exact t found: the graph shows them	Geen exacte t gevonden: de grafiek toont ze
 No exact value found	Geen exacte waarde gevonden
@@ -11022,6 +11055,9 @@ No single point: a sheaf or a prism?	Niet één punt: een waaier of een prisma?
 No single solution	Niet één oplossing
 No single translation, stretch or reflection found	Geen enkele verschuiving, uitrekking of spiegeling gevonden
 No single value there	Daar geen enkele waarde
+No slope after %s=%s	Geen helling na %s=%s
+No slope at the start	Geen helling bij het begin
+No slope before %s=%s	Geen helling voor %s=%s
 No slope gives that range	Geen helling geeft die dracht
 No small angle form	Geen benadering voor kleine hoeken
 No smallest number	Geen kleinste
@@ -11231,6 +11267,7 @@ Not BCD: a group is	Geen BCD: een groep is
 Not C	Niet C
 Not Capt	Niet Capt
 Not Continuous	Niet continu
+Not Decided	Niet beslist
 Not Equal	Niet gelijk
 Not Eulerian	Niet euleriaans
 Not Eulerian (nor semi-)	Niet euleriaans (ook niet semi-)
@@ -11581,6 +11618,7 @@ Numbers, without the equation	Getallen, zonder de vergelijking
 Numbers: type them below the table	Getallen: typ ze onder de tabel
 Numbers: ⑥0(⑥1) = 0	Getallen: ⑥0(⑥1) = 0
 Numerical Methods	Numerieke methoden
+Numerical Table	Numerieke tabel
 Nyquist: sample at least twice the highest frequency, or the sound can't be rebuilt	Nyquist: bemonster met minstens tweemaal de hoogste frequentie, anders is het geluid niet te herstellen
 O above floor	O boven vloer
 O is in the region: least |z| = 0	O ligt in het gebied: kleinste |z| = 0
@@ -12471,6 +12509,7 @@ Peg from A	Pen vanaf A
 Peg from A: along the rod. Given\nits height? Use Further: Rod,\nPeg or Hinge	Pen vanaf A: langs de staaf. Hoogte\ngegeven? Gebruik Verder: staaf, pen\nof scharnier
 Peg it winds on: diameter	Diameter van de stemsleutel
 Peg turned by	Sleutel gedraaid met
+Pendulum	Slinger
 Pendulum and Spring	Slinger en veer
 Pendulum, Spring	Slinger, veer
 People	Mensen
@@ -12558,6 +12597,8 @@ Perpendicular to the slope	Loodrecht op de helling
 Perpendicular when	Loodrecht als
 Perpendicular: x = ⑥0	Loodrecht: x = ⑥0
 Petrol is the most common fuel, then diesel	Benzine is de meest gebruikte brandstof, dan diesel
+Phase Plane	Fasevlak
+Phase Plane  Equation	Fasevlak  Vergelijking
 Phase difference	Faseverschil
 Phenotype %s	Fenotype %s
 Phenotype ratio	Fenotypeverhouding
@@ -12575,6 +12616,8 @@ Physical half-life	Fysische halfwaardetijd
 Physics	Natuurkunde
 Pick	Trek
 Pick Arc only: its straight edges are not outside	Kies Alleen de boog: de rechte randen liggen niet buiten
+Pick a starting	Kies eerst een
+Pick a starting point	Kies een beginpunt
 Pick texts	Teksten kiezen
 Pick the type, fill in what it gives	Kies het type, vul de gegevens in
 Pick what the diagram shows, type the angle	Kies wat de figuur toont, typ de hoek
@@ -12819,10 +12862,12 @@ Precise Ar of O	Precieze Ar van O
 Precise Mr	Precieze Mr
 Precision: steps of %s	Precisie: stappen van %s
 Precision: steps of %s (1 ÷ 2^%d)	Precisie: stappen van %s (1 ÷ 2^%d)
+Predator and Prey	Roofdier en prooi
 Predict only for x from %1 to %2; outside is extrapolation, unreliable	Voorspel alleen voor x van %1 tot %2; daarbuiten is extrapolatie, onbetrouwbaar
 Predict only inside	Voorspel alleen binnen
 Predicting outside the data	Buiten de gegevens
 Press TOOLS on an answer	Druk op TOOLS bij een antwoord
+Press [OK] to start here	[OK]: hier beginnen
 Pressure Ratios	Drukverhoudingen
 Pressure after	Druk erna
 Pressure before	Druk ervoor
@@ -13502,6 +13547,7 @@ Remote: connected	Op afstand: verbonden
 Remote: not connected yet	Op afstand: nog niet verbonden
 Remove	Weglaten
 Remove %s	%s weglaten
+Remove Starting Point	Beginpunt weghalen
 Remove a Value	Een waarde weglaten
 Rename it on a computer	Hernoem het op een computer
 Repeated % Change	Herhaalde % verandering
@@ -13786,6 +13832,7 @@ SSS\t3 sides equal	SSS\t3 gelijke zijden
 SSign	STeken
 STEP can't be 0	STEP kan niet 0 zijn
 S\x7f\x53=a/(1-r) only when -1<r<1 (convergent)	S\x7f\x53=a/(1-r) alleen als -1<r<1 (convergent)
+Saddle Point	Zadelpunt
 Safety factor	Veiligheidsfactor
 Salary	Salaris
 Salary (income)	Salaris (inkomen)
@@ -13891,6 +13938,7 @@ Searched 0 to 2π: for more use From, To	Gezocht van 0 tot 2π: voor meer Van, T
 Secant	Secans
 Second	Tweede
 Second / first (times)	Tweede / eerste (keer)
+Second Derivative	Tweede afgeleide
 Second Order	Tweede orde
 Second Order DE	DV van orde 2
 Second altogether	De 2e in totaal
@@ -14245,6 +14293,9 @@ Slit spacing d	Tralieconstante d
 Slits to screen	Spleten tot scherm
 Slope	Helling
 Slope Angle	Hellingshoek
+Slope Field	Richtingsveld
+Slope Field  Equation	Richtingsveld  Vergelijking
+Slope Field, Phase Plane	Richtingsveld, fasevlak
 Slope Rises to the Left	Helling loopt op naar links
 Slope Rises to the Right	Helling loopt op naar rechts
 Slope angle	Hellingshoek
@@ -14252,6 +14303,7 @@ Slope angle: from the diagram	Hellingshoek: uit de figuur
 Slope angle: the slope, or the\nhill a tow bar set-up goes up	Hellingshoek: de helling, of de\nheuvel die de trekstang op gaat
 Slope at an Angle	Helling onder een hoek
 Slope given as	Helling als
+Slope goes to infinity near %s=%s	Helling oneindig bij %s=%s
 Slope's angle	Hellingshoek
 Slope's angle: 20, α or\ntan(α)=5/12	Hellingshoek: 20, α of\ntan(α)=5/12
 Slope's angle: 5, or as given:\nsin(θ)=1/20	Hellingshoek: 5, of zoals gegeven:\nsin(θ)=1/20
@@ -14599,6 +14651,8 @@ Squared: ⑥0	Gekwadrateerd: ⑥0
 Squares	Hokjes
 Squares counted	Getelde hokjes
 Stability of Benzene	Stabiliteit van benzeen
+Stable Node	Stabiele knoop
+Stable Spiral	Stabiele spiraal
 Stable solution, value %s	Stabiele oplossing, waarde %s
 Stack	Stapel
 Stage	Fase
@@ -14633,6 +14687,7 @@ Star Brightness	Helderheid ster
 Star: Wien and Stefan	Ster: Wien en Stefan
 Star: a cable each to a central switch; one fails, the others go on; no collisions; if the switch fails, all stop. Logical bus: every device sees the data	Ster: elk een kabel naar een centrale switch; valt er één uit, dan gaan de andere door; geen botsingen; valt de switch uit, dan stopt alles. Logische bus: elk apparaat ziet de data
 Start	Begin
+Start %d	Begin %d
 Start State	Begintoestand
 Start State: no transition	Begintoestand: geen overgang
 Start amount	Beginbedrag
@@ -14739,6 +14794,7 @@ Steepest halfway\tnarrow in the middle	Steilst halverwege\tsmal in het midden
 Stefan constant	Constante van Stefan
 Step Fails	Stap mislukt
 Step by step	Stap voor stap
+Step h	Stap h
 Step=%s	Stap=%s
 Steps	Stappen
 Steps: a whole number 1 to 20	Stappen: een geheel getal van 1 tot 20
@@ -16859,6 +16915,7 @@ This is not true: they do not meet again	Dit is niet waar: ze treffen elkaar nie
 This is one triangle, not two	Dit is één driehoek, geen twee
 This is the equivalence point	Dit is het equivalentiepunt
 This is the printed form	Dit is de gedrukte vorm
+This is the start	Dit is het begin
 This is true: they meet again	Dit is waar: ze treffen elkaar weer
 This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots	Dit staat onder de wortel in de formule. Boven 0: twee oplossingen, 0: één dubbele, onder 0: geen reële
 This is ①%s③%s②: 1 when they are the same	Dit is ①%s③%s②: 1 als ze gelijk zijn
@@ -16886,6 +16943,7 @@ Those that look the same are added together	Die er gelijk uitzien worden opgetel
 Those two are in one line	Die twee liggen op één lijn
 Three (A, B, C)	Drie (A, B, C)
 Three Alleles, ABO	Drie allelen, ABO
+Three Equations	Drie vergelijkingen
 Three Planes	Drie vlakken
 Three brackets are done two at a time. The order makes no difference to the result	Drie paar haakjes doet u twee aan twee. De volgorde maakt niet uit
 Three corners of the shape, each with the corner it went to	Drie hoekpunten van de figuur, elk met het hoekpunt waar het heen ging
@@ -17095,6 +17153,8 @@ Too	Te
 Too Many Values	Te veel waarden
 Too big for Calculate? The powers are enough here	Te groot voor Rekenen? Hier zijn de machten genoeg
 Too big or too small? Each strip is as big as the trapezium under the tangent at its middle	Te groot of te klein? Elke strook is even groot als het trapezium onder de raaklijn in het midden
+Too big to draw after %s=%s	Te groot om te tekenen na %s=%s
+Too big to draw before %s=%s	Te groot om te tekenen voor %s=%s
 Too big, or dividing by 0	Te groot, of delen door 0
 Too close to Background: adjusted	Te dicht bij Achtergrond: aangepast
 Too dilute for this	Te verdund hiervoor
@@ -17108,6 +17168,7 @@ Too few values	Te weinig waarden
 Too large for a bin	Te groot voor een bak
 Too large to work on	Te groot om mee te rekenen
 Too long	Te lang
+Too long to draw	Te lang om te tekenen
 Too long to open here	Te lang om hier te openen
 Too long to show here	Te lang om hier te tonen
 Too many	Te veel
@@ -17617,6 +17678,7 @@ Type a letter in a field to get a formula instead of a number	Typ een letter in 
 Type a number here, not a letter	Typ hier een getal, geen letter
 Type a number, not the letter %s	Typ een getal, niet de letter %s
 Type a point on it	Typ een punt erop
+Type a starting	Typ eerst een
 Type a word to search	Typ een woord om te zoeken
 Type a y= function first	Typ eerst een functie y=
 Type all three lengths	Typ alle drie de lengten
@@ -17803,6 +17865,8 @@ Units: %s	Eenheden: %s
 Unlimited Integers	Onbeperkte gehele getallen
 Unlimited Integers: whole numbers up to 2700 digits (1000!)	Onbeperkte gehele getallen: tot 2700 cijfers (1000!)
 Unsigned	Zonder teken
+Unstable Node	Instabiele knoop
+Unstable Spiral	Instabiele spiraal
 Until accel	Tot versn.
 Until t is that	Tot t dat is
 Until the acceleration is that	Tot die versnelling
@@ -17920,6 +17984,7 @@ Use tan²=sec²-1, sec=1/cos	Gebruik tan²=sec²-1, sec=1/cos
 Use the OS's own	Gebruik hiervoor de app
 Use the angle under 90°	Neem de hoek onder 90°
 Use the angle up to 90°	Neem de hoek tot 90°
+Use the arrow keys	Gebruik de pijltoetsen
 Use the double angle formulae	Gebruik de verdubbelingsformules
 Use the equation	Gebruik de vergelijking
 Use the exponential definitions	Gebruik de definities met e-machten
@@ -19856,6 +19921,7 @@ forces	krachten
 form	vorm
 formation (-)	vorming (-)
 found	gevonden
+found for this one	gevonden voor deze
 fraction	breuk
 fragments	fragmenten
 free from bias; allows valid inference about the population	zonder vertekening; geldige uitspraken over de populatie
@@ -19956,6 +20022,7 @@ greatest speed, at the centre	grootste snelheid, in het midden
 groups together: not independent	groepen samen: niet onafhankelijk
 gun V, circle	kanon-V, cirkel
 gun V, crossed fields	kanon-V, gekruiste velden
+h can't be 0	h kan niet 0 zijn
 h is the small step here: no h in the curve	h is hier de kleine stap: geen h in de kromme
 h(y1+y2+...+yn), y in the middle of each strip	h(y1+y2+...+yn), y in het midden van elke strook
 h/2 (first + last + 2(the rest))	h/2 (eerste + laatste + 2(de rest))
@@ -20044,6 +20111,7 @@ in the population, between ___ and ___	in de populatie, tussen ___ en ___
 in the table	in de tabel
 in this list first	eerst in deze lijst
 in this unit	in deze eenheid
+in this window	in dit venster
 in time	in tijd
 in time (all runs)	in een tijd (samen)
 in to find the rest)	dan in om de rest te vinden)
@@ -20742,6 +20810,7 @@ of bits	bits
 of known area	van bekende grootte
 of the missing value is 0	van de ontbrekende waarde is 0
 of the sample	van de steekproef
+of the start too	van het begin ook
 older	ouder
 on a bearing of p°	met een koers van p°
 on the circle	op de cirkel
@@ -20945,6 +21014,7 @@ places	decimalen
 planar	planair
 plane 2	vlak 2
 point	punt
+point first	beginpunt
 points on the line	punten op de lijn
 polydiv(polynomial, divisor)	polydiv(polynoom, deler)
 polynomial	polynoom

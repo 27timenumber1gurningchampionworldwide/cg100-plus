@@ -55,6 +55,7 @@ bool xq_solve(void (*behind)(void));
 bool xq_solve_from(int t, void (*behind)(void));   /* ... with type t lit */
 bool xq_solve_form(int t);
 bool xq_solve_at(int t, void (*behind)(void));     /* V1SOLVE2: one type, from HOME's search */
+bool xq_solve_filled(int t, int choice, expr_t **e, int n);     /* V210DE: ... with its first list at choice and its fields filled (e[]: taken over) */
 bool xq_solve_only(int t);     /* V110SEARCH: the type's setup, no types list after it */
 char const *xq_solve_name(int t);
 char const *xq_solve_title(int t);          /* V200KINBIG: the shorter one, over its form */

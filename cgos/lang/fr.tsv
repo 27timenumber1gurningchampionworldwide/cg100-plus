@@ -1925,6 +1925,7 @@
 68 % of 800 people, 2 cups each, 10.6 g a cup: whole 800, percentage 68, then multiply by 2×10.6	68 % de 800 personnes, 2 tasses chacune, 10.6 g la tasse : tout 800, pourcentage 68, puis multiplier par 2×10.6
 7-bit ASCII	ASCII 7 bits
 7. No CTS or no ACK in time: wait a random time and start again	7. Pas de CTS ou d'ACK à temps : attendre un temps aléatoire et recommencer
+8 curves at most	8 courbes au plus
 8 use A and B but not C: the row A and B, not C	8 utilisent A et B mais pas C : la ligne A et B, pas C
 8-bit ASCII	ASCII 8 bits
 80 % of the 70 % who said yes: whole 100, percentage 70, then 80 %	80 % des 70 % qui ont dit oui : tout 100, pourcentage 70, puis 80 %
@@ -2772,6 +2773,7 @@ Add 1	Ajouter 1
 Add 1 to the power, divide by the new power	Ajouter 1 à l'exposant, diviser par le nouvel exposant
 Add = and the other side	Ajoutez = et l'autre membre
 Add P(X=x) for the values of x asked	Ajouter P(X=x) pour les x demandés
+Add Starting Point	Ajouter un point de départ
 Add a contact first	Ajoutez d'abord un contact
 Add a point first	Ajoutez d'abord un point
 Add a rough contact first	Ajoutez d'abord un contact rugueux
@@ -2869,6 +2871,8 @@ Again if f >	De nouveau si f >
 Against %s always: play %s, pay-off %s	Contre %s toujours : jouer %s, gain %s
 Against an earlier interval: a narrower one, a smaller SD or a centre nearer %s means more accurate now.	Face à un intervalle antérieur : un plus étroit, un écart-type plus petit ou un centre plus près de %s veut dire plus de précision maintenant.
 Against it: anti-virus, software kept up to date, firewall, downloads only from known sources with their signature checked, email filtered, macros off, few access rights, users trained	Contre : antivirus, logiciels à jour, pare-feu, téléchargements de sources connues avec signature vérifiée, courriel filtré, macros désactivées, peu de droits d'accès, utilisateurs formés
+Against the Time	En fonction du temps
+Against x	En fonction de x
 Age of the Universe	Âge de l'Univers
 Ages in 5 years: 5 in both rows	Âges dans 5 ans : 5 dans les deux lignes
 Aim %	But %
@@ -4473,6 +4477,8 @@ Change, %, Ratio	Variation, %, rapport
 Change, %, Ratio (list)	Variation, %
 Change, difference	Variation, différence
 Changes its bend (inflection) at μ-σ=%s and μ+σ=%s	Points d'inflexion en μ-σ=%s et μ+σ=%s
+Changes too fast after %s=%s	Varie trop vite après %s=%s
+Changes too fast before %s=%s	Varie trop vite avant %s=%s
 Channels	Canaux
 Char. equation	Éq. caract.
 Character	Caractère
@@ -4630,6 +4636,7 @@ Choose Numbers for rows with x	Choisissez Nombres pour des lignes avec x
 Choose Positive if the question says so	Choisissez Positif si l'énoncé le dit
 Choose Standard form in Accuracy if the question asks for it	Choisissez Notation scientifique dans Précision si l'énoncé la demande
 Choose a letter of the formula	Choisissez une lettre de la formule
+Choose a row below	Choisissez une ligne dessous
 Choose another letter	Choisissez une autre lettre
 Choose at: A rate like 1.13 is	Choisissez à : Un taux comme 1.13 est
 Choose each value's unit	Choisissez l'unité de chaque valeur
@@ -4850,6 +4857,7 @@ Compared with the other points, its ___ is lower (higher) than expected for its 
 Compared: full	Comparé : plein
 Compared: stroke vol	Comparé : vol. systolique
 Comparisons	Comparaisons
+Competing Species	Espèces en compétition
 Complement: %d - %d = %d edges: %s	Complémentaire : %d - %d = %d arêtes : %s
 Complement: %d edges	Complémentaire : %d arêtes
 Complementary function	Solution de l'équation homogène
@@ -5082,6 +5090,7 @@ Counts (add the runs)	Coups (tous les essais)
 Counts if	Compte si
 Counts if: at least once is at\nleast 1	Compte si : au moins une fois, c'est\nau moins 1
 Coupled DEs	Éq. diff. couplées
+Coupled Equations	Équations couplées
 Coupon per year	Coupon annuel
 Crate, box, car	Caisse, boîte, voiture
 Critical Path	Chemin critique
@@ -5240,6 +5249,7 @@ DNA: % of Bases	ADN : % des bases
 DNA: %s counted as pairs. Bases of both strands: halve them first	ADN : %s comptées en paires. Bases des deux brins : divisez-les d'abord par 2
 DOWN: conclusion	DOWN : conclusion
 D^(⑥0): each λ to that power	D^(⑥0) : chaque λ à cette puissance
+Damped Oscillation	Oscillation amortie
 Dark	Sombre
 Dark again at	De nouveau noir à
 Darken	Assombrir
@@ -5897,6 +5907,9 @@ Efficiency 3	Rendement 3
 Efficiency, N of I	Rendement, N sur I
 Eggs: %s. Sperm: half %s, half Y	Ovules : %s. Spermatozoïdes : moitié %s, moitié Y
 Eigenvalues	Valeurs propres
+Eigenvalues %s+%si, %s-%si	Valeurs propres %s+%si, %s-%si
+Eigenvalues %s, %s	Valeurs propres %s, %s
+Eigenvalues %si, -%si	Valeurs propres %si, -%si
 Eigenvectors the question\ngives: 1,0,3 (then their λ)	Vecteurs propres de l'énoncé :\n1,0,3 (puis leur λ)
 Eigenvectors, if they are given	Vecteurs propres, s'ils sont donnés
 Eigenvectors: v1 first	Vecteurs propres : v1 d'abord
@@ -6023,6 +6036,7 @@ Entropy Change	Variation d'entropie
 Entropy Change (list)	Entropie
 Entropy S	Entropie S
 Entropy change ΔS	Variation d'entropie ΔS
+Epidemic (SIR)	Épidémie (SIR)
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Éq1 : une équation en x et Y,\npar ex. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Éq2 : l'autre équation,\npar ex. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Éq3 : seulement pour trois lettres ;\nsinon laissez vide
@@ -6098,6 +6112,8 @@ Equations: of the two curves (or\none equation to have roots),\nthe unknown lett
 Equidistant	Équidistant
 Equidistant from P and Q (as far)	Équidistant de P et Q (aussi loin)
 Equilibria	Équilibres
+Equilibrium Point	Point d'équilibre
+Equilibrium Points	Points d'équilibre
 Equilibrium: R=0	Équilibre : R=0
 Equilibrium: the force that balances	Équilibre : la force qui compense
 Equivalence: moles of OH⁻=moles of H⁺=%s×%s=%s	Équivalence : moles de OH⁻=moles de H⁺=%s×%s=%s
@@ -6249,6 +6265,7 @@ Exact	Exacte
 Exact 0: no relative error	Exact 0 : pas d'erreur relative
 Exact Form	Forme exacte
 Exact Maths	Maths exactes
+Exact Solution	Solution exacte
 Exact Values	Valeurs exactes
 Exact Values  Database	Valeurs exactes  Phys-Chimie
 Exact ln and e	ln et e exacts
@@ -6261,6 +6278,7 @@ Exact values x	Valeurs exactes
 Exact values, x²	Valeurs exactes, x²
 Exact values: fill in f(x),\nnot F(x)	Valeurs exactes : remplissez f(x),\npas F(x)
 Exact values: their P add to ⑥0	Valeurs exactes : la somme de leurs P est ⑥0
+Exact y	y exact
 Exactly	Exactement
 Exactly %d=	Exactement %d=
 Exactly one	Exactement un
@@ -6273,6 +6291,8 @@ Exactly: r (pmcc) of the ranks = Sxy÷√(Sxx×Syy) = %s÷√(%s×%s) = %s	Exact
 Exactly: ⑥0 = ⑥1 = %s	Exactement : ⑥0 = ⑥1 = %s
 Exam Board	Organisme d'examen
 Example	Exemple
+Examples	Exemples
+Examples  Slope Field	Exemples  Champ de pentes
 Excess %s=%s-%s=%s mol	%s en excès=%s-%s=%s mol
 Excess OH⁻=%s-%s=%s mol	OH⁻ en excès=%s-%s=%s mol
 Exchange	Échanges
@@ -6335,6 +6355,7 @@ Exponent Bits	Bits d'exposant
 Exponent Bits: 2 to 8	Bits d'exposant : 2 à 8
 Exponent: 2 to 8 binary digits	Exposant : 2 à 8 chiffres binaires
 Exponential	Loi exponentielle
+Exponential Growth	Croissance exponentielle
 Exponential Model	Modèle exponentiel
 Exponential model	Modèle exponentiel
 Exponential, Log-Log	Exponentielle, log-log
@@ -7147,6 +7168,7 @@ Force: F=ma	Force : F=ma
 Force: choose which way P acts	Force : choisissez le sens de P
 Force: constant, or in T\n(ALPHA + key), e.g. 3T^2	Force : constante, ou en T\n(ALPHA + touche), par ex. 3T^2
 Force=change of momentum/time: the area under a force-time graph is the impulse	Force=variation de quantité de mouvement/temps : l'aire sous un graphe force-temps est l'impulsion
+Forced Oscillation	Oscillation forcée
 Forces & Friction	Forces et frottement
 Forces & Friction (down)	Forces et frottement (descente)
 Forces along sides: 2AB,4BC\n(2 N from A to B)	Forces selon les côtés : 2AB,4BC\n(2 N de A vers B)
@@ -7698,6 +7720,7 @@ Go to End	Aller à la fin
 Go to Start	Aller au début
 Goes	Va
 Goes through	Passe par
+Goes to infinity near %s=%s	Tend vers l'infini vers %s=%s
 Going down	En descendant
 Going down, f'(x)<0	En descendant, f'(x)<0
 Going down\tgetting less	Elle descend\tdiminue
@@ -8336,6 +8359,7 @@ Implicit dy/dx	dy/dx implicite
 Improper: the function has no value at ⑥0 = ⑥1	Impropre : la fonction n'a pas de valeur en ⑥0 = ⑥1
 Improper: the top limit is infinite	Impropre : la borne supérieure est infinie
 Improve the model (pulleys)	Améliorer (poulies)
+Improved Euler (Heun)	Euler amélioré (Heun)
 Impulse	Impulsion
 Impulse (along %s)=	Impulsion (selon %s)=
 Impulse = change in momentum	Impulsion = variation de la quantité de mouvement
@@ -8775,6 +8799,7 @@ It does not turn or spin, and there is no air resistance	Il ne tourne pas sur lu
 It doesn't get there	Il n'y arrive pas
 It ends before the first division	Cela finit avant la première division
 It ends in %s	Elle finit en %s
+It ends where it starts	La fin est au départ
 It fails here	Échec ici
 It fails here: f'(x)=0	Échec ici : f'(x)=0
 It falls for longer than that:\ncheck the values	La chute dure plus que cela :\nvérifiez les valeurs
@@ -9768,6 +9793,7 @@ Logical Shift Left	Décalage logique à gauche
 Logical Shift Right	Décalage logique à droite
 Logical left: 0s come in on the right	Logique à gauche : des 0 entrent à droite
 Logical right: 0s come in on the left	Logique à droite : des 0 entrent à gauche
+Logistic Growth	Croissance logistique
 Logs	Log
 Logs in Terms of a and b	Logarithmes en fonction de a et b
 Logs in a and b	Logs en a et b
@@ -10165,6 +10191,8 @@ Memory %d: %s	Mémoire %d : %s
 Memory %s has no value yet	La mémoire %s n'a pas encore de valeur
 Memory app for this	Mémoire de l'OS
 Memory from Address Bus	Mémoire selon le bus d'adresse
+Memory full after %s=%s	Mémoire pleine après %s=%s
+Memory full before %s=%s	Mémoire pleine avant %s=%s
 Memory: address=value	Mémoire : adresse=valeur
 Menu Numbers	Numéros des menus
 Merge Sort	Tri fusion
@@ -10187,6 +10215,7 @@ Middle: add the points, halve each	Milieu : additionner les points, diviser chac
 Midnight	Minuit
 Midpoint	Milieu
 Midpoint (%s)	Milieu (%s)
+Midpoint Formula	Formule du point milieu
 Midpoint of AB	Milieu de AB
 Midpoints	Centres des classes
 Midpoint×frequency for each class	Milieu×effectif pour chaque classe
@@ -10671,6 +10700,7 @@ New Roots 1/α	Racines 1/α
 New Roots kα	Racines kα
 New Roots α+k	Racines α+k
 New Roots α²	Racines α²
+New Starting Point	Nouveau point de départ
 New Theme	Nouveau thème
 New [A]=%s×%s=%s mol dm⁻³	Nouveau [A]=%s×%s=%s mol dm⁻³
 New amount	Nouveau montant
@@ -10709,6 +10739,7 @@ Newton II towards the centre	2e loi de Newton vers le centre
 Newton II, with F = P ÷ v	2e loi de Newton, avec F = P ÷ v
 Newton II, with F = μR	2e loi de Newton, avec F = μR
 Newton's 2nd Law	2e loi de Newton
+Newton's Law of Cooling	Refroidissement de Newton
 Newton's Second Law	Deuxième loi de Newton
 Newton's forward difference	Différences avant de Newton
 Newton's needs equal steps in x:\nuse Lagrange's	Newton demande des pas égaux en x :\nprenez Lagrange
@@ -10783,6 +10814,7 @@ No critical region: n is too small	Pas de région critique : n est trop petit
 No critical value	Pas de valeur critique
 No critical value: n is too small to reject H0 at this level	Pas de valeur critique : n est trop petit pour rejeter H0 à ce seuil
 No critical value: the samples are too small	Pas de valeur critique : les échantillons sont trop petits
+No curve yet	Pas encore de courbe
 No cycle	Pas de cycle
 No delay	Pas de retard
 No derivative found	Aucune dérivée trouvée
@@ -10805,6 +10837,7 @@ No exact method: found numerically	Pas de méthode exacte : trouvé numériqueme
 No exact method: found numerically by a sign change search	Pas de méthode exacte : trouvé en cherchant un changement de signe
 No exact or sure decimal area	Pas d'aire exacte ni de décimale sûre
 No exact root found	Aucune racine exacte trouvée
+No exact solution	Aucune solution exacte
 No exact solution found	Aucune solution exacte trouvée
 No exact t found: the graph shows them	Pas de t exact trouvé : le graphique les montre
 No exact value found	Aucune valeur exacte trouvée
@@ -10984,6 +11017,9 @@ No single point: a sheaf or a prism?	Pas de point unique : faisceau ou prisme ?
 No single solution	Pas de solution unique
 No single translation, stretch or reflection found	Aucune translation, dilatation ou symétrie seule trouvée
 No single value there	Pas de valeur unique là
+No slope after %s=%s	Pas de pente après %s=%s
+No slope at the start	Pas de pente au départ
+No slope before %s=%s	Pas de pente avant %s=%s
 No slope gives that range	Aucune pente ne donne cette portée
 No small angle form	Pas d'approximation des petits angles
 No smallest number	Sans minimum
@@ -11193,6 +11229,7 @@ Not BCD: a group is	Pas du BCD : un groupe est
 Not C	Non C
 Not Capt	Pas Capt
 Not Continuous	Non continue
+Not Decided	Indéterminé
 Not Equal	Pas égal
 Not Eulerian	Pas eulérien
 Not Eulerian (nor semi-)	Pas eulérien (ni semi-)
@@ -11541,6 +11578,7 @@ Numbers, without the equation	Des nombres, sans l'équation
 Numbers: type them below the table	Nombres : tapez-les sous le tableau
 Numbers: ⑥0(⑥1) = 0	Nombres : ⑥0(⑥1) = 0
 Numerical Methods	Méthodes numériques
+Numerical Table	Table numérique
 Nyquist: sample at least twice the highest frequency, or the sound can't be rebuilt	Nyquist : échantillonnez au moins au double de la plus haute fréquence, sinon le son ne peut être reconstruit
 O above floor	O sur le sol
 O is in the region: least |z| = 0	O est dans la région : |z| minimal = 0
@@ -12430,6 +12468,7 @@ Peg from A	Appui depuis A
 Peg from A: along the rod. Given\nits height? Use Further: Rod,\nPeg or Hinge	Appui depuis A : le long de la tige. Sa\nhauteur est donnée ? Avancé : tige,\nappui ou charnière
 Peg it winds on: diameter	Diamètre de la cheville
 Peg turned by	Cheville tournée de
+Pendulum	Pendule
 Pendulum and Spring	Pendule et ressort
 Pendulum, Spring	Pendule, ressort
 People	Personnes
@@ -12519,6 +12558,8 @@ Perpendicular to the slope	Perpendiculairement à la pente
 Perpendicular when	Perpendiculaires quand
 Perpendicular: x = ⑥0	Perpendiculaire : x = ⑥0
 Petrol is the most common fuel, then diesel	L'essence est le carburant le plus courant, puis le diesel
+Phase Plane	Plan de phase
+Phase Plane  Equation	Plan de phase  Équations
 Phase difference	Déphasage
 Phenotype %s	Phénotype %s
 Phenotype ratio	Proportions des phénotypes
@@ -12534,6 +12575,8 @@ Physical half-life	Demi-vie physique
 Physics	Physique
 Pick	Tirer
 Pick Arc only: its straight edges are not outside	Choisissez Arc seulement : ses bords droits ne sont pas à l'extérieur
+Pick a starting	Choisissez d'abord un
+Pick a starting point	Choisissez un point de départ
 Pick texts	Choisir des textes
 Pick the type, fill in what it gives	Choisissez le type, entrez les données
 Pick what the diagram shows, type the angle	Choisissez ce que montre la figure, tapez l'angle
@@ -12761,10 +12804,12 @@ Precise Ar of O	Ar précis de O
 Precise Mr	Mr précis
 Precision: steps of %s	Précision : pas de %s
 Precision: steps of %s (1 ÷ 2^%d)	Précision : pas de %s (1 ÷ 2^%d)
+Predator and Prey	Prédateur et proie
 Predict only for x from %1 to %2; outside is extrapolation, unreliable	Prédisez seulement pour x de %1 à %2 ; dehors c'est de l'extrapolation, peu fiable
 Predict only inside	Ne prévoir que dans
 Predicting outside the data	Prévoir hors des données
 Press TOOLS on an answer	Appuyez sur TOOLS sur un résultat
+Press [OK] to start here	[OK] : départ ici
 Pressure Ratios	Rapports pression
 Pressure after	Pression après
 Pressure before	Pression avant
@@ -13446,6 +13491,7 @@ Remote: connected	À distance : connecté
 Remote: not connected yet	À distance : pas encore connecté
 Remove	Enlever
 Remove %s	Enlever %s
+Remove Starting Point	Retirer un point de départ
 Remove a Value	Enlever une valeur
 Rename it on a computer	Renommez-le sur un ordinateur
 Repeated % Change	Variations % successives
@@ -13734,6 +13780,7 @@ SSS\t3 sides equal	SSS\t3 côtés égaux
 SSign	SSigne
 STEP can't be 0	STEP ne peut être 0
 S\x7f\x53=a/(1-r) only when -1<r<1 (convergent)	S\x7f\x53=a/(1-r) seulement si -1<r<1 (convergente)
+Saddle Point	Point selle
 Safety factor	Coefficient de sécurité
 Salary	Salaire
 Salary (income)	Salaire (revenu)
@@ -13838,6 +13885,7 @@ Search my files for this	Chercher ceci dans mes fichiers
 Searched 0 to 2π: for more use From, To	Cherché de 0 à 2π : pour plus, De et À
 Secant	Sécante
 Second / first (times)	Seconde / première (fois)
+Second Derivative	Dérivée seconde
 Second Order	Second ordre
 Second Order DE	Éq. diff. d'ordre 2
 Second altogether	Le 2e en tout
@@ -14192,6 +14240,9 @@ Slit spacing d	Pas du réseau d
 Slits to screen	Des fentes à l'écran
 Slope	Pente
 Slope Angle	Angle de la pente
+Slope Field	Champ de pentes
+Slope Field  Equation	Champ de pentes  Équations
+Slope Field, Phase Plane	Champ de pentes, plan de phase
 Slope Rises to the Left	La pente monte vers la gauche
 Slope Rises to the Right	La pente monte vers la droite
 Slope angle	Angle de pente
@@ -14199,6 +14250,7 @@ Slope angle: from the diagram	Angle de la pente : voir la figure
 Slope angle: the slope, or the\nhill a tow bar set-up goes up	Angle de pente : le plan, ou la\ncôte que monte l'attelage
 Slope at an Angle	Pente inclinée de
 Slope given as	Pente par
+Slope goes to infinity near %s=%s	Pente infinie vers %s=%s
 Slope's angle	Angle pente
 Slope's angle: 20, α or\ntan(α)=5/12	Angle de la pente : 20, α ou\ntan(α)=5/12
 Slope's angle: 5, or as given:\nsin(θ)=1/20	Angle de la pente : 5, ou comme\ndonné : sin(θ)=1/20
@@ -14543,6 +14595,8 @@ Squared: ⑥0	Au carré : ⑥0
 Squares	Carreaux
 Squares counted	Carreaux comptés
 Stability of Benzene	Stabilité du benzène
+Stable Node	Nœud stable
+Stable Spiral	Foyer stable
 Stable solution, value %s	Solution stable, valeur %s
 Stack	Pile
 Stage	Étape
@@ -14577,6 +14631,7 @@ Star Brightness	Éclat d'étoile
 Star: Wien and Stefan	Étoile : Wien et Stefan
 Star: a cable each to a central switch; one fails, the others go on; no collisions; if the switch fails, all stop. Logical bus: every device sees the data	Étoile : un câble de chacun à un commutateur central ; si l'un lâche, les autres continuent ; pas de collisions ; si le commutateur lâche, tout s'arrête. Bus logique : chaque appareil voit les données
 Start	Départ
+Start %d	Départ %d
 Start State	État initial
 Start State: no transition	État initial : aucune transition
 Start [HOME]	Débuter [HOME]
@@ -14685,6 +14740,7 @@ Steepest halfway\tnarrow in the middle	Plus raide au milieu\tétroit au milieu
 Stefan constant	Constante de Stefan
 Step Fails	L'étape échoue
 Step by step	Pas à pas
+Step h	Pas h
 Step=%s	Pas=%s
 Steps	Étapes
 Steps: a whole number 1 to 20	Étapes : un entier de 1 à 20
@@ -16817,6 +16873,7 @@ This is not true: they do not meet again	C'est faux : ils ne se retrouvent pas
 This is one triangle, not two	C'est un seul triangle, pas deux
 This is the equivalence point	C'est le point d'équivalence
 This is the printed form	C'est la forme imprimée
+This is the start	C'est le départ
 This is true: they meet again	C'est vrai : ils se retrouvent
 This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots	C'est ce qui est sous la racine. Positif : deux racines, 0 : une double, négatif : pas de racine réelle
 This is ①%s③%s②: 1 when they are the same	C'est ①%s③%s② : 1 quand ils sont pareils
@@ -16844,6 +16901,7 @@ Those that look the same are added together	Ceux qui ont le même aspect sont aj
 Those two are in one line	Ces deux-là sont sur une même droite
 Three (A, B, C)	Trois (A, B, C)
 Three Alleles, ABO	Trois allèles, ABO
+Three Equations	Trois équations
 Three Planes	Trois plans
 Three brackets are done two at a time. The order makes no difference to the result	Trois parenthèses se font deux par deux. L'ordre ne change pas le résultat
 Three corners of the shape, each with the corner it went to	Trois sommets de la figure, chacun avec le sommet où il est allé
@@ -17053,6 +17111,8 @@ Too	Trop
 Too Many Values	Trop de valeurs
 Too big for Calculate? The powers are enough here	Trop grand pour Calculs ? Ici les puissances suffisent
 Too big or too small? Each strip is as big as the trapezium under the tangent at its middle	Trop grand ou trop petit ? Chaque bande vaut le trapèze sous la tangente en son milieu
+Too big to draw after %s=%s	Trop grand à tracer après %s=%s
+Too big to draw before %s=%s	Trop grand à tracer avant %s=%s
 Too big, or dividing by 0	Trop grand, ou division par 0
 Too close to Background: adjusted	Trop proche du Fond : ajusté
 Too dilute for this	Trop dilué pour ceci
@@ -17066,6 +17126,7 @@ Too few values	Trop peu de valeurs
 Too large for a bin	Trop grand pour une boîte
 Too large to work on	Trop grand pour être traité
 Too long	Trop long
+Too long to draw	Trop long à tracer
 Too long to open here	Trop long pour l'ouvrir ici
 Too long to show here	Trop long à afficher ici
 Too many	Trop
@@ -17564,6 +17625,7 @@ Type a letter in a field to get a formula instead of a number	Tapez une lettre d
 Type a number here, not a letter	Tapez ici un nombre, pas une lettre
 Type a number, not the letter %s	Tapez un nombre, pas la lettre %s
 Type a point on it	Tapez un point de la courbe
+Type a starting	Tapez d'abord un
 Type a word to search	Tapez un mot à chercher
 Type a y= function first	Tapez d'abord une fonction y=
 Type all three lengths	Tapez les trois longueurs
@@ -17751,6 +17813,8 @@ Units: %s	Unités : %s
 Unlimited Integers	Entiers illimités
 Unlimited Integers: whole numbers up to 2700 digits (1000!)	Entiers illimités : entiers jusqu'à 2700 chiffres (1000!)
 Unsigned	Non signé
+Unstable Node	Nœud instable
+Unstable Spiral	Foyer instable
 Until accel	Jusqu'à accél.
 Until t is that	Jusqu'à ce que t vaille cela
 Until the acceleration is that	Jusqu'à cette accélération
@@ -17868,6 +17932,7 @@ Use tan²=sec²-1, sec=1/cos	Utiliser tan²=sec²-1, sec=1/cos
 Use the OS's own	Utilisez pour cela l'appli
 Use the angle under 90°	Prenez l'angle inférieur à 90°
 Use the angle up to 90°	Prenez l'angle jusqu'à 90°
+Use the arrow keys	Utilisez les flèches
 Use the double angle formulae	Utiliser les formules de duplication
 Use the equation	Utiliser l'équation
 Use the exponential definitions	Utiliser les définitions exponentielles
@@ -19797,6 +19862,7 @@ for this choice of They	pour ce choix de Ils
 for this point	pour ce point
 form	forme
 found	trouvé
+found for this one	trouvée pour celle-ci
 free from bias; allows valid inference about the population	sans biais ; permet de conclure valablement sur la population
 frequency	fréquence
 friction	frottement
@@ -19896,6 +19962,7 @@ greatest speed, at the centre	vitesse maximale, au centre
 groups together: not independent	groupes ensemble : pas indépendants
 gun V, circle	V du canon, cercle
 gun V, crossed fields	V du canon, champs croisés
+h can't be 0	h ne peut pas être 0
 h is the small step here: no h in the curve	h est ici le petit pas : pas de h dans la courbe
 h(y1+y2+...+yn), y in the middle of each strip	h(y1+y2+...+yn), y au milieu de chaque bande
 h/2 (first + last + 2(the rest))	h/2 (premier + dernier + 2(les autres))
@@ -19988,6 +20055,7 @@ in the population, between ___ and ___	dans la population, entre ___ et ___
 in the table	dans la table
 in this list first	d'abord dans cette liste
 in this unit	dans cette unité
+in this window	dans cette fenêtre
 in time	en un temps
 in time (all runs)	en un temps (en tout)
 in to find the rest)	pour trouver le reste)
@@ -20684,6 +20752,7 @@ of bits	de bits
 of known area	d'aire connue
 of the missing value is 0	de la valeur manquante est 0
 of the sample	de l'échantillon
+of the start too	du départ aussi
 older	plus âgé
 on a bearing of p°	à un azimut de p°
 on the circle	sur le cercle
@@ -20902,6 +20971,7 @@ place and distance	le lieu et la distance
 places	décimales
 planar	planaire
 plane 2	le plan 2
+point first	point de départ
 points on the line	points sur la droite
 polydiv(polynomial, divisor)	polydiv(polynôme, diviseur)
 polynomial	polynôme
