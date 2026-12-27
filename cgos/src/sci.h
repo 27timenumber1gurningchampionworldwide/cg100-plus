@@ -58,6 +58,8 @@
         a form's name       a course it has no name for doesn't list it, in no list and no search. The first text is the A-levels': a GCSE lists
                             a form only by its mark. A topic with no form of the course isn't shown
         .keys               the words before the first mark are everybody's, a mark's are more of them: "burette acid" FOR_OCR "back titration"
+                            FOR_EDX NOT_ASKED: Practise's questions (practise_sci.inc, written for AQA's rows) don't fit the form at this board, so
+                            it isn't offered there (sciboardtest.py finds those that need it)
         a table's heads and sides (not the names of fixed rows)
         .list               where the name changes, this has to as well (a course with none: its name)
         a topic's name      SCI_GROUP("Fields" FOR_OCR "Gravitational Fields", fields)
@@ -114,6 +116,7 @@
 #define FOR_AQA "\036A"
 #define FOR_EDX "\036B"
 #define FOR_OCR "\036D"
+#define NOT_ASKED "~"
 #define FOR_GAQA "\036H"
 #define FOR_GEDX "\036P"
 #define FOR_GOCR "\036`"
@@ -258,6 +261,7 @@ bool sci_ascii(char const *coded, char *out, int size);     /* coded text as cas
 char const *sci_flat(char const *coded);    /* on one line, for an answer: (a+b)/c (the text stays for 2 calls) */
 bool sci_ex_value(char const *coded, double const *v, double *out);     /* its value with the letters at v (NULL: none); false: none */
 char const *sci_unit(char sym);             /* the unit picked on its row */
+void sci_unit_as(char sym, char as);        /* this result has sym in the unit of as (both rows have the same list of units) */
 char const *sci_cell(int r, int c);         /* the table's cell as typed ("" empty); a side: "0" or "1" */
 double sci_num(int r, int c);               /* its number, NAN empty */
 void sci_line(char const *fmt, ...);        /* a line of working */
@@ -265,6 +269,7 @@ void sci_check(char const *fmt, ...);       /* a line between the answers and th
 /* an answer: sf 0: the least significant figures given (2 or more), else that many; -2: 2 decimal places */
 #define SCI_PLAIN -99       /* sf: the value as it is, no 0s at its end (unless the row Accuracy says) */
 void sci_ans(char const *name, double v, char const *unit, int sf);
+void sci_ans_drop(void);                    /* takes the last answer back: sci_solve_eqs gave it, the calc has a better one */
 void sci_ans_in(char sym, char const *name, double v);  /* v (in the equations' unit) in the unit picked on sym's row; name NULL: the row's */
 void sci_doubt(char sym, double lo, double hi);     /* "Check the unit ... Is it in km?" above the answers, when the value is outside */
 double sci_z(double v, double of);          /* v, or 0 when it is only the rounding of terms as large as of */
@@ -313,7 +318,9 @@ bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the
 /* --- in the core (sci_core.c): asked at every key of a search, and opens nothing ------------------------- */
 int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
-sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't */
+sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't. s NULL: for
+                                               Practise, with the name it has for the form: sci_known's; "": NOT_ASKED */
+char const *sci_known(int i);               /* the name AQA has for form i, if it has one: a note's link has that */
 char *sci_notes(int s, int *len);           /* notefind.c: PART_TEXTS of the notes and pages, as the course has them (NS_CHEM ...) */
 /* ... and between it and sci.c: */
 enum { NSUBJ = 4 };

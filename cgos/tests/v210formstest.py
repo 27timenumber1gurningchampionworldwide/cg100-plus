@@ -128,6 +128,7 @@ def sciplay_forms(board='AQA'):
     for f in F:
         for x in f['f']: x['units_raw'] = raw.pop(0)
     return {f['id']: f for f in F}
+def sciplay_ids(board): return [f['id'] for f in sciplay.load(board).values()]
 split = lambda s: [tuple(x.strip().split('=', 1)) for x in s.split(';') if x.strip()]
 def first_cases(F):
     number, seen = {(f['subject'], f['name']): n for n, f in F.items()}, set()
@@ -144,6 +145,11 @@ def sci_at(board):
     F, sci_ = sciplay_forms(board), 'sci' if board == 'AQA' else 'sci, ' + board
     names = {int(t[2]): plain(t[3]) for t in (l.split('\t') for l in forms([('list', 0)], **sciplay.board_env(board))) if t[0] == 'FORM'}
     check(sci_ + ': every form is listed, by its name', names == {n: f['name'] for n, f in F.items() if not f['page']}, set(names.values()) ^ {f['name'] for f in F.values() if not f['page']})
+    # a form that the board doesn't list, or a page: no title, and it can't be opened (Practise and a note ask by number)
+    not_here = [n for n in range(max(max(sciplay_ids(b)) for b in ('AQA', 'Edexcel', 'OCR')) + 1) if n not in names]
+    got = [l for l in forms([w for n in not_here for how in (0, 1) for w in (('echo', '@%d %d' % (n, how)), ('open', 0, n, how), ('solve',), ('dump',), ('close',))], **sciplay.board_env(board))]
+    bad = [l for l in got if l.startswith(('FIELD\t', 'ANS\t', 'EXIT\t'))]
+    check(sci_ + ': no other form opens', not_here and not bad, bad[:3])
     number = {(f['subject'], f['name']): n for n, f in F.items()}
     jobs = []
     for p in sorted(glob.glob(HERE + '/sci_*_cases.py')):

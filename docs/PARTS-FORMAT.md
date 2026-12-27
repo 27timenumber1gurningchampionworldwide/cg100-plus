@@ -19,11 +19,11 @@ One list, with these names and in this order. It is the same list as in CG100+ (
 | maths | A-level Maths | aqa, edexcel | CGMATHS.CGP (always sent) |
 | further | Further Maths | aqa, edexcel, ocr, mei, all | CGFURTH.CGP, CGDISC.CGP |
 | biology | Biology | none: "Made for AQA" | CGBIO.CGP |
-| chemistry | Chemistry | none: "Made for AQA" | CGCHEM.CGP |
+| chemistry | Chemistry | aqa, edexcel, ocr | CGCHEM.CGP |
 | physics | Physics | none: "Made for AQA" | CGPHYS.CGP |
 | computing | Computer Science | none: "Made for AQA" | CGCS.CGP |
 | gcse | GCSE Maths | aqa, edexcel | CGGCSE.CGP |
-Boards are shown as AQA, Edexcel, OCR, OCR MEI, All boards.
+Boards are shown as AQA, Edexcel, OCR, OCR MEI, All boards. In a science OCR is OCR A: say so beside the choice, for somebody on OCR B would take it for theirs.
 - Don't write this table into the installer. Build it from parts.json: the parts with a "subject", in the order of the table; a subject's files are all the
   parts with its name in "subject"; its boards are those of the first of them. One board only = no choice, show "Made for AQA".
 - Send a ticked subject's files, what they need ("needs", and what those need), and every part that is "required".
@@ -180,5 +180,6 @@ are still in the language, and choosing it in System > Language says which file 
 - v210check (for 2.1): CGMATHS.CGP has a pack more, Check My Working.
 - 27 Dec (v210sciengine): CGFORMS.CGP is new: the engine of the sciences' and GCSE Maths' forms, until now in the core. "required": true, so an installer that reads parts.json
   sends it to everyone and shows no tick; the four subjects have it in "needs". Without it they count as not installed. The format did not change; 27 packs now.
+- 27 Dec (v210chem): Chemistry has three boards, aqa, edexcel and ocr (OCR A). A line "chemistry" without a board is AQA, as before. The format did not change.
 - 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into
   CGMATHS.CGP, which only its list draws. The format did not change.

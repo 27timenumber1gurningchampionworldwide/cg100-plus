@@ -166,7 +166,7 @@ static sci_form_t const *io_find(int n, int *s)
 {
     *s = 0;
     while(*s < NSUBJ && n >= first_id(*s + 1)) ++*s;
-    if(*s == NSUBJ || !*sci_form(n, NULL)->name) return NULL;
+    if(*s == NSUBJ || !*sci_form(n, &(sci_subject_t const *){ NULL })->name) return NULL;
     LATE_TAKE(subj[*s].pack);
     if(!sci_open_now(*s)) return NULL;
     n -= first_id(*s);
@@ -262,7 +262,7 @@ int sci_io(int op, fio_arg_t *q)
     static bool here;
     if(op == FIO_COUNT_) return sci_count();
     if(op == FIO_SHOW_) return sci_open(q->i);
-    if(op == FIO_TITLE_) { int s; sci_form_t const *f = io_find(q->i, &s); if(!f || f->page) return 0; io_put(q->t, q->size, sci_form(q->i, NULL)->name); return 1; }
+    if(op == FIO_TITLE_) { int s; sci_form_t const *f = io_find(q->i, &s); if(!f || f->page) return 0; io_put(q->t, q->size, sci_form(q->i, &(sci_subject_t const *){ NULL })->name); return 1; }
     if(op == FIO_OPEN_) { here = q->k == FIO_HERE; return io_open(q->i, q->k); }
     if(!io.open) return 0;
     if(op == FIO_CLOSE_) { io_close(here); return 1; }

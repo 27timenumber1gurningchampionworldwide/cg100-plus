@@ -36,7 +36,8 @@ for what, no in (('GCSE Maths', GCSE), ('A-level Maths', MATHS)):
     check('%s not installed: Exam Board GCSE counts as AQA' % what, shown(run(ROW, no, 2)) == 'AQA' and shown(run(ROW, '', 2)) == 'GCSE')
     check('... Edexcel stays Edexcel', shown(run(ROW, no, 1)) == 'Edexcel')
     if no == MATHS:                         # (a tick and nothing to choose until its part is there)
-        check('... My Subjects and the welcome tour say so, with no list', all(r['t'][1:3] == ['A-level Maths', 'Not installed'] and not boards(r) for r in (run(ROW + 'EXE EXE', no), run('RIGHT RIGHT RIGHT RIGHT RIGHT DOWN OK', no, SIM_ONBOARD='1'))))
+        # (a list would have Edexcel in it; the sciences beside it say AQA)
+        check('... My Subjects and the welcome tour say so, with no list', all(r['t'][1:3] == ['A-level Maths', 'Not installed'] and 'Edexcel' not in boards(r) for r in (run(ROW + 'EXE EXE', no), run('RIGHT RIGHT RIGHT RIGHT RIGHT DOWN OK', no, SIM_ONBOARD='1'))))
     else:
         check('... its list and the welcome tour have the other two', boards(run(ROW + 'EXE EXE', no))[-2:] == ['AQA', 'Edexcel'] == boards(run('RIGHT RIGHT RIGHT RIGHT RIGHT DOWN OK', no, SIM_ONBOARD='1'))[-2:])
     check('... and all is as with AQA', all(run(k, no, 2)['img'] == run(k, no, 0)['img'] for k in ('HOME SQRT', 'HOME 1 5 EXE SHIFT FORMAT UP', ROW)))

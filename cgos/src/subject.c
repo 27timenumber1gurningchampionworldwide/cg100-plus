@@ -13,6 +13,7 @@
 #include "sci.h"           /* (last: its letters would be cas.h's names) */
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void calc_save_settings(void);
@@ -39,12 +40,13 @@ static bool phys_run(void) { return sci_run(&sci_phys); }
 static bool gcse_run(void) { return sci_run(&sci_gcse); }
 
 #define B(b) (1 << BD_##b)
-/* (Biology, Chemistry, Physics and Computer Science were made from AQA's specifications: no other board has anything of its own there) */
+/* (Biology, Physics and Computer Science were made from AQA's specifications: no other board has anything of its own there. A science's OCR is
+   its course A: OCR_IS_A below) */
 subject_t const subjects[NSJ] = {
     [SJ_MATHS] = { "A-level Maths", "maths", NULL, "maths math mathematics alevel level", "CGMATHS.CGP", B(AQA) | B(EDEXCEL), false, maths_there, maths_run, "Solve a Question" },
     [SJ_FURTHER] = { "Further Maths", "further", NULL, "further maths mathematics alevel level", "CGFURTH.CGP", B(AQA) | B(EDEXCEL) | B(OCR) | B(MEI) | B(ALL), false, further_there, further_run, "Solve a Question" },
     [SJ_BIO] = { "Biology", "biology", "Biology", "biology bio", "CGBIO.CGP", B(AQA), false, bio_there, bio_run, NULL },
-    [SJ_CHEM] = { "Chemistry", "chemistry", "Chemistry", "chemistry chem", "CGCHEM.CGP", B(AQA), false, chem_there, chem_run, NULL },
+    [SJ_CHEM] = { "Chemistry", "chemistry", "Chemistry", "chemistry chem", "CGCHEM.CGP", B(AQA) | B(EDEXCEL) | B(OCR), false, chem_there, chem_run, NULL },
     [SJ_PHYS] = { "Physics", "physics", "Physics", "physics", "CGPHYS.CGP", B(AQA), false, phys_there, phys_run, NULL },
     [SJ_CS] = { "Computer Science", "computing", "Comp Science", "computer science computing", "CGCS.CGP", B(AQA), false, cs_is_there, cs_run, NULL },
     [SJ_GCSE] = { "GCSE Maths", "gcse", "GCSE Maths", "gcse maths mathematics higher", "CGGCSE.CGP", B(AQA) | B(EDEXCEL), true, gcse_there, gcse_run, NULL },
@@ -93,7 +95,16 @@ void subject_answered(void)
 /* V210NOTES (notes.h) */
 char const *const notes_file[NSJ] = { [SJ_MATHS] = "CGNMATHS.CGP", [SJ_FURTHER] = "CGNFURTH.CGP", [SJ_BIO] = "CGNBIO.CGP", [SJ_CHEM] = "CGNCHEM.CGP",
     [SJ_PHYS] = "CGNPHYS.CGP", [SJ_CS] = "CGNCS.CGP", [SJ_GCSE] = "CGNGCSE.CGP" };
-bool notes_there(int s) { return os_extras && s >= 0 && s < NSJ && notes_files() >> s & 1 && PART_THERE(nview); }
+/* (the sciences' notes are AQA's: tools/notes.py makes a list for no other board of theirs, and OK on an empty list opened AQA's first topic.
+   Whoever writes them for another board takes this away) */
+static bool noted(int s)
+{
+#ifdef M2_HOST
+    if(getenv("SIM_NOTESBOARDS")) return true;
+#endif
+    return (s != SJ_BIO && s != SJ_CHEM && s != SJ_PHYS) || subject_board(s) == BD_AQA;
+}
+bool notes_there(int s) { return os_extras && s >= 0 && s < NSJ && notes_files() >> s & 1 && noted(s) && PART_THERE(nview); }
 bool notes_home_can(void)
 {
     bool any = false;
@@ -196,6 +207,8 @@ void subject_take_done(void)
 
 #define ROW_H 20
 #define HOW_TO_ADD "Add it with the installer: Your subjects"       /* (its button's name) */
+/* (OCR has two courses in a science, and no row here for its B; Further Maths has one for each) */
+#define OCR_IS_A(s) (subject_board(s) == BD_OCR && !(BOARDS(s) >> BD_MEI & 1))
 int subject_lit;
 bool subject_next;
 static void draw_row(int s, int y)
@@ -265,7 +278,7 @@ static void draw(void)
     os_text(FR_X, FR_Y + 24, OSF_MATH, 0x001f, "My Subjects");
     subject_rows(50);
     os_text(FR_X + 8, FR_Y + 50 + ROW_H * NSJ + 6, OSF_MENU, 0x001f,
-        !subject_taken(subject_lit) ? "OK: I study this" : !subjects[subject_lit].there() ? HOW_TO_ADD : subjects[subject_lit].cell ? "It has an icon on HOME" : "Its questions are in Solve a Question");
+        !subject_taken(subject_lit) ? "OK: I study this" : !subjects[subject_lit].there() ? HOW_TO_ADD : OCR_IS_A(subject_lit) ? "OCR here is OCR A, not OCR B" : subjects[subject_lit].cell ? "It has an icon on HOME" : "Its questions are in Solve a Question");
 }
 bool subject_page(void) { return subject_page_at(0); }
 bool subject_page_at(int s)
