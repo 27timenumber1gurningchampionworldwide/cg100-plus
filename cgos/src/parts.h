@@ -68,6 +68,7 @@ static inline void *part_malloc(size_t size)
 #if defined CG_COLD || defined CG_LATE_TEST
 #define PART_OPEN(name) ({ extern late_t const late_##name; part_open_(&late_##name, #name); })
 #define PART_IS_OPEN(name) ({ extern late_t const late_##name; part_is_open_(&late_##name); })
+#define PART_HOLD(name) ({ extern late_t const late_##name; part_uses(&late_##name, 1); })      /* (open: it stays, until PART_FORGET) */
 #define PART_FORGET(name) ({ extern late_t const late_##name; part_forget_(&late_##name); })
 #define PART_READY(name, behind) ({ extern late_t const late_##name; part_ready_(&late_##name, #name, behind); })
 #define PART_THERE(name) ({ extern late_t const late_##name; part_there_(&late_##name, #name); })
@@ -76,6 +77,7 @@ static inline void *part_malloc(size_t size)
 #else
 #define PART_OPEN(name) part_open_(NULL, #name)
 #define PART_IS_OPEN(name) (part_open_(NULL, #name) == PART_OK)
+#define PART_HOLD(name) ((void)0)
 #define PART_FORGET(name) part_forget_(NULL)
 #define PART_READY(name, behind) part_ready_(NULL, #name, behind)
 #define PART_THERE(name) part_there_(NULL, #name)

@@ -11,6 +11,7 @@
 #include "offstyle.h"
 #include "parts.h"
 #include "selftest.h"
+#include "showme.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -1175,6 +1176,11 @@ void theme_black_page(int x0, int y0, int x1, int y1)
    runs from the drawing into them, and its black part is a black page); forgotten with the lit rows */
 static bool no_tabs;
 void theme_no_tabbar(void) { if(theme_cur) no_tabs = true; }
+/* V210LAND: a tab bar was drawn. Wide white words on its black half ("Configuration", and Recursion's bar with its underline) took it
+   below half black, so it was mapped as part of the page: the other tab looked lit. One that is told of is looked at as one with
+   a popup over it is: a third */
+static bool tabs_told;
+void theme_tabbar(void) { if(theme_cur) tabs_told = true; }
 static bool canvas;             /* V101GEOM3 */
 void theme_canvas(void) { if(theme_cur) canvas = true; }
 
@@ -1191,7 +1197,7 @@ void theme_sel_drop(void)
     rawn = 0;
     popn = 0;
     shn = 0;
-    no_tabs = false;
+    no_tabs = tabs_told = false;
     canvas = false;
     for(int y = 0; y < DHEIGHT; y++) lit_on[y] = false;
 }
@@ -1294,6 +1300,24 @@ static bool raw_row(int y)
     for(int i = 0; i < rawn; i++) if(y >= rawr[i][1] && y <= rawr[i][3] && rawr[i][0] <= FR_X && rawr[i][2] >= FR_X + FR_W - 1) return true;
     return false;
 }
+/* V210LAND: an accent on a capital ("Éq:") reaches a lit row's first line and cuts it: the box was only the part beside it, the rest
+   stayed the page's. Its last two rows have no letters: when they go further than its rounded ends do, and every row is a lit
+   box's from there to there, that is the box */
+static void lit_widen(int *x0, int *x1, int top, int h)
+{
+    int a = *x0, b = *x1;
+    bool half;
+    for(int k = 1; k <= 2; k++) {
+        uint16_t const *r = gint_vram + DWIDTH * (top + h - k);
+        if(!dark_px(r[*x0]) || !dark_px(r[*x1])) continue;
+        while(a > FR_X && dark_px(r[a - 1])) a--;
+        while(b < FR_X + FR_W - 1 && dark_px(r[b + 1])) b++;
+    }
+    if(*x0 - a <= GROW && b - *x1 <= GROW) return;
+    for(int y = top; y < top + h; y++) if(!box_row(y, a, b, &half)) return;
+    *x0 = a;
+    *x1 = b;
+}
 /* (only rows with dirty[y] set are looked at, NULL: all; a box found from one is
    followed up and down past them, so a box whose text alone changed is whole;
    tagged[y] is set for the rows tagged) */
@@ -1325,6 +1349,7 @@ static void find_lit(uint8_t const *dirty, uint8_t *tagged)
         h += y - top;
         while(top + h <= y1 && h < 52 && box_row(top + h, bx0, bx1, &half)) { h++; halves += half; }
         if(h < 12 || 2 * halves < h) { y++; continue; }
+        lit_widen(&bx0, &bx1, top, h);
         for(int yy = top; yy < top + h; yy++) if(tag_run(yy, bx0, bx1) && tagged) tagged[yy] = 1;
         lit_grow(bx0, top, bx1, top + h - 1, tagged);
         y = top + h;
@@ -1378,7 +1403,7 @@ static void frame_bars(int *nselp)
         }
         if(!dimmed) popn = 0;
     }
-    if(!no_tabs && (dimmed ? dim_black(t0, t1) : mostly_black(t0, t1))) {
+    if(!no_tabs && (dimmed || tabs_told ? dim_black(t0, t1) : mostly_black(t0, t1))) {
         bar1_y0 = t0; bar1_y1 = t1;
         /* THEME2: the active tab is the white one; its top rows are white all across.
            V103THEME: never a popup's panel over the bar */
@@ -2670,6 +2695,7 @@ static void frame_out(void)
     if(work_leaving) return;    /* V200STOP: on the way back from stopped work */
     caret_restore();
     if(st_on) return;
+    if(show_on) { show_out(); return; }         /* V210SHOW: with a lesson's bar (rows_out and rect_out too) */
     batt_frame();               /* BAT2: the battery icon of the level last read */
     if(!theme_cur || get_fbuf()) {
         uint16_t const *f = theme_cur ? fbuf : gint_vram;
@@ -2712,11 +2738,26 @@ static void frame_out(void)
     off_panel_give();
 }
 
+/* V210SHOW: rows made one by one, straight to the panel (showme.c) */
+void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n)
+{
+    if(!off_panel_take()) return;
+    dma_transfer_wait(0);
+    r61524_start_frame(0, DWIDTH - 1, y0, y0 + n - 1);
+    volatile uint16_t *lcd = (void *)0xb4000000;
+    for(int y = y0; y < y0 + n; y++) {
+        line(rowbuf, y);
+        for(int x = 0; x < DWIDTH; x++) *lcd = rowbuf[x];
+    }
+    off_panel_give();
+}
+
 /* V200HOLD: os.h: whole blocks of 8 rows (the DMA sends 32 bytes at a time: 4 rows are 99 of them) */
 __attribute__((optimize("O2")))
 static void rows_out(int y0, int y1, int x0, int x1)
 {
     if(st_on) return;           /* V200SELFTEST: the panel has the self-test's own page (frame_out and rect_out too) */
+    if(show_on) { show_out(); return; }
     if((theme_cur && !get_fbuf()) || start_due || !anim_rows_ok() || caret_away()) { frame_out(); return; }
     uint16_t *f = theme_cur ? fbuf : gint_vram;
     if(theme_cur) { dma_transfer_wait(0); theme_present_in(fbuf, y0, y1, x0, x1); }
@@ -2759,6 +2800,7 @@ __attribute__((optimize("O2")))
 static void rect_out(int x0, int y0, int x1, int y1)
 {
     if(st_on) return;
+    if(show_on) { show_out(); return; }
     batt_frame();               /* BAT2: as dupdate (a status bar sent on its own) */
     if(!theme_cur) {
         if(!off_panel_take()) return;
