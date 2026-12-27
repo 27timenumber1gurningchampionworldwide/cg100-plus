@@ -1,7 +1,7 @@
 ref: R4
 group: R: Ratio and proportion
 find: ratio share in a ratio simplify ratio parts divide in the ratio R3 R5 R6 N11 fraction of the total 1:n rashio
-find: share £60 in the ratio 2:3, how much more does he get, write as a ratio in its simplest form, in the form 1 : n, what fraction are
+find: share £60 in the ratio 2:3, how much more does he get, write as a ratio in its simplest form, in the form 1 : n, what fraction are, what percentage are, percentage from a ratio
 
 # Ratio
 
