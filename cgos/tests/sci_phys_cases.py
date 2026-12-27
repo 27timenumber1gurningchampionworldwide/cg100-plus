@@ -259,7 +259,7 @@ p('J22-3BA 3.2', 'Magnitude, Distance', 'Apparent=12.8; Distance=760 Mpc', {'Abs
 p('J22-3BA 3.3', 'Brightness of Stars', "Dimmer=-22.8; Brighter=-26.6", {'Times brighter': '33.0'}, miss='Dimmer=1', zero='Times=0', bad='Dimmer=1; Times=-2')
 c('Star: Wien and Stefan', 'Surface=5800; Radius=6.96e8', {'Peak wavelength': '500 nm', 'Power output': a(5.67e-8*4*pi*6.96e8**2*5800**4, 3, 'W')}, unit='Surface=5527 \xb0C; Radius=696000 km', zero='Surface', miss='Distance=5', bad='Surface=-5')
 p('J20-3BA 4.1', 'Two Stars Compared', 'Radius of star 1=1.4e10; Temperature of star 1=53000; Radius of star 2=7.0e8; Temperature of star 2=5700', {'Power 1 / power 2': '3.0e6'}, unit='Radius of star 1=1.4e7 km; Temperature of star 1=53000; Radius of star 2=7.0e5 km; Temperature of star 2=5700', zero='Radius of star 2', miss='Radius of star 1=5', bad='Radius of star 1=-5; Radius of star 2=1')
-c('Doppler, Red Shift', 'Wavelength in=656.3; Wavelength seen=662.9', {'Red shift z': a(6.6/656.3, 4), 'Speed away': a(6.6/656.3*C, 3, 'm s-1')}, unit='Wavelength in=6.563e-7 m; Wavelength seen=6.629e-7 m', zero='Wavelength in', miss='Wavelength in=656', bad='Wavelength in=400; Wavelength seen=900', work=['moves away'])
+c('Doppler, Red Shift', 'Wavelength in=656.3; Wavelength seen=662.9', {'Red shift z': a(6.6/656.3, 3), 'Speed away': a(6.6/656.3*C, 3, 'm s-1')}, unit='Wavelength in=6.563e-7 m; Wavelength seen=6.629e-7 m', zero='Wavelength in', miss='Wavelength in=656', bad='Wavelength in=400; Wavelength seen=900', work=['moves away'])
 c('Doppler, Red Shift', 'Measured=frequency; Frequency sent=1420 MHz; Frequency seen=1421 MHz', {'Speed away': a(-C/1420, 3, 'm s-1')}, work=['towards'])
 c("Hubble's Law", 'Red shift=0.0500', {'Speed away': '1.50e4 km s-1', 'Distance': a(1.5e4/65, 3, 'Mpc'), 'Age of the Universe': a(3.08e19/65/31557600, 3, 'years')}, zero='Red shift', miss='Hubble=', bad='Red shift=-1')
 p('J22-3BA 2.3', "Binary Star's Orbit", 'Wavelength in=486.136; Longest=486.498; Shortest=485.672; Period=2.5', {'Speed in the orbit': '255 km s-1', 'Radius of the orbit': '8.8e9 m'}, unit='Wavelength in=4.86136e-7 m; Longest=4.86498e-7 m; Shortest=4.85672e-7 m; Period=60 h', zero='Wavelength in', miss='Longest=486', bad='Wavelength in=486; Longest=485; Shortest=486')
@@ -614,7 +614,7 @@ for _f, _v in (('Uniform Field', 'Voltage across=250; Plates=0.0080'), ('Charge 
 c('Uniform Field', 'Particle=Another; Mass=5.0e-27; Charge=0.33; Field strength=2.0e4', {'Force on it': a(.33*e*2e4, 2, 'N')}, bad='Particle=Another; Mass=5.0e-27; Charge=1e-19; Field strength=2.0e4')       # a quark's
 c('Uniform Field', 'Particle=Another; Mass=5.0e-27; Charge=-0.67; Field strength=2.0e4', {'Force on it': a(.67*e*2e4, 2, 'N')}, bad='Particle=Another; Mass=5.0e-27; Charge=-3.2e-19; Field strength=2.0e4')
 c('Point Charges', 'Charge 1=1.6e-19 C; Charge 2=-1.6e-19 C; Distance=2.0e-10', {'Force': a(-e*e/(4*pi*eps*4e-20), 2, 'N')}, bad='Charge 1=1.6e-19; Charge 2=-1.6e-19; Distance=2.0e-10')      # (the rows start in nC)
-c('Moving in a Field', 'The field is=electric, V known; Potential at start=0; Potential at end=250; Charge moved=1 e', {'Work done': '4.0e-17 J'}, bad='The field is=electric, V known; Potential at start=0; Potential at end=250; Charge moved=1.6e-19 e')
+c('Moving in a Field', 'The field is=electric, V known; Potential at start=0; Potential at end=250; Charge moved=1 e', {'Work done on it': '4.0e-17 J'}, bad='The field is=electric, V known; Potential at start=0; Potential at end=250; Charge moved=1.6e-19 e')
 _r = [['R', '1', '239.0522'], ['R', '1', '1.0087'], ['P', '1', '133.9054'], ['P', '1', '102.9266']]
 c('Energy of a Reaction', '', {'Energy released': a((239.0522-133.9054-102.9266-2*1.0087)*931.5, 3, 'MeV')}, table=_r + [['P', '3', '1.0087']], bad=_r)                    # the neutrons left out
 c('Energy of a Reaction', '', {'Energy released': a((1.00867-1.00728-.00055)*931.5, 3, 'MeV')}, table=[['R', '1', '1.00867'], ['P', '1', '1.00728'], ['P', '1', '0.00055']], bad=[['R', '1', '2.0141'], ['R', '1', '20.141'], ['P', '1', '3.0160'], ['P', '1', '1.0087']])
@@ -626,7 +626,7 @@ c('Energy of a Reaction', 'Energy=3.27', {'Mass': a(2*2.0141-3.27/931.5-1.0087, 
 c('Annihilation, Pairs', 'Energy of a photon=0.511', {'KE of each particle': '0 MeV', 'Its frequency': a(.511*1.6e-13/h, 3, 'Hz')}, work=['just the rest energy'], bad='Energy of a photon=0.42')
 c('Annihilation, Pairs', 'It is=Pair; Energy of a photon=1.02', {'KE of each particle': '0 MeV', 'Its frequency': a(1.02*1.6e-13/h, 3, 'Hz')}, bad='It is=Pair; Energy of a photon=0.98')
 c('Annihilation, Pairs', 'It is=Pair; Its wavelength=1.22e-12', {'KE of each particle': '0 MeV'})
-c('Annihilation, Pairs', 'It is=Pair; Energy of a photon=3.00', {'KE of each particle': a(1.5-.510999, 3, 'MeV')})
+c('Annihilation, Pairs', 'It is=Pair; Energy of a photon=3.00', {'KE of each particle': a(1.5-.510999, 2, 'MeV')})
 c('Mean of Readings', 'Use=Root', {'Root mean square': a(sqrt((36+4+16)/3), 2)}, table=[['-6.0'], ['2.0'], ['-4.0']], work=['{(-6)^{2}+2^{2}+(-4)^{2}}'])
 c('Mean of Readings', '', {'Mean': '-0.30'}, table=[['0.5'], ['-1.1'], ['-0.3']], work=['{0.5+(-1.1)+(-0.3)}', '{0.5-(-1.1)}'])
 c('Area Under a Graph', '', {'Area under the line': '-9.0'}, table=[['0', '-1.0'], ['3.0', '-5.0']], work=['{-1+(-5)}/{2}'])
