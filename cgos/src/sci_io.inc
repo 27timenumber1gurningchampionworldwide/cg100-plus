@@ -2,10 +2,11 @@
    steps that are never on the form left out), Accuracy if it has that row. */
 static struct {
     bool open, fresh, result;           /* result: the form under it showed one */
-    int s, sn, id;
-    uint8_t course;
-    view_t *v;                          /* the form as the course has it */
+    int s;
+    view_t *v;                          /* the form, as its course has it */
     sci_form_t const *F;                /* what was on the screen */
+    int sn, id;
+    uint8_t course;
     sci_group_t const *lg;
     sci_subject_t const *ls;
     state_t *S;
@@ -160,26 +161,18 @@ static expr_t const *io_line_e(char const *cd)
 }
 static void io_text(expr_t const *e, char *t, int size) { if(e) m2_to_linear(e, t, size); }
 
-static bool has_form(int s, char const *name)       /* the subject's course lists it */
-{
-    uint8_t const was = course;
-    course = course_of(s);
-    bool const on = has_name(name);
-    course = was;
-    return on;
-}
-/* form n: its subject and its row there; NULL: the course hasn't got it */
+/* form n: its subject and its row there; NULL: the course has no such form */
 static sci_form_t const *io_find(int n, int *s)
 {
     *s = 0;
     while(*s < NSUBJ && n >= first_id(*s + 1)) ++*s;
-    if(*s == NSUBJ || !sci_there(*s)) return NULL;
+    if(*s == NSUBJ || !*sci_form(n, NULL)->name) return NULL;
     LATE_TAKE(subj[*s].pack);
     if(!sci_open_now(*s)) return NULL;
     n -= first_id(*s);
     sci_group_t const *G = subj[*s].s->groups;
     while(n >= G->n) n -= G++->n;
-    return has_form(*s, G->forms[n].name) ? &G->forms[n] : NULL;
+    return &G->forms[n];
 }
 static void io_back(void)               /* what was open before it */
 {
@@ -201,24 +194,17 @@ static int io_open(int n, int how)      /* its number + 1; 0: not opened */
     sci_form_t const *f = io_find(n, &s);
     if(!f || f->page) return false;             /* (a page is a table to read: it has nothing to fill in) */
     io.result = rr != NULL;
-    io.F = F; io.lg = lg; io.ls = ls; io.S = S; io.line = line; io.col = col; io.off = off; io.top = rtop;
-    io.sn = sn; io.id = form_id; io.course = course;
+    io.F = F; io.lg = lg; io.ls = ls; io.sn = sn; io.id = form_id; io.course = course; io.S = S; io.line = line; io.col = col; io.off = off; io.top = rtop;
     LATE_TAKE(subj[s].pack);
     io.s = s;
     look_at(s);
     io.v = view(f);
-    if(!io.v) { ls = io.ls; sn = io.sn; course = io.course; fio_said("Memory ERROR", NULL, NULL); return false; }
-    F = &io.v->f;
-    form_id = n;
-    if(kept[n] && kept[n]->course != course) { free(kept[n]); kept[n] = NULL; }
-    state_t *mine = how == FIO_FRESH ? NULL : kept[n];
-    if(!mine) {
-        mine = malloc(state_size());
-        if(mine) { S = mine; state_new(); }
-        if(mine && how == FIO_MINE) kept[n] = mine;
-    }
+    if(io.v) F = &io.v->f;
+    state_t *mine = !io.v ? NULL : how == FIO_FRESH ? malloc(state_size()) : kept_for(n);
     if(!mine) { io_back(); fio_said("Memory ERROR", NULL, NULL); return false; }
+    form_id = n;
     S = mine;
+    if(how == FIO_FRESH) state_new();
     rows_free();
     out_clear();
     line = col = off = 0;
@@ -238,8 +224,8 @@ static void io_close(bool here)
     io_back();
     line = io.line; col = io.col; off = io.off;
     if(!F) ps = NULL;
-    int const s = sn;
     if(!F || !ls || F->page) return;
+    int const s = sn;
     LATE_TAKE(subj[s].pack);
     if(!sci_open_now(s)) return;
     items();
