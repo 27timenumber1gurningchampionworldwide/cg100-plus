@@ -20,7 +20,8 @@ and each subject's own branch switches its boards on. `cgos/src/sci.h`, HOW TO A
   `sci_form` and `sci_notes`. None of them calls the engine; `latetest` fails if one does. `sci.c` uses them by their old short names.
 - `sci.c`, the part `CGFORMS.CGP`, has the rest: the copy of a form, the constants, the lists.
 - Practise opens forms by way of `sci_io.inc`: it gets the course's copy too, and no form that the board doesn't have.
-- `practise.c` and the notes look a form up by its name. A form that has another name at a board has no row Practise and no Topic Notes in its TOOLS there.
+- **By name:** Practise and the notes look a form up by its name. A form that has another name at a board has no row Practise and no Topic Notes in its TOOLS there, and a link to it in
+  the notes says "Can't open this". No form has one yet. The subject that gives a form another name has to look at this.
 
 Two mistakes were mended with it:
 
