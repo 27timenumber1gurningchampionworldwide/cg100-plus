@@ -44,7 +44,8 @@ A square uses i (a quarter turn): corners c + (v − c)i, c − (v − c), c −
 ## Show that a triangle is equilateral
 find: prove that the triangle is equilateral
 
-Show that one side, as a complex number, is another side × e^(iπ/3) or e^(−iπ/3): same length, 60° apart.
+Take the two sides that start at the **same corner** a. Show that c − a = (b − a)e^(iπ/3), or with e^(−iπ/3): same length, 60° apart.
+! Sides taken round the triangle, b − a and c − b. They are 120° apart as arrows.
 
 ## Go on
 [Draw a polygon](solve:Further: Regular Polygon)

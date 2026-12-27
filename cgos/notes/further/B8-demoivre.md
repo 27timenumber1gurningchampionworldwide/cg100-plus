@@ -9,6 +9,15 @@ To raise to a power, raise the **modulus** to the power and **multiply** the arg
 $$(r(cosθ+isinθ))^n$$ given
 = rⁿ(cos nθ + i sin nθ), for every integer n.
 
+## Prove it
+find: prove de Moivre's theorem by induction
+
+For n = 1, 2, 3, … with modulus 1:
+1. n = 1: both sides are cos θ + i sin θ. True.
+2. Assume (cos θ + i sin θ)ᵏ = cos kθ + i sin kθ.
+3. Multiply by cos θ + i sin θ. Real part: cos kθ cos θ − sin kθ sin θ = cos (k + 1)θ
+4. Imaginary part: sin kθ cos θ + cos kθ sin θ = sin (k + 1)θ. Conclude.
+
 ## A power
 find: find (1+i)^10, evaluate power of complex number
 

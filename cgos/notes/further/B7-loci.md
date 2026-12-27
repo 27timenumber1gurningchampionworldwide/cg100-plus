@@ -38,6 +38,9 @@ cap **arg(z − a) = θ**: a half-line from a at angle θ. The point a itself is
 ```
 + |z + 2 − i| = |z − (−2 + i)|: the centre is −2 + i. **Both signs change.**
 ! A full line for arg(z − a) = θ. It goes one way only.
+@ aqa
+- AQA asks for the circle and the half-line. The second drawing, |z − a| = |z − b|, is for the other boards.
+@ all
 
 ## Regions
 find: shade region satisfied by inequalities, strict inequality dashed line
@@ -62,6 +65,7 @@ dot 4.2 5.6 4 red
 view
 text 214 40 "Least |z| = d − r" red
 text 214 60 "Greatest |z| = d + r" red
+text 214 80 "d: from O to the centre" grey
 cap |z − 3 − 4i| = 2: d = 5, so |z| goes from **3 to 7**, on the line from O through the centre.
 step 2
 view 30 8 162 132 -1 7 -0.7 6.8
@@ -73,6 +77,8 @@ text 214 40 "Greatest arg z:" red
 text 214 60 "the tangent from O" red
 cap arg of the centre + arcsin(r ÷ d) = arctan(4/3) + arcsin(2/5) = 0.927 + 0.412 = **1.34**
 ```
+
++ If O is inside the circle, the least |z| is r − d.
 
 ## Turn it into x and y
 find: cartesian equation of the locus

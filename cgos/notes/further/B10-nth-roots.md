@@ -5,7 +5,7 @@ find: solve z^3 = 8i, find the five roots of, give your answers in the form r e^
 
 # nth Roots
 
-z has exactly **n** nth roots. They all have modulus ⁿ√r, their arguments are 2π/n apart, and on the Argand diagram they are the corners of a **regular n-sided polygon**, centre O.
+Every number but 0 has exactly **n** nth roots. They all have modulus ⁿ√r, their arguments are 2π/n apart, and on the Argand diagram they are the corners of a **regular n-sided polygon**, centre O.
 
 ## Method
 1. Write the right side as re^(iθ).

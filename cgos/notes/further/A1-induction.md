@@ -64,7 +64,10 @@ u₁ = 2, uₙ₊₁ = 3uₙ − 2. Prove uₙ = 3ⁿ⁻¹ + 1.
 1. n = 1: 3⁰ + 1 = 2. True.
 2. Assume uₖ = 3ᵏ⁻¹ + 1.
 3. uₖ₊₁ = 3(3ᵏ⁻¹ + 1) − 2 = 3ᵏ + 1. Conclude.
-**Derivative:** differentiate the kth derivative once more. For y = xeˣ the nth is (x + n)eˣ: one more gives eˣ + (x + k)eˣ = (x + k + 1)eˣ.
+**Derivative:** differentiate the kth derivative once more. For y = xeˣ prove that the nth is (x + n)eˣ.
+1. n = 1: eˣ + xeˣ = (x + 1)eˣ. True.
+2. Assume the kth is (x + k)eˣ.
+3. Differentiate: eˣ + (x + k)eˣ = (x + k + 1)eˣ. Conclude.
 @ ocr
 ## Inequalities
 find: prove by induction inequality greater than less than
