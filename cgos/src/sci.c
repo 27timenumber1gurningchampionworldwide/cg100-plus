@@ -1474,10 +1474,16 @@ static void draw_form(void)
         if(on && editing()) { ex = x; ex1 = u[0] && !mr[0] ? ux - 6 : at_right(377); ey = y; if(!mr[0]) eq_put(ux, ly + 3, OSF_MENU, fg, u); continue; }
         eq_put(ux, ly + 3, OSF_MENU, fg, u);
         if(lit) pencil(y);
-        if(isnan(S->v[i])) { if(f->ph && x + maths_width(OSF_MENU, f->ph) < ux - 6) put_maths(x, y + 3, OSF_MENU, lit ? fg : GREY, f->ph, true); continue; }
+        int room = lit && many ? ux - 21 : ux - 6, le = 18 + os_text_width(OSF_MENU, fname(i)) + 8;
+        if(isnan(S->v[i])) {            /* the hint: as a value, a long one starts further left; no room, none */
+            int w = f->ph ? maths_width(OSF_MENU, f->ph) : 0;
+            if(x + w > room) x = room - w;
+            if(w && x >= le) put_maths(x, y + 3, OSF_MENU, lit ? fg : GREY, f->ph, true);
+            continue;
+        }
         if(f->flags & (SF_EXPR | SF_ALG)) { bool lw = m2_lower; m2_lower &= !(f->flags & SF_CAPS); ex_flat(ex_of(i), t, sizeof t); m2_lower = lw; }
         else if(mr[0]) sci_pretty(S->txt[i], t, sizeof t); else { typed_text(S->txt[i], t, sizeof t); neg(t); }
-        int room = lit && many ? ux - 21 : ux - 6, w = os_text_width(OSF_MENU, t), le = 18 + os_text_width(OSF_MENU, fname(i)) + 8;
+        int w = os_text_width(OSF_MENU, t);
         if(x + w > room) x = room - w > le ? room - w : le;         /* a long one starts further left */
         text_fit(x, y, room - x, fg, t);
     }
@@ -1905,8 +1911,27 @@ enum { E_BACK, E_DONE, E_HOME };
 /* DOWN (UP) with nothing below (above) it in the entry ends it and goes there, as in Statistics' lists: 24 DOWN 42 is two numbers.
    gone: +1, -1; 0: another key ended it */
 static int gone;
-static int enter_formula(char *txt, int first, bool sum)
+/* + or - after a formula with no ^ yet is its charge, as it is written on paper: Fe3+ is Fe^3+, SO42- is SO4^2-, MnO4- is MnO4^-.
+   The last figure is the charge after one element alone (but I3-), or after another figure. False: no formula before it */
+static bool put_charge(char sign)
 {
+    int n = (int)strlen(fs), at = n, l = 1;
+    if(!n || fp != n || n > SCI_TXT - 3 || strpbrk(fs, "^+-") || !strpbrk(fs, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")) return false;
+    while(islower((unsigned char)fs[l])) l++;
+    if(n > 1 && isdigit((unsigned char)fs[n - 1]) && (isdigit((unsigned char)fs[n - 2]) || (l == n - 1 && strcmp(fs, "I3")))) at--;
+    memmove(fs + at + 1, fs + at, n - at + 1);
+    fs[at] = '^';
+    fs[n + 1] = sign;
+    fs[n + 2] = 0;
+    fp = n + 2;
+    os_typed();
+    return true;
+}
+/* number: a row for a formula or a number, opened with OK: the first key says which; not a formula's: it is in num_key */
+static int num_key;
+static int enter_formula(char *txt, int first, bool number)
+{
+    num_key = -1;
     if(FIO_ON) { snprintf(txt, SCI_TXT, "%s", fio_text); return strlen(fio_text) < SCI_TXT ? E_DONE : E_BACK; }
     int k = first;
     snprintf(fs, sizeof fs, "%s", first >= 0 ? "" : txt);
@@ -1922,6 +1947,7 @@ static int enter_formula(char *txt, int first, bool sum)
         if(k == K_BACK) break;
         if(k == K_EXE || k == K_OK) { strcpy(txt, fs); rc = E_DONE; break; }
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); k = -1; continue; }
+        if(number && !n && !c && k != K_LPAR && (eq_types_something(k) || field_starts(k))) { num_key = k; break; }
         if(k == K_AC) { fs[0] = 0; fp = 0; }
         else if(k == K_DEL) { if(fp) { memmove(fs + fp - 1, fs + fp, n - fp + 1); fp--; } }
         else if(k == K_LEFT) { if(fp) fp--; }
@@ -1936,7 +1962,8 @@ static int enter_formula(char *txt, int first, bool sum)
         else if(k == K_RPAR) l2[0] = ')';
         else if(k == K_DOT) l2[0] = '.';
         else if(k == K_POW) l2[0] = '^';
-        else if(k == K_PLUS && (sum || strchr(fs, '^'))) l2[0] = '+';
+        else if((k == K_PLUS || k == K_MINUS) && it[line].t == I_GRID && F->grid->kind[col] == 'f' && put_charge(k == K_PLUS ? '+' : '-')) { k = -1; continue; }
+        else if(k == K_PLUS && strchr(fs, '^')) l2[0] = '+';
         else if(k == K_MINUS) l2[0] = '-';
         if(l2[0] && n < SCI_TXT - 1) { memmove(fs + fp + 1, fs + fp, n - fp + 1); fs[fp++] = l2[0]; os_typed(); }
         k = -1;
@@ -2131,10 +2158,12 @@ static int enter(int first)
     if(f->flags & (SF_EXPR | SF_ALG)) return enter_expr(i, first);
     char const *now = FIO_ON ? fio_text : S->txt[i];
     bool has = isalpha((unsigned char)now[0]) || now[0] == '(';
-    if((f->flags & SF_MR) && (first < 0 ? has : f_letter(first) || first == K_LPAR)) {
+    bool either = first < 0 && !FIO_ON && isnan(S->v[i]);       /* (OK on an empty row: a formula or a number may follow) */
+    if((f->flags & SF_MR) && (first < 0 ? has || either : f_letter(first) || first == K_LPAR)) {
         char t[SCI_TXT];
         strcpy(t, S->txt[i]);
-        int rc = enter_formula(t, first, false);
+        int rc = enter_formula(t, first, either);
+        if(num_key >= 0) return enter_number(S->txt[i], &S->v[i], &S->sf[i], num_key);
         if(rc != E_DONE) return rc;
         sci_mol_t m;
         if(!t[0]) { S->txt[i][0] = 0; S->v[i] = NAN; return rc; }

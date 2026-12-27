@@ -9383,6 +9383,7 @@ Its total probability is not 1	Su probabilidad total no es 1
 Its two ends: (0,0),(4,3)	Sus dos extremos: (0,0),(4,3)
 Its unit	Su unidad
 Its unit: kPa⁻² is kPa to the power -2	Su unidad: kPa⁻² es kPa elevado a -2
+Its units are the value's, per minute (mol dm⁻³ min⁻¹ for a concentration)	Sus unidades son las del valor, por minuto (mol dm⁻³ min⁻¹ para una concentración)
 Its units are the value's, per second (mol dm⁻³ s⁻¹ for a concentration)	Sus unidades son las del valor, por segundo (mol dm⁻³ s⁻¹ para una concentración)
 Its value	Su valor
 Its value from the series	Su valor por la serie
@@ -15887,7 +15888,7 @@ The equation has no solution here	La ecuación no tiene solución aquí
 The equation has none at one end	La ecuación no tiene valor en un extremo
 The equation they are the roots of	La ecuación cuyas raíces son
 The equation's numbers must be more than 0	Los números de la ecuación deben ser más de 0
-The equation's numbers must be whole	Los números de la ecuación deben ser enteros
+Numbers: whole, or like 1/2 or 3/2	Números: enteros, o como 1/2 o 3/2
 The equation, or the gradient and a point	La ecuación, o la pendiente y un punto
 The equation, or the radius	La ecuación, o el radio
 The equation, or two points	La ecuación, o dos puntos
