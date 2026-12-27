@@ -153,6 +153,8 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
+- v210landtest.py (V210LAND): in a theme, the tab bars and the lit rows of the five languages, on the screens of crashhunt's routes: Casio's own colours say what is
+  one bar, one tab, one row (LAND_SIM=another build's simulator)
 - v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other
   countries, French, Full Screen and a theme; the words that find it; pause, steps, speed, Your Turn and its hints; the user's files. The second on the
   emulated calculator (a minute): every lesson's last screen is the simulator's, AC at 12 places, batteries out, a cable, the files byte for byte the same

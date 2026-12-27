@@ -72,6 +72,7 @@ void os_strip_rows(int y, bopti_image_t const *img, int top, int h, int split)
     for(int i = 0; i < FR_DR; i++) columns(split + i, y, img, gap, top, 1, h);
     if(split < OS_W) columns(at_right(split), y, img, split, top, OS_W - split, h);
     if(lang_cur) lang_strip(y, img, top, h);    /* V200LANG: the bar's words */
+    if(h == 23 && y == at_bottom(193)) theme_tabbar();
     /* V110FIXES: Casio's tab bar ends one row early (its last row is the page's white from the active tab on):
        in Full Screen that is a white line along the panel's edge, so the bar goes on to the last row
        (theme.c does the same for a theme in Casio's frame) */

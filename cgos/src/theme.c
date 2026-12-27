@@ -1176,6 +1176,11 @@ void theme_black_page(int x0, int y0, int x1, int y1)
    runs from the drawing into them, and its black part is a black page); forgotten with the lit rows */
 static bool no_tabs;
 void theme_no_tabbar(void) { if(theme_cur) no_tabs = true; }
+/* V210LAND: a tab bar was drawn. Wide white words on its black half ("Configuration", and Recursion's bar with its underline) took it
+   below half black, so it was mapped as part of the page: the other tab looked lit. One that is told of is looked at as one with
+   a popup over it is: a third */
+static bool tabs_told;
+void theme_tabbar(void) { if(theme_cur) tabs_told = true; }
 static bool canvas;             /* V101GEOM3 */
 void theme_canvas(void) { if(theme_cur) canvas = true; }
 
@@ -1192,7 +1197,7 @@ void theme_sel_drop(void)
     rawn = 0;
     popn = 0;
     shn = 0;
-    no_tabs = false;
+    no_tabs = tabs_told = false;
     canvas = false;
     for(int y = 0; y < DHEIGHT; y++) lit_on[y] = false;
 }
@@ -1295,6 +1300,24 @@ static bool raw_row(int y)
     for(int i = 0; i < rawn; i++) if(y >= rawr[i][1] && y <= rawr[i][3] && rawr[i][0] <= FR_X && rawr[i][2] >= FR_X + FR_W - 1) return true;
     return false;
 }
+/* V210LAND: an accent on a capital ("Éq:") reaches a lit row's first line and cuts it: the box was only the part beside it, the rest
+   stayed the page's. Its last two rows have no letters: when they go further than its rounded ends do, and every row is a lit
+   box's from there to there, that is the box */
+static void lit_widen(int *x0, int *x1, int top, int h)
+{
+    int a = *x0, b = *x1;
+    bool half;
+    for(int k = 1; k <= 2; k++) {
+        uint16_t const *r = gint_vram + DWIDTH * (top + h - k);
+        if(!dark_px(r[*x0]) || !dark_px(r[*x1])) continue;
+        while(a > FR_X && dark_px(r[a - 1])) a--;
+        while(b < FR_X + FR_W - 1 && dark_px(r[b + 1])) b++;
+    }
+    if(*x0 - a <= GROW && b - *x1 <= GROW) return;
+    for(int y = top; y < top + h; y++) if(!box_row(y, a, b, &half)) return;
+    *x0 = a;
+    *x1 = b;
+}
 /* (only rows with dirty[y] set are looked at, NULL: all; a box found from one is
    followed up and down past them, so a box whose text alone changed is whole;
    tagged[y] is set for the rows tagged) */
@@ -1326,6 +1349,7 @@ static void find_lit(uint8_t const *dirty, uint8_t *tagged)
         h += y - top;
         while(top + h <= y1 && h < 52 && box_row(top + h, bx0, bx1, &half)) { h++; halves += half; }
         if(h < 12 || 2 * halves < h) { y++; continue; }
+        lit_widen(&bx0, &bx1, top, h);
         for(int yy = top; yy < top + h; yy++) if(tag_run(yy, bx0, bx1) && tagged) tagged[yy] = 1;
         lit_grow(bx0, top, bx1, top + h - 1, tagged);
         y = top + h;
@@ -1379,7 +1403,7 @@ static void frame_bars(int *nselp)
         }
         if(!dimmed) popn = 0;
     }
-    if(!no_tabs && (dimmed ? dim_black(t0, t1) : mostly_black(t0, t1))) {
+    if(!no_tabs && (dimmed || tabs_told ? dim_black(t0, t1) : mostly_black(t0, t1))) {
         bar1_y0 = t0; bar1_y1 = t1;
         /* THEME2: the active tab is the white one; its top rows are white all across.
            V103THEME: never a popup's panel over the bar */
