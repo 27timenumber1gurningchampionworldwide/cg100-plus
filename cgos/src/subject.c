@@ -20,11 +20,17 @@ extern bopti_image_t img_sys_status;
 
 static bool maths_there(void) { return PART_THERE(solve); }
 static bool further_there(void) { return PART_THERE(solve) && PART_THERE(furth); }
-static bool bio_there(void) { return PART_THERE(bio); }
-static bool chem_there(void) { return PART_THERE(chem); }
-static bool phys_there(void) { return PART_THERE(phys); }
+static bool bio_there(void) { return PART_THERE(bio) && PART_THERE(sci); }
+static bool chem_there(void) { return PART_THERE(chem) && PART_THERE(sci); }
+static bool phys_there(void) { return PART_THERE(phys) && PART_THERE(sci); }
 static bool cs_is_there(void) { return PART_THERE(cs); }
-static bool gcse_there(void) { return PART_THERE(gcse) && PART_THERE(cas); }
+static bool gcse_there(void) { return PART_THERE(gcse) && PART_THERE(cas) && PART_THERE(sci); }
+/* the file to ask for when a subject isn't there: its own, or the sciences' forms, when only that one is missing */
+static char const *file_missing(int s)
+{
+    bool const own = s == SJ_BIO ? PART_THERE(bio) : s == SJ_CHEM ? PART_THERE(chem) : s == SJ_PHYS ? PART_THERE(phys) : s == SJ_GCSE && PART_THERE(gcse) && PART_THERE(cas);
+    return own && !PART_THERE(sci) ? "CGFORMS.CGP" : subjects[s].file;
+}
 static bool maths_run(void) { return xq_solve_from(XS_STAT, catalog_behind); }
 static bool further_run(void) { return xq_solve_from(XS_FZ, catalog_behind); }
 static bool bio_run(void) { return sci_run(&sci_bio); }
@@ -238,7 +244,7 @@ bool subject_key(int k, void (*behind)(void))
     /* ticked, and its file isn't there: how to get it, once, here */
     if(!there && !on) {
         char t[40];
-        snprintf(t, sizeof t, "Your subjects (%s)", j->file);
+        snprintf(t, sizeof t, "Your subjects (%s)", file_missing(lit));
         popup_tip = true;
         popup_message3("This subject isn't installed", "Add it with the installer:", t, behind);
     }
