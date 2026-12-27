@@ -56,6 +56,22 @@ find: integers modulo n remainder
 
 a +ₙ b, a ×ₙ b: add or multiply, keep the **remainder** after dividing by n. 4 ×₅ 3 = 12 − 10 = 2.
 
+@ mei
+## Sets
+find: mei XS1 XS2, set notation subset rational irrational numbers
+
+| Write | Meaning |
+|---|---|
+| N, Z, Q, R, C | 1, 2, 3 …; integers; fractions; real; complex numbers |
+| x ∈ A | x is in A |
+| A ⊆ B | everything in A is in B (A = B allowed) |
+| A ⊂ B | the same, but A ≠ B |
+| A′, A \ B | not in A; in A but not in B |
+| n(A) | how many elements A has |
+
+Rational + irrational is always **irrational**. Irrational + irrational can be either: √2 + (1 − √2) = 1.
+@ all
+
 ## Go on
 [Work one out](solve:Further: Binary Operation a*b)
 [A table](solve:Further: Groups, Cayley Table)
