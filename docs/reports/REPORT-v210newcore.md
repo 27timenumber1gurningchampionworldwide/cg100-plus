@@ -68,5 +68,16 @@ A new build copied from inside CG100+; the same one again; the time of the look;
 
 ## Suites
 
-While working: v210newcoretest 64 of 64. The last run (tests/run.sh --touched: cgos/src/parts.c changed, so the emulator suites too) is made on the commit with this file and nothing is committed
-after it, so its result is not in here.
+tests/run.sh --touched on the commit before this one (which adds only this text and groupstest's higher number to baseline.txt): 304 of 305 suites at their baseline or better, v210newcoretest 64 of 64.
+All four builds without errors.
+
+**One is below, and it is so on main without this job:** v200teartest 234 of 235, "pace: files, OLED full: 43 frames, 45 before" (44 are needed). It is the same on every run. Measured with the panel's
+scan started at ten different points, frames in 2.6 s of a held key in a list of files:
+
+| | 0 | .1 | .2 | **.3 (the suite's)** | .4 | .5 | .6 | .7 | .8 | .9 | average |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| this branch | 44 | 44 | 44 | **43** | 43 | 44 | 44 | 44 | 44 | 44 | 43.8 |
+| main (6a25f58) | 44 | 43 | 44 | **43** | 43 | 43 | 44 | 44 | 44 | 44 | 43.5 |
+
+So this job made nothing slower, but 2.1 has come down from 45 to about 43.5 since that number was recorded on 24 December. Neither the test nor its baseline was changed here: it wants a job that finds
+what took the frame and a half.
