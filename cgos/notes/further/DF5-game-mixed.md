@@ -52,7 +52,7 @@ find: optimal mixed strategy for the column player
 
 B₃ is above the best point, so B never plays it. B₁ with q, B₂ with 1 − q; both rows give the value:
 3q − (1 − q) = 1, so q = **0.5**. Check: −2q + 4(1 − q) = 1.
-For an **n × 2** game: B's lines, the **upper** edge, its **lowest** point.
+For an **n × 2** game: B's lines, the **upper** edge, its **lowest** point. Or change all signs, swap rows and columns, and do it as above for B; then change the sign of the value back.
 
 ## 2 × 2 at once
 For rows a, b and c, d without a stable solution:

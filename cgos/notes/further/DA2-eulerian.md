@@ -69,12 +69,14 @@ find: when is Kn Eulerian
 
 Kₙ has degree n − 1 everywhere: Eulerian when n is **odd**, Hamiltonian for n ≥ 3.
 Kₘ,ₙ is Eulerian when m and n are both even, Hamiltonian when m = n ≥ 2.
-@ ocr
+@ aqa ocr
 
 ## Ore's theorem
 find: Ore's theorem condition for Hamiltonian
 
 A simple graph with n ≥ 3 vertices, where every two vertices **not** joined have degrees adding up to **n or more**, is Hamiltonian. If the test fails, nothing is proved.
+@ aqa
+The question states the theorem. Your part: name **every** pair that isn't joined, add the degrees, compare with n.
 @ all
 
 ## Go on

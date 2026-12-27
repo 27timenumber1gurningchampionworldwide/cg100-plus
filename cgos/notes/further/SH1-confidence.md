@@ -44,10 +44,11 @@ find: interpret a confidence interval, what does 95% confidence mean
 ! "The probability that μ is in this interval is 95%." μ is fixed: it is in it, or not.
 
 ## A claim
-find: does the interval support the claim
+find: does the interval support the claim, compare two confidence intervals overlap
 
 The claimed value is **inside**: the data gives no evidence against it. **Outside**: there is evidence that the mean is different.
 It is the same as a two-tailed test: 95% goes with 5%.
+**Two samples, two intervals:** they overlap: not enough evidence that the means differ. A's is wholly below B's: evidence that μ(B) > μ(A).
 
 ## Width
 find: width of the confidence interval, sample size needed

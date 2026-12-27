@@ -1,7 +1,7 @@
 ref: aqa I7, edexcel 9.7, ocr 4.10f, mei Pc15
 group: Differential Equations
 find: edexcel FM2 4.2, mei Mv11 Mv12
-find: simple harmonic motion shm oscillation amplitude period angular frequency displacement aqa I10 Hooke's law spring equation of motion maximum speed acceleration
+find: simple harmonic motion shm oscillation amplitude period angular frequency displacement aqa I10 spring equation of motion maximum speed acceleration
 find: show that the motion is simple harmonic, find the period and the amplitude, find the maximum speed
 
 # Simple Harmonic Motion
@@ -51,13 +51,14 @@ Amplitude 0.5 m, period π s:
 ! Degrees. ωt is in radians.
 
 ## Prove it is SHM: a spring
-find: hooke's law T = kx, mass on a spring, vertical spring equilibrium
+find: hooke's law T = kx, mass on a spring, two springs between fixed points, vertical spring equilibrium
 
 A mass m hangs on a spring, T = k × extension.
 1. At rest: mg = ke
 2. A further x down: $m*ddot(x)=mg-k(e+x)$
 3. = −kx, so $ddot(x)=-(k/m)*x$
 4. **It is SHM with ω² = k/m**, about the rest position
+Between two walls, a spring k on each side: moved x, one pulls k(e + x) back, the other k(e − x) on, so $m*ddot(x)=-2kx$ and ω² = 2k/m.
 + Measure x from the **equilibrium** position, and end with a sentence: "acceleration = −ω² × displacement, so SHM".
 
 ## Solve it
@@ -75,7 +76,7 @@ A string only pulls: it is SHM **while the string is stretched**, then free fall
 4. Slack at x = −0.1: v² = 98(0.25² − 0.1²), v = **2.27 m s⁻¹**
 5. Then it rises v²/(2g) = 0.263 m more
 + a ≤ e: the string never goes slack, SHM all the time.
-Two springs: both forces in F = ma, e.g. ω² = (k₁ + k₂)/m between two walls.
+Two different springs between walls: ω² = (k₁ + k₂)/m.
 @ mei
 
 ## Centre not at 0, pendulum
