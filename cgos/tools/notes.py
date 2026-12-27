@@ -219,7 +219,7 @@ def check(path, args):
             if fence:
                 continue
             for c, name in LOST.items():
-                if c in re.sub(r'\$[^$]*\$', '', r):
+                if c in re.sub(r'\$\$?[^$]*\$\$?', '', r):
                     n.bad(n.first + i, 'the calculator shows this letter without %s: write it as maths, $bar(x)$ $dot(x)$ $ddot(x)$' % name)
                     break
             for m in re.finditer(r'^\[[^\]]*\]\((.*)\)\s*$', r):
@@ -459,7 +459,7 @@ class Compiled:
                 self.say(h, W_HEAD)
                 add(r)
                 continue
-            plain = re.sub(r'\$[^$]*\$', ' ', r)
+            plain = re.sub(r'\$\$?[^$]*\$\$?', ' ', r)
             for b in re.findall(r'\*\*(.+?)\*\*', plain) + re.findall(r'^([^:|]{2,60}) ::', plain):
                 self.say(b, W_BOLD)
             self.say(plain, W_BODY)

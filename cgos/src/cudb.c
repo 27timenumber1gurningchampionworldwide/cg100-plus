@@ -2435,6 +2435,7 @@ static expr_t *term(mp_t *p)
         }
         put_expr(t, f);
         m2_free(f);
+        while(p->s < p->e && *p->s == '!') { p->s++; put(t, '!'); skip(p); }        /* (before a /: x^2/2! is x^2 over 2!) */
         if(t->n > 400) { p->bad = true; break; }
     }
     return t;

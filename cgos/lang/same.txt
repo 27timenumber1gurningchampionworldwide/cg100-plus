@@ -863,6 +863,7 @@ Zst
 a and b: numbers
 a line of code over 39 characters
 a sin x+b cos x
+a table's row is too low
 a text outside the drawing
 a title for each group
 a(max)

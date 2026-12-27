@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2362 2362
+latetest 2472 2472
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -280,5 +280,5 @@ v200onbtest 387 387
 v200pridetest 297 297
 v200subjsearchtest 287 287
 v201homekeystest 25 25
-v210notestest 92 92
+v210notestest 94 94
 v210notesemutest 8 8
