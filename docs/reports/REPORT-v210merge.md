@@ -66,6 +66,8 @@ and the unfinished notes part, are 4,896,704. When it is nearly full, Calculate 
 - Suites ran after every merge, and `run.sh --touched` after the third and the sixth. The last `--touched` runs on the commit after this report: its result is in the job's last message.
 - **Changed because of the size:** the self-test on OS 02.00 runs twice, each time without other parts (Further Maths; then CAS, documents, Slope Field and GCSE). Full, it rightly reports an error.
 - **Slower:** the Memory app's second page takes 107 ms in the emulator, 92 on main. It asks for each part's file, about 4 ms each.
+- `v200animtest` allows 17 ms between two steps of a list's row, not 16.7. The emulator's log has whole milliseconds, and one step reads 49 where main has 48: the same frame. The first and last
+  steps are where main has them. A missed frame would read 33.
 - `latetest` took the text "F=ma" for an address. Its addresses begin elsewhere now.
 - `v210worksweep` had 33 sums it couldn't read once Check My Working had given ± a typed form. The Working was right; the test reads it now.
 
