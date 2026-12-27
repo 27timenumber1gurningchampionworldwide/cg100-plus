@@ -96,8 +96,10 @@ void sim_lang_miss(char const *s)
 #undef dimage           /* (V200LANG: os.h's, which draw the words of a picture again; here the real ones) */
 #undef dsubimage
 #include "math2d.h"
+#include "formio.h"
 #include "osfont.h"
 #include "eval.h"
+#include "unit.h"
 #include "fn_prep.h"
 #include "fn_fnmem.h"
 #include "cas.h"
@@ -154,11 +156,13 @@ int sim_sprintf(char *out, char const *fmt, ...)
    \xNN), and "KEY name" when a key is taken: tests/titletest.py reads what a
    popup's title row says. (os_text is wrapped by the linker: build.sh.) */
 static int textlog;
+static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
 void sim_raw_log(int x, int y, int font, char const *str)
 {
-    if(!textlog) return;
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
+    forms_saw(str);
+    if(!textlog) return;
     fprintf(stderr, "TEXT %d %d ", x - OS_X, y - OS_Y);
     for(unsigned char const *p = (unsigned char const *)str; *p; p++)
         fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
@@ -648,7 +652,12 @@ bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px)
     return true;
 }
 extern bool work_leaving __attribute__((weak));
-void dupdate(void) { bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
+/* V210SHOW: a lesson's screen (showme.c): what panel_lines() sent is what the panel has */
+#include "showme.h"
+static uint16_t show_pan[DWIDTH * DHEIGHT];
+void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
+static bool sim_showing(void) { return &show_on && show_on; }
+void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
 static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
@@ -708,7 +717,7 @@ static void sim_anim_box(int x0, int y0, int x1, int y1)
 }
 bool (*cg_file_busy)(int what);
 #define FILE_BUSY(w) do { if(cg_file_busy) cg_file_busy(w); } while(0)
-void cg_update_rect(int x0, int y0, int x1, int y1) { if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
+void cg_update_rect(int x0, int y0, int x1, int y1) { if(sim_showing()) { show_out(); return; } if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
 void cg_tick_ms(int ms) { (void)ms; }
 /* CLK1: the real lib/clock.c, with its own register file instead of the CPG (here, so
    that every harness that builds sim.c has it too) */
@@ -785,6 +794,7 @@ cg_cable_t cg_cable_state(void)
     return cg_usb_cable() != 1 ? CG_CABLE_OUT : cg_remote_connected() ? CG_CABLE_LINKED : CG_CABLE_ASKING;
 }
 
+int cg_usb_said(void) { char const *s = getenv("SIM_USB_SAID"); return s ? (int)strtol(s, NULL, 0) : 0; }
 /* V200CABLE: the page it starts from as a frame of its own; the session is Casio's: only said */
 bool cg_usb_session(cg_usb_kind_t kind)
 {
@@ -802,6 +812,16 @@ bool cg_usb_session(cg_usb_kind_t kind)
         FILE *f = fopen(page, "wb");
         if(f) { fwrite(gint_vram, 2, DWIDTH * DHEIGHT, f); fclose(f); }
     }
+    /* V210USBSCREENS: our pages, in the calculator's order: the later ones are made first (SIM_USB_OWN=<file>: as they will be on the panel) */
+    char const *own = getenv("SIM_USB_OWN");
+    FILE *of = own ? fopen(own, "wb") : NULL;
+    static uint8_t const order[] = { CG_PAGE_ON, CG_PAGE_SAVING, CG_PAGE_START };
+    for(int i = kind == CG_USB_FLASH ? 0 : 2; i < 3; i++) {
+        uint16_t const *p = cg_usb_page(kind, order[i]);
+        if(p && i == 2) p = theme_ready_frame();
+        if(p && of) fwrite(p, 2, DWIDTH * DHEIGHT, of);
+    }
+    if(of) fclose(of);
     if(kind != CG_USB_FLASH) return true;
     char const *f = getenv("SIM_USB_FILE");
     char const *colon = f ? strrchr(f, ':') : NULL;
@@ -1288,6 +1308,9 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
 }
 
 static void sim_work_log(void);
+static void forms_again(void);          /* V210FORMS: forms.inc */
+static void dump(void);
+void sim_dump(void) { dump(); }        /* (V210NOTES: cudb.c) */
 static void dump(void)
 {
     if(caret_restore) caret_restore();
@@ -1317,7 +1340,8 @@ static void dump(void)
        the themed frame is checked (theme_check) */
     static uint16_t shown[DWIDTH * DHEIGHT];
     uint16_t const *fb = gint_vram;
-    if(theme_cur) {
+    if(sim_showing()) fb = show_pan;
+    else if(theme_cur) {
         theme_frame();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         if(getenv("SIM_THEMECHECK")) {
@@ -1341,6 +1365,7 @@ static void dump(void)
             uint16_t c = fb[(y0 + y) * DWIDTH + x0 + x];
             putchar((c >> 11) << 3); putchar(((c >> 5) & 63) << 2); putchar((c & 31) << 3);
         }
+    forms_again();
     exit(0);
 }
 
@@ -1463,6 +1488,7 @@ static bool sim_soft(void) { return caret_blink_style && m2_blink.text && caret_
 int key_wait_timeout(int ms)
 {
     if(&st_on && st_on) return st_key(ms);      /* V200SELFTEST */
+    if(sim_showing()) return show_key(ms);      /* V210SHOW */
     if(hold_code >= 0) {
         /* held: the next repeat if it comes within ms, else nothing; let go: one time-out */
         bool more = hold_repeats();
@@ -1572,6 +1598,8 @@ extern void os_home_clear(void) __attribute__((weak));
 int key_wait(void)
 {
     if(&st_on && st_on) return st_key(-1);      /* V200SELFTEST */
+    if(FIO_ON) return fio_key();                /* V210FORMS: as keywait.c */
+    if(sim_showing()) return show_key(-1);      /* V210SHOW */
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
@@ -1959,6 +1987,13 @@ static int sim_key(void)
 
 /* V110FMPURE: --solve's rows as text */
 #include "x_solve.h"
+#include "x_eqx.h"
+#include "sci.h"
+#include "cs.h"
+extern __typeof__(sci_chem) sci_chem __attribute__((weak)), sci_bio __attribute__((weak)), sci_phys __attribute__((weak)), sci_gcse __attribute__((weak));       /* (V210NOTES; the harnesses build without them) */
+extern __typeof__(cs_count) cs_count __attribute__((weak));
+extern __typeof__(cs_name) cs_name __attribute__((weak));
+extern __typeof__(xq_solve_name) xq_solve_name __attribute__((weak));
 #include "simdoc.h"
 static void solve_line(expr_t *e, bool blue)
 {
@@ -2036,7 +2071,77 @@ static void sim_selftest_start(void)
     setenv("SIM_APP", "os", 1);
     st_host(st_from());
 }
+/* V210SHOW: Show Me. A lesson is a start of its own: the program starts itself again with the mark in SIM_SHOWMARK and the keys that are
+   left. SIM_SHOW=n or n,turn: at once, lesson n (its place in showme_lessons.inc). In a lesson the script's keys are the student's; PAUSE=ms
+   lets time go by, PLAY lets it go on by itself to the end, PLAY=n for n of its keys */
+static int show_play = -1;              /* keys to go; -2: all */
+static long show_pause;
+int sim_show_wait(int ms)
+{
+    while(1) {
+        if(show_play == -2 || show_play > 0) {
+            if(ms < 0) dump();
+            sim_now += ms;
+            return -1;
+        }
+        if(show_pause > 0) {
+            if(ms >= 0 && show_pause >= ms) { show_pause -= ms; sim_now += ms; return -1; }
+            sim_now += show_pause;
+            if(ms >= 0) ms -= (int)show_pause;
+            show_pause = 0;
+        }
+        if(ki >= nkeys) dump();
+        if(!strncmp(keys[ki], "PLAY", 4)) { show_play = keys[ki][4] == '=' ? atoi(keys[ki] + 5) : -2; ki++; continue; }
+        int k = sim_key();
+        if(k == SIM_PAUSE) { show_pause = pause_tok; continue; }
+        return k;
+    }
+}
+void sim_show_log(int k)
+{
+    if(show_play > 0) show_play--;
+    page_log();
+    if(!textlog) return;
+    char const *n = "?";
+    for(unsigned i = 0; i < sizeof names / sizeof *names; i++) if(names[i].code == k) n = names[i].name;
+    fprintf(stderr, "KEY show %s\n", n);
+}
+void sim_show_leave(void const *mark, int size)
+{
+    if(textlog) fprintf(stderr, "KEY show-leave\n");
+    settings_flush();
+    char *t = malloc((size_t)size * 2 + 1);
+    for(int i = 0; i < size; i++) sprintf(t + 2 * i, "%02x", ((uint8_t const *)mark)[i]);
+    setenv("SIM_SHOWMARK", t, 1);
+    unsetenv("SIM_SHOW");
+    char *a[1200] = { "sim" };
+    int n = 1;
+    if(show_play == -2) a[n++] = "PLAY";
+    for(int i = ki; i < nkeys && n < 1199; i++) a[n++] = (char *)keys[i];
+    fflush(stderr);
+    execv("/proc/self/exe", a);
+    exit(4);
+}
+bool sim_show_mark(void *mark, int size)
+{
+    char const *t = getenv("SIM_SHOWMARK"), *s = getenv("SIM_SHOW");
+    if(t) {
+        for(int i = 0; i < size; i++) { unsigned v; sscanf(t + 2 * i, "%2x", &v); ((uint8_t *)mark)[i] = (uint8_t)v; }
+        unsetenv("SIM_SHOWMARK");
+        return true;
+    }
+    if(!s) return false;
+    show_mark_t *m = mark;
+    memset(m, 0, sizeof *m);
+    m->state = SHOW_GO;
+    m->speed = 1;
+    m->lesson = (int16_t)atoi(s);
+    m->turn = strstr(s, "turn") != NULL;
+    return true;
+}
+void show_boot(void) __attribute__((weak));
 
+#include "forms.inc"        /* V210FORMS */
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2062,9 +2167,16 @@ int main(int argc, char **argv)
     for(int i = 0; sl && i < 6; i++) if(!strncmp(ln + 2 * i, sl, 2)) sim_os_lang = i;
     { extern int cold_unpack(void) __attribute__((weak)); if(cold_unpack) cold_unpack(); }   /* V110G3D: as main.c, first */
     sim_selftest_start();
+    if(show_boot && !(&st_on && st_on)) show_boot();
+    if(sim_showing()) {
+        settings_default_angle = settings_default_anim = settings_default_start = settings_default_full = 0;
+        settings_default_lower = 1;
+    }
+    if(sim_showing() || (&show_due && show_due)) setenv("SIM_APP", "os", 1);
     calc_load_settings();
     if(settings_default_start) settings_files_check();     /* (as main.c: the loader's file agrees with the setting) */
-    if(&st_on && st_on) st_settings();
+    if((&st_on && st_on) || sim_showing()) st_settings();
+    if(sim_showing()) show_look();
     if(getenv("SIM_LANG")) set_v[SI_LANG] = 1;
     lang_start(settings_fresh);
     /* V200COUNTRY: SIM_COUNTRY=int|pt|uk|us: the OS's country, CG100+'s too; SIM_OSCOUNTRY=: only the OS's. Without them
@@ -2110,6 +2222,7 @@ int main(int argc, char **argv)
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
     if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
+    if(getenv("SIM_NOTESHOME")) set_v[SI_NOTESHOME] = atoi(getenv("SIM_NOTESHOME"));
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
@@ -2135,7 +2248,8 @@ int main(int argc, char **argv)
        writes them; SIM_SUBJ=none; SIM_SUBJ=fresh, or the tour's own runs (SIM_ONBOARD): as a new CG100+ is */
     /* SIM_NEWBOARDS=1: the sciences with Edexcel and OCR too, before subject.c offers them (sci.h, HOW TO ADD A BOARD) */
     if(getenv("SIM_NEWBOARDS") && atoi(getenv("SIM_NEWBOARDS"))) { extern uint8_t subject_more[NSJ]; subject_more[SJ_BIO] = subject_more[SJ_CHEM] = subject_more[SJ_PHYS] = 1 << BD_EDEXCEL | 1 << BD_OCR; }
-    if(getenv("SIM_SUBJ")) {
+    if(sim_showing()) {}
+    else if(getenv("SIM_SUBJ")) {
         char const *s = getenv("SIM_SUBJ");
         char t[400] = "CG100+ subjects 1\n";
         size_t k = strlen(t);
@@ -2248,11 +2362,29 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 1 && !strcmp(argv[1], "--check")) {            /* V210CHECK: each line of stdin: line 1 | line 2 | step | from | to | deg; one line out: verdict, slip, why */
+#include "chk.h"
+        char line[900];
+        while(fgets(line, sizeof line, stdin)) {
+            char *f[6] = { "", "", "0", "", "", "" };
+            line[strcspn(line, "\n")] = 0;
+            int n = 0;
+            for(char *p = line; p && n < 6; n++) { f[n] = p; p = strchr(p, '|'); if(p) *p++ = 0; }
+            ev_angle = !strcmp(f[5], "deg") ? ANGLE_DEG : ANGLE_RAD;
+            chk_t r;
+            chk_lines(f[0], f[1], atoi(f[2]), f[3], f[4], &r);
+            printf("%d %d", r.verdict, r.slip);
+            for(int i = 0; i < r.n; i++) printf("|%s", r.t[i]);
+            printf("\n");
+        }
+        return 0;
+    }
     if(argc > 4 && !strcmp(argv[1], "--cimg")) {             /* V101FILES: a picture file decoded */
         int cudb_cimg_file(char const *path, int w, int h);
         return cudb_cimg_file(argv[2], atoi(argv[3]), atoi(argv[4]));
     }
     if(argc > 1 && !strcmp(argv[1], "--cudb-chars")) { int cudb_chars(void); return cudb_chars(); }     /* V200CHARS */
+    if(argc > 1 && !strcmp(argv[1], "--cudb-math")) { int cudb_math_cli(void); return cudb_math_cli(); }       /* V210NSEARCH */
     if(argc > 3 && !strcmp(argv[1], "--cudb-fuzz")) {       /* V1DB: the My files readers on broken files */
         int cudb_fuzz(uint32_t seed, int count);
         int cudb_fuzz_img(uint32_t seed, int count, char **files, int nfiles);
@@ -2468,6 +2600,75 @@ int main(int argc, char **argv)
         extern int cw_batch(char const *path);
         return cw_batch(argv[2]);
     }
+    if(argc > 1 && !strcmp(argv[1], "--units")) {
+        /* V210UNITS: lines with units, one after another as in Calculate (Ans and the letters stay): sim --units "5[km/h]*20[min]" ...
+           ohm, u-, deg, ^2 in a name are its signs; |a|b| is a fraction, > the arrow, => a store. Prints: line, answer, number, reason, note */
+        static struct { char const *a, *c; } const sg[] = { { "ohm", "\xe5\x58" }, { "deg", "\x9c" }, { "u-", "\xe6\x4b" }, { "^2", "\xe5\xc2" }, { "^3", "\xe5\xc3" } };
+        for(int i = 2; i < argc; i++) {
+            expr_t *l = m2_new(NULL, 0, false), *res = m2_new(NULL, 0, false);
+            cursor_t c = { l, 0 };
+            for(char const *s = argv[i]; *s; ) {
+                if(*s == '[' && strchr(s, ']')) {
+                    char nm[40]; int n = 0;
+                    for(s++; *s != ']'; ) {
+                        unsigned k = 0;
+                        while(k < sizeof sg / sizeof *sg && strncmp(s, sg[k].a, strlen(sg[k].a))) k++;
+                        if(k < sizeof sg / sizeof *sg) { n += sprintf(nm + n, "%s", sg[k].c); s += strlen(sg[k].a); }
+                        else nm[n++] = *s++;
+                    }
+                    s++;
+                    nm[n] = 0;
+                    uint16_t u = unit_find(nm, n);
+                    m2_insert_char(&c, u ? u : '?');
+                    if(!u) printf("(no unit %s) ", nm);
+                }
+                else if(*s == '^') { char p[8]; int n = 0; for(s++; (*s >= '0' && *s <= '9') || *s == '~'; s++) p[n++] = *s == '~' ? (char)0x87 : *s; p[n] = 0; m2_insert_pow(&c, p); }
+                else if(*s == '|') {
+                    char a[64], b[64]; int n = 0;
+                    if(sscanf(s, "|%63[^|]|%63[^|]|%n", a, b, &n) != 2) break;
+                    s += n;
+                    m2_insert_frac(&c); m2_insert_string(&c, a); m2_right(&c); m2_insert_string(&c, b); m2_right(&c);
+                }
+                else if(!strncmp(s, "Ans", 3)) { m2_insert_char(&c, TOK_ANS); s += 3; }
+                else if(!strncmp(s, "sqrt(", 5)) { m2_insert_char(&c, 0x86); m2_insert_char(&c, '('); s += 5; }
+                else if(!strncmp(s, "sin(", 4)) { m2_insert_char(&c, TOK_BASE); s += 4; }
+                else if(!strncmp(s, "=>", 2)) { m2_insert_char(&c, 0xE691); s += 2; }
+                else if(!strncmp(s, "pi", 2)) { m2_insert_char(&c, 0xE64F); s += 2; }
+                else { m2_insert_char(&c, *s == '>' ? 0xE69E : *s == '*' ? 0xA9 : *s == '/' ? 0xB9 : *s == '~' ? 0x87 : (uint8_t)*s); s++; }
+            }
+            char as[512], t[512], o[1024]; int n = 0;
+            m2_to_ascii(l, as, sizeof as);
+            ev_reason = NULL;
+            bool u = unit_wanted(as);
+            int e = u ? units_eval(as, res) : ev_line(as, res);
+            if(!u && !e) unit_plain();
+            unit_line = false;
+            for(int pass = 0; pass < 3; pass++) {
+                if(!pass) m2_to_linear(res, t, sizeof t);
+                else snprintf(t, sizeof t, "%s", pass == 1 ? e && ev_reason ? ev_reason : "" : u && !e ? units_note() : "");
+                if(pass) n += sprintf(o + n, "\t");
+                for(char const *s = t; *s; ) {
+                    unsigned k = 0;
+                    while(k < sizeof sg / sizeof *sg && strncmp(s, sg[k].c, strlen(sg[k].c))) k++;
+                    uint8_t b = (uint8_t)*s;
+                    if(k < sizeof sg / sizeof *sg) { n += sprintf(o + n, "%s", sg[k].a); s += strlen(sg[k].c); }
+                    else if(b == 0xe5 && (uint8_t)s[1] >= 0xc0 && (uint8_t)s[1] <= 0xc9) { n += sprintf(o + n, "%d", (uint8_t)s[1] - 0xc0); s += 2; }
+                    else if(!strncmp(s, "\xe6\xfe", 2)) { o[n++] = '-'; s += 2; }
+                    else if(!strncmp(s, "\xe6\xfc", 2)) { o[n++] = 'e'; s += 2; }
+                    else if(!strncmp(s, "\xe6\xfd", 2)) s += 2;
+                    else if(!strncmp(s, "\xe6\x9e", 2)) { o[n++] = '>'; s += 2; }
+                    else if(!strncmp(s, "\xe6\x4f", 2)) { n += sprintf(o + n, "pi"); s += 2; }
+                    else if(b < 0x80) { o[n++] = b == '\n' ? '/' : (char)b; s++; }
+                    else { o[n++] = b == 0x87 ? '-' : b == 0xb9 ? '/' : b == 0xa9 ? '*' : b == 0x86 ? 'V' : '?'; s += b >= 0xe5 && b <= 0xe7 && s[1] ? 2 : 1; }
+                }
+                o[n] = 0;
+            }
+            printf("%s\t%s%s\t%.15g\n", argv[i], e ? ev_message(e) : "", o, ev_ans.d);
+            m2_free(l);
+            m2_free(res);
+        }
+        return 0;
+    }
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
            (one result per line, as Calculate would show them; errors as text) */
@@ -2497,8 +2698,16 @@ int main(int argc, char **argv)
                 extern int cas_work_nrows;
                 for(int w = 0; w < cas_work_nrows; w++) {
                     char t[600] = "";
-                    if(cas_work_rows[w]) m2_to_linear(cas_work_rows[w], t, sizeof t);
+                    if(cas_work_rows[w]) (getenv("SIM_WORKASCII") ? m2_to_ascii : m2_to_linear)(cas_work_rows[w], t, sizeof t);     /* (as typed: v210worksweep.py puts it into verify() */
                     fprintf(stderr, "    | %s\n", t);
+                    if(getenv("SIM_WORKWHY")) {         /* v210work: and what OK says about each */
+                        extern bool cas_why_of(char const *line, char *out, int size);
+                        char y1[160];
+                        if(cas_work_rows[w]) m2_to_linear(cas_work_rows[w], t, sizeof t);
+                        extern char const *cas_why_text(int i);
+                        char const *why = cas_work_rows[w] && cas_work_rows[w]->why ? cas_why_text(cas_work_rows[w]->why - 1) : NULL;
+                        if(why || cas_why_of(t, y1, sizeof y1)) fprintf(stderr, "    ? %s\n", why ? why : y1);
+                    }
                 }
             }
             if(getenv("SIM_WORK"))              /* the Working lines too */
@@ -2563,6 +2772,8 @@ int main(int argc, char **argv)
         ELOG(elog_start);       /* V101CRASH: as main.c */
         while(1) home_run();
     }
+    if(!strcmp(want, "forms") && home_run) { setjmp(restart); onb_first_start(); forms_run(); }      /* V210FORMS */
+    if(!strcmp(want, "practise") && home_run) { extern void practise_dump(int); setjmp(restart); onb_first_start(); practise_dump(getenv("SIM_SEEDS") ? atoi(getenv("SIM_SEEDS")) : 1); exit(0); }      /* V210PRACT: every question */
     if(!strcmp(want, "os") && home_run) {       /* PERF2: main.c's loop: HOME, the app picked, HOME again */
         cost_start();
         setjmp(restart);
@@ -2574,7 +2785,9 @@ int main(int argc, char **argv)
         extern void home_resume_subject(int s) __attribute__((weak));
         if(os_power_on_black) os_power_on_black();           /* BOOT3: as main.c */
         onb_first_start();          /* V1ONB: as main.c */
-        if(resume < 0) {            /* FEMBOY: as main.c (its line is drawn and kept, not a screen's text) */
+        if(&show_due && show_due) { show_due = false; show_back(); }       /* V210SHOW: as main.c */
+        if(sim_showing()) show_open();
+        else if(resume < 0) {            /* FEMBOY: as main.c (its line is drawn and kept, not a screen's text) */
             int tl = textlog;
             textlog = 0;
             theme_splash();
@@ -2602,6 +2815,25 @@ int main(int argc, char **argv)
         ELOG(elog_app, subjects[i].name);
         if(&os_cur_app) { os_cur_app = 11; os_cur_subject = i; }
         while(1) { vars_save_if_dirty(); if(memory_app_opened) memory_app_opened(11); db_resume = subjects[i].run(); if(os_home_clear) os_home_clear(); vars_app_leave(); }
+    }
+    /* V210NOTES: SIM_APP=note SIM_NOTE=<file> SIM_NOTETITLE=...: one note's text, as tools/notes.py makes it for a board (sim_note, cudb.c) */
+    extern void sim_note(void) __attribute__((weak));
+    if(!strcmp(want, "note") && sim_note) {
+        if(getenv("SIM_NOTE") && !strcmp(getenv("SIM_NOTE"), "-names")) {      /* what a link can go to */
+            sci_subject_t const *const all[] = { &sci_chem, &sci_bio, &sci_phys, &sci_gcse };
+            for(int s = 0; s < 4; s++) for(int g = 0; g < all[s]->ngroups; g++) for(int i = 0; i < all[s]->groups[g].n; i++) {
+                sci_form_t const *f = all[s]->groups[g].forms + i;          /* a form, the names of its rows behind it */
+                printf("form %s", f->name);
+                for(int k = 0; k < f->nf; k++) if(f->f[k].name && !(f->f[k].flags & SF_HIDE)) printf("\t%s", f->f[k].name);
+                printf("\n");
+            }
+            for(int i = 0; i < cs_count(); i++) printf("form %s\n", cs_name(i, NULL));
+            for(int i = 0; i < XS_N; i++) printf("solve %s\n", xq_solve_name(i));
+            return 0;
+        }
+        cost_start();
+        setjmp(restart);
+        while(1) sim_note();
     }
     for(int i = 0; i < APP_COUNT; i++)
         if(!strcmp(want, apps[i].sim)) app = i;

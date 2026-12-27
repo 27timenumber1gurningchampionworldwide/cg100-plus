@@ -16,6 +16,7 @@
 #include "vars.h"
 #include "apps.h"
 #include "math2d.h"
+#include "formio.h"
 #include "boot.h"
 #include "owner.h"
 #include "theme.h"
@@ -23,6 +24,7 @@
 #include "settings.h"
 #include "subject.h"
 #include "casapp.h"
+#include "notes.h"
 #include "menuanim.h"
 #include "batlog.h"
 #include "tlog.h"
@@ -35,6 +37,7 @@
 #include "giac_run.h"
 #include "stall.h"
 #include "selftest.h"
+#include "showme.h"
 #include <stdlib.h>
 #include <string.h>
 #ifndef M2_HOST
@@ -1030,8 +1033,24 @@ int os_key_filter(int k)
     return k;
 }
 
+/* V202DIM (Sayer, 26 Dec: "im interacting with calc and its dimming"): a key held down is use of the calculator, also one that
+   does not repeat: the wait hears of it once, as it goes down. For HELD_MS after the last press at most: a key that something
+   leans on in a bag must not keep the calculator on */
+#define HELD_MS 300000
+static void held_counts(void)
+{
+#ifndef M2_HOST
+    uint8_t now[12];
+    uint32_t const t = cg_ms();
+    if((int)(t - key_at) < 5000 || (int)(t - last) >= HELD_MS) return;     /* (the keys are read only once it is quiet: while typing it costs nothing) */
+    keys_raw(now);
+    for(int r = 0; r < 12; r++) if(now[r]) { key_at = t; return; }
+#endif
+}
+
 int os_idle_next(void)
 {
+    held_counts();
     uint32_t now = cg_ms();
     int idle = (int)(now - key_at), dim = os_dim_ms(), off = os_off_ms(), left, calm = calm_left();
     if(!dimmed && dim > 0 && dim < off) left = dim - idle;
@@ -1096,6 +1115,7 @@ void os_idle_step(void)
 #ifndef M2_HOST
     cg_mark(0);
 #endif
+    held_counts();
     int idle = (int)(cg_ms() - key_at), dim = os_dim_ms(), off = os_off_ms();
     if(idle >= off) {
         /* V200BOOT: not while a computer talks to CG100+ over the cable: looked at again in a second */
@@ -1120,7 +1140,7 @@ int os_resume_app(void)
     vars_init();
     int a = vars_resume;
     vars_resume = -1;
-    return (a >= 0 && a < APP_COUNT + NSJ) || a == APP_COUNT + CAS_PLACE ? a : -1;
+    return (a >= 0 && a < APP_COUNT + NSJ) || a == APP_COUNT + CAS_PLACE || a == APP_COUNT + NOTES_PLACE ? a : -1;
 }
 
 #ifndef M2_HOST
@@ -1209,6 +1229,18 @@ void os_hw_off(void)
 }
 #endif
 
+/* V210SHOW: what an off saves, for a lesson: the next start opens the app that is open now, as it is */
+void os_save_leaving(void)
+{
+    vars_resume = os_cur_subject >= 0 ? APP_COUNT + os_cur_subject : os_cur_app;
+    save_start(true);
+    while(save_piece()) {}
+    busy_quiet = true;
+    vars_save_log();
+    save_let_go();
+    since = busy_quiet = false;
+}
+
 #if !defined(M2_HOST) && !OS_KEYS_WAIT
 #undef key_wait
 #undef key_wait_timeout
@@ -1288,6 +1320,8 @@ static bool idle_step(void)
 int os_key_wait(void)
 {
     if(st_on) return st_key(-1);        /* V200SELFTEST */
+    if(fio_on) return fio_key();        /* V210FORMS: a form is filled in by formio.c */
+    if(show_on) return show_key(-1);    /* V210SHOW */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t bt = cg_ms();
@@ -1344,6 +1378,7 @@ int os_key_wait(void)
 int os_key_wait_timeout(int ms)
 {
     if(st_on) return st_key(ms);        /* V200SELFTEST */
+    if(show_on) return show_key(ms);    /* V210SHOW */
     { int h = os_home_forced(); if(h < 0) h = work_back(); if(h >= 0) return h; }     /* V110DAILY, V200STOP */
     if(wait_start()) return wait_leave(K_SHIFT);
     uint32_t t0 = cg_ms();
@@ -1414,6 +1449,7 @@ int os_script_off(void)
 void os_capture_hold(int ms)
 {
     if(st_on) { st_key(ms); return; }
+    if(show_on) return;                 /* (no lesson has a capture) */
     uint32_t t0 = cg_ms();
     int left;
     while((left = ms - (int)(cg_ms() - t0)) > 0) {
