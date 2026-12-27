@@ -11,14 +11,17 @@ The shortest tour through **every vertex** and back. There is no quick exact way
 > greatest lower bound ≤ shortest tour ≤ smallest upper bound
 
 ## Upper bound: nearest neighbour
-find: nearest neighbour method
+find: nearest neighbour method, short cuts, twice the minimum spanning tree
 
 1. From the start go to the **nearest** vertex not yet visited.
 2. Go on until all are visited.
 3. **Go back to the start.**
 4. Try other starts. The **smallest** total is the best upper bound.
 ! Forgetting the way back.
-Another upper bound: 2 × the minimum spanning tree.
+Another upper bound: 2 × the minimum spanning tree of the table of shortest distances. You walk every edge of the tree there and back.
+@ edexcel
+**Short cuts** make it better: go straight to a vertex instead of walking back over the tree. In the example below the tree is A B C D, 15, so 30. From D straight to A, 7: 15 + 7 = **22**.
+@ all
 
 ## Lower bound: delete a vertex
 find: lower bound by deleting a vertex minimum spanning tree

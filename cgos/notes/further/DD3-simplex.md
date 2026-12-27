@@ -1,6 +1,7 @@
 ref: aqa DD3, edexcel D1 5.3, ocr 7.07a, mei AL5
 group: Discrete: Linear Programming, edexcel D1: Linear Programming
 option: Discrete, edexcel D1, mei Modelling
+find: mei AL3 AL4 AL12 AL13 AL14 AL15 AL16
 find: ocr 7.07d, ocr 7.07e, ocr 7.07f
 find: simplex algorithm tableau slack variable pivot iteration optimal theta values ratio test basic variable aqa DD4 ocr 7.07b 7.07c maximise minimise simplecks
 find: complete the initial simplex tableau, perform one iteration of the simplex algorithm, explain why the tableau is optimal
@@ -80,6 +81,9 @@ x + y ≥ 6 becomes x + y − s + a = 6: s a **surplus**, a an **artificial** va
 - **Two-stage:** first make I = −(a₁ + a₂ + …) as large as possible. If it reaches 0, drop the a columns and go on with P. If not, no point is allowed.
 @ edexcel
 - **Big-M:** maximise P − M(a₁ + a₂ + …), M a very large number. Write the a's with the other letters first.
+@ mei
+- **An equation** x + y = 6: write it as two limits, x + y ≤ 6 and x + y ≥ 6.
+- **A variable that may be negative:** x = u − v with u, v ≥ 0.
 @ all
 
 ## Go on

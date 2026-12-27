@@ -66,7 +66,8 @@ step 2
 text 90 8 "C" c
 text 30 110 "B" c
 text 150 110 "A" c
-arc 90 72 16 90 330 blue
+arc 90 72 16 -24 90 blue thick
+arrow 106 73 103 82 blue thick
 cap **r**: turn through 120° clockwise. r³ = e
 step 3
 text 90 8 "A" c

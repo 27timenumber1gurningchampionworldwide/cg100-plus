@@ -16,7 +16,7 @@ For 3 or more strategies on each side (after dominance).
 | A₃ (p₃) | 1 | 0 | −1 |
 
 ## Method
-1. **Make every number ≥ 0:** add the same number, here **3**. The value goes up by 3, the best strategy stays.
+1. **Make every number positive:** add the same number, here **3**. The value goes up by 3, the best strategy stays.
 2. V = value of the new game. B can pick any column, so V is at most each expected pay-off.
 3. Write it out:
 Maximise P = V
@@ -25,7 +25,7 @@ V ≤ 2p₁ + 4p₂ + 3p₃
 V ≤ 3p₁ + 4p₂ + 2p₃
 p₁ + p₂ + p₃ ≤ 1
 V, p₁, p₂, p₃ ≥ 0
-+ Why add 3: the simplex algorithm needs V ≥ 0.
++ Why add 3: the simplex algorithm needs V ≥ 0, and with only positive pay-offs the value is positive.
 + Why ≤ 1 and not = 1: the simplex needs ≤. At the best point the sum **is** 1, as larger probabilities raise V.
 
 ## Into the tableau

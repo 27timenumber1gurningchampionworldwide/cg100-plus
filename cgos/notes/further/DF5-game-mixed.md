@@ -16,7 +16,7 @@ No stable solution: choose at random with fixed probabilities. Best when the **w
 
 ```fig 130
 slider P 0.3 0 1 0.1 "p ="
-view 40 6 200 124 0 1 -3 5
+view 40 6 214 124 0 1.1 -3 5
 axes "p" ""
 tick x 1 "1"
 tick y 4 "4"

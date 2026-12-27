@@ -61,6 +61,23 @@ find: resource levelling heuristic
 2. Move others **inside their float**, away from the peak, the ones with most float first.
 3. Check what comes after each: C must end before E starts.
 
+@ edexcel mei
+## Fewest workers
+find: edexcel D1 4.6, schedule the activities, minimum number of workers to complete the project in the shortest time
+
+Now one worker for each activity, and the project in its shortest time.
+1. **At least:** (sum of the durations) ÷ (shortest time), rounded up. Here 23 ÷ 14 = 1.6: **2**.
+2. A free worker takes an activity that **can start**. If there are several: the one with the smallest **latest finish**.
+3. Who begins an activity finishes it, without a break.
+| Worker | Activities |
+|---|---|
+| 1 | B 0–6, D 6–9, F 9–14 |
+| 2 | A 0–2, C 2–5, E 9–13 |
+
+Two workers do it in 14 weeks, and one can't: **2** is the least.
+- The chart shows a bound too: activities that **must** all run at one moment need a worker each.
+@ all
+
 ## Too few workers
 find: restricted resources, minimum number of workers
 

@@ -1,6 +1,7 @@
 ref: aqa DD1, edexcel D1 5.1, ocr 7.06a, mei AL1
 group: Discrete: Linear Programming, edexcel D1: Linear Programming
 option: Discrete, edexcel D1, mei Modelling
+find: mei AL2 AL7 AL8 AL9 AL10
 find: ocr 7.06b
 find: linear programming formulate constraints objective function decision variables feasible region objective line vertex method maximise minimise profit integer solution optimal aqa DD2 edexcel D1 5.2 ocr 7.06d
 find: formulate the problem as a linear programming problem, use a graphical method to find the optimal, at least at most twice as many
@@ -74,6 +75,13 @@ Or compare with the neighbours: 3a + 8 ≥ 5a and 3a + 8 ≥ 10.
 find: integer solutions
 
 If the best vertex isn't whole, try whole points near it **inside** the region. Rounding can leave the region.
+
+@ mei
+## Three variables, one equation
+find: mei AL11, reduce a 3-D linear program to two variables
+
+x + y + z = 10: put z = 10 − x − y into the objective and all limits. z ≥ 0 becomes x + y ≤ 10. Two variables are left: draw it.
+@ all
 
 **Why the profit may be wrong:** not everything made is sold, prices and times change, some of it is spoilt.
 @ ocr

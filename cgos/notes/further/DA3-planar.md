@@ -11,7 +11,7 @@ find: show that the graph is planar by redrawing it, use Kuratowski's theorem to
 **Planar:** it **can** be drawn with no edges crossing.
 @ aqa ocr
 For a connected planar graph:
-$v-e+f=2$ learn
+$$v-e+f=2$$ learn
 f counts the faces, **also the outside one**.
 @ all
 ```fig 112
@@ -41,14 +41,14 @@ edge D A
 edge A C
 curve 170 16 232 26 226 92 140 104 60 84
 nodes
-text 280 40 "v = 4, e = 6"
-text 280 56 "f = 4"
+text 270 40 "4 vertices,"
+text 270 56 "6 edges"
 cap BD goes round the outside: **planar**.
 ```
 
 @ aqa ocr
 ## Use the formula
-K₄: 4 − 6 + 4 = 2.
+K₄ above has 3 faces inside and the outside one: 4 − 6 + 4 = 2.
 12 edges, 7 faces, connected and planar: v = 2 + 12 − 7 = **7**.
 
 ## Too many edges?
