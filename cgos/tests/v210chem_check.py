@@ -444,6 +444,30 @@ case(B, 'Gibbs from a Table', 'or DH=91.6; Temperature=298', {'DG': '%.1f kJ mol
 case(B, 'Relative Atomic Mass', 'Abundances=Percent; Relative atomic mass=55.91', {'Abundance': '%.2f %%' % (100 - 5.85 - 91.75 - .28)}, table=[['54', '5.85'], ['56', '91.75'], ['57', ''], ['58', '0.28']])
 case(B, 'Rate from a Graph', 'What is=something; Time at point 1=1.50 min; Value at point 1=0.640; Time at point 2=9.50 min; Value at point 2=0.160; Rate=? min-1', {'Gradient of tangent': sf((.160 - .640) / 8, 3, 'min-1'), 'Rate': sf(.480 / 8, 3, 'min-1')})
 
+#--- 3 figures at least, in the forms whose rows are AQA's ------------------------------------------------------------
+n = 95000 * 1.2e-3 / RG[E] / 290
+case(E, 'Ideal Gas pV=nRT', 'Pressure=95; Volume=1.2; Temperature=290', {'Moles of gas': sf(n, 2, 'mol')}, zero='Temperature', bad='Pressure=95; Volume=-1.2; Temperature=290')
+case(E, 'Ideal Gas pV=nRT', 'Pressure=110; Moles of gas=0.040; Temperature=20 \u00b0C', {'Volume of gas': sf(.040 * RG[E] * 293 / 110000 * 1000, 2, 'dm3')}, miss='Pressure=110; Moles of gas=0.040')
+g, na = 'Empirical Formula', M(Na=2, C=1, O=3)
+x = (1.7 / 18) / (1.0 / na)
+case(B, g, '', {'x in salt.xH2O': sf(x, 2), 'Formula': 'Na2CO3.10H2O'}, table=[['Na2CO3', '1.0'], ['H2O', '1.7']])
+case(B, g, '', {'Empirical formula': 'CH2O'}, table=[['C', '40.0'], ['H', '6.7'], ['O', '53.3']], bad=[['C', '40.0'], ['H', '-6.7'], ['O', '53.3']])
+g = 'Overall Yield'
+case(B, g, 'Yield of step 1=65; Yield of step 2=40', {'Overall yield': sf(.65 * .40 * 100, 2, '%')}, bad='Yield of step 1=165; Yield of step 2=40')
+case(B, g, 'Yield of step 1=65; Yield of step 2=40; Yield of step 3=85', {'Overall yield': sf(.65 * .40 * .85 * 100, 2, '%')}, zero='Yield of step 2')
+case(B, g, 'Yield of step 1=75; Overall=33', {'Yield of step 2': sf(33 / .75, 2, '%')}, bad='Yield of step 1=30; Overall=45')
+# sums: whole numbers in the table, and still 3 figures
+case(B, 'Hess: Formation Data', '', {'DH of the reaction': sf(-242 - 111 + 394, 2, 'kJ mol-1')}, table=[[R, '1', '-394'], [R, '1', '0'], [P, '1', '-111'], [P, '1', '-242']], miss=[[R, '1', '-394'], [P, '1', '']])
+case(B, 'Hess: Formation Data', 'DH=-41', {'DfH': sf(-41 + (-111 - 242), 3, 'kJ mol-1')}, table=[[R, '1', '-111'], [R, '1', '-242'], [P, '1', '']])
+case(B, 'Hess: Combustion Data', '', {'DH of the reaction': sf(-1411 - 286 + 1561, 3, 'kJ mol-1')}, table=[[R, '1', '-1411'], [R, '1', '-286'], [P, '1', '-1561']], bad=[[R, '1', ''], [R, '1', ''], [P, '1', '-1561']])
+case(B, 'Hess: Combustion Data', '', {'DH of the reaction': sf(-394 - 2 * 286 + 890 + 0, 2, 'kJ mol-1')}, table=[[R, '1', '-394'], [R, '2', '-286'], [P, '1', '-890']])
+case(B, 'Hess: Same Products', '', {'DH of the reaction': sf(-84 + 71, 2, 'kJ mol-1')}, table=[[R, '1', '-84'], [P, '1', '-71']], miss=[[R, '1', ''], [P, '1', '']])
+case(B, 'Hess: Same Products', 'DH=8.5', {'Its enthalpy change': sf(-62.0 - 8.5, 3, 'kJ mol-1')}, table=[[R, '1', '-62.0'], [P, '1', '']])
+case(B, 'Rf Value', 'Distance of the spot=2.7; Distance of solvent=7.5', {'Rf': sf(2.7 / 7.5, 2)}, bad='Distance of the spot=8.7; Distance of solvent=7.5', zero='Distance of the spot')
+case(B, 'Rf Value', 'Rf=0.62; Distance of solvent=9.0', {'Distance of the spot': sf(.62 * 9.0, 2, 'cm')})
+case(O, 'Kw of Pure Water', 'Kw=5.5e-14', {'pH': sf(-log10(sqrt(5.5e-14)), -2), '[H+] (=[OH-])': sf(sqrt(5.5e-14), 2, 'mol dm-3')}, zero='Kw')
+case(O, 'Kw of Pure Water', 'pH=6.70', {'Kw': sf(10 ** -13.40, 3, 'mol2 dm-6')})
+
 def key(c): return c[0], c[1], str(c[3].get('table')), str(c[3]['board'])
 if __name__ == '__main__':
     lines = [' (%r, %r, %r, dict(%s)),' % (f, v, w, ', '.join('%s=%r' % x for x in d.items() if x[1] != [])) for f, v, w, d in W]

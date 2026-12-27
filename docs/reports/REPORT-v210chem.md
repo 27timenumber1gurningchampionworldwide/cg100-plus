@@ -8,10 +8,10 @@ of My Subjects says "OCR here is OCR A, not OCR B" while Chemistry is lit and OC
 
 | | AQA | Edexcel | OCR A |
 |---|---|---|---|
-| Tools | 64 | 73 | 70 |
+| Tools | 64 | 76 | 73 |
 | Not listed | | Time of Flight, Colour: ΔE=hf | Time of Flight, Precise Mr, Colour: ΔE=hf |
 | Only here | | Total Entropy, ΔG and K, Mass Spectrum of X₂ | Gas Chromatogram |
-| Both boards, not AQA | | Conc.-Time Graph, Rate-Conc. Graph, Half-Life and k, Temp.-Time Graph, Hess: Any Cycle, Formula from Ions, Ionisation Energies, NMR Peak Areas | the same |
+| Both boards, not AQA | | Conc.-Time Graph, Rate-Conc. Graph, Half-Life and k, Temp.-Time Graph, Hess: Any Cycle, Formula from Ions, Ionisation Energies, NMR Peak Areas, Energy from a Fuel, Mr of a Polymer, Formula of a Complex | the same |
 
 ## What differs in the tools they share
 
@@ -85,6 +85,16 @@ With `main` 2.1, `sci-aqa-fixes` and `sci-aqa-chem` merged in (27 December): CGO
 - `run.sh --public`, 24 suites at their numbers: scitest 15347 of 15349 (the two need CASIO's image), scitabletest 1812, sciboardtest 251, v210formstest 8942, v200subjtest
   385 of 387 (the same), v210practest, v210notestest, latetest, noparttest, the languages, the searches and others.
 - CGOS.g3a 2043404, CGCHEM.CGP 92140, CGFORMS.CGP 44396; `sci-boards` has 2038736, 67148 and 44060.
+
+## After two papers sat with the tools (branch `chem-round1`)
+
+- **Mended for AQA too** (`sci-aqa-chem`): Kp and Kc take halves, thirds and quarters as the equation's numbers; sums and relative atomic masses keep their decimals; a
+  tangent's gradient has the rate's unit; Fe3+ typed as on paper is Fe^3+; OK on an empty Mr row waits for what is typed; a hint keeps clear of the unit's arrow.
+- **New, Edexcel and OCR only:** Energy from a Fuel, Mr of a Polymer, Formula of a Complex; tablets in Titration; moles of product always in Reacting Mass; the unit K of a
+  ln k graph's gradient; more words for the search.
+- **Rounding:** an answer "As the data" has 3 figures at least at Edexcel and OCR (`K_LEAST`): the boards take a mark for too few figures, not for too many. A sum that keeps every
+  decimal of its data (17 kJ mol⁻¹, an emf of 0.77 V) and fixed decimals (pH, titres) are as they were.
+- The cases are worked out in `tests/v210chem_check.py`. AQA against `sci-aqa-chem`: 735 cases with their working, 0 different.
 
 ## Not done, not known
 

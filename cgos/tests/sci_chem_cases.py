@@ -762,6 +762,23 @@ CASES = [
  ('Gibbs from a Table', 'or DH=91.6; Temperature=298', {'DG': '27.5 kJ mol-1'}, dict(table=[['R', '1', '', '130.7'], ['P', '1', '', '345.8']], board=['Edexcel', 'OCR'])),
  ('Relative Atomic Mass', 'Abundances=Percent; Relative atomic mass=55.91', {'Abundance': '2.12 %'}, dict(table=[['54', '5.85'], ['56', '91.75'], ['57', ''], ['58', '0.28']], board=['Edexcel', 'OCR'])),
  ('Rate from a Graph', 'What is=something; Time at point 1=1.50 min; Value at point 1=0.640; Time at point 2=9.50 min; Value at point 2=0.160; Rate=? min-1', {'Gradient of tangent': '-0.0600 min-1', 'Rate': '0.0600 min-1'}, dict(board=['Edexcel', 'OCR'])),
+ ('Ideal Gas pV=nRT', 'Pressure=95; Volume=1.2; Temperature=290', {'Moles of gas': '0.0473 mol'}, dict(zero='Temperature', bad='Pressure=95; Volume=-1.2; Temperature=290', board='Edexcel')),
+ ('Ideal Gas pV=nRT', 'Pressure=110; Moles of gas=0.040; Temperature=20 °C', {'Volume of gas': '0.885 dm3'}, dict(miss='Pressure=110; Moles of gas=0.040', board='Edexcel')),
+ ('Empirical Formula', '', {'x in salt.xH2O': '10.0', 'Formula': 'Na2CO3.10H2O'}, dict(table=[['Na2CO3', '1.0'], ['H2O', '1.7']], board=['Edexcel', 'OCR'])),
+ ('Empirical Formula', '', {'Empirical formula': 'CH2O'}, dict(table=[['C', '40.0'], ['H', '6.7'], ['O', '53.3']], bad=[['C', '40.0'], ['H', '-6.7'], ['O', '53.3']], board=['Edexcel', 'OCR'])),
+ ('Overall Yield', 'Yield of step 1=65; Yield of step 2=40', {'Overall yield': '26.0 %'}, dict(bad='Yield of step 1=165; Yield of step 2=40', board=['Edexcel', 'OCR'])),
+ ('Overall Yield', 'Yield of step 1=65; Yield of step 2=40; Yield of step 3=85', {'Overall yield': '22.1 %'}, dict(zero='Yield of step 2', board=['Edexcel', 'OCR'])),
+ ('Overall Yield', 'Yield of step 1=75; Overall=33', {'Yield of step 2': '44.0 %'}, dict(bad='Yield of step 1=30; Overall=45', board=['Edexcel', 'OCR'])),
+ ('Hess: Formation Data', '', {'DH of the reaction': '41.0 kJ mol-1'}, dict(table=[['R', '1', '-394'], ['R', '1', '0'], ['P', '1', '-111'], ['P', '1', '-242']], miss=[['R', '1', '-394'], ['P', '1', '']], board=['Edexcel', 'OCR'])),
+ ('Hess: Formation Data', 'DH=-41', {'DfH': '-394 kJ mol-1'}, dict(table=[['R', '1', '-111'], ['R', '1', '-242'], ['P', '1', '']], board=['Edexcel', 'OCR'])),
+ ('Hess: Combustion Data', '', {'DH of the reaction': '-136 kJ mol-1'}, dict(table=[['R', '1', '-1411'], ['R', '1', '-286'], ['P', '1', '-1561']], bad=[['R', '1', ''], ['R', '1', ''], ['P', '1', '-1561']], board=['Edexcel', 'OCR'])),
+ ('Hess: Combustion Data', '', {'DH of the reaction': '-76.0 kJ mol-1'}, dict(table=[['R', '1', '-394'], ['R', '2', '-286'], ['P', '1', '-890']], board=['Edexcel', 'OCR'])),
+ ('Hess: Same Products', '', {'DH of the reaction': '-13.0 kJ mol-1'}, dict(table=[['R', '1', '-84'], ['P', '1', '-71']], miss=[['R', '1', ''], ['P', '1', '']], board=['Edexcel', 'OCR'])),
+ ('Hess: Same Products', 'DH=8.5', {'Its enthalpy change': '-70.5 kJ mol-1'}, dict(table=[['R', '1', '-62.0'], ['P', '1', '']], board=['Edexcel', 'OCR'])),
+ ('Rf Value', 'Distance of the spot=2.7; Distance of solvent=7.5', {'Rf': '0.360'}, dict(bad='Distance of the spot=8.7; Distance of solvent=7.5', zero='Distance of the spot', board=['Edexcel', 'OCR'])),
+ ('Rf Value', 'Rf=0.62; Distance of solvent=9.0', {'Distance of the spot': '5.58 cm'}, dict(board=['Edexcel', 'OCR'])),
+ ('Kw of Pure Water', 'Kw=5.5e-14', {'pH': '6.63', '[H+] (=[OH-])': '2.35x10-7 mol dm-3'}, dict(zero='Kw', board='OCR')),
+ ('Kw of Pure Water', 'pH=6.70', {'Kw': '3.98x10-14 mol2 dm-6'}, dict(board='OCR')),
  # (the end of those)
  # faults an independent check found (December): the pH values are from the balance of all the charges, solved by bisection in Python
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"])),       # Ka[HA]/[A-] says 0.98, lower than before any alkali
