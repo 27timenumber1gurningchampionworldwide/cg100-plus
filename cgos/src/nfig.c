@@ -632,9 +632,10 @@ static void table_size(nfig_t *f)
     f->over = (int16_t)(low > f->w ? low - f->w : 0);
 #endif
     for(int c = 0, left = f->w; c < f->ncol; c++) {
-        int w = all <= f->w ? most[c] + (f->w - all) / f->ncol / 2 : low <= f->w ? least[c] + (int)((long)(most[c] - least[c]) * (f->w - low) / (all - low))
+        /* as wide as the page, always: what is over goes to the columns by what they hold, the last takes the rest */
+        int w = all <= f->w ? (c == f->ncol - 1 ? left : most[c] + (int)((long)(f->w - all) * most[c] / all)) : low <= f->w ? least[c] + (int)((long)(most[c] - least[c]) * (f->w - low) / (all - low))
             : stiff < f->w ? hard[c] + (int)((long)(least[c] - hard[c]) * (f->w - stiff) / (low - stiff)) : least[c] * f->w / low;
-        if(w > left) w = left;
+        if(w > left || c == f->ncol - 1) w = left;
         f->colw[c] = (int16_t)w;
         left -= w;
     }
@@ -750,13 +751,15 @@ bool nfig_lights(nfig_t const *f) { return f->steps > 1 || f->nsl || f->clock < 
 static void draw_table(nfig_t *f, int x, int y)
 {
     uint16_t const line = ink(7), headc = tint(1, 6);
-    int tw = 0;
+    int tw = -1;                            /* (its right edge is a line of the last column's) */
     rt_at_most(f->size);
     for(int c = 0; c < f->ncol; c++) tw += f->colw[c];
     for(int r = 0; r < f->n; r++) {
         int const h = f->rowh[r];
         if(!r) drect(x, y, x + tw, y + h, headc);
         drect(x, y, x + tw, y, line);
+        drect(x, y, x, y + h, line);            /* closed at both sides: without these the lines looked cut off (Sayer, 27 Dec) */
+        drect(x + tw, y, x + tw, y + h, line);
         char const *e = line_end(f->ln[r].p), *p = strchr(f->ln[r].p, '|') + 1;
         for(int c = 0, cx = x, n; c < f->ncol; c++) {
             char const *s = cell(p, e, &n);
@@ -822,7 +825,7 @@ void nfig_draw(nfig_t *f, int x, int y, bool lit)
 {
     LATE(nview);
     rt_page();
-    if(f->kind == NF_TABLE) { draw_table(f, x, y); return; }
+    if(f->kind == NF_TABLE) { draw_table(f, x - 8, y); return; }     /* a drawing is set in from the words, a table is as wide as they are */
     if(f->kind == NF_CODE) { draw_code(f, x, y); return; }
     rt_label_page();
     value_t was[27];
