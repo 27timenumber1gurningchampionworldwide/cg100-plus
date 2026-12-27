@@ -46,6 +46,7 @@ void db_status(char const *text);           /* database.c: the status bar with t
 #define TOP     23                          /* the first row under the status bar (frame) */
 #define VIEW_H  (FR_H - TOP)                /* rows a viewer has */
 #define VIEW_W  FR_W
+#define TABLE_W (VIEW_W - 12)      /* a note's table: from the words' left edge to their right one (nfig.c begins it 8 further left than a drawing) */
 
 static int pxx(int x) { return FR_X + x; }
 static int pxy(int y) { return FR_Y + y; }
@@ -936,7 +937,7 @@ static int block_at(int at)
     if(!PART_QUIET(nview)) return at;
     int l = a;
     while(l < s && nb[l] != '\r') l++;
-    nfig_t *f = nfig_open(kind, nb + a, l - a, nb + s, e - s, VIEW_W - 22);
+    nfig_t *f = nfig_open(kind, nb + a, l - a, nb + s, e - s, kind == NF_TABLE ? TABLE_W : VIEW_W - 22);
     if(!f) return at;
     if(!grow((void **)&blocks, &cap_blocks, nblocks, sizeof *blocks)) { nfig_close(f); return at; }
     blocks[nblocks] = f;

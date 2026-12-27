@@ -24,7 +24,6 @@
 #include "letters.h"
 #include "printed.h"
 #include "formio.h"
-#include "practise.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdarg.h>
@@ -65,81 +64,16 @@ sci_unit_t const SU_SPEED[] = { { "m s" S_1, 1, 0 }, { 0 } };
 
 //--- The course: a level at an exam board (sci.h, HOW TO ADD A BOARD) -------------------------
 
-#define MARK '\036'
+/* What it has of a text is looked up in the core (sci_core.c): the searches ask for names and words while this file is closed. Short names: */
+#define MARK SCI_MARK
+#define course sci_course
+#define course_of sci_course_of
+#define text_part sci_text_part
+#define text_for sci_text_for
+#define has_name sci_has_name
+#define name_for sci_name_for
+#define words_for sci_words_for
 static sci_subject_t const *ls;             /* the subject that is open */
-static uint8_t course = ON_AQA;             /* its course, an ON_ bit */
-static bool own_mark;                       /* the last text_part had a mark of the course */
-
-/* the next part of a text, *n letters; *p goes to the one behind it. mine: it is the course's, or has no mark */
-static char const *part(char const **p, int *n, bool *mine)
-{
-    char const *a = *p;
-    *mine = *a != MARK;
-    for(; *a == MARK; a += 2) *mine |= (a[1] & course) != 0;
-    *n = (int)strcspn(a, "\036");
-    *p = a + *n;
-    return a;
-}
-/* what the course has of a text: where it is, *n its length */
-static char const *text_part(char const *s, int *n)
-{
-    char const *best = "";
-    *n = 0;
-    own_mark = false;
-    do {
-        int l;
-        bool const marked = *s == MARK;
-        bool mine;
-        char const *a = part(&s, &l, &mine);
-        if(mine && l) { best = a; *n = l; }
-        own_mark |= mine && marked;
-    } while(*s);
-    return best;
-}
-/* the same as a string: in b, when another course's comes behind it */
-static char const *text_for(char const *s, char *b, int size)
-{
-    int n;
-    if(!s) return NULL;
-    s = text_part(s, &n);
-    if(!s[n]) return s;
-    if(n > size - 1) n = size - 1;
-    memcpy(b, s, n);
-    b[n] = 0;
-    return b;
-}
-/* does the course list the form that is called this */
-static bool has_name(char const *s) { int n; text_part(s, &n); return n && (course < ON_GAQA || own_mark); }
-/* a name in a list, for 4 calls */
-static char const *name_for(char const *s)
-{
-    static char t[4][44];
-    static uint8_t k;
-    k = (k + 1) & 3;
-    return text_for(s, t[k], sizeof t[k]);
-}
-/* the search words: everybody's, then the course's */
-static char const *words_for(char const *s)
-{
-    static char *t;
-    static int size;
-    if(!strchr(s, MARK)) return s;
-    int const l = (int)strlen(s) + 1;
-    if(l > size) { free(t); t = malloc(size = l); }
-    if(!t) { size = 0; return ""; }
-    int o = 0;
-    do {
-        int n;
-        bool mine;
-        char const *a = part(&s, &n, &mine);
-        if(!mine) continue;
-        if(o) t[o++] = ' ';
-        memcpy(t + o, a, n);
-        o += n;
-    } while(*s);
-    t[o] = 0;
-    return t;
-}
 char const *sci_own(char const *s)
 {
     static char *t[4];
@@ -2439,7 +2373,7 @@ static bool tools(bool result)              /* true: HOME */
     if(r < 0) return false;
     if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
     if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
-    if(act[r] == 5) return practise_form(FIO_ID(FIO_SCI, form_id));
+    if(act[r] == 5) return sci_practise(form_id);
     if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
     if(act[r] == 4) return topic_here(&topic);
     if(act[r] == 2) {
@@ -2649,108 +2583,18 @@ bool sci_rf(void)
 
 //--- The lists ---------------------------------------------------------------------------------------------------
 
-/* The subjects, the late pack that has each one's constants (CMakeLists.txt; a new subject's file goes under LATE and
-   PARTS there) and what the core keeps of it (parts.h): its forms' names and key words. A subject's tables can be
-   read only after LATE_TAKE(subj[i].pack), and nothing outside this file may keep a pointer into them (coldstr.h) */
-#if defined CG_COLD || defined CG_LATE_TEST
-extern late_t const late_chem, late_bio, late_phys, late_gcse;
-#endif
-/* sj: the subject of subject.h that opens it; aqa: the course that it is with AQA. (A GCSE of the same part: a row more at the end with the same
-   tables, its own sj, and ON_GAQA: its forms have numbers of their own then) */
-static struct { sci_subject_t const *s; late_t const *pack; uint8_t sj, aqa; } const subj[] = {
-    { &sci_chem, LATE_PACK(chem), SJ_CHEM, ON_AQA }, { &sci_bio, LATE_PACK(bio), SJ_BIO, ON_AQA }, { &sci_phys, LATE_PACK(phys), SJ_PHYS, ON_AQA },
-    { &sci_gcse, LATE_PACK(gcse), SJ_GCSE, ON_AQA } };      /* (GCSE Maths: its forms are the same for both boards, none has a mark) */
-#define NSUBJ ((int)(sizeof subj / sizeof *subj))
-static uint8_t course_of(int s)
-{
-    int const b = subject_board(subj[s].sj);
-    return (uint8_t)(subj[s].aqa << (b <= BD_OCR ? b : BD_AQA));
-}
-#ifdef M2_HOST
-#include "scitrial.h"                       /* SIM_SCITRIAL=1: forms with one of each kind of line, in Chemistry's place (tests/sciboardtest.py) */
-static bool trial(int s) { return !s && getenv("SIM_SCITRIAL"); }
-#else
-#define trial(s) false
-#endif
-/* (a subject's or a form's number is the same whatever is taken or installed: what was kept of a form, a row of a search. Which of them somebody
-   takes is subject.h's) */
-static part_kept_t const *forms_of(int s)
-{
-#ifdef M2_HOST
-    if(trial(s)) return PART_KEPT(sci_trial_forms);
-#endif
-    return s == 0 ? PART_KEPT(sci_chem_forms) : s == 1 ? PART_KEPT(sci_bio_forms) : s == 2 ? PART_KEPT(sci_phys_forms) : PART_KEPT(sci_gcse_forms);
-}
-static sci_subject_t const *head_of(int s)
-{
-    return (s == 0 ? PART_KEPT(sci_chem) : s == 1 ? PART_KEPT(sci_bio) : s == 2 ? PART_KEPT(sci_phys) : PART_KEPT(sci_gcse))->raw;
-}
-/* (not installed: no icon on HOME, no search finds it) */
-static bool sci_there(int s) { return s == 0 ? PART_THERE(chem) : s == 1 ? PART_THERE(bio) : s == 2 ? PART_THERE(phys) : PART_THERE(gcse) && PART_THERE(cas); }
+/* The table of the subjects, the numbers of their forms and what the searches ask are in the core, sci_core.c. This file is a part of its own
+   (CGFORMS.CGP). A subject's tables can be read only after LATE_TAKE(subj[i].pack), and nothing outside this file may keep a pointer into them
+   (coldstr.h). Their short names here: */
+#define subj sci_subj
+#define forms_of sci_forms_of
+#define subject_of sci_subject_of
+#define first_id sci_first_id
 
 static bool sci_open_now(int s) { return !subj[s].pack || *subj[s].pack->done; }
-static int subject_of(sci_subject_t const *s) { int i = 0; while(i < NSUBJ && subj[i].s != s) i++; return i; }     /* (its address only: its part may be closed) */
-static int first_id(int s)               /* the number of its first form (counted once: a search asks for each form) */
-{
-    static short at[NSUBJ + 1];
-    if(!at[NSUBJ]) for(int i = 0; i < NSUBJ; i++) at[i + 1] = (short)(at[i] + forms_of(i)->n);
-    return at[s];
-}
-int sci_count(void) { LATE(sci); return first_id(NSUBJ); }       /* (every way in from other files asks: coldstr.h) */
-int sci_first(sci_subject_t const *s) { LATE(sci); return first_id(subject_of(s)); }
-sci_row_t const *sci_form(int k, sci_subject_t const **s)
-{
-    LATE(sci);
-    static sci_row_t const none = { "", "" };           /* (of a subject that isn't installed: nothing finds it) */
-    for(int i = 0; i < NSUBJ; i++) if(k < first_id(i + 1)) {
-        if(s) *s = head_of(i);
-        if(!sci_there(i)) return &none;
-        sci_row_t const *const r = (sci_row_t const *)forms_of(i)->text + k - first_id(i);
-        static sci_row_t own;
-        uint8_t const was = course;         /* (a form of another subject may be open) */
-        course = course_of(i);
-        own.name = has_name(r->name) ? name_for(r->name) : "";
-        own.keys = *own.name ? words_for(r->keys) : "";
-        course = was;
-        return &own;
-    }
-    return NULL;
-}
-/* The notes and pages of a subject (notefind.c), of its course only and nothing of the forms that it doesn't list: each form has its two texts
-   still. They only get shorter: in their own place */
-char *sci_notes(int s, int *len)
-{
-    LATE(sci);
 #ifdef M2_HOST
-    char *const t = trial(s) ? PART_TEXTS(sci_trial_notes, len) : s == 0 ? PART_TEXTS(sci_chem_notes, len)
-#else
-    char *const t = s == 0 ? PART_TEXTS(sci_chem_notes, len)
+#include "scitrial.h"                       /* (sci_core.c, sci_trial_on) */
 #endif
-        : s == 1 ? PART_TEXTS(sci_bio_notes, len) : s == 2 ? PART_TEXTS(sci_phys_notes, len) : PART_TEXTS(sci_gcse_notes, len);
-    if(!t) return NULL;
-    char *p = t, *o = t, *const end = t + *len;
-    uint8_t const was = course;
-    course = course_of(s);
-    for(int k = first_id(s); p < end; k++) {
-        bool const on = *sci_form(k, NULL)->name;
-        for(int page = 0; page < 2; page++) {
-            bool any = false, more = true;
-            while(more) {                   /* a page's lines; a note is one */
-                int const l = (int)strcspn(p, "\n");
-                more = p[l];
-                p[l] = 0;
-                int n;
-                char const *const a = text_part(p, &n);
-                if(on && (n || !l)) { if(any) *o++ = '\n'; any = true; memmove(o, a, n); o += n; }
-                p += l + 1;
-            }
-            *o++ = 0;
-        }
-    }
-    course = was;
-    *len = (int)(o - t);
-    return t;
-}
 static bool practised(int id)
 {
     if(!PART_THERE(pract)) return false;
@@ -2768,7 +2612,7 @@ static void look_at(int s)
     sn = s;
     ls = subj[s].s;
 #ifdef M2_HOST
-    if(trial(s)) ls = &sci_trial;
+    if(sci_trial_on(s)) ls = &sci_trial;
 #endif
     course = course_of(s);
 }
@@ -2932,8 +2776,8 @@ static bool find_here(void)
     return home;
 }
 /* V210NOTES: the subject's notes, the first row of its list while they are there; and the topic a form belongs to, in its TOOLS */
-static bool open_notes(void *s) { return notes_run(*(int *)s); }
-static bool open_topic(void *h) { note_hit_t const *const n = h; return notes_open(n->src - NS_TOPIC, n->id, n->line); }
+static bool open_notes(void *s) { return sci_notes_run(*(int *)s); }
+static bool open_topic(void *h) { note_hit_t const *const n = h; return sci_notes_open(n->src - NS_TOPIC, n->id, n->line); }
 static bool topic_here(note_hit_t *h) { return over_this(open_topic, h); }
 static char const *group_row(int i, bool list) { return i ? group_name(i - 1, list) : "Notes"; }
 bool sci_run(sci_subject_t const *which)
