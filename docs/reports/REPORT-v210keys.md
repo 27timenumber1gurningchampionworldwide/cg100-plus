@@ -49,20 +49,22 @@ The pairs were run in the emulator. A choice that can't work isn't shown.
 
 - Going back to the starting values would have brought the old choice back: a file doesn't get shorter in its place. The third block now stays once it is there.
 - ALPHA HOME in Geometry was a plain HOME, because Geometry uses ALPHA itself.
+- The search CUT had this page first, because of "Shortcut", in front of a circle's centre and a network's cut. It isn't listed for CUT now.
 - The new row pushed "Open Help" off the screen; it is below it now.
 
 ## Checks
 
 | | |
 |---|---|
-| `v210keystest.py` (new) | 338 of 338: the page, the files byte for byte, the Exit Key from 21 apps in 12 states each and 20 other places, unsaved work |
+| `v210keystest.py` (new) | 342 of 342: the page, the files byte for byte, the Exit Key from 21 apps in 12 states each and 20 other places, unsaved work |
 | `v210keysemutest.py` (new) | 96 of 96, Casio's OS 02.20: each setting; in by the menu, TOOLS, CATALOG, VARIABLE, ON and a cold start; the key held on; damaged files; older loaders and images |
 | ... in and out 24 times | the OS's memory is steady. One counter moves by 1 at each start of CG100+; it does the same with the old loader |
 | ... the first key after leaving | is Casio's: RIGHT moves its HOME, EXE opens Equation |
 | `v200boottest.py` with the new loader and image | 177 of 177, OS 02.00 and the mixed pairs of 1.0.x among them |
 | cu-loader `tests/run-all.sh` | 8 of 8 |
 
-Changed for the new rows and the longer settings file: v200onbtest, crithomefixtest, memfilestest, py129test, onbtest, v200dimtest, v200hometiletest.
+v210newcoretest pokes the build's name at its place in RAM now: whether its page was in the TLB depended on where the linker put it. opt1test: SH has one more row below the
+screen, SHO has Shortcut Keys on its fifth row, before Point to Line Distance (SHORTEST finds that as before). Changed for the new rows and the longer settings file: v200onbtest, crithomefixtest, memfilestest, py129test, onbtest, v200dimtest, v200hometiletest.
 
 **Only a real calculator can say** (in DEVICE-TODO.md): whether 0.4 s is the right time for a held TOOLS under a finger, and the way in and out on the real keyboard.
 
