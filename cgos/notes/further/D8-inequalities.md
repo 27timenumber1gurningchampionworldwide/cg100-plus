@@ -17,10 +17,11 @@ $$6/(x+1)<x$$
 3. × (−1), turn the sign: $((x+3)(x-2))/(x+1)>0$
 4. Critical values: x = −3, −1, 2
 ```fig 84
-line 20 40 340 40
-dot 100 40
-dot 180 40
-dot 260 40
+line 20 40 96 40
+line 184 40 256 40
+circle 100 40 4
+circle 180 40 4
+circle 260 40 4
 text 100 56 "−3" c
 text 180 56 "−1" c
 text 260 56 "2" c
@@ -28,11 +29,12 @@ text 60 22 "−" c red bold
 text 140 22 "+" c green bold
 text 220 22 "−" c red bold
 text 300 22 "+" c green bold
-line 100 40 180 40 green thick
-arrow 260 40 340 40 green thick
+line 104 40 176 40 green thick
+arrow 264 40 340 40 green thick
 text 180 76 "Test −4, −2, 0, 3 in the factorised form" c grey
 ```
 5. **−3 < x < −1 or x > 2**
++ Open circles for < and >, full dots for ≤ and ≥.
 + Set form: {x: −3 < x < −1} ∪ {x: x > 2}.
 
 ## Or multiply by a square

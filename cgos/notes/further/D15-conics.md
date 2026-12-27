@@ -14,7 +14,11 @@ find: sketch the graph, state the equations of the asymptotes of the hyperbola
 | Hyperbola | x²/a² − y²/b² = 1 | (±a, 0) only |
 | Rectangular hyperbola | xy = c² | nowhere |
 
-The first three are given, with their parametric forms.
+@ aqa
+The first three are given, with their parametric forms and the hyperbola's asymptotes. Learn xy = c².
+@ edexcel
+All four are given, with their parametric forms and asymptotes.
+@ all
 
 ## See them
 ```fig 140
@@ -63,6 +67,7 @@ Swap 1 for 0 in x²/a² − y²/b² = 1 and solve: that gives them, if you forge
 find: tangent to a conic, line intersects the ellipse discriminant
 
 Put y = mx + c into the equation: a quadratic in x. b² − 4ac > 0 two points, = 0 a **tangent**, < 0 none.
+For the tangent at a known point, the gradient is dy/dx: differentiate the equation as it stands, or use (dy/dt) ÷ (dx/dt).
 
 ## Go on
 [Work one out](solve:Further: Conics, Asymptotes)

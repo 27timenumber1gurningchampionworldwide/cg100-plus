@@ -15,15 +15,15 @@ f(x) = x² − 2x − 3:
 view 60 6 300 126 -5 5 -5 6
 axes
 step 1
-plot x^2-2*x-3 -3 5 blue thick
+plot x^2-2*x-3 -2.1 4.1 blue thick
 cap y = f(x)
 step 2
-plot x^2-2*x-3 -3 5 grey dash
-plot abs(x^2-2*x-3) -3 5 red thick
+plot x^2-2*x-3 -2.1 4.1 grey dash
+plot abs(x^2-2*x-3) -2.1 4.1 red thick
 cap y = **|f(x)|**: sharp corners at the roots, nothing below the axis
 step 3
-plot x^2-2*x-3 -3 5 grey dash
-plot x^2-2*abs(x)-3 -5 5 green thick
+plot x^2-2*x-3 -2.1 4.1 grey dash
+plot x^2-2*abs(x)-3 -4.1 4.1 green thick
 cap y = **f(|x|)**: the same on both sides of the y-axis
 ```
 
