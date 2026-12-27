@@ -49,7 +49,7 @@ find: describe how, 3 marks, random number generator, ignore repeats
 1. Get a list of all 350 and number them **1 to 350**.
 2. Make random numbers from 1 to 350, **leave out repeats**, until there are 20.
 3. Take the students with these numbers.
-**Systematic:** 350 ÷ 20 = 17.5, take every 17th, with a random start from 1 to 17.
+**Systematic:** 350 ÷ 20 = 17.5, take every 17th, with a random start from 1 to 17, and stop when there are 20.
 
 ## Stratified numbers
 find: how many from each year, proportional, calculate the number in each stratum

@@ -77,6 +77,8 @@ find: probability distribution, find k, sum of probabilities is 1, uniform discr
 find: explain why binomial is suitable, comment on the assumptions
 
 Say the conditions **in the story**: "each seed germinates with the same chance, independently of the others."
++ Asked for **assumptions**: give these two, the same chance and independent trials. A fixed number that the question tells you is none.
+! It is the **trials** that are independent, not "the probability".
 **Does data fit B(n, p)?** Compare the data's mean with **np** and its variance with **np(1 − p)**. Both near: it supports the model.
 Not binomial: taking **without replacement** from a small group (p changes), or no fixed n ("until the first six").
 
