@@ -1451,7 +1451,7 @@ static void draw_form(void)
             continue;
         }
         sci_field_t const *f = &F->f[i];
-        int x = eq_put(18, ly + 3, OSF_MENU, fg, fname(i)) + 10, xv = 18 + label_w + 10;
+        int x = eq_put(18, ly + 3, OSF_MENU, fg, fname(i)) + 10, xv = 18 + label_w + 10, x0 = x - 7;
         if(xv > x) x = xv;
         if(f->opts) {
             eq_put(x, y + 3, OSF_MENU, fg, opt_at(f->opts, (int)S->v[i]));
@@ -1465,25 +1465,21 @@ static void draw_form(void)
             snprintf(mr, sizeof mr, "%.1f", S->v[i]);
             u = mr;
         }
-        int ur = at_right(358), ux = ur - os_text_width(OSF_MENU, u);
+        int ur = at_right(358), ux = ur - os_text_width(OSF_MENU, u), hint = isnan(S->v[i]) && f->ph ? maths_width(OSF_MENU, f->ph) : 0;
         if(lit && many) {               /* the unit: LEFT and RIGHT change it */
             ux -= 15;
-            eq_put(ux - 15, ly + 3, OSF_MENU, fg, "\xe6\x90");
+            /* a hint that would touch the arrow starts further left; no room after the name: no arrow */
+            int at = hint && x + hint > ux - 13 && x + hint < ux - 6 ? ux - 15 - hint : x;
+            if(at >= x0) x = at, eq_put(ux - 15, ly + 3, OSF_MENU, fg, "\xe6\x90");
             eq_put(ur - 11, ly + 3, OSF_MENU, fg, "\xe6\x91");
         }
         if(on && editing()) { ex = x; ex1 = u[0] && !mr[0] ? ux - 6 : at_right(377); ey = y; if(!mr[0]) eq_put(ux, ly + 3, OSF_MENU, fg, u); continue; }
         eq_put(ux, ly + 3, OSF_MENU, fg, u);
         if(lit) pencil(y);
-        int room = lit && many ? ux - 21 : ux - 6, le = 18 + os_text_width(OSF_MENU, fname(i)) + 8;
-        if(isnan(S->v[i])) {            /* the hint: as a value, a long one starts further left; no room, none */
-            int w = f->ph ? maths_width(OSF_MENU, f->ph) : 0;
-            if(x + w > room) x = room - w;
-            if(w && x >= le - 5) put_maths(x, y + 3, OSF_MENU, lit ? fg : GREY, f->ph, true);
-            continue;
-        }
+        if(isnan(S->v[i])) { if(hint && x + hint < ux - 6) put_maths(x, y + 3, OSF_MENU, lit ? fg : GREY, f->ph, true); continue; }
         if(f->flags & (SF_EXPR | SF_ALG)) { bool lw = m2_lower; m2_lower &= !(f->flags & SF_CAPS); ex_flat(ex_of(i), t, sizeof t); m2_lower = lw; }
         else if(mr[0]) sci_pretty(S->txt[i], t, sizeof t); else { typed_text(S->txt[i], t, sizeof t); neg(t); }
-        int w = os_text_width(OSF_MENU, t);
+        int room = lit && many ? ux - 21 : ux - 6, w = os_text_width(OSF_MENU, t), le = 18 + os_text_width(OSF_MENU, fname(i)) + 8;
         if(x + w > room) x = room - w > le ? room - w : le;         /* a long one starts further left */
         text_fit(x, y, room - x, fg, t);
     }
