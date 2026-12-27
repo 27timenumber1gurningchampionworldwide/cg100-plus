@@ -5,7 +5,7 @@ static struct {
     int s;
     view_t *v;                          /* the form, as its course has it */
     sci_form_t const *F;                /* what was on the screen */
-    int sn;
+    int sn, id;
     uint8_t course;
     sci_group_t const *lg;
     sci_subject_t const *ls;
@@ -166,13 +166,19 @@ static sci_form_t const *io_find(int n, int *s)
 {
     *s = 0;
     while(*s < NSUBJ && n >= first_id(*s + 1)) ++*s;
-    if(*s == NSUBJ || !*sci_form(n, NULL)->name) return NULL;
+    if(*s == NSUBJ || !*sci_form(n, &(sci_subject_t const *){ NULL })->name) return NULL;
     LATE_TAKE(subj[*s].pack);
     if(!sci_open_now(*s)) return NULL;
     n -= first_id(*s);
     sci_group_t const *G = subj[*s].s->groups;
     while(n >= G->n) n -= G++->n;
     return &G->forms[n];
+}
+static void io_back(void)               /* what was open before it */
+{
+    view_free(io.v);
+    io.v = NULL;
+    F = io.F; lg = io.lg; ls = io.ls; S = io.S; sn = io.sn; form_id = io.id; course = io.course;
 }
 static int io_open(int n, int how)      /* its number + 1; 0: not opened */
 {
@@ -188,14 +194,15 @@ static int io_open(int n, int how)      /* its number + 1; 0: not opened */
     sci_form_t const *f = io_find(n, &s);
     if(!f || f->page) return false;             /* (a page is a table to read: it has nothing to fill in) */
     io.result = rr != NULL;
-    io.F = F; io.lg = lg; io.ls = ls; io.sn = sn; io.course = course; io.S = S; io.line = line; io.col = col; io.off = off; io.top = rtop;
+    io.F = F; io.lg = lg; io.ls = ls; io.sn = sn; io.id = form_id; io.course = course; io.S = S; io.line = line; io.col = col; io.off = off; io.top = rtop;
     LATE_TAKE(subj[s].pack);
     io.s = s;
     look_at(s);
     io.v = view(f);
     if(io.v) F = &io.v->f;
     state_t *mine = !io.v ? NULL : how == FIO_FRESH ? malloc(state_size()) : kept_for(n);
-    if(!mine) { view_free(io.v); F = io.F; ls = io.ls; sn = io.sn; course = io.course; fio_said("Memory ERROR", NULL, NULL); return false; }
+    if(!mine) { io_back(); fio_said("Memory ERROR", NULL, NULL); return false; }
+    form_id = n;
     S = mine;
     if(how == FIO_FRESH) state_new();
     rows_free();
@@ -214,10 +221,10 @@ static void io_close(bool here)
     if(here) return;
     out_clear();
     if(io.fresh) free(S);
-    view_free(io.v);
-    F = io.F; lg = io.lg; ls = io.ls; sn = io.sn; course = io.course; S = io.S; line = io.line; col = io.col; off = io.off;
+    io_back();
+    line = io.line; col = io.col; off = io.off;
     if(!F) ps = NULL;
-    if(!F || F->page) return;
+    if(!F || !ls || F->page) return;
     int const s = sn;
     LATE_TAKE(subj[s].pack);
     if(!sci_open_now(s)) return;
@@ -255,7 +262,7 @@ int sci_io(int op, fio_arg_t *q)
     static bool here;
     if(op == FIO_COUNT_) return sci_count();
     if(op == FIO_SHOW_) return sci_open(q->i);
-    if(op == FIO_TITLE_) { int s; sci_form_t const *f = io_find(q->i, &s); if(!f || f->page) return 0; io_put(q->t, q->size, sci_form(q->i, NULL)->name); return 1; }
+    if(op == FIO_TITLE_) { int s; sci_form_t const *f = io_find(q->i, &s); if(!f || f->page) return 0; io_put(q->t, q->size, sci_form(q->i, &(sci_subject_t const *){ NULL })->name); return 1; }
     if(op == FIO_OPEN_) { here = q->k == FIO_HERE; return io_open(q->i, q->k); }
     if(!io.open) return 0;
     if(op == FIO_CLOSE_) { io_close(here); return 1; }

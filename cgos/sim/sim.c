@@ -2823,8 +2823,11 @@ int main(int argc, char **argv)
             sci_subject_t const *const all[] = { &sci_chem, &sci_bio, &sci_phys, &sci_gcse };
             for(int s = 0; s < 4; s++) for(int g = 0; g < all[s]->ngroups; g++) for(int i = 0; i < all[s]->groups[g].n; i++) {
                 sci_form_t const *f = all[s]->groups[g].forms + i;          /* a form, the names of its rows behind it */
-                printf("form %s", f->name);
-                for(int k = 0; k < f->nf; k++) if(f->f[k].name && !(f->f[k].flags & SF_HIDE)) printf("\t%s", f->f[k].name);
+                char t[80];
+                sci_course = ON_AQA;                                        /* (as a link names it: sci_known) */
+                while(sci_course < ON_GAQA && !sci_has_name(f->name)) sci_course <<= 1;
+                printf("form %s", sci_text_for(f->name, t, sizeof t));
+                for(int k = 0; k < f->nf; k++) if(f->f[k].name && !(f->f[k].flags & SF_HIDE) && *sci_text_for(f->f[k].name, t, sizeof t)) printf("\t%s", sci_text_for(f->f[k].name, t, sizeof t));
                 printf("\n");
             }
             for(int i = 0; i < cs_count(); i++) printf("form %s\n", cs_name(i, NULL));

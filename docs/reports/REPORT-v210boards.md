@@ -38,9 +38,10 @@ The rule of #179, an answer isn't made longer by noughts, starts at a sheet's `K
 - Edexcel and OCR against this branch before the merge (880c4c67): 382 forms and 1,334 solved cases. What differs is what #179 changed at AQA too: the notes of Kc and Kp, the fields of
   Precise Mr, 21 cases (9 answers without a nought at the end, 12 lines of working).
 - `sciboardtest` 220 of 220. Two of its old lines had to follow #179: 2.0 mol of 24 dm3 is 48 dm3, not 48.0, and what shows `K_WHOLE3` is now 13 dm3 in mol (0.54, 0.542).
-- GitHub's PC, every suite as far as it goes without CASIO's OS: GITHUB
-- `latetest` found the engine never closed on one of GitHub's PCs. Its fault handler leaves old addresses in what the kernel keeps of the processor there, and the test took them for calls in
-  progress. It looks only at the program's own stack now.
+- GitHub's PC, every suite as far as it goes without CASIO's OS: 266 suites, 144,297 checks passed (`main`: 265 and 143,813). No suite has fewer
+  than on `main`. At bec1b62b.
+- `latetest` never closed the engine on GitHub's PCs: it took every address on the stack for a call in progress, and old ones lie there too. It goes by the calls that have not returned
+  now, as a debugger lists them. A pointer planted on purpose is found.
 
 ## Sizes (bytes)
 

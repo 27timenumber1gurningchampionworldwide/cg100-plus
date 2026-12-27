@@ -7,6 +7,7 @@ with an impossible one: those must show a message and no number. And every form 
 HOME's search finds each form by its name under what it found before, and + off nothing of it is there. Prints 'passed N of M'.
 A case with board='OCR' (or a list) is for that exam board, its names are the board's (src/sci.h, HOW TO ADD A BOARD); without: AQA. For each
 board that a subject offers (boards() below) there is a case for every form it has otherwise than AQA, and AQA's cases again for the others.
+lacks=[...]: lines that the working must not have.
     tests/scitest.py -b Chemistry       those checks alone, for a subject whose boards subject.c doesn't offer yet"""
 import glob, importlib, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -45,6 +46,7 @@ def one(job):
     tag = '%s%s: %s' % (more['paper'] + ' ' if 'paper' in more else '', form if board == 'AQA' else board + ' ' + form, vals or t)
     out.append((tag, all(alike(got.get(k), v) for k, v in want.items()), '-> %s %s' % (got, err)))
     for w in more.get('work', []): out.append((tag + ' shows ' + w, any(w in l for l in work), '-> %s' % work))
+    for w in more.get('lacks', []): out.append((tag + ' has no ' + w, got and not any(w in l for l in work), '-> %s' % work))
     if got and not any('Check the' in w for w in more.get('work', [])): out.append((tag + ': nothing to check', not any(l.startswith(('Check the unit', 'Check the value:')) for l in work), '-> %s' % work))
     if 'unit' in more:
         g, _, e, _ = run(subj, form, more['unit'], t, 0, board)
