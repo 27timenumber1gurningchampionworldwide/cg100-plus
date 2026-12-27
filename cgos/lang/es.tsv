@@ -15843,7 +15843,6 @@ The differences are all the same: SD 0	Las diferencias son todas iguales: SD 0
 The differences get larger: it does not settle down	Las diferencias aumentan: no se estabiliza
 The differences to come are d×r, d×r², ...: they add up to dr÷(1-r)	Las diferencias que siguen son d×r, d×r², ...: suman dr÷(1-r)
 The digit's code is not its value: '%s' = %d	El código del dígito no es su valor: '%s' = %d
-The dilution factor would be under 1	El factor de dilución sería menor que 1
 The dimensions are not the same, so the formula is not dimensionally consistent	Las dimensiones no son iguales, así que la fórmula no es dimensionalmente coherente
 The directions are multiples: parallel	Las direcciones son múltiplos: paralelas
 The disk spins faster when the head is near the middle, so the track passes at the same speed. Slower and holds less than SSD or the cloud, easily scratched	El disco gira más rápido cuando el cabezal está cerca del centro, así la pista pasa a la misma velocidad. Más lento y con menos capacidad que el SSD o la nube, se raya fácil
@@ -17123,6 +17122,7 @@ They do not have the same	No tienen lo mismo
 They do not meet	No se cortan
 They do not meet there	No se cortan ahí
 They don't add up to the total	No suman el total
+They give a dilution factor under 1	Dan un factor de dilución menor que 1
 They go opposite ways, so two sides cross	Sentidos opuestos: dos lados se cruzan
 They happen one at a time (singly)	Ocurren de uno en uno
 They happen randomly, independently, one at a time, at a constant average rate	Ocurren al azar, de forma independiente, de uno en uno, a una tasa media constante
