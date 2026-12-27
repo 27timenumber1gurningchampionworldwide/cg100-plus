@@ -14,7 +14,7 @@ For 2.1. 95 notes in `cgos/notes/gcse/`, one set for both boards. Only notes, a 
 |---|---|---|
 | The map | every point of both specifications (N1-16, A1-25, R1-16, G1-25, P1-9, S1-6), what must be known, what is given, which form does it | every row ticked, each has its note |
 | 95 notes | the short answer first, then methods with a worked example, the words that earn the mark (tick), the usual mistakes (cross), links to the forms and to other notes | read again line by line against the map after the last one was written; five lines changed |
-| 64 drawings | circle theorems, constructions in steps, graphs with sliders, trees, solids | seen as pictures, most in the light theme; seven in OLED or Femboy Dark |
+| 64 drawings | circle theorems, constructions in steps, graphs with sliders, trees, solids | seen as pictures, in the light theme; four notes in OLED or Femboy Dark too |
 | The numbers | `cgos/notes/gcse/check.py` works out the examples again with SymPy | 340 facts, all right |
 | Start here | command words and marks, the formulae sheet (given or learn), "Which method?" for somebody who is stuck | |
 
@@ -35,7 +35,7 @@ Every question of nine papers, by hand: does a note have the method it needs? "B
 - Edexcel's papers after June 2022 could not be downloaded, so its newer questions were not seen.
 
 ## Are they found?
-210 phrases as a student types them, from the papers' questions and with 13 misspellings, in HOME's search in the simulator with only GCSE Maths taken. The same with either board:
+210 phrases as a student types them, from the papers' questions and with 14 misspellings, in HOME's search in the simulator with only GCSE Maths taken. The same with either board:
 **193 have the right note first, 16 second or third, 1 not at all** ("percentage of students that study tap": the words of the story match nothing). I wrote both the phrases and the notes, and ten notes got more words after the first try.
 
 ## What it takes
@@ -44,7 +44,7 @@ CGNGCSE.CGP: **100,188 bytes** (the text 129 KB, packed to 64; the index of 2048
 ## What was run
 - `notes.py check` on the whole folder, both boards: nothing WRONG, so every link leads somewhere and nothing is wider than the page. 15 warnings, all "the short answer is more than a screen".
 - `check.py`: 340 facts right.
-- The calculator's build, once, with every note but no last changes to code (there are none): 0 errors, CGOS.g3a 2,029,840 bytes. Its warnings are in the C files, which this job didn't touch.
+- The calculator's build, once, after the last change to a note: 0 errors, CGOS.g3a 2,029,840 bytes. Its warnings are in the C files, which this job didn't touch.
 - Not run: the full tests, the emulator, a real calculator.
 
 ## What is left
