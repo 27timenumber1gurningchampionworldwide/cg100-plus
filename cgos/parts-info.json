@@ -176,14 +176,14 @@
   "CGDOCS.CGP": {
    "title": "Documents",
    "about": "The pages CAS writes on: sums, equations, graphs and tables that follow when a number changes",
-   "default": true,
+   "default": false,
    "required": false,
    "needs": []
   },
   "CGCAS.CGP": {
    "title": "CAS (experimental)",
    "about": "Algebra with letters on a page of its own. Off until System > CG100+ > CAS is On",
-   "default": true,
+   "default": false,
    "required": false,
    "needs": [
     "CGDOCS.CGP",

@@ -93,12 +93,12 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 - A part that is still being made ("listed": false in cgos/parts-info.json; now CGNOTES.CGP) is built beside the others and is not in this file: don't send it.
 - A file name, a subject or a board the installer doesn't know is not an error: show its title and about.
 
-## The list as it stands (built 24 Dec 22:55)
+## The list as it stands (2.1, built 27 Dec)
 | file | title | about KB | needs | subject | required | default |
 |---|---|---|---|---|---|---|
-| CGOS.g3a | CG100+ | 1790 (the build stops at 2048) | | | yes | |
-| CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 987 | | maths | yes | yes |
-| CGFURTH.CGP | Further Maths | 471 | CGMATHS.CGP | further | no | yes |
+| CGOS.g3a | CG100+ | 2082 (the build stops at 2097) | | | yes | |
+| CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 1006 | | maths | yes | yes |
+| CGFURTH.CGP | Further Maths | 472 | CGMATHS.CGP | further | no | yes |
 | CGDISC.CGP | Discrete (Further Maths' option) | 95 | CGCS.CGP | further | no | yes |
 | CGBIO.CGP | Biology | 45 | | biology | no | yes |
 | CGCHEM.CGP | Chemistry | 66 | | chemistry | no | yes |
@@ -109,8 +109,8 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
 | CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
-| CGDOCS.CGP | Documents (experimental, off by default) | 49 | | | no | yes |
-| CGCAS.CGP | CAS (experimental, off by default) | 91 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
+| CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
+| CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
 | CGUNITS.CGP | Units | 21 | | | no | yes |
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
@@ -119,7 +119,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
 
-All of it without giac and languages: 4.9 MB (4,896,704 bytes without CGNOTES.CGP). A calculator without the 15 MB unlock holds 4,718,592, whatever else is on it included: **all of it does not fit there**, so its owner has to leave something out. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+All of it without giac and languages: 4.96 MB, and 4.81 MB of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, whatever else is on it included: **neither fits there**. So an installer ticks only what fits: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
@@ -135,7 +135,7 @@ are still in the language, and choosing it in System > Language says which file 
 - CG100P.CFG, CG100P.VAR, CG100P.LOG and everything else on the drive belong to the person: never delete them.
 
 ## The order of an update
-1. Work out the room first: the new files less the old ones of the same names (all of it is 4.9 MB, more than a normal calculator holds).
+1. Work out the room first: the new files less the old ones of the same names (all of it is 5.0 MB, more than a normal calculator holds).
 2. The .CGP files, one after the other. 3. CGSUBJ.TXT, if there is one. 4. CGOS.g3a last.
 - Cable pulled during 2: the old core still starts; parts that are of the other build are not run, it says so.
 - Cable pulled during 4: CGOS.g3a is cut off, as with an update of 1.0.x today. The loader and the parts are fine: send CGOS.g3a again.
@@ -175,5 +175,7 @@ are still in the language, and choosing it in System > Language says which file 
   they are of another version), as before.
 - Room: from the giac build it needs none more: 7.5 MB before and after.
 - 26 Dec 07:00 (v200font): CGFONT.CGP is new, no subject's, ticked by default. Without it those pages are in Casio's letters. The format did not change.
-- v210numpy (for 2.1): CGNUMPY.CGP is new. Its pack is only opened from inside CGPYTHON.CGP's; an installer sends it like any other. There can be 32 packs in all the parts together (25 now).
+- v210numpy (for 2.1): CGNUMPY.CGP is new. Its pack is only opened from inside CGPYTHON.CGP's; an installer sends it like any other. There can be 32 packs in all the parts together (26 now).
 - v210check (for 2.1): CGMATHS.CGP has a pack more, Check My Working.
+- 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into
+  CGMATHS.CGP, which only its list draws. The format did not change.

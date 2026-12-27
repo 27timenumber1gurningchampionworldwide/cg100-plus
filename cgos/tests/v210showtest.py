@@ -159,7 +159,7 @@ check('every question type has an example (Discrete has its own)', len(types) > 
 FORM = FIND('stationary points') + 'OK XTT SQUARE EXE '
 SP = FORMS['XS_STAT']
 t = texts(run(FORM + 'TOOLS')[2])
-check('TOOLS in a form: Show Me, last', t[-2:] == ['Input Descriptions', 'Show Me'], t)
+check('TOOLS in a form: Show Me after the form\'s own rows, then Practise', t[-3:] == ['Input Descriptions', 'Show Me', 'Practise'], t)
 t = texts(run(FORM + 'TOOLS DOWN OK')[2])
 check('... its page: the question, Show Me, Your Turn', t[0] == 'Stationary Points' and all(x in t for x in [*SP['ask'], 'Show Me', 'Your Turn']), t)
 check('... BACK is the form as it was', run(FORM + 'TOOLS DOWN OK BACK')[1] == run(FORM + 'TOOLS BACK')[1])

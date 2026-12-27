@@ -85,7 +85,7 @@ keys1test 62 62
 theme2test 599 599
 basen1test 205 205
 apps1test 112 112
-gint1test 126 126
+gint1test 135 135
 opt1test 407 407
 batlogtest 105 105
 giac1test 131 131
@@ -215,7 +215,7 @@ partstest 405 405
 partsgiactest 279 279
 noparttest 108 108
 v200cstest 1933 1933
-latecalltest 27 27
+latecalltest 28 28
 partscachetest 53 53
 v201cachetest 8 8
 v200powertest 182 182
@@ -253,10 +253,10 @@ v210detest 137 137
 v210cg50test 70 70
 v210doctest 87 87
 v210docemutest 7 7
-v210castest 1350 1350
+v210castest 1356 1356
 v210casemutest 20 20
 v200keyreptest 302 302
-v200catbacktest 149 149
+v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
 crithomefixtest 234 234
@@ -267,7 +267,7 @@ critpythonemutest 88 88
 v200hometiletest 127 127
 v200charstest 134 134
 critgraphfixtest 572 572
-v200selftest 423 423
+v200selftest 459 459
 v200selftestemu 95 95
 v200fonttest 189 189
 v200eqfasttest 310 310
@@ -299,3 +299,4 @@ v210numpytest 797 797
 v210numpyemutest 24 24
 v210notestest 118 118
 v210notesemutest 9 9
+v210landtest 22 22
