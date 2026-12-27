@@ -384,3 +384,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   refusal, the student's values untouched. The questions of the maths, Formula Solver, Computer Science and Discrete forms are in
   `v210forms_cases.py`: **a new form needs a line there**. Usual values (`x_usual.c`) with many seeds. `--log FILE` reads what
   `FORMIO_LOG=FILE tests/run.sh lettertest ...` wrote: any suite that fills in forms, compared the same way.
+- `v210numpytest.py`: numpy for the + 's Python (V210NUMPY): 631 lines (`v210numpy/cases.txt`) and 11 programs give the text the real numpy gives
+  (`real.txt`, `realprograms.txt`: recorded with `--record PYTHON`, a Python that has numpy), but for the lines of `known.txt`, each looked at;
+  CATALOG's words and their examples, AC, memory, no part installed, pyplot with arrays the same dot by dot as with lists. And kandinsky and ion, NumWorks' two modules.
+- `v210numpyemutest.py`: the same lines on the emulated calculator, how long a 50 by 50 system and a plot of 1000 points take, AC, 100,000 numbers, a game's pace on kandinsky's screen.

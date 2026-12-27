@@ -30,7 +30,8 @@ SHARE = [n for x in re.search(r'\n  PARTS (.*)', open('../CMakeLists.txt').read(
 SRC = {n: sorted(f for q in p.split(',') for f in glob.glob('../' + q[:-4] + ('' if q.endswith('.c.obj') else '.c'))) for n, p in LATE.items()}
 SRC['python'] += glob.glob('../mpy/py/*.c')
 SRC['pyplus'] = sorted(glob.glob('../mpy129/*.c') + glob.glob('../mpy129/py/*.c') + glob.glob('../mpy129/extmod/*.c') + glob.glob('../mpy129/shared/*/*.c'))
-objpath = lambda f: ('py129_' + f[len('../mpy129/'):].replace('/', '_')) if '/mpy129/' in f else ('py_' if '/mpy/' in f else '') + os.path.basename(f)
+NUMPY = lambda f: '/numpy/' in f            # (V210NUMPY: compiled as 1.29's own files, sim/build.sh)
+objpath = lambda f: 'py129_numpy_' + os.path.basename(f) if NUMPY(f) else ('py129_' + f[len('../mpy129/'):].replace('/', '_')) if '/mpy129/' in f else ('py_' if '/mpy/' in f else '') + os.path.basename(f)
 READ = {('x_solve.c', 'xf_forms')}
 SCI = ('bio', 'chem', 'phys', 'gcse')
 SUBJ = {('sci.c', os.path.basename(f)[:-2]) for n in SCI for f in SRC[n]}      # (its table of subjects: read after LATE_TAKE, 3. below)
@@ -38,7 +39,7 @@ ADDR = {('subject.c', 'sci_' + n) for n in SCI}        # (its address only, for 
 SCIENCES = {f for _, f in SUBJ}         # (they run only inside sci.c, and use its functions freely)
 SCIENCES = {f + '.c' for f in SCIENCES}
 KEEP = re.compile(r'part_keep_')        # (PART_KEEP: what the core's copies are made from when it is linked)
-obj = lambda f: '../sim/build/obj%s/%s.o' % ('py129', objpath(f)[6:-2]) if '/mpy129/' in f else '../sim/build/obj%s/%s.o' % ('py' if '/mpy/' in f else '', os.path.basename(f)[:-2])
+obj = lambda f: '../sim/build/obj%s/%s.o' % ('py129', objpath(f)[6:-2]) if '/mpy129/' in f or NUMPY(f) else '../sim/build/obj%s/%s.o' % ('py' if '/mpy/' in f else '', os.path.basename(f)[:-2])
 
 #--- 1. ways in
 @functools.lru_cache(None)
@@ -141,7 +142,7 @@ static unsigned running(void)
     if(&here > end || end - &here > 1L << 20) return ~0u;       /* (an interpreter's own stack) */
     for(unsigned long *q = &here; q < end; q++)
         for(int k = 0; pack[k].p; k++) if(pack[k].part && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) on |= 1u << k;
-    for(int k = 0; pack[k].p; k++) if(*pack[k].p->done && ((!strcmp(pack[k].name, "python") && mpy_running()) || (!strcmp(pack[k].name, "pyplus") && mpy129_running()))) on |= 1u << k;
+    for(int k = 0; pack[k].p; k++) if(*pack[k].p->done && ((!strcmp(pack[k].name, "python") && mpy_running()) || ((!strcmp(pack[k].name, "pyplus") || !strcmp(pack[k].name, "numpy")) && mpy129_running()))) on |= 1u << k;
     for(int k = 0; pack[k].p; k++) if(uses[k]) on |= 1u << k;
     for(int n = 0; n < 4; n++) for(int k = 0; pack[k].p; k++) if(on >> k & 1) on |= pack[k].needs;
     return on;
@@ -203,7 +204,7 @@ try:
     def cc(a):
         n, f = a
         o = '%s/%s.o' % (tmp, objpath(f)[:-2])
-        fl = ['-DNDEBUG', '-I../mpy129'] if '/mpy129/' in f else ['-DNDEBUG', '-I../mpy'] if '/mpy/' in f else '-DSIM_COST_ON -I../sim -I../src -include fxprintf.h -DSIM_WRAP_TEXT'.split()
+        fl = ['-DNDEBUG', '-I../mpy129'] if '/mpy129/' in f or NUMPY(f) else ['-DNDEBUG', '-I../mpy'] if '/mpy/' in f else '-DSIM_COST_ON -I../sim -I../src -include fxprintf.h -DSIM_WRAP_TEXT'.split()
         rc = subprocess.run(base + fl + ['-c', f, '-o', o]).returncode
         if n: rc |= subprocess.run(['objcopy', '--rename-section', '.rodata=late_' + n] + (['--rename-section', '.text=late_' + n] if n in SHARE else []) + [o]).returncode
         return rc, o
@@ -235,7 +236,7 @@ try:
     WAYS = [('', set()), ('1 1 PLUS 2 EXE', None), ('SETTINGS', None), ('CATALOG', None), (W('MASS'), SEARCH), (W('MASS') + ' OK', SEARCH),
             (W('NORMAL') + ' OK', SEARCH), ('SQRT', set()), ('UP LEFT OK', None), (CHEM, SEARCH | {'chem'}),
             (BIO + ' OK OK', SEARCH | {'bio'}), (CSCI + ' OK', SEARCH | {'cs'}), (CSCI + ' OK OK TOOLS OK UP OK', SEARCH | {'cs'}), (W('EIGENVALUES') + ' OK', SEARCH | {'furth', 'solve'}), (W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc', 'rfn'}), ('0 ' + W('KRUSKAL')[8:] + ' OK', None), (W('SELF TEST') + ' OK', SEARCH | {'test'}), (W('SHOW ME') + ' OK OK', SEARCH | {'show'}), ('0 ' + W('DECISION')[8:] + ' UP OK OK OK', None), (W('SLOPE') + ' OK', None), (W('SLOPE') + ' OK XTT EXE 0 EXE 1 EXE EXE TOOLS 1 RIGHT BACK TOOLS 3', None), (W('EPIDEMIC') + ' OK 7 NEXTTAB TOOLS 5 BACK TOOLS 3 RIGHT HOME 5 NEXTTAB', None), (W('FLOATING') + ' OK', None), ('XTT TOOLS OK', None), ('2 TOOLS', None), ('2 TOOLS 1 1 2 0 EXE NEXTTAB', None),
-            ('POW', set()), ('POW CATALOG', set()), ('POW NEXTTAB 2 POW 1 0 EXE', {'pyplus'}), ('1 CATALOG', {'catalog'}), ('1 5 SHIFT VARIABLE 3 1 EXE FORMAT DOWN OK TOOLS OK', {'catalog', 'units'}), ('1 5 SHIFT VARIABLE 1 7 OK', {'catalog', 'units'}), ('1 CATALOG 1 OK', {'catalog'})]
+            ('POW', set()), ('POW CATALOG', set()), ('POW NEXTTAB 2 POW 1 0 EXE', {'pyplus'}), ('POW NEXTTAB SHIFT ALPHA ' + W('IMPORT NUMPY')[8:] + ' EXE', {'pyplus', 'numpy'}), ('1 CATALOG', {'catalog'}), ('1 5 SHIFT VARIABLE 3 1 EXE FORMAT DOWN OK TOOLS OK', {'catalog', 'units'}), ('1 5 SHIFT VARIABLE 1 7 OK', {'catalog', 'units'}), ('1 CATALOG 1 OK', {'catalog'})]
     WAYS += [('HOME ' + k + e, None) for k in ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'XTT', 'FRAC', 'SQUARE', 'EXP', 'COMMA', 'SIN', 'COS')
              for e in ('', ' OK', ' TOOLS', ' TOOLS OK', ' TOOLS DOWN DOWN OK', ' CATALOG', ' VARIABLE', ' OK 2 EXE 3 EXE')]
     WAYS += [('%s %s' % (app, t), None) for app in ('4', '4 1 EXE 2 EXE 5 EXE', '3', '3 OK') for t in ('TOOLS', 'TOOLS 1', 'TOOLS 2', 'TOOLS 3', 'TOOLS 4', 'TOOLS 5', 'NEXTTAB TOOLS', 'NEXTTAB TOOLS 1', 'NEXTTAB TOOLS 2', 'NEXTTAB TOOLS 3')]

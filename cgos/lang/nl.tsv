@@ -10548,7 +10548,7 @@ More than the greatest friction	Meer dan de maximale wrijving
 More than the greatest possible: the claim can't be true	Meer dan het hoogst mogelijke: de bewering kan niet waar zijn
 More than the length: safe to the top	Meer dan de lengte: veilig tot bovenaan
 More than: the total minus what you read at that value	Meer dan: het totaal min wat u bij die waarde afleest
-More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has	Meer om te importeren: statistics, fractions, datetime, time, itertools, json, re, cmath en andere. CATALOG toont wat elk bevat
+More to import: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy and others. Scripts made for a NumWorks (kandinsky, ion) run too. CATALOG lists what each one has	Meer om te importeren: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy en andere. Scripts voor een NumWorks (kandinsky, ion) werken ook. CATALOG toont wat elk bevat
 More trials give a better estimate of the probability	Meer pogingen geven een betere schatting van de kans
 More trials give a better, more reliable estimate: use the results with the most trials	Meer pogingen geven een betere, betrouwbaardere schatting: gebruik de resultaten met de meeste pogingen
 More values are needed	Er zijn meer waarden nodig
@@ -19099,6 +19099,7 @@ a comma between numbers: 3,4,+	een komma tussen getallen: 3,4,+
 a comma between them	een komma ertussen
 a contradiction, so the assumption is false	tegenspraak, dus de aanname is onwaar
 a convex combination	een convexe combinatie
+a copy of its own	een eigen kopie
 a corner	een hoekpunt
 a correlation between ___ and ___	voor een correlatie tussen ___ en ___
 a cubic or quartic	derde- of vierdegraads
@@ -19107,6 +19108,7 @@ a daughter	een dochter
 a decrease	een afname
 a decrease of	een afname van
 a depth of liquid	een diepte van vloeistof
+a diagonal	een diagonaal
 a f(x+c)+d with c	a f(x+c)+d met c
 a force on an area	een kracht op een oppervlak
 a from the vertex to the focus, and as far back to the directrix; e = 1	a van de top naar het brandpunt, en even ver terug naar de richtlijn; e = 1
@@ -19123,6 +19125,7 @@ a is the 1st number, b the 2nd, c the 3rd	a is het 1e getal, b het 2e, c het 3e
 a is the 1st number, b the 2nd, c the 3rd. The sum of the squares of two numbers is a²+b²	a is het 1e getal, b het 2e, c het 3e. De som van de kwadraten van twee getallen is a²+b²
 a letter	een letter
 a letter or a number	een letter of een getal
+a list as an array	lijst als array
 a list, typed (a,b,c,...)	een lijst, getypt als (a,b,c,...)
 a load on the beam; 0 if there is none	een last op de balk; 0 als die er niet is
 a loop	een lus
@@ -19155,6 +19158,7 @@ a point on the line	een punt op de lijn
 a point on the line or its intercept	een punt op de lijn of het snijpunt met de y-as
 a point on the plane	een punt in het vlak
 a point, typed (x,y)	een punt, getypt als (x,y)
+a polynomial at x	een veelterm in x
 a positive	een positief
 a positive correlation between ___ and ___	voor een positieve correlatie tussen ___ en ___
 a random sample	een aselecte steekproef
@@ -19191,6 +19195,7 @@ a value to put in	een waarde om in te vullen
 a vector	een vector
 a vector, typed (a,b,c)	een vector, getypt als (a,b,c)
 a wall	een muur
+a where true, else b	a als waar, anders b
 a whole number	een geheel getal
 a wire that moves	een draad die beweegt
 a year	per jaar
@@ -19200,6 +19205,7 @@ a*b: the rule for numbers, in\nA and B (ALPHA): A+B-AB	a*b: de regel voor getall
 a*b: the rule, in A and B\n(ALPHA), A+B+2AB	a*b: de regel, in A en B\n(ALPHA), A+B+2AB
 a+b+length	a+b+lengte
 a, T: empty to find them	a, T: leeg om ze te vinden
+a, a+step ... before b	a, a+stap ... voor b
 a, b and the greatest, least don't agree	a, b en de grootste, kleinste kloppen niet
 a, b, c must be numbers; f: polynomial, e^kx, sin, cos	a, b, c moeten getallen zijn; f: polynoom, e^kx, sin, cos
 a, b, c%s: P(X=x) in the table's order	a, b, c%s: P(X=x) in de volgorde van de tabel
@@ -19275,6 +19281,8 @@ against distance from	tegenover afstand tot
 against distance from (%s)	tegen de afstand tot (%s)
 against it, holding back	ertegenin, remmend
 ages	leeftijden
+all 0	alles 0
+all 1	alles 1
 all A	alle A
 all B	alle B
 all F	alle F
@@ -19286,6 +19294,9 @@ all b	alle b
 all equally likely	alle even waarschijnlijk
 all f	alle f
 all in one line, no shape	alles op één lijn, geen figuur
+all in one row	alles op één rij
+all multiplied	alles vermenigvuldigd
+all names without np.	namen zonder np.
 all of them	allemaal
 all others	alle andere
 all real %s	alle reële %s
@@ -19294,6 +19305,7 @@ all real values except 0	alle reële waarden behalve 0
 all real x	alle reële x
 all real x except 0	alle reële x behalve 0
 all the same	alle gelijk
+all the same number	overal hetzelfde
 all three	alle drie
 all x except ⑥0	alle x behalve ⑥0
 alternate angles are equal	Z-hoeken zijn gelijk
@@ -19368,10 +19380,14 @@ angle of B's path after, to the line of centres	hoek van de baan van B erna, met
 angle of B's path to the line of centres	hoek van de baan van B met de lijn door de centra
 angle of P above the direction of motion; 0: along it	hoek van P met de bewegingsrichting; 0: in die richting
 angle of P above the slope; 0: along the slope	hoek van P boven de helling; 0: langs de helling
+angle of a cosine	hoek van een cosinus
+angle of a sine	hoek van een sinus
+angle of a tangent	hoek van een tangens
 angle of projection above the horizontal	werphoek boven horizontaal
 angle of the slope	hellingshoek
 angle of the slope it goes up; 0 on a level road	hoek van de helling omhoog; 0 op een vlakke weg
 angle of the slope; 0 on level ground	hellingshoek; 0 op vlakke grond
+angle of y and x	hoek van y en x
 angle the direction of motion turns through	hoek waarover de richting draait
 angle ⑥0	hoek ⑥0
 angle ⑥0, anticlockwise	hoek ⑥0, linksom
@@ -19406,6 +19422,7 @@ any: volume given	willekeurig: volume gegeven
 arc	pijl
 arc length	booglengte
 arcs	pijlen
+are all true?	zijn alle waar?
 are allowed for sub name	zijn toegestaan in de subnaam
 are answers only: clear them ([DEL])	zijn alleen antwoorden: wis ze ([DEL])
 are whole numbers (not % or means)	zijn gehele getallen (geen % of gemiddelden)
@@ -19418,9 +19435,12 @@ area of the segment, between the chord and the arc	oppervlakte van het segment, 
 area of the triangle	oppervlakte van de driehoek
 arg of the centre = ⑥0	arg van het middelpunt = ⑥0
 array item, hash table	array-element, hashtabel
+arrays joined	arrays samengevoegd
 as ___ increases, ___ decreases	als ___ toeneemt, neemt ___ af
 as ___ increases, ___ increases	als ___ toeneemt, neemt ___ toe
+as a list	als lijst
 as a percentage	als percentage
+as another kind	als ander soort
 as given	gegeven
 as long as the text	zo lang zijn als de tekst
 as the amount	als de hoeveelheid
@@ -19457,6 +19477,7 @@ available	beschikbaar
 average	gemiddelde
 average acceleration	gemiddelde versnelling
 average speed	gemiddelde snelheid
+average; axis=1: rows	gemiddelde; axis=1: rijen
 ax+by: the other side of an\nequation to solve in whole\nnumbers	ax+by: de andere kant van een\nvergelijking op te lossen in\ngehele getallen
 a² = ⑥0 (the greater), b² = ⑥1	a² = ⑥0 (de grootste), b² = ⑥1
 a² = ⑥0 (the positive one), b² = ⑥1	a² = ⑥0 (de positieve), b² = ⑥1
@@ -19471,6 +19492,7 @@ b: the second vector\nVARIABLE: a vector stored in\nthe Vector tab	b: de tweede 
 b: y is multiplied by %s each time x goes up by 1	b: y wordt vermenigvuldigd met %s telkens als x 1 omhoog gaat
 b=10^gradient	b=10^rc
 b=log of	b=log van
+back to front	achterstevoren
 bad page count	verkeerd aantal pagina's
 bad page size	verkeerde paginagrootte
 bad version	verkeerde versie
@@ -19496,6 +19518,7 @@ below 7	onder 7
 below AB	onder AB
 below the horizontal by	onder de horizontaal met
 below the line AB	onder de lijn AB
+best line or curve	best passende kromme
 between %s and %s: %s	tussen %s en %s: %s
 between -1 and 1	tussen -1 en 1
 between ___ and ___ (the two things in the table)	tussen ___ en ___ (de twee dingen in de tabel)
@@ -19658,6 +19681,7 @@ cosh x = ⑥0: no solution, cosh x is at least 1	cosh x = ⑥0: geen oplossing, 
 cosh y > 0, so cosh y = ⑤1+x²③	cosh y > 0, dus cosh y = ⑤1+x²③
 cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca vraagt een waarde van 1 of meer
 cosh²x-sinh²x = 1, so	cosh²x-sinh²x = 1, dus
+cosine	cosinus
 cosrule(a, b, C): sides a, b and the angle C between them	cosrule(a, b, C): zijden a, b en de hoek C ertussen
 cosrulea(a, b, c): three sides; the angle opposite c	cosrulea(a, b, c): drie zijden; de hoek tegenover c
 cot = cos÷sin, and c÷s = cot θ	cot = cos÷sin, en c÷s = cot θ
@@ -19709,6 +19733,7 @@ decreased (%s)	afgenomen (%s)
 decreasing	dalend
 deforce(mass, forces, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, printed])	deforce(massa, krachten, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, gedrukt])
 degrees	graden
+degrees to radians	graden naar radialen
 delete one first	verwijder er eerst een
 density	dichtheid
 depends on %s	hangt af van %s
@@ -19724,7 +19749,9 @@ det=0: no inverse	det=0: geen inverse
 det=0: singular, no inverse	det=0: singulier, geen inverse
 det\xe6\x930: it has an inverse	det\xe6\x930: er is een inverse
 detank(volume, flow in, flow out, solute in[, printed])	detank(volume, instroom, uitstroom, stof in[, gedrukt])
+determinant	determinant
 det≠0: it has an inverse	det≠0: hij heeft een inverse
+deviation; ddof=1: sample	afwijking; ddof=1: steekproef
 df = (rows - 1)(columns - 1)	df = (rijen - 1)(kolommen - 1)
 df: degrees of freedom	df: vrijheidsgraden
 df=%s (%s estimated)	df=%s (%s geschat)
@@ -19778,6 +19805,7 @@ does not slide	glijdt niet
 don't agree: fill in one of them	kloppen niet samen: vul er één in
 don't fit	passen niet
 dose	dosis
+dot or matrix product	inproduct of matrixproduct
 double-stranded DNA	dubbelstrengs DNA
 down	omlaag
 down (a down)	omlaag (a omlaag)
@@ -19840,6 +19868,7 @@ e is from 0 to 1	e is van 0 tot 1
 e must be from 0 to 1, so this can't happen	e moet van 0 tot 1 zijn, dus dit kan niet
 e must be less than 1	e moet kleiner zijn dan 1
 e must be more than 1	e moet groter zijn dan 1
+e to the power	e tot de macht
 e to the power of both sides	e tot de macht van beide kanten
 e to the power of each side	e tot de macht van elke kant
 e would not be from 0 to 1	e zou niet tussen 0 en 1 liggen
@@ -20075,6 +20104,7 @@ from	van
 from (-1, -π÷2) up through O to (1, π÷2)	van (-1, -π÷2) omhoog door O naar (1, π÷2)
 from (-1, π) down through (0, π÷2) to (1, 0)	van (-1, π) omlaag door (0, π÷2) naar (1, 0)
 from (⑥0, ⑥1)	vanuit (⑥0, ⑥1)
+from 0 to 1	van 0 tot 1
 from A	vanaf A
 from a flask of	uit een maatkolf van
 from l to the diagonal	van l naar de diagonaal
@@ -20211,8 +20241,12 @@ how many	hoeveel
 how many (up to 20)	hoeveel (tot 20)
 how many (up to 30)	hoeveel (tot 30)
 how many below	hoeveel onder
+how many numbers	hoeveel getallen
 how many orders	hoeveel ordes
 how many terms the sum has	hoeveel termen de som heeft
+hyperbolic cosine	cosinus hyperbolicus
+hyperbolic sine	sinus hyperbolicus
+hyperbolic tangent	tangens hyperbolicus
 hypermetropia (long)	verziendheid
 h÷3×((first+last)+4(odd ones)+2(other even ones))	h÷3×((eerste+laatste)+4(oneven)+2(andere even))
 i and j	i en j
@@ -20242,6 +20276,7 @@ in denary	decimaal
 in denary, e.g. -37	decimaal, bijv. -37
 in from the other side	in vanaf de andere kant
 in light years	in lichtjaar
+in order	op volgorde
 in radians	in radialen
 in radians, at	in radialen, bij
 in row %d	in rij %d
@@ -20261,6 +20296,7 @@ increased	toegenomen
 increased (%s)	toegenomen (%s)
 increasing	stijgend
 induct(term in r, sum to n)	induct(term in r, som tot n)
+infinity	oneindig
 inflection	buigpunt
 initialize all	alles initialiseren
 inner	binnenste
@@ -20275,6 +20311,7 @@ into itself	in zichzelf staan
 intparts(f[, u][, from, to])	intparts(f[, u][, van, tot])
 intractable	praktisch onoplosbaar
 intsub(f, U=g(x) or x=g(U)[, from, to][, k sin(U)])	intsub(f, U=g(x) of x=g(U)[, van, tot][, k sin(U)])
+inverse matrix	inverse matrix
 inversely prop	omgekeerd evenredig
 inverting	inverterend
 ions	ionen
@@ -20282,6 +20319,7 @@ is 0 or negative: put the minus	is 0 of negatief: zet de min
 is 0: no force acts on it	is 0: er werkt geen kracht op
 is 0: the resultant is the other one	is 0: de resultante is de andere
 is a whole number: the first is 1	is een geheel getal: de eerste is 1
+is any true?	is er een waar?
 is below absolute zero (-273 °C)	is onder het absolute nulpunt (-273 °C)
 is column	is kolom
 is different from	verschilt van
@@ -20293,6 +20331,7 @@ is from 0 to 1 (half: 1/2)	is van 0 tot 1 (de helft: 1/2)
 is greater than	is groter dan
 is in %. Choose (0 to 1)	is in %. Kies (0 tot 1)
 is in it	ligt erin
+is it nan?	is het nan?
 is less than	is kleiner dan
 is less than the groups added up	is minder dan de groepen samen
 is less than the histogram's total	is minder dan het totaal van het histogram
@@ -20370,6 +20409,7 @@ k=%s times a year	k=%s keer per jaar
 k=gradient=%s	k=rc=%s
 kJ ha⁻¹ year⁻¹	kJ ha⁻¹ jaar⁻¹
 kJ m⁻² year⁻¹	kJ m⁻² jaar⁻¹
+kept from a to b	begrensd van a tot b
 kg ha⁻¹ year⁻¹	kg ha⁻¹ jaar⁻¹
 kilo, mega, giga, tera: × 1000 each; kibi, mebi, gibi, tebi: × 1024 each. 1 byte = 8 bits	kilo, mega, giga, tera: elk × 1000; kibi, mebi, gibi, tebi: elk × 1024. 1 byte = 8 bits
 kilobases	kilobasen
@@ -20391,6 +20431,7 @@ left of AB	links van AB
 left side	linkerlid
 length	lengte
 length of a turn	lengte van een winding
+length of a vector	lengte van een vector
 length of one	lengte van één
 length of the beam PQ	lengte van de balk PQ
 length of the chord	lengte van de koorde
@@ -20504,6 +20545,8 @@ log base must be positive and not 1	grondtal van log: positief en niet 1
 log of a product: add. Of a quotient: subtract	log van een product: optellen. Van een quotiënt: aftrekken
 log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b	De log van b met grondtal a is ln(b)/ln(a): beide vragen hoe vaak u a vermenigvuldigt om b te krijgen
 log of zero or a negative number	log van nul of een negatief getal
+log to base 10	log met grondtal 10
+log to base 2	log met grondtal 2
 log(⑥0) = 1, base ⑥1	log(⑥0) = 1, grondtal ⑥1
 logarithmic	logaritmisch
 log₁₀ of it	log₁₀ ervan
@@ -20618,6 +20661,7 @@ more than 0, and p more than 0: a minimum	groter dan 0, en p groter dan 0: een m
 more than 9 (1010 to 1111)	meer dan 9 (1010 tot 1111)
 more than one edge between two vertices	meer dan één kant tussen twee knopen
 move together	samen verder
+moved along	opgeschoven
 moving down	omlaag
 moving up	omhoog
 multiplied, divided	vermenigvuldigd, gedeeld
@@ -20698,12 +20742,14 @@ n is not a whole number: check the values	n is geen geheel getal: controleer de 
 n is the number of pairs	n is het aantal paren
 n must be a whole number from 1 to 2000	n moet een geheel getal van 1 tot 2000 zijn
 n must be a whole number: round up for "least n"	n moet geheel zijn: rond naar boven af bij "kleinste n"
+n numbers from a to b	n getallen van a tot b
 n odd, n = 2m + 1: %s	n oneven, n = 2m + 1: %s
 n of the other side	n van andere kant
 n of where it starts	n van beginstof
 n or M in Formula	n of M in formule
 n or M in a Formula	n of M in een formule
 n picks, put back each time: the same chances every time	n trekkingen met teruglegging: elke keer dezelfde kansen
+n powers of 10	n machten van 10
 n times	n keer
 n to	n tot
 n would be %s, not a whole number	n zou %s zijn, geen geheel getal
@@ -20769,6 +20815,7 @@ na = ⑥8: it fits too	na = ⑥8: past ook
 name is too long	naam is te lang
 names of 1 to 5 letters	namen van 1 tot 5 letters
 natural length	rustlengte
+natural log, ln	natuurlijke log, ln
 near point	nabijheidspunt
 nearly straight	bijna recht
 need the time they were counted in, the row below	hebben de teltijd nodig, de rij eronder
@@ -20875,6 +20922,7 @@ not Hamiltonian	niet hamiltoniaans
 not Normal, n large	niet normaal, n groot
 not a convex combination	geen convexe combinatie
 not a group	geen groep
+not a number	geen getal
 not a picture file	geen afbeeldingsbestand
 not a point	geen punt
 not a random variable	geen toevalsvariabele
@@ -21248,6 +21296,7 @@ r=1: every term is a, sum=na	r=1: elke term is a, som=na
 r=: what r equals, in θ	r=: wat r is, in θ
 r^n=1, so the sum	r^n=1, dus de som
 radians	radialen
+radians to degrees	radialen naar graden
 radius	straal
 radius (empty: none)	straal (leeg: geen)
 radius of the circle	straal van de cirkel
@@ -21262,6 +21311,7 @@ rate=k[A]¹[B]²: set each order first	snelheid=k[A]¹[B]²: stel eerst elke ord
 reaction at support X, upwards	reactiekracht in steunpunt X, omhoog
 reaction at support Y, upwards	reactiekracht in steunpunt Y, omhoog
 reaction of the surface; 0 as it leaves	reactiekracht van het oppervlak; 0 bij het loskomen
+read between points	gelezen tussen punten
 readings	metingen
 really differ	verschillen echt
 recessive, a	recessief, a
@@ -21295,12 +21345,16 @@ rootmap(polynomial, 1 to 4, k)	rootmap(polynoom, 1 tot 4, k)
 rootpat(cubic or quartic, A, 1/A, B[, A>0])	rootpat(graad 3 of 4, A, 1/A, B[, A>0])
 roots	wortels
 roughly symmetrical	ongeveer symmetrisch
+rounded down	naar beneden afgerond
+rounded up	naar boven afgerond
 row	rij
 row 1	rij 1
 row 2	rij 2
 row 3	rij 3
 row total	rijtotaal
 rows	rijen
+rows and columns	rijen en kolommen
+rows as columns	rijen als kolommen
 rs (without its minus)	rs (zonder de min)
 rs: Spearman's coefficient when\nthe question gives it (and n)	rs: de coëfficiënt van Spearman als\nde vraag die geeft (en n)
 rth(r, n, p): whole numbers r <= n	rth(r, n, p): gehele getallen r <= n
@@ -21389,6 +21443,8 @@ sin, cos and tan repeat, so there are more answers than the calculator key gives
 sin, cos and tan take each value again at other angles. The symmetry of the graph shows where	sin, cos en tan nemen elke waarde weer aan bij andere hoeken. De symmetrie van de grafiek toont waar
 sin, cos: at most 1	sin, cos: hoogstens 1
 sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca: waarde van -1 tot 1 nodig
+sine	sinus
+sine, in radians	sinus, in radialen
 singular	singulier
 sinh x reflected in y=x: through O, always rising	sinh x gespiegeld in y=x: door O, altijd stijgend
 sinh, cosh as powers of e	sinh, cosh als machten van e
@@ -21493,6 +21549,7 @@ standardised value of x, (x-μ)/σ	gestandaardiseerde waarde van x, (x-μ)/σ
 standardised value of x₁	gestandaardiseerde waarde van x₁
 standardised value of x₂	gestandaardiseerde waarde van x₂
 start	begin
+start with this line	begin met deze regel
 start x	begin x
 start y	begin y
 starts at (1, 0) and rises	begint in (1, 0) en stijgt
@@ -21529,6 +21586,7 @@ successes seen: like 21	waargenomen successen: zoals 21
 sufficient	voldoende
 sum	som
 sum of mass	som van massa
+sum of the diagonal	som van de diagonaal
 sum of the first n terms	som van de eerste n termen
 sum of the first n terms, or of the Σ; or like S6²	som van de eerste n termen, of van de Σ; of zoals S6²
 sum to infinity; only when r is between -1 and 1	som tot oneindig; alleen als r tussen -1 en 1 ligt
@@ -21589,6 +21647,7 @@ tan θ: more than 0	tan θ: meer dan 0
 tan(x/2) has no value between\nthe limits: split it at π	tan(x/2) heeft geen waarde tussen\nde grenzen: splits bij π
 tan(y-direction, vertical)	tan(y-richting, verticaal)
 tan=sin÷cos: cos cancels	tan=sin÷cos: cos valt weg
+tangent	tangens
 tangent at %s	raaklijn in %s
 tangents from a point to a circle are equal	raaklijnstukken vanuit een punt zijn gelijk
 tanh\xe5\xca needs a value between -1 and 1	tanh\xe5\xca vraagt een waarde tussen -1 en 1
@@ -21672,7 +21731,11 @@ the geometric model fits	het meetkundige model past
 the given model does not fit ___	het gegeven model past niet bij ___
 the highest power wanted: like 3	de hoogste gewenste macht: zoals 3
 the highest power: like 3 (1 to 12)	de hoogste macht: zoals 3 (1 tot 12)
+the identity matrix	eenheidsmatrix
+the kind of number	soort getal
 the larger	de grootste
+the larger of each two	de grootste van elk paar
+the largest	de grootste
 the last line below	de laatste regel hieronder
 the last one	de laatste
 the left end: like 1	het linkereind: zoals 1
@@ -21708,6 +21771,7 @@ the median of ___ is different from that of ___	de mediaan van ___ is anders dan
 the median of ___ is greater than that of ___	de mediaan van ___ is groter dan die van ___
 the median of ___ is less than that of ___	de mediaan van ___ is kleiner dan die van ___
 the middle	het midden
+the middle one	de middelste
 the midpoint cuts the line in half	het midden deelt het lijnstuk in tweeën
 the model fits	het model past
 the moles, or the mass	de mol, of de massa
@@ -21736,6 +21800,7 @@ the other side	de andere zijde
 the other side: like 8	de andere zijde: zoals 8
 the other)	de andere)
 the output of each row from the top	de uitvoer van elke rij van boven af
+the places in order	plaatsen op volgorde
 the plane	het vlak
 the plane (any point of the line)	het vlak (elk punt van de lijn)
 the plants with fertiliser	de planten met mest
@@ -21762,6 +21827,7 @@ the same area, later	zelfde gebied, later
 the same as (MN)\xe5\xca above	gelijk aan (MN)\xe5\xca hierboven
 the same as Auto Power Off	gelijk aan Autom uitzetten
 the same as the distance to the plane	gelijk aan de afstand tot het vlak
+the same in a new shape	in een andere vorm
 the same line	dezelfde lijn
 the same number of parts	evenveel kentallen
 the same ones, twice	dezelfde, twee keer
@@ -21771,8 +21837,11 @@ the side opposite the angle wanted	de zijde tegenover de gevraagde hoek
 the side you start from	de kant waar u begint
 the significance level	het significantieniveau
 the smaller	de kleinste
+the smaller of each two	de kleinste van elk paar
+the smallest	de kleinste
 the start	het begin
 the statement is false	de bewering is onwaar
+the steps between	de stappen ertussen
 the sum = %s	de som = %s
 the sum's term in n, as printed after Σ (ALPHA 8 types n); fills a and r	de term van de som in n, zoals gedrukt na Σ (ALPHA 8 typt n); vult a en r in
 the sum\tadd them	de som\toptellen
@@ -21867,6 +21936,7 @@ to check	ter controle
 to look inside the files	om in de bestanden te zoeken
 to make k larger	om k groter te maken
 to make k smaller	om k kleiner te maken
+to n decimals	op n decimalen
 to spare	over
 to the ceiling	met het plafond
 to the centre ⑥0; furthest ⑥0 + ⑥1 = ⑥2, nearest ⑥3	tot het middelpunt ⑥0; verst ⑥0 + ⑥1 = ⑥2, dichtstbij ⑥3
@@ -21891,12 +21961,14 @@ total mass	totale massa
 total volume	totaal volume
 Trans Dark	Trans donker
 Type the equation as printed	Typ de vergelijking zoals ze er staat
+total; axis=0: columns	totaal; axis=0: kolommen
 transferred	overgedragen
 translation of ⑥0 down (y - ⑥0)	verschuiving ⑥0 omlaag (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	verschuiving ⑥0 naar links (x - ⑥0)
 translation of ⑥0 to the right (x + ⑥0)	verschuiving ⑥0 naar rechts (x + ⑥0)
 translation of ⑥0 up (y + ⑥0)	verschuiving ⑥0 omhoog (y + ⑥0)
 trap(f, from, to, strips); {y values}: strips one fewer	trap(f, van, tot, stroken); {y-waarden}: één strook minder
+trapezium rule	trapeziumregel
 travelling salesman, brute force	handelsreiziger, brute force
 trend may not go on	trend kan ophouden
 trials	pogingen
@@ -22010,8 +22082,10 @@ value then	waarde dan
 values	waarden
 values are the Formula Solver's	waarden komen uit Formules
 variable	variabele
+variance	variantie
 variance ⑥0	variantie ⑥0
 vdist(point, line point, line direction)	vdist(punt, punt op de lijn, richting)
+vector product	uitproduct
 velocity along the wall: it does not change	snelheid langs de muur: die verandert niet
 velocity at the end	snelheid aan het eind
 velocity at the start	snelheid aan het begin
@@ -22061,6 +22135,8 @@ where it stops, and for N	waar die stopt, en voor N
 where n	waarbij n
 where n starts (empty: 1), here or for a sum of the terms given	waar n begint (leeg: 1), hier of voor een som van de gegeven termen
 where tan %s=	waarbij tan %s=
+where the largest is	waar de grootste staat
+where the smallest is	waar de kleinste staat
 where x	met x
 where Σx², Σy² are the variances of the two populations	waarbij Σx², Σy² de varianties van de twee populaties zijn
 where Σ² is the variance of the population	waarbij Σ² de variantie van de populatie is
@@ -22083,6 +22159,7 @@ whole	geheel
 whole area	hele oppervlakte
 whole numbers	gehele getallen
 whole volume	hele volume
+whole, b not included	geheel, zonder b
 why a t test or Wilcoxon	waarom t-toets of Wilcoxon
 why a test on r	waarom een toets op r
 why binomial or Poisson	binomiaal of Poisson?
@@ -22109,6 +22186,7 @@ with sin cos tan of kx	met sin cos tan van kx
 with u	met u
 with w = ⑥0	met w = ⑥0
 without it	zonder
+without the minus	zonder het min
 without two numbers before it	zonder twee getallen ervoor
 words (e.g. %s):	van de vraag (bijv. %s):
 words with spaces: ALPHA, then the . key	woorden met spaties: ALPHA, dan de toets .

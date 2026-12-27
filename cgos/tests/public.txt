@@ -24,7 +24,7 @@ crithomefixtest 234 0 9
 crithomefixtest 231 0 10
 crithomefixtest 235 0 10
 critpythonemutest 0 1 0 image
-critpythonfixtest 21 12 5 image
+critpythonfixtest 21 12 20 image
 critsubjectsfixtest 75 0 3
 disttest 269 52 4 image
 dtabletest 43 0 2
@@ -63,6 +63,7 @@ groupstest 86 0 13
 groupstest 88 0 13
 groupstest 86 0 17
 groupstest 87 0 17
+groupstest 86 0 12
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -79,6 +80,7 @@ latecalltest 18 0 3
 latetest 2362 0 248
 lettertest 3264 542 233 image
 latetest 2081 0 471
+latetest 2130 0 472
 lettertest 3264 542 236 image
 latecalltest 15 0 3
 latetest 2039 0 482
@@ -139,7 +141,7 @@ puttest 23 0 5
 pwr1test 14 2 1 image loader
 py129libtest 93 0 3
 py129safetest 69 0 4
-py129test 122 27 19 image
+py129test 122 27 27 image
 pycmptest 797 0 3
 recurtest 2413 49 157 image
 rigtest 31 0 22
@@ -252,6 +254,7 @@ v200boottest 0 0 0 emulator loader
 v200caretemutest 0 1 0 emulator
 v200carettest 331 0 114
 v200carettest 327 0 114
+v200carettest 327 0 114
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
@@ -297,6 +300,7 @@ v200subjtest 367 2 12 counter
 v200syruptest 86 0 2
 v200subjtest 367 2 13 counter
 v200syruptest 86 0 2
+v200subjtest 367 2 12 counter
 v200teartest 0 235 0 image
 v200timetest 90 0 4
 v200triangletest 76 0 4
@@ -324,6 +328,8 @@ v210detest 137 0 16
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
 v210findtest 835 0 17
+v210numpyemutest 0 0 0 image
+v210numpytest 789 8 3 image
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

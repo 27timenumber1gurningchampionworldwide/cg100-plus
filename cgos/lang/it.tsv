@@ -10625,7 +10625,7 @@ More than the greatest friction	Più dell'attrito massimo
 More than the greatest possible: the claim can't be true	Più del massimo possibile: l'affermazione non può essere vera
 More than the length: safe to the top	Più della lunghezza: sicura fino in cima
 More than: the total minus what you read at that value	Più di: il totale meno ciò che si legge a quel valore
-More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has	Altri moduli: statistics, fractions, datetime, time, itertools, json, re, cmath e altri. CATALOG elenca il contenuto di ciascuno
+More to import: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy and others. Scripts made for a NumWorks (kandinsky, ion) run too. CATALOG lists what each one has	Altri moduli: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy e altri. Funzionano anche gli script fatti per una NumWorks (kandinsky, ion). CATALOG elenca il contenuto di ciascuno
 More trials give a better estimate of the probability	Più prove danno una stima migliore della probabilità
 More trials give a better, more reliable estimate: use the results with the most trials	Più prove danno una stima migliore e più affidabile: usare i risultati con più prove
 More values are needed	Servono più valori
@@ -19238,6 +19238,7 @@ a comma between numbers: 3,4,+	una virgola tra i numeri: 3,4,+
 a comma between them	una virgola in mezzo
 a contradiction, so the assumption is false	contraddizione, quindi l'ipotesi è falsa
 a convex combination	una combinazione convessa
+a copy of its own	una copia a parte
 a corner	un vertice
 a correlation between ___ and ___	una correlazione tra ___ e ___
 a cubic or quartic	di terzo o quarto grado
@@ -19246,6 +19247,7 @@ a daughter	una femmina
 a decrease	una diminuzione
 a decrease of	una diminuzione del
 a depth of liquid	una profondità di liquido
+a diagonal	una diagonale
 a f(x+c)+d with c	a f(x+c)+d con c
 a force on an area	una forza su un'area
 a from the vertex to the focus, and as far back to the directrix; e = 1	a dal vertice al fuoco, e altrettanto indietro fino alla direttrice; e = 1
@@ -19262,6 +19264,7 @@ a is the 1st number, b the 2nd, c the 3rd	a è il primo numero, b il secondo, c 
 a is the 1st number, b the 2nd, c the 3rd. The sum of the squares of two numbers is a²+b²	a è il primo numero, b il secondo, c il terzo. La somma dei quadrati di due numeri è a²+b²
 a letter	una lettera
 a letter or a number	una lettera o un numero
+a list as an array	lista in array
 a list, typed (a,b,c,...)	un elenco, scritto (a,b,c,...)
 a load on the beam; 0 if there is none	un carico sulla trave; 0 se non c'è
 a loop	un cappio
@@ -19294,6 +19297,7 @@ a point on the line	un punto della retta
 a point on the line or its intercept	un punto della retta o la sua intercetta
 a point on the plane	un punto del piano
 a point, typed (x,y)	un punto, scritto (x,y)
+a polynomial at x	un polinomio in x
 a positive	un'associazione positiva
 a positive correlation between ___ and ___	una correlazione positiva tra ___ e ___
 a random sample	un campione casuale
@@ -19330,6 +19334,7 @@ a value to put in	un valore da sostituire
 a vector	un vettore
 a vector, typed (a,b,c)	un vettore, scritto (a,b,c)
 a wall	un muro
+a where true, else b	a se vero, altrimenti b
 a whole number	un numero intero
 a wire that moves	un filo che si muove
 a year	all'anno
@@ -19339,6 +19344,7 @@ a*b: the rule for numbers, in\nA and B (ALPHA): A+B-AB	a*b: la regola per i nume
 a*b: the rule, in A and B\n(ALPHA), A+B+2AB	a*b: la regola, in A e B\n(ALPHA), A+B+2AB
 a+b+length	a+b+lunghezza
 a, T: empty to find them	a, T: vuoti per trovarli
+a, a+step ... before b	a, a+passo ... senza b
 a, b and the greatest, least don't agree	a, b e massimo, minimo non concordano
 a, b, c must be numbers; f: polynomial, e^kx, sin, cos	a, b, c devono essere numeri; f: polinomio, e^kx, sin, cos
 a, b, c%s: P(X=x) in the table's order	a, b, c%s: P(X=x) nell'ordine della tabella
@@ -19414,6 +19420,8 @@ against distance from	rispetto alla distanza da
 against distance from (%s)	rispetto alla distanza da (%s)
 against it, holding back	contro, lo trattiene
 ages	età
+all 0	tutti 0
+all 1	tutti 1
 all A	tutti A
 all B	tutti B
 all F	tutti F
@@ -19425,6 +19433,9 @@ all b	tutti b
 all equally likely	equiprobabili
 all f	tutti f
 all in one line, no shape	tutto su una retta, nessuna figura
+all in one row	tutto in una riga
+all multiplied	tutti moltiplicati
+all names without np.	nomi senza np.
 all of them	tutti
 all others	tutti gli altri
 all real %s	ogni %s reale
@@ -19433,6 +19444,7 @@ all real values except 0	ogni valore reale tranne 0
 all real x	ogni x reale
 all real x except 0	ogni x reale tranne 0
 all the same	tutti uguali
+all the same number	lo stesso numero
 all three	tutti e tre
 all x except ⑥0	ogni x tranne ⑥0
 alternate angles are equal	angoli alterni uguali
@@ -19508,10 +19520,14 @@ angle of B's path after, to the line of centres	angolo della traiettoria di B do
 angle of B's path to the line of centres	angolo della traiettoria di B con la linea dei centri
 angle of P above the direction of motion; 0: along it	angolo di P con il verso del moto; 0: lungo il moto
 angle of P above the slope; 0: along the slope	angolo di P sopra il pendio; 0: lungo il pendio
+angle of a cosine	angolo di un coseno
+angle of a sine	angolo di un seno
+angle of a tangent	angolo di una tangente
 angle of projection above the horizontal	angolo di lancio sopra l'orizzontale
 angle of the slope	angolo del piano inclinato
 angle of the slope it goes up; 0 on a level road	angolo della salita; 0 su strada piana
 angle of the slope; 0 on level ground	angolo del pendio; 0 su suolo orizzontale
+angle of y and x	angolo di y e x
 angle the direction of motion turns through	angolo di deviazione del moto
 angle ⑥0	angolo ⑥0
 angle ⑥0, anticlockwise	angolo ⑥0, antiorario
@@ -19546,6 +19562,7 @@ any: volume given	qualsiasi: volume dato
 arc	arco
 arc length	lunghezza dell'arco
 arcs	archi
+are all true?	sono tutti veri?
 are allowed for sub name	ammessi nel sottonome
 are answers only: clear them ([DEL])	sono solo risposte: cancellarle ([DEL])
 are whole numbers (not % or means)	sono interi (non % né medie)
@@ -19557,9 +19574,12 @@ area of the segment, between the chord and the arc	area del segmento, tra la cor
 area of the triangle	area del triangolo
 arg of the centre = ⑥0	arg del centro = ⑥0
 array item, hash table	elemento di array, tabella hash
+arrays joined	array uniti
 as ___ increases, ___ decreases	quando ___ aumenta, ___ diminuisce
 as ___ increases, ___ increases	quando ___ aumenta, ___ aumenta
+as a list	come lista
 as a percentage	in percentuale
+as another kind	come altro tipo
 as given	date
 as long as the text	lunga quanto il testo
 as the amount	come la quantità
@@ -19596,6 +19616,7 @@ available	disponibile
 average	media
 average acceleration	accelerazione media
 average speed	velocità media
+average; axis=1: rows	media; axis=1: righe
 ax+by: the other side of an\nequation to solve in whole\nnumbers	ax+by: l'altro membro di\nun'equazione da risolvere in\ninteri
 a² = ⑥0 (the greater), b² = ⑥1	a² = ⑥0 (il maggiore), b² = ⑥1
 a² = ⑥0 (the positive one), b² = ⑥1	a² = ⑥0 (quello positivo), b² = ⑥1
@@ -19610,6 +19631,7 @@ b: the second vector\nVARIABLE: a vector stored in\nthe Vector tab	b: il secondo
 b: y is multiplied by %s each time x goes up by 1	b: y si moltiplica per %s ogni volta che x sale di 1
 b=10^gradient	b=10^coeff. angolare
 b=log of	b=log di
+back to front	al contrario
 bad page count	numero di pagine errato
 bad page size	dimensione pagina errata
 bad version	versione errata
@@ -19636,6 +19658,7 @@ below 7	sotto 7
 below AB	sotto AB
 below the horizontal by	sotto l'orizzontale di
 below the line AB	sotto la retta AB
+best line or curve	migliore retta o curva
 between %s and %s: %s	tra %s e %s: %s
 between -1 and 1	tra -1 e 1
 between ___ and ___ (the two things in the table)	tra ___ e ___ (le due cose della tabella)
@@ -19805,6 +19828,7 @@ cosh x = ⑥0: no solution, cosh x is at least 1	cosh x = ⑥0: nessuna soluzion
 cosh y > 0, so cosh y = ⑤1+x²③	cosh y > 0, quindi cosh y = ⑤1+x²③
 cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca vuole un valore da 1 in su
 cosh²x-sinh²x = 1, so	cosh²x-sinh²x = 1, quindi
+cosine	coseno
 cosrule(a, b, C): sides a, b and the angle C between them	cosrule(a, b, C): lati a, b e l'angolo C compreso
 cosrulea(a, b, c): three sides; the angle opposite c	cosrulea(a, b, c): tre lati; l'angolo opposto a c
 cot = cos÷sin, and c÷s = cot θ	cot = cos÷sin, e c÷s = cot θ
@@ -19855,6 +19879,7 @@ decreased (%s)	diminuito (%s)
 decreasing	decrescente
 deforce(mass, forces, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, printed])	deforce(massa, forze, 1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx[, stampato])
 degrees	gradi
+degrees to radians	gradi in radianti
 delete one first	eliminarne prima uno
 density	densità
 depends on %s	dipende da %s
@@ -19871,7 +19896,9 @@ det=0: no inverse	det=0: nessuna inversa
 det=0: singular, no inverse	det=0: singolare, senza inversa
 det\xe6\x930: it has an inverse	det\xe6\x930: ha un'inversa
 detank(volume, flow in, flow out, solute in[, printed])	detank(volume, portata in, out, soluto in[, stampato])
+determinant	determinante
 det≠0: it has an inverse	det≠0: ha un'inversa
+deviation; ddof=1: sample	deviazione; ddof=1: campione
 df = (rows - 1)(columns - 1)	gl = (righe - 1)(colonne - 1)
 df: degrees of freedom	df: gradi di libertà
 df=%s (%s estimated)	df=%s (%s stimati)
@@ -19926,6 +19953,7 @@ dominant	dominante
 dominant, A	dominante, A
 don't agree: fill in one of them	non concordano: inserirne una
 don't fit	non vanno bene
+dot or matrix product	prodotto scalare, matrici
 double-stranded DNA	DNA a doppio filamento
 down	verso il basso
 down (a down)	in giù (a in giù)
@@ -19989,6 +20017,7 @@ e is from 0 to 1	e va da 0 a 1
 e must be from 0 to 1, so this can't happen	e deve andare da 0 a 1, quindi non può succedere
 e must be less than 1	e deve essere minore di 1
 e must be more than 1	e deve essere maggiore di 1
+e to the power	e elevato a x
 e to the power of both sides	e alla potenza di entrambi i membri
 e to the power of each side	e elevato a ogni membro
 e would not be from 0 to 1	e non sarebbe tra 0 e 1
@@ -20227,6 +20256,7 @@ from	da
 from (-1, -π÷2) up through O to (1, π÷2)	da (-1, -π÷2) sale per O fino a (1, π÷2)
 from (-1, π) down through (0, π÷2) to (1, 0)	da (-1, π) scende per (0, π÷2) fino a (1, 0)
 from (⑥0, ⑥1)	da (⑥0, ⑥1)
+from 0 to 1	da 0 a 1
 from A	da A
 from a flask of	da un matraccio di
 from l to the diagonal	da l alla diagonale
@@ -20368,8 +20398,12 @@ how many	quanti
 how many (up to 20)	quanti (fino a 20)
 how many (up to 30)	quanti (fino a 30)
 how many below	quanti sotto
+how many numbers	quanti numeri
 how many orders	quanti ordini
 how many terms the sum has	quanti termini ha la somma
+hyperbolic cosine	coseno iperbolico
+hyperbolic sine	seno iperbolico
+hyperbolic tangent	tangente iperbolica
 hypermetropia (long)	ipermetropia
 h÷3×((first+last)+4(odd ones)+2(other even ones))	h÷3×((prima+ultima)+4(dispari)+2(altre pari))
 i and j	i e j
@@ -20398,6 +20432,7 @@ in denary	in decimale
 in denary, e.g. -37	in decimale, es. -37
 in from the other side	entra dall'altro lato
 in light years	in anni luce
+in order	in ordine
 in radians	in radianti
 in radians, at	in radianti, a
 in row %d	nella riga %d
@@ -20417,6 +20452,7 @@ increased	aumentato
 increased (%s)	aumentato (%s)
 increasing	crescente
 induct(term in r, sum to n)	induct(termine in r, somma fino a n)
+infinity	infinito
 inflection	flesso
 initialize all	inizializza tutto
 inner	interna
@@ -20432,6 +20468,7 @@ intparts(f[, u][, from, to])	intparts(f[, u][, da, a])
 intractable	intrattabile
 introns	introni
 intsub(f, U=g(x) or x=g(U)[, from, to][, k sin(U)])	intsub(f, U=g(x) o x=g(U)[, da, a][, k sin(U)])
+inverse matrix	matrice inversa
 inversely prop	inversamente prop.
 inverting	invertente
 ions	ioni
@@ -20439,6 +20476,7 @@ is 0 or negative: put the minus	è 0 o negativo: mettere il meno
 is 0: no force acts on it	è 0: nessuna forza agisce su di essa
 is 0: the resultant is the other one	è 0: la risultante è l'altra
 is a whole number: the first is 1	è un intero: la prima è 1
+is any true?	qualcuno è vero?
 is below absolute zero (-273 °C)	è sotto lo zero assoluto (-273 °C)
 is column	è la colonna
 is different from	è diversa da
@@ -20450,6 +20488,7 @@ is from 0 to 1 (half: 1/2)	è da 0 a 1 (metà: 1/2)
 is greater than	è maggiore di
 is in %. Choose (0 to 1)	è in %. Scegliere (0 a 1)
 is in it	è dentro
+is it nan?	è nan?
 is less than	è minore di
 is less than the groups added up	è meno della somma dei gruppi
 is less than the histogram's total	è meno del totale dell'istogramma
@@ -20527,6 +20566,7 @@ k=%s times a year	k=%s volte all'anno
 k=gradient=%s	k=coeff.=%s
 kJ ha⁻¹ year⁻¹	kJ ha⁻¹ anno⁻¹
 kJ m⁻² year⁻¹	kJ m⁻² anno⁻¹
+kept from a to b	limitato da a a b
 kg ha⁻¹ year⁻¹	kg ha⁻¹ anno⁻¹
 kilo, mega, giga, tera: × 1000 each; kibi, mebi, gibi, tebi: × 1024 each. 1 byte = 8 bits	kilo, mega, giga, tera: × 1000 ciascuno; kibi, mebi, gibi, tebi: × 1024 ciascuno. 1 byte = 8 bit
 kilobases	chilobasi
@@ -20548,6 +20588,7 @@ left of AB	a sinistra di AB
 left side	primo membro
 length	lunghezza
 length of a turn	lunghezza di un giro
+length of a vector	lunghezza di un vettore
 length of one	lunghezza di uno
 length of the beam PQ	lunghezza della trave PQ
 length of the chord	lunghezza della corda
@@ -20661,6 +20702,8 @@ log base must be positive and not 1	la base del log deve essere positiva e non 1
 log of a product: add. Of a quotient: subtract	log di un prodotto: sommare. Di un quoziente: sottrarre
 log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b	Il log di b in base a è ln(b)/ln(a): entrambi dicono quante volte moltiplicare a per avere b
 log of zero or a negative number	log di zero o di un numero negativo
+log to base 10	log in base 10
+log to base 2	log in base 2
 logarithmic	logaritmica
 log₁₀ of it	il suo log₁₀
 log₁₀ of that	log₁₀ di quello
@@ -20782,6 +20825,7 @@ more than 0, and p more than 0: a minimum	maggiore di 0, e p maggiore di 0: un m
 more than 9 (1010 to 1111)	maggiore di 9 (da 1010 a 1111)
 more than one edge between two vertices	più di un arco tra due vertici
 move together	si muovono insieme
+moved along	spostato
 moving down	in discesa
 moving up	in salita
 multiplied, divided	moltiplicati, divisi
@@ -20863,12 +20907,14 @@ n is not a whole number: check the values	n non è intero: controllare i valori
 n is the number of pairs	n è il numero di coppie
 n must be a whole number from 1 to 2000	n deve essere un intero da 1 a 2000
 n must be a whole number: round up for "least n"	n deve essere intero: arrotondare per eccesso per "n minimo"
+n numbers from a to b	n numeri da a a b
 n odd, n = 2m + 1: %s	n dispari, n = 2m + 1: %s
 n of the other side	n dell'altro lato
 n of where it starts	n del mezzo iniziale
 n or M in Formula	n o M in formula
 n or M in a Formula	n o M in una formula
 n picks, put back each time: the same chances every time	n estrazioni con reinserimento: le stesse probabilità ogni volta
+n powers of 10	n potenze di 10
 n times	n volte
 n to	n fino a
 n would be %s, not a whole number	n sarebbe %s, non un intero
@@ -20936,6 +20982,7 @@ na = ⑥8: it fits too	na = ⑥8: va bene anche
 name is too long	nome è troppo lungo
 names of 1 to 5 letters	nomi da 1 a 5 lettere
 natural length	lunghezza a riposo
+natural log, ln	log naturale, ln
 near point	punto prossimo
 nearly straight	quasi retto
 need the time they were counted in, the row below	richiedono il tempo di conteggio, la riga sotto
@@ -21041,6 +21088,7 @@ not Hamiltonian	non hamiltoniano
 not Normal, n large	non norm., n grande
 not a convex combination	non è una combinazione convessa
 not a group	non è un gruppo
+not a number	non è un numero
 not a picture file	non è un file immagine
 not a point	non è un punto
 not a random variable	non è una variabile casuale
@@ -21425,6 +21473,7 @@ r=1: every term is a, sum=na	r=1: ogni termine è a, somma=na
 r=: what r equals, in θ	r=: quanto vale r, in θ
 r^n=1, so the sum	r^n=1, quindi la somma
 radians	radianti
+radians to degrees	radianti in gradi
 radius	raggio
 radius (empty: none)	raggio (vuoto: nessuna)
 radius of the circle	raggio della circonferenza
@@ -21440,6 +21489,7 @@ reactant	reagente
 reaction at support X, upwards	reazione all'appoggio X, verso l'alto
 reaction at support Y, upwards	reazione all'appoggio Y, verso l'alto
 reaction of the surface; 0 as it leaves	reazione della superficie; 0 quando si stacca
+read between points	letto tra i punti
 readings	letture
 really differ	davvero diverse
 recessive, a	recessiva, a
@@ -21473,12 +21523,16 @@ rootmap(polynomial, 1 to 4, k)	rootmap(polinomio, da 1 a 4, k)
 rootpat(cubic or quartic, A, 1/A, B[, A>0])	rootpat(grado 3 o 4, A, 1/A, B[, A>0])
 roots	radici
 roughly symmetrical	circa simmetrica
+rounded down	arrotondato in giù
+rounded up	arrotondato in su
 row	riga
 row 1	riga 1
 row 2	riga 2
 row 3	riga 3
 row total	totale di riga
 rows	righe
+rows and columns	righe e colonne
+rows as columns	righe come colonne
 rs (without its minus)	rs (senza il meno)
 rs: Spearman's coefficient when\nthe question gives it (and n)	rs: il coefficiente di Spearman quando\nil quesito lo dà (e n)
 rth(r, n, p): whole numbers r <= n	rth(r, n, p): interi r <= n
@@ -21571,6 +21625,8 @@ sin, cos and tan repeat, so there are more answers than the calculator key gives
 sin, cos and tan take each value again at other angles. The symmetry of the graph shows where	sin, cos e tan riprendono ogni valore ad altri angoli. La simmetria del grafico mostra dove
 sin, cos: at most 1	sin, cos: al massimo 1
 sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca vogliono un valore da -1 a 1
+sine	seno
+sine, in radians	seno, in radianti
 singular	singolare
 sinh x reflected in y=x: through O, always rising	sinh x riflessa in y=x: per O, sempre crescente
 sinh, cosh as powers of e	sinh, cosh come potenze di e
@@ -21675,6 +21731,7 @@ standardised value of x, (x-μ)/σ	valore standardizzato di x, (x-μ)/σ
 standardised value of x₁	valore standardizzato di x₁
 standardised value of x₂	valore standardizzato di x₂
 start	inizio
+start with this line	iniziare con questo
 start x	x iniziale
 start y	y iniziale
 starts at (1, 0) and rises	parte da (1, 0) e cresce
@@ -21711,6 +21768,7 @@ successes seen: like 21	successi osservati: come 21
 sufficient	sufficiente
 sum	somma
 sum of mass	somma delle masse
+sum of the diagonal	somma della diagonale
 sum of the first n terms	somma dei primi n termini
 sum of the first n terms, or of the Σ; or like S6²	somma dei primi n termini, o del Σ; o come S6²
 sum to infinity; only when r is between -1 and 1	somma all'infinito; solo se r è tra -1 e 1
@@ -21772,6 +21830,7 @@ tan θ: more than 0	tan θ: più di 0
 tan(x/2) has no value between\nthe limits: split it at π	tan(x/2) non ha valore tra\ngli estremi: dividere in π
 tan(y-direction, vertical)	tan(direzione y, verticale)
 tan=sin÷cos: cos cancels	tan=sin÷cos: cos si semplifica
+tangent	tangente
 tangent at %s	tangente in %s
 tangents from a point to a circle are equal	le tangenti da un punto sono uguali
 tanh\xe5\xca needs a value between -1 and 1	tanh\xe5\xca vuole un valore tra -1 e 1
@@ -21856,7 +21915,11 @@ the geometric model fits	il modello geometrico si adatta
 the given model does not fit ___	il modello dato non si adatta a ___
 the highest power wanted: like 3	la massima potenza voluta: come 3
 the highest power: like 3 (1 to 12)	la massima potenza: come 3 (da 1 a 12)
+the identity matrix	matrice identità
+the kind of number	tipo di numero
 the larger	il maggiore
+the larger of each two	il maggiore dei due
+the largest	il più grande
 the last line below	l'ultima riga sotto
 the last one	l'ultimo
 the left end: like 1	l'estremo sinistro: come 1
@@ -21892,6 +21955,7 @@ the median of ___ is different from that of ___	la mediana di ___ è diversa da 
 the median of ___ is greater than that of ___	la mediana di ___ è maggiore di quella di ___
 the median of ___ is less than that of ___	la mediana di ___ è minore di quella di ___
 the middle	centro
+the middle one	quello in mezzo
 the midpoint cuts the line in half	il punto medio divide il segmento a metà
 the model fits	il modello va bene
 the moles, or the mass	le moli, o la massa
@@ -21920,6 +21984,7 @@ the other side	l'altro lato
 the other side: like 8	l'altro lato: come 8
 the other)	l'altro)
 the output of each row from the top	l'uscita di ogni riga dall'alto
+the places in order	posizioni in ordine
 the plane	il piano
 the plane (any point of the line)	il piano (un punto qualsiasi della retta)
 the plants with fertiliser	le piante con concime
@@ -21946,6 +22011,7 @@ the same area, later	la stessa area, dopo
 the same as (MN)\xe5\xca above	uguale a (MN)\xe5\xca sopra
 the same as Auto Power Off	come Spegnimento autom.
 the same as the distance to the plane	la stessa della distanza dal piano
+the same in a new shape	con altra forma
 the same line	la stessa retta
 the same number of parts	lo stesso numero di componenti
 the same ones, twice	gli stessi, due volte
@@ -21955,8 +22021,11 @@ the side opposite the angle wanted	il lato opposto all'angolo cercato
 the side you start from	il membro da cui si parte
 the significance level	il livello di significatività
 the smaller	il minore
+the smaller of each two	il minore dei due
+the smallest	il più piccolo
 the start	la partenza
 the statement is false	l'enunciato è falso
+the steps between	differenze successive
 the sum = %s	la somma = %s
 the sum's term in n, as printed after Σ (ALPHA 8 types n); fills a and r	il termine in n della somma, come è stampato dopo Σ (ALPHA 8 scrive n); inserisce a e r
 the sum\tadd them	la somma\tsommare
@@ -22051,6 +22120,7 @@ to check	da verificare
 to look inside the files	per cercare dentro i file
 to make k larger	per aumentare k
 to make k smaller	per diminuire k
+to n decimals	a n decimali
 to spare	di avanzo
 to the ceiling	con il soffitto
 to the centre ⑥0; furthest ⑥0 + ⑥1 = ⑥2, nearest ⑥3	al centro ⑥0; più lontano ⑥0 + ⑥1 = ⑥2, più vicino ⑥3
@@ -22075,6 +22145,7 @@ total mass	massa totale
 total volume	volume totale
 Trans Dark	Trans scuro
 Type the equation as printed	Scrivere l'equazione così com'è
+total; axis=0: columns	totale; axis=0: colonne
 transferred	trasferita
 translation of ⑥0 down (y - ⑥0)	traslazione di ⑥0 in basso (y - ⑥0)
 translation of ⑥0 to the left (x - ⑥0)	traslazione di ⑥0 a sinistra (x - ⑥0)
@@ -22082,6 +22153,7 @@ translation of ⑥0 to the right (x + ⑥0)	traslazione di ⑥0 a destra (x + �
 translation of ⑥0 up (y + ⑥0)	traslazione di ⑥0 in alto (y + ⑥0)
 trap(f, from, to, strips); {y values}: strips one fewer	trap(f, da, a, strisce); {valori di y}: una striscia in meno
 trapezium	trapezio
+trapezium rule	regola dei trapezi
 travelling salesman, brute force	commesso viaggiatore, forza bruta
 trend may not go on	tendenza può non continuare
 trials	prove
@@ -22201,9 +22273,11 @@ value then	valore allora
 values	valori
 values are the Formula Solver's	valori sono di Formule
 variable	variabile
+variance	varianza
 variance ⑥0	varianza ⑥0
 vdist(point, line point, line direction)	vdist(punto, punto della retta, direzione)
 vector	vettore
+vector product	prodotto vettoriale
 velocity along the wall: it does not change	velocità lungo il muro: non cambia
 velocity at the end	velocità alla fine
 velocity at the start	velocità all'inizio
@@ -22257,6 +22331,8 @@ where it stops, and for N	dove si ferma, e per N
 where n	dove n
 where n starts (empty: 1), here or for a sum of the terms given	da dove parte n (vuoto: 1), qui o per una somma dei termini dati
 where tan %s=	dove tan %s=
+where the largest is	dov'è il più grande
+where the smallest is	dov'è il più piccolo
 where x	dove x
 where Σx², Σy² are the variances of the two populations	dove Σx², Σy² sono le varianze delle due popolazioni
 where Σ² is the variance of the population	dove Σ² è la varianza della popolazione
@@ -22279,6 +22355,7 @@ whole	intero
 whole area	area intera
 whole numbers	numeri interi
 whole volume	volume intero
+whole, b not included	intero, b escluso
 why a t test or Wilcoxon	perché test t o Wilcoxon
 why a test on r	perché un test su r
 why binomial or Poisson	perché binomiale o Poisson
@@ -22305,6 +22382,7 @@ with sin cos tan of kx	con sin cos tan di kx
 with u	con u
 with w = ⑥0	con w = ⑥0
 without it	senza
+without the minus	senza il meno
 without two numbers before it	senza due numeri prima
 words (e.g. %s):	del quesito (es. %s):
 words with spaces: ALPHA, then the . key	parole con spazi: ALPHA, poi il tasto .

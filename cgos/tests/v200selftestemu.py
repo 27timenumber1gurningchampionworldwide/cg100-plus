@@ -113,7 +113,7 @@ def first(d): return log_of(d).split('--')[0].split('\n')[3:]
 def fault_build():
     root, stage = os.path.abspath('../..'), os.path.join(W, 'fault')
     os.makedirs(stage + '/cgos', exist_ok=True)
-    for a, b in (('lib/', 'lib/'), ('tools/', 'tools/'), *(('cgos/%s/' % d, 'cgos/%s/' % d) for d in ('src', 'assets', 'tools', 'giac', 'mpy', 'mpy129'))):
+    for a, b in (('lib/', 'lib/'), ('tools/', 'tools/'), *(('cgos/%s/' % d, 'cgos/%s/' % d) for d in ('src', 'assets', 'tools', 'giac', 'mpy', 'mpy129', 'numpy'))):
         subprocess.run(['rsync', '-a', '--checksum', '--delete', '--exclude', 'numineq.c', '--exclude', 'sheet.c', root + '/' + a, stage + '/' + b], check=True)
     for f in ('cgos/CMakeLists.txt', 'cgos/parts-info.json', 'build.sh'): shutil.copy2(root + '/' + f, stage + '/' + f)
     for f, old, new in (('numineq.c', 'rel_text[4] = { ">", "<"', 'rel_text[4] = { "<", "<"'),
