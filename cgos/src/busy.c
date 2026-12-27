@@ -14,6 +14,7 @@
 #include "cg.h"
 #include "stall.h"
 #include "selftest.h"
+#include "showme.h"
 
 extern uint32_t const psa_busy[4][22];      /* probsim_anim_data.c: its four turns, 30 x 22 */
 bool busy_quiet;
@@ -110,7 +111,7 @@ static void bar_off(void);
 void work_meter(int left)
 {
 #ifndef M2_HOST
-    if(st_on) return;           /* V200SELFTEST: the panel has the self-test's page */
+    if(st_on || show_on) return;        /* V200SELFTEST, V210SHOW: the panel has the self-test's page, a lesson's bar */
 #endif
     if(meter.on) { meter.depth = work_on; return; }
     if(work_on != 1 || !os_extras || work_no_bar || work_leaving || key_held_ms() > 0) return;        /* (a held key: the next picture comes) */
@@ -274,7 +275,7 @@ void work_icon_own(void) { work_bar = false; }
 static void work_turn(void)
 {
 #ifndef M2_HOST
-    if(st_on) return;           /* V200SELFTEST: it comes by the clock */
+    if(st_on || show_on) return;        /* V200SELFTEST: it comes by the clock */
 #endif
     uint32_t now = cg_ms();
     if(meter.due && (int)(now - meter.step) > METER_FIRST_MS) bar_off();        /* (no frame yet, but more work after it) */

@@ -43,7 +43,7 @@ def read(f): return open(os.path.join(SRC, f)).read()
 
 
 # 1 ------------------------------------------------------------------------------------------------------------------------------
-player = read('selftest.c')
+player = read('selftest_player.inc')
 table = player[player.index('} const keys[] = {'):player.index('/* A to Z')]
 NAMES = set(re.findall(r'\{ "([A-Z0-9]+)", K_', table))
 CHECKS = re.findall(r'^\{ "((?:[^"\\]|\\.)*)", (\w+), "((?:[^"\\]|\\.)*)" \},', read('selftest_checks.inc'), re.M)

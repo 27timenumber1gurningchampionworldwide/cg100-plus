@@ -112,7 +112,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 }
 /* V200KINFIX: + on, Link (usblink.c) after them: no badge, as every key has its app */
 #define LINK_CELL (-2)
-/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS on HOME, Off by default) */
+/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS (Experimental), Off by default) */
 #define CAS_CELL (-3)
 static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 static int cells_n(void);
@@ -230,6 +230,8 @@ static int const badge_keys[APP_COUNT] = {
     K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP,
     K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
 };
+
+int home_app_key(int a) { return badge_keys[app_place(a)]; }        /* V210SHOW: the key that opens it, in this country */
 
 /* V201HOMEKEYS (Sayer, 26 Dec: "the letters only go up to L"): + on, the letters go on in CG100+'s own cells after Casio's (the
    subjects, CAS, Link) and the add-ins, by place: ALPHA and the letter opens one (M is on the 7, which opens place 7 without it).

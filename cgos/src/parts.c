@@ -126,7 +126,7 @@ char *part_texts(part_kept_t const *k, int *len)
 }
 extern part_t const part_list[];
 extern char const part_set[];           /* "CGSET:1a2b3c4d" */
-enum { PARTS_MAX = 24, PAGE = 4096, HEAD = 96, ROW = 32 };
+enum { PARTS_MAX = 32, PAGE = 4096, HEAD = 96, ROW = 32 };        /* (a bit each in users and missed; coldlink.py stops a build with more) */
 enum { READ_PIECE = 64 * 1024 };      /* about 36 ms on the calculator */
 static struct { void *raw; uint32_t used; bool vars; } open_[PARTS_MAX];
 uint32_t parts_turn;
@@ -430,7 +430,7 @@ bool part_there_(late_t const *p, char const *name) { (void)p; return why_not(na
 bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 {
     int why = part_open_(p, name);
-    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : "A-level Maths", why, behind);
+    if(why) can_not(name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : "A-level Maths", why, behind);
     return !why;
 }
 bool part_need(late_t const *p) { (void)p; return true; }

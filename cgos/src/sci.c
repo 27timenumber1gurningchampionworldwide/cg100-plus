@@ -23,6 +23,7 @@
 #include "eval.h"
 #include "letters.h"
 #include "printed.h"
+#include "formio.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdarg.h>
@@ -1888,6 +1889,7 @@ enum { E_BACK, E_DONE, E_HOME };
 static int gone;
 static int enter_formula(char *txt, int first, bool sum)
 {
+    if(FIO_ON) { snprintf(txt, SCI_TXT, "%s", fio_text); return strlen(fio_text) < SCI_TXT ? E_DONE : E_BACK; }
     int k = first;
     snprintf(fs, sizeof fs, "%s", first >= 0 ? "" : txt);
     fp = (int)strlen(fs);
@@ -1942,7 +1944,8 @@ static int enter_number(char *txt, double *v, uint8_t *sf, int first)
     tc = &c;
     field_printed = true;
     int rc = E_BACK;
-    if(first >= 0) {
+    if(FIO_ON) m2_insert_expr(&c, fio_typed);
+    else if(first >= 0) {
         field_type(&c, first, draw_form);
         if(field_popup_key(first) && m2_empty(e)) goto out;
     }
@@ -1958,8 +1961,7 @@ static int enter_number(char *txt, double *v, uint8_t *sf, int first)
         m2_to_ascii(e, before, sizeof before);
     }
     while(1) {
-        draw_form();
-        dupdate();
+        if(!FIO_ON) { draw_form(); dupdate(); }
         int k = key_wait();
         if(k == K_HOME) { rc = E_HOME; break; }
         if(k == K_BACK) break;
@@ -2033,7 +2035,8 @@ static int enter_expr(int i, int first)
     char *ex = ex_of(i);
     bool alg = F->f[i].flags & SF_ALG, lw = m2_lower;
     m2_lower &= !(F->f[i].flags & SF_CAPS);
-    if(first >= 0) {
+    if(FIO_ON) m2_insert_expr(&c, fio_typed);
+    else if(first >= 0) {
         field_type(&c, first, draw_form);
         if(field_popup_key(first) && m2_empty(e)) goto out;
     }
@@ -2042,8 +2045,7 @@ static int enter_expr(int i, int first)
         if(was) { m2_insert_expr(&c, was); m2_free(was); }
     }
     while(1) {
-        draw_form();
-        dupdate();
+        if(!FIO_ON) { draw_form(); dupdate(); }
         int k = key_wait();
         if(k == K_HOME) { rc = E_HOME; break; }
         if(k == K_BACK) break;
@@ -2109,7 +2111,8 @@ static int enter(int first)
     int i = it[line].i;
     sci_field_t const *f = &F->f[i];
     if(f->flags & (SF_EXPR | SF_ALG)) return enter_expr(i, first);
-    bool has = isalpha((unsigned char)S->txt[i][0]) || S->txt[i][0] == '(';
+    char const *now = FIO_ON ? fio_text : S->txt[i];
+    bool has = isalpha((unsigned char)now[0]) || now[0] == '(';
     if((f->flags & SF_MR) && (first < 0 ? has : f_letter(first) || first == K_LPAR)) {
         char t[SCI_TXT];
         strcpy(t, S->txt[i]);
@@ -2164,7 +2167,7 @@ static bool execute(void)
     bool ok = check_given(&at) && (F->calc ? F->calc() : sci_solve_eqs()) && !failed;
     if(ok && sci_over) ok = sci_fail("Too long to show here", "Do it in parts, or a smaller power");
     if(ok && !nans) ok = sci_fail("Not enough values", "Fill in one more value");
-    if(ok) { checks(); rows_build(); return true; }
+    if(ok) { checks(); if(!FIO_ON) rows_build(); return true; }
     for(int k = 0; k < nit; k++) if(at >= 0 && it[k].t == I_FIELD && it[k].i == at) line = k;
     eq_error(fail1, fail2[0] ? fail2 : NULL, draw_form);
     return false;
@@ -2236,9 +2239,9 @@ static void next_cell(void)
 
 static int left_line, left_col;            /* where HOME left a form, and that it showed its result (database.h, db_resume) */
 static bool left_result, back_in;
+static state_t *kept[SCI_MAX];
 static bool run_form(sci_form_t const *f, int id)       /* id: its number in the index */
 {
-    static state_t *kept[SCI_MAX];
     F = f;
     if(f->page) back_in = false;
     if(f->page) return read_page(f->name, f->page, NULL, 0);
@@ -2610,3 +2613,4 @@ bool sci_open_at(int i, int from)
     F = &G->forms[k];
     return closed(from < 0 ? run_form(F, i) : read_page(F->name, F->page, F->page ? NULL : F->note, from));
 }
+#include "sci_io.inc"

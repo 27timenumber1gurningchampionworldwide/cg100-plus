@@ -22,6 +22,8 @@
   its own test without SIM_VANILLA.
 - trigtest.py: trig equations in an interval vs reviewed answers (trigtest_expected.txt; --update after checking by hand).
 - simulttest.py: simultaneous equations vs reviewed answers (simulttest_expected.txt).
+- simanytest.py: Equation > Simultaneous (Any), 2 to 6 equations of any kind: 322 systems with answers from scipy or made round a
+  known point (simanytest_cases.txt), then the screen from HOME, AC, and the linear ones against Casio's own.
 - ineqtest.py: inequalities vs reviewed answers (ineqtest_expected.txt; --update after checking by hand).
 - inttest.py (SymPy): every integral in inttest_cases.txt must integrate and differentiate back.
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.
@@ -87,6 +89,9 @@
 - v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the five languages (`lang/xx.tsv`): nothing cut on any form or search row, no text over
   another on every third route of `crashhunt_routes.txt` (half in Full Screen), no English sentence left there, the numbers in all patterns, the
   characters, the conclusions word for word, search words, the exam's sheets in English with a line that says so. `ROUTES=1`: every route.
+- v210unitstest.py (V210UNITS): units in Calculate. Every factor against scipy.constants and pint (`v210units_ref/factors.txt`), + off against the
+  OS's own (`casio.txt`), 300 random sums worked out a second time in Python, written cases (`cases.txt`: line, answer, reason), exam questions by keys.
+  `sim --units "5[km/h]*20[min]" ...` works out lines without keys. v210unitsemutest.py: the same screens on the calculator's build, in the emulator.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and
   its key count (KEYS in the table: a change that needs more keys fails); then that job's fixes. Prints the keys of all 30.
 - v200aqafmtest.py (V200AQAFM): Further Maths for AQA 7367. 30 typical questions from HOME with their key counts (a change that needs
@@ -105,6 +110,10 @@
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210workingtest.py (V210WORK): the sums of v210working_table.txt (GCSE and A-level, everyday ones) and the lines a teacher wants for each, in order;
+  v210whytest.py: which "Why?" a line gets, that none gets another's, that each text fits and can be drawn; v210matrixtest.py: Rref(, Ref(, Det( and
+  a matrix's inverse from the screen, each row operation done again in fractions; v210worksweep.py [seed]: 675 random sums, every line against the
+  one before it, by the calculator's own verify( ) and by SymPy. v210shots.py DIR makes the report's pictures
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)
@@ -144,6 +153,9 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
+- v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other
+  countries, French, Full Screen and a theme; the words that find it; pause, steps, speed, Your Turn and its hints; the user's files. The second on the
+  emulated calculator (a minute): every lesson's last screen is the simulator's, AC at 12 places, batteries out, a cable, the files byte for byte the same
 - v200countrytest.py (V200COUNTRY): System > Country. Every case in the private references `ref/v200country/cases.txt`
   ("us|keys": HOME, the Catalog and its lists, the Country page and switching) is compared with the real OS's frame in
   that country (skipped without them); then the setting (an older CG100P.CFG stays on United Kingdom, a new one takes the
@@ -371,3 +383,11 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
 - `v200subjsearchtest.py`: the search inside a subject (CATALOG in its lists and pages): 20 words each of `v200subjsearch_words.py`, a word that only a
   note has, nothing found, the way back, the hint and TOOLS, notes in HOME's search, what a letter costs.
+- `v210formstest.py`: every form of every engine through `src/formio.h` (docs/FORMS.md) against its screen: answers, lines of Working, the words of a
+  refusal, the student's values untouched. The questions of the maths, Formula Solver, Computer Science and Discrete forms are in
+  `v210forms_cases.py`: **a new form needs a line there**. Usual values (`x_usual.c`) with many seeds. `--log FILE` reads what
+  `FORMIO_LOG=FILE tests/run.sh lettertest ...` wrote: any suite that fills in forms, compared the same way.
+- `v210numpytest.py`: numpy for the + 's Python (V210NUMPY): 631 lines (`v210numpy/cases.txt`) and 11 programs give the text the real numpy gives
+  (`real.txt`, `realprograms.txt`: recorded with `--record PYTHON`, a Python that has numpy), but for the lines of `known.txt`, each looked at;
+  CATALOG's words and their examples, AC, memory, no part installed, pyplot with arrays the same dot by dot as with lists. And kandinsky and ion, NumWorks' two modules.
+- `v210numpyemutest.py`: the same lines on the emulated calculator, how long a 50 by 50 system and a plot of 1000 points take, AC, 100,000 numbers, a game's pace on kandinsky's screen.

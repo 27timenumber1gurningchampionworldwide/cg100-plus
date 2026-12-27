@@ -39,6 +39,15 @@
    "required": false,
    "needs": []
   },
+  "CGNUMPY.CGP": {
+   "title": "Python: numpy",
+   "about": "numpy for scripts in the Python app (CG100+ extras on)",
+   "default": true,
+   "required": false,
+   "needs": [
+    "CGPYTHON.CGP"
+   ]
+  },
   "CGBIO.CGP": {
    "title": "Biology",
    "about": "Biology on HOME: AQA A-level (7402)",
@@ -134,6 +143,22 @@
    "required": false,
    "needs": []
   },
+  "CGDIFF.CGP": {
+   "title": "Slope Field",
+   "about": "Equation > Differential Equation: slope fields, solution curves and phase planes drawn",
+   "default": true,
+   "required": false,
+   "needs": [
+    "CGMATHS.CGP"
+   ]
+  },
+  "CGUNITS.CGP": {
+   "title": "Units",
+   "about": "Units in Calculate: 5 km/h × 20 min = 1.67 km, any unit into another, the physical constants with theirs",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
   "CGTEST.CGP": {
    "title": "Self-test",
    "about": "System > Version > TOOLS > Self-test: CG100+ tries itself out on the calculator and says what is not as it should be",
@@ -157,6 +182,13 @@
     "CGDOCS.CGP",
     "CGMATHS.CGP"
    ]
+  },
+  "CGSHOW.CGP": {
+   "title": "Show Me",
+   "about": "HOME's search, and TOOLS in Solve a Question: the calculator presses the keys of an example itself, then it is your turn",
+   "default": true,
+   "required": false,
+   "needs": []
   },
   "CGNOTES.CGP": {
    "title": "Notes",

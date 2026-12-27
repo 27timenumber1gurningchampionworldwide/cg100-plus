@@ -527,7 +527,7 @@ def screens():
     s_, _ = keys(PAGE + 'DOWN TOOLS 3 OK HOME HOME 1 SHIFT DOT PLUS 1 EXE', store(CAS='= letters\n= integrate(x*exp(x),x)\n'))
     check('Copy Answer, SHIFT . in Calculate: the sum goes on there', re.search(r'^MATH 3\d\d \d+ 0$', s_[-1], re.M) and re.search(r'^MATH -?\d+ \d+ \(.*1\).*\+1$', s_[-1], re.M), s_[-1])
     d_ = store(CAS='= letters\n= A^2-B^2\n')
-    s_, _ = keys('1 1 XTT SQUARE PLUS 3 XTT EXE TOOLS 9 2 HOME ' + PAGE, d_)
+    s_, _ = keys('1 1 XTT SQUARE PLUS 3 XTT EXE TOOLS UP UP UP UP EXE 2 HOME ' + PAGE, d_)
     check('Copy to Document, from Calculate to the page', (text_of(d_) or '').startswith('= letters\n= A^2-B^2\n= ') and len(text_of(d_).split('\n')) == 4, (text_of(d_), s_[-1]))
     s_, _ = keys(PAGE, store(CAS='= letters\n= A=2\n= graph A*x^2-3, 2x from -5 to 5\n'))
     check('a graph on the page, with a letter that has a value', 'Graph' in s_[-1] and 'no value' not in s_[-1], s_[-1])
