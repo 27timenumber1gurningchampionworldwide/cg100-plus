@@ -93,12 +93,18 @@ static void look(late_t const *p, int start);
 static struct { late_t *p; char const *name; int part; unsigned needs; } pack[];     /* (needs: the parts it calls, by their bits) */
 static void *const ways[];              /* the functions of parts that other files call */
 static void open_it(int k, char const *how);
+static unsigned long *stack;    /* where the program's own ends while fault() runs */
 static void fault(int s, siginfo_t *i, void *c)
 {
     char *at = i->si_addr;
     if(((ucontext_t *)c)->uc_mcontext.gregs[REG_RIP] == (long)at)
         for(int k = 0; pack[k].p; k++) if(pack[k].part && at >= (char *)pack[k].p->ram && at < (char *)pack[k].p->ram + pack[k].p->len)
-            for(int w = 0; ways[w]; w++) if(ways[w] == at) { open_it(k, "stub"); return; }
+            for(int w = 0; ways[w]; w++) if(ways[w] == at) {
+                stack = (unsigned long *)((ucontext_t *)c)->uc_mcontext.gregs[REG_RSP];
+                open_it(k, "stub");
+                stack = NULL;
+                return;
+            }
     fprintf(stderr, "LATE fault at %%p from %%p\\n", i->si_addr, (void *)((ucontext_t *)c)->uc_mcontext.gregs[REG_RIP]);
     _exit(99);
 }
@@ -144,7 +150,8 @@ static unsigned running(void)
     unsigned long here = 0, *end = __libc_stack_end;
     unsigned on = 0;
     if(&here > end || end - &here > 1L << 20) return ~0u;       /* (an interpreter's own stack) */
-    for(unsigned long *q = &here; q < end; q++)
+    /* (below the program's is what the kernel keeps of the processor for fault(): on some it is long, and only partly written, with old addresses in it) */
+    for(unsigned long *q = stack ? stack : &here; q < end; q++)
         for(int k = 0; pack[k].p; k++) if(pack[k].part && !(on >> k & 1) && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) {
             /* (where a function starts is no place to return to: it is what fault() left there when it opened the part, and how much of that
                stays depends on the processor. On some the sciences' engine was never closed for it) */
