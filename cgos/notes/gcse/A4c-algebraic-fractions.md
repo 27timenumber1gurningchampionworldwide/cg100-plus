@@ -34,6 +34,13 @@ find: solve 4/(x+3) + 2/(x-1) = 1, multiply through
 3. 4x² − 6x − 6 = 0, so 2x² − 3x − 3 = 0
 4. Formula: **x = 2.19 or x = −0.686** (3 s.f.)
 
+## In a sequence
+find: nth term is a fraction, sum of two consecutive terms, prove that the maximum sum
+> nth term (n + 2)/(n² + 5n + 6). Prove that two consecutive terms never add up to more than 9/20.
+1. (n + 2)/((n + 2)(n + 3)) = 1/(n + 3)
+2. As n grows the bottom grows, so the terms get **smaller**
+3. The first two are the biggest: 1/4 + 1/5 = **9/20**
+
 ## Go on
 [Algebraic Fractions](form:Algebraic Fractions)
 [Factorise](note:A4b)
