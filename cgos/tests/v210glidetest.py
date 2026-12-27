@@ -153,9 +153,16 @@ if want('vanilla'):
 
 FURTHER = 'SHIFT CATALOG ' + T('transformation') + ' DOWN' * 4
 if want('search'):
-    r = run('SHIFT CATALOG ' + T('natural frequency') + ' DOWN PAUSE=20000', **N)
+    r = run('SHIFT CATALOG ' + T('natural frequency') + ' DOWN PAUSE=40000', **N)
     ys = sorted({e[2] for e in slides(r)})
     check('search: the name and the line of text under it', len(ys) == 2 and [[e[5] for e in slides(r) if e[2] == y].count(-1) for y in ys] == [3, 1], ys)
+    # one at a time (Sayer, 27 Dec): the name to its end and back, then the line, then the name again
+    way, out = [], None
+    for e in slides(r):
+        if e[5] > 0 and out is None: out = e[2]; way.append(e[2])
+        if e[2] != out: way.append('two')
+        if e[5] <= 0: out = None
+    check('search: one line on its way at a time, in turns', 'two' not in way and way == [ys[0], ys[-1]] * (len(way) // 2) + [ys[0]] * (len(way) % 2) and len(way) > 3, way)
     line = [e for e in slides(r) if ys and e[2] == ys[-1]]
     again = [b[5] for a, b in zip(line, line[1:]) if a[5] == a[6]]          # (0, 0, -1)
     check('search: the line goes on from the words found, the next time from its beginning', line and line[0][5] > 100 and again == [0, 0, -1], (line[:1], again))

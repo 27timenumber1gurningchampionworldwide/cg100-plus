@@ -287,7 +287,7 @@ v210formstest 7436 0 163
 v210keysemutest 0 96 0 image
 v210keystest 337 5 40 image
 v210glideemutest 0 0 0 image
-v210glidetest 128 2 63 image
+v210glidetest 129 2 63 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image

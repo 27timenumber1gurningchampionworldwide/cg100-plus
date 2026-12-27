@@ -6,7 +6,8 @@
    comes, into a picture as long as the line; a step sends the row's own strip out of it. The steps are time-outs of the key wait: a key is
    seen as soon as without them, puts the strip back (a millisecond) and is handled. While a key repeats nothing begins.
 
-   0.4 s, then to the left in even steps, 1 s at the end, back at once; three times, then it rests. A title once. With Selector Animation off
+   0.4 s, then to the left in even steps, 1 s at the end, back at once; three times, then it rests. A title once. One line at a time: the
+   title, then the name and the line under it take turns (Sayer, 27 Dec: "two scrolling at once is a bit weird"). With Selector Animation off
    (or the power saver) it goes in jumps, a second each. */
 #include "os.h"
 #include "theme.h"
@@ -169,51 +170,57 @@ void slide_key(void)
 }
 
 static int first_ms(void) { return anim_glides() ? FIRST_MS : STAY_MS; }
-int slide_next(void)
+/* whose turn it is: the one on its way, else the title, else the one that went the least often */
+static line_t *turn(void)
 {
-    int next = -1;
-    if(!lines[0].on && !lines[1].on && !TITLE->on) return -1;
-    uint32_t const now = cg_ms();
+    line_t *t = NULL;
     EACH(l) {
         if(!l->on) continue;
-        if(!l->timed) { l->timed = true; l->at = now + (uint32_t)first_ms(); }
-        int left = (int)(l->at - now);
-        if(left < 0) left = 0;
-        if(next < 0 || left < next) next = left;
+        if(l->phase != WAITS) return l;
+        if(!t || l == TITLE || l->round < t->round) t = l;
     }
-    return next;
+    return t;
+}
+int slide_next(void)
+{
+    line_t *l = turn();
+    if(!l) return -1;
+    uint32_t const now = cg_ms();
+    if(!l->timed) { l->timed = true; l->at = now + (uint32_t)first_ms(); }
+    int const left = (int)(l->at - now);
+    return left < 0 ? 0 : left;
 }
 void slide_step(void)
 {
     uint32_t const now = cg_ms();
-    EACH(l) {
-        if(!l->on || !l->timed || (int)(l->at - now) > 0) continue;
-        if(l->phase == WAITS && key_repeat_left() >= 0) { l->at = now + 50; continue; }     /* an arrow is held: it is on its way */
-        int const end = l->all - l->w;
-        if(l->phase == STAYS) {
-            l->phase = WAITS;
-            l->at = now + (uint32_t)first_ms();
-            bool const again = ++l->round < l->rounds;
-            show(l, again && l->from ? 0 : -1);         /* (the second time from its beginning, whatever was shown of it) */
-            if(!again) drop(l);
-            continue;
-        }
-        if(l->phase == WAITS) {
-            if(!l->pic && !slide_picture(l)) { l->on = false; continue; }
-            l->off = l->round ? 0 : l->from;
-            l->phase = GOES;
-            l->at = now;
-        }
-        if(anim_glides()) {
-            l->off = (int16_t)(l->off + STEP_PX);
-            l->at += STEP_MS;
-            if((int)(now - l->at) > STEP_MS) l->at = now + STEP_MS;     /* (something took longer: on from here, no jump) */
-        }
-        else {
-            l->off = (int16_t)(l->off + (l->w > 2 * OVERLAP ? l->w - OVERLAP : l->w));
-            l->at = now + STAY_MS;
-        }
-        if(l->off >= end) { l->off = (int16_t)end; l->phase = STAYS; l->at = now + STAY_MS; }
-        show(l, l->off);
+    line_t *l = turn();
+    if(!l || !l->timed || (int)(l->at - now) > 0) return;
+    if(l->phase == WAITS && key_repeat_left() >= 0) { l->at = now + 50; return; }     /* an arrow is held: it is on its way */
+    int const end = l->all - l->w;
+    if(l->phase == STAYS) {
+        l->phase = WAITS;
+        bool const again = ++l->round < l->rounds;
+        show(l, again && l->from ? 0 : -1);         /* (the second time from its beginning, whatever was shown of it) */
+        if(!again) drop(l);
+        l->timed = false;
+        if((l = turn())) { l->timed = true; l->at = now + (uint32_t)first_ms(); }
+        return;
     }
+    if(l->phase == WAITS) {
+        if(!l->pic && !slide_picture(l)) { l->on = false; return; }
+        l->off = l->round ? 0 : l->from;
+        l->phase = GOES;
+        l->at = now;
+    }
+    if(anim_glides()) {
+        l->off = (int16_t)(l->off + STEP_PX);
+        l->at += STEP_MS;
+        if((int)(now - l->at) > STEP_MS) l->at = now + STEP_MS;     /* (something took longer: on from here, no jump) */
+    }
+    else {
+        l->off = (int16_t)(l->off + (l->w > 2 * OVERLAP ? l->w - OVERLAP : l->w));
+        l->at = now + STAY_MS;
+    }
+    if(l->off >= end) { l->off = (int16_t)end; l->phase = STAYS; l->at = now + STAY_MS; }
+    show(l, l->off);
 }
