@@ -326,5 +326,32 @@ ok('FP1.7 touch', simplify(dis((m * x + aa / m) ** 2 - 4 * aa * x)) == 0, simpli
    all(expand((p + q) * 2 * aa * s_ - 2 * aa * s_ ** 2 - 2 * aa * p * q) == 0 for s_ in (p, q)), all(expand(s_ * aa * (p + q) - aa * p * q - aa * s_ ** 2) == 0 for s_ in (p, q)), expand((R_(3, 2) * aa * t) ** 2 - R_(9, 2) * aa * aa * t ** 2 / 2) == 0)
 ok('FP1.8', near(deg(acos(2 / 3.)), 48.2), near(deg(acos(-1 / 3.)), 109.5), R_(1, 4) + R_(1, 2) + R_(1, 4) == 1)
 ok('FP1.9', near(2 * 1.1 - 1 + .01 * 1.2, 1.212, d=1e-6), near((.2 + 2.01) / 2, 1.105, d=1e-6))
+# Edexcel FP2, OCR 8.01, 8.02
+ap = expand((x - 6) ** 2 + y ** 2 - 4 * (x ** 2 + y ** 2))
+ok('FP2.4', expand(ap + 3 * ((x + 2) ** 2 + y ** 2 - 16)) == 0, all(near(float(arg((z - 4) / z)), pi / 4) for z in (2 + 2 * I + 2 * sqrt(2) * exp(I * v) for v in (0.5, 1.5, 2.8))), float(arg((2 + 5 * I - 4) / (2 + 5 * I))) > 0)
+W = [(exp(I * v) + I) / (exp(I * v) - I) for v in (0.2, 1.0, 3.0)]
+ok('FP2.4b', all(abs(complex(v).real) < 1e-9 for v in W), all(abs(abs(1 / (0.5 + 1j * v) - 1) - 1) < 1e-9 for v in (1, 2.5, -3)), expand((2 * y) ** 2 - 4 * (1 - (1 - y ** 2))) == 0)
+Mc = Matrix([[3, 1], [2, 2]])
+ok('FP2.3', Mc ** 2 - 5 * Mc + 4 * eye(2) == zeros(2), Mc.inv() == (5 * eye(2) - Mc) / 4 == Matrix([[2, -1], [-2, 3]]) / 4, Mc ** 3 == 21 * Mc - 20 * eye(2))
+M4 = diag(-1, 2, 3)
+ok('FP2.3 3x3', M4 ** 3 == 4 * M4 ** 2 - M4 - 6 * eye(3), M4.inv() == -(M4 ** 2 - 4 * M4 + eye(3)) / 6)
+ok('FP2.5', gcd(1071, 462) == 21, 7 * 462 - 3 * 1071 == 21, 2 * 462 + 147 == 1071, 3 * 147 + 21 == 462)
+ok('FP2.5b', 7 * 14 % 19 == 3, 3 * 19 - 8 * 7 == 1, [v for v in range(15) if 6 * v % 15 == 9] == [4, 9, 14], not [v for v in range(15) if 6 * v % 15 == 8], 17 % 4 == 1, 17 % 7 == 3, {v * v % 7 for v in range(7)} == {0, 1, 2, 4}, {v * v % 8 for v in range(8)} == {0, 1, 4}, pow(2, 10, 11) == 1)
+ok('FP2.5c', pow(3, 100, 7) == 4, pow(3, 5, 7) == 5, pow(2, 340, 341) == 1, 341 == 11 * 31, pow(2, 3, 7) == 1)
+ks = {7: -2, 13: 4, 17: -5, 19: 2, 23: 7, 29: 3, 31: -3, 37: -11, 41: -4, 43: 13, 47: -14}
+ok('FP2.5d', all(10 * v % p_ == 1 for p_, v in ks.items()), 91828 % 11 == 0, 1001 % 7 == 0)
+from math import comb, perm, factorial as fac
+ok('FP2.5e', 10 ** 4 - 9 ** 4 == 3439, len(set(permutations('LETTER'))) == 180, sum(1 for v in permutations(range(5)) if abs(v.index(0) - v.index(1)) == 1) == 48,
+   fac(4) * perm(5, 3) == 1440 == sum(1 for v in permutations(range(7)) if all(not (v[i] < 3 and v[i + 1] < 3) for i in range(6))), sum(comb(6, i) * comb(5, 4 - i) for i in (2, 3, 4)) == 265, sum('TT' in ''.join(v) for v in set(permutations('LETTER'))) == 60)
+u = [1]
+for i in range(8): u.append(2 * u[-1] + 3)
+w2 = [4, 7]
+for i in range(8): w2.append(5 * w2[-1] - 6 * w2[-2] + 4)
+ok('FP2.6', u == [2 ** (i + 2) - 3 for i in range(9)], w2 == [2 ** i + 3 ** i + 2 for i in range(10)])
+fb = [0, 1]; lu = [2, 1]
+for i in range(20): fb.append(fb[-1] + fb[-2]); lu.append(lu[-1] + lu[-2])
+ph = (1 + sqrt(5)) / 2; ps_ = (1 - sqrt(5)) / 2
+ok('8.01e', all(simplify(expand(ph ** i - ps_ ** i) / sqrt(5)) == fb[i] and simplify(expand(ph ** i + ps_ ** i)) == lu[i] for i in range(1, 7)), all(sum(fb[1:i + 1]) == fb[i + 2] - 1 and fb[i - 1] * fb[i + 1] - fb[i] ** 2 == (-1) ** i and sum(v * v for v in fb[1:i + 1]) == fb[i] * fb[i + 1] and lu[i] == fb[i - 1] + fb[i + 1] for i in range(1, 12)), expand(ph ** 5 - 5 * ph - 3) == 0)
+ok('8.02a', int('2013', 5) == 258, int('202', 7) == 100, int('45', 7) + int('36', 7) == int('114', 7) == 60)
 #NEXT
 print('%d facts, all right' % done)
