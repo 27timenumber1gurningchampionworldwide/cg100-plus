@@ -53,6 +53,22 @@ find: show that the events are independent, assumption
 Independent: P(A and B) = P(A) × P(B). The second branches are the same in both halves.
 + "Assumption: the events are independent" (one does not change the other).
 
+## An unknown branch
+find: probability of passing only one of the two tests, work out the probability of passing the second
+> P(A) = 0.6. A and B are independent, P(only one happens) = 0.44. Find P(B) = p.
+1. A and not B, or not A and B: 0.6(1 − p) + 0.4p = 0.44
+2. 0.6 − 0.2p = 0.44
+3. **p = 0.8**
+
+## Three picks
+find: three cards taken at random, the sum is even, odd and even numbers
+List the routes, count the **orders**.
+> Cards 1 to 7, three are taken. P(the sum is even)?
+1. 4 odd, 3 even. Even sum: E E E, or two odd and one even
+2. E E E: 3/7 × 2/6 × 1/5 = 6/210
+3. O O E: 4/7 × 3/6 × 3/5 = 36/210, in 3 orders: 108/210
+4. 114/210 = **19/35**
+
 ## Unknown number: an equation
 find: there are n counters in a bag, show that n^2, probability both are red is 1/3
 
