@@ -69,10 +69,14 @@ CAS pages open as before: TOOLS, CAS Pages, or My files. The app's lines, letter
 
 ## Tests
 
-- v210castest: 485 to @N@. The @OLD@ that walked through the old screen were rewritten for the new one; new are the app line by line, its keys, and how each of the menus' rows and commands is drawn. The sums and their answers from SymPy are unchanged and all pass.
-- latetest had a check that failed on main: CAS is off by default and it never switched it on. It does now, and goes through the app too.
+- v210castest: 485 to 1077. The 93 that walked through the old screen were rewritten for the new one; new are the app line by line, its keys, and how each of the menus' rows and commands is drawn. The sums and their answers from SymPy are unchanged and all pass.
+- latetest 2362 to 2553. It had a check that could not pass with documents and CAS off: CAS is off by default and it never switched it on. It does now, and goes through the app too.
 - Three new texts, in all five languages.
-- The core is @CORE@ bytes (limit 2,097,152); it was 2,012,080.
+- The core is 2,024,904 bytes (limit 2,097,152); it was 2,012,080.
+
+- `run.sh --touched` on the merged tree is the last step of this job, after this report was committed; the commit it ran on is the branch's last.
+
+Merged with main of 26 Dec (59be89efa). The other 2.1 jobs that change CAS and documents were not on main then: whoever lands second keeps `cas_on` in `calc.c`, and gives a new CAS command a place at the end of `casnames.c`.
 
 Not run: a real calculator. How long a sum takes there, and how the screen feels, are for the device list.
 
