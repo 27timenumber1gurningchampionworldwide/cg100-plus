@@ -2708,19 +2708,19 @@ static char const *const orgt_p[] = { "#You see (test added)\tIt is",
     "#Bromine water", "Orange to colourless\tAlkene",
     "#Tollens', warm", "Silver mirror\tAldehyde",
     "#Fehling's, warm", "Blue to brick-red solid\tAldehyde",
-    "#NaHCO3 solution", "Fizzes\tCarboxylic acid",
-    "#Acidified K2Cr2O7, warm", "Orange to green\tAlcohol or aldehyde", "Stays orange\tTertiary alc., ketone",
-    "#NaOH warm, HNO3, then AgNO3", "White solid\tChloroalkane", "Cream solid\tBromoalkane", "Yellow solid\tIodoalkane", 0 };
-static char const *const iont_p[] = { "#You see\tIt is",
-    "#HNO3 then AgNO3", "White, dissolves in dil. NH3\tCl-", "Cream, dissolves in conc. NH3\tBr-", "Yellow, does not dissolve\tI-",
-    "#HCl then BaCl2", "White solid\tSO4 2-",
-    "#Add dilute acid", "Fizz, limewater cloudy\tCO3 2-",
-    "#Warm with NaOH", "Damp red litmus goes blue\tNH4+",
-    "#Damp red litmus in solution", "Goes blue\tOH-",
-    "#Add dilute H2SO4", "White solid\tBa2+, Sr2+",
-    "#Add NaOH", "Green solid\tFe2+", "Brown solid\tFe3+", "Blue solid\tCu2+", "White, dissolves in excess\tAl3+", "White, stays in excess\tMg2+", "Faint white solid\tCa2+",
-    "#Add Na2CO3", "Green solid\tFe2+", "Blue-green solid\tCu2+", "Brown solid and fizz\tFe3+", "White solid and fizz\tAl3+",
-    "#Add excess NH3", "Deep blue solution\tCu2+", 0 };
+    "#NaHCO\xe5\xd3 solution", "Fizzes\tCarboxylic acid",
+    "#Acidified K\xe5\xd2" "Cr\xe5\xd2O\xe5\xd7, warm", "Orange to green\tPrimary or sec. alcohol", "Orange to green\tAldehyde", "Stays orange\tTertiary alcohol, ketone",
+    "#NaOH warm, HNO\xe5\xd3, then AgNO\xe5\xd3", "White solid\tChloroalkane", "Cream solid\tBromoalkane", "Yellow solid\tIodoalkane", 0 };
+static char const *const iont_p[] = { "#You see (test added)\tIt is",
+    "#HNO\xe5\xd3, then AgNO\xe5\xd3", "White, dissolves in dil. NH\xe5\xd3\tCl\xe5\xcc", "Cream, dissolves in conc. NH\xe5\xd3\tBr\xe5\xcc", "Yellow, does not dissolve\tI\xe5\xcc",
+    "#HCl, then BaCl\xe5\xd2", "White solid\tSO\xe5\xd4\xe5\xc2\xe5\xcc",
+    "#Dilute acid", "Fizzes, limewater goes cloudy\tCO\xe5\xd3\xe5\xc2\xe5\xcc",
+    "#Warm with NaOH", "Gas turns damp red litmus blue\tNH\xe5\xd4\xe5\xcb",
+    "#Red litmus paper", "Goes blue\tOH\xe5\xcc",
+    "#Dilute H\xe5\xd2SO\xe5\xd4", "White solid\tBa\xe5\xc2\xe5\xcb, Sr\xe5\xc2\xe5\xcb",
+    "#NaOH", "Green solid\tFe\xe5\xc2\xe5\xcb", "Brown solid\tFe\xe5\xc3\xe5\xcb", "Blue solid\tCu\xe5\xc2\xe5\xcb", "White, dissolves in excess\tAl\xe5\xc3\xe5\xcb", "White, stays in excess\tMg\xe5\xc2\xe5\xcb", "Faint white solid\tCa\xe5\xc2\xe5\xcb",
+    "#Na\xe5\xd2" "CO\xe5\xd3", "Green solid\tFe\xe5\xc2\xe5\xcb", "Blue-green solid\tCu\xe5\xc2\xe5\xcb", "Brown solid, fizzes\tFe\xe5\xc3\xe5\xcb", "White solid, fizzes\tAl\xe5\xc3\xe5\xcb",
+    "#Excess NH\xe5\xd3", "Deep blue solution\tCu\xe5\xc2\xe5\xcb", 0 };
 
 static sci_field_t const no_f[1];
 
