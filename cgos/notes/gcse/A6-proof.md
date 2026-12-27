@@ -25,6 +25,10 @@ find: difference between the squares of two consecutive odd numbers
 3. = 8n
 4. n is an integer, so 8n is a multiple of 8.
 
+## The next square number
+find: x is a square number show that the next square number is
+> x is a square, so its root is √x. The next one is (√x + 1)² = **x + 2√x + 1**.
+
 ## What to end with
 | To show | Write it as |
 |---|---|
