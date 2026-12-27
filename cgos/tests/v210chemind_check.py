@@ -558,11 +558,11 @@ c('EO', 'Protons and Electrons', 'Atomic=92; Mass number=238', lambda b: {'Proto
 HEAD = '''"""The independent check's cases of Chemistry at Edexcel and OCR A, for scitest.py (written as sci_chem_cases.py says).
 Every expected value is worked out in v210chemind_check.py, from the definition and the boards' own data sheets, before CG100+ was asked:
 'v210chemind_check.py' compares them again. Not from the forms, not from sci_chem_cases.py.
-A case marked FAULT shows a fault of CG100+: the value is the right one and stays; it fails until the form is mended."""
+A case marked WAS A FAULT failed at the check: the value was the right one and stayed, the form was mended (December 2026)."""
 SUBJECT = 'Chemistry'
 CASES = [
 '''
-# the text over a case that fails because of CG100+: (form, start of the rows typed, or of the table) -> what is wrong
+# the text over a case that failed because of CG100+, before the mend: (form, start of the rows typed, or of the table) -> what is wrong
 FAULTS = [
     ('Arrhenius Equation', 'Rate constant k=2.500e-3 dm3', "A has the unit of k; it is given in s-1"),
     ('Arrhenius Equation', 'Rate constant k=1.50e-2 dm6', "A has the unit of k; it is given in s-1"),
@@ -588,7 +588,7 @@ def write():
         for l in LIST:
             if isinstance(l, str): f.write(' # %s\n' % l); continue
             w = fault(l)
-            if w: f.write(' # FAULT: %s\n' % w)
+            if w: f.write(' # WAS A FAULT: %s\n' % w)
             f.write(dump(l) + '\n')
         f.write(']\n')
 def compare():

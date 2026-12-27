@@ -416,7 +416,7 @@ static bool chem_uncertain(void)
     double a = sci_v('A'), x = sci_v(c), e = 100 * fabs(x - a) / a;
     sci_line("Percentage error=" SFRAC("difference", "accepted value") S_X "100");
     sci_line("  =" SFRAC("%s-%s", "%s") S_X "100=%s %%", sci_n(x > a ? x : a, 0), sci_n(x > a ? a : x, 0), sci_n(a, 0), sci_n(e, -7));
-    sci_ans("Percentage error", e, "%", sf_of(c == 'r' ? "rA" : "xA"));
+    sci_ans("Percentage error", e, "%", 0);
     if(!sci_has('u') && !sci_has('P') && !sci_has('v') && !sci_has('Q') && !sci_has('T')) return true;
     if(!sci_uncertain()) return false;
     double T = !isnan(sci_v('T')) ? sci_v('T') : sci_v('P');

@@ -1,7 +1,7 @@
 """The independent check's cases of Chemistry at Edexcel and OCR A, for scitest.py (written as sci_chem_cases.py says).
 Every expected value is worked out in v210chemind_check.py, from the definition and the boards' own data sheets, before CG100+ was asked:
 'v210chemind_check.py' compares them again. Not from the forms, not from sci_chem_cases.py.
-A case marked FAULT shows a fault of CG100+: the value is the right one and stays; it fails until the form is mended."""
+A case marked WAS A FAULT failed at the check: the value was the right one and stayed, the form was mended (December 2026)."""
 SUBJECT = 'Chemistry'
 CASES = [
  # Moles: the Avogadro constant is 6.02x10^23 on both sheets, Ar of Mo, U and Gd are the sheet's own
@@ -261,9 +261,9 @@ CASES = [
  ('Gibbs Free Energy', 'Free energy DG=-818; Enthalpy=-890; Temperature=298', {'Entropy change DS': '-242 J K-1 mol-1'}, dict(work=['is negative: feasible'], board='OCR')),
  ('Gibbs Free Energy', 'Enthalpy=100; Entropy DSsystem=200; Temperature=500', {'Gibbs change DG': '0 kJ mol-1'}, dict(work=['becomes feasible'], board='Edexcel')),
  ('Gibbs Free Energy', 'Enthalpy=100; Entropy change DS=200; Temperature=500', {'Free energy DG': '0 kJ mol-1'}, dict(work=['becomes feasible'], board='OCR')),
- # FAULT: -56: the 0 typed for the entropy change takes a figure away
+ # WAS A FAULT: -56: the 0 typed for the entropy change takes a figure away
  ('Gibbs Free Energy', 'Enthalpy=-55.8; Entropy DSsystem=0; Temperature=310', {'Gibbs change DG': '-55.8 kJ mol-1'}, dict(bad='Find=T; Enthalpy=-55.8; Entropy DSsystem=0', board='Edexcel')),
- # FAULT: -56: the 0 typed for the entropy change takes a figure away
+ # WAS A FAULT: -56: the 0 typed for the entropy change takes a figure away
  ('Gibbs Free Energy', 'Enthalpy=-55.8; Entropy change DS=0; Temperature=310', {'Free energy DG': '-55.8 kJ mol-1'}, dict(bad='Find=T; Enthalpy=-55.8; Entropy change DS=0', board='OCR')),
  ('Gibbs from a Table', 'Temperature=298', {'DG': '-32.9 kJ mol-1', 'DH': '-91.8 kJ mol-1', 'DSsystem': '-197.8 J K-1 mol-1'}, dict(table=[['R', '1', '0.0', '191.6'], ['R', '3', '0.0', '130.6'], ['P', '2', '-45.9', '192.8']], miss=[['R', '1', '0.0', ''], ['P', '2', '-45.9', '192.8']], zero='Temperature=0', board='Edexcel')),
  ('Gibbs from a Table', 'Temperature=298', {'DG': '-32.9 kJ mol-1', 'DH': '-91.8 kJ mol-1', 'DS': '-197.8 J K-1 mol-1'}, dict(table=[['R', '1', '0.0', '191.6'], ['R', '3', '0.0', '130.6'], ['P', '2', '-45.9', '192.8']], miss=[['R', '1', '0.0', ''], ['P', '2', '-45.9', '192.8']], zero='Temperature=0', board='OCR')),
@@ -366,9 +366,9 @@ CASES = [
  # Arrhenius: k=A e^(-Ea/RT); R is 8.31 (Edexcel), 8.314 (OCR). Four figures, so that R shows
  ('Arrhenius Equation', 'Constant A=1.200e10 s-1; Activation energy=55.00; Temperature=298.0', {'Rate constant k': '2.714 s-1'}, dict(zero='Temperature', miss='Constant A=1.200e10 s-1; Temperature=298.0', unit='Constant A=1.200e10 s-1; Activation energy=55000 J mol-1; Temperature=25.0 °C', board='Edexcel')),
  ('Arrhenius Equation', 'Pre-exp. A=1.200e10 s-1; Activation energy=55.00; Temperature=298.0', {'Rate constant k': '2.743 s-1'}, dict(zero='Temperature', miss='Pre-exp. A=1.200e10 s-1; Temperature=298.0', unit='Pre-exp. A=1.200e10 s-1; Activation energy=55000 J mol-1; Temperature=25.0 °C', board='OCR')),
- # FAULT: A has the unit of k; it is given in s-1
+ # WAS A FAULT: A has the unit of k; it is given in s-1
  ('Arrhenius Equation', 'Rate constant k=2.500e-3 dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', {'Constant A': '9.346x109 dm3 mol-1 s-1'}, dict(zero='Rate constant k', board='Edexcel')),
- # FAULT: A has the unit of k; it is given in s-1
+ # WAS A FAULT: A has the unit of k; it is given in s-1
  ('Arrhenius Equation', 'Rate constant k=2.500e-3 dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', {'Pre-exp. A': '9.216x109 dm3 mol-1 s-1'}, dict(zero='Rate constant k', board='OCR')),
  ('Arrhenius Equation', 'Rate constant k=4.200e-4 s-1; Constant A=3.500e13 s-1; Temperature=320.0', {'Activation energy': '103.6 kJ mol-1'}, dict(bad='Rate constant k=4.200e14 s-1; Constant A=3.500e13 s-1; Temperature=320.0', board='Edexcel')),
  ('Arrhenius Equation', 'Rate constant k=4.200e-4 s-1; Pre-exp. A=3.500e13 s-1; Temperature=320.0', {'Activation energy': '103.7 kJ mol-1'}, dict(bad='Rate constant k=4.200e14 s-1; Pre-exp. A=3.500e13 s-1; Temperature=320.0', board='OCR')),
@@ -376,9 +376,9 @@ CASES = [
  ('Arrhenius Equation', 'Rate constant k=1.000e-2 s-1; Pre-exp. A=8.000e11 s-1; Activation energy=92.50', {'Temperature': '347.5 K'}, dict(board='OCR')),
  ('Arrhenius Equation', 'or ln k=-6.250; or ln A=24.80; Temperature=310.0', {'Activation energy': '79.99 kJ mol-1'}, dict(board='Edexcel')),
  ('Arrhenius Equation', 'or ln k=-6.250; or ln A=24.80; Temperature=310.0', {'Activation energy': '80.03 kJ mol-1'}, dict(board='OCR')),
- # FAULT: A has the unit of k; it is given in s-1
+ # WAS A FAULT: A has the unit of k; it is given in s-1
  ('Arrhenius Equation', 'Rate constant k=1.50e-2 dm6 mol-2 s-1; Activation energy=50.0; Temperature=300', {'Constant A': '7.70x106 dm6 mol-2 s-1'}, dict(board='Edexcel')),
- # FAULT: A has the unit of k; it is given in s-1
+ # WAS A FAULT: A has the unit of k; it is given in s-1
  ('Arrhenius Equation', 'Rate constant k=1.50e-2 dm6 mol-2 s-1; Activation energy=50.0; Temperature=300', {'Pre-exp. A': '7.62x106 dm6 mol-2 s-1'}, dict(board='OCR')),
  ('Arrhenius: Two k', 'k at temperature 1=1.550e-5; Temperature 1=303.0; k at temperature 2=1.700e-4; Temperature 2=333.0', {'Activation energy Ea': '66.97 kJ mol-1'}, dict(zero='k at temperature 1', miss='k at temperature 1=1.550e-5', bad='k at temperature 1=1.550e-5; Temperature 1=303.0; k at temperature 2=1.700e-4; Temperature 2=303.0', board='OCR')),
  ('Arrhenius: Two k', 'k at temperature 1=2.000e-3; Temperature 1=298.0; Temperature 2=308.0; Activation energy Ea=52.00', {'k at temperature 2': '0.003953'}, dict(board='OCR')),
@@ -607,50 +607,50 @@ CASES = [
  # Titration Curve and Buffer: pH from the charge balance, solved by halving; [H+]=Ka[HA]/[A-] is only good while [H+] is small beside [A-]
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=6.30e-3; Base=Strong; Conc. of base=0.100; Volume added=12.0', {'pH': '2.17'}, dict(board='Edexcel')),
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=6.30e-3; Base=Strong; Conc. of base=0.100; Volume added=12.0', {'pH': '2.17'}, dict(board='OCR')),
- # FAULT: pH 0.82, below the pH before any alkali (1.65): [H+] is not small beside [A-] (to refuse would be right too)
+ # WAS A FAULT: pH 0.82, below the pH before any alkali (1.65): [H+] is not small beside [A-] (to refuse would be right too)
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=6.30e-3; Base=Strong; Conc. of base=0.100; Volume added=1.00', {'pH': '1.71'}, dict(board='Edexcel')),
- # FAULT: pH 0.82, below the pH before any alkali (1.65): [H+] is not small beside [A-] (to refuse would be right too)
+ # WAS A FAULT: pH 0.82, below the pH before any alkali (1.65): [H+] is not small beside [A-] (to refuse would be right too)
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=6.30e-3; Base=Strong; Conc. of base=0.100; Volume added=1.00', {'pH': '1.71'}, dict(board='OCR')),
- # FAULT: pH 2.46, below the pH before any alkali (2.88): the same (to refuse would be right too)
+ # WAS A FAULT: pH 2.46, below the pH before any alkali (2.88): the same (to refuse would be right too)
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.74e-5; Base=Strong; Conc. of base=0.125; Volume added=0.100', {'pH': '2.97'}, dict(board='Edexcel')),
- # FAULT: pH 2.46, below the pH before any alkali (2.88): the same (to refuse would be right too)
+ # WAS A FAULT: pH 2.46, below the pH before any alkali (2.88): the same (to refuse would be right too)
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.74e-5; Base=Strong; Conc. of base=0.125; Volume added=0.100', {'pH': '2.97'}, dict(board='OCR')),
- # FAULT: pH 0.82, more acid than a strong acid of this concentration: the same (to refuse would be right too)
+ # WAS A FAULT: pH 0.82, more acid than a strong acid of this concentration: the same (to refuse would be right too)
  ('Buffer', 'Ka=6.30e-3; Conc. of weak acid=0.100; Volume of acid=25.0; Conc. of alkali=0.100; Its volume=1.00', {'pH': '1.71'}, dict(board='Edexcel')),
- # FAULT: pH 0.82, more acid than a strong acid of this concentration: the same (to refuse would be right too)
+ # WAS A FAULT: pH 0.82, more acid than a strong acid of this concentration: the same (to refuse would be right too)
  ('Buffer', 'Ka=6.30e-3; Conc. of weak acid=0.100; Volume of acid=25.0; Conc. of alkali=0.100; Its volume=1.00', {'pH': '1.71'}, dict(board='OCR')),
- # FAULT: the volume is rounded to 25 cm3, by the 2 figures of Ka, which is not in it
+ # WAS A FAULT: the volume is rounded to 25 cm3, by the 2 figures of Ka, which is not in it
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', {'Volume at equivalence': '24.5 cm3'}, dict(board='Edexcel')),
- # FAULT: the volume is rounded to 25 cm3, by the 2 figures of Ka, which is not in it
+ # WAS A FAULT: the volume is rounded to 25 cm3, by the 2 figures of Ka, which is not in it
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.100; Volume of acid=25.0; Ka=1.7e-5; Base=Strong; Conc. of base=0.102', {'Volume at equivalence': '24.5 cm3'}, dict(board='OCR')),
- # FAULT: the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it
+ # WAS A FAULT: the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it
  ('Titration Curve', 'Acid=Strong; Conc. of acid=0.100; Volume of acid=24.6; Base=Strong; Conc. of base=0.100; Indicator=6.0; to pH=7.6', {'Volume at equivalence': '24.6 cm3', 'The indicator': 'suits'}, dict(board='Edexcel')),
- # FAULT: the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it
+ # WAS A FAULT: the volume is rounded to 25 cm3, by the 2 figures of the indicator's pH range, which is not in it
  ('Titration Curve', 'Acid=Strong; Conc. of acid=0.100; Volume of acid=24.6; Base=Strong; Conc. of base=0.100; Indicator=6.0; to pH=7.6', {'Volume at equivalence': '24.6 cm3', 'The indicator': 'suits'}, dict(board='OCR')),
- # FAULT: the answer has the unit chosen for A, the last line of the working says s-1
+ # WAS A FAULT: the answer has the unit chosen for A, the last line of the working says s-1
  ('Arrhenius Equation', 'Rate constant k=3.000e-3 dm3 mol-1 s-1; Constant A=? dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', {'Constant A': '1.121x1010 dm3 mol-1 s-1'}, dict(work=['x1010 dm3 mol-1 s-1'], board='Edexcel')),
- # FAULT: the answer has the unit chosen for A, the last line of the working says s-1
+ # WAS A FAULT: the answer has the unit chosen for A, the last line of the working says s-1
  ('Arrhenius Equation', 'Rate constant k=3.000e-3 dm3 mol-1 s-1; Pre-exp. A=? dm3 mol-1 s-1; Activation energy=84.20; Temperature=350.0', {'Pre-exp. A': '1.106x1010 dm3 mol-1 s-1'}, dict(work=['x1010 dm3 mol-1 s-1'], board='OCR')),
- # FAULT: bad: the readings say 24.25, the titre typed 24.90; the readings are left out and nothing is said
+ # WAS A FAULT: bad: the readings say 24.25, the titre typed 24.90; the readings are left out and nothing is said
  ('Mean Titre', '', {'Mean titre': '24.28 cm3'}, dict(table=[['24.35', '0.10', '24.25'], ['', '', '24.30']], bad=[['24.35', '0.10', '24.90'], ['', '', '24.30']], board='OCR')),
- # FAULT: bad: an acid's solution can't have pH 8
+ # WAS A FAULT: bad: an acid's solution can't have pH 8
  ('Weak Acid: Ka, pH', 'pH=3.40; Concentration=0.0500', {'Ka': '3.17x10-6 mol dm-3'}, dict(bad='pH=8.00; Concentration=0.0500', board='Edexcel')),
- # FAULT: bad: an acid's solution can't have pH 8
+ # WAS A FAULT: bad: an acid's solution can't have pH 8
  ('Weak Acid: Ka, pH', 'pH=3.40; Concentration=0.0500', {'Ka': '3.17x10-6 mol dm-3'}, dict(bad='pH=8.00; Concentration=0.0500', board='OCR')),
- # FAULT: bad: the total volume after dilution is less than the volume before
+ # WAS A FAULT: bad: the total volume after dilution is less than the volume before
  ('Weak Acid: Ka, pH', 'Ka=1.74e-5; Conc. before=0.400; Volume before=25.0; Total volume=250', {'pH': '3.08'}, dict(bad='Ka=1.74e-5; Conc. before=0.400; Volume before=250; Total volume=25.0', board='Edexcel')),
- # FAULT: bad: the total volume after dilution is less than the volume before
+ # WAS A FAULT: bad: the total volume after dilution is less than the volume before
  ('Weak Acid: Ka, pH', 'Ka=1.74e-5; Conc. before=0.400; Volume before=25.0; Total volume=250', {'pH': '3.08'}, dict(bad='Ka=1.74e-5; Conc. before=0.400; Volume before=250; Total volume=25.0', board='OCR')),
- # FAULT: bad: the total volume after dilution is less than the volume before
+ # WAS A FAULT: bad: the total volume after dilution is less than the volume before
  ('pH of a Strong Base', 'Conc. before=0.400; Volume before=25.0; Total volume=100', {'pH': '13.00'}, dict(bad='Conc. before=0.400; Volume before=250; Total volume=25.0', board='Edexcel')),
- # FAULT: bad: the total volume after dilution is less than the volume before
+ # WAS A FAULT: bad: the total volume after dilution is less than the volume before
  ('pH of a Strong Base', 'Conc. before=0.400; Volume before=25.0; Total volume=100', {'pH': '13.00'}, dict(bad='Conc. before=0.400; Volume before=250; Total volume=25.0', board='OCR')),
- # FAULT: bad: a concentration can't be negative
+ # WAS A FAULT: bad: a concentration can't be negative
  ('Rate from a Graph', 'What is plotted=a conc; Time at point 1=0; Value at point 1=0.300; Time at point 2=100; Value at point 2=0.200', {'Rate': '0.00100 mol dm-3 s-1'}, dict(bad='What is plotted=a conc; Time at point 1=0; Value at point 1=-0.100; Time at point 2=100; Value at point 2=0.200', board='Edexcel')),
- # FAULT: bad: a concentration can't be negative
+ # WAS A FAULT: bad: a concentration can't be negative
  ('Rate from a Graph', 'What is plotted=a conc; Time at point 1=0; Value at point 1=0.300; Time at point 2=100; Value at point 2=0.200', {'Rate': '0.00100 mol dm-3 s-1'}, dict(bad='What is plotted=a conc; Time at point 1=0; Value at point 1=-0.100; Time at point 2=100; Value at point 2=0.200', board='OCR')),
- # FAULT: bad: there is no element 130
+ # WAS A FAULT: bad: there is no element 130
  ('Protons and Electrons', 'Atomic=92; Mass number=238', {'Protons': '92', 'Neutrons': '146', 'Electrons': '92'}, dict(bad='Atomic=130', board='Edexcel')),
- # FAULT: bad: there is no element 130
+ # WAS A FAULT: bad: there is no element 130
  ('Protons and Electrons', 'Atomic=92; Mass number=238', {'Protons': '92', 'Neutrons': '146', 'Electrons': '92'}, dict(bad='Atomic=130', board='OCR')),
 ]
