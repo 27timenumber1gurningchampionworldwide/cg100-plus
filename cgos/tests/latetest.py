@@ -34,7 +34,7 @@ NUMPY = lambda f: '/numpy/' in f            # (V210NUMPY: compiled as 1.29's own
 objpath = lambda f: 'py129_numpy_' + os.path.basename(f) if NUMPY(f) else ('py129_' + f[len('../mpy129/'):].replace('/', '_')) if '/mpy129/' in f else ('py_' if '/mpy/' in f else '') + os.path.basename(f)
 READ = {('x_solve.c', 'xf_forms')}
 SCI = ('bio', 'chem', 'phys', 'gcse')
-SUBJ = {('sci.c', os.path.basename(f)[:-2]) for n in SCI for f in SRC[n]}      # (its table of subjects: read after LATE_TAKE, 3. below)
+SUBJ = {('sci_core.c', os.path.basename(f)[:-2]) for n in SCI for f in SRC[n]}      # (its table of subjects: read after LATE_TAKE, 3. below)
 ADDR = {('subject.c', 'sci_' + n) for n in SCI}        # (its address only, for sci_run)
 SCIENCES = {f for _, f in SUBJ}         # (they run only inside sci.c, and use its functions freely)
 SCIENCES = {f + '.c' for f in SCIENCES}
@@ -209,7 +209,7 @@ try:
         rc = subprocess.run(base + fl + ['-c', f, '-o', o]).returncode
         if n: rc |= subprocess.run(['objcopy', '--rename-section', '.rodata=late_' + n] + (['--rename-section', '.text=late_' + n] if n in SHARE else []) + [o]).returncode
         return rc, o
-    jobs = [(n, f) for n, fs in SRC.items() for f in fs] + [('', '../src/coldstr.c'), ('', '../src/parts.c')]
+    jobs = [(n, f) for n, fs in SRC.items() for f in fs] + [('', '../src/coldstr.c'), ('', '../src/parts.c'), ('', '../src/sci_core.c')]        # (sci_core.c: it has the subjects' packs)
     with ThreadPoolExecutor(int(os.environ.get("SIM_JOBS", "6"))) as ex: made = list(ex.map(cc, jobs))
     mine = {os.path.normpath(obj(f)) for _, f in jobs}
     rest = [o for o in every if os.path.normpath(o) not in mine]

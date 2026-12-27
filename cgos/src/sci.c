@@ -24,7 +24,6 @@
 #include "letters.h"
 #include "printed.h"
 #include "formio.h"
-#include "practise.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdarg.h>
@@ -2216,7 +2215,7 @@ static bool tools(bool result)              /* true: HOME */
     if(r < 0) return false;
     if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
     if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
-    if(act[r] == 5) return practise_form(FIO_ID(FIO_SCI, form_id));
+    if(act[r] == 5) return sci_practise(form_id);
     if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
     if(act[r] == 4) return topic_here(&topic);
     if(act[r] == 2) {
@@ -2414,49 +2413,15 @@ bool sci_rf(void)
 
 //--- The lists ---------------------------------------------------------------------------------------------------
 
-/* The subjects, the late pack that has each one's constants (CMakeLists.txt; a new subject's file goes under LATE and
-   PARTS there) and what the core keeps of it (parts.h): its forms' names and key words. A subject's tables can be
-   read only after LATE_TAKE(subj[i].pack), and nothing outside this file may keep a pointer into them (coldstr.h) */
-#if defined CG_COLD || defined CG_LATE_TEST
-extern late_t const late_chem, late_bio, late_phys, late_gcse;
-#endif
-static struct { sci_subject_t const *s; late_t const *pack; } const subj[] = {
-    { &sci_chem, LATE_PACK(chem) }, { &sci_bio, LATE_PACK(bio) }, { &sci_phys, LATE_PACK(phys) },
-    { &sci_gcse, LATE_PACK(gcse) } };
-#define NSUBJ ((int)(sizeof subj / sizeof *subj))
-/* (a subject's or a form's number is the same whatever is taken or installed: what was kept of a form, a row of a search. Which of them somebody
-   takes is subject.h's) */
-static part_kept_t const *forms_of(int s)
-{
-    return s == 0 ? PART_KEPT(sci_chem_forms) : s == 1 ? PART_KEPT(sci_bio_forms) : s == 2 ? PART_KEPT(sci_phys_forms) : PART_KEPT(sci_gcse_forms);
-}
-static sci_subject_t const *head_of(int s)
-{
-    return (s == 0 ? PART_KEPT(sci_chem) : s == 1 ? PART_KEPT(sci_bio) : s == 2 ? PART_KEPT(sci_phys) : PART_KEPT(sci_gcse))->raw;
-}
-/* (not installed: no icon on HOME, no search finds it) */
-static bool sci_there(int s) { return s == 0 ? PART_THERE(chem) : s == 1 ? PART_THERE(bio) : s == 2 ? PART_THERE(phys) : PART_THERE(gcse) && PART_THERE(cas); }
+/* The table of the subjects, the numbers of their forms and what the searches ask are in the core, sci_core.c. This file is a part of its own
+   (CGFORMS.CGP). A subject's tables can be read only after LATE_TAKE(subj[i].pack), and nothing outside this file may keep a pointer into them
+   (coldstr.h). Their short names here: */
+#define subj sci_subj
+#define forms_of sci_forms_of
+#define subject_of sci_subject_of
+#define first_id sci_first_id
 
 static bool sci_open_now(int s) { (void)s; return !subj[s].pack || *subj[s].pack->done; }
-static int subject_of(sci_subject_t const *s) { int i = 0; while(i < NSUBJ && subj[i].s != s) i++; return i; }     /* (its address only: its part may be closed) */
-static int first_id(int s)               /* the number of its first form (counted once: a search asks for each form) */
-{
-    static short at[NSUBJ + 1];
-    if(!at[NSUBJ]) for(int i = 0; i < NSUBJ; i++) at[i + 1] = (short)(at[i] + forms_of(i)->n);
-    return at[s];
-}
-int sci_count(void) { LATE(sci); return first_id(NSUBJ); }       /* (every way in from other files asks: coldstr.h) */
-int sci_first(sci_subject_t const *s) { LATE(sci); return first_id(subject_of(s)); }
-sci_row_t const *sci_form(int k, sci_subject_t const **s)
-{
-    LATE(sci);
-    static sci_row_t const none = { "", "" };           /* (of a subject that isn't installed: nothing finds it) */
-    for(int i = 0; i < NSUBJ; i++) if(k < first_id(i + 1)) {
-        if(s) *s = head_of(i);
-        return sci_there(i) ? (sci_row_t const *)forms_of(i)->text + k - first_id(i) : &none;
-    }
-    return NULL;
-}
 static bool practised(int id)
 {
     if(!PART_THERE(pract)) return false;
