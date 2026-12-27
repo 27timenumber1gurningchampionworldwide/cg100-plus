@@ -599,7 +599,9 @@ CASES = [
     ('Viscosity, Stokes', 'Find from=a falling; or its diameter=4.00; or distance it falls=0.400; in time=8.00; or its mass=0.262; Density of the liquid=1260', {'Weight of the ball': '2.57e-03 N', 'Upthrust': '4.14e-04 N', 'Viscous drag': '2.16e-03 N', 'Viscosity': '1.14e+00 Pa s'}, {'board': 'Edexcel'}),
     ('Viscosity, Stokes', 'Find from=a falling; Radius=1.5; Its speed=0.02; Density of the ball=900; Density of the liquid=1260', {}, {'bad': 'Find from=a falling; Radius=1.5; Its speed=0.02; Density of the ball=900; Density of the liquid=1260', 'zero': 'Find from=a falling; Radius=1.5; Its speed=0; Density of the ball=7800; Density of the liquid=1260', 'miss': 'Find from=a falling; Its speed=0.02', 'board': 'Edexcel'}),
     # Collisions in 2D
+    # FAULT: equal and opposite momenta: they stop. It says that nothing moves before it
     ('Collisions in 2D', 'Known after it=they stick; Mass 1=2.00; Speed of 1 before=3.00; Mass 2=1.00; Speed of 2 before=6.00; Direction of 2 before=180', {'Speed together': '0 m s-1'}, {'board': 'Edexcel'}),
+    # FAULT: equal and opposite momenta: they stop. It says that nothing moves before it
     ('Collisions in 2D', 'Known after it=they stick; Mass 1=2.00; Speed of 1 before=3.00; Mass 2=1.00; Speed of 2 before=6.00; Direction of 2 before=180', {'Speed together': '0 m s-1'}, {'board': 'OCR'}),
     # Current, V, R, Power
     ('Current, V, R, Power', 'Power=2.20 kW; Time=3.00 h; Price=28.0', {'Energy': '2.38e+07 J', 'Cost': '1.85e+00 pounds'}, {'zero': 'Power=0; Time=3 h; Price=28', 'bad': 'Power=2 kW; Time=3 h; Price=-28', 'miss': 'Price=28', 'board': 'OCR'}),
@@ -682,7 +684,9 @@ CASES = [
     ('EMF, Internal R', 'Cells=two, in par; Emf=3.00; Internal resistance=0.250; Emf of the second=1.50; Resistance in it=0.750; External resistance=2.00', {'Terminal pd': '2.40e+00 V', 'Current in R': '1.20e+00 A', 'Power in R': '2.88e+00 W', 'Current from the first': '2.40e+00 A', 'Current from the second': '-1.20e+00 A'}, {'board': 'OCR'}),
     ('EMF, Internal R', 'Cells=two, opp; Emf=1.5; Internal=0.5; Emf of the second=-1.5; Resistance in it=0.5; External=5', {}, {'bad': 'Cells=two, opp; Emf=1.5; Internal=-0.5; Emf of the second=1.4; Resistance in it=0.5; External=5', 'miss': 'Cells=two, opp; Emf=1.5; Internal=0.5', 'board': 'Edexcel'}),
     ('EMF, Internal R', 'Cells=two, opp; Emf=1.5; Internal=0.5; Emf of the second=-1.5; Resistance in it=0.5; External=5', {}, {'bad': 'Cells=two, opp; Emf=1.5; Internal=-0.5; Emf of the second=1.4; Resistance in it=0.5; External=5', 'miss': 'Cells=two, opp; Emf=1.5; Internal=0.5', 'board': 'OCR'}),
+    # FAULT: equal emfs balance: no current. It asks for the larger one first
     ('EMF, Internal R', 'Cells=two, opp; Emf=1.50; Internal=0.500; Emf of the second=1.50; Resistance in it=0.500; External=5.00', {'Current': '0 A'}, {'board': 'Edexcel'}),
+    # FAULT: equal emfs balance: no current. It asks for the larger one first
     ('EMF, Internal R', 'Cells=two, opp; Emf=1.50; Internal=0.500; Emf of the second=1.50; Resistance in it=0.500; External=5.00', {'Current': '0 A'}, {'board': 'OCR'}),
     ('EMF, Internal R', 'Cells=two, in ser; Emf=1.50; Internal=0.500; Emf of the second=1.40; Resistance in it=0.700; Current=0.500', {'External resistance': '4.60e+00 ohm'}, {'board': 'Edexcel'}),
     ('EMF, Internal R', 'Cells=two, in ser; Emf=1.50; Internal=0.500; Emf of the second=1.40; Resistance in it=0.700; Current=0.500', {'External resistance': '4.60e+00 ohm'}, {'board': 'OCR'}),
@@ -708,11 +712,13 @@ CASES = [
     ('Capacitor Discharge', 'It is=disch; Resistance=100 kohm; Capacitance=470 \xb5F; Voltage at start=9.00 V; Time=30.0 s; Voltage then= V', {'Voltage then': '4.75e+00 V'}, {'board': 'OCR'}),
     ('Capacitor Discharge', 'It is=charg; Resistance= kohm; Capacitance=10.0 \xb5F; Supply voltage=12.0 V; Time=15.0 ms; Voltage then=5.93 V', {'Resistance': '2.20e+00 kohm'}, {'board': 'Edexcel'}),
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance= \xb5F; Supply voltage=12.0 V; Time=15.0 ms; Voltage then=5.93 V', {'Capacitance': '1.00e+01 \xb5F'}, {'board': 'Edexcel'}),
+    # FAULT: the supply voltage follows from R, C, t and the voltage then, V=v/(1-e^(-t/RC)). It leaves it out without a word
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance=10.0 \xb5F; Supply voltage= V; Time=15.0 ms; Voltage then=5.93 V', {'Supply voltage': '1.20e+01 V'}, {'board': 'Edexcel'}),
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance=10.0 \xb5F; Supply voltage=12.0 V; Time= ms; Voltage then=5.93 V', {'Time': '1.50e+01 ms'}, {'board': 'Edexcel'}),
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance=10.0 \xb5F; Supply voltage=12.0 V; Time=15.0 ms; Voltage then= V', {'Voltage then': '5.93e+00 V'}, {'board': 'Edexcel'}),
     ('Capacitor Discharge', 'It is=charg; Resistance= kohm; Capacitance=10.0 \xb5F; Supply voltage=12.0 V; Time=15.0 ms; Voltage then=5.93 V', {'Resistance': '2.20e+00 kohm'}, {'board': 'OCR'}),
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance= \xb5F; Supply voltage=12.0 V; Time=15.0 ms; Voltage then=5.93 V', {'Capacitance': '1.00e+01 \xb5F'}, {'board': 'OCR'}),
+    # FAULT: the supply voltage follows from R, C, t and the voltage then, V=v/(1-e^(-t/RC)). It leaves it out without a word
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance=10.0 \xb5F; Supply voltage= V; Time=15.0 ms; Voltage then=5.93 V', {'Supply voltage': '1.20e+01 V'}, {'board': 'OCR'}),
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance=10.0 \xb5F; Supply voltage=12.0 V; Time= ms; Voltage then=5.93 V', {'Time': '1.50e+01 ms'}, {'board': 'OCR'}),
     ('Capacitor Discharge', 'It is=charg; Resistance=2.20 kohm; Capacitance=10.0 \xb5F; Supply voltage=12.0 V; Time=15.0 ms; Voltage then= V', {'Voltage then': '5.93e+00 V'}, {'board': 'OCR'}),
@@ -781,6 +787,7 @@ CASES = [
     ('Ideal Gas', 'Pressure=1.01e5 Pa; Volume=0.0240 m3; Temperature= K; Moles=0.996 mol', {'Temperature': '2.93e+02 K'}, {'board': 'OCR'}),
     ('Ideal Gas', 'Pressure=1.01e5 Pa; Volume=0.0240 m3; Temperature=293 K; Moles= mol', {'Moles': '9.96e-01 mol'}, {'board': 'OCR'}),
     ('Ideal Gas', 'Pressure=1.00e5; Volume=2.00; Temperature=300; Mass of a molecule=4.65e-26', {'Number of molecules': '4.83e+25', 'Mass of gas': '2.25e+00 kg', 'Density': '1.12e+00 kg m-3'}, {'zero': 'Pressure=1e5; Volume=2; Temperature=0', 'bad': 'Pressure=1e5; Volume=2; Temperature=-10', 'miss': 'Pressure=1e5; Volume=2', 'board': 'Edexcel'}),
+    # FAULT: density=pm/kT needs no volume. It says that there are not enough values
     ('Ideal Gas', 'Pressure=1.00e5; Temperature=300; Mass of a molecule=28.0 u', {'Density': '1.12e+00 kg m-3'}, {'board': 'Edexcel'}),
     ('Ideal Gas', 'Pressure=1e5; Volume=2; Temperature=-300 \xb0C', {}, {'bad': 'Pressure=1e5; Volume=2; Temperature=-300 \xb0C', 'board': 'Edexcel'}),
     ('Ideal Gas', 'Pressure=1e5; Volume=2; Temperature=-300 \xb0C', {}, {'bad': 'Pressure=1e5; Volume=2; Temperature=-300 \xb0C', 'board': 'OCR'}),
@@ -869,7 +876,9 @@ CASES = [
     ('Uniform Field', 'Particle=Another; Mass=1.67e-27; Charge=1.60e-19 C; Voltage across=200; Plates apart=0.0100', {'Force on it': '3.20e-15 N', 'Its acceleration': '1.92e+12 m s-2', 'Energy gained': '3.20e-17 J'}, {'board': 'Edexcel'}),
     ('Uniform Field', 'Particle=Another; Mass=1.67e-27; Charge=1.60e-19 C; Voltage across=200; Plates apart=0.0100', {'Force on it': '3.20e-15 N', 'Its acceleration': '1.92e+12 m s-2', 'Energy gained': '3.20e-17 J'}, {'board': 'OCR'}),
     # Charge in a Field
+    # FAULT: a helix: only the momentum across the field turns, r=mv sin/BQ. It takes the whole of it
     ('Charge in a Field', 'Particle=Another; Mass=1.67e-27; Charge=1; Speed=3.00e6; Flux density=0.500; Angle to the field=30.0', {'Force on it': '1.2e-13 N', 'Radius of its circle': '3.1e-02 m'}, {'board': 'Edexcel'}),
+    # FAULT: a helix: only the momentum across the field turns, r=mv sin/BQ. It takes the whole of it
     ('Charge in a Field', 'Particle=Electron; Speed=2.00e7; Flux density=1.50 mT; Angle to the field=60.0; Radius of its circle= cm', {'Force on it': '4.16e-15 N', 'Radius of its circle': '6.57e+00 cm'}, {'board': 'Edexcel'}),
     ('Charge in a Field', 'Particle=Proton; Flux density=8.30; Radius of its circle=2800', {'Momentum': '3.72e-15 kg m s-1'}, {'board': 'Edexcel'}),
     # de Broglie Wavelength
@@ -987,14 +996,14 @@ CASES = [
     ('Energy of a Reaction', 'The table has=masses in u', {'Energy released': '1.74e+02 MeV'}, {'table': [['R', '1', '234.99345'], ['R', '1', '1.00867'], ['P', '1', '140.88344'], ['P', '1', '91.90641'], ['P', '3', '1.00867']], 'board': 'OCR'}),
     ('Energy of a Reaction', 'The table has=masses in u', {'Energy released': '4.90e+00 MeV'}, {'table': [['R', '1', '225.97712'], ['P', '1', '221.97036'], ['P', '1', '4.00151']], 'board': 'Edexcel'}),
     ('Energy of a Reaction', 'The table has=masses in u', {'Energy released': '4.91e+00 MeV'}, {'table': [['R', '1', '225.97712'], ['P', '1', '221.97036'], ['P', '1', '4.00151']], 'board': 'OCR'}),
-    ('Energy of a Reaction', 'The table has=masses in kg', {'Energy released': '7.9e+00 MeV'}, {'table': [['R', '1', '3.9030e-25'], ['P', '1', '3.8364e-25'], ['P', '1', '6.6460e-27']], 'board': 'Edexcel'}),
-    ('Energy of a Reaction', 'The table has=masses in kg', {'Energy released': '7.9e+00 MeV'}, {'table': [['R', '1', '3.9030e-25'], ['P', '1', '3.8364e-25'], ['P', '1', '6.6460e-27']], 'board': 'OCR'}),
+    ('Energy of a Reaction', 'The table has=masses in kg', {'Energy released': '7.88e+00 MeV'}, {'table': [['R', '1', '3.9030e-25'], ['P', '1', '3.8364e-25'], ['P', '1', '6.6460e-27']], 'board': 'Edexcel'}),
+    ('Energy of a Reaction', 'The table has=masses in kg', {'Energy released': '7.88e+00 MeV'}, {'table': [['R', '1', '3.9030e-25'], ['P', '1', '3.8364e-25'], ['P', '1', '6.6460e-27']], 'board': 'OCR'}),
     ('Energy of a Reaction', 'The table has=binding', {'Energy released': '167 MeV'}, {'table': [['R', '1', '1786'], ['P', '1', '1170'], ['P', '1', '783']], 'board': 'Edexcel'}),
     ('Energy of a Reaction', 'The table has=binding', {'Energy released': '167 MeV'}, {'table': [['R', '1', '1786'], ['P', '1', '1170'], ['P', '1', '783']], 'board': 'OCR'}),
     ('Energy of a Reaction', 'The table has=BE per', {'Energy released': '190 MeV'}, {'table': [['R', '235', '7.60'], ['P', '141', '8.40'], ['P', '92', '8.60']], 'board': 'Edexcel'}),
     ('Energy of a Reaction', 'The table has=BE per', {'Energy released': '190 MeV'}, {'table': [['R', '235', '7.60'], ['P', '141', '8.40'], ['P', '92', '8.60']], 'board': 'OCR'}),
-    ('Energy of a Reaction', 'The table has=masses in MeV', {'Energy released': '5e-01 MeV'}, {'table': [['R', '2', '938.3'], ['P', '1', '1875.6'], ['P', '1', '0.511']], 'board': 'Edexcel'}),
-    ('Energy of a Reaction', 'The table has=masses in MeV', {'Energy released': '5e-01 MeV'}, {'table': [['R', '2', '938.3'], ['P', '1', '1875.6'], ['P', '1', '0.511']], 'board': 'OCR'}),
+    ('Energy of a Reaction', 'The table has=masses in MeV', {'Energy released': '4.89e-01 MeV'}, {'table': [['R', '2', '938.3'], ['P', '1', '1875.6'], ['P', '1', '0.511']], 'board': 'Edexcel'}),
+    ('Energy of a Reaction', 'The table has=masses in MeV', {'Energy released': '4.89e-01 MeV'}, {'table': [['R', '2', '938.3'], ['P', '1', '1875.6'], ['P', '1', '0.511']], 'board': 'OCR'}),
     # E=mc2
     ('E=mc2', 'Mass that disappears= kg; Energy released=141 MeV', {'Mass that disappears': '2.51e-28 kg'}, {'board': 'Edexcel'}),
     ('E=mc2', 'Mass that disappears=2.50e-28 kg; Energy released= MeV', {'Energy released': '1.41e+02 MeV'}, {'board': 'Edexcel'}),
@@ -1184,37 +1193,113 @@ CASES = [
     ('de Broglie Wavelength', 'Particle=Another; Mass=1.00 u; Speed=2.00e4', {'de Broglie wavelength': '2.00e-11 m'}, {'board': 'OCR'}),
     ('de Broglie Wavelength', 'Particle=Another; Mass=938 MeV/c2; Speed=1.00e6', {'de Broglie wavelength': '3.98e-13 m'}, {'board': 'Edexcel'}),
     # Uniform Field
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('Uniform Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Voltage across=200; Plates apart=0.01', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('Uniform Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Voltage across=200; Plates apart=0.01', {}, {'work': ['Check the'], 'board': 'OCR'}),
     # Charge in a Field
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('Charge in a Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed=3e6; Flux density=0.5', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('Charge in a Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed=3e6; Flux density=0.5', {}, {'work': ['Check the'], 'board': 'OCR'}),
     # de Broglie Wavelength
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('de Broglie Wavelength', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Accelerated through=100', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('de Broglie Wavelength', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Accelerated through=100', {}, {'work': ['Check the'], 'board': 'OCR'}),
     # Deflected by Plates
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('Deflected by Plates', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed going in=2e6; Length of plates=5; Voltage across=100; Plates apart=1', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    # FAULT: 1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)
     ('Deflected by Plates', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed going in=2e6; Length of plates=5; Voltage across=100; Plates apart=1', {}, {'work': ['Check the'], 'board': 'OCR'}),
     # Energy of a Reaction
+    # FAULT: 1 % of the mass is gone: a nucleon or more was left out, here the 3 neutrons of a fission. 3000 MeV is no answer
     ('Energy of a Reaction', 'The table has=masses in u', {}, {'work': ['Check the'], 'table': [['R', '1', '235.044'], ['R', '1', '1.0087'], ['P', '1', '140.914'], ['P', '1', '91.926']], 'board': 'Edexcel'}),
+    # FAULT: 1 % of the mass is gone: a nucleon or more was left out, here the 3 neutrons of a fission. 3000 MeV is no answer
     ('Energy of a Reaction', 'The table has=masses in u', {}, {'work': ['Check the'], 'table': [['R', '1', '235.044'], ['R', '1', '1.0087'], ['P', '1', '140.914'], ['P', '1', '91.926']], 'board': 'OCR'}),
+    # FAULT: 1 nucleon before and 141 after
     ('Energy of a Reaction', 'The table has=BE per', {}, {'work': ['Check the'], 'table': [['R', '1', '7.6'], ['P', '141', '8.4']], 'board': 'Edexcel'}),
+    # FAULT: 1 nucleon before and 141 after
     ('Energy of a Reaction', 'The table has=BE per', {}, {'work': ['Check the'], 'table': [['R', '1', '7.6'], ['P', '141', '8.4']], 'board': 'OCR'}),
     # Annihilation, Pairs
+    # FAULT: the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %
     ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.512', {'Its wavelength': '2.43e-12 m'}, {'board': 'Edexcel'}),
+    # FAULT: the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %
     ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.512', {'Its wavelength': '2.43e-12 m'}, {'board': 'OCR'}),
+    # FAULT: the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %
     ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.511', {'Its frequency': '1.23e+20 Hz'}, {'board': 'Edexcel'}),
+    # FAULT: the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %
     ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.511', {'Its frequency': '1.23e+20 Hz'}, {'board': 'OCR'}),
+    # FAULT: the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %
     ('Annihilation, Pairs', 'It is=Pair; Energy of a photon=1.02', {'Its frequency': '2.46e+20 Hz'}, {'board': 'Edexcel'}),
+    # FAULT: the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %
     ('Annihilation, Pairs', 'It is=Pair; Energy of a photon=1.02', {'Its frequency': '2.46e+20 Hz'}, {'board': 'OCR'}),
     # SHM
+    # FAULT: on the other side of the middle: it is there after half a swing and a bit, and has a speed there. Refused, as if the time were negative
     ('SHM', 'It starts=in the; Amplitude=0.0500; Period=1.60; Displacement=-0.0200', {'Time t': '9.05e-01 s', 'Speed there': '1.80e-01 m s-1'}, {'board': 'Edexcel'}),
+    # FAULT: on the other side of the middle: it is there after half a swing and a bit, and has a speed there. Refused, as if the time were negative
     ('SHM', 'It starts=in the; Amplitude=0.0500; Period=1.60; Displacement=-0.0200', {'Time t': '9.05e-01 s', 'Speed there': '1.80e-01 m s-1'}, {'board': 'OCR'}),
     # Mean of Readings
+    # FAULT: the working says 3^2+4^2+-5^2: the minus belongs in brackets
     ('Mean of Readings', 'Use=Root mean', {'Root mean square': '4.08e+00'}, {'table': [['3.00'], ['4.00'], ['-5.00']], 'work': ['(-5)^{2}'], 'board': 'Edexcel'}),
+    # FAULT: the working says 3^2+4^2+-5^2: the minus belongs in brackets
     ('Mean of Readings', 'Use=Root mean', {'Root mean square': '4.08e+00'}, {'table': [['3.00'], ['4.00'], ['-5.00']], 'work': ['(-5)^{2}'], 'board': 'OCR'}),
     # Two Stars Compared
+    # FAULT: the working says L1/L2=r1/r2^2 x (T1/T2)^4: the square is of the whole of r1/r2
     ('Two Stars Compared', 'Radius of star 1=2.00e9; Radius of star 2=1.00e9; Temperature of star 1=5000; Temperature of star 2=5000', {'Luminosity 1 / lum. 2': '4.00e+00'}, {'work': ['(r1/r2)^{2}'], 'board': 'Edexcel'}),
+    # FAULT: the working says L1/L2=r1/r2^2 x (T1/T2)^4: the square is of the whole of r1/r2
     ('Two Stars Compared', 'Radius of star 1=2.00e9; Radius of star 2=1.00e9; Temperature of star 1=5000; Temperature of star 2=5000', {'Luminosity 1 / lum. 2': '4.00e+00'}, {'work': ['(r1/r2)^{2}'], 'board': 'OCR'}),
+    # Background Count
+    ('Background Count', 'Counts=5400; in time (all runs)=300; Background counts=180; in time=600', {'Count rate': '1.80e+01 s-1', 'Background rate': '3.00e-01 s-1'}, {'board': 'Edexcel'}),
+    ('Background Count', 'Counts=5400; in time (all runs)=300; Background counts=180; in time=600', {'Count rate': '1.80e+01 s-1', 'Background rate': '3.00e-01 s-1'}, {'board': 'OCR'}),
+    ('Background Count', 'Counts=912; in time (all runs)=120; Background counts=150; in time=300', {'Count rate': '7.60e+00 s-1', 'Background rate': '5.00e-01 s-1'}, {'board': 'Edexcel'}),
+    ('Background Count', 'Counts=912; in time (all runs)=120; Background counts=150; in time=300', {'Count rate': '7.60e+00 s-1', 'Background rate': '5.00e-01 s-1'}, {'board': 'OCR'}),
+    ('Background Count', 'Counts=12000; in time (all runs)=120; Background counts=360; in time=1200', {'Count rate': '1.00e+02 s-1', 'Background rate': '3.00e-01 s-1'}, {'board': 'Edexcel'}),
+    ('Background Count', 'Counts=12000; in time (all runs)=120; Background counts=360; in time=1200', {'Count rate': '1.00e+02 s-1', 'Background rate': '3.00e-01 s-1'}, {'board': 'OCR'}),
+    # Charge in a Field
+    ('Charge in a Field', 'Particle=Proton; Speed= m s-1; Flux density=0.418 T; Radius of its circle=0.100 m', {'Speed': '4.00e+06 m s-1'}, {'board': 'Edexcel'}),
+    ('Charge in a Field', 'Particle=Proton; Speed=4.00e6 m s-1; Flux density= T; Radius of its circle=0.100 m', {'Flux density': '4.18e-01 T'}, {'board': 'Edexcel'}),
+    ('Charge in a Field', 'Particle=Proton; Speed=4.00e6 m s-1; Flux density=0.418 T; Radius of its circle= m', {'Radius of its circle': '9.99e-02 m'}, {'board': 'Edexcel'}),
+    ('Charge in a Field', 'Particle=Proton; Speed= m s-1; Flux density=0.418 T; Radius of its circle=0.100 m', {'Speed': '4.00e+06 m s-1'}, {'board': 'OCR'}),
+    ('Charge in a Field', 'Particle=Proton; Speed=4.00e6 m s-1; Flux density= T; Radius of its circle=0.100 m', {'Flux density': '4.18e-01 T'}, {'board': 'OCR'}),
+    ('Charge in a Field', 'Particle=Proton; Speed=4.00e6 m s-1; Flux density=0.418 T; Radius of its circle= m', {'Radius of its circle': '1.00e-01 m'}, {'board': 'OCR'}),
+    # Deflected by Plates
+    ('Deflected by Plates', 'Particle=Electron; Speed going in=2.50e7; Length of plates=4.00; Field strength=8.00e3', {'Sideways distance': '1.80e-03 m', 'Angle it turns': '5.14e+00 \xb0'}, {'board': 'Edexcel'}),
+    ('Deflected by Plates', 'Particle=Electron; Speed going in=2.50e7; Length of plates=4.00; Field strength=8.00e3', {'Sideways distance': '1.80e-03 m', 'Angle it turns': '5.14e+00 \xb0'}, {'board': 'OCR'}),
+    # Doppler, Red Shift
+    ('Doppler, Red Shift', 'Measured=wave; Speed away= m s-1; Wavelength in the lab=434 nm; Change of wavelength=21.7 nm', {'Speed away': '1.50e+07 m s-1'}, {'board': 'Edexcel'}),
+    ('Doppler, Red Shift', 'Measured=wave; Speed away=1.50e7 m s-1; Wavelength in the lab= nm; Change of wavelength=21.7 nm', {'Wavelength in the lab': '4.34e+02 nm'}, {'board': 'Edexcel'}),
+    ('Doppler, Red Shift', 'Measured=wave; Speed away=1.50e7 m s-1; Wavelength in the lab=434 nm; Change of wavelength= nm', {'Change of wavelength': '2.17e+01 nm'}, {'board': 'Edexcel'}),
+    ('Doppler, Red Shift', 'Measured=wave; Speed away= m s-1; Wavelength in the lab=434 nm; Change of wavelength=21.7 nm', {'Speed away': '1.50e+07 m s-1'}, {'board': 'OCR'}),
+    ('Doppler, Red Shift', 'Measured=wave; Speed away=1.50e7 m s-1; Wavelength in the lab= nm; Change of wavelength=21.7 nm', {'Wavelength in the lab': '4.34e+02 nm'}, {'board': 'OCR'}),
+    ('Doppler, Red Shift', 'Measured=wave; Speed away=1.50e7 m s-1; Wavelength in the lab=434 nm; Change of wavelength= nm', {'Change of wavelength': '2.17e+01 nm'}, {'board': 'OCR'}),
+    # Double Slit
+    ('Double Slit', 'Wavelength= nm; Slit separation=0.250 mm; Fringe spacing=3.18 mm; Slits to screen=1.50 m', {'Wavelength': '5.30e+02 nm'}, {'board': 'Edexcel'}),
+    ('Double Slit', 'Wavelength=530 nm; Slit separation= mm; Fringe spacing=3.18 mm; Slits to screen=1.50 m', {'Slit separation': '2.50e-01 mm'}, {'board': 'Edexcel'}),
+    ('Double Slit', 'Wavelength=530 nm; Slit separation=0.250 mm; Fringe spacing= mm; Slits to screen=1.50 m', {'Fringe spacing': '3.18e+00 mm'}, {'board': 'Edexcel'}),
+    ('Double Slit', 'Wavelength=530 nm; Slit separation=0.250 mm; Fringe spacing=3.18 mm; Slits to screen= m', {'Slits to screen': '1.50e+00 m'}, {'board': 'Edexcel'}),
+    ('Double Slit', 'Wavelength= nm; Slit separation=0.250 mm; Fringe separation=3.18 mm; Slits to screen=1.50 m', {'Wavelength': '5.30e+02 nm'}, {'board': 'OCR'}),
+    ('Double Slit', 'Wavelength=530 nm; Slit separation= mm; Fringe separation=3.18 mm; Slits to screen=1.50 m', {'Slit separation': '2.50e-01 mm'}, {'board': 'OCR'}),
+    ('Double Slit', 'Wavelength=530 nm; Slit separation=0.250 mm; Fringe separation= mm; Slits to screen=1.50 m', {'Fringe separation': '3.18e+00 mm'}, {'board': 'OCR'}),
+    ('Double Slit', 'Wavelength=530 nm; Slit separation=0.250 mm; Fringe separation=3.18 mm; Slits to screen= m', {'Slits to screen': '1.50e+00 m'}, {'board': 'OCR'}),
+    # Mean of Readings
+    ('Mean of Readings', 'Resolution=0.01', {'Mean': '0.55', 'Uncertainty (\xb1)': '0.035', 'Percentage uncertainty': '6.4 %'}, {'table': [['0.52'], ['0.54'], ['0.59']], 'board': 'OCR'}),
+    ('Mean of Readings', 'Resolution=0.5', {'Mean': '0.55', 'Uncertainty (\xb1)': '0.50'}, {'table': [['0.52'], ['0.54'], ['0.59']], 'board': 'OCR'}),
+    ('Mean of Readings', 'Mean, to find one more=5.0', {'The other reading': '4.7'}, {'table': [['5.1'], ['5.2']], 'board': 'Edexcel'}),
+    ('Mean of Readings', 'Mean, to find one more=5.0', {'The other reading': '4.7'}, {'table': [['5.1'], ['5.2']], 'board': 'OCR'}),
+    ('Mean of Readings', 'Use=All but', {'Mean': '5.1', 'Uncertainty (\xb1)': '0.10'}, {'table': [['5.1'], ['5.2'], ['9.0'], ['5.0']], 'board': 'Edexcel'}),
+    ('Mean of Readings', 'Use=All but', {'Mean': '5.1', 'Uncertainty (\xb1)': '0.10'}, {'table': [['5.1'], ['5.2'], ['9.0'], ['5.0']], 'board': 'OCR'}),
+    # Photoelectric Effect
+    ('Photoelectric Effect', 'Frequency of light=1.00e15; Work function=2.28', {'Maximum KE': '2.98e-19 J', 'Stopping potential': '1.86e+00 V', 'Maximum speed': '8.09e+05 m s-1'}, {'board': 'Edexcel'}),
+    ('Photoelectric Effect', 'Wavelength of light=300; Work function=3.65', {'Photon energy': '6.63e-19 J'}, {'board': 'OCR'}),
+    # Ultrasound Scan
+    ('Ultrasound Scan', 'Speed of sound= m s-1; Time there and back=65.0 \xb5s; Depth or thickness=0.0500 m', {'Speed of sound': '1.54e+03 m s-1'}, {'board': 'OCR'}),
+    ('Ultrasound Scan', 'Speed of sound=1540 m s-1; Time there and back= \xb5s; Depth or thickness=0.0500 m', {'Time there and back': '6.49e+01 \xb5s'}, {'board': 'OCR'}),
+    ('Ultrasound Scan', 'Speed of sound=1540 m s-1; Time there and back=65.0 \xb5s; Depth or thickness= m', {'Depth or thickness': '5.01e-02 m'}, {'board': 'OCR'}),
+    # X-ray Tube
+    ('X-ray Tube', 'Tube voltage= kV; Shortest wavelength=2.07e-11 m', {'Tube voltage': '6.01e+01 kV'}, {'board': 'OCR'}),
+    ('X-ray Tube', 'Tube voltage=60.0 kV; Shortest wavelength= m', {'Shortest wavelength': '2.07e-11 m'}, {'board': 'OCR'}),
+    # Gradient of a Graph
+    ('Gradient of a Graph', "Gradient=5.00; Worst line's gradient=5.40; Intercept on y=2.00; Worst line's intercept=1.70", {"Gradient's uncertainty": '0.40', 'Percentage uncertainty': '8.00 %', "Intercept's uncertainty": '0.30', 'Percentage of it': '15 %'}, {'board': 'OCR'}),
     # end of the worked-out part
 ]

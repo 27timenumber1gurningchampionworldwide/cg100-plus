@@ -44,7 +44,8 @@ def text(v, unit, sf, b):
     x = v - 273 if unit == '\xb0C' else v / factor(unit, b)
     x *= 1 + 1e-12                              # a half goes up
     return ('%.*e %s' % (sf - 1, x, unit)).strip()
-BAD, OUT = [], []                                        # (form, values, want, more)
+BAD, OUT, MARK = [], [], {}                              # (form, values, want, more); case number: the fault it shows
+def fault(n, why): MARK.update((len(OUT) - i, why) for i in range(1, n + 1))        # of the last n cases
 def one(boards, form, vals, want, sf=3, **more):
     for b in (boards,) if isinstance(boards, str) else boards:
         w = {}
@@ -327,7 +328,8 @@ law(E, vs, 'Find from=a falling', near=.03, e=('Viscosity', '56.4 mPa s', fall['
 one(E, vs, 'Find from=a falling; or its diameter=4.00; or distance it falls=0.400; in time=8.00; or its mass=0.262; Density of the liquid=1260', (lambda W, U_: {'Weight of the ball': (W, 'N'), 'Upthrust': (U_, 'N'), 'Viscous drag': (W - U_, 'N'), 'Viscosity': ((W - U_) / 6 / pi / .002 / .05, 'Pa s')})(2.62e-4 * 9.81, 4 / 3 * pi * 8e-9 * 1260 * 9.81))
 no(E, vs, 'Find from=a falling; Radius=1.5; Its speed=0.02; Density of the ball=900; Density of the liquid=1260', bad='Find from=a falling; Radius=1.5; Its speed=0.02; Density of the ball=900; Density of the liquid=1260', zero='Find from=a falling; Radius=1.5; Its speed=0; Density of the ball=7800; Density of the liquid=1260', miss='Find from=a falling; Its speed=0.02')      # it would rise
 
-one(B, c2, 'Known after it=they stick; Mass 1=2.00; Speed of 1 before=3.00; Mass 2=1.00; Speed of 2 before=6.00; Direction of 2 before=180', {'Speed together': '0 m s-1'})      # FAULT: equal and opposite momenta: they stop
+one(B, c2, 'Known after it=they stick; Mass 1=2.00; Speed of 1 before=3.00; Mass 2=1.00; Speed of 2 before=6.00; Direction of 2 before=180', {'Speed together': '0 m s-1'})
+fault(2, 'equal and opposite momenta: they stop. It says that nothing moves before it')
 
 # ---------------------------------------------------------------- Electricity
 iv = 'Current, V, R, Power'
@@ -360,7 +362,8 @@ for a, r1, b_, r2, R in ((1.5, .5, 1.4, .7, 5), (9, 1.2, 6, .8, 10), (12, .1, 2,
     # with three figures typed the small differences are shown to the last place
     one(B, ei, 'Cells=two, in par; ' + v, {'Terminal pd': (V_, 'V'), 'Current in R': (V_ / R, 'A'), 'Power in R': (V_ ** 2 / R, 'W'), 'Current from the first': (i1, 'A'), 'Current from the second': ((b_ - V_) / r2, 'A')})
 no(B, ei, 'Cells=two, opp; Emf=1.5; Internal=0.5; Emf of the second=-1.5; Resistance in it=0.5; External=5', bad='Cells=two, opp; Emf=1.5; Internal=-0.5; Emf of the second=1.4; Resistance in it=0.5; External=5', miss='Cells=two, opp; Emf=1.5; Internal=0.5')
-one(B, ei, 'Cells=two, opp; Emf=1.50; Internal=0.500; Emf of the second=1.50; Resistance in it=0.500; External=5.00', {'Current': '0 A'})      # FAULT: they balance: no current, and either may come first
+one(B, ei, 'Cells=two, opp; Emf=1.50; Internal=0.500; Emf of the second=1.50; Resistance in it=0.500; External=5.00', {'Current': '0 A'})
+fault(2, 'equal emfs balance: no current. It asks for the larger one first')
 one(B, ei, 'Cells=two, in ser; Emf=1.50; Internal=0.500; Emf of the second=1.40; Resistance in it=0.700; Current=0.500', {'External resistance': (2.9 / .5 - 1.2, 'ohm')})
 ct = 'Capacitors Together'
 def cap(ser, c): return 1 / sum(1 / x for x in c) if ser else sum(c)
@@ -370,7 +373,7 @@ for ser, cs, V_, un, fu in ((1, (4.7, 10, 22), 12, '\xb5F', 1e-6), (0, (4.7, 10,
     if ser: w['Charge on each'] = (C_ * V_, 'C')
     if un in ('pF', 'mF'): del w['Total capacitance']
     table(O, ct, 'They are in=%s; The table is in=%s; Voltage across all=%#.3g' % ('series' if ser else 'parallel', un, V_), [['%#.3g' % x] for x in cs], w, **(dict(bad=[['4.7'], ['-10']], zero=[['4.7'], ['0']], miss=[['']]) if cs[0] == 4.7 else {}))
-table(O, ct, 'They are in=series; Total capacitance=2.00', [['3.00'], ['']], {'Missing capacitor': (6e-6, '\xb5F')} if 0 else {}, bad=[['3.00'], ['1.50']])              # 1.5 alone gives less than 2
+table(O, ct, 'They are in=series; Total capacitance=2.00', [['3.00'], ['']], {}, bad=[['3.00'], ['1.50']])              # 1.5 alone gives less than 2
 cd = 'Capacitor Discharge'
 RC = dict(R=('Resistance', '100 kohm', lambda v: v.t / v.C / log(v.a / v.b)), C=('Capacitance', '470 \xb5F', lambda v: v.t / v.R / log(v.a / v.b)), a=('Voltage at start', '9.00 V', lambda v: v.b * exp(v.t / v.R / v.C)), t=('Time', '30.0 s', lambda v: v.R * v.C * log(v.a / v.b)), b=('Voltage then', '4.75 V', lambda v: v.a * exp(-v.t / v.R / v.C)))
 law(B, cd, 'It is=disch', **RC)
@@ -431,8 +434,9 @@ for b in B:
         one(b, cf, 'Particle=%s; Speed=2.50e6; Flux density=0.120' % nm, {'Force on it': (.12 * abs(z) * 1.6e-19 * v_, 'N'), 'Radius of its circle': (m_ * v_ / .12 / abs(z) / 1.6e-19, 'm'), 'Time for one circle': (2 * pi * m_ / .12 / abs(z) / 1.6e-19, 's'), 'Cyclotron frequency': (.12 * abs(z) * 1.6e-19 / 2 / pi / m_, 'Hz'), 'Kinetic energy': (.5 * m_ * v_ ** 2, 'J')}, zero='Flux density', miss='Particle=%s' % nm, bad='Particle=%s; Speed=4e8; Flux density=0.1' % nm)
         one(b, db, 'Particle=%s; Accelerated through=150' % nm, (lambda p_: {'Kinetic energy': (abs(z) * 1.6e-19 * 150, 'J'), 'Momentum': (p_, 'kg m s-1'), 'de Broglie wavelength': (6.63e-34 / p_, 'm')})(sqrt(2 * m_ * abs(z) * 1.6e-19 * 150)), zero='Particle=%s; Speed=0' % nm, bad='Particle=%s; Speed=-5' % nm, miss='Particle=%s' % nm)
 one(B, uf, 'Particle=Another; Mass=1.67e-27; Charge=1.60e-19 C; Voltage across=200; Plates apart=0.0100', {'Force on it': (3.2e-15, 'N'), 'Its acceleration': (3.2e-15 / 1.67e-27, 'm s-2'), 'Energy gained': (3.2e-17, 'J')})
-one(E, cf, 'Particle=Another; Mass=1.67e-27; Charge=1; Speed=3.00e6; Flux density=0.500; Angle to the field=30.0', {'Force on it': (.5 * 1.6e-19 * 3e6 * .5, 'N', 2), 'Radius of its circle': (1.67e-27 * 3e6 * .5 / .5 / 1.6e-19, 'm', 2)})      # FAULT: a helix: only the part across the field turns
+one(E, cf, 'Particle=Another; Mass=1.67e-27; Charge=1; Speed=3.00e6; Flux density=0.500; Angle to the field=30.0', {'Force on it': (.5 * 1.6e-19 * 3e6 * .5, 'N', 2), 'Radius of its circle': (1.67e-27 * 3e6 * .5 / .5 / 1.6e-19, 'm', 2)})
 one(E, cf, 'Particle=Electron; Speed=2.00e7; Flux density=1.50 mT; Angle to the field=60.0; Radius of its circle= cm', {'Force on it': (1.5e-3 * 1.6e-19 * 2e7 * sin(radians(60)), 'N'), 'Radius of its circle': (9.11e-31 * 2e7 * sin(radians(60)) / 1.5e-3 / 1.6e-19, 'cm')})
+fault(2, 'a helix: only the momentum across the field turns, r=mv sin/BQ. It takes the whole of it')
 one(E, cf, 'Particle=Proton; Flux density=8.30; Radius of its circle=2800', {'Momentum': (8.3 * 1.6e-19 * 2800, 'kg m s-1')})      # as at the LHC: no speed can be given
 one(B, db, 'Particle=Neutron; Speed=2200', lambda K: {'de Broglie wavelength': (6.63e-34 / 2200 / (1.675e-27 if K.b == O else 1.67e-27), 'm')} if K.b == O else {})
 law(B, db, 'Particle=Electron', v=('Speed', '1.20e6 m s-1', lambda v: 6.63e-34 / 9.11e-31 / v.L), L=('de Broglie wavelength', '6.06e-10 m', lambda v: 6.63e-34 / 9.11e-31 / v.v))
@@ -451,7 +455,7 @@ law(B, 'Orbits, Satellites', '', M=('Its mass', '1.99e30 kg', lambda v: 4 * pi *
 hd = 'Half-Life and Decay'
 law(B, hd, '', a=('Amount at start', '800', lambda v: v.b * exp(v.l * v.t)), b=('Amount left', '298', lambda v: v.a * exp(-v.l * v.t)), t=('Time gone', '20.0 s', lambda v: log(v.a / v.b) / v.l), l=('Decay constant', '0.0494 s-1', lambda v: log(v.a / v.b) / v.t))
 law(B, hd, '', a=('Amount at start', '5.00e6', lambda v: v.b * 2 ** (v.t / v.h)), b=('Amount left', '1.25e6', lambda v: v.a * .5 ** (v.t / v.h)), t=('Time gone', '16.0 days', lambda v: v.h * log(v.a / v.b) / log(2)), h=('Half-life', '8.00 days', lambda v: v.t * log(2) / log(v.a / v.b)))
-one(B, hd, 'Percentage left=12.5; Half-life=5730 years; Time gone= years', {'Time gone': (3 * 5730 * 1.0, 'years')} if 0 else lambda K: {'Time gone': (3 * si('5730 years', K.b), 'years'), 'Number of half-lives': (3, '')}, zero='Percentage left=50; Half-life=0', bad='Amount at start=100; Amount left=200; Time gone=5', miss='Half-life= s')
+one(B, hd, 'Percentage left=12.5; Half-life=5730 years; Time gone= years', lambda K: {'Time gone': (3 * si('5730 years', K.b), 'years'), 'Number of half-lives': (3, '')}, zero='Percentage left=50; Half-life=0', bad='Amount at start=100; Amount left=200; Time gone=5', miss='Half-life= s')
 for x0, k, dt, n in ((1000, .05, 2, 3), (400, .1, 1, 5), (6.4e6, .02, 5, 4), (250, .3, .5, 6), (12, .004, 25, 2)):
     r = steps(x0, k, dt, n)
     one(B, hd, 'Amount at start=%#.4g; Decay constant=%#.3g; Worked in steps of=%#.3g; How many steps=%d' % (x0, k, dt, n), {}, work=[('%.3e' % r[-1]).replace('e+0', 'x10') if r[-1] > 1e5 else '%.4g' % r[-1]])
@@ -474,10 +478,10 @@ for rows, d in (([['R', '1', '2.01355'], ['R', '1', '3.01550'], ['P', '1', '4.00
         ([['R', '1', '234.99345'], ['R', '1', '1.00867'], ['P', '1', '140.88344'], ['P', '1', '91.90641'], ['P', '3', '1.00867']], 234.99345 - 140.88344 - 91.90641 - 2 * 1.00867),
         ([['R', '1', '225.97712'], ['P', '1', '221.97036'], ['P', '1', '4.00151']], 225.97712 - 221.97036 - 4.00151)):
     table(B, er, 'The table has=masses in u', rows, lambda K: {'Energy released': (M_(K, d), 'MeV', 3)}, **(dict(miss=[['R', '1', '2.01355']], bad=[['R', '1', '-2'], ['P', '1', '1']]) if len(rows) == 4 else {}))
-table(B, er, 'The table has=masses in kg', [['R', '1', '3.9029e-25'], ['P', '1', '3.8365e-25'], ['P', '1', '6.6460e-27']] if 0 else [['R', '1', '3.9030e-25'], ['P', '1', '3.8364e-25'], ['P', '1', '6.6460e-27']], {'Energy released': (.014e-27 * 9e16, 'MeV', 2)})
+table(B, er, 'The table has=masses in kg', [['R', '1', '3.9030e-25'], ['P', '1', '3.8364e-25'], ['P', '1', '6.6460e-27']], {'Energy released': (.014e-27 * 9e16, 'MeV', 3)})
 table(B, er, 'The table has=binding', [['R', '1', '1786'], ['P', '1', '1170'], ['P', '1', '783']], {'Energy released': '167 MeV'})
 table(B, er, 'The table has=BE per', [['R', '235', '7.60'], ['P', '141', '8.40'], ['P', '92', '8.60']], {'Energy released': '190 MeV'})      # 1184.4+791.2-1786=189.6
-table(B, er, 'The table has=masses in MeV', [['R', '2', '938.3'], ['P', '1', '1875.6'], ['P', '1', '0.511']], {'Energy released': ((1876.6 - 1876.111) * 1.6e-13, 'MeV', 1)})
+table(B, er, 'The table has=masses in MeV', [['R', '2', '938.3'], ['P', '1', '1875.6'], ['P', '1', '0.511']], {'Energy released': ((1876.6 - 1876.111) * 1.6e-13, 'MeV', 3)})
 em = 'E=mc2'
 law(B, em, '', m=('Mass that disappears', '2.50e-28 kg', lambda v: v.E / 9e16), E=('Energy released', '141 MeV', lambda v: v.m * 9e16))
 law(B, em, '', m=('Mass that disappears', '0.186 u', lambda v: v.E / 9e16), E=('Energy released', '174 MeV', lambda v: v.m * 9e16))
@@ -564,30 +568,51 @@ one(B, db, 'Particle=Another; Mass=1.00 u; Speed=2.00e4', lambda K: {'de Broglie
 one(E, db, 'Particle=Another; Mass=938 MeV/c2; Speed=1.00e6', {'de Broglie wavelength': (6.63e-34 / (938e6 * 1.6e-19 / 9e16) / 1e6, 'm')})
 # ---------------------------------------------------------------- faults found by hand
 def warned(boards, form, vals, **more): one(boards, form, vals, {}, work=['Check the'], **more)        # refusing it would do too: then turn the case into bad=
-# FAULT: 1.6x10^-19 typed on a row in e is a charge in coulombs: no charge is that part of an electron's. It must say so
 for f_, rest in ((uf, 'Voltage across=200; Plates apart=0.01'), (cf, 'Speed=3e6; Flux density=0.5'), (db, 'Accelerated through=100'), (dp, 'Speed going in=2e6; Length of plates=5; Voltage across=100; Plates apart=1')):
     warned(B, f_, 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; ' + rest)
-# FAULT: the masses of before and after differ by 1 %, a nucleon or more has been left out (here the 3 neutrons of a fission): 3000 MeV is no answer
+fault(8, '1.6x10^-19 on a row in e is a charge in coulombs: no charge is that part of an electron. It must say so (or refuse it: then make this a bad=)')
 warned(B, er, 'The table has=masses in u', table=[['R', '1', '235.044'], ['R', '1', '1.0087'], ['P', '1', '140.914'], ['P', '1', '91.926']])
-# FAULT: 7.6 MeV for 1 nucleon before and 141 after
+fault(2, '1 % of the mass is gone: a nucleon or more was left out, here the 3 neutrons of a fission. 3000 MeV is no answer')
 warned(B, er, 'The table has=BE per', table=[['R', '1', '7.6'], ['P', '141', '8.4']])
-# FAULT: the photon of an annihilation at rest, as the books give it: 0.511 MeV, 2.43 pm. It says that the kinetic energy would be negative, for 0.3 %
+fault(2, '1 nucleon before and 141 after')
 one(B, an, 'It is=Annih; Energy of a photon=0.512', {'Its wavelength': (6.63e-34 * 3e8 / (.512 * 1.6e-13), 'm')})
 one(B, an, 'It is=Annih; Energy of a photon=0.511', {'Its frequency': (.511 * 1.6e-13 / 6.63e-34, 'Hz')})
 one(B, an, 'It is=Pair; Energy of a photon=1.02', {'Its frequency': (1.02 * 1.6e-13 / 6.63e-34, 'Hz')})
-# FAULT: from the middle it is at -0.02 m for the first time after half a swing and a bit: a time there is, and a speed anyhow
+fault(6, 'the photon as the books give it, 0.511 MeV (1.02 for a pair): refused, for 0.3 %')
 one(B, sh, 'It starts=in the; Amplitude=0.0500; Period=1.60; Displacement=-0.0200', {'Time t': ((pi + asin(.4)) * 1.6 / 2 / pi, 's'), 'Speed there': (2 * pi / 1.6 * sqrt(.05 ** 2 - .02 ** 2), 'm s-1')})
-# FAULT: the working says 3^2+4^2+-5^2, which is 0: the minus belongs in brackets
+fault(2, 'on the other side of the middle: it is there after half a swing and a bit, and has a speed there. Refused, as if the time were negative')
 one(B, mr, 'Use=Root mean', {'Root mean square': (sqrt(50 / 3), '')}, table=[['3.00'], ['4.00'], ['-5.00']], work=['(-5)^{2}'])
-# FAULT: the working says L1/L2=r1/r2^2 x (T1/T2)^4: the square is of the whole of r1/r2
+fault(2, 'the working says 3^2+4^2+-5^2: the minus belongs in brackets')
 one(B, ts, 'Radius of star 1=2.00e9; Radius of star 2=1.00e9; Temperature of star 1=5000; Temperature of star 2=5000', {'Luminosity 1 / lum. 2': (4, '')}, work=['(r1/r2)^{2}'])
+fault(2, 'the working says L1/L2=r1/r2^2 x (T1/T2)^4: the square is of the whole of r1/r2')
+# ---------------------------------------------------------------- to five cases each
+for c_, t_, cb, tb in ((5400, 300, 180, 600), (912, 120, 150, 300), (12000, 120, 360, 1200)):
+    one(B, bg, 'Counts=%d; in time (all runs)=%d; Background counts=%d; in time=%d' % (c_, t_, cb, tb), {'Count rate': (c_ / t_, 's-1'), 'Background rate': (cb / tb, 's-1')})
+law(B, cf, 'Particle=Proton', v=('Speed', '4.00e6 m s-1', lambda v: v.r * v.B * 1.6e-19 / v.K.mp), B=('Flux density', '0.418 T', lambda v: v.K.mp * v.v / v.r / 1.6e-19), r=('Radius of its circle', '0.100 m', lambda v: v.K.mp * v.v / v.B / 1.6e-19))
+one(B, dp, 'Particle=Electron; Speed going in=2.50e7; Length of plates=4.00; Field strength=8.00e3', (lambda a, t: {'Sideways distance': (a * t * t / 2, 'm'), 'Angle it turns': (atan(a * t / 2.5e7), '\xb0')})(1.6e-19 * 8e3 / 9.11e-31, .04 / 2.5e7))
+law(B, dr, 'Measured=wave', v=('Speed away', '1.50e7 m s-1', lambda v: 3e8 * v.d / v.a), a=('Wavelength in the lab', '434 nm', lambda v: v.d * 3e8 / v.v), d=('Change of wavelength', '21.7 nm', lambda v: v.a * v.v / 3e8))
+law(E, ds, '', near=.02, L=('Wavelength', '530 nm', lambda v: v.x * v.a / v.D), a=('Slit separation', '0.250 mm', lambda v: v.L * v.D / v.x), x=('Fringe spacing', '3.18 mm', lambda v: v.L * v.D / v.a), D=('Slits to screen', '1.50 m', lambda v: v.x * v.a / v.L))
+law(O, ds, '', near=.02, L=('Wavelength', '530 nm', lambda v: v.x * v.a / v.D), a=('Slit separation', '0.250 mm', lambda v: v.L * v.D / v.x), x=('Fringe separation', '3.18 mm', lambda v: v.L * v.D / v.a), D=('Slits to screen', '1.50 m', lambda v: v.x * v.a / v.L))
+table(O, mr, 'Resolution=0.01', [['0.52'], ['0.54'], ['0.59']], {'Mean': '0.55', 'Uncertainty (\xb1)': '0.035', 'Percentage uncertainty': '6.4 %'})
+table(O, mr, 'Resolution=0.5', [['0.52'], ['0.54'], ['0.59']], {'Mean': '0.55', 'Uncertainty (\xb1)': '0.50'})      # never less than the resolution
+table(B, mr, 'Mean, to find one more=5.0', [['5.1'], ['5.2']], {'The other reading': '4.7'})
+table(B, mr, 'Use=All but', [['5.1'], ['5.2'], ['9.0'], ['5.0']], {'Mean': '5.1', 'Uncertainty (\xb1)': '0.10'})
+one(E, pp, 'Frequency of light=1.00e15; Work function=2.28', {'Maximum KE': (6.63e-19 - 2.28 * 1.6e-19, 'J'), 'Stopping potential': (6.63 / 1.6 - 2.28, 'V'), 'Maximum speed': (sqrt(2 * (6.63e-19 - 2.28 * 1.6e-19) / 9.11e-31), 'm s-1')})
+one(O, pp, 'Wavelength of light=300; Work function=3.65', {'Photon energy': (6.63e-34 * 3e8 / 3e-7, 'J')})
+law(O, sn, '', c=('Speed of sound', '1540 m s-1', lambda v: 2 * v.d / v.t), t=('Time there and back', '65.0 \xb5s', lambda v: 2 * v.d / v.c), d=('Depth or thickness', '0.0500 m', lambda v: v.c * v.t / 2))
+law(O, 'X-ray Tube', '', V=('Tube voltage', '60.0 kV', lambda v: 6.63e-34 * 3e8 / v.L / 1.6e-19), L=('Shortest wavelength', '2.07e-11 m', lambda v: 6.63e-34 * 3e8 / v.V / 1.6e-19))
+one(O, g_, "Gradient=5.00; Worst line's gradient=5.40; Intercept on y=2.00; Worst line's intercept=1.70", {"Gradient's uncertainty": '0.40', 'Percentage uncertainty': '8.00 %', "Intercept's uncertainty": '0.30', 'Percentage of it': '15 %'})
+for i_, c_ in enumerate(OUT):                   # answers that are missing, without a word
+    if c_[0] == cd and 'Supply voltage' in (c_[2] or {}): MARK[i_] = 'the supply voltage follows from R, C, t and the voltage then, V=v/(1-e^(-t/RC)). It leaves it out without a word'
+    if c_[0] == ig and list(c_[2] or {}) == ['Density']: MARK[i_] = 'density=pm/kT needs no volume. It says that there are not enough values'
 
 # ---------------------------------------------------------------- the file
 def lines():
     r, last = [], None
-    for f, vals, want, more in OUT:
+    for i, (f, vals, want, more) in enumerate(OUT):
         if f != last: r.append('    # ' + f)
         last = f
+        if i in MARK: r.append('    # FAULT: ' + MARK[i])
         r.append('    ' + ascii((f, vals, want or {}, more)) + ',')
     return r
 if __name__ == '__main__':
