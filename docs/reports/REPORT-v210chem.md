@@ -36,8 +36,6 @@ The two boards are a setting of the subject that AQA has. `subject.c` still offe
 ## Left out
 
 - Shapes and angles: not a calculation. Electronegativity, and the list of electrode potentials: the student has both in the data booklet in the exam.
-- Waiting for `sci-aqa-fixes` (#179), so still as on AQA today: Kc and Kp with only solids on one side, Precise Mr refusing right values (Edexcel), a figure too many
-  in Gas Volume.
 
 ## Checked
 
@@ -56,6 +54,18 @@ The two boards are a setting of the subject that AQA has. `subject.c` still offe
 | CGCHEM.CGP | 65920 | 87272 |
 
 The core grew by 4.1 KB: names and search words, which HOME's search needs while the part is not loaded.
+
+With `main` 2.1, `sci-aqa-fixes` and `sci-aqa-chem` merged in (27 December): CGOS.g3a 2094520, CGCHEM.CGP 92176.
+
+## After the independent check (tests/sci_chemind_cases.py)
+
+- What AQA has too is mended in `sci-aqa-chem` (#188) and merged: the unit of A and k, the volume at equivalence's figures, titres, dilutions, pH values and elements that
+  can't be, an Ea that doesn't fit two rate constants, a typed 0 that took a figure away.
+- **Titration Curve and Buffer:** [H⁺]=Ka[HA]/[A⁻] stays the answer up to 0.2 pH from the exact value (at AQA 0.05), since it is what both boards teach. From 0.05 on, the
+  exact pH stands in the working and "A poor approximation here" above the answer. Further off, the answer is the exact pH. Over 904 mixtures the greatest distance is 0.20.
+- **Percentage error** says difference/accepted value. **Ionisation Energies** has numbered rows and names a missing energy. **Mass Spectrum of X₂:** the label of a low
+  peak stands above the axis.
+- Left as it is: the figures of [H⁺] from a pH, a convention.
 
 ## Not done, not known
 
