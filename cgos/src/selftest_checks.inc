@@ -10,6 +10,7 @@
 { "Calculate: menus", 0, "1 CATALOG @ DOWN OK @ BACK BACK TOOLS @ BACK SETTINGS @ BACK VARIABLE @" },
 { "Calculate: Radian", 0, "1 SHIFT SETTINGS SIN SHIFT 7 DIV 3 EXE @" },
 { "Calculate: variables", 0, "1 5 VARIABLE @ OK @ BACK BACK 'a SQUARE EXE @" },
+{ "Calculate: units", 0, "1 5 SHIFT VARIABLE @ 3 2 MUL 2 SHIFT VARIABLE 1 EXE @ TOOLS @" },
 { "Calculate: integral", 0, "1 CATALOG DOWN OK 3 @ XTT SQUARE RIGHT 0 RIGHT 3 EXE @ TOOLS 5 @" },
 { "Calculate: derivative", 0, "1 CATALOG DOWN OK 1 XTT POW 3 RIGHT RIGHT 2 EXE @" },
 { "Calculate: vectors", 0, "1 NEXTTAB @ OK @ OK RIGHT DEL 3 EXE DOWN EXE @ 1 EXE 2 EXE 3 EXE @" },

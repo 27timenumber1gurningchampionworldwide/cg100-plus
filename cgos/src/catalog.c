@@ -24,6 +24,7 @@
 #include "subject.h"
 #include "fn_dist.h"
 #include "fn_stat.h"     /* ST3 */
+#include "unit.h"        /* V210UNITS */
 #include "eval.h"        /* UX6: ev_angle for the trig hints */
 #include <stdio.h>
 #include <stdlib.h>
@@ -116,6 +117,7 @@ static int tok_item(uint16_t code)
 
 void cat_token_text(uint16_t code, char *out, int size)
 {
+    if(code >= UNIT_TOK && code < UNIT_END) { unit_text(code, out, size); return; }        /* V210UNITS */
     LATE(catalog);
     int i = tok_item(code), open, n = 0;
     out[0] = 0;
@@ -132,12 +134,14 @@ void cat_token_text(uint16_t code, char *out, int size)
 
 void cat_token_ascii(uint16_t code, char *out, int size)
 {
+    if(code >= UNIT_TOK && code < UNIT_END) { unit_ascii(code, NULL, out, size); return; }
     LATE(catalog);
     char name[32];
     cat_token_text(code, name, sizeof name);
     char const *own = dist_token_ascii(name);   /* P( Q( R( p xInv ...: fn_dist.c */
     if(!own) { int it = tok_item(code); if(it >= 0 && it < CAT_ITEMS) own = stat_token_ascii(item_label(it)); }   /* ST3: x-bar, minX, a (Regression) ...: fn_stat.c */
     if(own) { snprintf(out, size, "%s", own); return; }
+    if(name[0] == '[' || (name[0] == '\xe6' && name[1] == '\x9e' && !name[2])) { unit_ascii(code, name, out, size); return; }
     static struct { uint16_t code; char const *ascii; } const map[] = {
         { 0xA9, "*" }, { 0xB9, "/" }, { 0x87, "~" }, { 0x86, "sqrt" }, { 0x90, "x" },
         { 0xE64F, "pi" }, { 0xE5C2, "^2" }, { 0xE691, ">" }, { 0xE647, "theta" },
@@ -1111,6 +1115,7 @@ static int words_score(int (*one)(int, char const *), int i, char const *q)
    G3a: SC_TOPIC says where (or gives the fact) like SC_SAY, but is listed with the screens that open, ahead of
    typed commands found only by a keyword (PLAN rule 2: SIGNIFICAN finds Hypothesis Test before binomtest()) */
 #define WORKING_ROW "Working  TOOLS"         /* V210WORK (all_own) */
+enum { SAY_UNITS = 1 };                     /* V210UNITS: a note that goes with its part (installed()) */
 enum { SC_FORM, SC_CALC, SC_TYPE, SC_SAY, SC_EQN, SC_APP, SC_LINES, SC_ASK, SC_TOPIC, SC_SOLVE, SC_TOUR, SC_LEARN };   /* V110LEARN: SC_LEARN Database > Formulae (a: its row) */   /* V1ONB: SC_TOUR the welcome tour */     /* V1SOLVE: SC_SOLVE Solve a Question */     /* NOV0FIX2: SC_EQN Numerical Methods' screen a, SC_APP Recursion; NOV2FIX3: SC_LINES Lines and Points */
 typedef struct { char const *label, *keys; int kind, a, b; char const *l2, *l3; } cat_screen_t;
 static cat_screen_t const screens[] = {
@@ -1366,6 +1371,8 @@ static cat_screen_t const screens[] = {
     /* V210WORK: an answer's lines and why each is allowed. Not "show" (Show That) */
     { WORKING_ROW, "working workings steps why", SC_SAY, 0, 0,
       "Press TOOLS on an answer.", "OK on a line there says why" },
+    { "Units  Calculate", "unit units", SC_SAY, SAY_UNITS, 0,
+      "In Calculate: SHIFT VARIABLE,", "5 [km/h] \xa9 20 [min]" },
     /* V110EDEXCEL: the booklet's tables: last, only with a board that prints them (NSCREENS) */
     { "Statistical Tables  Formulae", "tables table percentage cumulative|statistical statistics points normal binomial pmcc correlation critical values value random numbers distribution",
       SC_LEARN, 6, 0, 0, 0 },
@@ -3508,8 +3515,8 @@ static int row_width(int item, char const *t) { return os_text_width(OSF_MENU, l
 /* V200CORE: the rows that open Question's solver, the formula forms and Financial's calculations go when those are not installed (parts.h) */
 static int installed(uint16_t *found, int n)
 {
-    bool const q = PART_THERE(solve), fin = PART_THERE(apps), de = PART_THERE(diff);
-    if(!os_extras || (q && fin && de)) return n;
+    bool const q = PART_THERE(solve), fin = PART_THERE(apps), de = PART_THERE(diff), un = PART_THERE(units);
+    if(!os_extras || (q && fin && de && un)) return n;
     int k = 0;
     for(int i = 0; i < n; i++) {
         int it = found[i], s = it - SCREEN0, r = it - HROW0;
@@ -3517,6 +3524,7 @@ static int installed(uint16_t *found, int n)
         if(s >= 0 && s < NSCREENS) { int d = screens[s].kind; gone = d == SC_FORM || d == SC_CALC || d == SC_EQN || d == SC_LINES || d == SC_ASK || d == SC_SOLVE; }
         else if(r >= 0 && r < hs_nrows) { int d = hs_rows[r].kind; gone = d == HS_XDIST || d == HS_XEQ || d == HS_FORM || d == HS_FMENU || d == HS_FREEBODY || d == HS_CALCF; }
         gone = (gone && !q) || (r >= 0 && r < hs_nrows && ((hs_rows[r].kind == HS_FIN && !fin) || (hs_rows[r].kind == HS_DIFF && !de)));
+        if(s >= 0 && s < NSCREENS && screens[s].kind == SC_SAY && screens[s].a == SAY_UNITS) gone = !un;
         if(!gone) found[k++] = (uint16_t)it;
     }
     return k;

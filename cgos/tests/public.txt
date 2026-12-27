@@ -57,6 +57,7 @@ groupstest 87 0 16
 groupstest 86 0 15
 groupstest 86 0 13
 groupstest 88 0 13
+groupstest 86 0 17
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -77,6 +78,8 @@ lettertest 3264 542 236 image
 latecalltest 15 0 3
 latetest 2039 0 482
 lettertest 3256 550 236 image
+latetest 2061 0 465
+lettertest 3264 542 233 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
@@ -86,6 +89,7 @@ menunumtest 608 0 61
 nb1test 57 0 2
 noexamtest 7 0 1
 noparttest 99 0 6
+noparttest 100 0 6
 normgttest 44 1 2 image
 notestest 94 3 4 image
 nov0fix1test 37 0 1
@@ -108,6 +112,8 @@ oct21mechtest 38 0 3
 oct21stattest 109 0 8
 onbtest 203 21 6 image emulator
 opt1test 178 229 25 image
+onbtest 178 20 5 image emulator
+opt1test 177 229 28 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -269,6 +275,7 @@ v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 82 0 18
 v200selftest 420 0 11
+v200selftest 420 0 12
 v200selftestemu 0 1 0 image
 v200smoothtest 346 8 10 image
 v200snaptest 26 26 7 image emulator
@@ -298,6 +305,8 @@ v210workingtest 47 0 1
 v210worksweep 675 0 18
 v210findtest 835 0 18
 v210detest 137 0 16
+v210unitsemutest 0 1 0 image
+v210unitstest 686 0 2
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

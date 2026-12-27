@@ -68,6 +68,7 @@
  (of the fewer sign)	 (van het minst voorkomende teken)
  (positive)	 (positief)
  (rectangle)	 (rechthoek)
+ (rise)	 (stijging)
  (size: + and -)	 (grootte: + en -)
  (stored)	 (opgeslagen)
  (table for r)	 (tabel voor r)
@@ -371,6 +372,8 @@
 %d runs: a value and how many times it comes in a row (also written %s)	%d reeksen: een waarde en hoe vaak achter elkaar (ook geschreven als %s)
 %d runs: how many times it comes in a row, then the value	%d reeksen: hoe vaak achter elkaar, dan de waarde
 %d selected	%d geselecteerd
+%d significant figure	%d significant cijfer
+%d significant figures	%d significante cijfers
 %d to %d (0: till AC)	%d tot %d (0: tot AC)
 %d vertices have odd degree (%s): Eulerian needs 0, semi-Eulerian exactly 2	%d knopen hebben oneven graad (%s): euleriaans vraagt 0, semi-euleriaans precies 2
 %d vertices, %d edges, %s	%d knopen, %d kanten, %s
@@ -410,6 +413,7 @@
 %s (in %s now)	%s (nu in %s)
 %s (obtuse)	%s (stomp)
 %s (obtuse)=	%s (stomp)=
+%s (rise)	%s (stijging)
 %s (row %d)	%s (rij %d)
 %s / %s = %s, so %d bins at least	%s / %s = %s, dus minstens %d bakken
 %s / %s = %s: fewer than %d workers can't do it in time	%s / %s = %s: minder dan %d werkers redden het niet op tijd
@@ -1606,6 +1610,7 @@
 1 : 20000 means 1 cm on the map is 20000 cm really	1 : 20000 betekent dat 1 cm op de kaart in het echt 20000 cm is
 1 Compasses wider than half of PQ	1 Passer wijder dan de helft van PQ
 1 Hour	1 uur
+1 Hz is a turn a second: 2π rad/s.\nMultiply or divide by 2π	1 Hz is een omwenteling per seconde:\n2π rad/s. Keer of gedeeld door 2π
 1 Move each angle into the triangle	1 Breng elke hoek in de driehoek
 1 Point on it: cut the line twice	1 Punt erop: snijd de lijn twee keer
 1 Point on the corner: cut both lines	1 Punt op het hoekpunt: snijd beide lijnen
@@ -2200,6 +2205,7 @@ A list ends with }	Een lijst eindigt met }
 A list has 1 to 999 elements	Een lijst heeft 1 tot 999 elementen
 A list has at most 999 elements	Een lijst heeft maximaal 999 elementen
 A list is stored in a list	Een lijst slaat u op in een lijst
+A list or matrix has no units	Een lijst of matrix heeft geen eenheden
 A list's length is a whole number	De lengte van een lijst is een geheel getal
 A load in kg is its mass	Een last in kg is de massa ervan
 A log is irrational	Irrationale log
@@ -2307,6 +2313,7 @@ A point: like (1,2) or i+2j	Een punt: zoals (1,2) of i+2j
 A positive number has two square roots, because (-3)² and 3² are both 9. So there are two answers	Een positief getal heeft twee wortels, want (-3)² en 3² zijn allebei 9. Er zijn dus twee oplossingen
 A power 0 is 1: e⁰=1	Een macht 0 is 1: e⁰=1
 A power comes in front	Een exponent komt ervoor
+A power has no unit	Een exponent heeft geen eenheid
 A power is always above 0: no value	Een macht is altijd boven 0: geen waarde
 A power means the bracket times itself that many times	Een macht is de haakjes zo vaak met zichzelf vermenigvuldigd
 A power of %d is even, so these are odd; they are 2 apart: consecutive odd numbers	Een macht van %d is even, dus deze zijn oneven; ze verschillen 2: opeenvolgende oneven getallen
@@ -2356,6 +2363,7 @@ A relation for each thing that has details of its own, with its key. One-to-many
 A resistance or mass comes out\nbelow 0: check a and T	Een weerstand of massa komt\nonder 0 uit: controleer a en T
 A respirometer with KOH: the oxygen taken in	Een respirometer met KOH: de opgenomen zuurstof
 A right angle: a semicircle on AB	Een rechte hoek: een halve cirkel op AB
+A rise, not a temperature	Een stijging, geen temperatuur
 A root in between	Een wortel ertussen
 A root in front of x, and too high a power	Een wortel voor x, en een te hoge macht
 A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all	Een wortel is een breuk als exponent en 1/x is x tot de macht -1. Dan is één regel genoeg
@@ -2848,6 +2856,7 @@ After payment %d	Na betaling %d
 After random fertilisation: (2ₙ)²	Na willekeurige bevruchting: (2ₙ)²
 After that, ratio	Daarna, verhouding
 After that: %s-%s=%s times in %s-%s=%s trials	Daarna: %s-%s=%s keer in %s-%s=%s pogingen
+After ∞ goes a unit	Na ∞ komt een eenheid
 After, away from it: -e×that = \x070	Erna, ervandaan: -e×dat = \x070
 After, away from it: v-(along) = \x070	Erna, ervandaan: v-(erlangs) = \x070
 After, to the horizontal: up to	Erna, met de horizontaal: tot
@@ -3047,6 +3056,7 @@ Amount taken off	Bedrag eraf
 Amount there is	Aanwezige hoeveelheid
 Amount they do	Hoeveel ze doen
 Amount, Rate: an amount and\nhow fast it changes then	Hoeveelheid, Snelheid: een waarde\nen hoe snel die dan verandert
+Amount, concentration	Hoeveelheid, concentratie
 Amount: one letter, e.g. N	Hoeveelheid: één letter, bijv. N
 Amount: the letter for what\nchanges with time T, e.g. N	Hoeveelheid: de letter van wat\nmet de tijd T verandert, bijv. N
 Amounts are in	Bedragen in
@@ -3450,6 +3460,7 @@ As a decimal	Als decimaal getal
 As a function: δ(S0, 1) = (S1, 0, →) is the rule S0,1,S1,0,R	Als functie: δ(S0, 1) = (S1, 0, →) is de regel S0,1,S1,0,R
 As a percentage: %s%	Als percentage: %s%
 As a probability	Als kans
+As a temperature, not a rise	Een temperatuur, geen stijging
 As bright from 1 at	Even helder van 1 op
 As characters: %s	Als tekens: %s
 As close as possible to %s%	Zo dicht mogelijk bij %s%
@@ -4103,6 +4114,7 @@ Both sides are divided by the same positive number, so the smaller side stays th
 Both sides are multiplied by the bottom, which is not 0. So they stay equal	Beide kanten worden met de noemer vermenigvuldigd, die niet 0 is. Ze blijven dus gelijk
 Both sides are multiplied by the whole bottom. In each part its own bracket cancels	Beide kanten worden met de hele noemer vermenigvuldigd. In elk deel vallen de eigen haakjes weg
 Both sides are the same: true for every %s	Beide kanten zijn gelijk: waar voor elke %s
+Both sides: %s	Beide kanten: %s
 Both start values, or neither	Beide beginwaarden, of geen
 Both strings are taut when S > 0	Beide koorden staan strak als S > 0
 Both together: %s=%s	Beide samen: %s=%s
@@ -4299,9 +4311,11 @@ Can it be at	Kan het op
 Can it get this far along level\nground?	Komt het zo ver over vlakke\ngrond?
 Can't Solve	Kan niet oplossen
 Can't Solve!\nAdjust initial value or bounds.\nThen try again	Kan niet oplossen!\nPas beginwaarde of grenzen aan.\nProbeer het opnieuw
+Can't add %s and %s	%s en %s kun je niet optellen
 Can't be diagonalised	Niet te diagonaliseren
 Can't be sure of the answer	Het antwoord is niet zeker
 Can't be worked out	Niet te berekenen
+Can't change %s to %s	%s kan niet naar %s
 Can't compare these	Deze zijn niet te vergelijken
 Can't delete the theme	Kan het thema niet verwijderen
 Can't delete this folder	Kan deze map niet verwijderen
@@ -5034,6 +5048,9 @@ Convert a Number	Een getal omrekenen
 Convert a Unit	Een eenheid omrekenen
 Convert a Unit (list)	Eenheden
 Convert rates	Rente omrekenen
+Convert to	Omrekenen naar
+Convert to in the list makes 5[km] ∞ [m]. Metres and seconds can't be added: it says so	Omrekenen naar in de lijst maakt 5[km] ∞ [m]. Meters en seconden kun je niet optellen: dat staat er dan
+Convert to ∞	Omrekenen naar ∞
 Convex curve (like a cup, d²y/dx²>0): the tops of the trapezia are above it: an overestimate	Convexe kromme (als een kom, d²y/dx²>0): de bovenkanten van de trapezia liggen erboven: overschatting
 Convex for every x (d²y/dx² > 0)	Convex voor elke x (d²y/dx² > 0)
 Convex, concave: d²y/dx²	Convex, concaaf: d²y/dx²
@@ -5447,6 +5464,7 @@ Different ones, a of n are A: P(all A)	Zonder teruglegging, a van n zijn A: P(al
 Different photons	Verschillende fotonen
 Different positive numbers have different logs. So if the logs are equal, the numbers are equal	Verschillende positieve getallen hebben verschillende logs. Zijn de logs gelijk, dan ook de getallen
 Different things	Verschillende dingen
+Different units: left %s,\nright %s	Andere eenheden: links %s,\nrechts %s
 Different whole numbers	Verschillende gehele getallen
 Different y values: they do not meet there	Verschillende y: ze snijden daar niet
 Different: %s	Verschillend: %s
@@ -7204,6 +7222,7 @@ Force on it	Kracht erop
 Force there	Kracht daar
 Force up the slope	Kracht de helling op
 Force's angle	Hoek kracht
+Force, momentum	Kracht, impuls
 Force, time: impulse. Speed, time: distance. Force, extension or p, V: energy. Current, time: charge	Kracht, tijd: stoot. Snelheid, tijd: afstand. Kracht, uitrekking of p, V: energie. Stroom, tijd: lading
 Force/N	Kracht/N
 Force: F=ma	Kracht: F=ma
@@ -8427,10 +8446,13 @@ In B (whole circle)	In B (hele cirkel)
 In C (whole circle)	In C (hele cirkel)
 In Calculate, SETTINGS	In Rekenen, SETTINGS
 In Calculate: SHIFT FORMAT has Standard Form too	In Rekenen: SHIFT FORMAT heeft ook de wetenschappelijke notatie
+In Calculate: SHIFT VARIABLE	In Rekenen: SHIFT VARIABLE
 In Calculate: [TOOLS], Solve a Question	In Rekenen: [TOOLS], Opgave oplossen
 In N. In equilibrium: leave what\nto find empty (a mass: MG)	In N. In evenwicht: laat leeg wat u\nzoekt (een massa: MG)
 In N; a mass of 3 kg: 3G	In N; een massa van 3 kg: 3G
 In Proportion	Naar verhouding
+In SI units	In SI-eenheden
+In SI units: ⑥0	In SI-eenheden: ⑥0
 In System > Display Settings	In Systeem > Weergave-inst.
 In V (speed), x or T (time). A\nconstant power P: P/V	In V (snelheid), x of T (tijd). Een\nconstant vermogen P: P/V
 In V, find	In V, vind
@@ -9921,6 +9943,7 @@ Magnetic Fields, AC	Magneetvelden, AC
 Magnetic constant	Magnetische constante
 Magnetic flux density	Magnetische fluxdichtheid
 Magnetic flux quantum	Magnetisch fluxkwantum
+Magnetism	Magnetisme
 Magnetism, AC	Magnetisme, AC
 Magnification	Vergroting
 Magnification=size of image/actual size	Vergroting=grootte beeld/werkelijke grootte
@@ -11110,6 +11133,9 @@ No triangle: the area is too large for those sides	Geen driehoek: de oppervlakte
 No turning point with positive lengths	Geen top met positieve lengten
 No two logs of one base to combine	Geen twee logs met hetzelfde grondtal om samen te nemen
 No two next to each other	Nooit twee naast elkaar
+No unit for this answer	Geen eenheid voor dit antwoord
+No unit has that name	Geen eenheid heet zo
+No unit has that power	Geen eenheid heeft die macht
 No upper bound	Geen bovengrens
 No value at the start	Geen waarde aan het begin
 No value does this	Geen waarde doet dit
@@ -13827,6 +13853,7 @@ SDs from mean: P(X is further\nthan this many SDs from it);\n1/2 for 2(X-μ)÷σ
 SHIFT BACK undoes the last change in an editor. SHIFT OK redoes it	SHIFT BACK maakt de laatste wijziging in een editor ongedaan. SHIFT OK herstelt die
 SHIFT CATALOG searches them all: type part of a name or a word like area	SHIFT CATALOG doorzoekt ze allemaal: typ een deel van een naam of een woord als oppervlakte
 SHIFT OK Redo	SHIFT OK opnieuw
+SHIFT VARIABLE (or TOOLS > Units) lists the units: type a number, then pick its unit. The ones used last are on top	SHIFT VARIABLE (of TOOLS > Eenheden) toont de eenheden: typ een getal en kies de eenheid. De laatst gebruikte staan bovenaan
 SI units are used: Pa, m³, K	Er worden SI-eenheden gebruikt: Pa, m³, K
 SSS\t3 sides equal	SSS\t3 gelijke zijden
 SSign	STeken
@@ -13861,6 +13888,9 @@ Same sign: no root shown (there may be an even number)	Zelfde teken: geen wortel
 Same subnet: sent directly	Zelfde subnet: direct verstuurd
 Same type: P(both A) + P(both B)	Zelfde soort: P(twee A) + P(twee B)
 Same unit in both: 8 gallons of 4.5 litres is 8×4.5	Zelfde eenheid in beide: 8 gallon van 4.5 liter is 8×4.5
+Same units on both sides	Zelfde eenheden aan beide kanten
+Same units, other values	Zelfde eenheden, andere waarden
+Same units, other values: %s	Zelfde eenheden, andere waarden: %s
 Same, 0≤θ<2π	Idem, 0≤θ<2π
 Same, 0≤θ<360°	Idem, 0≤θ<360°
 Same, in eyepiece	Dezelfde, in het oculair
@@ -14589,6 +14619,7 @@ Speed, Density	Snelheid, dichth.
 Speed, Density, Rates	Snelheid, dichtheid, tempo
 Speed, Distance	Snelheid, afstand
 Speed, Distance, Time	Snelheid, afstand, tijd
+Speed, acceleration	Snelheid, versnelling
 Speed, angle, energy	Snelheid, hoek, energie
 Speed, energy and period	Snelheid, energie en periode
 Speed, from rest	Snelheid, vanuit rust
@@ -15209,6 +15240,7 @@ Temperature of star 2	Temperatuur ster 2
 Temperature rise	Temperatuurstijging
 Temperature, Q₁₀	Temperatuur, Q₁₀
 Temperature, colder	Temperatuur, koudste
+Temperature, heat	Temperatuur, warmte
 Temperature, hotter	Temperatuur, warmste
 Tension	Spankracht
 Tension or contact force there,\nto find u (leaves it: 0)	Spankracht of contactkracht daar, om\nu te vinden (laat los: 0)
@@ -15426,6 +15458,7 @@ The angles with the vertical	De hoeken met de verticaal
 The angles would add up to more than 180°	De hoeken zouden samen meer dan 180° zijn
 The angles, from the lengths	De hoeken, uit de lengten
 The answer did not check	Het antwoord klopte niet bij controle
+The answer gets a unit that fits. FORMAT on it: other units, base units, significant figures	Het antwoord krijgt een passende eenheid. FORMAT erop: andere eenheden, basiseenheden, significante cijfers
 The answer has more than 10 digits	Het antwoord heeft meer dan 10 cijfers
 The answer is	Het antwoord is
 The answer is 10^100 or more	Het antwoord is 10^100 of meer
@@ -15828,6 +15861,7 @@ The letter is under a root and outside it	De letter staat onder een wortel en er
 The letter is: if the question\nsays so	De letter is: als de vraag dat zegt
 The letter must multiply the whole curve	De letter moet de hele kromme vermenigvuldigen
 The letter's value: a number	De waarde van de letter: een getal
+The letters M, G, N stay your own letters: a unit is always in [ ]	De letters M, G, N blijven uw eigen letters: een eenheid staat altijd tussen [ ]
 The letters add nothing to the remainder: it is always %s	De letters veranderen de rest niet: die is altijd %s
 The letters are	De letters zijn
 The letters can't be found	De letters zijn niet te vinden
@@ -16114,6 +16148,7 @@ The power is a whole number	De macht is een geheel getal
 The power is empty	De macht is leeg
 The power is n (ALPHA 8)	De macht is n (ALPHA 8)
 The power is too high	De macht is te hoog
+The power of a unit is too large	De macht van een eenheid is te groot
 The power wanted, 4 or -2\n(M\xe5\xca is always found)	De gevraagde macht, 4 of -2\n(M\xe5\xca wordt altijd berekend)
 The powers	De machten
 The powers → 0, so uₙ → ⑥0	De machten → 0, dus uₙ → ⑥0
@@ -16342,6 +16377,7 @@ The second derivative is the gradient of the gradient. It says how the curve ben
 The second has the same chance both times: independent	De 2e heeft beide keren dezelfde kans: onafhankelijk
 The second k=⑥0=%s	De tweede k=⑥0=%s
 The second sample's data	De gegevens van de tweede steekproef
+The second temperature is a rise	De 2e temperatuur is een stijging
 The second value	De tweede waarde
 The second values don't give the letter	De tweede waarden geven de letter niet
 The section	De doorsnede
@@ -16924,6 +16960,7 @@ This list is empty	Deze lijst is leeg
 This loader can't start CG100+	Deze loader kan CG100+ niet starten
 This matrix has no inverse (its determinant is 0)	Deze matrix heeft geen inverse (de determinant is 0)
 This matrix is singular	Deze matrix is singulier
+This needs a number without a unit	Hier hoort een getal zonder eenheid
 This needs a square matrix	Hier is een vierkante matrix nodig
 This needs real numbers	Hier zijn reële getallen nodig
 This note is empty	Deze notitie is leeg
@@ -17861,6 +17898,12 @@ Unit Circle  Database	Eenheidscirkel  Database
 Unit vector = ①a②|a|③ = ①1②⑥0③⑥1 = ⑥2	Eenheidsvector = ①a②|a|③ = ①1②⑥0③⑥1 = ⑥2
 Unit vector: ①1②⑥0③⑥1	Eenheidsvector: ①1②⑥0③⑥1
 UnitV needs a vector	UnitV vraagt een vector
+Units	Eenheden
+Units  Calculate	Eenheden  Rekenen
+Units are for Calculate	Eenheden zijn voor Rekenen
+Units aren't installed	Eenheden zijn niet geïnstalleerd
+Units don't go in a list, matrix,\n∫, d/dx or Σ	Geen eenheden in een lijst, matrix,\n∫, d/dx of Σ
+Units in Calculate	Eenheden
 Units: %s	Eenheden: %s
 Unlimited Integers	Onbeperkte gehele getallen
 Unlimited Integers: whole numbers up to 2700 digits (1000!)	Onbeperkte gehele getallen: tot 2700 cijfers (1000!)
@@ -18306,6 +18349,7 @@ Wavelength seen	Waargenomen golflengte
 Wavelengths in it	Golflengten erin
 Waves and Optics	Golven en optica
 Waves in that distance	Golven in die afstand
+Waves, radiation	Golven, straling
 Way into a fibre	Ingang van een vezel
 Ways in all	Mogelijke gevallen
 Ways that count	Gunstige gevallen
@@ -18882,6 +18926,7 @@ Zoom out	Uitzoomen
 [HOME]\tEvery app	[HOME]\tAlle apps
 [H⁺] is more than the acid there is	[H⁺] is meer dan er zuur is
 [H⁺] of another	[H⁺] van een andere
+[J]=[N]×[m] asks if both sides have the same units. = is SHIFT (	[J]=[N]×[m] vraagt of beide kanten dezelfde eenheden hebben. = is SHIFT (
 [OK]: %s Again	[OK]: nog eens %s
 [OK]: Add files	[OK]: Bestanden toevoegen
 [OK]: changes it	[OK]: wijzigt het
@@ -20699,6 +20744,7 @@ no single D	geen enkele D
 no stationary points	geen stationaire punten
 no steep part, no indicator suits	geen steil deel, geen indicator is geschikt
 no such activity	geen zo'n activiteit
+no unit	geen eenheid
 no warranty. Source	zonder garantie. Broncode
 no, not the same	nee, niet dezelfde
 no: makes a cycle	nee: geeft een cykel
@@ -22311,6 +22357,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 |sin| repeats every %s: k = %s÷%s = %s	|sin| herhaalt elke %s: k = %s÷%s = %s
 |w-1| times the centre to corner	|w-1| keer middelpunt tot hoekpunt
 |z| is how far z is from O	|z| is de afstand van z tot O
+°C can't be multiplied or divided:\ngive the temperature in K	°C kun je niet keer of gedeeld door\ndoen: geef de temperatuur in K
 × 100 = %s% (2 decimal places)	× 100 = %s% (2 decimalen)
 × or ÷ by a negative number turns the sign round	× of ÷ met een negatief getal keert het teken om
 × ⑥0, and use ⑥1	× ⑥0, en gebruik ⑥1
@@ -22438,6 +22485,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 √x (square root)	√x (wortel)
 ∞ > Draw Cross Section	∞ > Doorsnede tekenen
 ∞ > Pre-set Windows > Square	∞ > Vooraf ingestelde vensters > Vierkant
+∞ goes between two units	∞ staat tussen twee eenheden
 ∪: P(A or B), neither	∪: P(A of B), geen van beide
 ∫  integral	∫  integraal
 ∫, %s from 	∫, %s van 

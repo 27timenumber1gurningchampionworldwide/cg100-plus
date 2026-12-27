@@ -67,6 +67,7 @@
  (nothing stored)	 (rien en mémoire)
  (of the fewer sign)	 (du signe le plus rare)
  (positive)	 (positif)
+ (rise)	 (hausse)
  (size: + and -)	 (taille : + et -)
  (stored)	 (mémorisé)
  (table for r)	 (table de r)
@@ -375,6 +376,8 @@
 %d runs: a value and how many times it comes in a row (also written %s)	%d plages : une valeur et combien de fois de suite (s'écrit aussi %s)
 %d runs: how many times it comes in a row, then the value	%d plages : combien de fois de suite, puis la valeur
 %d selected	%d sélectionnés
+%d significant figure	%d chiffre significatif
+%d significant figures	%d chiffres significatifs
 %d to %d (0: till AC)	%d à %d (0 : jusqu'à AC)
 %d vertices have odd degree (%s): Eulerian needs 0, semi-Eulerian exactly 2	%d sommets sont de degré impair (%s) : eulérien demande 0, semi-eulérien exactement 2
 %d vertices, %d edges, %s	%d sommets, %d arêtes, %s
@@ -415,6 +418,7 @@
 %s (in %s now)	%s (en %s actuellement)
 %s (obtuse)	%s (obtus)
 %s (obtuse)=	%s (obtus)=
+%s (rise)	%s (hausse)
 %s (row %d)	%s (ligne %d)
 %s / %s = %s, so %d bins at least	%s / %s = %s, donc au moins %d boîtes
 %s / %s = %s: fewer than %d workers can't do it in time	%s / %s = %s : moins de %d ouvriers ne peuvent finir à temps
@@ -1612,6 +1616,7 @@
 1 : 20000 means 1 cm on the map is 20000 cm really	1 : 20000 veut dire que 1 cm sur la carte vaut 20000 cm en réalité
 1 Compasses wider than half of PQ	1 Compas ouvert de plus de la moitié de PQ
 1 Hour	1 heure
+1 Hz is a turn a second: 2π rad/s.\nMultiply or divide by 2π	1 Hz est un tour par seconde :\n2π rad/s. Multipliez ou divisez par 2π
 1 Move each angle into the triangle	1 Amener chaque angle dans le triangle
 1 Point on it: cut the line twice	1 Pointe dessus : couper la droite deux fois
 1 Point on the corner: cut both lines	1 Pointe sur le sommet : couper les deux côtés
@@ -2211,6 +2216,7 @@ A list ends with }	Une liste finit par }
 A list has 1 to 999 elements	Une liste a de 1 à 999 éléments
 A list has at most 999 elements	Une liste a 999 éléments au plus
 A list is stored in a list	Une liste se stocke dans une liste
+A list or matrix has no units	Une liste ou matrice n'a pas d'unités
 A list's length is a whole number	La longueur d'une liste est un entier
 A load in kg is its mass	Une charge en kg est sa masse
 A log is irrational	Log irrationnel
@@ -2318,6 +2324,7 @@ A point: like (1,2) or i+2j	Un point : comme (1,2) ou i+2j
 A positive number has two square roots, because (-3)² and 3² are both 9. So there are two answers	Un nombre positif a deux racines carrées, car (-3)² et 3² valent 9. Il y a donc deux solutions
 A power 0 is 1: e⁰=1	Une puissance 0 vaut 1 : e⁰=1
 A power comes in front	Un exposant passe devant
+A power has no unit	Un exposant n'a pas d'unité
 A power is always above 0: no value	Une puissance est toujours positive : aucune valeur
 A power means the bracket times itself that many times	Une puissance est la parenthèse multipliée autant de fois par elle-même
 A power of %d is even, so these are odd; they are 2 apart: consecutive odd numbers	Une puissance de %d est paire, donc ceux-ci sont impairs ; ils diffèrent de 2 : des impairs consécutifs
@@ -2367,6 +2374,7 @@ A relation for each thing that has details of its own, with its key. One-to-many
 A resistance or mass comes out\nbelow 0: check a and T	Une résistance ou masse est\nnégative : vérifiez a et T
 A respirometer with KOH: the oxygen taken in	Un respiromètre avec KOH : l'oxygène absorbé
 A right angle: a semicircle on AB	Un angle droit : un demi-cercle sur AB
+A rise, not a temperature	Une hausse, pas une température
 A root in between	Une racine entre les deux
 A root in front of x, and too high a power	Une racine devant x, et une puissance trop haute
 A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all	Une racine est un exposant fractionnaire et 1/x est x puissance -1. Une seule règle suffit alors
@@ -2857,6 +2865,7 @@ After payment %d	Après le versement %d
 After random fertilisation: (2ₙ)²	Après fécondation au hasard : (2ₙ)²
 After that, ratio	Après cela, rapport
 After that: %s-%s=%s times in %s-%s=%s trials	Après cela : %s-%s=%s fois en %s-%s=%s essais
+After ∞ goes a unit	Après ∞, il faut une unité
 After, away from it: -e×that = \x070	Après, en s'éloignant : -e×cela = \x070
 After, away from it: v-(along) = \x070	Après, en s'éloignant : v-(le long) = \x070
 After, to the horizontal: up to	Après, avec l'horizontale : jusqu'à
@@ -3058,6 +3067,7 @@ Amount taken off	Montant retiré
 Amount there is	Quantité présente
 Amount they do	Travail accompli
 Amount, Rate: an amount and\nhow fast it changes then	Quantité, Taux : une quantité et\nson taux de variation alors
+Amount, concentration	Quantité, concentration
 Amount: one letter, e.g. N	Quantité : une lettre, par ex. N
 Amount: the letter for what\nchanges with time T, e.g. N	Quantité : la lettre de ce qui\nvarie avec le temps T, par ex. N
 Amounts are in	Sommes dans
@@ -3441,6 +3451,7 @@ As a decimal	En décimal
 As a function: δ(S0, 1) = (S1, 0, →) is the rule S0,1,S1,0,R	En fonction : δ(S0, 1) = (S1, 0, →) est la règle S0,1,S1,0,R
 As a percentage: %s%	En pourcentage : %s%
 As a probability	En probabilité
+As a temperature, not a rise	Une température, pas une hausse
 As bright from 1 at	Aussi brillante de 1 à
 As characters: %s	En caractères : %s
 As close as possible to %s%	Au plus près de %s%
@@ -4090,6 +4101,7 @@ Both sides are divided by the same positive number, so the smaller side stays th
 Both sides are multiplied by the bottom, which is not 0. So they stay equal	On multiplie les deux membres par le dénominateur, non nul. Ils restent donc égaux
 Both sides are multiplied by the whole bottom. In each part its own bracket cancels	On multiplie les deux membres par tout le dénominateur. Chaque partie se simplifie par sa parenthèse
 Both sides are the same: true for every %s	Les deux membres sont égaux : vrai pour tout %s
+Both sides: %s	Des deux côtés : %s
 Both start values, or neither	Les deux valeurs initiales, ou aucune
 Both strings are taut when S > 0	Les deux fils sont tendus quand S > 0
 Both together: %s=%s	Les deux ensemble : %s=%s
@@ -4290,9 +4302,11 @@ Can it be at	Possible en
 Can it get this far along level\nground?	Peut-il aller aussi loin sur un sol\nhorizontal ?
 Can't Solve	Impossible à résoudre
 Can't Solve!\nAdjust initial value or bounds.\nThen try again	Impossible de résoudre!\nModifiez la valeur initiale ou les bornes,\npuis réessayez
+Can't add %s and %s	%s et %s ne s'ajoutent pas
 Can't be diagonalised	Non diagonalisable
 Can't be sure of the answer	Réponse pas certaine
 Can't be worked out	Incalculable
+Can't change %s to %s	Impossible de convertir %s en %s
 Can't compare these	Impossible de comparer ceux-ci
 Can't delete the theme	Impossible de supprimer le thème
 Can't delete this folder	Impossible de supprimer ce dossier
@@ -5006,6 +5020,9 @@ Convert a Number	Convertir un nombre
 Convert a Unit	Convertir une unité
 Convert a Unit (list)	Unités
 Convert rates	Convertir des taux
+Convert to	Convertir en
+Convert to in the list makes 5[km] ∞ [m]. Metres and seconds can't be added: it says so	Convertir en, dans la liste, donne 5[km] ∞ [m]. Mètres et secondes ne s'ajoutent pas : c'est dit
+Convert to ∞	Convertir en ∞
 Convex	Convexe
 Convex (%s>0): 	Convexe (%s>0) : 
 Convex (d²y/dx² > 0)	Convexe (d²y/dx² > 0)
@@ -5422,6 +5439,7 @@ Different ones, a of n are A: P(all A)	Sans remise, a sur n sont A : P(tous A)
 Different photons	Photons différents
 Different positive numbers have different logs. So if the logs are equal, the numbers are equal	Des nombres positifs différents ont des logs différents. Si les logs sont égaux, les nombres aussi
 Different things	Objets différents
+Different units: left %s,\nright %s	Unités différentes : à gauche %s,\nà droite %s
 Different whole numbers	Entiers différents
 Different y values: they do not meet there	Des y différents : elles ne s'y coupent pas
 Different: %s	Différents : %s
@@ -7163,6 +7181,7 @@ Force on it	Force sur elle
 Force there	Force là
 Force up the slope	Force vers le haut de la pente
 Force's angle	Angle force
+Force, momentum	Force, quantité de mvt
 Force, time: impulse. Speed, time: distance. Force, extension or p, V: energy. Current, time: charge	Force, temps : impulsion. Vitesse, temps : distance. Force, allongement ou p, V : énergie. Courant, temps : charge
 Force: F=ma	Force : F=ma
 Force: choose which way P acts	Force : choisissez le sens de P
@@ -8383,10 +8402,13 @@ In B (whole circle)	Dans B (cercle entier)
 In C (whole circle)	Dans C (cercle entier)
 In Calculate, SETTINGS	Dans Calculs, SETTINGS
 In Calculate: SHIFT FORMAT has Standard Form too	Dans Calculs : SHIFT FORMAT a aussi la notation scientifique
+In Calculate: SHIFT VARIABLE	Dans Calculs : SHIFT VARIABLE
 In Calculate: [TOOLS], Solve a Question	Dans Calculs : [TOOLS], Résoudre un exercice
 In N. In equilibrium: leave what\nto find empty (a mass: MG)	En N. En équilibre : laissez vide ce\nqu'on cherche (une masse : MG)
 In N; a mass of 3 kg: 3G	En N ; une masse de 3 kg : 3G
 In Proportion	Proportionnalité
+In SI units	En unités SI
+In SI units: ⑥0	En unités SI : ⑥0
 In System > Display Settings	Dans Paramètres > Réglages Affichage
 In V (speed), x or T (time). A\nconstant power P: P/V	En V (vitesse), x ou T (temps). Une\npuissance constante P : P/V
 In V, find	Dans V
@@ -9882,6 +9904,7 @@ Magnetic Fields, AC	Champs magnétiques, CA
 Magnetic constant	Perméabilité du vide
 Magnetic flux density	Champ magnétique
 Magnetic flux quantum	Quantum de flux magnétique
+Magnetism	Magnétisme
 Magnetism, AC	Magnétisme, CA
 Magnification	Grossissement
 Magnification=size of image/actual size	Grossissement=taille de l'image/taille réelle
@@ -11072,6 +11095,9 @@ No triangle: the area is too large for those sides	Pas de triangle : l'aire est 
 No turning point with positive lengths	Pas d'extremum avec des longueurs positives
 No two logs of one base to combine	Pas deux logs de même base à réunir
 No two next to each other	Jamais deux côte à côte
+No unit for this answer	Pas d'unité pour ce résultat
+No unit has that name	Aucune unité de ce nom
+No unit has that power	Aucune unité n'a cette puissance
 No upper bound	Pas de majorant
 No value at the start	Pas de valeur au départ
 No value does this	Aucune valeur ne le fait
@@ -13775,6 +13801,7 @@ SDs from mean: P(X is further\nthan this many SDs from it);\n1/2 for 2(X-μ)÷σ
 SHIFT BACK undoes the last change in an editor. SHIFT OK redoes it	SHIFT BACK annule la dernière modification dans un éditeur. SHIFT OK la rétablit
 SHIFT CATALOG searches them all: type part of a name or a word like area	SHIFT CATALOG cherche partout : tapez le début d'un nom ou un mot comme aire
 SHIFT OK Redo	SHIFT OK rétablit
+SHIFT VARIABLE (or TOOLS > Units) lists the units: type a number, then pick its unit. The ones used last are on top	SHIFT VARIABLE (ou TOOLS > Unités) liste les unités : tapez un nombre, puis choisissez son unité. Les dernières utilisées sont en haut
 SI units are used: Pa, m³, K	Les unités SI sont utilisées : Pa, m³, K
 SSS\t3 sides equal	SSS\t3 côtés égaux
 SSign	SSigne
@@ -13809,6 +13836,9 @@ Same sign: no root shown (there may be an even number)	Même signe : aucune raci
 Same subnet: sent directly	Même sous-réseau : envoi direct
 Same type: P(both A) + P(both B)	Même type : P(deux A) + P(deux B)
 Same unit in both: 8 gallons of 4.5 litres is 8×4.5	Même unité dans les deux : 8 gallons de 4.5 litres, c'est 8×4.5
+Same units on both sides	Mêmes unités des deux côtés
+Same units, other values	Mêmes unités, autres valeurs
+Same units, other values: %s	Mêmes unités, autres valeurs : %s
 Same, 0≤θ<2π	Idem, 0≤θ<2π
 Same, 0≤θ<360°	Idem, 0≤θ<360°
 Same, in eyepiece	Les mêmes, à l'oculaire
@@ -14533,6 +14563,7 @@ Speed, Density	Vitesse, densité
 Speed, Density, Rates	Vitesse, densité, taux
 Speed, Distance	Vitesse, distance
 Speed, Distance, Time	Vitesse, distance, temps
+Speed, acceleration	Vitesse, accélération
 Speed, angle, energy	Vitesse, angle, énergie
 Speed, energy and period	Vitesse, énergie et période
 Speed, from rest	Vitesse, du repos
@@ -15156,6 +15187,7 @@ Temperature of star 2	Température étoile 2
 Temperature rise	Hausse de température
 Temperature, Q₁₀	Température, Q₁₀
 Temperature, colder	Température, + froid
+Temperature, heat	Température, chaleur
 Temperature, hotter	Température, + chaud
 Tension or contact force there,\nto find u (leaves it: 0)	Tension ou réaction là, pour trouver\nu (décolle : 0)
 Tension or reaction	Tension ou réaction
@@ -15382,6 +15414,7 @@ The angles with the vertical	Les angles avec la verticale
 The angles would add up to more than 180°	La somme des angles dépasserait 180°
 The angles, from the lengths	Les angles, d'après les longueurs
 The answer did not check	La réponse n'est pas vérifiée
+The answer gets a unit that fits. FORMAT on it: other units, base units, significant figures	Le résultat a une unité qui convient. FORMAT dessus : autres unités, unités de base, chiffres significatifs
 The answer has more than 10 digits	Le résultat a plus de 10 chiffres
 The answer is	La réponse est
 The answer is 10^100 or more	Le résultat est 10^100 ou plus
@@ -15784,6 +15817,7 @@ The letter is under a root and outside it	La lettre est sous une racine et en de
 The letter is: if the question\nsays so	La lettre est : si l'énoncé le dit
 The letter must multiply the whole curve	La lettre doit multiplier toute la courbe
 The letter's value: a number	La valeur de la lettre : un nombre
+The letters M, G, N stay your own letters: a unit is always in [ ]	Les lettres M, G, N restent vos lettres : une unité est toujours entre [ ]
 The letters add nothing to the remainder: it is always %s	Les lettres n'ajoutent rien au reste : il est toujours %s
 The letters are	Les lettres sont
 The letters can't be found	Impossible de trouver les lettres
@@ -16070,6 +16104,7 @@ The power is a whole number	La puissance est un entier
 The power is empty	La puissance est vide
 The power is n (ALPHA 8)	La puissance est n (ALPHA 8)
 The power is too high	La puissance est trop haute
+The power of a unit is too large	Puissance d'unité trop grande
 The power wanted, 4 or -2\n(M\xe5\xca is always found)	La puissance voulue, 4 ou -2\n(M\xe5\xca est toujours calculée)
 The powers	Les puissances
 The powers → 0, so uₙ → ⑥0	Les puissances → 0, donc uₙ → ⑥0
@@ -16298,6 +16333,7 @@ The second derivative is the gradient of the gradient. It says how the curve ben
 The second has the same chance both times: independent	Le 2e a la même probabilité les deux fois : indépendants
 The second k=⑥0=%s	Le deuxième k=⑥0=%s
 The second sample's data	Les données du second échantillon
+The second temperature is a rise	La 2e température est une hausse
 The second value	La seconde valeur
 The second values don't give the letter	Les secondes valeurs ne donnent pas la lettre
 The section	La section
@@ -16882,6 +16918,7 @@ This list is empty	Cette liste est vide
 This loader can't start CG100+	Ce chargeur ne peut pas lancer CG100+
 This matrix has no inverse (its determinant is 0)	Cette matrice n'a pas d'inverse (son déterminant est 0)
 This matrix is singular	Cette matrice est singulière
+This needs a number without a unit	Il faut ici un nombre sans unité
 This needs a square matrix	Il faut une matrice carrée
 This needs real numbers	Il faut ici des nombres réels
 This note is empty	Cette note est vide
@@ -17809,6 +17846,12 @@ Unit Circle  Database	Cercle trigonométrique  Phys-Chimie
 Unit vector = ①a②|a|③ = ①1②⑥0③⑥1 = ⑥2	Vecteur unitaire = ①a②|a|③ = ①1②⑥0③⑥1 = ⑥2
 Unit vector: ①1②⑥0③⑥1	Vecteur unitaire : ①1②⑥0③⑥1
 UnitV needs a vector	UnitV demande un vecteur
+Units	Unités
+Units  Calculate	Unités  Calculs
+Units are for Calculate	Les unités sont pour Calculs
+Units aren't installed	Les unités ne sont pas installées
+Units don't go in a list, matrix,\n∫, d/dx or Σ	Pas d'unités dans une liste, une matrice,\n∫, d/dx ou Σ
+Units in Calculate	Unités
 Units: %s	Unités : %s
 Unlimited Integers	Entiers illimités
 Unlimited Integers: whole numbers up to 2700 digits (1000!)	Entiers illimités : entiers jusqu'à 2700 chiffres (1000!)
@@ -18258,6 +18301,7 @@ Wavelength seen	Longueur d'onde vue
 Wavelengths in it	Longueurs d'onde dedans
 Waves and Optics	Ondes et optique
 Waves in that distance	Ondes sur cette distance
+Waves, radiation	Ondes, rayonnement
 Way into a fibre	Entrée dans une fibre
 Ways in all	Cas possibles
 Ways that count	Cas favorables
@@ -18837,6 +18881,7 @@ Zoom out	Zoom arrière
 [HOME]\tEvery app	[HOME]\tToutes les applis
 [H⁺] is more than the acid there is	[H⁺] dépasse l'acide présent
 [H⁺] of another	[H⁺] d'une autre
+[J]=[N]×[m] asks if both sides have the same units. = is SHIFT (	[J]=[N]×[m] demande si les deux membres ont les mêmes unités. = est SHIFT (
 [OK]: %s Again	[OK]: %s encore
 [OK]: Add files	[OK] : Ajouter des fichiers
 [OK]: changes it	[OK] : la change
@@ -20639,6 +20684,7 @@ no single D	pas de D unique
 no stationary points	aucun point stationnaire
 no steep part, no indicator suits	pas de saut, aucun indicateur ne convient
 no such activity	pas une telle tâche
+no unit	sans unité
 no warranty. Source	sans garantie. Source
 no, not the same	non, pas la même
 no: makes a cycle	non : fait un cycle
@@ -22271,6 +22317,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 |sin| repeats every %s: k = %s÷%s = %s	|sin| se répète tous les %s : k = %s÷%s = %s
 |w-1| times the centre to corner	|w-1| fois la distance centre-sommet
 |z| is how far z is from O	|z| est la distance de z à O
+°C can't be multiplied or divided:\ngive the temperature in K	Les °C ne se multiplient ni ne se\ndivisent : donnez la température en K
 × 100 = %s% (2 decimal places)	× 100 = %s% (2 décimales)
 × or ÷ by a negative number turns the sign round	× ou ÷ par un nombre négatif retourne le signe
 × ⑥0, and use ⑥1	× ⑥0, et utiliser ⑥1
@@ -22398,6 +22445,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 √x (square root)	√x (racine carrée)
 ∞ > Draw Cross Section	∞ > Tracer la coupe
 ∞ > Pre-set Windows > Square	∞ > Fenêtres prédéfinies > Repère normé
+∞ goes between two units	∞ se met entre deux unités
 ∪: P(A or B), neither	∪ : P(A ou B), ni l'un ni l'autre
 ∫  integral	∫  intégrale
 ∫, %s from 	∫, %s de 

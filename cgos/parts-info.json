@@ -143,6 +143,13 @@
     "CGMATHS.CGP"
    ]
   },
+  "CGUNITS.CGP": {
+   "title": "Units",
+   "about": "Units in Calculate: 5 km/h × 20 min = 1.67 km, any unit into another, the physical constants with theirs",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
   "CGTEST.CGP": {
    "title": "Self-test",
    "about": "System > Version > TOOLS > Self-test: CG100+ tries itself out on the calculator and says what is not as it should be",

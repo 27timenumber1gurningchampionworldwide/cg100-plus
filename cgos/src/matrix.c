@@ -9,6 +9,7 @@
 #include "matrix.h"
 #include "vars.h"
 #include "fn_list.h"
+#include "unit.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -77,7 +78,7 @@ static bool is_mat(value_t v) { return v.kind == EVK_MAT || v.kind == EVK_VCT; }
 static int kind_of(value_t a, value_t b) { return (a.kind == EVK_VCT || b.kind == EVK_VCT) ? EVK_VCT : EVK_MAT; }
 static value_t nothing(void) { return ev_real(0); }
 static value_t dim_error(char const *why) { ev_fail(EV_DIM, why); return nothing(); }
-value_t mat_bad(void) { ev_fail(EV_TYPE, "A matrix or vector cannot be used here"); return nothing(); }
+value_t mat_bad(void) { if(unit_busy) return uq_op(UQ_BAD, nothing(), nothing()); ev_fail(EV_TYPE, "A matrix or vector cannot be used here"); return nothing(); }
 
 static double mag(value_t v) { return v.im ? hypot(v.d, v.im) : fabs(v.d); }
 static bool zero(value_t v) { return v.exact ? v.n == 0 : (v.d == 0 && v.im == 0); }
@@ -94,12 +95,14 @@ static value_t each(value_t a, value_t s, value_t (*f)(value_t, value_t))
 
 value_t mat_neg(value_t a)
 {
+    if(unit_busy) return uq_op(UQ_NEG, a, a);              /* V210UNITS (no matrix goes into a line with units) */
     if(!is_mat(a)) return mat_bad();
     return each(a, ev_frac(-1, 1), ev_mul);
 }
 
 value_t mat_add(value_t a, value_t b)
 {
+    if(unit_busy) return uq_op(UQ_ADD, a, b);
     if(!is_mat(a) || !is_mat(b)) return mat_bad();
     ev_mat_t const *x = mat_of(a), *y = mat_of(b);
     if(x->rows != y->rows || x->cols != y->cols) return dim_error("+ and - need two of the same size");
@@ -125,6 +128,7 @@ static ev_mat_t *product(ev_mat_t const *x, ev_mat_t const *y)
 
 value_t mat_mul(value_t a, value_t b)
 {
+    if(unit_busy) return uq_op(UQ_MUL, a, b);
     if(a.kind && b.kind) {
         if(!is_mat(a) || !is_mat(b)) return mat_bad();
         if(mat_of(a)->cols != mat_of(b)->rows)
@@ -139,6 +143,7 @@ value_t mat_mul(value_t a, value_t b)
 
 value_t mat_div(value_t a, value_t b)
 {
+    if(unit_busy) return uq_op(UQ_DIV, a, b);
     if(!is_mat(a) || b.kind) return mat_bad();
     if(zero(b)) { ev_fail(EV_MATH, "You divided by zero"); return nothing(); }
     return each(a, b, ev_div);
@@ -153,6 +158,7 @@ static value_t abs1(value_t v, value_t unused)
 
 value_t mat_abs(value_t a)
 {
+    if(unit_busy) return uq_op(UQ_ABS, a, a);
     if(!is_mat(a)) return mat_bad();
     return each(a, ev_frac(0, 1), abs1);
 }
@@ -308,6 +314,7 @@ static ev_mat_t *identity(int n)
 
 value_t mat_pow(value_t a, value_t b)
 {
+    if(unit_busy) return uq_op(UQ_POW, a, b);
     if(!is_mat(a) || b.kind) return mat_bad();
     ev_mat_t const *x = mat_of(a);
     int64_t n;
@@ -833,6 +840,7 @@ bool mat_store(char const **pp, value_t *v, mat_sub_t sub)
     }
     int slot = var_name(&s);
     if(slot < 0) {
+        if(v->kind == EVK_QTY) return false;
         if(v->kind) { ev_fail(EV_SYNTAX, "A matrix is stored in Mat or Vct"); return true; }
         return false;
     }

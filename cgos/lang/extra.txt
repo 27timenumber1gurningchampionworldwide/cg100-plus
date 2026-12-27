@@ -1467,3 +1467,5 @@ Half of %s is %s: %s
 Cancel %s: %s
 %s is Prime
 divide by %s, the number in front of %s
+%s (rise)
+In SI units: ⑥0

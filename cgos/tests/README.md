@@ -89,6 +89,9 @@
 - v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the five languages (`lang/xx.tsv`): nothing cut on any form or search row, no text over
   another on every third route of `crashhunt_routes.txt` (half in Full Screen), no English sentence left there, the numbers in all patterns, the
   characters, the conclusions word for word, search words, the exam's sheets in English with a line that says so. `ROUTES=1`: every route.
+- v210unitstest.py (V210UNITS): units in Calculate. Every factor against scipy.constants and pint (`v210units_ref/factors.txt`), + off against the
+  OS's own (`casio.txt`), 300 random sums worked out a second time in Python, written cases (`cases.txt`: line, answer, reason), exam questions by keys.
+  `sim --units "5[km/h]*20[min]" ...` works out lines without keys. v210unitsemutest.py: the same screens on the calculator's build, in the emulator.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and
   its key count (KEYS in the table: a change that needs more keys fails); then that job's fixes. Prints the keys of all 30.
 - v200aqafmtest.py (V200AQAFM): Further Maths for AQA 7367. 30 typical questions from HOME with their key counts (a change that needs

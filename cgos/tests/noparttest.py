@@ -13,9 +13,9 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS, UNITS = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs', 'units'
 FURTH = 'furth'
-ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, 'diff', APP2, DOCS))
+ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, 'diff', APP2, DOCS, UNITS))
 def run(keys, no='', board=0, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_BOARD=str(board), **env)
@@ -128,9 +128,18 @@ with tempfile.TemporaryDirectory() as st:
     check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
     a, b = run(L + 'OK', SIM_STORE=st, **CAS), run(L + 'OK', DOCS, SIM_STORE=st, **CAS)
     check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
-    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
+    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 9
     a, b = run(down, **CAS), run(down, DOCS, **CAS)
     check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
+
+#--- Units in Calculate (V210UNITS)
+r = run('HOME 1 5 SHIFT VARIABLE', UNITS)
+check('Units not installed: said', "Can't open Units" in r['t'] and "It isn't installed" in r['t'], j(r))
+a, b = run('HOME 1 TOOLS UP UP UP UP UP UP'), run('HOME 1 TOOLS UP UP UP UP UP UP', UNITS)
+check("... not in Calculate's Tools", 'Units' in a['t'] and 'Units' not in b['t'], j(a) + ' / ' + j(b))
+a, b = run(find('UNITS')), run(find('UNITS'), UNITS)
+check('... nor in the search', any(x.startswith('Units') for x in a['t'][1:]) and not any(x.startswith('Units') for x in b['t'][1:]), j(a) + ' / ' + j(b))
+check('... sums are as with it', run('HOME 1 5 MUL 2 0 EXE', UNITS)['img'] == run('HOME 1 5 MUL 2 0 EXE')['img'])
 
 #--- none of them: the + off is Casio's OS as before; every app opens
 WALK = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME SQRT', 'HOME 2', 'HOME 5']

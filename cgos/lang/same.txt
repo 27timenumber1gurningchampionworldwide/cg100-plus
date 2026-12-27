@@ -108,6 +108,7 @@
 .UPDATE Product SET Price = 2
 .WHERE Product.ID = Sale.ID
 /%sd
+/mol
 0123456789NormFixSc/Ea+bI<Tt
 0=(U sin θ)²−2
 1 Rsin(x+a) 2 Rsin(x-a) 3 Rcos(x+a) 4 Rcos(x-a)
@@ -128,6 +129,7 @@
 2nd time: v
 30 Min
 5 Min
+5 [km/h] × 20 [min]
 : it gives 0, so
 <digit>::=0
 = %s × %d = %s bit/s
@@ -251,6 +253,7 @@ Bottom: power
 Bottom: ⑥0→0
 By parts
 C = cos\xe5\xca(⑥0) = ⑥1%s
+C/mol
 CAS  App
 CAS (Experimental)
 CG100+ ended
@@ -474,6 +477,8 @@ Iₙ = ∫⑥0 dx-∫⑥0sech² dx
 Iₙ = ∫⑥0sec² dx-∫⑥0 dx
 J K⁻¹ mol⁻¹
 J mol⁻¹
+J/(mol K)
+J/mol
 Keys: whole numbers
 Kin1009
 LMNOPQRSTUVWXYZabcdefghijkl
@@ -941,6 +946,7 @@ bit s⁻¹
 bit/s
 brightness magnitude ratio brighter dimmer star intensity
 c(base)
+cal\xe7\x74\xe7\x68
 cdZ2
 cg-start
 cg-wake
@@ -1041,6 +1047,7 @@ function functions f(x) g(x) fg gf fg(x) gf(x) composite inverse f-1 f⁻¹ solv
 g dm⁻³, ppm, %
 g min⁻¹
 g mol⁻¹
+g/mol
 gas volume molar 24 room temperature rtp
 giac: %s
 github.com/PointOfPressure/cg100-plus
@@ -1062,13 +1069,16 @@ integrate( parea( ∫(
 j part=q
 kJ K⁻¹ mol⁻¹
 kJ mol⁻¹
+kJ/mol
 kbit s⁻¹
 kbit/s
+kcal\xe7\x74\xe7\x68
 keV
 kg min⁻¹
 kg mol⁻¹
 km s⁻¹ Mpc⁻¹
 kw ionic product water neutral ph temperature
+lbf/in²
 log
 log b=(log y2-log y1)/(x2-x1), b
 log b=log %s÷%s=%s
@@ -1080,8 +1090,10 @@ mg sin θ
 mg sin θ - P
 mg sin θ - P cos α
 mg sin θ=μmg cos θ
+mile/h
 min⁻¹
 mm min⁻¹
+mmHg
 mmol dm⁻³
 mmol g⁻¹
 mmol g⁻¹ s⁻¹
@@ -1094,15 +1106,18 @@ mol cm⁻³
 mol dm⁻³
 mol dm⁻³ s⁻¹
 mol kg⁻¹
+mol/dm³
 mol² dm⁻⁶
 mol⁻² dm⁶ s⁻¹
 mol⁻¹
 mol⁻¹ dm³ s⁻¹
 moment inertia point masses sum axis
 msnMSN
+m³/mol
 n = Σf = %s, Σfx = %s, Σfx² = %s
 n > log(1-t)/log(1-p)
 n log ⑥1 = log ⑥3
+n mile
 n=%s: %s=%sd(%s)%s
 n=%sd: %s=%s
 n=(log y2-log y1)/(log x2-log x1)

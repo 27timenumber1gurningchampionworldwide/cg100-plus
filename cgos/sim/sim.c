@@ -99,6 +99,7 @@ void sim_lang_miss(char const *s)
 #include "formio.h"
 #include "osfont.h"
 #include "eval.h"
+#include "unit.h"
 #include "fn_prep.h"
 #include "fn_fnmem.h"
 #include "cas.h"
@@ -2557,6 +2558,75 @@ int main(int argc, char **argv)
     if(argc > 2 && !strcmp(argv[1], "--cw")) {              /* V210CAS: lines for the CAS app, from a file (cw_type.c) */
         extern int cw_batch(char const *path);
         return cw_batch(argv[2]);
+    }
+    if(argc > 1 && !strcmp(argv[1], "--units")) {
+        /* V210UNITS: lines with units, one after another as in Calculate (Ans and the letters stay): sim --units "5[km/h]*20[min]" ...
+           ohm, u-, deg, ^2 in a name are its signs; |a|b| is a fraction, > the arrow, => a store. Prints: line, answer, number, reason, note */
+        static struct { char const *a, *c; } const sg[] = { { "ohm", "\xe5\x58" }, { "deg", "\x9c" }, { "u-", "\xe6\x4b" }, { "^2", "\xe5\xc2" }, { "^3", "\xe5\xc3" } };
+        for(int i = 2; i < argc; i++) {
+            expr_t *l = m2_new(NULL, 0, false), *res = m2_new(NULL, 0, false);
+            cursor_t c = { l, 0 };
+            for(char const *s = argv[i]; *s; ) {
+                if(*s == '[' && strchr(s, ']')) {
+                    char nm[40]; int n = 0;
+                    for(s++; *s != ']'; ) {
+                        unsigned k = 0;
+                        while(k < sizeof sg / sizeof *sg && strncmp(s, sg[k].a, strlen(sg[k].a))) k++;
+                        if(k < sizeof sg / sizeof *sg) { n += sprintf(nm + n, "%s", sg[k].c); s += strlen(sg[k].a); }
+                        else nm[n++] = *s++;
+                    }
+                    s++;
+                    nm[n] = 0;
+                    uint16_t u = unit_find(nm, n);
+                    m2_insert_char(&c, u ? u : '?');
+                    if(!u) printf("(no unit %s) ", nm);
+                }
+                else if(*s == '^') { char p[8]; int n = 0; for(s++; (*s >= '0' && *s <= '9') || *s == '~'; s++) p[n++] = *s == '~' ? (char)0x87 : *s; p[n] = 0; m2_insert_pow(&c, p); }
+                else if(*s == '|') {
+                    char a[64], b[64]; int n = 0;
+                    if(sscanf(s, "|%63[^|]|%63[^|]|%n", a, b, &n) != 2) break;
+                    s += n;
+                    m2_insert_frac(&c); m2_insert_string(&c, a); m2_right(&c); m2_insert_string(&c, b); m2_right(&c);
+                }
+                else if(!strncmp(s, "Ans", 3)) { m2_insert_char(&c, TOK_ANS); s += 3; }
+                else if(!strncmp(s, "sqrt(", 5)) { m2_insert_char(&c, 0x86); m2_insert_char(&c, '('); s += 5; }
+                else if(!strncmp(s, "sin(", 4)) { m2_insert_char(&c, TOK_BASE); s += 4; }
+                else if(!strncmp(s, "=>", 2)) { m2_insert_char(&c, 0xE691); s += 2; }
+                else if(!strncmp(s, "pi", 2)) { m2_insert_char(&c, 0xE64F); s += 2; }
+                else { m2_insert_char(&c, *s == '>' ? 0xE69E : *s == '*' ? 0xA9 : *s == '/' ? 0xB9 : *s == '~' ? 0x87 : (uint8_t)*s); s++; }
+            }
+            char as[512], t[512], o[1024]; int n = 0;
+            m2_to_ascii(l, as, sizeof as);
+            ev_reason = NULL;
+            bool u = unit_wanted(as);
+            int e = u ? units_eval(as, res) : ev_line(as, res);
+            if(!u && !e) unit_plain();
+            unit_line = false;
+            for(int pass = 0; pass < 3; pass++) {
+                if(!pass) m2_to_linear(res, t, sizeof t);
+                else snprintf(t, sizeof t, "%s", pass == 1 ? e && ev_reason ? ev_reason : "" : u && !e ? units_note() : "");
+                if(pass) n += sprintf(o + n, "\t");
+                for(char const *s = t; *s; ) {
+                    unsigned k = 0;
+                    while(k < sizeof sg / sizeof *sg && strncmp(s, sg[k].c, strlen(sg[k].c))) k++;
+                    uint8_t b = (uint8_t)*s;
+                    if(k < sizeof sg / sizeof *sg) { n += sprintf(o + n, "%s", sg[k].a); s += strlen(sg[k].c); }
+                    else if(b == 0xe5 && (uint8_t)s[1] >= 0xc0 && (uint8_t)s[1] <= 0xc9) { n += sprintf(o + n, "%d", (uint8_t)s[1] - 0xc0); s += 2; }
+                    else if(!strncmp(s, "\xe6\xfe", 2)) { o[n++] = '-'; s += 2; }
+                    else if(!strncmp(s, "\xe6\xfc", 2)) { o[n++] = 'e'; s += 2; }
+                    else if(!strncmp(s, "\xe6\xfd", 2)) s += 2;
+                    else if(!strncmp(s, "\xe6\x9e", 2)) { o[n++] = '>'; s += 2; }
+                    else if(!strncmp(s, "\xe6\x4f", 2)) { n += sprintf(o + n, "pi"); s += 2; }
+                    else if(b < 0x80) { o[n++] = b == '\n' ? '/' : (char)b; s++; }
+                    else { o[n++] = b == 0x87 ? '-' : b == 0xb9 ? '/' : b == 0xa9 ? '*' : b == 0x86 ? 'V' : '?'; s += b >= 0xe5 && b <= 0xe7 && s[1] ? 2 : 1; }
+                }
+                o[n] = 0;
+            }
+            printf("%s\t%s%s\t%.15g\n", argv[i], e ? ev_message(e) : "", o, ev_ans.d);
+            m2_free(l);
+            m2_free(res);
+        }
+        return 0;
     }
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
