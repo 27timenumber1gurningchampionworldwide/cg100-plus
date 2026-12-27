@@ -694,7 +694,7 @@ CASES = [
     ('Capacitors Together', 'They are in=series; The table is in=\xb5F; Voltage across all=100.', {'Total capacitance': '4.16e-01 \xb5F', 'Energy stored': '2.08e-03 J', 'Charge on each': '4.16e-05 C'}, {'table': [['1.00'], ['2.20'], ['3.30'], ['4.70'], ['6.80'], ['8.20'], ['10.0'], ['15.0']], 'board': 'OCR'}),
     ('Capacitors Together', 'They are in=parallel; The table is in=mF; Voltage across all=6.00', {'Energy stored': '6.66e-02 J'}, {'table': [['1.50'], ['2.20']], 'board': 'OCR'}),
     ('Capacitors Together', 'They are in=series; The table is in=F; Voltage across all=2.70', {'Total capacitance': '1.67e-01 F', 'Energy stored': '6.08e-01 J', 'Charge on each': '4.50e-01 C'}, {'table': [['0.500'], ['0.250']], 'board': 'OCR'}),
-    ('Capacitors Together', 'They are in=series; Total capacitance=2.00', {}, {'table': [['3.00'], ['']], 'bad': [['3.00'], ['1.50']], 'board': 'OCR'}),
+    ('Capacitors Together', 'They are in=series; Total capacitance=2.00', {}, {'table': [['3.00']], 'bad': [['3.00'], ['1.50']], 'board': 'OCR'}),
     # Capacitor Discharge
     ('Capacitor Discharge', 'It is=disch; Resistance= kohm; Capacitance=470 \xb5F; Voltage at start=9.00 V; Time=30.0 s; Voltage then=4.75 V', {'Resistance': '9.99e+01 kohm'}, {'board': 'Edexcel'}),
     ('Capacitor Discharge', 'It is=disch; Resistance=100 kohm; Capacitance= \xb5F; Voltage at start=9.00 V; Time=30.0 s; Voltage then=4.75 V', {'Capacitance': '4.69e+02 \xb5F'}, {'board': 'Edexcel'}),

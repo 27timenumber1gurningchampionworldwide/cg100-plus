@@ -370,7 +370,7 @@ for ser, cs, V_, un, fu in ((1, (4.7, 10, 22), 12, '\xb5F', 1e-6), (0, (4.7, 10,
     if ser: w['Charge on each'] = (C_ * V_, 'C')
     if un in ('pF', 'mF'): del w['Total capacitance']
     table(O, ct, 'They are in=%s; The table is in=%s; Voltage across all=%#.3g' % ('series' if ser else 'parallel', un, V_), [['%#.3g' % x] for x in cs], w, **(dict(bad=[['4.7'], ['-10']], zero=[['4.7'], ['0']], miss=[['']]) if cs[0] == 4.7 else {}))
-table(O, ct, 'They are in=series; Total capacitance=2.00', [['3.00'], ['']], {}, bad=[['3.00'], ['1.50']])              # 1.5 alone gives less than 2
+table(O, ct, 'They are in=series; Total capacitance=2.00', [['3.00']], {}, bad=[['3.00'], ['1.50']])              # 1.5 alone gives less than 2
 cd = 'Capacitor Discharge'
 RC = dict(R=('Resistance', '100 kohm', lambda v: v.t / v.C / log(v.a / v.b)), C=('Capacitance', '470 \xb5F', lambda v: v.t / v.R / log(v.a / v.b)), a=('Voltage at start', '9.00 V', lambda v: v.b * exp(v.t / v.R / v.C)), t=('Time', '30.0 s', lambda v: v.R * v.C * log(v.a / v.b)), b=('Voltage then', '4.75 V', lambda v: v.a * exp(-v.t / v.R / v.C)))
 law(B, cd, 'It is=disch', **RC)
