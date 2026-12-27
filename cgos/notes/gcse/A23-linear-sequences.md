@@ -1,7 +1,7 @@
 ref: A23
 group: A: Algebra
 find: sequence nth term linear arithmetic sequence term to term rule position to term pattern A25 common difference
-find: work out an expression for the nth term, is 95 a term in the sequence, patterns made from sticks, the nth term of a sequence is 4n - 3
+find: work out an expression for the nth term, is 95 a term in the sequence, patterns made from sticks, the nth term of a sequence is 4n - 3, first term greater than, which term is the first to be greater than
 
 # Sequences: the nth Term
 
