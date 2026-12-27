@@ -1,7 +1,7 @@
 ref: S1
 group: S: Statistics
 find: sample population random sample stratified sample capture recapture bias primary data secondary data discrete continuous questionnaire S5 limitations
-find: how to take a random sample, is the sample representative, estimate the number of fish in the lake, what assumption have you made, criticise the sample
+find: how to take a random sample, is the sample representative, estimate the number of fish in the lake, what assumption have you made, criticise the sample, is this a good sample, is this a good way to check, may not be useful
 
 # Sampling
 
