@@ -6,7 +6,7 @@ find: find the equation of the line through two points, work out the gradient, w
 # Straight Lines
 
 $$y=mx+c$$ learn
-**m**: the gradient, how much y goes up for 1 across. **c**: where it crosses the y-axis.
+**m** is the gradient: how much y goes up for 1 across. **c** is where it crosses the y-axis.
 gradient = change in y ÷ change in x
 
 ```fig 128
