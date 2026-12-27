@@ -1038,9 +1038,10 @@ static void held_counts(void)
 {
 #ifndef M2_HOST
     uint8_t now[12];
-    if((int)(cg_ms() - last) >= HELD_MS) return;
+    uint32_t const t = cg_ms();
+    if((int)(t - key_at) < 5000 || (int)(t - last) >= HELD_MS) return;     /* (the keys are read only once it is quiet: while typing it costs nothing) */
     keys_raw(now);
-    for(int r = 0; r < 12; r++) if(now[r]) { key_at = cg_ms(); return; }
+    for(int r = 0; r < 12; r++) if(now[r]) { key_at = t; return; }
 #endif
 }
 
