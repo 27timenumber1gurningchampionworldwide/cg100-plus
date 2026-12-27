@@ -28,6 +28,7 @@ find: repeating sequence, sum of a periodic sequence, find u_100, order 2 order 
 **uₙ₊₁ = 6/uₙ, u₁ = 2:** 2, 3, 2, 3, ... period 2.
 **u₁₀₀:** 100 is even, so u₁₀₀ = 3.
 **Sum of 100 terms:** 50 pairs of (2 + 3) = **250**.
+**uₙ = sin(nπ/2):** 1, 0, −1, 0, 1, ... period 4.
 + Show terms until the **first one comes back**, then say "so the sequence is periodic with period 2".
 
 ## The limit
