@@ -29,7 +29,7 @@ find: normal probability plot straight line, p-value above 0.05
 - Points close to a **straight line**: a normal distribution is reasonable.
 - A clear curve, or ends that bend away: it isn't.
 - With a p-value: **large** p, no evidence against normal. Small p (< 0.05): not normal.
-! A straight line here isn't correlation.
+- A straight line here isn't correlation.
 
 ## What then?
 | Data | Test of the centre |

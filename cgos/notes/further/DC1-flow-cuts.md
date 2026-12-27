@@ -1,7 +1,7 @@
 ref: aqa DC1, edexcel D2 3.1, mei AN10
 boards: aqa edexcel mei
 group: Discrete: Network Flows, edexcel D2: Flows, mei Modelling with Algorithms: Networks
-option: Discrete, edexcel D2, mei Modelling with Algorithms
+option: Discrete, edexcel D2, mei Modelling
 find: network flows directed arcs capacity cut value of a cut maximum flow minimum cut theorem source sink saturated aqa DC2 DC3 mei AN11 AN12 pipes litres per second
 find: find the value of the cut {S, A} {B, T}, prove that the flow is maximum, explain what the cut shows
 

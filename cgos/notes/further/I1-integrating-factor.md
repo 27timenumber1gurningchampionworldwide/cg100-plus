@@ -25,7 +25,7 @@ x dy/dx + 2y = x², y = 1 at x = 1
 4. x²y = x⁴/4 + c
 5. y = x²/4 + c/x²
 6. 1 = ¼ + c: **y = x²/4 + 3/(4x²)**
-! e^(2 ln x) is x², not 2x: bring the 2 inside, ln x².
+- e^(2 ln x) is x², not 2x: bring the 2 inside, ln x².
 ! + c added at the end, after dividing. It becomes c/x².
 
 ## Useful factors

@@ -29,7 +29,7 @@ X₁, X₂ from a population with μ, σ². T = ⅓(X₁ + 2X₂)
 1. E(T) = ⅓(μ + 2μ) = μ: unbiased
 2. Var(T) = (σ² + 4σ²)/9 = 5σ²/9
 3. The mean ½(X₁ + X₂) has σ²/2 < 5σ²/9: **the mean is better**.
-! Var(2X) = 4Var(X), not 2Var(X).
+- Var(2X) = 4Var(X), not 2Var(X).
 
 ## Largest value
 find: continuous uniform on 0 to theta maximum of a sample

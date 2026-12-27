@@ -33,7 +33,7 @@ find: letters repeated, together, not next to each other, in a circle
 | no two of 3 girls together, 4 boys | 4! × ⁵P₃ = 1440: boys first, girls into the 5 gaps |
 | n in a circle | (n − 1)! |
 
-! "Not all together" isn't "no two together".
+- "Not all together" isn't "no two together".
 
 ## Selections
 find: at least two women on a committee

@@ -57,7 +57,7 @@ find: prove that K5 is not planar, inequality e ≤ 3v - 6
 Simple, connected, planar, v ≥ 3: every face has at least 3 edges, each edge has 2 sides, so 3f ≤ 2e. With the formula: **e ≤ 3v − 6**.
 - K₅: v = 5, e = 10 > 9: **not planar**.
 - No triangles (bipartite): 4f ≤ 2e, **e ≤ 2v − 4**. K₃,₃: 9 > 8: not planar.
-! e ≤ 3v − 6 does not prove that a graph **is** planar.
+- e ≤ 3v − 6 does not prove that a graph **is** planar.
 
 @ edexcel
 ## The planarity algorithm
@@ -117,7 +117,7 @@ cap No two edges cross: **planar**
 AC is I. It crosses BD and BF: both O. BF crosses AE: I. AE crosses DF: O.
 Not planar: in K₃,₃ with the cycle A X B Y C Z the edges AY, XC and BZ all cross each other. Two letters aren't enough for three.
 + Give the list of edges with I and O: that is the working.
-! The algorithm needs a Hamiltonian cycle. Without one it can't be used.
+- The algorithm needs a Hamiltonian cycle. Without one it can't be used.
 @ aqa ocr
 
 ## Kuratowski's theorem

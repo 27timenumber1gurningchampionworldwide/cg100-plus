@@ -1,6 +1,6 @@
 ref: aqa E7, edexcel FP2 2.2, ocr 8.06b, mei TC8
 boards: aqa edexcel ocr mei
-option: edexcel FP2, ocr Additional Pure, mei Y436
+option: edexcel FP2, ocr Additional Pure, mei Pure with Technology
 group: Further Calculus
 find: arc length length of a curve surface area of revolution curved surface area rotated parametric
 find: find the length of the arc of the curve between, find the area of the surface generated when the arc is rotated about the x-axis
@@ -22,7 +22,7 @@ A small piece of curve is the hypotenuse of δx and δy: (δs)² = (δx)² + (δ
 2. Work out 1 + (dy/dx)² (or $dot(x)^2+dot(y)^2$) and make it a **perfect square**. It nearly always is one.
 3. Take the root, integrate.
 + Show the perfect square: that line carries marks.
-! √(1 + f²) is not 1 + f.
+- √(1 + f²) is not 1 + f.
 
 ## Worked example: Cartesian
 find: arc length of y = cosh x catenary

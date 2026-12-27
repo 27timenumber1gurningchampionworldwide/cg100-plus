@@ -20,7 +20,7 @@ $$v_2-v_1=e*(u_1-u_2)$$ learn
 3. Together: **v₂ = 3, v₁ = 0.5 m s⁻¹**
 4. Kinetic energy lost: 25 − (0.25 + 13.5) = **11.25 J**
 + Draw both velocities after in the **same** direction. A minus sign then tells you that one turned round.
-! u₁ − u₂ and v₂ − v₁: swap the order from one side to the other. The other way round gives a negative e.
+- u₁ − u₂ and v₂ − v₁: swap the order from one side to the other. The other way round gives a negative e.
 
 ## A wall or the floor
 find: ball bounces on the floor, rebound height

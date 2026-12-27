@@ -1,4 +1,4 @@
-ref: aqa SF1, ocr 5.03a
+ref: aqa SF1, ocr 5.03a2
 boards: aqa ocr
 group: Statistics: Exponential Distribution
 option: Statistics

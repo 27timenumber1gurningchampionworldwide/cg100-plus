@@ -44,6 +44,19 @@ find: median and quartiles of a continuous distribution, interquartile range
 Median: m³/8 = ½, m = ∛4 = 1.59. Mode: 2 (at the end).
 + f in two pieces: first find the area of the first piece, to see where the median lies.
 
+@ edexcel
+## Skewness
+find: describe the skewness, positive negative zero skew, justify
+
+| | Order | Tail |
+|---|---|---|
+| **positive** | mode < median < mean | long to the right |
+| **zero** | all equal, symmetrical | |
+| **negative** | mean < median < mode | long to the left |
+
+Here mean 1.5 < median 1.59 < mode 2: **negative** skew. Give the numbers, or a sketch, as the reason.
+@ all
+
 ## Functions of X
 > E(g(X)) = ∫g(x) f(x) dx
 > E(aX + b) = aE(X) + b, Var(aX + b) = a²Var(X)

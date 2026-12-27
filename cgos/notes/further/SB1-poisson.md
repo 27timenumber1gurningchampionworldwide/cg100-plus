@@ -34,7 +34,7 @@ X ~ Po(2.5)
 | P(X ≥ 4) | 1 − P(X ≤ 3) | 0.242 |
 | P(2 ≤ X ≤ 5) | P(X ≤ 5) − P(X ≤ 1) | 0.671 |
 
-! "At least 4" is 1 − P(X ≤ **3**).
+- "At least 4" is 1 − P(X ≤ **3**).
 
 ## Change the time
 3 an hour is 4.5 in 90 minutes: **scale λ first**.
@@ -43,7 +43,7 @@ X ~ Po(2.5)
 find: sum of independent poisson variables
 
 X ~ Po(λ) and Y ~ Po(μ), **independent**: X + Y ~ Po(λ + μ).
-! It doesn't work for X − Y or for 2X: only sums of independent ones.
+- It doesn't work for X − Y or for 2X: only sums of independent ones.
 
 ## Several days
 find: probability that on exactly 3 of 5 days, poisson then binomial

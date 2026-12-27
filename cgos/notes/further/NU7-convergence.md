@@ -49,7 +49,7 @@ Errors: εₙ₊₁ ≈ constant × εₙᵏ: order **k**. From a table of diffe
 - Bisection: r = ½.
 
 ## Usual mistakes
-! The order of a **method** (error with h) and the order of convergence of its **sequence** (error to error) are not the same thing. Halving h with the trapezium rule gives a first order sequence with r = ¼.
+- The order of a **method** (error with h) and the order of convergence of its **sequence** (error to error) are not the same thing. Halving h with the trapezium rule gives a first order sequence with r = ¼.
 ! All the digits of the spreadsheet as the answer. Quote only the certain ones.
 
 ## Go on

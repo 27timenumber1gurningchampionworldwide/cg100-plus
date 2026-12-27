@@ -33,14 +33,14 @@ find: E(aX+b), Var(aX+b)
 > E(aX + b) = aE(X) + b
 > Var(aX + b) = a²Var(X)
 Above: E(3X − 2) = 3.1, Var(3X − 2) = 9 × 0.81 = 7.29.
-! Var: + b does nothing, and a is **squared**: Var(−X) = Var(X).
+- Var: + b does nothing, and a is **squared**: Var(−X) = Var(X).
 
 ## Any function
 find: E(g(X)), E(5X^3), Var(6/X)
 
 **E(g(X)) = Σg(x)p**: add g(x) in the table and use the same p.
 E(5X²) = 5 × 3.7 = 18.5. Var(6/X) = 36 × (E(1/X²) − (E(1/X))²).
-! E(1/X) is **not** 1/E(X), and E(X²) is not (E(X))².
+- E(1/X) is **not** 1/E(X), and E(X²) is not (E(X))².
 
 ## Go on
 [Work one out](solve:Further: Discrete X: E, Var)

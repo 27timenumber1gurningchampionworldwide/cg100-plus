@@ -50,7 +50,7 @@ find: centre of mass of a triangle semicircle hemisphere cone arc sector
 @ aqa
 Given (the semicircle: put α = π/2 in the sector).
 @ all
-! α is **half** the angle, in radians.
+- α is **half** the angle, in radians.
 
 ## Two solids
 A cone, r = 3, h = 4, on a solid hemisphere, r = 3, same material. Volumes 12π and 18π. From the join, up is +: (12 × 1 − 18 × 9/8) ÷ 30 = **−0.275**: just inside the hemisphere.

@@ -1,6 +1,6 @@
 ref: aqa DG1, edexcel FP2 1.1, ocr 8.03a, mei Xa1
 group: Discrete: Groups, edexcel Groups, ocr Groups, mei Groups
-option: Discrete, edexcel FP2, ocr Additional Pure, mei Y436
+option: Discrete, edexcel FP2, ocr Additional Pure, mei Extra Pure
 find: binary operation commutative commutativity associative associativity identity element inverse Cayley table composition table modular arithmetic mod n closure closed aqa DG2 DG3 DG4 DG5 DG6 ocr 8.03b
 find: show that the operation is commutative, determine whether is associative, prove that is the identity element, find the inverse of, complete the Cayley table
 

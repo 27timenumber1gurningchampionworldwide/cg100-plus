@@ -22,7 +22,7 @@ Large: about n > 25.
 | not normal, or unknown | approximately normal, only if n is large |
 
 + "The population isn't known to be normal, but n = 50 is large, so by the central limit theorem …"
-! It says nothing about X itself. X doesn't become normal.
+- It says nothing about X itself. X doesn't become normal.
 
 ## Worked example
 find: sample of 50 from a Poisson distribution, mean of a sample greater than

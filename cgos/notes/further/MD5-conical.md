@@ -42,7 +42,7 @@ Upper string at angle α, lower at β to the vertical, both taut:
 1. Up: T₁ cos α = mg **+** T₂ cos β
 2. In: T₁ sin α + T₂ sin β = mrω²
 3. The lower one is taut only if **T₂ ≥ 0**: put T₂ = 0 for the least ω.
-! The lower string pulls **down**.
+- The lower string pulls **down**.
 
 ## Threaded through a ring
 The same string on both sides: the **same T** in both parts. If one end hangs a mass M at rest, T = Mg.

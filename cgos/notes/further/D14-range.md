@@ -22,7 +22,7 @@ $$y=(x^2+1)/(x-1)$$
 3. k = 2 − 2√2: x = 1 − √2, so (1 − √2, 2 − 2√2), a maximum
 + Say why: "y = k touches the curve where the discriminant is 0".
 + Here the maximum is lower than the minimum. That is right: they are on different branches.
-! If k makes the x² term vanish, the equation is linear: look at that k on its own.
+- If k makes the x² term vanish, the equation is linear: look at that k on its own.
 
 ## Go on
 [Work one out](solve:Further: Rational Function)

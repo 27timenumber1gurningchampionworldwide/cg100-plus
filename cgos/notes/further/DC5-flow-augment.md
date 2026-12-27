@@ -1,7 +1,7 @@
 ref: aqa DC5, edexcel D2 3.2, mei AN12b
 boards: aqa edexcel mei
 group: Discrete: Network Flows, edexcel D2: Flows, mei Modelling with Algorithms: Networks
-option: Discrete, edexcel D2, mei Modelling with Algorithms
+option: Discrete, edexcel D2, mei Modelling
 find: flow augmentation labelling procedure potential increase decrease backflow excess capacity initial feasible flow augmenting path aqa DC4 supersource supersink multiple sources sinks edexcel D2 3.4
 find: use flow augmentation to find the maximum flow, indicate potential increases and decreases of the flow, add a supersource and a supersink
 

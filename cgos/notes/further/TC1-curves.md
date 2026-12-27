@@ -1,7 +1,7 @@
 ref: mei TC1
 boards: mei
 group: Pure with Technology: Curves
-option: mei Y436
+option: mei Pure with Technology
 find: investigate curves family of curves asymptote cusp loop symmetry envelope oblique asymptote parametric polar cartesian chord tangent normal mei TC2 TC3 TC4 TC5 TC6 TC7 TC8 TC9 TC10 TC11 TC12
 find: find the envelope of the family, show that the curve has a cusp, state a feature of the curve, describe the common features
 

@@ -26,7 +26,7 @@ find: explain why a sample is taken, give a reason why the sample may not be rep
 find: why is a larger sample better
 
 Larger: the estimates vary less (standard error σ/√n), a test finds smaller effects. 4 times the size: half the standard error.
-! A large sample doesn't cure a **biased** one.
+- A large sample doesn't cure a **biased** one.
 With a very large sample even a tiny, unimportant effect is significant: look at the **effect size** too.
 
 ## Usual faults

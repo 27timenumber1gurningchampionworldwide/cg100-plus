@@ -61,7 +61,7 @@ cap Degrees 3, 3, 3, 3: **neither**. But A B C D A is Hamiltonian
 ## Marks
 + List the degrees, then the reason: "all even, and it is connected, so Eulerian".
 + For Hamiltonian write the cycle down: A B C D A.
-! Mixing them up: **E**uler, **e**dges. Hamilton, vertices.
+- Mixing them up: **E**uler, **e**dges. Hamilton, vertices.
 ! Leaving out "connected".
 
 ## Complete graphs

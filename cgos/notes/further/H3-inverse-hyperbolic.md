@@ -58,7 +58,7 @@ find: derive the logarithmic form of artanh x, coth^-1 x arcoth
 
 ## Values
 arsinh ¾ = ln(¾ + 5/4) = ln 2. arcosh(5/3) = ln 3. artanh ½ = ½ ln 3.
-! cosh x = 5/3 has **two** solutions: x = ±ln 3. arcosh gives only the positive one.
+- cosh x = 5/3 has **two** solutions: x = ±ln 3. arcosh gives only the positive one.
 
 ## Derivatives
 find: differentiate arsinh x, prove the derivative of arsinh

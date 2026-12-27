@@ -1,6 +1,6 @@
 ref: aqa DG10, edexcel FP2 1.4, ocr 8.03f, mei Xa5
 group: Discrete: Groups, edexcel Groups, ocr Groups, mei Groups
-option: Discrete, edexcel FP2, ocr Additional Pure, mei Y436
+option: Discrete, edexcel FP2, ocr Additional Pure, mei Extra Pure
 find: subgroup proper trivial non-trivial Lagrange's theorem order of a subgroup divides generator aqa DG11 ocr 8.03k mei Xa6 lagrange
 find: find all the proper non-trivial subgroups, explain why G has no subgroup of order, state with a reason the possible orders of the subgroups
 

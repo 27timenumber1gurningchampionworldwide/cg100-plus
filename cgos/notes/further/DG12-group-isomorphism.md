@@ -1,6 +1,6 @@
 ref: aqa DG12, edexcel FP2 1.5, ocr 8.03l, mei Xa8
 group: Discrete: Groups, edexcel Groups, ocr Groups, mei Groups
-option: Discrete, edexcel FP2, ocr Additional Pure, mei Y436
+option: Discrete, edexcel FP2, ocr Additional Pure, mei Extra Pure
 find: ocr 8.03j, ocr 8.03m
 find: isomorphic groups isomorphism Klein four group cyclic group order 4 order 6 structure same G ≅ H ocr 8.03i mei Xa7
 find: determine whether the groups are isomorphic, state the name of a group which is isomorphic to G, comment on whether H is isomorphic to G
@@ -43,6 +43,20 @@ find: groups of order 4 5 6 7 number of groups up to isomorphism
 **Klein four-group:** a² = e for all, abelian, the product of two others is the third. Examples: {1, 3, 5, 7} with ×₈; the symmetries of a rectangle (not a square).
 **Order 4: which one?** An element of order 4: cyclic. None: Klein.
 **Order 6:** abelian: cyclic. Three elements of order 2: the triangle.
+
+@ edexcel
+## Order 8
+find: groups of order 8 isomorphic square symmetries quaternion abelian
+
+Five kinds. Count the elements of order 2:
+| Elements of order 2 | Group of order 8 |
+|---|---|
+| 1, and one of order 8 | cyclic: +₈ |
+| 3 | abelian: ×₁₅ on {1, 2, 4, 7, 8, 11, 13, 14} |
+| 7 | abelian: ×₂₄ on {1, 5, 7, 11, 13, 17, 19, 23} |
+| 5 | symmetries of a **square**, not abelian |
+| 1, none of order 8 | quaternions, not abelian |
+@ all
 
 ## Go on
 [Orders from a table](solve:Further: Groups, Cayley Table)

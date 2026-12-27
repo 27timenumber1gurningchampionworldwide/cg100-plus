@@ -1,7 +1,7 @@
 ref: mei TT1
 boards: mei
 group: Pure with Technology: Number Theory
-option: mei Y436
+option: mei Pure with Technology
 find: program number theory python Euler's totient function phi Euler's theorem Wilson's theorem Pell's equation Pythagorean triples Diophantine equation prime test unique factorisation mei TT2 TT3 TT6 TT7 TT8 TT9 TT10 pells wilsons
 find: create a program to find the solutions, write out your program in full, explain a limitation of the program, use Euler's theorem to find the remainder
 

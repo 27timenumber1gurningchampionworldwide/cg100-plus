@@ -20,7 +20,7 @@ n = 10, s² = 4.2, 95%:
 1. χ² with 9: 2.700 below, 19.023 above (2.5% each)
 2. 9 × 4.2 = 37.8
 3. 37.8/19.023 = **1.99**, 37.8/2.700 = **14.0**
-! The larger χ² gives the **lower** end.
+- The larger χ² gives the **lower** end.
 For σ take the roots: 1.41 to 3.74. It isn't symmetric about s².
 
 ## Test one variance

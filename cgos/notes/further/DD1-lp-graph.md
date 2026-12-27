@@ -1,6 +1,6 @@
 ref: aqa DD1, edexcel D1 5.1, ocr 7.06a, mei AL1
 group: Discrete: Linear Programming, edexcel D1: Linear Programming
-option: Discrete, edexcel D1, mei Modelling with Algorithms
+option: Discrete, edexcel D1, mei Modelling
 find: ocr 7.06b
 find: linear programming formulate constraints objective function decision variables feasible region objective line vertex method maximise minimise profit integer solution optimal aqa DD2 edexcel D1 5.2 ocr 7.06d
 find: formulate the problem as a linear programming problem, use a graphical method to find the optimal, at least at most twice as many
@@ -43,7 +43,7 @@ find: write down the constraints, define the variables
 | at most 40% are x | x ≤ 0.4(x + y), so 3x ≤ 2y |
 | x : y at least 3 : 2 | 2x ≥ 3y |
 
-! "Twice as many x as y": x = 2y, not 2x = y. Test it with numbers.
+- "Twice as many x as y": x = 2y, not 2x = y. Test it with numbers.
 
 ## Solve with a graph
 1. Draw the lines, shade what is **not** allowed. Mark the region R.

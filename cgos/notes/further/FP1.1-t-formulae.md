@@ -27,7 +27,7 @@ find: solve a cos x + b sin x = c
 2. 5t² − 6t + 1 = 0, (5t − 1)(t − 1) = 0
 3. x/2 = arctan t, for x/2 from 0 to π: arctan 1, arctan 0.2
 4. x = **π/2** or **0.395**
-! t doesn't exist at **x = π**. Test x = π in the first equation by itself. Here: −2 ≠ 3, so it isn't a solution.
+- t doesn't exist at **x = π**. Test x = π in the first equation by itself. Here: −2 ≠ 3, so it isn't a solution.
 + If the t² disappear, x = π **is** a solution.
 
 ## Integrate

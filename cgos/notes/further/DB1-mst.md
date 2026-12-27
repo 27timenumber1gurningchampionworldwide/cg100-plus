@@ -1,6 +1,6 @@
 ref: aqa DB1, edexcel D1 2.1, ocr 7.04b, mei AN5
 group: Discrete: Networks, edexcel D1: Algorithms on Graphs
-option: Discrete, edexcel D1, mei Modelling with Algorithms
+option: Discrete, edexcel D1, mei Modelling
 find: minimum spanning tree minimum connector Kruskal's algorithm Prim's algorithm network node arc weight distance matrix cable pipe least total length aqa DB2 mei AN7 kruskals prims
 find: use Prim's algorithm starting from A, state the order in which you select the edges, find the minimum total length of cable
 

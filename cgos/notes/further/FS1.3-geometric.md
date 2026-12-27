@@ -20,7 +20,7 @@ p = 0.2
 - P(X > 5) = 0.8⁵ = **0.328**
 - P(X ≤ 5) = 1 − 0.328 = **0.672**
 - P(X ≥ 5) = 0.8**⁴** = 0.410
-! P(X ≥ x) has the power x − 1.
+- P(X ≥ x) has the power x − 1.
 - Mean 5, variance 0.8/0.04 = 20
 
 ## No memory

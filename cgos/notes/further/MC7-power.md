@@ -30,7 +30,7 @@ text 62 82 "θ"
 1. Level, greatest speed: 30 000/v = 600, **v = 50 m s⁻¹**
 2. Level, at 20 m s⁻¹: 1500 − 600 = 1200a, **a = 0.75 m s⁻²**
 3. Up a hill with sin θ = 1/20: 30 000/v = 600 + 588, **v = 25.3 m s⁻¹**
-! kW: multiply by 1000.
+- kW: multiply by 1000.
 ! suvat. With constant power the force, so the acceleration, changes with v.
 + Resistance kv: greatest speed from P/v = kv, so v² = P/k.
 

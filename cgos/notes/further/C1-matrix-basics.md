@@ -48,7 +48,7 @@ find: (A+B)^2 expand matrices, associative, distributive
 (AB)C = A(BC) and A(B + C) = AB + AC. But
 + (A + B)² = A² + **AB + BA** + B²
 ! Writing 2AB. That needs AB = BA.
-! AB = 0 does **not** mean A = 0 or B = 0.
+- AB = 0 does **not** mean A = 0 or B = 0.
 
 ## Go on
 [Work one out](solve:Further: Matrices)

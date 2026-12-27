@@ -26,7 +26,7 @@ find: from trig identity to hyperbolic identity
 Take the trig identity, change cos to cosh and sin to sinh, and **change the sign where two sines are multiplied** (tan² counts: it has sin²).
 sin(A + B) → sinh(A + B) = sinh A cosh B + cosh A sinh B
 cos(A + B) → cosh(A + B) = cosh A cosh B **+** sinh A sinh B
-! It is a way to remember, not a proof.
+- It is a way to remember, not a proof.
 
 ## Prove one
 find: prove using exponentials
@@ -55,7 +55,7 @@ find: solve 4 cosh x - ... = using e^x, a cosh x + b sinh x = c
 3. × eˣ: e²ˣ − 5eˣ + 4 = 0
 4. eˣ = 1 or 4: **x = 0 or ln 4**
 + a cosh x + b sinh x = c: go to exponentials. With squares or 2x: use an identity.
-! cosh x = k: k < 1 no solution, k > 1 **two**, ±arcosh k.
+- cosh x = k: k < 1 no solution, k > 1 **two**, ±arcosh k.
 
 ## Go on
 [Solve one](solve:Further: Hyperbolic Equation)

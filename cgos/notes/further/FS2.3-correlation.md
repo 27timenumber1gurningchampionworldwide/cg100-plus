@@ -22,7 +22,7 @@ find: hypothesis test for rho equals zero
 n = 5, 5%, one tail: 0.8054. 0.981 > 0.8054: evidence of positive correlation.
 + Condition: the pairs come from a **bivariate normal** distribution. In the scatter diagram: points roughly in an **ellipse**.
 ! H₀: r = 0. r is the sample's, always known.
-! Correlation isn't cause: a third thing may drive both.
+- Correlation isn't cause: a third thing may drive both.
 
 ## Is r the right one?
 find: why is the pmcc not appropriate, non-linear, outlier

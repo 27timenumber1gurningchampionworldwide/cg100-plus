@@ -37,7 +37,7 @@ num 282 60 "R = " R 2 " V²/g" red
 2. Along: R = V cos α · t − ½g sin β · t²
 **Down** the slope: the acceleration along it is **+g sin β**.
 V = 20 m s⁻¹, β = 30°, α = 40°: t = **3.03 s**, R = 15.32 × 3.03 − ½ × 4.9 × 3.03² = **23.9 m**
-! The angle with the horizontal is α + β going up, not α. Read which one is given.
+- The angle with the horizontal is α + β going up, not α. Read which one is given.
 ! g cos β for the acceleration along the slope.
 
 ## Maximum range

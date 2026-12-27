@@ -29,7 +29,7 @@ The remainder is the same too, so "if and only if" comes for free.
 
 ## By 36, 72, …
 Split into factors with no common factor: 36 = 4 × 9, 72 = 8 × 9.
-! 36 = 6 × 6 doesn't do: 12 passes the test for 6.
+- 36 = 6 × 6 doesn't do: 12 passes the test for 6.
 @ ocr
 
 ## Other primes

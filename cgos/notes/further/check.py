@@ -453,5 +453,10 @@ sn, cs = math.sin(math.radians(25)), math.cos(math.radians(25))
 ok('Md1', ab(39.2 * cs, 35.5, .05), ab(.3 * 39.2 * cs, 10.66), ab(39.2 * sn, 16.57), ab(9.8 * (sn - .3 * cs), 1.48), ab(98 - 25, 73), ab((50 * math.cos(math.pi / 6) - 29.2) / 10, 1.41), ab(20 * math.cos(math.pi / 6), 17.3, .05), ab(10 * math.cos(math.pi / 6), 20 * math.cos(math.pi / 6) * .5))
 for a_, best in ((2 / 3, 10), (4, 20), (3, 17)):
     ok('DD1 range', ab(max(a_ * x_ + 2 * y_ for x_, y_ in ((0, 0), (5, 0), (3, 4), (0, 5))), best, 1e-9), ab(3 * a_ + 8, best, 1e-9))
+p_, q_ = {1: 2, 2: 3, 3: 1}, {1: 2, 2: 1, 3: 3}
+ok('DG7 permutations', [p_[q_[i]] for i in (1, 2, 3)] == [3, 2, 1], [q_[p_[i]] for i in (1, 2, 3)] == [1, 3, 2], [p_[p_[p_[i]]] for i in (1, 2, 3)] == [1, 2, 3])
+def o2(n): return sum(1 for a in range(2, n) if math.gcd(a, n) == 1 and a * a % n == 1)
+units = lambda n: [a for a in range(1, n) if math.gcd(a, n) == 1]
+ok('DG12 order 8', units(15) == [1, 2, 4, 7, 8, 11, 13, 14], o2(15) == 3, units(24) == [1, 5, 7, 11, 13, 17, 19, 23], o2(24) == 7, sum(1 for a in range(1, 8) if 2 * a % 8 == 0) == 1)
 #NEXT
 print('%d facts, all right' % done)

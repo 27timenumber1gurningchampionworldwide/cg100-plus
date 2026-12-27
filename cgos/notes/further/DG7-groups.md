@@ -1,6 +1,6 @@
 ref: aqa DG7, edexcel FP2 1.2, ocr 8.03c, mei Xa2
 group: Discrete: Groups, edexcel Groups, ocr Groups, mei Groups
-option: Discrete, edexcel FP2, ocr Additional Pure, mei Y436
+option: Discrete, edexcel FP2, ocr Additional Pure, mei Extra Pure
 find: ocr 8.03d, ocr 8.03h
 find: group axioms closure associativity identity inverses abelian finite infinite order period of an element cyclic symmetries of a regular polygon dihedral aqa DG8 DG9 ocr 8.03e 8.03g mei Xa3 Xa4 edexcel FP2 1.3
 find: show that the set forms a group under, state the conditions necessary to form a group, find the order of G, explain why it is not a group
@@ -76,8 +76,8 @@ line 90 14 90 112 red dash
 cap **q**: reflection in the vertical line. q² = e
 step 4
 text 90 8 "B" c
-text 30 110 "A" c
-text 150 110 "C" c
+text 30 110 "C" c
+text 150 110 "A" c
 line 40 104 118 58 red dash
 cap A reflection too. The six: e, r, r², q, qr, qr²
 step
@@ -87,6 +87,28 @@ text 210 64 "r, r²: 3"
 text 210 80 "3 reflections: 2"
 ```
 rq = qr², not qr: the order matters.
+
+@ edexcel
+## Permutations
+find: permutation group S3 symmetric group two-row notation product of permutations
+
+A permutation says where each number goes. All permutations of n things: a group of order **n!**, combined one after the other.
+```fig 58
+text 60 10 "p" c
+text 60 28 "1 2 3" c
+text 60 46 "2 3 1" c
+text 160 10 "q" c
+text 160 28 "1 2 3" c
+text 160 46 "2 1 3" c
+text 260 10 "pq" c blue
+text 260 28 "1 2 3" c blue
+text 260 46 "3 2 1" c blue
+```
+**pq: q first, then p.** 1 → 2 → 3, 2 → 1 → 2, 3 → 3 → 1.
+qp takes 1, 2, 3 to 1, 3, 2: not abelian.
+- Inverse: swap the rows. Order: how often until all are back: p³ = e, q² = e.
+- n = 3: the same structure as the symmetries of a triangle.
+@ all
 
 ## Go on
 [Check a table](solve:Further: Groups, Cayley Table)

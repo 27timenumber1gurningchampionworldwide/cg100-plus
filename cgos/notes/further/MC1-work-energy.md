@@ -25,7 +25,7 @@ find: particle slides down a rough plane energy
 4. ½ × 2 × v² = 49 − 20 = 29
 5. **v = 5.39 m s⁻¹**
 ! mg × 5: h is the **vertical** height.
-! The normal reaction does **no** work: it is at right angles to the motion.
+- The normal reaction does **no** work: it is at right angles to the motion.
 
 ## Pulled at an angle
 find: force at an angle work done, rough horizontal surface

@@ -35,7 +35,7 @@ find: differentiate the equation n times, recurrence between derivatives, maclau
 1. (1 − x²)yₙ₊₂ − 2nx yₙ₊₁ − n(n − 1)yₙ − xyₙ₊₁ − nyₙ = 0
 2. **(1 − x²)yₙ₊₂ − (2n + 1)xyₙ₊₁ − n²yₙ = 0**
 3. At x = 0: yₙ₊₂ = n²yₙ, which gives the Maclaurin series.
-! y″ is already differentiated twice: n more times is yₙ₊₂.
+- y″ is already differentiated twice: n more times is yₙ₊₂.
 
 ## Go on
 [Work one out](solve:Further: Leibnitz's Theorem)

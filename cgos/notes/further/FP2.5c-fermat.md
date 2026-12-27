@@ -1,7 +1,7 @@
 ref: edexcel FP2 5.4, ocr 8.02l, mei TT5
 boards: edexcel ocr mei
 group: Number Theory, mei Pure with Technology: Number Theory
-option: edexcel FP2, ocr Additional Pure, mei Y436
+option: edexcel FP2, ocr Additional Pure, mei Pure with Technology
 find: Fermat's little theorem a^(p-1) = 1 mod p order of a modulo p pseudoprime least positive residue ocr 8.02m 8.02n 8.02o fermats
 find: use Fermat's little theorem to find the remainder, find the order of 2 modulo 7
 
@@ -18,7 +18,7 @@ $$a^(p-1)≡1$$ learn
 3. 3¹⁰⁰ ≡ 1¹⁶ × 3⁴ = 81 ≡ **4**
 + Say "7 is prime, 7 doesn't divide 3".
 ! Using p as the power: 3⁷ ≡ 3, not 1.
-! For n not prime it needn't be true.
+- For n not prime it needn't be true.
 
 ## Inverse
 aᵖ⁻² is the inverse of a mod p. 3⁻¹ (mod 7) = 3⁵ = 243 ≡ 5.

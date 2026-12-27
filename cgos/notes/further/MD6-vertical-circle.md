@@ -52,6 +52,14 @@ From rest at the top, α from the **upward** vertical:
 3. It leaves when **R = 0**: cos α = 2(1 − cos α), cos α = ⅔, α = 48.2°
 + R points **out** here, so it is mg cos α − R.
 
+@ edexcel mei
+## Two accelerations
+find: radial and tangential acceleration in vertical circular motion
+
+- **Radial**, towards the centre: v²/r = rω²
+- **Tangential**, along the circle: g sin θ, slowing it on the way up. Only the weight has a part along the circle.
+@ all
+
 ## Marks
 + The energy equation, with "no friction, so energy is conserved".
 + F = mv²/r along the radius, all forces.

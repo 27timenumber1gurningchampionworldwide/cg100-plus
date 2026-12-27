@@ -21,7 +21,7 @@ find: dy/dx when y = vx, d2y/dx2 with x = e^u
 | x = e^u | (1/x) dy/du |
 
 For x = e^u also **x² d²y/dx² = d²y/du² − dy/du**.
-! x = e^u: y″ isn't just (1/x²)d²y/du². Differentiate (1/x)dy/du as a product.
+- x = e^u: y″ isn't just (1/x²)d²y/du². Differentiate (1/x)dy/du as a product.
 
 ## y = vx
 find: homogeneous equation

@@ -44,7 +44,7 @@ For an ellipse also SP + S′P = **2a**, for a hyperbola the difference is 2a.
 find: foci on the y axis
 
 If b > a in the ellipse, the foci are on the y-axis: a² = b²(1 − e²), foci (0, ±be), y = ±b/e.
-! 1 − e² for the ellipse, e² − 1 for the hyperbola.
+- 1 − e² for the ellipse, e² − 1 for the hyperbola.
 
 ## Rectangular hyperbola
 find: xy = c^2 eccentricity root 2

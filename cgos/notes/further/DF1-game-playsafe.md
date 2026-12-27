@@ -43,7 +43,7 @@ find: explain why strategy should never be played, reduce the matrix dominated
 A₁ dominates A₂: 4 > 1, 2 > −1, 5 > 3.
 B₂ against B₃: 2 < 5, −1 < 3, 1 < 6: B₃ goes.
 + Compare **every** pair of numbers in your reason.
-! For the column player small numbers are good.
+- For the column player small numbers are good.
 After one is out look again: more may go.
 
 ## Write the matrix for the other player

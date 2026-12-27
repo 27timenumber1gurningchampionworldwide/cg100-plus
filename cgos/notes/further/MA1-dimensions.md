@@ -46,7 +46,7 @@ The period t of a pendulum may depend on its mass m, length l and g: t = k mᵃ 
 5. **t = k√(l/g)**
 + Write one equation for each of M, L and T.
 + a = 0 means: the mass makes no difference.
-! g is not just a number: [g] = LT⁻².
+- g is not just a number: [g] = LT⁻².
 
 ## Find the dimensions of a constant
 Make it the subject. F = Gm₁m₂/r²: [G] = MLT⁻² × L² ÷ M² = M⁻¹L³T⁻².

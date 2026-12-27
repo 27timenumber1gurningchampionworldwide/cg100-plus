@@ -38,7 +38,7 @@ Aim for r cos θ, r sin θ and r². Multiplying by r often helps.
 
 ## Cartesian to polar
 Put r cos θ for x, r sin θ for y. x² + y² = 6y: r² = 6r sin θ, so r = 6 sin θ.
-! tan θ = y/x has two answers. Look which quarter the point is in: (−1, −1) is θ = −3π/4, not π/4.
+- tan θ = y/x has two answers. Look which quarter the point is in: (−1, −1) is θ = −3π/4, not π/4.
 
 ## Go on
 [Work one out](solve:Further: Polar Curve)

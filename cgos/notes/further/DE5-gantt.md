@@ -1,6 +1,6 @@
 ref: aqa DE5, edexcel D1 4.4, ocr 7.05e, mei AN9b
 group: Discrete: Critical Path Analysis, edexcel D1: Critical Path Analysis
-option: Discrete, edexcel D1, mei Modelling with Algorithms
+option: Discrete, edexcel D1, mei Modelling
 find: Gantt chart cascade diagram resource histogram resource levelling workers scheduling delay lower bound for number of workers aqa DE6 DE4 edexcel D1 4.5
 find: draw a cascade diagram for the project, draw a resource histogram, find the minimum number of workers, effect of a delay on the completion time
 

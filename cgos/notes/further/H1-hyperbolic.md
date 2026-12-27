@@ -55,7 +55,7 @@ find: exact value of sinh(ln 2)
 
 sinh(ln 3) = ½(3 − ⅓) = 4/3, cosh(ln 3) = ½(3 + ⅓) = 5/3, tanh(ln 3) = 4/5
 + e^(ln a) = a and e^(−ln a) = 1/a.
-! sinh is not "sin h": no degrees, no radians, no period.
+- sinh is not "sin h": no degrees, no radians, no period.
 
 ## Go on
 [Work one out](solve:Further: sinh, cosh, tanh)

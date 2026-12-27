@@ -46,7 +46,7 @@ Find **one** thing that differs:
 - which degrees are neighbours: "in G the two vertices of degree 3 are joined, in H they are not"
 - triangles, or the lengths of the cycles
 ! "They look different." That proves nothing.
-! The same degrees don't prove that they **are** isomorphic.
+- The same degrees don't prove that they **are** isomorphic.
 
 ## Go on
 [Compare two graphs](form:Isomorphic Graphs)

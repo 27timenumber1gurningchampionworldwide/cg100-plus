@@ -1,4 +1,4 @@
-ref: aqa ME6, edexcel FM2 3.3b, ocr 6.04e, mei Md8
+ref: aqa ME6, edexcel FM2 3.3b, ocr 6.04e2, mei Md8
 group: Mechanics: Centres of Mass, Moments, edexcel FM2: Centres of Mass, Statics
 option: Mechanics, edexcel FM2
 find: rigid body equilibrium moments couple ladder rod hinge resolve equivalent system of forces resultant three forces line of action aqa couple moment about any point

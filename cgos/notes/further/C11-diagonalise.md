@@ -1,6 +1,6 @@
 ref: aqa C11, edexcel FP2 3.2, mei Xm3
 boards: aqa edexcel mei
-option: edexcel FP2, mei Y435
+option: edexcel FP2, mei Extra Pure
 group: Matrices
 find: diagonalise diagonal matrix M=UDU^-1 power of a matrix M^n P^-1AP diagonal form eigenvectors orthogonal symmetric
 find: find a matrix U and a diagonal matrix D such that, hence find M^n in terms of n

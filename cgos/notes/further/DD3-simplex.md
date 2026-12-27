@@ -1,6 +1,6 @@
 ref: aqa DD3, edexcel D1 5.3, ocr 7.07a, mei AL5
 group: Discrete: Linear Programming, edexcel D1: Linear Programming
-option: Discrete, edexcel D1, mei Modelling with Algorithms
+option: Discrete, edexcel D1, mei Modelling
 find: ocr 7.07d, ocr 7.07e, ocr 7.07f
 find: simplex algorithm tableau slack variable pivot iteration optimal theta values ratio test basic variable aqa DD4 ocr 7.07b 7.07c maximise minimise simplecks
 find: complete the initial simplex tableau, perform one iteration of the simplex algorithm, explain why the tableau is optimal

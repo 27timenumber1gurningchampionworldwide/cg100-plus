@@ -1,14 +1,14 @@
-ref: ocr 5.02d, mei SR10
-boards: ocr mei
-group: Statistics: Discrete Variables
-option: ocr Statistics, mei Statistics
-find: binomial distribution mean np variance np(1-p) conditions B(n,p) Normal distribution model mei SR28 SR29
+ref: edexcel FS1 2.2, ocr 5.02d, mei SR10
+boards: edexcel ocr mei
+group: Statistics: Discrete Variables, edexcel FS1: Poisson, Binomial
+option: edexcel FS1, ocr Statistics, mei Statistics
+find: binomial distribution mean np variance np(1-p) conditions B(n,p) Normal distribution model mei SR28 SR29 edexcel FS1 2.3
 find: state the conditions for a binomial distribution, find the mean and variance of X
 
 # Binomial, Normal
 
 X ~ B(n, p): how many successes in n tries.
-> P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ, given
+> P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ
 > **Mean np, variance np(1 − p)**
 
 ## Conditions

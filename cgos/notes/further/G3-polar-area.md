@@ -20,7 +20,7 @@ r = 1 + cos θ, the whole curve
 2. = ∫(1 + 2 cos θ + cos²θ) dθ
 3. cos²θ = ½(1 + cos 2θ)
 4. = [3θ/2 + 2 sin θ + ¼ sin 2θ] = **3π/2**
-! Squaring wrong: (1 + cos θ)² has the middle term 2 cos θ.
+- Squaring wrong: (1 + cos θ)² has the middle term 2 cos θ.
 ! Forgetting ½.
 
 ## One loop

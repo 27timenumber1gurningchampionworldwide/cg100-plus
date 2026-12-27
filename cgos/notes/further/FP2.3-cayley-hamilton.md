@@ -1,7 +1,7 @@
 ref: edexcel FP2 3.3, mei Xm5
 boards: edexcel mei
 group: Matrices
-option: edexcel FP2, mei Y435
+option: edexcel FP2, mei Extra Pure
 find: Cayley-Hamilton theorem characteristic equation matrix satisfies its own characteristic equation inverse powers cayley hamilton
 find: use the Cayley-Hamilton theorem to find the inverse, express M^3 in the form aM + bI
 

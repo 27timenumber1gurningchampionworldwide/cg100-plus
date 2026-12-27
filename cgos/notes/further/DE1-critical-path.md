@@ -1,6 +1,6 @@
 ref: aqa DE1, edexcel D1 4.1, ocr 7.05a, mei AN8
 group: Discrete: Critical Path Analysis, edexcel D1: Critical Path Analysis
-option: Discrete, edexcel D1, mei Modelling with Algorithms
+option: Discrete, edexcel D1, mei Modelling
 find: ocr 7.05c
 find: critical path analysis activity network precedence earliest start time latest finish time float critical activity minimum completion time duration activity on node aqa DE2 DE3 ocr 7.05b mei AN9
 find: find the earliest start time and the latest finish time for each activity, write down the critical path, determine the float of activity
@@ -157,8 +157,8 @@ find: explain what float means, critical activity
 
 Float :: how long an activity can be late **without delaying the project**
 Critical :: any delay to it delays the whole project
-! Critical path = longest path. It must go from start to end, and there can be several.
-! Two activities on one path share their float: use it once.
+- Critical path = longest path. It must go from start to end, and there can be several.
+- Two activities on one path share their float: use it once.
 
 ## Go on
 [Do it](form:Critical Path)

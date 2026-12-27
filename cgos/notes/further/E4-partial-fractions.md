@@ -29,7 +29,7 @@ $$x/(x^2+9)+1/(x^2+9)$$
 | 1/(x² + a²) | (1/a) arctan(x/a) |
 
 ! Only a number over x² + c. Without Bx it can't be done in general.
-! Top degree ≥ bottom degree: divide first.
+- Top degree ≥ bottom degree: divide first.
 + Repeated factor (x + p)²: use A/(x + p) + B/(x + p)².
 
 ## Go on

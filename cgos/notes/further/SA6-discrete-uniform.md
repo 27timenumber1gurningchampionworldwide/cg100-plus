@@ -31,7 +31,7 @@ find: uniform distribution on 0 to 9, 5 10 15 20
 
 Write them as aX + b. 5, 10, …, 50 is 5X with n = 10: mean 5 × 5.5 = 27.5, variance 25 × 99/12 = 206.25.
 0 to 9 is X − 1 with n = 10: mean 4.5, variance 99/12 = 8.25.
-! The formulas are only for 1 to n.
+- The formulas are only for 1 to n.
 
 ## Go on
 [Work one out](solve:Further: Uniform Distribution)

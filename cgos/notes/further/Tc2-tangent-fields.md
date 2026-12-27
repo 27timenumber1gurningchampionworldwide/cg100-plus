@@ -1,7 +1,7 @@
 ref: mei Tc2
 boards: mei
 group: Pure with Technology: Differential Equations
-option: mei Y436
+option: mei Pure with Technology
 find: tangent field slope field direction field isocline Runge-Kutta method modified Euler method order 4 step length spreadsheet mei Tc1 Tc3 Tc4 Tc5 Tc6 Tc7 Tc8 Tc9 Tc10 rungekutta
 find: sketch the tangent field, sketch the solution curve through the point, use the Runge-Kutta method with h = 0.1, state the spreadsheet formulae
 
