@@ -2174,7 +2174,7 @@ static sci_form_t const cells[] = {
     SCI_FORM("Scale Bar", "scale bar magnification actual size image microscope photograph electron micrograph" FOR_NEW "size of real object", bar_f, bar_e, .note = "Measure the bar and the image with the same ruler."),
     SCI_FORM("Eyepiece Graticule", "eyepiece graticule stage micrometer divisions calibrate microscope epu units", eye_f, eye_e,
         .note = FOR_EDX "A quick check: one eyepiece division is about 100 " MU "m divided by the magnification of the objective."),
-    SCI_FORM("Mitotic Index", "mitotic index mitosis cells dividing root tip squash cell cycle time stage prophase metaphase anaphase length cell cycle", mit_f, mit_e, .calc = mitotic,
+    SCI_FORM("Mitotic Index", "mitotic index mitosis cells dividing root tip squash cell cycle time stage prophase metaphase anaphase length cell cycle" FOR_NEW NOT_ASKED, mit_f, mit_e, .calc = mitotic,
         .note = "The mitotic index is a decimal: mark schemes reject a percentage.|Time in a stage: the same fraction of the cell cycle."
             FOR_NEW "Mitotic index: the cells in mitosis out of all the cells counted, as a % or from 0 to 1.|Time in a stage: the same fraction of the cell cycle."),
     SCI_FORM("Counting Cells", "haemocytometer number bacteria cells per cm3 colonies colony agar plate yeast count dilution factor culture original depth well undiluted", count_f, count_e, .calc = diluted,
@@ -2224,7 +2224,7 @@ static sci_form_t const vari[] = {
 static sci_form_t const enrg[] = {
     SCI_FORM(FOR_AQA FOR_EDX "Production: NPP=GPP-R", "net gross primary production productivity npp gpp respiration respiratory losses plant biomass", npp_f, npp_e, .calc = production, .sync = prod_sync, .list = "NPP = GPP - R"),
     SCI_FORM(FOR_AQA "Consumers: N=I-(F+R)", "net production consumer consumers ingested food faeces urine respiration secondary productivity energy animal", cons_f, cons_e, .calc = production, .sync = prod_sync, .list = "N = I - (F + R)"),
-    SCI_FORM("Transfer Efficiency" FOR_EDX "Trophic Efficiency", "efficiency energy transfer trophic level percentage biomass food chain transferred lost" FOR_NEW "biomass intake transfer efficiency", eff_f, eff_e, .note = "Any unit, the same for all: kJ stands for kJ m" S_2 " year" S_1 " too."
+    SCI_FORM("Transfer Efficiency" FOR_EDX "Trophic Efficiency", "efficiency energy transfer trophic level percentage biomass food chain transferred lost" FOR_NEW "biomass intake transfer efficiency" FOR_OCR NOT_ASKED, eff_f, eff_e, .note = "Any unit, the same for all: kJ stands for kJ m" S_2 " year" S_1 " too."
             FOR_NEW "Any unit, the same for all: kJ stands for kJ m" S_2 " year" S_1 " too, g for g m" S_2 " year" S_1 ".|What one trophic level passes on, out of what it had or took in.", SCI_BY({ 'X', ON_OCR, BY_DEF, 1 }), .list = FOR_AQA FOR_OCR "Efficiency"),
     SCI_FORM("% of a % of a %", "percentage of percentage energy sunlight transferred faeces tissue chain population deaths times fewer flow rest left over remaining outside cases malaria surviving light percentage light", chain_f, NULL, .calc = chain,
         .note = "Follow the arrows of the diagram: each % in turn.|Times fewer: divide by it. A month's share of a year: divide by 12."),

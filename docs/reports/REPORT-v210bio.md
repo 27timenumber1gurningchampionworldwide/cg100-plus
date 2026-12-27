@@ -1,7 +1,8 @@
 # A-level Biology for Edexcel and OCR A (branch v210bio)
 
 Edexcel is one setting for two courses, Biology A (9BN0) and Biology B (9BI0): what one of them has, the setting has. OCR A is H420. AQA is unchanged.
-Everything is a line in a table of `cgos/src/sci_bio.c`; there is no `if` for a board. Settings doesn't offer the boards yet (simulator: `SIM_NEWBOARDS=1`).
+Everything is a line in a table of `cgos/src/sci_bio.c`; there is no `if` for a board. My Subjects, the welcome tour and the installer's list offer
+AQA, Edexcel and OCR (simulator: `SIM_SUBJ=biology=ocr` or `edexcel`); the bottom line of My Subjects says that OCR is OCR A.
 
 ## What each board has
 
@@ -54,6 +55,15 @@ With 2.1 and #179's successor (`sci-aqa-fixes2`) merged in: core 2094276, CGBIO 
 - Linked Genes: Parent 2 starts as ab/ab. Recombinants counted from another cross: "Recombinants/all needs a test cross" above the answers.
 - Do SD Bars Overlap?, OCR: bars of 1 SE that don't overlap show no difference by themselves. AQA's words are the old ones still.
 - The t-tests, Edexcel: the size of the effect only where the result is significant.
+
+## Switched on (27 December, `v210chem` merged in, and `sci-boards` and `sci-aqa-chem` with it)
+
+- The merge of `sci-boards` made before (a9b1f99a) was right, but for a variable left over in `over_this` (`id0`), taken out.
+- **Forms with another name** are found by Practise and a note's link by AQA's name (REPORT-v210chem.md): Osmosis: % Change and Chi-Squared Test (both), Minute Ventilation
+  (Edexcel) and Ventilation Rate (OCR), Trophic Efficiency and Lincoln Index (Edexcel), Simpson's Index (OCR).
+- **Practise's questions** are written for AQA's rows and don't fit two forms: Mitotic Index (both boards: the index is a % there) and Transfer Efficiency (OCR: it starts
+  with biomass). Practise doesn't offer them there (`NOT_ASKED`). At Edexcel Trophic Efficiency has its questions.
+RESULTS
 
 ## Seen at AQA, not changed
 

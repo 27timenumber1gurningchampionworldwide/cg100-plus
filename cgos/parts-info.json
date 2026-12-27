@@ -57,7 +57,7 @@
   },
   "CGBIO.CGP": {
    "title": "Biology",
-   "about": "Biology on HOME: AQA A-level (7402)",
+   "about": "Biology on HOME: A-level, AQA (7402), Edexcel A and B (9BN0, 9BI0) and OCR A (H420)",
    "default": true,
    "required": false,
    "needs": [
@@ -66,7 +66,9 @@
    "subject": "biology",
    "level": "A-level",
    "boards": [
-    "aqa"
+    "aqa",
+    "edexcel",
+    "ocr"
    ]
   },
   "CGCHEM.CGP": {
