@@ -79,6 +79,9 @@ void m2_insert_capture(cursor_t *c, int kind);
 void m2_insert_expr(cursor_t *c, expr_t const *src);
 void m2_insert_sqrt(cursor_t *c);
 void m2_insert_pow(cursor_t *c, char const *exp);         /* exp NULL: empty */
+#ifdef M2_HOST
+extern uint16_t m2_blank;               /* V210NSEARCH: a sign that was drawn without a picture for it; the simulator's */
+#endif
 void m2_insert_note(cursor_t *c, int nd, expr_t const *a);        /* an IT_NOTE; the cursor goes behind it */
 /* A rows x cols matrix template (at most 255 each); the cursor goes in its first entry */
 void m2_insert_grid(cursor_t *c, int rows, int cols);
