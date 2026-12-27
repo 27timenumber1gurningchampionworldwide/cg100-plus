@@ -157,5 +157,28 @@ mid = [g_(Q4*(i + Rational(1, 2))) for i in range(4)]
 ok('J1', abs(simp - 17.56453) < 6e-6, '%.4g' % (simp/12) == '1.464', '%.4g' % (sum(mid)/4) == '1.449', all(abs(p - q) < 6e-7 for p, q in zip(mid, (1.015748, 1.150993, 1.477904, 2.150338))), all(abs(g_(p) - q) < 6e-7 for p, q in ((Q4, 1.064494), (2*Q4, 1.284025), (3*Q4, 1.755055))))
 q = 2*exp(x) - x - 1
 ok('J2', simplify(diff(q, x) - x - q) == 0, q.subs(x, 0) == 1, '%.4f' % q.subs(x, Rational(1, 5)).evalf() == '1.2428', near(1.4 + .4*(.4 + 1.4), 2.12, 1e-9))
+# Mechanics MA to MC (g = 9.8)
+g0 = 9.8
+rad = pi / 180
+ok('MB2', 2*Rational(1, 2) + 3*3 == 10, 3 - Rational(1, 2) == Rational(5, 2), 25 - (Rational(1, 4) + Rational(27, 2)) == Rational(45, 4))
+ok('MB2b', near(sqrt(25 + 18.75), 6.61, .001), near(atan(Rational(1, 2)*tan(60*rad))/rad, 40.9, .001), 2*2 + 4 == 8, 4 - 2 == 2)
+ok('MB3', near(.2*25 + .2*15, 8, 1e-9), integrate(6*t - 3*t**2, (t, 0, 2)) == 4)
+R_ = 4*g0 - 30*sin(20*rad)
+W_ = 300*cos(20*rad) - 2*R_
+ok('MC1', near(sqrt(29), 5.39, .001), near(R_, 28.9, .002), near(.2*R_, 5.79, .001), near(W_, 224, .001), near(sqrt(W_/2), 10.6, .003), near(2*g0*2.5, 49, 1e-9))
+xe = (4.9 + sqrt(4.9**2 + 4*25*5.88))/50
+ok('MC4', near(.5*g0*1.2/60, .098, 1e-9), near(xe, .593, .001), near(1.2 + xe, 1.79, .002), near(.5*g0*1.2, 5.88, 1e-9))
+ok('MC7', 30000/600 == 50, (1500 - 600)/1200 == .75, near(1200*g0/20, 588, 1e-9), near(30000/1188, 25.3, .003))
+# Mechanics MD, ME
+ok('MD1', near(45*2*pi/60, 4.71, .001), near(sqrt(.6*g0*50), 17.1, .003), near(.6*g0*50, 294, 1e-9))
+ok('MD5', near(.3*.8*25, 6, 1e-9), near(.3*g0/6, .49, 1e-9), near(acos(.49)/rad, 60.7, .001))
+co_ = (2*g0*.5 - 16)/(3*g0*.5)
+ok('MD6', near(sqrt(5*g0*.5), 4.95, .001), near(sqrt(4*g0*.5), 4.43, .001), near(co_, -.422, .001), near(acos(co_)/rad, 115, .002), near(acos(Rational(2, 3))/rad, 48.2, .001),
+   near(16 - 2*g0*.5*(1 - co_), -g0*.5*co_, 1e-6), simplify((u**2 - 2*x*r*(1 - c))/r + x*c - (u**2/r + x*(3*c - 2))) == 0)
+ok('ME1', near((24*3 - 4*5)/20, 2.6), near((24*2 - 4*3)/20, 1.8), (12 - 18*Rational(9, 8))/30 == Rational(-11, 40), simplify((2*r*sin(a)/(3*a)).subs(a, pi/2) - 4*r/(3*pi)) == 0, simplify(Rational(1, 3)*9*4) == 12, Rational(2, 3)*27 == 18)
+ok('ME3', integrate(x**3, (x, 0, 2))/integrate(x**2, (x, 0, 2)) == Rational(3, 2), integrate(x**4, (x, 0, 2))/2/Rational(8, 3) == Rational(6, 5), integrate(x**2, (x, 0, 4))/integrate(x, (x, 0, 4)) == Rational(8, 3),
+   simplify(integrate(x*(r**2 - x**2), (x, 0, r))/integrate(r**2 - x**2, (x, 0, r)) - 3*r/8) == 0)
+ok('ME5', near(atan(1.8/2.6)/rad, 34.7, .001), near(atan(.4)/rad, 21.8, .001), near(atan(.5)/rad, 26.6, .002))
+ok('ME6', near(1/(2*tan(60*rad)), .289, .002))
 #NEXT
 print('%d facts, all right' % done)
