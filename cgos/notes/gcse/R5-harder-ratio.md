@@ -36,6 +36,12 @@ x : y = 3 : 4 means x/y = 3/4, so 4x = 3y and y = (4/3)x: a straight line throug
 ! 3x = 4y. Test with x = 3, y = 4.
 > (x + 1) : (x + 5) = 3 : 4: 4(x + 1) = 3(x + 5), **x = 11**
 
+## Lengths in a ratio
+find: the ratio of the edges is, sides are in the ratio and the volume is, angles in the ratio
+Call the lengths 2k, 3k and 5k, and make an equation.
+> A cuboid's edges are 2 : 3 : 5, its volume is 810 cm³. 2k × 3k × 5k = 30k³ = 810, k³ = 27, k = 3: **6, 9 and 15 cm**.
+! 810 ÷ 10. Parts of a ratio share a total length, not a volume.
+
 ## A ratio and prices
 find: ratio of tickets and total money
 
