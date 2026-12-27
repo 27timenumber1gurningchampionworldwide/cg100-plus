@@ -12083,6 +12083,7 @@ O-H (alcohols, phenols)\t3200-3600	O-H (alcoholes, fenoles)\t3200-3600
 O-H (carboxylic acid)\t3300-2500	O-H (ácido carboxílico)\t3300-2500
 O-H of a phenol\t3.9-7.5	O-H de un fenol\t3.9-7.5
 O-H, N-H (broad, not split)\t0.7-12.0	O-H, N-H (ancho, sin desdoblar)\t0.7-12.0
+OCR here is OCR A, not OCR B	Aquí OCR es OCR A, no OCR B
 OH⁻ added turns HA into A⁻; H⁺ added turns A⁻ into HA	OH⁻ añadido convierte HA en A⁻; H⁺ añadido convierte A⁻ en HA
 OH⁻ from each alkali: 1 (Ba(OH)₂ has 2: use Moles OH⁻)	OH⁻ de cada álcali: 1 (Ba(OH)₂ tiene 2: use Moles OH⁻)
 OH⁻ from each base: %s (Ba(OH)₂ has 2)	OH⁻ de cada base: %s (Ba(OH)₂ tiene 2)

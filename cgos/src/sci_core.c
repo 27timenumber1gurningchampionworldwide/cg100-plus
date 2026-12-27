@@ -142,6 +142,10 @@ sci_row_t const *sci_form(int k, sci_subject_t const **s)
         sci_course = sci_course_of(i);
         own.name = sci_has_name(r->name) ? sci_name_for(r->name) : "";
         own.keys = *own.name ? sci_words_for(r->keys) : "";
+        if(!s && *own.name) {               /* (Practise and the notes know a form by AQA's name, whatever the course calls it) */
+            sci_course = sci_subj[i].aqa;
+            if(sci_has_name(r->name)) own.name = sci_name_for(r->name);
+        }
         sci_course = was;
         return &own;
     }

@@ -148,4 +148,62 @@ own = path(load()[('Physics', 'Photons')])
 a, b = last(own + ['TOOLS']), last(own + ['TOOLS', 'UP', 'OK'] + word('moments')[1:] + ['OK'])
 c = last(own + ['TOOLS', 'UP', 'OK'] + word('moments')[1:] + ['OK', 'BACK', 'BACK', 'TOOLS'])
 check('TOOLS after another form', 'Practise' in a and b[0] == 'Moments' and c == a, '-> %s / %s / %s' % (a, b[:3], c))
+
+# The real forms from here on. Practise and the notes know a form by AQA's name: where a board calls it something else its TOOLS have the same
+# rows, the question has the board's name over it, and a note's link opens it. Notes made for AQA only: the other boards have none
+import contextlib, io, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import notes, langpack
+sciplay.EXTRA = {}
+sciplay.LOADED.clear()
+real = {b: {f['id']: f for f in load(b).values()} for b in BOARDS}
+new = [(b, i) for b in BOARDS[1:] for i in real[b] if i in real['AQA'] and real[b][i]['name'] != real['AQA'][i]['name']]
+new = [(b, i) for b, i in new if not real[b][i]['page']]
+check('there are such forms', len(new) >= 5, '-> %s' % new)
+KEY = {'Chemistry': 'chemistry', 'Biology': 'biology', 'Physics': 'physics'}
+def noted(boards):
+    """the notes' files, one topic a subject with a link to each of those forms, as tools/notes.py makes them when the subjects have these boards"""
+    src, out = tempfile.mkdtemp(), tempfile.mkdtemp()
+    had = dict(notes.SUBJECTS)
+    for s, k in KEY.items():
+        ids = sorted({i for b, i in new if real[b][i]['subject'] == s})
+        if not ids: continue
+        notes.SUBJECTS[k] = boards
+        os.makedirs(src + '/' + k)
+        names = {plain(n.decode('latin-1')): t for (kind, t), n in notes.raw_names().items() if kind == 'form'}
+        with open(src + '/' + k + '/a.md', 'w', encoding='utf-8') as f:
+            f.write('ref: 1.1\ngroup: One\nfind: quokka\n\n# All the Links\n\n' + ''.join('[Go %d](form:%s)\n' % (i, names[real['AQA'][i]['name']]) for i in ids))
+        LINKS[s] = ids
+    with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
+    notes.SUBJECTS.update(had)
+    return out
+LINKS = {}
+three, one = noted(['aqa', 'edexcel', 'ocr']), noted(['aqa'])
+with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
+    def at_home(s): return ['LEFT'] + HOME[s]                 # (with notes: HOME has their icon behind the subjects', and a subject the row Notes, its first)
+    def tools(b, i, **e): f = real[b][i]; return last((at_home(f['subject']) + ['DOWN'] + path(f)[len(HOME[f['subject']]):] if len(e) > 1 else path(f)) + ['TOOLS'], b, **e)
+    def tried(j):
+        b, i = j
+        f = real[b][i]
+        t = [tools('AQA', i), tools(b, i), tools(b, i, SIM_NOTES=three, SIM_NOTESBOARDS='1'), tools(b, i, SIM_NOTES=one)]
+        ask = last(path(f) + ['TOOLS'] + ['DOWN'] * (len(t[1]) and [r for r in t[1] if r in ('Notes', 'Clear All', 'Practise', 'Search')].index('Practise')) + ['OK'], b) if 'Practise' in t[1] else None
+        link = last(at_home(f['subject']) + ['OK', 'OK'] + ['DOWN'] * LINKS[f['subject']].index(i) + ['OK'], b, SIM_NOTES=three, SIM_NOTESBOARDS='1')
+        return t, ask, link
+    for (b, i), (t, ask, link) in zip(new, ex.map(tried, new)):
+        n, a = real[b][i]['name'], real['AQA'][i]['name']
+        same('%s: %s (%s): Practise as at AQA' % (b, n, a), 'Practise' in t[1], 'Practise' in t[0])
+        if ask: check('... the question has the board\'s name', any(n in r for r in ask) and not any(a in r for r in ask), '-> %s' % ask)
+        check('... Topic Notes, and not from notes that this board has none of', 'Topic Notes' in t[2] and 'Topic Notes' not in t[1] + t[3], '-> %s' % t[1:])
+        check('... a link to it in a note opens it', link[:1] == [n], '-> %s' % link)
+    # notes made for AQA only (today's all are): another board has no row Notes and finds none of them; an empty list opened AQA's first topic
+    for s in sorted(LINKS):
+        for b in BOARDS[1:]:
+            a, c = last(HOME[s], b), last(HOME[s], b, SIM_NOTES=one)
+            check('%s, %s: AQA\'s notes are not in its list' % (b, s), a == c and a[0] == s and 'Notes' not in a, '-> %s' % c)
+            a = last(HOME[s] + word('quokka'), b, SIM_NOTES=one)
+            check('... nor in its search', not any('All the Links' in r or r.startswith('exit') for r in a), '-> %s' % a)
+            a = [last(word('quokka') + k, b, SIM_NOTES=one) for k in ([], ['OK'])]
+            check('... no search has them', not any('All the Links' in r or r.startswith(('Go ', 'exit')) for x in a for r in x), '-> %s' % a)
+        a = last(word('quokka') + ['OK'], 'AQA', SIM_NOTES=one)
+        check('... at AQA they are there', any('All the Links' in r for r in a), '-> %s' % a)
 print('passed %d of %d' % (passed, total))

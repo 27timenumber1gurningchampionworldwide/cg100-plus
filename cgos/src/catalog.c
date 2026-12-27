@@ -4934,7 +4934,7 @@ bool catalog_open_link(char const *link)
         for(int t = 0; t < XS_N; t++) if(!strcmp(xq_solve_name(t), w)) return xq_solve_only(t);
     }
     else for(int i = 0; i < sci_all(); i++) if(i < sci_count() || i >= sci_count() + NSJ) {
-        if(!strcmp(sci_name(i, &(char const *){ 0 }), w)) return sci_pick(sci_item(i));
+        if(!strcmp(sci_name(i, &(char const *){ 0 }), w) || (i < sci_count() && !strcmp(sci_form(i, NULL)->name, w))) return sci_pick(sci_item(i));
     }
     popup_tip = true;
     popup_message("Can't open this", "It isn't installed", os_clear);

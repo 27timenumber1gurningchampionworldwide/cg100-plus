@@ -315,7 +315,8 @@ bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the
 /* --- in the core (sci_core.c): asked at every key of a search, and opens nothing ------------------------- */
 int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
-sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't */
+sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't. s NULL: with
+                                               the name AQA has for it, if it has one: what looks a form up by its name (Practise, a note's link) */
 char *sci_notes(int s, int *len);           /* notefind.c: PART_TEXTS of the notes and pages, as the course has them (NS_CHEM ...) */
 /* ... and between it and sci.c: */
 enum { NSUBJ = 4 };
