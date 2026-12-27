@@ -652,20 +652,20 @@ CASES = [
  ('Chi-Squared Test', 'Second column=none; Critical value given=3.841', {'Chi-squared': '4.000', 'Degrees of freedom': '1', 'Critical value': '3.841', 'P': '0.0455', 'Result': 'significant', 'Null hypothesis': 'reject'},
   dict(board=['Edexcel', 'OCR'], table=[['60'], ['40']])),
  ('Chi-Squared Test', 'Second column=none; Critical value given=6.63', {'Critical value': '6.63', 'Result': 'not significant', 'Null hypothesis': 'accept'},
-  dict(board='Edexcel', work=['Check the critical value given: at 0.05 this test has 3.841'], table=[['60'], ['40']])),      # MENDED: 6.63 is the value of another level: it said P>0.05 beside its own P=0.0455, with no doubt
+  dict(board='Edexcel', work=['Check your critical value: 3.841 at 0.05'], table=[['60'], ['40']])),      # MENDED: 6.63 is the value of another level: it said P>0.05 beside its own P=0.0455, with no doubt
  ('Chi-Squared Test', 'Second column=none; Critical value given=6.63', {'Critical value': '6.63', 'Result': 'not significant', 'Null hypothesis': 'accept'},
-  dict(board='OCR', work=['Check the critical value given: at 5 % this test has 3.841'], table=[['60'], ['40']])),
+  dict(board='OCR', work=['Check your critical value: 3.841 at 5 %'], table=[['60'], ['40']])),
  ('t-Test, Unpaired', 'Data=means and SDs; Mean A=10; SD A=2; Number in A=8; Mean B=12.5; SD B=2; Number in B=8; Critical value given=2.98', {'t': '2.500', 'Critical value': '2.98', 'Result': 'not significant'},
-  dict(board='OCR', work=['Check the critical value given: at 5 % this test has 2.145'])),      # 2.5/sqrt(4/8+4/8); 14 degrees of freedom: 2.145, 2.977 at 1 %
+  dict(board='OCR', work=['Check your critical value: 2.145 at 5 %'])),      # 2.5/sqrt(4/8+4/8); 14 degrees of freedom: 2.145, 2.977 at 1 %
  ('t-Test, Paired', 'Critical value given=4.60', {'t': '3.207', 'Critical value': '4.6', 'Result': 'not significant'},
-  dict(board=['Edexcel', 'OCR'], work=['Check the critical value given'], table=[['4', '5'], ['7', '9'], ['6', '7'], ['5', '7'], ['8', '8']])),      # d=1, 2, 1, 2, 0: mean 1.2, SD 0.8367; 4 degrees of freedom: 2.776, 4.604 at 0.01
+  dict(board=['Edexcel', 'OCR'], work=['Check your critical value: 2.776'], table=[['4', '5'], ['7', '9'], ['6', '7'], ['5', '7'], ['8', '8']])),      # d=1, 2, 1, 2, 0: mean 1.2, SD 0.8367; 4 degrees of freedom: 2.776, 4.604 at 0.01
  ('Correlation, r', 'Critical value given=0.959', {'Critical value': '0.959', 'Result': 'not significant'},
-  dict(board='Edexcel', work=['Check the critical value given: at 0.05 this test has 0.8783'], table=[['1', '2'], ['2', '4'], ['3', '5'], ['4', '5'], ['5', '8']])),
+  dict(board='Edexcel', work=['Check your critical value: 0.8783 at 0.05'], table=[['1', '2'], ['2', '4'], ['3', '5'], ['4', '5'], ['5', '8']])),
  # --- Linked Genes
  ('Linked Genes', 'Parent 1=Ab and aB; Parent 2=ab and ab; Recombinants counted=38; All the offspring=250', {'Phenotype A-B-': '7.60 %', 'Phenotype A-bb': '42.4 %', 'Phenotype aaB-': '42.4 %', 'Phenotype aabb': '7.60 %', 'Recombinants, %': '15.2 %'},
   dict(board=['Edexcel', 'OCR'])),
  ('Linked Genes', 'Parent 1=AB and ab; Parent 2=AB and ab; Recombinants counted=38; All the offspring=250', {'Recombinants, %': '15.2 %'},
-  dict(board=['Edexcel', 'OCR'], work=['only in a test cross'])),      # MENDED: counted among the offspring of two AaBb parents, recombinants/all is not the crossing over; it says so now
+  dict(board=['Edexcel', 'OCR'], work=['needs a test cross'])),      # MENDED: counted among the offspring of two AaBb parents, recombinants/all is not the crossing over; it says so now
  ('Linked Genes', 'Recombinants counted=30; All the offspring=200', {'Recombinants, %': '15 %', 'Phenotype A-B-': '42.5 %', 'Phenotype A-bb': '7.50 %', 'Phenotype aaB-': '7.50 %', 'Phenotype aabb': '42.5 %'},
   dict(board=['Edexcel', 'OCR'])),
  # --- Water Potential
@@ -703,7 +703,7 @@ CASES = [
  ('What P Means', 'P is=less; this value=0.05; Compare with=0.05', {'Result': 'significant', 'Null hypothesis': 'reject'},
   dict(board='Edexcel')),      # P<0.05 itself
  ('Do SD Bars Overlap?', 'The question gives=1 SD or SE; Mean of A=31.0; SD, 2 SD or SE of A=1.2; Mean of B=33.6; SD, 2 SD or SE of B=1.3', {'The bars': 'do not overlap', 'A': '29.8 to 32.2', 'B': '32.3 to 34.9'},
-  dict(board='OCR', work=['with bars of 1 SE that is not enough'], lacks=['likely to be significant'])),      # 2.6/sqrt(1.2^2+1.3^2)=1.47: P is about 0.15
+  dict(board='OCR', work=['but are only 1 SE', 'could still be due to chance'], lacks=['likely to be significant'])),      # 2.6/sqrt(1.2^2+1.3^2)=1.47: P is about 0.15
  ('Do SD Bars Overlap?', 'The question gives=2 SD; Mean of A=31.0; SD, 2 SD or SE of A=1.2; Mean of B=33.6; SD, 2 SD or SE of B=1.3', {'The bars': 'do not overlap'},
   dict(board='OCR', work=['likely to be significant'], lacks=['1 SE'])),
  ('t-Test, Unpaired', 'Data=means and SDs; Mean 1=14.0; SD 1=3; Number in 1=9; Mean 2=15.0; SD 2=3; Number in 2=9', {'t': '0.7071', 'Result': 'not significant'},

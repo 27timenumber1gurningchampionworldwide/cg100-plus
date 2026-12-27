@@ -23109,7 +23109,9 @@ It comes back tomorrow	Hij komt morgen terug
 It comes back in %d days	Hij komt over %d dagen terug
 Learnt: it was right three times	Geleerd: drie keer goed
 That was all for today	Dat was alles voor vandaag
-Check the critical value given: at %s this test has %s	Controleer de gegeven kritieke waarde: bij %s heeft deze toets %s
-Recombinants/all is the crossing over only in a test cross: AaBb with aabb	Recombinanten/alle geeft de crossing-over alleen in een testkruising: AaBb met aabb
-The bars do not overlap, but with bars of 1 SE that is not enough: the difference could still be due to chance	De balken overlappen niet, maar met balken van 1 SE is dat niet genoeg: het verschil kan nog door toeval komen
 not less	niet minder
+Check your critical value: %s at %s	Check de kritieke waarde: %s bij %s
+The difference could still be due to chance	Het verschil kan nog door toeval komen
+Recombinants/all needs a test cross	Recombinanten/alle: testkruising
+The bars do not overlap, but are only 1 SE	Geen overlap, maar ze zijn maar 1 SE
+A critical value here is 1 at most	Een kritieke waarde is hier hoogstens 1

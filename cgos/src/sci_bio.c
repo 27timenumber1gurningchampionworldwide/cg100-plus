@@ -145,15 +145,15 @@ static char const *lev(void)                /* as the board writes it: 0.05, 5 %
 }
 /* the critical value printed with the question goes before the one worked out: printed tables are rounded, and Pearson's for rs has others at 0.01 */
 #define GIVEN { 'K', FOR_NEW "Critical value given", NULL, NULL, SF_POS | SF_IN | SF_EXACT, .ph = "(if there is one)" }
-static bool given_r(void) { return sci_v('K') > 1 ? sci_fail("Critical value given", "A correlation coefficient is from -1 to 1") : true; }
+static bool given_r(void) { return sci_v('K') > 1 ? sci_fail("Check the values:", "A critical value here is 1 at most") : true; }
 static bool clash;                          /* the value given says otherwise than the test's own P: only one of them is shown */
 static double critical_value(double s, double own)
 {
     double const c = sci_has('K') ? sci_v('K') : own, a = fabs(s) / (1 - 1e-9);
     clash = (a >= c) != (a >= own);
     if(clash && fabs(c - own) > 0.01 * own) {       /* (nearer than that it is a table's rounding) */
-        char t[100];
-        snprintf(t, sizeof t, "Check the critical value given: at %s this test has %s", lev(), sci_n(own, 4));
+        char t[60];
+        snprintf(t, sizeof t, "Check your critical value: %s at %s", sci_n(own, 4), lev());
         sci_check("!%s", t);
     }
     return c;
@@ -849,7 +849,8 @@ static bool overlap(void)
     if(z == 0) sci_check("!They just touch: counted as an overlap");
     sci_line(o ? "The bars overlap: the difference is not likely to be significant, it could be due to chance" FOR_EDX "The bars overlap: there is no significant difference between the means"
                : sci_opt('W') < 3 ? NO_OVERLAP
-               : NO_OVERLAP FOR_OCR "The bars do not overlap, but with bars of 1 SE that is not enough: the difference could still be due to chance");
+               : NO_OVERLAP FOR_OCR "The bars do not overlap, but are only 1 SE");
+    if(!o && sci_opt('W') == 3) sci_line(FOR_OCR "The difference could still be due to chance");
     sci_line("Only a statistical test (a t-test) can show whether it is significant");
     sci_ans_text("The bars", o ? "overlap" : "do not overlap");
     snprintf(t, sizeof t, "%s to %s", sci_n(a0, 0), sci_n(a1, 0));
@@ -1237,7 +1238,7 @@ static bool linked(void)
     if(sci_has('R') && sci_has('T') && !sci_solve_eqs()) return false;
     double const r = sci_has('r') || sci_has('R') ? sci_v('r') / 100 : 0;
     int const p1 = sci_opt('a'), p2 = sci_opt('b');
-    if(sci_has('R') && !(p1 == 2 && p2 < 2) && !(p2 == 2 && p1 < 2)) sci_check("!%s", "Recombinants/all is the crossing over only in a test cross: AaBb with aabb");
+    if(sci_has('R') && !(p1 == 2 && p2 < 2) && !(p2 == 2 && p1 < 2)) sci_check("!%s", "Recombinants/all needs a test cross");
     if(r > 0.5) return sci_fail("Check the values:", "Recombinants are 50 % at most: the parental types are the common ones");
     for(int i = 0; i < 2; i++) {
         uint8_t const *c = h[sci_opt(i ? 'b' : 'a')];

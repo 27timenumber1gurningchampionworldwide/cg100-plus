@@ -23298,7 +23298,9 @@ It comes back tomorrow	Volta amanhã
 It comes back in %d days	Volta em %d dias
 Learnt: it was right three times	Aprendido: certo três vezes
 That was all for today	É tudo por hoje
-Check the critical value given: at %s this test has %s	Verifique o valor crítico dado: a %s este teste tem %s
-Recombinants/all is the crossing over only in a test cross: AaBb with aabb	Recombinantes/todos dá o crossing-over só num cruzamento-teste: AaBb com aabb
-The bars do not overlap, but with bars of 1 SE that is not enough: the difference could still be due to chance	As barras não se sobrepõem, mas com barras de 1 SE isso não chega: a diferença ainda pode dever-se ao acaso
 not less	não menos
+Check your critical value: %s at %s	Verifique o valor crítico: %s a %s
+The difference could still be due to chance	A diferença ainda pode dever-se ao acaso
+Recombinants/all needs a test cross	Recombinantes/todos: cruzamento-teste
+The bars do not overlap, but are only 1 SE	Não se sobrepõem, mas são só de 1 SE
+A critical value here is 1 at most	Um valor crítico aqui é 1 no máximo
