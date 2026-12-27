@@ -460,5 +460,26 @@ units = lambda n: [a for a in range(1, n) if math.gcd(a, n) == 1]
 ok('DG12 order 8', units(15) == [1, 2, 4, 7, 8, 11, 13, 14], o2(15) == 3, units(24) == [1, 5, 7, 11, 13, 17, 19, 23], o2(24) == 7, sum(1 for a in range(1, 8) if 2 * a % 8 == 0) == 1)
 ok('FS1.5 continuity', ab(20.5 / 150 ** .5, 1.674, 6e-4), ab(1 - phi(20.5 / 150 ** .5), .0471, 1e-4))
 ok('MA1 units', 1000 * 1000 / 100 ** 3 == 1, ab(1.1 ** .5, 1.049, 6e-4))
+# The examples added or mended by the second pair of eyes
+ok('B7 O inside', ab(min(abs(1 + 3 * complex(math.cos(q_ / 100), math.sin(q_ / 100))) for q_ in range(629)), 2, 1e-4))
+w3 = exp(I * pi / 3)
+ok('B11 equilateral', all(ab(abs(p - q), 1, 1e-9) for p, q in ((0j, 1 + 0j), (0j, complex(N_(w3))), (1 + 0j, complex(N_(w3))))))
+y1 = 1 / (x * (c - log(x)))
+ok('I1 substitution', simplify(diff(y1, x) + y1 / x - y1 ** 2) == 0)
+ok('I1 family', simplify(diff(1 + c * exp(-x), x) + 1 + c * exp(-x) - 1) == 0)
+ok('E1 proof', all(v_ ** 2.5 * math.exp(-v_) < 6 / v_ ** .5 for v_ in (.5, 1, 3, 10, 50, 200)))
+ok('H1 moved', ab(2 * math.cosh(0) + 3, 5, 1e-9))
+ok('J1 too small', ab(float(integrate(exp(x ** 2), (x, 0, 1)).evalf()), 1.4627, 5e-5), sum(math.exp(((i + .5) / 4) ** 2) for i in range(4)) / 4 < 1.4627)
+ok('ME3 y-axis', integrate(y * y, (y, 0, 4)) == Rational(64, 3), integrate(y, (y, 0, 4)) == 8, Rational(64, 3) / 8 == Rational(8, 3))
+ok('TC1 lines', all(ab(p_ * v_ - p_ ** 2, v_ ** 2 / 4, 1e-9) and p_ == v_ / 2 for p_ in (1, .5, 1.5, -.5, -1) for v_ in (2 * p_,)),
+   ab(-3 * .5 - .25, -1.75, 1e-9), ab(3 * .5 - .25, 1.25, 1e-9), ab(.1 * 1.5 - 2.25, -2.1, 1e-9), ab(3 * 1.5 - 2.25, 2.25, 1e-9))
+dur, aft = dict(A=2, B=6, C=3, D=3, E=4, F=5), dict(A='', B='', C='A', D='AB', E='CD', F='D')
+plan = {1: dict(B=0, D=6, F=9), 2: dict(A=0, C=2, E=9)}
+beg = {a_: s_ for w_ in plan.values() for a_, s_ in w_.items()}
+ok('DE5 two workers', sum(dur.values()) == 23, math.ceil(23 / 14) == 2, all(beg[a_] >= beg[b_] + dur[b_] for a_ in dur for b_ in aft[a_]), max(beg[a_] + dur[a_] for a_ in dur) == 14,
+   all(sorted((s_, s_ + dur[a_]) for a_, s_ in w_.items())[i][1] <= sorted((s_, s_ + dur[a_]) for a_, s_ in w_.items())[i + 1][0] for w_ in plan.values() for i in range(2)))
+ok('DB4 short cut', 4 + 5 + 6 == 15, 15 + 7 == 22)
+ok('NU7 places', round(.746827, 3) == round(.746855, 3) == .747, round(.746827, 4) != round(.746855, 4))
+ok('DG1 sets', simplify(sqrt(2) + 1 - sqrt(2)) == 1)
 #NEXT
 print('%d facts, all right' % done)
