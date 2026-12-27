@@ -77,5 +77,30 @@ ok('C10', M_ * Matrix([1, -2]) == Matrix([1, -2]), M_ * Matrix([1, 1]) == 4 * Ma
 U_ = Matrix([[1, 1], [-2, 1]])
 ok('C11', U_ * diag(1, 4) * U_.inv() == M_, U_.inv() == Matrix([[1, -1], [2, 1]]) / 3,
    all(M_**i == Matrix([[1 + 2 * 4**i, 4**i - 1], [2 * 4**i - 2, 4**i + 2]]) / 3 for i in range(1, 7)))
+# D
+def rts(p): return Poly(p, x).nroots(n=30)
+def close(u, v): return abs(complex(u) - complex(v)) < 1e-9
+R_ = rts(2*x**3 - 4*x**2 + 3*x + 5)
+ok('D1', close(sum(R_), 2), close(sum(q**2 for q in R_), 1), close(sum(1/q for q in R_), Rational(-3, 5)), close(sum(q**3 for q in R_), Rational(-17, 2)),
+   expand((a+b+c)**3 - 3*(a+b+c)*(a*b+b*c+c*a) + 3*a*b*c - a**3 - b**3 - c**3) == 0, expand((a*b+b*c+c*a)**2 - 2*a*b*c*(a+b+c) - a**2*b**2 - b**2*c**2 - c**2*a**2) == 0)
+R_ = rts(x**3 - 2*x**2 + 5*x - 3)
+ok('D2', all(abs(complex((2*q+1)**3 - 7*(2*q+1)**2 + 31*(2*q+1) - 49)) < 1e-9 for q in R_), all(abs(complex(q**6 + 6*q**4 + 13*q**2 - 9)) < 1e-9 for q in R_))
+S_ = lambda f, lo, hi: sum(f(i) for i in range(lo, hi + 1))
+ok('D3', all(3 * S_(lambda i: i*(i+3), 1, i) == i*(i+1)*(i+5) for i in range(1, 30)), S_(lambda i: i*(i+3), 11, 20) == 2950, S_(lambda i: i*(i+3), 1, 20) == 3500)
+ok('D4', all(S_(lambda i: Rational(1, i*(i+2)), 1, i) == Rational(3, 4) - Rational(2*i+3, 2*(i+1)*(i+2)) for i in range(1, 20)),
+   expand((2*x+1)**3 - (2*x-1)**3 - 24*x**2 - 2) == 0, all(S_(lambda i: i*factorial(i), 1, i) == factorial(i+1) - 1 for i in range(1, 9)))
+f_ = ln(1 + sin(x))
+ok('D5', simplify(series(f_, x, 0, 4).removeO() - (x - x**2/2 + x**3/6)) == 0, simplify(diff(f_, x, 2) + 1/(1 + sin(x))) == 0, simplify(diff(f_, x, 3) - cos(x)/(1 + sin(x))**2) == 0,
+   expand(series(exp(2*x)*cos(x), x, 0, 4).removeO() - (1 + 2*x + 3*x**2/2 + x**3/3)) == 0)
+ok('D7', limit((sin(x) - x)/x**3, x, 0) == Rational(-1, 6), limit((exp(2*x) - 1 - 2*x)/x**2, x, 0) == 2, limit(x*ln(x), x, 0, '+') == 0)
+def sgn(q, *v): return [bool(q.subs(x, i)) for i in v]
+ok('D8', sgn(6/(x+1) < x, -4, -2, 0, 3) == [False, True, False, True], sgn(x**3 > 4*x, -3, -1, 1, 3) == [False, True, False, True])
+ok('D10', sgn(Abs(x**2 - 4) > 3*x, -9, 0, Rational(99, 100), Rational(101, 100), 3, Rational(399, 100), 5) == [True, True, True, False, False, False, True])
+ok('D11', (x**2 - 4*x + 3).subs(x, 2) == -1)
+ok('D12', limit((2*x-3)/(x+1), x, oo) == 2, simplify((x**2+1)/(x-1) - (x + 1 + 2/(x-1))) == 0, ((x**2-4)/(x**2-1)).subs(x, 0) == 4)
+g_ = (x**2 + 1)/(x - 1)
+ok('D14', set(solve(diff(g_, x))) == {1 - sqrt(2), 1 + sqrt(2)}, simplify(g_.subs(x, 1 + sqrt(2)) - 2 - 2*sqrt(2)) == 0, simplify(g_.subs(x, 1 - sqrt(2)) - 2 + 2*sqrt(2)) == 0, diff(g_, x, 2).subs(x, 1 + sqrt(2)) > 0)
+y_ = Symbol('y')
+ok('D16', expand(4*(x-2)**2 + 9*(y_+1)**2 - 36 - (4*x**2 + 9*y_**2 - 16*x + 18*y_ - 11)) == 0)
 #NEXT
 print('%d facts, all right' % done)
