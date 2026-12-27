@@ -17,7 +17,7 @@ see the full line".
   second, is back at the start at once, and goes again. After three times it rests as it was drawn, and nothing runs any more.
 - A page's title that is cut slides once, when the page opens. The same title drawn again (a page further, another key) doesn't.
 - A line of text found by the search starts from the words that were found, as it always stood; the second time it goes from its beginning.
-  The name above it slides at the same time.
+  The name above it goes first, then the line, in turns: only one is on its way at a time, a title before both.
 - Any key puts the row back and is acted on at once. While an arrow is held nothing slides.
 - With Selector Animation off, or Battery Saver: the end after a second, back after another. A line longer than two rows of text has a stop in
   between, 40 pixels of the last one still in view, so none of it is left out.
