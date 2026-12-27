@@ -70,9 +70,9 @@ CAS pages open as before: TOOLS, CAS Pages, or My files. The app's lines, letter
 ## Tests
 
 - v210castest: 485 to 1077. The 93 that walked through the old screen were rewritten for the new one; new are the app line by line, its keys, and how each of the menus' rows and commands is drawn. The sums and their answers from SymPy are unchanged and all pass.
-- latetest 2362 to 2553. It had a check that could not pass with documents and CAS off: CAS is off by default and it never switched it on. It does now, and goes through the app too.
-- Three new texts, in all five languages.
-- The core is 2,024,904 bytes (limit 2,097,152); it was 2,012,080.
+- latetest is 2664 with the CAS app's trips. It had a check that could not pass with documents and CAS off: CAS is off by default and it never switched it on. It does now, and goes through the app too.
+- Three new texts, in all five languages. `groups.txt` knows the language files now (partstest, which packs them): a new text asked for every slow suite.
+- The core is 2,041,708 bytes (limit 2,097,152), about 13 KB of it from this job.
 
 - `run.sh --touched` on the merged tree is the last step of this job, after this report was committed; the commit it ran on is the branch's last.
 
