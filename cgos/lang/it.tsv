@@ -9586,6 +9586,7 @@ Its two ends: (0,0),(4,3)	I due estremi: (0,0),(4,3)
 Its unit	La sua unità
 Its unit: atm⁻² is atm to the power -2	La sua unità: atm⁻² è atm alla potenza -2
 Its unit: kPa⁻² is kPa to the power -2	La sua unità: kPa⁻² è kPa alla -2
+Its units are the value's, per minute (mol dm⁻³ min⁻¹ for a concentration)	Le unità sono quelle del valore, al minuto (mol dm⁻³ min⁻¹ per una concentrazione)
 Its units are the value's, per second (mol dm⁻³ s⁻¹ for a concentration)	Le unità sono quelle del valore, al secondo (mol dm⁻³ s⁻¹ per una concentrazione)
 Its value	Il suo valore
 Its value from the series	Il suo valore dalla serie
@@ -16210,7 +16211,7 @@ The equation has no solution here	L'equazione non ha soluzione qui
 The equation has none at one end	L'equazione non ha valore a un estremo
 The equation they are the roots of	L'equazione di cui sono le radici
 The equation's numbers must be more than 0	I numeri dell'equazione devono essere più di 0
-The equation's numbers must be whole	I numeri dell'equazione devono essere interi
+Numbers: whole, or like 1/2 or 3/2	Numeri: interi, o come 1/2 o 3/2
 The equation, or the gradient and a point	L'equazione, o la pendenza e un punto
 The equation, or the radius	L'equazione, o il raggio
 The equation, or two points	L'equazione, o due punti

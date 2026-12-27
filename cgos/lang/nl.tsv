@@ -9521,6 +9521,7 @@ Its two ends: (0,0),(4,3)	De twee uiteinden: (0,0),(4,3)
 Its unit	Eenheid ervan
 Its unit: atm⁻² is atm to the power -2	De eenheid: atm⁻² is atm tot de macht -2
 Its unit: kPa⁻² is kPa to the power -2	De eenheid: kPa⁻² is kPa tot de macht -2
+Its units are the value's, per minute (mol dm⁻³ min⁻¹ for a concentration)	De eenheden zijn die van de waarde, per minuut (mol dm⁻³ min⁻¹ voor een concentratie)
 Its units are the value's, per second (mol dm⁻³ s⁻¹ for a concentration)	De eenheden zijn die van de waarde, per seconde (mol dm⁻³ s⁻¹ voor een concentratie)
 Its value	De waarde
 Its value from the series	De waarde uit de reeks
@@ -16089,7 +16090,7 @@ The equation has no solution here	De vergelijking heeft hier geen oplossing
 The equation has none at one end	De vergelijking heeft aan één eind geen waarde
 The equation they are the roots of	De vergelijking waarvan dit de wortels zijn
 The equation's numbers must be more than 0	De getallen van de vergelijking moeten meer dan 0 zijn
-The equation's numbers must be whole	De getallen van de vergelijking moeten geheel zijn
+Numbers: whole, or like 1/2 or 3/2	Getallen: heel, of zoals 1/2 of 3/2
 The equation, or the gradient and a point	De vergelijking, of de helling en een punt
 The equation, or the radius	De vergelijking, of de straal
 The equation, or two points	De vergelijking, of twee punten

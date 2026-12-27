@@ -222,7 +222,8 @@ static bool atom_economy(void)
         snprintf(t + strlen(t), sizeof t - strlen(t), "%s%s", t[0] ? "+" : "", mr_line(s[i], sci_n(sci_v(s[i + 1]), 0)));
     }
     sci_line("%% atom economy=" SFRAC("Mr of desired product", "sum of Mr of all reactants") S_X "100" FOR_TWO "%% atom economy=" SFRAC("Mr of desired product", "sum of Mr of all products") S_X "100");
-    sci_line("  =" SFRAC("%s", "%s") S_X "100=" SFRAC("%s", "%s") S_X "100=%s %%", mr_line('P', sci_n(sci_v('p'), 0)), t, sci_n(top, 0), sci_n(bot, 0), sci_n(100 * top / bot, -7));
+    sci_line("  =" SFRAC("%s", "%s") S_X "100", mr_line('P', sci_n(sci_v('p'), 0)), t);
+    sci_line("  =" SFRAC("%s", "%s") S_X "100=%s %%", sci_n(top, 0), sci_n(bot, 0), sci_n(100 * top / bot, -7));
     if(top > bot * 1.0001) return sci_fail("Check the values:", "The atom economy would be over 100 %");
     sci_ans("Atom economy", 100 * top / bot, "%", 0);
     return true;
@@ -1030,6 +1031,24 @@ static sci_field_t const iso_f[] = {
     { 'P', "Abundances are", NULL, NULL, 0, .opts = "Any (heights, ratio)|Percentages (of 100)" },
     { 'A', "Relative atomic mass", "Ar", NULL, SF_POS },
 };
+static int cell_dp(int r, int c)                /* the decimals of a cell as it was typed */
+{
+    char const *t = sci_cell(r, c), *p = strchr(t, '.'), *e = strchr(t, 'E');
+    return (p ? (int)strspn(p + 1, "0123456789") : 0) - (e ? atoi(e + 1) : 0);
+}
+/* A sum keeps its decimals, however small one of its values is (0.02 %): a missing % has those of the others, and Ar those that the
+   abundances (as parts of 100) and the masses have; mass numbers are whole, they give it 2 at most. One is always shown */
+static int iso_dp(bool ar, bool pc, double total)
+{
+    int d = 9, w = 9;
+    for(int r = 0; r < 6; r++) {
+        if(sci_num(r, 1) > 0) d = (int)fmin(d, cell_dp(r, 1));
+        if(!isnan(sci_num(r, 0))) w = (int)fmin(w, cell_dp(r, 0));
+        if(pc && !isnan(sci_num(r, 2))) d = 1;
+    }
+    if(ar) d = (int)fmin(d + (pc ? 0 : floor(log10(total / 99))), w > 0 ? w : 2);
+    return d < 1 ? 1 : d > 3 ? 3 : d;
+}
 static bool isotopes(void)
 {
     double m[6], a[6], q[6], sq = 0, sa = 0, sm = 0, A = sci_v('A');
@@ -1072,7 +1091,7 @@ static bool isotopes(void)
         if(!nq && sa < 100 - pc_slack(1)) return sci_fail("Check the table:", w);
         if(fabs(sa - 100) > 1e-6) sci_check("%s", w);
     }
-    if(bm < 0 && pc && nb == 1 ) { a[ba[0]] = 100 - sa; sci_line("Abundance of %s=100-%s=%s %%", sci_n(m[ba[0]], -7), sci_n(sa, -7), sci_n(a[ba[0]], -7)); sci_ans("Abundance", a[ba[0]], "%", -1); sm += a[ba[0]] * m[ba[0]]; sa = 100; nb = 0;
+    if(bm < 0 && pc && nb == 1 ) { a[ba[0]] = 100 - sa; sci_line("Abundance of %s=100-%s=%s %%", sci_n(m[ba[0]], -7), sci_n(sa, -7), sci_n(a[ba[0]], -7)); sci_ans("Abundance", a[ba[0]], "%", -iso_dp(false, pc, 100)); sm += a[ba[0]] * m[ba[0]]; sa = 100; nb = 0;
         if(!isnan(A)) return fabs(sm / 100 - A) < 0.06 ? true : sci_fail("The values don't agree", "The abundances give another Ar"); }
     char t[200] = "";
     for(int i = 0; i < n; i++) if(!isnan(a[i]) && !isnan(m[i])) snprintf(t + strlen(t), sizeof t - strlen(t), "%s%s" S_X "%s", t[0] ? "+" : "", sci_n(m[i], -7), sci_n(a[i], -7));
@@ -1092,9 +1111,13 @@ static bool isotopes(void)
     if(!nb) {
         if(!isnan(A)) return sci_fail("Nothing to find", "Clear the relative atomic mass ([DEL])");
         if(sa <= 0) return sci_fail("Check the table:", "The abundances must be more than 0");
-        sci_line("Ar=" SFRAC("sum of mass" S_X "abundance", "total abundance") "=" SFRAC("%s", "%s"), t, sci_n(sa, -7));
+        if(strlen(t) < 34) sci_line("Ar=" SFRAC("sum of mass" S_X "abundance", "total abundance") "=" SFRAC("%s", "%s"), t, sci_n(sa, -7));
+        else {                                  /* (a fraction doesn't break: four isotopes ran off the screen) */
+            sci_line("Ar=" SFRAC("sum of mass" S_X "abundance", "total abundance"));
+            sci_line("  =(%s)" "/%s", t, sci_n(sa, -7));
+        }
         sci_line("  =" SFRAC("%s", "%s") "=%s", sci_n(sm, -8), sci_n(sa, -7), sci_n(sm / sa, -7));
-        sci_ans("Relative atomic mass", sm / sa, "", -1);
+        sci_ans("Relative atomic mass", sm / sa, "", -iso_dp(true, pc, sa));
         return true;
     }
     if(!pc && nb == 1 && !isnan(A)) {           /* one share of a ratio, from Ar; then each as a % */
@@ -1409,17 +1432,27 @@ static bool table_sum(int c, double *sum, char (*txt)[200], int *blank, char con
     for(int s = 0; s < 2; s++) if(!txt[s][0]) strcpy(txt[s], "0");
     return rows ? true : sci_fail("Not enough values", "Fill in the table");
 }
-/* the figures of a sum of column c: as many decimals as its values have at least, and never under 2 figures (3 from 100) */
+static int lead_of(double v) { return v ? (int)floor(log10(fabs(v)) + 1e-9) + 1 : 1; }
+/* where the last figure of a row's value is: -1 for 91.6; -99 when it says nothing */
+static int place_of(char sym)
+{
+    if(!sci_sf(sym)) return -99;
+    int e = lead_of(sci_v(sym)) - sci_sf(sym);
+    return e > 0 && !strchr(sci_typed(sym), 'E') ? 0 : e;
+}
+static int sf_2to7(int n) { return n < 2 ? 2 : n > 7 ? 7 : n; }
+/* the figures of a sum of column c: as many decimals as its values have at least, and never under 2 figures (3 from 100). Nothing in the
+   column but 0s: it came from the rows below the table */
 static int sum_sf(double v, int c)
 {
-    int dp = 9, lead = v ? (int)floor(log10(fabs(v)) + 1e-9) + 1 : 1;
+    int dp = 9, lead = lead_of(v);
     for(int r = 0; r < SCI_ROWS; r++) if(sci_cell(r, c)[0] && sci_num(r, c) != 0) {
         char const *p = strchr(sci_cell(r, c), '.');
         int k = p ? (int)strlen(p + 1) : 0;
         if(k < dp) dp = k;
     }
-    lead += dp == 9 ? 0 : dp;
-    return lead < 2 ? 2 : lead > 7 ? 7 : lead;
+    if(dp == 9 && sci_has('H')) return sf_2to7(lead_of(sci_v('H') - (sci_has('F') ? sci_v('F') : 0)) - (int)fmax(place_of('H'), sci_has('F') ? place_of('F') : -99));
+    return sf_2to7(lead + (dp == 9 ? 0 : dp));
 }
 static bool cycle(void)
 {
@@ -1603,7 +1636,10 @@ static bool gibbs_table(void)
         double T = sci_v('T'), G = H - T * D / 1000;
         sci_line(S_DELTA "G=" S_DELTA "H-T%s=%s-%s" S_X SFRAC("%s", "1000") "=%s kJ mol" S_1, sci_own(SYS_), sci_n(H, -7), sci_n(T, -7), sci_n(D, -7), sci_n(G, -7));
         chem_feasible(G);
-        sci_ans(S_DELTA "G", G, "kJ mol" S_1, sum_sf(G, 2));
+        char const *dot = strchr(sci_typed('T'), '.');
+        /* (with one value for the reaction: to the last place that it and T x S both have, as Gibbs Free Energy does) */
+        int e = lead_of(T * D / 1000) - (int)fmin(lead_of(T) + (dot ? (int)strlen(dot + 1) : 0), sum_sf(D, 3));
+        sci_ans(S_DELTA "G", G, "kJ mol" S_1, none ? sf_2to7(lead_of(G) - (int)fmax(place_of('H'), e)) : sum_sf(G, 2));
     }
     if(!none) sci_ans(S_DELTA "H", H, "kJ mol" S_1, sum_sf(H, 2));
     sci_ans(SYS_, D, "J K" S_1 " mol" S_1, sum_sf(D, 3));
@@ -2041,7 +2077,7 @@ static sci_field_t const grad_f[] = {
     { 'y', "Value at point 1", "y\xe5\xd1", NULL, 0 },
     { 'b', "Time at point 2", "t\xe5\xd2", SU_TIME, SF_GE0 },
     { 'z', "Value at point 2", "y\xe5\xd2", NULL, 0 },
-    { 'G', "Gradient of tangent", "gradient", NULL, 0 },
+    { 'G', "Gradient of tangent", "gradient", U_GRAD, 0 },
     { 'R', "Rate", "rate", U_GRAD, SF_GE0 },
 };
 static char const *const grad_e[] = { "G=(z-y)/(b-a)", "R=abs(G)", 0 };
@@ -2049,9 +2085,12 @@ static bool gradient(void)
 {
     if(sci_has('a') && sci_has('b') && sci_v('a') == sci_v('b')) return sci_fail("Check the values:", "The two times are the same");
     if(sci_has('R')) return sci_fail("Clear Rate ([DEL])", "It is worked out from the two points");
+    if(!sci_has('G')) sci_unit_as('G', 'R');        /* (one unit for the two) */
     if(!sci_solve_eqs()) return false;
     if(sci_opt('W') != 3 && (sci_peek('y') < 0 || sci_peek('z') < 0)) return sci_fail("Check the values:", "A concentration, volume or mass can't be negative");
-    if(!strchr(sci_unit('R'), ' ')) sci_line("Its units are the value's, per second (mol dm" S_3 " s" S_1 " for a concentration)");
+    char const *u = sci_unit('R');
+    if(!strcmp(u, "min" S_1)) sci_line("Its units are the value's, per minute (mol dm" S_3 " min" S_1 " for a concentration)");
+    else if(!strchr(u, ' ')) sci_line("Its units are the value's, per second (mol dm" S_3 " s" S_1 " for a concentration)");
     return true;
 }
 
@@ -2286,11 +2325,57 @@ static char const *pressure_of(int i)            /* "pA"; Edexcel and OCR print 
     snprintf(t[k], sizeof t[0], sci_own("p%c" FOR_TWO "p(%c)"), 'A' + i);
     return t[k];
 }
-static double eq_quot(double const *q, int const *nu, double scale, int dn)
+/* The equation's numbers may be halves, thirds or quarters (1/2 O2): nu and dn are kept as whole numbers of 1/m */
+static double eq_quot(double const *q, int const *nu, int m, double scale, int dn)
 {
     double k = 1;
-    for(int i = 0; i < 5; i++) if(nu[i]) k *= pow(q[i], nu[i]);
-    return k * pow(scale, dn);
+    for(int i = 0; i < 5; i++) if(nu[i]) k *= pow(q[i], (double)nu[i] / m);
+    return k * pow(scale, (double)dn / m);
+}
+/* n/m in its lowest terms, by these formats; the text stays for 4 calls */
+static char const *eq_text(char const *whole, char const *part, int n, int m)
+{
+    static char t[4][16];
+    static int k;
+    int g = igcd(n, m);
+    k = (k + 1) & 3;
+    snprintf(t[k], sizeof t[0], m == g ? whole : part, n / g, m / g);
+    return t[k];
+}
+/* to the power n/m: nothing for 1 */
+static char const *eq_pow(int n, int m)
+{
+    static char const *const up[] = { "", "", S2, S3, "\xe5\xc4", "\xe5\xc5", "\xe5\xc6", "\xe5\xc7", "\xe5\xc8", "\xe5\xc9" };
+    return n > 0 && n % m == 0 && n / m < 10 ? up[n / m] : eq_text(SPOW("", "%d"), SPOW("", "%d/%d"), n, m);
+}
+/* what a change is multiplied by: the numbers as they are in the equation, those of halves in their lowest terms */
+static char const *eq_ratio(int g, int h, int m)
+{
+    static char t[16];
+    int d = m == 1 ? 1 : igcd(g, h);
+    snprintf(t, sizeof t, m == 1 || h != d ? SFRAC("%d", "%d") : "%d", g / d, h / d);
+    return t;
+}
+/* the unit u ("mol dm-3") to the power n/m */
+static char const *unit_to(char const *u, int n, int m)
+{
+    static char t[64];
+    int o = 0;
+    if(n % m == 0) return sci_unit_pow(u, n / m);
+    while(*u) {
+        int q = 0, sg = 1;
+        char d[12];
+        if(o) t[o++] = ' ';
+        while(*u && *u != ' ' && (uint8_t)*u != 0xe5) t[o++] = *u++;
+        for(; (uint8_t)*u == 0xe5; u += 2) if((uint8_t)u[1] == 0xcc) sg = -1; else q = 10 * q + (uint8_t)u[1] - 0xc0;
+        while(*u == ' ') u++;
+        q = (q ? q : 1) * sg * n;
+        if(q == m) continue;
+        snprintf(d, sizeof d, "%s", eq_text("%d", "%d/%d", q, m));
+        for(char *c = d; *c; c++) { if(*c != '/') t[o++] = '\xe5'; t[o++] = (char)(*c == '/' ? '/' : *c == '-' ? 0xcc : 0xc0 + *c - '0'); }
+    }
+    t[o] = 0;
+    return t;
 }
 /* k + (num/den) x: "1-x/2" */
 static void in_x(char *t, int size, double k, int num, int den)
@@ -2311,7 +2396,7 @@ static char const *over(char *t, int size, char const *a, char const *b)
     return t;
 }
 /* the table with x in it: x the change, or what is there of one of them at equilibrium */
-static bool table_in_x(double const *s, double const *e, int const *nu, int z, char const *u, char const *top, char const *bot, bool kp)
+static bool table_in_x(double const *s, double const *e, int const *nu, int m, int z, char const *u, char const *top, char const *bot, bool kp)
 {
     static char const L[] = "ABCDE";
     int r = z - 2, num = 0;
@@ -2327,20 +2412,20 @@ static bool table_in_x(double const *s, double const *e, int const *nu, int z, c
     if(r < 0) sci_line("Each one changes by its number" S_X "x"); else sci_line("%c: from %s to x, a change of %s", L[r], sci_n(s[r], -7), ch);
     for(int i = 0; i < 5; i++) if(nu[i]) {
         double c = r < 0 ? s[i] : s[i] - s[r] * nu[i] / nu[r];
-        in_x(t, sizeof t, c, nu[i], r < 0 ? 1 : nu[r]);
+        in_x(t, sizeof t, c, nu[i], r < 0 ? m : nu[r]);
         num += nu[i];
         k += c;
-        int g = abs(nu[i]), h = r < 0 ? 1 : abs(nu[r]);
+        int g = abs(nu[i]), h = r < 0 ? m : abs(nu[r]);
         char const *sg = nu[i] < 0 ? "-" : "+";
         if(i != r && g == h) sci_line("%c: %s%s%s=%s", L[i], sci_n(s[i], -7), sg, ch, t);
         else if(i != r && h == 1) sci_line("%c: %s%s%d%s=%s", L[i], sci_n(s[i], -7), sg, g, ch, t);
-        else if(i != r) sci_line("%c: %s%s" SFRAC("%d", "%d") "%s=%s", L[i], sci_n(s[i], -7), sg, g, h, ch, t);
+        else if(i != r) sci_line("%c: %s%s%s%s=%s", L[i], sci_n(s[i], -7), sg, eq_ratio(g, h, m), ch, t);
         snprintf(nm, sizeof nm, "%c at equilibrium", L[i]);
         strcat(t, " ");
         strcat(t, u);
         sci_ans_text(nm, t);
     }
-    in_x(t, sizeof t, k, num, r < 0 ? 1 : nu[r]);
+    in_x(t, sizeof t, k, num, r < 0 ? m : nu[r]);
     if(kp) sci_line("Total=%s, mole fraction=" SFRAC("amount", "total"), t);
     char ex[180];
     sci_line("%s=%s", kp ? "Kp" : "Kc", over(ex, sizeof ex, top, bot));
@@ -2351,8 +2436,9 @@ static bool equilibrium(void)
     bool kp = sci_arg == 1, amounts = !sci_opt('X');
     static char const *const pu[] = { "kPa", "Pa", "MPa", "atm" };
     double s[5], e[5], x = NAN, K = sci_v('K');
-    int nu[5], dn = 0, ne = 0, last = -1, any = 0;
+    int nu[5], m = 1, dn = 0, ne = 0, last = -1, any = 0;
     bool none = true, startgiven = false, was[5];
+    for(int i = 0; i < 5 && m < 5; i++) { double c = sci_num(i, 0) * m; if(fabs(c - round(c)) > 1e-9) { m++; i = -1; } }
     for(int i = 0; i < 5; i++) {
         double c = sci_num(i, 0);
         s[i] = sci_num(i, 1);
@@ -2360,9 +2446,9 @@ static bool equilibrium(void)
         bool on = !isnan(c) || !isnan(s[i]) || !isnan(e[i]);
         if(on && isnan(c)) sci_check("An empty Number counts as 1");
         if(isnan(c)) c = on ? 1 : 0;
-        if(c < 0 || c != floor(c) || c > 9) return sci_fail("Check the table:", "The equation's numbers must be whole");
+        if(c < 0 || m > 4 || c > 9) return sci_fail("Check the table:", "Numbers: whole, or like 1/2 or 3/2");
         if(s[i] < 0 || e[i] < 0) return sci_fail("Check the table:", "Amounts can't be negative");
-        nu[i] = on ? (i < 2 ? -1 : 1) * (int)c : 0;
+        nu[i] = on ? (i < 2 ? -1 : 1) * (int)round(c * m) : 0;
         dn += nu[i];
         any |= on ? (i < 2 ? 1 : 2) : 0;       /* (Number 0: a solid, it is in the equation and not in K) */
         none &= !nu[i];
@@ -2379,13 +2465,11 @@ static bool equilibrium(void)
     char top[80] = "", bot[80] = "";
     for(int i = 0; i < 5; i++) if(nu[i]) {
         char *t = i < 2 ? bot : top;
-        int g = abs(nu[i]);
-        char pw[8] = "";
-        if(g > 1) snprintf(pw, sizeof pw, "\xe5%c", 0xc0 + g);
+        char const *pw = eq_pow(abs(nu[i]), m);
         if(kp) snprintf(t + strlen(t), 80 - strlen(t), sci_own("%s(%s)%s" FOR_TWO "%s%s%s"), t[0] ? S_X : "", pressure_of(i), pw);
         else snprintf(t + strlen(t), 80 - strlen(t), "[%c]%s", L[i], pw);
     }
-    if(sci_opt('Z')) return table_in_x(s, e, nu, sci_opt('Z'), u, top, bot, kp);
+    if(sci_opt('Z')) return table_in_x(s, e, nu, m, sci_opt('Z'), u, top, bot, kp);
     for(int i = 0; i < 5; i++) if(nu[i] && !isnan(s[i]) && !isnan(e[i]) && startgiven) {
         double y = (e[i] - s[i]) / nu[i];
         if(isnan(x)) { x = y; from = i; }
@@ -2400,7 +2484,7 @@ static bool equilibrium(void)
             int g = abs(nu[i]), h = abs(nu[from]);
             double d = fabs(nu[i] * x);
             if(g == h) sci_line("%c at equilibrium=%s%s%s=%s %s", L[i], sci_n(s[i], -7), nu[i] * x < 0 ? "-" : "+", sci_n(d, -7), sci_n(e[i], -7), u);
-            else sci_line("%c at equilibrium=%s%s" SFRAC("%d", "%d") S_X "%s=%s %s", L[i], sci_n(s[i], -7), nu[i] * x < 0 ? "-" : "+", g, h, sci_n(fabs(e[from] - s[from]), -7), sci_n(e[i], -7), u);
+            else sci_line("%c at equilibrium=%s%s%s" S_X "%s=%s %s", L[i], sci_n(s[i], -7), nu[i] * x < 0 ? "-" : "+", eq_ratio(g, h, m), sci_n(fabs(e[from] - s[from]), -7), sci_n(e[i], -7), u);
             if(e[i] < -1e-9) return sci_fail("Check the table:", "An amount at equilibrium would be negative");
             if(e[i] < 0) e[i] = 0;
         }
@@ -2412,7 +2496,7 @@ static bool equilibrium(void)
             filled = true;
             if(from >= 2 && isnan(sci_num(from, 1))) sci_check("%c is taken as 0 at the start", L[from]);
             if(g == h) sci_line("%c at the start=%s%s%s=%s %s", L[i], sci_n(e[i], -7), x < 0 ? "-" : "+", sci_n(d, -7), sci_n(s[i], -7), u);
-            else sci_line("%c at the start=%s%s" SFRAC("%d", "%d") S_X "%s=%s %s", L[i], sci_n(e[i], -7), x < 0 ? "-" : "+", g, h, sci_n(fabs(e[from] - s[from]), -7), sci_n(s[i], -7), u);
+            else sci_line("%c at the start=%s%s%s" S_X "%s=%s %s", L[i], sci_n(e[i], -7), x < 0 ? "-" : "+", eq_ratio(g, h, m), sci_n(fabs(e[from] - s[from]), -7), sci_n(s[i], -7), u);
             if(s[i] < -1e-9) return sci_fail("Check the table:", "An amount at the start would be negative");
             char nm[32];
             snprintf(nm, sizeof nm, "%c at the start", L[i]);
@@ -2435,27 +2519,26 @@ static bool equilibrium(void)
             if(ne > 1) return sci_fail("Not enough values", "Only one amount can be empty");
             double k = 1;
             char p1[160] = "";
-            for(int i = 0; i < 5; i++) if(nu[i] && i != last) { k *= pow(e[i] * scale, nu[i]); if(e[i] <= 0) return sci_fail("Check the table:", "Amounts must be more than 0"); }
-            double c = pow(K / k, 1.0 / nu[last]);
+            for(int i = 0; i < 5; i++) if(nu[i] && i != last) { k *= pow(e[i] * scale, (double)nu[i] / m); if(e[i] <= 0) return sci_fail("Check the table:", "Amounts must be more than 0"); }
+            double c = pow(K / k, (double)m / nu[last]);
             for(int i = 0; i < 5; i++) if(nu[i] && i != last) snprintf(p1 + strlen(p1), sizeof p1 - strlen(p1), "%s%c=%s", p1[0] ? ", " : "", L[i], sci_n(e[i] * scale, 0));
             char lt[12];
             snprintf(lt, sizeof lt, "%s", kp ? pressure_of(last) : (char[2]){ L[last], 0 });
             sci_line("%s=%s", Kn, over(ex, sizeof ex, top, bot));
             if(p1[0]) sci_line("%s (%s)", p1, cu);
             int g = abs(nu[last]);
-            double cg = pow(c, g);
-            if(g > 1) {
+            double cg = pow(c, (double)g / m);
+            if(g != m) {
                 /* its power alone first, rearranged */
                 char num[80] = "", den[80] = "";
                 bool prod = last >= 2;
                 for(int i = 0; i < 5; i++) if(nu[i] && i != last) {
                     char *t = (i < 2) == prod ? num : den;
-                    int h = abs(nu[i]);
-                    snprintf(t + strlen(t), 80 - strlen(t), "%s%s%s", t[0] ? S_X : "", sci_n(e[i] * scale, 0), h == 1 ? "" : h == 2 ? S2 : S3);
+                    snprintf(t + strlen(t), 80 - strlen(t), "%s%s%s", t[0] ? S_X : "", sci_n(e[i] * scale, 0), eq_pow(abs(nu[i]), m));
                 }
                 char *kt = prod ? num : den;
                 snprintf(kt + strlen(kt), 80 - strlen(kt), "%s%s", kt[0] ? S_X : "", sci_n(K, 0));
-                sci_line("(%s)\xe5%c=%s=%s", lt, 0xc0 + g, over(ex, sizeof ex, num, den), sci_n(cg, -6));
+                sci_line("(%s)%s=%s=%s", lt, eq_pow(g, m), over(ex, sizeof ex, num, den), sci_n(cg, -6));
             }
             sci_line("%s=%s %s", lt, sci_n(c, -7), cu);
             char nm[48];
@@ -2478,9 +2561,9 @@ static bool equilibrium(void)
         }
         double a = lo, b = hi;
         for(int it = 0; it < 200; it++) {
-            double m = (a + b) / 2, q[5];
-            for(int i = 0; i < 5; i++) q[i] = nu[i] ? s[i] + nu[i] * m : 1;
-            if(eq_quot(q, nu, scale, dn) < K) a = m; else b = m;
+            double y = (a + b) / 2, q[5];
+            for(int i = 0; i < 5; i++) q[i] = nu[i] ? s[i] + nu[i] * y : 1;
+            if(eq_quot(q, nu, m, scale, dn) < K) a = y; else b = y;
         }
         x = (a + b) / 2;
         char t2[2][120] = { "", "" };
@@ -2490,12 +2573,13 @@ static bool equilibrium(void)
             char gx[8] = "";
             if(g > 1) snprintf(gx, sizeof gx, "%d", g);
             char sx[40];
-            if(s[i] == 0) snprintf(sx, sizeof sx, "%sx", gx); else snprintf(sx, sizeof sx, "%s%s%sx", sci_n(s[i] * scale, 0), nu[i] < 0 ? "-" : "+", gx);
-            snprintf(t + strlen(t), 120 - strlen(t), g == 1 && !t[0] && s[i] == 0 ? "%s%s" : "(%s)%s", sx, g == 1 ? "" : g == 2 ? S2 : S3);
+            if(m > 1) in_x(sx, sizeof sx, s[i] * scale, nu[i], m);
+            else if(s[i] == 0) snprintf(sx, sizeof sx, "%sx", gx); else snprintf(sx, sizeof sx, "%s%s%sx", sci_n(s[i] * scale, 0), nu[i] < 0 ? "-" : "+", gx);
+            snprintf(t + strlen(t), 120 - strlen(t), g == m && !t[0] && s[i] == 0 ? "%s%s" : "(%s)%s", sx, eq_pow(g, m));
         }
         sci_line(kp ? "Let x be the change in pressure (%s)" : "Let x be the change in concentration (%s)", cu);
         sci_line("%s=%s=%s=%s", Kn, over(ex, sizeof ex, top, bot), over(ey, sizeof ey, t2[0], t2[1]), sci_n(K, 0));
-        sci_line("Solve: x=%s", sci_n(x * scale, -7));
+        sci_line("Solve: x=%s", sci_n(x * m * scale, -7));
         for(int i = 0; i < 5; i++) if(nu[i]) {
             char nm[48];
             double q = (s[i] + nu[i] * x);
@@ -2527,11 +2611,11 @@ static bool equilibrium(void)
             return true;
         }
         if(isnan(P) && dn) {                    /* P from Kp */
-            double q = eq_quot(mf, nu, 1, 0);
-            P = pow(K / q, 1.0 / dn);
+            double q = eq_quot(mf, nu, m, 1, 0);
+            P = pow(K / q, (double)m / dn);
             sci_line("Kp=%s, with p=mole fraction" S_X "P", over(ex, sizeof ex, top, bot));
-            char pw[8] = "", kt[60];
-            if(dn != 1) snprintf(pw, sizeof pw, "\4%d\2", dn);
+            char const *pw = eq_pow(dn, m);
+            char kt[60];
             snprintf(kt, sizeof kt, "%s", sci_n(q, 0));
             sci_line("Kp=%s" S_X "P%s, so P%s=" SFRAC("%s", "%s"), kt, pw, pw, sci_n(K, 0), kt);
             sci_line("P=%s %s", sci_n(P, -7), cu);
@@ -2549,7 +2633,7 @@ static bool equilibrium(void)
     else if(!kp && amounts && !hasscale) {
         if(startgiven) return true;             /* the amounts were the question */
         if(isnan(K)) return sci_fail("Not enough values", "Fill in the volume");
-        double q = eq_quot(e, nu, 1, 0), V = pow(q / K, 1.0 / dn);
+        double q = eq_quot(e, nu, m, 1, 0), V = pow(q / K, (double)m / dn);
         sci_line("Kc=%s, with [ ]=" SFRAC("moles", "V"), over(ex, sizeof ex, top, bot));
         sci_line("V=%s dm" S3, sci_n(V, -7));
         sci_ans("Volume", V, "dm" S3, 0);
@@ -2558,16 +2642,14 @@ static bool equilibrium(void)
     else if(!kp && amounts && sci_has('V')) for(int i = 0; i < 5; i++) if(nu[i])
         sci_line("[%c]=" SFRAC("%s", "%s") "=%s mol dm" S_3, L[i], sci_n(e[i], 0), sci_n(1 / scale, 0), sci_n(e[i] * scale, 0));
     if(!isnan(K)) return sci_fail("Nothing to find", "Clear the one you want ([DEL])");
-    Kq = eq_quot(e, nu, scale, dn);
+    Kq = eq_quot(e, nu, m, scale, dn);
     char t2[2][140] = { "", "" };
     for(int i = 0; i < 5; i++) if(nu[i]) {
         char *t = t2[i < 2];
-        int g = abs(nu[i]);
-        char pw[8] = "";
-        if(g > 1) snprintf(pw, sizeof pw, "\xe5%c", 0xc0 + g);
-        snprintf(t + strlen(t), 140 - strlen(t), "%s%s%s%s%s", t[0] ? S_X : "", g > 1 || strstr(sci_n(e[i] * scale, 0), S_X) ? "(" : "", sci_n(e[i] * scale, 0), g > 1 || strstr(sci_n(e[i] * scale, 0), S_X) ? ")" : "", pw);
+        bool g = abs(nu[i]) != m;               /* (it has a power) */
+        snprintf(t + strlen(t), 140 - strlen(t), "%s%s%s%s%s", t[0] ? S_X : "", g || strstr(sci_n(e[i] * scale, 0), S_X) ? "(" : "", sci_n(e[i] * scale, 0), g || strstr(sci_n(e[i] * scale, 0), S_X) ? ")" : "", eq_pow(abs(nu[i]), m));
     }
-    char const *ku = kp ? sci_unit_pow(cu, dn) : conc_pow(dn);
+    char const *ku = kp ? unit_to(cu, dn, m) : dn % m ? unit_to(dn < 0 ? sci_own("mol dm" S_3 FOR_TWO "dm" S_3 " mol") : "mol dm" S_3, dn, m) : conc_pow(dn / m);
     sci_line("%s=%s", Kn, over(ex, sizeof ex, top, bot));
     sci_line("  =%s=%s %s", over(ey, sizeof ey, t2[0], t2[1]), sci_n(Kq, -7), ku);
     if(!kp && dn == 0 && amounts && !sci_has('V')) sci_line("(the volume cancels)");
