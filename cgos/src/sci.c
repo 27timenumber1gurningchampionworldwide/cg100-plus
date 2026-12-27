@@ -603,18 +603,12 @@ static void tree(int n, bool num, int prec)
     if(p->op == 's') {
         int i = field_of(p->s);
         char t[64];
-        if(!num) {
-            char const *w = sh_of(i, t, sizeof t);
-            bool wrap = prec > 3 && strchr(w, '/');         /* (r1/r2)^2 */
-            if(wrap) tx("(");
-            tx(w);
-            if(wrap) tx(")");
-            return;
-        }
-        val_text(i, t, sizeof t);
-        bool wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X));
+        char const *w = t;
+        bool wrap;
+        if(num) { val_text(i, t, sizeof t); wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X)); }
+        else { w = sh_of(i, t, sizeof t); wrap = prec > 3 && strchr(w, '/'); }      /* (r1/r2)^2 */
         if(wrap) tx("(");
-        tx(t);
+        tx(w);
         if(wrap) tx(")");
         return;
     }
@@ -1541,7 +1535,7 @@ static void unstack(char const *s, char *d, char const *end)
             else if(w < 4) *d++ = ')';
             if(w && !(w & 2)) { *d++ = '\xb9'; what[++n] = num ? 7 : 3; if(!num) *d++ = '('; }
         }
-        else { *d++ = *s; if((uint8_t)*s >= 0xe5 && s[1]) *d++ = *++s; }
+        else *d++ = *s;
     }
     *d = 0;
 }
@@ -1559,8 +1553,8 @@ static void lines_to_rows(int from, int to)
             char t[400];
             unstack(ln_t[i], t, t + sizeof t);
             m2_free(e);
-            if(!(e = rex[nrex - 1] = coded(t))) { nrex--; n = 0; break; }
-            n = wv_wrap(e, L, 0, 8, FR_W - 20);
+            e = rex[nrex - 1] = coded(t);
+            n = e ? wv_wrap(e, L, 0, 8, FR_W - 20) : 0;
             break;
         }
         for(int j = 0; j < n && nrr < 240; j++) { rr[nrr].a = -1; rr[nrr].h = (uint8_t)wv_line_h(&L[j]); rr[nrr++].w = L[j]; }
