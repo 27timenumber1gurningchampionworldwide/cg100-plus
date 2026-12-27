@@ -50,6 +50,13 @@ Income tax :: paid only on what is above the tax-free amount
 
 > Salary £23 000, first £12 000 free, 20% on the rest: 20% of £11 000 = **£2200**.
 
+## Costs, faults and profit
+find: scrapped, faulty, minimum price to make a profit, selling price for 70% profit
+> 200 mugs cost £3 each to make, 10% break. Price for 50% profit?
+1. Cost: 200 × 3 = £600. Wanted: 600 × 1.5 = £900
+2. Only 180 are sold: 900 ÷ 180 = **£5**
+Fewer break: the price could be lower.
+
 ## Go on
 [Income Tax](form:Income Tax)
 [Percentages](note:R9)
