@@ -19798,7 +19798,6 @@ change in y for each 1 of x	variazione di y per ogni 1 di x
 changed	cambiato
 changed (%s)	cambiato (%s)
 changes state	cambia stato
-changes temperature	cambia temperatura
 channels	canali
 charge	carica
 charges it in time	lo carica in un tempo
@@ -22351,6 +22350,7 @@ w: a third vector, for u.(v×w),\nvolumes and u×(v×w)	w: un terzo vettore, per
 w: the question's other number\n(empty: none)	w: l'altro numero del quesito\n(vuoto: nessuno)
 w=0: the only root is 0	w=0: l'unica radice è 0
 waiting time	tempo di attesa
+warms or cools	scalda o raffredda
 water	acqua
 water formed	acqua formata
 wavelength	lunghezza d'onda

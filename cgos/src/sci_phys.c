@@ -1416,7 +1416,7 @@ static char const *const pend_e[] = { "T=t/n", "f=1/T", "X0:T=2*pi*sqrt(l/g)", "
 //--- Thermal physics (3.6.2) ----------------------------------------------------------------------------
 
 static sci_field_t const heat_f[] = {
-    { 'X', "It", NULL, NULL, 0, .opts = "changes temperature|changes state|does both" },
+    { 'X', "It", NULL, NULL, 0, .opts = "warms or cools|changes state|does both" },
     { 'm', "Mass", "m", SU_KG, SF_POS }, { 'c', "Specific heat capacity", "c", U_SH, SF_POS, .lo = 50, .hi = 2e4f, .when = 'X', .on = 5 },
     { 'a', "Temperature at start", th_ s1_, U_TC, .when = 'X', .on = 5 }, { 'b', "Temperature at end", th_ s2_, U_TC, .when = 'X', .on = 5 }, { 'D', "or change of it", D_ th_, U_DT, SF_POS | SF_STEP, .when = 'X', .on = 5 },
     { 'L', "Specific latent heat", "l", U_LH, SF_POS, .lo = 1e3f, .hi = 1e8f, .when = 'X', .on = 6 }, { 'Q', "Energy", "Q", U_J, SF_POS },
