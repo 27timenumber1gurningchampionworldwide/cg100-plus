@@ -3838,7 +3838,7 @@ static bool check_kind(expr_t const *e, uint32_t *letters, bool *rel)
     }
     return true;
 }
-static bool check_lines(void)
+static bool check_lines_in(void)
 {
     bool const lit = sel >= 0 || edit >= 0;
     int const i = menu_entry();
@@ -3850,6 +3850,16 @@ static bool check_lines(void)
     bool const one = l2 && check_kind(l2, &b, &q), two = l1 && check_kind(l1, &a, &p);
     if(one && two && p == q && (a & b)) return xq_check(l1, l2);
     return xq_check(one && b ? l2 : NULL, NULL);
+}
+/* V210LAND: the CAS app works in radians whatever the setting is: so does the page over its lines (sin(x+π) and -sin(x) did not follow in
+   degrees). Another unit chosen there stays */
+static bool check_lines(void)
+{
+    int const was = ev_angle;
+    if(cas_on) ev_angle = ANGLE_RAD;
+    bool const home = check_lines_in();
+    if(cas_on && was != ANGLE_RAD && ev_angle == ANGLE_RAD) { ev_angle = was; calc_save_settings(); }   /* (SETTINGS there keeps what it finds) */
+    return home;
 }
 
 bool gt_draw_these(expr_t *const *e, int n, int type, int rel, double const *shape);     /* gt_func.c */
