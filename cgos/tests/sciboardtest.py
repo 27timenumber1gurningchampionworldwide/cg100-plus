@@ -66,7 +66,7 @@ for b in BOARDS:
 PLAY = [
     ('AQA', 'Trial Gas', 'Amount=2', {'Volume': '48 dm3', 'g': '10.0', 'Ar of chlorine': '35.5'}, ["AQA's check", "Words: nobody, , AQA's hen", "Everybody's line", 'V=nxmolar']),
     ('Edexcel', 'Trial Gas', 'Amount=2', {'Volume': '49.00 dm3', 'g': '10.0', "Edexcel's chlorine": '36.0'}, ["Words: nobody, Edexcel's dog, a duck", 'The line of two', 'V=nxmolar']),
-    ('OCR', 'Trial Gas', 'Amount=2.0', {'Volume': '48.0 dm3', "OCR's g": '9.81', 'Ar of chlorine': '36.0', 'Ar of copper': '64.0'}, ["Words: OCR's cat, , a cow", "OCR's line: 2.00", 'The line of two', 'The other method', 'V=molar volumexn']),
+    ('OCR', 'Trial Gas', 'Amount=2.0', {'Volume': '48 dm3', "OCR's g": '9.81', 'Ar of chlorine': '36.0', 'Ar of copper': '64.0'}, ["Words: OCR's cat, , a cow", "OCR's line: 2.00", 'The line of two', 'The other method', 'V=molar volumexn']),
     ('AQA', 'Trial Weight', 'Mass=2', {'Weight': '20'}, ['g used: 10']),
     ('Edexcel', 'Trial Weight', 'Mass m=2; How many=3', {'Weight': '20', 'Total weight': '60'}, ["Edexcel's g: 10"]),
     ('OCR', 'Weight of a Body, OCR', 'Mass of the body=2.00', {'Weight': '0.0196'}, ['M=2', 'W=Mxg']),
@@ -83,7 +83,7 @@ for b, n, v, want, work in PLAY:
     check('%s: %s, its working' % (b, n), all(any(w in l for l in lines) for w in work), '-> %s' % lines)
     others = {w for q, m, _, _, k in PLAY if m == n and q != b and isinstance(k, list) for w in k} - set(work)
     check('%s: %s, no other board\'s' % (b, n), not any(w in l for l in lines for w in others), '-> %s' % lines)
-same("figures: a whole number is 3 of them where the sheet's line says so", [play('Trial Gas', [('Amount', '13')], subject='Chemistry', board=b)[0].get('Volume') for b in ('AQA', 'OCR')], ['312 dm3', '312.0 dm3'])
+same("figures: a whole number is 3 of them where the sheet's line says so", [play('Trial Gas', [('Volume', '13')], subject='Chemistry', board=b)[0].get('Amount') for b in ('AQA', 'OCR')], ['0.54 mol', '0.542 mol'])
 got, lines, _, _ = play('Trial Set', [('Its power', '3'), ('How many', '2.00')], subject='Chemistry')
 check('sci_set on a row with a value of its own: the working writes the new one', got == {'Product': '2000'} and any('=2.00x1000' in l for l in lines) and not any('used' in l for l in lines), '-> %s %s' % (got, lines))
 got, lines, _, _ = play('Trial Set', [('Constant', '5'), ('How many', '2.00')], subject='Chemistry')
@@ -122,6 +122,12 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
     check('... its form starts afresh, with its own values', b[0] == 'Trial Gas' and '7' not in b and '24.5' in b, '-> %s' % b)
     b = last(gas + ['7', 'EXE'] + to(1) + ['OK', 'OK', 'DOWN', 'OK'] + to(-1) + ['OK', 'OK', 'DOWN', 'DOWN', 'OK'], **NEW)
     check('... and back at AQA', b[0] == 'Trial Gas' and '7' not in b and '24' in b, '-> %s' % b)
+    # a table of 5 rows typed at one board has 26 at the next: its memory is new
+    grid = ['OK', 'DOWN', 'OK', 'DOWN', 'OK']
+    k = play('Trial Grid', (), ten[:5], subject='Chemistry', start=path(at['AQA']['Trial Grid']) + to(1) + grid, board='Edexcel', **NEW)
+    same('a table filled in at a board with 5 rows', k[0], {'Rows': '5', 'Sum of x': '15'})
+    k = play('Trial Grid', (), ten, subject='Chemistry', start=k[3] + to(1) + grid, board='OCR', **NEW)
+    same('... then with 10 rows where it has 26', (k[0], k[2]), ({'Lines': '10', 'Sum of x': '55'}, ''))
     for w, n, there in (('zebra octopus', 'Not at AQA', 1), ('zebra quokka', 'Only AQA', 0)):
         a, b = last(word(w), **NEW), last(word(w) + ['HOME'] + to(2) + word(w), **NEW)
         hit = [any(r.startswith(n) for r in x) for x in (a, b)]
@@ -136,4 +142,10 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
         check('... BACK, and the subject is the new board\'s', "OCR's Topic" in c, '-> %s' % c)
         d = {len(x) and x[0] for x in ex.map(lambda i: last(k + ['BACK'] * i, **NEW), range(1, 8))}
         check('... nothing of the old one on the way', not d & {'Trial Gas', 'First T.'} and not any(str(x).startswith('exit') for x in d), '-> %s' % d)
+
+# TOOLS after BACK from another form that the search opened: it is the first form's again (Photons is in Practise, Moments isn't)
+own = path(load()[('Physics', 'Photons')])
+a, b = last(own + ['TOOLS']), last(own + ['TOOLS', 'UP', 'OK'] + word('moments')[1:] + ['OK'])
+c = last(own + ['TOOLS', 'UP', 'OK'] + word('moments')[1:] + ['OK', 'BACK', 'BACK', 'TOOLS'])
+check('TOOLS after another form', 'Practise' in a and b[0] == 'Moments' and c == a, '-> %s / %s / %s' % (a, b[:3], c))
 print('passed %d of %d' % (passed, total))

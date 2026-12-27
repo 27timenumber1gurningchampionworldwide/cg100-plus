@@ -1000,7 +1000,7 @@ static int out_sf(int u)
     double v = fabs(in_unit(u));
     for(int i = 0; i < F->nf; i++) if((gdep[u] >> i & 1) && fsf[i]) n = min_i(n, fsf[i]);
     if(low < n) low = n;                    /* (never fewer than the data have) */
-    if(low < 2) low = 2;
+    if(low < least()) low = least();
     if(!fig[u].low || sf <= low || v == 0) return sf;
     /* longer by a count (9 of 1.23 is 11.07), but not by 0s: 6 of 0.0250 is 0.150, as the data */
     for(double x = round(v * pow(10, sf - lead(v))); sf > low && fmod(x, 10) == 0; sf--) x /= 10;
