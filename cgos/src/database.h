@@ -10,6 +10,7 @@ void db_panel(int id, int x, int y);    /* V103THEME: a dialog's picture, a popu
 void db_over(int id, int x, int y);     /* V200DIM: a picture over it, inside the panel's round corners */
 void db_blit_rect(int id, int x, int y, int sx, int sy, int w, int h);
 void db_status(char const *text);
+void db_status_more(char const *title, char const *more);     /* not translated; more (a page's number) stays when the title is cut */
 /* V110LEARN (dbconst.c): the title in blue under the status bar, a 24 px row's lit bar, the row's chevron */
 void db_title(char const *t);
 void db_lit_bar(int y);

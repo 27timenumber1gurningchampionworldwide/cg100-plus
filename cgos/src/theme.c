@@ -2513,6 +2513,7 @@ uint16_t theme_grid_colour(void)
 
 #include "offfx.h"
 #include "caret.h"
+#include "slide.h"
 #include "cable.h"
 void __real_dupdate(void);
 void __real_cg_update_rect(int x0, int y0, int x1, int y1);
@@ -2726,6 +2727,7 @@ static void frame_out(void)
     caret_restore();
     if(st_on) return;
     if(show_on) { show_out(); return; }         /* V210SHOW: with a lesson's bar (rows_out and rect_out too) */
+    slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1);  /* V210GLIDE */
     batt_frame();               /* BAT2: the battery icon of the level last read */
     if(!theme_cur || get_fbuf()) {
         uint16_t const *f = theme_cur ? fbuf : gint_vram;
@@ -2788,7 +2790,8 @@ static void rows_out(int y0, int y1, int x0, int x1)
 {
     if(st_on) return;           /* V200SELFTEST: the panel has the self-test's own page (frame_out and rect_out too) */
     if(show_on) { show_out(); return; }
-    if((theme_cur && !get_fbuf()) || start_due || !anim_rows_ok() || caret_away()) { frame_out(); return; }
+    if((theme_cur && !get_fbuf()) || start_due || !anim_rows_ok() || caret_away() || slide_out()) { frame_out(); return; }
+    slide_sent(x0, y0, x1, y1);
     uint16_t *f = theme_cur ? fbuf : gint_vram;
     if(theme_cur) { dma_transfer_wait(0); theme_present_in(fbuf, y0, y1, x0, x1); }
     caret_frame_part(f, y0, y1, x0, x1);        /* V200CARET: a search's line is typed in its rows */
@@ -2832,6 +2835,7 @@ static void rect_out(int x0, int y0, int x1, int y1)
     if(st_on) return;
     if(show_on) { show_out(); return; }
     batt_frame();               /* BAT2: as dupdate (a status bar sent on its own) */
+    slide_sent(x0, y0, x1, y1);
     if(!theme_cur) {
         if(!off_panel_take()) return;
         __real_cg_update_rect(x0, y0, x1, y1);

@@ -284,6 +284,8 @@ v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
 v210findtest 835 0 17
 v210formstest 7436 0 163
+v210glideemutest 0 0 0 image
+v210glidetest 129 2 63 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
