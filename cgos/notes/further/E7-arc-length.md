@@ -1,4 +1,4 @@
-ref: aqa E7, edexcel FP2 2.2, ocr 8.06b, mei Tc8
+ref: aqa E7, edexcel FP2 2.2, ocr 8.06b, mei TC8
 boards: aqa edexcel ocr mei
 option: edexcel FP2, ocr Additional Pure, mei Y436
 group: Further Calculus

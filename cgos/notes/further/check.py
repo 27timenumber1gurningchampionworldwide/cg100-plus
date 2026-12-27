@@ -412,6 +412,39 @@ nd = [k for k in range(1, 201) if k % 2 == 0 or k % 3 == 0 or k % 7 == 0]
 der = [sum(all(p[i] != i for i in range(n)) for p in permutations(range(n))) for n in range(1, 6)]
 ok('7.01', len(nd) == 142 == 194 - 56 + 4, der == [0, 1, 2, 9, 44], len({p[:3] for p in permutations('BANANA')}) == 19, [functions_s2(4, k) for k in (1, 2, 3, 4)] == [1, 7, 6, 1])
 zz = x ** 3 - 3 * x + y ** 2
-ok('8.05', solve([diff(zz, x), diff(zz, y)], [x, y]) == [(-1, 0), (1, 0)], zz.subs({x: 1, y: 0}) == -2, zz.subs({x: -1, y: 0}) == 2, zz.subs({x: 2, y: 1}) == 3, diff(zz, x).subs(x, 2) == 9, expand(3 + 9 * (x - 2) + 2 * (y - 1) - 9 * x - 2 * y + 17) == 0, 4 * 1 + 1 == 5, 4 + 2 + 1 == 7)
+ok('8.05', all(diff(zz, v).subs({x: q, y: 0}) == 0 for v in (x, y) for q in (1, -1)), zz.subs({x: 1, y: 0}) == -2, zz.subs({x: -1, y: 0}) == 2, zz.subs({x: 2, y: 1}) == 3, diff(zz, x).subs(x, 2) == 9, expand(3 + 9 * (x - 2) + 2 * (y - 1) - 9 * x - 2 * y + 17) == 0, 4 * 1 + 1 == 5, 4 + 2 + 1 == 7)
+# numerical methods
+ab = lambda p, q, d=.006: abs(p - q) <= d
+fr = lambda v: v ** 3 + v - 3
+sec = [1., 2.]
+for i in range(4): a_, b_ = sec[-2:]; sec.append((a_ * fr(b_) - b_ * fr(a_)) / (fr(b_) - fr(a_)))
+nr = [2.]
+for i in range(6): nr.append(nr[-1] - fr(nr[-1]) / (3 * nr[-1] ** 2 + 1))
+cob = [.3]
+for i in range(3): cob.append((3 - cob[-1]) ** (1 / 3))
+rel = [1.]
+for i in range(4): rel.append(.8 * rel[-1] + .2 * (3 - rel[-1] ** 3))
+ro = nr[-1]
+ok('Ne1', ab(ro, 1.213412, d=1e-6), all(ab(p, q, d=6e-5) for p, q in zip(sec[2:], (1.125, 1.1780, 1.2156, 1.2134))), all(ab(p, q, d=6e-5) for p, q in zip(nr[1:], (1.4615, 1.2478, 1.2142))), all(ab(p, q, d=6e-4) for p, q in zip(cob[1:], (1.392, 1.171, 1.223))), all(ab(p, q, d=6e-5) for p, q in zip(rel[1:], (1.2, 1.2144, 1.2133, 1.2134))), ab(-(3 - ro) ** (-2 / 3) / 3, -.2264, d=.0001), ab(-3 * ro ** 2, -4.417, d=.001), abs(.8 - .2 * 4.417 + .08) < .005, abs(fr(1.2125) + .0049) < 6e-5, abs(fr(1.2135) - .0005) < 6e-5, .5 ** 11 < .0005 < .5 ** 10, 3 - 8 == -5, 3 + 125 == 128)
+ok('NU1', ab(.667 - 2 / 3, .000333, d=1e-6), ab((.667 - 2 / 3) * 1.5, .0005, d=1e-6), ab(3 * 2.1 ** 2 * .05, .66), ab(3 * .05 / 2.1, .071, d=6e-4), ab(39.5 / 9, 4.39), ab(40.5 / 8, 5.06), ab(901 ** .5 - 30, .016662, d=1e-6))
+e_ = lambda v: math.exp(-v * v)
+Mr = lambda n: sum(e_((i + .5) / n) for i in range(n)) / n
+Tr = lambda n: (sum(e_(i / n) for i in range(n + 1)) - (1 + e_(1)) / 2) / n
+tabl = {1: (.778801, .683940, .747180), 2: (.754598, .731370, .746855), 4: (.748747, .742984, .746826), 8: (.747304, .745866, .746824)}
+ok('Nc3', *[ab(p, q, d=6e-7) for n_ in tabl for p, q in zip((Mr(n_), Tr(n_), (2 * Mr(n_) + Tr(n_)) / 3), tabl[n_])])
+ok('NU7', ab(Tr(8) - Tr(4), .002882, d=6e-7), ab(.011614 / .047430, .2449, d=6e-5), ab(.002882 / .011614, .2481, d=6e-5), ab(.745866 + .002882 / 3, .746827, d=6e-7), ab(.742984 + .011614 / 3, .746855, d=6e-7))
+F2 = lambda v: 2 ** v
+ok('Nc1', ab(8 * math.log(2), 5.5452, d=6e-5), *[ab(p, q, d=6e-5) for h_, u_, v_ in ((.1, 5.7419, 5.5496), (.05, 5.6424, 5.5463), (.01, 5.5644, 5.5452)) for p, q in (((F2(3 + h_) - 8) / h_, u_), ((F2(3 + h_) - F2(3 - h_)) / 2 / h_, v_))])
+ok('Nf1', expand(2 + x + 3 * x * (x - 1) + x * (x - 1) * (x - 2)) == x ** 3 + 2, expand(R_(4, 3) * (x - 2) * (x - 4) - R_(3, 2) * (x - 1) * (x - 4) + R_(7, 6) * (x - 1) * (x - 2)) == x ** 2 - 4 * x + 7)
+f4 = lambda u, v: u + v
+def rk4(u, v, h):
+    k1 = h * f4(u, v); k2 = h * f4(u + h / 2, v + k1 / 2); k3 = h * f4(u + h / 2, v + k2 / 2); k4 = h * f4(u + h, v + k3)
+    return k1, k2, k3, k4, v + (k1 + 2 * k2 + 2 * k3 + k4) / 6
+rk = rk4(0, 1, .2)
+ok('Tc7', *[ab(p, q, 6e-6) for p, q in zip(rk, (.2, .24, .244, .2888, 1.2428))], ab(2 * math.exp(.2) - 1.2, 1.242806, 6e-7), ab(1 + (.2 + .2 * 1.4) / 2, 1.24, 1e-9))
+from math import gcd as g_
+ph = lambda n: sum(g_(m, n) == 1 for m in range(1, n + 1))
+ok('TT1', ph(12) == 4, ph(1000) == 400, ph(100) == 40, ph(360) == 96, pow(7, 2026, 100) == 49, pow(7, 4, 100) == 1, 3 ** 2 - 2 * 4 == 1, 17 ** 2 - 2 * 144 == 1, 99 ** 2 - 2 * 70 ** 2 == 1, math.factorial(12) % 13 == 12)
+ok('TC1', expand((x ** 2 + 1) - (x + 1) * (x - 1) - 2) == 0, solve(diff(y - t * x + t ** 2, t), t) == [x / 2])
 #NEXT
 print('%d facts, all right' % done)

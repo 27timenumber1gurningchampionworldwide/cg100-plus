@@ -1,7 +1,7 @@
-ref: edexcel FP2 5.4, ocr 8.02l
-boards: edexcel ocr
-group: Number Theory
-option: edexcel FP2, ocr Additional Pure
+ref: edexcel FP2 5.4, ocr 8.02l, mei TT5
+boards: edexcel ocr mei
+group: Number Theory, mei Pure with Technology: Number Theory
+option: edexcel FP2, ocr Additional Pure, mei Y436
 find: Fermat's little theorem a^(p-1) = 1 mod p order of a modulo p pseudoprime least positive residue ocr 8.02m 8.02n 8.02o fermats
 find: use Fermat's little theorem to find the remainder, find the order of 2 modulo 7
 

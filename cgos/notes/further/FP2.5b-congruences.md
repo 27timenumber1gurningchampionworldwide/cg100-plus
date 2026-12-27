@@ -1,7 +1,7 @@
-ref: edexcel FP2 5.3, ocr 8.02e
-boards: edexcel ocr
-group: Number Theory
-option: edexcel FP2, ocr Additional Pure
+ref: edexcel FP2 5.3, ocr 8.02e, mei TT4
+boards: edexcel ocr mei
+group: Number Theory, mei Pure with Technology: Number Theory
+option: edexcel FP2, ocr Additional Pure, mei Y436
 find: congruence congruent modulo n modular arithmetic residue remainder linear congruence ax = b (mod n) multiplicative inverse edexcel FP2 5.6 ocr 8.02f 8.02g 8.02h simultaneous quadratic residue
 find: solve the congruence equation, find the least positive residue, explain why the congruence has no solutions, find the multiplicative inverse of a modulo n
 
