@@ -612,6 +612,7 @@
 %s is the independent (control) variable, on the horizontal axis; %s is a random variable.	%s é a variável independente (de controlo), no eixo horizontal; %s é uma variável aleatória.
 %s is the middle value (of a wheel: the height of its centre). If that is not constant, put a function of %s in place of %s	%s é o valor médio (de uma roda: a altura do centro). Se não for constante, ponha uma função de %s em vez de %s
 %s is the value of y when x=%d: %s	%s é o valor de y quando x=%d: %s
+%s isn't small beside %s: solved exactly	%s não é pequeno face a %s: resolvido exatamente
 %s later	%s depois
 %s later, in its float	%s mais tarde, na sua folga
 %s later: a delay	%s mais tarde: um atraso
@@ -2116,6 +2117,7 @@ A coefficient must be real	Um coeficiente tem de ser real
 A column adds up to 0	Uma coluna soma 0
 A column number is a whole number	Um número de coluna é um inteiro
 A column with one 1 and 0s: its variable has that row's value. The others are 0	Uma coluna com um 1 e zeros: a variável tem o valor dessa linha. As outras são 0
+A concentration, volume or mass can't be negative	Uma concentração, um volume ou uma massa não pode ser negativo
 A connected graph with %d vertices has %d edges or more: it isn't connected	Um grafo conexo com %d vértices tem %d arestas ou mais: não é conexo
 A connected planar graph can have these	Um grafo planar conexo pode ter estes
 A constant is all but 0: check\nFrom and the points	Uma constante é quase 0: verifique\nDe e os pontos
@@ -2985,6 +2987,7 @@ All sides equal: equilateral	Todos os lados iguais: equilátero
 All terms positive	Todos os termos positivos
 All the C goes into CO₂, all the H into H₂O (2 in each)	Todo o C passa a CO₂, todo o H a H₂O (2 em cada)
 All the bars' areas: %s	Área de todas as barras: %s
+All the charges in balance: [H⁺]=%s	Balanço de todas as cargas: [H⁺]=%s
 All the energy used (100 %)	Usa-se toda a energia (100 %)
 All the groups	Todos os grupos
 All the loops	Todos os laços
@@ -3113,6 +3116,7 @@ Amplitude and period	Amplitude e período
 An L-shape is two rectangles that add up to the area	Uma figura em L são dois retângulos cujas áreas se somam
 An abelian group	Um grupo abeliano
 An abundance would be negative	Uma abundância seria negativa
+An acid's solution is under pH 7 at 25 °C	A solução de um ácido tem pH inferior a 7 a 25 °C
 An amount at equilibrium would be negative	Uma quantidade no equilíbrio seria negativa
 An amount at the start would be negative	Uma quantidade no início seria negativa
 An amount would be 0 or less	Uma quantidade seria 0 ou menos
@@ -4657,6 +4661,7 @@ Check the letters	Verifique as letras
 Check the mean and the table	Verifique a média e a tabela
 Check the number	Verifique o número
 Check the numbers	Verifique os números
+Check the pH	Verifique o pH
 Check the parts	Verifique as partes
 Check the points	Verifique os pontos
 Check the points, or choose any number	Verifique os pontos, ou escolha qualquer número
@@ -5893,6 +5898,7 @@ ENDFOR is missing	Falta ENDFOR
 ENDIF is missing	Falta ENDIF
 ENDWHILE is missing	Falta ENDWHILE
 Ea would be negative: k must rise with T	Ea seria negativa: k tem de subir com T
+Ea: %s or %s kJ mol⁻¹?	Ea: %s ou %s kJ mol⁻¹?
 Each	Cada um
 Each 1 in B adds A shifted left by its place	Cada 1 de B soma A deslocado à esquerda pela sua posição
 Each 4 bits is one digit: %s	Cada 4 bits são um dígito: %s
@@ -6972,6 +6978,7 @@ Fill in the velocity at the start	Preencha a velocidade no início
 Fill in the velocity before,\nor the height it falls	Preencha a velocidade antes,\nou a altura de que cai
 Fill in the velocity, or the end position and the time	Preencha a velocidade, ou a posição final e o tempo
 Fill in the volume	Preencha o volume
+Fill in the volumes too: [H⁺] isn't small here	Preencha também os volumes: [H⁺] não é pequeno aqui
 Fill in the x values in order	Preencha os valores de x por ordem
 Fill in this row first	Preencha primeiro esta linha
 Fill in three (or the total and two)	Preencha três (ou o total e dois)
@@ -8478,6 +8485,7 @@ If it is fair the probability is ①1②%s②=%s	Se for equilibrado, a probabili
 If it is friction: F = μR	Se é atrito: F = μR
 If it is given: 3.1+0.7x	Se for dada: 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Se não é (ou não se sabe), não se poderia achar o intervalo: a amostra é pequena demais para o teorema do limite central
+If it is very dilute, fill in the volumes too	Se estiver muito diluída, preencha também os volumes
 If it runs at a constant speed: %s÷%s=%s m/s	Se corre a velocidade constante: %s÷%s=%s m/s
 If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Se nenhum fator fosse 0, o produto também não seria. Por isso trata-se cada fator à parte
 If not equal: not independent	Se não for igual: não independentes
@@ -9722,6 +9730,7 @@ Less than 7 cm from P\tinside that circle	A menos de 7 cm de P\tdentro desse cí
 Less than a right angle: the greater arc	Menos do que um reto: o arco maior
 Less than half the gap: from the middle, it gets through	Menos de metade do espaço: do meio, passa
 Less than the critical angle, sin⁻¹(①n₂②n₁②)=%s°: it is refracted	Menor do que o ângulo crítico, sin⁻¹(①n₂②n₁②)=%s°: é refratado
+Less the water's own H⁺: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s	Menos os H⁺ da água: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s
 Let	Seja
 Let %s (whole numbers p%s)	Seja %s (inteiros p%s)
 Let %s = ⑥0 and %s = ⑥1, n an integer	Seja %s = ⑥0 e %s = ⑥1, n um inteiro
@@ -16048,6 +16057,7 @@ The largest value	O valor máximo
 The last digit is %d every time, so it always ends in %d	O último dígito é sempre %d, logo termina sempre em %d
 The last digit of the answer comes only from the last digit put in	O último dígito do resultado só depende do último dígito posto
 The last digit: 10; the last\ntwo digits: 100	O último algarismo: 10; os dois\núltimos: 100
+The last element known is number 118	O último elemento conhecido é o número 118
 The last one is	A última é
 The last remainder that is not 0 (here %s itself) is the highest common factor	O último resto que não é 0 (aqui o próprio %s) é o máximo divisor comum
 The last remainder that is not 0: %s	O último resto que não é 0: %s
@@ -16525,6 +16535,7 @@ The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	A regra: (MN)\xe5\xca = N\xe5\xcaM\x
 The rules don't fix this	As regras não fixam isto
 The rules don't fix this formula	As regras não fixam esta fórmula
 The salary is below the tax-free part	O salário é menor do que a parte isenta
+The salt's own OH⁻ counts too: solved exactly	Os OH⁻ do sal também contam: resolvido exatamente
 The salt: fill in its concentration and volume	O sal: preencha a concentração e o volume
 The salt: fill in its mass and Mr	O sal: preencha a massa e Mr
 The same	A mesma
@@ -16773,6 +16784,7 @@ The top stays finite and the bottom grows: the limit is 0	O numerador fica finit
 The top's zeros can't be\nfound exactly	Os zeros do numerador não se\npodem achar exatamente
 The total	O total
 The total and 2 parts or more	O total e 2 partes ou mais
+The total can't be less than the volume before	O total não pode ser menor do que o volume de antes
 The total is less than one part	O total é menor do que uma parte
 The total is not 1	O total não é 1
 The total is the charge, %d	O total é a carga, %d
@@ -17344,6 +17356,7 @@ Titration	Titulação
 Titration Curve	Curva de titulação
 Titration Curve (list)	Curva de titulação
 Titre	Volume gasto
+Titre %d: %s-%s=%s, not %s	Ensaio %d: %s-%s=%s, não %s
 Titre %d=%s-%s=%s cm³	Ensaio %d=%s-%s=%s cm³
 To	Até
 To %s s.f.: %s becomes %s	Com %s s.f.: %s passa a %s
@@ -17429,6 +17442,7 @@ Too big to draw before %s=%s	Demasiado grande antes de %s=%s
 Too big, or dividing by 0	Demasiado grande, ou divisão por 0
 Too close to Background: adjusted	Muito próximo do Fundo: ajustado
 Too close to call	Perto demais para decidir
+Too dilute for Ka×[HA]/[A⁻]	Demasiado diluída para Ka×[HA]/[A⁻]
 Too dilute for this	Demasiado diluída para isto
 Too far	Demasiado longe
 Too fast for this	Demasiado rápido para isto
@@ -19176,6 +19190,7 @@ Zoom out	Reduzir
 [HOME]\tEvery app	[HOME]\tTodas as aplicações
 [H⁺] is more than the acid there is	[H⁺] é mais do que o ácido que há
 [H⁺] of another	[H⁺] de outra
+[H⁺] or OH⁻ isn't small beside [HA] and [A⁻]	[H⁺] ou OH⁻ não é pequeno face a [HA] e [A⁻]
 [J]=[N]×[m] asks if both sides have the same units. = is SHIFT (	[J]=[N]×[m] pergunta se os dois lados têm as mesmas unidades. = é SHIFT (
 [OK]: %s Again	[OK]: %s de novo
 [OK]: Add files	[OK]: Adicionar ficheiros
@@ -20568,6 +20583,7 @@ j part: ⑥0 = 0	parte j: ⑥0 = 0
 k (one part)	k (uma parte)
 k = %1/%2 = %3, so use %4	k = %1/%2 = %3, logo use %4
 k = %s (Normal, %s%)	k = %s (normal, %s%)
+k and A have the same unit: change one of them	k e A têm a mesma unidade: mude uma das duas
 k at temperature 1	k à temperatura 1
 k at temperature 2	k à temperatura 2
 k ln a = ln a^k, then ln a + ln b = ln ab	k ln a = ln a^k, depois ln a + ln b = ln ab

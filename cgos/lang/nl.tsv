@@ -603,6 +603,7 @@
 %s is the independent (control) variable, on the horizontal axis; %s is a random variable.	%s is de onafhankelijke variabele, op de horizontale as; %s is een stochast.
 %s is the middle value (of a wheel: the height of its centre). If that is not constant, put a function of %s in place of %s	%s is de middelste waarde (van een rad: de hoogte van het midden). Is die niet constant, zet dan een functie van %s in plaats van %s
 %s is the value of y when x=%d: %s	%s is de waarde van y als x=%d: %s
+%s isn't small beside %s: solved exactly	%s is niet klein naast %s: exact opgelost
 %s later, in its float	%s later, binnen de speling
 %s later: a delay	%s later: een vertraging
 %s left=%s-%s=%s %s	%s over=%s-%s=%s %s
@@ -2090,6 +2091,7 @@ A coefficient must be real	Een coëfficiënt moet reëel zijn
 A column adds up to 0	Een kolom is samen 0
 A column number is a whole number	Een kolomnummer is een geheel getal
 A column with one 1 and 0s: its variable has that row's value. The others are 0	Een kolom met één 1 en nullen: de variabele heeft de waarde van die rij. De andere zijn 0
+A concentration, volume or mass can't be negative	Een concentratie, volume of massa kan niet negatief zijn
 A connected graph with %d vertices has %d edges or more: it isn't connected	Een samenhangende graaf met %d knopen heeft %d kanten of meer: hij is niet samenhangend
 A connected planar graph can have these	Een samenhangende planaire graaf kan deze hebben
 A constant is all but 0: check\nFrom and the points	Een constante is bijna 0: controleer\nUit en de punten
@@ -2953,6 +2955,7 @@ All sides equal: equilateral	Alle zijden gelijk: gelijkzijdig
 All terms positive	Alle termen positief
 All the C goes into CO₂, all the H into H₂O (2 in each)	Alle C gaat naar CO₂, alle H naar H₂O (2 per stuk)
 All the bars' areas: %s	Oppervlakte van alle staven: %s
+All the charges in balance: [H⁺]=%s	Balans van alle ladingen: [H⁺]=%s
 All the energy used (100 %)	Alle energie gebruikt (100 %)
 All the groups	Alle groepen
 All the loops	Alle lussen
@@ -3080,6 +3083,7 @@ Amplitude and period	Amplitude en periode
 An L-shape is two rectangles that add up to the area	Een L-vorm is twee rechthoeken die samen de oppervlakte geven
 An abelian group	Een abelse groep
 An abundance would be negative	Een voorkomen zou negatief zijn
+An acid's solution is under pH 7 at 25 °C	De oplossing van een zuur heeft een pH onder 7 bij 25 °C
 An amount at equilibrium would be negative	Een hoeveelheid bij evenwicht zou negatief zijn
 An amount at the start would be negative	Een hoeveelheid aan het begin zou negatief zijn
 An amount would be 0 or less	Een hoeveelheid zou 0 of minder zijn
@@ -4616,6 +4620,7 @@ Check the letters	Controleer de letters
 Check the mean and the table	Controleer het gemiddelde en de tabel
 Check the number	Controleer het getal
 Check the numbers	Controleer de getallen
+Check the pH	Controleer de pH
 Check the parts	Controleer de delen
 Check the points	Controleer de punten
 Check the points, or choose any number	Controleer de punten, of kies elk getal
@@ -5839,6 +5844,7 @@ ENDFOR is missing	ENDFOR ontbreekt
 ENDIF is missing	ENDIF ontbreekt
 ENDWHILE is missing	ENDWHILE ontbreekt
 Ea would be negative: k must rise with T	Ea zou negatief zijn: k moet stijgen met T
+Ea: %s or %s kJ mol⁻¹?	Ea: %s of %s kJ mol⁻¹?
 Each	Elk
 Each 1 in B adds A shifted left by its place	Elke 1 in B telt A op, naar links geschoven over zijn plaats
 Each 4 bits is one digit: %s	Elke 4 bits is één cijfer: %s
@@ -6907,6 +6913,7 @@ Fill in the velocity at the start	Vul de beginsnelheid in
 Fill in the velocity before,\nor the height it falls	Vul de snelheid ervoor in,\nof de valhoogte
 Fill in the velocity, or the end position and the time	Vul de snelheid in, of de eindpositie en de tijd
 Fill in the volume	Vul het volume in
+Fill in the volumes too: [H⁺] isn't small here	Vul ook de volumes in: [H⁺] is hier niet klein
 Fill in the x values in order	Vul de x-waarden op volgorde in
 Fill in this row first	Vul eerst deze rij in
 Fill in three (or the total and two)	Vul er drie in (of het totaal en twee)
@@ -8413,6 +8420,7 @@ If it is fair the probability is ①1②%s②=%s	Als het eerlijk is, is de kans 
 If it is friction: F = μR	Als het wrijving is: F = μR
 If it is given: 3.1+0.7x	Als die gegeven is: 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Zo niet (of als we het niet weten), dan is het interval niet te vinden: de steekproef is te klein voor de centrale limietstelling
+If it is very dilute, fill in the volumes too	Vul bij een sterke verdunning ook de volumes in
 If it runs at a constant speed: %s÷%s=%s m/s	Bij een constante snelheid: %s÷%s=%s m/s
 If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Als geen factor 0 was, kon het product ook niet 0 zijn. Dus elke factor wordt apart bekeken
 If not equal: not independent	Niet gelijk: niet onafhankelijk
@@ -9652,6 +9660,7 @@ Less than 7 cm from P\tinside that circle	Minder dan 7 cm van P\tbinnen die cirk
 Less than a right angle: the greater arc	Kleiner dan een rechte hoek: de grote boog
 Less than half the gap: from the middle, it gets through	Minder dan de halve afstand: vanuit het midden komt het erdoor
 Less than the critical angle, sin⁻¹(①n₂②n₁②)=%s°: it is refracted	Kleiner dan de grenshoek, sin⁻¹(①n₂②n₁②)=%s°: hij wordt gebroken
+Less the water's own H⁺: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s	Min de H⁺ van het water: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s
 Let	Stel
 Let %s (whole numbers p%s)	Stel %s (gehele getallen p%s)
 Let %s = ⑥0 and %s = ⑥1, n an integer	Stel %s = ⑥0 en %s = ⑥1, n een geheel getal
@@ -15933,6 +15942,7 @@ The largest value	De grootste waarde
 The last digit is %d every time, so it always ends in %d	Het laatste cijfer is elke keer %d, dus het eindigt altijd op %d
 The last digit of the answer comes only from the last digit put in	Het laatste cijfer van het antwoord hangt alleen af van het ingevulde laatste cijfer
 The last digit: 10; the last\ntwo digits: 100	Het laatste cijfer: 10; de laatste\ntwee: 100
+The last element known is number 118	Het laatste bekende element is nummer 118
 The last one is	De laatste is
 The last remainder that is not 0 (here %s itself) is the highest common factor	De laatste rest die niet 0 is (hier %s zelf) is de grootste gemene deler
 The last remainder that is not 0: %s	De laatste rest die niet 0 is: %s
@@ -16410,6 +16420,7 @@ The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	De regel: (MN)\xe5\xca = N\xe5\xcaM\
 The rules don't fix this	De regels leggen dit niet vast
 The rules don't fix this formula	De regels leggen deze formule niet vast
 The salary is below the tax-free part	Het salaris is onder het belastingvrije deel
+The salt's own OH⁻ counts too: solved exactly	De OH⁻ van het zout telt ook mee: exact opgelost
 The salt: fill in its concentration and volume	Het zout: vul concentratie en volume in
 The salt: fill in its mass and Mr	Het zout: vul massa en Mr in
 The same	Dezelfde
@@ -16658,6 +16669,7 @@ The top stays finite and the bottom grows: the limit is 0	De teller blijft eindi
 The top's zeros can't be\nfound exactly	De nulpunten van de teller zijn\nniet exact te vinden
 The total	Het totaal
 The total and 2 parts or more	Het totaal en 2 of meer delen
+The total can't be less than the volume before	Het totaal kan niet minder zijn dan het volume ervoor
 The total is less than one part	Het totaal is minder dan één deel
 The total is not 1	Het totaal is niet 1
 The total is the charge, %d	Het totaal is de lading, %d
@@ -17226,6 +17238,7 @@ Titration	Titratie
 Titration Curve	Titratiecurve
 Titration Curve (list)	Titratiecurve
 Titre	Titratievolume
+Titre %d: %s-%s=%s, not %s	Titratie %d: %s-%s=%s, niet %s
 Titre %d=%s-%s=%s cm³	Titratie %d=%s-%s=%s cm³
 To	Tot
 To %s s.f.: %s becomes %s	Op %s s.f.: %s wordt %s
@@ -17311,6 +17324,7 @@ Too big to draw before %s=%s	Te groot om te tekenen voor %s=%s
 Too big, or dividing by 0	Te groot, of delen door 0
 Too close to Background: adjusted	Te dicht bij Achtergrond: aangepast
 Too close to call	Te dichtbij om te beslissen
+Too dilute for Ka×[HA]/[A⁻]	Te verdund voor Ka×[HA]/[A⁻]
 Too dilute for this	Te verdund hiervoor
 Too far	Te ver
 Too fast for this	Te snel hiervoor
@@ -19052,6 +19066,7 @@ Zoom out	Uitzoomen
 [HOME]\tEvery app	[HOME]\tAlle apps
 [H⁺] is more than the acid there is	[H⁺] is meer dan er zuur is
 [H⁺] of another	[H⁺] van een andere
+[H⁺] or OH⁻ isn't small beside [HA] and [A⁻]	[H⁺] of OH⁻ is niet klein naast [HA] en [A⁻]
 [J]=[N]×[m] asks if both sides have the same units. = is SHIFT (	[J]=[N]×[m] vraagt of beide kanten dezelfde eenheden hebben. = is SHIFT (
 [OK]: %s Again	[OK]: nog eens %s
 [OK]: Add files	[OK]: Bestanden toevoegen
@@ -20429,6 +20444,7 @@ j part: ⑥0 = 0	j-deel: ⑥0 = 0
 k (one part)	k (één deel)
 k = %1/%2 = %3, so use %4	k = %1/%2 = %3, dus neem %4
 k = %s (Normal, %s%)	k = %s (normaal, %s%)
+k and A have the same unit: change one of them	k en A hebben dezelfde eenheid: wijzig er een
 k at temperature 1	k bij temperatuur 1
 k at temperature 2	k bij temperatuur 2
 k ln a = ln a^k, then ln a + ln b = ln ab	k ln a = ln a^k, dan ln a + ln b = ln ab
