@@ -1,7 +1,7 @@
 ref: G3b
 group: G: Geometry and measures
 find: polygon regular polygon interior angle exterior angle pentagon hexagon octagon decagon sum of angles number of sides tessellate
-find: work out the number of sides, the interior angle of a regular polygon is, find the sum of the interior angles, show that the shape is not regular
+find: work out the number of sides, the interior angle of a regular polygon is, find the sum of the interior angles, show that the shape is not regular, how many sides does the polygon have, interior angle
 
 # Polygons
 
