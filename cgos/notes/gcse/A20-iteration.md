@@ -42,10 +42,11 @@ What the numbers are: closer and closer estimates of a solution of the equation.
 To check 2.46: the sign changes between 2.455 and 2.465.
 
 ## Iteration in a story
-find: population next year, P_n+1 = 1.05 P_n - 20
+find: population next year, P_n+1 = 1.05 P_n - 20, find the constant a, profit predicted
 
 > $P_(n+1)=1.05P_n-20$, P₀ = 500. After 1 year 505, after 2 years 510.25: about 510.
 1.05: grows 5% a year. −20: 20 leave each year.
+> $P_(n+1)=aP_n+50$. One year 200, the next 350. Then 200a + 50 = 350, **a = 1.5**. The year after: 1.5 × 350 + 50 = **575**.
 
 ## Go on
 [Iteration, Next Term](form:Iteration, Next Term)
