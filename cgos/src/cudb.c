@@ -1473,7 +1473,7 @@ static void own_dump(void)
             }
             else if(vrows[r].kind == ML_H2 && vrows[r].first) fprintf(stderr, "HEAD %d y %d at %d\n", r, vrows[r].y, vrows[r].at);
         }
-        for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { fprintf(stderr, "WRONG maths can't be read near byte %d: %.*s\n", atoms[i].at, 40, nb + atoms[i].at); }
+        for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { char w[41]; snprintf(w, sizeof w, "%s", nb + atoms[i].at); fprintf(stderr, "WRONG maths can't be read near byte %d: %s\n", atoms[i].at, w); }
         for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) {
             atom_t const *a = &atoms[vrows[r].a0 + i];
             if(a->font == F_MATH && a->w > VIEW_W - 12 - indent_of(vrows[r].kind)) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, VIEW_W - 12 - indent_of(vrows[r].kind), a->at);
@@ -1499,7 +1499,10 @@ void sim_note(void)
     int n = (int)fread(t, 1, 299999, f);
     fclose(f);
     cudb_place_t p = { 0, -1, getenv("SIM_NOTECOVER") != NULL };
-    char const *go = cudb_view_text(t, n, getenv("SIM_NOTETITLE") ? getenv("SIM_NOTETITLE") : "Note", -1, &p);
+    char const *u = getenv("SIM_NOTETITLE") ? getenv("SIM_NOTETITLE") : "Note";
+    char title[96];
+    cudb_text(u, (int)strlen(u), title, sizeof title);      /* (as notes_title gives it) */
+    char const *go = cudb_view_text(t, n, title, -1, &p);
     fprintf(stderr, "LEFT %s\n", go ? go : "(back)");
     free(t);
 }
@@ -2436,6 +2439,16 @@ static expr_t *term(mp_t *p)
         put_expr(t, f);
         m2_free(f);
         while(p->s < p->e && *p->s == '!') { p->s++; put(t, '!'); skip(p); }        /* (before a /: x^2/2! is x^2 over 2!) */
+        if(p->s < p->e && *p->s == '*') {       /* z* with nothing to multiply behind it: the conjugate, its star raised */
+            char const *q = p->s + 1;
+            while(q < p->e && *q == ' ') q++;
+            if(q >= p->e || strchr("=),]+/<>", *q)) {
+                expr_t *x = m2_new(NULL, 0, false);
+                cursor_t c = { t, t->n };
+                if(x) { put(x, '*'); m2_insert_pow(&c, NULL); if(t->it[t->n - 1].a) put_expr(t->it[t->n - 1].a, x); m2_free(x); }
+                p->s = q;
+            }
+        }
         if(t->n > 400) { p->bad = true; break; }
     }
     return t;
@@ -2476,6 +2489,9 @@ static expr_t *seq(mp_t *p, char stop)
             expr_t *f = m2_new(NULL, 0, false);
             t = strip(t);
             d = strip(d);
+#ifdef M2_HOST
+            for(int i = 0; i < d->n; i++) if(d->it[i].kind == IT_GRID) { fputs("WARNING a matrix under a fraction's line: 1/16*[[1,2],[3,4]] puts it behind\n", stderr); break; }
+#endif
             put_tpl(f, IT_FRAC, t, d, NULL, NULL);
             m2_free(t);
             m2_free(d);

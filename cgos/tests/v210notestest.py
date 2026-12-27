@@ -64,7 +64,7 @@ for name, body, says in (
         ('a text outside', FIG % 'text 350 20 "far too long for this"', 'outside the drawing'), ('no such node', FIG % 'node A 9 9\nedge A B', 'no such node'),
         ('a drawing left open', '```fig 60\nline 1 1 2 2', 'without its closing'), ('maths', '$a=($', "maths can't be read"), ('wide maths', '$' + '+'.join('abcdefgh' * 6) + '$', 'wider than the page'),
         ('maths outside $', 'the mean x\u0304', 'without its bar'), ('maths in a cell', '| a | b |\n| of $x$ | c |', 'a cell that is one formula'), ('a long line of code', '```code\n' + 'x' * 45 + '\n```', 'over 39'),
-        ('a character', 'one \u4e2d two', 'no character'), ('a form', '[x](form:SHMM)', 'there is "SHM"'), ('a form\'s row', '[x](form:SHM;Amplitud=1)', 'has no row'),
+        ('a character', 'one \u4e2d two', 'no character'), ('a raised capital', 'x\u1d3a', 'no character'), ('a line too long', FIG % ('curve' + ' 9 9' * 80), 'the line is too long'), ('too many points', FIG % ('curve' + ' 9 9' * 66), 'only 64 points'), ('a form', '[x](form:SHMM)', 'there is "SHM"'), ('a form\'s row', '[x](form:SHM;Amplitud=1)', 'has no row'),
         ('a kind of link', '[x](web:SHM)', 'a link goes to'), ('a link in a line', 'see [x](form:SHM) now', 'line of its own'), ('a board', '@ wjec\na', 'no board'), ('bold', 'a **b c', 'odd number')):
     t = wrong(body)
     check('3. ' + name, says in t, t or 'nothing found')
@@ -72,6 +72,11 @@ check('3. nothing wrong', not wrong('All is well. $a=F/m$'), wrong('All is well.
 for good in ('[[1,2],[3,4]][[x],[y]]', 'det([[a,b],[c,d]])=ad-bc', 'bar(A·B)=bar(A)+bar(B)', 'ẍ=-ω^2x', 'x\u0304=5', 'u_(n+1)=2u_n', 'P(A|B)', "f'(x)", 'lim(h→0,f(h))', 'vec(r)=vec(a)', '$ẍ+4x=0$', '(4-2cos(θ))/(5-4cos(θ))', '(1, 2)', 'A⊕B'):
     t = wrong('$%s$' % good)
     check('3. maths ' + good, not t, t)
+check('3. 64 points', not wrong(FIG % ('curve' + ' 100.5 20.5' * 64 + ' blue dash')), wrong(FIG % ('curve' + ' 100.5 20.5' * 64 + ' blue dash')))
+p = os.path.join(tempfile.mkdtemp(), 'maths')
+os.mkdir(p)
+open(p + '/t.md', 'w').write(HEAD + '$1/16[[1,2],[3,4]]$\n')
+check('3. a matrix under a line is a warning', "WARNING a matrix under a fraction's line" in one(p + '/t.md')[0] and one(p + '/t.md')[1], one(p + '/t.md')[0])
 check('3. words with bars', not wrong('|x| = 2\n|z − a| = r'))
 check('3. the head', 'no ref' in wrong('a', 'group: g\n\n# T\n') and 'only ref:' in wrong('a', 'ref: 1\ngroup: g\nhello\n\n# T\n'))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
@@ -88,6 +93,7 @@ def keys(body, k):
 STEPS = 'Words\n```fig 60\nline 5 5 9 9\nstep 2\ncircle 50 30 9\nstep 3\nbox 80 9 20 20\n```\n[Go](form:SHM)\n## One\n' + 'text\n' * 30 + '## Two\nend\n' + 'more\n' * 30
 a, b, c, d = [keys(STEPS, k)[0] for k in ('DOWN', 'DOWN RIGHT', 'DOWN RIGHT RIGHT', 'DOWN RIGHT RIGHT LEFT')]
 check('4. x^2/2! is over 2!', keys('$x^2/2!*y+n!/(r!(n-r)!)$', 'UP')[0] == keys('$(x^2)/(2!)*y+(n!)/(r!(n-r)!)$', 'UP')[0] != keys('$x^2/2*y$', 'UP')[0])
+check('4. z* at an end keeps its star, 2*x has none', keys('$z*=x$', 'UP')[0] == keys('$z*  =x$', 'UP')[0] != keys('$z=x$', 'UP')[0] and keys('$2*x$', 'UP')[0] == keys('$2x$', 'UP')[0])
 check('4. steps by keys', a != b != c and b == d)
 check('4. a link', 'LEFT form:SHM' in keys(STEPS, 'DOWN DOWN EXE')[1], keys(STEPS, 'DOWN DOWN EXE')[1])
 check('4. contents', keys(STEPS, 'TOOLS EXE 2')[0] == keys(STEPS, 'TOOLS EXE DOWN EXE')[0] != keys(STEPS, 'TOOLS EXE 1')[0])
@@ -96,6 +102,14 @@ BOX = '```fig 60\nbox 20 10 40 30 fill:blue\ncircle 120 30 15 fill:red\narrow 16
 f = os.path.join(tempfile.mkdtemp(), 't.txt')
 open(f, 'w').write(BOX)
 a, b = [Image.open(io.BytesIO(subprocess.run([notes.SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE=f, **e), capture_output=True, timeout=60).stdout)).convert('RGB').crop((8, 28, 300, 88)) for e in ({}, {'SIM_FULL': '1'})]
+#    a side of a box that lies exactly on the edge of what is drawn, at some place of the page: the next side began in the page's corner
+f = os.path.join(tempfile.mkdtemp(), 't.txt')
+open(f, 'w').write('x\n\n' * 12 + '```fig 100\nline 200 90 200 50 300 50\n```\n')
+def left(y):
+    im = Image.open(io.BytesIO(subprocess.run([notes.SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE=f, SIM_FULL='1', SIM_NOTESHOT=str(y)), capture_output=True, timeout=60).stdout)).convert('RGB')
+    return len(im.crop((40, 25, 190, 220)).getcolors(9999))
+stray = [y for y, n in zip(range(130, 170), pool.map(left, range(130, 170))) if n > 1]
+check('4. no line from the corner', not stray, stray)
 check('4. without Full Screen: outlines on their fills', a.tobytes() == b.tobytes() and len(a.getcolors(9999)) > 3)
 
 #--- 5. The calculator's files, the lists and the links, with notes of its own
@@ -115,8 +129,10 @@ put(src, 'maths/a.md', 'ref: aqa D1, edexcel 4.1\ngroup: aqa D: Sequences and se
     '@ edexcel\n## Only for Edexcel\nfind: zebra\nThis is theirs.\n@ all\n## Whole numbers\nThe powers add up to n.\n\n[Its question](solve:Binomial Expansion)\n')
 put(src, 'maths/b.md', 'ref: edexcel 9.9\ngroup: Numerical\nboards: edexcel\n\n# Trapezium Extra\n\nOnly one board has this topic here.\n')
 put(src, 'computing/a.md', 'ref: 4.1.1.15\ngroup: Programming\n\n# Stack Frames\n\nA subroutine has its own.\n')
-put(src, 'computing/b.md', 'ref: 4.2.3.1\ngroup: Data structures\n\n# Stacks\n\nThe last one in is the first out.\n')
+put(src, 'computing/b.md', 'ref: 4.2.3.1\ngroup: Data structures\n\n# Stacks\n\n**Stack** :: the last one in is the first out.\n')
 put(src, 'computing/c.md', 'ref: 4.3.3.1\ngroup: Algorithms\n\n# Reverse Polish\n\n**A stack** holds the values.\n')
+put(src, 'maths/c.md', 'ref: aqa O1, edexcel 5.1\ngroup: Statistics\nfind: critical region, p-value, ln\n\n# Hypothesis Tests\n\nCompare the p value with the level.\n')
+put(src, 'maths/d.md', 'ref: aqa D9, edexcel 5.2\ngroup: Statistics\nfind: show that, fully justify\n\n# Values and Justifying\n\nEvery value has its reason.\n')
 kinds = [n for n in notes.names()['solve'] if 'inomial' in n]
 if kinds: put(src, 'maths/a.md', open(src + '/maths/a.md', encoding='utf-8').read().replace('solve:Binomial Expansion', 'solve:' + kinds[0]))
 with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
@@ -170,10 +186,13 @@ check('5. only subjects taken', not r[5].rows and r[6].names == ['3.2.1.1 Atoms 
 #--- 6. The search: the question's words, other forms, slips, numbers of the specification
 SHM = '3.6.1.3 Simple Harmonic Motion'
 Q = [('simple harmonic', SHM), ('oscillations', SHM), ('oscilation', SHM), ('explain how long one swing takes', SHM), ('restoring force', SHM), ('nuclei', '3.2.1.1 Atoms Inside'), ('neutron', '3.2.1.1 Atoms Inside'),
-     ('why does glass shatter', '3.6.1.4 Forced Vibrations'), ('resonance', '3.6.1.4 Forced Vibrations'), ('ascending powers', 'D1 Binomial Expansion')]
+     ('why does glass shatter', '3.6.1.4 Forced Vibrations'), ('resonance', '3.6.1.4 Forced Vibrations'), ('ascending powers', 'D1 Binomial Expansion'),
+     ('p value', 'O1 Hypothesis Tests'), ('ln', 'O1 Hypothesis Tests'), ('fully justify', 'D9 Values and Justifying'), ('what is the p value of each', 'O1 Hypothesis Tests')]
 for (q, want), r in zip(Q, many([('os', 'CATALOG ' + T(q)) for q, _ in Q])):
     check('6. ' + q, r.names[:1] == [want], r.rows)
 r = many([(P, 'OK CATALOG'), (P, 'OK CATALOG ALPHA 3 DOT 6'), (P, 'OK CATALOG ' + T('zzzz')), (P, 'CATALOG ' + T('pendulum')), (P, 'OK CATALOG ' + T('swing') + ' OK'), (P, 'OK CATALOG ' + T('swing') + ' OK BACK'), (P, 'OK CATALOG ' + T('swing')), ('os', 'CATALOG ' + T('notes'))])
+r9 = Run('os', 'CATALOG ' + T('stack'), SIM_SUBJ='maths=aqa,computing')
+check('6. a definition has a colon in the search', ': the last one in' in r9.all and '::' not in r9.all, r9.all)
 check('6. nothing typed: all of them', len(r[0].rows) == 4, r[0].rows)
 check('6. a number of the specification', len(r[1].rows) == 3 and all(n.startswith('3.6') for n in r[1].names), r[1].rows)
 check('6. nothing found', not r[2].rows and 'Search everywhere' in r[2].all, r[2].all)

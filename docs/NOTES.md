@@ -91,11 +91,11 @@ its own ($$) large; a formula too wide for the page is drawn small too, and repo
 | Written between $ signs | Drawn |
 |---|---|
 | (a+b)/(2c) | A fraction. Brackets round what is above and below |
-| x^2, e^(-kt), u_n, u_(n+1) | Raised, lowered |
+| x^2, e^(-kt), u_n, u_(n+1) | Raised, lowered. z* with nothing behind it to multiply: the conjugate |
 | sqrt(x), √(x), root(3,x) | Roots |
 | int(f(x),a,b), sum(x_i,i,1,n) | An integral over x, a sum, with their ends. Any other integral with its sign: ∫y*dx/dt*dt |
 | lim(h→0, f(h)) | lim, with h→0 under it |
-| [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers |
+| [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers. A fraction before it: 1/16*[[1,2],[3,4]], with the * |
 | det([[a,b],[c,d]]) | The same between bars |
 | bar(x), bar(A·B) | A line over it: a mean, NOT |
 | vec(a) | A line under it: a vector, as written by hand |
@@ -171,7 +171,7 @@ is centred or ends at its place). Only these colours: they are right in every th
 | arrow x y x y ... | The same with a head at its end |
 | both x y x y | A head at both ends (a length) |
 | poly x y x y x y ... | Straight sides, closed |
-| curve x y x y x y ... | A smooth line through the points |
+| curve x y x y x y ... | A smooth line through the points: up to 64, as for line, poly and shape |
 | shape x y x y x y ... | Smooth and closed: a cell, an organ |
 | circle x y r | |
 | ell x y rx ry turn | An ellipse, turned by so many degrees (may be left out) |
@@ -253,7 +253,7 @@ subject is read once, in a moment without keys after the search is opened; a blo
 - **The subject**: "Notes" is the first row of a subject on HOME. It has the groups in the order of the board's specification, then the topics.
 - **HOME's search and the subject's**: by any word of the note. What counts, from most to least: the title, the note's `find:` line, a heading, a section's `find:` line, bold words,
   the rest. It knows other forms of a word (oscillate, oscillations; matrix, matrices; sulphate, sulfate), forgives a slip in a long one, and leaves
-  little words and command words (why, explain, state) out unless they are all there is. `7.3` lists what the specification has under that number.
+  little words and command words (why, explain, show that, fully justify) out unless they are all there is. A single letter counts with the word behind it: p value, z score. `7.3` lists what the specification has under that number.
   So put the words of the question in `find:`, above all those that the note itself doesn't use.
 - **HOME's order**: tools and types of question that have the words come first, then the topics, then what only has some of the words.
 - **From a form**: TOOLS > Topic Notes, in every form that a note links to. A link to a form is all it takes.

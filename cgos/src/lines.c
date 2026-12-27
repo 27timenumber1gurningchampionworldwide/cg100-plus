@@ -230,6 +230,7 @@ void ln_to8(int x, int y)
         if(!in0) { flush(); pen(lx + (int)((int64_t)d[0] * k0 >> 16), ly + (int)((int64_t)d[1] * k0 >> 16)); }
         along(lx + (int)((int64_t)d[0] * k1 >> 16) - L.x0 * 256, ly + (int)((int64_t)d[1] * k1 >> 16) - L.y0 * 256);
     }
+    else if(in1) { flush(); pen(x, y); }    /* (it only touches the box's edge: the next one starts there, not at the last pen's place) */
     if(!in1) flush();
 }
 void ln_move(double x, double y) { ln_move8(ln_256(x), ln_256(y)); }

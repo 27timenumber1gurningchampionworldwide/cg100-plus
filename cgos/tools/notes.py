@@ -199,7 +199,9 @@ def strange(text):
         return []
     r = subprocess.run([SIM, '--cudb-chars'], input=('\n'.join(cs) + '\n').encode(), capture_output=True, timeout=60)
     rows = r.stdout.decode('latin-1').split('\n')
-    return [c for c, l in zip(cs, rows) if l.split('|')[0] in ('3f', 'd8', '') or c == 'ᶿ']          # (d8: Casio's box for what it has no picture for)
+    def full_size(c, code):                 # (a raised capital N, that comes out as an ordinary one)
+        return unicodedata.decomposition(c).startswith(('<super>', '<sub>')) and len(code) == 2
+    return [c for c, l in zip(cs, rows) if l.split('|')[0] in ('3f', 'd8', '') or c == 'ᶿ' or full_size(c, l.split('|')[0])]          # (d8: Casio's box for what it has no picture for)
 
 
 def words(text):
@@ -275,6 +277,8 @@ def pages(n, board, text, at, args, out):
             n.wrong.append(re.sub(r'^NFIG drawing at byte (\d+)', lambda m: 'drawing at line %d' % line_of(int(m[1])), l))
         elif l.startswith('WRONG '):
             n.wrong.append(re.sub(r'near byte (\d+)', lambda m: 'line %d' % line_of(int(m[1])), l[6:]))
+        elif l.startswith('WARNING '):
+            n.warn.append(l[8:])
     if not high:
         n.wrong.append('the simulator could not open it: ' + r.stderr.decode('utf-8', 'replace')[-300:])
         return
@@ -383,11 +387,13 @@ def total(data):
     return s
 
 
-def tokens(text):
+def tokens(text, pairs=False):
     """the words of a text as somebody types them: small letters and digits, no accents, H₂O as h2o"""
     t = unicodedata.normalize('NFKD', text.replace('×', ' ').replace('’', "'"))
     t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
     t = re.sub(r"'s\b", '', t).replace("'", '')
+    if pairs:                               # P VALUE: PVALUE, too (src/notes.c looks for it)
+        t += ''.join(' ' + a + b for a, b in re.findall(r'\b([b-z])[- ]([a-z]{3,})', t))
     return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 1 and len(w) < 32]
 
 
@@ -464,7 +470,7 @@ class Compiled:
                 self.say(b, W_BOLD)
             self.say(plain, W_BODY)
             if not lead and len(re.findall(r'[A-Za-z]{2,}', plain)) > 2 and r[0] != '|':
-                lead = re.sub(r'[*`]|^[+!-] |^\d+\. ', '', r).strip()
+                lead = re.sub(r'[*`]|^[+!-] |^\d+\. ', '', r).replace(' :: ', ': ', 1).strip()
             add(r)
         while out and not out[-1].strip():
             size -= len(out.pop()) + 1
@@ -475,7 +481,7 @@ class Compiled:
                 self.words.setdefault((s, x), v)
 
     def say(self, text, weight):
-        for w in tokens(text):
+        for w in tokens(text, weight >= W_FIND):
             if w not in STOP:
                 k = (len(self.sections) - 1, w)
                 self.words[k] = max(weight, self.words.get(k, 0))
