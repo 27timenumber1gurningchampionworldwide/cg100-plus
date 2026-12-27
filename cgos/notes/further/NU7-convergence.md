@@ -30,7 +30,7 @@ Trapezium rule, e^(−x²) from 0 to 1:
 1. The ratios approach **0.25**: second order.
 2. r/(1 − r) = 0.25/0.75 = ⅓
 3. 0.745 866 + ⅓ × 0.002 882 = **0.746 827**
-4. The same from the row before: 0.742 984 + ⅓ × 0.011 614 = 0.746 855. They agree to 4 places: **0.7468** or 0.747 is safe.
+4. The same from the row before: 0.742 984 + ⅓ × 0.011 614 = 0.746 855. They agree to 3 places: **0.747** is safe.
 + Say why you trust the figures: two estimates agree to that many places.
 + Ratios settling elsewhere, such as 0.354: use **that** r. The order is then not the usual one.
 
