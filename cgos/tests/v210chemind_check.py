@@ -53,7 +53,8 @@ def fig(x, n):
     if isinstance(n, str) or -4 <= a < 5: return format(r, 'f')
     m = format(r.scaleb(-a), 'f')
     return '%sx10%d' % (m, a)
-def shown(v): return v if isinstance(v, str) else (fig(v[0], v[1]) + ' ' + (v[2] if len(v) > 2 else '')).strip()
+# (a value from data with 2 figures is shown with 3: these boards take a mark for too few figures, not for too many)
+def shown(v): return v if isinstance(v, str) else (fig(v[0], 3 if v[1] == 2 else v[1]) + ' ' + (v[2] if len(v) > 2 else '')).strip()
 
 LIST = []
 def c(boards, form, vals, want, **more):
@@ -237,8 +238,8 @@ c('E', 'Calorimetry Q=mcDT', 'or its volume=60.0; Temperature at start=19.0; Tem
 note('Hess round any cycle: along the arrow +, against it the sign turns (R: the first side, Along; P: Against)')
 c('EO', 'Hess: Any Cycle', '', lambda b: {'DH of the reaction': (-393.5 + 283.0, '.1', kJ)}, table=T('R,1,-393.5;P,1,-283.0'), miss=T('R,1,;P,1,'), bad=T('R,1,-393.5;P,-1,-283.0'))
 c('EO', 'Hess: Any Cycle', 'DH of the reaction=-74.8', lambda b: {'Its enthalpy change': (-393.5 - 2 * 285.8 + 74.8, '.1', kJ)}, table=T('R,1,-393.5;R,2,-285.8;P,1,'))
-c('EO', 'Hess: Any Cycle', 'DH of the reaction=50', lambda b: {'Its enthalpy change': ((50 + 3 * 30) / 2, '.0', kJ)}, table=T('R,2,;P,3,30'), bad=T('R,2,10;P,3,30'))
-c('EO', 'Hess: Any Cycle', '', lambda b: {'DH of the reaction': (89 + 2 * 419 + 112 - 344 - 670 - 25 + 10 - 3 * 7 + 6, '.0', kJ)}, table=T('R,1,89;R,2,419;R,1,112;R,1,-344;R,1,-670;R,1,-25;R,1,10;P,3,7;P,1,-6'))
+c('EO', 'Hess: Any Cycle', 'DH of the reaction=50', lambda b: {'Its enthalpy change': ((50 + 3 * 30) / 2, 3, kJ)}, table=T('R,2,;P,3,30'), bad=T('R,2,10;P,3,30'))
+c('EO', 'Hess: Any Cycle', '', lambda b: {'DH of the reaction': (89 + 2 * 419 + 112 - 344 - 670 - 25 + 10 - 3 * 7 + 6, 3, kJ)}, table=T('R,1,89;R,2,419;R,1,112;R,1,-344;R,1,-670;R,1,-25;R,1,10;P,3,7;P,1,-6'))
 c('EO', 'Hess: Any Cycle', '', lambda b: {'DH of the reaction': (0, 3, kJ)}, table=T('R,1,-120;P,1,-120'))
 c('EO', 'Hess: Any Cycle', '', lambda b: {'DH of the reaction': (.5 * 436 - 1.5 * 242.0, '.0', kJ)}, table=T('R,0.5,436;P,1.5,242.0'), zero=T('R,0,436;P,1.5,242.0'))
 note('Born-Haber, formation of the lattice only: DfH = the metal\'s + the non-metal\'s + the lattice')
@@ -310,7 +311,7 @@ def ends(before, after, m):             # what the two lines are at m
     a, b = fit(*zip(*before)); p, q = fit(*zip(*after)); return a * m + b, p * m + q
 TB, TA, TD = 'Temp. before, by its line', 'Temp. after, by its line', 'DT at the mixing'
 def tw(before, after, m, dp='.1'):
-    x, y = ends(before, after, m); return lambda b: {TD: (y - x, dp, '\xb0C'), TB: (x, dp, '\xb0C'), TA: (y, dp, '\xb0C')}
+    x, y = ends(before, after, m); return lambda b: {TD: (y - x, 3 if abs(y - x) < 10 else dp, '\xb0C'), TB: (x, dp, '\xb0C'), TA: (y, dp, '\xb0C')}
 tt('0,20.0;1,20.0;2,20.0;4,28.0;5,27.5;6,27.0;7,26.5', '3', tw([(0, 20), (1, 20), (2, 20)], [(4, 28), (5, 27.5), (6, 27), (7, 26.5)], 3), miss=T('0,20.0;4,28.0;5,27.5;6,27.0'), bad=T('0,20.0;2,20.0;1,20.0;4,28.0;5,27.5'))
 tt('0,18.2;1,18.4;2,18.6;4,24.0;5,30.1;6,29.8;7,29.5;8,29.2', '3', tw([(0, 18.2), (1, 18.4), (2, 18.6)], [(5, 30.1), (6, 29.8), (7, 29.5), (8, 29.2)], 3))             # still rising at 4
 tt('0,21.0;60,21.0;120,21.0;210,14.0;240,14.4;270,14.8;300,15.2', '180', tw([(0, 21), (60, 21), (120, 21)], [(210, 14), (240, 14.4), (270, 14.8), (300, 15.2)], 180))      # it cools

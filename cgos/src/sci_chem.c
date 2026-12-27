@@ -26,7 +26,12 @@ static sci_const_t const consts[] = {
     { K_AR(42), ON_TWO, 95.9 }, { K_AR(43), ON_EDX, 98 }, { K_AR(58), ON_EDX, 140 }, { K_AR(59), ON_EDX, 141 }, { K_AR(60), ON_EDX, 144 },
     { K_AR(61), ON_EDX, 147 }, { K_AR(61), ON_OCR, 144.9 }, { K_AR(62), ON_EDX, 150 }, { K_AR(64), ON_EDX, 157 }, { K_AR(64), ON_OCR, 157.2 },
     { K_AR(65), ON_EDX, 159 }, { K_AR(66), ON_EDX, 163 }, { K_AR(67), ON_EDX, 165 }, { K_AR(68), ON_EDX, 167 }, { K_AR(69), ON_EDX, 169 },
-    { K_AR(92), ON_OCR, 238.1 }, { K_AR(94), ON_EDX, 242 }, { 0 } };
+    { K_AR(92), ON_OCR, 238.1 }, { K_AR(94), ON_EDX, 242 },
+    /* Rounding: both boards let an answer with more figures than its data pass and take the mark from one with too few, and OCR's
+       questions often ask for 3 or more: so never under 3, though the data have 2 */
+    { K_LEAST, ON_TWO, 3 }, { 0 } };
+/* n figures, or the fewest that the board has: for an answer whose figures its calc works out. (Not for a fixed number of decimals: a pH, a titre) */
+static int figures(int n) { return (int)fmax(n, sci_k(K_LEAST)); }
 #define RATIO SF_EXACT | SF_POS | SF_ASK      /* a number of the question's equation */
 #define IONS SF_DEF | SF_EXACT | SF_POS       /* H+ in an acid: starts at 1, and the result says so */
 #define H_ "[H\xe5\xcb]"
@@ -340,7 +345,7 @@ static int sf_of(char const *syms)
 {
     int n = 99;
     for(; *syms; syms++) { int k = sci_sf(*syms); if(k && k < n) n = k; }
-    return n == 99 ? 3 : n < 2 ? 2 : n > 5 ? 5 : n;
+    return n == 99 ? 3 : figures(n < 2 ? 2 : n > 5 ? 5 : n);
 }
 static bool mean_titre(void)
 {
@@ -509,7 +514,7 @@ static bool empirical(void)
         double x = n[water] / n[s];
         sci_line("x=" SFRAC("moles of H\xe5\xd2O", "moles of salt") "=%s", sci_n(x, 0));
         if(x < 0.4) return sci_fail("Check the values:", "There is almost no water");
-        sci_ans("x in salt.xH\xe5\xd2O", x, "", 2);
+        sci_ans("x in salt.xH\xe5\xd2O", x, "", figures(2));
         snprintf(f, sizeof f, "%s.%.0fH2O", el[s], round(x));
         sci_pretty(f, p, sizeof p);
         sci_ans_text("Formula", p);
@@ -1492,7 +1497,7 @@ static bool cycle(void)
     if(b < 0) {
         sci_line("%s=%s-(%s)%s=%s %s", D, sci_n(s[plus], -7), sci_n(s[!plus], -7), fx, sci_n(d, -7), u);
         /* additions: to the units place the data have (AQA gives whole numbers) */
-        sci_ans(k == 3 ? S_DELTA "S of the reaction" FOR_EDX S_DELTA "Ssystem" : S_DELTA "H of the reaction", d, u, sum_sf(d, 2));
+        sci_ans(k == 3 ? S_DELTA "S of the reaction" FOR_EDX S_DELTA "Ssystem" : S_DELTA "H of the reaction", d, u, figures(sum_sf(d, 2)));
         return true;
     }
     double n = sci_num(b, 1);
@@ -1502,7 +1507,7 @@ static bool cycle(void)
     sci_line("%s=%s-(%s)%s%s%sx", sci_n(H, -7), sci_n(s[plus], -7), sci_n(s[!plus], -7), fx, sg > 0 ? "+" : "-", n == 1 ? "" : sci_n(n, 0));
     sci_line("x=%s %s", sci_n(x, -7), u);
     if(k >= 2 && x <= 0) return sci_fail("Check the values:", "It would be negative");
-    sci_ans(k == 2 ? "Bond enthalpy" : k == 3 ? "Entropy S" : sci_arg >= 4 ? "Its enthalpy change" : k ? S_DELTA "cH" : S_DELTA "fH", x, u, sum_sf(x, 2));
+    sci_ans(k == 2 ? "Bond enthalpy" : k == 3 ? "Entropy S" : sci_arg >= 4 ? "Its enthalpy change" : k ? S_DELTA "cH" : S_DELTA "fH", x, u, figures(sum_sf(x, 2)));
     return true;
 }
 
@@ -1641,10 +1646,10 @@ static bool gibbs_table(void)
         char const *dot = strchr(sci_typed('T'), '.');
         /* (with one value for the reaction: to the last place that it and T x S both have, as Gibbs Free Energy does) */
         int e = lead_of(T * D / 1000) - (int)fmin(lead_of(T) + (dot ? (int)strlen(dot + 1) : 0), sum_sf(D, 3));
-        sci_ans(S_DELTA "G", G, "kJ mol" S_1, none ? sf_2to7(lead_of(G) - (int)fmax(place_of('H'), e)) : sum_sf(G, 2));
+        sci_ans(S_DELTA "G", G, "kJ mol" S_1, figures(none ? sf_2to7(lead_of(G) - (int)fmax(place_of('H'), e)) : sum_sf(G, 2)));
     }
-    if(!none) sci_ans(S_DELTA "H", H, "kJ mol" S_1, sum_sf(H, 2));
-    sci_ans(SYS_, D, "J K" S_1 " mol" S_1, sum_sf(D, 3));
+    if(!none) sci_ans(S_DELTA "H", H, "kJ mol" S_1, figures(sum_sf(H, 2)));
+    sci_ans(SYS_, D, "J K" S_1 " mol" S_1, figures(sum_sf(D, 3)));
     return true;
 }
 
@@ -1756,9 +1761,9 @@ static bool temp_time(void)
     sci_line(S_DELTA "T=%s-%s=%s \x9c" "C", sci_n(a, 4), sci_n(b, 4), sci_n(d, 4));
     sci_line("TOOLS: Graph draws the lines");
     sci_check("For the heat: this " S_DELTA "T in Calorimetry");
-    sci_ans(S_DELTA "T at the mixing", d, "\x9c" "C", sum_sf(d, 1));
-    sci_ans("Temp. before, by its line", b, "\x9c" "C", sum_sf(b, 1));
-    sci_ans("Temp. after, by its line", a, "\x9c" "C", sum_sf(a, 1));
+    sci_ans(S_DELTA "T at the mixing", d, "\x9c" "C", figures(sum_sf(d, 1)));
+    sci_ans("Temp. before, by its line", b, "\x9c" "C", figures(sum_sf(b, 1)));
+    sci_ans("Temp. after, by its line", a, "\x9c" "C", figures(sum_sf(a, 1)));
     return true;
 }
 static void temp_graph(void)
@@ -2050,7 +2055,7 @@ static bool ln_table(void)
     if(E <= 0) return sci_fail("Check the table:", "Ea would be negative: k must rise with T" FOR_TWO "Ea would be negative. If the 2nd column is a time, choose it");
     sci_ans("Activation energy Ea", E, "kJ mol" S_1, 3);
     sci_ans("Gradient", lm, "K", 3);
-    if(X < 2) sci_ans(ARR_A, exp(lc), "(as k)", 2);
+    if(X < 2) sci_ans(ARR_A, exp(lc), "(as k)", figures(2));
     else sci_check("%s is ln k and a constant: the gradient is the same, but A can't be found", ln_name[X]);
     return true;
 }

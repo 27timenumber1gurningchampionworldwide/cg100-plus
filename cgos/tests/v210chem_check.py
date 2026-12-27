@@ -11,7 +11,8 @@ E, O, B = 'Edexcel', 'OCR', ['Edexcel', 'OCR']
 R, P = 'R', 'P'
 W = []
 def sf(v, n, unit=''):
-    """v to n figures, as text; n=-2: 2 decimal places"""
+    """v to n figures, as text; n=-2: 2 decimal places. From data with 2 figures it is 3 all the same: these boards take a mark for too few, not for too many"""
+    if n == 2: n = 3
     if n < 0: t = '%.*f' % (-n, v)
     elif v == 0: t = '0'
     else:
@@ -50,7 +51,7 @@ case(O, 'Gas Volume (24 dm3)', 'Volume of gas=360 cm3; Another=Yes; Gas in=3; Ot
 case(B, 'Gas Volume (24 dm3)', 'Volume of gas=1.20 dm3; Mr of gas=CO2', {'Moles of gas': sf(1.2 / VM, 3, 'mol'), 'Mass of gas': sf(1.2 / VM * 44, 3, 'g')})
 # its figures: those of the moles, no 0 more (the unit is behind the number in these lines)
 case(E, 'Gas Volume (24 dm3)', 'Moles of gas=0.0150', {'Volume of gas': sf(.015 * VM, 3, 'dm3')}, work=['=0.36=0.360 dm3'])
-case(O, 'Gas Volume (24 dm3)', 'Moles of gas=2.5', {'Volume of gas': sf(2.5 * VM, 2, 'dm3')}, work=['=60 dm3'])
+case(O, 'Gas Volume (24 dm3)', 'Moles of gas=2.5', {'Volume of gas': sf(2.5 * VM, 2, 'dm3')}, work=['=60=60.0 dm3'])
 case(B, 'Gas Volume (24 dm3)', 'Mass of gas=6.40; Mr of gas=O2', {'Moles of gas': sf(.2, 3, 'mol'), 'Volume of gas': sf(.2 * VM, 3, 'dm3')}, work=['=4.8=4.80 dm3'], unit='Mass of gas=0.00640 kg; Mr of gas=O2')
 # Precise Mr both ways (Edexcel 19.1), with the Ar a question can print: H 1.0078, 1.00783, 1.00794
 PA = lambda c, h, n, o, H=1.00783, N=14.0031, O=15.9949: '%.4f' % (12 * c + H * h + N * n + O * o)
@@ -181,8 +182,8 @@ case(O, 'Kc', 'The table is in=mol dm', {'Kc': sf(1 / (.05 * .02), 3, 'dm6 mol-2
 case(B, 'Kc', 'Volume=0.500', {'Kc': sf((.03 / .5) * (.06 / .5) ** 2, 3, 'mol3 dm-9')}, table=S(['1', '', '0.0300'], ['2', '', '0.0600']), work=['Kc=[C][D]'], unit='Volume=500 cm3')
 case(E, 'Kc', 'The table is in=mol dm; Kc=0.0900', {'Concentration of D': sf(.09 / .36, 3, 'mol dm-3')}, table=S(['1', '', '0.360'], ['1', '', '']))
 case(O, 'Kc', 'The table is in=mol dm; Kc=400', {'Concentration of A': sf(1 / sqrt(400), 3, 'mol dm-3')}, table=[['2', '', ''], N3, ['0', '', '']])
-case(E, 'K of Another Equation', 'K given=0.020; Its unit=atm; to the power=-2; The new=reversed; with its=1', {'New K': '50 atm2'}, zero='with its')
-case(O, 'K of Another Equation', 'K given=0.020; Its unit=mol; to the power=1; The new=reversed; with its=1', {'New K': '50 dm3 mol-1'}, miss='Its unit=mol')
+case(E, 'K of Another Equation', 'K given=0.020; Its unit=atm; to the power=-2; The new=reversed; with its=1', {'New K': '50.0 atm2'}, zero='with its')
+case(O, 'K of Another Equation', 'K given=0.020; Its unit=mol; to the power=1; The new=reversed; with its=1', {'New K': '50.0 dm3 mol-1'}, miss='Its unit=mol')
 case(E, 'K of Another Equation', 'K given=6.25; Its unit=atm; to the power=-1; The new=the same; with its=2', {'New K': '39.1 atm-2'})
 case(O, 'K of Another Equation', 'K given=6.25; Its unit=mol; to the power=-2; The new=the same; with its=0.5', {'New K': '2.50 dm3 mol-1'})
 case(B, 'K of Another Equation', 'K given=8.0; Its unit=kPa; to the power=-2; The new=reversed; with its=0.5', {'New K': sf(8 ** -.5, 2, 'kPa')})
@@ -199,7 +200,7 @@ case(E, 'Kw of Pure Water', 'pKw=13.02', {'pH': '6.51', 'Kw': sf(10 ** -13.02, 3
 def ha(K, c): return (-K + sqrt(K * K + 4 * K * c)) / 2          # without the approximation: x2 + K x - K c = 0
 def weak(b, K, c, s, n, **more):
     x, y = sqrt(K * c), ha(K, c)
-    w = [sf(-log10(y), -2), '%s %%' % sf(100 * y / c, 2)] if sf(-log10(x), -2) != sf(-log10(y), -2) else []
+    w = [sf(-log10(y), -2), '%.2g %%' % (100 * y / c)] if sf(-log10(x), -2) != sf(-log10(y), -2) else []
     case(b, 'Weak Acid: Ka, pH', s, {'pH': sf(-log10(x), -2), '[H+]': sf(x, n, 'mol dm-3')}, work=w, **more)
 weak(O, 6.3e-3, .1, 'Ka=6.3e-3; Concentration=0.100', 2, zero='Ka')
 weak(E, 1.74e-5, .1, 'Ka=1.74e-5; Concentration=0.100', 3, miss='Concentration=0.100')
@@ -290,9 +291,9 @@ case(E, g, 'Gibbs=0; Temp=450', {'Equilibrium constant K': '1.00'}, work=['K is 
 g = 'Temp.-Time Graph'
 case(O, g, 'Time of mixing=3', {'DT at the mixing': sf(34.5 - 20.3, 3, '\u00b0C'), 'Temp. before, by its line': '20.3 \u00b0C', 'Temp. after, by its line': '34.5 \u00b0C'}, table=[['0', '20.0'], ['1', '20.1'], ['2', '20.2'], ['4', '30.0'], ['5', '33.5'], ['6', '33.0'], ['7', '32.5'], ['8', '32.0']], work=['through 5 to 8'], miss=[['0', '20.0'], ['4', '30.0'], ['5', '33.5'], ['6', '33.0']], bad=[['0', '20.0'], ['1', '20.1'], ['4', '30.0'], ['5', '33.5']])
 case(E, g, 'Time of mixing=4', {'DT at the mixing': '12.0 \u00b0C'}, table=[['1', '19.0'], ['2', '19.0'], ['3', '19.0'], ['5', '26.1'], ['6', '29.0'], ['7', '29.1'], ['8', '29.0'], ['9', '28.5'], ['10', '28.0']], work=['through 8 to 10'], bad=[['1', '19.0'], ['3', '19.0'], ['2', '19.0'], ['5', '26.1'], ['6', '24.0'], ['7', '23.0']])
-case(O, g, 'Time of mixing=2', {'DT at the mixing': '-8.8 \u00b0C'}, table=[['0', '20.0'], ['1', '20.0'], ['3', '14.0'], ['4', '12.0'], ['5', '12.4'], ['6', '12.8'], ['7', '13.2']], work=['through 4 to 7'])
+case(O, g, 'Time of mixing=2', {'DT at the mixing': '-8.80 \u00b0C'}, table=[['0', '20.0'], ['1', '20.0'], ['3', '14.0'], ['4', '12.0'], ['5', '12.4'], ['6', '12.8'], ['7', '13.2']], work=['through 4 to 7'])
 case(E, g, 'Time of mixing=2.5', {'DT at the mixing': sf(62 - .8 * 2.5 - 22, 3, '\u00b0C')}, table=[['0.5', '22.0'], ['1.5', '22.0'], ['2.5', '22.0'], ['3.5', '59.2'], ['4.5', '58.4'], ['5.5', '57.6']])
-case(O, g, 'Time of mixing=3', {'DT at the mixing': '6.0 \u00b0C'}, table=[['0', '21.0'], ['1', '21.0'], ['2', '21.0'], ['3', ''], ['4', '27.0'], ['5', '27.0'], ['6', '27.0']], miss=[['0', '21.0'], ['1', '21.0'], ['', '22.0']])
+case(O, g, 'Time of mixing=3', {'DT at the mixing': '6.00 \u00b0C'}, table=[['0', '21.0'], ['1', '21.0'], ['2', '21.0'], ['3', ''], ['4', '27.0'], ['5', '27.0'], ['6', '27.0']], miss=[['0', '21.0'], ['1', '21.0'], ['', '22.0']])
 g = 'NMR Peak Areas'
 case(E, g, '', {'Peak 1': '3 H, quartet', 'Peak 2': '2 H, triplet', 'Peak 3': '3 H, singlet'}, table=[['12.1', '3'], ['8.0', '2'], ['12.0', '0']], work=['The simplest ratio', 'n+1'], zero=[['0', '1'], ['4', '2']])
 case(O, g, 'H in the=10', {'Peak 1': '3 H, triplet', 'Peak 2': '2 H, sextet', 'Peak 3': '2 H', 'Peak 4': '3 H'}, table=[['31', '2'], ['20', '5'], ['21', ''], ['30', '']], bad=[['31', '2'], ['31', '2'], ['31', '']])
