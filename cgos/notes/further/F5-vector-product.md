@@ -1,7 +1,7 @@
 ref: aqa F5, edexcel FP1 5.1, ocr 4.04g, mei Pv7
 option: edexcel FP1
 group: Further Vectors
-find: vector product cross product a x b perpendicular vector area of a triangle parallelogram right hand rule mei Pv8 crossproduct
+find: vector product cross product a x b perpendicular vector area of a triangle parallelogram right hand rule mei Pv8 ocr 8.04 crossproduct
 find: find a vector perpendicular to both, find the exact area of triangle ABC
 
 # Vector Product
@@ -48,13 +48,13 @@ find: area of a triangle using the vector product
 | triangle ABC | ½\|AB × AC\| |
 
 The triangle with AB = (2, 1, 0), AC = (1, 1, 2): ½√(4 + 16 + 1) = **½√21**
-@ aqa edexcel
+@ aqa edexcel ocr
 
 ## A line
 find: (r-a) x b = 0
 
 (r − a) × b = 0 is the line through a with direction b: r − a is parallel to b. If you meet r × b = c, find one point r that fits; b is the direction.
-@ edexcel
+@ edexcel ocr
 
 ## Triple product
 find: scalar triple product a.(b x c), volume of a tetrahedron parallelepiped, 5.2

@@ -407,5 +407,11 @@ P_, Q_, RR = [0, 4, 6, 7], [0, 3, 7, 9], [0, 5, 6, 10]
 ok('D2.4', max(P_[a] + Q_[b] + RR[3 - a - b] for a in range(4) for b in range(4 - a)) == 12 == Q_[2] + RR[1] == P_[1] + Q_[1] + RR[1])
 ok('D2.7', near(.6 * 80 - .4 * 30, 36), near(60 ** .5, 7.75), near(.6 * 110 ** .5, 6.29))
 ways = {'SAT': 3 + 7, 'SABT': 3 + 1 + 4, 'SBT': 9}; ok('AL6', min(ways.values()) == 8 == ways['SABT'], max(ways.values()) == 10 == ways['SAT'], 3 + 4 == 7)
+from sympy.functions.combinatorial.numbers import stirling as functions_s2
+nd = [k for k in range(1, 201) if k % 2 == 0 or k % 3 == 0 or k % 7 == 0]
+der = [sum(all(p[i] != i for i in range(n)) for p in permutations(range(n))) for n in range(1, 6)]
+ok('7.01', len(nd) == 142 == 194 - 56 + 4, der == [0, 1, 2, 9, 44], len({p[:3] for p in permutations('BANANA')}) == 19, [functions_s2(4, k) for k in (1, 2, 3, 4)] == [1, 7, 6, 1])
+zz = x ** 3 - 3 * x + y ** 2
+ok('8.05', solve([diff(zz, x), diff(zz, y)], [x, y]) == [(-1, 0), (1, 0)], zz.subs({x: 1, y: 0}) == -2, zz.subs({x: -1, y: 0}) == 2, zz.subs({x: 2, y: 1}) == 3, diff(zz, x).subs(x, 2) == 9, expand(3 + 9 * (x - 2) + 2 * (y - 1) - 9 * x - 2 * y + 17) == 0, 4 * 1 + 1 == 5, 4 + 2 + 1 == 7)
 #NEXT
 print('%d facts, all right' % done)
