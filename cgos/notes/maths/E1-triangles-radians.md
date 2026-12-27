@@ -20,8 +20,9 @@ text 184 70 "a side and its own angle:"
 text 184 86 "sine rule"
 ```
 $$a/sin(A)=b/sin(B)$$ learn
-**a² = b² + c² − 2bc cos A** (learn)
-**Area = ½ab sin C** (learn), C is the angle **between** a and b.
+$$a^2=b^2+c^2-2b*c*cos(A)$$ learn
+$$Area=1/2*a*b*sin(C)$$ learn
+C is the angle **between** a and b.
 For an angle from three sides:
 $$cos(A)=(b^2+c^2-a^2)/(2b*c)$$
 

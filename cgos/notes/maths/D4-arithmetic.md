@@ -6,11 +6,10 @@ find: find the first term and the common difference, show that a + 9d =, find th
 # Arithmetic Sequences
 
 **Add the same number, d, each time.**
-$$u=a+(n-1)*d$$ learn
-$$S=n/2*(2*a+(n-1)*d)$$ given
-$$S=n/2*(a+l)$$ given
-u :: the nth term, uₙ
-S :: the sum of the first n terms, Sₙ
+$$u_n=a+(n-1)*d$$ learn
+$$S_n=n/2*(2*a+(n-1)*d)$$ given
+$$S_n=n/2*(a+l)$$ given
+uₙ, Sₙ :: the nth term, the sum of the first n terms
 a :: the first term
 d :: the common difference, any term take away the one before
 l :: the last term
@@ -38,7 +37,7 @@ find: least value of n, sum exceeds, sum is greater than 1000, find the number o
 ## A term from two sums
 find: given Sn = 3n^2 + 2n find un, Sn - Sn-1
 
-$$u(n)=S(n)-S(n-1)$$ learn
+$$u_n=S_n-S_(n-1)$$ learn
 **Sₙ = 3n² + 2n:** u₁ = S₁ = 5, S₂ = 16, so u₂ = 11 and d = 6.
 
 ## Prove the sum formula

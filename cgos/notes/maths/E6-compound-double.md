@@ -5,13 +5,13 @@ find: express in the form R cos(x - a), find the maximum value and the smallest 
 
 # Compound and Double Angles
 
-**sin(A ± B) = sin A cos B ± cos A sin B** (given)
-**cos(A ± B) = cos A cos B ∓ sin A sin B** (given)
-**tan(A ± B) = (tan A ± tan B)/(1 ∓ tan A tan B)** (given)
-**Double angles: put B = A. Learn these:**
+**sin(A ± B) = sin A cos B ± cos A sin B**
+**cos(A ± B) = cos A cos B ∓ sin A sin B**
+$$tan(A±B)=(tan(A)±tan(B))/(1∓tan(A)*tan(B))$$ given
+All three are given. **Double angles** (B = A) are not:
 **sin 2A = 2 sin A cos A**
 **cos 2A = cos²A − sin²A = 2cos²A − 1 = 1 − 2sin²A**
-**tan 2A = 2 tan A/(1 − tan²A)**
+$$tan(2A)=(2tan(A))/(1-tan^2(A))$$ learn
 ! In cos(A + B) the sign turns round: it has a **minus**.
 
 ## Use them
@@ -82,6 +82,6 @@ The top is **sin(A + B)** above the ground, and that is green + red:
 For cos(A + B) do the same with the distances across: cos A cos B − sin A sin B. For minus, put −B for B.
 
 ## Go on
-[Search: max and min](search:max and min)
+[R sin(x+α)](solve:R sin(x+α), Max and Min)
 [Prove an identity](note:E8)
 [Trig in real situations](note:E9)

@@ -5,11 +5,10 @@ find: sin^2 + cos^2 = 1, 1 + tan^2 = sec^2, 1 + cot^2 = cosec^2, given that sin 
 
 # Trig Identities
 
-**None of these are given. Learn them.**
-**tan θ = sin θ/cos θ**
-**sin²θ + cos²θ = 1**
-**1 + tan²θ = sec²θ**
-**1 + cot²θ = cosec²θ**
+$$tan(θ)=sin(θ)/cos(θ)$$ learn
+$$sin^2(θ)+cos^2(θ)=1$$ learn
+$$1+tan^2(θ)=sec^2(θ)$$ learn
+$$1+cot^2(θ)=cosec^2(θ)$$ learn
 The last two are the second one divided by cos²θ and by sin²θ.
 
 ## All the ways round

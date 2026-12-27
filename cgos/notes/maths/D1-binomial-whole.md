@@ -7,8 +7,7 @@ find: find the first three terms, find the coefficient of x^3, find the value of
 
 **(a + b)ⁿ = aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + ... + bⁿ**
 Each term is **ⁿCᵣ × (first)ⁿ⁻ʳ × (second)ʳ**. The two powers always add to n.
-**ⁿCᵣ** (key: [CATALOG], Probability) is
-$$n!/(r!(n-r)!)$$ given
+$$nCr=n!/(r!*(n-r)!)$$ given
 n! = n × (n − 1) × ... × 1, and 0! = 1. (n over r) in tall brackets, ⁿCᵣ and nCr all mean the same.
 
 ## Expand a bracket

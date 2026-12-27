@@ -1,0 +1,55 @@
+ref: aqa G2, edexcel 7.2
+group: aqa G: Differentiation, edexcel 7 Differentiation
+find: derivatives table differentiate x^n e^x ln x sin cos tan a^x power rule sec cosec cot standard results
+find: find dy/dx, differentiate y = 3x^4, differentiate square root, differentiate 1/x^2, derivative of 2^x
+
+# Standard Derivatives
+
+| y | dy/dx | |
+|---|---|---|
+| xⁿ | n xⁿ⁻¹ | learn |
+| eᵏˣ | k eᵏˣ | learn |
+| ln x | 1/x | learn |
+| aᵏˣ | k aᵏˣ ln a | learn |
+| sin kx | k cos kx | learn |
+| cos kx | −k sin kx | learn |
+| tan kx | k sec² kx | given |
+These are only true with x in **radians**.
+
+## The other given ones
+find: derivative of sec x, cosec x, cot x
+
+| y | dy/dx |
+|---|---|
+| sec x | sec x tan x |
+| cosec x | −cosec x cot x |
+| cot x | −cosec² x |
+
+## Powers of x
+find: root x, 1/x, negative and fractional powers, expand first, split a fraction
+
+**Get every term into the form axⁿ first.** Multiply by the power, then take 1 off it.
+| y | Write | dy/dx |
+|---|---|---|
+| 5x³ | | 15x² |
+| √x | x^(1/2) | ½x^(−1/2) |
+| 4/x² | 4x⁻² | −8x⁻³ |
+| (x² + 3)/x | x + 3x⁻¹ | 1 − 3x⁻² |
+| 7 | | 0 |
+! 1/x differentiates to −1/x², not to ln x.
+! e² and ln 3 are only numbers: their derivative is 0.
+
+## Why aˣ gives aˣ ln a
+find: prove derivative of a^x, show that d/dx of 2^x is 2^x ln 2
+
+aˣ = e^(x ln a). The derivative is ln a × e^(x ln a) = **aˣ ln a**.
+
+## ln with a number in it
+find: differentiate ln(3x), ln x^2
+
+ln 3x = ln 3 + ln x, so its derivative is **1/x**, not 1/(3x). ln x² = 2 ln x: 2/x.
+
+## Go on
+[Product, quotient, chain rule](note:G4)
+[Integrals](note:H2)
+[Search: differentiate](search:differentiate)

@@ -6,10 +6,10 @@ find: show that the common ratio is, find the sum to infinity, explain why the s
 # Geometric Sequences
 
 **Multiply by the same number, r, each time.**
-$$u=a*r^(n-1)$$ learn
-$$S=(a(1-r^n))/(1-r)$$ given
+$$u_n=a*r^(n-1)$$ learn
+$$S_n=(a(1-r^n))/(1-r)$$ given
 Sum to infinity, only when |r| < 1:
-$$S(∞)=a/(1-r)$$ given
+$$S_∞=a/(1-r)$$ given
 u, S :: the nth term uₙ and the sum of n terms Sₙ
 a :: the first term
 r :: the common ratio, any term ÷ the one before

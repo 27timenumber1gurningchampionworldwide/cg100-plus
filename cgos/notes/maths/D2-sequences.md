@@ -47,6 +47,6 @@ Work out uₙ₊₁ − uₙ and show it is **positive** for all n.
 ! Three terms going up is not a proof.
 
 ## Go on
-[Sequence: p and q, Limit, Sum](solve:Sequence: p and q, Limit, Sum S∞)
+[Sequence: p and q, Limit, Sum](solve:Sequence: p and q, Limit, Sum Sₙ)
 [Iteration](note:I2)
 [Search: recursion](search:recursion)
