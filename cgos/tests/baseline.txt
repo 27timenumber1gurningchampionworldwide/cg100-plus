@@ -279,6 +279,8 @@ v200langtexttest 161 161
 v200onbtest 389 389
 v200pridetest 297 297
 v200subjsearchtest 287 287
+v210usbscreenstest 54 54
+v210usbscreensemutest 77 77
 v201homekeystest 25 25
 v210notestest 118 118
 v210notesemutest 9 9
