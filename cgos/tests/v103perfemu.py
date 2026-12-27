@@ -64,7 +64,8 @@ SCREENS = {
 }
 
 
-# the biggest lists, and what is held in them: the keys before (from HOME), the keys held
+# the biggest lists, and what is held in them: the keys before (from HOME), the keys held. After a / it starts from HOME again: where the
+# cursor is after RIGHT was held hangs on whether one more repeat fits in, and DEL costs 11 ms a step from the line's end, 18 from its middle
 HELD = {
     'HOME': ('', 'RIGHT DOWN'),
     'Catalog': ('1 1 CATALOG', 'DOWN UP PGDOWN'),
@@ -92,7 +93,7 @@ HELD = {
     'Graph': ('5 ' + F3 + ' NEXTTAB EXE', 'RIGHT'),
     'Trace': ('5 ' + F3 + ' NEXTTAB EXE TOOLS 3', 'RIGHT LEFT'),
     'Calculate history': ('1 ' + '1 FRAC 7 EXE 2 SQUARE EXE ' * 20, 'UP DOWN'),
-    'Calculate cursor': ('1 1 2 3 4 5 6 PLUS SIN 3 0 RPAR PLUS SQRT 2 RIGHT MUL 9 8 7 6 5 4 3 2 1 PLUS 1 2 3 4 5 6 7 8 9', 'LEFT RIGHT DEL'),
+    'Calculate cursor': ('1 1 2 3 4 5 6 PLUS SIN 3 0 RPAR PLUS SQRT 2 RIGHT MUL 9 8 7 6 5 4 3 2 1 PLUS 1 2 3 4 5 6 7 8 9', 'LEFT RIGHT / DEL'),
 }
 
 
@@ -165,9 +166,13 @@ def held(name, st='still', g3a=None, ms=2500):
     """[{key, n, mean, worst, after, awake}]: a key held for ms: the steps shown, ms between them (once it repeats), how long after the
     release the last one came, ms of work a step"""
     before, meas = HELD[name]
+    return [x for m in meas.split(' / ') for x in held_from(name, before, m, st, g3a, ms)]
+
+
+def held_from(name, before, meas, st, g3a, ms):
     r = []
     s0 = state(st, g3a, name)
-    t = '%s/%sheld-%s-%s' % (A.WORK, TAG, re.sub(r'\W', '', name), st)
+    t = '%s/%sheld-%s-%s-%s' % (A.WORK, TAG, re.sub(r'\W', '', name), meas.split()[0], st)
     o = run(s0, 'wait=300', *[x for k in before.split() for x in tap(k)], 'wait=1500', 'panel=%s-0.png' % t,
             *[x for i, k in enumerate(meas.split()) for x in ('key=%s:%d:%d' % (LETTERS.get(k, k), ms, ms + 900), 'panel=%s-%d.png' % (t, i + 1))])
     if 'FAULT' in o: print(name, 'FAILED', o[-300:])

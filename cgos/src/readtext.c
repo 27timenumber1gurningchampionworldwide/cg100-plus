@@ -13,7 +13,8 @@ static bool held;
 static int held_at;
 static uint8_t const high[RT_SIZES] = { 16, 19, 23 }, base[RT_SIZES] = { 12, 14, 17 };
 
-int rt_size(void) { return smooth && set_v[SI_TEXTSIZE] < RT_SIZES ? set_v[SI_TEXTSIZE] : RT_NORMAL; }
+static uint8_t most = RT_LARGE;
+int rt_size(void) { int const s = smooth && set_v[SI_TEXTSIZE] < RT_SIZES ? set_v[SI_TEXTSIZE] : RT_NORMAL; return smooth && s > most ? most : s; }
 void rt_page(void)
 {
     smooth = os_extras && set_v[SI_SMOOTHTEXT];
@@ -21,6 +22,7 @@ void rt_page(void)
     int const s = rt_size();
     smooth = s == RT_SMALL ? PART_QUIET(rfs) : s == RT_LARGE ? PART_QUIET(rfl) : PART_QUIET(rfn);
 }
+void rt_at_most(int s) { most = (uint8_t)s; rt_page(); }
 bool rt_smooth(void) { return smooth; }
 int rt_high(void) { return smooth ? high[rt_size()] : 20; }
 int rt_base(void) { return smooth ? base[rt_size()] : 1 + RF_CASIO_BASE; }
@@ -49,6 +51,20 @@ int rt_width(char const *s, bool bold)
 {
     return smooth ? run(0, 0, 0, s, bold, 0) : os_text_raw_width(OSF_MENU, s) + bold;
 }
+
+static bool small;
+void rt_label_page(void) { small = os_extras && set_v[SI_SMOOTHTEXT] && PART_QUIET(rfs); }
+int rt_label(int x, int y, uint16_t color, char const *s, bool bold)
+{
+#ifdef M2_HOST
+    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+#endif
+    if(small) return rfont_s(x, y + base[RT_SMALL], color, s, bold, 1);
+    os_text_raw(x, y, OSF_NARROW, color, s);
+    if(bold) os_text_raw(x + 1, y, OSF_NARROW, color, s);
+    return os_text_raw_width(OSF_NARROW, s) + bold;
+}
+int rt_label_width(char const *s, bool bold) { return small ? rfont_s(0, 0, 0, s, bold, 0) : os_text_raw_width(OSF_NARROW, s) + bold; }
 
 static bool set_size(int s)
 {

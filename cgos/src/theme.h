@@ -133,6 +133,7 @@ void theme_sel_rect(int x0, int y0, int x1, int y1);
 void theme_raw_rect(int x0, int y0, int x1, int y1);
 /* V110GEOM: this frame's last rows are no tab bar (Geometry's measurement box); forgotten with the lit rows */
 void theme_no_tabbar(void);
+void theme_tabbar(void);        /* a tab bar was drawn (popup.c's os_strip_rows, recur.c): it is one with less than half of it black too */
 /* V101GEOM3: this frame is a drawing (Geometry): a black box on it is a figure's own (a selected measurement), no lit
    row, except in a popup's panel (theme_popup_rect); forgotten with the lit rows */
 void theme_canvas(void);

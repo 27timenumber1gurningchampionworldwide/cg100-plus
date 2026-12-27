@@ -2,7 +2,7 @@
    only), below Casio's Simultaneous / Polynomial / Solver:
 
      Trig Solve               Eq:, From=, To= (in the angle unit)
-     Simultaneous (Curves)    Eq1:, Eq2:, Eq3: (any equations, exact)
+     Simultaneous (Any)       Eq1: to Eq6: (any equations, 2 to 6: cas_any.c)
      Circle                   Through 3 Points (x1..y3) / From its Equation
      Numerical Methods        Sign Change, Newton-Raphson, Fixed-Point
                               Iteration, Trapezium Rule
@@ -32,7 +32,9 @@
 #include "board.h"
 #include "subject.h"
 #include "x_eqx.h"
+#include "chk.h"
 #include "x_solve.h"
+#include "showme.h"
 #include "vars.h"
 #include "matrix.h"
 #include "gt.h"
@@ -52,8 +54,12 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include "coldstr.h"
 #include "cs.h"              /* dm_run */
 #include "parts.h"
+#include "de.h"
+#include "notes.h"
 #include <stddef.h>
 #include "txtadd.h"
+#include "formio.h"
+#include "practise.h"
 extern char working_title[48];
 
 #define VALUE_Y 48
@@ -150,10 +156,13 @@ static form_t const forms[X_COUNT] = {
         { "Eq:", F_EQ, D_NONE, 0, "Eq: the equation, in x or " THETA ",\ne.g. sin 2x=cos x" },
         { "From=", F_ANGLE, D_FROM, 0, "From: where the range starts" },
         { "To=", F_ANGLE, D_TO, 0, "To: where the range ends\n(" DEG " in Degree, rad in Radian)" } } },
-    [X_SIMULT] = { "Simultaneous (Curves)", "Simultaneous Curves", 3, (field_t const[]){
+    /* V210SIMANY: a row more each time the last one is filled (simult_rows) */
+    [X_SIMULT] = { "Simultaneous (Any)", "Simultaneous: Any", ANY_MAX, (field_t const[]){
         { "Eq1:", F_EQ, D_NONE, 0, "Eq1: an equation in x and Y,\ne.g. Y=2x+1" },
         { "Eq2:", F_EQ, D_NONE, 0, "Eq2: the other one,\ne.g. x" SQ "+Y" SQ "=25" },
-        { "Eq3:", F_EQ, D_NONE, 1, "Eq3: only for three letters;\nelse leave it empty" } } },
+        { "Eq3:", F_EQ, D_NONE, 1, "Eq3: only for three letters;\nelse leave it empty" },
+        { "Eq4:", F_EQ, D_NONE, 1, "Eq4, Eq5, Eq6: one more for each\nmore letter" },
+        { "Eq5:", F_EQ, D_NONE, 1, NULL }, { "Eq6:", F_EQ, D_NONE, 1, NULL } } },
     [X_CIRCLE3] = { "Through 3 Points", "Circle: 3 Points", 6, (field_t const[]){
         { "x" S1 "=", F_NUM, D_NONE, 0, "x" S1 ", y" S1 ": the first point" },
         { "y" S1 "=", F_NUM, D_NONE, 0, NULL },
@@ -361,9 +370,14 @@ static form_t const forms[X_COUNT] = {
     [X_SHOW] = { "Show That", "Show That", 2, (field_t const[]){
         { "Start:", F_EXPR, D_NONE, 0, "Start: what to begin with,\ne.g. sin 2x/(1+cos 2x), or an\ninequality to prove", NULL },
         { "Target:", F_EXPR, D_NONE, 1, "Target: what to show it\nequals, e.g. tan x (for an\ninequality: x>0, or empty)", NULL } } },
-    [X_VERIFY] = { "Identity Check", "Identity Check", 2, (field_t const[]){
-        { "Left side:", F_EXPR, D_NONE, 0, "Left side, Right side: is one\nequal to the other for every x?", NULL },
-        { "Right side:", F_EXPR, D_NONE, 0, "e.g. sin" SQ "x+cos" SQ "x and 1", NULL } } },
+    /* V210CHECK: chk.h (it was Identity Check: two expressions are one of the things it compares) */
+    [X_VERIFY] = { "Check My Working", "Check My Working", 6, (field_t const[]){
+        { "Line 1:", F_EQ, D_NONE, 0, "Line 1: a line you know is\nright, e.g. x" SQ "=5x or (x+3)" SQ, NULL },
+        { "Line 2:", F_EQ, D_NONE, 0, "Line 2: what you wrote next.\nTwo answers: x=0,x=5", NULL },
+        { "Line 2 is:", F_CHOICE, D_NONE, 0, "Line 2 is: the next line, or\nline 1 differentiated or\nintegrated", "The next line|The derivative|The integral" },
+        { "Range in the question", F_HEAD, D_NONE, 0, NULL, NULL },
+        { "From=", F_NUM, D_NONE, 1, "From, To: the question's\nrange, e.g. 0 to 360", NULL },
+        { "To=", F_NUM, D_NONE, 1, NULL, NULL } } },
     [X_CIS] = { "Geometric", "Complex Series", 3, (field_t const[]){
         { "Term=", F_EXPR, D_NONE, 0, "Term: the k-th term of C or S,\nin K and x: a number to the\npower K times cos Kx or sin Kx", NULL },
         { "From k=", F_NUM, D_FROM, 0, "From k: the first k (empty: 0)", NULL },
@@ -435,7 +449,7 @@ static form_t const sforms[XS_N] = {
         { "or where y=", F_NUM, D_NONE, 1, "Told y and not x: the point\nwhere the curve has this y", "(if no x)" } } },      /* V200AQAMATHS */
     [XS_AREA] = { "Area Between", "Area Between", 5, (field_t const[]){
         { "Curve y=", F_EXPR, D_NONE, 0, "Curve: its equation as printed", NULL },
-        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge", "x-axis|y=" },
+        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To", "x-axis|y=|Through curve at From and To" },
         { "Line y=", F_EXPR, D_NONE, 1, "Line y=: the line, e.g. 2x+1\n(for Line: y= only)", "(for Line: y=)" },
         { "From=", F_NUM, D_NONE, 1, "From, To: the x values at the\nends (empty: where they meet)", "(empty: where they meet)" },
         { "To=", F_NUM, D_NONE, 1, NULL, "(empty: where they meet)" } } },
@@ -2039,7 +2053,7 @@ static form_t const eforms[] = {
         YGIVEN } },
     [XS_AREA] = { "Area Between", "Area Between", 6, (field_t const[]){
         { "Curve y=", F_EXPR, D_NONE, 0, "Curve: its equation as printed", NULL },
-        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge", "x-axis|y=" },
+        { "Line:", F_CHOICE, D_NONE, 0, "Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To", "x-axis|y=|Through curve at From and To" },
         { "Line y=", F_EXPR, D_NONE, 1, "Line y=: the line, e.g. 2x+1\n(for Line: y= only)", "(for Line: y=)" },
         { "Line 2 y=", F_EXPR, D_NONE, 1, "Line 2: when two lines and the\ncurve bound the region", "(empty: one line)" },
         { "From=", F_NUM, D_NONE, 1, "From, To: the x values at the\nends (empty: where they meet)", "(empty: where they meet)" },
@@ -2261,6 +2275,8 @@ static form_t const *sform(int t)      /* type t's form, with the exam board (th
     return &eform[i];
 }
 static int solve_t;                     /* V1SOLVE: the question type on X_SOLVE */
+static note_hit_t topic_due;            /* V210NOTES: TOOLS > Topic Notes: which, and that it was picked */
+static bool topic_wanted;
 static bool carry_live;                 /* V1SOLVE2: a solution was found: a new type takes what it carries */
 static expr_t *carried[MAXF];           /* V1SOLVE2: the fields filled from it (blue while unchanged) */
 static form_t aform;                    /* NOV3FIX3: Area, with Line y= only when Line: is y= */
@@ -2298,6 +2314,14 @@ static char given_name[2];              /* HOMES2: the matrix's letter (With Let
 static expr_t *given_grid;              /* ... and its cells, for the Working's first row */
 static char a[MAXF][200];               /* the fields as the commands read them */
 static uint8_t ch[X_COUNT][MAXF];       /* HOMES3: F_CHOICE's option (NOV1FIX2: Start as x0 at first; EXE opens its list) */
+static form_t siform;                   /* V210SIMANY: Simultaneous (Any), with its rows so far */
+static void simult_rows(void)
+{
+    int n = ANY_MAX;
+    while(n > 3 && !fx[X_SIMULT][n - 1] && !fx[X_SIMULT][n - 2]) n--;
+    siform = forms[X_SIMULT];
+    siform.nf = (uint8_t)n;
+}
 static void area_rows(void) { aform = forms[X_AREA]; aform.nf = ch[X_AREA][3] == 1 ? 5 : 4; }
 /* PFIX3: a field's name; the iterations' start row is named from Start as (x0= or x1=) */
 static char const *fname(field_t const *f)
@@ -2683,6 +2707,19 @@ static void draw_setup_with(expr_t const *edit, cursor_t const *cur)
 
 static void draw_setup(void) { draw_setup_with(NULL, NULL); }
 
+static form_t checkform;                    /* V210CHECK: From and To are rows of it only for an equation with sin, cos ... in it */
+static void check_rows(void)
+{
+    char t[200];
+    bool eq = false, trig = false;
+    for(int i = 0; i < 2; i++) if(fv[i]) {
+        m2_to_ascii(fv[i], t, sizeof t);
+        eq |= strpbrk(t, "=<>") != NULL;
+        trig |= strstr(t, "sin(") || strstr(t, "cos(") || strstr(t, "tan(") || strstr(t, "sec(") || strstr(t, "cot(");
+    }
+    checkform = forms[X_VERIFY];
+    if(!(eq && trig) || ch[X_VERIFY][2]) checkform.nf = 3;
+}
 /* HOMES2: a row the lit bar can stop on (headings and f(x) are not fields) */
 /* V200AQAMATHS: a row the choice above it makes idle ("(not used)", g(x) with Newton-Raphson, Line y= with the x-axis):
    EXE, UP and DOWN go past it while it is empty */
@@ -2695,7 +2732,8 @@ static bool idle_row(int i)
     char const *t = xs_field_tag(solve_t, i, ch[which]), *own = form->f[i].tag;
     if(t && !strcmp(t, "(not used)")) return true;
     if(!own) return false;                      /* by the row's own words: the two boards' forms have them at different places */
-    if(!strcmp(own, "(Iteration only)") || !strcmp(own, "(for Line: y=)")) return !ch[which][i - 1];
+    if(!strcmp(own, "(for Line: y=)")) return ch[which][i - 1] != 1;      /* (V210FIND: nor Through curve) */
+    if(!strcmp(own, "(Iteration only)")) return !ch[which][i - 1];
     return (!strcmp(own, "(tow bar only)") && ch[which][0] != 2) || (!strcmp(own, "(slope only)") && ch[which][0] != 3);
 }
 static bool selectable(int i) { return i >= form->nf || (form->f[i].kind != F_HEAD && form->f[i].kind != F_GIVEN && !idle_row(i)); }
@@ -2758,6 +2796,8 @@ static bool numeric_form(void)
    them (shown filled; AC or DEL clears). Fixed-Point's g(x) is another function (x=g(x)), so
    it keeps its own. Saved with the app state (SAVE1's records). */
 static expr_t *shared_fx[2];
+static bool io_fresh;                   /* V210FORMS (x_eqx_io.inc): the form is not the student's: nothing of it goes on to another */
+static int io_row, on_show;             /* ... how many forms are on the screen, one over the other */
 static bool shared_loaded;
 #define XQ_STATE 1
 static int family(int w)
@@ -2789,7 +2829,7 @@ static void shared_load(void)
 static void shared_put(int i)
 {
     int fam = family(which);
-    if(fam < 0 || i != 0 || form != &forms[which]) return;
+    if(fam < 0 || i != 0 || form != &forms[which] || io_fresh) return;
     m2_free(shared_fx[fam]);
     shared_fx[fam] = fv[0] ? m2_copy(fv[0], NULL, 0) : NULL;
     if(carry_live && xs_carry_find("curve")) {      /* V200AQAMATHS: f(x) cleared or typed again here: not the older curve in the next form */
@@ -2847,6 +2887,7 @@ static bool enter(int first)
             shared_put(line);
             if(which == X_TRAP && (line == 4 || line == 5)) trap_sync(line);
             if(which == X_TRAP && line == 4) line = 5;      /* (Strips follows it: EXE goes on to Execute) */
+            if(which == X_SIMULT) simult_rows();
             if(line < form->nf) next_line();
             break;
         }
@@ -2921,17 +2962,18 @@ static expr_t *show(cx a)
     extern bool cas_show_paren;
     bool was_paren = cas_show_paren;
     if(which >= X_ISUB) cas_show_paren = true;     /* HOMES4: (2, 3), not braces */
-    cas_show_posfirst = which == X_SHOW || which == X_AREA || (which == X_SOLVE && solve_t >= XS_MDIM && solve_t <= XS_MSAY) || (which == X_SOLVE && solve_t == XS_RATES && board()->edx);     /* NOV3FIX3: Area=π-2 */
+    cas_show_posfirst = which == X_SHOW || which == X_AREA || (which == X_SOLVE && solve_t == XS_AREA) || (which == X_SOLVE && solve_t >= XS_MDIM && solve_t <= XS_MSAY) || (which == X_SOLVE && solve_t == XS_RATES && board()->edx);     /* NOV3FIX3: Area=π-2 */
     bool was_asis = cas_show_asis;
-    if(which == X_AREA) cas_show_asis = true;      /* NOV3FIX3: 32ln 2-33/2, as the Working ends (not over one denominator) */           /* PFIX1: Show That's lines lead with a positive term: 21-θ, 60/(r-r²) */
+    if(which == X_AREA || (which == X_SOLVE && solve_t == XS_AREA)) cas_show_asis = true;      /* NOV3FIX3: 32ln 2-33/2, as the Working ends (not over one denominator) */           /* PFIX1: Show That's lines lead with a positive term: 21-θ, 60/(r-r²) */
     cas_show_work = which == X_SHOW || which == X_VERIFY || which == X_INDUCT || which == X_TRANSF;
-    extern bool cas_show_tidy;
+    extern bool cas_show_tidy, cas_show_grid;
+    if(which == X_MINV && c_type(a) == C_LIST) cas_show_grid = cas_show_work = true;       /* v210work: rows drawn as a matrix */
     cas_show_tidy = true;                          /* UX9 */
     if(de_small()) cas_row_lower = cas_work_lower = cas_work_consts = true;
     if(show_taught >= 0) cas_work_row_expr(show_taught, e);
     else { cas_float_text = fix_text; cas_show(a, e); cas_float_text = NULL; }
     cas_row_lower = cas_work_lower = cas_work_consts = false;
-    cas_show_posfirst = cas_show_work = cas_show_tidy = false;
+    cas_show_posfirst = cas_show_work = cas_show_tidy = cas_show_grid = false;
     cas_show_asis = was_asis;
     cas_show_paren = was_paren;
     cas_show_ascending = false;
@@ -2991,6 +3033,14 @@ static void work_line_text(int i, char *out, int size)
         if(e) { m2_to_linear(e, t, sizeof t); m2_free(e); }
     }
     snprintf(out, size, "%s%s%s", l ? TR(l) : "", l && l[0] && t[0] ? " " : "", t);
+}
+
+/* V210WORK: Working line i has a fraction: as text it is (a)\xb9(b), so it is drawn */
+static bool has_bar(int i)
+{
+    char t[160] = "";
+    cas_work_row_text(i, t, sizeof t);
+    return strchr(t, '\xb9');
 }
 
 /* "(a, b)" or "(a, b, c)" */
@@ -3590,8 +3640,7 @@ static bool execute_(void)
     case X_AREA: cmd[0] = 0; break;              /* NOV3FIX3: no typed command (area_line) */
     case X_TRIG: snprintf(cmd, sizeof cmd, "trigsolve(%s,%s,%s,%s)", a[0], letter, a[1], a[2]); break;
     case X_SIMULT:
-        if(a[2][0]) snprintf(cmd, sizeof cmd, "simult(%s,%s,%s)", a[0], a[1], a[2]);
-        else snprintf(cmd, sizeof cmd, "simult(%s,%s)", a[0], a[1]);
+        cmd[0] = 0;                              /* V210SIMANY: no typed command (simult_line) */
         break;
     case X_CIRCLE3: snprintf(cmd, sizeof cmd, "circle3((%s,%s),(%s,%s),(%s,%s))", a[0], a[1], a[2], a[3], a[4], a[5]); break;
     case X_CIRCLE: x_to_X(a[0]); snprintf(cmd, sizeof cmd, "circle(%s)", a[0]); break;
@@ -3844,7 +3893,17 @@ static bool solve_execute(void)
         cursor_t c = { work_q, 0 };
         int k = 0;                          /* (the first given that is filled in) */
         while(k < form->nf && !fv[k]) k++;
-        if(k < form->nf) { m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name); m2_insert_expr(&c, fv[k]); }
+        if(solve_t == XS_SUVAT || solve_t == XS_TRIANGLE)       /* V210FIND: these name every value given, as the Formula Solver's did */
+            for(bool first = true; k < form->nf; k++) {
+                if(!fv[k]) continue;
+                if(!first) m2_insert_string(&c, ", ");
+                first = false;
+                m2_insert_string(&c, form->f[k].name);
+                m2_insert_expr(&c, fv[k]);
+                char const *u = unit_of(&form->f[k]);
+                if(u && !strcmp(u, DEG)) m2_insert_string(&c, DEG);
+            }
+        else if(k < form->nf) { m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name); m2_insert_expr(&c, fv[k]); }
         else m2_insert_string(&c, form->title);
     }
     return true;
@@ -4061,6 +4120,65 @@ static bool area_line(int *code)
     *code = EV_OK;
     return true;
 }
+/* V210SIMANY: Simultaneous (Any): the equations typed, whichever rows they are in. A word (No Solution) goes to out */
+static int simult_bad;
+static char simult_more[48];            /* said over the solutions when they may not be all */
+static bool simult_line(expr_t *out, int *code)
+{
+    static char why[48], t[sizeof a[0] + 32];
+    cas_note[0] = 0;
+    cas_area_note[0] = cas_area_note_dec[0] = 0;
+    cas_last = 0;
+    cas_work_reset();
+    cas_work_rows = NULL;
+    cas_work_nrows = 0;
+    simult_bad = 0;
+    simult_more[0] = 0;
+    cx r = 0;
+    bool all = false;
+    int n = 0, st = ANY_MEMORY, letters = 0;
+    for(int numbers = 0; numbers < 2 && st == ANY_MEMORY; numbers++) {
+        if(!cas_init(0, 0, 0)) break;
+        cas_reset();
+        cas_angle_unit = ev_angle == ANGLE_DEG ? 1 : ev_angle == ANGLE_GRA ? 2 : 0;
+        cx e[ANY_MAX];
+        n = 0;
+        for(int i = 0; i < ANY_MAX && i < form->nf; i++) {
+            if(!a[i][0]) continue;
+            cas_args_fix(a[i], t, sizeof t);
+            e[n] = cas_parse(t);
+            bool eq = e[n] && !cas_error && (c_type(e[n]) != C_REL || c_kind(e[n]) == R_EQ) && c_type(e[n]) != C_LIST;
+            if(!eq) {
+                simult_bad = i;
+                *code = EV_SYNTAX;
+                ev_reason = e[n] && !cas_error ? "An equation needs an = sign" : "Type the equation as printed";
+                return true;
+            }
+            n++;
+        }
+        letters = cas_any_letters(e, n);
+        st = cas_any(e, n, numbers, &r, &all);
+    }
+    cursor_t c = { out, 0 };
+    switch(st) {
+    case ANY_LETTERS:
+        *code = EV_MATH;
+        snprintf(why, sizeof why, "%d letters need %d equations", letters, letters);
+        ev_reason = !letters ? "There is no letter to find" : letters > ANY_MAX ? "Six letters at most" : why;
+        return true;
+    case ANY_MEMORY: *code = EV_MEMORY; ev_reason = "Not enough memory"; return true;
+    case ANY_STOPPED: *code = EV_STOP; return true;             /* (execute says Break) */
+    case ANY_NONE: m2_insert_string(&c, "No Solution"); break;
+    case ANY_INFINITE: m2_insert_string(&c, "Infinitely Many Solutions"); break;
+    case ANY_NOTFOUND: m2_insert_string(&c, "Not Found"); snprintf(simult_more, sizeof simult_more, "There may still be a solution"); break;
+    default:
+        cas_last = r;
+        if(!all) snprintf(simult_more, sizeof simult_more, "%d found: there may be others", c_type(c_arg(r, 0)) == C_LIST ? c_n(r) : 1);
+    }
+    cas_render_work();
+    *code = EV_OK;
+    return true;
+}
 static bool lines_line(int *code)
 {
     cas_note[0] = 0;
@@ -4226,6 +4344,33 @@ static void dt_rows(cx el)
     add_row("=", c_arg(el, 1));
 }
 
+/* V210CHECK: the verdict as the headline, what shows it below. false: the two sides are one for some values of the letters
+   (GCSE: x²+8x+10=(x+a)²+b), which run_cmd's verify( finds */
+static bool check_work(void)
+{
+    chk_t r;
+    bool const range = form->nf > 3;
+    chk_exprs(fv[0], fv[1], ch[X_VERIFY][2], range ? fv[4] : NULL, range ? fv[5] : NULL, &r);
+    if(r.verdict == CK_NOT && !ch[X_VERIFY][2] && !strpbrk(a[0], "=<>") && !strpbrk(a[1], "=<>")) {
+        bool more = false;
+        for(char const *p = a[1]; *p; p++) if(*p >= 'A' && *p <= 'Z' && !strchr(a[0], *p)) more = true;
+        for(char const *p = a[0]; *p && !more; p++) if(*p >= 'A' && *p <= 'Z' && !strchr(a[1], *p)) more = true;
+        char cmd[2 * sizeof a[0] + 16];
+        expr_t *out = more ? m2_new(NULL, 0, false) : NULL;
+        int code = EV_SYNTAX;
+        snprintf(cmd, sizeof cmd, "verify(%s,%s)", a[0], a[1]);
+        bool const found = out && cas_line(cmd, out, &code) && code == EV_OK && cas_last && c_type(cas_last) == C_LIST;
+        m2_free(out);
+        if(found) return false;
+    }
+    add_text("", false);
+    cursor_t c = { m2_new(NULL, 0, false), 0 };
+    if(c.e) m2_insert_string(&c, TR(chk_head(&r)));
+    rows[0].x = c.e;
+    res_head = 1;
+    for(int i = 0; i < r.n; i++) add_wrapped(r.t[i], false);
+    return true;
+}
 static bool run_cmd(char const *cmd)
 {
 
@@ -4233,6 +4378,7 @@ static bool run_cmd(char const *cmd)
     res_first = 0;
     res_dec = any_dec = false;
     res_unit = "";
+    if(which == X_VERIFY && check_work()) return true;
     char const *letter = strstr(a[0], "theta") ? "theta" : "x";
     expr_t *out = m2_new(NULL, 0, false);
     if(!out) return false;
@@ -4243,7 +4389,7 @@ static bool run_cmd(char const *cmd)
     cas_work_lower = os_extras && m2_lower && (which == X_SIMULT || de_small());      /* CRITCALCFIX: ... and y small, as it was typed (the others' letters are their own: L, M, dN/dT) */
     int ang = ev_angle;
     if(which == X_VANGLE) ev_angle = ANGLE_DEG;      /* EDXFIX5: its rows and its Working are in degrees (the command follows Angle) */
-    bool ok = which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : cas_line(cmd, out, &code);
+    bool ok = which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : which == X_SIMULT ? simult_line(out, &code) : cas_line(cmd, out, &code);
     ev_angle = ang;
     transf_reversed = false;
     if(ok && code == EV_OK && which == X_TRANSF) {
@@ -4267,6 +4413,7 @@ static bool run_cmd(char const *cmd)
         /* a reason that names the typed command's arguments says nothing here */
         if(which == X_LINES) line = lines_bad;          /* NOV2FIX3: its own reasons, on the field */
         else if(which == X_AREA) line = area_bad;       /* NOV3FIX3 */
+        else if(which == X_SIMULT) line = simult_bad;
         else if(why && strncmp(why, "Can't solve: ", 13) && (strchr(why, '(') || strchr(why, ':') || strstr(why, "Check the brackets")))
             why = which >= X_MDET && !calcx() ? "Check each entry" : which == X_BTERM ? "f(x): a bracket to a power" : which == X_BINOM ? "Bracket: a bracket to a power" : "Check each field";
         if(ok && code == EV_MATH && which == X_MINV) why = "det=0: no inverse";
@@ -4383,7 +4530,7 @@ static bool run_cmd(char const *cmd)
                 if(ang) res_unit = DEG;
                 if(e && l && l[0] && strlen(l) <= 18 && expr_width(e) + 16 * (int)strlen(l) + 30 <= 360) add_row(l, e);
                 else if(e) { if(l && l[0]) add_wrapped(l, true); add_row("", e); }
-                else if(cas_work_txt(i)[0] && (strchr(cas_work_txt(i), 1) || (which == X_SHOW && cas_work_asis(i))) && nrows < MAXR - 1) {
+                else if(cas_work_txt(i)[0] && (strchr(cas_work_txt(i), 1) || (which == X_SHOW && (cas_work_asis(i) || has_bar(i)))) && nrows < MAXR - 1) {
                     /* NOV1FIX3: and Show That's lines with values in them (F(pi/2)-F(0)=(...)-(...)) */
                     /* NOV0FIX3: a taught line (Multiply top and bottom by (1-√2√n)/(1-√2√n)) in maths, as the others */
                     if(l && l[0]) add_wrapped(l, true);
@@ -4405,11 +4552,6 @@ static bool run_cmd(char const *cmd)
                 }
             }
         }
-        if(which == X_VERIFY && nrows == 1 && !cas_work_n() && rows[0].x) {
-            char t[24];
-            linear(rows[0].x, t, sizeof t);
-            if(!strcmp(t, "Identity")) add_text("The two sides agree for every x", true);
-        }
         if(!nrows && nrows < MAXR) {
             row_t *r = &rows[nrows++];
             r->lab[0] = 0;
@@ -4418,6 +4560,7 @@ static bool run_cmd(char const *cmd)
             r->d = NULL;
             r->blue = false;
             r->unit = "";
+            if(which == X_SIMULT && simult_more[0]) add_text(simult_more, true);
         }
         m2_free(out);
         goto done;
@@ -4776,6 +4919,7 @@ static bool run_cmd(char const *cmd)
         /* one set {x=.., Y=..}, or a list of them */
         bool many = c_type(v) == C_LIST && c_n(v) && c_type(c_arg(v, 0)) == C_LIST;
         int ns = many ? c_n(v) : 1;
+        if(simult_more[0]) add_text(simult_more, true);
         for(int s = 0; s < ns; s++) {
             cx set = many ? c_arg(v, s) : v;
             if(ns > 1) { snprintf(lab, sizeof lab, "Solution %d", s + 1); add_text(lab, true); }
@@ -5739,13 +5883,17 @@ static bool result_screen(void)
     }
 }
 
+static expr_t const *fill_first;        /* V210FIND: what the first field of a question starts with: the cursor is on the second */
+static int check_at;                    /* V210CHECK: the row Check My Working opens on, its lines filled in */
 static void enter_form(int w)
 {
     which = w;
     if(w == X_AREA) area_rows();
-    form = w == X_SOLVE ? sform(solve_t) : w == X_AREA ? &aform : w == X_DE1F ? &fform : w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE ? &tform : &forms[w];
+    if(w == X_SIMULT) simult_rows();
+    form = w == X_SOLVE ? sform(solve_t) : w == X_AREA ? &aform : w == X_SIMULT ? &siform : w == X_VERIFY ? &checkform : w == X_DE1F ? &fform : w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE ? &tform : &forms[w];
     more_at = w == X_SOLVE && more_of(solve_t) >= 0 && form->nf > sforms[solve_t].nf ? sforms[solve_t].nf : -1;
     fv = fx[w];
+    if(w == X_VERIFY) check_rows();
     shared_load();                          /* UX8 */
     int fam = family(w);
     if(fam >= 0) { m2_free(fv[0]); fv[0] = shared_fx[fam] ? m2_copy(shared_fx[fam], NULL, 0) : NULL; }
@@ -5754,6 +5902,8 @@ static void enter_form(int w)
     err_behind = NULL;
     while(!selectable(line)) line++;
     if(w == X_DTABLE) line = tcol = t_top = 0;
+    if(w == X_SOLVE && fill_first) line = 1;
+    if(w == X_VERIFY && check_at) { line = check_at == 1 ? 1 : form->nf > 3 ? 4 : 3; check_at = 0; }
 }
 
 /* HOMES3: F_CHOICE: its options in a list */
@@ -5814,6 +5964,7 @@ static void u_put(void const *d, int size)
     for(int i = 0; i < MAXF; i++) { ch[which][i] = (uint8_t)vr_u8(&r); m2_free(fv[i]); fv[i] = vr_expr(&r); }
     if(which == X_DTABLE) for(int i = 0; i < 2 * TMAX; i++) { m2_free(tcell[i / 2][i % 2]); tcell[i / 2][i % 2] = vr_expr(&r); }
     if(which == X_AREA) area_rows();
+    if(which == X_SIMULT) simult_rows();
     line = l; tcol = tc;
     shared_put(0);
 }
@@ -5846,24 +5997,63 @@ static bool run_form1(int w);
 static bool run_form(int w)
 {
     undo_grid_drop();
+    on_show++;
     bool home = run_form1(w);
+    on_show--;
     undo_grid_drop();
     return home;
+}
+static struct { void const *d; int n; } typed_first;      /* V210SHOW: xq_solve_with */
+static bool rows_lit;                   /* the form's rows are shown, not its answer */
+/* ... and what the lit row takes, for Show Me: its description's first words; of a row without one, those of the row above it (From, To) */
+bool xq_row_says(char *t, int size)
+{
+    if(!rows_lit) return false;
+    char const *d = line >= form->nf ? "Execute" : NULL;
+    for(int i = line; i >= 0 && !d; i--) if((d = form->f[i].desc) && i < line && (form->f[i + 1].kind == F_HEAD || form->f[i].kind == F_CHOICE)) return false;
+    if(!d) return false;
+    int n = 0;
+    d = TR(d);
+    for(char const *e = show_break(d); n < size - 2; d++) {
+        if(d == e) {                    /* a line's end: a space */
+            if(!*d) break;
+            e = show_break(d + 1);
+            t[n++] = ' ';
+            continue;
+        }
+        if(!strncmp(d, ",\n", 2) && d + 1 == e && !*show_break(d + 2)) break;         /* ("..., / e.g. ...") */
+        if(!strncmp(d, ", e.g.", 6)) break;
+        t[n++] = *d;
+    }
+    t[n] = 0;
+    return true;
+}
+/* V210PRACT: Practise has questions on this type */
+static bool practised(void)
+{
+    static uint16_t const on[] = { PRACTISE_TYPES };
+    if(!os_extras || which != X_SOLVE || !PART_THERE(pract) || !xq_usual_rows(solve_t)) return false;
+    for(unsigned i = 0; i < sizeof on / sizeof *on; i++) if(on[i] == solve_t) return true;
+    return false;
 }
 static bool run_form1(int w)
 {
     bool undo_due = false;
     enter_form(w);
+    if(typed_first.d) { u_put(typed_first.d, typed_first.n); typed_first.d = NULL; }
     bool result = false;
     key_wait_release();
     while(1) {
         if(result) {
+            rows_lit = false;
             if(family(w) >= 0 && fv[0]) { xs_carry_clear(); xs_carry_given("curve", fv[0]); carry_live = true; }      /* V200AQAMATHS: and its own goes on to the next part */
             if(result_screen()) return true;
             result = false;
             if(want_solve || pasted || xq_draw_e) return false;
         }
         if(undo_due) { undo_due = false; undo_grid_done(&f_undo); }
+        rows_lit = true;
+        if(which == X_VERIFY) check_rows();
         draw_setup();
         dupdate();
         int k = hs_key();           /* V110SEARCH: the search row's facts first (homesearch.c) */
@@ -5875,13 +6065,26 @@ static bool run_form1(int w)
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
         if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
-            popitem_t it[2] = { { "Input Descriptions", NULL, 0 } };
-            int n = 1;
+            popitem_t it[4] = { { "Input Descriptions", NULL, 0 } };
+            int n = 1, show = 0, practise = 0, topic = -1;
             if(is_de()) it[n++] = (popitem_t){ "Form a DE", NULL, 0 };
             if(which == X_DTABLE) it[n++] = (popitem_t){ "Fill From Lists", NULL, 0 };
             if(which == X_TRANSF) it[n++] = (popitem_t){ "Swap From/To", NULL, 0 };    /* UX7 */
+            if(which == X_SOLVE && os_extras && form == &sforms[solve_t] && show_form_of(solve_t) >= 0) { show = n; it[n++] = (popitem_t){ "Show Me", NULL, 0 }; }      /* V210SHOW */
+            if(practised()) { practise = n; it[n++] = (popitem_t){ "Practise", NULL, 0 }; }         /* V210PRACT */
+            if(which == X_SOLVE && notes_lead(true, xq_solve_name(solve_t), &topic_due)) { topic = n; it[n++] = (popitem_t){ "Topic Notes", NULL, 0 }; }
             int r = popup_list("Tools", it, n, 0, draw_setup);
+            if(show && r == show) {
+                int size = 0;
+                void *d = u_snap(&size);
+                bool home = show_form(solve_t, d, size);
+                free(d);
+                if(home) return true;
+                continue;
+            }
+            if(r > 0 && r == topic) { topic_wanted = true; return false; }      /* (over the types, not over this: xq_solve_form) */
             if(r == 0) descriptions();
+            else if(practise && r == practise) { if(practise_form(FIO_ID(FIO_EQX, solve_t))) return true; }
             else if(r == 1 && which == X_TRANSF) { uint8_t t = ch[which][0]; ch[which][0] = ch[which][1]; ch[which][1] = t; }
             else if(r == 1 && is_de()) { if(form_a_de()) return true; }
             else if(r == 1) fill_from_lists();
@@ -5905,7 +6108,7 @@ static bool run_form1(int w)
         else if(k == K_EXE && (which == X_NEWTON || which == X_FIXED || which == X_AREA || which == X_SOLVE) && form->f[line].kind == F_CHOICE && strcmp(form->f[line].name, "Accuracy:")) { if(pick_choice(line)) next_line(); }
         else if(k == K_EXE) { if(which == X_TRAP && line == 4) line = 5; next_line(); }    /* NOV2FIX1: Ordinates, then Execute */
         else if(form->f[line].kind == F_CHOICE) { if(k == K_OK || k == K_RIGHT) pick_choice(line); }
-        else if(k == K_DEL || k == K_AC) { m2_free(fv[line]); fv[line] = NULL; shared_put(line); }
+        else if(k == K_DEL || k == K_AC) { m2_free(fv[line]); fv[line] = NULL; shared_put(line); if(which == X_SIMULT) simult_rows(); }
         else if(k == K_OK || k == K_RIGHT) { if(enter(-1)) return true; }
         else if(eq_types_something(k) || field_starts(k)) { if(enter(k)) return true; }
     }
@@ -5915,9 +6118,9 @@ bool xq_run(int k, void (*behind)(void))
 {
     LATE(solve);
     static int last_c, last_n, last_d;
-    if(k == 0) return run_form(X_TRIG);
+    if(k == 0) return xq_solve_only(XS_TRIG);     /* V210FIND: Solve a Question's form, which does all of it and shows a part (a) too: one Trig Equation, */
     if(k == 4) return run_form(X_LINES);           /* NOV2FIX3 */
-    if(k == 5) return run_form(X_AREA);            /* NOV3FIX3 */
+    if(k == 5) return xq_solve_only(XS_AREA);     /* one Area Between, */
     if(k == 1) return run_form(X_SIMULT);
     if(k == 2) {
         static popitem_t const it[2] = { { "Through 3 Points", NULL, 0 }, { "From its Equation", NULL, 0 } };
@@ -5928,10 +6131,12 @@ bool xq_run(int k, void (*behind)(void))
     }
     if(k == 6) {
         /* HOMES3 */
-        static popitem_t const it[3] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 } };
-        int r = popup_list("Differential Equation", it, 3, last_d, behind);
+        static popitem_t const it[4] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 },
+            { "Slope Field, Phase Plane", NULL, 0 } };          /* V210DE: drawn (de.c), a part of its own */
+        int r = popup_list("Differential Equation", it, PART_THERE(diff) ? 4 : 3, last_d, behind);
         if(r < 0) return false;
         last_d = r;
+        if(r == 3) return de_open(0, behind);
         return run_form(X_DE1 + r);
     }
     static popitem_t const it[4] = { { "Sign Change", NULL, 0 }, { "Newton-Raphson", NULL, 0 },
@@ -6066,20 +6271,28 @@ bool xq_lines_form(void)                /* NOV2FIX3: from search (closest, midpo
     return home;
 }
 
-bool xq_area_form(void)                 /* NOV3FIX3: from search (area, shaded, region, enclosed) */
+bool xq_trig_with(expr_t const *e)      /* V210FIND: from Calculate's TOOLS: this equation, From and To still to type */
 {
     LATE(solve);
-    pasted = NULL;
-    bool home = run_form(X_AREA);
-    pasted = NULL;
+    solve_t = -1;                       /* (the last question's fields are not this one's) */
+    fill_first = e;
+    bool const home = xq_solve_only(XS_TRIG);
+    fill_first = NULL;
     return home;
 }
 
-bool xq_trig_form(void)                 /* NOV3FIX1: from search (solve, trig, interval, sin ...) */
+/* V210CHECK: Check My Working with lines from Calculate in it (NULL: none, what was typed there last stays) */
+bool xq_check(expr_t const *l1, expr_t const *l2)
 {
     LATE(solve);
+    if(l1) {
+        for(int i = 0; i < 6; i++) { m2_free(fx[X_VERIFY][i]); fx[X_VERIFY][i] = NULL; ch[X_VERIFY][i] = 0; }
+        fx[X_VERIFY][0] = m2_copy(l1, NULL, 0);
+        if(l2) fx[X_VERIFY][1] = m2_copy(l2, NULL, 0);
+        check_at = l2 ? 2 : 1;
+    }
     pasted = NULL;
-    bool home = run_form(X_TRIG);
+    bool const home = run_form(X_VERIFY);
     pasted = NULL;
     return home;
 }
@@ -6120,6 +6333,7 @@ static bool solve_form(int t)
             carried[k] = fx[X_SOLVE][k];
             if(t == XS_AREA && !strcmp(key, "line")) ch[X_SOLVE][1] = 1;      /* Line: y= */
         }
+        if(fill_first) { m2_free(fx[X_SOLVE][0]); fx[X_SOLVE][0] = m2_copy(fill_first, NULL, 0); carried[0] = NULL; }
     }
     pasted = NULL;
     bool home = run_form(X_SOLVE);
@@ -6133,10 +6347,16 @@ bool xq_solve_form(int t)
     if(t < 0 || t >= XS_N) return false;
     /* (Further Maths is a part of its own: read here, before its form is drawn, not when EXE is pressed) */
     if(XS_FURTHER(t) && t != XS_FDRV && t != XS_DISCR && !PART_READY(furth, NULL)) return false;
-    int was = subject_use(xs_subject(t));
-    bool home = solve_form(t);
-    subject_use(was);
-    return home;
+    /* V210NOTES: TOOLS > Topic Notes: this form is left with what is typed in it, and opened again after the note, whose links may open others */
+    while(1) {
+        topic_wanted = false;
+        int was = subject_use(xs_subject(t));
+        bool home = solve_form(t);
+        subject_use(was);
+        if(!topic_wanted || home) return home;
+        topic_wanted = false;
+        if(notes_open(topic_due.src - NS_TOPIC, topic_due.id, topic_due.line)) return true;
+    }
 }
 
 static int first_lit = -1;
@@ -6171,6 +6391,18 @@ bool xq_solve_at(int t, void (*behind)(void))
     return xq_solve(behind);
 }
 
+/* V210DE: a type's setup filled in by another app */
+bool xq_solve_filled(int t, int choice, expr_t **e, int n)
+{
+    LATE(solve);
+    for(int k = 0; k < MAXF; k++) { m2_free(fx[X_SOLVE][k]); fx[X_SOLVE][k] = k < n ? e[k] : NULL; }
+    memset(ch[X_SOLVE], 0, sizeof ch[X_SOLVE]);
+    memset(carried, 0, sizeof carried);
+    ch[X_SOLVE][0] = choice;
+    solve_t = t;
+    return xq_solve_only(t);
+}
+
 /* V110SEARCH: a type's setup alone (HOME's search: BACK is its results, not the types) */
 bool xq_solve_only(int t)
 {
@@ -6178,6 +6410,14 @@ bool xq_solve_only(int t)
     if(t < 0 || t >= XS_N) return false;
     if(xq_solve_form(t)) { carry_live = xs_carry_curve(); return true; }
     return false;
+}
+
+/* V210SHOW: ... with what was typed in it when its lesson was opened */
+bool xq_solve_with(int t, void const *typed, int n)
+{
+    LATE(solve);
+    if(n > 0) { typed_first.d = typed; typed_first.n = n; }
+    return xq_solve_only(t);
 }
 
 bool xq_num_form(int r)
@@ -6198,16 +6438,15 @@ bool xq_calc(int tool, expr_t **paste, void (*behind)(void))
     /* NOV1FIX2: no One Term: Binomial's Term in x^k does it */
     static popitem_t const ex[4] = { { "Binomial", NULL, 0 }, { "Maclaurin", NULL, 0 },
         { "Small Angles", NULL, 0 }, { "From Known Results", NULL, 0 } };
-    static popitem_t const sh[2] = { { "Show That", NULL, 0 }, { "Identity Check", NULL, 0 } };
     *paste = NULL;
     int w = X_RFORM;
-    if(tool != 2) {
-        popitem_t const *it = tool == 0 ? im : tool == 1 ? ex : sh;
-        int r = popup_list(tool == 0 ? "Integration Methods" : tool == 1 ? "Expansions" : "Show That", it,
-                           tool == 0 ? 5 : tool == 1 ? 4 : 2, last[tool], behind);
+    if(tool > 2) w = X_SHOW;                /* (V210CHECK: its list had Identity Check too, now Check My Working in TOOLS itself) */
+    else if(tool != 2) {
+        popitem_t const *it = tool == 0 ? im : ex;
+        int r = popup_list(tool == 0 ? "Integration Methods" : "Expansions", it, tool == 0 ? 5 : 4, last[tool], behind);
         if(r < 0) return false;
         last[tool] = r;
-        w = (tool == 0 ? X_ISUB : tool == 1 ? X_BINOM : X_SHOW) + r + (tool == 1 && r > 0);    /* (One Term's place) */
+        w = (tool == 0 ? X_ISUB : X_BINOM) + r + (tool == 1 && r > 0);    /* (One Term's place) */
     }
     pasted = NULL;
     bool home = run_form(w);
@@ -6302,6 +6541,7 @@ bool xq_gt(int tool, int f, void (*behind)(void))
     return run_form(w);
 }
 
+#include "x_eqx_io.inc"
 
 #ifdef SIM_WRAP_TEXT
 /* V200LANGTEXT: every form's title, labels and choices that do not fit in the language, whatever a screen test opens

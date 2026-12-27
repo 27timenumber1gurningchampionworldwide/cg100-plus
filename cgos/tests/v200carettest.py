@@ -260,7 +260,7 @@ if want('pages'):
     check('... Shape\'s', [x for x in t if x in SHAPES][-5:] == SHAPES, t)
     st = new()
     v0, d0 = cfg(st)
-    check('the file: 80 values where they were, the rest after them (12 are kept for My Subjects, then Key Repeat, Selector Animation, whether they were asked for, Menu Numbers, Smooth Text, Text Size, CG100+ Help, CAS)', len(d0) == 128 and d0[5] == 80 and d0[123] == SI.index('SI_SUBJ') + 20 - 80 and csum(d0[:92]) == d0[92:96], (len(d0), d0[5], d0[123:124]))
+    check('the file: 80 values where they were, the rest after them (12 are kept for My Subjects, then Key Repeat, Selector Animation, whether they were asked for, Menu Numbers, Smooth Text, Text Size, CG100+ Help, CAS, Notes on HOME)', len(d0) == 128 and d0[5] == 80 and d0[123] == SI.index('SI_SUBJ') + 21 - 80 and csum(d0[:92]) == d0[92:96], (len(d0), d0[5], d0[123:124]))
     for what, keys, si, val in (('Smooth Cursor: Fast', 'OK DOWN OK', 'SI_CARET', 3), ('Smooth Cursor: Off', 'OK UP UP OK', 'SI_CARET', 0), ('Blink: Solid', 'DOWN OK DOWN DOWN OK', 'SI_CARETBLINK', 3),
                                 ('Shape: Underline', 'DOWN DOWN OK UP OK', 'SI_CARETSHAPE', 4)):
         s2 = tempfile.mkdtemp()
@@ -330,8 +330,8 @@ if want('startup'):
     import v200animlib as A
     START, OFF = DISP + 'DOWN DOWN DOWN DOWN ', DISP + 'DOWN DOWN DOWN OK '
     t = rows(run(START + 'OK', SIM_STARTANIM=0))
-    own = [x for x in t if x in ('Your Screen', 'CG100+', 'Fade', 'CRT', 'Your Own File')]
-    check('Start-up Animation: Your Screen first, no "None"', own[-5:] == ['Your Screen', 'CG100+', 'Fade', 'CRT', 'Your Own File'] and 'None' not in t and 'Your Own' not in t, t)
+    own = [x for x in t if x in ('Your Screen (no animation)', 'CG100+', 'Fade', 'CRT', 'Your Own File')]
+    check('Start-up Animation: Your Screen first, no "None"', own[-5:] == ['Your Screen (no animation)', 'CG100+', 'Fade', 'CRT', 'Your Own File'] and 'None' not in t and 'Your Own' not in t, t)
     t = rows(run(OFF + 'OK'))
     check('Power-off Style: Your Own File', 'Your Own File' in t and 'Your Own' not in t, t)
     check('a new CG100+: Your Screen', 'Your Screen' in rows(run(START, **SV)), rows(run(START, **SV)))
