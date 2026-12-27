@@ -11,6 +11,7 @@ find: find the horizontal distance, find the speed and direction when it hits th
 | speed **u cos θ**, constant | starts with **u sin θ** |
 | a = 0 | a = **−g** |
 | x = u cos θ × t | y = u sin θ × t − ½gt² |
+As a vector the acceleration is **−g j**.
 
 ```fig 138
 clock Z 5
@@ -46,6 +47,9 @@ find: find the speed after 1.5 seconds, angle to the horizontal, velocity at imp
 
 Across stays u cos θ. Up: v = u sin θ − gt. **Speed** = √(across² + up²), **angle:** tan α = up/across.
 After 1.5 s: up = 10 − 14.7 = −4.7, speed √(17.32² + 4.7²) = 17.9 m s⁻¹, 15.2° below the horizontal.
+@ aqa
+To 2 s.f.: 18 m s⁻¹, 15°.
+@ all
 
 ## From a height
 find: thrown from a cliff, horizontally, starts above the ground, y negative

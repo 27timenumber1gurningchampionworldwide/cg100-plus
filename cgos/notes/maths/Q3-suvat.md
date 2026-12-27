@@ -46,6 +46,11 @@ A constant acceleration would make the speed grow **for ever**. A real car reach
 find: r = ut + half at squared, vector suvat, velocity vector, position vector after t seconds
 
 **v = u + at**, **r = r₀ + ut + ½at²**, each part on its own. There is no vector v² = u² + 2as.
+@ aqa
+The booklet has the vector ones too.
+@ edexcel
+The booklet has the five **without** vectors only.
+@ all
 > u = 3i + 4j, a = 2i − j, t = 2
 - v = (3 + 4)i + (4 − 2)j = **7i + 2j**, speed √53 = 7.28 m s⁻¹
 - displacement = 6i + 8j + ½(2i − j) × 4 = **10i + 6j**

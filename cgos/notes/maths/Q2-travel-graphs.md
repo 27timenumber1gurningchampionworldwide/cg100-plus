@@ -5,10 +5,10 @@ find: find the total distance travelled, use the graph to find the acceleration,
 
 # Travel Graphs
 
-| Graph | Gradient | Area |
+| Against time | Gradient | Area |
 |---|---|---|
-| displacement–time | **velocity** | nothing useful |
-| velocity–time | **acceleration** | **displacement** |
+| displacement | **velocity** | nothing useful |
+| velocity | **acceleration** | **displacement** |
 
 ```fig 120
 view 24 12 226 96 0 15.6 0 15
