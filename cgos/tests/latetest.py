@@ -307,7 +307,7 @@ try:
     def both(j):
         more = dict(j[1], SIM_TEXTLOG='1')
         if any(w in k for k in j[0] for w in EXPER): more['SIM_CASHOME'] = '1'       # (CAS (Experimental) and its documents are off by default)
-        return shot('../sim/build/sim', j[0], **more), shot(tmp + '/sim', j[0], LATE_LOOK='1', **more)
+        return shot('../sim/build/sim', j[0], **more), shot(tmp + '/sim', j[0], LATE_LOOK='1', GLIBC_TUNABLES='glibc.malloc.tcache_count=0', **more)       # (small blocks are overwritten too when freed: not in its cache)
     trips = [((t,), {}) for t in trips] + [((t,), {'SIM_LANG': 'fr'}) for t in trips[::9]] + [((a + ' PAUSE=3000', b + ' HOME ' + a), {}) for x, y in ((A, B), (B, A)) for a in x for b in y[:3]]
     for n in sciences:
         if n in MORE: trips += [((t,), e) for a in A + B for m, e in MORE[n] for t in ('%s HOME %s HOME %s' % (a, m, a), '%s HOME %s HOME %s' % (m, a, m))]
@@ -346,9 +346,11 @@ try:
                 who = owner(int(at, 16)) if where == 'static' else 'heap'
                 if who not in mine[n] and not slots[0] <= int(at, 16) < slots[0] + 15 * 8: kept.setdefault((n, who), runs)
     check('parts: no pointer into a pack that goes is kept outside its files', not kept, kept)
-    # (GCSE Maths' tables are taken by the sciences' engine: that one has pushed Solve a Question out before)
-    pairs = {(a, b) for n in sciences for a, b in ((n, 'solve'), ('solve', n if n != 'gcse' else 'sci'))} | {('pyplus', 'solve'), ('solve', 'pyplus'), ('cas', 'chem'), ('furth', 'chem'), ('sci', 'solve'), ('solve', 'sci')}
-    check('parts: each took the place of the others', pairs <= turns, ('never', pairs - turns))
+    pairs = {(a, b) for n in sciences for a, b in ((n, 'solve'), ('solve', n))} | {('pyplus', 'solve'), ('solve', 'pyplus'), ('cas', 'chem'), ('furth', 'chem')}
+    # (the sciences' engine opens before the subject whose form it is: what had to go for the two is gone by then, unless the engine was still open)
+    pairs = {(a, b) for a, b in pairs if (a, b) not in turns and not (b in SCI and (a, 'sci') in turns)}
+    check('parts: each took the place of the others', not pairs, ('never', pairs))
+    check("parts: the sciences' engine was closed too, and opened again", {'sci'} <= {a for a, b in turns} and {'sci'} <= {b for a, b in turns}, sorted(x for x in turns if 'sci' in x))
     seen = set().union(*(b[2] for A, B in res + res3 for b in B))
     check('every pack was used by some of these', seen >= {n for n in SRC if n not in SCI or n in sciences}, seen)
 finally:
