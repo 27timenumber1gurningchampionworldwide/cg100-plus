@@ -102,5 +102,16 @@ g_ = (x**2 + 1)/(x - 1)
 ok('D14', set(solve(diff(g_, x))) == {1 - sqrt(2), 1 + sqrt(2)}, simplify(g_.subs(x, 1 + sqrt(2)) - 2 - 2*sqrt(2)) == 0, simplify(g_.subs(x, 1 - sqrt(2)) - 2 + 2*sqrt(2)) == 0, diff(g_, x, 2).subs(x, 1 + sqrt(2)) > 0)
 y_ = Symbol('y')
 ok('D16', expand(4*(x-2)**2 + 9*(y_+1)**2 - 36 - (4*x**2 + 9*y_**2 - 16*x + 18*y_ - 11)) == 0)
+# E
+ok('E1', integrate(x*exp(-2*x), (x, 0, oo)) == Rational(1, 4), integrate(ln(x), (x, 0, 1)) == -1, same(diff(-x*exp(-2*x)/2 - exp(-2*x)/4, x), x*exp(-2*x)))
+ok('E2', integrate((x**2+1)**2, (x, 0, 1)) == Rational(28, 15), integrate(x - 1, (x, 1, 3)) == 2, integrate(4*t**2*2*t, (t, 0, 2)) == 32)
+ok('E3', integrate(sin(x), (x, 0, pi))/pi == 2/pi)
+ok('E4', simplify(1/(x-1) - (x+1)/(x**2+9) - 10/((x-1)*(x**2+9))) == 0, simplify(diff(ln(x-1) - ln(x**2+9)/2 - atan(x/3)/3, x) - 10/((x-1)*(x**2+9))) == 0)
+ok('E5', simplify(diff(atan(2*x/3)/6, x) - 1/(4*x**2+9)) == 0, simplify(diff(asin((x+2)/3), x)**2 - 1/(5-4*x-x**2)) == 0, diff(asin((x+2)/3), x).subs(x, 0) > 0,
+   simplify(diff(ln(x**2+9) + Rational(5, 3)*atan(x/3), x) - (2*x+5)/(x**2+9)) == 0, integrate(4*cos(t)**2, (t, 0, pi/2)) == pi, simplify(diff(asin(3*x), x) - 3/sqrt(1-9*x**2)) == 0)
+ok('E7', simplify(sinh(ln(2)).rewrite(exp)) == Rational(3, 4), near(integrate(2*pi*cosh(x)**2, (x, 0, ln(2))), pi*(ln(2) + Rational(15, 16)), 1e-9), expand((6*t)**2 + (3-3*t**2)**2 - 9*(1+t**2)**2) == 0,
+   integrate(3*(1+t**2), (t, 0, 1)) == 4, 2*integrate(2*cos(t/2), (t, 0, pi)) == 8, simplify((1+cos(t))**2 + sin(t)**2 - 2 - 2*cos(t)) == 0)
+In = lambda i: integrate(x**i*exp(x), (x, 0, 1))
+ok('E8', same(In(3), 6 - 2*E), same(In(2), E - 2), In(1) == 1, integrate(sin(x)**4, (x, 0, pi/2)) == 3*pi/16)
 #NEXT
 print('%d facts, all right' % done)
