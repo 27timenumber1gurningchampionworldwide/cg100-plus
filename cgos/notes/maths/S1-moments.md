@@ -8,8 +8,8 @@ find: find the reaction at each support, the beam is on the point of tilting, fi
 **Moment = force × perpendicular distance** from the point, in N m. (learn)
 **In equilibrium:**
 - moments **clockwise = anticlockwise** about any point
-- forces **up = down**
-**Uniform:** the weight acts at the **middle**. **Rod, beam:** doesn't bend.
+- forces **up = down**, and left = right
+**Uniform:** the weight acts at the **middle**, in a rectangle at its centre. **Rod, beam:** doesn't bend.
 
 ```fig 124
 box 20 52 240 8 fill:yellow
@@ -41,6 +41,9 @@ find: beam on two supports, worked example, take moments to eliminate a force
 1. Moments about **A** (R has no moment there): S × 3 = 20g × 2 + 10g × 4
 2. 3S = 80g, **S = 261 N** (g = 9.8)
 3. Up = down: R + S = 30g, **R = 32.7 N**
+@ aqa
+With g = 9.8 write 2 s.f.: 260 N and 33 N.
+@ all
 + Take moments about the point where an unknown force acts. That force drops out.
 + Say about which point: "Moments about A:".
 
