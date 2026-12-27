@@ -11,8 +11,9 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGPYTHON.CGP` | Python: MicroPython 1.29, and Casio's 1.9.4 with the + off (only the tests have it off) | |
 | `CGNUMPY.CGP` | numpy for scripts of the + 's Python (1.29): opened by their `import numpy`, held until the script ends | `CGPYTHON.CGP` |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
-| `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
-| `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
+| `CGFORMS.CGP` | The engine of the subjects' forms: what lists, draws and solves those of the next four (`sci.c`, `sci_io.inc`, `sci_mr.c`; their names, key words and numbers, which searches ask for, are in the core: `sci_core.c`). In every installation | |
+| `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms | `CGFORMS.CGP` |
+| `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP`, `CGFORMS.CGP` |
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
@@ -39,8 +40,8 @@ a tick is what somebody *wants* to see: what isn't ticked is in no list, and at 
 
 **A science at another exam board** (`cgos/src/sci.h`, HOW TO ADD A BOARD) is the same forms and the same part, never a copy: what the board has otherwise stands beside
 the common text, number or constant in the subject's own file. A course is a level at a board; six fit in the mark, so GCSE sciences can use the same tables. The engine
-(`cgos/src/sci.c`) makes a copy of a form as its course has it when it is opened, and lists, titles and searches ask for the course's names. A form's number doesn't
-depend on the board. `tests/sciboardtest.py` tries each kind of line on forms that only the simulator has; `tests/scitest.py -b Chemistry` the real ones at each board.
+(`cgos/src/sci.c`) makes a copy of a form as its course has it when it is opened, and lists, titles and searches ask for the course's names
+(`sci_core.c`: no search opens the engine). A form's number doesn't depend on the board. `tests/sciboardtest.py` tries each kind of line on forms that only the simulator has; `tests/scitest.py -b Chemistry` the real ones at each board.
 
 **The self-test** (`selftest.c`; its checks: `selftest_checks.inc`, a name and the keys each, `@` where a screen is compared). Every check is a fresh start of
 CG100+ whose files are all in memory. The build works out what each screen should be with its own simulator (`tools/selftest-sums.py`), so a changed
@@ -110,9 +111,10 @@ until the script ends.
 | Solve a Question, formula forms | the symbolic maths, each other | in one file for that reason |
 | Further Maths | Solve a Question's helpers | its types are in no list |
 | Python 1.29 | Casio's 1.9.4 (the shell's helpers) | in one file |
-| Chemistry, Biology, Physics | the core only | |
+| The engine of the subjects' forms | the core only: notes and Practise by way of `sci_core.c`, or all that Practise calls would stay in memory with it | the next two rows count as not there |
+| Chemistry, Biology, Physics | the forms' engine | My Subjects names the file that is missing |
 | Computer Science | the core only | Base-N's TOOLS says so |
-| GCSE Maths | the symbolic maths | My Subjects says that it isn't installed |
+| GCSE Maths | the symbolic maths, the forms' engine | My Subjects says that it isn't installed |
 | Discrete | Computer Science's screens (`cs_run_for`: it hands over its topics for the length of the call) | no Further: Discrete |
 | Slope Field | the symbolic maths (it reads the equations and solves the exact ones) | no row for it in Equation's Differential Equation, none in the search |
 | Geometry, Financial | the core only | the app says so; its rows are in no search |
@@ -136,8 +138,14 @@ be open at once and call each other, for no part ever lies where another one is 
 2. Not open: one block of the heap, one read of the file, its bytes' sum compared with the one **the core was linked with**, unpacked (`cgos/src/unlz.S`), data
    cache written back, instruction cache dropped. Then the jump.
 3. It stays open. When memory runs short, parts that no call is in are closed, the one not used longest first. A part that another open one
-   is being called from stays too.
+   is being called from stays too. After them go the kept screen behind popups, the animations' two pictures (no steps until HOME) and the scripts'
+   memory that Python left at HOME (`shut_one`; its Shell starts anew). And as a form holds what it calls, an app or a search that opens closes the
+   longest unused parts first if a form of Further Maths, which needs three at once, would find too little (`trim`).
+   No block that long, but enough in all: the part gets several, for only its addresses have to follow one another (`scatter`; lib/cg100.cmake
+   leaves a page of addresses free behind each part, for the end of the packed bytes).
 4. A part that can't be opened is remembered: its stubs answer 0 (no rows, not found, false) without a look at storage, until its app is opened again.
+   The part's message is the only one: `part_told` keeps back what a caller makes of that 0 until the next key wait. CG100P.LOG says which file and
+   block it was, and why.
 
 A part's variables have addresses behind its code. They get memory from the heap at its first opening, set to 0, and keep it: they have their values while the
 part is closed. (The core's own are in static RAM, which has 512 KiB for the add-in and gint together. The few variables of a part that something else names are
@@ -149,7 +157,7 @@ opens nothing; the first equation opens the symbolic maths.
 ## When core and parts don't fit
 
 The core and its parts carry the same mark (8 hex digits, made from the code of all of them), and the core knows each part's length and sum. A file from another
-build, a damaged or a cut-off one is never run: “It's from another version of CG100+” or “Its file is damaged”, and CG100+ goes on. This also covers a file that
+build, a damaged or a cut-off one is never run: “It's from another version of CG100+” or “A-level Maths is damaged / Repair it with Casio Unlocked”, and CG100+ goes on. This also covers a file that
 is replaced, moved or deleted while CG100+ runs (a cable, the Memory app): what is open goes on, and what is opened next is checked.
 
 An update copies the parts first and the core last. Cable out in between: the old core still starts and says that the new parts are of another version.
