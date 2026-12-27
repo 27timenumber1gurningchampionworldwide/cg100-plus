@@ -93,7 +93,7 @@ its own ($$) large; a formula too wide for the page is drawn small too, and repo
 | (a+b)/(2c) | A fraction. Brackets round what is above and below |
 | x^2, e^(-kt), u_n, u_(n+1) | Raised, lowered |
 | sqrt(x), √(x), root(3,x) | Roots |
-| int(f(x),a,b,x), sum(x_i,i,1,n) | An integral, a sum, with their ends |
+| int(f(x),a,b), sum(x_i,i,1,n) | An integral over x, a sum, with their ends. Any other integral with its sign: ∫y*dx/dt*dt |
 | lim(h→0, f(h)) | lim, with h→0 under it |
 | [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers |
 | det([[a,b],[c,d]]) | The same between bars |
