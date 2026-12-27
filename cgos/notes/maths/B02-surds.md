@@ -5,7 +5,7 @@ find: show that, give your answer in the form a + b root 3, fully justify your a
 
 # Surds
 
-A surd is a root that is not a whole number, kept **exact**: √3, not 1.73.
+A surd is a root that is not a whole number **or a fraction**, kept **exact**: √3, not 1.73. (√9 = 3 is no surd.)
 $$sqrt(a*b)=sqrt(a)*sqrt(b)$$ learn
 $$sqrt(a/b)=sqrt(a)/sqrt(b)$$ learn
 **Simplify:** take out the biggest square. √48 = √16 × √3 = 4√3.

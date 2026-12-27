@@ -77,7 +77,7 @@ One part is the square of another. Call the smaller one u.
 > e²ˣ − 5eˣ + 6 = 0
 1. u = eˣ: u² − 5u + 6 = 0, so u = 2 or u = 3.
 2. eˣ = 2 or eˣ = 3, so **x = ln 2 or x = ln 3**.
-! Go back to x. And throw out what can't be: eˣ is never negative, sin x is between −1 and 1. Say so.
+! Go back to x. And throw out what can't be: eˣ is always above 0, sin x is between −1 and 1. Say so.
 
 ## Go on
 [Discriminant: How Many Roots](solve:Discriminant: How Many Roots)

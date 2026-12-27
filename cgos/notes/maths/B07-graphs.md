@@ -31,9 +31,7 @@ text 299 102 "−x³" c
 ```
 - **+x³** starts bottom left, ends top right. **−x³** the other way.
 - x² as a factor: it touches the axis at 0.
-@ edexcel
 **Quartic** (x⁴): +x⁴ starts and ends at the top, like a W. −x⁴: like an M. Read the factors the same way: x²(2x − 1)² touches at 0 and at 1/2.
-@ all
 
 ## a/x and a/x²
 find: reciprocal graph, sketch y = 2/x + 3, vertical asymptote horizontal asymptote
