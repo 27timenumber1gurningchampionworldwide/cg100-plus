@@ -12,6 +12,7 @@ boot1test 63 0 6
 boot2test 17 1 2 image loader
 calctest 15 93 9 image
 catalogtest 19 294 18 image
+chemteststest 33 5 0
 cleartest 28 0 2
 clk1test 64 4 1 image loader private
 costtest 0 1 2 image
@@ -284,10 +285,10 @@ v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
 v210findtest 835 0 17
 v210formstest 7436 0 163
-v210keysemutest 0 96 0 image
-v210keystest 337 5 40 image
 v210glideemutest 0 0 0 image
 v210glidetest 129 2 63 image
+v210keysemutest 0 96 0 image
+v210keystest 337 5 40 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
@@ -310,4 +311,3 @@ wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
 wronganstest 137 0 16
-chemteststest 33 0 2
