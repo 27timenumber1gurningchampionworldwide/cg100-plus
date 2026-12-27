@@ -1,6 +1,7 @@
 ref: aqa ME3, edexcel FM2 3.1, ocr 6.04d, mei MG7
 group: Mechanics: Centres of Mass, Moments, edexcel FM2: Centres of Mass, Statics
 option: Mechanics, edexcel FM2
+find: mei MG6 MG8 MG9 MG10
 find: centre of mass by integration lamina solid of revolution region under a curve rotated about the x-axis aqa ME4 edexcel FM2 3.2 derive hemisphere cone
 find: use integration to show that the centre of mass is, find the coordinates of the centre of mass of the lamina
 

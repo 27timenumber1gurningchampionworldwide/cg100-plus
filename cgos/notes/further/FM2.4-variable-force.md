@@ -2,6 +2,7 @@ ref: edexcel FM2 4.1, ocr 6.06a, mei Mv8
 boards: edexcel ocr mei
 group: Mechanics: Variable Force, edexcel FM2: Further Dynamics
 option: edexcel FM2, ocr Mechanics, mei Mechanics
+find: mei Mv9 Mv10
 find: variable force resistance proportional to v kv v squared acceleration v dv/dx dv/dt terminal velocity terminal speed differential equation motion mei Mv9 Mv10 inverse square law gravitation
 find: a particle moves under the action of a variable force, resistance of magnitude kv, show that v dv/dx =, find the distance travelled before it comes to rest, find v in terms of x
 

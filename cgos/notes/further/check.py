@@ -458,5 +458,7 @@ ok('DG7 permutations', [p_[q_[i]] for i in (1, 2, 3)] == [3, 2, 1], [q_[p_[i]] f
 def o2(n): return sum(1 for a in range(2, n) if math.gcd(a, n) == 1 and a * a % n == 1)
 units = lambda n: [a for a in range(1, n) if math.gcd(a, n) == 1]
 ok('DG12 order 8', units(15) == [1, 2, 4, 7, 8, 11, 13, 14], o2(15) == 3, units(24) == [1, 5, 7, 11, 13, 17, 19, 23], o2(24) == 7, sum(1 for a in range(1, 8) if 2 * a % 8 == 0) == 1)
+ok('FS1.5 continuity', ab(20.5 / 150 ** .5, 1.674, 6e-4), ab(1 - phi(20.5 / 150 ** .5), .0471, 1e-4))
+ok('MA1 units', 1000 * 1000 / 100 ** 3 == 1, ab(1.1 ** .5, 1.049, 6e-4))
 #NEXT
 print('%d facts, all right' % done)

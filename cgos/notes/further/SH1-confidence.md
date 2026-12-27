@@ -1,6 +1,7 @@
 ref: aqa SH1, edexcel FS2 5.3, ocr 5.05d, mei SI7
 group: Statistics: Means and Tests, edexcel FS2: Estimates, Tests
 option: Statistics, edexcel FS2
+find: mei SI8 SI9 SI12 SI13 SR32
 find: confidence interval for the mean 95% 90% 99% normal known variance large sample t distribution small sample width aqa SH2 SH3 SH4 edexcel FS2 5.2 5.5 7.1 mei SI8 SI12
 find: construct a 95% confidence interval for the mean, comment on the claim that the mean is, find the smallest sample size
 

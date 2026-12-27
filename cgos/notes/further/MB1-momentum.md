@@ -1,6 +1,7 @@
 ref: aqa MB1, edexcel FM1 1.1, ocr 6.03a, mei Mi6
 group: Mechanics: Momentum and Collisions, edexcel FM1: Momentum and Impulse
 option: Mechanics, edexcel FM1
+find: mei Mi4 Mi5
 find: conservation of linear momentum collision coalesce explosion recoil two dimensions vectors ocr 6.03b 6.03c 6.03d
 find: find the velocity of the combined particle after the collision, the particles coalesce
 

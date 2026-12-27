@@ -2,6 +2,7 @@ ref: edexcel FS2 5.1, ocr 5.05b, mei SI1
 boards: edexcel ocr mei
 group: Statistics: Means and Tests, edexcel FS2: Estimates, Tests
 option: edexcel FS2, ocr Statistics, mei Statistics
+find: mei SI2
 find: estimator unbiased estimate bias standard error sample variance n-1 divisor better estimator smaller variance mei SI2
 find: find unbiased estimates of the mean and variance, show that is an unbiased estimator, which estimator is better
 

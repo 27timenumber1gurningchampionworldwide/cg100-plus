@@ -2,6 +2,7 @@ ref: aqa SA6, ocr 5.02e, mei SR7
 boards: aqa ocr mei
 group: Statistics: Discrete Variables
 option: Statistics
+find: mei SR8 SR9
 find: discrete uniform distribution mean variance proof equally likely fair dice spinner aqa SA7
 find: prove that the variance of the discrete uniform distribution is (n^2 - 1)/12
 

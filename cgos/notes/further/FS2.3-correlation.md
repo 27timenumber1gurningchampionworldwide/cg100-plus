@@ -2,6 +2,7 @@ ref: edexcel FS2 3.1, ocr 5.08a, mei Sb4
 boards: edexcel ocr mei
 group: Statistics: Correlation, Regression, edexcel FS2: Regression, Correlation
 option: edexcel FS2, ocr Statistics, mei Statistics
+find: mei Sb1 Sb2 Sb3
 find: product moment correlation coefficient pmcc Pearson r correlation test bivariate normal coding effect size ocr 5.08b 5.08c 5.08d mei Sb5 Sb6 Sb7
 find: test whether there is evidence of positive correlation, state an assumption about the distribution, effect of coding on r
 

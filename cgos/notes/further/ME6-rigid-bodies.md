@@ -1,7 +1,7 @@
-ref: aqa ME6, edexcel FM2 3.3b, ocr 6.04e2, mei Md8
+ref: aqa ME6, edexcel FM2 3.3b, ocr 6.04e2, mei Md11
 group: Mechanics: Centres of Mass, Moments, edexcel FM2: Centres of Mass, Statics
 option: Mechanics, edexcel FM2
-find: rigid body equilibrium moments couple ladder rod hinge resolve equivalent system of forces resultant three forces line of action aqa couple moment about any point
+find: rigid body equilibrium moments couple ladder rod hinge resolve equivalent system of forces resultant three forces concurrent line of action mei Md12 Md13 Md14 Md15 aqa couple moment about any point
 find: show that the system of forces is equivalent to a couple, find the magnitude and direction of the force at the hinge, find the least value of mu for the ladder
 
 # Moments and Couples

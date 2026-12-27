@@ -1,6 +1,7 @@
 ref: aqa MD1, edexcel FM2 1.1, ocr 6.05a, mei Mr1
 group: Mechanics: Circular Motion, edexcel FM2: Motion in a Circle
 option: Mechanics, edexcel FM2
+find: mei Mr2 Mr3
 find: uniform circular motion angular speed velocity radians per second revolutions per minute rpm centripetal acceleration force towards the centre horizontal circle aqa MD2 MD3 MD4 ocr 6.05b 6.05c
 find: find the angular speed, find the greatest speed before the car slides, show that the acceleration is directed towards the centre
 

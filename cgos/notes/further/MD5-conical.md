@@ -1,4 +1,4 @@
-ref: aqa MD5, edexcel FM2 1.2, ocr 6.05c, mei Mr3
+ref: aqa MD5, edexcel FM2 1.2, ocr 6.05c, mei Mr4
 group: Mechanics: Circular Motion, edexcel FM2: Motion in a Circle
 option: Mechanics, edexcel FM2
 find: conical pendulum string cone two strings threaded through a ring horizontal circle tension angle with the vertical

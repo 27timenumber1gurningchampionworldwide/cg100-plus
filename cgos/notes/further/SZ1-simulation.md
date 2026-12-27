@@ -2,6 +2,7 @@ ref: mei SZ1
 boards: mei
 group: Statistics: Simulation, Normal Plots
 option: mei Statistics
+find: mei SR31 SZ2
 find: simulation spreadsheet random numbers estimate a probability number of trials normal probability plot is the data normal p-value mei SZ2 SR30 SR31
 find: use the simulation output to estimate the probability, how could the estimate be improved, interpret the normal probability plot
 
@@ -30,6 +31,14 @@ find: normal probability plot straight line, p-value above 0.05
 - A clear curve, or ends that bend away: it isn't.
 - With a p-value: **large** p, no evidence against normal. Small p (< 0.05): not normal.
 - A straight line here isn't correlation.
+
+## Kolmogorov-Smirnov
+find: kolmogorov smirnov test normal distribution software output p-value
+
+A test of the same question, done by software. **H₀: a Normal distribution fits the data.**
+- p-value small (below the level): reject H₀, a Normal model isn't suitable.
+- p-value large: no evidence against a Normal model.
+! A small p "shows that it is Normal". It is the other way round.
 
 ## What then?
 | Data | Test of the centre |

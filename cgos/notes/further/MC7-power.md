@@ -1,4 +1,4 @@
-ref: aqa MC7, edexcel FM1 2.1b, ocr 6.02k, mei Mw7
+ref: aqa MC7, edexcel FM1 2.1b, ocr 6.02k, mei Mw8
 group: Mechanics: Work, Energy and Power, edexcel FM1: Work, Energy, Power
 option: Mechanics, edexcel FM1
 find: power P = Fv driving force tractive force greatest speed maximum speed watts kilowatts car engine resistance hill ocr 6.02l 6.02m

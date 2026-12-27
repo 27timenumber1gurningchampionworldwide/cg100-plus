@@ -1,6 +1,7 @@
 ref: aqa SD1, edexcel FS2 2.1, ocr 5.03a, mei SR19
 group: Statistics: Continuous Variables, edexcel FS2: Continuous Variables
 option: Statistics, edexcel FS2
+find: mei SR23
 find: probability density function pdf continuous random variable mean variance median quartiles mode E(X) E(g(X)) aqa SD2 SD3 SD4 SD5 ocr 5.03b 5.03c 5.03d mei SR20 SR21 SR22 part discrete part continuous mixed distribution
 find: show that k = , find the median of X, find E(X) and Var(X), find E(1/X)
 

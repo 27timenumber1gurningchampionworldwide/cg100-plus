@@ -1,6 +1,7 @@
 ref: aqa MC1, edexcel FM1 2.1, ocr 6.02a, mei Mw1
 group: Mechanics: Work, Energy and Power, edexcel FM1: Work, Energy, Power
 option: Mechanics, edexcel FM1
+find: mei Mw2 Mw3 Mw4 Mw5 Mw6 Mw7
 find: work done kinetic energy gravitational potential energy conservation of energy work-energy principle friction Fd cos theta aqa MC2 MC3 ocr 6.02b 6.02c 6.02d 6.02e 6.02f 6.02i 6.02j joules
 find: use an energy method to find the speed, find the work done against friction
 
@@ -47,6 +48,15 @@ Work = F·d, and kinetic energy = ½m v·v. For a force that changes, the integr
 @ mei
 ## Work with vectors
 Work = F·d for a constant force.
+@ all
+
+@ mei
+## Words
+find: conservative force dissipative force mechanical energy
+
+Conservative :: the work doesn't depend on the path and can be got back: weight, tension of a spring
+Dissipative :: mechanical energy is lost: friction, resistance
+Mechanical energy :: kinetic + potential
 @ all
 
 ## Go on

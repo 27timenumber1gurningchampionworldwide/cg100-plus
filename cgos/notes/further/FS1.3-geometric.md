@@ -2,6 +2,7 @@ ref: edexcel FS1 3.1, ocr 5.02f, mei SR16
 boards: edexcel ocr mei
 group: Statistics: Discrete Variables, edexcel FS1: Geometric Distributions
 option: edexcel FS1, ocr Statistics, mei Statistics
+find: mei SR17 SR18
 find: geometric distribution negative binomial distribution first success number of trials until edexcel FS1 3.2 3.3 4.2 ocr 5.02g 5.02h mei SR17 SR18 Geo(p)
 find: find the probability that the first six is on the fourth throw, more than five attempts, the third success is on the tenth trial
 

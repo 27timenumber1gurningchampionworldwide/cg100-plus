@@ -2,6 +2,7 @@ ref: mei Mv3
 boards: mei
 group: Mechanics: Variable Force
 option: mei Mechanics
+find: mei Mk1 Mk2 Mv1 Mv2 Mv4 Mv5
 find: motion with vectors position velocity acceleration cartesian equation of the path eliminate t trajectory of a projectile bounding parabola mei Mv1 Mv2 Mv4 Mv5 mei Mk1 Mk2 Mk3
 find: find the cartesian equation of the path, find the possible angles of projection, find the force acting on the particle at time t
 

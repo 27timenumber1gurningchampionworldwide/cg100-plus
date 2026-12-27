@@ -1,6 +1,7 @@
 ref: aqa SD8, edexcel FS2 4.1, ocr 5.04a, mei SR6
 group: Statistics: Continuous Variables, edexcel FS2: Sums of Variables
 option: Statistics, edexcel FS2
+find: mei SR27 SR29
 find: sum of independent random variables E(X+Y) Var(X+Y) linear combinations difference X - Y 2X and X1+X2 normal ocr 5.04b mei SR27
 find: given that X and Y are independent find the variance of, find the probability that the total weight
 

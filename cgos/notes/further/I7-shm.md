@@ -1,5 +1,6 @@
 ref: aqa I7, edexcel 9.7, ocr 4.10f, mei Pc15
 group: Differential Equations
+find: mei Mv11 Mv12
 find: simple harmonic motion shm oscillation amplitude period angular frequency displacement aqa I10 Hooke's law spring equation of motion maximum speed acceleration
 find: show that the motion is simple harmonic, find the period and the amplitude, find the maximum speed
 

@@ -2,6 +2,7 @@ ref: edexcel FS2 1.1, ocr 5.09a, mei Sb11
 boards: edexcel ocr mei
 group: Statistics: Correlation, Regression, edexcel FS2: Regression, Correlation
 option: edexcel FS2, ocr Statistics, mei Statistics
+find: mei Sb12 Sb13 Sb14 Sb15
 find: least squares regression line y on x residual residuals residual sum of squares RSS Sxy Sxx coding interpolation extrapolation edexcel FS2 1.2 ocr 5.09b 5.09c 5.09d 5.09e mei Sb12 Sb13 Sb14 Sb15
 find: find the equation of the regression line, interpret the value of b, comment on the reliability of the estimate, calculate the residual
 

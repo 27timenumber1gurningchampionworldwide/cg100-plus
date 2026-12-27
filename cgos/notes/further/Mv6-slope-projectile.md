@@ -2,6 +2,7 @@ ref: mei Mv6
 boards: mei
 group: Mechanics: Variable Force
 option: mei Mechanics
+find: mei Mv7
 find: projectile on an inclined plane up a slope down a slope range maximum range angle of projection mei Mv7
 find: find the range up the plane, find the maximum range down the slope
 

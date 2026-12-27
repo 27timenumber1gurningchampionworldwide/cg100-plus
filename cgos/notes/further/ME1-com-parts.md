@@ -1,6 +1,7 @@
 ref: aqa ME1, edexcel FM2 2.1, ocr 6.04a, mei MG1
 group: Mechanics: Centres of Mass, Moments, edexcel FM2: Centres of Mass, Statics
 option: Mechanics, edexcel FM2
+find: mei MG2 MG3 MG4
 find: centre of mass system of particles composite body lamina removed hole uniform centre of gravity aqa ME2 edexcel FM2 2.2 ocr 6.04b 6.04c framework
 find: find the distance of the centre of mass from AB, a square is removed from the lamina
 

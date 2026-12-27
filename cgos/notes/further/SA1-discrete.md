@@ -1,6 +1,7 @@
 ref: aqa SA1, edexcel FS1 1.1, ocr 5.02a, mei SR1
 group: Statistics: Discrete Variables, edexcel FS1: Discrete Variables
 option: Statistics, edexcel FS1
+find: mei SR2 SR3 SR4 SR5
 find: discrete random variable expectation expected value variance standard deviation median mode E(X) Var(X) E(aX+b) E(g(X)) probability distribution table aqa SA2 SA3 SA4 SA5 ocr 5.02b 5.02c
 find: find E(X) and Var(X), find the value of k, find E(5X^3)
 

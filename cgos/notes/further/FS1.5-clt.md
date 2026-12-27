@@ -2,6 +2,7 @@ ref: edexcel FS1 5.1, ocr 5.05a, mei SI6
 boards: edexcel ocr mei
 group: Statistics: Means and Tests, edexcel FS1: Central Limit Theorem
 option: edexcel FS1, ocr Statistics, mei Statistics
+find: mei SI3 SI4 SI5 SR30
 find: central limit theorem distribution of the sample mean standard error approximately normal large sample ocr 5.05c mei SI3 SI4 SI5 clt
 find: use the central limit theorem to estimate the probability that the mean of the sample, why was the central limit theorem necessary
 
@@ -13,6 +14,9 @@ The standard deviation σ/√n is the **standard error**.
 @ ocr
 
 Large: about n > 25.
+@ mei
+
+Large: about n > 30.
 @ all
 
 ## When do you need it?
@@ -33,6 +37,14 @@ X ~ Po(3), sample of 50. P(mean > 3.4)?
 3. **0.0512**
 Total instead of mean: ΣX ≈ N(nμ, nσ²).
 ! Dividing by n twice, or forgetting it: use √(σ²/n).
+
+@ mei
+## Continuity correction
+find: continuity correction discrete total
+
+A total of whole numbers: go to the half. X ~ Po(3), 50 of them: total ≈ N(150, 150).
+P(total > 170) = P(total ≥ 171) ≈ P(Y > **170.5**): z = 20.5/√150 = 1.674, **0.0471**
+@ all
 
 ## How large must n be?
 P(mean within 0.2 of μ) ≥ 0.95: 0.2 ≥ 1.96σ/√n, n ≥ (1.96σ/0.2)². Round **up**.

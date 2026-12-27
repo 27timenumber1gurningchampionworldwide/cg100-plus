@@ -2,7 +2,7 @@ ref: mei Md1
 boards: mei
 group: Mechanics: Forces
 option: mei Mechanics
-find: friction coefficient of friction normal reaction contact force resolve forces resultant equilibrium of a particle triangle of forces rough slope inclined plane mei Md2 Md3 Md4 Md5 Md6 Md7 Md9 Md10
+find: friction coefficient of friction normal reaction contact force resolve forces resultant equilibrium of a particle triangle of forces rough slope inclined plane mei Md2 Md3 Md4 Md5 Md6 Md7 Md8 Md9 Md10
 find: find the coefficient of friction, show that the block slides, find the magnitude and direction of the resultant, find the tension in each string
 
 # Forces, Friction

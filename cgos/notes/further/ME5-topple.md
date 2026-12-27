@@ -1,6 +1,7 @@
 ref: aqa ME5, edexcel FM2 3.3, ocr 6.04e, mei MG5
 group: Mechanics: Centres of Mass, Moments, edexcel FM2: Centres of Mass, Statics
 option: Mechanics, edexcel FM2
+find: mei Md16
 find: slide or topple inclined plane suspended freely hangs in equilibrium angle with the vertical point of toppling about to tip
 find: determine whether the block slides or topples first, find the angle that AB makes with the vertical when suspended
 

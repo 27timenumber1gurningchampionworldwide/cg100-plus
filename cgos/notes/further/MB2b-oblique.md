@@ -1,6 +1,7 @@
 ref: aqa MB2b, edexcel FM1 5.1, ocr 6.03l, mei Mi13
 group: Mechanics: Momentum and Collisions, edexcel FM1: Collisions
 option: Mechanics, edexcel FM1
+find: mei Mi14 Mi15 Mi16 Mi17
 find: oblique impact at an angle smooth fixed surface wall components parallel perpendicular edexcel FM1 5.2 line of centres spheres
 find: find the speed and direction of the ball after it hits the smooth wall, angle of deflection
 
@@ -56,6 +57,12 @@ A, 2 kg, moves with 4i + 3j; B, 1 kg, is at rest; the line of centres is i; e = 
 + The struck sphere, at rest before, moves off **along the line of centres**.
 + **Angle of deflection:** between the velocity before and after.
 @ all
+
+## Assumptions
+find: assumptions when modelling an oblique collision smooth spheres
+
++ The contact is **smooth**: the impulse is along the line of centres (at right angles to a wall), so the part across doesn't change.
++ Uniform spheres of the **same radius**, not rotating before or after.
 
 ## Go on
 [Wall](solve:Further: Bounce, Wall or Floor)

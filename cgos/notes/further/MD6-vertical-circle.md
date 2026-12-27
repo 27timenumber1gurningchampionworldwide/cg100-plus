@@ -1,6 +1,7 @@
-ref: aqa MD6, edexcel FM2 1.3, ocr 6.05d, mei Mr5
+ref: aqa MD6, edexcel FM2 1.3, ocr 6.05d, mei Mr7
 group: Mechanics: Circular Motion, edexcel FM2: Motion in a Circle
 option: Mechanics, edexcel FM2
+find: mei Mr6 Mr8
 find: vertical circle complete circles string slack rod bead leaves the surface sphere loop the loop tension at the top conservation of energy ocr 6.05e 6.05f
 find: show that the particle performs complete circles, find the angle when the string becomes slack, find the least value of u
 

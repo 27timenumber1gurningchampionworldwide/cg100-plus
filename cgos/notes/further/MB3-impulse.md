@@ -1,6 +1,7 @@
 ref: aqa MB3, edexcel FM1 1.2, ocr 6.03e, mei Mi1
 group: Mechanics: Momentum and Collisions, edexcel FM1: Momentum and Impulse
 option: Mechanics, edexcel FM1
+find: mei Mi2 Mi3
 find: impulse change in momentum Ft = mv - mu variable force integral of F dt force time graph vectors ocr 6.03f 6.03g 6.03h aqa MB4
 find: find the magnitude of the impulse, find the average force, the bat exerts an impulse on the ball
 

@@ -2,6 +2,7 @@ ref: edexcel FS2 5.4, mei SI11
 boards: edexcel mei
 group: edexcel FS2: Estimates, Tests, mei Statistics: Means and Tests
 option: edexcel FS2, mei Statistics
+find: mei SI10
 find: difference between two means two sample t-test paired t-test pooled estimate of variance independent samples matched pairs edexcel FS2 5.5 7.2 7.3 mei SI10
 find: test whether there is a difference between the means, assume equal variances, before and after, paired data
 

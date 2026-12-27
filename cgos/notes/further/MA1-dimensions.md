@@ -2,6 +2,7 @@ ref: aqa MA1, ocr 6.01a, mei Mq1
 boards: aqa ocr mei
 group: Mechanics: Dimensions
 option: Mechanics
+find: mei Mq2 Mq3 Mq4 Mq5 Mq6 Mq7
 find: dimensional analysis dimensions M L T dimensionally consistent predict formula powers indices aqa MA2 ocr 6.01b 6.01c 6.01d 6.01e
 find: show that the equation is dimensionally consistent, find the values of a b and c, find the dimensions of k
 
@@ -51,6 +52,13 @@ The period t of a pendulum may depend on its mass m, length l and g: t = k mᵃ 
 ## Find the dimensions of a constant
 Make it the subject. F = Gm₁m₂/r²: [G] = MLT⁻² × L² ÷ M² = M⁻¹L³T⁻².
 + Units follow: m³ kg⁻¹ s⁻².
+
+## Change the units
+find: convert units density kg m^-3 to g cm^-3, percentage change
+
+The dimensions say how: density ML⁻³, 1 kg = 1000 g, 1 m = 100 cm.
+1000 kg m⁻³ = 1000 × 1000 ÷ 100³ = **1 g cm⁻³**
+**Percentage change:** t = k√(l/g), l 10% longer: t × √1.1 = 1.049t, **4.9%** longer. k isn't needed.
 
 ## Go on
 [Work one out](solve:Further: Dimensions)

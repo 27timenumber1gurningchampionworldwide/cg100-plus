@@ -2,6 +2,7 @@ ref: edexcel FS2 3.2, ocr 5.08e, mei Sb8
 boards: edexcel ocr mei
 group: Statistics: Correlation, Regression, edexcel FS2: Regression, Correlation
 option: edexcel FS2, ocr Statistics, mei Statistics
+find: mei Sb9 Sb10
 find: Spearman's rank correlation coefficient ranks judges tied ranks association test edexcel FS2 3.3 ocr 5.08f 5.08g mei Sb9 Sb10 spearmans
 find: calculate Spearman's rank correlation coefficient, test at the 5% level whether the judges agree, why is spearman's more suitable
 

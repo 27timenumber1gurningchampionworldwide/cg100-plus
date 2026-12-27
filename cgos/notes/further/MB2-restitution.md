@@ -1,6 +1,7 @@
 ref: aqa MB2, edexcel FM1 4.1, ocr 6.03i, mei Mi7
 group: Mechanics: Momentum and Collisions, edexcel FM1: Collisions
 option: Mechanics, edexcel FM1
+find: mei Mi8 Mi9 Mi10 Mi11 Mi12
 find: coefficient of restitution e Newton's experimental law elastic inelastic collision loss of kinetic energy bounce wall floor successive ocr 6.03j 6.03k edexcel FM1 4.2 speed of separation approach
 find: find the coefficient of restitution, show that there will be a second collision, find the range of values of e
 

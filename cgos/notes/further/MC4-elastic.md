@@ -1,6 +1,7 @@
 ref: aqa MC4, edexcel FM1 3.1, ocr 6.02g, mei Mh1
 group: Mechanics: Work, Energy and Power, edexcel FM1: Elastic Strings, Springs
 option: Mechanics, edexcel FM1
+find: mei Mh2 Mh3 Mh4 Mh5 Mh6 Mh7 Mh8
 find: Hooke's law elastic string spring modulus of elasticity stiffness extension natural length elastic potential energy EPE aqa MC5 MC6 edexcel FM1 3.2 ocr 6.02h work done by a variable force
 find: find the greatest extension of the string, find the speed when the string becomes slack
 
@@ -43,6 +44,11 @@ The same mass is dropped from rest at the fixed end O.
 |---|---|---|
 | stretched | pulls | pulls |
 | shorter than l | slack: T = 0, no energy | pushes: same formulas |
+
+## When is Hooke's law wrong?
+find: limitation of hookes law elastic limit
+
+When it is stretched too far: tension is then no longer in proportion to the extension. Real strings also have some mass.
 
 ## With friction or on a slope
 EPE + KE + PE at the start − work against friction = the same at the end.
