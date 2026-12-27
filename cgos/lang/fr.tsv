@@ -15684,6 +15684,7 @@ The differences are all the same: SD 0	Les différences sont toutes égales : SD
 The differences get larger: it does not settle down	Les écarts augmentent : la suite ne se stabilise pas
 The differences to come are d×r, d×r², ...: they add up to dr÷(1-r)	Les écarts à venir sont d×r, d×r², ... : leur somme est dr÷(1-r)
 The digit's code is not its value: '%s' = %d	Le code du chiffre n'est pas sa valeur : '%s' = %d
+The dilution factor would be under 1	Le facteur de dilution serait inférieur à 1
 The dimensions are not the same, so the formula is not dimensionally consistent	Les dimensions diffèrent, donc la formule n'est pas homogène
 The directions are multiples: parallel	Les directions sont multiples : parallèles
 The disk spins faster when the head is near the middle, so the track passes at the same speed. Slower and holds less than SSD or the cloud, easily scratched	Le disque tourne plus vite quand la tête est près du centre, pour que la piste défile à la même vitesse. Plus lent et moins de capacité que le SSD ou le cloud, se raye facilement
@@ -20648,6 +20649,7 @@ must be 0 to 2π	doit être de 0 à 2π
 must be 0 to 90°	doit être de 0 à 90°
 must be 0, 1, 2	doivent être 0, 1, 2...
 must be 1 or more	doit être 1 ou plus
+must be 1 or more (1 in 1000 is 1000)	doit valoir au moins 1 (1 pour 1000, c'est 1000)
 must be 1 to 9	doit être de 1 à 9
 must be 1, 2, 3	doit être 1, 2, 3...
 must be 32 or less	doit être 32 ou moins
