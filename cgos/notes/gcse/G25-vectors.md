@@ -31,9 +31,11 @@ OA = **a**, OB = **b**. From A to B: back to O, then to B:
 > P on AB with AP : PB = 2 : 1. OP = a + ⅔(b − a) = **⅓a + ⅔b**
 
 ## Parallel
-find: show that the vectors are parallel, multiple
+find: show that the vectors are parallel, multiple, ratio of lengths of vectors
 
 One is a **number times** the other: 2a − 4b = 2(a − 2b), so it is parallel to a − 2b and twice as long.
+A **negative** number: parallel, the opposite way. Lengths have no minus.
+> PQ = 2a + 4b and QR = −5a − 10b. QR = −2.5PQ, so PR = −1.5PQ. Lengths PR : PQ = 1.5 : 1 = **3 : 2**.
 
 ## Find numbers in vectors
 find: find p and q, column vector equation
