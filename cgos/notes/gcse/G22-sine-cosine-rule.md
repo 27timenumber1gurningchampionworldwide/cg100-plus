@@ -34,7 +34,7 @@ $$a/sin(A)=b/sin(B)$$ given
 ## Cosine rule
 find: three sides find the angle, two sides and included angle
 
-$$a^2=b^2+c^2-2b*c*cos(A)$$ given
+$$a^2=b^2+c^2-2b*c×cos(A)$$ given
 > b = 7, c = 10, A = 50°. a² = 49 + 100 − 140 cos 50° = 59.0, a = **7.68**
 > Three sides 5, 7, 9, angle opposite 9:
 1. 81 = 25 + 49 − 70 cos A
