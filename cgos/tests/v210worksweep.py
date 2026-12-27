@@ -288,7 +288,7 @@ def main():
     bad, lines = {}, 0
     for i, ((kind, s), (ans, rows)) in enumerate(zip(J, res)):
         arg = s[s.index('(') + 1:-1]
-        rows[:] = [r.replace('?', '∫' if kind == 'int' else '±') for r in rows]         # (the typed form has neither)
+        rows[:] = [r.replace('`pm', '±').replace('?', '∫' if kind == 'int' else '±') for r in rows]         # (the typed form has neither)
         try: lines += check(i, kind, arg, rows, ans_ascii(ans))
         except Wrong as e: bad[i] = str(e)
         except Exception as e: bad[i] = '%s: %s' % (type(e).__name__, e)
