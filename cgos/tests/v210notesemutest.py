@@ -64,6 +64,7 @@ S = 'SHIFT CATALOG '
 W = 'resonance'
 jobs = dict(open=(there, S + T('simple harmonic') + ' DOWN', 'EXE', 4000), next=(there, S + T('simple harmonic') + ' DOWN' + ' EXE', 'PGDOWN'), fig=(there, S + T('simple harmonic') + ' DOWN' + ' EXE PGDOWN', 'PGDOWN'),
             bad=(bad, S + T('simple harmonic') + ' DOWN', 'EXE'), home0=(none, 'RIGHT', 'RIGHT'), home1=(there, 'RIGHT', 'RIGHT'),
+            icon=(there, 'LEFT', 'EXE'),
             **{'%s%d' % (n, i): (s, S + T(W[:i]), LET[W[i]]) for n, s in (('none', none), ('there', there)) for i in range(len(W))})
 with ThreadPoolExecutor(6) as pool: R = dict(zip(jobs, pool.map(lambda n: run(n, *jobs[n]), jobs)))
 check('a topic opens in 250 ms', 0 < R['open'][0] < 250, '%.0f ms %s' % (R['open'][0], R['open'][2][-200:] if not R['open'][0] else ''))
@@ -71,6 +72,7 @@ for n, more in (('open', ''), ('next', ' PGDOWN'), ('fig', ' PGDOWN PGDOWN')):
     check('... as in the simulator: ' + n, same(R[n][1], sim('CATALOG', T('simple harmonic'), 'DOWN EXE', more)), '%s/%s.png' % (A.WORK, n))
 check('a page on in 100 ms', 0 < R['next'][0] < 100 and 0 < R['fig'][0] < 100, '%.0f %.0f ms' % (R['next'][0], R['fig'][0]))
 check('a damaged file: a message, and it goes on', R['bad'][1] is not None and not same(R['bad'][1], R['open'][1]) and len(R['bad'][1].getcolors(99999)) > 1, 'bad.png')
+check('Notes on HOME opens: as in the simulator', same(R['icon'][1], sim('LEFT EXE')) and 0 < R['icon'][0] < 250, '%.0f ms %s/icon.png' % (R['icon'][0], A.WORK))
 check('HOME is as fast', abs(R['home1'][0] - R['home0'][0]) < 5, '%.0f ms, without %.0f' % (R['home1'][0], R['home0'][0]))
 a, b = [[R['%s%d' % (n, i)][0] for i in range(len(W))] for n in ('there', 'none')]
 check('a letter in HOME\'s search: at most 15 ms more', all(x and y and x - y < 15 for x, y in zip(a, b)), '%s, without %s' % ([round(x) for x in a], [round(x) for x in b]))

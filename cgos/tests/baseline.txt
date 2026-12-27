@@ -276,9 +276,9 @@ v200readingtest 1209 1209
 costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 387 387
+v200onbtest 389 389
 v200pridetest 297 297
 v200subjsearchtest 287 287
 v201homekeystest 25 25
-v210notestest 106 106
-v210notesemutest 8 8
+v210notestest 118 118
+v210notesemutest 9 9

@@ -250,6 +250,8 @@ subject is read once, in a moment without keys after the search is opened; a blo
 
 ## How they are found
 
+- **HOME**: the icon Notes, the last one, has the subjects that somebody takes and that have notes; with one alone, its topics at once. It is only there with notes on the calculator.
+  System > CG100+ > Notes on HOME takes it away.
 - **The subject**: "Notes" is the first row of a subject on HOME. It has the groups in the order of the board's specification, then the topics.
 - **HOME's search and the subject's**: by any word of the note. What counts, from most to least: the title, the note's `find:` line, a heading, a section's `find:` line, bold words,
   the rest. It knows other forms of a word (oscillate, oscillations; matrix, matrices; sulphate, sulfate), forgives a slip in a long one, and leaves

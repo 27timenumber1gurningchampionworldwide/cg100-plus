@@ -23,6 +23,7 @@
 #include "settings.h"
 #include "subject.h"
 #include "casapp.h"
+#include "notes.h"
 #include "menuanim.h"
 #include "batlog.h"
 #include "tlog.h"
@@ -1137,7 +1138,7 @@ int os_resume_app(void)
     vars_init();
     int a = vars_resume;
     vars_resume = -1;
-    return (a >= 0 && a < APP_COUNT + NSJ) || a == APP_COUNT + CAS_PLACE ? a : -1;
+    return (a >= 0 && a < APP_COUNT + NSJ) || a == APP_COUNT + CAS_PLACE || a == APP_COUNT + NOTES_PLACE ? a : -1;
 }
 
 #ifndef M2_HOST

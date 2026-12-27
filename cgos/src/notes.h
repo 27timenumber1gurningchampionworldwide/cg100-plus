@@ -10,10 +10,13 @@
    this first: with no such file nothing of the notes is anywhere */
 bool notes_there(int subject);
 uint32_t notes_files(void);                 /* (parts.c) a bit for each subject whose file is there */
+bool notes_home_can(void);                  /* (subject.c) ... one of the subjects taken has: HOME's icon can be there (home.c, SI_NOTESHOME) */
+#define NOTES_PLACE (NSJ_MAX + 1)           /* the number that icon has where the subjects have theirs (os_cur_subject), behind CAS_PLACE */
 /* The way back from a form or a type of question (its name): the note that leads to it (.src, .id, .line, as a search finds it). false: none does */
 bool notes_lead(bool solve, char const *name, note_hit_t *to);
 /* The rest is in the part: only behind notes_there */
 bool notes_run(int subject);                /* its topics in the board's order; true: HOME */
+bool notes_home(void);                      /* the subjects taken that have notes, one alone: its topics at once; true: HOME */
 bool notes_open(int subject, int topic, int section);   /* one of them, from a section on; true: HOME */
 bool notes_for(bool solve, char const *name, note_hit_t *to);
 /* The search: q as typed, its words w (small letters, stems) without the little ones. The best section of each topic, best first; loose: also
