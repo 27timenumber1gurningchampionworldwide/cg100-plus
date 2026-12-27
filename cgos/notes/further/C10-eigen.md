@@ -14,7 +14,7 @@ If **Mv = λv** with v ≠ 0, v is an **eigenvector** and λ its **eigenvalue**.
 1. Solve the **characteristic equation** det(M − λI) = 0.
 2. For each λ solve (M − λI)v = 0.
 3. Give one vector. Any multiple is right too, except 0.
-$$det(M-λI)=0$$ learn
+> **det(M − λI) = 0** (learn)
 For 2 × 2: λ² − (a + d)λ + det M = 0.
 
 ## 2 × 2 example
@@ -44,11 +44,20 @@ find: geometrical significance of eigenvalue 1, eigenvalue -1, plane of invarian
 
 In 3D, a reflection has λ = 1, 1, −1; the vector for −1 is **normal to the mirror**. A rotation's axis is the vector for λ = 1.
 ! Giving v = 0 as an eigenvector.
-@ edexcel
-## Repeated, complex, normalised
-find: repeated eigenvalue, complex eigenvalues, unit eigenvector
 
-A repeated λ may have one eigenvector or two independent ones: see what (M − λI)v = 0 leaves free. A complex λ has a complex eigenvector; the conjugate goes with the conjugate. **Normalised** means length 1: divide v by |v|.
+## A repeated eigenvalue
+find: repeated eigenvalue, full set of eigenvectors, plane of eigenvectors
+
+It may have one eigenvector or two independent ones: see what (M − λI)v = 0 leaves free.
+$$[[2,1,1],[1,2,1],[1,1,2]]$$
+λ = 1, 1, 4. For λ = 1 all three rows say x + y + z = 0: two letters are free, so give **two** vectors, (1, −1, 0) and (1, 0, −1). For λ = 4: (1, 1, 1).
+Meaning: every point of the **plane** x + y + z = 0 is invariant; along (1, 1, 1) lengths are × 4.
+@ edexcel
+
+## Complex, normalised
+find: complex eigenvalues, unit eigenvector
+
+A complex λ has a complex eigenvector; the conjugate goes with the conjugate. **Normalised** means length 1: divide v by |v|.
 @ all
 
 ## Go on
