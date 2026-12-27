@@ -44,6 +44,13 @@ find: exact length, form an equation using pythagoras
 
 > Sides x, x + 1 and hypotenuse 5: x² + (x + 1)² = 25, x² + x − 12 = 0, **x = 3**.
 
+## Shapes on the three sides
+find: semicircles on the sides of a right angled triangle, show that area A = area B + area C
+> Semicircles on the sides a, b and c (the hypotenuse). Show that the big one equals the other two.
+1. Areas: πa²/8, πb²/8, πc²/8, because the radius is half the side
+2. πa²/8 + πb²/8 = π(a² + b²)/8
+3. a² + b² = c², so this is **πc²/8**, the big one.
+
 ## Go on
 [Right-Angled Triangle](form:Right-Angled Triangle)
 [Sin, cos, tan](note:G20b)
