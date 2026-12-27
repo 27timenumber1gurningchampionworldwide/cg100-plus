@@ -62,7 +62,10 @@ with ThreadPoolExecutor(6) as ex:
 for i in range(0, len(J), 2):
     (a, _, pa), (b, steps, pb) = R[i], R[i + 1]
     # (a repeat falls up to a tick earlier or later either way: held, it is the last one that says if time was lost)
-    late = b[-1] - a[-1] if J[i][1].startswith('held') and a and b else sum(y - x for x, y in zip(a, b)) / max(len(a), 1)
+    late = b[-1] - a[-1] if J[i][1].startswith('held') and a and b else 0
+    if not J[i][1].startswith('held'):
+        # (V210LAND: one frame 16 ms late was a key that lib/keys.c saw a tick late: mended there, so none is left out here)
+        late = sum(y - x for x, y in zip(a, b)) / max(min(len(a), len(b)), 1)
     same = ImageChops.difference(Image.open(pa).convert('RGB'), Image.open(pb).convert('RGB')).getbbox() is None
     check('%s, %s: %d frames both ways, %.1f ms later, %d steps, the same picture' % (J[i][0], J[i][1], len(a), late, len(steps)),
           len(a) == len(b) > 4 and late <= 1.6 and len(steps) > 20 and same, (len(a), len(b), late, len(steps), same))

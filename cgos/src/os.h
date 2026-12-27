@@ -400,6 +400,7 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top);
 void menu_name_fit(char const *full, char const *list);     /* (the simulator's) */
 /* V200SUBJSEARCH: set before menu_list, for that one list: what CATALOG opens there (catalog.h, find_in_subject); true: HOME */
 extern bool (*menu_find)(void);
+extern bool menu_small;             /* V210NOTES: the same: smaller letters, for long names; "4.2.1<tab>Trees" has its number in a column */
 int popup_pick(int k, int n, bool alpha);       /* the row of n a list's number or letter key picks (alpha: after ALPHA), or -1 */
 int popup_value_key(int k);        /* 1: k starts a number, -1: SHIFT or ALPHA, kept, 0: neither */
 int popup_list_top(char const *title, popitem_t const *items, int n, int sel, int *top, void (*behind)(void));
@@ -494,6 +495,10 @@ extern int popup_exit_also;     /* another key that closes popup_list, as BACK (
 extern void (*popup_filename_icon)(void);
 extern int (*popup_filename_type)(int k);
 extern int popup_filename_x;
+/* V210FIND: this many of popup_list's first rows are a group of their own: they have no number and a line under them, and the title is
+   popup_head, in blue, while one of them is lit. The numbers begin after them: the rows below keep their keys */
+extern int popup_lead;
+extern char const *popup_head;
 extern bool popup_art_rule;     /* V110FILES: popup_art only draws a rule (Large Text may use the whole row) */
 /* For popups with their own rows (Distribution's Tail list) */
 void popup_frame(int y, int h);

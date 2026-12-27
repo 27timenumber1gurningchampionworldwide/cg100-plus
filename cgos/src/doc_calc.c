@@ -15,6 +15,8 @@
 #include "doc.h"
 #include <math.h>
 #include "doc_cas.h"
+#include "chk.h"
+#include "cudb.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -74,6 +76,7 @@ void dc_free_line(dline_t *d)
     for(int i = 0; i < 3; i++) if(l->r[i]) m2_free(l->r[i]);
     for(int i = 0; i < DOC_ROOTS; i++) if(l->res[i]) m2_free(l->res[i]);
     if(l->val) m2_free(l->val);
+    free(l->say);
     free(l->t[0]); free(l->t[1]); free(l->dep); free(l->from); free(l->tab);
     free(l);
 }
@@ -138,9 +141,10 @@ static bool names(live_t *l, expr_t const *e, int from, uint32_t own)
         }
         uint32_t in = own;
         int len;
-        if(it->kind == IT_INTEG || it->kind == IT_DERIV) in |= 1u << 26;
-        if(it->kind == IT_SUM && it->b && dc_name_at(it->b, 0, &len) >= 0) in |= 1u << dc_name_at(it->b, 0, &len) / NUMS;
-        if(!names(l, it->a, 0, in) || !names(l, it->b, 0, it->kind == IT_SUM ? in : own) || !names(l, it->c, 0, own) || !names(l, it->d, 0, own)) return false;
+        expr_t const *box = m2_own_letter(it), *part[4] = { it->a, it->b, it->c, it->d };
+        if((it->kind == IT_INTEG || it->kind == IT_DERIV) && !box) in |= 1u << 26;
+        if(box && dc_name_at(box, 0, &len) >= 0) in |= 1u << dc_name_at(box, 0, &len) / NUMS;
+        for(int k = 0; k < 4; k++) if(!names(l, part[k], 0, !k || part[k] == box ? in : own)) return false;
     }
     return true;
 }
@@ -158,6 +162,8 @@ static bool read_live(live_t *l, char const *s, int n)
     if(!n) { bad(l, "Nothing to work out"); return true; }
     if(n == 7 && (!memcmp(s, "degrees", 7) || !memcmp(s, "radians", 7))) { l->kind = DL_ANGLE; l->yes = s[0] == 'r'; return true; }
     if(n == 7 && !memcmp(s, "letters", 7)) { l->kind = DL_CAS; return true; }
+    if(n == 5 && !memcmp(s, "check", 5)) { l->kind = DL_CHECK; return true; }
+    l->how = starts(&s, &n, "derivative:") ? CK_DERIV : starts(&s, &n, "integral:") ? CK_INTEG : CK_STEP;
     l->kind = DL_SUM;
     if(starts(&s, &n, "assume ")) l->kind = DL_ASSUME;
     else if(starts(&s, &n, "solve ")) l->kind = DL_SOLVE;
@@ -199,7 +205,13 @@ static bool read_live(live_t *l, char const *s, int n)
         if(l->want < 0) { bad(l, "After for: one letter"); return true; }
         n = k;
     }
-    l->e = formula(s, n);
+    if((k = find(s, n, " or ", false)) > 0 && find(s, k, "=", false) > 0) {      /* x=2 or x=3, as it is said: with commas, as on the keys */
+        char *t = piece(s, n);
+        for(int m = t ? (int)strlen(t) : 0, at; t && (at = find(t, m, " or ", false)) >= 0; ) { memmove(t + at + 1, t + at + 4, m - at - 3); t[at] = ','; m -= 3; }
+        l->e = t ? formula(t, (int)strlen(t)) : NULL;
+        free(t);
+    }
+    else l->e = formula(s, n);
     if(!l->e || !l->e->n) { bad(l, "Can't read this formula"); return true; }
     /* u = 5, f(x) = x^2 */
     int len, nm = dc_name_at(l->e, 0, &len), eq = 0;
@@ -318,8 +330,9 @@ static uint32_t free_letters(expr_t const *e, uint32_t own)
         int l = it->kind == IT_CHAR ? letter_of(it->code) : -1;
         if(l >= 0) m |= 1u << l;
         if(it->kind == IT_CHAR) continue;
-        uint32_t in = it->kind == IT_INTEG || it->kind == IT_DERIV ? 1u << 26 : it->kind == IT_SUM ? letters_in(it->b) : 0;
-        m |= free_letters(it->a, in) | free_letters(it->b, it->kind == IT_SUM ? in : 0) | free_letters(it->c, 0) | free_letters(it->d, 0);
+        expr_t const *box = m2_own_letter(it), *part[4] = { it->a, it->b, it->c, it->d };
+        uint32_t in = box ? letters_in(box) : it->kind == IT_INTEG || it->kind == IT_DERIV ? 1u << 26 : 0;
+        for(int k = 0; k < 4; k++) m |= free_letters(part[k], !k || part[k] == box ? in : 0);
     }
     return m & ~own;
 }
@@ -356,10 +369,11 @@ static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, i
             expr_t *s[4] = { one->it[0].a, one->it[0].b, one->it[0].c, one->it[0].d };
             bind_t own = { -1, NULL, 0, bi };
             int len;
-            if(it->kind == IT_INTEG || it->kind == IT_DERIV) own.name = N_X;
-            if(it->kind == IT_SUM && it->b) { own.name = dc_name_at(it->b, 0, &len); if(own.name >= 0) own.name -= own.name % NUMS; }
+            expr_t const *box = m2_own_letter(&one->it[0]);
+            if((it->kind == IT_INTEG || it->kind == IT_DERIV) && !box) own.name = N_X;
+            if(box) { own.name = dc_name_at(box, 0, &len); if(own.name >= 0) own.name -= own.name % NUMS; }
             for(int k = 0; k < 4 && !failed; k++) if(s[k]) {
-                bool in = own.name >= 0 && (k == 0 || (k == 1 && it->kind == IT_SUM));
+                bool in = own.name >= 0 && (k == 0 || s[k] == box);
                 expr_t *x = inst(s[k], 0, s[k]->n, line, in ? &own : bi, depth + 1);
                 m2_clear(s[k]);
                 if(x) { put_expr(s[k], x); m2_free(x); }
@@ -495,7 +509,7 @@ static void inner_letters(expr_t const *e)
     for(int i = 0; e && i < e->n; i++) {
         item_t const *it = &e->it[i];
         if(it->kind == IT_CHAR) continue;
-        if(it->kind == IT_SUM) inner |= letters_in(it->b);
+        if(m2_own_letter(it)) inner |= letters_in(m2_own_letter(it));
         inner_letters(it->a); inner_letters(it->b); inner_letters(it->c); inner_letters(it->d);
     }
 }
@@ -968,7 +982,8 @@ static void work_out(int i)
     why[0] = 0;
     failed = false;
     memset(&l->v, 0, sizeof l->v);
-    switch(l->kind) {
+    if(l->how) fail_("Only on a page that checks lines");
+    else switch(l->kind) {
     case DL_SUM: case DL_DEF: case DL_IF: if(!dd->cas || l->kind == DL_IF || !do_cas(l, i)) do_sum(l, i); break;
     case DL_SOLVE: if(dd->cas) do_cas(l, i); else do_solve(l, i); break;
     case DL_ASSUME: if(!dd->cas) fail_("Only where letters stay letters"); else assume(l, i); break;
@@ -980,6 +995,144 @@ static void work_out(int i)
     if(!(was_ok && l->ok && !l->v.kind && was.d == l->v.d && was.n == l->v.n && was.exact == l->v.exact && !memcmp(was.t, l->v.t, was.n * sizeof *was.t))
        || l->kind == DL_FN || dd->cas) l->out = ++stamp;
     dd->ln[i].h = 0;
+}
+
+//--- V210CHECK: a page that checks its lines ---------------------------------------------------------
+
+/* chk.c speaks of two lines, line 1 and line 2: here they are the line above and this one. In another language the noun stays and
+   gets a word after it (la ligne 1, la ligne précédente), so the article before it fits */
+static char *say_of(chk_t const *r)
+{
+    char was[2][24], now[2][40];
+    for(int i = 0; i < 2; i++) {
+        snprintf(was[i], sizeof was[i], "%s", TR(i ? "line 2" : "line 1"));
+        snprintf(now[i], sizeof now[i], "%s", TR(i ? "this line" : "the line above"));
+    }
+    char *b = NULL;
+    int k = 0;
+    for(int i = 0; i < r->n; i++) {
+        char const *s = TR(r->t[i]);
+        int const n = (int)strlen(s);
+        char *more = realloc(b, k + 1 + n + (n / 5 + 1) * sizeof now[0] + 1);
+        if(!more) break;
+        b = more;
+        if(i) b[k++] = '\n';
+        while(*s) {
+            int q = 0;
+            while(q < 2 && ((*s | 0x20) != was[q][0] || strncmp(s + 1, was[q] + 1, strlen(was[q]) - 1))) q++;
+            if(q == 2) { b[k++] = *s++; continue; }
+            strcpy(b + k, now[q]);
+            if(!(*s & 0x20)) b[k] &= ~0x20;
+            k += (int)strlen(b + k);
+            s += strlen(was[q]);
+        }
+        b[k] = 0;
+    }
+    return b;
+}
+static uint32_t hash_of(uint32_t h, char const *s) { for(; s && *s; s++) h = (h ^ (uint8_t)*s) * 16777619u; return (h ^ 10) * 16777619u; }
+/* true: it follows and there is nothing more to know */
+static bool plain(chk_t const *r)
+{
+    return r->verdict == CK_FOLLOWS && !r->slip && r->n == 1 && !strstr(r->t[0], "But") && !strstr(r->t[0], "from 0") && !strstr(r->t[0], "wherever");
+}
+/* a question ends at line last, and what the line under before added was never left out */
+static void still(int last, int before)
+{
+    if(before < 0 || last < 0 || dd->ln[last].l->slip == SLIP_ADDED) return;
+    dd->ln[last].l->try_ = true;
+    dd->ln[last].h = 0;
+}
+/* From the top down: a formula is compared with the one above it; a heading starts a new question. Nobody's names are values here */
+static int check_page(void)
+{
+    int prev = -1, range = -1, count = 0, before = -1;       /* before: the line above the one that added an answer (squaring), until that is left out again */
+    bool wrong = false, lost = false, there = PART_THERE(check) && PART_QUIET(check);
+    for(int i = 0; i < dd->n; i++) {
+        live_t *l = dd->ln[i].l;
+        int body;
+        if(!l) {
+            int k = cudb_md_kind(dd->ln[i].s, (int)strlen(dd->ln[i].s), true, &body);
+            if(k == ML_H1 || k == ML_H2) { still(prev, before); prev = range = before = -1; wrong = lost = false; }
+            continue;
+        }
+        if(l->kind == DL_ANGLE || l->kind == DL_CHECK) continue;
+        if(l->kind == DL_BAD) { still(prev, before); prev = before = -1; lost = true; continue; }
+        uint8_t const was = l->mark;
+        bool const tried = l->try_;
+        l->try_ = false;
+        if(l->kind != DL_STEP) {
+            l->ok = false;
+            l->in = 0;
+            snprintf(l->why, sizeof l->why, "This page only checks lines of working");
+            dd->ln[i].h = 0;
+            continue;
+        }
+        if(l->r[0]) range = i;
+        live_t const *r = range < 0 ? NULL : dd->ln[range].l;
+        uint32_t h = hash_of(hash_of(hash_of(2166136261u ^ (uint32_t)dd->rad ^ (uint32_t)there << 1 ^ (uint32_t)lost << 2, dd->ln[i].s), prev < 0 ? "" : dd->ln[prev].s), r ? dd->ln[range].s : "");
+        if(before >= 0) h = hash_of(h, dd->ln[before].s);
+        if(h < 2) h += 2;
+        bool const fresh = l->in != h;
+        if(fresh) {
+            free(l->say);
+            l->say = NULL;
+            l->ok = true;
+            l->why[0] = 0;
+            l->mark = DM_NONE;
+            l->slip = SLIP_NONE;
+            dd->ln[i].h = 0;
+            if(prev >= 0 || lost) {
+                chk_t c = { CK_CANT, 0, 1, { "" } };
+                if(prev < 0) strcpy(c.t[0], "Line 1 can't be read");
+                else if(!there) strcpy(c.t[0], "A-level Maths (CGMATHS.CGP) isn't installed");
+                else if(work_stop()) strcpy(c.t[0], "Stopped");
+                else { chk_exprs(dd->ln[prev].l->e, l->e, l->how, r ? r->r[0] : NULL, r ? r->r[1] : NULL, &c); count++; }
+                /* x=2,x=9 and then x=9 is right when squaring brought the 2 in: the line above that says so */
+                if(c.verdict == CK_NOT && before >= 0) {
+                    chk_t d;
+                    chk_exprs(dd->ln[before].l->e, l->e, l->how, r ? r->r[0] : NULL, r ? r->r[1] : NULL, &d);
+                    if(d.verdict == CK_FOLLOWS && !d.slip) { c = (chk_t){ CK_FOLLOWS, SLIP_NONE, 1, { "Right to leave out what was added" } }; l->slip = SLIP_LOST; }
+                }
+                if(c.slip == SLIP_ADDED) l->slip = SLIP_ADDED;
+                l->mark = c.verdict == CK_FOLLOWS ? DM_FOLLOWS : c.verdict == CK_NOT ? DM_NOT : DM_CANT;
+                if(!plain(&c) || l->slip) l->say = say_of(&c);
+            }
+            else if(l->how) { l->mark = DM_CANT; l->say = strdup(TR("There is no line above to work it out from")); }
+            l->in = work_halted() ? 0 : h;
+        }
+        /* what stands above it changes only the mark */
+        if(l->mark == DM_FIRST) l->mark = DM_NOT;
+        if(l->mark == DM_AFTER) l->mark = DM_FOLLOWS;
+        if(l->mark == DM_NOT && !wrong) { l->mark = DM_FIRST; wrong = true; }
+        else if(l->mark == DM_FOLLOWS && wrong) l->mark = DM_AFTER;
+        if(l->mark == DM_FOLLOWS && l->slip == SLIP_ADDED && before < 0) before = prev;
+        else if(l->slip == SLIP_LOST || l->mark >= DM_CANT) before = -1;
+        if(l->mark != was || tried || fresh) { dd->ln[i].h = 0; l->out = ++stamp; }
+        prev = i;
+        lost = false;
+    }
+    still(prev, before);
+    return count;
+}
+/* a formula is a step on such a page, and what it was on another one */
+static void check_kinds(void)
+{
+    for(int i = 0; i < dd->n; i++) {
+        live_t *l = dd->ln[i].l;
+        if(!l) continue;
+        bool const step = l->kind == DL_STEP, can = l->kind == DL_SUM || l->kind == DL_DEF || l->kind == DL_FN;
+        if(dd->check ? !can : !step) continue;
+        if(dd->check) { l->was = l->kind; l->kind = DL_STEP; } else l->kind = l->was;
+        for(int k = 0; k < DOC_ROOTS; k++) { if(l->res[k]) m2_free(l->res[k]); l->res[k] = NULL; }
+        free(l->say);
+        l->say = NULL;
+        l->nres = 0;
+        l->mark = DM_NONE;
+        l->note[0] = l->why[0] = 0;
+        l->in = 0;
+        dd->ln[i].h = 0;
+    }
 }
 
 //--- who needs whom ----------------------------------------------------------------------------
@@ -1061,7 +1214,17 @@ int dc_update(doc_t *d)
 {
     int n = d->n, count = 0, defs = 0;
     dd = d;
-    d->rad = d->cas = false;
+    d->rad = d->cas = d->check = false;
+    for(int i = 0; i < n; i++) if(d->ln[i].l && d->ln[i].l->kind == DL_CHECK) d->check = true;
+    check_kinds();
+    if(d->check) {
+        for(int i = 0; i < n; i++) if(d->ln[i].l && d->ln[i].l->kind == DL_ANGLE) d->rad = d->ln[i].l->yes;
+        work_begin();
+        lend();
+        count = check_page();
+        give_back();
+        return work_end() ? -1 : count;
+    }
     for(int i = 0; i < n; i++) if(d->ln[i].l && d->ln[i].l->kind == DL_CAS) d->rad = d->cas = true;       /* (calculus is in radians) */
     inner = 1u << 26;                       /* (x: an integral's, a graph's; never lent) */
     for(int i = 0; i < n; i++) if(d->ln[i].l) defs++;

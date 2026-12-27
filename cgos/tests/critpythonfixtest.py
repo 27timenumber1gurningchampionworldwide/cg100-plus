@@ -63,11 +63,11 @@ def catalog():
             w, _, _ = run('POW NEXTTAB CATALOG ' + ('UP ' * up or 'DOWN ' * -up) + 'OK ' + 'DOWN ' * d)
             got += [t.strip() for x, y, t in w if y > 60]
         return set(got)
-    for name, up, want in (('sys', 1, ('exit()', 'maxsize', 'path', 'version', 'import sys')), ('struct', 2, ('pack(,)', 'unpack(,)', 'calcsize()', 'import struct')),
+    for name, up, want in (('sys', None, ('exit()', 'maxsize', 'path', 'version', 'import sys')), ('struct', None, ('pack(,)', 'unpack(,)', 'calcsize()', 'import struct')),
                            ('os', None, ('path.exists()', 'listdir()', 'remove()'))):
         if up is None:
-            for up in range(-14, -4):
-                if 'import os' in words(up): break
+            for up in [*range(1, 8), *range(-14, -4)]:      # (where it is: groups are added at the end)
+                if 'import ' + name in words(up): break
         got = words(up)
         for t in want: check('catalog: %s has %s' % (name, t), t in got, sorted(got))
 
