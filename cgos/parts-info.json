@@ -166,6 +166,13 @@
    "required": false,
    "needs": []
   },
+  "CGPRACT.CGP": {
+   "title": "Practise",
+   "about": "Questions on the science forms and on maths, one after the other, each with a verdict on your answer and its Working",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
   "CGDOCS.CGP": {
    "title": "Documents",
    "about": "The pages CAS writes on: sums, equations, graphs and tables that follow when a number changes",

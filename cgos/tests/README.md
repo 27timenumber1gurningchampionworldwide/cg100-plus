@@ -391,3 +391,5 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   (`real.txt`, `realprograms.txt`: recorded with `--record PYTHON`, a Python that has numpy), but for the lines of `known.txt`, each looked at;
   CATALOG's words and their examples, AC, memory, no part installed, pyplot with arrays the same dot by dot as with lists. And kandinsky and ion, NumWorks' two modules.
 - `v210numpyemutest.py`: the same lines on the emulated calculator, how long a 50 by 50 system and a plot of 1000 points take, AC, 100,000 numbers, a game's pace on kandinsky's screen.
+- `v210practest.py`: Practise (docs/PRACTISE.md): maths questions against SymPy from their words alone (v210pract_maths.py); every way of every science question from 40 seeds against a formula of the test's own that sees only what the question
+  shows (`v210pract_sci.py`: **a new question needs one there**), the judge, the screens. `v210pract_read.py` reads what `SIM_APP=practise SIM_SEEDS=n` prints.

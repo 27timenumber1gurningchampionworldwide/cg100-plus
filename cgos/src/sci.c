@@ -24,6 +24,7 @@
 #include "letters.h"
 #include "printed.h"
 #include "formio.h"
+#include "practise.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdarg.h>
@@ -2198,20 +2199,24 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
     return true;
 }
 
+static int form_id;                         /* the form on the screen: its number in the index */
+static bool practised(int id);              /* V210PRACT: Practise has questions on it */
 static bool tools(bool result)              /* true: HOME */
 {
-    popitem_t p[5];
-    int act[5], n = 0;
+    popitem_t p[6];
+    int act[6], n = 0;
     note_hit_t topic;
     if(result && F->graph) { p[n] = (popitem_t){ "Graph", NULL, 0 }; act[n++] = 2; }
     if(F->note) { p[n] = (popitem_t){ "Notes", NULL, 0 }; act[n++] = 1; }
     if(notes_lead(false, F->name, &topic)) { p[n] = (popitem_t){ "Topic Notes", NULL, 0 }; act[n++] = 4; }      /* V210NOTES */
     if(!result) { p[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 0; }
+    if(practised(form_id)) { p[n] = (popitem_t){ "Practise", NULL, 0 }; act[n++] = 5; }      /* V210PRACT */
     p[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 3;       /* V200SUBJSEARCH: (CATALOG on a number's row is Casio's Catalog) */
     int r = popup_list("Tools", p, n, 0, result ? draw_result : draw_form);
     if(r < 0) return false;
     if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
     if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
+    if(act[r] == 5) return practise_form(FIO_ID(FIO_SCI, form_id));
     if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
     if(act[r] == 4) return topic_here(&topic);
     if(act[r] == 2) {
@@ -2246,6 +2251,7 @@ static bool run_form(sci_form_t const *f, int id)       /* id: its number in the
     if(f->page) back_in = false;
     if(f->page) return read_page(f->name, f->page, NULL, 0);
     if(id < 0 || id >= SCI_MAX) return false;
+    form_id = id;
     if(!kept[id]) {
         kept[id] = malloc(state_size());
         if(!kept[id]) { eq_error("Memory ERROR", NULL, NULL); return false; }
@@ -2450,6 +2456,15 @@ sci_row_t const *sci_form(int k, sci_subject_t const **s)
         return sci_there(i) ? (sci_row_t const *)forms_of(i)->text + k - first_id(i) : &none;
     }
     return NULL;
+}
+static bool practised(int id)
+{
+    if(!PART_THERE(pract)) return false;
+    int s = 0;
+    while(id >= first_id(s + 1)) s++;
+    part_kept_t const *k = s == 0 ? PART_KEPT(pr_chem) : s == 1 ? PART_KEPT(pr_bio) : s == 2 ? PART_KEPT(pr_phys) : PART_KEPT(pr_gcse);
+    for(int i = 0; i < k->n; i++) if(!strcmp(k->text[i], sci_form(id, NULL)->name)) return true;
+    return false;
 }
 
 static sci_group_t const *lg;

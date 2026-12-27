@@ -25,6 +25,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
+| `CGPRACT.CGP` | Practise: questions with new numbers each time, a verdict on the answer, the Working (docs/PRACTISE.md) | what it asks about: the sciences' parts, `CGMATHS.CGP` |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 | `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
 

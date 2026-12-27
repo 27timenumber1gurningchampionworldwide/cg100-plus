@@ -50,6 +50,8 @@
 #include "notefind.h"        /* V200SUBJSEARCH: the words inside the pages */
 #include "notes.h"
 #include "keepscr.h"
+#include "parts.h"
+#include "practise.h"        /* V210PRACT */
 #include <string.h>
 #include <ctype.h>
 
@@ -1415,6 +1417,7 @@ static bool screens_tables;                 /* (maths_board()->tables, set where
 #define ADDIN0 0xC400                       /* + an add-in on HOME */
 #define SHOW0 0xC420                        /* V210SHOW: + a lesson of Show Me; + SHOW_ALL: their list */
 #define SHOW_ALL 63
+#define PRACTISE 0xC460                     /* V210PRACT: Practise */
 #define NHOMEFILES 400
 #define HOME_FOUND (256 + 119 + HS_NCONST + NHOMEFILES + 16 + XS_N)
 bool catalog_home;                          /* set by calc_search: the search is HOME's */
@@ -3503,7 +3506,7 @@ static char const *lang_row(int item, char const *t)
     char const *gap = strstr(t, "  "), *r;
     while(gap && gap[2] == ' ') gap++;      /* ("Mat " and its name) */
     size_t n = gap ? (size_t)(gap - t) : strlen(t), k = n;
-    bool cmd = item < SCI0, own = item >= FILE0 && item <= SHOW0 + SHOW_ALL && item != INSIDE && item != EVERYWHERE && !(item >= NOTE0 && item < TOPIC0 + FIND_TOPICS);      /* (OTHERS and a lesson too: it is in the language already) */
+    bool cmd = item < SCI0, own = item >= FILE0 && (item <= SHOW0 + SHOW_ALL || item == PRACTISE) && item != INSIDE && item != EVERYWHERE && !(item >= NOTE0 && item < TOPIC0 + FIND_TOPICS);      /* (OTHERS, a lesson and Practise too: it is in the language already) */
     if(n >= sizeof a) return t;
     if(item >= ELEM0 && item < ELEM0 + 119) { char const *b = strstr(t, " ("); if(b && b < t + n) k = (size_t)(b - t); }
     memcpy(a, t, k); a[k] = 0;
@@ -3574,6 +3577,7 @@ static void home_label(int item, char *t, int size, int room)
     if(item == OTHERS) { snprintf(t, size, "%s (%d)", TR("Other subjects"), nother); return; }
     if(item == SHOW0 + SHOW_ALL) { snprintf(t, size, "%s", TR("Show Me")); return; }
     if(item >= SHOW0 && item < SHOW0 + SHOW_ALL) { snprintf(t, size, "%s: %s", TR("Show Me"), TR(PART_KEPT(show_lessons)->text[2 * (item - SHOW0)])); return; }
+    if(item == PRACTISE) { snprintf(t, size, "%s", TR("Practise")); return; }
     if(item == EVERYWHERE) { snprintf(t, size, "Search everywhere"); return; }
     if(item >= NOTE0 && item < NOTE0 + NNOTES) {
         note_hit_t const *h = &notes[item - NOTE0];
@@ -4160,6 +4164,22 @@ static int show_rows(char const *q, uint16_t *found, int n)
     return n + 1;
 }
 
+/* V210PRACT: Practise, first on the list, for its own words only: whole, or their first five letters and more ("practise forces" too) */
+static int practise_row(char const *q, uint16_t *found, int n)
+{
+    static char const w[] = "practise\0practice\0practising\0quiz\0quizzes\0test me\0revise\0revision\0revising\0exercises\0homework\0";
+    int const ql = (int)strlen(q);
+    for(char const *p = w; *p; p += strlen(p) + 1) {
+        int const l = (int)strlen(p);
+        if(strncmp(q, p, ql < l ? ql : l) || (ql < l && ql < (n ? 5 : 4)) || (ql > l && q[l] != ' ')) continue;
+        if(!PART_THERE(pract)) return n;
+        memmove(found + 1, found, (size_t)n * sizeof *found);
+        found[0] = PRACTISE;
+        return n + 1;
+    }
+    return n;
+}
+
 static char const *row_named(int it, char const **keys);
 /* CRITSUBJECTSFIX: one word, and a subject's tool named so (RESISTOR: Resistors Together) under rows that only have a word like it among their key
    words (deforce(): resistance): the subjects' rows go over those together. Computer Science's whose name is the word itself (BINARY: Binary, Denary,
@@ -4298,6 +4318,7 @@ static int home_pick(int picked, cursor_t *c)
     else if(picked >= CONST0 && picked < CONST0 + HS_NCONST) return hs_open_const(picked - CONST0);
     else if(picked == INSIDE) return hs_find_files(inside_q);
     else if(picked >= SHOW0 && picked <= SHOW0 + SHOW_ALL) home = picked == SHOW0 + SHOW_ALL ? show_list() : show_page(picked - SHOW0);
+    else if(picked == PRACTISE) home = practise_page();
     else if(picked >= FILE0 && picked < FILE0 + NHOMEFILES) return hs_open_file(picked - FILE0);
     else if(picked >= ADDIN0 && picked < ADDIN0 + 16) { catalog_home_exit = HOME_ADDIN_PICK + (picked - ADDIN0); return HS_HOME; }
     else if(picked >= HROW0 && picked < SOLVE0) {
@@ -4321,7 +4342,7 @@ static int home_pick(int picked, cursor_t *c)
     return home ? HS_HOME : typed ? HOME_TYPED : HS_BACK;
 }
 
-static uint16_t found[CAT_ITEMS + SCREENS_ALL + NSETROWS + HOME_FOUND + XS_N + 2 * NSCI + BEGIN_SCI + NSJ + 3 + 16];     /* (HOME's search and Solve a Question's list share it) */
+static uint16_t found[CAT_ITEMS + SCREENS_ALL + NSETROWS + HOME_FOUND + XS_N + 2 * NSCI + BEGIN_SCI + NSJ + 4 + 16];     /* (HOME's search and Solve a Question's list share it) */
 /* V110MATHS1: nothing typed: the symbols questions print, each as printed with its name (a sum sign, |x|, > say
    nothing a search could be typed for); picked, the row's item is put in as from the Catalog */
 static struct { char const *item, *text; } const symbols[] = {
@@ -4698,7 +4719,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home && !others_on && !scope) n = show_rows(q, found, n); }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
             else nother = 0;
             if(home && nq > 1 && !others_on) {   /* V200SUBJSEARCH (two letters: LN, pH; the subjects' own pages from three) */
                 if(search_ahead()) { fresh = true; continue; }

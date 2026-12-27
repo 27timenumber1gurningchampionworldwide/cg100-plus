@@ -59,6 +59,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include <stddef.h>
 #include "txtadd.h"
 #include "formio.h"
+#include "practise.h"
 extern char working_title[48];
 
 #define VALUE_Y 48
@@ -6027,6 +6028,14 @@ bool xq_row_says(char *t, int size)
     t[n] = 0;
     return true;
 }
+/* V210PRACT: Practise has questions on this type */
+static bool practised(void)
+{
+    static uint16_t const on[] = { PRACTISE_TYPES };
+    if(!os_extras || which != X_SOLVE || !PART_THERE(pract) || !xq_usual_rows(solve_t)) return false;
+    for(unsigned i = 0; i < sizeof on / sizeof *on; i++) if(on[i] == solve_t) return true;
+    return false;
+}
 static bool run_form1(int w)
 {
     bool undo_due = false;
@@ -6056,12 +6065,13 @@ static bool run_form1(int w)
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
         if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
-            popitem_t it[3] = { { "Input Descriptions", NULL, 0 } };
-            int n = 1, show = 0, topic = -1;
+            popitem_t it[4] = { { "Input Descriptions", NULL, 0 } };
+            int n = 1, show = 0, practise = 0, topic = -1;
             if(is_de()) it[n++] = (popitem_t){ "Form a DE", NULL, 0 };
             if(which == X_DTABLE) it[n++] = (popitem_t){ "Fill From Lists", NULL, 0 };
             if(which == X_TRANSF) it[n++] = (popitem_t){ "Swap From/To", NULL, 0 };    /* UX7 */
             if(which == X_SOLVE && os_extras && form == &sforms[solve_t] && show_form_of(solve_t) >= 0) { show = n; it[n++] = (popitem_t){ "Show Me", NULL, 0 }; }      /* V210SHOW */
+            if(practised()) { practise = n; it[n++] = (popitem_t){ "Practise", NULL, 0 }; }         /* V210PRACT */
             if(which == X_SOLVE && notes_lead(true, xq_solve_name(solve_t), &topic_due)) { topic = n; it[n++] = (popitem_t){ "Topic Notes", NULL, 0 }; }
             int r = popup_list("Tools", it, n, 0, draw_setup);
             if(show && r == show) {
@@ -6074,6 +6084,7 @@ static bool run_form1(int w)
             }
             if(r > 0 && r == topic) { topic_wanted = true; return false; }      /* (over the types, not over this: xq_solve_form) */
             if(r == 0) descriptions();
+            else if(practise && r == practise) { if(practise_form(FIO_ID(FIO_EQX, solve_t))) return true; }
             else if(r == 1 && which == X_TRANSF) { uint8_t t = ch[which][0]; ch[which][0] = ch[which][1]; ch[which][1] = t; }
             else if(r == 1 && is_de()) { if(form_a_de()) return true; }
             else if(r == 1) fill_from_lists();

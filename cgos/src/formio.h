@@ -46,6 +46,7 @@ typedef struct {
     uint8_t options, units;     /* how many; units: 0 when it has none, or only one (unit has it) */
     uint8_t rows, cols;         /* a table's: the most rows, the columns now */
     char name[48], unit[32];    /* as drawn (Casio's codes); the unit picked now */
+    char sym, sh[32];           /* the letter the form's equations use for it (0: none); the symbol its Working writes ("" none) */
     char head[48];              /* the heading its row is under (Point A); "" none */
     char hint[48];              /* the grey text of an empty row */
     double lo, hi;              /* what is usual in a question, in the unit picked; NAN: not known */
