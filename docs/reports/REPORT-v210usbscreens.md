@@ -82,17 +82,18 @@ The pages are drawn and packed before the session, so no code of CG100+ has to r
 `v200catbacktest`, "slow the first letter, then BACK", fell below its baseline on this branch: with a storage 20 times slower than the emulator's, BACK tapped while
 HOME's search first reads the storage was lost at 6 moments; 3 are allowed. It hung on where CGOS.g3a lies in the storage, not on the USB pages: `main` with 6,200 idle bytes more did it too.
 
-Why: opening a folder took 84 ms and closing it 73, in one call of the OS. A tap is shorter than the two together, and no key is seen inside a call. Now they are calls of their own, and a
-long folder is read 32 names at a time (`lib/files.c`, `file_find`). The keys are looked at in between, as after every call. None is lost at the 24 moments tried now, and the check passes with
-600, 2,500, 5,000 and 6,200 idle bytes added as well. A single call that is longer than the tap would still hide it.
+Why: opening a folder took 84 ms and closing it 73, in one call of the OS. A tap is shorter than the two together, and no key is seen inside a call. Now the listing is in steps
+(`lib/files.c`, `find_step`): when the keys are not as they were at its start, it leaves the OS, the keys are looked at as after every call, and it goes on from there. None is lost at the 24
+moments tried now, and the check passes with 600, 2,500, 5,000 and 6,200 idle bytes added as well. A single step that is longer than the tap would still hide it.
 
-### One check below its baseline, not from here
+A call of its own for every step came first, and was wrong: a call costs about 3 ms, and Database and My files opened in 42 ms, not 31 (`v103perftest`). With no key touched it is one call, as before.
+The look at the keys inside the call only decides whether to leave it, so it can't make a press that wasn't there. It reads the key scanner while Casio's OS has it; that too is only tried in the emulator.
 
-`v200selftestemu`, "02.00: all screens as expected" (93 of 94): plain `main` (e7bb2b43a) fails it too, with the same number. The job `mend4` has it.
+`v200selftestemu`, which was one below as well, was `main`'s own and is mended there (`mend4`).
 
 ## Size
 
-The core is 3,176 bytes bigger: 2,045,648 with `main` of 27 Dec, 51,504 left. During a session about 35 KB of memory for USB Flash, less for OS Update.
+The core is 3,212 bytes bigger: 2,045,684 with `main` of 27 Dec, 51,468 left. During a session about 35 KB of memory for USB Flash, less for OS Update.
 
 ## For the SDK
 
