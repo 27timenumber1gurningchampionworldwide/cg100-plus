@@ -485,8 +485,10 @@
 %s at equil.	%s à l'équil.
 %s at equilibrium	%s à l'équilibre
 %s at equilibrium=%s=%s %s	%s à l'équilibre=%s=%s %s
+%s at equilibrium=%s×%s=%s %s	%s à l'équilibre=%s×%s=%s %s
 %s at the start	%s au départ
 %s at the start=%s=%s %s	%s au départ=%s=%s %s
+%s at the start=%s×%s=%s %s	%s au départ=%s×%s=%s %s
 %s atoms would be %s	Les atomes de %s seraient %s
 %s below i	%s au-dessous de i
 %s bits = %s kB	%s bits = %s ko

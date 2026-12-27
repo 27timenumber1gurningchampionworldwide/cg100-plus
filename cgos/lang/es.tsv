@@ -488,8 +488,10 @@
 %s at equil.	%s en equil.
 %s at equilibrium	%s en el equilibrio
 %s at equilibrium=%s=%s %s	%s en el equilibrio=%s=%s %s
+%s at equilibrium=%s×%s=%s %s	%s en el equilibrio=%s×%s=%s %s
 %s at the start	%s al inicio
 %s at the start=%s=%s %s	%s al inicio=%s=%s %s
+%s at the start=%s×%s=%s %s	%s al inicio=%s×%s=%s %s
 %s atoms would be %s	Los átomos de %s serían %s
 %s below i	%s por debajo de i
 %s bound of the answer: %s	Límite %s de la respuesta: %s
