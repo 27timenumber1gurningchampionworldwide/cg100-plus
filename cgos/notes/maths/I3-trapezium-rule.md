@@ -11,16 +11,14 @@ n **strips** need **n + 1** values of y (ordinates). First + last + 2 × the res
 
 ```fig 112
 view 14 8 160 92 0 4.4 0 4.4
-poly 0.5 0 1.5 0 1.5 1.05 0.5 0.65 fill:blue blue
-poly 1.5 0 2.5 0 2.5 1.85 1.5 1.05 fill:blue blue
-poly 2.5 0 3.5 0 3.5 3.05 2.5 1.85 fill:blue blue
-plot 0.2*x^2+0.6 0.3 3.8 red thick
+poly 0.5 0 2 0 2 0.9 0.5 3.6 fill:blue blue
+poly 2 0 3.5 0 3.5 0.514 2 0.9 fill:blue blue
+plot 1.8/x 0.42 3.9 red thick
 axes "" ""
 view 190 8 336 92 0 4.4 0 4.4
-poly 0.5 0 1.5 0 1.5 2.7 0.5 1.1 fill:blue blue
-poly 1.5 0 2.5 0 2.5 3.5 1.5 2.7 fill:blue blue
-poly 2.5 0 3.5 0 3.5 3.5 2.5 3.5 fill:blue blue
-plot 3.6-0.4*(x-3)^2 0.2 3.8 red thick
+poly 0.5 0 2 0 2 4 0.5 1.975 fill:blue blue
+poly 2 0 3.5 0 3.5 1.975 2 4 fill:blue blue
+plot 4-0.9*(x-2)^2 0.2 3.8 red thick
 axes "" ""
 view
 text 90 103 "convex: too big" c bold
