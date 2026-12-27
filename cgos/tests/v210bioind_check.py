@@ -183,7 +183,7 @@ def linked(vals, t, board):
     if r is None: r = R / n if R is not None else 0
     out = {'A-B-': 0, 'A-bb': 0, 'aaB-': 0, 'aabb': 0}
     g = []
-    for p in (opt(vals, 'Parent 1') or 'AB and ab', opt(vals, 'Parent 2') or 'AB and ab'):
+    for p in (opt(vals, 'Parent 1') or 'AB and ab', opt(vals, 'Parent 2') or 'ab and ab'):
         c, d = p.split(' and ')
         w = {}
         for h, q in ((c, (1 - r) / 2), (d, (1 - r) / 2), (c[0] + d[1], r / 2), (d[0] + c[1], r / 2)): w[h] = w.get(h, 0) + q
@@ -335,7 +335,7 @@ def bars(vals, t, board):
 def which(vals, t, board):
     """n values in two groups: n-2; n pairs: n-1; n categories: n-1; ranks have none"""
     d, g = opt(vals, 'The data are'), opt(vals, 'The groups are') or ''
-    n = val(vals, 'Categories or n') or val(vals, 'Values in all')
+    n = val(vals, 'Categories or n') or val(vals, 'Values in all') or val(vals, 'Number of pairs')
     test, less = {'n': ('Chi-squared', 1), '2': ('Correlation coefficient (rs)', None), 'm': ("Student's t-test (%spaired)" % ('un' if g[:1] == 'd' else ''), 2 if g[:1] == 'd' else 1)}[d[0]]
     return {'Statistical test': test, **({'Degrees of freedom': (n - less, '')} if n and less else {})}
 OWN = {'Calibration Line': calibration, 'Temperature, Q10': q10, 'Counting Cells': counting, 'Water Potential': water, "Fick's Law": fick, 'Index of Diversity': diversity, "Simpson's Index": diversity,

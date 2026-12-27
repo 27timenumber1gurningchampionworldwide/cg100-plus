@@ -599,11 +599,11 @@ CASES += [
  ('Histogram: Density', 'Class: from=-5; Class: to=5; Frequency=0', {'Frequency density': '0'}, dict(board=['Edexcel', 'OCR'])),
  ('Genetic Cross', 'Alleles=neither', {'Phenotype ratio': '1 : 2 : 1'}, dict(board='Edexcel')),
  ('Genetic Cross', 'Parent 2, gene A=aa; Alleles=neither', {'Phenotype ratio': '1 : 1'}, dict(board='Edexcel')),
- ('Linked Genes', '', {'Phenotype ratio': '3 : 1', 'Phenotype A-B-': '75.0 %', 'Phenotype aabb': '25.0 %'}, dict(board=['Edexcel', 'OCR'], bad='Recombinants, %=60', miss='Recombinants counted=18', zero='Recombinants counted=0; All the offspring=0')),
+ ('Linked Genes', 'Parent 2=AB and ab', {'Phenotype ratio': '3 : 1', 'Phenotype A-B-': '75.0 %', 'Phenotype aabb': '25.0 %'}, dict(board=['Edexcel', 'OCR'], bad='Recombinants, %=60', miss='Recombinants counted=18', zero='Recombinants counted=0; All the offspring=0')),
  ('Linked Genes', 'Parent 2=ab and ab', {'Phenotype ratio': '1 : 1', 'Phenotype A-B-': '50.0 %', 'Phenotype aabb': '50.0 %'}, dict(board=['Edexcel', 'OCR'])),
  ('Linked Genes', 'Parent 2=ab and ab; Recombinants counted=36; All the offspring=240', {'Recombinants, %': '15 %', 'Phenotype A-B-': '42.5 %', 'Phenotype A-bb': '7.50 %', 'Phenotype aaB-': '7.50 %', 'Phenotype aabb': '42.5 %'}, dict(board=['Edexcel', 'OCR'], bad='Recombinants counted=200; All the offspring=240')),
  ('Linked Genes', 'Parent 1=Ab and aB; Parent 2=Ab and aB', {'Phenotype ratio': '2 : 1 : 1', 'Phenotype A-B-': '50.0 %', 'Phenotype A-bb': '25.0 %', 'Phenotype aaB-': '25.0 %'}, dict(board=['Edexcel', 'OCR'])),
- ('Linked Genes', 'Recombinants, %=20', {'Phenotype A-B-': '66.0 %', 'Phenotype A-bb': '9.00 %', 'Phenotype aaB-': '9.00 %', 'Phenotype aabb': '16.0 %'}, dict(board=['Edexcel', 'OCR'], unit='Recombinants, %=0.20 (0 to 1)')),
+ ('Linked Genes', 'Parent 2=AB and ab; Recombinants, %=20', {'Phenotype A-B-': '66.0 %', 'Phenotype A-bb': '9.00 %', 'Phenotype aaB-': '9.00 %', 'Phenotype aabb': '16.0 %'}, dict(board=['Edexcel', 'OCR'], unit='Parent 2=AB and ab; Recombinants, %=0.20 (0 to 1)')),
  ('Linked Genes', 'Parent 1=Ab and aB; Parent 2=ab and ab; Recombinants, %=8', {'Phenotype A-B-': '4.00 %', 'Phenotype A-bb': '46.0 %', 'Phenotype aaB-': '46.0 %', 'Phenotype aabb': '4.00 %'}, dict(board=['Edexcel', 'OCR'])),
  ('Linked Genes', 'Parent 1=AB and AB; Parent 2=AB and ab', {'Phenotype ratio': '1'}, dict(board=['Edexcel', 'OCR'])),
  ('Linked Genes', 'Parent 1=ab and ab; Parent 2=AB and AB', {'Phenotype ratio': '1'}, dict(board=['Edexcel', 'OCR'])),
@@ -703,7 +703,7 @@ CASES += [
  ('What P Means', 'this value=0.032', {'Result': 'significant', 'Null hypothesis': 'reject'}, dict(board=['Edexcel', 'OCR'], miss='', bad='this value=1.3', zero='P is=more; this value=0.01')),
  ('What P Means', 'P is=less; this value=0.05; It is about a=correlation', {'Result': 'significant', 'Null hypothesis': 'reject'}, dict(board=['Edexcel', 'OCR'])),
  ('What P Means', 'P is=more; this value=0.05', {'Result': 'not significant', 'Null hypothesis': 'accept'}, dict(board=['Edexcel', 'OCR'])),
- ('What P Means', 'this value=0.05', {'Result': 'significant', 'Null hypothesis': 'reject'}, dict(board=['Edexcel', 'OCR'])),
+ ('What P Means', 'this value=0.05', {'Result': 'significant', 'Null hypothesis': 'reject'}, dict(board='OCR')),      # (Edexcel's guide accepts there: sci_bioind_cases.py)
  ('What P Means', 'this value=0.032; Compare with=0.1', {'Result': 'significant', 'Null hypothesis': 'reject'}, dict(board='Edexcel')),
  ('What P Means', 'this value=0.032; Compare with=0.01', {'Result': 'not significant', 'Null hypothesis': 'accept'}, dict(board='Edexcel')),
  ('What P Means', 'this value=0.022; Compare with=10 % (', {'Result': 'significant', 'Null hypothesis': 'reject'}, dict(board='OCR')),
@@ -713,9 +713,9 @@ CASES += [
  ('What P Means', 'this value=0.022; Compare with=0.5 % (', {'Result': 'not significant', 'Null hypothesis': 'accept'}, dict(board='OCR')),
  ('Which Test?', 'The data are=numbers; Categories or n=4', {'Statistical test': 'Chi-squared', 'Degrees of freedom': '3'}, dict(board=['Edexcel', 'OCR'], miss='', zero='The data are=numbers; Categories or n=1', work=['Chi-Squared Test', 'There is no difference between the observed'])),
  ('Which Test?', 'The data are=measurements; The groups are=different; Values in all=22', {'Statistical test': "Student's t-test (unpaired)", 'Degrees of freedom': '20'}, dict(board=['Edexcel', 'OCR'], miss='The data are=measurements', bad='The data are=measurements; The groups are=different; Values in all=2', work=['There is no difference between the two means'])),
- ('Which Test?', 'The data are=measurements; The groups are=the same; Values in all=9', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '8'}, dict(board='Edexcel', work=['The mean of the differences is zero'])),
- ('Which Test?', 'The data are=measurements; The groups are=the same; Values in all=9', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '8'}, dict(board='OCR', work=['There is no difference between the two means'])),
- ('Which Test?', 'The data are=2 measured; Values in all=15', {'Statistical test': 'Correlation coefficient (rs)'}, dict(board=['Edexcel', 'OCR'], work=["Use the form: Spearman's Rank"])),
+ ('Which Test?', 'The data are=measurements; The groups are=the same; Number of pairs=9', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '8'}, dict(board='Edexcel', work=['The mean of the differences is zero'])),
+ ('Which Test?', 'The data are=measurements; The groups are=the same; Number of pairs=9', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '8'}, dict(board='OCR', work=['There is no difference between the two means'])),
+ ('Which Test?', 'The data are=2 measured; Number of pairs=15', {'Statistical test': 'Correlation coefficient (rs)'}, dict(board=['Edexcel', 'OCR'], work=["Use the form: Spearman's Rank"])),
 ]
 # a question's words, and a form that they must find
 # what a student of that board would type: it finds the form with the board's names

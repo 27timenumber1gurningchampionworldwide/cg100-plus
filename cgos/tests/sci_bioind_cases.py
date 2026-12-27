@@ -1,5 +1,5 @@
 """A second set of cases for A-level Biology at Edexcel and OCR A (sci_chem_cases.py says how they are written), by somebody who did not write the forms:
-every value is worked out by v210bioind_check.py from the definitions, never from CG100+. FAULT in a comment: it shows something wrong, with the right value."""
+every value is worked out by v210bioind_check.py from the definitions, never from CG100+. MENDED in a comment: it was wrong when this was played first."""
 SUBJECT = 'Biology'
 CASES = [
  # --- Calibration Line
@@ -254,7 +254,7 @@ CASES = [
  # --- Linked Genes
  ('Linked Genes', 'Parent 2=ab and ab', {'Phenotype A-B-': '50.0 %', 'Phenotype aabb': '50.0 %'},
   dict(board=['Edexcel', 'OCR'])),      # 1:1
- ('Linked Genes', '', {'Phenotype A-B-': '75.0 %', 'Phenotype aabb': '25.0 %'},
+ ('Linked Genes', 'Parent 2=AB and ab', {'Phenotype A-B-': '75.0 %', 'Phenotype aabb': '25.0 %'},
   dict(board=['Edexcel', 'OCR'])),      # 3:1
  ('Linked Genes', 'Parent 1=Ab and aB; Parent 2=Ab and aB', {'Phenotype A-B-': '50.0 %', 'Phenotype A-bb': '25.0 %', 'Phenotype aaB-': '25.0 %'},
   dict(board=['Edexcel', 'OCR'])),      # 1:2:1, no aabb
@@ -262,7 +262,7 @@ CASES = [
   dict(board=['Edexcel', 'OCR'], miss='Parent 2=ab and ab; Recombinants counted=38', bad='Parent 1=AB and ab; Parent 2=ab and ab; Recombinants counted=138; All the offspring=250', zero='Parent 2=ab and ab; Recombinants counted=3; All the offspring=0')),      # 15.2 %
  ('Linked Genes', 'Parent 1=Ab and aB; Parent 2=ab and ab; Recombinants, %=12.0', {'Phenotype A-B-': '6.00 %', 'Phenotype A-bb': '44.0 %', 'Phenotype aaB-': '44.0 %', 'Phenotype aabb': '6.00 %'},
   dict(board=['Edexcel', 'OCR'], bad='Parent 1=Ab and aB; Parent 2=ab and ab; Recombinants, %=60')),
- ('Linked Genes', 'Recombinants, %=20.0', {'Phenotype A-B-': '66.0 %', 'Phenotype A-bb': '9.00 %', 'Phenotype aaB-': '9.00 %', 'Phenotype aabb': '16.0 %'},
+ ('Linked Genes', 'Parent 2=AB and ab; Recombinants, %=20.0', {'Phenotype A-B-': '66.0 %', 'Phenotype A-bb': '9.00 %', 'Phenotype aaB-': '9.00 %', 'Phenotype aabb': '16.0 %'},
   dict(board=['Edexcel', 'OCR'])),      # two heterozygotes: aabb 0.4x0.4
  ('Linked Genes', 'Parent 1=AB and ab; Parent 2=Ab and aB; Recombinants, %=0.100 (0 to 1)', {'Phenotype A-B-': '52.3 %', 'Phenotype A-bb': '22.8 %', 'Phenotype aaB-': '22.8 %', 'Phenotype aabb': '2.25 %'},
   dict(board=['Edexcel', 'OCR'])),      # aabb 0.45x0.05
@@ -489,7 +489,7 @@ CASES = [
  ("Spearman's Rank", 'Critical value given=0.62', {'rs': '0.8394', 'Number of pairs': '10', 'Critical value': '0.62', 'Correlation': 'positive', 'Result': 'significant', 'Null hypothesis': 'reject'},
   dict(board=['Edexcel', 'OCR'], table=[['4.2', '31'], ['3.6', '27'], ['5.1', '40'], ['4.2', '35'], ['2.9', '27'], ['6.0', '38'], ['5.5', '44'], ['3.1', '22'], ['4.8', '27'], ['2.4', '25']])),
  ("Spearman's Rank", 'Critical value given=0.900', {'rs': '0.9048', 'Number of pairs': '8', 'Critical value': '0.9', 'Correlation': 'positive', 'Result': 'significant', 'Null hypothesis': 'reject'},
-  dict(board=['Edexcel', 'OCR'], bad='Critical value given=5.99', table=[['12', '30'], ['15', '41'], ['9', '28'], ['20', '39'], ['17', '44'], ['11', '25'], ['24', '50'], ['14', '33']])),      # FAULT: a critical value over 1 is not refused
+  dict(board=['Edexcel', 'OCR'], bad='Critical value given=5.99', table=[['12', '30'], ['15', '41'], ['9', '28'], ['20', '39'], ['17', '44'], ['11', '25'], ['24', '50'], ['14', '33']])),      # MENDED: a critical value over 1 is not refused
  # --- Critical Values
  ('Critical Values', 'Degrees of freedom=1; Significance level=0.1', {'Critical value': '2.706'},
   dict(board='Edexcel')),
@@ -571,7 +571,7 @@ CASES = [
  ('What P Means', 'P is=less; this value=0.001; Compare with=1 % (P=0.01)', {'Result': 'significant', 'Null hypothesis': 'reject'},
   dict(board='OCR')),
  ('What P Means', 'P is=equal; this value=0.05; Compare with=0.05', {'Result': 'not significant', 'Null hypothesis': 'accept'},
-  dict(board='Edexcel')),      # FAULT: the course's guide, page 37: at 0.05 or more the null hypothesis is accepted
+  dict(board='Edexcel')),      # MENDED: the course's guide, page 37: at 0.05 or more the null hypothesis is accepted
  # --- Osmosis: % Change
  ('Osmosis: % Change', '', {'% change at 0': '12 %', '% change at 0.2': '5.9 %', '% change at 0.4': '-3.1 %', '% change at 0.6': '-8.9 %', 'No change at': '0.33 mol dm-3'},
   dict(board=['Edexcel', 'OCR'], table=[['0', '5.0', '5.6'], ['0.2', '5.1', '5.4'], ['0.4', '4.9', '4.75'], ['0.6', '5.05', '4.6']])),
@@ -607,11 +607,11 @@ CASES = [
  # --- Which Test?
  ('Which Test?', 'The data are=numbers in cat; Categories or n=4', {'Statistical test': 'Chi-squared', 'Degrees of freedom': '3'},
   dict(board=['Edexcel', 'OCR'], bad='The data are=numbers in cat; Categories or n=1')),
- ('Which Test?', 'The data are=2 measured; Values in all=9', {'Statistical test': 'Correlation coefficient (rs)'},
+ ('Which Test?', 'The data are=2 measured; Number of pairs=9', {'Statistical test': 'Correlation coefficient (rs)'},
   dict(board=['Edexcel', 'OCR'])),
  ('Which Test?', 'The data are=measurements; The groups are=different; Values in all=17', {'Statistical test': "Student's t-test (unpaired)", 'Degrees of freedom': '15'},
   dict(board=['Edexcel', 'OCR'], bad='The data are=measurements; The groups are=different; Values in all=2')),
- ('Which Test?', 'The data are=measurements; The groups are=the same; Values in all=8', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '7'},
+ ('Which Test?', 'The data are=measurements; The groups are=the same; Number of pairs=8', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '7'},
   dict(board=['Edexcel', 'OCR'])),      # 8 pairs
  ('Which Test?', 'The data are=numbers in cat', {'Statistical test': 'Chi-squared'},
   dict(board=['Edexcel', 'OCR'])),
@@ -635,25 +635,39 @@ CASES = [
  ('Ventilation Rate', 'Time of one breath=5.00; Ventilation rate=6.60; Tidal volume=? cm3', {'Breathing rate': '12.0 min-1', 'Tidal volume': '550 cm3'},
   dict(board='OCR')),
  ('Ventilation Rate', 'Time of one breath=2.40; Tidal volume=1.35', {'Breathing rate': '25.0 min-1', 'Ventilation rate': '33.8 dm3 min-1'},
-  dict(board='OCR', zero='Time of one breath')),      # FAULT (small): shows 33.75, four figures from three
+  dict(board='OCR', zero='Time of one breath')),      # MENDED (small): shows 33.75, four figures from three
  # --- Counting Cells
  ('Counting Cells', 'Cells or colonies=50; Volume counted=0.10; Dilution factor=1000', {'Cells in original': '500000 per cm3'},
-  dict(board=['Edexcel', 'OCR'], bad='Cells or colonies=50; Volume counted=0.10; Dilution factor=0.001')),      # FAULT: 0.001 (the dilution, not its factor) gives 0.50 per cm3, fewer than on the plate; it must be refused or doubted
+  dict(board=['Edexcel', 'OCR'], bad='Cells or colonies=50; Volume counted=0.10; Dilution factor=0.001')),      # MENDED: 0.001 (the dilution, not its factor) gives 0.50 per cm3, fewer than on the plate; it must be refused or doubted
  # --- Linked Genes
  ('Linked Genes', 'Parent 1=AB and ab; Parent 2=ab and ab; Recombinants counted=20; All the offspring=160', {'Phenotype A-B-': '43.8 %', 'Phenotype A-bb': '6.25 %', 'Phenotype aaB-': '6.25 %', 'Phenotype aabb': '43.8 %', 'Recombinants, %': '12.5 %'},
   dict(board=['Edexcel', 'OCR'], bad='Parent 1=AB and ab; Parent 2=ab and ab; Recombinants counted=100; All the offspring=160')),      # more than half: refused
  # --- Correlation, r
  ('Correlation, r', 'Critical value given=0.878', {'r': '0.9604', 'Degrees of freedom': '3', 'Critical value': '0.878', 'P': '0.00940', 'Correlation': 'positive', 'Result': 'significant', 'Null hypothesis': 'reject'},
-  dict(board='Edexcel', bad='Critical value given=5.99', table=[['1.0', '2.3'], ['2.0', '2.9'], ['3.0', '4.1'], ['4.0', '4.0'], ['5.0', '5.6']])),      # FAULT: a critical r over 1 is not refused
+  dict(board='Edexcel', bad='Critical value given=5.99', table=[['1.0', '2.3'], ['2.0', '2.9'], ['3.0', '4.1'], ['4.0', '4.0'], ['5.0', '5.6']])),      # MENDED: a critical r over 1 is not refused
  # --- t-Test, Unpaired
  ('t-Test, Unpaired', '', {'t': '0', 'Degrees of freedom': '6', 'Critical value': '2.447', 'P': '1.00', 'Result': 'not significant', 'Null hypothesis': 'accept'},
-  dict(board=['Edexcel', 'OCR'], work=['/{0.91287}=0'], table=[['4.0', '3.0'], ['6.0', '7.0'], ['5.0', '5.0'], ['5.0', '5.0']])),      # FAULT: equal means: the working divides by ?, not by the square root of 0.6667/4+2.6667/4
+  dict(board=['Edexcel', 'OCR'], lacks=['Size of the effect'], work=['/{0.91287}=0'], table=[['4.0', '3.0'], ['6.0', '7.0'], ['5.0', '5.0'], ['5.0', '5.0']])),      # MENDED: equal means: the working divides by ?, not by the square root of 0.6667/4+2.6667/4
  # --- Chi-Squared Test
  ('Chi-Squared Test', 'Second column=none; Critical value given=3.841', {'Chi-squared': '4.000', 'Degrees of freedom': '1', 'Critical value': '3.841', 'P': '0.0455', 'Result': 'significant', 'Null hypothesis': 'reject'},
-  dict(board=['Edexcel', 'OCR'], bad='Second column=none; Critical value given=6.63', table=[['60'], ['40']])),      # FAULT: with 6.63 (the value of another level) it says P>0.05 beside its own P; refuse, or doubt it (then ask for that line here)
+  dict(board=['Edexcel', 'OCR'], table=[['60'], ['40']])),
+ ('Chi-Squared Test', 'Second column=none; Critical value given=6.63', {'Critical value': '6.63', 'Result': 'not significant', 'Null hypothesis': 'accept'},
+  dict(board='Edexcel', work=['Check the critical value given: at 0.05 this test has 3.841'], table=[['60'], ['40']])),      # MENDED: 6.63 is the value of another level: it said P>0.05 beside its own P=0.0455, with no doubt
+ ('Chi-Squared Test', 'Second column=none; Critical value given=6.63', {'Critical value': '6.63', 'Result': 'not significant', 'Null hypothesis': 'accept'},
+  dict(board='OCR', work=['Check the critical value given: at 5 % this test has 3.841'], table=[['60'], ['40']])),
+ ('t-Test, Unpaired', 'Data=means and SDs; Mean A=10; SD A=2; Number in A=8; Mean B=12.5; SD B=2; Number in B=8; Critical value given=2.98', {'t': '2.500', 'Critical value': '2.98', 'Result': 'not significant'},
+  dict(board='OCR', work=['Check the critical value given: at 5 % this test has 2.145'])),      # 2.5/sqrt(4/8+4/8); 14 degrees of freedom: 2.145, 2.977 at 1 %
+ ('t-Test, Paired', 'Critical value given=4.60', {'t': '3.207', 'Critical value': '4.6', 'Result': 'not significant'},
+  dict(board=['Edexcel', 'OCR'], work=['Check the critical value given'], table=[['4', '5'], ['7', '9'], ['6', '7'], ['5', '7'], ['8', '8']])),      # d=1, 2, 1, 2, 0: mean 1.2, SD 0.8367; 4 degrees of freedom: 2.776, 4.604 at 0.01
+ ('Correlation, r', 'Critical value given=0.959', {'Critical value': '0.959', 'Result': 'not significant'},
+  dict(board='Edexcel', work=['Check the critical value given: at 0.05 this test has 0.8783'], table=[['1', '2'], ['2', '4'], ['3', '5'], ['4', '5'], ['5', '8']])),
  # --- Linked Genes
  ('Linked Genes', 'Parent 1=Ab and aB; Parent 2=ab and ab; Recombinants counted=38; All the offspring=250', {'Phenotype A-B-': '7.60 %', 'Phenotype A-bb': '42.4 %', 'Phenotype aaB-': '42.4 %', 'Phenotype aabb': '7.60 %', 'Recombinants, %': '15.2 %'},
-  dict(board=['Edexcel', 'OCR'], bad='Parent 1=AB and ab; Parent 2=AB and ab; Recombinants counted=38; All the offspring=250')),      # FAULT: counted among the offspring of two AaBb parents, recombinants/all is not the crossing over; refuse, or warn
+  dict(board=['Edexcel', 'OCR'])),
+ ('Linked Genes', 'Parent 1=AB and ab; Parent 2=AB and ab; Recombinants counted=38; All the offspring=250', {'Recombinants, %': '15.2 %'},
+  dict(board=['Edexcel', 'OCR'], work=['only in a test cross'])),      # MENDED: counted among the offspring of two AaBb parents, recombinants/all is not the crossing over; it says so now
+ ('Linked Genes', 'Recombinants counted=30; All the offspring=200', {'Recombinants, %': '15 %', 'Phenotype A-B-': '42.5 %', 'Phenotype A-bb': '7.50 %', 'Phenotype aaB-': '7.50 %', 'Phenotype aabb': '42.5 %'},
+  dict(board=['Edexcel', 'OCR'])),
  # --- Water Potential
  ('Water Potential', 'Water potential=-420; Pressure potential=260', {'Solute potential psis': '-680 kPa'},
   dict(board='OCR')),
@@ -682,5 +696,22 @@ CASES = [
  ('Magnification', 'Size of image=4.50 cm; Size of real object=0.300 mm', {'Magnification': '150'},
   dict(board=['Edexcel', 'OCR'])),
  ('Magnification', 'Size of image=30.0; Magnification=40000; Size of real object=? nm', {'Size of real object': '750 nm'},
+  dict(board=['Edexcel', 'OCR'])),
+ # --- after the check: what F1 to F11 of it changed
+ ('What P Means', 'P is=equal; this value=0.05; Compare with=0.05; It is about a=correlation', {'Result': 'not significant', 'Null hypothesis': 'accept'},
+  dict(board='Edexcel', work=['which is equal to 0.05', 'not less than a 0.05 probability'], lacks=['more than', 'greater than'])),
+ ('What P Means', 'P is=less; this value=0.05; Compare with=0.05', {'Result': 'significant', 'Null hypothesis': 'reject'},
+  dict(board='Edexcel')),      # P<0.05 itself
+ ('Do SD Bars Overlap?', 'The question gives=1 SD or SE; Mean of A=31.0; SD, 2 SD or SE of A=1.2; Mean of B=33.6; SD, 2 SD or SE of B=1.3', {'The bars': 'do not overlap', 'A': '29.8 to 32.2', 'B': '32.3 to 34.9'},
+  dict(board='OCR', work=['with bars of 1 SE that is not enough'], lacks=['likely to be significant'])),      # 2.6/sqrt(1.2^2+1.3^2)=1.47: P is about 0.15
+ ('Do SD Bars Overlap?', 'The question gives=2 SD; Mean of A=31.0; SD, 2 SD or SE of A=1.2; Mean of B=33.6; SD, 2 SD or SE of B=1.3', {'The bars': 'do not overlap'},
+  dict(board='OCR', work=['likely to be significant'], lacks=['1 SE'])),
+ ('t-Test, Unpaired', 'Data=means and SDs; Mean 1=14.0; SD 1=3; Number in 1=9; Mean 2=15.0; SD 2=3; Number in 2=9', {'t': '0.7071', 'Result': 'not significant'},
+  dict(board='Edexcel', lacks=['Size of the effect'])),      # 1/sqrt(2)
+ ('t-Test, Unpaired', 'Data=means and SDs; Mean 1=14.0; SD 1=3; Number in 1=9; Mean 2=19.0; SD 2=3; Number in 2=9', {'t': '3.536', 'Result': 'significant'},
+  dict(board='Edexcel', work=['the mean of group 2 is 5 greater'])),
+ ('t-Test, Paired', '', {'t': '0.7746', 'Result': 'not significant'},
+  dict(board='Edexcel', lacks=['Size of the effect'], table=[['4', '6'], ['7', '6'], ['5', '6'], ['8', '8']])),      # d=2, -1, 1, 0: mean 0.5, SD 1.291: t=0.7746
+ ('Which Test?', 'The data are=measurements; The groups are=the same; Number of pairs=11', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '10'},
   dict(board=['Edexcel', 'OCR'])),
 ]

@@ -23071,3 +23071,7 @@ It comes back tomorrow	Elle revient demain
 It comes back in %d days	Elle revient dans %d jours
 Learnt: it was right three times	Acquis : juste trois fois
 That was all for today	C'est tout pour aujourd'hui
+Check the critical value given: at %s this test has %s	Vérifiez la valeur critique donnée : à %s, ce test a %s
+Recombinants/all is the crossing over only in a test cross: AaBb with aabb	Recombinants/tous donne l'enjambement seulement dans un croisement test : AaBb avec aabb
+The bars do not overlap, but with bars of 1 SE that is not enough: the difference could still be due to chance	Les barres ne se chevauchent pas, mais avec des barres de 1 SE cela ne suffit pas : la différence peut encore être due au hasard
+not less	pas moins

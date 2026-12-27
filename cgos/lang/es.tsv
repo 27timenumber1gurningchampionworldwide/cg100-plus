@@ -23286,3 +23286,7 @@ It comes back tomorrow	Vuelve mañana
 It comes back in %d days	Vuelve en %d días
 Learnt: it was right three times	Aprendido: bien tres veces
 That was all for today	Eso es todo por hoy
+Check the critical value given: at %s this test has %s	Compruebe el valor crítico dado: al %s este test tiene %s
+Recombinants/all is the crossing over only in a test cross: AaBb with aabb	Recombinantes/todos da el entrecruzamiento solo en un cruce de prueba: AaBb con aabb
+The bars do not overlap, but with bars of 1 SE that is not enough: the difference could still be due to chance	Las barras no se solapan, pero con barras de 1 SE eso no basta: la diferencia aún podría deberse al azar
+not less	no menos

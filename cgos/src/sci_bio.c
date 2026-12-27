@@ -16,7 +16,7 @@
 #define FOR_NEW "" FOR_EDX FOR_OCR           /* (the "": tools/langlist.py reads the macros that have a string) */
 /* What a board has otherwise (sci.h, HOW TO ADD A BOARD). The boards' documents: OCR's Mathematical Skills Handbook for Biology 1.6 (May 2022), Pearson's
    A level Biology Student Maths Guide (October 2019). Edexcel is one setting for two courses: Biology A (9BN0) and Biology B (9BI0) */
-enum { K_SHC = 1, K_LEVELS, K_LEVU, K_RSMIN, K_RSMAX, K_RANK1, K_RS4, K_NO_R, K_WPOS, K_TEN, K_LOG2, K_G };
+enum { K_SHC = 1, K_LEVELS, K_LEVU, K_RSMIN, K_RSMAX, K_RANK1, K_RS4, K_NO_R, K_WPOS, K_TEN, K_LOG2, K_G, K_PEQ };
 static sci_const_t const consts[] = {
     { K_SHC, 0, 4.18 },
     { K_LEVELS, 0, 0 }, { K_LEVELS, ON_EDX, 1 }, { K_LEVELS, ON_OCR, 2 },   /* the row of level()'s table */
@@ -29,6 +29,7 @@ static sci_const_t const consts[] = {
     { K_TEN, 0, 0 }, { K_TEN, NEW, 1 },         /* Q10 is R2/R1 of two rates 10 degrees apart (OCR specification page 18, Pearson page 16) */
     { K_LOG2, 0, 0.301 },                       /* log10 of 2, as Pearson's growth constant has it (page 22) */
     { K_G, 0, 9.81 },
+    { K_PEQ, 0, 1 }, { K_PEQ, ON_EDX, 0 },      /* P equal to the level is significant (Pearson page 37: only a P under it is) */
     { K_WHOLE3, ON_ALEVEL, 1 }, { 0 } };
 #define MU "\xe6\x4b"
 #define PI_ "\xe6\x4f"
@@ -144,12 +145,24 @@ static char const *lev(void)                /* as the board writes it: 0.05, 5 %
 }
 /* the critical value printed with the question goes before the one worked out: printed tables are rounded, and Pearson's for rs has others at 0.01 */
 #define GIVEN { 'K', FOR_NEW "Critical value given", NULL, NULL, SF_POS | SF_IN | SF_EXACT, .ph = "(if there is one)" }
-static double critical_value(double c) { return sci_has('K') ? sci_v('K') : c; }
+static bool given_r(void) { return sci_v('K') > 1 ? sci_fail("Critical value given", "A correlation coefficient is from -1 to 1") : true; }
+static bool clash;                          /* the value given says otherwise than the test's own P: only one of them is shown */
+static double critical_value(double s, double own)
+{
+    double const c = sci_has('K') ? sci_v('K') : own, a = fabs(s) / (1 - 1e-9);
+    clash = (a >= c) != (a >= own);
+    if(clash && fabs(c - own) > 0.01 * own) {       /* (nearer than that it is a table's rounding) */
+        char t[100];
+        snprintf(t, sizeof t, "Check the critical value given: at %s this test has %s", lev(), sci_n(own, 4));
+        sci_check("!%s", t);
+    }
+    return c;
+}
 static char const *cv(double c) { return sci_n(c, sci_has('K') ? 0 : 4); }
 
 /* the end of every test: s against the critical value c, in the words that earn the marks.
    what: "difference", "association", "correlation"; nul: what the null hypothesis says there isn't */
-static void verdict(char const *sym, double s, double c, char const *what, char const *nul)
+static bool verdict(char const *sym, double s, double c, char const *what, char const *nul)
 {
     double a = fabs(s);
     bool sig = a >= c * (1 - 1e-9);
@@ -162,6 +175,7 @@ static void verdict(char const *sym, double s, double c, char const *what, char 
     sci_line(sig ? "Reject the null hypothesis: there is a significant %s" : "Accept the null hypothesis: there is no significant %s", nul);
     sci_ans_text("Result", sig ? "significant" : "not significant");
     sci_ans_text("Null hypothesis", sig ? "reject" : "accept");
+    return sig;
 }
 
 //=== Biological molecules (3.1) ========================================================================
@@ -434,7 +448,7 @@ static sci_field_t const wp_f[] = {
     { 'w', "Water potential " PSI, PSI, U_WP },
     { 's', "Solute potential " PSI "s" FOR_EDX "Osmotic potential " PI_, PSI "s" FOR_EDX PI_, U_WP, .lo = -1e5, .hi = -5 },
     { 'p', "Pressure potential " PSI "p" FOR_EDX "Turgor pressure P", PSI "p" FOR_EDX "P", U_WP },
-    { 'b', PSI " of the other side", NULL, U_WP, SF_IN, .ph = "(which way?)" FOR_EDX "(if asked)" },
+    { 'b', PSI " of the other side", NULL, U_WP, SF_IN, .ph = "(which way?)" FOR_NEW "(if asked)" },
 };
 static char const *const wp_e[] = { "w=s+p" FOR_EDX "w=p+s", 0 };
 static bool water(void)
@@ -820,6 +834,8 @@ static sci_field_t const over_f[] = {
     { 'M', "Mean of B", "mean", NULL },
     { 'S', "SD, 2 SD or SE of B" FOR_EDX "SD or 2 SD of B", "SD", NULL, SF_GE0, .ph = "(as it is given)" },
 };
+#define NO_OVERLAP "The bars do not overlap: the difference is likely to be significant, not due to chance" \
+    FOR_EDX "The bars do not overlap: there is a significant difference between the means"
 static bool overlap(void)
 {
     if(!sci_has('m') || !sci_has('s') || !sci_has('M') || !sci_has('S')) return sci_fail("Not enough values", "Fill in both means and both SDs");
@@ -832,7 +848,8 @@ static bool overlap(void)
     bool o = z <= 0;
     if(z == 0) sci_check("!They just touch: counted as an overlap");
     sci_line(o ? "The bars overlap: the difference is not likely to be significant, it could be due to chance" FOR_EDX "The bars overlap: there is no significant difference between the means"
-               : "The bars do not overlap: the difference is likely to be significant, not due to chance" FOR_EDX "The bars do not overlap: there is a significant difference between the means");
+               : sci_opt('W') < 3 ? NO_OVERLAP
+               : NO_OVERLAP FOR_OCR "The bars do not overlap, but with bars of 1 SE that is not enough: the difference could still be due to chance");
     sci_line("Only a statistical test (a t-test) can show whether it is significant");
     sci_ans_text("The bars", o ? "overlap" : "do not overlap");
     snprintf(t, sizeof t, "%s to %s", sci_n(a0, 0), sci_n(a1, 0));
@@ -1205,7 +1222,7 @@ static bool cross(void)
 #define PAIRS "AB and ab|Ab and aB|ab and ab|AB and AB|AB and Ab|AB and aB|Ab and Ab|Ab and ab|aB and aB|aB and ab"
 static sci_field_t const link_f[] = {
     { 'a', FOR_NEW "Parent 1", NULL, NULL, 0, .opts = PAIRS },
-    { 'b', "Parent 2", NULL, NULL, 0, .opts = PAIRS },
+    { 'b', "Parent 2", NULL, NULL, 0, .opts = PAIRS, .def = 2 },
     { 'R', "Recombinants counted", "recombinants", NULL, SF_GE0 | SF_WHOLE | SF_EXACT | SF_IN, .ph = "(if given)" },
     { 'T', "All the offspring", "offspring", NULL, SF_POS | SF_WHOLE | SF_EXACT | SF_IN, .ph = "(if given)" },
     { 'r', "Recombinants, %", "%", U_GEN, SF_PCT, .ph = "(empty: none)" },
@@ -1219,6 +1236,8 @@ static bool linked(void)
     if(sci_has('R') != sci_has('T') && !sci_has('r')) return sci_fail("Not enough values", "Fill in the recombinants and all the offspring");
     if(sci_has('R') && sci_has('T') && !sci_solve_eqs()) return false;
     double const r = sci_has('r') || sci_has('R') ? sci_v('r') / 100 : 0;
+    int const p1 = sci_opt('a'), p2 = sci_opt('b');
+    if(sci_has('R') && !(p1 == 2 && p2 < 2) && !(p2 == 2 && p1 < 2)) sci_check("!%s", "Recombinants/all is the crossing over only in a test cross: AaBb with aabb");
     if(r > 0.5) return sci_fail("Check the values:", "Recombinants are 50 % at most: the parental types are the common ones");
     for(int i = 0; i < 2; i++) {
         uint8_t const *c = h[sci_opt(i ? 'b' : 'a')];
@@ -1595,7 +1614,7 @@ static void test_answers(char const *stat, double s, double df, double c, double
     snprintf(t, sizeof t, "%s", sci_n(df, -7));
     sci_ans_text("Degrees of freedom", t);
     sci_ans("Critical value", c, "", sci_has('K') ? SCI_PLAIN : 4);
-    if(!isnan(p)) { if(p < 0.0001) sci_ans_text("P", "less than 0.0001"); else sci_ans("P", p, "", 3); }
+    if(!isnan(p) && !clash) { if(p < 0.0001) sci_ans_text("P", "less than 0.0001"); else sci_ans("P", p, "", 3); }
 }
 
 static sci_grid_t const chir_g = { 9, 2, { "Observed", "Expected, or ratio" }, "xx" };
@@ -1640,7 +1659,7 @@ static bool chi_ratio(void)
     st_test_t r;
     if(st_gof(n, O, E, n - 1, c2, &r)) return sci_fail("Can't be worked out", "Check the numbers");
     for(int i = 0; i < n; i++) sci_line(SFRAC("(O-E)" S2, "E") "=" SFRAC("(%s-%s)" S2, "%s") "=%s" FOR_OCR SFRAC("(fo-fe)" S2, "fe") "=" SFRAC("(%s-%s)" S2, "%s") "=%s", sci_n(O[i], -7), sci_n(E[i], 0), sci_n(E[i], 0), sci_n(c2[i], 4));
-    double c = critical_value(st_quantile(SD_CHI2, r.df, 0, 1 - level()));
+    double c = critical_value(r.stat, st_quantile(SD_CHI2, r.df, 0, 1 - level()));
     sci_line(CHI2 "=" SUM SFRAC("(O-E)" S2, "E") "=%s" FOR_OCR CHI2 "=" SUM SFRAC("(fo-fe)" S2, "fe") "=%s", sci_n(r.stat, 4));
     sci_line("Degrees of freedom=categories-1=%d-1", n);
     df_line(r.df, c);
@@ -1674,7 +1693,7 @@ static bool chi_table(void)
         small |= e < 5;
         sci_line("Row %d, column %d: E=%s, " SFRAC("(%s-%s)" S2, "%s") "=%s", r + 1, c + 1, sci_n(e, 4), sci_n(o, -7), sci_n(e, 4), sci_n(e, 4), sci_n((o - e) * (o - e) / e, 4));
     }
-    double c = st_quantile(SD_CHI2, t.df, 0, 1 - level());
+    double c = critical_value(t.stat, st_quantile(SD_CHI2, t.df, 0, 1 - level()));
     sci_line(CHI2 "=%s", sci_n(t.stat, 4));
     sci_line("Degrees of freedom=(%d-1)" S_X "(%d-1)", R, C);
     df_line(t.df, c);
@@ -1719,7 +1738,7 @@ static bool t_unpaired(void)
     if(z.n[0] < 2 || z.n[1] < 2) return sci_fail("Not enough values", "2 values or more in each group");
     st_test_t r;
     if(!(z.sx[0] > 0) || !(z.sx[1] > 0) || st_t2(&z, false, ST_NE, &r)) return sci_fail("Can't be worked out", "A group's values are all the same: SD 0");
-    double df = z.n[0] + z.n[1] - 2, c = critical_value(-st_quantile(SD_T, df, 0, level() / 2));       /* (biology's degrees of freedom, not Welch's) */
+    double df = z.n[0] + z.n[1] - 2, c = critical_value(r.stat, -st_quantile(SD_T, df, 0, level() / 2));       /* (biology's degrees of freedom, not Welch's) */
     sci_line("Null hypothesis: there is no significant difference between the means" FOR_NEW "Null hypothesis: there is no difference between the means");
     for(int i = 0; i < 2; i++) sci_line("Group %s: mean=%s, SD=%s, n=%s", group(i), sci_n(z.mean[i], 0), sci_n(z.sx[i], 0), sci_n(z.n[i], -7));
     sci_line("t=" SFRAC("difference of means", "\3" SFRAC("SD1" S2, "n1") "+" SFRAC("SD2" S2, "n2") "\2") "=" SFRAC("%s", "%s") "=%s"
@@ -1728,8 +1747,8 @@ static bool t_unpaired(void)
     sci_line("Degrees of freedom=%s+%s-2" FOR_EDX "Degrees of freedom=(%s-1)+(%s-1)", sci_n(z.n[0], -7), sci_n(z.n[1], -7));
     df_line(df, c);
     test_answers("t", fabs(r.stat), df, c, st_pvalue(SD_T, df, 0, fabs(r.stat), ST_NE));
-    verdict("t", r.stat, c, "difference", "difference between the means");
-    sci_line(FOR_EDX "Size of the effect: the mean of group %s is %s greater", group(z.mean[1] > z.mean[0]), sci_n(fabs(z.mean[0] - z.mean[1]), 0));
+    if(verdict("t", r.stat, c, "difference", "difference between the means"))
+        sci_line(FOR_EDX "Size of the effect: the mean of group %s is %s greater", group(z.mean[1] > z.mean[0]), sci_n(fabs(z.mean[0] - z.mean[1]), 0));
     return true;
 }
 
@@ -1751,7 +1770,7 @@ static bool t_paired(void)
     if(!summary(x, n, &m, &s)) return sci_fail("Memory ERROR", "");
     st_test_t r;
     if(!(s > 1e-12 * fabs(m)) || st_t1(0, m, s, n, ST_NE, &r)) return sci_fail("Can't be worked out", "The differences are all the same: SD 0");
-    double c = critical_value(-st_quantile(SD_T, r.df, 0, level() / 2));
+    double c = critical_value(r.stat, -st_quantile(SD_T, r.df, 0, level() / 2));
     sci_line("Null hypothesis: there is no significant difference between the means" FOR_EDX "Null hypothesis: the mean of the differences is zero" FOR_OCR "Null hypothesis: there is no difference between the means");
     sci_line("Differences d: %s", t[0]);
     if(t[1][0]) sci_line("%s", t[1]);
@@ -1760,8 +1779,8 @@ static bool t_paired(void)
     sci_line("Degrees of freedom=%d-1", n);
     df_line(r.df, c);
     test_answers("t", fabs(r.stat), r.df, c, r.p);
-    verdict("t", r.stat, c, "difference", "difference between the means");
-    sci_line(FOR_EDX "Size of the effect: the %s is %s greater on average", m > 0 ? "second" : "first", sci_n(fabs(m), 0));
+    if(verdict("t", r.stat, c, "difference", "difference between the means"))
+        sci_line(FOR_EDX "Size of the effect: the %s is %s greater on average", m > 0 ? "second" : "first", sci_n(fabs(m), 0));
     return true;
 }
 
@@ -1775,6 +1794,7 @@ static bool correlation(void)
 {
     double x[SCI_ROWS], y[SCI_ROWS], f[SCI_ROWS], mx, my, sx, sy, r = 0;
     int n = pairs(x, y);
+    if(!given_r()) return false;
     if(n < 0) return half_row();
     if(n < 3) return sci_fail("Not enough values", "3 pairs or more, a row each");
     if(!summary(x, n, &mx, &sx) || !summary(y, n, &my, &sy)) return sci_fail("Memory ERROR", "");
@@ -1784,7 +1804,7 @@ static bool correlation(void)
     bool line = st_linreg(n, x, y, f, ST_NE, &g) != NULL;          /* (a perfect line: its t is infinite) */
     if(line) { for(int i = 0; i < n; i++) r += (x[i] - mx) * (y[i] - my); r = r > 0 ? 1 : -1; }
     else r = g.r;
-    double df = n - 2, c = critical_value(r_critical(df, level()));
+    double df = n - 2, c = critical_value(r, r_critical(df, level()));
     sci_line("Null hypothesis: there is no correlation between x and y");
     sci_line("Mean of x=%s, mean of y=%s", sci_n(mx, 0), sci_n(my, 0));
     double k = n - 1;
@@ -1823,7 +1843,7 @@ static bool rs_critical(int n, double *c)
     double const l = level();
     int i = 0;
     if(n < sci_k(K_RSMIN)) return sci_fail("Too few pairs", "Spearman's rank needs 5 pairs or more" FOR_OCR "Spearman's rank needs 4 pairs or more");
-    if(sci_has('K')) { *c = sci_v('K'); return true; }
+    if(sci_has('K')) { *c = sci_v('K'); return given_r(); }
     if(n > sci_k(K_RSMAX)) return sci_fail("Not in this table", "It goes from 5 to 15 pairs" FOR_EDX "It goes from 5 to 60 pairs" FOR_OCR "It goes from 4 to 60 pairs");
     while(i < 4 && at[i] != l) i++;
     if(i == 4 && l != 0.001) return sci_fail("Not in Spearman's table", "It has 10 %, 5 %, 2 % and 1 %");
@@ -1921,10 +1941,10 @@ static bool p_value(void)
     if(p > 1) return sci_fail("P", "is from 0 to 1 (5 % is 0.05)");
     char const *n = w[sci_opt('W')];
     if((s == 1 && p > l) || (s == 2 && p < l)) return sci_fail("It can't be told", "P could be on either side of that value");
-    bool sig = s == 2 ? false : s == 1 ? true : p <= l;
-    sci_line("P%s%s, which is %s %s", rel[s], sci_n(p, 0), sig ? s == 0 && p == l ? "equal to" : "less than" : p == l ? "more than" : "greater than", sci_n(l, 0));
+    bool eq = p == l && s == 0, sig = s == 1 || (s == 0 && (eq ? sci_k(K_PEQ) != 0 : p < l));
+    sci_line("P%s%s, which is %s %s", rel[s], sci_n(p, 0), eq ? "equal to" : sig ? "less than" : p == l ? "more than" : "greater than", sci_n(l, 0));
     sci_line("There is %s%s probability (%s %%) that the %s is due to chance", s == 0 ? "a " : s == 1 ? "less than " : "more than ", sci_n(p, 0), sci_n(100 * p, 0), n);
-    if(s != 1 || p != l) sci_line("This is %s than a %s probability", sig ? "not more" : "more", sci_n(l, 0));
+    if(s != 1 || p != l) sci_line("This is %s than a %s probability", sig ? "not more" : eq ? "not less" : "more", sci_n(l, 0));
     sci_line(sig ? "The %s is significant: reject the null hypothesis" : "The %s is not significant: accept the null hypothesis", n);
     sci_ans_text("Result", sig ? "significant" : "not significant");
     sci_ans_text("Null hypothesis", sig ? "reject" : "accept");
