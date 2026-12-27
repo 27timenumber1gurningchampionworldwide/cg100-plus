@@ -302,6 +302,13 @@ static bool back_titration(void)
 
 /* titres: the concordant ones (within 0.10 cm3 of each other) and their mean */
 static sci_grid_t const titre_g = { 6, 3, { "Final / cm" S3, "Initial / cm" S3, "or titre / cm" S3 }, "nnn" };
+/* the figures of an answer that comes from these rows alone */
+static int sf_of(char const *syms)
+{
+    int n = 99;
+    for(; *syms; syms++) { int k = sci_sf(*syms); if(k && k < n) n = k; }
+    return n == 99 ? 3 : n < 2 ? 2 : n > 5 ? 5 : n;
+}
 static bool mean_titre(void)
 {
     double t[6];
@@ -2588,13 +2595,6 @@ static double curve_start(double H)
         H = x;
     }
     return sound_ph(-log10(H), curve_ph(0), INFINITY, cu.wa ? c : NAN, cu.W);
-}
-/* the figures of an answer that comes from these rows alone */
-static int sf_of(char const *syms)
-{
-    int n = 99;
-    for(; *syms; syms++) { int k = sci_sf(*syms); if(k && k < n) n = k; }
-    return n == 99 ? 3 : n < 2 ? 2 : n > 5 ? 5 : n;
 }
 static bool curve(void)
 {
