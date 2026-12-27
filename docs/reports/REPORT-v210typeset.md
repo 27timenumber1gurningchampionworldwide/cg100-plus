@@ -54,6 +54,9 @@ isn't there, a table too wide), and 1,944 lines of typed-out maths. Those are th
   moving. That it moves is checked too.
 - `latetest` counts a check for each function the core calls in a part, and moving the code made those fewer. It now also turns pages, covers the answers and finds a
   word in a note. That found a fault of the move at once (the label "Find:" was kept by `popup.c` after its part had closed), which is mended.
+- `v210newcoretest` makes "another build" by changing a letter of the build's name in memory. With this build's length that page was not mapped at that moment, so
+  nothing changed and the check failed. It is now changed right after the start too.
+- `v200teartest`, "pace: files, OLED full" (43 frames, 44 needed), is below on `main` as well: REPORT-v210newcore.md.
 - Three of the 225 checks in `v210notestest` measure Casio's letters and need the OS image; GitHub skips them.
 - `√|a|` keeps a plain √: write `sqrt(abs(a))`.
 - Not run on a real calculator. What to look at is in the list of device checks.
