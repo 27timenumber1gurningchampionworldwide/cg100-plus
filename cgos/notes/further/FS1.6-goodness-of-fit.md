@@ -1,6 +1,6 @@
 ref: edexcel FS1 6.1b, ocr 5.06b, mei SH3
 boards: edexcel ocr mei
-group: Statistics: Chi-Squared, edexcel FS1: Chi-Squared Tests
+group: Statistics: Chi-Squared Tests, edexcel FS1: Chi-Squared Tests
 option: edexcel FS1, ocr Statistics, mei Statistics
 find: goodness of fit chi-squared test fit a poisson binomial geometric uniform distribution expected frequencies degrees of freedom combine classes ocr 5.06c 5.06d mei SH4
 find: test whether the data can be modelled by a Poisson distribution, state the number of degrees of freedom, calculate the expected frequencies

@@ -1,5 +1,5 @@
 ref: aqa SE1, edexcel FS1 6.1, ocr 5.06a, mei SH1
-group: Statistics: Chi-squared Tests, edexcel FS1: Chi-squared Tests
+group: Statistics: Chi-Squared Tests, edexcel FS1: Chi-squared Tests
 option: Statistics, edexcel FS1
 find: chi-squared test chi squared association independence contingency table expected frequency observed degrees of freedom Yates correction sources of association aqa SE2 SE3 SE4 SE5 kai squared
 find: test at the 5% level whether there is an association between, interpret the main source of association

@@ -1,6 +1,6 @@
 ref: aqa SG1, edexcel FS2 7.1, mei SH6
 boards: aqa edexcel mei
-group: Statistics: Inference, edexcel FS2: t Tests
+group: Statistics: Means and Tests, edexcel FS2: Estimates, Tests
 option: Statistics, edexcel FS2
 find: t test one sample t-distribution unknown variance small sample degrees of freedom student hypothesis test of a mean
 find: test whether the mean differs from, stating any assumption you make about the distribution

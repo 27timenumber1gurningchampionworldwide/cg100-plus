@@ -380,5 +380,17 @@ ok('5.07', sum(v <= 5 for v in ws) / 256 <= .05 < sum(v <= 6 for v in ws) / 256,
 rs_ = [sum(v) for v in combinations(range(1, 10), 4)]
 ok('5.07e', sum(v <= 12 for v in rs_) / 126 <= .05 < sum(v <= 13 for v in rs_) / 126, 12 * 28 / 2 == 168, 12 * 15 * 28 / 12 == 420, near(-37.5 / 420 ** .5, -1.83))
 ok('SZ1', near(37 / 500, .074))
+# mechanics of the other boards
+from sympy import exp as ex_, simplify as si_, Rational as Ra_, diff as di_
+v1 = 8 - x / 4; v2 = 8 * ex_(-t / 4); v3 = Ra_(49, 10) * (1 - ex_(-2 * t)); w4 = 49 * (1 - ex_(-Ra_(2, 5) * x))
+ok('FM2.4', si_(2 * v1 * di_(v1, x) + v1 / 2) == 0, v1.subs(x, 32) == 0, si_(2 * di_(v2, t) + v2 / 2) == 0, si_(di_(v3, t) / 2 - Ra_(49, 10) + v3) == 0, si_(di_(w4, x) / 2 - Ra_(98, 10) + w4 / 5) == 0, near((2 * 9.8 * 6.4e6) ** .5, 11200, d=3))
+def slope(V, b, a, s=1):
+    a, b = math.radians(a), math.radians(b); T_ = 2 * V * math.sin(a) / (9.8 * math.cos(b))
+    return T_, V * math.cos(a) * T_ - s * 4.9 * math.sin(b) * T_ ** 2
+best = max((slope(20, 30, a_ / 10)[1], a_ / 10) for a_ in range(10, 600)); bestd = max((slope(20, 30, a_ / 10, -1)[1], a_ / 10) for a_ in range(10, 1100))
+ok('Mv6', near(slope(20, 30, 40)[0], 3.03), near(slope(20, 30, 40)[1], 23.9, d=.05), near(best[0], 27.2, d=.05), best[1] == 30, near(bestd[0], 81.6, d=.05), bestd[1] == 60, near(400 / (9.8 * 1.5), best[0]), near(20 * math.cos(math.radians(40)), 15.32))
+qa = (9.8 * 900 / 1250); dd = (900 - 4 * qa * (qa + 10)) ** .5
+ok('Mv3', near(qa, 7.056), near((30 - dd) / 2 / qa, .676), near((30 + dd) / 2 / qa, 3.576), near(math.degrees(math.atan((30 - dd) / 2 / qa)), 34.1, d=.05), near(math.degrees(math.atan((30 + dd) / 2 / qa)), 74.4, d=.05), near(145 ** .5, 12.04))
+ok('I7 string', near(49 / .5, 98), near((98 * (.0625 - .01)) ** .5, 2.27), near(98 * (.0525) / 19.6, .263))
 #NEXT
 print('%d facts, all right' % done)

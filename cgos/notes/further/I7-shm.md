@@ -62,6 +62,28 @@ A mass m hangs on a spring, T = k × extension.
 ## Solve it
 Auxiliary equation λ² + ω² = 0, λ = ±iω: hence cos and sin.
 
+@ edexcel mei
+## On an elastic string
+find: elastic string slack part of the motion simple harmonic projected upwards, two springs
+
+A string only pulls: it is SHM **while the string is stretched**, then free fall.
+0.5 kg, natural length 1 m, λ = 49 N, pulled 0.25 m below the rest position:
+1. At rest: 49e = 0.5 × 9.8, e = 0.1 m
+2. $0.5*ddot(x)=0.5g-49(0.1+x)=-49x$
+3. SHM, ω² = 98, a = 0.25
+4. Slack at x = −0.1: v² = 98(0.25² − 0.1²), v = **2.27 m s⁻¹**
+5. Then it rises v²/(2g) = 0.263 m more
++ a ≤ e: the string never goes slack, SHM all the time.
+Two springs: both forces in F = ma, e.g. ω² = (k₁ + k₂)/m between two walls.
+@ mei
+
+## Centre not at 0, pendulum
+find: standard form substitution simple pendulum small angles
+
+$ddot(x)=-ω^2*(x-c)$: put y = x − c, then SHM about x = c.
+Pendulum: $ddot(θ)=-(g/l)*sin(θ)$. For **small** θ, sin θ ≈ θ: SHM, T = 2π√(l/g).
+@ all
+
 ## Go on
 [Put numbers in](solve:Further: Simple Harmonic Motion)
 [With damping](note:I8)
