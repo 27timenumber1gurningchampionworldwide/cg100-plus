@@ -40,13 +40,21 @@ find: position vector r = a cos wt i + a sin wt j, derive the acceleration
 2. **v** = −aω sin ωt i + aω cos ωt j, size aω
 3. **a** = −aω² cos ωt i − aω² sin ωt j = **−ω²r**
 + The minus says "towards the centre". v·r = 0: the velocity is along the tangent.
-@ edexcel ocr mei
 
 ## Banked track
-find: banked bend, car on a banked surface
+find: banked bend cambered road, car on a banked surface
 
-No friction needed: R cos α = mg and R sin α = mv²/r, so tan α = v²/(rg). Faster: friction acts **down** the slope. Slower: up.
-@ all
+No friction needed: R cos α = mg and R sin α = mv²/r, so tan α = v²/(rg).
+Faster: friction acts **down** the slope. Slower: up. About to slip: F = μR.
+! R = mg cos α. The car has an acceleration that isn't along the slope: resolve **up** and **towards the centre**.
+
+## Inside a bowl or a cone
+find: particle moves in a horizontal circle inside a smooth hemispherical bowl, inside a smooth hollow cone
+
+Smooth: only the weight and R. Up: the part of R is mg. Across: the part of R is mv²/r.
+- **Bowl**, radius a: R points to its centre O, at θ to the vertical, r = a sin θ. So v² = rg tan θ.
+- **Cone**, vertex down, half-angle α: R is at right angles to the side. R sin α = mg, R cos α = mv²/r, r = h tan α, so **v² = gh**, h the height above the vertex.
+Bowl a = 0.5 m, circle 0.3 m below O: cos θ = 0.6, r = 0.4, v² = 0.4 × 9.8 × 4/3, **v = 2.29 m s⁻¹**
 
 ## Go on
 [Work one out](solve:Further: Horizontal Circle)

@@ -44,6 +44,13 @@ Upper string at angle α, lower at β to the vertical, both taut:
 3. The lower one is taut only if **T₂ ≥ 0**: put T₂ = 0 for the least ω.
 - The lower string pulls **down**.
 
+@ edexcel ocr mei
+## An elastic string
+find: elastic string conical pendulum extension
+
+Natural length l, stretched by x: T = λx/l, and the radius is **(l + x)** sin θ.
+@ all
+
 ## Threaded through a ring
 The same string on both sides: the **same T** in both parts. If one end hangs a mass M at rest, T = Mg.
 
