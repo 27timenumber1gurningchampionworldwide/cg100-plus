@@ -46,6 +46,15 @@ find: line passes through, find a and n, find k and b, undo the log
 ! The intercept is log k, **not** k. Undo it with 10ˣ (or eˣ if ln was used).
 ! Read the intercept only where the horizontal axis is 0. Else use a point.
 
+## With a level: T = 25 − Ae⁻ᵏᵗ
+find: linearise cooling model, ln(21 - T) against t, rearrange to obtain ln, show that ln(c - y) = -kt + ln A
+
+**T = 25 − Ae⁻ᵏᵗ**
+1. Ae⁻ᵏᵗ = 25 − T
+2. ln(25 − T) = ln A + ln e⁻ᵏᵗ = **ln A − kt**
+3. Plot ln(25 − T) against t: gradient **−k**, intercept **ln A**.
+The line through (0, 3) and (15, 0): A = e³ = 20.1, k = 3/15 = 0.2. At t = 0: T = 25 − 20.1 = 4.9.
+
 ## What the numbers mean
 find: interpret the value of b, interpret k in context
 

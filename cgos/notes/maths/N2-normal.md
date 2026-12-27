@@ -44,6 +44,7 @@ find: inverse normal, given probability find k, top 10 percent, percentile
 **P(X > k) = 0.1 for N(50, 4²)**
 1. The calculator's Inverse Normal wants the area to the **left**: 0.9
 2. **k = 55.1**
+**Quartiles:** inverse normal with 0.25 and 0.75: μ ± 0.674σ. So the **IQR is 1.35σ**, here 5.40.
 
 ## z
 find: standard normal, standardise, z = (x - mu)/sigma, Z ~ N(0,1)

@@ -1,6 +1,6 @@
 ref: aqa H5, edexcel 8.5
 group: aqa H: Integration, edexcel 8 Integration
-find: integration by substitution integration by parts reverse chain rule change the limits u = dx = du integrate ln x integrate x e^x choose u
+find: integration by substitution integration by parts reverse chain rule change the limits u = dx = du integrate ln x integrate x cos x integrate x e^x choose u
 find: use the substitution u = , using integration by parts, find the exact value of the integral, integrate twice by parts
 
 # Substitution and By Parts

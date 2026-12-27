@@ -1,6 +1,6 @@
 ref: aqa R3, edexcel M8.3
 group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws
-find: weight w = mg gravity g 9.8 9.81 10 gravitational acceleration mass and weight difference vertical motion
+find: weight w = mg gravity g 9.8 9.81 10 gravitational acceleration due to gravity mass and weight difference vertical motion
 find: which value of g, state the accuracy, explain why g is not constant
 
 # Weight and g

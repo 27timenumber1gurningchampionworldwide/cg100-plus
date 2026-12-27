@@ -1,9 +1,9 @@
 ref: aqa L3, edexcel S2.3
 group: aqa L: Data presentation, edexcel S2 Data presentation
-find: mean median mode range interquartile range variance standard deviation quartiles sigma x sum of x squared averages measures of spread central tendency grouped data midpoints
+find: averages and spread median mode range interquartile range variance standard deviation quartiles sigma x sum of x squared averages measures of spread central tendency grouped data midpoints
 find: calculate an estimate of the mean, show that the standard deviation is, find the mean of the combined, why is it only an estimate
 
-# Averages and Spread
+# Mean, Standard Deviation
 
 $$bar(x)=(∑x)/n$$ learn
 $$σ=sqrt((∑x^2)/n-bar(x)^2)$$ given
@@ -20,7 +20,7 @@ find: summary statistics, given sum x and sum x^2, sum of (x - mean)^2
 3. **σ** = √2.84 = **1.69**
 **Given** $∑(x-bar(x))^2$**:** divide by n, then take the root.
 ! √ last. Variance and standard deviation are not the same.
-sₓ on the calculator divides by n − 1 and is a little larger. Either is accepted; σ is the formula above.
+sₓ on the calculator divides by n − 1 and is a little larger. σ is the formula above: use it unless the question says otherwise.
 
 ## Quartiles
 find: median of a list, lower quartile upper quartile, position (n+1)/4, IQR

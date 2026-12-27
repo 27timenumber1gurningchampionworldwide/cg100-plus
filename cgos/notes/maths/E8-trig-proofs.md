@@ -43,6 +43,6 @@ Swap the long side for the short one, then solve. From above: (1 − cos 2θ)/si
 ! Leave out any answer where a bottom in the **first** equation is 0.
 
 ## Go on
-[Show That](solve:Proof, Counter Example)
+[Search: show that](search:show that)
 [Trig identities](note:E5)
 [Compound and double angles](note:E6)

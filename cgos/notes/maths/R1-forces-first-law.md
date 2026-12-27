@@ -43,7 +43,7 @@ text 210 106 "θ"
 ```
 - One arrow for each force, starting at the thing, with its name.
 - Only forces **on** this thing, never those that it makes on others.
-! There is no "force of motion". A thrown ball in the air has only its weight.
+! There is no "force of motion". A thrown ball has only its weight (and air resistance, if there is any).
 ! R is at right angles to the **slope**, not straight up.
 
 ## Use it

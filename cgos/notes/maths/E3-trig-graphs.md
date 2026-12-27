@@ -1,7 +1,7 @@
 ref: aqa E3, edexcel 5.3
 group: aqa E: Trigonometry, edexcel 5 Trigonometry
 find: trig graphs sine graph cosine graph tan graph tangent graph period amplitude symmetry asymptotes exact values surds sin 30 cos 45 tan 60
-find: sketch the graph of y = sin x, exact value of, state the period, write down the maximum value
+find: sketch the graph of y = sin x, exact value of sin 60, exact value of cos 30, state the period, write down the maximum value
 
 # Trig Graphs, Exact Values
 

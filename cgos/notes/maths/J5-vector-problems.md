@@ -1,6 +1,6 @@
 ref: aqa J5, edexcel 10.5
 group: aqa J: Vectors, edexcel 10 Vectors
-find: vector geometry parallelogram fourth vertex ratio divides the line show triangle is right angled isosceles rhombus angle between vectors cosine rule prove
+find: vector geometry parallelogram fourth vertex ratio divides the line show triangle is right angled isosceles rhombus angle between vectors prove
 find: find the position vector of D such that ABCD is a parallelogram, find angle BAC, point P divides AB in the ratio, equate coefficients, find the area of the triangle
 
 # Vector Problems
@@ -11,6 +11,7 @@ find: find the position vector of D such that ABCD is a parallelogram, find angl
 | point P with AP : PB = m : n | p = a + (m/(m + n))(b − a) |
 | right angle at A | AB² + AC² = BC² |
 | isosceles, rhombus | compare lengths |
+| scalene | three different lengths |
 | angle BAC | cosine rule with the 3 lengths |
 
 ## Worked example

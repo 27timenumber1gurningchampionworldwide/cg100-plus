@@ -1,6 +1,6 @@
 ref: aqa J1, edexcel 10.1
 group: aqa J: Vectors, edexcel 10 Vectors
-find: vector vectors i j k column vector two dimensions three dimensions components unit vectors scalar notation
+find: vector vectors i j k column vector two dimensions three dimensions components scalar notation
 find: write as a column vector, in terms of i and j
 
 # Vectors: Notation

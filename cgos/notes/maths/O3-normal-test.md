@@ -1,7 +1,7 @@
 ref: aqa O3, edexcel S5.3
 group: aqa O: Hypothesis testing, edexcel S5 Hypothesis testing
 find: normal hypothesis test mean sample mean distribution z test critical value known variance test for the mean x bar
-find: test whether the mean has changed, find the critical region for the sample mean, distribution of the sample mean
+find: test whether the mean has changed, the mean has reduced, has increased, has decreased, find the critical region for the sample mean, distribution of the sample mean
 
 # Test for a Mean
 

@@ -1,6 +1,6 @@
 ref: aqa N3, edexcel S4.3
 group: aqa N: Statistical distributions, edexcel S4 Statistical distributions
-find: which distribution binomial or normal choose a suitable model select appropriate discrete continuous when to use
+find: which distribution should be used binomial or normal choose a suitable model select appropriate discrete continuous when to use
 find: explain why the normal distribution may not be appropriate, state a suitable model
 
 # Binomial or Normal?

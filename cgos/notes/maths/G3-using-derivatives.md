@@ -1,7 +1,7 @@
 ref: aqa G3, edexcel 7.3
 group: aqa G: Differentiation, edexcel 7 Differentiation
 find: tangent normal stationary points turning points maximum minimum increasing decreasing function optimisation optimise nature inflection
-find: find the equation of the tangent, find the coordinates of the stationary point, determine its nature, show that the function is increasing, find the maximum volume, minimum surface area
+find: find the equation of the tangent to the curve at the point, find the equation of the normal, set of values of x for which f is increasing, find the coordinates of the stationary point, determine its nature, show that the function is increasing, find the maximum volume, minimum surface area
 
 # Tangents, Turning Points, Largest
 
@@ -73,6 +73,15 @@ find: optimisation, open box, cylinder, show that S =, minimum surface area, use
 3. dS/dr = 4πr − 1000/r² = 0: r³ = 250/π, **r = 4.30 cm**
 4. d²S/dr² = 4π + 2000/r³ > 0, so a minimum
 5. **S = 349 cm²**
+
+## Nearest point on a curve
+find: shortest distance from a point to a curve, closest point, minimum distance, distance PQ
+
+**The point of y = x² nearest to (3, 0):** P is (x, x²).
+1. D² = (x − 3)² + x⁴. D is least when **D²** is least.
+2. 2(x − 3) + 4x³ = 0, so 2x³ + x − 3 = 0: x = 1
+3. P(1, 1), D = √(4 + 1) = **√5**
+Or: the **normal** at P goes through the other point.
 
 ## Go on
 [Stationary Points](solve:Stationary Points)

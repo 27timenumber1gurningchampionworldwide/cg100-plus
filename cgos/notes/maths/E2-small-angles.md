@@ -9,7 +9,7 @@ For a small θ in **radians**:
 **sin θ ≈ θ**
 **cos θ ≈ 1 − θ²/2**
 **tan θ ≈ θ**
-All three are given. Good up to about half a radian; closer for smaller θ.
+All three are given. The smaller θ, the closer: at 0.1 radians all three are within 0.4%.
 
 ```fig 112
 view 20 8 180 100 0 1.6 0 1.6
@@ -32,6 +32,7 @@ find: show that approximately equal, simplify the fraction, neglect powers
 1. cos 4θ ≈ 1 − (4θ)²/2 = 1 − 8θ²
 2. sin 2θ ≈ 2θ
 3. (1 − (1 − 8θ²))/(θ × 2θ) = 8θ²/2θ² = **4**
+**A sum below:** (4 + sin 3x − 2cos 2x)/(1 + x) ≈ (2 + 3x + 4x²)/(1 + x). Factorise if you can, else (1 + x)⁻¹ ≈ 1 − x, multiply out and **leave out x²**: ≈ 2 + x.
 ! Put the **whole angle** in: (4θ)² = 16θ², not 4θ².
 ! In degrees all of this is wrong. 5° is 0.0873.
 

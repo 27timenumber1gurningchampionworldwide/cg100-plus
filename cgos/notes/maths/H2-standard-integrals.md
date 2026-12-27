@@ -43,7 +43,11 @@ find: linear inside, integrate (ax+b)^n, integrate 1/(ax+b), reverse chain rule
 ## f'(x)/f(x) and friends
 find: top is the derivative of the bottom, ln of the bottom, integrate by recognition, x/(x^2+1)
 
-**∫ f'(x)/f(x) dx = ln|f(x)| + c** (given)
+**∫ f'(x)/f(x) dx = ln|f(x)| + c**
+@ aqa
+This one is in the booklet.
+@ all
+
 **∫ x/(x² + 1) dx** = ½ ln(x² + 1). The top is half of the derivative of the bottom.
 **∫ x(x² + 1)³ dx** = (x² + 1)⁴/8. Guess the bracket to the next power, differentiate it, mend the number in front.
 **∫ sin⁴x cos x dx** = sin⁵x/5.

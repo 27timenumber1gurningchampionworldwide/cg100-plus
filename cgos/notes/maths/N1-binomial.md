@@ -1,6 +1,6 @@
 ref: aqa N1, edexcel S4.1
 group: aqa N: Statistical distributions, edexcel S4 Statistical distributions
-find: binomial distribution discrete random variable probability distribution table uniform distribution conditions for binomial cumulative at least at most mean variance np binomal
+find: binomial distribution discrete random variable probability distribution table uniform distribution conditions for binomial cumulative at least at most mean variance np expected value expected number binomal
 find: X ~ B(n,p), find P(X >= 8), state two assumptions, find the value of k, more than, fewer than, probability that at least
 
 # Binomial Distribution
@@ -77,6 +77,7 @@ find: probability distribution, find k, sum of probabilities is 1, uniform discr
 find: explain why binomial is suitable, comment on the assumptions
 
 Say the conditions **in the story**: "each seed germinates with the same chance, independently of the others."
+**Does data fit B(n, p)?** Compare the data's mean with **np** and its variance with **np(1 − p)**. Both near: it supports the model.
 Not binomial: taking **without replacement** from a small group (p changes), or no fixed n ("until the first six").
 
 ## Go on

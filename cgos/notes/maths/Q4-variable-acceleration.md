@@ -35,12 +35,14 @@ find: total distance, turns round, displacement, split the integral
 ! ∫v dt from 0 to 4 is the displacement, not the distance, when v changes sign.
 
 ## With vectors
-find: differentiate a vector, r in terms of i and j, integrate a vector, constant vector
+find: moving parallel to each other, moving parallel to a vector, differentiate a vector, r in terms of i and j, integrate a vector, constant vector
 
 Do it for i and j on their own.
 **r = t³i + (2t² − 3)j:** v = 3t²i + 4tj, a = 6ti + 4j.
 At t = 1: v = 3i + 4j, speed 5 m s⁻¹.
 Integrating: the constant is a **vector**, c = pi + qj.
+**Moving parallel** to each other: their **velocities** are multiples, so the i parts and the j parts are in the same ratio.
+**Moving north-east:** the i and j parts of v are equal and positive.
 
 ## Go on
 [Variable Acceleration](solve:Variable Acceleration)

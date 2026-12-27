@@ -52,6 +52,7 @@ find: complete the venn diagram, only A, neither, three sets
 
 Start **in the middle** and work outwards: only A = P(A) − P(A ∩ B). Last: outside = 1 − everything else.
 Above: middle 0.2, only A 0.2, only B 0.3, outside 0.3.
+With three sets: the middle first, then the parts where two overlap, then each alone. "Exclusive" sets don't overlap: a 0 there.
 P(A' ∩ B) is "B but not A": 0.3. P(A' ∩ B') is "neither": 0.3.
 
 ## Go on

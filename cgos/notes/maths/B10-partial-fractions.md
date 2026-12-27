@@ -43,7 +43,7 @@ If the top's power of x is **as big as** the bottom's or bigger: divide first.
 (x² + 3x)/((x + 1)(x + 2)): the bottom is x² + 3x + 2, so it is **1** − 2/((x + 1)(x + 2)). Then split the fraction.
 
 ## What it is for
-- **Integrating**: each part becomes a ln, a squared bracket becomes 1/(x − 2).
+- **Integrating**: each part becomes a ln, and 1/(x − 2)² becomes −1/(x − 2).
 - **Binomial expansion**: expand each part, then add.
 
 ## Go on

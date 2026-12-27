@@ -46,6 +46,7 @@ The histogram above: density 3 for 15 ≤ x < 25.
 - **Frequency:** 3 × 10 = 30
 - **How many from 20 to 32?** 5 × 3 + 7 × 1 = **22**, an estimate: it takes the class as evenly spread.
 ! The height is **not** the frequency. Bars of different widths need the area.
++ "Why frequency density?" Because the classes have **different widths**.
 When the vertical scale is missing: find what one square stands for from a bar you know.
 **Classes like 10–14, 15–19 (rounded to whole numbers)** go from 9.5 to 14.5: width 5.
 
@@ -89,6 +90,6 @@ find: draw a box plot, draw a histogram, frequency polygon, cumulative frequency
 - **Cumulative frequency:** plot at the **upper end** of each class, start at 0.
 @ all
 ## Go on
-[Averages and spread](note:L3)
+[Mean, standard deviation](note:L3)
 [Outliers and cleaning](note:L4)
 [Search: histogram](search:histogram)

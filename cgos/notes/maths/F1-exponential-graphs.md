@@ -1,6 +1,6 @@
 ref: aqa F1, edexcel 6.1
 group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
-find: exponential function graph of a^x graph of e^x number e 2.718 exponential growth curve asymptote exponetial
+find: exponential function graph of a^x graph of e^x number e 2.718 curve asymptote exponetial a to the x e to the x
 find: sketch the graph of y = a^x, state the coordinates where it crosses, equation of the asymptote
 
 # Exponential Graphs

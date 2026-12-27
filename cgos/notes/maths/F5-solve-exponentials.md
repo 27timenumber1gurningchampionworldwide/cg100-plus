@@ -1,6 +1,6 @@
 ref: aqa F5, edexcel 6.5
 group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
-find: solve a^x = b exponential equation take logs both sides hidden quadratic in e^x disguised quadratic change of base inequality
+find: solve a^x = b exponential equation take logs both sides hidden quadratic in e^x disguised quadratic change of base
 find: solve 3^(2x+1) = 5, solve e^2x - 5e^x + 6 = 0, 3 significant figures, exact answer in terms of ln
 
 # Solve aˣ = b
@@ -34,7 +34,7 @@ Others: 9ˣ = (3ˣ)², 2ˣ⁺¹ = 2 × 2ˣ, e⁻ˣ = 1/eˣ (times eˣ).
 + When y is negative or 0: "no solution, because eˣ > 0".
 
 ## Inequalities
-find: 0.8^n < 0.1, least integer n, sign changes when dividing by a negative log
+find: inequality with a power, 0.8^n < 0.1, least integer n, sign changes when dividing by a negative log
 
 **0.8ⁿ < 0.1:** n ln 0.8 < ln 0.1. ln 0.8 is **negative**, so the sign turns: n > 10.3, n = **11**.
 @ edexcel

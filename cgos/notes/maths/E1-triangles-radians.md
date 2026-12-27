@@ -55,7 +55,7 @@ text 240 90 "180° − green B"
 ## Radians
 find: convert, pi radians, degrees into radians, 1 radian
 
-**180° = π radians.** Degrees to radians: × π/180. Radians to degrees: × 180/π. 1 radian is about 57.3°.
+**180° = π radians.** Degrees to radians: × π/180. Radians to degrees: × 180/π. 1 radian is about 57.3°. The angles of a triangle add up to **π**.
 One radian is the angle at the centre when the arc is as long as the radius.
 
 | ° | 30 | 45 | 60 | 90 | 180 |

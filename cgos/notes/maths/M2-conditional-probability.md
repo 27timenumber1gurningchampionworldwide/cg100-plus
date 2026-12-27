@@ -43,6 +43,12 @@ find: positive test probability ill given positive, false positive, reverse cond
 3. P(ill | +) = 0.019/0.0582 = **0.326**
 ! P(ill | +) is not P(+ | ill) = 0.95.
 
+## From a Venn diagram
+find: given not B, P(A' | B'), complement, conditional from venn
+
+Only the **given** region counts. P(A | B') = P(A ∩ B')/P(B') = "only A" ÷ everything outside B.
+With only A 0.2, both 0.2, only B 0.3, outside 0.3: P(A | B') = 0.2/0.5 = **0.4**.
+
 ## Two-way table
 find: two way table given that, row total column total
 

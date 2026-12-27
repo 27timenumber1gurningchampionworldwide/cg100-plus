@@ -33,6 +33,13 @@ find: resultant of two forces, worked example
 3. Size √(14.66² + 5²) = **15.5 N**, angle tan⁻¹(5/14.66) = **18.8°** above the 6 N
 **In i and j:** add the parts. "In equilibrium with a third force" means the third is **minus** the sum of the others.
 
+## Bearings
+find: bearing of the resultant, acts due east, force on a bearing of 310
+
+i is east, j is north. A bearing goes **clockwise from north**: a force P on the bearing β is **P sin β i + P cos β j**.
+**8 N on 300°:** 8 sin 300° = −6.93, 8 cos 300° = 4, so −6.93i + 4j.
+The force that **balances** a resultant has the same size, bearing ± 180°.
+
 ## Hung on two strings
 find: two strings, tensions, weight suspended, equilibrium
 

@@ -52,5 +52,5 @@ find: suitable diagram, critique a diagram, misleading scale, give a reason
 
 ## Go on
 [Mean, SD, Outliers, Compare](solve:Mean, SD, Outliers, Compare)
-[Averages and spread](note:L3)
+[Mean, standard deviation](note:L3)
 [Large data set](note:0.4)

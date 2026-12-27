@@ -38,6 +38,14 @@ find: rough inclined plane, slides down, on the point of slipping, tan theta = m
 **θ = 25°, μ = 0.3:** a = 9.8(sin 25° − 0.3 cos 25°) = **1.48 m s⁻²**
 After it has stopped on the way up: compare tan θ with μ. tan θ > μ: it slides back.
 
+## Pulled up a slope by a rope
+find: rope inclined at an angle to the slope, sledge pulled up a hill, tension
+
+Slope α, rope at β to the slope:
+- **Along:** T cos β − mg sin α − F = ma
+- **Across:** R + T sin β = mg cos α, so **R = mg cos α − T sin β**
+- F = μR with **this** R. Constant speed: a = 0.
+
 ## Least and greatest push
 find: range of values of P, equilibrium on a rough plane, greatest force before it slides up
 

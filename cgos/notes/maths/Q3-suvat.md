@@ -1,7 +1,7 @@
 ref: aqa Q3, edexcel M7.3
 group: aqa Q: Kinematics, edexcel M7 Kinematics
 find: suvat constant acceleration equations of motion v = u + at s = ut + 1/2 at^2 v^2 = u^2 + 2as free fall vertical motion under gravity derive
-find: find the time taken to reach the ground, find the greatest height, a ball is thrown vertically upwards, find the speed when it hits, derive the formula
+find: stopping distance, find the time taken to reach the ground, find the greatest height, a ball is thrown vertically upwards, find the speed when it hits, derive the formula
 
 # Constant Acceleration
 
@@ -36,6 +36,11 @@ At the top v = 0, but a is still 9.8 downwards.
 find: two part journey, accelerates then constant speed, overtakes, meet
 
 The **last v** of stage 1 is the **u** of stage 2. For two things that meet: write s for each at the same time t (or t − 2 if one starts 2 s later) and set them equal.
+
+## Is the model any good?
+find: explain why the model becomes invalid, limitation of constant acceleration
+
+A constant acceleration would make the speed grow **for ever**. A real car reaches a greatest speed, because the resistance grows with the speed.
 
 ## With vectors i and j
 find: r = ut + half at squared, vector suvat, velocity vector, position vector after t seconds

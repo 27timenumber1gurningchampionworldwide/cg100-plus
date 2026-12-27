@@ -52,6 +52,11 @@ find: on the point of tilting, about to turn, reaction is zero, how far can he w
 For a person who walks: x from the support, solve for x.
 **A string or rope** instead of a support: the same, with T.
 
+## Something moves along it
+find: child walks towards the support, what happens to the reaction, tension in the chain
+
+**Towards** the point you take moments about: its distance gets **smaller**, so its moment does too, and the force that balances it gets smaller. **Away** from it: all three get larger.
+
 ## Not uniform
 find: centre of mass, non-uniform rod, find the position of the centre of mass
 
