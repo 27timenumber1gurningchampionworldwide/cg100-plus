@@ -1,7 +1,7 @@
 ref: N15
 group: N: Number
 find: rounding decimal places significant figures truncate truncated error interval inequality degree of accuracy rounded
-find: write down the error interval, complete the error interval, correct to 1 decimal place, to the nearest 10, truncated to 1 decimal place
+find: write down the error interval, complete the error interval, correct to 1 decimal place, to the nearest 10, truncated to 1 decimal place, round to one significant figure, 1 significant figure
 
 # Rounding, Error Intervals
 
@@ -64,6 +64,12 @@ find: how many coaches, how many tins, round up in context
 > 130 people, 48 on a coach: 2.7, so **3** coaches. Round up even from 2.1.
 How many can you buy with £10? Round **down**.
 ! Rounding before the last line.
+
+## Counting people: the greatest is a whole number
+find: maximum possible attendance, greatest number of people, minimum possible number, discrete bounds
+> 5200 people to the nearest 100: least **5150**, greatest **5249**. There is no 5249.9 of a person.
+For a length or a mass it is 5150 ≤ x < 5250.
+! 5250 people. That rounds to 5300.
 
 ## Go on
 [Error Interval](form:Error Interval)
