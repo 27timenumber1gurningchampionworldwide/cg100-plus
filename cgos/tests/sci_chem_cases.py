@@ -531,7 +531,7 @@ CASES = [
  ('Gibbs from a Table', 'or DH=178.3; Temperature=900', {'DG': '34 kJ mol-1'}, dict(table=[[R, '1', '', '92.9'], [P, '1', '', '39.7'], [P, '1', '', '213.8']], zero='Temperature')),       # 178.3-145
  ('Gibbs from a Table', 'or DH=92; Temperature=298', {'DG': '28 kJ mol-1'}, dict(table=[[R, '1', '', '130.7'], [P, '1', '', '345.8']])),
  ('Hess: Formation Data', 'DH=-92.4', {'DfH': '-46.2 kJ mol-1'}, dict(table=[[R, '1', '0'], [R, '3', '0'], [P, '2', '']])),
- ('Hess: Formation Data', 'DH=-571.6', {'DfH': '-285.8 kJ mol-1'}, dict(table=[[R, '2', '0'], [R, '1', '0'], [P, '2', '']])),
+ ('Hess: Formation Data', 'DH=-571.6', {'DfH': '-285.8 kJ mol-1'}, dict(table=[[R, '2', '0'], [R, '1', '0'], [P, '2', '']], unit='DH=-571600 J mol-1')),
  ('Hess: Formation Data', 'DH=-1250.0', {'DfH': '-625.0 kJ mol-1'}, dict(table=[[R, '2', '0'], [P, '2', '']])),
  # a sum keeps its decimals, however small an abundance is
  ('Relative Atomic Mass', 'Abundances=Percent; Relative atomic mass=55.91', {'Abundance': '2.12 %'}, dict(table=[['54', '5.85'], ['56', '91.75'], ['57', ''], ['58', '0.28']], bad='Abundances=Percent; Relative atomic mass=60.2')),
