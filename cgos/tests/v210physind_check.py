@@ -605,6 +605,20 @@ one(O, g_, "Gradient=5.00; Worst line's gradient=5.40; Intercept on y=2.00; Wors
 for i_, c_ in enumerate(OUT):                   # answers that are missing, without a word
     if c_[0] == cd and 'Supply voltage' in (c_[2] or {}): MARK[i_] = 'the supply voltage follows from R, C, t and the voltage then, V=v/(1-e^(-t/RC)). It leaves it out without a word'
     if c_[0] == ig and list(c_[2] or {}) == ['Density']: MARK[i_] = 'density=pm/kT needs no volume. It says that there are not enough values'
+# ---------------------------------------------------------------- the forms that differ only in a name or a unit: to five as well
+for x1, y1, x2, y2 in ((0, 3, 6, 0), (-2, -1, 3, 9), (.5, 12.5, 4.5, 2.5), (1, 4, 3, 10)):
+    one(B, g_, 'x of point 1=%.2f; y of point 1=%.2f; x of point 2=%.2f; y of point 2=%.2f' % (x1, y1, x2, y2), (lambda m_: {'Gradient': (m_, ''), 'Intercept on y': (y1 - m_ * x1, ''), 'Meets the x axis at': (x1 - y1 / m_, '')})((y2 - y1) / (x2 - x1)))
+one(B, g_, 'Gradient=2.50; Intercept on y=-3.00', {'Meets the x axis at': (1.2, '')})
+one(B, gr, 'Its mass=6.42e23; Its radius=3390 km; Height above=400 km; Mass there=1200', (lambda G_, r_: {'Field strength g': (G_ / r_ ** 2, 'N kg-1'), 'Potential V': (-G_ / r_, 'J kg-1'), 'Force on it': (1200 * G_ / r_ ** 2, 'N'), 'Its potential energy': (-1200 * G_ / r_, 'J')})(6.67e-11 * 6.42e23, 3.79e6))
+one(B, gr, 'Its mass=5.97e24; Its radius=6.37e6; Height above=0', {'Field strength g': (6.67e-11 * 5.97e24 / 6.37e6 ** 2, 'N kg-1'), 'Escape velocity': (sqrt(2 * 6.67e-11 * 5.97e24 / 6.37e6), 'm s-1')})
+pw_ = lambda L_, W_: (lambda k_: {'Photon energy': (6.63e-34 * 3e8 / L_, 'J'), 'Maximum KE': (k_, 'J'), 'Stopping potential': (k_ / 1.6e-19, 'V'), 'Maximum speed': (sqrt(2 * k_ / 9.11e-31), 'm s-1')})(6.63e-34 * 3e8 / L_ - W_)
+one(B, pp, 'Wavelength of light=250; Work function=2.28', pw_(250e-9, 2.28 * 1.6e-19))
+one(B, pp, 'Wavelength of light=0.180 \xb5m; Work function=6.90e-19 J', pw_(180e-9, 6.9e-19))
+one(B, pp, 'Frequency of light=1.20e15; Stopping potential=2.65; Work function= eV', {'Work function phi': (6.63e-34 * 1.2e15 - 2.65 * 1.6e-19, 'eV'), 'Maximum KE': (2.65 * 1.6e-19, 'J')})
+one(B, pp, 'Threshold frequency=5.60e14; Work function= eV', {'Work function phi': (6.63e-34 * 5.6e14, 'eV')})
+one(E, pp, 'Frequency of light=5.00e14; Work function=2.28', {'Photoelectrons': 'none'})
+one(O, sn, 'Speed of sound=4080; Time there and back=9.80; Frequency=5.00 MHz', {'Depth or thickness': (4080 * 4.9e-6, 'm'), 'Wavelength': (4080 / 5e6, 'mm')})
+for kV, mA in ((80, 12.5), (35, 200)): one(O, 'X-ray Tube', 'Tube voltage=%.1f; Tube current=%.1f' % (kV, mA), {'Greatest photon energy': (kV * 1.6e-16, 'J'), 'Shortest wavelength': (6.63e-34 * 3e8 / kV / 1.6e-16, 'm'), 'Power put in': (kV * mA, 'W')})
 
 # ---------------------------------------------------------------- the file
 def lines():

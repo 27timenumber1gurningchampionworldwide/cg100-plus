@@ -1301,5 +1301,35 @@ CASES = [
     ('X-ray Tube', 'Tube voltage=60.0 kV; Shortest wavelength= m', {'Shortest wavelength': '2.07e-11 m'}, {'board': 'OCR'}),
     # Gradient of a Graph
     ('Gradient of a Graph', "Gradient=5.00; Worst line's gradient=5.40; Intercept on y=2.00; Worst line's intercept=1.70", {"Gradient's uncertainty": '0.40', 'Percentage uncertainty': '8.00 %', "Intercept's uncertainty": '0.30', 'Percentage of it': '15 %'}, {'board': 'OCR'}),
+    ('Gradient of a Graph', 'x of point 1=0.00; y of point 1=3.00; x of point 2=6.00; y of point 2=0.00', {'Gradient': '-5.00e-01', 'Intercept on y': '3.00e+00', 'Meets the x axis at': '6.00e+00'}, {'board': 'Edexcel'}),
+    ('Gradient of a Graph', 'x of point 1=0.00; y of point 1=3.00; x of point 2=6.00; y of point 2=0.00', {'Gradient': '-5.00e-01', 'Intercept on y': '3.00e+00', 'Meets the x axis at': '6.00e+00'}, {'board': 'OCR'}),
+    ('Gradient of a Graph', 'x of point 1=-2.00; y of point 1=-1.00; x of point 2=3.00; y of point 2=9.00', {'Gradient': '2.00e+00', 'Intercept on y': '3.00e+00', 'Meets the x axis at': '-1.50e+00'}, {'board': 'Edexcel'}),
+    ('Gradient of a Graph', 'x of point 1=-2.00; y of point 1=-1.00; x of point 2=3.00; y of point 2=9.00', {'Gradient': '2.00e+00', 'Intercept on y': '3.00e+00', 'Meets the x axis at': '-1.50e+00'}, {'board': 'OCR'}),
+    ('Gradient of a Graph', 'x of point 1=0.50; y of point 1=12.50; x of point 2=4.50; y of point 2=2.50', {'Gradient': '-2.50e+00', 'Intercept on y': '1.38e+01', 'Meets the x axis at': '5.50e+00'}, {'board': 'Edexcel'}),
+    ('Gradient of a Graph', 'x of point 1=0.50; y of point 1=12.50; x of point 2=4.50; y of point 2=2.50', {'Gradient': '-2.50e+00', 'Intercept on y': '1.38e+01', 'Meets the x axis at': '5.50e+00'}, {'board': 'OCR'}),
+    ('Gradient of a Graph', 'x of point 1=1.00; y of point 1=4.00; x of point 2=3.00; y of point 2=10.00', {'Gradient': '3.00e+00', 'Intercept on y': '1.00e+00', 'Meets the x axis at': '-3.33e-01'}, {'board': 'Edexcel'}),
+    ('Gradient of a Graph', 'x of point 1=1.00; y of point 1=4.00; x of point 2=3.00; y of point 2=10.00', {'Gradient': '3.00e+00', 'Intercept on y': '1.00e+00', 'Meets the x axis at': '-3.33e-01'}, {'board': 'OCR'}),
+    ('Gradient of a Graph', 'Gradient=2.50; Intercept on y=-3.00', {'Meets the x axis at': '1.20e+00'}, {'board': 'Edexcel'}),
+    ('Gradient of a Graph', 'Gradient=2.50; Intercept on y=-3.00', {'Meets the x axis at': '1.20e+00'}, {'board': 'OCR'}),
+    # Gravity: Force, g, V
+    ('Gravity: Force, g, V', 'Its mass=6.42e23; Its radius=3390 km; Height above=400 km; Mass there=1200', {'Field strength g': '2.98e+00 N kg-1', 'Potential V': '-1.13e+07 J kg-1', 'Force on it': '3.58e+03 N', 'Its potential energy': '-1.36e+10 J'}, {'board': 'Edexcel'}),
+    ('Gravity: Force, g, V', 'Its mass=6.42e23; Its radius=3390 km; Height above=400 km; Mass there=1200', {'Field strength g': '2.98e+00 N kg-1', 'Potential V': '-1.13e+07 J kg-1', 'Force on it': '3.58e+03 N', 'Its potential energy': '-1.36e+10 J'}, {'board': 'OCR'}),
+    ('Gravity: Force, g, V', 'Its mass=5.97e24; Its radius=6.37e6; Height above=0', {'Field strength g': '9.81e+00 N kg-1', 'Escape velocity': '1.12e+04 m s-1'}, {'board': 'Edexcel'}),
+    ('Gravity: Force, g, V', 'Its mass=5.97e24; Its radius=6.37e6; Height above=0', {'Field strength g': '9.81e+00 N kg-1', 'Escape velocity': '1.12e+04 m s-1'}, {'board': 'OCR'}),
+    # Photoelectric Effect
+    ('Photoelectric Effect', 'Wavelength of light=250; Work function=2.28', {'Photon energy': '7.96e-19 J', 'Maximum KE': '4.31e-19 J', 'Stopping potential': '2.69e+00 V', 'Maximum speed': '9.73e+05 m s-1'}, {'board': 'Edexcel'}),
+    ('Photoelectric Effect', 'Wavelength of light=250; Work function=2.28', {'Photon energy': '7.96e-19 J', 'Maximum KE': '4.31e-19 J', 'Stopping potential': '2.69e+00 V', 'Maximum speed': '9.73e+05 m s-1'}, {'board': 'OCR'}),
+    ('Photoelectric Effect', 'Wavelength of light=0.180 \xb5m; Work function=6.90e-19 J', {'Photon energy': '1.11e-18 J', 'Maximum KE': '4.15e-19 J', 'Stopping potential': '2.59e+00 V', 'Maximum speed': '9.55e+05 m s-1'}, {'board': 'Edexcel'}),
+    ('Photoelectric Effect', 'Wavelength of light=0.180 \xb5m; Work function=6.90e-19 J', {'Photon energy': '1.11e-18 J', 'Maximum KE': '4.15e-19 J', 'Stopping potential': '2.59e+00 V', 'Maximum speed': '9.55e+05 m s-1'}, {'board': 'OCR'}),
+    ('Photoelectric Effect', 'Frequency of light=1.20e15; Stopping potential=2.65; Work function= eV', {'Work function phi': '2.32e+00 eV', 'Maximum KE': '4.24e-19 J'}, {'board': 'Edexcel'}),
+    ('Photoelectric Effect', 'Frequency of light=1.20e15; Stopping potential=2.65; Work function= eV', {'Work function phi': '2.32e+00 eV', 'Maximum KE': '4.24e-19 J'}, {'board': 'OCR'}),
+    ('Photoelectric Effect', 'Threshold frequency=5.60e14; Work function= eV', {'Work function phi': '2.32e+00 eV'}, {'board': 'Edexcel'}),
+    ('Photoelectric Effect', 'Threshold frequency=5.60e14; Work function= eV', {'Work function phi': '2.32e+00 eV'}, {'board': 'OCR'}),
+    ('Photoelectric Effect', 'Frequency of light=5.00e14; Work function=2.28', {'Photoelectrons': 'none'}, {'board': 'Edexcel'}),
+    # Ultrasound Scan
+    ('Ultrasound Scan', 'Speed of sound=4080; Time there and back=9.80; Frequency=5.00 MHz', {'Depth or thickness': '2.00e-02 m', 'Wavelength': '8.16e-01 mm'}, {'board': 'OCR'}),
+    # X-ray Tube
+    ('X-ray Tube', 'Tube voltage=80.0; Tube current=12.5', {'Greatest photon energy': '1.28e-14 J', 'Shortest wavelength': '1.55e-11 m', 'Power put in': '1.00e+03 W'}, {'board': 'OCR'}),
+    ('X-ray Tube', 'Tube voltage=35.0; Tube current=200.0', {'Greatest photon energy': '5.60e-15 J', 'Shortest wavelength': '3.55e-11 m', 'Power put in': '7.00e+03 W'}, {'board': 'OCR'}),
     # end of the worked-out part
 ]
