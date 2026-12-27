@@ -120,6 +120,10 @@ static void look(late_t const *p, int start)           /* pointers into it, in e
     while(fgets(l, sizeof l, f)) {
         w[0] = 0;
         if(sscanf(l, "%%lx-%%lx %%7s %%*s %%*s %%*s %%299s", &a, &b, r, w) < 3 || r[1] != 'w' || r[0] != 'r' || (w[0] == '[' && strcmp(w, "[heap]")) || strstr(w, ".so")) continue;
+        /* (on a Mac, where Rosetta runs this: its own tables have the addresses of all code that ran, above what an x86-64 program can have, and the
+           stack has no name. On a PC neither line leaves anything out) */
+        extern void *__libc_stack_end;
+        if(a >> 47 || (a <= (unsigned long)__libc_stack_end && (unsigned long)__libc_stack_end < b)) continue;
         if(start && a < 1UL << 32) continue;
         for(unsigned long *q = (unsigned long *)a; (unsigned long)q < b; q++)
             if(*q >= (unsigned long)p->ram && *q < (unsigned long)p->ram + p->len && q != (unsigned long *)&p->ram) {
