@@ -9,9 +9,7 @@ find: find a vector perpendicular to both, find the exact area of triangle ABC
 
 **a × b** is at right angles to both a and b. Its length is |a||b| sin θ.
 $$[[a_1],[a_2],[a_3]]×[[b_1],[b_2],[b_3]]=[[a_2*b_3-a_3*b_2],[a_3*b_1-a_1*b_3],[a_1*b_2-a_2*b_1]]$$
-@ aqa ocr mei
 Given.
-@ all
 
 ## Work it out
 find: how to calculate a cross product by hand

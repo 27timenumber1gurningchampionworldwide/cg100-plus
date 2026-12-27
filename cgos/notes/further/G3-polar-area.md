@@ -5,11 +5,7 @@ find: find the exact area of the region bounded by the curve and the half-lines,
 
 # Polar Area
 
-@ aqa ocr mei
 $$A=1/2*∫r^2*dθ$$ given
-@ edexcel
-$$A=1/2*∫r^2*dθ$$
-@ all
 The limits are the two **angles** (radians) that the region lies between.
 
 ## Worked example

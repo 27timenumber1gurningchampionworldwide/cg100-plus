@@ -30,7 +30,9 @@ text 262 46 "(r − a)·n = 0"
 @ aqa
 Only r = a + sb + tc is given. **Learn r·n = d.**
 @ edexcel
-**Learn (r − a)·n = 0.**
+The other two are given, the Cartesian one as n₁x + n₂y + n₃z + d = 0 with d = −a·n. **Learn r·n = a·n.**
+@ ocr mei
+Only the Cartesian form is given, as n₁x + n₂y + n₃z + d = 0. Mind the sign: that d is −a·n.
 @ all
 
 ## Through three points

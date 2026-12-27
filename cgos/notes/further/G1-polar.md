@@ -40,6 +40,14 @@ Aim for r cos θ, r sin θ and r². Multiplying by r often helps.
 Put r cos θ for x, r sin θ for y. x² + y² = 6y: r² = 6r sin θ, so r = 6 sin θ.
 - tan θ = y/x has two answers. Look which quarter the point is in: (−1, −1) is θ = −3π/4, not π/4.
 
+## One point, many names
+find: negative r, polar coordinates not unique
+
+θ and θ + 2π are the same direction, and the pole is r = 0 with any θ.
+@ aqa
+If r is negative, go |r| the **opposite** way: (−2, π/6) is the point (2, 7π/6).
+@ all
+
 ## Go on
 [Work one out](solve:Further: Polar Curve)
 [Sketches](note:G2)

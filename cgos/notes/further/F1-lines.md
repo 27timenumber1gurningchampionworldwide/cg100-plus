@@ -21,6 +21,8 @@ find: find a vector equation of the line through the points, write the line in t
 
 @ aqa
 The Cartesian form and (r − a) × b = 0 are given.
+@ edexcel ocr mei
+The Cartesian form is given.
 @ all
 
 ## Change form

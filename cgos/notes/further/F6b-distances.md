@@ -14,6 +14,8 @@ The shortest distance is always at **right angles**.
 
 @ aqa
 None is given: learn them, or work from a diagram as below.
+@ edexcel
+The point-to-plane distance is given. Learn the other two.
 @ ocr mei
 The skew-line and the point-to-plane distances are given; point to line only in 2D.
 @ all
