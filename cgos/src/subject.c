@@ -20,11 +20,11 @@ extern bopti_image_t img_sys_status;
 
 static bool maths_there(void) { return PART_THERE(solve); }
 static bool further_there(void) { return PART_THERE(solve) && PART_THERE(furth); }
-static bool bio_there(void) { return PART_THERE(bio); }
-static bool chem_there(void) { return PART_THERE(chem); }
-static bool phys_there(void) { return PART_THERE(phys); }
+static bool bio_there(void) { return PART_THERE(bio) && PART_THERE(sci); }
+static bool chem_there(void) { return PART_THERE(chem) && PART_THERE(sci); }
+static bool phys_there(void) { return PART_THERE(phys) && PART_THERE(sci); }
 static bool cs_is_there(void) { return PART_THERE(cs); }
-static bool gcse_there(void) { return PART_THERE(gcse) && PART_THERE(cas); }
+static bool gcse_there(void) { return PART_THERE(gcse) && PART_THERE(cas) && PART_THERE(sci); }
 static bool maths_run(void) { return xq_solve_from(XS_STAT, catalog_behind); }
 static bool further_run(void) { return xq_solve_from(XS_FZ, catalog_behind); }
 static bool bio_run(void) { return sci_run(&sci_bio); }
