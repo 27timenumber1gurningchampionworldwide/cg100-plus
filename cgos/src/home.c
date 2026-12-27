@@ -105,7 +105,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 }
 /* V200KINFIX: + on, Link (usblink.c) after them: no badge, as every key has its app */
 #define LINK_CELL (-2)
-/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS on HOME, Off by default) */
+/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS (Experimental), Off by default) */
 #define CAS_CELL (-3)
 static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 static int cell_item(int c)

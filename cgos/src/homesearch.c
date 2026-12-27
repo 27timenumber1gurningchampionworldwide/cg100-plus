@@ -88,7 +88,6 @@ hs_row_t const hs_rows[] = {
 
     /* Calculate > TOOLS forms the topic rows do not open */
     { "R Form  Calculate TOOLS", "rsin rcos harmonic express", HS_CALCF, 0, 2, -1 },
-    { "Identity Check  Show That", "identities", HS_CALCF, 0, 2, 1 },
     { "Open Help  System > CG100+", "manual", HS_HELP, 0, 0, 0 },        /* (V200ONB: only while CG100+ Help is on: hs_gone) */
 
     /* V110FIN: Financial's calculations (GCSE's compound interest and depreciation too), after every other row */

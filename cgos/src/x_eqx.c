@@ -32,6 +32,7 @@
 #include "board.h"
 #include "subject.h"
 #include "x_eqx.h"
+#include "chk.h"
 #include "x_solve.h"
 #include "showme.h"
 #include "vars.h"
@@ -367,9 +368,14 @@ static form_t const forms[X_COUNT] = {
     [X_SHOW] = { "Show That", "Show That", 2, (field_t const[]){
         { "Start:", F_EXPR, D_NONE, 0, "Start: what to begin with,\ne.g. sin 2x/(1+cos 2x), or an\ninequality to prove", NULL },
         { "Target:", F_EXPR, D_NONE, 1, "Target: what to show it\nequals, e.g. tan x (for an\ninequality: x>0, or empty)", NULL } } },
-    [X_VERIFY] = { "Identity Check", "Identity Check", 2, (field_t const[]){
-        { "Left side:", F_EXPR, D_NONE, 0, "Left side, Right side: is one\nequal to the other for every x?", NULL },
-        { "Right side:", F_EXPR, D_NONE, 0, "e.g. sin" SQ "x+cos" SQ "x and 1", NULL } } },
+    /* V210CHECK: chk.h (it was Identity Check: two expressions are one of the things it compares) */
+    [X_VERIFY] = { "Check My Working", "Check My Working", 6, (field_t const[]){
+        { "Line 1:", F_EQ, D_NONE, 0, "Line 1: a line you know is\nright, e.g. x" SQ "=5x or (x+3)" SQ, NULL },
+        { "Line 2:", F_EQ, D_NONE, 0, "Line 2: what you wrote next.\nTwo answers: x=0,x=5", NULL },
+        { "Line 2 is:", F_CHOICE, D_NONE, 0, "Line 2 is: the next line, or\nline 1 differentiated or\nintegrated", "The next line|The derivative|The integral" },
+        { "Range in the question", F_HEAD, D_NONE, 0, NULL, NULL },
+        { "From=", F_NUM, D_NONE, 1, "From, To: the question's\nrange, e.g. 0 to 360", NULL },
+        { "To=", F_NUM, D_NONE, 1, NULL, NULL } } },
     [X_CIS] = { "Geometric", "Complex Series", 3, (field_t const[]){
         { "Term=", F_EXPR, D_NONE, 0, "Term: the k-th term of C or S,\nin K and x: a number to the\npower K times cos Kx or sin Kx", NULL },
         { "From k=", F_NUM, D_FROM, 0, "From k: the first k (empty: 0)", NULL },
@@ -2697,6 +2703,19 @@ static void draw_setup_with(expr_t const *edit, cursor_t const *cur)
 
 static void draw_setup(void) { draw_setup_with(NULL, NULL); }
 
+static form_t checkform;                    /* V210CHECK: From and To are rows of it only for an equation with sin, cos ... in it */
+static void check_rows(void)
+{
+    char t[200];
+    bool eq = false, trig = false;
+    for(int i = 0; i < 2; i++) if(fv[i]) {
+        m2_to_ascii(fv[i], t, sizeof t);
+        eq |= strpbrk(t, "=<>") != NULL;
+        trig |= strstr(t, "sin(") || strstr(t, "cos(") || strstr(t, "tan(") || strstr(t, "sec(") || strstr(t, "cot(");
+    }
+    checkform = forms[X_VERIFY];
+    if(!(eq && trig) || ch[X_VERIFY][2]) checkform.nf = 3;
+}
 /* HOMES2: a row the lit bar can stop on (headings and f(x) are not fields) */
 /* V200AQAMATHS: a row the choice above it makes idle ("(not used)", g(x) with Newton-Raphson, Line y= with the x-axis):
    EXE, UP and DOWN go past it while it is empty */
@@ -4321,6 +4340,33 @@ static void dt_rows(cx el)
     add_row("=", c_arg(el, 1));
 }
 
+/* V210CHECK: the verdict as the headline, what shows it below. false: the two sides are one for some values of the letters
+   (GCSE: x²+8x+10=(x+a)²+b), which run_cmd's verify( finds */
+static bool check_work(void)
+{
+    chk_t r;
+    bool const range = form->nf > 3;
+    chk_exprs(fv[0], fv[1], ch[X_VERIFY][2], range ? fv[4] : NULL, range ? fv[5] : NULL, &r);
+    if(r.verdict == CK_NOT && !ch[X_VERIFY][2] && !strpbrk(a[0], "=<>") && !strpbrk(a[1], "=<>")) {
+        bool more = false;
+        for(char const *p = a[1]; *p; p++) if(*p >= 'A' && *p <= 'Z' && !strchr(a[0], *p)) more = true;
+        for(char const *p = a[0]; *p && !more; p++) if(*p >= 'A' && *p <= 'Z' && !strchr(a[1], *p)) more = true;
+        char cmd[2 * sizeof a[0] + 16];
+        expr_t *out = more ? m2_new(NULL, 0, false) : NULL;
+        int code = EV_SYNTAX;
+        snprintf(cmd, sizeof cmd, "verify(%s,%s)", a[0], a[1]);
+        bool const found = out && cas_line(cmd, out, &code) && code == EV_OK && cas_last && c_type(cas_last) == C_LIST;
+        m2_free(out);
+        if(found) return false;
+    }
+    add_text("", false);
+    cursor_t c = { m2_new(NULL, 0, false), 0 };
+    if(c.e) m2_insert_string(&c, TR(chk_head(&r)));
+    rows[0].x = c.e;
+    res_head = 1;
+    for(int i = 0; i < r.n; i++) add_wrapped(r.t[i], false);
+    return true;
+}
 static bool run_cmd(char const *cmd)
 {
 
@@ -4328,6 +4374,7 @@ static bool run_cmd(char const *cmd)
     res_first = 0;
     res_dec = any_dec = false;
     res_unit = "";
+    if(which == X_VERIFY && check_work()) return true;
     char const *letter = strstr(a[0], "theta") ? "theta" : "x";
     expr_t *out = m2_new(NULL, 0, false);
     if(!out) return false;
@@ -4500,11 +4547,6 @@ static bool run_cmd(char const *cmd)
                     st->d = NULL;
                 }
             }
-        }
-        if(which == X_VERIFY && nrows == 1 && !cas_work_n() && rows[0].x) {
-            char t[24];
-            linear(rows[0].x, t, sizeof t);
-            if(!strcmp(t, "Identity")) add_text("The two sides agree for every x", true);
         }
         if(!nrows && nrows < MAXR) {
             row_t *r = &rows[nrows++];
@@ -5838,14 +5880,16 @@ static bool result_screen(void)
 }
 
 static expr_t const *fill_first;        /* V210FIND: what the first field of a question starts with: the cursor is on the second */
+static int check_at;                    /* V210CHECK: the row Check My Working opens on, its lines filled in */
 static void enter_form(int w)
 {
     which = w;
     if(w == X_AREA) area_rows();
     if(w == X_SIMULT) simult_rows();
-    form = w == X_SOLVE ? sform(solve_t) : w == X_AREA ? &aform : w == X_SIMULT ? &siform : w == X_DE1F ? &fform : w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE ? &tform : &forms[w];
+    form = w == X_SOLVE ? sform(solve_t) : w == X_AREA ? &aform : w == X_SIMULT ? &siform : w == X_VERIFY ? &checkform : w == X_DE1F ? &fform : w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE ? &tform : &forms[w];
     more_at = w == X_SOLVE && more_of(solve_t) >= 0 && form->nf > sforms[solve_t].nf ? sforms[solve_t].nf : -1;
     fv = fx[w];
+    if(w == X_VERIFY) check_rows();
     shared_load();                          /* UX8 */
     int fam = family(w);
     if(fam >= 0) { m2_free(fv[0]); fv[0] = shared_fx[fam] ? m2_copy(shared_fx[fam], NULL, 0) : NULL; }
@@ -5855,6 +5899,7 @@ static void enter_form(int w)
     while(!selectable(line)) line++;
     if(w == X_DTABLE) line = tcol = t_top = 0;
     if(w == X_SOLVE && fill_first) line = 1;
+    if(w == X_VERIFY && check_at) { line = check_at == 1 ? 1 : form->nf > 3 ? 4 : 3; check_at = 0; }
 }
 
 /* HOMES3: F_CHOICE: its options in a list */
@@ -5996,6 +6041,7 @@ static bool run_form1(int w)
         }
         if(undo_due) { undo_due = false; undo_grid_done(&f_undo); }
         rows_lit = true;
+        if(which == X_VERIFY) check_rows();
         draw_setup();
         dupdate();
         int k = hs_key();           /* V110SEARCH: the search row's facts first (homesearch.c) */
@@ -6219,6 +6265,22 @@ bool xq_trig_with(expr_t const *e)      /* V210FIND: from Calculate's TOOLS: thi
     return home;
 }
 
+/* V210CHECK: Check My Working with lines from Calculate in it (NULL: none, what was typed there last stays) */
+bool xq_check(expr_t const *l1, expr_t const *l2)
+{
+    LATE(solve);
+    if(l1) {
+        for(int i = 0; i < 6; i++) { m2_free(fx[X_VERIFY][i]); fx[X_VERIFY][i] = NULL; ch[X_VERIFY][i] = 0; }
+        fx[X_VERIFY][0] = m2_copy(l1, NULL, 0);
+        if(l2) fx[X_VERIFY][1] = m2_copy(l2, NULL, 0);
+        check_at = l2 ? 2 : 1;
+    }
+    pasted = NULL;
+    bool const home = run_form(X_VERIFY);
+    pasted = NULL;
+    return home;
+}
+
 /* V1SOLVE: Solve a Question. Its type picked by the question's words (catalog_solve_pick), then its setup;
    BACK from the setup goes back to the types. A new type starts with its fields empty. True: HOME */
 #ifdef M2_HOST
@@ -6354,16 +6416,15 @@ bool xq_calc(int tool, expr_t **paste, void (*behind)(void))
     /* NOV1FIX2: no One Term: Binomial's Term in x^k does it */
     static popitem_t const ex[4] = { { "Binomial", NULL, 0 }, { "Maclaurin", NULL, 0 },
         { "Small Angles", NULL, 0 }, { "From Known Results", NULL, 0 } };
-    static popitem_t const sh[2] = { { "Show That", NULL, 0 }, { "Identity Check", NULL, 0 } };
     *paste = NULL;
     int w = X_RFORM;
-    if(tool != 2) {
-        popitem_t const *it = tool == 0 ? im : tool == 1 ? ex : sh;
-        int r = popup_list(tool == 0 ? "Integration Methods" : tool == 1 ? "Expansions" : "Show That", it,
-                           tool == 0 ? 5 : tool == 1 ? 4 : 2, last[tool], behind);
+    if(tool > 2) w = X_SHOW;                /* (V210CHECK: its list had Identity Check too, now Check My Working in TOOLS itself) */
+    else if(tool != 2) {
+        popitem_t const *it = tool == 0 ? im : ex;
+        int r = popup_list(tool == 0 ? "Integration Methods" : "Expansions", it, tool == 0 ? 5 : 4, last[tool], behind);
         if(r < 0) return false;
         last[tool] = r;
-        w = (tool == 0 ? X_ISUB : tool == 1 ? X_BINOM : X_SHOW) + r + (tool == 1 && r > 0);    /* (One Term's place) */
+        w = (tool == 0 ? X_ISUB : X_BINOM) + r + (tool == 1 && r > 0);    /* (One Term's place) */
     }
     pasted = NULL;
     bool home = run_form(w);

@@ -76,6 +76,8 @@ b2e61737a3913a31 | aqa X_MACL q0
 b2e61737a3913a31 | edx X_MACL q0
 e1aa87793fad63c1 | aqa X_KNOWN q0
 e1aa87793fad63c1 | edx X_KNOWN q0
+f59829d4ee8cfb1b | aqa X_VERIFY q0
+f59829d4ee8cfb1b | edx X_VERIFY q0
 4dbb4249300bbfda | aqa X_RFORM q0
 4dbb4249300bbfda | edx X_RFORM q0
 42bb2350cd1e737d | aqa X_CIS q0

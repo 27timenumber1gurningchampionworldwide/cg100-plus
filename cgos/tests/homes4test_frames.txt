@@ -1,5 +1,5 @@
-calculate tools 1d10913a971798e1
-calculate tools, down 3f0505edc6b0cfd0
+calculate tools 2915691764782f68
+calculate tools, down d6e315adbe7b143c
 integration methods popup d9e4ca15187b2a49
 by substitution setup 5399d3f388de9766
 by substitution descriptions 728e2661a39c0895
@@ -59,18 +59,18 @@ r form R sin(x+a), FORMAT c4222d4ccac108f1
 r form R sin(x+a), FORMAT, down 10b185a4df5bdc37
 r form R cos(x-a) 7aec4e319e7013a5
 r form working c61acd4a9c9bd8d7
-show that popup 0c0e2777b5ed8bf2
 show that setup aec24f2e20a6dfb3
 show that descriptions 59810a2ab962e6ae
 show that shown 33f65ad6be29662f
 show that shown, down 0fc5104b6ed6a52a
 show that not equal 3bd71d596214edbe
-identity check setup 23fc902087da4696
-identity check identity fbb6cb819fabc985
-identity check working 4e500203d5b4947f
+check my working setup 0de0da5b1379eccc
+check my working, an identity 10b79cd610d8f100
+check my working, a lost root 8ae5c5d8001d243d
+check my working, a sign 4f5d0ad7b1d6339e
 ok pastes the expansion 4f17a335fcd854b7
 ok pastes the decimal 8de235f8c8dc0aa1
-a+bi tools 7f88d5ec369cd217
+a+bi tools 52790d452f8135d1
 complex series popup f8a6cec3e553339a
 complex series setup e1bce36d1700ee1d
 complex series descriptions 4e9bbc8b7b70af5c

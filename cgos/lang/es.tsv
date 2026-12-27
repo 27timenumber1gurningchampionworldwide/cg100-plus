@@ -479,6 +479,8 @@
 %s and %s: not opposite	%s y %s: no son opuestos
 %s and %s: ranks %s and %s, D=%s, D²=%s	%s y %s: rangos %s y %s, D=%s, D²=%s
 %s and its length	%s y su módulo
+%s are added: they fit only line 2	%s se añaden: solo cumplen la línea 2
+%s are lost: they fit only line 1	%s se pierden: solo cumplen la línea 1
 %s as a % of the total	%s como % del total
 %s association	asociación %s
 %s at %s towards %s	%s en %s hacia %s
@@ -512,6 +514,9 @@
 %s does not fit	%s no cabe
 %s does not fit in %d bits	%s no cabe en %d bits
 %s does not live. Left: %s	%s no vive. Quedan: %s
+%s doesn't fit equation %d of line 1	%s no cumple la ecuación %d de la línea 1
+%s doesn't fit line 1	%s no cumple la línea 1
+%s don't fit line 1	%s no cumplen la línea 1
 %s evidence at the %s% level to suggest 	Evidencia %s al nivel del %s% para afirmar 
 %s exactly	%s exactamente
 %s factor, %s to %s: %s	Factor, %s, %s a %s: %s
@@ -520,6 +525,9 @@
 %s failures, then a success: %s^%s×%s	%s fallos, luego un éxito: %s^%s×%s
 %s first at %s=%s	%s primero en %s=%s
 %s first, then put it into %s: %s	%s primero, luego póngalo en %s: %s
+%s fits line 1 too	%s también cumple la línea 1
+%s fits only line 1	%s solo cumple la línea 1
+%s fits only line 2	%s solo cumple la línea 2
 %s flow = %s	Flujo: %s = %s
 %s flow: %s %s %s = %s	Flujo %s: %s %s %s = %s
 %s for %s, so 1 of area is %s÷%s=%s	%s para %s, así que 1 de área es %s÷%s=%s
@@ -559,6 +567,7 @@
 %s is a diameter of circle ABC	%s es un diámetro de la circunferencia ABC
 %s is a whole number	%s es un entero
 %s is a whole number, so it is a square number	%s es un entero, así que es un cuadrado perfecto
+%s is added: it fits only line 2	%s se añade: solo cumple la línea 2
 %s is at least -1: a - %s = %s, a = %s	%s es como mínimo -1: a - %s = %s, a = %s
 %s is at most 1: a + %s = %s, a = %s	%s es como máximo 1: a + %s = %s, a = %s
 %s is below %s: nothing to pay	%s es menos que %s: nada que pagar
@@ -571,6 +580,7 @@
 %s is left out: it is furthest from the others	%s se deja fuera: es la más alejada de las demás
 %s is left: no value of %s works	Queda %s: ningún valor de %s sirve
 %s is less than\n%s	%s es menor que\n%s
+%s is lost: it fits only line 1	%s se pierde: solo cumple la línea 1
 %s is more than 0	%s es mayor que 0
 %s is neutral: 0	%s es neutro: 0
 %s is not %s, so the statement is false	%s no es %s, así que la afirmación es falsa
@@ -2445,7 +2455,9 @@ A shorter name, please	Un nombre más corto, por favor
 A shows	A visible
 A side with the angle facing it, and one more	Un lado con el ángulo opuesto, y uno más
 A side would be 0 or less	Un lado sería 0 o menos
+A sign: %s should be %s	Un signo: %s debería ser %s
 A sign: the sample's mean and variance are close	Una señal: la media y la varianza de la muestra son parecidas
+A sign: with the other sign for all of it, it follows	Un signo: con el otro signo en todo, es correcto
 A signal to the processor that something needs its attention now, so the program that is running is suspended	Una señal al procesador de que algo necesita su atención ya, así que se suspende el programa en marcha
 A simple graph with these degrees (there may be others, connected or not)	Un grafo simple con estos grados (puede haber otros, conexos o no)
 A simple planar graph has e ≤ 3v - 6 = %d, this has %d	Un grafo plano simple tiene e ≤ 3v - 6 = %d, este tiene %d
@@ -3153,6 +3165,7 @@ An identity when	Es una identidad cuando
 An increase	Un aumento
 An independent random sample from each group	Una muestra aleatoria independiente de cada grupo
 An inside width: type the subtraction, eg 4.0-2.2	Un ancho interior: escriba la resta, p. ej. 4.0-2.2
+An integral without limits can't stand in this line	Una integral sin límites no puede estar en esta línea
 An invariant line through O: lengths on it are multiplied by ⑥0	Una recta invariante por O: sus longitudes se multiplican por ⑥0
 An ion held still: QE=mg, so E=g/(specific charge). + charge: the field is up; - charge: down	Un ion quieto: QE=mg, así que E=g/(carga específica). Carga +: campo hacia arriba; carga -: hacia abajo
 An item is empty	Un elemento está vacío
@@ -3585,6 +3598,10 @@ Asymptote y = ⑥0	Asíntota y = ⑥0
 Asymptote: y=x×	Asíntota: y=x×
 Asymptotes y = \xe5\xbe⑥0	Asíntotas y = \xe5\xbe⑥0
 At	En
+At %s line 1 gives %s	En %s la línea 1 da %s
+At %s line 1 is %s	En %s la línea 1 vale %s
+At %s only line 1 has one	En %s solo la línea 1 lo tiene
+At %s the derivative of line 1 is %s	En %s la derivada de la línea 1 es %s
 At %s% a year for %s year%s	Al %1% anual, años: %2
 At (⑥0, ⑥1): the tangent is upright	En (⑥0, ⑥1): la tangente es vertical
 At (⑥0, ⑥1, ⑥2): grad g = (⑥3, ⑥4, ⑥5)	En (⑥0, ⑥1, ⑥2): grad g = (⑥3, ⑥4, ⑥5)
@@ -4132,10 +4149,13 @@ Both first terms, or neither	Ambos primeros términos, o ninguno
 Both forms and E of each half-cell	Las dos formas y E de cada semipila
 Both forms have the same value for every x. This one is easier to work with	Las dos formas valen lo mismo para todo x. Con esta es más fácil trabajar
 Both go through %s, so %s, %s and %s are on a straight line	Ambos pasan por %s, así que %s, %s y %s están alineados
+Both have the same derivative	Las dos tienen la misma derivada
 Both have the same radius	Ambos tienen el mismo radio
 Both have the same sign: this shows nothing	Ambos tienen el mismo signo: esto no demuestra nada
 Both in the same unit first: 2 m : 40 cm is 200 : 40	Primero ambos en la misma unidad: 2 m : 40 cm es 200 : 40
 Both limits, or neither	Ambos límites, o ninguno
+Both lines are always true	Las dos líneas siempre son ciertas
+Both lines are the same number	Las dos líneas son el mismo número
 Both make a length 0 or negative	Ambos hacen una longitud 0 o negativa
 Both may depend on something else, such as ___, or it may be chance	Ambos pueden depender de otra cosa, como ___, o puede ser el azar
 Both numbers of the ratio	Los dos números de la razón
@@ -4153,6 +4173,7 @@ Both sides are multiplied by the bottom, which is not 0. So they stay equal	Los 
 Both sides are multiplied by the whole bottom. In each part its own bracket cancels	Los dos lados se multiplican por todo el denominador. En cada parte se simplifica su paréntesis
 Both sides are the same: true for every %s	Ambos lados son iguales: cierto para todo %s
 Both sides: %s	Ambos lados: %s
+Both signs are needed: \xe5\xbe	Hacen falta los dos signos: \xe5\xbe
 Both start values, or neither	Ambos valores iniciales, o ninguno
 Both strings are taut when S > 0	Ambas cuerdas están tensas cuando S > 0
 Both together: %s=%s	Los dos juntos: %s=%s
@@ -4229,6 +4250,7 @@ But a square is never negative: ⑥0 ≥ 0. This is a contradiction	Pero un cuad
 But it comes down to y=0 each time (the ground): with +d, d>0, the least is d, so it stays above it	Pero baja a y=0 cada vez (el suelo): con +d, d>0, el mínimo es d, así que queda por encima
 But it is between ⑥0 and ⑥1, so the centre of mass cannot be there	Pero está entre ⑥0 y ⑥1, así que el centro de masas no puede estar ahí
 But it is not proved: %s other values are in the interval too%s.	Pero no está demostrado: %s otros valores también están en el intervalo%s.
+But line 2 is always true: it no longer says which value	Pero la línea 2 siempre es cierta: ya no dice qué valor
 But m₁ goes down	Pero m₁ baja
 But m₁ goes up	Pero m₁ sube
 But not where you would divide by 0	Pero no donde se dividiría entre 0
@@ -4416,6 +4438,7 @@ Can't solve this one	No se puede resolver esta
 Can't solve this one exactly	No se puede resolver exactamente
 Can't solve this:\nmore than one unknown	No se puede resolver:\nmás de una incógnita
 Can't solve: %s of %s	Sin resolver: %s de %s
+Can't tell	No se sabe
 Can't tell a maximum from a minimum here	Aquí no se distingue el máximo del mínimo
 Can't tell where f goes at an\nend: give From, To	No se sabe adónde va f en un\nextremo: dé Desde, Hasta
 Can't use this here	No se puede usar aquí
@@ -4580,6 +4603,9 @@ Check	Compruebe
 Check % of B	Compruebe % de B
 Check %s to %d d.p.: F(%s) = %s, F(%s) = %s	Compruebe %s a %d d.p.: F(%s) = %s, F(%s) = %s
 Check E	Compruebe E
+Check Many Lines  My Files	Comprobar varias líneas  My Files
+Check My Working	Comprobar pasos
+Check My Working  TOOLS	Comprobar pasos  TOOLS
 Check Not a gas	Compruebe No es gas
 Check P(X<x₁), P(X<x₂)	Compruebe P(X<x₁), P(X<x₂)
 Check Sum Sₙ	Compruebe Suma Sₙ
@@ -4796,6 +4822,7 @@ Clockwise from north: %s°	Desde el norte, sentido horario: %s°
 Clockwise: %s N m, anticlockwise: %s N m	Horario: %s N m, antihorario: %s N m
 Close	Cerrar
 Close, so a good (reliable) model	Cerca, así que es un buen modelo (fiable)
+Close: is a number in it rounded?	Cerca: ¿hay un número redondeado?
 Closed, associative, an identity, an inverse for each: a group	Cerrado, asociativo, con identidad e inverso para cada uno: un grupo
 Closer to Q than to P\tQ's side of it	Más cerca de Q que de P\tlado de Q
 Closest Approach	Distancia mínima
@@ -5727,8 +5754,10 @@ Divide: r=⑥0	Dividir: r=⑥0
 Divide: tan θ = ⑥0	Divida: tan θ = ⑥0
 Divide: ω² = ⑥0	Divida: ω² = ⑥0
 Divided by	Dividido entre
+Divided by %s, but %s can be 0	Dividido por %s, pero %s puede ser 0
 Divided by 0	Dividido entre 0
 Divided by n	Dividido por n
+Divided by something that can be 0	Dividido por algo que puede ser 0
 Divides by 2^%d, rounding down: %s ÷ %s = %s	Divide entre 2^%d, redondeando hacia abajo: %s ÷ %s = %s
 Dividing both sides by the same number (not 0) keeps them equal. It undoes the multiplying	Dividir los dos lados entre el mismo número (no 0) los deja iguales. Deshace la multiplicación
 Dividing by a fraction: turn it upside down and multiply	Dividir entre una fracción: inviértala y multiplique
@@ -5763,6 +5792,7 @@ Does the %s meet the curve again?	¿La %s vuelve a cortar la curva?
 Does the model work for every x?	¿Funciona el modelo para todo x?
 Does x reach 0?	¿Llega x a 0?
 Does y reach 0?	¿Llega y a 0?
+Doesn't follow	Incorrecto
 Doing one after another is associative	Hacer una tras otra es asociativo
 Domain	Dominio
 Domain and Range	Dominio y recorrido
@@ -6354,8 +6384,10 @@ Every term × the small bottom	Cada término × el denominador pequeño
 Every time it is %s	Todas las veces es %s
 Every two are adjacent: the complete graph K%d	Todos son adyacentes entre sí: el grafo completo K%d
 Every type 1a supernova: M=-19.3 at its brightest	Toda supernova tipo 1a: M=-19.3 en su máximo
+Every value fits both, if %s isn't 0	Todo valor cumple las dos, si %s no es 0
 Every value is between %s and %s: no outliers.	Todos los valores están entre %s y %s: sin atípicos.
 Every value that both sides have an answer for	Todo valor donde existen ambos miembros
+Every value that fits line 1 fits line 2	Todo valor que cumple la línea 1 cumple la línea 2
 Every value works	Todo valor sirve
 Every way of making the	Todas las formas de obtener el
 Every x has to be written with U before integrating, and dx too	Cada x debe escribirse con U antes de integrar, y dx también
@@ -7198,6 +7230,7 @@ Focus: x	Foco: x
 Folders go three deep	Tres niveles de carpetas
 Follow the arrows of the diagram: each % in turn	Siga las flechas del diagrama: cada % a su turno
 Follow three points through both mirrors	Siga tres puntos por ambas reflexiones
+Follows	Correcto
 Foot	Pie
 Foot of the perpendicular	Pie de la perpendicular
 For	Para
@@ -7454,6 +7487,7 @@ From equation 1	De la ecuación 1
 From equation 2	De la ecuación 2
 From every start, and with every place deleted	Desde cada inicio, y borrando cada lugar
 From first principles	Por la definición
+From has to be smaller than To	Desde tiene que ser menor que Hasta
 From is above to	Desde es mayor que Hasta
 From is less than To	Desde es menor que Hasta
 From it to G: (⑥0, ⑥1, ⑥2), length ⑥3	De ahí a G: (⑥0, ⑥1, ⑥2), longitud ⑥3
@@ -7522,6 +7556,7 @@ From, To: the limits	Desde, Hasta: los límites
 From, To: the limits (To\nempty: infinity)	Desde, Hasta: los límites (Hasta\nvacío: infinito)
 From, To: the limits for\nIntegrate (empty: +c)	Desde, Hasta: los límites para\nIntegrar (vacío: +c)
 From, To: the limits, in x\n(both empty: no limits, +c)	Desde, Hasta: los límites, en x\n(ambos vacíos: sin límites, +c)
+From, To: the question's\nrange, e.g. 0 to 360	Desde, Hasta: el intervalo del\nenunciado, p. ej. 0 a 360
 From, To: the range the\nquestion gives	Desde, Hasta: el intervalo\nque da la pregunta
 From, To: the values of x\n(empty: all real x that way)	Desde, Hasta: los valores de x\n(vacío: todo x real por ese lado)
 From, To: the x values at the\nends (empty: where they meet)	Desde, Hasta: los x de los extremos\n(vacío: donde se cortan)
@@ -7788,6 +7823,7 @@ Give one more, or Independent: Yes	Dé una más, o Independientes: Sí
 Give the angle in Letter= for the sums	Dé el ángulo en Letra= para las sumas
 Give the blocks or the ball their real size, not a particle	Dé a los bloques o a la bola su tamaño real, no una partícula
 Give the ones that go against the claim	Dé los que van en contra de la afirmación
+Give the question's range: From, To	Dé el intervalo del enunciado: Desde, Hasta
 Give the rope (string) a mass, or let it stretch	Dé masa a la cuerda, o deje que se estire
 Give the rope a mass, or let the pulley have friction, or give the blocks their size, or use a more accurate g	Dé masa a la cuerda, o rozamiento a la polea, o tamaño a los bloques, o use un g más preciso
 Given	Dado
@@ -8932,6 +8968,8 @@ It fails here	Aquí falla
 It fails here: f'(x)=0	Aquí falla: f'(x)=0
 It falls for longer than that:\ncheck the values	Cae durante más tiempo:\ncompruebe los valores
 It falls off the circle before the top	Se cae del círculo antes de lo alto
+It fits line 1, but there may be more solutions	Cumple la línea 1, pero puede haber más soluciones
+It fits, and it is the only solution	La cumple, y es la única solución
 It gets there	Llega ahí
 It gives an estimate: another run gives other values	Da una estimación: otra simulación da otros valores
 It gives the angle of the triangle, the way back and its bearing	Da el ángulo del triángulo, la vuelta y su rumbo
@@ -9058,6 +9096,7 @@ It is so at every time	Es así en todo momento
 It is symmetrical about the y-axis, so \xc2 = 0	Es simétrica respecto al eje y, así que \xc2 = 0
 It is symmetrical, with most values near the mean	Es simétrica, con la mayoría de valores cerca de la media
 It is the angle that faces the chord	Es el ángulo frente a la cuerda
+It is the derivative for every %s	Es la derivada para todo %s
 It is the independent (control) variable: put it on the horizontal axis. The one measured is a random variable, the dependent one	Es la variable independiente (de control): póngala en el eje horizontal. La que se mide es una variable aleatoria, la dependiente
 It is the longest side, facing the right angle	Es el lado más largo, frente al ángulo recto
 It is there at t=%s s	Está ahí en t=%s s
@@ -9783,22 +9822,42 @@ Line %d of	Línea %d de
 Line %d:	Línea %d:
 Line 1	Recta 1
 Line 1 and Line 2 are the same line	Recta 1 y Recta 2 son la misma
+Line 1 can't be read here	La línea 1 no se puede leer aquí
+Line 1 gives %s	La línea 1 da %s
 Line 1 gradient	Pendiente recta 1
+Line 1 has %s	La línea 1 tiene %s
+Line 1 has a sign like = in it, line 2 is an expression	La línea 1 tiene un signo como =, la línea 2 es una expresión
+Line 1 has no real solution to compare	La línea 1 no tiene solución real que comparar
+Line 1 has no solution	La línea 1 no tiene solución
+Line 1 is always true, line 2 isn't	La línea 1 siempre es cierta, la línea 2 no
+Line 1 is an expression, line 2 has a sign like = in it	La línea 1 es una expresión, la línea 2 tiene un signo como =
+Line 1 is an integral already: choose The next line	La línea 1 ya es una integral: elija Siguiente
 Line 1 is r=a+λb:\na: a point on it	Recta 1: r=a+λb:\na: un punto de ella
 Line 1 meets the x-axis at	La recta 1 corta el eje x en
 Line 1 meets the y-axis at	La recta 1 corta el eje y en
+Line 1: a function, or y= and one	Línea 1: una función, o y= y una función
+Line 1: a line you know is\nright, e.g. x²=5x or (x+3)²	Línea 1: una línea que sabe\ncorrecta, p. ej. x²=5x\no (x+3)²
 Line 1: direction b	Recta 1: dirección b
 Line 1: point a	Recta 1: punto a
 Line 1: typed as printed,\ne.g. 5x+3y=15 (y: ALPHA -)	Recta 1: como está impresa,\np. ej. 5x+3y=15 (y: ALPHA -)
 Line 2	Recta 2
+Line 2 can't be read here	La línea 2 no se puede leer aquí
+Line 2 differentiated is line 1	La derivada de la línea 2 es la línea 1
 Line 2 gradient	Pendiente recta 2
+Line 2 has no real solution	La línea 2 no tiene solución real
+Line 2 has no value there	La línea 2 no tiene valor ahí
+Line 2 has no value where line 1 has one	La línea 2 no tiene valor donde la línea 1 sí
+Line 2 is	La 2 es
 Line 2 is r=c+μd:\nc: a point on it	Recta 2: r=c+μd:\nc: un punto de ella
+Line 2 is: the next line, or\nline 1 differentiated or\nintegrated	La línea 2 es: la siguiente,\no la línea 1 derivada o\nintegrada
 Line 2 meets the x-axis at	La recta 2 corta el eje x en
 Line 2 meets the y-axis at	La recta 2 corta el eje y en
 Line 2 y	Recta 2 y
+Line 2: a function, or y= and one	Línea 2: una función, o y= y una función
 Line 2: a second line\n(empty: none)	Recta 2: una segunda recta\n(vacío: ninguna)
 Line 2: direction d	Recta 2: dirección d
 Line 2: point c	Recta 2: punto c
+Line 2: what you wrote next.\nTwo answers: x=0,x=5	Línea 2: lo que escribió\ndespués. Dos respuestas:\nx=0,x=5
 Line 2: when two lines and the\ncurve bound the region	Recta 2: cuando dos rectas y la\ncurva limitan la región
 Line AB	Recta AB
 Line AB (through A)	Recta AB (por A)
@@ -10801,6 +10860,7 @@ Neither can be 0	Ninguna puede ser 0
 Neither increasing nor decreasing	Ni creciente ni decreciente
 Neither is a subset of the other	Ninguno es subconjunto del otro
 Neither is in excess: neutral, [H⁺]=③Kw②=%s	Ninguno está en exceso: neutro, [H⁺]=③Kw②=%s
+Neither line has a real solution	Ninguna línea tiene solución real
 Neither player gains by changing alone	Ningún jugador gana cambiando solo
 Neither takes over when	Ninguna se impone cuando
 Nerves and Responses	Nervios y respuestas
@@ -10912,6 +10972,7 @@ Next two terms	Dos términos siguientes
 Next value	Valor siguiente
 Next: E(X) given, or Letters are	Siguiente: E(X) dado, o Letras son
 No %s fits:	Ningún %s encaja:
+No +c: an integral without limits needs one	Falta +c: una integral sin límites lo necesita
 No = sign: choose what to prove below	Sin signo =: elija abajo qué demostrar
 No Graph	Sin gráfico
 No L, M fit: the lines do not meet (skew)	Ningún L, M sirve: las rectas no se cortan (se cruzan)
@@ -11261,6 +11322,7 @@ No values make probabilities	Ningunos valores dan probabilidades
 No values make them equal	Ningún valor los hace iguales
 No values of the letters fit	Ningún valor de las letras encaja
 No values of x	Ningún valor de x
+No values were found that fit line 1	No se hallaron valores que cumplan la línea 1
 No volumes: both concentrations are those in the buffer itself	Sin volúmenes: ambas concentraciones son las del propio tampón
 No way along %s with these vectors	No hay camino por %s con estos vectores
 No way from %s to %s	No hay camino de %s a %s
@@ -11985,6 +12047,7 @@ One row for each species: how many there were	Una fila por especie: cuántos hab
 One row, when one person can be\nin two rows	Una fila, si una persona puede\nestar en dos
 One shared side for each shape after the 1st	Un lado común por cada figura después de la primera
 One side in each row	Un lado en cada fila
+One sign is wrong: with the other one it follows	Un signo está mal: con el otro es correcto
 One solution: x = %s, y = %s	Una solución: x = %s, y = %s
 One speed for each time	Una velocidad por cada tiempo
 One spiral track of pits and lands. A low-power laser is focused on it by a lens; lands reflect it back, the edge of a pit scatters it; a sensor (photodiode) picks up what comes back: a change is 1, no change 0	Una pista en espiral de hoyos y planos. Una lente enfoca en ella un láser de baja potencia; los planos lo reflejan, el borde de un hoyo lo dispersa; un sensor (fotodiodo) recoge lo que vuelve: un cambio es 1, sin cambio 0
@@ -12084,6 +12147,7 @@ Only the %s parts change:	Solo cambian las partes %s:
 Only the arc %s	Solo el arco %s
 Only the bars' areas are compared: the total of the class is not needed	Solo se comparan las áreas de las barras: no hace falta el total de la clase
 Only the dominant phenotype is given: q² is the rest	Solo se da el fenotipo dominante: q² es el resto
+Only the end itself: < or ≤	Solo el extremo: < o ≤
 Only the expression	Solo la expresión
 Only the letter n	Solo la letra n
 Only the masses in the table	Solo las masas de la tabla
@@ -13379,6 +13443,7 @@ Range = 2U²sin θ cos(θ-α)÷(g cos²α)	Alcance = 2U²sin θ cos(θ-α)÷(g c
 Range = U²(sin(2θ+α)-sin α)÷(g cos²α)	Alcance = U²(sin(2θ+α)-sin α)÷(g cos²α)
 Range = U²(sin(2θ-α)+sin α)÷(g cos²α)	Alcance = U²(sin(2θ-α)+sin α)÷(g cos²α)
 Range and greatest height	Alcance y altura máxima
+Range in the question	Intervalo del enunciado
 Range of	Recorrido de
 Range of %d-bit %s: %s to %s	Rango con %d bits, %s: %s a %s
 Range of f	Recorrido de f
@@ -13852,6 +13917,9 @@ Rounded to whole numbers: they add up to %s	Redondeados a enteros: suman %s
 Rounded to: which way?	Redondeado: ¿cómo?
 Rounded up: %s	Redondeado hacia arriba: %s
 Rounded value	Valor redondeado
+Rounded: %s=%s	Redondeado: %s=%s
+Rounded: line 1 is %s	Redondeado: la línea 1 vale %s
+Rounded: the first is %s=%s	Redondeado: la primera es %s=%s
 Rounded: up to \xe5\xbe%s	Redondeado: hasta \xe5\xbe%s
 Rounding error: can't be stored exactly in the bits there are. Underflow: so close to 0 that 0 is stored. Overflow: too large for the bits there are	Error de redondeo: no se puede guardar exactamente con esos bits. Underflow: tan cerca de 0 que se guarda 0. Overflow: demasiado grande para esos bits
 Rounding or chopping	Redondeo, truncado
@@ -13984,6 +14052,8 @@ Same price per cm³: Price by volume. Paint, foil, cloth: Price by area	Mismo pr
 Same segment	Mismo segmento
 Same sign: no root shown	Mismo signo: no se muestra raíz
 Same sign: no root shown (there may be an even number)	Mismo signo: no se muestra ninguna raíz (puede haber un número par)
+Same solutions	Las mismas soluciones
+Same solutions from 0 to %s	Las mismas soluciones de 0 a %s
 Same subnet: sent directly	Misma subred: envío directo
 Same type: P(both A) + P(both B)	Mismo tipo: P(dos A) + P(dos B)
 Same unit in both: 8 gallons of 4.5 litres is 8×4.5	Misma unidad en ambos: 8 galones de 4.5 litros es 8×4.5
@@ -14947,6 +15017,7 @@ Still to pay	Queda por pagar
 Stop Screen Receiver	Detener Screen Receiver
 Stop codon in it	Codón de parada incluido
 Stop it in Link	Deténgalo en Conexión
+Stopped	Detenido
 Stopped (AC)	Detenido (AC)
 Stopped after %d instructions: it does not reach HALT. Check the branches	Parado tras %d instrucciones: no llega a HALT. Compruebe los saltos
 Stopped after %d steps: the loop does not end. Check its condition	Parado tras %d pasos: el bucle no acaba. Compruebe su condición
@@ -15725,6 +15796,7 @@ The data, or how many are above	Los datos, o cuántos hay por encima
 The data, or its sums, or its\nmean and SD	Los datos, o sus sumas, o su\nmedia y desv. típica
 The data, or n and s²	Los datos, o n y s²
 The degrees agree, but no way of matching the vertices keeps every edge (all tried)	Los grados coinciden, pero ningún emparejamiento de vértices conserva todas las aristas (probados todos)
+The derivative	Derivada
 The derivative is ⑥0, not ⑥1	La derivada es ⑥0, no ⑥1
 The derivatives	Las derivadas
 The derivatives in t	Las derivadas en t
@@ -15908,6 +15980,7 @@ The image is upside down: the scale factor is negative	La imagen está boca abaj
 The image of each corner: MN	La imagen de cada vértice: MN
 The index would be over 1	El índice sería mayor que 1
 The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	Lo de dentro se llama u, así que lo de fuera es una función fácil de u. Se deriva por separado
+The integral	Integral
 The integral has no limit there	La integral no tiene límite ahí
 The integral has no value	La integral no tiene valor
 The integral in U, by the usual rules. Then U is replaced by what it stands for	La integral en U, con las reglas habituales. Luego U se cambia por lo que representa
@@ -16008,8 +16081,11 @@ The line: put it in the circle's equation	La recta: sustitúyala en la ecuación
 The line: y=1.2x+3	La recta: y=1.2x+3
 The lines and the curve enclose no region here	Las rectas y la curva no encierran región aquí
 The lines are parallel	Las rectas son paralelas
+The lines are too long	Las líneas son demasiado largas
+The lines can't be read for sure	Las líneas no se pueden leer con seguridad
 The lines do not meet	Las rectas no se cortan
 The lines give too few equations	Las líneas dan muy pocas ecuaciones
+The lines have no value to compare	Las líneas no tienen valor que comparar
 The lines meet at	Las rectas se cortan en
 The lines through matching corners meet at %s	Las rectas por vértices homólogos se cortan en %s
 The link looks	La relación parece
@@ -16105,6 +16181,7 @@ The new line is horizontal	La nueva recta es horizontal
 The new line is vertical	La nueva recta es vertical
 The new roots' sum and product	Suma y producto de las raíces nuevas
 The new variable	La nueva variable
+The next line	Siguiente
 The next one = ⑥0	La siguiente = ⑥0
 The next term = ⑥0	El término siguiente = ⑥0
 The next term by itself:\nV=3U-U²	El término siguiente solo:\nV=3U-U²
@@ -16130,6 +16207,7 @@ The numbers	Los números
 The numbers are	Los números son
 The numbers are not in that ratio	Los números no están en esa razón
 The numbers are too large	Los números son demasiado grandes
+The numbers are too large to compare	Números demasiado grandes para comparar
 The numbers are too long	Los números son demasiado largos
 The numbers counted fit those expected (chi² is under 3.84)	Los números contados cumplen lo esperado (chi² es menor que 3.84)
 The numbers for this are still open	Los números para esto aún no se conocen
@@ -16369,6 +16447,7 @@ The rest is 1-%s=%s of the total	El resto es 1-%s=%s del total
 The rest is already more than the Mr	El resto ya es más que Mr
 The rest of B's gas (nitrogen in air) stays: %s %s	El resto del gas de B (nitrógeno del aire) queda: %s %s
 The rest of it	El resto
+The rest of line 2 is right	El resto de la línea 2 está bien
 The rest, type %s: %s	El resto, tipo %s: %s
 The rest: its own I	El resto: su propio I
 The result can't be worked out	No se puede calcular el resultado
@@ -16430,7 +16509,9 @@ The same direction from both: on the line AB, outside AB	La misma dirección des
 The same direction: n	La misma dirección: n
 The same distance from both	A la misma distancia de ambos
 The same field all the way from one to the other. On a curved graph use only its steepest straight part	El mismo campo de una a otra. En una gráfica curva use solo su tramo recto más inclinado
+The same for all values of the letters	Lo mismo para todo valor de las letras
 The same for each letter, so %s divides it whatever the digits are	Igual con cada letra, así que %s lo divide sean cuales sean los dígitos
+The same for every %s	Lo mismo para todo %s
 The same for every n: arithmetic	Igual para todo n: aritmética
 The same for every n: geometric	Igual para todo n: geométrica
 The same gas, none lost	El mismo gas, sin pérdidas
@@ -16461,7 +16542,9 @@ The same speed the same way: never closer	La misma velocidad en el mismo sentido
 The same t each time: A is on the line	La misma t cada vez: A está en la recta
 The same units all through:\n5 minutes is 300 s	Las mismas unidades en todo: 5 minutos\nson 300 s
 The same value of k for many x	El mismo valor de k para muchos x
+The same values fit both	Los mismos valores cumplen las dos
 The same variance: neither is better	La misma varianza: ninguno es mejor
+The same wherever line 2 has a value	Lo mismo donde la línea 2 tiene valor
 The same y at x = ⑥0, so the curves meet at (⑥0, ⑥1)	La misma y en x = ⑥0, así que las curvas se cortan en (⑥0, ⑥1)
 The same: associative	Lo mismo: asociativo
 The sample is large, so by the Central Limit Theorem the sample mean is nearly Normal, whatever the population is	La muestra es grande, así que por el teorema central del límite la media muestral es casi normal, sea cual sea la población
@@ -16902,6 +16985,7 @@ There is no element with that row and column	No hay ningún elemento en esa fila
 There is no feasible region	No hay región factible
 There is no friction, so the tension is the same on both sides	No hay rozamiento, así que la tensión es la misma a ambos lados
 There is no item with that number	No hay elemento con ese número
+There is no letter in these lines	No hay letras en estas líneas
 There is no letter to find	No hay ninguna letra que hallar
 There is no oxygen in it	No tiene oxígeno
 There is no room for any water	No queda sitio para agua
@@ -17312,6 +17396,7 @@ Too big to draw after %s=%s	Demasiado grande después de %s=%s
 Too big to draw before %s=%s	Demasiado grande antes de %s=%s
 Too big, or dividing by 0	Demasiado grande, o división entre 0
 Too close to Background: adjusted	Muy parecido al Fondo: ajustado
+Too close to call	Demasiado cerca para decidir
 Too dilute for this	Demasiado diluida para esto
 Too far	Demasiado lejos
 Too fast for this	Demasiado rápido para esto
@@ -17320,6 +17405,7 @@ Too few for this test	Muy pocos para este test
 Too few pairs	Muy pocos pares
 Too few terms to tell	Muy pocos términos para saberlo
 Too few values	Muy pocos valores
+Too few values to compare	Muy pocos valores para comparar
 Too large for a bin	Demasiado grande para una caja
 Too large to work on	Demasiado grande para operar
 Too long	Demasiado largo
@@ -17350,6 +17436,7 @@ Too many places are not allowed	Demasiadas casillas no permitidas
 Too many points	Demasiados puntos
 Too many primes	Demasiados primos
 Too many resistors	Demasiadas resistencias
+Too many solutions to compare	Demasiadas soluciones para comparar
 Too many unknowns	Demasiadas incógnitas
 Too many values	Demasiados valores
 Too many values for this function	Demasiados valores para esta función
@@ -17584,6 +17671,7 @@ Try Algebraic Fractions	Pruebe Fracciones algebraicas
 Try Every Key	Probar cada clave
 Try a shorter question	Pruebe una pregunta más corta
 Try a value between them	Pruebe un valor entre ellos
+Try each answer in line 1 at the end	Pruebe cada respuesta en la línea 1 al final
 Try every remainder	Pruebe cada resto
 Try number: a whole number,\nthe success number or more	Número del intento: un entero,\nal menos el número del éxito
 Try the primes %s = 2, 3, 5, 7, ...	Probar los primos %s = 2, 3, 5, 7, ...
@@ -17596,6 +17684,7 @@ Turn both sides upside down	Invierta ambos lados
 Turn by 2π÷%d = ⑥0 about the centre: times w	Gire 2π÷%d = ⑥0 en torno al centro: por w
 Turn is the angle the direction of motion turns through	Giro es el ángulo que gira la dirección del movimiento
 Turn rows into columns	Cambiar filas por columnas
+Turn the sign round: × or ÷ by a negative number does that	Dé la vuelta al signo: × o ÷ por un número negativo lo invierte
 Turned	Girada
 Turned over the same: %s	Dado la vuelta, igual: %s
 Turned over: the flux changes from B to -B	Dada la vuelta: el flujo pasa de B a -B
@@ -18742,6 +18831,9 @@ With %d vertices: v - 1 = %d edges. One fewer and it is not connected, one more 
 With %d: time %s	Con %d: tiempo %s
 With %s %s:	Con %s %s:
 With %s = %s	Con %s = %s
+With %s only line 2 can be true	Con %s solo la línea 2 puede ser cierta
+With %s, %s	Con %s, %s
+With %s: %s	Con %s: %s
 With %s: 1 is %d, 2 is %d	Con %s: 1 es %d, 2 es %d
 With %s>0 it is wrong: %s would be	Con %s>0 es falso: %s sería
 With - the two ways differ: from the right it is a - (b - (c - %d))	Con - los dos sentidos difieren: desde la derecha es a - (b - (c - %d))
@@ -19361,6 +19453,7 @@ and its concentration	y su concentración
 and its moles	y sus moles
 and its volume	y su volumen
 and its wavelength	y su longitud de onda
+and line 2 gives %s	y la línea 2 da %s
 and more	y más
 and nowhere higher: a maximum	y en ningún sitio mayor: un máximo
 and nowhere lower: a minimum	y en ningún sitio menor: un mínimo
@@ -19372,6 +19465,7 @@ and r² = %s is %s, so the estimate is %s.	y r² = %s es %s, así que la estimac
 and sin ⑥1 = 2 sin ⑥0 cos ⑥0	y sin ⑥1 = 2 sin ⑥0 cos ⑥0
 and so on: it closes on where they meet	y así: se acerca a donde se cortan
 and some have none	y otras no
+and the derivative of line 2 is %s	y la derivada de la línea 2 es %s
 and the resistance: -⑥0v	y la resistencia: -⑥0v
 and the values asked: x = %s	y los valores pedidos: x = %s
 and the x the question gives	y las x que da la pregunta
@@ -20502,6 +20596,8 @@ likely to meet it	probable que la cumpla
 limit(f, value) or limit(f, x, value)	limit(f, valor) o limit(f, x, valor)
 line	recta
 line %s=%s	recta %s=%s
+line 1	línea 1
+line 2	línea 2
 line 2 (from line 1)	la recta 2 (desde la recta 1)
 line u = ⑥0	recta u = ⑥0
 line v = %s	recta v = %s
@@ -21745,6 +21841,7 @@ the last line below	la última línea de abajo
 the last one	el último
 the left end: like 1	el extremo izquierdo: como 1
 the line	la recta
+the line above	línea anterior
 the lines are parallel	las rectas son paralelas
 the longest squared: a right angle	el cuadrado del mayor: un ángulo recto
 the lower is over the upper	la inferior pasa de la superior
@@ -21904,6 +22001,7 @@ they are never in a straight line	nunca están alineados
 they meet	se cortan
 third	tercero
 this OS version are not known	esta versión del OS no se conocen
+this line	línea actual
 this many	esta cantidad
 this many people	n.° de personas
 this value	este valor

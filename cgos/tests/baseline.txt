@@ -31,7 +31,7 @@ notestest 97 97
 ux6test 973 973
 homes2test 248 248
 homes3test 340 340
-homes4test 368 368
+homes4test 371 371
 wa1test 614 614
 ux7test 109 109
 pfix1test 67 67
@@ -164,14 +164,14 @@ v110keystest 1484 1484
 v200snaptest 52 52
 v200animtest 204 204
 edxstatstest 90 90
-lettertest 3806 3806
+lettertest 3818 3818
 edxmechtest 132 132
 scitest 11374 11374
 scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2411 2411
+latetest 2432 2432
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -211,7 +211,7 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 386 386
+partstest 387 387
 partsgiactest 254 254
 noparttest 108 108
 v200cstest 1933 1933
@@ -234,7 +234,7 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 96 96
+groupstest 97 97
 v200carettest 331 331
 v200caretemutest 14 14
 v200dimtest 1520 1520
@@ -277,11 +277,14 @@ v200readingtest 1209 1209
 costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 388 388
+v200onbtest 389 389
 v210workingtest 47 47
 v210whytest 1026 1026
 v210matrixtest 90 90
 v210worksweep 675 675
+v210findtest 835 835
+v210checktest 96 96
+v210checkemutest 22 22
 v200pridetest 297 297
 simanytest 350 350
 v200subjsearchtest 287 287
@@ -289,6 +292,5 @@ v210formstest 7436 7436
 v210showtest 530 530
 v210showemu 56 56
 v201homekeystest 25 25
-v210findtest 835 835
 v210unitstest 686 686
 v210unitsemutest 23 23

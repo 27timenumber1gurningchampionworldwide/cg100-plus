@@ -22,6 +22,7 @@ critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
 crithomefixtest 234 0 9
 crithomefixtest 231 0 10
+crithomefixtest 235 0 10
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
 critsubjectsfixtest 75 0 3
@@ -49,6 +50,9 @@ fntest 1870 0 2
 gcsealgtest 54 0 4
 gcseboardtest 268 16 65 image
 gcsecardtest 121 0 23
+gcsealgtest 54 0 3
+gcseboardtest 268 16 60 image
+gcsecardtest 121 0 20
 gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
@@ -58,12 +62,13 @@ groupstest 86 0 15
 groupstest 86 0 13
 groupstest 88 0 13
 groupstest 86 0 17
+groupstest 87 0 17
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
 homes2test 177 71 4 image
 homes3test 242 98 4 image
-homes4test 248 120 4 image
+homes4test 251 120 5 image
 homesearchtest 47 1 3 image
 imp2test 306 0 18
 inflate64test 22 0 29
@@ -80,12 +85,16 @@ latetest 2039 0 482
 lettertest 3256 550 236 image
 latetest 2061 0 465
 lettertest 3264 542 233 image
+latecalltest 22 0 4
+latetest 2374 0 360
+lettertest 3266 552 218 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
 mattest 3205 60 11 image
 memfilestest 262 0 12
 menunumtest 608 0 61
+menunumtest 608 0 71
 nb1test 57 0 2
 noexamtest 7 0 1
 noparttest 99 0 6
@@ -114,12 +123,14 @@ onbtest 203 21 6 image emulator
 opt1test 178 229 25 image
 onbtest 178 20 5 image emulator
 opt1test 177 229 28 image
+onbtest 201 23 7 image emulator
+opt1test 178 229 28 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
 partstest 0 0 0 image emulator
 perf2test 14 34 1 image
-pfix1test 46 21 1 image
+pfix1test 46 21 2 image
 pfix2test 66 45 2 image
 pfix3test 41 31 2 image
 pfix4test 62 44 2 image
@@ -240,6 +251,7 @@ v200binomtest 734 1 12 image
 v200boottest 0 0 0 emulator loader
 v200caretemutest 0 1 0 emulator
 v200carettest 331 0 114
+v200carettest 327 0 114
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
@@ -265,7 +277,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 22 image
 v200langtexttest 43 118 77 image
 v200notefindtest 48 0 5
-v200onbtest 385 0 23
+v200onbtest 387 0 25
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
@@ -283,6 +295,8 @@ v200stoptest 230 17 11 image emulator
 v200subjsearchtest 287 0 14
 v200subjtest 367 2 12 counter
 v200syruptest 86 0 2
+v200subjtest 367 2 13 counter
+v200syruptest 86 0 2
 v200teartest 0 235 0 image
 v200timetest 90 0 4
 v200triangletest 76 0 4
@@ -295,6 +309,8 @@ v210casemutest 0 0 0 image
 v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
 v210formstest 7434 0 154
+v210checkemutest 0 0 0 image
+v210checktest 96 0 2
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
 v210showemu 0 1 0 image
@@ -307,6 +323,7 @@ v210findtest 835 0 18
 v210detest 137 0 16
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
+v210findtest 835 0 17
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

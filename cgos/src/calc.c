@@ -3448,6 +3448,37 @@ static expr_t *fit_subject(entry_t **h)
     return (*h)->res;
 }
 
+/* V210CHECK: TOOLS > Check My Working, with the last two lines in it: the one typed or lit and the one above it, if they can be
+   two lines of one working (both with =, or neither, and a letter in both). True: HOME */
+static bool check_kind(expr_t const *e, uint32_t *letters, bool *rel)
+{
+    char t[200];
+    *letters = 0;
+    *rel = false;
+    if(m2_empty(e)) return false;
+    m2_to_ascii(e, t, sizeof t);
+    if(m2_ascii_cut || strstr(t, "Ans") || strstr(t, "->")) return false;
+    for(char const *p = t; *p; p++) {
+        if(*p >= 'A' && *p <= 'Z') *letters |= 1u << (*p - 'A');
+        if(*p == 'x') *letters |= 1u << 26;
+        if(*p == '=' || *p == '<' || *p == '>') *rel = true;
+    }
+    return true;
+}
+static bool check_lines(void)
+{
+    bool const lit = sel >= 0 || edit >= 0;
+    int const i = menu_entry();
+    expr_t const *l2 = lit || m2_empty(line) ? (i >= 0 ? hist[i].expr : NULL) : line;
+    int const up = l2 == line ? nhist - 1 : i - 1;
+    expr_t const *l1 = up >= 0 ? hist[up].expr : NULL;
+    uint32_t a = 0, b = 0;
+    bool p = false, q = false;
+    bool const one = l2 && check_kind(l2, &b, &q), two = l1 && check_kind(l1, &a, &p);
+    if(one && two && p == q && (a & b)) return xq_check(l1, l2);
+    return xq_check(one && b ? l2 : NULL, NULL);
+}
+
 bool gt_draw_these(expr_t *const *e, int n, int type, int rel, double const *shape);     /* gt_func.c */
 void gt_close_brackets(expr_t *e);
 enum { GT_Y_ROW = 0, GT_EQ_ROW = 4 };           /* (gt.h's types; its names are Statistics' and Calculate's too) */
@@ -3719,10 +3750,11 @@ os_next_t calc_run(void)
                    top (DOWN x5 Integration Methods) and from the bottom (UP UP Show That) */
                 { "Integration Methods", NULL, 0 }, { "Expansions", NULL, 0 }, { "Solve a Question", NULL, 0 },
                 { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 },
-                { "Copy to Document", NULL, 0 }, { "Units", NULL, 0 } };      /* V210DOC: doc.c; V210UNITS: units.c; both shown after Solve a Question */
+                { "Copy to Document", NULL, 0 }, { "Units", NULL, 0 }, { "Check My Working", NULL, 0 } };
+                /* V210DOC: doc.c; V210UNITS: units.c; V210CHECK: x_eqx.c, chk.c. All three are shown after Solve a Question */
             /* HOMES4: Complex Series in a+bi only; c is the item's index in items[] */
-            popitem_t it[14 + FITS_MAX];
-            int n = 0, id[14 + FITS_MAX];
+            popitem_t it[15 + FITS_MAX];
+            int n = 0, id[15 + FITS_MAX];
             /* V210FIND: under a heading of their own, before the usual rows, what fits the line or the answer */
             fits_t fits = { 0 };
             entry_t *fh = NULL;
@@ -3742,6 +3774,7 @@ os_next_t calc_run(void)
                 if((i != 10 || ev_complex == 1) && (i != 11 || set_v[SI_HELP])) { id[n] = i; it[n++] = items[i]; }
                 if(i == 7 && PART_THERE(units)) { id[n] = 13; it[n++] = items[13]; }
                 if(i == 7 && doc) { id[n] = 12; it[n++] = items[12]; }
+                if(i == 7) { id[n] = 14; it[n++] = items[14]; }
             }
             /* NOV1FIX1: the answer the grey row "TOOLS: Working" is under: the list opens on Show Working */
             int at = os_extras && nhist > 0 && hist[menu_entry()].nwork > 0 ? 4 : 0;
@@ -3760,6 +3793,10 @@ os_next_t calc_run(void)
                 continue;
             }
             if(c == 13) { if(units_open()) { mod = MOD_NONE; hist_save(); return GO_HOME; } continue; }
+            if(c == 14) {
+                if(check_lines()) { mod = MOD_NONE; hist_save(); return GO_HOME; }
+                continue;
+            }
             if(c == 7 && os_extras) {
                 if(xq_solve(draw_behind)) { mod = MOD_NONE; hist_save(); return GO_HOME; }
                 continue;

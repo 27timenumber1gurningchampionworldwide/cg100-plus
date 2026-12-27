@@ -107,6 +107,7 @@ FORMS = {
  'X_BINOM': (TE + D(0), [['(1+2x)^{5}', '4', ''], ['(1+2x)^{5}', '', '3']]),
  'X_MACL': (TE + D(1), [['sin(3x)', '4']]),
  'X_KNOWN': (TE + D(3), [['ln(1+2x)', '4', '0.02']]),
+ 'X_VERIFY': (CALC + K('TOOLS UP UP UP EXE'), [['2sin(x)=1', 'x=30,x=150', '', '0', '360']]),
  'X_RFORM': (CALC + K('TOOLS UP UP EXE'), [['3', '4', '']]),
  'X_CIS': (TC + D(0), [['(1/2)^{K}cos(Kx)', '1', '4']]),
  'X_CISBIN': (TC + D(1), [['cos(Kx)', '5']]),
