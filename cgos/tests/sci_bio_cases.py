@@ -408,7 +408,7 @@ CASES = [
  # equal means: the working divides by the root of 1/3+4/3
  ('t-Test, Unpaired', '', {'t': '0', 'Degrees of freedom': '4', 'Critical value': '2.776', 'Result': 'not significant'}, dict(work=['={0}/{1.291}=0'], table=[['7.0', '6.0'], ['9.0', '8.0'], ['8.0', '10.0']])),
  # 60/2.50 s comes out as 24, but it is no count: three figures from three
- ('Pulmonary Ventilation', 'Time of one breath=2.50; Tidal=0.685', {'Breathing rate': '24', 'Pulmonary ventilation': '16.4 dm3 min-1'}, {}),      # 16.44
+ ('Pulmonary Ventilation', 'Time of one breath=2.50; Tidal=0.685', {'Breathing rate': '24 min-1', 'Pulmonary ventilation': '16.4 dm3 min-1'}, {}),      # 16.44
  ('Cardiac Output', 'Time of one beat=0.75; Stroke=68.2', {'Heart rate': '80 min-1', 'Cardiac output': '5460 cm3 min-1'}, {}),      # 5456
  # paired data and correlations ask for the pairs, not for all the values
  ('Which Test?', 'The data=measurements; The two=the same; Number of pairs=12', {'Statistical test': "Student's t-test (paired)", 'Degrees of freedom': '11'}, dict(bad='The data=measurements; The two=the same; Number of pairs=1')),
