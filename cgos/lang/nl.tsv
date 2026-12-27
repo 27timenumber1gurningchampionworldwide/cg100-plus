@@ -491,8 +491,10 @@
 %s at equil.	%s bij evenw.
 %s at equilibrium	%s bij evenwicht
 %s at equilibrium=%s=%s %s	%s bij evenwicht=%s=%s %s
+%s at equilibrium=%s×%s=%s %s	%s bij evenwicht=%s×%s=%s %s
 %s at the start	%s aan het begin
 %s at the start=%s=%s %s	%s aan het begin=%s=%s %s
+%s at the start=%s×%s=%s %s	%s aan het begin=%s×%s=%s %s
 %s atoms would be %s	Het aantal %s-atomen zou %s zijn
 %s below i	%s onder i
 %s bound of the answer: %s	%s van het antwoord: %s
