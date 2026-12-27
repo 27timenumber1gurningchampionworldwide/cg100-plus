@@ -77,6 +77,7 @@ for f, s in sorted(READ):
 
 #--- 2. a simulator that faults
 HOOK = '''#define _GNU_SOURCE
+#include <execinfo.h>
 #include <malloc.h>
 #include <signal.h>
 #include <stdbool.h>
@@ -106,6 +107,7 @@ __attribute__((constructor)) static void hide(void)
 {
     struct sigaction a = { .sa_sigaction = fault, .sa_flags = SA_SIGINFO };
     sigaction(SIGSEGV, &a, NULL);
+    backtrace(&(void *){ 0 }, 1);         /* (the first time it loads a library) */
     if(getenv("LATE_LOOK")) mallopt(M_PERTURB, 0xa5);       /* (what is freed is overwritten: only what is in use is looked at) */
     %s
 }
@@ -136,7 +138,8 @@ static void look(late_t const *p, int start)           /* pointers into it, in e
     fclose(f);
 }
 %s
-/* the parts that something runs in: an address of its on the stack (an old one left there too: then it stays open, that is all) */
+/* the parts that something runs in: the calls that have not returned, as a debugger lists them. (Not every address on the stack: old ones lie
+   there too, which ones depends on the compiler and the processor, and with some the sciences' engine was never closed) */
 static int uses[32];             /* (counted below) */
 static unsigned running(void)
 {
@@ -144,14 +147,11 @@ static unsigned running(void)
     unsigned long here = 0, *end = __libc_stack_end;
     unsigned on = 0;
     if(&here > end || end - &here > 1L << 20) return ~0u;       /* (an interpreter's own stack) */
-    for(unsigned long *q = &here; q < end; q++)
-        for(int k = 0; pack[k].p; k++) if(pack[k].part && !(on >> k & 1) && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) {
-            /* (where a function starts is no place to return to: it is what fault() left there when it opened the part, and how much of that
-               stays depends on the processor. On some the sciences' engine was never closed for it) */
-            int w = 0;
-            while(ways[w] && (unsigned long)ways[w] != *q) w++;
-            if(!ways[w]) on |= 1u << k;
-        }
+    void *at[1000];
+    int const n_at = backtrace(at, 1000);
+    if(n_at < 3 || n_at == 1000) return ~0u;
+    for(int i = 0; i < n_at; i++) for(int k = 0; pack[k].p; k++)
+        if(pack[k].part && (uint8_t *)at[i] >= pack[k].p->ram && (uint8_t *)at[i] < pack[k].p->ram + pack[k].p->len) on |= 1u << k;
     for(int k = 0; pack[k].p; k++) if(*pack[k].p->done && ((!strcmp(pack[k].name, "python") && mpy_running()) || ((!strcmp(pack[k].name, "pyplus") || !strcmp(pack[k].name, "numpy")) && mpy129_running()))) on |= 1u << k;
     for(int k = 0; pack[k].p; k++) if(uses[k]) on |= 1u << k;
     for(int n = 0; n < 4; n++) for(int k = 0; pack[k].p; k++) if(on >> k & 1) on |= pack[k].needs;

@@ -121,6 +121,9 @@ roundhalftest 28939 0 1
 sciboardtest 217 0 1
 scitabletest 1808 0 131
 scitest 11602 2 316 image
+sciboardtest 220 0 1
+scitabletest 1810 0 131
+scitest 11535 2 316 image
 searchtest 690 2 17 image
 seriestest 372 0 24
 sertest 16 0 75
@@ -284,7 +287,7 @@ v210detest 137 0 25
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
 v210findtest 835 0 17
-v210formstest 7436 0 163
+v210formstest 7508 0 163
 v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210notesemutest 0 0 0 image
