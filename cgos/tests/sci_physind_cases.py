@@ -1144,5 +1144,77 @@ CASES = [
     ('Ultrasound Doppler', 'Frequency sent out=5.00 MHz; Change of frequency=1620 Hz; Speed of the blood=0.500 m s-1; Angle beam to flow= \xb0; Speed of ultrasound=1540 m s-1', {'Angle beam to flow': '6.01e+01 \xb0'}, {'board': 'OCR'}),
     ('Ultrasound Doppler', 'Frequency sent out=5.00 MHz; Change of frequency=1620 Hz; Speed of the blood=0.500 m s-1; Angle beam to flow=60.0 \xb0; Speed of ultrasound= m s-1', {'Speed of ultrasound': '1.54e+03 m s-1'}, {'board': 'OCR'}),
     ('Ultrasound Doppler', 'Frequency sent out=5; Speed of the blood=0.5; Angle=90; Change of frequency=1600; Speed of ultrasound=1540', {}, {'bad': 'Frequency sent out=5; Speed of the blood=0.5; Change of frequency=5000; Speed of ultrasound=1540', 'board': 'OCR'}),
+    # Refraction, Critical
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.00; n of the other=1.52; Angle of incidence=40.0', {'Angle of refraction': '2.50e+01 \xb0'}, {'bad': 'Find=Refraction; n of where=1; n of the other=1.5; Angle of incidence=95', 'miss': 'Find=Refraction; n of where=1.5', 'zero': 'Find=Refraction; n of where=0; n of the other=1.5; Angle of incidence=30', 'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.00; n of the other=1.52; Angle of incidence=40.0', {'Angle of refraction': '2.50e+01 \xb0'}, {'bad': 'Find=Refraction; n of where=1; n of the other=1.5; Angle of incidence=95', 'miss': 'Find=Refraction; n of where=1.5', 'zero': 'Find=Refraction; n of where=0; n of the other=1.5; Angle of incidence=30', 'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.33; n of the other=1.00; Angle of incidence=35.0', {'Angle of refraction': '4.97e+01 \xb0'}, {'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.33; n of the other=1.00; Angle of incidence=35.0', {'Angle of refraction': '4.97e+01 \xb0'}, {'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.50; n of the other=1.33; Angle of incidence=50.0', {'Angle of refraction': '5.98e+01 \xb0'}, {'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.50; n of the other=1.33; Angle of incidence=50.0', {'Angle of refraction': '5.98e+01 \xb0'}, {'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.00; n of the other=2.42; Angle of incidence=80.0', {'Angle of refraction': '2.40e+01 \xb0'}, {'bad': 'Find=Refraction; n of where=1; n of the other=1.5; Angle of incidence=95', 'miss': 'Find=Refraction; n of where=1.5', 'zero': 'Find=Refraction; n of where=0; n of the other=1.5; Angle of incidence=30', 'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.00; n of the other=2.42; Angle of incidence=80.0', {'Angle of refraction': '2.40e+01 \xb0'}, {'bad': 'Find=Refraction; n of where=1; n of the other=1.5; Angle of incidence=95', 'miss': 'Find=Refraction; n of where=1.5', 'zero': 'Find=Refraction; n of where=0; n of the other=1.5; Angle of incidence=30', 'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.46; n of the other=1.44; Angle of incidence=70.0', {'Angle of refraction': '7.23e+01 \xb0'}, {'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.46; n of the other=1.44; Angle of incidence=70.0', {'Angle of refraction': '7.23e+01 \xb0'}, {'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.50; n of the other=1.00; Angle of incidence=60.0', {'The ray': 'is totally reflected', 'Critical angle': '4.18e+01 \xb0', 'Angle of reflection': '60.0 \xb0'}, {'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.50; n of the other=1.00; Angle of incidence=60.0', {'The ray': 'is totally reflected', 'Critical angle': '4.18e+01 \xb0', 'Angle of reflection': '60.0 \xb0'}, {'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Critical; n of where=1.52; n of the other=1.33', {'Critical angle': '6.10e+01 \xb0'}, {'bad': 'Find=Critical; n of where=1.00; n of the other=1.50', 'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Critical; n of where=1.52; n of the other=1.33', {'Critical angle': '6.10e+01 \xb0'}, {'bad': 'Find=Critical; n of where=1.00; n of the other=1.50', 'board': 'OCR'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.00; Angle of incidence=0.700 rad; Angle of refraction=0.440 rad', {'n of the other side': '1.51e+00'}, {'board': 'Edexcel'}),
+    ('Refraction, Critical', 'Find=Refraction; n of where=1.00; Angle of incidence=0.700 rad; Angle of refraction=0.440 rad', {'n of the other side': '1.51e+00'}, {'board': 'OCR'}),
+    # Collisions in 2D
+    ('Collisions in 2D', 'Known after it=one; Mass 1=0.200; Speed of 1 before=5.00; Mass 2=0.300; Speed of 1 after=3.00; Direction of 1 after=0.700 rad', {'Speed of 2 after': '2.22e+00 m s-1'}, {'board': 'OCR'}),
+    # Kinetic Energy
+    ('Kinetic Energy', 'Mass=2.00; Speed=3.00; Angle to a line=120', {'Momentum': '6.00e+00 kg m s-1', 'Momentum along it': '-3.00e+00 kg m s-1'}, {'board': 'Edexcel'}),
+    # Ultrasound Scan
+    ('Ultrasound Scan', 'Speed of sound=1540; Time there and back=65.0; Frequency=3.50', {'Depth or thickness': '5.01e-02 m', 'Wavelength': '4.40e-01 mm'}, {'bad': 'Speed of sound=1540; Time there and back=-65', 'zero': 'Speed of sound=0; Time there and back=65', 'miss': 'Time there and back=65', 'board': 'OCR'}),
+    # X-ray Tube
+    ('X-ray Tube', 'Tube voltage=100; Tube current=30.0', {'Greatest photon energy': '1.60e-14 J', 'Greatest frequency': '2.41e+19 Hz', 'Shortest wavelength': '1.24e-11 m', 'Power put in': '3.00e+03 W'}, {'zero': 'Tube voltage=0', 'bad': 'Tube voltage=-100', 'miss': 'Tube current=30', 'board': 'OCR'}),
+    # Photoelectric Effect
+    ('Photoelectric Effect', 'Frequency of light=1.00e15; Work function=2.28', {'Threshold frequency': '5.50e+14 Hz'}, {'board': 'OCR'}),
+    ('Photoelectric Effect', 'Frequency of light=5.00e14; Work function=2.28', {'Photoelectrons': 'none', 'Photon energy': '3.32e-19 J'}, {'board': 'OCR'}),
+    # Deflected by Plates
+    ('Deflected by Plates', 'Particle=Electron; Speed going in=3.00e7; Length of plates=5.00; Voltage across=100; Plates apart=2.00', {'Sideways distance': '1.22e-03 m', 'Angle it turns': '2.79e+00 \xb0'}, {'zero': 'Plates apart', 'miss': 'Particle=Electron; Speed going in=3e7', 'board': 'Edexcel'}),
+    ('Deflected by Plates', 'Particle=Electron; Speed going in=3.00e7; Length of plates=5.00; Voltage across=100; Plates apart=2.00', {'Sideways distance': '1.22e-03 m', 'Angle it turns': '2.79e+00 \xb0'}, {'zero': 'Plates apart', 'miss': 'Particle=Electron; Speed going in=3e7', 'board': 'OCR'}),
+    ('Deflected by Plates', 'Particle=Proton; Speed going in=1.00e6; Length of plates=8.00; Voltage across=400; Plates apart=4.00', {'Sideways distance': '3.07e-03 m', 'Angle it turns': '4.38e+00 \xb0'}, {'board': 'Edexcel'}),
+    ('Deflected by Plates', 'Particle=Proton; Speed going in=1.00e6; Length of plates=8.00; Voltage across=400; Plates apart=4.00', {'Sideways distance': '3.06e-03 m', 'Angle it turns': '4.38e+00 \xb0'}, {'board': 'OCR'}),
+    ('Deflected by Plates', 'Particle=Alpha; Speed going in=1.50e6; Length of plates=10.0; Voltage across=500; Plates apart=5.00', {'Sideways distance': '1.07e-03 m', 'Angle it turns': '1.23e+00 \xb0'}, {'board': 'Edexcel'}),
+    ('Deflected by Plates', 'Particle=Alpha; Speed going in=1.50e6; Length of plates=10.0; Voltage across=500; Plates apart=5.00', {'Sideways distance': '1.07e-03 m', 'Angle it turns': '1.23e+00 \xb0'}, {'board': 'OCR'}),
+    # de Broglie Wavelength
+    ('de Broglie Wavelength', 'Particle=Another; Mass=1.00 u; Speed=2.00e4', {'de Broglie wavelength': '2.00e-11 m'}, {'board': 'Edexcel'}),
+    ('de Broglie Wavelength', 'Particle=Another; Mass=1.00 u; Speed=2.00e4', {'de Broglie wavelength': '2.00e-11 m'}, {'board': 'OCR'}),
+    ('de Broglie Wavelength', 'Particle=Another; Mass=938 MeV/c2; Speed=1.00e6', {'de Broglie wavelength': '3.98e-13 m'}, {'board': 'Edexcel'}),
+    # Uniform Field
+    ('Uniform Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Voltage across=200; Plates apart=0.01', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    ('Uniform Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Voltage across=200; Plates apart=0.01', {}, {'work': ['Check the'], 'board': 'OCR'}),
+    # Charge in a Field
+    ('Charge in a Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed=3e6; Flux density=0.5', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    ('Charge in a Field', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed=3e6; Flux density=0.5', {}, {'work': ['Check the'], 'board': 'OCR'}),
+    # de Broglie Wavelength
+    ('de Broglie Wavelength', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Accelerated through=100', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    ('de Broglie Wavelength', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Accelerated through=100', {}, {'work': ['Check the'], 'board': 'OCR'}),
+    # Deflected by Plates
+    ('Deflected by Plates', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed going in=2e6; Length of plates=5; Voltage across=100; Plates apart=1', {}, {'work': ['Check the'], 'board': 'Edexcel'}),
+    ('Deflected by Plates', 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; Speed going in=2e6; Length of plates=5; Voltage across=100; Plates apart=1', {}, {'work': ['Check the'], 'board': 'OCR'}),
+    # Energy of a Reaction
+    ('Energy of a Reaction', 'The table has=masses in u', {}, {'work': ['Check the'], 'table': [['R', '1', '235.044'], ['R', '1', '1.0087'], ['P', '1', '140.914'], ['P', '1', '91.926']], 'board': 'Edexcel'}),
+    ('Energy of a Reaction', 'The table has=masses in u', {}, {'work': ['Check the'], 'table': [['R', '1', '235.044'], ['R', '1', '1.0087'], ['P', '1', '140.914'], ['P', '1', '91.926']], 'board': 'OCR'}),
+    ('Energy of a Reaction', 'The table has=BE per', {}, {'work': ['Check the'], 'table': [['R', '1', '7.6'], ['P', '141', '8.4']], 'board': 'Edexcel'}),
+    ('Energy of a Reaction', 'The table has=BE per', {}, {'work': ['Check the'], 'table': [['R', '1', '7.6'], ['P', '141', '8.4']], 'board': 'OCR'}),
+    # Annihilation, Pairs
+    ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.512', {'Its wavelength': '2.43e-12 m'}, {'board': 'Edexcel'}),
+    ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.512', {'Its wavelength': '2.43e-12 m'}, {'board': 'OCR'}),
+    ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.511', {'Its frequency': '1.23e+20 Hz'}, {'board': 'Edexcel'}),
+    ('Annihilation, Pairs', 'It is=Annih; Energy of a photon=0.511', {'Its frequency': '1.23e+20 Hz'}, {'board': 'OCR'}),
+    ('Annihilation, Pairs', 'It is=Pair; Energy of a photon=1.02', {'Its frequency': '2.46e+20 Hz'}, {'board': 'Edexcel'}),
+    ('Annihilation, Pairs', 'It is=Pair; Energy of a photon=1.02', {'Its frequency': '2.46e+20 Hz'}, {'board': 'OCR'}),
+    # SHM
+    ('SHM', 'It starts=in the; Amplitude=0.0500; Period=1.60; Displacement=-0.0200', {'Time t': '9.05e-01 s', 'Speed there': '1.80e-01 m s-1'}, {'board': 'Edexcel'}),
+    ('SHM', 'It starts=in the; Amplitude=0.0500; Period=1.60; Displacement=-0.0200', {'Time t': '9.05e-01 s', 'Speed there': '1.80e-01 m s-1'}, {'board': 'OCR'}),
+    # Mean of Readings
+    ('Mean of Readings', 'Use=Root mean', {'Root mean square': '4.08e+00'}, {'table': [['3.00'], ['4.00'], ['-5.00']], 'work': ['(-5)^{2}'], 'board': 'Edexcel'}),
+    ('Mean of Readings', 'Use=Root mean', {'Root mean square': '4.08e+00'}, {'table': [['3.00'], ['4.00'], ['-5.00']], 'work': ['(-5)^{2}'], 'board': 'OCR'}),
+    # Two Stars Compared
+    ('Two Stars Compared', 'Radius of star 1=2.00e9; Radius of star 2=1.00e9; Temperature of star 1=5000; Temperature of star 2=5000', {'Luminosity 1 / lum. 2': '4.00e+00'}, {'work': ['(r1/r2)^{2}'], 'board': 'Edexcel'}),
+    ('Two Stars Compared', 'Radius of star 1=2.00e9; Radius of star 2=1.00e9; Temperature of star 1=5000; Temperature of star 2=5000', {'Luminosity 1 / lum. 2': '4.00e+00'}, {'work': ['(r1/r2)^{2}'], 'board': 'OCR'}),
     # end of the worked-out part
 ]

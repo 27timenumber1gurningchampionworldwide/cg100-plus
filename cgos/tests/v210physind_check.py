@@ -92,14 +92,14 @@ one(B, u, 'Value=-5.00; Uncertainty=0.25', {'Percentage uncertainty': '5.0 %'})
 one(B, u, 'Value=4.00; Percentage uncertainty=2.50', {'Uncertainty (\xb1)': '0.100'})
 one(O, u, 'Value=0.560; Resolution=0.001; Its uncertainty is=the whole', {'Uncertainty (\xb1)': '0.0010', 'Percentage uncertainty': '0.18 %'})
 one(E, u, 'Value=1.62; Uncertainty=0.03; Accepted=1.60', {'Smallest it can be': '1.59', 'Largest it can be': '1.65', 'Percentage difference': '1.25 %'})
-m = 'Mean of Readings'
-table(E, m, 'Resolution=1', [['64'], ['64'], ['64']], {'Mean': '64', 'Uncertainty (\xb1)': '0.5', 'Percentage uncertainty': '0.78 %'}, miss=[['64']])
-table(O, m, 'Resolution=1', [['64'], ['64'], ['64']], {'Mean': '64', 'Uncertainty (\xb1)': '1', 'Percentage uncertainty': '1.6 %'}, miss=[['64']])
-table(E, m, 'Uncertainty=half', [['66'], ['65'], ['61']], {'Mean': '64', 'Uncertainty (\xb1)': '2.5', 'Percentage uncertainty': '3.9 %'})
-table(E, m, 'Uncertainty=the furthest', [['66'], ['65'], ['61']], {'Mean': '64', 'Uncertainty (\xb1)': '3.0', 'Percentage uncertainty': '4.7 %'})
-table(E, m, 'Resolution=0.01; Uncertainty=the furthest', [['0.52'], ['0.54'], ['0.59'], ['0.55']], {'Mean': '0.55', 'Uncertainty (\xb1)': '0.040', 'Percentage uncertainty': '7.3 %'})
-table(E, m, 'Resolution=0.2', [['3.4'], ['3.4'], ['3.4'], ['3.4']], {'Mean': '3.4', 'Uncertainty (\xb1)': '0.10', 'Percentage uncertainty': '2.9 %'})
-table(E, m, 'Uncertainty=the furthest', [['-2.0'], ['-3.0'], ['-7.0']], {'Mean': '-4.0', 'Uncertainty (\xb1)': '3.0', 'Percentage uncertainty': '75 %'})
+mr = 'Mean of Readings'
+table(E, mr, 'Resolution=1', [['64'], ['64'], ['64']], {'Mean': '64', 'Uncertainty (\xb1)': '0.5', 'Percentage uncertainty': '0.78 %'}, miss=[['64']])
+table(O, mr, 'Resolution=1', [['64'], ['64'], ['64']], {'Mean': '64', 'Uncertainty (\xb1)': '1', 'Percentage uncertainty': '1.6 %'}, miss=[['64']])
+table(E, mr, 'Uncertainty=half', [['66'], ['65'], ['61']], {'Mean': '64', 'Uncertainty (\xb1)': '2.5', 'Percentage uncertainty': '3.9 %'})
+table(E, mr, 'Uncertainty=the furthest', [['66'], ['65'], ['61']], {'Mean': '64', 'Uncertainty (\xb1)': '3.0', 'Percentage uncertainty': '4.7 %'})
+table(E, mr, 'Resolution=0.01; Uncertainty=the furthest', [['0.52'], ['0.54'], ['0.59'], ['0.55']], {'Mean': '0.55', 'Uncertainty (\xb1)': '0.040', 'Percentage uncertainty': '7.3 %'})
+table(E, mr, 'Resolution=0.2', [['3.4'], ['3.4'], ['3.4'], ['3.4']], {'Mean': '3.4', 'Uncertainty (\xb1)': '0.10', 'Percentage uncertainty': '2.9 %'})
+table(E, mr, 'Uncertainty=the furthest', [['-2.0'], ['-3.0'], ['-7.0']], {'Mean': '-4.0', 'Uncertainty (\xb1)': '3.0', 'Percentage uncertainty': '75 %'})
 co = 'Combine Uncertainties'
 table(B, co, 'The values=added; Number=0.5', [['25.4', '0.1', '', ''], ['22.6', '0.1', '', '-1']], {'Result': '1.40', 'Uncertainty (\xb1)': '0.10', 'Percentage uncertainty': '7.1 %'}, bad=[['25.4', '-0.1', '', ''], ['22.6', '0.1', '', '-1']])     # a tube's wall
 table(B, co, 'The values=added; Number=2', [['3.50', '0.05', '', ''], ['1.25', '0.02', '', '']], {'Result': '9.50', 'Uncertainty (\xb1)': '0.14', 'Percentage uncertainty': '1.5 %'})
@@ -539,6 +539,48 @@ one(O, ur, 'Density 1=1060; Speed of sound in 1=1540; Density 2=1900; Speed of s
 ud = 'Ultrasound Doppler'
 law(O, ud, '', near=.02, f=('Frequency sent out', '5.00 MHz', lambda v: v.d * v.c / 2 / v.v / cos(v.t)), d=('Change of frequency', '1620 Hz', lambda v: 2 * v.f * v.v * cos(v.t) / v.c), v=('Speed of the blood', '0.500 m s-1', lambda v: v.d * v.c / 2 / v.f / cos(v.t)), t=('Angle beam to flow', '60.0 \xb0', lambda v: acos(v.d * v.c / 2 / v.f / v.v)), c=('Speed of ultrasound', '1540 m s-1', lambda v: 2 * v.f * v.v * cos(v.t) / v.d))
 no(O, ud, 'Frequency sent out=5; Speed of the blood=0.5; Angle=90; Change of frequency=1600; Speed of ultrasound=1540', bad='Frequency sent out=5; Speed of the blood=0.5; Change of frequency=5000; Speed of ultrasound=1540')           # a cosine over 1
+
+# ---------------------------------------------------------------- the letters and constants that differ, angles in radians, more signs and refusals
+rf = 'Refraction, Critical'
+for n1, n2, i_ in ((1, 1.52, 40), (1.33, 1, 35), (1.5, 1.33, 50), (1, 2.42, 80), (1.46, 1.44, 70)):
+    one(B, rf, 'Find=Refraction; n of where=%.2f; n of the other=%.2f; Angle of incidence=%.1f' % (n1, n2, i_), {'Angle of refraction': (asin(n1 * sin(radians(i_)) / n2), '\xb0')}, **(dict(bad='Find=Refraction; n of where=1; n of the other=1.5; Angle of incidence=95', miss='Find=Refraction; n of where=1.5', zero='Find=Refraction; n of where=0; n of the other=1.5; Angle of incidence=30') if n1 == 1 else {}))
+one(B, rf, 'Find=Refraction; n of where=1.50; n of the other=1.00; Angle of incidence=60.0', {'The ray': 'is totally reflected', 'Critical angle': (asin(1 / 1.5), '\xb0'), 'Angle of reflection': '60.0 \xb0'})
+one(B, rf, 'Find=Critical; n of where=1.52; n of the other=1.33', {'Critical angle': (asin(1.33 / 1.52), '\xb0')}, bad='Find=Critical; n of where=1.00; n of the other=1.50')
+one(B, rf, 'Find=Refraction; n of where=1.00; Angle of incidence=0.700 rad; Angle of refraction=0.440 rad', {'n of the other side': (sin(.7) / sin(.44), '')})
+one(O, c2, 'Known after it=one; Mass 1=0.200; Speed of 1 before=5.00; Mass 2=0.300; Speed of 1 after=3.00; Direction of 1 after=0.700 rad', (lambda q: {'Speed of 2 after': (q[0], 'm s-1')})(after(.2, 5, .3, 0, 0, 3, degrees(.7))))
+one(E, ke, 'Mass=2.00; Speed=3.00; Angle to a line=120', {'Momentum': (6, 'kg m s-1'), 'Momentum along it': (-3, 'kg m s-1')})
+sn = 'Ultrasound Scan'
+one(O, sn, 'Speed of sound=1540; Time there and back=65.0; Frequency=3.50', {'Depth or thickness': (1540 * 65e-6 / 2, 'm'), 'Wavelength': (1540 / 3.5e6, 'mm')}, bad='Speed of sound=1540; Time there and back=-65', zero='Speed of sound=0; Time there and back=65', miss='Time there and back=65')
+one(O, 'X-ray Tube', 'Tube voltage=100; Tube current=30.0', {'Greatest photon energy': (1.6e-14, 'J'), 'Greatest frequency': (1.6e-14 / 6.63e-34, 'Hz'), 'Shortest wavelength': (6.63e-34 * 3e8 / 1.6e-14, 'm'), 'Power put in': (3000, 'W')}, zero='Tube voltage=0', bad='Tube voltage=-100', miss='Tube current=30')
+pp = 'Photoelectric Effect'
+one(O, pp, 'Frequency of light=1.00e15; Work function=2.28', (lambda k_: {'Threshold frequency': (2.28 * 1.6e-19 / 6.63e-34, 'Hz')})(0))
+one(O, pp, 'Frequency of light=5.00e14; Work function=2.28', {'Photoelectrons': 'none', 'Photon energy': (6.63e-34 * 5e14, 'J')})
+dp = 'Deflected by Plates'
+def plates(q, m_, u, L, V_, d): a = q * V_ / d / m_; t = L / u; return {'Sideways distance': (a * t * t / 2, 'm'), 'Angle it turns': (atan(a * t / u), '\xb0')}
+one(B, dp, 'Particle=Electron; Speed going in=3.00e7; Length of plates=5.00; Voltage across=100; Plates apart=2.00', plates(1.6e-19, 9.11e-31, 3e7, .05, 100, .02), zero='Plates apart', miss='Particle=Electron; Speed going in=3e7')
+one(B, dp, 'Particle=Proton; Speed going in=1.00e6; Length of plates=8.00; Voltage across=400; Plates apart=4.00', lambda K: plates(1.6e-19, K.mp, 1e6, .08, 400, .04))
+one(B, dp, 'Particle=Alpha; Speed going in=1.50e6; Length of plates=10.0; Voltage across=500; Plates apart=5.00', lambda K: plates(3.2e-19, 6.646e-27 if K.b == O else 6.64e-27, 1.5e6, .1, 500, .05))
+one(B, db, 'Particle=Another; Mass=1.00 u; Speed=2.00e4', lambda K: {'de Broglie wavelength': (6.63e-34 / K.u / 2e4, 'm')})
+one(E, db, 'Particle=Another; Mass=938 MeV/c2; Speed=1.00e6', {'de Broglie wavelength': (6.63e-34 / (938e6 * 1.6e-19 / 9e16) / 1e6, 'm')})
+# ---------------------------------------------------------------- faults found by hand
+def warned(boards, form, vals, **more): one(boards, form, vals, {}, work=['Check the'], **more)        # refusing it would do too: then turn the case into bad=
+# FAULT: 1.6x10^-19 typed on a row in e is a charge in coulombs: no charge is that part of an electron's. It must say so
+for f_, rest in ((uf, 'Voltage across=200; Plates apart=0.01'), (cf, 'Speed=3e6; Flux density=0.5'), (db, 'Accelerated through=100'), (dp, 'Speed going in=2e6; Length of plates=5; Voltage across=100; Plates apart=1')):
+    warned(B, f_, 'Particle=Another; Mass=1.67e-27; Charge=1.6e-19; ' + rest)
+# FAULT: the masses of before and after differ by 1 %, a nucleon or more has been left out (here the 3 neutrons of a fission): 3000 MeV is no answer
+warned(B, er, 'The table has=masses in u', table=[['R', '1', '235.044'], ['R', '1', '1.0087'], ['P', '1', '140.914'], ['P', '1', '91.926']])
+# FAULT: 7.6 MeV for 1 nucleon before and 141 after
+warned(B, er, 'The table has=BE per', table=[['R', '1', '7.6'], ['P', '141', '8.4']])
+# FAULT: the photon of an annihilation at rest, as the books give it: 0.511 MeV, 2.43 pm. It says that the kinetic energy would be negative, for 0.3 %
+one(B, an, 'It is=Annih; Energy of a photon=0.512', {'Its wavelength': (6.63e-34 * 3e8 / (.512 * 1.6e-13), 'm')})
+one(B, an, 'It is=Annih; Energy of a photon=0.511', {'Its frequency': (.511 * 1.6e-13 / 6.63e-34, 'Hz')})
+one(B, an, 'It is=Pair; Energy of a photon=1.02', {'Its frequency': (1.02 * 1.6e-13 / 6.63e-34, 'Hz')})
+# FAULT: from the middle it is at -0.02 m for the first time after half a swing and a bit: a time there is, and a speed anyhow
+one(B, sh, 'It starts=in the; Amplitude=0.0500; Period=1.60; Displacement=-0.0200', {'Time t': ((pi + asin(.4)) * 1.6 / 2 / pi, 's'), 'Speed there': (2 * pi / 1.6 * sqrt(.05 ** 2 - .02 ** 2), 'm s-1')})
+# FAULT: the working says 3^2+4^2+-5^2, which is 0: the minus belongs in brackets
+one(B, mr, 'Use=Root mean', {'Root mean square': (sqrt(50 / 3), '')}, table=[['3.00'], ['4.00'], ['-5.00']], work=['(-5)^{2}'])
+# FAULT: the working says L1/L2=r1/r2^2 x (T1/T2)^4: the square is of the whole of r1/r2
+one(B, ts, 'Radius of star 1=2.00e9; Radius of star 2=1.00e9; Temperature of star 1=5000; Temperature of star 2=5000', {'Luminosity 1 / lum. 2': (4, '')}, work=['(r1/r2)^{2}'])
 
 # ---------------------------------------------------------------- the file
 def lines():
