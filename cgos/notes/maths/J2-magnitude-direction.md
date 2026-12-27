@@ -16,17 +16,17 @@ find: angle with the positive x-axis, angle to i, tan theta, quadrant, obtuse
 
 Draw it. Then tan of the acute angle = up ÷ across.
 ```fig 116
-view 14 8 180 106 -4 3 -0.8 4.6
+view 40 8 167 106 -4 3 -0.8 4.6
 axes "" ""
 arrow 0 0 -3 4 blue thick
 line -3 0 -3 4 grey dash
 arc 0 0 26 0 126.9 red
 arc 0 0 16 126.9 180
 view
-text 128 66 "126.9°" red bold
-text 62 80 "53.1°" c
-text 26 50 "4" c
-text 72 98 "3" c
+text 134 64 "126.9°" red bold
+text 78 78 "53.1°" c
+text 50 50 "4" c
+text 85 101 "3" c
 text 200 30 "−3i + 4j" blue bold
 text 200 54 "tan⁻¹(4/3) = 53.1°"
 text 200 78 "from i, anticlockwise:"

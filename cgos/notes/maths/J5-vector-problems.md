@@ -45,7 +45,7 @@ text 80 6 "A" bold c
 text 208 104 "B" bold
 text 148 54 "M" bold
 text 115 114 "N" bold c
-text 112 72 "P" bold
+text 87 63 "P" bold
 text 240 24 "M: middle of AB"
 text 240 42 "N: middle of OB"
 text 240 66 "P is on both lines"

@@ -18,21 +18,20 @@ arrow 0 0 4 0 blue thick
 arrow 4 0 4 3 red thick
 arrow 0 0 4 3 green thick
 view
-text 80 116 ""
 text 74 94 "4i" blue bold
 text 146 60 "3j" red bold
 text 46 50 "4i + 3j" green bold c
 line 270 78 270 10
 line 270 78 350 78
 line 270 78 222 112
-arrow 270 78 312 78 blue thick
-arrow 270 78 270 38 red thick
-arrow 270 78 246 95 green thick
-text 304 68 "i" blue bold
-text 258 44 "k" red bold
-text 236 88 "j" green bold
-text 330 70 "x"
-text 232 112 "y" c
+arrow 270 78 246 95 blue thick
+arrow 270 78 312 78 red thick
+arrow 270 78 270 38 green thick
+text 240 82 "i" blue bold
+text 304 66 "j" red bold
+text 254 44 "k" green bold
+text 232 112 "x" c
+text 340 68 "y"
 text 278 14 "z"
 ```
 
