@@ -1,7 +1,7 @@
 ref: A22
 group: A: Algebra
 find: inequality inequalities solve number line open circle closed circle set notation integer values quadratic inequality
-find: solve 3x + 5 > 11, represent the solution on a number line, list the integer values, solve x^2 - x - 12 < 0, write in set notation
+find: solve 3x + 5 > 11, represent the solution on a number line, list the integer values, solve x^2 - x - 12 < 0, write in set notation, work out all the possible values of x, possible values
 
 # Solving Inequalities
 
