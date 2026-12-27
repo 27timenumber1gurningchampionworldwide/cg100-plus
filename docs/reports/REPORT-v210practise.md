@@ -57,7 +57,10 @@ At most 64 kinds of question are kept, one line each, in CG100P.VAR.
 - **Screens, by keys from HOME**, and Due Today over days with the simulator's clock: midnight, a week unopened, the clock set back a month, wrong again, learnt.
 - **New suite** `v210practest`, 1923 checks; it runs without the OS image, so GitHub runs it too.
 - **Builds:** CG100+, with giac, the codemap test and hwbig: no errors.
-- **Full run:** RUNLINE
+- **Full run** (`run.sh --touched`, 27 December, 286 suites, main merged): two emulator suites below their baseline, the others at theirs.
+  - `v200selftestemu`, 93 of 94: OS 02.00's storage of 4.7 MB has no room for CG100+ with all its parts any more, so the add-in was never on it. The test now runs twice there, each time without some parts (as v210merge has it). Run again: 95 of 95.
+  - `v200caretemutest`, 13 of 14, also when run again, **still red**: in Femboy Dark one frame of seven, DOWN out of a fraction, comes one tick (16 ms) later with the gliding cursor; the frames after it are on time. It depends on the moment the keys begin: with that moved by 2 to 15 ms, main's build without this job is late just as often (4 of 8 starts; this build 3 of 6). The test and its limit are as they were.
+  - An earlier full run, on 26 December, ran out of disk; the suites that failed for that passed when run again.
 
 ## Limits
 
