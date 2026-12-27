@@ -101,9 +101,9 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGFURTH.CGP | Further Maths | 472 | CGMATHS.CGP | further | no | yes |
 | CGDISC.CGP | Discrete (Further Maths' option) | 95 | CGCS.CGP | further | no | yes |
 | CGFORMS.CGP | Subject Forms (what draws and solves the forms of the next three and of GCSE Maths) | 42 | | | yes | yes |
-| CGBIO.CGP | Biology | 45 | CGFORMS.CGP | biology | no | yes |
-| CGCHEM.CGP | Chemistry | 66 | CGFORMS.CGP | chemistry | no | yes |
-| CGPHYS.CGP | Physics | 74 | CGFORMS.CGP | physics | no | yes |
+| CGBIO.CGP | Biology | 56 | CGFORMS.CGP | biology | no | yes |
+| CGCHEM.CGP | Chemistry | 92 | CGFORMS.CGP | chemistry | no | yes |
+| CGPHYS.CGP | Physics | 94 | CGFORMS.CGP | physics | no | yes |
 | CGCS.CGP | Computer Science | 105 | | computing | no | yes |
 | CGGCSE.CGP | GCSE Maths | 229 | CGMATHS.CGP, CGFORMS.CGP | gcse | no | yes |
 | CGPYTHON.CGP | Python | 215 | | | no | yes |

@@ -49,6 +49,21 @@ merged here. Edexcel and OCR alone:
 - Graphs: a gradient (or intercept) of the wrong sign is taken as its size, and the working says so. % Uncertainty says "repeatable" of repeats only.
 - Stationary Waves, OCR: g only for a string. Six choices are shorter, clear of the arrow.
 
+## Switched on (27 December, `v210bio`, `sci-boards` and `sci-aqa-phys` merged in)
+
+- My Subjects, the welcome tour and the installer's list offer AQA, Edexcel and OCR for Physics (simulator: `SIM_SUBJ=physics=ocr` or `edexcel`). OCR has two courses,
+  A and B (Advancing Physics); the bottom line of My Subjects says "OCR here is OCR A, not OCR B".
+- **Forms with another name** are found by Practise and a note's link by AQA's name (REPORT-v210chem.md): Standing Waves and Black Body Radiation (Edexcel), Background Count
+  (both), X-ray Attenuation (OCR).
+- **Practise's questions** are written for AQA's rows. At a board where they don't fit a form, Practise doesn't offer it (`NOT_ASKED`): Annihilation, Pairs; Gravity: Force, g, V;
+  Orbits, Satellites; Hubble's Law (both boards); Ideal Gas, Speed of Molecules, Binding Energy, Parallax (Edexcel); Star: Wien and Stefan (OCR). Without that they said "Memory ERROR",
+  or showed a row without its value. For questions there `practise_sci.inc` needs recipes for these boards.
+- `run.sh --public`, 28 suites at their numbers: scitest 26962 of 26964 and v200subjtest 393 of 395 (the rest need CASIO's image), scitabletest 1812, sciboardtest 316,
+  v210formstest 14257, v210practest, v210notestest, latetest, noparttest, the languages, the searches and others. `sizetest`: all files together had grown by 71,120 bytes
+  since `sizes.txt` was written, 1.4 % where 1 % is allowed: the three subjects' boards, in their parts. `sizes.txt` has the new sizes.
+- AQA against `sci-aqa-phys`: 3434 runs, 0 different in picture or text. The board changed in My Subjects while CG100+ runs: 1324 times, 0 different from a fresh start.
+- CGOS.g3a 2053560 (`v210bio` 2047196, `sci-boards` 2038736), CGPHYS.CGP 93644, CGFORMS.CGP 45060. Of the core's 6364 more, about 800 are `sci-aqa-phys`.
+
 ## Checked
 
 - `cgos/tests/v210phys_check.py`: 382 cases of our own with our own numbers. The expected values are worked out in that file from the definitions (arithmetic, and
