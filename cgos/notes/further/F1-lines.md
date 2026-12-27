@@ -5,7 +5,7 @@ find: find a vector equation of the line through the points, write the line in t
 
 # Lines in 3D
 
-**r = a + λb**: a is any point on the line, b its direction. Through A and B: b = $vec(AB)$ = b − a.
+**r = a + λb**: a is any point on the line, b its direction. Through A and B: its direction is AB = b − a.
 
 ## The forms
 | Form | Line through (1, 2, −1), direction (2, −1, 3) |
@@ -36,7 +36,7 @@ find: cartesian to vector form, vector to cartesian
 find: show that the point lies on the line, collinear
 
 Put it in: all three coordinates must give the **same λ**. (5, 0, 5): 1 + 2λ = 5, 2 − λ = 0, −1 + 3λ = 5 all give λ = 2. Yes.
-+ Three points are collinear if $vec(AB)$ is a multiple of $vec(AC)$, and they share A. Say both.
++ Three points are collinear if the vector AB is a multiple of AC, and they share A. Say both.
 ! Writing "l = …" with no r. The equation starts **r =**.
 
 ## Go on

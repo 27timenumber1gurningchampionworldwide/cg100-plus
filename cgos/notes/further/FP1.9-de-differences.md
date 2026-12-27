@@ -10,7 +10,7 @@ find: use the approximation to estimate the value of y at x = 0.2, step length h
 Replace each derivative by differences of neighbouring y's, step h:
 $$dy/dx≈(y_(n+1)-y_n)/h$$
 $$dy/dx≈(y_(n+1)-y_(n-1))/(2h)$$
-$$d^2*y/dx^2≈(y_(n+1)-2y_n+y_(n-1))/h^2$$
+$$(d^2*y)/dx^2≈(y_(n+1)-2y_n+y_(n-1))/h^2$$
 Then solve for yₙ₊₁ and step forward.
 
 ## First order

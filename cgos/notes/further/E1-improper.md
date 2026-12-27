@@ -11,7 +11,7 @@ An integral is improper if a limit is **±∞**, or the function is **undefined*
 find: integral from 0 to infinity, exponential
 
 ∫xe⁻²ˣ dx from 0 to ∞
-1. $lim(t→∞,(∫_0^t x*e^(-2x)*dx))$
+1. The limit of $∫_0^t x*e^(-2x)*dx$ as t → ∞
 2. By parts: [−½xe⁻²ˣ − ¼e⁻²ˣ] from 0 to t
 3. = −½te⁻²ᵗ − ¼e⁻²ᵗ + ¼
 4. As t → ∞, te⁻²ᵗ → 0 and e⁻²ᵗ → 0

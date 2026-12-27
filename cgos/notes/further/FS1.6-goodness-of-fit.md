@@ -8,7 +8,7 @@ find: test whether the data can be modelled by a Poisson distribution, state the
 # Goodness of Fit
 
 H₀: the data follow the model. H₁: they don't.
-$$X^2=∑(O-E)^2/E$$
+$$X^2=∑((O-E)^2/E)$$
 E = total × probability from the model. Large X²: bad fit, **reject** (always the upper tail).
 > Degrees of freedom = classes − 1 − number of parameters **estimated from the data**
 

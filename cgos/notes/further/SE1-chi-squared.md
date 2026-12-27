@@ -7,7 +7,7 @@ find: test at the 5% level whether there is an association between, interpret th
 
 # Chi-squared: Association
 
-$$χ^2=∑(O-E)^2/E$$ 
+$$χ^2=∑((O-E)^2/E)$$ 
 @ aqa
 Given. **E = row total × column total ÷ grand total** and the degrees of freedom are not.
 @ edexcel ocr mei
@@ -56,7 +56,7 @@ If an **E** is small, cells are often joined. The question does it for you; coun
 find: Yates' correction 2x2 table one degree of freedom
 
 With ν = 1 make each difference smaller by ½:
-$$χ^2=∑(abs(O-E)-0.5)^2/E$$
+$$χ^2=∑((abs(O-E)-0.5)^2/E)$$
 | O (E) | Yes | No |
 |---|---|---|
 | A | 15 (10) | 5 (10) |
