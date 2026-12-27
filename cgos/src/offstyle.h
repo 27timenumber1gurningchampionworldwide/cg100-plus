@@ -9,7 +9,7 @@
 /* the saved numbers (SI_OFFANIM; 0 to 2 as before): only append */
 enum { ST_OFF, ST_CG, ST_CASIO, ST_SCREEN, ST_THEME, ST_MINIMAL, ST_NAME, ST_OWN, ST_COUNT };
 /* SI_STARTANIM */
-enum { SU_NONE, SU_CG, SU_FADE, SU_CRT, SU_OWN, SU_COUNT };
+enum { SU_NONE, SU_CG, SU_FADE, SU_CRT, SU_OWN, SU_SAGE, SU_COUNT };     /* (SU_SAGE: only in its theme, greatsage.h; in another none) */
 
 /* People's own animations, in the My files folder (docs/ANIMATIONS.md, tools/mkanim.py) */
 #define OWN_OFF   "My files\\POWEROFF.CGA"
