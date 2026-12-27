@@ -43,6 +43,7 @@ find: line passes through, find a and n, find k and b, undo the log
 1. Gradient (1.9 − 0.7)/5 = 0.24 = log b, so b = 10⁰·²⁴ = **1.74**
 2. Intercept 0.7 = log k, so k = 10⁰·⁷ = **5.01**
 3. **y = 5.01 × 1.74ˣ**
+**From a table:** work out the logs, plot them, draw one straight line through the middle of the points. Gradient from two points **on the line**, far apart.
 ! The intercept is log k, **not** k. Undo it with 10ˣ (or eˣ if ln was used).
 ! Read the intercept only where the horizontal axis is 0. Else use a point.
 

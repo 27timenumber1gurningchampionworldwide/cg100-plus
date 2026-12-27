@@ -41,7 +41,8 @@ find: inequality with a power, 0.8^n < 0.1, least integer n, sign changes when d
 ## Change of base
 find: change the base of a logarithm, log base 4 to log base 2
 
-**logₐ x = log_b x/log_b a** for any other base b.
+$$log(a,x)=log(b,x)/log(b,a)$$ given
+b can be any other base.
 **log₄ x = log₂ x/log₂ 4 = ½ log₂ x**
 It turns an equation with two bases into one with one base.
 @ all

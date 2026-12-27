@@ -57,4 +57,4 @@ find: limitation, criticise, refine the model, why unsuitable for large t
 ## Go on
 [Exponential Model](solve:Exponential Model)
 [Straight lines from logs](note:F6)
-[Differential equations](note:H8)
+[Differential equations](note:H7)

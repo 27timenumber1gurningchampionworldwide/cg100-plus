@@ -20,4 +20,4 @@ Twice as many bacteria make new ones twice as fast. Whenever **the rate is propo
 ## Go on
 [All standard derivatives](note:G2)
 [Growth and decay](note:F7)
-[Differential equations](note:H8)
+[Differential equations](note:H7)
