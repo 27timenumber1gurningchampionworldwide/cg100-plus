@@ -77,9 +77,24 @@ The pages are drawn and packed before the session, so no code of CG100+ has to r
 - `v200usbtest` (163): holds CG100+ on Casio's pages, by one byte in a gap of Casio's code that nothing runs, so the way out stays tested.
 - `v200screenemu` (37): the comparison above asks for real answers now.
 
+### Two checks that are below their baseline
+
+`run.sh --touched` picks every suite for this change (`lib/`). All pass but one check each in two, so **this is not at baseline**. Neither was changed or lowered:
+
+- **`v200selftestemu`, "02.00: all screens as expected" (93 of 94):** plain `main` (e7bb2b43a) fails it too, with the same number. Not from here.
+- **`v200catbacktest`, "slow the first letter, then BACK" (148 of 149):** with a storage 20 times slower than the emulator's, BACK tapped while HOME's search first reads the storage is lost at 6
+  moments; 3 are allowed. `main` passes. It hangs on where CGOS.g3a lies in the storage, not on this code: idle bytes were added to both and nothing else.
+
+| Idle bytes added | 0 | 100 | 300 | 600 | 1,200 | 1,800 | 2,500 | 3,200 | 5,000 | 5,604 | 6,200 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| this branch, moments lost | 6 | 6 | 3 | 0 | 0 | 0 | 3 | 3 | | | |
+| `main`, moments lost | 0 | | | 0 | 0 | | | | 0 | 3 | **6** |
+
+  So the next few KB on `main` bring it there as well. The mend belongs in the key handling: a key pressed and let go wholly inside one long call of the OS is seen by nobody. A job of its own.
+
 ## Size
 
-The core is 2,772 bytes bigger. During a session about 35 KB of memory for USB Flash, less for OS Update.
+The core is 3,076 bytes bigger: 2,045,548 with `main` of 27 Dec, 51,604 left. During a session about 35 KB of memory for USB Flash, less for OS Update.
 
 ## For the SDK
 
