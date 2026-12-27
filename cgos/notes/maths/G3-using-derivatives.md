@@ -8,6 +8,7 @@ find: find the equation of the tangent to the curve at the point, find the equat
 - **Tangent** at x = a: gradient f'(a), through (a, f(a)).
 - **Normal:** gradient **−1/f'(a)**, through the same point.
 - **Stationary point:** f'(x) = 0. Solve, then find y.
+- **Turning point:** a maximum or a minimum. Every turning point is stationary, but not the other way round.
 - **Its nature:** f'' > 0 is a **minimum**, f'' < 0 a **maximum**.
 
 ```fig 108

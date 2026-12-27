@@ -7,15 +7,15 @@ find: differentiate from first principles, prove from first principles that the 
 
 The **derivative** f'(x) is
 $$lim(h→0, (f(x+h)-f(x))/h)$$ given
-**dy/dx** or f'(x) is the **gradient of the tangent** at x, the rate at which y changes with x. The chord from x to x + h turns into the tangent when h gets to 0.
+**dy/dx** or f'(x) is the **gradient of the tangent** at x, the rate at which y changes with x. The chord from x to x + h gets closer and closer to the tangent as h → 0.
 
 ```fig 138
 slider H 2 0.1 3 0.1 "h"
 view 14 6 210 116 -0.6 4.4 -0.6 6
 axes "" ""
 plot 0.3*x^2+0.6 -0.6 4.2 blue thick
-line -0.4 0.42 3.6 2.82 grey dash
-line 0 0.9-0.6*(1+0.3*H)+0 4.3 0.9+(3.3)*(0.6+0.3*H) red thick
+line -0.4 0.06 3.6 2.46 grey dash
+line 0 0.9-(0.6+0.3*H) 4.3 0.9+(3.3)*(0.6+0.3*H) red thick
 dot 1 0.9 3
 dot 1+H 0.3*(1+H)^2+0.6 3 red
 view

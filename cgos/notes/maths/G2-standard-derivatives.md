@@ -14,6 +14,9 @@ find: find dy/dx, differentiate y = 3x^4, differentiate square root, differentia
 | sin kx | k cos kx | learn |
 | cos kx | −k sin kx | learn |
 | tan kx | k sec² kx | given |
+@ aqa
+The booklet has tan x. The k comes from the chain rule.
+@ all
 These are only true with x in **radians**.
 
 ## The other given ones
@@ -24,6 +27,11 @@ find: derivative of sec x, cosec x, cot x
 | sec x | sec x tan x |
 | cosec x | −cosec x cot x |
 | cot x | −cosec² x |
+@ edexcel
+The booklet has them with kx: sec kx gives k sec kx tan kx, and so on.
+@ aqa
+With kx inside, multiply by k.
+@ all
 
 ## Powers of x
 find: root x, 1/x, negative and fractional powers, expand first, split a fraction
