@@ -58,7 +58,8 @@ class Note:
                 self.wrong.append('boards: %s has no board "%s"' % (self.subject, b))
         self.boards = [b for b in self.boards if b in has] or has
         self.ref = self.by_board('ref')
-        self.group = self.by_board('group')
+        # (the board's own letter or number, "B: Algebra" or "2 Algebra", is not the row's: the calculator puts the row's in a circle)
+        self.group = {b: re.sub(r'^([A-Z]:|\d+) +(?=[A-Z])', '', g) for b, g in self.by_board('group').items()}
 
     def bad(self, i, what):
         self.wrong.append('line %d: %s' % (i + 1, what))
