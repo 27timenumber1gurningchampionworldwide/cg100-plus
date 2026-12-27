@@ -166,7 +166,7 @@ static sci_form_t const *io_find(int n, int *s)
 {
     *s = 0;
     while(*s < NSUBJ && n >= first_id(*s + 1)) ++*s;
-    if(*s == NSUBJ || !*sci_form(n, NULL)->name) return NULL;
+    if(*s == NSUBJ || !*sci_form(n, &(sci_subject_t const *){ NULL })->name) return NULL;
     LATE_TAKE(subj[*s].pack);
     if(!sci_open_now(*s)) return NULL;
     n -= first_id(*s);

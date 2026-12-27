@@ -108,10 +108,12 @@ char const *sci_name_for(char const *s)
     return sci_text_for(s, t[k], sizeof t[k]);
 }
 /* the search words: everybody's, then the course's */
+static bool not_asked;                      /* ... with NOT_ASKED among them */
 char const *sci_words_for(char const *s)
 {
     static char *t;
     static int size;
+    not_asked = false;
     if(!strchr(s, SCI_MARK)) return s;
     int const l = (int)strlen(s) + 1;
     if(l > size) { free(t); t = malloc(size = l); }
@@ -122,6 +124,7 @@ char const *sci_words_for(char const *s)
         bool mine;
         char const *a = part(&s, &n, &mine);
         if(!mine) continue;
+        if(n == 1 && *a == *NOT_ASKED) { not_asked = true; continue; }
         if(o) t[o++] = ' ';
         memcpy(t + o, a, n);
         o += n;
@@ -130,6 +133,23 @@ char const *sci_words_for(char const *s)
     return t;
 }
 
+/* a form's name at AQA, by which Practise and the notes know it, whatever the course calls it; one that AQA hasn't: its own */
+static char const *aqas(int s, char const *name, char const *own)
+{
+    uint8_t const was = sci_course;
+    sci_course = sci_subj[s].aqa;
+    if(sci_has_name(name)) own = sci_name_for(name);
+    sci_course = was;
+    return own;
+}
+char const *sci_known(int k)
+{
+    int i = 0;
+    while(i < NSUBJ - 1 && k >= sci_first_id(i + 1)) i++;
+    sci_subject_t const *s;
+    char const *own = sci_form(k, &s)->name;
+    return *own ? aqas(i, ((sci_row_t const *)sci_forms_of(i)->text)[k - sci_first_id(i)].name, own) : own;
+}
 sci_row_t const *sci_form(int k, sci_subject_t const **s)
 {
     static sci_row_t const none = { "", "" };           /* (of a subject that isn't installed: nothing finds it) */
@@ -142,10 +162,7 @@ sci_row_t const *sci_form(int k, sci_subject_t const **s)
         sci_course = sci_course_of(i);
         own.name = sci_has_name(r->name) ? sci_name_for(r->name) : "";
         own.keys = *own.name ? sci_words_for(r->keys) : "";
-        if(!s && *own.name) {               /* (Practise and the notes know a form by AQA's name, whatever the course calls it) */
-            sci_course = sci_subj[i].aqa;
-            if(sci_has_name(r->name)) own.name = sci_name_for(r->name);
-        }
+        if(!s && *own.name) own.name = not_asked ? "" : aqas(i, r->name, own.name);
         sci_course = was;
         return &own;
     }

@@ -2824,7 +2824,7 @@ int main(int argc, char **argv)
             for(int s = 0; s < 4; s++) for(int g = 0; g < all[s]->ngroups; g++) for(int i = 0; i < all[s]->groups[g].n; i++) {
                 sci_form_t const *f = all[s]->groups[g].forms + i;          /* a form, the names of its rows behind it */
                 char t[80];
-                sci_course = ON_AQA;                                        /* (as a link names it: sci_form with NULL) */
+                sci_course = ON_AQA;                                        /* (as a link names it: sci_known) */
                 while(sci_course < ON_GAQA && !sci_has_name(f->name)) sci_course <<= 1;
                 printf("form %s", sci_text_for(f->name, t, sizeof t));
                 for(int k = 0; k < f->nf; k++) if(f->f[k].name && !(f->f[k].flags & SF_HIDE) && *sci_text_for(f->f[k].name, t, sizeof t)) printf("\t%s", sci_text_for(f->f[k].name, t, sizeof t));

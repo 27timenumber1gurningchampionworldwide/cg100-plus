@@ -58,6 +58,8 @@
         a form's name       a course it has no name for doesn't list it, in no list and no search. The first text is the A-levels': a GCSE lists
                             a form only by its mark. A topic with no form of the course isn't shown
         .keys               the words before the first mark are everybody's, a mark's are more of them: "burette acid" FOR_OCR "back titration"
+                            FOR_EDX NOT_ASKED: Practise's questions (practise_sci.inc, written for AQA's rows) don't fit the form at this board, so
+                            it isn't offered there (sciboardtest.py finds those that need it)
         a table's heads and sides (not the names of fixed rows)
         .list               where the name changes, this has to as well (a course with none: its name)
         a topic's name      SCI_GROUP("Fields" FOR_OCR "Gravitational Fields", fields)
@@ -114,6 +116,7 @@
 #define FOR_AQA "\036A"
 #define FOR_EDX "\036B"
 #define FOR_OCR "\036D"
+#define NOT_ASKED "~"
 #define FOR_GAQA "\036H"
 #define FOR_GEDX "\036P"
 #define FOR_GOCR "\036`"
@@ -315,8 +318,9 @@ bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the
 /* --- in the core (sci_core.c): asked at every key of a search, and opens nothing ------------------------- */
 int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
-sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't. s NULL: with
-                                               the name AQA has for it, if it has one: what looks a form up by its name (Practise, a note's link) */
+sci_row_t const *sci_form(int i, sci_subject_t const **s);      /* as the course has it, until the next call; "", "": it hasn't. s NULL: for
+                                               Practise, with the name it has for the form: sci_known's; "": NOT_ASKED */
+char const *sci_known(int i);               /* the name AQA has for form i, if it has one: a note's link has that */
 char *sci_notes(int s, int *len);           /* notefind.c: PART_TEXTS of the notes and pages, as the course has them (NS_CHEM ...) */
 /* ... and between it and sci.c: */
 enum { NSUBJ = 4 };

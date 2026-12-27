@@ -2373,7 +2373,7 @@ static bool tools(bool result)              /* true: HOME */
     note_hit_t topic;
     if(result && F->graph) { p[n] = (popitem_t){ "Graph", NULL, 0 }; act[n++] = 2; }
     if(F->note) { p[n] = (popitem_t){ "Notes", NULL, 0 }; act[n++] = 1; }
-    char const *const known = sci_form(form_id, NULL)->name;        /* (a note may link to it by AQA's name) */
+    char const *const known = sci_known(form_id);        /* (a note may link to it by AQA's name) */
     if(notes_lead(false, F->name, &topic) || (strcmp(known, F->name) && notes_lead(false, known, &topic))) { p[n] = (popitem_t){ "Topic Notes", NULL, 0 }; act[n++] = 4; }      /* V210NOTES */
     if(!result) { p[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 0; }
     if(practised(form_id)) { p[n] = (popitem_t){ "Practise", NULL, 0 }; act[n++] = 5; }      /* V210PRACT */

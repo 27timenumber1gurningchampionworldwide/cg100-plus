@@ -6,7 +6,7 @@ both searches, and a board changed in My Subjects while CG100+ runs. The real fo
 import os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sciplay
+import scratch, sciplay
 from sciplay import HOME, LET, load, path, plain, play, sim
 sciplay.EXTRA = {'SIM_SCITRIAL': '1'}
 VERB = '-v' in sys.argv
@@ -206,4 +206,22 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
             check('... no search has them', not any('All the Links' in r or r.startswith(('Go ', 'exit')) for x in a for r in x), '-> %s' % a)
         a = last(word('quokka') + ['OK'], 'AQA', SIM_NOTES=one)
         check('... at AQA they are there', any('All the Links' in r for r in a), '-> %s' % a)
+
+# Practise's questions are written for AQA's rows (src/practise_sci.inc): at another board each way of each form that it offers has to give a question, and
+# the answer that the formula of v210pract_sci.py gives; a form that they don't fit says NOT_ASKED (sci.h). Atom economy is over the products there
+import subprocess, v210pract_read as rd, v210pract_sci as facts
+OTHER = {'Atom Economy': lambda n: 100 * n[0] * n[1] / sum(a * b for a, b in zip(n[::2], n[1::2]))}
+for b in BOARDS[1:]:
+    e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
+    e.update(SIM_APP='practise', SIM_SEEDS='12', SIM_NEWBOARDS='1', SIM_SUBJ='biology=%s,chemistry=%s,physics=%s' % ((b.lower(),) * 3))
+    asked, bad = set(), []
+    for q in rd.read(subprocess.run([sciplay.SIM], input=b'', capture_output=True, env=e, timeout=300).stdout):
+        if q.subject not in KEY or q.fail and str(q.why).startswith('-1'): continue             # (-1: not offered)
+        asked.add(q.name)
+        if q.fail: bad.append((q.name, q.way, q.why)); continue
+        nums = [(rd.number(v), u) for _, _, v, u in q.rows if rd.number(v) is not None]
+        try: want = OTHER[q.name]([n for n, _ in nums]) if q.name in OTHER else facts.right(q.subject[0], q.name, q.way, nums, [v for _, _, v, _ in q.rows if rd.number(v) is None], q.unit)
+        except Exception as x: want = repr(x)
+        if not isinstance(want, (int, float)) or abs(want - q.value) > (.02 if 'L' in q.kind else 1e-6) * abs(want): bad.append((q.name, q.way, q.rows, q.find, q.value, want))      # (constants of the board: 2 %)
+    check('%s: Practise asks what the forms there can answer' % b, len(asked) > 100 and not bad, '%d forms -> %s' % (len(asked), sorted({x[0] for x in bad}) + bad[:2]))
 print('passed %d of %d' % (passed, total))
