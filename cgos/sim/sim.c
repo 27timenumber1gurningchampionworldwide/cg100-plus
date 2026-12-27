@@ -158,6 +158,14 @@ int sim_sprintf(char *out, char const *fmt, ...)
 static int textlog;
 static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
+/* GREATSAGE: a theme's name, a character of ours as SIM_TEXTLOG and the source write it */
+static char const *plain_name(char const *s)
+{
+    static char name[96];
+    char *e = name;
+    for(*e = 0; *s && e < name + 88; s++) e += sprintf(e, (unsigned char)*s < 0x7f ? "%c" : "\\x%02x", (unsigned char)*s);
+    return name;
+}
 void sim_raw_log(int x, int y, int font, char const *str)
 {
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
@@ -485,7 +493,7 @@ static void panel_frame(void)
             if(f) {
                 int fx = 0;
                 while(fx < DWIDTH && fresh[DWIDTH * first + fx] == sim_panel[DWIDTH * first + fx]) fx++;
-                fprintf(f, "%s rows=%d first=%d x=%d raw=%04x panel=%04x fresh=%04x key=%s |", theme_pal(theme_cur)->name, bad, first, fx,
+                fprintf(f, "%s rows=%d first=%d x=%d raw=%04x panel=%04x fresh=%04x key=%s |", plain_name(theme_pal(theme_cur)->name), bad, first, fx,
                         gint_vram[DWIDTH * first + fx], sim_panel[DWIDTH * first + fx], fresh[DWIDTH * first + fx], cost_key);
                 for(int i = 1; i < sim_argc; i++) fprintf(f, " %s", sim_argv[i]);
                 fprintf(f, "\n");
@@ -1297,9 +1305,9 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
     if(!bad || !log) return;
     FILE *f = fopen(log, "a");
     if(!f) return;
-    if(wt) fprintf(f, "%s pairs=%ld worst text %04x/%04x -> %04x/%04x contrast %.2f -> %.2f at %d,%d |", theme_pal(theme_cur)->name,
+    if(wt) fprintf(f, "%s pairs=%ld worst text %04x/%04x -> %04x/%04x contrast %.2f -> %.2f at %d,%d |", plain_name(theme_pal(theme_cur)->name),
                    bad, wa, wb, wA, wB, th_cr(wa, wb), th_cr(wA, wB), wx, wy);
-    else fprintf(f, "%s pairs=%ld worst edge %04x/%04x -> %04x/%04x dE %.1f -> %.1f at %d,%d |", theme_pal(theme_cur)->name,
+    else fprintf(f, "%s pairs=%ld worst edge %04x/%04x -> %04x/%04x dE %.1f -> %.1f at %d,%d |", plain_name(theme_pal(theme_cur)->name),
                  bad, wa, wb, wA, wB, th_de(wa, wb), th_de(wA, wB), wx, wy);
     fprintf(f, " %s", getenv("SIM_APP") ? getenv("SIM_APP") : "");
     for(int i = 1; i < sim_argc; i++) fprintf(f, " %s", sim_argv[i]);
@@ -2206,9 +2214,9 @@ int main(int argc, char **argv)
         char const *t = getenv("SIM_THEME");
         int n = atoi(t);
         for(int i = 0; i < theme_count; i++) {
-            char a[32], b[32]; int la = 0, lb = 0;
-            for(char const *p = palettes[i].name; *p && la < 31; p++) if(*p != ' ') a[la++] = *p | 0x20;
-            for(char const *p = t; *p && lb < 31; p++) if(*p != ' ' && *p != '-' && *p != '_') b[lb++] = *p | 0x20;
+            char a[40], b[40]; int la = 0, lb = 0;
+            for(char const *p = plain_name(palettes[i].name); *p && la < 39; p++) if(*p != ' ') a[la++] = *p | 0x20;
+            for(char const *p = t; *p && lb < 39; p++) if(*p != ' ' && *p != '-' && *p != '_') b[lb++] = *p | 0x20;
             a[la] = b[lb] = 0;
             if(!strcmp(a, b)) n = i;
         }
@@ -2289,7 +2297,7 @@ int main(int argc, char **argv)
             int i = k < theme_count ? k : TH_CUSTOM + k - theme_count;
             palette_t const *p = theme_pal(i);
             printf("PAL %d|%s|bg=%04x ink=%04x bar=%04x bar_ink=%04x sel=%04x sel_ink=%04x accent=%04x muted=%04x hi=%04x "
-                   "dim=%04x bezel=%04x red=%04x green=%04x magenta=%04x cyan=%04x yellow=%04x ic1=%04x ic2=%04x ic3=%04x ex=%x\n", i, p->name,
+                   "dim=%04x bezel=%04x red=%04x green=%04x magenta=%04x cyan=%04x yellow=%04x ic1=%04x ic2=%04x ic3=%04x ex=%x\n", i, plain_name(p->name),
                    p->bg, p->ink, p->bar, p->bar_ink, p->sel, p->sel_ink, p->accent, p->muted, p->hi, p->dim, p->bezel,
                    p->red, p->green, p->magenta, p->cyan, p->yellow, p->ic1, p->ic2, p->ic3, p->extras);
         }

@@ -338,6 +338,8 @@ for n, (keys, extra, store, kinds) in S.items():
         stray &= L.max(axis=-1) - L.min(axis=-1) <= 60      # (V110POLISH: a lit icon's own colour in Casio's picture is no fringe)
         if tag.split(' / ')[0].rsplit(' ', 1)[0] in ('Trans', 'Lesbian', 'Bi', 'Nonbinary', 'Pride'):
             stray[20:24] = stray[190:196] = False         # (V200PRIDE: the bars' edge is the flag, its stripe beside a stripe the lit row's colour)
+        if tag.startswith('Great Sage'):
+            stray &= ~near(im, 0xD567, 2)                  # (GREATSAGE: a lit box has a gold edge: greatsage.h SAGE_TRIM)
         if stray.sum():
             ys, xs = np.nonzero(stray)
             bad['edge'].append('%s: %d px, e.g. %d,%d %s' % (tag, stray.sum(), xs[0], ys[0], im[ys[0], xs[0]].tolist()))

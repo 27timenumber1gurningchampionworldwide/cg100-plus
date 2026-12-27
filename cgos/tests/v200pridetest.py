@@ -64,7 +64,7 @@ FOUR = ['Femboy', 'Femboy Dark', 'Gay', 'Gay Dark']
 SECTION = FOUR + NEW
 
 #--- 1. the palettes
-check('numbers 32 to 41, in order, after the older ones', NAME[32:] == NEW, NAME[32:])
+check('numbers 32 to 41, in order, after the older ones', NAME[32:42] == NEW, NAME[32:42])
 check('the older ones keep their numbers', [NAME.index(n) for n in FOUR + ['Syrup', 'OLED']] == [12, 23, 29, 30, 31, 22])
 CB = re.findall(r'/\* (.+?) *\*/ \{ (.+?) \}', open(HERE + '/../src/cb_cols.h').read())
 CB = {n: [int(x, 16) for x in re.findall(r'0x([0-9A-F]{6})', v)] for n, v in CB}
@@ -113,7 +113,7 @@ T = 'TAN DOWN DOWN DOWN DOWN OK DOWN OK '
 im, t, _ = run(T + 'UP UP')
 check('the list ends LGBTQ+, Syrup', t[-2:] == ['LGBTQ+', 'Syrup'], t)
 seen = set()
-for x in par(lambda k: run(T + 'DOWN ' * k)[1], range(0, 34, 3)): seen |= set(x)
+for x in par(lambda k: run(T + 'DOWN ' * k)[1], range(0, 34, 2)): seen |= set(x)
 check('none of the section in the first list', not seen & set(SECTION) and 'LGBTQ+' in seen, seen & set(SECTION))
 IN = T + 'UP UP UP '
 row = run(IN)

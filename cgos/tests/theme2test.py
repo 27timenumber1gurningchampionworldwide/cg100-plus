@@ -173,11 +173,12 @@ with tempfile.TemporaryDirectory() as st:
 
 def is_dark(p):
     return lum(p['bg']) < lum(p['ink'])
+SAGE = r'Great Sage by \xe8\x80\xe8\x81'         # (GREATSAGE: extras of its own, the last of the dark ones)
 ORDER = ([i for i, (n, p) in enumerate(PAL) if not p.get('ex') and not is_dark(p)]
-         + [i for i, (n, p) in enumerate(PAL) if not p.get('ex') and is_dark(p)]
+         + [i for i, (n, p) in enumerate(PAL) if (not p.get('ex') or n == SAGE) and is_dark(p)]
          + [i for i, (n, p) in enumerate(PAL) if n == 'Syrup'])
 # V200PRIDE: over Syrup the row LGBTQ+ opens the section: Femboy's and Gay's two, then the flags', in palettes[]' order
-PRIDE = [i for i, (n, p) in enumerate(PAL) if p.get('ex') and n != 'Syrup']
+PRIDE = [i for i, (n, p) in enumerate(PAL) if p.get('ex') and n not in ('Syrup', SAGE)]
 WAY = {t: ' DOWN' * (k + (NAMES[t] == 'Syrup')) for k, t in enumerate(ORDER)}
 WAY.update({t: ' DOWN' * (len(ORDER) - 1) + ' OK' + ' DOWN' * k for k, t in enumerate(PRIDE)})
 ALL = ORDER + PRIDE
