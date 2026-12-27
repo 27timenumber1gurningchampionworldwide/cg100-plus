@@ -96,7 +96,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 ## The list as it stands (2.1, built 27 Dec)
 | file | title | about KB | needs | subject | required | default |
 |---|---|---|---|---|---|---|
-| CGOS.g3a | CG100+ | 2034 (the build stops at 2097) | | | yes | |
+| CGOS.g3a | CG100+ | 2038 (the build stops at 2097) | | | yes | |
 | CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 1006 | | maths | yes | yes |
 | CGFURTH.CGP | Further Maths | 472 | CGMATHS.CGP | further | no | yes |
 | CGDISC.CGP | Discrete (Further Maths' option) | 95 | CGCS.CGP | further | no | yes |

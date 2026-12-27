@@ -1,13 +1,13 @@
 # v210sciengine: the forms' engine in a part of its own
 
-**The core has 62,768 bytes left; it had 11,080.** What lists, draws and solves the forms of Biology, Chemistry, Physics and GCSE Maths is now `CGFORMS.CGP` (42 KB),
+**The core has 59,540 bytes left; today's `main` has 7,876.** What lists, draws and solves the forms of Biology, Chemistry, Physics and GCSE Maths is now `CGFORMS.CGP` (42 KB),
 read when a form or a list of forms is opened. Screens, words and answers are the same. **Nothing here has run on a calculator or in the emulator.**
 
-| bytes | before | now | |
+| bytes | `main` with v210parterr | now | |
 |---|---|---|---|
-| CGOS.g3a | 2,086,072 | 2,034,384 | -51,688 |
-| CGFORMS.CGP | | 42,288 | new; 57,196 in memory while it is open |
-| the core and the parts, languages too | 8,216,824 | 8,207,284 | -9,540 |
+| CGOS.g3a | 2,089,276 | 2,037,612 | -51,664 |
+| CGFORMS.CGP | | 42,280 | new; 57,196 in memory while it is open |
+| the core and the parts, languages too | 8,220,364 | 8,210,612 | -9,752 |
 
 ## What a calculator needs now
 
@@ -28,6 +28,17 @@ names the file. Everybody gets it because it is smaller than what the core lost.
 **Why not in a file that is there already:** four files need the engine, and each can be on a calculator without the others. It would be in there four times, or Biology would need Chemistry's file.
 
 **Memory:** the core is copied to RAM whole, so 52 KB more are free all the time. An open form takes 57 KB for the engine beside its subject.
+
+## How it was checked
+
+- The same keys in the simulators of `main` and of this branch: 3,424 runs, 85,977 keys (every form, solved cases, menus over them, searches, Practise, French and Italian, two themes, + off,
+  random keys). No picture and no drawn text differs.
+- `latetest` closes and opens the engine between the screens of all other parts; new there: a search leaves it closed. `noparttest`, `v200subjtest`: CG100+ without the file.
+- **Not run:** `partstest` has the new file's cases (missing, damaged, cut off, of another build), but needs the emulator, as `latecodetest` does. The time to open the first form is not measured.
+
+**`latetest` itself had three mistakes that this brought out.** It took for a kept pointer what lies in small blocks that were freed (the line that mends it is `sci-boards`' own), and on a Mac
+also what is in Rosetta's memory: `main` fails there for that. It also wanted each subject itself to push Solve a Question out; now the engine often does that first, and either counts. A
+pointer planted on purpose is still found.
 
 ## For the merge of sci-boards
 
