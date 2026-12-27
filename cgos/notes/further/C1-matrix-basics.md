@@ -6,12 +6,12 @@ find: aqa C2 work out AB, find the value of k such that, which products exist
 
 # Matrix Arithmetic
 
-Multiply **row by column**. AB exists only if A has as many **columns** as B has **rows**. The order matters: AB is usually not BA.
+Multiply **row by column**. AB exists only if A has as many **columns** as B has **rows**. AB is usually not BA.
 
 ## Multiplying
 find: how to multiply matrices, size of the product
 
-(m × **n**)(**n** × p) gives m × p. The two inside numbers must match.
+m rows and n columns: the **order** is m × n. (m × **n**)(**n** × p) gives m × p. The two inside numbers must match.
 ```fig 84
 grid 20 10 26 36 36
 row "1" "2" fill:blue bold
@@ -34,13 +34,16 @@ text 12 76 "Top left: 1 × 0 + 2 × 2 = 4.  Top right: 1 × 1 + 2 × 5 = 11"
 ! Multiplying entry by entry.
 
 ## Special matrices
-find: identity matrix I, zero matrix 0
+find: identity matrix I, zero matrix 0, transpose of a matrix M^T
 
 | | |
 |---|---|
 | I, identity | 1s down the diagonal, 0s elsewhere. AI = IA = A |
 | 0, zero | all 0s. A + 0 = A, A0 = 0 |
 | kA | every entry × k |
+@ aqa
+**Transpose** Mᵀ: the rows become the columns. (AB)ᵀ = BᵀAᵀ, the other way round.
+@ all
 
 ## Algebra of matrices
 find: (A+B)^2 expand matrices, associative, distributive

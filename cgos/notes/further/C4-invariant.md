@@ -20,6 +20,7 @@ find: method y=mx+c, image of (x, mx+c)
 3. Compare the x terms: a quadratic for m.
 4. Compare the constants: which c go with each m.
 ! Stopping at y = mx. A line with c ≠ 0 may work too.
+- y = mx + c leaves out upright lines. If the top right entry of M is 0, x = 0 is invariant as well.
 
 ## Worked example
 $$M=[[3,1],[2,2]]$$

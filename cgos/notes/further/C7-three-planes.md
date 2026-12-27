@@ -44,12 +44,12 @@ step 4
 line 70 30 290 30 blue thick
 line 70 80 290 80 red thick
 line 130 108 230 6 green thick
-cap **Two parallel** planes cut by the third. Two normals are multiples. Inconsistent.
+cap **Two parallel** planes cut by the third. Two normals are multiples. Inconsistent. (If those two are the same plane: a line of solutions.)
 step 5
 line 70 24 290 24 blue thick
 line 70 56 290 56 red thick
 line 70 88 290 88 green thick
-cap **All parallel.** All normals are multiples. Inconsistent (unless two are the same plane).
+cap **All parallel.** All normals are multiples. Inconsistent, unless all three are the same plane.
 ```
 
 ## Which one is it?

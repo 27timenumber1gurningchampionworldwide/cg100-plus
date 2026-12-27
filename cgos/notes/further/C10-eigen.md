@@ -7,7 +7,7 @@ find: find the eigenvalues and corresponding eigenvectors of the matrix, geometr
 
 # Eigenvalues, Eigenvectors
 
-If **Mv = λv** with v ≠ 0, v is an **eigenvector** and λ its **eigenvalue**. M only stretches v: the line through O along v is an invariant line, and lengths on it are × λ.
+If **Mv = λv** with v ≠ 0, v is an **eigenvector** and λ its **eigenvalue**. M only stretches v: the line through O along v is an invariant line, and lengths on it are × |λ|.
 
 ## Method
 1. Solve the **characteristic equation** det(M − λI) = 0.

@@ -20,8 +20,10 @@ All other entries are 0. Learn these.
 find: rotation about the z axis matrix
 
 The axis you turn about keeps its row and column from I.
-@ aqa edexcel ocr
+@ aqa ocr
 About the x-axis (all three are **given**):
+@ edexcel
+About the x-axis (**learn** all three: only the 2D rotation is given):
 @ mei
 About the x-axis (**learn** them; MEI asks for multiples of 90°):
 @ all
