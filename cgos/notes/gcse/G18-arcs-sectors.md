@@ -39,6 +39,14 @@ find: net of a cone, sector folded into a cone
 The arc becomes the circle at the base: θ/360 × 2πl = 2πr, so r = l × θ/360.
 > l = 12, θ = 150°: r = **5**.
 
+## From the perimeter
+find: a sector has perimeter 4pi + 16 work out the area
+> Perimeter 4π + 16. The part without π is the two radii: 2r = 16, **r = 8**. The arc is 4π out of 16π, a quarter: 90°. Area = ¼ × 64π = **16π**.
+## Circles that overlap
+find: two circles through each other's centres, three circles, shaded region overlapping circles
+Join the centres to the crossings: all radii, so **equilateral** triangles, 60° each. The overlap is two segments.
+> Two circles of radius 6, each through the other's centre: segments of 120°. One: 12π − ½ × 36 × sin 120° = 12π − 9√3. Overlap **24π − 18√3** = 44.2.
+
 ## Go on
 [Arc, Sector (Degrees)](form:Arc, Sector (Degrees))
 [Circles](note:G17)
