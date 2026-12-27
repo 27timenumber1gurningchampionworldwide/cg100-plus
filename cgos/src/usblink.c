@@ -139,7 +139,7 @@ static void usb_say(int said)
     session_behind();           /* (the session's page is still on the panel: the box comes up over our screen) */
     dupdate();
     if(said == 1) { popup_complete("Complete!", session_behind); return; }
-    char const *t = said == 2 ? "Terminated!" : said == 0x200 ? "Data conversion failed" : "Com ERROR";
+    char const *t = said == 2 ? "Terminated!" : said == 0x200 ? "Data conversion failed." : "Com ERROR";
     for(unsigned i = 0; i < sizeof err / sizeof *err; i++) if(said == 0x100 + err[i].n) t = err[i].text;
     popup_message(t, NULL, session_behind);
 }
