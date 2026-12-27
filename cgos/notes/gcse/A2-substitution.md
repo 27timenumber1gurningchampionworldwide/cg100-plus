@@ -33,7 +33,7 @@ find: v = u + at, s = ut + 1/2 at^2, initial velocity, final velocity, decelerat
 | t | time |
 They are printed in the question when they are needed.
 
-## Two values given: find a constant
+## Letters given: find x
 find: find a and b, ax^2 + bx = c, work out the possible values of x when
 Put in everything you know. What is left is an equation in one letter.
 > ax² + bx = c, with a = 2, b = 6, c = 20: 2x² + 6x − 20 = 0, so x² + 3x − 10 = 0, **x = 2 or x = −5**.
