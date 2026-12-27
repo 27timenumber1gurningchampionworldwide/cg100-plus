@@ -27,13 +27,27 @@ list, names, letters, data sheet and method lines are lines in tables (`cgos/src
 
 ## Left out, and why
 
-- Quarks and conservation laws (N10): a table to look things up in, not a form with an unknown. It fits none of the forms there are.
+- **A gap, to be named in the release notes: quarks and conservation laws.** Edexcel has them in points 140 to 142, OCR in 6.4.2, and neither board gets a tool
+  for them: no quark make-up of a hadron, no check that charge, baryon number and lepton number are kept in a reaction. It is a
+  table to look things up in and a yes or no, not a form with an unknown, so none of the forms there are fits it. Nothing the program says is wrong for it.
 - Tools stay listed where a course might need them: Two Wires One Bar, Thermistor, LED resistor, Velocity Selector and Double Slit for Edexcel, the Rotating
   Coil for both, Black Hole for OCR.
 - AQA's options (engineering, turning points, electronics, most of medical and astrophysics) aren't listed where the course has nothing of them.
-- Two things of AQA's seen on the way, in a tool all three share, so not mended here. Uniform Field with a typed charge of -1.60×10⁻¹⁹ C writes
-  (-1.60×10⁻¹⁹)×200=3.2×10⁻¹⁷: the answer is right, the line's sign isn't. And that row's first unit is e: 1.6×10⁻¹⁹ typed there without changing the unit is
-  taken as 1.6×10⁻¹⁹ e, with no word about it, and the force comes out 5.1×10⁻³⁴ N.
+- Not added after the independent check: a beam's diameter out of power and intensity (the area is there; not every area is a circle), divisions on the
+  oscilloscope from frequency and time base, and the star's surface area as an answer of its own (it is in the working).
+
+## Mended after the independent check
+
+An independent check (`cgos/tests/v210physind_check.py`, 1179 cases) found 22 faults. What AQA has too was mended in its own branch, `sci-aqa-phys`, and
+merged here. Edexcel and OCR alone:
+
+- Charge in a Field, Edexcel: the radius with an angle to the field was that of 90°. r=mv sin θ/BQ now, for a fast particle's p=BQr as well.
+- SHM from the middle with a displacement below 0: the time after half a swing, no refusal.
+- Collisions in 2D: equal and opposite momenta stop; two equal opposed emfs give no current. Both were refused.
+- Ideal Gas, Edexcel: the density from p, T and a molecule's mass, without a volume.
+- Binding Energy, Edexcel: asks for the proton's and the neutron's mass by name. Pulse-Echo refuses a wave faster than light.
+- Graphs: a gradient (or intercept) of the wrong sign is taken as its size, and the working says so. % Uncertainty says "repeatable" of repeats only.
+- Stationary Waves, OCR: g only for a string. Six choices are shorter, clear of the arrow.
 
 ## Checked
 

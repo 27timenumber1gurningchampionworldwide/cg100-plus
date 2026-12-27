@@ -6932,6 +6932,7 @@ Fill in the lower quartile	Vul het onderste kwartiel in
 Fill in the mass	Vul de massa in
 Fill in the mass of %s	Vul de massa van %s in
 Fill in the mass of C	Vul de massa van C in
+Fill in the mass of a proton and of a neutron	Vul de massa van een proton en van een neutron in
 Fill in the mass or moles of %s	Vul de massa of mol van %s in
 Fill in the mass to find the work	Vul de massa in om de arbeid te vinden
 Fill in the masses	Vul de massa's in
@@ -12041,6 +12042,7 @@ On the line: C	Op de lijn: C
 On the map	Op de kaart
 On the map (drawing)	Op de kaart (tekening)
 On the network: %s	Op het netwerk: %s
+On the other side: after half a swing	Aan de andere kant: na een halve slinger
 On the point of slipping: F=μR	Op het punt van glijden: F=μR
 On the slope, m₁	Op de helling, m₁
 On the slope: −μR−m₁g sin %s°=m₁a	Op de helling: −μR−m₁g sin %s°=m₁a
@@ -16123,6 +16125,7 @@ The function or the values,\nnot both	De functie of de waarden,\nniet beide
 The function, or the values\ngiven: not both	De functie, of de gegeven\nwaarden: niet beide
 The genes are not linked: multiply the two	De genen zijn niet gekoppeld: vermenigvuldig de twee
 The gradient at the point	De helling in het punt
+The gradient is -r: its size is used	De helling is -r, teken telt niet
 The gradient is not that of the two points	De helling is niet die van de twee punten
 The gradient itself: Gradient of a Graph	De helling zelf: Helling van een grafiek
 The gradient of a sum is the sum of the gradients. So each term can be done on its own	De afgeleide van een som is de som van de afgeleiden. Elke term kan dus apart
@@ -16175,6 +16178,7 @@ The integral up to b less the one up to a leaves what lies between. A constant w
 The integral up to the top number less the one up to the bottom number leaves what lies between	De integraal tot de bovengrens min die tot de ondergrens laat over wat ertussen ligt
 The integral's limits: is it valid?	De grenzen van de integraal: is het geldig?
 The integrals the question gives:\nthe bottom number, the top\nnumber, its value	De integralen uit de vraag: het\nonderste getal, het bovenste,\nde waarde
+The intercept is -φ: its size is used	Het snijpunt is -φ, teken telt niet
 The interest rate may change	De rente kan veranderen
 The interval's end: a number	Het eind van het interval: een getal
 The interval's other end	Het andere eind van het interval
@@ -16961,6 +16965,7 @@ The two are along one line	De twee liggen op één lijn
 The two are the same: no EMF	De twee zijn gelijk: geen EMK
 The two components	De twee componenten
 The two concentrations are the same	De twee concentraties zijn gelijk
+The two emfs are equal: no current	De twee emks zijn gelijk: geen stroom
 The two equations have no exact\nsolution found	Geen exacte oplossing gevonden\nvoor de twee vergelijkingen
 The two facts are not linear	De twee gegevens zijn niet lineair
 The two facts give\nthe same equation	De twee gegevens geven\ndezelfde vergelijking
@@ -16996,7 +17001,6 @@ The two wires are equally long at first	De twee draden zijn eerst even lang
 The two without ⑥0: t = ⑥1, u = ⑥2	De twee zonder ⑥0: t = ⑥1, u = ⑥2
 The unbiased one is preferred, if its variance isn't much greater	De zuivere heeft de voorkeur, als de variantie niet veel groter is
 The uncertainty is 5 % or more: not a precise value	De onzekerheid is 5 % of meer: geen precieze waarde
-The uncertainty is under 5 %: the readings are repeatable	De onzekerheid is minder dan 5 %: de metingen zijn herhaalbaar
 The unit of k comes with the answer	De eenheid van k komt bij het antwoord
 The unit vectors that way	De eenheidsvectoren in die richting
 The units cancel: no units	De eenheden vallen weg: geen eenheid
@@ -18297,6 +18301,7 @@ Undefined at this x	Niet gedefinieerd bij deze x
 Undefined for	Niet gedefinieerd voor
 Under 1°? For tan θ=3/4\nset Slope given as (last row)	Onder 1°? Voor tan θ=3/4\nstel Helling in (laatste rij)
 Under 1°? In degrees: when\ntan θ=3/4 it is tan\xe5\xca(3/4)=36.87	Onder 1°? In graden: bij\ntan θ=3/4 is het tan\xe5\xca(3/4)=36.87
+Under 5 %: repeatable, if from repeats	Onder 5 %: herhaalbaar, als het herhaald is
 Under H0: \xc2~N(%s, %s²÷%s)	Onder H0: \xc2~N(%s, %s²÷%s)
 Under the curve: two angles	Onder de kromme: twee hoeken
 Under-damped	Zwak gedempt
@@ -19557,6 +19562,7 @@ a third ball C	een derde bal C
 a trapezium	een trapezium
 a trapezium (one pair parallel)	een trapezium (één paar evenwijdig)
 a tree	een boom
+a tube, 2 lengths	één buis, 2 lengten
 a type 1a supernova	een type 1a-supernova
 a value of X	een waarde van X
 a value or an expression	een waarde of een expressie
@@ -19675,10 +19681,10 @@ all real values	alle reële waarden
 all real values except 0	alle reële waarden behalve 0
 all real x	alle reële x
 all real x except 0	alle reële x behalve 0
+all submerged	onder water
 all the same	alle gelijk
 all the same number	overal hetzelfde
 all three	alle drie
-all under the surface	geheel onder water
 all x except ⑥0	alle x behalve ⑥0
 alternate angles are equal	Z-hoeken zijn gelijk
 always	altijd
@@ -20916,7 +20922,7 @@ litres per min (m)	liter per min (m)
 litres per s (cm)	liter per s (cm)
 litres per s (m)	liter per s (m)
 litres=%s÷%s=%s	liter=%s÷%s=%s
-ln (count) against thickness	ln (tel.) tegen dikte
+ln (count) against x	ln (telling) tegen x
 ln A against t, decay	ln A tegen t, verval
 ln V against t, RC	ln V tegen t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I of ln Q tegen t: de helling is -1/CR
@@ -21419,14 +21425,13 @@ one is a multiple of the other, so the ratios are equal	de een is een veelvoud v
 one is dominant	één is dominant
 one is negative	één is negatief
 one item, times it	één ding, maal n
-one of the velocities	één snelheid
 one probability for each strategy	één kans per strategie
 one product's volume	het volume van één product
 one sample t	t één steekproef
 one step on each line	één stap per regel
 one strand of DNA	één DNA-streng
-one tube, two lengths	één buis, 2 lengten
 one variance (χ²)	één variantie (χ²)
+one velocity	één snelheid
 one, or the battery	één, of de batterij
 ones	eenheden
 only A	alleen A
@@ -21856,7 +21861,7 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, voor y van 0° tot 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, dus ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ: de hoek hierboven)
-sin θ against n, slits	sin θ tegen n, tralie
+sin θ against n	sin θ tegen n, tralie
 sin θ can't be more than 1, already at n=1	sin θ kan niet groter dan 1 zijn, al bij n=1
 sin θ would be %s. The highest order is %d	sin θ zou %s zijn. De hoogste orde is %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ: tussen 0 en 1
@@ -22416,7 +22421,7 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): zijden
 true	waar
 true, the point fits	waar, het punt klopt
 tube (hollow)	buis (hol)
-tube, one end closed	buis, één eind dicht
+tube, one end shut	buis, één eind dicht
 turned	gedraaid
 turning point	top
 turns	windingen

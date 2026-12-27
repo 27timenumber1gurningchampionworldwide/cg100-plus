@@ -644,6 +644,20 @@ c('Doppler, Red Shift', 'Wavelength in the lab=486.1; Red=0.00679', {'Wavelength
 # name and letters, AQA's cases again (what they expect is worked out above); the lines of the working have the board's letters and are left out.
 import v210phys_check
 CASES += v210phys_check.CASES
+# what the independent check found: more of the same, own numbers
+c('SHM', 'It starts=in the; Maximum speed=0.300; Frequency=0.500; Acceleration there=0.200', {'Time t': a(1+asin(.2/.3/pi)/pi, 3, 's'), 'Displacement': a(-.2/pi**2, 3, 'm')}, work=['after half a swing'], board='OCR')
+c('SHM', 'It starts=in the; Amplitude=0.0800; Period=2.40; Displacement=-0.0800', {'Time t': '1.80 s', 'Speed there': '0 m s-1'}, bad='It starts=in the; Amplitude=0.0800; Period=2.40; Displacement=-0.0900', board='Edexcel')
+c('EMF, Internal R', 'Cells=two, opp; Emf=9.0; Emf of the second=9.0; Internal=1; Resistance in it=1; External=2', {'Current': '0 A', 'Terminal pd': '9.0 V'}, bad='Cells=two, opp; Emf=6.0; Emf of the second=9.0; Internal=1; Resistance in it=1; External=2', board='OCR')
+c('Collisions in 2D', 'Known after it=they stick; Mass 1=0.50; Speed of 1 before=1.2; Mass 2=0.30; Speed of 2 before=2.0; Direction of 2 before=180', {'Speed together': '0 m s-1'}, bad='Known after it=they stick; Mass 1=0.50; Speed of 1 before=0; Mass 2=0.30; Speed of 2 before=0', board='Edexcel')
+c('Charge in a Field', 'Particle=Proton; Speed=2.00e6; Radius of its circle=2.50 cm; Angle to the field=45.0; Flux density= T', {'Flux density': a(1.67e-27*2e6*sin(pi/4)/1.6e-19/.025, 3, 'T')}, board='Edexcel')
+c('Charge in a Field', 'Particle=Electron; Flux density=0.500; Radius of its circle=1.20; Angle to the field=30.0', {'Momentum': a(.5*1.6e-19*1.2/.5, 3, 'kg m s-1')}, work=['only its momentum here'], board='Edexcel')
+c('Binding Energy', 'Protons Z=26; Nucleons A=56; The mass is of=the nucleus; Mass=9.288e-26 kg; Mass of a proton=1.67262e-27 kg; Mass of a neutron=1.67493e-27 kg', {'Mass deficit': a(26*1.67262e-27+30*1.67493e-27-9.288e-26, 3, 'kg')}, miss='Protons Z=26; Nucleons A=56; The mass is of=the nucleus; Mass=9.288e-26 kg', board='Edexcel')
+c('Pulse-Echo', 'Speed of the wave=3e8; Time there and back=40.0', {'Distance to it': '6.00e3 m'}, bad='Speed of the wave=4e8; Time there and back=40.0', board='Edexcel')
+c('Energy of a Reaction', 'The table has=BE per', {'Energy released': a(141*8.33+92*8.51-235*7.59, 3, 'MeV')}, table=[['R', '235', '7.59'], ['P', '141', '8.33'], ['P', '92', '8.51']], bad=[['R', '235', '7.59'], ['P', '141', '8.33'], ['P', '9', '8.51']], board=['Edexcel', 'OCR'])
+c('% Uncertainty', 'Value=5.00; Uncertainty=0.05', {'Percentage uncertainty': '1 %'}, work=['repeatable, if from repeats'], board='Edexcel')
+c('Graphs: Circuits', 'Graph=V against I; Gradient=0.50; Intercept on V=1.5', {'Internal resistance': '0.50 ohm', 'Emf': '1.5 V'}, work=['The gradient is -r'], board='OCR')
+c('Graphs: Gas and Decay', 'Graph=ln (count; Gradient=0.50', {'Thickness that halves it': '1.4 m'}, work=["gradient is -"], board='Edexcel')
+c('Graphs: Waves', 'Graph=KE(max); Gradient=6.6e-34; Intercept on Ek=2.1', {'Work function phi': '2.1 eV'}, work=['The intercept is -'], board='OCR')
 AGAIN = """% Uncertainty; Combine Uncertainties; Area Under a Graph; Change, %, Ratio; Proportional, Powers; Test a Relationship; Exponential, Log-Log
 Photons; Photoelectric Effect; Energy Levels; Wave Speed and Phase; Double Slit; Two Sources: Path; Diffraction Grating; Refraction, Critical; Speed in a Material
 Components; Resultant of Forces; Moments; Beam on Two Supports; Constant Acceleration; Projectile Motion; Newton's Second Law; Momentum, Collisions; Impulse and Force

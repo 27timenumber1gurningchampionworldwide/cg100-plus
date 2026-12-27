@@ -6993,6 +6993,7 @@ Fill in the lower quartile	Rellene el cuartil inferior
 Fill in the mass	Rellene la masa
 Fill in the mass of %s	Rellene la masa de %s
 Fill in the mass of C	Rellene la masa de C
+Fill in the mass of a proton and of a neutron	Rellene la masa de un protón y la de un neutrón
 Fill in the mass or moles of %s	Rellene la masa o los moles de %s
 Fill in the mass to find the work	Rellene la masa para hallar el trabajo
 Fill in the masses	Rellene las masas
@@ -12121,6 +12122,7 @@ On the line: C	En la recta: C
 On the map	En el mapa
 On the map (drawing)	En el mapa (dibujo)
 On the network: %s	En la red: %s
+On the other side: after half a swing	Al otro lado: tras media oscilación
 On the point of slipping: F=μR	A punto de deslizar: F=μR
 On the slope, m₁	En la pendiente, m₁
 On the slope: −μR−m₁g sin %s°=m₁a	En la pendiente: −μR−m₁g sin %s°=m₁a
@@ -16238,6 +16240,7 @@ The function or the values,\nnot both	La función o los valores,\nno ambos
 The function, or the values\ngiven: not both	La función, o los valores\ndados: no ambos
 The genes are not linked: multiply the two	Los genes no están ligados: multiplique ambos
 The gradient at the point	La pendiente en el punto
+The gradient is -r: its size is used	La pendiente es -r, sin signo
 The gradient is not that of the two points	La pendiente no es la de los dos puntos
 The gradient itself: Gradient of a Graph	La pendiente misma: Pendiente de una gráfica
 The gradient of a sum is the sum of the gradients. So each term can be done on its own	La derivada de una suma es la suma de las derivadas. Cada término se hace por separado
@@ -16290,6 +16293,7 @@ The integral up to b less the one up to a leaves what lies between. A constant w
 The integral up to the top number less the one up to the bottom number leaves what lies between	La integral hasta el límite superior menos la del inferior deja lo que hay en medio
 The integral's limits: is it valid?	Los límites de la integral: ¿es válido?
 The integrals the question gives:\nthe bottom number, the top\nnumber, its value	Las integrales de la pregunta: el\nnúmero de abajo, el de arriba,\nsu valor
+The intercept is -φ: its size is used	La ordenada es -φ, sin signo
 The interest rate may change	La tasa de interés puede cambiar
 The interval's end: a number	El extremo del intervalo: un número
 The interval's other end	El otro extremo del intervalo
@@ -17076,6 +17080,7 @@ The two are along one line	Las dos están en la misma recta
 The two are the same: no EMF	Las dos son iguales: no hay FEM
 The two components	Las dos componentes
 The two concentrations are the same	Las dos concentraciones son iguales
+The two emfs are equal: no current	Las dos fem son iguales: no hay corriente
 The two equations have no exact\nsolution found	No se halló solución exacta de\nlas dos ecuaciones
 The two facts are not linear	Los dos datos no son lineales
 The two facts give\nthe same equation	Los dos datos dan\nla misma ecuación
@@ -17111,7 +17116,6 @@ The two wires are equally long at first	Los dos hilos son al principio igual de 
 The two without ⑥0: t = ⑥1, u = ⑥2	Las dos sin ⑥0: t = ⑥1, u = ⑥2
 The unbiased one is preferred, if its variance isn't much greater	Se prefiere el insesgado, si su varianza no es mucho mayor
 The uncertainty is 5 % or more: not a precise value	La incertidumbre es del 5 % o más: valor poco preciso
-The uncertainty is under 5 %: the readings are repeatable	La incertidumbre es menor del 5 %: las lecturas son repetibles
 The unit of k comes with the answer	La unidad de k sale con la respuesta
 The unit vectors that way	Los vectores unitarios en esa dirección
 The units cancel: no units	Las unidades se cancelan: sin unidades
@@ -18416,6 +18420,7 @@ Undefined at this x	No definido en este x
 Undefined for	No definida para
 Under 1°? For tan θ=3/4\nset Slope given as (last row)	¿Menos de 1°? Para tan θ=3/4\najuste Pendiente (última fila)
 Under 1°? In degrees: when\ntan θ=3/4 it is tan\xe5\xca(3/4)=36.87	¿Menos de 1°? En grados: si\ntan θ=3/4 es tan\xe5\xca(3/4)=36.87
+Under 5 %: repeatable, if from repeats	Menos del 5 %: repetible, si se repitió
 Under H0: \xc2~N(%s, %s²÷%s)	Con H0: \xc2~N(%s, %s²÷%s)
 Under the curve: two angles	Bajo la curva: dos ángulos
 Under-damped	Subamortiguado
@@ -19676,6 +19681,7 @@ a third ball C	otra bola C
 a trapezium	un trapecio
 a trapezium (one pair parallel)	un trapecio (un par paralelo)
 a tree	un árbol
+a tube, 2 lengths	un tubo, 2 longitudes
 a type 1a supernova	una supernova tipo 1a
 a value of X	un valor de X
 a value or an expression	un valor o una expresión
@@ -19794,10 +19800,10 @@ all real values	todos los valores reales
 all real values except 0	todo valor real salvo 0
 all real x	todo x real
 all real x except 0	todo x real salvo 0
+all submerged	sumergido
 all the same	todos iguales
 all the same number	el mismo número
 all three	los tres
-all under the surface	todo sumergido
 all x except ⑥0	toda x salvo ⑥0
 alternate angles are equal	ángulos alternos iguales
 always	siempre
@@ -21047,7 +21053,7 @@ litres per min (m)	litros por min (m)
 litres per s (cm)	litros por s (cm)
 litres per s (m)	litros por s (m)
 litres=%s÷%s=%s	litros=%s÷%s=%s
-ln (count) against thickness	ln (cuentas), espesor
+ln (count) against x	ln (cuentas) y x
 ln A against t, decay	ln A frente a t
 ln V against t, RC	ln V frente a t, RC
 ln V, ln I or ln Q against t: the gradient is -1/CR	ln V, ln I o ln Q frente a t: la pendiente es -1/CR
@@ -21560,14 +21566,13 @@ one is a multiple of the other, so the ratios are equal	uno es múltiplo del otr
 one is dominant	uno es dominante
 one is negative	uno es negativo
 one item, times it	un objeto, multiplicado
-one of the velocities	una velocidad
 one probability for each strategy	una probabilidad por estrategia
 one product's volume	el volumen de un producto
 one sample t	t de una muestra
 one step on each line	un paso en cada línea
 one strand of DNA	una cadena de ADN
-one tube, two lengths	un tubo, 2 longitudes
 one variance (χ²)	una varianza (χ²)
+one velocity	una velocidad
 one, or the battery	una, o la batería
 ones	unidades
 only A	solo A
@@ -22019,7 +22024,7 @@ sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x 
 sin y = √(1 - cos²y) = ⑥0, for y from 0° to 180°	sin y = √(1 - cos²y) = ⑥0, para y de 0° a 180°
 sin θ < 1, so ω² > ⑥0	sin θ < 1, así que ω² > ⑥0
 sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ: el ángulo hallado arriba)
-sin θ against n, slits	sin θ frente a n, red
+sin θ against n	sin θ frente a n, red
 sin θ can't be more than 1, already at n=1	sin θ no puede superar 1, ya con n=1
 sin θ would be %s. The highest order is %d	sen θ sería %s. El orden mayor es %d
 sin θ, cos θ: between 0 and 1	sin θ, cos θ: entre 0 y 1
@@ -22580,7 +22585,7 @@ trisin(a, b, C): sides a, b and the angle C between them	trisin(a, b, C): lados 
 true	verdadero
 true, the point fits	cierto, el punto encaja
 tube (hollow)	tubo (hueco)
-tube, one end closed	tubo, extremo cerrado
+tube, one end shut	tubo, extremo cerrado
 turned	girado
 turning point	extremo
 turns	vueltas
