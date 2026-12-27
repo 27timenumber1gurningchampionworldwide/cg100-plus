@@ -1,4 +1,4 @@
-ref: aqa SG1, edexcel FS2 7.1, mei SH3
+ref: aqa SG1, edexcel FS2 7.1, mei SH6
 boards: aqa edexcel mei
 group: Statistics: Inference, edexcel FS2: t Tests
 option: Statistics, edexcel FS2

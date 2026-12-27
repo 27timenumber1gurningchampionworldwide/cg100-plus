@@ -203,5 +203,87 @@ ok('SE1', near(100/20*2 + 100/30*2, 16.7, .003), near(2*20.25/10 + 2*20.25/15, 6
 ok('SF1', near(exp(-1.5), .223, .002), near(1 - exp(-1), .632, .001))
 ok('SG1', near(-1.8/(2.5/sqrt(10)), -2.28, .002), near(tcd(1.833, 9), .95, .0002))
 ok('SH1', near(52.3 - 1.96, 50.3, .001), near(52.3 + 1.96, 54.3, .001), near(tcd(2.365, 7), .975, .0002), near(12.4 - 2.365*1.5/sqrt(8), 11.1, .005), near(12.4 + 2.365*1.5/sqrt(8), 13.7, .005), near((1.96*6)**2, 138.3, .001), near(phi(1.96), .975, 1e-4), near(phi(1.645), .95, 1e-4), near(phi(2.576), .995, 1e-4))
+# Discrete DA, DB: brute force
+from itertools import permutations, combinations
+W1 = {('A', 'B'): 4, ('A', 'C'): 2, ('B', 'C'): 1, ('B', 'D'): 5, ('C', 'D'): 8, ('D', 'E'): 2, ('C', 'E'): 10}
+def joined(edges, V_):
+    S_, T_ = {V_[0]}, True
+    while T_:
+        T_ = [e for e in edges if (e[0] in S_) != (e[1] in S_)]
+        for e in T_: S_ |= set(e)
+    return len(S_) == len(V_)
+def mst(W, V_): return min(sum(W[e] for e in c) for c in combinations(W, len(V_) - 1) if joined(c, V_))
+ok('DB1', mst(W1, 'ABCDE') == 10)
+W2 = {('A', 'B'): 5, ('B', 'C'): 6, ('C', 'D'): 4, ('A', 'D'): 7, ('A', 'C'): 8, ('B', 'D'): 9}
+d2 = lambda p, q: W2.get((p, q)) or W2.get((q, p))
+sp = lambda p, q: min([d2(p, q)] + [d2(p, i) + d2(i, q) for i in 'ABCD' if i not in (p, q)])
+ok('DB3', sum(W2.values()) == 39, min(sp(*p[:2]) + sp(*p[2:]) for p in permutations('ABCD')) == 9, min(sp(p, q) for p, q in combinations('ABCD', 2)) == 4, all(sp(p, q) == d2(p, q) for p, q in combinations('ABCD', 2)))
+ok('DB4', min(sum(d2(p[i], p[(i + 1) % 4]) for i in range(4)) for p in permutations('ABCD')) == 22, mst({e: w_ for e, w_ in W2.items() if 'A' not in e}, 'BCD') == 10)
+G1_, G2_ = ['AB', 'BC', 'CD', 'DA', 'AC'], ['PQ', 'QR', 'RS', 'SP', 'QS']
+ok('DA7', {frozenset({'A': 'Q', 'C': 'S', 'B': 'P', 'D': 'R'}[i] for i in e) for e in G1_} == {frozenset(e) for e in G2_})
+# Discrete DC, DD, DE
+C1 = {('S', 'A'): 10, ('S', 'B'): 8, ('A', 'B'): 3, ('A', 'T'): 7, ('B', 'T'): 9}
+cut = lambda X: sum(c for (p, q), c in C1.items() if p in X and q not in X)
+ok('DC1', cut('S') == 18, cut('SA') == 18, cut('SB') == 19, cut('SAB') == 16)
+flows = [(sa, sb, ab) for sa in range(11) for sb in range(9) for ab in range(4) if 0 <= sa - ab <= 7 and sb + ab <= 9]
+ok('DC5', max(f[0] + f[1] for f in flows) == 16, (8, 8, 1) in flows, (7, 8, 0) in flows)
+import itertools
+R_ = Rational
+def piv(T, r, c):
+    p = [v / T[r][c] for v in T[r]]
+    return [p if i == r else [a_ - T[i][c] * b_ for a_, b_ in zip(T[i], p)] for i in range(len(T))]
+T0 = [[R_(v) for v in r_] for r_ in ([1, -3, -2, 0, 0, 0], [0, 2, 1, 1, 0, 10], [0, 1, 3, 0, 1, 15])]
+T1 = piv(T0, 1, 1); T2 = piv(T1, 2, 2)
+ok('DD3', T1 == [[1, 0, R_(-1, 2), R_(3, 2), 0, 15], [0, 1, R_(1, 2), R_(1, 2), 0, 5], [0, 0, R_(5, 2), R_(-1, 2), 1, 10]],
+   T2 == [[1, 0, 0, R_(7, 5), R_(1, 5), 17], [0, 1, 0, R_(3, 5), R_(-1, 5), 3], [0, 0, 1, R_(-1, 5), R_(2, 5), 4]])
+ok('DD1', max(3 * i + 2 * j for i in range(20) for j in range(20) if 2 * i + j <= 10 and i + 3 * j <= 15) == 17)
+AC = {'A': (2, '', 1), 'B': (6, '', 2), 'C': (3, 'A', 3), 'D': (3, 'AB', 1), 'E': (4, 'CD', 1), 'F': (5, 'D', 2)}
+es, lf = {}, {}
+for a_ in 'ABCDEF': es[a_] = max([0] + [es[p] + AC[p][0] for p in AC[a_][1]])
+end = max(es[a_] + AC[a_][0] for a_ in AC)
+for a_ in 'FEDCBA': lf[a_] = min([end] + [lf[q] - AC[q][0] for q in AC if a_ in AC[q][1]])
+ok('DE1', end == 14, es == dict(A=0, B=0, C=2, D=6, E=9, F=9), lf == dict(A=6, B=6, C=10, D=9, E=14, F=14),
+   {a_: lf[a_] - es[a_] - AC[a_][0] for a_ in AC} == dict(A=4, B=0, C=5, D=0, E=1, F=0))
+def hist(s_): return [sum(AC[a_][2] for a_ in AC if s_[a_] <= t_ < s_[a_] + AC[a_][0]) for t_ in range(max(s_[a_] + AC[a_][0] for a_ in AC))]
+ok('DE5', hist(es) == [3, 3, 5, 5, 5, 2, 1, 1, 1, 3, 3, 3, 3, 2], hist(dict(es, C=6)) == [3, 3, 2, 2, 2, 2, 4, 4, 4, 3, 3, 3, 3, 2], sum(hist(es)) == 40)
+best, peak = 99, 99
+for s_ in itertools.product(range(0, 8), range(0, 6), range(0, 13), range(0, 13), range(3, 16), range(3, 16)):
+    s_ = dict(zip('ABCDEF', s_))
+    if any(s_[p] + AC[p][0] > s_[a_] for a_ in AC for p in AC[a_][1]): continue
+    e_ = max(s_[a_] + AC[a_][0] for a_ in AC)
+    if e_ > 17: continue
+    m_ = max(hist(s_))
+    if m_ <= 3: best = min(best, e_)
+    if e_ == 14: peak = min(peak, m_)
+ok('DE5 fewest', best == 17, peak == 4)
+# Discrete DF, DG
+Mg = [[4, 2, 5], [1, -1, 3], [0, 1, 6]]
+ok('DF1', max(map(min, Mg)) == 2, min(max(r_[j] for r_ in Mg) for j in range(3)) == 2, [max(r_[j] for r_ in Mg) for j in range(3)] == [4, 2, 6])
+lo = lambda p: min(3 * p - 2 * (1 - p), -p + 4 * (1 - p), 2 * p + 1 - p)
+ok('DF5', max((lo(R_(i, 100)), R_(i, 100)) for i in range(101)) == (1, R_(3, 5)), all(lo(R_(i, 10)) <= (2 - abs(10 * R_(i, 10) - 6)) / 2 + 100 for i in range(11)))
+ok('DF5 worst', all(min(5 * R_(i, 10) - 2, 4 - 5 * R_(i, 10)) == (2 - abs(10 * R_(i, 10) - 6)) / 2 and R_(i, 10) + 1 >= lo(R_(i, 10)) for i in range(11)))
+a, b, c, d, p_ = symbols('a b c d p_')
+pp = (d - c) / (a + d - b - c)
+ok('DF5 2x2', simplify(a * pp + c * (1 - pp) - (b * pp + d * (1 - pp))) == 0, simplify(a * pp + c * (1 - pp) - (a * d - b * c) / (a + d - b - c)) == 0)
+M3 = [[2, -1, 0], [-2, 1, 1], [1, 0, -1]]; ps = [R_(3, 10), R_(4, 10), R_(3, 10)]
+ok('DF6', [sum(ps[i] * M3[i][j] for i in range(3)) for j in range(3)] == [R_(1, 10)] * 3)
+ok('DF6 best', max(min(i * M3[0][j] + k * M3[1][j] + (20 - i - k) * M3[2][j] for j in range(3)) for i in range(21) for k in range(21 - i)) == 2)
+u_, v_, w_ = symbols('u_ v_ w_')
+st = lambda p, q: p + q + p * q
+ok('DG1', expand(st(st(u_, v_), w_) - st(u_, st(v_, w_))) == 0, simplify(st(u_, -u_ / (1 + u_))) == 0)
+def orders(els, op, e):
+    o_ = {}
+    for x_ in els:
+        y_, n_ = x_, 1
+        while y_ != e: y_, n_ = op(y_, x_), n_ + 1
+        o_[x_] = n_
+    return o_
+m5, m7, m8 = (lambda n: lambda p, q: p * q % n)(5), (lambda n: lambda p, q: p * q % n)(7), (lambda n: lambda p, q: p * q % n)(8)
+ok('DG7', orders(range(1, 5), m5, 1) == {1: 1, 2: 4, 3: 4, 4: 2})
+ok('DG10', orders(range(1, 7), m7, 1) == {1: 1, 2: 3, 3: 6, 4: 3, 5: 6, 6: 2}, [3 ** k % 7 for k in range(1, 7)] == [3, 2, 6, 4, 5, 1])
+ok('DG12', orders((1, 3, 5, 7), m8, 1) == {1: 1, 3: 2, 5: 2, 7: 2}, [2 ** k % 5 for k in range(4)] == [1, 2, 4, 3])
+mul = lambda p, q: tuple(q[i] for i in p)
+r_, q_ = (1, 2, 0), (0, 2, 1); r2 = mul(r_, r_); tri = {(0, 1, 2), r_, r2, q_, mul(q_, r_), mul(q_, r2)}
+ok('DG7 triangle', len(tri) == 6, mul(r_, q_) == mul(q_, r2), sorted(orders(tri, mul, (0, 1, 2)).values()) == [1, 2, 2, 2, 3, 3])
 #NEXT
 print('%d facts, all right' % done)
