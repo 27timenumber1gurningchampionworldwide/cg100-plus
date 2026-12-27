@@ -66,7 +66,7 @@ v200selftestemu: cgos/src/selftest* cgos/src/strun.c cgos/src/parts* cgos/src/ke
 v110colourtest: colour18/*
 v210docemutest: cgos/src/doc* cgos/src/cudb.* cgos/src/textedit.c cgos/src/keywait.c cgos/src/math2d.* cgos/src/eval.*
 v210notesemutest: cgos/src/notes.* cgos/src/nfig.* cgos/src/cudb.* cgos/src/lines.* cgos/src/math2d.* cgos/tools/notes.py
-v210casemutest: +cgos/src/calc.c +cgos/src/casnames.c cgos/src/cw_* cgos/src/cw.h cgos/src/casapp.h cgos/src/doc_cas.* cgos/src/giac_* cgos/giac/*
+v210casemutest: cgos/src/cw_* cgos/src/cw.h cgos/src/casapp.h cgos/src/doc_cas.* cgos/src/giac_* cgos/giac/*
 v210cg50test: cg50/*
 v200catbacktest: cgos/src/keywait.c cgos/src/catalog.c cgos/src/homesearch.c cgos/src/cudb.c cgos/src/menuanim.* cgos/src/animstep.* cgos/src/popup.c cgos/src/parts*
 v200eqfastemutest: cgos/src/busy.c cgos/src/gt_graph.c cgos/src/gt_func.c cgos/src/eval.* cgos/src/lines.* cgos/src/keywait.c cgos/src/theme.*
