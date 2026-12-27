@@ -282,5 +282,5 @@ v200subjsearchtest 287 287
 v210usbscreenstest 54 54
 v210usbscreensemutest 77 77
 v201homekeystest 25 25
-v210notestest 118 118
+v210notestest 157 157
 v210notesemutest 9 9
