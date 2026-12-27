@@ -113,5 +113,19 @@ ok('E7', simplify(sinh(ln(2)).rewrite(exp)) == Rational(3, 4), near(integrate(2*
    integrate(3*(1+t**2), (t, 0, 1)) == 4, 2*integrate(2*cos(t/2), (t, 0, pi)) == 8, simplify((1+cos(t))**2 + sin(t)**2 - 2 - 2*cos(t)) == 0)
 In = lambda i: integrate(x**i*exp(x), (x, 0, 1))
 ok('E8', same(In(3), 6 - 2*E), same(In(2), E - 2), In(1) == 1, integrate(sin(x)**4, (x, 0, pi/2)) == 3*pi/16)
+# F
+V = lambda *q: Matrix(q)
+ok('F2', V(2, 1, 0).cross(V(1, 1, 2)) == V(2, -4, 1), V(2, -4, 1).dot(V(1, 0, 2)) == 4, V(2, -4, 1).dot(V(3, 1, 2)) == 4, V(2, -4, 1).dot(V(2, 1, 4)) == 4)
+ok('F3', V(1, 2, 2).dot(V(2, 3, 6)) == 20, V(1, 2, 2).norm() == 3, V(2, 3, 6).norm() == 7, near(deg(acos(Rational(20, 21))), 17.8, .003), near(deg(asin(Rational(20, 21))), 72.2, .001), V(2, 10, 1).dot(V(3, -1, 4)) == 0)
+ok('F6', V(1, 2, 3) + V(2, 1, -1) == V(3, 3, 2), V(4, 1, 1) + V(-1, 2, 1) == V(3, 3, 2), V(1, 2, 3) - 7*V(2, 1, -1) == V(-13, -5, 10), V(2, -4, 1).dot(V(-13, -5, 10)) == 4,
+   V(1, 1, 1).cross(V(2, -1, 1)) == V(2, 1, -3), 3 + 3 == 6, 2*3 - 3 == 3)
+F_, p_ = V(Rational(5, 3), Rational(4, 3), Rational(10, 3)), V(1, 2, 3)
+ok('F6b', V(2, -2, 1).dot(F_) == 4, V(2, -2, 1).dot(p_) == 1, 2*F_ - p_ == V(Rational(7, 3), Rational(2, 3), Rational(11, 3)), (F_ - p_).norm() == 1, V(1, -2, 0).dot(V(2, 1, 2)) == 0, V(3, 1, 4) + V(1, -2, 0) == V(4, -1, 4),
+   V(3, -1, 2).cross(V(2, 1, 2)).norm() / 3 == sqrt(5), V(1, 1, 0).cross(V(0, 1, 1)) == V(1, -1, 1), V(1, 3, 3).dot(V(1, -1, 1)) == 1)
+# G
+ok('G1', simplify((6/(1 + cos(t)) - (6 - 6*cos(t)/(1 + cos(t))))) == 0, expand((6 - x)**2 - x**2) == 36 - 12*x)
+ok('G2', simplify(diff((1 + cos(t))*sin(t), t) - cos(t) - cos(2*t)) == 0, cos(pi/3) + cos(2*pi/3) == 0, 1 + cos(pi/3) == Rational(3, 2))
+ok('G3', integrate((1 + cos(t))**2, (t, 0, pi)) == 3*pi/2, integrate(cos(2*t)**2, (t, -pi/4, pi/4))/2 == pi/8, same(integrate((1 + cos(t))**2, (t, 0, pi/3)) + integrate(9*cos(t)**2, (t, pi/3, pi/2)), 5*pi/4),
+   same(integrate(9*cos(t)**2 - (1 + cos(t))**2, (t, -pi/3, pi/3))/2, pi), same(diff(3*t/2 + 2*sin(t) + sin(2*t)/4, t), (1 + cos(t))**2))
 #NEXT
 print('%d facts, all right' % done)
