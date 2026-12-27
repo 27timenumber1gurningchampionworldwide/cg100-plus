@@ -603,7 +603,7 @@
 %s is the independent (control) variable, on the horizontal axis; %s is a random variable.	%s is de onafhankelijke variabele, op de horizontale as; %s is een stochast.
 %s is the middle value (of a wheel: the height of its centre). If that is not constant, put a function of %s in place of %s	%s is de middelste waarde (van een rad: de hoogte van het midden). Is die niet constant, zet dan een functie van %s in plaats van %s
 %s is the value of y when x=%d: %s	%s is de waarde van y als x=%d: %s
-%s isn't small beside %s: solved exactly	%s is niet klein naast %s: exact opgelost
+%s isn't small beside %s: exact pH	%s is niet klein naast %s: exacte pH
 %s later, in its float	%s later, binnen de speling
 %s later: a delay	%s later: een vertraging
 %s left=%s-%s=%s %s	%s over=%s-%s=%s %s
@@ -7771,6 +7771,7 @@ Give an angle with x in it	Geef een hoek met x erin
 Give an equation in x and Y	Geef een vergelijking in x en Y
 Give each ___ a number, get random numbers, ignore repeats, take those ___	Geef elke ___ een nummer, trek toevalsgetallen, sla dubbele over, neem die ___
 Give its angle too	Geef ook de hoek
+Give k and A the same unit	Geef k en A dezelfde eenheid
 Give one more probability for the rest	Geef nog één kans voor de rest
 Give one more, or Independent: Yes	Geef er nog een, of Onafhankelijk: Ja
 Give the angle in Letter= for the sums	Geef de hoek in Letter= voor de sommen
@@ -8420,7 +8421,6 @@ If it is fair the probability is ①1②%s②=%s	Als het eerlijk is, is de kans 
 If it is friction: F = μR	Als het wrijving is: F = μR
 If it is given: 3.1+0.7x	Als die gegeven is: 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Zo niet (of als we het niet weten), dan is het interval niet te vinden: de steekproef is te klein voor de centrale limietstelling
-If it is very dilute, fill in the volumes too	Vul bij een sterke verdunning ook de volumes in
 If it runs at a constant speed: %s÷%s=%s m/s	Bij een constante snelheid: %s÷%s=%s m/s
 If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Als geen factor 0 was, kon het product ook niet 0 zijn. Dus elke factor wordt apart bekeken
 If not equal: not independent	Niet gelijk: niet onafhankelijk
@@ -9660,7 +9660,7 @@ Less than 7 cm from P\tinside that circle	Minder dan 7 cm van P\tbinnen die cirk
 Less than a right angle: the greater arc	Kleiner dan een rechte hoek: de grote boog
 Less than half the gap: from the middle, it gets through	Minder dan de halve afstand: vanuit het midden komt het erdoor
 Less than the critical angle, sin⁻¹(①n₂②n₁②)=%s°: it is refracted	Kleiner dan de grenshoek, sin⁻¹(①n₂②n₁②)=%s°: hij wordt gebroken
-Less the water's own H⁺: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s	Min de H⁺ van het water: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s
+Less the water's own H⁺	Min de H⁺ van het water
 Let	Stel
 Let %s (whole numbers p%s)	Stel %s (gehele getallen p%s)
 Let %s = ⑥0 and %s = ⑥1, n an integer	Stel %s = ⑥0 en %s = ⑥1, n een geheel getal
@@ -16420,7 +16420,7 @@ The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	De regel: (MN)\xe5\xca = N\xe5\xcaM\
 The rules don't fix this	De regels leggen dit niet vast
 The rules don't fix this formula	De regels leggen deze formule niet vast
 The salary is below the tax-free part	Het salaris is onder het belastingvrije deel
-The salt's own OH⁻ counts too: solved exactly	De OH⁻ van het zout telt ook mee: exact opgelost
+The salt's own OH⁻ counts too: exact pH	OH⁻ van het zout telt ook mee: exacte pH
 The salt: fill in its concentration and volume	Het zout: vul concentratie en volume in
 The salt: fill in its mass and Mr	Het zout: vul massa en Mr in
 The same	Dezelfde
@@ -18360,6 +18360,7 @@ Vertically: up = down	Verticaal: omhoog = omlaag
 Vertices	Knopen
 Vertices v	Knopen v
 Vertices: a number, or with x, y	Knopen: een getal, of met x, y
+Very dilute? Fill in the volumes too	Sterk verdund? Vul ook de volumes in
 Very fast: ratio near 0	Heel snel: verhouding bijna 0
 Very weak	Zeer zwakke
 View	Beeld
@@ -20444,7 +20445,6 @@ j part: ⑥0 = 0	j-deel: ⑥0 = 0
 k (one part)	k (één deel)
 k = %1/%2 = %3, so use %4	k = %1/%2 = %3, dus neem %4
 k = %s (Normal, %s%)	k = %s (normaal, %s%)
-k and A have the same unit: change one of them	k en A hebben dezelfde eenheid: wijzig er een
 k at temperature 1	k bij temperatuur 1
 k at temperature 2	k bij temperatuur 2
 k ln a = ln a^k, then ln a + ln b = ln ab	k ln a = ln a^k, dan ln a + ln b = ln ab

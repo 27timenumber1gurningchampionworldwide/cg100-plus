@@ -1551,7 +1551,7 @@ static bool arrhenius(void)
     char const *k = sci_unit('k'), *a = sci_unit('A');
     if(strcmp(k, a)) {
         bool of_k = !strcmp(a, U_K[0].name) || (sci_has('k') && strcmp(k, U_K[0].name));
-        if(sci_has('k') && sci_has('A')) sci_check("!%s", "k and A have the same unit: change one of them");
+        if(sci_has('k') && sci_has('A')) sci_check("!%s", "Give k and A the same unit");
         else sci_unit_as(of_k ? 'A' : 'k', of_k ? 'k' : 'A');
     }
     return sci_solve_eqs();
@@ -2413,7 +2413,8 @@ static bool weak(void)
     }
     if(H < 1.0001e-7) return sci_fail("Check the pH:", "An acid's solution is under pH 7 at 25 \x9c" "C");
     A = H - 1e-14 / H;                          /* the H+ that came with an A-: the rest is the water's */
-    if(A < 0.95 * H) sci_line("Less the water's own H\xe5\xcb: [A\xe5\xcc]=" H_ "-" SFRAC("Kw", H_) "=%s", sci_n(A, 0)); else A = H;
+    if(A < 0.95 * H) { sci_line("Less the water's own H\xe5\xcb:"); sci_line("[A\xe5\xcc]=" H_ "-" SFRAC("Kw", H_) "=%s", sci_n(A, 0)); }
+    else A = H;
     if(isnan(K)) {
         if(A >= c) return sci_fail("Check the values:", H_ " is more than the acid there is");
         if(A < H || A > 0.1 * c) {
@@ -2454,10 +2455,10 @@ static double sound_ph(double p, double q, double a, double h, double W)
     double H = pow(10, -q), O = W / H;
     if(fabs(p - q) <= PH_NEAR) return p;
     if(isnan(h) || (H < 10 * O && O < 10 * H)) sci_check("!%s", "The water's own H\xe5\xcb and OH\xe5\xcc count too");
-    else if(h <= 0) sci_check("!%s", "The salt's own OH\xe5\xcc counts too: solved exactly");
+    else if(h <= 0) sci_check("!%s", "The salt's own OH\xe5\xcc counts too: exact pH");
     else {
         char t[80];
-        snprintf(t, sizeof t, "%s isn't small beside %s: solved exactly", H > O ? H_ : OH_, a < h ? "[A\xe5\xcc]" : "[HA]");
+        snprintf(t, sizeof t, "%s isn't small beside %s: exact pH", H > O ? H_ : OH_, a < h ? "[A\xe5\xcc]" : "[HA]");
         sci_check("!%s", t);
         if(H > 10 * O) { sci_line(H_ "([A\xe5\xcc]+" H_ ")=Ka([HA]-" H_ "): " H_ "=%s", sci_n(H, 0)); return q; }
     }
@@ -2509,7 +2510,7 @@ static bool buffer(void)
     double x = sci_peek('x'), y = sci_peek('y'), V = 0, p = -log10(sci_peek('H')), K = sci_peek('K');
     if(isnan(x + y + p + K)) return true;
     for(char const *s = vol ? "vwu" : "v"; *s; s++) if(sci_has(*s)) V += sci_peek(*s);
-    if(!all && vol) V = fmax(V, (x + y) / 20);  /* (not all known: more than 20 mol dm-3 it can't be) */
+    if(!all && vol) V = fmax(V, (x + y) / 2);   /* (not all known: at the best 2 mol dm-3) */
     double q = charge_ph((x + y) / V, K, y / V, 0, 1e-14);
     if(fabs(p - q) > PH_NEAR) {
         if(!find) return sci_fail("Too dilute for Ka" S_X "[HA]/[A\xe5\xcc]", H_ " or OH\xe5\xcc isn't small beside [HA] and [A\xe5\xcc]");
@@ -2519,7 +2520,7 @@ static bool buffer(void)
         sci_line("pH=-log" H_ "=%s", sci_n(q, 5));
         sci_ans("pH", q, "", -2);
     }
-    else if(!all && vol && V < 1 && fabs(p - charge_ph(x + y, K, y, 0, 1e-14)) > PH_NEAR) sci_check("!%s", "If it is very dilute, fill in the volumes too");
+    else if(!all && vol && V < 1 && fabs(p - charge_ph(x + y, K, y, 0, 1e-14)) > PH_NEAR) sci_check("!%s", "Very dilute? Fill in the volumes too");
     return true;
 }
 

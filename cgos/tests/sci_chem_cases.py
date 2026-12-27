@@ -488,7 +488,6 @@ CASES = [
  ('Oxidation State', 'Formula=H2SO4', {'Oxidation state of S': '+6'}, dict(work=['S=0-(-6)=+6'])),
  # faults an independent check found (December): the pH values are from the balance of all the charges, solved by bisection in Python
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"])),       # Ka[HA]/[A-] says 0.98, lower than before any alkali
- ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=0', {'pH': '1.65'}, dict(work=['over 10% of [HA]'])),
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120', {'Volume at equivalence': '25.0 cm3', 'pH at the start': '1.65', 'pH at half-equivalence': '2.46'}, dict(work=['pH=pKa=2.4', "isn't small beside"])),
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.0800; Volume of acid=20.0; Ka=1.34e-5; Conc. of base=0.110; Volume added=0.100', {'pH': '3.10'}, dict(work=["isn't small beside"])),
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.0800; Volume of acid=20.0; Ka=1.34e-5; Conc. of base=0.110; Volume added=8.00', {'pH': '4.96'}, {}),       # half-way the usual equation holds
@@ -498,14 +497,14 @@ CASES = [
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.080; Volume of acid=20.0; Ka=1.3e-5; Conc. of base=0.0621', {'Volume at equivalence': '26 cm3'}, {}),       # 25.76: the 2 figures of 0.080
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.0800; Volume of acid=20.0; Ka=1.3e-5; Conc. of base=0.0621', {'Volume at equivalence': '25.8 cm3'}, {}),       # Ka's 2 figures have no part in it
  ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.150; Volume of acid=20.0; Conc. of alkali=0.120; Its volume=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"], bad='Ka=3.98e-3; Moles of weak acid=0.00300; Moles of salt=1.80e-4')),
- ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.0100; Conc. of salt=0.0100; Volume of acid=50.0; Volume of salt=50.0', {'pH': '2.70'}, {}),
- ('Weak Acid: Ka, pH', 'pH=6.70; Concentration=0.00200', {'Ka': '1.5x10-11 mol dm-3'}, dict(acc=2, work=["the water's own"], bad='pH=7.60; Concentration=0.0300')),       # H 2.00e-7, A- 1.49e-7
+ ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.0100; Conc. of salt=0.0100; Volume of acid=50.0; Volume of salt=50.0', {'pH': '2.74'}, {}),       # .00500 each: H2+.00898H-1.99e-5=0
+ ('Weak Acid: Ka, pH', 'pH=6.70; Concentration=0.00200', {'Ka': '1.49x10-11 mol dm-3'}, dict(work=["Less the water's own"], bad='pH=7.60; Concentration=0.0300')),       # H 2.00e-7, A- 1.49e-7
  ('Weak Acid: Ka, pH', 'Ka=1.34e-5; Conc. before=0.300; Volume before=50.0; Total volume=250', {'pH': '3.05'}, dict(bad='Ka=1.34e-5; Conc. before=0.300; Volume before=250; Total volume=50.0')),       # .06
  ('pH of a Strong Acid', 'Conc. before=0.300; Volume before=50.0; Total volume=250', {'pH': '1.22'}, dict(bad='Conc. before=0.300; Volume before=250; Total volume=50.0')),
  ('pH of a Strong Base', 'Conc. before=0.300; Volume before=50.0; Total volume=250', {'pH': '12.78'}, dict(bad='Conc. before=0.300; Volume before=250; Total volume=50.0')),
  ('Arrhenius Equation', 'Rate constant k=4.10e-4 mol-1 dm3 s-1; Activation=71.5; Temperature=320', {'Arrhenius constant A': '1.95x108 mol-1 dm3 s-1'}, {}),
  ('Arrhenius Equation', 'Arrhenius=6.20e8 mol-1 dm3 s-1; Activation=71.5; Temperature=320', {'Rate constant k': '0.00130 mol-1 dm3 s-1'}, dict(work=['mol-1 dm3 s-1'])),
- ('Arrhenius Equation', 'Rate constant k=4.10e-4 mol-1 dm3 s-1; Arrhenius=1.95e8; Temperature=320', {'Activation energy Ea': '71.5 kJ mol-1'}, dict(work=['k and A have the same unit'])),
+ ('Arrhenius Equation', 'Rate constant k=4.10e-4 mol-1 dm3 s-1; Arrhenius=1.95e8; Temperature=320', {'Activation energy Ea': '71.5 kJ mol-1'}, dict(work=['Give k and A the same unit'])),
  ('Arrhenius: Two k', 'k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318', {'Activation energy Ea': '68.0 kJ mol-1'}, dict(bad='k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318; Activation=95.0')),
  ('Gibbs Free Energy', 'Enthalpy=-73.4; Entropy=0; Temperature=295', {'Gibbs change DG': '-73.4 kJ mol-1'}, {}),       # 295 x 0 takes no figure from DH
  ('Rate from a Graph', 'Time at point 1=0; Value at point 1=0.450; Time at point 2=60.0; Value at point 2=0.150', {'Rate': '0.00500 s-1'}, dict(bad='Time at point 1=0; Value at point 1=0.450; Time at point 2=60.0; Value at point 2=-0.150')),

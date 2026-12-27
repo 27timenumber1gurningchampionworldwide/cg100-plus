@@ -613,7 +613,7 @@
 %s is the independent (control) variable, on the horizontal axis; %s is a random variable.	%s est la variable indépendante (explicative), sur l'axe horizontal ; %s est une variable aléatoire.
 %s is the middle value (of a wheel: the height of its centre). If that is not constant, put a function of %s in place of %s	%s est la valeur moyenne (d'une roue : la hauteur du centre). Si elle n'est pas constante, mettez une fonction de %s à la place de %s
 %s is the value of y when x=%d: %s	%s est la valeur de y quand x=%d : %s
-%s isn't small beside %s: solved exactly	%s n'est pas petit devant %s : résolu exactement
+%s isn't small beside %s: exact pH	%s n'est pas petit devant %s : pH exact
 %s later	%s plus tard
 %s later, in its float	%s plus tard, dans sa marge
 %s later: a delay	%s plus tard : un retard
@@ -7724,6 +7724,7 @@ Give an angle with x in it	Donnez un angle qui contient x
 Give an equation in x and Y	Donnez une équation en x et Y
 Give each ___ a number, get random numbers, ignore repeats, take those ___	Numérotez chaque ___, tirez des nombres au hasard, ignorez les répétitions, prenez ces ___
 Give its angle too	Donnez aussi son angle
+Give k and A the same unit	Donnez la même unité à k et A
 Give one more probability for the rest	Donnez une autre probabilité pour le reste
 Give one more, or Independent: Yes	Donnez-en une autre, ou Indépendants : Oui
 Give the angle in Letter= for the sums	Donnez l'angle dans Lettre= pour les sommes
@@ -8377,7 +8378,6 @@ If it is fair the probability is ①1②%s②=%s	Si c'est équilibré, la probab
 If it is friction: F = μR	Si c'est du frottement : F = μR
 If it is given: 3.1+0.7x	Si elle est donnée : 3.1+0.7x
 If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Sinon (ou si on l'ignore), l'intervalle ne pourrait être trouvé : l'échantillon est trop petit pour le théorème central limite
-If it is very dilute, fill in the volumes too	Si c'est très dilué, remplissez aussi les volumes
 If it runs at a constant speed: %s÷%s=%s m/s	S'il court à vitesse constante : %s÷%s=%s m/s
 If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Si aucun facteur n'était nul, le produit ne le serait pas non plus. On essaie donc chaque facteur
 If not equal: not independent	Sinon : non indépendants
@@ -9621,7 +9621,7 @@ Less than 7 cm from P\tinside that circle	À moins de 7 cm de P\tà l'intérieur
 Less than a right angle: the greater arc	Moins qu'un angle droit : le grand arc
 Less than half the gap: from the middle, it gets through	Moins de la moitié de l'écart : partie du milieu, elle passe
 Less than the critical angle, sin⁻¹(①n₂②n₁②)=%s°: it is refracted	Inférieur à l'angle limite, sin⁻¹(①n₂②n₁②)=%s° : il est réfracté
-Less the water's own H⁺: [A⁻]=[H⁺]-①Kw②[H⁺]②=%s	Moins les H⁺ de l'eau : [A⁻]=[H⁺]-①Kw②[H⁺]②=%s
+Less the water's own H⁺	Moins les H⁺ de l'eau
 Let	Soit
 Let %s (whole numbers p%s)	Soit %s (des entiers p%s)
 Let %s = ⑥0 and %s = ⑥1, n an integer	Soit %s = ⑥0 et %s = ⑥1, n un entier
@@ -16376,7 +16376,7 @@ The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	La règle : (MN)\xe5\xca = N\xe5\xca
 The rules don't fix this	Les règles ne fixent pas ceci
 The rules don't fix this formula	Les règles ne fixent pas cette formule
 The salary is below the tax-free part	Le salaire est inférieur à la part non imposée
-The salt's own OH⁻ counts too: solved exactly	Les OH⁻ du sel comptent aussi : résolu exactement
+The salt's own OH⁻ counts too: exact pH	Les OH⁻ du sel comptent aussi : pH exact
 The salt: fill in its concentration and volume	Le sel : remplissez sa concentration et son volume
 The salt: fill in its mass and Mr	Le sel : remplissez sa masse et Mr
 The same	La même
@@ -18312,6 +18312,7 @@ Vertically: up = down	Verticalement : haut = bas
 Vertices	Sommets
 Vertices v	Sommets v
 Vertices: a number, or with x, y	Sommets : un nombre, ou avec x, y
+Very dilute? Fill in the volumes too	Très dilué ? Remplissez aussi les volumes
 Very fast: ratio near 0	Très rapide : rapport proche de 0
 Very weak	Très faible
 View	Vue
@@ -20387,7 +20388,6 @@ j part: ⑥0 = 0	partie j : ⑥0 = 0
 k (one part)	k (une part)
 k = %1/%2 = %3, so use %4	k = %1/%2 = %3, donc prenez %4
 k = %s (Normal, %s%)	k = %s (loi normale, %s%)
-k and A have the same unit: change one of them	k et A ont la même unité : changez l'une des deux
 k at temperature 1	k à la température 1
 k at temperature 2	k à la température 2
 k ln a = ln a^k, then ln a + ln b = ln ab	k ln a = ln a^k, puis ln a + ln b = ln ab
