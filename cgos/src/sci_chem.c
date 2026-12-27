@@ -302,6 +302,13 @@ static bool back_titration(void)
 
 /* titres: the concordant ones (within 0.10 cm3 of each other) and their mean */
 static sci_grid_t const titre_g = { 6, 3, { "Final / cm" S3, "Initial / cm" S3, "or titre / cm" S3 }, "nnn" };
+/* the figures of an answer that comes from these rows alone */
+static int sf_of(char const *syms)
+{
+    int n = 99;
+    for(; *syms; syms++) { int k = sci_sf(*syms); if(k && k < n) n = k; }
+    return n == 99 ? 3 : n < 2 ? 2 : n > 5 ? 5 : n;
+}
 static bool mean_titre(void)
 {
     double t[6];
@@ -313,6 +320,12 @@ static bool mean_titre(void)
             v = f - (isnan(i) ? 0 : i);
             sci_line("Titre %d=%.2f-%.2f=%.2f cm" S3, n + 1, f, isnan(i) ? 0 : i, v);
         }
+        else if(fabs(f - i - v) > 0.0051) {     /* (false where one of them is empty) */
+            char u[80];
+            snprintf(u, sizeof u, "Titre %d: %.2f-%.2f=%.2f, not %.2f", n + 1, f, i, f - i, v);
+            return sci_fail("The values don't agree", u);
+        }
+        else if(f < v) return sci_fail("Check the readings:", "Final must be more than initial");
         if(v <= 0) return sci_fail("Check the readings:", "Final must be more than initial");
         t[n++] = v;
     }
@@ -1063,6 +1076,7 @@ static bool particles(void)
     if(!sci_has('Z')) return sci_fail("Not enough values", "Fill in the atomic number");
     double Z = sci_v('Z'), C = sci_v('C'), e = Z - (sci_has('C') ? C : 0);
     char t[16];
+    if(Z > 118) return sci_fail("Check the values:", "The last element known is number 118");
     if(e < 0) return sci_fail("Check the values:", "The charge is more than the protons");
     sci_line("Protons=atomic number=%.0f", Z);
     snprintf(t, sizeof t, "%.0f", Z);
@@ -1538,6 +1552,17 @@ static sci_field_t const arr_f[] = {
     { 'R', "Gas constant R", "R", U_R, SF_DEF | SF_EXACT | SF_POS, .def = 8.31, .lo = 8, .hi = 9 },
 };
 static char const *const arr_e[] = { "k=exp(l)", "A=exp(L)", "k=A*exp(-E/(R*T))", 0 };
+/* k and A have one unit: the one picked, on whichever row (both start with s-1), else that of the value typed */
+static bool arrhenius(void)
+{
+    char const *k = sci_unit('k'), *a = sci_unit('A');
+    if(strcmp(k, a)) {
+        bool of_k = !strcmp(a, U_K[0].name) || (sci_has('k') && strcmp(k, U_K[0].name));
+        if(sci_has('k') && sci_has('A')) sci_check("!%s", "Give k and A the same unit");
+        else sci_unit_as(of_k ? 'A' : 'k', of_k ? 'k' : 'A');
+    }
+    return sci_solve_eqs();
+}
 
 static sci_field_t const arr2_f[] = {
     { 'k', "k at temperature 1", "k\xe5\xd1", NULL, SF_POS },
@@ -1551,6 +1576,12 @@ static char const *const arr2_e[] = { "ln(k/l)=E/R*(1/U-1/T)", 0 };
 static bool arr_two(void)
 {
     if(sci_has('T') && sci_has('U') && sci_v('T') == sci_v('U')) return sci_fail("Check the values:", "The two temperatures are the same");
+    if(sci_has('k') && sci_has('T') && sci_has('l') && sci_has('U') && sci_has('E')) {      /* (the engine would compare the two sides: logarithms) */
+        double E = sci_v('R') * log(sci_v('k') / sci_v('l')) / (1 / sci_v('U') - 1 / sci_v('T')) / 1000, e = sci_v('E') / 1000;
+        char t[80];
+        snprintf(t, sizeof t, "Ea: %s or %s kJ mol" S_1 "?", sci_n(e, 3), sci_n(E, 3));
+        if(fabs(E - e) > 0.02 * fmax(fabs(E), e)) return sci_fail("The values don't agree", t);
+    }
     return sci_solve_eqs();
 }
 
@@ -1595,10 +1626,11 @@ static bool ln_table(void)
     if(lnn < 2 || fabs(d) < 1e-18) return sci_fail("Not enough values", "Two temperatures or more are needed");
     lm = (lnn * sxy - sx * sy) / d;
     lc = (sy - lm * sx) / lnn;
+    if(lm) { double p = pow(10, 6 - floor(log10(fabs(lm)))); lm = round(lm * p) / p; }      /* 7 figures: Ea's line multiplies what it shows */
     double E = -lm * sci_v('R') / 1000;
-    sci_line("Best straight line: gradient=%s, intercept=%s", sci_n(lm, 4), sci_n(lc, 4));
-    sci_line("Gradient=-" SFRAC("Ea", "R") ", Ea=%s" S_X "%s=%s J mol" S_1, sci_n(-lm, 4), sci_n(sci_v('R'), 0), sci_n(E * 1000, -6));
-    sci_line("ln A=intercept, A=e" SPOW("", "%s") "=%s", sci_n(lc, 4), sci_n(exp(lc), 3));
+    sci_line("Best straight line: gradient=%s, intercept=%s", sci_n(lm, -7), sci_n(lc, -7));
+    sci_line("Gradient=-" SFRAC("Ea", "R") ", Ea=%s" S_X "%s=%s J mol" S_1, sci_n(-lm, -7), sci_n(sci_v('R'), 0), sci_n(E * 1000, -6));
+    sci_line("ln A=intercept, A=e" SPOW("", "%s") "=%s", sci_n(lc, -7), sci_n(exp(lc), 3));
     if(E <= 0) return sci_fail("Check the table:", "Ea would be negative: k must rise with T");
     sci_ans("Activation energy Ea", E, "kJ mol" S_1, 3);
     sci_ans("Gradient", lm, "K", 3);
@@ -1632,6 +1664,7 @@ static bool gradient(void)
     if(sci_has('a') && sci_has('b') && sci_v('a') == sci_v('b')) return sci_fail("Check the values:", "The two times are the same");
     if(sci_has('R')) return sci_fail("Clear Rate ([DEL])", "It is worked out from the two points");
     if(!sci_solve_eqs()) return false;
+    if(sci_peek('y') < 0 || sci_peek('z') < 0) return sci_fail("Check the values:", "A concentration, volume or mass can't be negative");
     sci_line("Its units are the value's, per second (mol dm" S_3 " s" S_1 " for a concentration)");
     return true;
 }
@@ -2298,10 +2331,12 @@ static bool pure_water(void)
 
 /* the row's own value, with nobody's mind on the temperature */
 static void kw_check(void) { if(sci_has('W') && sci_v('W') == 1e-14 && !sci_sf('W')) sci_check("Kw taken: 1.00" S_X "10\xe5\xcc\xe5\xc1\xe5\xc4, right at 25 \x9c" "C"); }
+/* diluted: V1 is a part of V2, typed or worked out */
+static bool diluted(void) { return !(sci_peek('v') > sci_peek('w') * (1 + 1e-9)) || sci_fail("Check the volumes:", "The total can't be less than the volume before"); }
 /* under 10^-6 mol dm-3 the water's own ions count: these forms would say an acid of pH 8 */
 static bool strong_ph(void)
 {
-    if(!sci_solve_eqs()) return false;
+    if(!sci_solve_eqs() || !diluted()) return false;
     if(sci_v(sci_arg ? 'O' : 'H') < 1e-6) return sci_fail("Too dilute for this", "The water's own H\xe5\xcb and OH\xe5\xcc count too");
     if(sci_arg) kw_check();
     return true;
@@ -2347,7 +2382,8 @@ static sci_field_t const weak_f[] = {
 static char const *const weak_e[] = { "K=10^(-k)", 0 };
 static bool weak(void)
 {
-    double K = sci_v('K'), c = sci_v('c'), H = sci_v('H');
+    double K = sci_v('K'), c = sci_v('c'), H = sci_v('H'), A;
+    if(!diluted()) return false;
     if(!sci_has('K') && sci_has('k')) { K = pow(10, -sci_v('k')); sci_line("Ka=10\4-pKa\2=10\4-%s\2=%s mol dm" S_3, sci_n(sci_v('k'), -7), sci_n(K, 0)); }
     if(!sci_has('c')) {
         if(sci_has('o') && sci_has('v') && sci_has('w')) { c = sci_v('o') * sci_v('v') / sci_v('w'); sci_line("[HA]=" SFRAC("c\xe5\xd1V\xe5\xd1", "V\xe5\xd2") "=" SFRAC("%s" S_X "%s", "%s") "=%s mol dm" S_3, sci_n(sci_v('o'), 0), sci_n(sci_v('v'), 0), sci_n(sci_v('w'), 0), sci_n(c, 0)); }
@@ -2382,23 +2418,59 @@ static bool weak(void)
         sci_ans(H_, H, "mol dm" S_3, 0);
         return true;
     }
+    if(H < 1.0001e-7) return sci_fail("Check the pH:", "An acid's solution is under pH 7 at 25 \x9c" "C");
+    A = H - 1e-14 / H;                          /* the H+ that came with an A-: the rest is the water's */
+    if(A < 0.95 * H) { sci_line("Less the water's own H\xe5\xcb:"); sci_line("[A\xe5\xcc]=" H_ "-" SFRAC("Kw", H_) "=%s", sci_n(A, 0)); }
+    else A = H;
     if(isnan(K)) {
-        if(H >= c) return sci_fail("Check the values:", H_ " is more than the acid there is");
-        if(H > 0.1 * c) {
-            sci_line("At equilibrium [HA]=%s-%s=%s", sci_n(c, 0), sci_n(H, 0), sci_n(c - H, 0));
-            K = H * H / (c - H);
-            sci_line("Ka=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(c - H, 0), sci_n(K, -6));
+        if(A >= c) return sci_fail("Check the values:", H_ " is more than the acid there is");
+        if(A < H || A > 0.1 * c) {
+            sci_line("At equilibrium [HA]=%s-%s=%s", sci_n(c, 0), sci_n(A, 0), sci_n(c - A, 0));
+            K = H * A / (c - A);
+            if(A < H) sci_line("Ka=" SFRAC("%s" S_X "%s", "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(A, 0), sci_n(c - A, 0), sci_n(K, -6));
+            else sci_line("Ka=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(c - H, 0), sci_n(K, -6));
         }
         else { K = H * H / c; sci_line("Ka=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(c, 0), sci_n(K, -6)); }
         sci_ans("Ka", K, "mol dm" S_3, 0);
         sci_ans("pKa", -log10(K), "", -2);
         return true;
     }
-    c = H * H / K;
-    if(H > 0.1 * c) return sci_fail("Check the values:", "Too much of the acid splits up for [HA] to stay the same");
-    sci_line("[HA]=" SFRAC(H_ S2, "Ka") "=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(K, 0), sci_n(c, -6));
+    c = H * A / K;
+    if(A > 0.1 * c) return sci_fail("Check the values:", "Too much of the acid splits up for [HA] to stay the same");
+    if(A < H) sci_line("[HA]=" SFRAC(H_ "[A\xe5\xcc]", "Ka") "=" SFRAC("%s" S_X "%s", "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(A, 0), sci_n(K, 0), sci_n(c, -6));
+    else sci_line("[HA]=" SFRAC(H_ S2, "Ka") "=" SFRAC("(%s)" S2, "%s") "=%s mol dm" S_3, sci_n(H, 0), sci_n(K, 0), sci_n(c, -6));
     sci_ans("Concentration [HA]", c, "mol dm" S_3, 0);
     return true;
+}
+
+/* The pH of an acid (A in all: Ka K, 0 strong) with a base (B in all: Ka of its ion Kb, 0 strong), from the balance of all the charges */
+static double charge_ph(double A, double K, double B, double Kb, double W)
+{
+    double lo = -2, hi = 16;
+    for(int i = 0; i < 60; i++) {
+        double p = (lo + hi) / 2, H = pow(10, -p);
+        double q = H + (Kb ? B * H / (H + Kb) : B) - W / H - (K ? A * K / (H + K) : A);
+        if(q > 0) lo = p; else hi = p;
+    }
+    return (lo + hi) / 2;
+}
+#define PH_NEAR 0.05        /* so far the usual equation's pH counts: a buffer with [H+] 5 % of [A-] and [HA] is there */
+/* p is what the usual equation says, q the balance of the charges. Too far apart: q, and why. a, h: [A-] and [HA] as mixed ([HA] below 0:
+   that much base too many; NAN: a strong acid) */
+static double sound_ph(double p, double q, double a, double h, double W)
+{
+    double H = pow(10, -q), O = W / H;
+    if(fabs(p - q) <= PH_NEAR) return p;
+    if(isnan(h) || (H < 10 * O && O < 10 * H)) sci_check("!%s", "The water's own H\xe5\xcb and OH\xe5\xcc count too");
+    else if(h <= 0) sci_check("!%s", "The salt's own OH\xe5\xcc counts too: exact pH");
+    else {
+        char t[80];
+        snprintf(t, sizeof t, "%s isn't small beside %s: exact pH", H > O ? H_ : OH_, a < h ? "[A\xe5\xcc]" : "[HA]");
+        sci_check("!%s", t);
+        if(H > 10 * O) { sci_line(H_ "([A\xe5\xcc]+" H_ ")=Ka([HA]-" H_ "): " H_ "=%s", sci_n(H, 0)); return q; }
+    }
+    sci_line("All the charges in balance: " H_ "=%s", sci_n(H, 0));
+    return q;
 }
 
 static sci_field_t const buf_f[] = {
@@ -2438,7 +2510,25 @@ static bool buffer(void)
     if((sci_has('b') != sci_has('w')) && !sci_has('m') && !sci_has('s') && !sci_has('P')) return sci_fail("Not enough values", "The salt: fill in its concentration and volume");
     if((sci_has('m') && !sci_has('M')) || (sci_has('M') && !sci_has('m') && !sci_has('s') && !sci_has('P'))) return sci_fail("Not enough values", "The salt: fill in its mass and Mr");
     sci_line("Ka=" SFRAC(H_ "[A\xe5\xcc]", "[HA]") " (the volume cancels: moles will do)");
-    return sci_solve_eqs();
+    bool find = !sci_has('P') && !sci_has('H'), all;
+    if(!sci_solve_eqs()) return false;
+    all = sci_has('v');
+    /* [HA] and [A-] stay as mixed only while [H+] and [OH-] are small beside them */
+    double x = sci_peek('x'), y = sci_peek('y'), V = 0, p = -log10(sci_peek('H')), K = sci_peek('K');
+    if(isnan(x + y + p + K)) return true;
+    for(char const *s = vol ? "vwu" : "v"; *s; s++) if(sci_has(*s)) V += sci_peek(*s);
+    if(!all && vol) V = fmax(V, (x + y) / 2);   /* (not all known: at the best 2 mol dm-3) */
+    double q = charge_ph((x + y) / V, K, y / V, 0, 1e-14);
+    if(fabs(p - q) > PH_NEAR) {
+        if(!find) return sci_fail("Too dilute for Ka" S_X "[HA]/[A\xe5\xcc]", H_ " or OH\xe5\xcc isn't small beside [HA] and [A\xe5\xcc]");
+        if(!all && vol) return sci_fail("Not enough values", "Fill in the volumes too: " H_ " isn't small here");
+        sci_ans_drop();
+        q = sound_ph(p, q, y / V, x / V, 1e-14);
+        sci_line("pH=-log" H_ "=%s", sci_n(q, 5));
+        sci_ans("pH", q, "", -2);
+    }
+    else if(!all && vol && V < 1 && fabs(p - charge_ph(x + y, K, y, 0, 1e-14)) > PH_NEAR) sci_check("!%s", "Very dilute? Fill in the volumes too");
+    return true;
 }
 
 static sci_field_t const mix_f[] = {
@@ -2493,16 +2583,18 @@ static sci_field_t const curve_f[] = {
     KW_F,
 };
 static struct { bool wa, wb; double a, v, K, b, W, Ve; } cu;
-/* pH from the charge balance, any mixture */
-static double curve_ph(double w)
+/* any mixture; the weak base is ammonia (NH4+'s Ka) */
+static double curve_ph(double w) { double V = cu.v + w; return charge_ph(cu.a * cu.v / V, cu.wa ? cu.K : 0, cu.b * w / V, cu.wb ? 5.75e-10 : 0, cu.W); }
+/* before any base; H: by the first equation, its line is there */
+static double curve_start(double H)
 {
-    double V = cu.v + w, A = cu.a * cu.v / V, B = cu.b * w / V, lo = -2, hi = 16, Kb = 5.75e-10;     /* (NH4+'s Ka) */
-    for(int i = 0; i < 60; i++) {
-        double p = (lo + hi) / 2, H = pow(10, -p);
-        double q = H + (cu.wb ? B * H / (H + Kb) : B) - cu.W / H - (cu.wa ? A * cu.K / (H + cu.K) : A);
-        if(q > 0) lo = p; else hi = p;
+    double const K = cu.K, c = cu.a;
+    if(cu.wa && H > 0.1 * c) {                  /* (as in Weak Acid) */
+        double x = (-K + sqrt(K * K + 4 * K * c)) / 2;
+        sci_line("That is over 10%% of [HA]: use [HA]-" H_ ", " H_ S2 "+%s" H_ "-%s=0, " H_ "=%s", sci_n(K, 0), sci_n(K * c, 0), sci_n(x, 0));
+        H = x;
     }
-    return (lo + hi) / 2;
+    return sound_ph(-log10(H), curve_ph(0), INFINITY, cu.wa ? c : NAN, cu.W);
 }
 static bool curve(void)
 {
@@ -2520,13 +2612,18 @@ static bool curve(void)
     sci_line(p != 1 || q != 1 ? "Equivalence: moles of OH\xe5\xcc=moles of H\xe5\xcb=%s" S_X "%s=%s" : "Equivalence: moles of base=moles of acid=%s" S_X "%s=%s", sci_n(cu.a, 0), sci_n(cu.v, 0), sci_n(h, 0));
     sci_line("Volume of base=" SFRAC("%s", "%s") "=%s dm" S3 "=%s cm" S3, sci_n(h, 0), sci_n(cu.b, 0), sci_n(cu.Ve, 0), sci_n(cu.Ve * 1000, 0));
     if(isnan(w)) {
-        double p0 = cu.wa ? -log10(sqrt(cu.K * cu.a)) : -log10(cu.a);
-        sci_ans("Volume at equivalence", cu.Ve * 1000, "cm" S3, 0);
+        double H0 = cu.wa ? sqrt(cu.K * cu.a) : cu.a, p0;
+        sci_ans("Volume at equivalence", cu.Ve * 1000, "cm" S3, sf_of("avb"));
+        sci_line(cu.wa ? "Start: " H_ "=\3Ka" S_X "[HA]\2, pH=%s" : "Start: " H_ "=[acid], pH=%s", sci_n(-log10(H0), 4));
+        p0 = curve_start(H0);
+        if(p0 != -log10(H0)) sci_line("pH=-log" H_ "=%s", sci_n(p0, 4));
         sci_ans("pH at the start", p0, "", -2);
-        sci_line(cu.wa ? "Start: " H_ "=\3Ka" S_X "[HA]\2, pH=%s" : "Start: " H_ "=[acid], pH=%s", sci_n(p0, 4));
         if(cu.wa) {
-            sci_ans("pH at half-equivalence", -log10(cu.K), "", -2);
-            sci_line("Half-equivalence (%s cm" S3 "): [HA]=[A\xe5\xcc], pH=pKa=%s", sci_n(cu.Ve * 500, 0), sci_n(-log10(cu.K), 4));
+            double k = -log10(cu.K), c = h / 2 / (cu.v + cu.Ve / 2), ph = k;
+            sci_line("Half-equivalence (%s cm" S3 "): [HA]=[A\xe5\xcc], pH=pKa=%s", sci_n(cu.Ve * 500, 0), sci_n(k, 4));
+            if(!cu.wb) ph = sound_ph(k, curve_ph(cu.Ve / 2), c, c, cu.W);
+            if(ph != k) sci_line("pH=-log" H_ "=%s", sci_n(ph, 4));
+            sci_ans("pH at half-equivalence", ph, "", -2);
         }
         double pe = curve_ph(cu.Ve);
         sci_line("pH at equivalence is %s: %s", pe > 7.3 ? "above 7" : pe < 6.7 ? "below 7" : "7",
@@ -2556,12 +2653,13 @@ static bool curve(void)
         sci_line("HA left=%s-%s=%s mol, A\xe5\xcc=%s mol", sci_n(h, 0), sci_n(o, 0), sci_n(h - o, 0), sci_n(o, 0));
         sci_line(H_ "=Ka" S_X SFRAC("HA", "A\xe5\xcc") "=%s", sci_n(H, 0));
     }
-    else if(cu.wa) { H = sqrt(cu.K * cu.a); sci_line(H_ "=\3Ka" S_X "[HA]\2=%s", sci_n(H, 0)); }
+    else if(cu.wa) { H = sqrt(cu.K * cu.a); sci_line(H_ "=\3Ka" S_X "[HA]\2=%s", sci_n(H, 0)); H = pow(10, -curve_start(H)); }
     else {
         H = (h - o) / V;
         sci_line("H\xe5\xcb left=%s-%s=%s mol", sci_n(h, 0), sci_n(o, 0), sci_n(h - o, 0));
         sci_line(H_ "=" SFRAC("%s", "%s") "=%s", sci_n(h - o, 0), sci_n(V, 0), sci_n(H, 0));
     }
+    if(o > 0 || !cu.wa) H = pow(10, -sound_ph(-log10(H), curve_ph(w), fmin(o, h) / V, cu.wa ? (h - o) / V : NAN, cu.W));
     sci_line("pH=-log(%s)=%s", sci_n(H, 0), sci_n(-log10(H), 5));
     sci_ans("pH", -log10(H), "", -2);
     return true;
@@ -2580,7 +2678,7 @@ static void curve_graph(void)
     double e = curve_ph(cu.Ve);
     sci_dot(cu.Ve * 1000, e, 0xf800);
     sci_note_at(cu.Ve * 1000, e, "equivalence");
-    if(cu.wa) { sci_dot(cu.Ve * 500, curve_ph(cu.Ve / 2), 0xf800); sci_note_at(cu.Ve * 500 - x1 / 12, curve_ph(cu.Ve / 2) - 1.8, "pH=pKa"); }
+    if(cu.wa) { sci_dot(cu.Ve * 500, curve_ph(cu.Ve / 2), 0xf800); if(cu.wb || fabs(curve_ph(cu.Ve / 2) + log10(cu.K)) <= PH_NEAR) sci_note_at(cu.Ve * 500 - x1 / 12, curve_ph(cu.Ve / 2) - 1.8, "pH=pKa"); }
 }
 
 //--- Transition metals (3.2.5) and analysis (3.3.6, 3.3.15, 3.3.16) --------------------------------------------------------
@@ -2773,7 +2871,7 @@ static sci_form_t const kinet[] = {
     SCI_FORM("Rate Equation", "rate constant equation new concentration k order units reaction initial units k overall order", rate_f, NULL, .calc = rate_eq, .note = "rate=k[A]\xe5\xc1[B]\xe5\xc2: set each order first.|The rate changes and one concentration does: call it A, with the one before.|The unit of k comes with the answer."),
     SCI_FORM("Orders from Rates", "order orders reaction initial rate rates experiment table deduce constant k initial rate method order respect", no_f, NULL, .calc = orders, .grid = &ord_g, .note = "One experiment in a row. Leave a column empty if it is not there.|One value may be empty in a row: it is found."),
     SCI_FORM("Rate from a Graph", "initial rate reaction gradient tangent graph concentration time zero order curve rate from graph", grad_f, grad_e, .calc = gradient, .note = "Two points far apart on the tangent or the straight line."),
-    SCI_FORM("Arrhenius Equation", "arrhenius equation activation energy ea constant k rate temperature pre exponential factor ln", arr_f, arr_e, .note = "A has the unit of k: change it with LEFT and RIGHT."),
+    SCI_FORM("Arrhenius Equation", "arrhenius equation activation energy ea constant k rate temperature pre exponential factor ln", arr_f, arr_e, .calc = arrhenius, .note = "A has the unit of k: change it with LEFT and RIGHT."),
     SCI_FORM("Arrhenius: Two k", "arrhenius activation energy ea two temperatures rate constants", arr2_f, arr2_e, .calc = arr_two),
     SCI_FORM("ln k Graph: Gradient", "arrhenius ln k gradient graph activation energy intercept", lnk_f, lnk_e, .note = "ln k=-Ea/R" S_X "1/T+ln A: gradient -Ea/R, intercept ln A.|1/T in K\xe5\xcc\xe5\xc1.", .list = "ln k Gradient"),
     SCI_FORM("ln k Graph: Data", "arrhenius ln k table plot graph activation energy", lnt_f, NULL, .calc = ln_table, .grid = &lnt_g, .graph = ln_graph),

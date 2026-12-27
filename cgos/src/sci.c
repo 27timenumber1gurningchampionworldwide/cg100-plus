@@ -147,7 +147,7 @@ static bool shown(int i)
     if(f->flags & SF_LETTER) { char l[8]; return f->on < ex_letters(S->ex, l); }
     if(!f->when) return true;
     int c = field_of(f->when);
-    return c < 0 || (f->on >> (int)S->v[c] & 1);
+    return c < 0 || ((!F->f[c].when || shown(c)) && (f->on >> (int)S->v[c] & 1));      /* (a choice that isn't shown shows nothing) */
 }
 
 static int nrow_max(void) { return F->grid ? F->grid->rows : 0; }
@@ -389,6 +389,7 @@ void sci_ans(char const *name, double v, char const *unit, int sf)
     snprintf(ans[i].unit, sizeof ans[0].unit, "%s", unit ? unit : "");
     ans[i].v = v;
 }
+void sci_ans_drop(void) { if(nans) nans--; }
 /* the answer before rounding, to sf figures, in brackets; false: it says no more than the answer */
 static bool fuller(int i, int sf, char *u, int size)
 {
@@ -510,7 +511,7 @@ static fig_t figures(int n)
     if(p->op == 'n') return (fig_t){ .ex = true };
     if(p->op == 's') { int i = field_of(p->s); return i < 0 ? (fig_t){ .ex = true } : fig[i]; }
     fig_t a = figures(p->a), b = kids(p->op) > 1 ? figures(p->b) : (fig_t){ .ex = true };
-    if(a.ex && b.ex) return a;
+    if(a.ex && b.ex) { a.mr |= p->op == '/'; return a; }       /* (60/2.40 s is a rate, not 25 things) */
     if(p->op == '~') return a;
     if(p->op == '+' || p->op == '-') {
         double x = value(p->a), y = value(p->b);
@@ -525,6 +526,7 @@ static fig_t figures(int n)
         bool ca = a.ex, cb = b.ex;
         double c = a.ex ? value(p->a) : b.ex ? value(p->b) : 0;
         fig_t k = ca ? a : b;
+        if((ca || cb) && c == 0 && (ca || p->op == '*')) return (fig_t){ .ex = true };       /* (0 times 310 is 0: it takes no figure from what it is added to) */
         if(ca) a = b;
         if(c != floor(c) || c > 99 || (p->op == '/' && !cb) || ((ca || cb) && k.mr)) a.sum = false;       /* a constant, not a count */
         if(!ca && !cb) a = (fig_t){ .sf = !a.sf || !b.sf ? 0 : min_i(a.sf, b.sf), .low = min_i(a.low, b.low) };
@@ -714,6 +716,7 @@ double sci_peek(char sym) { int i = field_of(sym); return i < 0 ? NAN : val[i]; 
 void sci_set(char sym, double v) { int i = field_of(sym); if(i >= 0) { val[i] = v; real |= 1u << i; } }
 int sci_opt(char sym) { int i = field_of(sym); return i < 0 ? 0 : (int)S->v[i]; }
 char const *sci_unit(char sym) { int i = field_of(sym); return i < 0 || !F->f[i].units ? "" : F->f[i].units[S->unit[i]].name; }
+void sci_unit_as(char sym, char as) { int i = field_of(sym), k = field_of(as); if(i >= 0 && k >= 0) S->unit[i] = S->unit[k]; }
 int sci_sf(char sym) { int i = field_of(sym); return i < 0 || isnan(S->v[i]) ? 0 : S->sf[i]; }
 char const *sci_typed(char sym) { int i = field_of(sym); if(i < 0) return ""; seen |= 1u << i; return S->txt[i]; }
 char const *sci_alg(char sym) { int i = field_of(sym); if(i < 0 || !shown(i) || isnan(S->v[i])) return ""; seen |= 1u << i; return ex_of(i); }
@@ -898,6 +901,7 @@ static void step_lines(int k, bool final)
     int t = count(l, s) ? turn(r, l, s) : turn(l, r, s);
     char const *sh = F->f[u].sh ? F->f[u].sh : F->f[u].name;
     sci_unit_t const *b = F->f[u].units, *w = b ? &b[S->unit[u]] : NULL;
+    if(w && w->k == 1 && !w->a) b = w;                  /* (k in s-1 or dm3 mol-1 s-1: the one picked) */
     while(b && b->name && (b->k != 1 || b->a)) b++;
     char const *bn = b && b->name ? b->name : "";
     if(all & soft_used)                                 /* a 100 % or a 0 nobody typed changes nothing: only a copy */
@@ -2213,10 +2217,14 @@ static bool execute(void)
     close_up(true);
     load();
     sci_arg = F->arg;
+    uint8_t was[SCI_NF];                    /* (sci_unit_as: for this result only) */
+    memcpy(was, S->unit, SCI_NF);
     bool ok = check_given(&at) && (F->calc ? F->calc() : sci_solve_eqs()) && !failed;
     if(ok && sci_over) ok = sci_fail("Too long to show here", "Do it in parts, or a smaller power");
     if(ok && !nans) ok = sci_fail("Not enough values", "Fill in one more value");
-    if(ok) { checks(); if(!FIO_ON) rows_build(); return true; }
+    if(ok) checks();
+    memcpy(S->unit, was, SCI_NF);
+    if(ok) { if(!FIO_ON) rows_build(); return true; }
     for(int k = 0; k < nit; k++) if(at >= 0 && it[k].t == I_FIELD && it[k].i == at) line = k;
     eq_error(fail1, fail2[0] ? fail2 : NULL, draw_form);
     return false;
