@@ -34,7 +34,7 @@ NUMPY = lambda f: '/numpy/' in f            # (V210NUMPY: compiled as 1.29's own
 objpath = lambda f: 'py129_numpy_' + os.path.basename(f) if NUMPY(f) else ('py129_' + f[len('../mpy129/'):].replace('/', '_')) if '/mpy129/' in f else ('py_' if '/mpy/' in f else '') + os.path.basename(f)
 READ = {('x_solve.c', 'xf_forms')}
 SCI = ('bio', 'chem', 'phys', 'gcse')
-SUBJ = {('sci.c', os.path.basename(f)[:-2]) for n in SCI for f in SRC[n]}      # (its table of subjects: read after LATE_TAKE, 3. below)
+SUBJ = {('sci_core.c', os.path.basename(f)[:-2]) for n in SCI for f in SRC[n]}      # (its table of subjects: read after LATE_TAKE, 3. below)
 ADDR = {('subject.c', 'sci_' + n) for n in SCI}        # (its address only, for sci_run)
 SCIENCES = {f for _, f in SUBJ}         # (they run only inside sci.c, and use its functions freely)
 SCIENCES = {f + '.c' for f in SCIENCES}
@@ -120,6 +120,10 @@ static void look(late_t const *p, int start)           /* pointers into it, in e
     while(fgets(l, sizeof l, f)) {
         w[0] = 0;
         if(sscanf(l, "%%lx-%%lx %%7s %%*s %%*s %%*s %%299s", &a, &b, r, w) < 3 || r[1] != 'w' || r[0] != 'r' || (w[0] == '[' && strcmp(w, "[heap]")) || strstr(w, ".so")) continue;
+        /* (on a Mac, where Rosetta runs this: its own tables have the addresses of all code that ran, above what an x86-64 program can have, and the
+           stack has no name. On a PC neither line leaves anything out) */
+        extern void *__libc_stack_end;
+        if(a >> 47 || (a <= (unsigned long)__libc_stack_end && (unsigned long)__libc_stack_end < b)) continue;
         if(start && a < 1UL << 32) continue;
         for(unsigned long *q = (unsigned long *)a; (unsigned long)q < b; q++)
             if(*q >= (unsigned long)p->ram && *q < (unsigned long)p->ram + p->len && q != (unsigned long *)&p->ram) {
@@ -141,7 +145,13 @@ static unsigned running(void)
     unsigned on = 0;
     if(&here > end || end - &here > 1L << 20) return ~0u;       /* (an interpreter's own stack) */
     for(unsigned long *q = &here; q < end; q++)
-        for(int k = 0; pack[k].p; k++) if(pack[k].part && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) on |= 1u << k;
+        for(int k = 0; pack[k].p; k++) if(pack[k].part && !(on >> k & 1) && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) {
+            /* (where a function starts is no place to return to: it is what fault() left there when it opened the part, and how much of that
+               stays depends on the processor. On some the sciences' engine was never closed for it) */
+            int w = 0;
+            while(ways[w] && (unsigned long)ways[w] != *q) w++;
+            if(!ways[w]) on |= 1u << k;
+        }
     for(int k = 0; pack[k].p; k++) if(*pack[k].p->done && ((!strcmp(pack[k].name, "python") && mpy_running()) || ((!strcmp(pack[k].name, "pyplus") || !strcmp(pack[k].name, "numpy")) && mpy129_running()))) on |= 1u << k;
     for(int k = 0; pack[k].p; k++) if(uses[k]) on |= 1u << k;
     for(int n = 0; n < 4; n++) for(int k = 0; pack[k].p; k++) if(on >> k & 1) on |= pack[k].needs;
@@ -209,7 +219,7 @@ try:
         rc = subprocess.run(base + fl + ['-c', f, '-o', o]).returncode
         if n: rc |= subprocess.run(['objcopy', '--rename-section', '.rodata=late_' + n] + (['--rename-section', '.text=late_' + n] if n in SHARE else []) + [o]).returncode
         return rc, o
-    jobs = [(n, f) for n, fs in SRC.items() for f in fs] + [('', '../src/coldstr.c'), ('', '../src/parts.c')]
+    jobs = [(n, f) for n, fs in SRC.items() for f in fs] + [('', '../src/coldstr.c'), ('', '../src/parts.c'), ('', '../src/sci_core.c')]        # (sci_core.c: it has the subjects' packs)
     with ThreadPoolExecutor(int(os.environ.get("SIM_JOBS", "6"))) as ex: made = list(ex.map(cc, jobs))
     mine = {os.path.normpath(obj(f)) for _, f in jobs}
     rest = [o for o in every if os.path.normpath(o) not in mine]
@@ -232,12 +242,16 @@ try:
         return got
     W = lambda s: 'CATALOG ' + ' '.join('DOT' if c == ' ' else LET[c] for c in s)
     CHEM, BIO, CSCI = (W(s) + ' OK' for s in ('CHEMISTRY', 'BIOLOGY', 'COMPUTER SCIENCE'))        # (a subject's own screens, by its name)
-    SEARCH = {'catalog', 'sci'}        # (of the parts it has the names in the core: PART_KEEP)
+    SEARCH = {'catalog'}        # (of the parts it has the names in the core: PART_KEEP; the sciences' engine too: sci_core.c)
+    FORMS = SEARCH | {'sci'}
     # keys from HOME, and the packs they need; ('a', 'b'): b after the next start
     WAYS = [('', set()), ('1 1 PLUS 2 EXE', None), ('SETTINGS', None), ('CATALOG', None), (W('MASS'), SEARCH), (W('MASS') + ' OK', SEARCH),
-            (W('NORMAL') + ' OK', SEARCH), ('SQRT', set()), ('UP LEFT OK', None), (CHEM, SEARCH | {'chem'}),
-            (BIO + ' OK OK', SEARCH | {'bio'}), (CSCI + ' OK', SEARCH | {'cs'}), (CSCI + ' OK OK TOOLS OK UP OK', SEARCH | {'cs'}), (W('EIGENVALUES') + ' OK', SEARCH | {'furth', 'solve'}), (W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc', 'rfn'}), ('0 ' + W('KRUSKAL')[8:] + ' OK', None), (W('SELF TEST') + ' OK', SEARCH | {'test'}), (W('PRACTISE') + ' OK', SEARCH | {'pract', 'solve'}), (W('SHOW ME') + ' OK OK', SEARCH | {'show'}), ('0 ' + W('DECISION')[8:] + ' UP OK OK OK', None), (W('SLOPE') + ' OK', None), (W('SLOPE') + ' OK XTT EXE 0 EXE 1 EXE EXE TOOLS 1 RIGHT BACK TOOLS 3', None), (W('EPIDEMIC') + ' OK 7 NEXTTAB TOOLS 5 BACK TOOLS 3 RIGHT HOME 5 NEXTTAB', None), (W('FLOATING') + ' OK', None), ('XTT TOOLS OK', None), ('2 TOOLS', None), ('2 TOOLS 1 1 2 0 EXE NEXTTAB', None),
+            (W('NORMAL') + ' OK', SEARCH), ('SQRT', set()), ('UP LEFT OK', None), (CHEM, FORMS | {'chem'}),
+            (BIO + ' OK OK', FORMS | {'bio'}), (CSCI + ' OK', SEARCH | {'cs'}), (CSCI + ' OK OK TOOLS OK UP OK', SEARCH | {'cs'}), (W('EIGENVALUES') + ' OK', SEARCH | {'furth', 'solve'}), (W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc', 'rfn'}), ('0 ' + W('KRUSKAL')[8:] + ' OK', None), (W('SELF TEST') + ' OK', SEARCH | {'test'}), (W('PRACTISE') + ' OK', SEARCH | {'pract', 'solve'}), (W('SHOW ME') + ' OK OK', SEARCH | {'show'}), ('0 ' + W('DECISION')[8:] + ' UP OK OK OK', None), (W('SLOPE') + ' OK', None), (W('SLOPE') + ' OK XTT EXE 0 EXE 1 EXE EXE TOOLS 1 RIGHT BACK TOOLS 3', None), (W('EPIDEMIC') + ' OK 7 NEXTTAB TOOLS 5 BACK TOOLS 3 RIGHT HOME 5 NEXTTAB', None), (W('FLOATING') + ' OK', None), ('XTT TOOLS OK', None), ('2 TOOLS', None), ('2 TOOLS 1 1 2 0 EXE NEXTTAB', None),
             ('POW', set()), ('POW CATALOG', set()), ('POW NEXTTAB 2 POW 1 0 EXE', {'pyplus'}), ('POW NEXTTAB SHIFT ALPHA ' + W('IMPORT NUMPY')[8:] + ' EXE', {'pyplus', 'numpy'}), ('1 CATALOG', {'catalog'}), ('1 5 SHIFT VARIABLE 3 1 EXE FORMAT DOWN OK TOOLS OK', {'catalog', 'units'}), ('1 5 SHIFT VARIABLE 1 7 OK', {'catalog', 'units'}), ('1 CATALOG 1 OK', {'catalog'})]
+    # the sciences' engine (V210SCIENGINE): a search for a form, a subject's row or My Subjects leaves it closed; the form opens it
+    WAYS += [(W(w) + o, SEARCH | n) for w, p in (('TITRATION', 'chem'), ('MITOTIC', 'bio'), ('RESISTIVITY', 'phys')) for o, n in (('', set()), (' BACK', set()), (' OK', {'sci', p}))]
+    WAYS += [(W('PRACTISE'), SEARCH), (W('PHYSICS'), SEARCH), (W('MY SUBJECTS') + ' OK', SEARCH)]
     WAYS += [('HOME ' + k + e, None) for k in ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'XTT', 'FRAC', 'SQUARE', 'EXP', 'COMMA', 'SIN', 'COS')
              for e in ('', ' OK', ' TOOLS', ' TOOLS OK', ' TOOLS DOWN DOWN OK', ' CATALOG', ' VARIABLE', ' OK 2 EXE 3 EXE')]
     WAYS += [('%s %s' % (app, t), None) for app in ('4', '4 1 EXE 2 EXE 5 EXE', '3', '3 OK') for t in ('TOOLS', 'TOOLS 1', 'TOOLS 2', 'TOOLS 3', 'TOOLS 4', 'TOOLS 5', 'NEXTTAB TOOLS', 'NEXTTAB TOOLS 1', 'NEXTTAB TOOLS 2', 'NEXTTAB TOOLS 3')]
@@ -247,7 +261,7 @@ try:
         for then in ('', 'HOME', '1 1 PLUS 2 EXE', 'SQRT', 'SHIFT BACK'): jobs.append(((k + ' PAUSE=3000', then), None, {}))
     # Menu Numbers on (V200MENUNUM): the badges are drawn, and a row opened, from the menus that are in packs too
     # the reading letters (V200FONT): each size when it is asked for, over a subject's page, a note and Help
-    for keys, need in ((W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc'}), (BIO + ' OK OK TOOLS OK', SEARCH | {'bio'})):
+    for keys, need in ((W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc'}), (BIO + ' OK OK TOOLS OK', FORMS | {'bio'})):
         jobs += [(keys + ' ' + k, need | {'rfn', p}, {}) for k, p in (('PLUS', 'rfl'), ('MINUS', 'rfs'), ('PLUS MINUS DOWN', 'rfl'))]
     jobs += [(k, None, {'SIM_MENUNUM': '1'}) for k in ('2 3', '3 DOWN 2', CHEM + ' 3', CSCI + ' 2', BIO + ' ALPHA SIN')]
     # CAS (Experimental) and its documents, off by default
@@ -339,7 +353,10 @@ try:
                 if who not in mine[n] and not slots[0] <= int(at, 16) < slots[0] + 15 * 8: kept.setdefault((n, who), runs)
     check('parts: no pointer into a pack that goes is kept outside its files', not kept, kept)
     pairs = {(a, b) for n in sciences for a, b in ((n, 'solve'), ('solve', n))} | {('pyplus', 'solve'), ('solve', 'pyplus'), ('cas', 'chem'), ('furth', 'chem')}
-    check('parts: each took the place of the others', pairs <= turns, ('never', pairs - turns))
+    # (the sciences' engine opens before the subject whose form it is: what had to go for the two is gone by then, unless the engine was still open)
+    pairs = {(a, b) for a, b in pairs if (a, b) not in turns and not (b in SCI and (a, 'sci') in turns)}
+    check('parts: each took the place of the others', not pairs, ('never', pairs))
+    check("parts: the sciences' engine was closed too, and opened again", {'sci'} <= {a for a, b in turns} and {'sci'} <= {b for a, b in turns}, sorted(x for x in turns if 'sci' in x))
     seen = set().union(*(b[2] for A, B in res + res3 for b in B))
     check('every pack was used by some of these', seen >= {n for n in SRC if n not in SCI or n in sciences}, seen)
 finally:
