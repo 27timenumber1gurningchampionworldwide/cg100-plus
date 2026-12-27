@@ -278,7 +278,7 @@ static bool shown(int i)
     if(f->flags & SF_LETTER) { char l[8]; return f->on < ex_letters(S->ex, l); }
     if(!f->when) return true;
     int c = field_of(f->when);
-    return c < 0 || (f->on >> (int)S->v[c] & 1);
+    return c < 0 || ((!F->f[c].when || shown(c)) && (f->on >> (int)S->v[c] & 1));      /* (a choice that isn't shown shows nothing) */
 }
 
 static int nrow_max(void) { return F->grid ? F->grid->rows : 0; }
@@ -654,7 +654,7 @@ static fig_t figures(int n)
     if(p->op == 'n') return (fig_t){ .ex = true };
     if(p->op == 's') { int i = field_of(p->s); return i < 0 ? (fig_t){ .ex = true } : fig[i]; }
     fig_t a = figures(p->a), b = kids(p->op) > 1 ? figures(p->b) : (fig_t){ .ex = true };
-    if(a.ex && b.ex) return a;
+    if(a.ex && b.ex) { a.mr |= p->op == '/'; return a; }       /* (60/2.40 s is a rate, not 25 things) */
     if(p->op == '~') return a;
     if(p->op == '+' || p->op == '-') {
         double x = value(p->a), y = value(p->b);
