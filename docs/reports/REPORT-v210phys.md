@@ -56,6 +56,8 @@ merged here. Edexcel and OCR alone:
   too little filled in. With AQA's cases run again at each board, 1003 of the 1537 physics cases are at Edexcel or OCR. A table with an entry
   typed over was done by hand.
 - `aqa-same` against `sci-boards`: 9117 screens, lists and searches, 0 different.
+- After the check's faults were mended and `sci-boards` merged (the engine a part of its own): sciboardtest 220, scitest 17,910 of 17,912 (the other 2 need
+  the OS image), scitabletest 1810, v210formstest 11,461. AQA's 3518 inputs give the same text as on `sci-aqa-phys`. Core 2,045,068 bytes, CGPHYS.CGP 93,480.
 - Every own case drawn to its end in English: no text over another, none off the screen; every choice of every form fits its row. Setups and results looked at in Light and Dark.
 - French, Spanish, Portuguese, Italian and Dutch: no text without a translation, every name and choice on one line. Some rows with an old long name
   (`Constante de desintegración`) still touch a long value, as they do for AQA.
