@@ -4,6 +4,7 @@
    Nothing here calls the engine: a search would open its file at the first letter. */
 #include "sci.h"
 #include "formio.h"
+#include "notes.h"
 #include "practise.h"
 
 /* The subjects, the late pack that has each one's constants (CMakeLists.txt; a new subject's file goes under LATE and
@@ -49,6 +50,8 @@ sci_row_t const *sci_form(int k, sci_subject_t const **s)
 /* From here and not from sci.c: a part that calls another keeps all that one calls from being closed (parts.c, busy), and Practise calls Solve
    a Question. Called by the core it is in use only while it runs */
 bool sci_practise(int id) { return practise_form(FIO_ID(FIO_SCI, id)); }
+bool sci_notes_run(int subject) { return notes_run(subject); }
+bool sci_notes_open(int subject, int topic, int section) { return notes_open(subject, topic, section); }
 
 /* A formula as it is written; Practise writes one too, and is not to hold the engine for it.
    The small numbers below the line are \xe5\xd0.., above \xe5\xc0.. */
