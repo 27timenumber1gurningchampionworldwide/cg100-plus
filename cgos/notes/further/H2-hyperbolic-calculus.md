@@ -18,7 +18,9 @@ find: find dy/dx for y = , find the integral of sinh^2 x
 @ aqa
 Only tanh is given. The first two must be known.
 @ edexcel
-Learn the first two.
+sinh, cosh and tanh are given. The last three are not.
+@ ocr mei
+None of these is given. Learn the first three.
 @ all
 
 ## Integrals

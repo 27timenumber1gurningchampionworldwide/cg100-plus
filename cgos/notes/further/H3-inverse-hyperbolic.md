@@ -11,9 +11,7 @@ find: aqa H4, prove that arsinh x = ln(x + sqrt(x^2 + 1)), express in the form o
 | arcosh x | ln(x + √(x² − 1)) | x ≥ 1 |
 | artanh x | ½ ln((1 + x)/(1 − x)) | −1 < x < 1 |
 
-@ aqa ocr mei
-The log forms are given. The **proof** may be asked.
-@ all
+The log forms are given. The **proof** may be asked. arsinh x is also written sinh⁻¹ x: that is not 1/sinh x.
 Range: arcosh x **≥ 0**; the other two take every value.
 ```fig 130
 view 60 4 300 126 -4 4 -2 2.07
@@ -68,6 +66,12 @@ find: differentiate arsinh x, prove the derivative of arsinh
 | arsinh x | 1/√(x² + 1) |
 | arcosh x | 1/√(x² − 1) |
 | artanh x | 1/(1 − x²) |
+
+@ aqa edexcel
+These are given.
+@ ocr mei
+These are not given.
+@ all
 
 **Proof:** sinh y = x, cosh y dy/dx = 1, cosh y = +√(1 + x²) as cosh is never negative.
 

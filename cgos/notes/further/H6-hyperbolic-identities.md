@@ -5,7 +5,7 @@ find: aqa H7, solve the equation giving your answers as exact logarithms, prove 
 
 # Hyperbolic Identities
 
-$$cosh(x)^2-sinh(x)^2=1$$
+$$cosh(x)^2-sinh(x)^2=1$$ given
 | | |
 |---|---|
 | sinh 2x | 2 sinh x cosh x |
@@ -14,7 +14,7 @@ $$cosh(x)^2-sinh(x)^2=1$$
 | sech²x | 1 − tanh²x |
 | cosech²x | coth²x − 1 |
 
-@ aqa
+@ aqa edexcel
 Given: the first three. **Not given: sech², cosech².** Divide the first by cosh²x or sinh²x to get them.
 @ ocr mei
 Only cosh²x − sinh²x = 1 is given.

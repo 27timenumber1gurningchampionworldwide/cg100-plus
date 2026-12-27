@@ -11,8 +11,10 @@ find: use the substitution x = sinh u, show that the integral is ln
 | 1/√(x² − a²), x > a | arcosh(x/a) |
 | 1/(a² − x²) | (1/a) artanh(x/a) |
 
-@ aqa ocr mei
+@ aqa edexcel
 Given, also as logarithms.
+@ ocr mei
+The two with roots are given, also as logarithms. The third is not: use partial fractions.
 @ all
 The minus on x² **under a root** is arcsin; a² + x² **without** a root is arctan.
 

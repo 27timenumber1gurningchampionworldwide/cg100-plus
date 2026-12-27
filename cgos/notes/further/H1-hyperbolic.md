@@ -29,8 +29,8 @@ step 4
 plot 2/(e^(x)+e^(-x)) -4 4 blue thick
 cap **sech x** = 1/cosh x: 0 < y ≤ 1
 step 5
-plot 2/(e^(x)-e^(-x)) 0.8 4 blue thick
-plot 2/(e^(x)-e^(-x)) -4 -0.8 blue thick
+plot 2/(e^(x)-e^(-x)) 0.45 4 blue thick
+plot 2/(e^(x)-e^(-x)) -4 -0.45 blue thick
 cap **cosech x** = 1/sinh x: x ≠ 0, y ≠ 0
 step 6
 plot (e^(x)+e^(-x))/(e^(x)-e^(-x)) 0.49 4 blue thick
@@ -39,6 +39,8 @@ line -4 1 4 1 red dash
 line -4 -1 4 -1 red dash
 cap **coth x** = 1/tanh x: x ≠ 0, y > 1 or y < −1
 ```
+
++ They move and stretch like any other graph: y = 2 cosh(x − 1) + 3 has its lowest point at (1, 5).
 
 ## Domain and range
 | | Domain | Range |
