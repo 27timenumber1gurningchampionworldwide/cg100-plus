@@ -114,6 +114,10 @@
   v210whytest.py: which "Why?" a line gets, that none gets another's, that each text fits and can be drawn; v210matrixtest.py: Rref(, Ref(, Det( and
   a matrix's inverse from the screen, each row operation done again in fractions; v210worksweep.py [seed]: 675 random sums, every line against the
   one before it, by the calculator's own verify( ) and by SymPy. v210shots.py DIR makes the report's pictures
+- v210usbscreenstest.py (V210USBSCREENS): the pages of USB Flash and OS Update in the simulator: each look, all six languages, the box at the end, + off
+- v210usbscreensemutest.py (V210USBSCREENS): the same pages on Casio's OS, 02.20 and 02.00: every picture on the panel from the choice to our screen is
+  one of them, to the pixel; the cable out at any moment, held keys, a low battery, a full storage; an unknown byte: Casio's pages. `v200usbtest.py`
+  keeps CG100+ on Casio's pages by such a byte (FILLER), so that the way out stays tested
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)
