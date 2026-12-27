@@ -150,9 +150,12 @@ def after(state, *steps, flash=None, say=()):
     """the state that these keys lead to from that one. A state is what differs from its flash file: flash is the one it was made with.
     say: what the driver's log has to have in it"""
     s = [x for x in steps if x]
+    # (a file put there the moment a state is loaded failed at 3 sizes of 12 and stayed as a file of nothing; after 0.3 s at none, 27 Dec 2026)
+    if s and s[0].startswith('put='): s.insert(0, 'wait=1000')
     files = [x[4:].rpartition(':')[0] for x in s if x.startswith('put=')]
     return once('after-%s.state' % sha(os.path.basename(state), flash or FLASH, *files, *(x if not x.startswith('put=') else x.rpartition(':')[2] for x in s)),
-                lambda t: _made(_drv(flash or FLASH, 'load=' + state, *s, 'save=' + t), *say))
+                lambda t: _made(_drv(flash or FLASH, 'load=' + state, *s, 'save=' + t), *say,
+                                *('put %s %d\n' % (x.rpartition(':')[2], os.path.getsize(f)) for x, f in zip([x for x in s if x.startswith('put=')], files))))
 
 
 STARTED = 'launch CGOS.g3a settled true'
