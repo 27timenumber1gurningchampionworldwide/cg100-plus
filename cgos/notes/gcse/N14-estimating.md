@@ -1,7 +1,7 @@
 ref: N14
 group: N: Number
 find: estimate estimation approximate round to 1 significant figure rough answer check
-find: work out an estimate for, is your answer an overestimate or an underestimate, use approximations
+find: work out an estimate for, is your answer an overestimate or an underestimate, use approximations, by rounding each value to one significant figure
 
 # Estimating
 
