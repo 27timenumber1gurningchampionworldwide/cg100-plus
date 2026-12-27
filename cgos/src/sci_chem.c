@@ -221,7 +221,7 @@ static bool atom_economy(void)
         bot += sci_v(s[i]) * sci_v(s[i + 1]);
         snprintf(t + strlen(t), sizeof t - strlen(t), "%s%s", t[0] ? "+" : "", mr_line(s[i], sci_n(sci_v(s[i + 1]), 0)));
     }
-    sci_line("%% atom economy=" SFRAC("Mr of desired product", "sum of Mr of all reactants") S_X "100" FOR_TWO "%% atom economy=" SFRAC("Mr of desired product", "sum of Mr of all products") S_X "100");
+    sci_line("%% atom economy=" SFRAC("Mr of desired product", "sum of Mr of all reactants") S_X "100" FOR_TWO "%% atom economy=" SFRAC("Mr of desired product", "sum of Mr of products") S_X "100");
     sci_line("  =" SFRAC("%s", "%s") S_X "100", mr_line('P', sci_n(sci_v('p'), 0)), t);
     sci_line("  =" SFRAC("%s", "%s") S_X "100=%s %%", sci_n(top, 0), sci_n(bot, 0), sci_n(100 * top / bot, -7));
     if(top > bot * 1.0001) return sci_fail("Check the values:", "The atom economy would be over 100 %");
@@ -254,9 +254,11 @@ static sci_field_t const titr_f[] = {
     { 'D', "Density of original", "density", SU_DENS, SF_POS },
     { 'W', "Mass of whole sample", "m(whole)", SU_MASS, SF_POS },
     { 'P', "Percentage by mass", "%", SU_PC, SF_PCT },
+    { 'K', FOR_TWO "Tablets in the sample", "tablets", NULL, SF_EXACT | SF_POS | SF_IN, .ph = "(if tablets)" },
+    { 't', FOR_TWO "Mass in one tablet", "m(tablet)", SU_MASS, SF_POS, 2 },
 };
 static char const *const titr_e[] = {
-    "n=c*T", "X0:s=n*b/a", "X2:s=n*b/a-z", "X1:j=n*d/a", "X1:s=j*f/e", "s=C*V", "N=s*F/V", "?F:N=s", "N=Q*O", "m=N*M", "W=D*O*1000", "P=100*m/W", 0 };
+    "n=c*T", "X0:s=n*b/a", "X2:s=n*b/a-z", "X1:j=n*d/a", "X1:s=j*f/e", "s=C*V", "N=s*F/V", "?F:N=s", "N=Q*O", "m=N*M", "W=D*O*1000", "P=100*m/W", FOR_TWO "t=m/K", 0 };
 
 static bool titration(void)
 {
@@ -1393,7 +1395,7 @@ static bool calorimetry(void)
     if(x == 2 && sci_opt('Y')) return sci_fail("The substance is heated:", "choose for 1 mol of what reacted");
     if(!sci_solve_eqs()) return false;
     if(!x && sci_has('v') && sci_has('m') && sci_v('m') <= 1000 * sci_v('v') * 1.0001) sci_check("Only %s g is heated: two solutions mixed count together", sci_n(sci_v('m'), 0));
-    if(!H && sci_has('H')) sci_check(sci_opt('Y') ? "For 1 mol of water formed" : x == 2 ? "For 1 mol of the substance" : "For 1 mol of what reacted, not of water formed");
+    if(!H && sci_has('H')) sci_check(sci_opt('Y') ? "For 1 mol of water formed" : x == 2 ? "For 1 mol of the substance" : sci_has('v') ? "For 1 mol of what reacted, not of water formed" FOR_TWO "!For 1 mol of what reacted. Neutralisation: choose water formed" : "For 1 mol of what reacted, not of water formed");
     if(x == 2) sci_check("Heat is taken in: endothermic, " S_DELTA "H is +");
     else if(sci_has('H') && sci_v('H')) sci_check(sci_v('H') < 0 ? "The %s warms: exothermic, " S_DELTA "H is -" : "The %s cools: endothermic, " S_DELTA "H is +", x ? "calorimeter" : "water");
     return true;
@@ -1997,14 +1999,15 @@ static bool arr_two(void)
     return sci_solve_eqs();
 }
 
+static sci_unit_t const U_GK[] = { { "" FOR_TWO "K", 1, 0 }, { 0 } };
 static sci_field_t const lnk_f[] = {
     { 'X', "The graph is", NULL, NULL, 0, .opts = "ln k against 1/T|Use two points of it" },
-    { 'M', "Gradient (- sign)", "gradient", NULL, 0, .when = 'X', .on = 1 },
+    { 'M', "Gradient (- sign)", "gradient", U_GK, 0, .when = 'X', .on = 1 },
     { 'x', "1/T at point 1", "x\xe5\xd1", NULL, SF_POS, .when = 'X', .on = 2, .lo = 1e-4, .hi = 1e-2 },
     { 'y', "ln k at point 1", "y\xe5\xd1", NULL, 0, .when = 'X', .on = 2 },
     { 'u', "1/T at point 2", "x\xe5\xd2", NULL, SF_POS, .when = 'X', .on = 2, .lo = 1e-4, .hi = 1e-2 },
     { 'v', "ln k at point 2", "y\xe5\xd2", NULL, 0, .when = 'X', .on = 2 },
-    { 'G', "Gradient", "gradient", NULL, SF_HIDE },
+    { 'G', "Gradient", "gradient", U_GK, SF_HIDE, .when = 'X', .on = 2 },
     { 'E', "Activation energy Ea", "Ea", U_EA, SF_GE0, 1, .lo = 1000, .hi = 1e6 },
     { 'C', "Intercept (ln A)", "ln A", NULL, 0 },
     { 'A', ARR_A, "A", U_K, SF_POS },
@@ -2649,6 +2652,7 @@ static bool equilibrium(void)
         bool g = abs(nu[i]) != m;               /* (it has a power) */
         snprintf(t + strlen(t), 140 - strlen(t), "%s%s%s%s%s", t[0] ? S_X : "", g || strstr(sci_n(e[i] * scale, 0), S_X) ? "(" : "", sci_n(e[i] * scale, 0), g || strstr(sci_n(e[i] * scale, 0), S_X) ? ")" : "", eq_pow(abs(nu[i]), m));
     }
+    if(m > 1) sci_check("" FOR_TWO "K is for the equation as typed. With all its numbers doubled it is K" S2);
     char const *ku = kp ? unit_to(cu, dn, m) : dn % m ? unit_to(dn < 0 ? sci_own("mol dm" S_3 FOR_TWO "dm" S_3 " mol") : "mol dm" S_3, dn, m) : conc_pow(dn / m);
     sci_line("%s=%s", Kn, over(ex, sizeof ex, top, bot));
     sci_line("  =%s=%s %s", over(ey, sizeof ey, t2[0], t2[1]), sci_n(Kq, -7), ku);
@@ -2804,7 +2808,7 @@ static bool cell_from(void)
         sci_mol_t m;
         if(!sci_formula(q[r].ox, &m) || !m.nel || !sci_formula(q[r].rd, &m) || !m.nel) return sci_fail("Leave out the electrons", "Only the two forms, eg Fe^3+ and Fe^2+");
         bool ok = half_eq(&q[r]);
-        if(ok && q[r].e <= 0) return sci_fail(hc_names[r], q[r].e ? "Oxidised and Reduced are the wrong way round" : "Nothing is reduced: check the charges");
+        if(ok && q[r].e <= 0) return sci_fail(hc_names[r], q[r].e ? "Oxidised and Reduced are the wrong way round" : "Nothing is reduced: check the charges" FOR_TWO "Nothing is reduced: type the charges, eg Fe^3+");
         eq &= ok;
     }
     if(E[0] == E[1]) return sci_fail("Check E:", "The two are the same: no EMF");
@@ -3803,15 +3807,174 @@ static char const *const c13_p[] = { "#Type of carbon\t\xe6\x43 / ppm" FOR_TWO "
 
 static sci_field_t const no_f[1];
 
+//--- Edexcel and OCR only: a fuel, a polymer, a complex -------------------------------------------------------------------------
+
+static sci_unit_t const U_FE[] = { { "kJ", 1, 0 }, { "MJ", 1e3, 0 }, { "J", 1e-3, 0 }, { 0 } };
+static sci_unit_t const U_EG[] = { { "kJ g" S_1, 1, 0 }, { "MJ kg" S_1, 1, 0 }, { "kJ kg" S_1, 1e-3, 0 }, { 0 } };
+static sci_unit_t const U_ED[] = { { "kJ dm" S_3, 1, 0 }, { "MJ dm" S_3, 1e3, 0 }, { "kJ cm" S_3, 1e3, 0 }, { 0 } };
+static sci_field_t const fuel_f[] = {
+    { 'm', "Mass of fuel", "m", SU_MASS, SF_POS },
+    { 'V', "Volume of fuel", "V", SU_VOLCM, SF_POS },
+    { 'D', "Density of fuel", "density", SU_DENS, SF_POS },
+    { 'M', "Mr of the fuel", "Mr", NULL, SF_POS | SF_MR },
+    { 'n', "Moles of fuel", "n", SU_MOL, SF_POS },
+    { 'H', "Enthalpy of combustion", S_DELTA "cH", SU_KJMOL, 0, .lo = -20000, .hi = 0 },
+    { 'E', "Energy released", "energy", U_FE, SF_POS },
+    { 'g', "Energy per gram", "energy per g", U_EG, SF_POS },
+    { 'd', "Energy per dm" S3, "energy per dm" S3, U_ED, SF_POS },
+};
+static char const *const fuel_e[] = { "m=D*V", "n=m/M", "E=-n*H", "g=E/m", "d=1000*E/V", "g=-H/M", "d=1000*D*g", 0 };
+static bool fuel(void)
+{
+    if(sci_has('H') && sci_peek('H') > 0) return sci_fail("Check the sign:", "Combustion enthalpies are negative (-)");
+    return sci_solve_eqs();
+}
+
+static sci_field_t const poly_f[] = {
+    { 'X', "It is made by", NULL, NULL, 0, .opts = "addition|condensation|condensation of 2" },
+    { 'M', "Mr of the monomer", "Mr(monomer)", NULL, SF_POS | SF_MR },
+    { 'B', "Mr of 2nd monomer", "Mr(2nd monomer)", NULL, SF_POS | SF_MR, .when = 'X', .on = 4 },
+    { 'w', "Mr of molecule lost", "Mr(lost)", NULL, SF_DEF | SF_EXACT | SF_POS | SF_MR, .def = 18, .when = 'X', .on = 6, .say = "Each link loses Mr %s (18: water)" },
+    { 'n', "Repeat units n", "n", NULL, SF_EXACT | SF_POS | SF_WHOLE },
+    { 'P', "Mr of the polymer", "Mr(polymer)", NULL, SF_POS },
+};
+/* n of each monomer join: x of them in a repeat unit, x n-1 links lose a molecule each, so the two ends stay on the chain */
+static bool polymer(void)
+{
+    int x = sci_opt('X');
+    char const *what = x == 2 ? "MBnP" : "MnP", *miss = NULL;
+    for(char const *c = what; *c; c++) if(!sci_has(*c)) { if(miss) return sci_fail("Not enough values", "Only one can be empty: a monomer, n or the polymer"); miss = c; }
+    if(!miss) return sci_fail("Nothing to find", "Clear the one to find ([DEL])");
+    if(x && !sci_has('w')) return sci_fail("Not enough values", "Fill in the molecule lost: 18 for water");
+    double w = x ? sci_v('w') : 0, n = sci_v('n'), P = sci_v('P'), M = sci_v('M'), B = x == 2 ? sci_v('B') : 0, lost = x ? x * n - 1 : 0;
+    char t[24], u[48];
+    if(*miss == 'n') {
+        double U = M + B - x * w;               /* a repeat unit in the chain */
+        snprintf(u, sizeof u, x == 2 ? "%s+%s" : "%s", sci_n(M, 0), sci_n(B, 0));
+        if(x) sci_line("Repeat unit in the chain=%s-%s" S_X "%s=%s", u, sci_n(x, 0), sci_n(w, 0), sci_n(U, -7));
+        if(U <= 0) return sci_fail("Check the values:", "The monomer is lighter than what it loses");
+        n = (P - w) / U;
+        if(n < 0.99) return sci_fail("Check the values:", "The polymer is lighter than one repeat unit");
+        if(x) sci_line("n=" SFRAC("Mr(polymer)-%s", "repeat unit") "=" SFRAC("%s", "%s") "=%s", sci_n(w, 0), sci_n(P - w, -7), sci_n(U, -7), sci_n(n, -7));
+        else sci_line("n=" SFRAC("Mr(polymer)", "Mr(monomer)") "=" SFRAC("%s", "%s") "=%s", sci_n(P, -7), sci_n(U, -7), sci_n(n, -7));
+        if(n < 100 && fabs(n - round(n)) > 0.05) sci_check("n is %s: a mean, or check the values", sci_n(n, 4));
+        n = round(n);
+        snprintf(t, sizeof t, "%.0f", n);
+        sci_ans_text("Repeat units n", t);
+        lost = x ? x * n - 1 : 0;
+    }
+    else if(x) sci_line(x == 1 ? "Links in the chain: n-1=%s" : "Links in the chain: 2n-1=%s", sci_n(lost, -7));
+    if(*miss == 'P') {
+        P = n * (M + B) - lost * w;
+        snprintf(u, sizeof u, x == 2 ? "(%s+%s)" : "%s", sci_n(M, 0), sci_n(B, 0));
+        if(x) sci_line("Mr(polymer)=%s" S_X "%s-%s" S_X "%s=%s", sci_n(n, -7), u, sci_n(lost, -7), sci_n(w, 0), sci_n(P, -7));
+        else sci_line("Mr(polymer)=%s" S_X "%s=%s", sci_n(n, -7), u, sci_n(P, -7));
+        if(P <= 0) return sci_fail("Check the values:", "The monomer is lighter than what it loses");
+        sci_ans("Mr of the polymer", P, "", SCI_PLAIN);
+    }
+    if(*miss == 'M' || *miss == 'B') {
+        double U = (P + lost * w) / n, a = U - (x != 2 ? 0 : *miss == 'M' ? B : M);
+        if(x) sci_line(SFRAC("Mr(polymer)+%s" S_X "%s", "n") "=" SFRAC("%s", "%s") "=%s", sci_n(lost, -7), sci_n(w, 0), sci_n(P + lost * w, -7), sci_n(n, -7), sci_n(U, -7));
+        else sci_line(SFRAC("Mr(polymer)", "n") "=" SFRAC("%s", "%s") "=%s", sci_n(P, -7), sci_n(n, -7), sci_n(U, -7));
+        if(a <= 0) return sci_fail("Check the values:", "The other monomer is already more than that");
+        if(x == 2) sci_line("%s-%s=%s", sci_n(U, -7), sci_n(U - a, -7), sci_n(a, -7));
+        sci_ans(*miss == 'M' ? "Mr of the monomer" : "Mr of 2nd monomer", a, "", -1);
+    }
+    if(x) {
+        snprintf(t, sizeof t, "%.0f", lost);
+        sci_ans_text("Molecules lost", t);
+        sci_check("With the chain's two ends: %s more than n repeat units", sci_n(w, 0));
+    }
+    return true;
+}
+
+static sci_field_t const cplx_f[] = {
+    { 'W', "Mr of all of it", "Mr", NULL, SF_POS },
+    { 'm', "or its mass", "m", SU_MASS, SF_POS },
+    { 'n', "and its moles", "n", SU_MOL, SF_POS },
+    { 'A', "Metal", "Mr(metal)", NULL, SF_POS | SF_MR, .ph = "eg Cr" },
+    { 'L', "Ligand 1", "Mr(1)", NULL, SF_POS | SF_MR, .ph = "eg NH\xe5\xd3" },
+    { 'K', "Ligand 2", "Mr(2)", NULL, SF_POS | SF_MR, .ph = "(if there is one)" },
+    { 'R', "Rest of the formula", "Mr(rest)", NULL, SF_POS | SF_MR, .ph = "(if any) eg SO\xe5\xd4" },
+    { 'C', "Coordination number", NULL, NULL, SF_EXACT | SF_POS | SF_WHOLE, .ph = "(4, 6 or empty)" },
+    { 'x', "Bonds from ligand 1", NULL, NULL, SF_DEF | SF_EXACT | SF_POS | SF_WHOLE, .def = 1 },
+    { 'y', "Bonds from ligand 2", NULL, NULL, SF_DEF | SF_EXACT | SF_POS | SF_WHOLE, .def = 1 },
+};
+static bool plain_formula(char sym, char *t)      /* what was typed, without its charge; false: a number */
+{
+    sci_mol_t m;
+    if(!sci_formula(sci_typed(sym), &m) || !m.nel) return sci_fail("Type a formula:", "Metal, ligands and rest, eg Cr, NH\xe5\xd3, Cl");
+    snprintf(t, SCI_TXT, "%s", sci_typed(sym));
+    t[strcspn(t, "^")] = 0;
+    return true;
+}
+/* every number of the two ligands whose Mr is the one given, as near as it was given: all of them, the nearest first */
+static bool complex_of(void)
+{
+    double W = sci_v('W'), half;
+    if(!sci_has('W')) {
+        if(!sci_has('m') || !sci_has('n')) return sci_fail("Not enough values", "Fill in the Mr, or the mass and the moles");
+        W = sci_v('m') / sci_v('n');
+        sci_line("Mr=" SFRAC("m", "n") "=" SFRAC("%s", "%s") "=%s", sci_n(sci_v('m'), 0), sci_n(sci_v('n'), 0), sci_n(W, 0));
+        sci_ans("Mr", W, "", 0);
+        half = W * (pow(10, 1 - sci_sf('m')) + pow(10, 1 - sci_sf('n'))) / 2;
+        if(half > 4) half = 4;
+    }
+    else {
+        char const *p = strchr(sci_typed('W'), '.');
+        half = 0.5 * pow(10, p ? -(double)strlen(p + 1) : 0);
+        if(sci_has('m') && sci_has('n') && fabs(sci_v('m') / sci_v('n') - W) > 0.02 * W) return sci_fail("The values don't agree", "The Mr, and the mass and moles");
+    }
+    if(!sci_has('A') || !sci_has('L')) return sci_fail("Not enough values", "Fill in the metal and ligand 1");
+    bool two = sci_has('K'), rest = sci_has('R');
+    char f[4][SCI_TXT] = { "", "", "", "" };
+    if(!plain_formula('A', f[0]) || !plain_formula('L', f[1]) || (two && !plain_formula('K', f[2])) || (rest && !plain_formula('R', f[3]))) return false;
+    double A = sci_v('A'), L = sci_v('L'), K = two ? sci_v('K') : 0, R = rest ? sci_v('R') : 0;
+    int C = sci_has('C') ? (int)sci_v('C') : 0, x = (int)sci_v('x'), y = two ? (int)sci_v('y') : 1;
+    if(!sci_has('x') || (two && !sci_has('y'))) return sci_fail("Not enough values", "Fill in the bonds from a ligand: 1 or 2");
+    if(C > 12) return sci_fail("Check the values:", "A coordination number is 12 at most");
+    double left = W - A - R;
+    sci_line("Ligands: %s-%s=%s", sci_n(W, -5), sci_n(A + R, -7), sci_n(left, -5));
+    if(left <= 0) return sci_fail("Check the values:", "Metal and rest are already more than the Mr");
+    struct { int a, b; double mr; } hit[6], h;
+    int n = 0;
+    for(int a = 1; a * x <= (C ? C : 12); a++) for(int b = two; b * y <= (two ? 12 : 0); b++) {
+        h.a = a; h.b = b; h.mr = A + R + a * L + b * K;
+        if((C ? a * x + b * y != C : a * x + b * y > 12) || fabs(h.mr - W) > half + 0.3) continue;       /* (0.3: the Ar are to 1 place) */
+        int k = n < 6 ? n++ : 5;
+        while(k && fabs(hit[k - 1].mr - W) > fabs(h.mr - W)) { hit[k] = hit[k - 1]; k--; }
+        if(k < 5 || n < 6) hit[k] = h;
+    }
+    if(!n) return sci_fail("No formula fits", C ? "Check the Mr, the ligands and the coordination number" : "Check the Mr and the ligands");
+    for(int k = 0; k < n; k++) {
+        char t[100], p[120], nm[16];
+        snprintf(t, sizeof t, "%s", f[0]);
+        for(int j = 1; j < 3; j++) {
+            int c = j == 1 ? hit[k].a : hit[k].b;
+            sci_mol_t m;
+            if(c) put_formula(t, sizeof t, f[j], c, sci_formula(f[j], &m) && (m.nel > 1 || m.n[0] > 1));
+        }
+        if(rest) snprintf(t + strlen(t), sizeof t - strlen(t), "%s", f[3]);
+        sci_pretty(t, p, sizeof p);
+        snprintf(nm, sizeof nm, k ? "Formula %d" : "Formula", k + 1);
+        sci_ans_text(nm, p);
+        snprintf(t, sizeof t, two ? "+%s" S_X "%s" : "", sci_n(hit[k].b, 0), sci_n(K, -7));
+        sci_line("%s: %s+%s" S_X "%s%s=%s", p, sci_n(A + R, -7), sci_n(hit[k].a, 0), sci_n(L, -7), t, sci_n(hit[k].mr, -7));
+    }
+    if(n > 1) sci_check("%s formulas fit: the nearest Mr is first", sci_n(n, 0));
+    if(!C) sci_check("Coordination number empty: up to 12 bonds were tried");
+    return true;
+}
+
 //--- The lists -----------------------------------------------------------------------------------------------------------------
 
 static sci_form_t const amount[] = {
-    SCI_FORM("Moles", "mole mol concentration molar mass amount avogadro constant mr dm solution volume particles atoms molecules number relative formula molecular g dm solubility dissolved ions number atoms", moles_f, moles_e, .calc = moles,
+    SCI_FORM("Moles", "mole mol concentration molar mass amount avogadro constant mr dm solution volume particles atoms molecules number relative formula molecular g dm solubility dissolved ions number atoms" FOR_TWO "solute prepare", moles_f, moles_e, .calc = moles,
         .note = "Fill in what the question gives, leave the rest empty.|Change a unit with LEFT and RIGHT on its row.|Mr takes a formula: CuSO\xe5\xd4.5H\xe5\xd2O (ALPHA types letters)."),
-    SCI_FORM("Reacting Mass, Yield", "reacting mass masses percentage yield theoretical product reactant density equation ratio stoichiometry calculate produced formed needed hydrolysed burned mass product", react_f, react_e,
+    SCI_FORM("Reacting Mass, Yield", "reacting mass masses percentage yield theoretical product reactant density equation ratio stoichiometry calculate produced formed needed hydrolysed burned mass product" FOR_TWO "moles produced", react_f, react_e, SCI_BY({ 'q', ON_TWO, BY_FLIP, SF_STEP }),
         .note = "In equation: the numbers in front in the balanced equation.|A liquid: its volume and density.|Percentage yield empty: found from the product's mass, or 100.", .list = "Reacting Mass"),
     SCI_FORM("Limiting Reactant", "limiting excess reagent reactant which runs out yield product limiting reagent", limit_f, NULL, .calc = limiting),
-    SCI_FORM("Titration", "standard solution titration titre burette pipette flask concentration dilute diluted volumetric acid alkali thiosulfate iodine manganate redox percentage purity neutralisation neutralise mass copper iron sample alloy bleach iron tablets second titration", titr_f, titr_e, .calc = titration,
+    SCI_FORM("Titration", "standard solution titration titre burette pipette flask concentration dilute diluted volumetric acid alkali thiosulfate iodine manganate redox percentage purity neutralisation neutralise mass copper iron sample alloy bleach iron tablets second titration" FOR_TWO "tablet", titr_f, titr_e, .calc = titration,
         .note = "Burette: the solution of known concentration. Sample: what is in the conical flask.|Made up to: when the sample was taken out of a bigger flask (25.0 from 250 cm" S3 ").|Volume diluted: a solution put in that flask, eg 10.0 cm" S3 " of bleach.|Two equations: iodine made by the sample, then titrated.|Two titrations: find the moles of one substance with the first. Then the second, with One, less another: both in the same volume."),
     SCI_FORM("Back Titration", "back titration excess acid alkali left over unreacted added titrated percentage purity mr solid hydrolysed ester oil tablet aspirin carbonate edta hydrated aliquot saponification", back_f, back_e, .calc = back_titration,
         .note = "1. Too much of one thing is added to the sample. 2. What is left of it is titrated.|Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation.|A part only: Volume titrated out of its flask, or Volume of sample used from its flask.|Percentage empty: found, or 100 to find the Mr."),
@@ -3828,14 +3991,16 @@ static sci_form_t const amount[] = {
         .note = "Only for a hydrocarbon burned completely.|Alkali takes out the CO\xe5\xd2: what is left is oxygen.|All volumes at the same temperature and pressure, the water a liquid.", .list = "CxHy from Volumes"),
     SCI_FORM("Combustion Analysis", "combustion analysis burned completely compound carbon hydrogen oxygen carbon dioxide water mass moles empirical molecular formula deduce", comb_f, NULL, .calc = combustion,
         .note = "All the C goes into CO\xe5\xd2, all the H into H\xe5\xd2O (2 in each).|The oxygen in the compound is what is left of its mass.|Only C, H and O. Anything else: Empirical Formula with the masses.", .list = "Combustion Data"),
-    SCI_FORM("Empirical Formula", "empirical formula molecular percentage composition mass water crystallisation hydrated anhydrous salt hydrate heated constant x simplest ratio percentage mass composition", emp_f, NULL, .calc = empirical, .grid = &emp_g,
+    SCI_FORM("Empirical Formula", "empirical formula molecular percentage composition mass water crystallisation hydrated anhydrous salt hydrate heated constant x simplest ratio percentage mass composition" FOR_TWO "elemental analysis", emp_f, NULL, .calc = empirical, .grid = &emp_g,
         .note = "One element in a row, with its % or its mass.|One % may be empty: the rest up to 100.|Water of crystallisation: two rows, the salt and H\xe5\xd2O, with their masses."),
     SCI_FORM("Molecular Formula", "molecular formula empirical mr mass spectrum peak m z molecular ion electrospray", molec_f, NULL, .calc = molecular),
     SCI_FORM("n or M in a Formula", "value x number n in formula from mr hydrated anhydrous water crystallisation salt alkane alkene alcohol cnh2n homologous series identify metal unknown group deduce ester chain", nin_f, NULL, .calc = number_in,
         .note = "Rest of it: the formula without the unknown part: Na\xe5\xd2" "CO\xe5\xd3 for Na\xe5\xd2" "CO\xe5\xd3.nH\xe5\xd2O, (NO\xe5\xd3)\xe5\xd2 for M(NO\xe5\xd3)\xe5\xd2.|CH\xe5\xd3(CH\xe5\xd2)n in a triester: the rest has the three CH\xe5\xd3, and Number of (CH\xe5\xd2)n is 3.", .list = "n or M in Formula"),
+    SCI_FORM(FOR_TWO "Formula of a Complex", "complex ion ligand ligands coordination number metal mr", cplx_f, NULL, .calc = complex_of, .list = "Complex Formula"),
+    SCI_FORM(FOR_TWO "Mr of a Polymer", "polymer condensation addition monomer repeat units chain", poly_f, NULL, .calc = polymer),
     SCI_FORM("Mr from a Formula", "mr relative molecular formula mass percentage by mass element percentage mass relative formula mass", mr_f, NULL, .calc = mr_only,
         .note = "ALPHA types letters; small letters come by themselves (NaOH).|UP or DOWN changes the letter before the cursor: Co or CO.|Water of crystallisation: CuSO\xe5\xd4.5H\xe5\xd2O with the point."),
-    SCI_FORM("Overall Yield", "overall yield several steps stages two stage synthesis percentage multi step route", steps_f, steps_e, .note = "Each step's yield is a part of the one before: multiply them."),
+    SCI_FORM("Overall Yield", "overall yield several steps stages two stage synthesis percentage multi step route", steps_f, steps_e, .note = "Each step's yield is a part of the one before: multiply them." FOR_TWO "Each step's yield is a part of the one before: multiply them.|A mass: Reacting Mass, Yield, with the overall yield."),
     SCI_FORM("Mole Fraction", "mole fraction mixture gases partial pressure gas dissolved solvent minimum amount total moles", mf_f, NULL, .calc = mole_fraction, .grid = &mf_g,
         .note = "One substance in a row: its moles, or its mass and Mr (or formula).|A mixture in the ratio of an equation: its numbers as the moles.|One mole fraction is known: A, with its row empty. The others' ratio goes in B, C and D (N\xe5\xd2 1, H\xe5\xd2 3).|Mole fraction=moles" "/total moles."),
     SCI_FORM("Atom Economy", "atom economy percentage desired product waste sustainable" FOR_TWO "useful by product", atom_f, NULL, .calc = atom_economy, SCI_BY({ 'Z', ON_TWO, BY_DEF, 1 }),
@@ -3861,6 +4026,7 @@ static sci_form_t const energ[] = {
     SCI_FORM("Calorimetry q=mc" S_DELTA "T" FOR_EDX "Calorimetry Q=mc" S_DELTA "T", "calorimetry enthalpy change combustion neutralisation solution heat temperature rise q mc specific capacity calorimeter bomb energy released vaporisation boiling boil melting melt heater electrical power kw time supplied spirit burner molar heat change temperature change", cal_f, cal_e, .calc = calorimetry,
         .note = "Heat gained by the water or solution: + when it warms up.|" S_DELTA "H=-q/n: warming is exothermic, " S_DELTA "H negative.|Boiling or melting, by a heater: What is heated, The substance. " S_DELTA "H=+q/n, heat=power" S_X "time.|Moles that reacted: of the one not in excess.|Neutralisation is for 1 mol of water formed: H\xe5\xd2SO\xe5\xd4 makes 2."
             FOR_EDX "Heat gained by the water or solution: + when it warms up.|" S_DELTA "H=-Q/n: warming is exothermic, " S_DELTA "H negative.|Boiling or melting, by a heater: What is heated, The substance. " S_DELTA "H=+Q/n, heat=power" S_X "time.|Moles that reacted: of the one not in excess.|Neutralisation is for 1 mol of water formed: H\xe5\xd2SO\xe5\xd4 makes 2."),
+    SCI_FORM(FOR_TWO "Energy from a Fuel", "energy density fuel per volume litre mass combustion", fuel_f, fuel_e, .calc = fuel),
     SCI_FORM("Hess: Formation Data", "hess law enthalpy change formation cycle reaction standard heat enthalpies formation heat reaction", hess_f, NULL, .calc = cycle, .grid = &hess_g, .arg = 0, .note = "One substance in a row, OK on Side changes it.|An element's enthalpy of formation is 0.|Leave one value empty to find it, with " S_DELTA "H filled in.", .list = "Hess: Formation"),
     SCI_FORM("Hess: Combustion Data", "hess law enthalpy change combustion cycle reaction", hess_f, NULL, .calc = cycle, .grid = &hess_g, .arg = 1, .note = "One substance in a row, OK on Side changes it.|CO\xe5\xd2, H\xe5\xd2O and O\xe5\xd2 are 0.|Leave one value empty to find it, with " S_DELTA "H filled in.", .list = "Hess: Combustion"),
     SCI_FORM("Hess: Same Products", "hess law enthalpy change solution dissolving dissolve cycle anhydrous hydrated salt hydration water indirectly acid carbonate", hess_f, NULL, .calc = cycle, .grid = &hess_g, .arg = 4,
@@ -3896,7 +4062,7 @@ static sci_form_t const kinet[] = {
         .note = "For order 1: k=ln 2/half-life.|Each half-life leaves half of what was there: after 3 of them 1/8 is left."),
     SCI_FORM("Arrhenius Equation", "arrhenius equation activation energy ea constant k rate temperature pre exponential factor ln", arr_f, arr_e, .calc = arrhenius, .note = "A has the unit of k: change it with LEFT and RIGHT." FOR_OCR "A, the pre-exponential factor, has the unit of k: change it with LEFT and RIGHT."),
     SCI_FORM("Arrhenius: Two k", "arrhenius activation energy ea two temperatures rate constants", arr2_f, arr2_e, .calc = arr_two),
-    SCI_FORM("ln k Graph: Gradient", "arrhenius ln k gradient graph activation energy intercept", lnk_f, lnk_e, .note = "ln k=-Ea/R" S_X "1/T+ln A: gradient -Ea/R, intercept ln A.|1/T in K\xe5\xcc\xe5\xc1.", .list = "ln k Gradient"),
+    SCI_FORM("ln k Graph: Gradient", "arrhenius ln k gradient graph activation energy intercept", lnk_f, lnk_e, SCI_BY({ 'G', ON_TWO, BY_FLIP, SF_HIDE }), .note = "ln k=-Ea/R" S_X "1/T+ln A: gradient -Ea/R, intercept ln A.|1/T in K\xe5\xcc\xe5\xc1.", .list = "ln k Gradient"),
     SCI_FORM("ln k Graph: Data", "arrhenius ln k table plot graph activation energy" FOR_TWO "ln rate time clock reaction temperature experiment", lnt_f, NULL, .calc = ln_table, .grid = &lnt_g, .graph = ln_graph,
         .note = "" FOR_TWO "ln k=-Ea/R" S_X "1/T+ln A: the gradient is -Ea/R.|A rate, or the time that the same change takes (1/t), gives the same gradient when the concentrations stay the same."),
 };

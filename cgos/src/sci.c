@@ -142,7 +142,7 @@ static sci_unit_t const *v_units(sci_unit_t const *u)
     if(!t) return u;
     for(; u->name; u++) { *o = *u; o->name = v_text(u->name); if(*o->name) o++; }
     o->name = NULL;
-    return t;
+    return o == t ? NULL : t;               /* (none for the course: a row without a unit) */
 }
 static void view_free(view_t *v)
 {
