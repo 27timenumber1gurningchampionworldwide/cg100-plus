@@ -13,6 +13,7 @@
    any letter key goes straight to that letter, with or without ALPHA. */
 #include "os.h"
 #include "osfont.h"
+#include "slide.h"
 #include "catalog.h"
 #include "coldstr.h"
 #include "advanced.h"
@@ -398,7 +399,6 @@ int cat_hint_find(expr_t const *line, cursor_t const *cur, int *arg)
     return -1;
 }
 
-static void label(int x, int y, uint16_t color, char const *s, int limit);
 
 void cat_hint_draw(int h, int arg, int x0, int y0, int w)
 {
@@ -415,7 +415,7 @@ void cat_hint_draw(int h, int arg, int x0, int y0, int w)
         signature(h, sig, sizeof sig, arg, &a0, &a1, words);
         f = hint_font(sig, w - 6);
     }
-    if(f < 0) label(x - OS_X, y - OS_Y, OS_BLACK, sig, x0 + w - 3 - OS_X);
+    if(f < 0) row_fit(x, y, OSF_MENU, OS_BLACK, sig, x0 + w - 3 - x, ROW_PLAIN);
     else {
         char c = sig[a0];
         sig[a0] = 0;
@@ -447,7 +447,7 @@ void cat_hint_draw(int h, int arg, int x0, int y0, int w)
     if(arg == 0 && cat_hint_typed && !strcmp(item_label(cat_help_item[h]), "solve()"))
         snprintf(t, sizeof t, "> < \x12 \x10 |x|: SHIFT CATALOG, then the list");
     int f2 = hint_font(t, w - 6);
-    if(f2 < 0) label(x0 + 3 - OS_X, y0 + 22 - OS_Y, OS_BLACK, t, x0 + w - 3 - OS_X);
+    if(f2 < 0) row_fit(x0 + 3, y0 + 22, OSF_MENU, OS_BLACK, t, w - 6, ROW_PLAIN);
     else os_text(x0 + 3, y0 + 22, f2, OS_BLACK, t);
 }
 
@@ -726,30 +726,6 @@ static int put_text(int x, int y, uint16_t color, char const *s)
     return os_text(OS_X + x, OS_Y + y, OSF_MENU, color, s) - OS_X;
 }
 
-/* A label, cut with "\u00b7\u00b7\u00b7" (into t) if it is wider than room */
-static char const *fitted(char const *s, char t[64], int room)
-{
-    if(os_text_width(OSF_MENU, s) <= room) return s;
-    int n = (int)strlen(s);
-    room -= os_text_width(OSF_MENU, DOTS);
-    if(n > 60) n = 60;
-    while(n > 0) {
-        memcpy(t, s, n);
-        t[n] = 0;
-        if(os_text_width(OSF_MENU, t) <= room) break;
-        n--;
-        if(n > 0 && char_len(s + n - 1) == 2) n--;
-    }
-    strcpy(t + n, DOTS);
-    return t;
-}
-/* ... if it would pass x = limit */
-static void label(int x, int y, uint16_t color, char const *s, int limit)
-{
-    char t[64];
-    put_text(x, y, color, fitted(s, t, limit - x));
-}
-
 /* "Catalog > A > B", centred, the front replaced by dots if it is too wide */
 static void title(char const **part, int n)
 {
@@ -890,7 +866,7 @@ static void draw_list(list_t const *l, level_t const *v, char const **part, int 
         if(v->kind == L_HIST) {
             int h = hist_find(l->ref[i]);
             if(h >= 0 && (hist[h] & PIN)) put_text(TEXT_X, y + 1, fg, "\xe6\xea");
-            label(TEXT_X + 18, y, fg, s, 320);
+            row_fit(OS_X + TEXT_X + 18, OS_Y + y, OSF_MENU, fg, s, 302 - TEXT_X, lit);
             if(lit)
                 for(int r = 0; r < 17; r++)
                     for(int j = 0; j < 17; j++)
@@ -902,7 +878,7 @@ static void draw_list(list_t const *l, level_t const *v, char const **part, int 
             put_text(322 - os_text_width(OSF_MENU, os_str(0x801a2077u)), y, fg, os_str(0x801a2077u));     /* "No Data" */
             chev = false;
         }
-        label(TEXT_X, y, fg, s, chev ? 328 : 336);
+        row_fit(OS_X + TEXT_X, OS_Y + y, OSF_MENU, fg, s, (chev ? 328 : 336) - TEXT_X, lit);
         if(chev) bits16(333, y + 4, chevron, 10, fg);
     }
     lang_page = LANG_APP;
@@ -3666,10 +3642,11 @@ static void search_title(char const *q)
 }
 /* V200HOLD: the rows on show keep their text (named, translated and cut once) */
 static struct { int i; char t[112]; } srow[POP_ROWS];
+static char row_all[176];                   /* V210GLIDE: the last one named, before it was cut */
 static char const *search_text(int i, int item, int n)
 {
     if(srow[i % POP_ROWS].i == i) return srow[i % POP_ROWS].t;
-    char t[96], cut[64];
+    char t[96];
     int open;
         if(i < symbol_list && !solve_pick) snprintf(t, sizeof t, "%s", symbol_text[i]);
         else if(item >= SCREEN0) snprintf(t, sizeof t, "%s", scope ? learn_row_name(item - SCREEN0) : screens[item - SCREEN0].label);     /* PFIX4 */
@@ -3733,18 +3710,20 @@ static char const *search_text(int i, int item, int n)
             gap = os_text_width(OSF_MENU, cw) > room ? strstr(cw, "  ") : NULL;
         }
     }
-    for(int k = gap ? (int)(gap - w) : 0; k > 4; k--) {
-        while(k > 4 && w[k - 1] == ' ') k--;
+    w = TR(w);
+    if((int)strlen(w) < (int)sizeof row_all) strcpy(row_all, w); else *row_all = 0;
+    if(gap && (gap = strstr(w, "  ")) && gap - w > 4) {
         snprintf(tw, sizeof tw, "%s", w);
-        snprintf(tw + k, sizeof tw - k, DOTS "%s", gap);
-        if(os_text_width(OSF_MENU, tw) <= room) { w = tw; break; }
+        tw[gap - w] = 0;
+        text_cut(tw, sizeof tw, OSF_MENU, tw, room - os_text_raw_width(OSF_MENU, gap));
+        size_t const at = strlen(tw);
+        snprintf(tw + at, sizeof tw - at, "%s", gap);
+        w = tw;
     }
-    char const *s = TR(fitted(w, cut, room));
+    char s[sizeof srow->t];
+    text_cut(s, sizeof s, OSF_MENU, w, room);
     char *o = srow[i % POP_ROWS].t;
-    size_t len = strlen(s);
-    if(len > sizeof srow->t - 1) len = sizeof srow->t - 1;
-    memcpy(o, s, len);
-    o[len] = 0;
+    strcpy(o, s);
     srow[i % POP_ROWS].i = i;
     return o;
 }
@@ -3779,6 +3758,22 @@ void catalog_fit_all(void)
     srow[0].i = -1;
 }
 #endif
+/* a line of a page, the words looked for in blue (on the lit row in bold) */
+static void marked(int x, int y, char const *t, bool lit)
+{
+    char part[420];
+    for(int at = 0, end = 0, len = (int)strlen(t); at < len; ) {
+        int const m = note_mark(t, at, &end), to = m < 0 ? len : m > at ? m : end;
+        bool const hit = m == at;
+        memcpy(part, t + at, (size_t)(to - at));
+        part[to - at] = 0;
+        os_text_raw(x, y, OSF_MENU, lit ? OS_WHITE : hit ? 0x001f : 0x8410, part);
+        if(lit && hit) os_text_raw(x + 1, y, OSF_MENU, OS_WHITE, part);
+        x += os_text_raw_width(OSF_MENU, part) + (lit && hit);
+        at = to;
+    }
+}
+static void marked_lit(int x, int y, char const *t) { marked(x, y, t, true); }
 /* row i of the list, k-th on show; its place is white */
 static uint16_t const *found_;              /* the list drawn */
 static void search_row(int i, int k, int item, int n, bool lit)
@@ -3787,23 +3782,28 @@ static void search_row(int i, int k, int item, int n, bool lit)
     if(lit) popup_row(y, true, false, false);
     int x = 44;
     if(item == NOTE_LINE) {                 /* V200SUBJSEARCH: the line, its words found in blue, as My files has it (on the lit row in bold) */
-        char t[120], part[120];
+        char t[420];
+        note_hit_t const *h = &notes[found_[i - 1] - NOTE0];
+        int const room = (n > POP_ROWS ? 340 : 344) - 44;
         if(lit) os_fill(OS_X + 31, OS_Y + y - 4, OS_X + POP_BAR_END, OS_Y + y - 4, OS_BLACK);
-        note_line(&notes[found_[i - 1] - NOTE0], t, sizeof t, (n > POP_ROWS ? 340 : 344) - 44);
-        for(int at = 0, end = 0, len = (int)strlen(t); at < len; ) {
-            int const m = note_mark(t, at, &end), to = m < 0 ? len : m > at ? m : end;
-            bool const hit = m == at;
-            memcpy(part, t + at, (size_t)(to - at));
-            part[to - at] = 0;
-            os_text_raw(OS_X + x, OS_Y + y - 2, OSF_MENU, lit ? OS_WHITE : hit ? 0x001f : 0x8410, part);
-            if(lit && hit) os_text_raw(OS_X + x + 1, OS_Y + y - 2, OSF_MENU, OS_WHITE, part);
-            x += os_text_raw_width(OSF_MENU, part) + (lit && hit);
-            at = to;
-        }
+        int const from = note_line(h, t, 120, room);
+        marked(OS_X + x, OS_Y + y - 2, t, lit);
+        if(!lit || !strstr(t, DOTS)) return;
+        note_line(h, t, sizeof t, 0);       /* V210GLIDE: all of it slides past, from where it is now */
+        char const was = t[from];
+        t[from] = 0;
+        int const before = from ? os_text_raw_width(OSF_MENU, t) - os_text_raw_width(OSF_MENU, DOTS) : 0;
+        t[from] = was;
+        SLIDE(slide_line)(OS_X + x, OS_Y + y - 2, OSF_MENU, OS_WHITE, t, room, before, ROW_UNDER, marked_lit);
         return;
     }
     if(with_pic(item)) { qpic_draw(item - SOLVE0, 34, y - 2, lit); x = PIC_TEXT; }
-    os_text_raw(OS_X + x, OS_Y + y, OSF_MENU, lit ? OS_WHITE : OS_BLACK, search_text(i, item, n));
+    char const *s = search_text(i, item, n);
+    os_text_raw(OS_X + x, OS_Y + y, OSF_MENU, lit ? OS_WHITE : OS_BLACK, s);
+    if(!lit || !strstr(s, DOTS)) return;
+    srow[i % POP_ROWS].i = -1;
+    search_text(i, item, n);
+    SLIDE(slide_line)(OS_X + x, OS_Y + y, OSF_MENU, OS_WHITE, row_all, (x == PIC_TEXT ? 342 : n > POP_ROWS ? 340 : 344) - x, 0, ROW_LIT, NULL);
 }
 static void draw_search(char const *q, uint16_t const *found, int n, int sel, int top)
 {

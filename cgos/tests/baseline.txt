@@ -302,6 +302,8 @@ v210numpyemutest 24 24
 v210notestest 159 159
 v210notesemutest 9 9
 v210landtest 22 22
+v210glidetest 130 130
+v210glideemutest 18 18
 v210newcoretest 64 64
 v210keystest 342 342
 v210keysemutest 96 96
