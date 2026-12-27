@@ -189,6 +189,14 @@
    "default": true,
    "required": false,
    "needs": []
+  },
+  "CGNOTES.CGP": {
+   "title": "Notes",
+   "about": "What draws and searches the subjects' notes",
+   "listed": false,
+   "default": false,
+   "required": false,
+   "needs": []
   }
  },
  "in_place": {
