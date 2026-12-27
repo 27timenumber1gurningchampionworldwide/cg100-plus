@@ -16975,6 +16975,7 @@ They do not have the same	Ils n'ont pas autant
 They do not meet	Pas d'intersection
 They do not meet there	Elles ne s'y coupent pas
 They don't add up to the total	Leur somme n'est pas le total
+They give a dilution factor under 1	Elles donnent un facteur de dilution inférieur à 1
 They go opposite ways, so two sides cross	De sens opposés, donc deux côtés se croisent
 They happen one at a time (singly)	Ils se produisent un à la fois
 They happen randomly, independently, one at a time, at a constant average rate	Ils ont lieu au hasard, indépendamment, un à la fois, à un taux moyen constant
@@ -20664,6 +20665,7 @@ must be 0 to 2π	doit être de 0 à 2π
 must be 0 to 90°	doit être de 0 à 90°
 must be 0, 1, 2	doivent être 0, 1, 2...
 must be 1 or more	doit être 1 ou plus
+must be 1 or more (1 in 1000 is 1000)	doit valoir au moins 1 (1 pour 1000, c'est 1000)
 must be 1 to 9	doit être de 1 à 9
 must be 1, 2, 3	doit être 1, 2, 3...
 must be 32 or less	doit être 32 ou moins
