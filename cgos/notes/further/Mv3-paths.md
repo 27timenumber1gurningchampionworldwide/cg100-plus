@@ -39,10 +39,10 @@ find: bounding parabola envelope
 
 The quadratic in T needs discriminant ≥ 0:
 $$y≤V^2/(2g)-(g*x^2)/(2V^2)$$
-```fig 112
+```fig 136
 slider A 60 10 85 5 "α / °"
 let P=A*pi/180
-view 20 4 300 88 0 1.1 0 0.56
+view 20 4 300 128 0 1.267 0 0.56
 axes "x" "y"
 plot 0.5-x^2/2 0 1 red dash
 plot x*tan(P)-x^2/(2*cos(P)^2) 0 abs(sin(2*P)) blue thick

@@ -43,13 +43,15 @@ find: centre of mass of a triangle semicircle hemisphere cone arc sector
 | arc, angle 2α | r sin α/α from the centre |
 | sector, angle 2α | 2r sin α/(3α) from the centre |
 | semicircle, area | 4r/(3π) from the centre |
-| hemisphere, solid | ⅜r from the flat side |
-| hemisphere, shell | ½r |
+| hemisphere, solid | ⅜r from the centre |
+| hemisphere, shell | ½r from the centre |
 | cone, solid | ¼h above the base |
 | cone, shell | ⅓h above the base |
 
-@ aqa
+@ aqa edexcel ocr
 Given (the semicircle: put α = π/2 in the sector).
+@ mei
+Not in the booklet. Know the triangle; the question gives any other that you need.
 @ all
 - α is **half** the angle, in radians.
 

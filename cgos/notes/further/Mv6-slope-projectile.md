@@ -23,7 +23,7 @@ let B=pi/6
 let P=A*pi/180
 let T=2*sin(P)/cos(B)
 let R=T*cos(P)-T*T*sin(B)/2
-view 10 4 270 112 0 1 0 0.75
+view 10 4 270 112 0 1.444 0 0.6
 line 0 0 0.95 0.95*0.5774 thick
 line 0 0 0.95 0 grey dash
 plot x*tan(P+B)-x^2/(2*cos(P+B)^2) 0 R*cos(B) blue thick

@@ -33,6 +33,14 @@ y = √x from 0 to 4 turned about the x-axis:
 2. ∫xy² dx = ∫x² dx = 64/3
 3. (64/3) ÷ 8 = **8/3** from O
 
+@ edexcel ocr mei
+## Turned about the y-axis
+find: centre of mass solid of revolution rotated about the y-axis
+
+Now everything goes with y: from the x-axis **∫yx² dy ÷ ∫x² dy**, limits in y.
+y = x² from y = 0 to 4: ∫y × y dy = 64/3, ∫y dy = 8, so **8/3** above O.
+@ all
+
 ## Prove the hemisphere
 find: show the centre of mass of a hemisphere is 3r/8, cone h/4
 

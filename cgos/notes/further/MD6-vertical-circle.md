@@ -34,7 +34,7 @@ find: condition for complete circles, minimum speed at the lowest point
 | **string**, or **inside** a loop | T (or R) ≥ 0 | u² ≥ 5gr |
 | **rod**, bead on a wire, tube | v² ≥ 0 | u² ≥ 4gr |
 
-A string can only pull; a rod can also push. r = 0.5 m: string u ≥ 4.95, rod u ≥ 4.43 m s⁻¹.
+A string can only pull; a rod can also push. With u² = 4gr exactly, the rod's mass only just gets to the top: its speed there is 0. r = 0.5 m: string u ≥ 4.95, rod u ≥ 4.43 m s⁻¹.
 ! v = 0 at the top for a string. There it needs v² ≥ gr.
 
 ## If it doesn't
@@ -53,7 +53,7 @@ From rest at the top, α from the **upward** vertical:
 3. It leaves when **R = 0**: cos α = 2(1 − cos α), cos α = ⅔, α = 48.2°
 + R points **out** here, so it is mg cos α − R.
 
-@ edexcel mei
+@ edexcel ocr mei
 ## Two accelerations
 find: radial and tangential acceleration in vertical circular motion
 

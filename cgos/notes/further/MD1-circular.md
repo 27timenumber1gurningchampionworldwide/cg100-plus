@@ -7,7 +7,11 @@ find: find the angular speed, find the greatest speed before the car slides, sho
 
 # Circular Motion
 
+@ aqa
 > v = rω, a = rω² = v²/r, **towards the centre** (learn)
+@ edexcel ocr mei
+> v = rω, a = rω² = v²/r, **towards the centre** (given)
+@ all
 ω is the **angular speed** in rad s⁻¹. The speed is constant but the direction changes, so there is an acceleration, and a force:
 $$F=m*r*ω^2=(m*v^2)/r$$ learn
 
@@ -36,7 +40,7 @@ find: position vector r = a cos wt i + a sin wt j, derive the acceleration
 2. **v** = −aω sin ωt i + aω cos ωt j, size aω
 3. **a** = −aω² cos ωt i − aω² sin ωt j = **−ω²r**
 + The minus says "towards the centre". v·r = 0: the velocity is along the tangent.
-@ edexcel mei
+@ edexcel ocr mei
 
 ## Banked track
 find: banked bend, car on a banked surface

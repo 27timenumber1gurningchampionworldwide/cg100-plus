@@ -8,7 +8,11 @@ find: find the coefficient of restitution, show that there will be a second coll
 # Restitution
 
 **Speed of separation = e × speed of approach**, 0 ≤ e ≤ 1.
+@ aqa edexcel mei
 $$v_2-v_1=e*(u_1-u_2)$$ learn
+@ ocr
+$$v_2-v_1=e*(u_1-u_2)$$ given
+@ all
 | e | Collision |
 |---|---|
 | 1 | perfectly elastic: no kinetic energy lost |
