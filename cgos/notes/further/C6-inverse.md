@@ -7,7 +7,7 @@ find: find the inverse of the matrix, given that AB = C find B, reverse the tran
 
 MM⁻¹ = M⁻¹M = I. M⁻¹ undoes the transformation. It exists only if **det M ≠ 0** (M is non-singular).
 
-$$[[a,b],[c,d]]^(-1)=1/(ad-bc)[[d,-b],[-c,a]]$$ learn
+$$[[a,b],[c,d]]^(-1)=1/(ad-bc)*[[d,-b],[-c,a]]$$ learn
 Swap a and d, change the signs of b and c, divide by det.
 
 ## 3 × 3 by hand
@@ -20,7 +20,7 @@ $$[[10,4,2],[4,8,4],[1,2,5]]$$
 3. **Signs** + − + / − + − / + − +:
 $$[[10,-4,2],[-4,8,-4],[1,-2,5]]$$
 4. **Transpose** (rows become columns) and divide by det:
-$$A^(-1)=1/16[[10,-4,1],[-4,8,-2],[2,-4,5]]$$
+$$A^(-1)=1/16*[[10,-4,1],[-4,8,-2],[2,-4,5]]$$
 + Check one row of A times one column of A⁻¹: 1 on the diagonal, 0 off it.
 ! Forgetting to transpose.
 

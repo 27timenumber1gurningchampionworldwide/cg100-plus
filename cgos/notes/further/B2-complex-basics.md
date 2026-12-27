@@ -16,7 +16,7 @@ z = x + iy with i² = −1. **Real part** x, **imaginary part** y (the number, w
 | divide | top and bottom × conjugate of the bottom |
 | conjugate | z* = x − iy |
 
-$$zz*=x²+y²=(abs(z))²$$ learn
+> zz* = x² + y² = |z|², always real (learn it)
 z + z* = 2 Re(z) and z − z* = 2i Im(z).
 
 ## Dividing

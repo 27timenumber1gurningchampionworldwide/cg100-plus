@@ -28,7 +28,8 @@ $$sum(r(r+3),r,1,n)$$
 ## Not starting at 1
 find: sum from r = n+1 to 2n, sum from 11 to 20
 
-$$sum(f(r),r,m,n)=sum(f(r),r,1,n)-sum(f(r),r,1,m-1)$$
+With S(n) for the sum from 1 to n:
+$$sum(f(r),r,m,n)=S(n)-S(m-1)$$
 For r(r + 3) from 11 to 20: S(20) − S(10) = 3500 − 550 = 2950.
 From n + 1 to 2n: S(2n) − S(n), with 2n in place of **every** n in the first.
 ! Taking away S(m) instead of S(m − 1).

@@ -22,11 +22,12 @@ All of it works for columns as well.
 
 ## Worked example
 Factorise Δ:
-$$abs([[1,1,1],[a,b,c],[bc,ca,ab]])$$
+$$det([[1,1,1],[a,b,c],[bc,ca,ab]])$$
 1. New C2 = C2 − C1, new C3 = C3 − C1:
-$$abs([[1,0,0],[a,b-a,c-a],[bc,c(a-b),b(a-c)]])$$
-2. C2 = (b − a) × (0, 1, −c) and C3 = (c − a) × (0, 1, −b).
-$$(b-a)(c-a)*abs([[1,0,0],[a,1,1],[bc,-c,-b]])$$
+With b − a = p and c − a = q:
+$$det([[1,0,0],[a,p,q],[bc,-cp,-bq]])$$
+2. Take p out of C2 and q out of C3:
+$$(b-a)(c-a)*det([[1,0,0],[a,1,1],[bc,-c,-b]])$$
 3. Expand along the top row: −b + c
 4. Δ = (b − a)(c − a)(c − b) = **(a − b)(b − c)(c − a)**
 + Make two zeros in a row or column, then expand along it.

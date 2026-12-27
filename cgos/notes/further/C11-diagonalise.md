@@ -19,16 +19,16 @@ D is easy to raise: raise each number on the diagonal.
 $$M=[[3,1],[2,2]]$$
 1. Eigenvalues 1 and 4, vectors (1, −2) and (1, 1)
 2. $U=[[1,1],[-2,1]]$ $D=[[1,0],[0,4]]$
-3. $U^(-1)=1/3[[1,-1],[2,1]]$
+3. $U^(-1)=1/3*[[1,-1],[2,1]]$
 4. $UD^n=[[1,4^n],[-2,4^n]]$
-5. $M^n=1/3[[1+2*4^n,4^n-1],[2*4^n-2,4^n+2]]$
+5. $M^n=1/3*[[1+2*4^n,4^n-1],[2*4^n-2,4^n+2]]$
 + Put n = 1 in: you must get M back.
 ! Eigenvalues in D in another order than the columns of U.
 
 ## When does it work?
 find: can the matrix be diagonalised, distinct eigenvalues
 
-Always when the eigenvalues are all different (AQA: real). With a repeated one you need enough independent eigenvectors to make U invertible.
+Always when the eigenvalues are all different. With a repeated one you need enough independent eigenvectors to make U invertible.
 @ edexcel
 ## Symmetric matrices
 find: orthogonal diagonalisation, P^T A P, symmetric matrix normalised eigenvectors

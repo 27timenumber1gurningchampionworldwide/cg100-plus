@@ -11,7 +11,7 @@ A limit that looks like **0/0**: use the series of top and bottom, or **l'Hôpit
 ## By series
 find: limit using maclaurin series
 
-$$(sin(x)-x)/x^3$$ as x → 0
+$$lim(x→0,(sin(x)-x)/x^3)$$
 1. sin x − x = −x³/6 + x⁵/120 − …
 2. ÷ x³: −1/6 + x²/120 − …
 3. x → 0: the limit is **−1/6**
@@ -19,7 +19,7 @@ $$(sin(x)-x)/x^3$$ as x → 0
 
 ## l'Hôpital's rule
 If f(x)/g(x) is 0/0 or ∞/∞, its limit is the limit of f′(x)/g′(x), if that exists.
-$$(e^(2x)-1-2x)/x^2$$ as x → 0
+$$lim(x→0,(e^(2x)-1-2x)/x^2)$$
 1. 0/0, so differentiate: (2e^(2x) − 2)/(2x)
 2. Still 0/0. Again: 4e^(2x)/2
 3. x → 0: the limit is **2**

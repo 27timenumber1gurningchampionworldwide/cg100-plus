@@ -18,7 +18,7 @@ All are given. You must know when they are **valid**.
 | sin x | x − x³/3! + x⁵/5! − … | all x (radians) |
 | cos x | 1 − x²/2! + x⁴/4! − … | all x (radians) |
 | ln(1 + x) | x − x²/2 + x³/3 − … | −1 < x ≤ 1 |
-| (1 + x)ⁿ | 1 + nx + n(n − 1)x²/2! + … | −1 < x < 1 |
+| (1 + x)ⁿ | 1 + nx + n(n − 1)x²/2! + … | −1 < x < 1; all x if n is 1, 2, 3 … |
 
 For ln(1 + 3x) put 3x for x everywhere: valid for −1 < 3x ≤ 1, so −⅓ < x ≤ ⅓.
 General term of ln(1 + 3x): (−1)ʳ⁺¹ 3ʳxʳ/r.

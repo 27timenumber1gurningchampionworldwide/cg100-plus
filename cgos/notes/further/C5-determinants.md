@@ -7,13 +7,13 @@ find: find the area of the image, find the values of k for which the matrix is s
 
 det M is the **scale factor for area** (2 × 2) or **volume** (3 × 3). Negative: the shape is also turned over (orientation reversed). Zero: M is **singular**, it has no inverse.
 
-$$abs([[a,b],[c,d]])=ad-bc$$ learn
+$$det([[a,b],[c,d]])=ad-bc$$ learn
 
 ## 3 × 3
 find: how to find the determinant of a 3x3 matrix by hand
 
 Go along the top row: entry × the 2 × 2 determinant left when its row and column are crossed out, with signs **+ − +**.
-$$abs([[2,1,0],[1,3,1],[0,2,4]])$$
+$$det([[2,1,0],[1,3,1],[0,2,4]])$$
 1. 2 × (3 × 4 − 1 × 2) = 20
 2. −1 × (1 × 4 − 1 × 0) = −4
 3. +0

@@ -31,7 +31,7 @@ find: sum of the roots of a quartic
 find: sum of the squares of the roots, sum of cubes, sum of reciprocals
 
 Write what you want with Σα, Σαβ and the product:
-$$sum(α^2)=(sum(α))^2-2*sum(αβ)$$
+**Σα² = (Σα)² − 2Σαβ**
 | Cubic: want | It is |
 |---|---|
 | α² + β² + γ² | (Σα)² − 2Σαβ |

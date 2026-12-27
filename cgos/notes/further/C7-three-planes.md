@@ -13,7 +13,7 @@ find: solve using inverse matrix
 Solve x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2.
 1. $[[1,1,1],[2,-1,1],[1,2,-1]][[x],[y],[z]]=[[6],[3],[2]]$
 2. det = 7, so there is one solution.
-3. $M^(-1)=1/7[[-1,3,2],[3,-2,1],[5,-1,-3]]$
+3. $M^(-1)=1/7*[[-1,3,2],[3,-2,1],[5,-1,-3]]$
 4. M⁻¹b = (1, 2, 3): x = 1, y = 2, z = 3
 + Put them back into one of the equations.
 

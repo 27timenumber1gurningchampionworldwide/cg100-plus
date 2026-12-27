@@ -8,12 +8,12 @@ find: describe the single transformation represented by the matrix, find the mat
 The **columns** of the matrix are where (1, 0) and (0, 1) go. To find a matrix, ask where those two points land.
 
 ## See it
-```fig 130
+```fig 112
 slider A 2 -2 2 0.5 "a (top left)"
 slider B 0.5 -2 2 0.5 "b (top right)"
 slider C 0 -2 2 0.5 "c (bottom left)"
 slider D 1 -2 2 0.5 "d (bottom right)"
-view 20 8 220 126 -4.2 4.2 -2.5 2.5
+view 20 4 220 108 -4.2 4.2 -2.2 2.2
 axes
 poly 0 0 1 0 1 1 0 1 grey fill:grey
 poly 0 0 A C A+B C+D B D blue fill:blue
@@ -67,7 +67,8 @@ find: transformation A followed by B, order of matrices, combined transformation
 
 **A first, then B is BA.** The first one stands next to the vector.
 Turn 90° anticlockwise, then reflect in the x-axis:
-$$[[1,0],[0,-1]][[0,-1],[1,0]]=[[0,-1],[-1,0]]$$
+$$[[1,0],[0,-1]][[0,-1],[1,0]]$$
+$$=[[0,-1],[-1,0]]$$
 A single transformation: reflection in y = −x.
 
 ## Describe it fully

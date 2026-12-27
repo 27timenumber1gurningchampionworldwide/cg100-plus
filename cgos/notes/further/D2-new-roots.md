@@ -39,7 +39,7 @@ With x = √w, get the odd powers on one side before squaring.
 find: using sum and product of the new roots
 
 Work out Σ, Σ in pairs and the product of the new roots, then
-$$w^3-(sum)w^2+(pairs)w-(product)=0$$
+**w³ − (sum)w² + (pairs)w − (product) = 0**
 It works for any roots, also αβ, βγ, γα, but takes longer.
 
 ## Go on
