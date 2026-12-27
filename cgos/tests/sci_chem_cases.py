@@ -520,7 +520,7 @@ CASES = [
  ('Precise Mr', 'Precise Mr=60.0575', {'Molecular formula': 'C3H8O'}, dict(work=['=60.0575'], board='Edexcel')),
  ('Precise Mr', 'Precise Mr=89.0485', {'Molecular formula': 'C3H7NO2'}, dict(board='Edexcel')),
  ('Precise Mr', 'Precise Mr=122.0368; Precise Ar of N=', {'Molecular formula': 'C7H6O2'}, dict(board='Edexcel')),
- ('Atom Economy', 'Mr of desired=CaO; Product in=1; Mr of other product 1=CO2; 1 in=1', {'Atom economy': '56.0 %'}, dict(work=['sum of Mr of all products'], miss='Mr of desired=CaO; Product in=1; Mr of other product 1=CO2', board='OCR')),
+ ('Atom Economy', 'Mr of desired=CaO; Product in=1; Mr of other product 1=CO2; 1 in=1', {'Atom economy': '56.0 %'}, dict(work=['sum of Mr of products'], miss='Mr of desired=CaO; Product in=1; Mr of other product 1=CO2', board='OCR')),
  ('Atom Economy', 'Mr of desired=Fe; Product in=2; Mr of other product 1=CO2; 1 in=3', {'Atom economy': '45.8 %'}, dict(zero='Product in', board='Edexcel')),
  ('Atom Economy', 'Mr of desired=C2H5Br; Product in=1', {'Atom economy': '100 %'}, dict(work=['No other product'], bad='Mr of desired=-5; Product in=1', board='Edexcel')),
  ('Atom Economy', 'Mr of desired=TiCl4; Product in=1; Mr of other product 1=CO; 1 in=2', {'Atom economy': '77.2 %'}, dict(board='OCR')),
@@ -584,7 +584,7 @@ CASES = [
  ('ln k Graph: Data', 'Second=rate', {'Activation energy Ea': '56.3 kJ mol-1'}, dict(table=[['298', '1.1e-4'], ['308', '2.3e-4'], ['318', '4.6e-4']], bad=[['298', '4.6e-4'], ['308', '2.3e-4']], board='Edexcel')),
  ('ln k Graph: Data', 'Second=ln k', {'Gradient': '-8410 K'}, dict(table=[['300', '-8.10'], ['320', '-6.35'], ['340', '-4.80']], board=['Edexcel', 'OCR'])),
  ('Rate from a Graph', 'What is=a vol; Time at point 1=0; Value at point 1=0; Time at point 2=40; Value at point 2=26', {'Rate': '0.65 cm3 s-1'}, dict(miss='What is=a vol; Time at point 1=0', unit='What is=a vol; Time at point 1=0 min; Value at point 1=0; Time at point 2=0.666667 min; Value at point 2=26', board='Edexcel')),
- ('Rate from a Graph', 'Time at point 1=0; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20', {'Gradient of tangent': '-0.015', 'Rate': '0.015 mol dm-3 s-1'}, dict(bad='Time at point 1=40; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20', board='OCR')),
+ ('Rate from a Graph', 'Time at point 1=0; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20', {'Gradient of tangent': '-0.015 mol dm-3 s-1', 'Rate': '0.015 mol dm-3 s-1'}, dict(bad='Time at point 1=40; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20', board='OCR')),
  ('Rate from a Graph', 'What is=a mass; Time at point 1=0 min; Value at point 1=126.40; Time at point 2=2 min; Value at point 2=125.20', {'Rate': '0.010 g s-1'}, dict(board='OCR')),
  ('Rate from a Graph', 'What is=something; Time at point 1=10; Value at point 1=5.0; Time at point 2=30; Value at point 2=9.0', {'Rate': '0.20 s-1'}, dict(work=["the value's, per second"], board=['Edexcel', 'OCR'])),
  ('Kc', 'Volume=2.00', {'Kc': '21.3 dm6 mol-2'}, dict(table=[['1', '', '0.400'], ['3', '', '0.300'], ['2', '', '0.240'], ['', '', ''], ['', '', '']], miss=[['1', '', '0.400'], ['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']], board='OCR')),
@@ -721,6 +721,47 @@ CASES = [
  ('Protons and Electrons', 'or symbol=PbI2', {'Protons': '188'}, dict(bad='Atomic=119', board=['Edexcel', 'OCR'])),
  ('Ionisation Energies', '', {'Electrons in outer shell': '3', 'Group': '3 (13 of 18)'}, dict(table=[['801'], ['2427'], ['3660'], ['25026']], bad=[['801'], [''], ['3660'], ['25026']], miss=[[''], ['2427'], ['3660'], ['25026']], board=['Edexcel', 'OCR'])),
  ('% Uncertainty', 'Value measured=18.20; Accepted=18.72', {'Percentage error': '2.778 %'}, dict(work=['{difference}/{accepted value}', '{18.72-18.2}/{18.72}'], board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367; Density=0.789', {'Energy per gram': '29.72 kJ g-1', 'Energy per dm3': '23400 kJ dm-3'}, dict(miss='Mr of the fuel=C2H5OH', bad='Mr of the fuel=C2H5OH; Enthalpy of combustion=1367; Density=0.789', unit='Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367; Density=789 kg m-3', zero='Density', board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367; Density=0.789; Energy per dm3=? MJ dm-3', {'Energy per dm3': '23.4 MJ dm-3'}, dict(board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Mass of fuel=25.0; Mr of the fuel=C8H18; Enthalpy of combustion=-5470', {'Moles of fuel': '0.219 mol', 'Energy released': '1200 kJ', 'Energy per gram': '48.0 kJ g-1'}, dict(zero='Mass of fuel', board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Mass of fuel=0.750; Mr of the fuel=C3H7OH; Energy released=25.2', {'Enthalpy of combustion': '-2020 kJ mol-1', 'Energy per gram': '33.6 kJ g-1'}, dict(work=['=-2016'], board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Energy released=5.00 MJ; Mr of the fuel=CH3OH; Density=0.792; Enthalpy of combustion=-726', {'Mass of fuel': '220 g', 'Volume of fuel': '278 cm3', 'Moles of fuel': '6.89 mol'}, dict(board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Energy per gram=55.6; Enthalpy of combustion=-890', {'Mr of the fuel': '16.0'}, dict(board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Energy per dm3=27.6 MJ dm-3; Energy per gram=29.7', {'Density of fuel': '0.929 g cm-3'}, dict(board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Moles of fuel=1.00; Volume of fuel=24.0 dm3; Enthalpy of combustion=-890', {'Energy released': '890 kJ', 'Energy per dm3': '37.1 kJ dm-3'}, dict(board=['Edexcel', 'OCR'])),
+ ('Energy from a Fuel', 'Volume of fuel=1.50 dm3; Energy per dm3=33.7 MJ dm-3', {'Energy released': '50600 kJ'}, dict(board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=addition; Mr of the monomer=C2H4; Repeat units=500', {'Mr of the polymer': '14000'}, dict(miss='It is made by=addition; Mr of the monomer=C2H4', zero='Repeat units', bad='Mr of the monomer=C2H4; Repeat units=500; Mr of the polymer=14000', board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=addition; Mr of the monomer=C3H6; Mr of the polymer=1.20e5', {'Repeat units n': '2857'}, dict(work=['=2857.1'], bad='It is made by=addition; Mr of the monomer=C3H6; Mr of the polymer=30', board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=addition; Repeat units=1000; Mr of the polymer=62500', {'Mr of the monomer': '62.5'}, dict(board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation; Mr of the monomer=NH2CH2COOH; Repeat units=50', {'Mr of the polymer': '2868', 'Molecules lost': '49'}, dict(work=['n-1=49', '50x75-49x18=2868'], zero='Repeat units', board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation; Mr of the monomer=75.0; Mr of the polymer=5718', {'Repeat units n': '100', 'Molecules lost': '99'}, dict(work=['={5700}/{57}=100'], bad='It is made by=condensation; Mr of the monomer=17; Mr of the polymer=5718', board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation; Repeat units=80; Mr of the polymer=9058', {'Mr of the monomer': '131.0'}, dict(board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation; Mr of the monomer=NH2CH2COOH; Mr of the polymer=1000', {'Repeat units n': '17'}, dict(work=['n is 17.23'], board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=H2N(CH2)6NH2; Mr of 2nd=HOOC(CH2)4COOH; Repeat units=100', {'Mr of the polymer': '22618', 'Molecules lost': '199'}, dict(work=['2n-1=199'], miss='It is made by=condensation of 2; Mr of the monomer=116; Repeat units=100', board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=116; Mr of 2nd=146; Mr of the polymer=45218', {'Repeat units n': '200', 'Molecules lost': '399'}, dict(work=['=226'], board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=116; Mr of 2nd=183; Mr of molecule lost=HCl; Repeat units=20', {'Mr of the polymer': '4556.5', 'Molecules lost': '39'}, dict(board=['Edexcel', 'OCR'])),
+ ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=116; Repeat units=30; Mr of the polymer=6798', {'Mr of 2nd monomer': '146.0'}, dict(bad='It is made by=condensation of 2; Mr of the monomer=1160; Repeat units=30; Mr of the polymer=6798', board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'Mr of all of it=191; Metal=Cr; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', {'Formula': 'Cr(NH3)4Cl2'}, dict(work=['=191'], miss='Mr of all of it=191; Metal=Cr', bad='Mr of all of it=300; Metal=Cr; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', zero='Mr of all of it', board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'or its mass=0.4485; and its moles=2.50e-3; Metal=Co; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', {'Mr': '179', 'Formula': 'Co(NH3)5Cl'}, dict(board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'Mr of all of it=249.9; Metal=Co; Ligand 1=H2NCH2CH2NH2; Ligand 2=Cl^-; Coordination=6; Bonds from ligand 1=2', {'Formula': 'Co(H2NCH2CH2NH2)2Cl2'}, dict(board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'Mr of all of it=263.6; Metal=Cu; Ligand 1=NH3; Ligand 2=H2O; Rest=SO4; Coordination=6', {'Formula': 'Cu(NH3)4(H2O)2SO4'}, dict(board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'Mr of all of it=170.7; Metal=Ni; Ligand 1=CO', {'Formula': 'Ni(CO)4'}, dict(work=['up to 12 bonds'], bad='Mr of all of it=50; Metal=Ni; Ligand 1=CO', board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'Mr of all of it=168.4; Metal=Cu; Ligand 1=H2O; Ligand 2=NH3; Coordination=6', {'Formula': 'Cu(H2O)3(NH3)3'}, dict(work=['3x18'], bad='Mr of all of it=168; Metal=63.5; Ligand 1=H2O; Ligand 2=NH3; Coordination=6', board=['Edexcel', 'OCR'])),
+ ('Formula of a Complex', 'Mr of all of it=168; Metal=Cu; Ligand 1=H2O; Ligand 2=NH3; Coordination=6', {'Formula': 'Cu(H2O)2(NH3)4', 'Formula 2': 'Cu(H2O)3(NH3)3'}, dict(work=['2 formulas fit'], board=['Edexcel', 'OCR'])),
+ ('Titration', 'Conc. in burette=0.100; Titre=22.50; Burette in=1; Sample in=1; Volume of sample=25.0; Made up to=250; Mr of the substance=C9H8O4; Tablets=8', {'Mass of the substance': '4.05 g', 'Mass in one tablet': '506 mg'}, dict(zero='Tablets', board=['Edexcel', 'OCR'])),
+ ('Titration', 'Conc. in burette=0.0200; Titre=18.40; Burette in=1; Sample in=5; Mr of the substance=Fe; Tablets=2; Mass in one tablet=? g', {'Mass in one tablet': '0.0513 g'}, dict(board=['Edexcel', 'OCR'])),
+ ('Titration', 'Conc. in burette=0.100; Burette in=1; Sample in=2; Mr of the substance=100.1; Tablets=1; Mass in one tablet=500', {'Titre': '25.0 cm3'}, dict(board=['Edexcel', 'OCR'])),
+ ('ln k Graph: Gradient', 'The graph is=Use two; 1/T at point 1=3.10e-3; ln k at point 1=-4.20; 1/T at point 2=3.30e-3; ln k at point 2=-6.40', {'Gradient': '-11000 K'}, dict(bad='The graph is=Use two; 1/T at point 1=3.10e-3; ln k at point 1=-4.20; 1/T at point 2=3.10e-3; ln k at point 2=-6.40', board=['Edexcel', 'OCR'])),
+ ('Reacting Mass, Yield', 'Mass of reactant=4.86; Mr of reactant=Mg; Reactant in=2; Product in=1', {'Moles of reactant': '0.200 mol', 'Moles of product': '0.100 mol'}, dict(zero='Mass of reactant', board=['Edexcel', 'OCR'])),
+ ('Reacting Mass, Yield', 'Mass of reactant=10.6; Mr of reactant=Na2CO3; Reactant in=1; Product in=2; Mr of product=NaCl', {'Moles of product': '0.200 mol', 'Mass of product': '11.7 g'}, dict(board=['Edexcel', 'OCR'])),
+ ('Calorimetry Q=mcDT', 'Mass heated=50.0; Change=6.70; or volume of sol=25.0; and its conc=1.00', {'Heat gained': '1.40 kJ', 'Enthalpy change': '-56.0 kJ mol-1'}, dict(work=['Neutralisation: choose water formed'], zero='and its conc', board='Edexcel')),
+ ('Calorimetry q=mcDT', 'Mass heated=50.0; Change=6.70; or volume of sol=25.0; and its conc=1.00', {'Heat gained': '1.40 kJ', 'Enthalpy change': '-56.0 kJ mol-1'}, dict(work=['Neutralisation: choose water formed'], zero='and its conc', board='OCR')),
+ ('Kp', 'Pressures=atm; The table=partial', {'Kp': '1.47 atm-1/2'}, dict(table=[['1', '', '12.0'], ['1/2', '', '26.0'], ['1', '', '90.0']], work=['as typed'], board=['Edexcel', 'OCR'])),
+ ('Kc', 'Volume=5.00', {'Kc': '1.31 dm3 mol-1'}, dict(table=[['1/2', '2.00', ''], ['3/2', '3.00', ''], ['1', '0', '0.800']], board=['Edexcel', 'OCR'])),
+ ('Kc', 'The table is in=mol dm', {'Kc': '1.12 dm3/2 mol-1/2'}, dict(table=[['1', '', '0.400'], ['1/2', '', '0.0500'], ['1', '', '0.100']], board=['Edexcel', 'OCR'])),
+ ('Gibbs from a Table', 'or DH=91.6; Temperature=298', {'DG': '27.5 kJ mol-1'}, dict(table=[['R', '1', '', '130.7'], ['P', '1', '', '345.8']], board=['Edexcel', 'OCR'])),
+ ('Relative Atomic Mass', 'Abundances=Percent; Relative atomic mass=55.91', {'Abundance': '2.12 %'}, dict(table=[['54', '5.85'], ['56', '91.75'], ['57', ''], ['58', '0.28']], board=['Edexcel', 'OCR'])),
+ ('Rate from a Graph', 'What is=something; Time at point 1=1.50 min; Value at point 1=0.640; Time at point 2=9.50 min; Value at point 2=0.160; Rate=? min-1', {'Gradient of tangent': '-0.0600 min-1', 'Rate': '0.0600 min-1'}, dict(board=['Edexcel', 'OCR'])),
  # (the end of those)
  # faults an independent check found (December): the pH values are from the balance of all the charges, solved by bisection in Python
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"])),       # Ka[HA]/[A-] says 0.98, lower than before any alkali
@@ -782,48 +823,7 @@ CASES = [
  ('Rate from a Graph', 'Time at point 1=0; Value at point 1=0.10; Time at point 2=2.0 min; Value at point 2=0.46; Rate=? min-1', {'Gradient of tangent': '0.18 min-1', 'Rate': '0.18 min-1'}, {}),
  ('Rate from a Graph', 'Time at point 1=0; Value at point 1=12.0; Value at point 2=48.0; Gradient of tangent=3.00', {'Time at point 2': '12.0 s', 'Rate': '3.00 s-1'}, {}),
  ('Rate from a Graph', 'Time at point 1=0; Value at point 1=5.0; Time at point 2=30; Value at point 2=5.0', {'Rate': '0 s-1'}, {}),
-] + [(a, b, c, dict(board=['Edexcel', 'OCR'], **d)) for a, b, c, d in [
- # --- Edexcel and OCR: what two papers sat with the tools had no tool or no row for
- ('Energy from a Fuel', 'Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367; Density=0.789', {'Energy per gram': '29.72 kJ g-1', 'Energy per dm3': '23400 kJ dm-3'}, dict(miss='Mr of the fuel=C2H5OH', bad='Mr of the fuel=C2H5OH; Enthalpy of combustion=1367; Density=0.789',
-  unit='Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367; Density=789 kg m-3', zero='Density')),       # 1367/46, x 789
- ('Energy from a Fuel', 'Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367; Density=0.789; Energy per dm3=? MJ dm-3', {'Energy per dm3': '23.4 MJ dm-3'}, {}),
- ('Energy from a Fuel', 'Mass of fuel=25.0; Mr of the fuel=C8H18; Enthalpy of combustion=-5470', {'Moles of fuel': '0.219 mol', 'Energy released': '1200 kJ', 'Energy per gram': '48.0 kJ g-1'}, dict(zero='Mass of fuel')),       # 1199.6
- ('Energy from a Fuel', 'Mass of fuel=0.750; Mr of the fuel=C3H7OH; Energy released=25.2', {'Enthalpy of combustion': '-2020 kJ mol-1', 'Energy per gram': '33.6 kJ g-1'}, dict(work=['=-2016'])),
- ('Energy from a Fuel', 'Energy released=5.00 MJ; Mr of the fuel=CH3OH; Density=0.792; Enthalpy of combustion=-726', {'Mass of fuel': '220 g', 'Volume of fuel': '278 cm3', 'Moles of fuel': '6.89 mol'}, {}),       # 220.39, 278.26
- ('Energy from a Fuel', 'Energy per gram=55.6; Enthalpy of combustion=-890', {'Mr of the fuel': '16.0'}, {}),
- ('Energy from a Fuel', 'Energy per dm3=27.6 MJ dm-3; Energy per gram=29.7', {'Density of fuel': '0.929 g cm-3'}, {}),       # 27.6/29.7
- ('Energy from a Fuel', 'Moles of fuel=1.00; Volume of fuel=24.0 dm3; Enthalpy of combustion=-890', {'Energy released': '890 kJ', 'Energy per dm3': '37.1 kJ dm-3'}, {}),       # a gas
- ('Energy from a Fuel', 'Volume of fuel=1.50 dm3; Energy per dm3=33.7 MJ dm-3', {'Energy released': '50600 kJ'}, {}),       # 50550
- ('Mr of a Polymer', 'It is made by=addition; Mr of the monomer=C2H4; Repeat units=500', {'Mr of the polymer': '14000'}, dict(miss='It is made by=addition; Mr of the monomer=C2H4', zero='Repeat units', bad='Mr of the monomer=C2H4; Repeat units=500; Mr of the polymer=14000')),
- ('Mr of a Polymer', 'It is made by=addition; Mr of the monomer=C3H6; Mr of the polymer=1.20e5', {'Repeat units n': '2857'}, dict(work=['=2857.1'], bad='It is made by=addition; Mr of the monomer=C3H6; Mr of the polymer=30')),       # 120000/42
- ('Mr of a Polymer', 'It is made by=addition; Repeat units=1000; Mr of the polymer=62500', {'Mr of the monomer': '62.5'}, {}),
- ('Mr of a Polymer', 'It is made by=condensation; Mr of the monomer=NH2CH2COOH; Repeat units=50', {'Mr of the polymer': '2868', 'Molecules lost': '49'}, dict(work=['n-1=49', '50x75-49x18=2868'], zero='Repeat units')),
- ('Mr of a Polymer', 'It is made by=condensation; Mr of the monomer=75.0; Mr of the polymer=5718', {'Repeat units n': '100', 'Molecules lost': '99'}, dict(work=['={5700}/{57}=100'], bad='It is made by=condensation; Mr of the monomer=17; Mr of the polymer=5718')),
- ('Mr of a Polymer', 'It is made by=condensation; Repeat units=80; Mr of the polymer=9058', {'Mr of the monomer': '131.0'}, {}),       # (9058+79x18)/80
- ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=H2N(CH2)6NH2; Mr of 2nd=HOOC(CH2)4COOH; Repeat units=100', {'Mr of the polymer': '22618', 'Molecules lost': '199'}, dict(work=['2n-1=199'], miss='It is made by=condensation of 2; Mr of the monomer=116; Repeat units=100')),       # 26200-3582
- ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=116; Mr of 2nd=146; Mr of the polymer=45218', {'Repeat units n': '200', 'Molecules lost': '399'}, dict(work=['=226'])),
- ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=116; Mr of 2nd=183; Mr of molecule lost=HCl; Repeat units=20', {'Mr of the polymer': '4556.5', 'Molecules lost': '39'}, {}),       # 5980-39x36.5
- ('Mr of a Polymer', 'It is made by=condensation of 2; Mr of the monomer=116; Repeat units=30; Mr of the polymer=6798', {'Mr of 2nd monomer': '146.0'}, dict(bad='It is made by=condensation of 2; Mr of the monomer=1160; Repeat units=30; Mr of the polymer=6798')),       # 30x262-59x18=6798
- ('Mr of a Polymer', 'It is made by=condensation; Mr of the monomer=NH2CH2COOH; Mr of the polymer=1000', {'Repeat units n': '17'}, dict(work=['n is 17.23'])),       # 982/57
- ('Formula of a Complex', 'Mr of all of it=191; Metal=Cr; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', {'Formula': 'Cr(NH3)4Cl2'}, dict(work=['=191'], miss='Mr of all of it=191; Metal=Cr', bad='Mr of all of it=300; Metal=Cr; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', zero='Mr of all of it')),
- ('Formula of a Complex', 'or its mass=0.4485; and its moles=2.50e-3; Metal=Co; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', {'Mr': '179', 'Formula': 'Co(NH3)5Cl'}, {}),       # 179.4
- ('Formula of a Complex', 'Mr of all of it=249.9; Metal=Co; Ligand 1=H2NCH2CH2NH2; Ligand 2=Cl^-; Coordination=6; Bonds from ligand 1=2', {'Formula': 'Co(H2NCH2CH2NH2)2Cl2'}, {}),
- ('Formula of a Complex', 'Mr of all of it=263.6; Metal=Cu; Ligand 1=NH3; Ligand 2=H2O; Rest=SO4; Coordination=6', {'Formula': 'Cu(NH3)4(H2O)2SO4'}, {}),
- ('Formula of a Complex', 'Mr of all of it=170.7; Metal=Ni; Ligand 1=CO', {'Formula': 'Ni(CO)4'}, dict(work=['up to 12 bonds'], bad='Mr of all of it=50; Metal=Ni; Ligand 1=CO')),
- ('Formula of a Complex', 'Mr of all of it=168; Metal=Cu; Ligand 1=H2O; Ligand 2=NH3; Coordination=6', {'Formula': 'Cu(H2O)2(NH3)4', 'Formula 2': 'Cu(H2O)3(NH3)3'}, dict(work=['2 formulas fit'], bad='Mr of all of it=168; Metal=63.5; Ligand 1=H2O; Ligand 2=NH3; Coordination=6')),       # 167.5 and 168.5
- ('Titration', 'Conc. in burette=0.100; Titre=22.50; Burette in=1; Sample in=1; Volume of sample=25.0; Made up to=250; Mr of the substance=C9H8O4; Tablets=8', {'Mass of the substance': '4.05 g', 'Mass in one tablet': '506 mg'}, dict(zero='Tablets')),       # 0.0225 mol x 180
- ('Titration', 'Conc. in burette=0.0200; Titre=18.40; Burette in=1; Sample in=5; Mr of the substance=Fe; Tablets=2; Mass in one tablet=? g', {'Mass in one tablet': '0.0513 g'}, {}),       # 5x3.68e-4x55.8/2
- ('Titration', 'Conc. in burette=0.100; Burette in=1; Sample in=2; Mr of the substance=100.1; Tablets=1; Mass in one tablet=500', {'Titre': '25.0 cm3'}, {}),       # 4.995e-3 mol /2/0.1
- ('ln k Graph: Gradient', 'The graph is=Use two; 1/T at point 1=3.10e-3; ln k at point 1=-4.20; 1/T at point 2=3.30e-3; ln k at point 2=-6.40', {'Gradient': '-11000 K'}, dict(bad='The graph is=Use two; 1/T at point 1=3.10e-3; ln k at point 1=-4.20; 1/T at point 2=3.10e-3; ln k at point 2=-6.40')),
- ('Reacting Mass, Yield', 'Mass of reactant=4.86; Mr of reactant=Mg; Reactant in=2; Product in=1', {'Moles of reactant': '0.200 mol', 'Moles of product': '0.100 mol'}, dict(zero='Mass of reactant')),
- ('Reacting Mass, Yield', 'Mass of reactant=10.6; Mr of reactant=Na2CO3; Reactant in=1; Product in=2; Mr of product=NaCl', {'Moles of product': '0.200 mol', 'Mass of product': '11.7 g'}, {}),
- ('Kp', 'Pressures=atm; The table=partial', {'Kp': '1.47 atm-1/2'}, dict(table=[['1', '', '12.0'], ['1/2', '', '26.0'], ['1', '', '90.0']], work=['as typed'])),
- ('Kc', 'Volume=5.00', {'Kc': '1.31 dm3 mol-1'}, dict(table=[['1/2', '2.00', ''], ['3/2', '3.00', ''], ['1', '0', '0.800']])),
- ('Kc', 'The table is in=mol dm', {'Kc': '1.12 dm3/2 mol-1/2'}, dict(table=[['1', '', '0.400'], ['1/2', '', '0.0500'], ['1', '', '0.100']])),       # 0.1/(0.4 x 0.2236)
- ('Gibbs from a Table', 'or DH=91.6; Temperature=298', {'DG': '27.5 kJ mol-1'}, dict(table=[[R, '1', '', '130.7'], [P, '1', '', '345.8']])),
- ('Relative Atomic Mass', 'Abundances=Percent; Relative atomic mass=55.91', {'Abundance': '2.12 %'}, dict(table=[['54', '5.85'], ['56', '91.75'], ['57', ''], ['58', '0.28']])),
- ('Rate from a Graph', 'Time at point 1=1.50 min; Value at point 1=0.640; Time at point 2=9.50 min; Value at point 2=0.160; Rate=? min-1', {'Gradient of tangent': '-0.0600 mol dm-3 min-1', 'Rate': '0.0600 mol dm-3 min-1'}, {}),
-]]
+]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',
  'colorimeter': 'Conc. from', 'mean titre': 'Mean Titre', 'relative atomic mass': 'Relative Atomic', 'limiting reagent': 'Limiting', 'percentage by mass': 'Mr from', 'equilibrium constant': 'Kc', 'rate constant': 'Rate Equation', 'minimum temperature': 'Gibbs', 'ph': 'pH',

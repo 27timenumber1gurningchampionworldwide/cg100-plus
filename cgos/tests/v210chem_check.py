@@ -65,7 +65,7 @@ case(E, g, 'Precise Mr=' + PA(4, 8, 0, 2, 1.0078), {'Molecular formula': 'C4H8O2
 case(E, g, 'Precise Mr=' + PA(3, 8, 0, 1), {'Molecular formula': 'C3H8O'}, work=['=%s' % PA(3, 8, 0, 1)])
 case(E, g, 'Precise Mr=' + PA(3, 7, 1, 2, 1.00794), {'Molecular formula': 'C3H7NO2'})
 case(E, g, 'Precise Mr=' + PA(7, 6, 0, 2) + '; Precise Ar of N=', {'Molecular formula': 'C7H6O2'})
-case(O, 'Atom Economy', 'Mr of desired=CaO; Product in=1; Mr of other product 1=CO2; 1 in=1', {'Atom economy': sf(100 * M(Ca=1, O=1) / M(Ca=1, C=1, O=3), 3, '%')}, work=['sum of Mr of all products'], miss='Mr of desired=CaO; Product in=1; Mr of other product 1=CO2')
+case(O, 'Atom Economy', 'Mr of desired=CaO; Product in=1; Mr of other product 1=CO2; 1 in=1', {'Atom economy': sf(100 * M(Ca=1, O=1) / M(Ca=1, C=1, O=3), 3, '%')}, work=['sum of Mr of products'], miss='Mr of desired=CaO; Product in=1; Mr of other product 1=CO2')
 case(E, 'Atom Economy', 'Mr of desired=Fe; Product in=2; Mr of other product 1=CO2; 1 in=3', {'Atom economy': sf(100 * 111.6 / (111.6 + 132), 3, '%')}, zero='Product in')
 case(E, 'Atom Economy', 'Mr of desired=C2H5Br; Product in=1', {'Atom economy': '100 %'}, work=['No other product'], bad='Mr of desired=-5; Product in=1')
 case(O, 'Atom Economy', 'Mr of desired=TiCl4; Product in=1; Mr of other product 1=CO; 1 in=2', {'Atom economy': sf(100 * (47.9 + 142) / (47.9 + 142 + 56), 3, '%')})
@@ -155,7 +155,7 @@ m, c = fit([(1 / a, b) for a, b in ((300, -8.10), (320, -6.35), (340, -4.80))])
 case(B, 'ln k Graph: Data', 'Second=ln k', {'Gradient': sf(m, 3, 'K')}, table=[['300', '-8.10'], ['320', '-6.35'], ['340', '-4.80']])
 g = 'Time at point 1=0; Value at point 1=0; Time at point 2=40; Value at point 2=26'
 case(E, 'Rate from a Graph', 'What is=a vol; ' + g, {'Rate': sf(.65, 2, 'cm3 s-1')}, miss='What is=a vol; Time at point 1=0', unit='What is=a vol; Time at point 1=0 min; Value at point 1=0; Time at point 2=0.666667 min; Value at point 2=26')
-case(O, 'Rate from a Graph', 'Time at point 1=0; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20', {'Gradient of tangent': '-0.015', 'Rate': sf(.6 / 40, 2, 'mol dm-3 s-1')}, bad='Time at point 1=40; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20')
+case(O, 'Rate from a Graph', 'Time at point 1=0; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20', {'Gradient of tangent': sf(-.6 / 40, 2, 'mol dm-3 s-1'), 'Rate': sf(.6 / 40, 2, 'mol dm-3 s-1')}, bad='Time at point 1=40; Value at point 1=0.80; Time at point 2=40; Value at point 2=0.20')
 case(O, 'Rate from a Graph', 'What is=a mass; Time at point 1=0 min; Value at point 1=126.40; Time at point 2=2 min; Value at point 2=125.20; Rate= min-1'.replace('; Rate= min-1', ''), {'Rate': sf(1.2 / 120, 2, 'g s-1')})
 case(B, 'Rate from a Graph', 'What is=something; Time at point 1=10; Value at point 1=5.0; Time at point 2=30; Value at point 2=9.0', {'Rate': sf(.2, 2, 's-1')}, work=["the value's, per second"])
 
@@ -372,6 +372,76 @@ case(B, 'Protons and Electrons', 'or symbol=PbI2', {'Protons': str(82 + 2 * 53)}
 g = 'Ionisation Energies'
 ie(B, 'B', 3, 801, 2427, 3660, 25026, bad=[['801'], [''], ['3660'], ['25026']], miss=[[''], ['2427'], ['3660'], ['25026']])
 case(B, '% Uncertainty', 'Value measured=18.20; Accepted=18.72', {'Percentage error': sf(100 * (18.72 - 18.20) / 18.72, 4, '%')}, work=['{difference}/{accepted value}', '{18.72-18.2}/{18.72}'])
+
+#--- What two papers sat with the tools had no tool or no row for ------------------------------------------------------
+# a fuel: the energy per gram is -DcH/Mr, per dm3 that times the density
+g, etoh, a = 'Energy from a Fuel', M(C=2, H=6, O=1), 'Mr of the fuel=C2H5OH; Enthalpy of combustion=-1367'
+case(B, g, a + '; Density=0.789', {'Energy per gram': sf(1367 / etoh, 4, 'kJ g-1'), 'Energy per dm3': sf(1367 / etoh * 789, 3, 'kJ dm-3')}, miss='Mr of the fuel=C2H5OH',
+     bad='Mr of the fuel=C2H5OH; Enthalpy of combustion=1367; Density=0.789', unit=a + '; Density=789 kg m-3', zero='Density')
+case(B, g, a + '; Density=0.789; Energy per dm3=? MJ dm-3', {'Energy per dm3': sf(1367 / etoh * .789, 3, 'MJ dm-3')})
+n = 25.0 / M(C=8, H=18)
+case(B, g, 'Mass of fuel=25.0; Mr of the fuel=C8H18; Enthalpy of combustion=-5470', {'Moles of fuel': sf(n, 3, 'mol'), 'Energy released': sf(n * 5470, 3, 'kJ'), 'Energy per gram': sf(n * 5470 / 25, 3, 'kJ g-1')}, zero='Mass of fuel')
+case(B, g, 'Mass of fuel=0.750; Mr of the fuel=C3H7OH; Energy released=25.2', {'Enthalpy of combustion': sf(-25.2 / (.750 / M(C=3, H=8, O=1)), 3, 'kJ mol-1'), 'Energy per gram': sf(25.2 / .750, 3, 'kJ g-1')}, work=['=-2016'])
+n = 5000 / 726
+case(B, g, 'Energy released=5.00 MJ; Mr of the fuel=CH3OH; Density=0.792; Enthalpy of combustion=-726', {'Mass of fuel': sf(n * M(C=1, H=4, O=1), 3, 'g'), 'Volume of fuel': sf(n * M(C=1, H=4, O=1) / .792, 3, 'cm3'), 'Moles of fuel': sf(n, 3, 'mol')})
+case(B, g, 'Energy per gram=55.6; Enthalpy of combustion=-890', {'Mr of the fuel': sf(890 / 55.6, 3)})
+case(B, g, 'Energy per dm3=27.6 MJ dm-3; Energy per gram=29.7', {'Density of fuel': sf(27600 / 29.7 / 1000, 3, 'g cm-3')})
+case(B, g, 'Moles of fuel=1.00; Volume of fuel=24.0 dm3; Enthalpy of combustion=-890', {'Energy released': sf(890, 3, 'kJ'), 'Energy per dm3': sf(890 / 24, 3, 'kJ dm-3')})       # a gas
+case(B, g, 'Volume of fuel=1.50 dm3; Energy per dm3=33.7 MJ dm-3', {'Energy released': sf(1.50 * 33700, 3, 'kJ')})
+# a polymer: n of each monomer, a molecule lost at each of the x n-1 links
+def chain(n, monomers, lost=18.0): return n * sum(monomers) - (len(monomers) * n - 1) * lost
+def longest(P, monomers, lost=18.0): return max(n for n in range(1, 9999) if chain(n, monomers, lost) <= P + 1e-6)
+g, gly = 'Mr of a Polymer', M(N=1, H=5, C=2, O=2)
+hd, ad = M(N=2, H=16, C=6), M(C=6, H=10, O=4)
+case(B, g, 'It is made by=addition; Mr of the monomer=C2H4; Repeat units=500', {'Mr of the polymer': '%.0f' % (500 * M(C=2, H=4))}, miss='It is made by=addition; Mr of the monomer=C2H4', zero='Repeat units', bad='Mr of the monomer=C2H4; Repeat units=500; Mr of the polymer=14000')
+case(B, g, 'It is made by=addition; Mr of the monomer=C3H6; Mr of the polymer=1.20e5', {'Repeat units n': '%.0f' % (1.2e5 / M(C=3, H=6))}, work=['=2857.1'], bad='It is made by=addition; Mr of the monomer=C3H6; Mr of the polymer=30')
+case(B, g, 'It is made by=addition; Repeat units=1000; Mr of the polymer=62500', {'Mr of the monomer': '62.5'})
+c = 'It is made by=condensation; '
+case(B, g, c + 'Mr of the monomer=NH2CH2COOH; Repeat units=50', {'Mr of the polymer': '%.0f' % chain(50, [gly]), 'Molecules lost': '49'}, work=['n-1=49', '50x75-49x18=2868'], zero='Repeat units')
+case(B, g, c + 'Mr of the monomer=75.0; Mr of the polymer=5718', {'Repeat units n': '%d' % longest(5718, [75]), 'Molecules lost': '99'}, work=['={5700}/{57}=100'], bad=c + 'Mr of the monomer=17; Mr of the polymer=5718')
+case(B, g, c + 'Repeat units=80; Mr of the polymer=9058', {'Mr of the monomer': '%.1f' % ((9058 + 79 * 18) / 80)})
+case(B, g, c + 'Mr of the monomer=NH2CH2COOH; Mr of the polymer=1000', {'Repeat units n': '17'}, work=['n is 17.23'])        # 982/57
+c = 'It is made by=condensation of 2; '
+case(B, g, c + 'Mr of the monomer=H2N(CH2)6NH2; Mr of 2nd=HOOC(CH2)4COOH; Repeat units=100', {'Mr of the polymer': '%.0f' % chain(100, [hd, ad]), 'Molecules lost': '199'}, work=['2n-1=199'], miss=c + 'Mr of the monomer=116; Repeat units=100')
+case(B, g, c + 'Mr of the monomer=116; Mr of 2nd=146; Mr of the polymer=45218', {'Repeat units n': '%d' % longest(45218, [116, 146]), 'Molecules lost': '399'}, work=['=226'])
+case(B, g, c + 'Mr of the monomer=116; Mr of 2nd=183; Mr of molecule lost=HCl; Repeat units=20', {'Mr of the polymer': '%.1f' % chain(20, [116, 183], M(H=1, Cl=1)), 'Molecules lost': '39'})
+case(B, g, c + 'Mr of the monomer=116; Repeat units=30; Mr of the polymer=6798', {'Mr of 2nd monomer': '%.1f' % ((6798 + 59 * 18) / 30 - 116)}, bad=c + 'Mr of the monomer=1160; Repeat units=30; Mr of the polymer=6798')
+# a complex: every a and b tried, the nearest first; the Mr to half of its last figure, 0.3 for the Ar
+Ar.update(Cr=52.0, Co=58.9, Ni=58.7)
+def fits(Mr, metal, one, two=(None, 0), bonds=None, each=(1, 1), rest=('', 0), half=.05):
+    f = []
+    for a in range(1, 13):
+        for b in range(1, 13) if two[0] else [0]:
+            k, m = a * each[0] + b * each[1], Ar[metal] + a * one[1] + b * two[1] + rest[1]
+            if (k == bonds if bonds else k <= 12) and abs(m - Mr) <= half + .3: f.append((abs(m - Mr), metal + ''.join(q + (str(c) if c > 1 else '') for q, c in ((one[0], a), (two[0], b)) if c) + rest[0]))
+    return {('Formula %d' % i if i > 1 else 'Formula'): t for i, (_, t) in enumerate(sorted(f), 1)}
+nh3, h2o, cl, g, a = ('(NH3)', M(N=1, H=3)), ('(H2O)', 18), ('Cl', Ar['Cl']), 'Formula of a Complex', 'Mr of all of it='
+case(B, g, a + '191; Metal=Cr; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', fits(191, 'Cr', nh3, cl, 6, half=.5), work=['=191'], miss=a + '191; Metal=Cr', bad=a + '300; Metal=Cr; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', zero='Mr of all of it')
+case(B, g, 'or its mass=0.4485; and its moles=2.50e-3; Metal=Co; Ligand 1=NH3; Ligand 2=Cl; Coordination=6', {'Mr': sf(.4485 / 2.5e-3, 3), **fits(.4485 / 2.5e-3, 'Co', nh3, cl, 6, half=1)})
+case(B, g, a + '249.9; Metal=Co; Ligand 1=H2NCH2CH2NH2; Ligand 2=Cl^-; Coordination=6; Bonds from ligand 1=2', fits(249.9, 'Co', ('(H2NCH2CH2NH2)', M(C=2, H=8, N=2)), cl, 6, (2, 1)))
+case(B, g, a + '263.6; Metal=Cu; Ligand 1=NH3; Ligand 2=H2O; Rest=SO4; Coordination=6', fits(263.6, 'Cu', nh3, h2o, 6, rest=('SO4', M(S=1, O=4))))
+case(B, g, a + '170.7; Metal=Ni; Ligand 1=CO', fits(170.7, 'Ni', ('(CO)', 28)), work=['up to 12 bonds'], bad=a + '50; Metal=Ni; Ligand 1=CO')
+case(B, g, a + '168.4; Metal=Cu; Ligand 1=H2O; Ligand 2=NH3; Coordination=6', fits(168.4, 'Cu', h2o, nh3, 6), work=['3x18'], bad=a + '168; Metal=63.5; Ligand 1=H2O; Ligand 2=NH3; Coordination=6')
+case(B, g, a + '168; Metal=Cu; Ligand 1=H2O; Ligand 2=NH3; Coordination=6', fits(167.999, 'Cu', h2o, nh3, 6, half=.5), work=['2 formulas fit'])       # 167.5 and 168.5
+# tablets
+n = .100 * .02250 * 250 / 25.0
+case(B, 'Titration', 'Conc. in burette=0.100; Titre=22.50; Burette in=1; Sample in=1; Volume of sample=25.0; Made up to=250; Mr of the substance=C9H8O4; Tablets=8', {'Mass of the substance': sf(n * M(C=9, H=8, O=4), 3, 'g'), 'Mass in one tablet': sf(n * M(C=9, H=8, O=4) / 8 * 1000, 3, 'mg')}, zero='Tablets')
+case(B, 'Titration', 'Conc. in burette=0.0200; Titre=18.40; Burette in=1; Sample in=5; Mr of the substance=Fe; Tablets=2; Mass in one tablet=? g', {'Mass in one tablet': sf(.0200 * .01840 * 5 * Ar['Fe'] / 2, 3, 'g')})
+case(B, 'Titration', 'Conc. in burette=0.100; Burette in=1; Sample in=2; Mr of the substance=100.1; Tablets=1; Mass in one tablet=500', {'Titre': sf(.500 / 100.1 / 2 / .100 * 1000, 3, 'cm3')})
+a = 'The graph is=Use two; 1/T at point 1=3.10e-3; ln k at point 1=-4.20; 1/T at point 2=%s; ln k at point 2=-6.40'
+case(B, 'ln k Graph: Gradient', a % '3.30e-3', {'Gradient': sf((-6.40 + 4.20) / (3.30e-3 - 3.10e-3), 3, 'K')}, bad=a % '3.10e-3')
+a = 'Reacting Mass, Yield'
+case(B, a, 'Mass of reactant=4.86; Mr of reactant=Mg; Reactant in=2; Product in=1', {'Moles of reactant': sf(4.86 / Ar['Mg'], 3, 'mol'), 'Moles of product': sf(4.86 / Ar['Mg'] / 2, 3, 'mol')}, zero='Mass of reactant')
+n = 10.6 / M(Na=2, C=1, O=3)
+case(B, a, 'Mass of reactant=10.6; Mr of reactant=Na2CO3; Reactant in=1; Product in=2; Mr of product=NaCl', {'Moles of product': sf(2 * n, 3, 'mol'), 'Mass of product': sf(2 * n * M(Na=1, Cl=1), 3, 'g')})
+for b, g in (E, 'Calorimetry Q=mcDT'), (O, 'Calorimetry q=mcDT'): case(b, g, 'Mass heated=50.0; Change=6.70; or volume of sol=25.0; and its conc=1.00', {'Heat gained': sf(50 * SHC * 6.70 / 1000, 3, 'kJ'), 'Enthalpy change': sf(-50 * SHC * 6.70 / 1000 / .0250, 3, 'kJ mol-1')}, work=['Neutralisation: choose water formed'], zero='and its conc')
+# a fraction in the equation, the unit to the power 1/2; one value for the reaction; a sum's decimals; a gradient's unit
+case(B, 'Kp', 'Pressures=atm; The table=partial', {'Kp': sf(90 / (12 * sqrt(26)), 3, 'atm-1/2')}, table=[['1', '', '12.0'], ['1/2', '', '26.0'], ['1', '', '90.0']], work=['as typed'])
+case(B, 'Kc', 'Volume=5.00', {'Kc': sf(.8 / 5 / (sqrt((2 - .4) / 5) * ((3 - 1.2) / 5) ** 1.5), 3, 'dm3 mol-1')}, table=[['1/2', '2.00', ''], ['3/2', '3.00', ''], ['1', '0', '0.800']])
+case(B, 'Kc', 'The table is in=mol dm', {'Kc': sf(.1 / (.4 * sqrt(.05)), 3, 'dm3/2 mol-1/2')}, table=[['1', '', '0.400'], ['1/2', '', '0.0500'], ['1', '', '0.100']])
+case(B, 'Gibbs from a Table', 'or DH=91.6; Temperature=298', {'DG': '%.1f kJ mol-1' % (91.6 - 298 * (345.8 - 130.7) / 1000)}, table=[[R, '1', '', '130.7'], [P, '1', '', '345.8']])
+case(B, 'Relative Atomic Mass', 'Abundances=Percent; Relative atomic mass=55.91', {'Abundance': '%.2f %%' % (100 - 5.85 - 91.75 - .28)}, table=[['54', '5.85'], ['56', '91.75'], ['57', ''], ['58', '0.28']])
+case(B, 'Rate from a Graph', 'What is=something; Time at point 1=1.50 min; Value at point 1=0.640; Time at point 2=9.50 min; Value at point 2=0.160; Rate=? min-1', {'Gradient of tangent': sf((.160 - .640) / 8, 3, 'min-1'), 'Rate': sf(.480 / 8, 3, 'min-1')})
 
 def key(c): return c[0], c[1], str(c[3].get('table')), str(c[3]['board'])
 if __name__ == '__main__':

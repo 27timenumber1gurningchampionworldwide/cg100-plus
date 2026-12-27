@@ -320,7 +320,7 @@ tt('0,22.0;1,22.0;2,22.0;3,22.0;4,;5,40.0;6,39.0;7,38.0;8,37.0', '4', tw([(0, 22
 # ==== Kinetics ===============================================================================================
 note('Rate from a Graph: the size of the gradient, in the unit of what is plotted')
 RG = 'What is plotted=%s; Time at point 1=%s; Value at point 1=%s; Time at point 2=%s; Value at point 2=%s'
-c('EO', 'Rate from a Graph', RG % ('a conc', '10.0', '0.800', '50.0', '0.600'), lambda b: {'Rate': (.2 / 40, 3, 'mol dm-3 s-1'), 'Gradient of tangent': (-.2 / 40, 3)}, bad=RG % ('a conc', '10.0', '0.800', '10.0', '0.600'), miss='Time at point 1=10.0; Value at point 1=0.800')
+c('EO', 'Rate from a Graph', RG % ('a conc', '10.0', '0.800', '50.0', '0.600'), lambda b: {'Rate': (.2 / 40, 3, 'mol dm-3 s-1'), 'Gradient of tangent': (-.2 / 40, 3, 'mol dm-3 s-1')}, bad=RG % ('a conc', '10.0', '0.800', '10.0', '0.600'), miss='Time at point 1=10.0; Value at point 1=0.800')
 c('EO', 'Rate from a Graph', RG % ('a volume', '0', '0', '80.0', '56.0'), lambda b: {'Rate': (.7, 3, 'cm3 s-1')})
 c('EO', 'Rate from a Graph', RG % ('a mass', '0', '152.40', '120', '151.20'), lambda b: {'Rate': (.01, 3, 'g s-1')})
 c('EO', 'Rate from a Graph', RG % ('something', '20.0', '1.50', '60.0', '0.300'), lambda b: {'Rate': (.03, 3, 's-1')})
@@ -372,7 +372,7 @@ note('ln k against 1/T: the gradient is -Ea/R, the intercept ln A')
 c('EO', 'ln k Graph: Gradient', 'Gradient (- sign)=-6542; Intercept=22.50', lambda b: {'Activation energy Ea': (6542 * b.R / 1000, 4, kJ), AN: (exp(22.5), 4, 's-1')}, bad='Gradient (- sign)=6542', miss='Intercept=')
 TWO = 'The graph is=Use; 1/T at point 1=%s; ln k at point 1=%s; 1/T at point 2=%s; ln k at point 2=%s'
 c('EO', 'ln k Graph: Gradient', TWO % ('3.000e-3', '-2.500', '3.400e-3', '-6.100'), lambda b: {'Activation energy Ea': (9000 * b.R / 1000, 4, kJ), 'Intercept (ln A)': (-2.5 + 27, 4)}, bad=TWO % ('3.000e-3', '-2.500', '3.000e-3', '-6.100'))
-c('EO', 'ln k Graph: Gradient', 'Activation energy Ea=120.0', lambda b: {'Gradient (- sign)': (-120000 / b.R, 4)})
+c('EO', 'ln k Graph: Gradient', 'Activation energy Ea=120.0', lambda b: {'Gradient (- sign)': (-120000 / b.R, 4, 'K')})
 c('EO', 'ln k Graph: Gradient', 'Gradient (- sign)=-1.080e4', lambda b: {'Activation energy Ea': (10800 * b.R / 1000, 4, kJ)})
 c('EO', 'ln k Graph: Gradient', TWO % ('2.80e-3', '-3.10', '3.20e-3', '-5.90'), lambda b: {'Activation energy Ea': (7000 * b.R / 1000, 3, kJ), 'Intercept (ln A)': (-3.1 + 19.6, 3)}, bad=TWO % ('2.80e-3', '-5.90', '3.20e-3', '-3.10'))
 def lnk(rows, vals, y, cel=0, **more):
