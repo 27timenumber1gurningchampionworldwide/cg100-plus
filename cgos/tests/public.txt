@@ -20,7 +20,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 235 0 10
+crithomefixtest 234 0 9
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 3
@@ -51,9 +51,8 @@ gcsecardtest 121 0 23
 gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
-gint1test 39 51 0 image private
-groupstest 100 0 16
-groupstest 97 0 16
+gint1test 48 51 0 image private
+groupstest 101 0 17
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -66,11 +65,8 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 18 0 3
-latetest 2664 0 352
-lettertest 3264 542 233 image
-latecalltest 27 0 4
-latetest 2608 0 325
+latecalltest 28 0 4
+latetest 2810 0 342
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -197,7 +193,7 @@ v110merge2test 48 8 22 image
 v110mergetest 35 1 4 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1846 73 178 image
+v110polishtest 1848 71 186 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
@@ -235,7 +231,7 @@ v200crashtest 71 0 698
 v200cstest 1933 0 4
 v200dimtest 1496 24 71 image
 v200disctest 1550 0 15
-v200edgestest 669 86 224 image
+v200edgestest 681 83 220 image
 v200eqfastemutest 0 1 0 image
 v200eqfasttest 190 120 10 image
 v200fmoptstest 156 0 13
@@ -262,9 +258,9 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 82 0 18
-v200selftest 423 0 12
+v200selftest 459 0 13
 v200selftestemu 0 1 0 image
-v200smoothtest 346 8 10 image
+v200smoothtest 366 8 16 image
 v200snaptest 26 26 7 image emulator
 v200stoptest 230 17 11 image emulator
 v200subjsearchtest 287 0 14
@@ -286,26 +282,24 @@ v210checktest 110 0 3
 v210detest 137 0 25
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
-v210doctest 87 0 7
 v210findtest 835 0 17
 v210formstest 7436 0 163
+v210landtest 22 0 201
 v210matrixtest 90 0 5
-v210practest 1923 0 52
 v210notesemutest 0 0 0 image
-v210notestest 118 0 7
+v210notestest 157 0 9
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
+v210practest 1923 0 52
 v210showemu 0 1 0 image
 v210showtest 523 7 31 image
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
+v210usbscreensemutest 0 77 0 image
+v210usbscreenstest 49 5 1 image
 v210whytest 979 47 7
 v210workingtest 47 0 1
 v210worksweep 675 0 13
-v210notestest 118 0 6
-v210notestest 157 0 8
-v210usbscreensemutest 0 77 0 image
-v210usbscreenstest 49 5 1 image
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

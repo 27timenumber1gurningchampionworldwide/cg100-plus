@@ -1,7 +1,7 @@
 # v210land: 2.1 on main
 
 Everything finished for 2.1 is together on one branch, on top of the newest `main`: the nine branches of [v210merge](REPORT-v210merge.md), [v210practise](REPORT-v210practise.md),
-and what `main` got meanwhile (the CAS app's last passes, the subject notes, USB Flash in CG100+'s own pages). **Nothing here has run on a real calculator**: simulator and emulator only.
+and what `main` got meanwhile (the CAS app's last passes, USB Flash in CG100+'s own pages, the notes' search). **Nothing here has run on a real calculator**: simulator and emulator only.
 
 ## A better path
 
@@ -9,14 +9,14 @@ and what `main` got meanwhile (the CAS app's last passes, the subject notes, USB
 
 | bytes | |
 |---|---|
-| the core and every part (no giac, languages or subject notes) | 4,964,420 |
-| what is ticked by itself | 4,814,136 |
-| the core and A-level Maths alone | 3,091,460 |
+| the core and every part (no giac, languages or subject notes) | 4,965,152 |
+| what is ticked by itself | 4,814,880 |
+| the core and A-level Maths alone | 3,092,204 |
 
 So the installer ticks only what fits, and CAS and Documents not at all. **[PARTS-FORMAT.md](../PARTS-FORMAT.md) says so; the installer itself still has to do it.** Leaving out GCSE
 (229 KB) or Further Maths (472 KB) is enough, so the subjects the owner takes are the natural choice.
 
-**The core has 11,792 bytes left** of its 2,097,152. The next bigger thing should be a part from the beginning. If the core itself needs room, "what fits the line" in Calculate's TOOLS
+**The core has 11,080 bytes left** of its 2,097,152. The next bigger thing should be a part from the beginning. If the core itself needs room, "what fits the line" in Calculate's TOOLS
 (`fits.c`, 10 KB) is next to move out. It is still in the core so that the first TOOLS doesn't have to wait for a part.
 
 ## 1. v210merge and main
@@ -80,11 +80,13 @@ A form's TOOLS now ends with **Show Me, Practise, Topic Notes**, in this order. 
   - `v103perftest`: holding DEL cost 18 ms a step, not 11. **Not slower:** the test held RIGHT for 2.5 seconds first, and one more repeat fitted in, so DEL began elsewhere in the line. Started from the line's
     end, `main` and this build both take 11.1 ms. The test does that now; its limit is the same.
 - `v200teartest` stopped once with "EOF" in the emulator and passed when it ran again.
+- As GitHub runs them, without the OS image: 143,778 checks pass, none is worse. `public.txt` had some suites twice after the merges, with old counts; each is there once now. Its count for
+  `crithomefixtest` was one too many on `main` already (235; the suite has 234 checks).
 - Baselines only went up. `CGOS.g3a`, the giac build, the codemap test and hwbig build with no errors. The last full run is on the commit after this report; its result is in the job's last message.
 
 | bytes | main | this |
 |---|---|---|
-| CGOS.g3a | 2,045,664 | 2,085,304 |
+| CGOS.g3a (limit 2,097,152) | 2,045,664 | 2,086,072 |
 
 ## Not done, to know
 
