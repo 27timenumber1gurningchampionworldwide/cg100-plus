@@ -1037,7 +1037,7 @@ static bool isotopes(void)
     if(!nb) {
         if(!isnan(A)) return sci_fail("Nothing to find", "Clear the relative atomic mass ([DEL])");
         if(sa <= 0) return sci_fail("Check the table:", "The abundances must be more than 0");
-        if(strlen(t) < 34) sci_line("Ar=" SFRAC("sum of mass" S_X "abundance", "total abundance") "=" SFRAC("%s", "%s"), t, sci_n(sa, -7));
+        if(strlen(t) < 28) sci_line("Ar=" SFRAC("sum of mass" S_X "abundance", "total abundance") "=" SFRAC("%s", "%s"), t, sci_n(sa, -7));
         else {                                  /* (a fraction doesn't break: four isotopes ran off the screen) */
             sci_line("Ar=" SFRAC("sum of mass" S_X "abundance", "total abundance"));
             sci_line("  =(%s)" "/%s", t, sci_n(sa, -7));
