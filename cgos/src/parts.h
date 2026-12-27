@@ -24,6 +24,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void));
 char const *part_why(int why);                          /* the message's second line */
 /* A damaged one: "A-level Maths is damaged", and what to do */
 #define PART_REPAIR "Repair it with Casio Unlocked"
+#define PART_AGAIN "Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked"
 extern bool part_told;                                  /* it was said, and no key waited for since: what follows from it is not shown (parts.c) */
 /* For what is only an extra to something else (an exact form beside a decimal): opened if it can be, and nothing said if not */
 bool part_quiet_(late_t const *p, char const *name);
