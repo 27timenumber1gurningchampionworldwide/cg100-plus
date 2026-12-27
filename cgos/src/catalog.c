@@ -4287,7 +4287,7 @@ static void search_log(char const *q, int n)
 /* V210NOTES: the topics of the subjects' notes (notes.h): under the forms, the tools and maths' rows, but those that have not every word (WHY DOES
    A TREE: coupled equations, for "why"), above the lines of the pages. subj: a bit for each subject. Every word has to be in a topic; when no
    topic has them all, most of them */
-static int row_has(int it, char const (*w)[32], int8_t const *stem, int k)
+static int row_has(int it, char const (*w)[32], int8_t const *stem, int k, bool titled)
 {
     char const *keys, *l = row_named(it, &keys);
     int has = 0, all = 0;
@@ -4298,6 +4298,9 @@ static int row_has(int it, char const (*w)[32], int8_t const *stem, int k)
         all++;
         has += begins(l, w[j], n) || begins(keys, w[j], n);
     }
+    if(titled && has < all) return 0;
+    /* (a topic called STACKS, for "stack", behind two of a subject's tools that only have the word among their key words, not behind all) */
+    if(titled && it >= SCI0 && it < HROW0) for(int j = 0; j < k; j++) if(!begins(l, w[j], stem[j] > 3 ? stem[j] : (int)strlen(w[j]))) return 1;
     return has == all || has > notes_had ? 2 : has && 2 * has >= all && !(it >= SCI0 && it < HROW0);      /* 1: maths has something for half of them */
 }
 static int ntopics;                         /* how many of notes[] they are: the first */
@@ -4338,8 +4341,9 @@ static int topic_rows(char const *q, char const (*w)[32], int8_t const *stem, in
         }
     }
     int at = scope ? n : 0, rows = 0;
+    bool const titled = ntopics && notes[0].id >= 0 && in_name(notes_title(notes[0].src - NS_TOPIC, notes[0].id, false), q);
     if(said >= 0) at = 0;
-    else if(!scope) for(int r, some = 0; at < n && (r = row_has(found[at], w, stem, k)) && (r > 1 || some++ < 5); ) at++;
+    else if(!scope) for(int r, some = 0; at < n && (r = row_has(found[at], w, stem, k, titled)) && (r > 1 || some++ < (titled ? 2 : 5)); ) at++;
     for(int i = 0; i < ntopics; i++) rows += 1 + (notes[i].len != 0);
     memmove(found + at + rows, found + at, (size_t)(n - at) * sizeof *found);
     for(int i = 0; i < ntopics; i++) { found[at++] = (uint16_t)(NOTE0 + i); if(notes[i].len) found[at++] = NOTE_LINE; }
@@ -4767,7 +4771,7 @@ bool catalog_open_link(char const *link)
         if(!strcmp(sci_name(i, &(char const *){ 0 }), w)) return sci_pick(sci_item(i));
     }
     popup_tip = true;
-    popup_message3("Can't open this", "Its part of CG100+ isn't", "installed", os_clear);
+    popup_message("Can't open this", "It isn't installed", os_clear);
     return false;
 }
 

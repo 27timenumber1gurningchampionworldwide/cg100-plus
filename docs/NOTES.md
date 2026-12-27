@@ -232,6 +232,34 @@ What stands before the first step line is always there. LEFT and RIGHT go throug
 
 Letters are capitals, A to Z; x is only for plot. A drawing can have steps, or sliders, or sliders and a clock.
 
+## The files
+
+`cgos/tools/notes.py build DIR` packs the notes for the calculator, one file a subject, so that nobody carries a subject they don't take: CGNMATHS.CGP, CGNFURTH.CGP,
+CGNBIO.CGP, CGNCHEM.CGP, CGNPHYS.CGP, CGNCS.CGP, CGNGCSE.CGP. A subject without notes gets no file. `--notes FOLDER` takes notes from another folder too, `--sizes` says what
+each takes. What draws, lists and searches them is one part, CGNOTES.CGP, which `./build.sh cgos` makes. While the notes are being written no build makes the subjects' files
+and no installer is told of the part.
+
+**To try them** in the simulator, as on a calculator that has the files:
+
+    cgos/tools/notes.py build /tmp/notes
+    SIM_APP=os SIM_NOTES=/tmp/notes SIM_FULL=1 SIM_SUBJ=maths=edexcel,physics cgos/sim/build/sim CATALOG 1 COS 8 EXE > screen.ppm     # (S, H, M by their keys)
+
+A file has the topics' texts in blocks of 24 KB, packed, and an index: the lists, the headings, the links and every word with the sections it stands in. The index of a
+subject is read once, in a moment without keys after the search is opened; a block when a topic in it is opened. A topic takes 1.1 to 1.6 KB with its share of the index. The index of
+40 topics takes 22 to 28 KB of memory. The exact layout is in `tools/notes.py` and `src/notes.c`.
+
+## How they are found
+
+- **The subject**: "Notes" is the first row of a subject on HOME. It has the groups in the order of the board's specification, then the topics.
+- **HOME's search and the subject's**: by any word of the note. What counts, from most to least: the title, the note's `find:` line, a heading, a section's `find:` line, bold words,
+  the rest. It knows other forms of a word (oscillate, oscillations; matrix, matrices; sulphate, sulfate), forgives a slip in a long one, and leaves
+  little words and command words (why, explain, state) out unless they are all there is. `7.3` lists what the specification has under that number.
+  So put the words of the question in `find:`, above all those that the note itself doesn't use.
+- **HOME's order**: tools and types of question that have the words come first, then the topics, then what only has some of the words.
+- **From a form**: TOOLS > Topic Notes, in every form that a note links to. A link to a form is all it takes.
+- A link to a note that isn't written yet is left out when the files are made. So are `practise:` and `show:` links, and the numbers after a form's name are not filled in, until the
+  calculator has what they need. Write them now all the same.
+
 ## Keys
 
 UP and DOWN go through the page and choose a drawing or a link on the way; LEFT and RIGHT work the chosen drawing, else they turn the page. OK opens a link, starts and

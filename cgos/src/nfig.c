@@ -153,9 +153,11 @@ static int npt;
 static void pt(double x, double y) { if(npt < NPTS) { ptx[npt] = (float)x; pty[npt++] = (float)y; } }
 static void to_ink(void)                    /* the points as a line */
 {
-    if(npt < 2 || !ln_begin_own(0, 0, DWIDTH - 1, DHEIGHT - 1, st.c, st.wide, st.dash)) return;
-    ln_move(ptx[0], pty[0]);
-    for(int i = 1; i < npt; i++) ln_to(ptx[i], pty[i]);
+    /* (lines.h counts from the frame, the rest here from the panel: not the same without Full Screen) */
+    int const fx = FR_X, fy = FR_Y;
+    if(npt < 2 || !ln_begin_own(-fx, -fy, DWIDTH - 1 - fx, DHEIGHT - 1 - fy, st.c, st.wide, st.dash)) return;
+    ln_move(ptx[0] - fx, pty[0] - fy);
+    for(int i = 1; i < npt; i++) ln_to(ptx[i] - fx, pty[i] - fy);
     ln_end();
 }
 /* ... as a face: even and odd, a row at a time */

@@ -324,7 +324,7 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
     for(int i = 0; i < nl; i++) {
         int const t = (int)be16(list + LISTED * i), a = T_FIRST(topic(x, t)), ns = T_SECTS(topic(x, t));
         int best[NW] = { 0 }, has = 0, top = -1, at = a, words = 0;
-        bool named = false;                 /* a word of its title: STACK AND QUEUE are two topics */
+        int named = 0;                      /* words of its title: STACK AND QUEUE are two topics */
         if(a + ns > x->ns) continue;
         for(int j = 0; j < nu; j++) {
             uint8_t const *const y = v + j * x->ns + a;
@@ -332,7 +332,7 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
             if(!best[j] || j >= must) continue;
             has += idf[j];
             words++;
-            named |= best[j] >= 7 * worth[W_TITLE];
+            named += best[j] >= 7 * worth[W_TITLE];
         }
         if(has < all && (loose ? has * 5 < all * 3 : !named || has * 5 < all * 2)) continue;
         for(int k = 0; k < ns; k++) if(section(x, a + k)[8] & mine || !k) {
@@ -341,6 +341,11 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
             if(y > top) { top = y; at = a + k; }
         }
         if(words > notes_had) notes_had = words;
+        if(named == must) {                 /* its title has them all; STACKS before STACK FRAMES, for "stack" */
+            int w0 = 1;
+            for(char const *p = str(x, topic(x, t)); *p; p++) w0 += *p == ' ';
+            top += words >= w0 ? 320 : 256;
+        }
         put(out, &n, max, hit(s, t, at, (top + has * 40) / 64), top + has * 40, scores);
     }
     free(v);

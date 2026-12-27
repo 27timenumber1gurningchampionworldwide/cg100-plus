@@ -91,6 +91,12 @@ check('4. steps by keys', a != b != c and b == d)
 check('4. a link', 'LEFT form:SHM' in keys(STEPS, 'DOWN DOWN EXE')[1], keys(STEPS, 'DOWN DOWN EXE')[1])
 check('4. contents', keys(STEPS, 'TOOLS EXE 2')[0] == keys(STEPS, 'TOOLS EXE DOWN EXE')[0] != keys(STEPS, 'TOOLS EXE 1')[0])
 
+BOX = '```fig 60\nbox 20 10 40 30 fill:blue\ncircle 120 30 15 fill:red\narrow 160 30 220 30\n```\n'
+f = os.path.join(tempfile.mkdtemp(), 't.txt')
+open(f, 'w').write(BOX)
+a, b = [Image.open(io.BytesIO(subprocess.run([notes.SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE=f, **e), capture_output=True, timeout=60).stdout)).convert('RGB').crop((8, 28, 300, 88)) for e in ({}, {'SIM_FULL': '1'})]
+check('4. without Full Screen: outlines on their fills', a.tobytes() == b.tobytes() and len(a.getcolors(9999)) > 3)
+
 #--- 5. The calculator's files, the lists and the links, with notes of its own
 import contextlib, re, shutil
 LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
@@ -107,11 +113,14 @@ put(src, 'physics/d.md', 'ref: 3.2.1.1\ngroup: Particles\nfind: quark lepton had
 put(src, 'maths/a.md', 'ref: aqa D1, edexcel 4.1\ngroup: aqa D: Sequences and series, edexcel 4 Sequences\nfind: expansion ascending powers\n\n# Binomial Expansion\n\nMultiply the bracket out in one go.\n'
     '@ edexcel\n## Only for Edexcel\nfind: zebra\nThis is theirs.\n@ all\n## Whole numbers\nThe powers add up to n.\n\n[Its question](solve:Binomial Expansion)\n')
 put(src, 'maths/b.md', 'ref: edexcel 9.9\ngroup: Numerical\nboards: edexcel\n\n# Trapezium Extra\n\nOnly one board has this topic here.\n')
+put(src, 'computing/a.md', 'ref: 4.1.1.15\ngroup: Programming\n\n# Stack Frames\n\nA subroutine has its own.\n')
+put(src, 'computing/b.md', 'ref: 4.2.3.1\ngroup: Data structures\n\n# Stacks\n\nThe last one in is the first out.\n')
+put(src, 'computing/c.md', 'ref: 4.3.3.1\ngroup: Algorithms\n\n# Reverse Polish\n\n**A stack** holds the values.\n')
 kinds = [n for n in notes.names()['solve'] if 'inomial' in n]
 if kinds: put(src, 'maths/a.md', open(src + '/maths/a.md', encoding='utf-8').read().replace('solve:Binomial Expansion', 'solve:' + kinds[0]))
 with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
 files = sorted(os.listdir(out))
-check('5. a file a subject', files == ['CGNMATHS.CGP', 'CGNPHYS.CGP'], files)
+check('5. a file a subject', files == ['CGNCS.CGP', 'CGNMATHS.CGP', 'CGNPHYS.CGP'], files)
 raw = open(out + '/CGNPHYS.CGP', 'rb').read()
 check('5. its head', raw[:8] == b'CGPARTS\1' and raw[16:24] == b'CGNOTE_1' and int.from_bytes(raw[8:12], 'big') == len(raw))
 
@@ -170,6 +179,9 @@ check('6. nothing found', not r[2].rows and 'Search everywhere' in r[2].all, r[2
 check('6. in the subject\'s own search', r[3].names[:1] == [SHM] and r[3].rows[0][2] == 'The period', r[3].rows)
 check('6. it opens, BACK is the list', SHM in r[4].all and r[5].png == r[6].png, r[4].all)
 check('6. the word notes', r[7].names == ['all', 'all'] and 'A-level Maths: Notes' in r[7].all, r[7].all)
+#    a topic that is named so stands before one that has the word in its title too, and is in the first screen of the list
+r = Run('os', 'CATALOG ' + T('stack'), SIM_SUBJ='maths=aqa,computing')
+check('6. stack: Stacks, Stack Frames, Reverse Polish', [n.split(' ', 1)[1] for n in r.names] == ['Stacks', 'Stack Frames', 'Reverse Polish'] and 'Stacks' in r.all, (r.rows, r.all))
 #    from the form to its topic
 r = many([(P, 'CATALOG ' + T('shm') + ' OK TOOLS'), (P, 'CATALOG ' + T('shm') + ' OK TOOLS', M, 'none')])
 check('6. a form knows its topic', 'Topic Notes' in r[0].all and 'Topic Notes' not in r[1].all, (r[0].all, r[1].all))

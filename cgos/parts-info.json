@@ -159,8 +159,9 @@
    ]
   },
   "CGNOTES.CGP": {
-   "title": "Notes (being written)",
-   "about": "The drawings and tables of the subjects' notes",
+   "title": "Notes",
+   "about": "What draws and searches the subjects' notes",
+   "listed": false,
    "default": false,
    "required": false,
    "needs": []

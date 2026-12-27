@@ -120,11 +120,17 @@ def sim(text_path, title, shot, more=None):
     env.update(SIM_APP='note', SIM_NOTE=text_path, SIM_NOTETITLE=title, SIM_NOTESHOT=shot)
     env['SIM_FULL'] = '1'                   # the whole panel, as the calculator shows CG100+
     env.update(more or {})
+    env = {k: v for k, v in env.items() if v is not None}
     return subprocess.run([SIM], env=env, capture_output=True, timeout=60)
 
 
 _names = None
 
+
+def typed(b):
+    """a name in Casio's bytes as people type it"""
+    import langpack
+    return langpack.readable(b).replace('\\x7f\\x50', 'i').replace('\\xe5\\xca', '⁻¹')
 
 def names():
     global _names
@@ -134,7 +140,7 @@ def names():
         sys.path.insert(0, HERE)
         import langpack
         for l in r.stdout.split(b'\n'):        # (the calculator's own signs as people type them)
-            l = '\t'.join(langpack.readable(x) for x in l.split(b'\t'))
+            l = '\t'.join(typed(x) for x in l.split(b'\t'))
             k, _, n = l.partition(' ')
             if k in _names:
                 n, *rows = n.split('\t')
@@ -278,6 +284,10 @@ def pages(n, board, text, at, args, out):
         k = line_of_row(r, row, line_of)
         if h > view and k and n.lines[k - 1 - n.first].startswith('```fig'):
             n.warn.append('a drawing %d high does not fit on a screen (%d)' % (h, view))
+    # Settings can switch Full Screen off: 12 pixels less
+    for l in sim(tmp, title, '-1', {'SIM_FULL': None}).stderr.decode('utf-8', 'replace').split('\n'):
+        if l.startswith('WRONG ') and l.split(' near ')[0].split('(')[0] not in r.stderr.decode('utf-8', 'replace'):
+            n.warn.append('without Full Screen: ' + re.sub(r'near byte (\d+)', lambda m: 'line %d' % line_of(int(m[1])), l[6:]))
     out.append('  %s%d words, %.1f screens, %d drawings and tables' % (board + ': ' if board else '', words(text), high / view, len(blocks)))
     if args.no_picture:
         return
@@ -389,7 +399,7 @@ def raw_names():
     out = {}
     for l in r.stdout.split(b'\n'):
         k, _, n = l.split(b'\t')[0].partition(b' ')
-        out.setdefault((k.decode('latin-1'), langpack.readable(n)), n)
+        out.setdefault((k.decode('latin-1'), typed(n)), n)
     return out
 
 
