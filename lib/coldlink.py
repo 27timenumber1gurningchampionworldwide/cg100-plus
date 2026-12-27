@@ -375,6 +375,7 @@ def link(z):
     a += ['    .global _late_list, _packed_end', '_late_list: .long ' + ', '.join(once + ['0'])]
     # (the parts: cgos/src/parts.h, part_t; the mark that says which files fit this add-in)
     if part_file:
+        if len(part_table(z)) > 32: sys.exit('coldlink: %d packs in parts, and parts.c has room for 32 (PARTS_MAX)' % len(part_table(z)))
         a += ['    .global _part_list, _part_set', '_part_list:']
         a += ['    .long _late_%s, part_n%d, part_t%d, %d, %d, %d, %d, %d, _vars_%s_ram, _vars_%s_end' % (n, i, i, at, raw, len(d), word_sum(d), users(n), n, n) for i, (n, f, at, raw, d) in enumerate(part_table(z))] + ['    .long 0']
         a += ['_part_set: .asciz "CGSET:%s"' % set_id(z)]
