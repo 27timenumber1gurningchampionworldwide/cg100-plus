@@ -26,9 +26,9 @@ find: arg((z-a)/(z-b)) = beta arc subtended angle
 
 arg(z − a) − arg(z − b) = β: from z the distance ab is seen under the angle β.
 ```fig 124
-view 60 4 300 116 -3.2 7.36 -1.0 5.0
+view 60 4 300 116 -3.6 8.4 -0.6 5.0
 axes "Re" "Im"
-arc 2 2 64.3 -45 225 blue thick
+arc 2 2 56.6 -45 225 blue thick
 dot 0 0 3 red
 dot 4 0 3 red
 line 0 0 4.24 3.72 grey
@@ -36,9 +36,9 @@ line 4 0 4.24 3.72 grey
 dot 4.24 3.72 3
 dot 2 2 2 grey
 view
-text 230 16 "z"
-text 214 106 "4" red
-text 122 106 "0" red
+text 228 24 "z"
+text 220 113 "4" red
+text 123 113 "0" red
 text 246 38 "arg((z − 4)/z) = π/4"
 text 246 54 "centre 2 + 2i"
 text 246 70 "radius 2√2"
