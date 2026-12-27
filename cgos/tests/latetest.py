@@ -145,7 +145,13 @@ static unsigned running(void)
     unsigned on = 0;
     if(&here > end || end - &here > 1L << 20) return ~0u;       /* (an interpreter's own stack) */
     for(unsigned long *q = &here; q < end; q++)
-        for(int k = 0; pack[k].p; k++) if(pack[k].part && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) on |= 1u << k;
+        for(int k = 0; pack[k].p; k++) if(pack[k].part && !(on >> k & 1) && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) {
+            /* (where a function starts is no place to return to: it is what fault() left there when it opened the part, and how much of that
+               stays depends on the processor. On some the sciences' engine was never closed for it) */
+            int w = 0;
+            while(ways[w] && (unsigned long)ways[w] != *q) w++;
+            if(!ways[w]) on |= 1u << k;
+        }
     for(int k = 0; pack[k].p; k++) if(*pack[k].p->done && ((!strcmp(pack[k].name, "python") && mpy_running()) || ((!strcmp(pack[k].name, "pyplus") || !strcmp(pack[k].name, "numpy")) && mpy129_running()))) on |= 1u << k;
     for(int k = 0; pack[k].p; k++) if(uses[k]) on |= 1u << k;
     for(int n = 0; n < 4; n++) for(int k = 0; pack[k].p; k++) if(on >> k & 1) on |= pack[k].needs;
