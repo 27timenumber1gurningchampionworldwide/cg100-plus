@@ -17,7 +17,7 @@ find: explain the effect of the assumption on the answer
 
 1. **Name** the assumption in the story: "each shot is independent of the one before".
 2. **Say why** it may not hold: "after a miss she may be nervous".
-3. **Say the effect**, if asked: "then the chance of two misses in a row is larger than 0.09."
+3. **Say the effect**, if asked: "she misses with 0.3, but then two misses in a row are more likely than 0.3² = 0.09."
 + An estimate from data: more trials make it better.
 
 ## Go on

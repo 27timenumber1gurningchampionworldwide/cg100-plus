@@ -67,7 +67,7 @@ To give x² an inverse, cut its domain: x ≥ 0.
 find: sketch y = f^-1(x), reflect in the line y = x, where does f meet its inverse
 
 ```fig 126
-view 30 10 160 112 -2 5 -2 5
+view 40 10 142 112 -2 5 -2 5
 axes "x" "y"
 plot x -2 5 grey dash
 plot e^x -2 1.6 blue thick

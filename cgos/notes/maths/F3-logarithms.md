@@ -20,7 +20,7 @@ find: sketch y = ln x, write as a logarithm, solve ln x = 3, domain of ln(x-2)
 find: reflection in y = x, asymptote x = 0, domain x > 0, sketch log graph
 
 ```fig 122
-view 14 6 190 118 -3 5 -3 5
+view 40 6 152 118 -3 5 -3 5
 axes "" ""
 plot x -3 5 grey dash
 plot e^x -3 1.61 blue thick

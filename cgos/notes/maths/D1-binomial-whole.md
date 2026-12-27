@@ -53,7 +53,7 @@ To find n: ⁿC₂ = n(n − 1)/2.
 find: use your expansion to estimate 1.02^10, approximate value
 
 To get 2.03⁵ from (2 + 3x)⁵: 3x = 0.03, so x = 0.01. Put that x into your terms.
-The link to probability: P(X = r) for B(n, p) is one term of (q + p)ⁿ.
+The link to probability: P(X = r) for B(n, p) is one term of (q + p)ⁿ, with q = 1 − p.
 
 ## Go on
 [Binomial Expansion](solve:Binomial Expansion)
