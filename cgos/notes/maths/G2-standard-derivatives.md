@@ -14,10 +14,10 @@ find: find dy/dx, differentiate y = 3x^4, differentiate square root, differentia
 | sin kx | k cos kx | learn |
 | cos kx | −k sin kx | learn |
 | tan kx | k sec² kx | given |
+These are only true with x in **radians**.
 @ aqa
 The booklet has tan x. The k comes from the chain rule.
 @ all
-These are only true with x in **radians**.
 
 ## The other given ones
 find: derivative of sec x, cosec x, cot x

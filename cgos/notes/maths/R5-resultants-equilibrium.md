@@ -53,7 +53,7 @@ To 2 s.f., because of g = 9.8: 9.8 N and 17 N.
 + Write one equation for each direction, with "=" between the two sides.
 
 ## A force that changes
-find: variable force, F depends on t, dv/dt, integrate acceleration
+find: variable force, F depends on t, dv/dt, integrate acceleration, resistance proportional to speed, resistance depends on the velocity v
 
 **F = m dv/dt.** 2 kg with F = 6t N, from rest: dv/dt = 3t, v = 1.5t². After 4 s: 24 m s⁻¹.
 **It depends on v**, such as a resistance 4v: 2 dv/dt = −4v. Separate v and t.

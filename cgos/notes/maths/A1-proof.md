@@ -76,7 +76,7 @@ find: prove by contradiction, assume the opposite, suppose, contradicts
 | all n have it | **some** n does not have it |
 
 ## √2 is irrational
-find: prove root 2 is irrational, square root of 2, irrationality, lowest terms common factor
+find: prove root 2 is irrational, root two root three, square root of two, irrationality, lowest terms common factor
 
 ```fig 118
 step 1-

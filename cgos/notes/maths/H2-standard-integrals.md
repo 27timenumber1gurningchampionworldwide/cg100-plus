@@ -14,10 +14,10 @@ find: find the integral, integrate root x, integrate (2x+1)^5, integrate sin^2 x
 | cos kx | sin kx/k | learn |
 | tan x | ln\|sec x\| | given |
 | cot x | ln\|sin x\| | given |
+Divide by k, not times k. And **−cos** for sin.
 @ edexcel
 The booklet also has sec² kx, sec kx, cosec kx, and tan and cot with kx.
 @ all
-! Dividing by k, not times k. And **−cos** for sin.
 
 ## Powers of x
 find: rewrite roots and fractions, expand brackets first, split the fraction
