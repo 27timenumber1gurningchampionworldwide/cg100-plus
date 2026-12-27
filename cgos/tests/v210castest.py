@@ -610,6 +610,7 @@ def app():
     on('SHIFT EXE', eq_ + 'SHIFT EXE', lambda s: '1.414213562' in s[-1])
     on('FORMAT of a plain sum', '7 FRAC 2 EXE FORMAT', '3.5')
     on('TOOLS opens on Show Working', 'XTT SQUARE MINUS 4 SHIFT LPAR 0 EXE TOOLS OK', lambda s: 'Working' in s[-1] and 'Factorise' in s[-1])
+    on("... OK, OK on it: Why?", 'XTT SQUARE MINUS 4 SHIFT LPAR 0 EXE TOOLS OK OK OK', lambda s: 'Why?' in s[-1] and 'A sum written as a product' in s[-1])
     on('... no Working: says so', 'XTT PLUS XTT EXE TOOLS 5', lambda s: 'No working for this answer.' in s[-1])
     # (V210LAND: Check My Working from here: the last two lines, in the app's radians)
     two = 'SIN XTT PLUS SHIFT 7 RPAR EXE 0 MINUS SIN XTT RPAR EXE '

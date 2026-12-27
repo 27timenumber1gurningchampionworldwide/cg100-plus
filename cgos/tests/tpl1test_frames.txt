@@ -4,7 +4,7 @@ trig setup, Radian (0 to 2pi) d73d8b56f46c2095
 trig setup, Degree (0 to 360) 8713866033977ba4
 trig typing d0fbdfa32eacae90
 trig setup filled 5d7df5eb93e889a9
-trig tools 869274486335a49e
+trig tools 177a889aae189b32
 trig input descriptions 68b7af30b641a1ba
 trig input descriptions, down 3 1dc759a4848f9c7d
 trig result sin2x=cos x 56a2c6352f36cc6b
