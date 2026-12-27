@@ -303,6 +303,7 @@ v210whytest 979 47 7
 v210workingtest 47 0 1
 v210worksweep 675 0 13
 v210notestest 118 0 6
+v210notestest 157 0 8
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
 vartest 122 31 31 image

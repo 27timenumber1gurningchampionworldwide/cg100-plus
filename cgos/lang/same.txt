@@ -982,6 +982,7 @@ X is Poisson with mean %0. Find P(X = %6) to 3 significant figures
 X is binomial with n = %0 and p = %1. Find P(X = %2) to 3 significant figures
 X is binomial with n = %0 and p = %1. Find P(X≤%3) to 3 significant figures
 X.=#1;N=[300..600:50];L=[470..690:20];?'Highest order'
+%d of %d: shorter words, or a column less
 Xst
 X~Geo(%s): %s×P(X=x)
 Year 1=%s×[%s
@@ -994,6 +995,8 @@ Zst
 a and b: numbers
 a line of code over 39 characters
 a sin x+b cos x
+a table has up to 6 columns, the others are not shown
+a table wider than the page
 a table's row is too low
 a text outside the drawing
 a title for each group
@@ -1169,6 +1172,7 @@ log\xe5\x25s
 m/min
 maths in a table: a cell that is one formula, $...$
 maths outside the drawing
+maths with a sign that is not drawn
 max
 mg sin %s
 mg sin θ
