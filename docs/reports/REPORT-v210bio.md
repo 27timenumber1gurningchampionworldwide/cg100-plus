@@ -44,6 +44,17 @@ temperatures, the time in mitosis, a haemocytometer's square and depth, biomass 
 | CGOS.g3a | 2016348 | 2020288 |
 | CGBIO.CGP | 45096 | 54708 |
 
+With 2.1 and #179's successor (`sci-aqa-fixes2`) merged in: core 2094276, CGBIO 55116. After the mends below: core 2094268 (2884 left), CGBIO 55548.
+
+## After the independent check (tests/sci_bioind_cases.py)
+
+- What P Means, Edexcel: P equal to the level is not significant (the course's guide, page 37). OCR's and AQA's stay as they were: no rule for P itself was found. A statistic equal to its critical value is significant at every board.
+- A critical value given that says otherwise than the test's own P: "Check your critical value: 3.841 at 0.05" above the answers, and that P is left out. The given value still decides. Not for a difference under 1 % (a table's rounding), and not for rs, which has no P.
+- Spearman's Rank and Correlation, r: a critical value over 1 is refused.
+- Linked Genes: Parent 2 starts as ab/ab. Recombinants counted from another cross: "Recombinants/all needs a test cross" above the answers.
+- Do SD Bars Overlap?, OCR: bars of 1 SE that don't overlap show no difference by themselves. AQA's words are the old ones still.
+- The t-tests, Edexcel: the size of the effect only where the result is significant.
+
 ## Seen at AQA, not changed
 
 - Spearman's rs equal to the critical value (-0.88571 and 0.8857) is called "greater than (0.8857 > 0.8857)". The conclusion is right.
