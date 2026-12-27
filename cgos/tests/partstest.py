@@ -28,7 +28,7 @@ A.build()
 def sym(n):
     try: return A.sym(n, ELF)
     except KeyError: return min((not k.startswith(n + '.lto_priv'), v) for k, v in A._sym[ELF].items() if k.startswith(n + '.'))[1]      # (link-time optimised: name.lto_priv.0, before a function's own static name.2)
-FILE = {'casio': 'CGCASIO.CGP', 'py194': 'CGPY194.CGP', 'python': 'CGPYTHON.CGP', 'numpy': 'CGNUMPY.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'diff': 'CGDIFF.CGP', 'apps': 'CGAPPS.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'practise': 'CGPRACT.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP', 'show': 'CGSHOW.CGP', 'units': 'CGUNITS.CGP'}
+FILE = {'casio': 'CGCASIO.CGP', 'py194': 'CGPY194.CGP', 'python': 'CGPYTHON.CGP', 'numpy': 'CGNUMPY.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'forms': 'CGFORMS.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'diff': 'CGDIFF.CGP', 'apps': 'CGAPPS.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'practise': 'CGPRACT.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP', 'show': 'CGSHOW.CGP', 'units': 'CGUNITS.CGP'}
 UNLISTED = [f for f, i in json.load(open(os.path.join(CG, 'parts-info.json')))['parts'].items() if not i.get('listed', True)]     # being made: no installer is told of it
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     import onbcfg
@@ -63,6 +63,7 @@ OPEN = {'casio': ['press=2', 'wait=2500'],
         'numpy': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],       # (with the script that imports it, below)
         'maths': word('TANGENT') + ['press=OK', 'wait=3500'],
         'sciences': word('TITRATION') + ['press=OK', 'wait=2500'],
+        'forms': word('TITRATION') + ['press=OK', 'wait=2500'],       # (what draws them: a file of its own)
         'further': word('EIGENV') + ['press=OK', 'wait=3500'],
         'biology': word('MITOTIC') + ['press=OK', 'wait=2500'],
         'physics': word('PHOTON') + ['press=DOWN', 'wait=600', 'press=OK', 'wait=2500'],
@@ -78,7 +79,7 @@ OPEN = {'casio': ['press=2', 'wait=2500'],
         'docs': CASON + [x for k in 'SQRT DOWN DOWN OK TOOLS 4'.split() for x in ('press=' + k, 'wait=1500')],
         'cas': CASON + word('CAS') + ['press=OK', 'wait=2500'],
         'units': ['press=1', 'wait=1500', 'press=SHIFT', 'wait=600', 'press=VARIABLE', 'wait=1500']}
-PACK = {'casio': 'prob', 'python': 'pyplus', 'numpy': 'numpy', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'diff': 'diff', 'apps': 'apps', 'font': 'rfn', 'test': 'test', 'practise': 'pract', 'docs': 'docs', 'cas': 'casapp', 'show': 'show', 'units': 'units'}
+PACK = {'casio': 'prob', 'python': 'pyplus', 'numpy': 'numpy', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'forms': 'sci', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'diff': 'diff', 'apps': 'apps', 'font': 'rfn', 'test': 'test', 'practise': 'pract', 'docs': 'docs', 'cas': 'casapp', 'show': 'show', 'units': 'units'}
 DONE = ['peek=%x:4' % sym('late_%s_done' % n) for n, _ in packs]
 WHYS = ['peek=%x:%d' % (sym('part_failed'), len(packs))]
 def peeks(o): return [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
@@ -135,7 +136,7 @@ def run_other(name, which):
 for a in ((), (False,), (True, False), (False, False)): state(*a)
 names = ['there', 'missing', 'other', 'damaged'] + ([] if GIAC else ['short', 'empty'])
 jobs = [('py', n, p, 'right') for n in names for p in ((1,) if GIAC and n != 'there' else (1, 0))] + [('py', 'there', p, 'wrong') for p in (1, 0)]
-jobs += [('of', n, w) for n in names for w in ('casio', 'numpy', 'maths', 'further', 'sciences', 'biology', 'physics', 'gcse', 'cs', 'disc', 'diff', 'apps', 'font', 'test', 'practise', 'docs', 'cas', 'show', 'units') if n != 'missing']
+jobs += [('of', n, w) for n in names for w in ('casio', 'numpy', 'maths', 'further', 'sciences', 'forms', 'biology', 'physics', 'gcse', 'cs', 'disc', 'diff', 'apps', 'font', 'test', 'practise', 'docs', 'cas', 'show', 'units') if n != 'missing']
 ex = ThreadPoolExecutor(int(os.environ.get('CG_PARTS_JOBS', '4')))
 for job, (v, o) in zip(jobs, ex.map(lambda a: (run_python if a[0] == 'py' else run_other)(*a[1:]), jobs)):
     kind, name, arg, *script = job

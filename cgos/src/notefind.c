@@ -7,6 +7,7 @@
 #include "os.h"
 #include "osfont.h"
 #include "inflate.h"
+#include "slide.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -286,7 +287,7 @@ static void signs(char const *s, char const *e)
         else out(s, 1);
     }
 }
-void note_line(note_hit_t const *h, char *to, int size, int room)
+int note_line(note_hit_t const *h, char *to, int size, int room)
 {
     #define DOTS_ "\xe5\x94"
     char t[420], u[200];
@@ -310,6 +311,7 @@ void note_line(note_hit_t const *h, char *to, int size, int room)
     else if(h->src == NS_CS) signs(s, e);
     else { if(s < e && *s == '#') s++; while(s < e) s = maths(s, e); }
     *o_ = 0;
+    if(!room) { snprintf(to, size, "%s", t); return 0; }
     /* a long one from a word so far before the first of the search that both are in view */
     int from = 0, end = 0, m = note_mark(t, 0, &end);
     if(m > 0 && os_text_raw_width(OSF_MENU, t) > room) {
@@ -329,15 +331,8 @@ void note_line(note_hit_t const *h, char *to, int size, int room)
             }
         t[end] = was;
     }
-    int n = snprintf(to, size, "%s%s", from ? DOTS_ : "", t + from);
-    if(n > size - 1) { n = size - 1; if(two_bytes((uint8_t)to[n - 1])) to[--n] = 0; }
-    if(os_text_raw_width(OSF_MENU, to) <= room) return;
-    if(n > size - 2) n = size - 2;          /* (the dots and their end are three bytes: V103PERF, found by the crash hunt) */
-    while(n > 4) {                          /* (cut between characters) */
-        n--;
-        if(two_bytes((uint8_t)to[n - 1])) n--;
-        while(n > 4 && to[n - 1] == ' ') n--;
-        memcpy(to + n, DOTS_, 3);
-        if(os_text_raw_width(OSF_MENU, to) <= room) return;
-    }
+    int const d = from ? os_text_raw_width(OSF_MENU, DOTS_) : 0;
+    if(from) strcpy(to, DOTS_);
+    text_cut(to + (from ? 2 : 0), size - 2, OSF_MENU, t + from, room - d);
+    return from;
 }

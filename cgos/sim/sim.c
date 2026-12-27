@@ -158,8 +158,10 @@ int sim_sprintf(char *out, char const *fmt, ...)
 static int textlog;
 static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
+extern bool slide_making __attribute__((weak));      /* V210GLIDE: a long row's picture is made: nothing of it is on the screen */
 void sim_raw_log(int x, int y, int font, char const *str)
 {
+    if(&slide_making && slide_making) return;
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
     forms_saw(str);
     if(!textlog) return;
@@ -506,6 +508,7 @@ static void panel_frame(void)
    steps have sent all of it, and "FRAME MISSED n" when n pixels of the panel are not the frame's */
 #include "menuanim.h"
 #include "caret.h"
+#include "slide.h"
 extern int anim_frame(uint16_t const *f, int y0, int y1) __attribute__((weak));
 extern void anim_keep(uint16_t const *f) __attribute__((weak));
 extern void anim_keep_box(int x0, int y0, int x1, int y1, uint16_t const *px, int stride) __attribute__((weak));
@@ -639,6 +642,14 @@ void caret_shown(int x, int y, int w, int h, int level)
     anim_sent = 0;
     anim_shot();
 }
+/* V210GLIDE: a long row's steps, in a PAUSE= of the keys: "SLIDE x y w h off end ms <pixels sent>" (off -1: as it was drawn) */
+void slide_shown(int x, int y, int w, int h, int off, int end)
+{
+    anim_steps++;
+    if(getenv("SIM_ANIMLOG")) fprintf(stderr, "SLIDE %d %d %d %d %d %d %u %d\n", x, y, w, h, off, end, cg_ms(), anim_sent);
+    anim_sent = 0;
+    anim_shot();
+}
 /* V200EQFAST: the loading bar (busy.c). SIM_BARLOG=1: "BAR ms done" for each time its rows are sent (done: how many columns are the
    accent's, in tenths of a percent; -1: it is gone); SIM_ANIMDIR has them as the others' steps */
 bool work_bar_in(uint16_t *f) __attribute__((weak));
@@ -658,7 +669,7 @@ static uint16_t show_pan[DWIDTH * DHEIGHT];
 void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
 static bool sim_showing(void) { return &show_on && show_on; }
 void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
-static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)
@@ -717,7 +728,7 @@ static void sim_anim_box(int x0, int y0, int x1, int y1)
 }
 bool (*cg_file_busy)(int what);
 #define FILE_BUSY(w) do { if(cg_file_busy) cg_file_busy(w); } while(0)
-void cg_update_rect(int x0, int y0, int x1, int y1) { if(sim_showing()) { show_out(); return; } if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
+void cg_update_rect(int x0, int y0, int x1, int y1) { if(sim_showing()) { show_out(); return; } if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); if(slide_sent) slide_sent(x0, y0, x1, y1); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
 void cg_tick_ms(int ms) { (void)ms; }
 /* CLK1: the real lib/clock.c, with its own register file instead of the CPG (here, so
    that every harness that builds sim.c has it too) */
@@ -1410,6 +1421,11 @@ static void sim_pass(long ms)
     pause_left -= ms;
     for(int guard = 0; ms > 0 && guard < 1000; guard++) {
         int n = os_idle_next ? os_idle_next() : -1;
+        for(int g; slide_next && (g = slide_next()) >= 0 && g < ms && (n < 0 || g < n); ) {     /* V210GLIDE: as keywait.c */
+            sim_now += g; ms -= g; sim_slept += g;
+            if(n >= 0) n -= g;
+            slide_step();
+        }
         if(n < 0 || n > ms) break;
         sim_now += n; ms -= n;
         sim_slept += n;     /* BATLOG1: the key wait sleeps */

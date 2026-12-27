@@ -11,6 +11,8 @@
    (db_os.c): nothing of Casio's is in CG100+. */
 #include "os.h"
 #include "osfont.h"
+#include "slide.h"
+#include <stdio.h>
 #include "theme.h"
 #include "menuanim.h"
 #include "db_assets.h"

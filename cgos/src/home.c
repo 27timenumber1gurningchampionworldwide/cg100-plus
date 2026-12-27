@@ -26,6 +26,7 @@
 #include "theme.h"
 #include "menuanim.h"
 #include "osfont.h"
+#include "slide.h"
 #include "website.h"
 #include "settings.h"     /* V102: SI_HOMEQ */
 #include "casapp.h"       /* V210CAS */
@@ -217,11 +218,8 @@ static void draw_addin(int k, int x, int y, bool selected)
         memcpy(gint_vram + DWIDTH * (y + r) + x, src + 92 * r, 92 * 2);
     drect(x, y + 44, x + CELL_W - 1, y + CELL_H - 1, selected ? OS_BLACK : OS_WHITE);
     if(selected) lit_tile(x, y);
-    int len = (int)strlen(add_name[k]);
-    char t[17];
-    memcpy(t, add_name[k], len + 1);
-    while(len > 1 && os_text_raw_width(OSF_NARROW, t) > CELL_W - 2) t[--len] = 0;
-    cell_text(x, y, selected, t);
+    if(os_text_raw_width(OSF_NARROW, add_name[k]) <= CELL_W - 2) cell_text(x, y, selected, add_name[k]);
+    else row_fit_raw(x + 1, y + 45, OSF_NARROW, selected ? OS_WHITE : OS_BLACK, add_name[k], CELL_W - 2, selected);
 }
 
 /* Badge keys: 1-9 then A-L (the letters printed above these keys), by place. */

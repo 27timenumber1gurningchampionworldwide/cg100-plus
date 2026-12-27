@@ -13,8 +13,9 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGPY194.CGP` | Casio's MicroPython 1.9.4, which is Python with the + off. Only the tests have it off, so no installer is told of it (`"listed": false`) | |
 | `CGNUMPY.CGP` | numpy for scripts of the + 's Python (1.29): opened by their `import numpy`, held until the script ends | `CGPYTHON.CGP` |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
-| `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
-| `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
+| `CGFORMS.CGP` | The engine of the subjects' forms: what lists, draws and solves those of the next four (`sci.c`, `sci_io.inc`, `sci_mr.c`; their names, key words and numbers, which searches ask for, are in the core: `sci_core.c`). In every installation | |
+| `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms | `CGFORMS.CGP` |
+| `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP`, `CGFORMS.CGP` |
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
@@ -107,9 +108,10 @@ until the script ends.
 | Solve a Question, formula forms | the symbolic maths, each other | in one file for that reason |
 | Further Maths | Solve a Question's helpers | its types are in no list |
 | Python 1.29 | the core only | |
-| Chemistry, Biology, Physics | the core only | |
+| The engine of the subjects' forms | the core only: notes and Practise by way of `sci_core.c`, or all that Practise calls would stay in memory with it | the next two rows count as not there |
+| Chemistry, Biology, Physics | the forms' engine | My Subjects names the file that is missing |
 | Computer Science | the core only | Base-N's TOOLS says so |
-| GCSE Maths | the symbolic maths | My Subjects says that it isn't installed |
+| GCSE Maths | the symbolic maths, the forms' engine | My Subjects says that it isn't installed |
 | Discrete | Computer Science's screens (`cs_run_for`: it hands over its topics for the length of the call) | no Further: Discrete |
 | Slope Field | the symbolic maths (it reads the equations and solves the exact ones) | no row for it in Equation's Differential Equation, none in the search |
 | Geometry, Financial | the core only | the app says so; its rows are in no search |

@@ -21,6 +21,7 @@
    Result: rows 24 apart from 54; cells x 51-122 (51-218 with a complex
    root) with the value ending at x1 + 1, brackets at x 39 and x1 + 7; the
    selected value exactly at the bottom right (ending at x 384). */
+#include "slide.h"
 #include "equation.h"
 #include "theme.h"
 #include "catalog.h"

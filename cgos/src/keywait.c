@@ -34,6 +34,7 @@
 #include "elog.h"
 #include "keepscr.h"
 #include "caret.h"
+#include "slide.h"
 #include "coldstr.h"
 #include "giac_run.h"
 #include "stall.h"
@@ -413,6 +414,7 @@ static void power_off(bool autooff)
     on_hit = false;
     shift_on = false;
     CARET(caret_restore)();
+    SLIDE(slide_key)();
     os_mod_unpatch(gint_vram);  /* V103POWER: ON shows the screen without SHIFT's indicator (cgemu: 10 ms of it at ON) */
     bool own = !os_off_casio() && !off_quiet;
     tlog_t e = { 0, { 0xFFFF, 0xFFFF, 0xFFFF, tlog_ms((int32_t)shift_took), tlog_ms((int32_t)(cg_ms() - t0)) }, shift_by, ac_by };
@@ -838,7 +840,9 @@ static void mod_indicator(void)
         mod_patch(mod_drawn, true);
         mod_shown = changed = true;
     }
-    if(changed) dupdate();
+    if(!changed) return;
+    SLIDE(slide_again)();       /* V210GLIDE */
+    dupdate();
 }
 
 void os_mod_unpatch(uint16_t *frame)
@@ -959,6 +963,7 @@ int os_key_filter(int k)
     os_shift_unused = false;
     activity();
     anim_key();                 /* V200ANIMALL */
+    SLIDE(slide_key)();         /* V210GLIDE: a row on its way: as it was drawn */
     keypad_mod_used(false);
     repeat_as_pressed(k);
     line_live = m2_line_live || (line_live && shift_on);
@@ -1367,9 +1372,12 @@ int os_key_wait(void)
         if(left < 0) left = 0;
         if(blink && left < next) t = left;
         else blink = false;
+        int go = slide_next();          /* V210GLIDE: a step of a long row; the timers and the saves go on between two */
+        if(go >= 0 && go < t) { t = go; blink = false; }
+        else go = -1;
         if(!late_quiet && t > LATE_MS) t = LATE_MS;
         int soon = late_quiet ? quiet_left() : -1;
-        if(soon >= 0 && t > soon) t = soon;
+        if(soon >= 0 && t > soon) { t = soon; go = -1; blink = false; }
         int k = taken(key_wait_timeout(t));
         uint8_t down = 0;       /* V200DIM: a key that came this very moment is the wait's: "seen" here, a short tap was lost */
         if(k == -1 && (!late_quiet || quiet_due())) {     /* (coldstr.h: the search's and the formulas' tables) */
@@ -1384,6 +1392,7 @@ int os_key_wait(void)
                 continue;
             }
         }
+        if(k == -1 && go >= 0 && !down) { slide_step(); if(os_idle_next() > 0) continue; }
         if(k == -1 && blink && !down) {
             if(soft) { caret_blink((int)(cg_ms() - bt)); continue; }
             m2_blink_set(!m2_blink.off);
@@ -1419,8 +1428,10 @@ int os_key_wait_timeout(int ms)
         int glide = caret_next(), t = still || next < left ? next : left, gone = (int)(cg_ms() - t0);
         bool demo = !still && glide < 0 && caret_demo && m2_blink_live() && m2_blink.text, soft = demo && caret_blink_style() != BLINK_CASIO;
         int look = glide >= 0 ? glide : soft ? caret_blink_left(gone) : demo ? BLINK_MS - gone % BLINK_MS : t;
+        int go = still ? -1 : slide_next();
+        if(go >= 0 && go < look && go < t) look = go; else go = -1;
         int soon = os_wait_live ? quiet_left() : -1;    /* V210PACK: (HOME's wait, which looks for a cable too, made nothing ready since V200KINFIX) */
-        if(soon >= 0 && soon < look) look = soon;
+        if(soon >= 0 && soon < look) { look = soon; go = -1; }
         int k = taken(key_wait_timeout(look < t ? look : t));
         if(k == -2) continue;
         if(k == -1 && soon >= 0 && quiet_due()) {
@@ -1434,7 +1445,8 @@ int os_key_wait_timeout(int ms)
                 if(watch_take()) return wait_leave(K_SHIFT);
             }
         }
-        if(k == -1 && glide >= 0) caret_step();
+        if(k == -1 && go >= 0) slide_step();
+        else if(k == -1 && glide >= 0) caret_step();
         else if(k == -1 && soft) caret_blink((int)(cg_ms() - t0));
         else if(k == -1 && demo && (gone = (int)(cg_ms() - t0) / BLINK_MS & 1) != m2_blink.off) m2_blink_set(gone);
         if(k == -1) {
