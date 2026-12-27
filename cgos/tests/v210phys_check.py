@@ -111,8 +111,8 @@ w(B, f, 'Graph=p against \xb0C; Gradient=0.345 kPa \xb0C-1; Pressure at 0=93.0 k
 w(B, f, 'Graph=ln A; Gradient=-0.0150', {'Decay constant': (.015, 3, 's-1'), 'Half-life': (log(2)/.015, 3, 's')}, zero='Graph=ln A; Gradient=0')
 w(B, f, 'Graph=ln A; Half-life=8.0 h', {'Decay constant': (log(2)/28800, 2, 's-1')})
 for b, n in ((E, 'Absorption'), (O, 'Attenuation')):
-    w(b, f, 'Graph=ln (; Gradient=-52.0', {n + ' coeff. \xb5': (52, 3, 'm-1'), 'Thickness that halves it': (log(2)/52, 3, 'm')}, unit='Graph=ln (; Gradient=-0.520 cm-1')
-    w(b, f, 'Graph=ln (; Thickness that=0.0120', {n + ' coeff. \xb5': (log(2)/.012, 3, 'm-1')})
+    w(b, f, 'Graph=ln count; Gradient=-52.0', {n + ' coeff. \xb5': (52, 3, 'm-1'), 'Thickness that halves it': (log(2)/52, 3, 'm')}, unit='Graph=ln count; Gradient=-0.520 cm-1')
+    w(b, f, 'Graph=ln count; Thickness that=0.0120', {n + ' coeff. \xb5': (log(2)/.012, 3, 'm-1')})
 w(B, f, 'Graph=T2; Gradient=2.97e-19', {'Central mass': (4*pi**2/(G*2.97e-19), 3, 'kg')}, zero='Graph=T2; Gradient=0')
 w(B, f, 'Graph=T2; Central mass=5.97e24', {'Gradient': (4*pi**2/(G*5.97e24), 3, 's2 m-3')})
 f = 'Base Units'
@@ -489,7 +489,7 @@ w(B, f, 'Luminosity 1=400; Temperature of star 1=3500; Temperature of star 2=700
 w(B, f, 'Radius of star 1=1.4e9; Radius of star 2=7.0e8; Peak wavelength of 1=600; Peak wavelength of 2=300', {'Luminosity 1 / lum. 2': (4/16, 2)})
 f = 'Doppler, Red Shift'
 z = 6.6/656.3
-w(O, f, 'Wavelength in=656.3; Wavelength seen=662.9', {'Change of wavelength': '6.6 nm', 'Red shift': (z, 4), 'Speed away': (z*3e8, 3, 'm s-1')}, unit='Wavelength in=6.563e-7 m; Wavelength seen=6.629e-7 m', zero='Wavelength in', miss='Wavelength in=656', bad='Wavelength in=-656; Wavelength seen=662')
+w(O, f, 'Wavelength in=656.3; Wavelength seen=662.9', {'Change of wavelength': '6.6 nm', 'Red shift': (z, 3), 'Speed away': (z*3e8, 3, 'm s-1')}, unit='Wavelength in=6.563e-7 m; Wavelength seen=6.629e-7 m', zero='Wavelength in', miss='Wavelength in=656', bad='Wavelength in=-656; Wavelength seen=662')
 f = "Hubble's Law"
 w(E, f, 'Speed away=1500; Hubble=70.0', {'Distance': (1500/70, 3, 'Mpc')}, miss='Speed away=1500', zero='Speed away=1500; Hubble=0', bad='Speed away=-1500; Hubble=70')
 w(E, f, 'Red shift=0.0500; Distance=210', {'Speed away': (15000, 3, 'km s-1'), 'Hubble constant': (15000/210, 3, 'km s-1 Mpc-1')})

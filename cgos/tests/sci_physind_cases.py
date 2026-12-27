@@ -1,6 +1,6 @@
 """A-level Physics for Edexcel (9PH0) and OCR A (H556): the independent check's cases, by somebody who didn't build the forms. Every expected value comes
 from v210physind_check.py (its own code, from the definitions and the boards' data sheets), none from CG100+ or its other Physics files. How a case is
-written: sci_chem_cases.py. 33 of them failed when they were written: CG100+ was mended, not the cases (where it now refuses, it is the case's bad=)."""
+written: sci_chem_cases.py. 33 of them failed when they were written: CG100+ was mended, not the cases (where it now refuses, it is the case's bad=; and z of 656.3 to 654.1 nm has 3 figures, not 4)."""
 SUBJECT = 'Physics'
 CASES = [
     # worked out by v210physind_check.py --write
@@ -1124,8 +1124,8 @@ CASES = [
     # Doppler, Red Shift
     ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=656 nm; Wavelength seen= nm; Speed away=1.10e7 m s-1', {'Wavelength seen': '6.80e+02 nm'}, {'board': 'Edexcel'}),
     ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=656 nm; Wavelength seen= nm; Speed away=1.10e7 m s-1', {'Wavelength seen': '6.80e+02 nm'}, {'board': 'OCR'}),
-    ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=656.3; Wavelength seen=654.1', {'Change of wavelength': '-2.2 nm', 'Red shift z': '-3.352e-03', 'Speed away': '-1.01e+06 m s-1'}, {'zero': 'Measured=wave; Wavelength in the lab=0; Wavelength seen=654', 'bad': 'Measured=wave; Wavelength in the lab=-656; Wavelength seen=654', 'miss': 'Measured=wave; Wavelength in the lab=656', 'board': 'Edexcel'}),
-    ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=656.3; Wavelength seen=654.1', {'Change of wavelength': '-2.2 nm', 'Red shift': '-3.352e-03', 'Speed away': '-1.01e+06 m s-1'}, {'zero': 'Measured=wave; Wavelength in the lab=0; Wavelength seen=654', 'bad': 'Measured=wave; Wavelength in the lab=-656; Wavelength seen=654', 'miss': 'Measured=wave; Wavelength in the lab=656', 'board': 'OCR'}),
+    ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=656.3; Wavelength seen=654.1', {'Change of wavelength': '-2.2 nm', 'Red shift z': '-3.35e-03', 'Speed away': '-1.01e+06 m s-1'}, {'zero': 'Measured=wave; Wavelength in the lab=0; Wavelength seen=654', 'bad': 'Measured=wave; Wavelength in the lab=-656; Wavelength seen=654', 'miss': 'Measured=wave; Wavelength in the lab=656', 'board': 'Edexcel'}),
+    ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=656.3; Wavelength seen=654.1', {'Change of wavelength': '-2.2 nm', 'Red shift': '-3.35e-03', 'Speed away': '-1.01e+06 m s-1'}, {'zero': 'Measured=wave; Wavelength in the lab=0; Wavelength seen=654', 'bad': 'Measured=wave; Wavelength in the lab=-656; Wavelength seen=654', 'miss': 'Measured=wave; Wavelength in the lab=656', 'board': 'OCR'}),
     ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=500.0; Change of wavelength=25.0; Speed away= c', {'Red shift z': '5.00e-02', 'Speed away': '5.00e-02 c'}, {'board': 'Edexcel'}),
     ('Doppler, Red Shift', 'Measured=wave; Wavelength in the lab=500.0; Change of wavelength=25.0; Speed away= c', {'Red shift': '5.00e-02', 'Speed away': '5.00e-02 c'}, {'board': 'OCR'}),
     ('Doppler, Red Shift', 'Measured=freq; Frequency sent out=1420.4 MHz; Frequency seen=1418.0 MHz', {'Speed away': '5.07e+05 m s-1'}, {'board': 'Edexcel'}),
