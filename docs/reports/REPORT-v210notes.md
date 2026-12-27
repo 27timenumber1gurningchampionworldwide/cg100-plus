@@ -37,7 +37,7 @@ Pictures: `docs/shots/v210notes/` (light, Amber, Femboy Dark, OLED; the same nin
 
 ## Tests
 - `v210notestest` (118): the only suite that runs when only notes change. `v210notesemutest` (9): the same pages in the emulator, times.
-- `latetest` 2362 -> 2472: the notes and every other part take each other's place in memory. `partstest`, `noparttest`, `sizetest`, `costtest`, `v200selftest` at baseline.
+- `latetest` 2362 -> 2473: the notes and every other part take each other's place in memory. `partstest`, `noparttest`, `sizetest`, `costtest`, `v200selftest` at baseline.
 - Three checks of other suites changed, because CG100+ has one part more:
   - `v101tlbtest` had 2048 pages as the most a table of the giac build can hold; the parts' addresses end higher now (0xD00 pages).
   - `v200selftestemu` on OS 02.00: all parts and CGNOTES.CGP fill its 4.7 MB of storage, and Calculate can't save its history. It now installs what an installer would, without the
