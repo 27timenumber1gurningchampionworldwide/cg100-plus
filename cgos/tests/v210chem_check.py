@@ -339,6 +339,39 @@ x2('', {79: 50.7, 81: 49.3}, [['79', '50.7'], ['81', '']], work=['100-50.7=49.3'
 x2('', {24: 79, 25: 10, 26: 11}, [['24', '79.0'], ['25', '10.0'], ['26', '11.0']], work=['their heights are added'], bad=[['24', '79.0'], ['25', '-10.0'], ['26', '31.0']])
 x2('', {19: 100}, [['19', '100']], miss=[['', '100']])
 #--- (the new tools' cases go above this line)
+#--- what the independent check found (December 2026): where [H+]=Ka[HA]/[A-] is no longer good, refusals, units --------
+def exact(K, ha, a, v):
+    """pH from the charge balance: ha mol of weak acid and a mol of its salt in v dm3, halved until it fits"""
+    lo, hi = 0., 14.
+    for _ in range(200):
+        p = (lo + hi) / 2
+        h = 10 ** -p
+        if h + a / v > (ha + a) / v * K / (K + h) + 1e-14 / h: lo = p
+        else: hi = p
+    return lo
+usual = lambda K, ha, a: -log10(K * ha / a)
+K, ha = 3.98e-3, .150 * .0200                   # 1.50, then 12.5 (half-way) cm3 of 0.120 added to 20.0 cm3 of 0.150
+near, start = exact(K, ha / 2, ha / 2, .0325), exact(K, ha, 0, .0200)
+assert usual(K, ha - 1.8e-4, 1.8e-4) < exact(K, ha - 1.8e-4, 1.8e-4, .0215) - .2 and abs(near - usual(K, 1, 1)) < .2      # the first is too far off, the second not
+a, g = 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120', 'Titration Curve'
+case(B, g, a + '; Volume added=1.50', {'pH': sf(exact(K, ha - 1.8e-4, 1.8e-4, .0215), -2)}, work=["isn't small beside"])
+case(B, g, a + '; Volume added=12.5', {'pH': sf(usual(K, 1, 1), -2)}, work=['Without the approximation pH=%.2f' % near, 'A poor approximation'])
+case(B, g, a, {'Volume at equivalence': sf(ha / .120 * 1000, 3, 'cm3'), 'pH at the start': sf(-log10(sqrt(K * .150)), -2), 'pH at half-equivalence': sf(-log10(K), -2)},
+     work=['Without the approximation pH=%.2f' % start, 'Without the approximation pH=%.2f' % near])
+a, g = 'Ka=3.98e-3; Conc. of weak acid=0.150; Volume of acid=20.0; Conc. of alkali=0.120; Its volume=', 'Buffer'
+case(B, g, a + '1.50', {'pH': sf(exact(K, ha - 1.8e-4, 1.8e-4, .0215), -2)})
+case(B, g, a + '12.5', {'pH': sf(usual(K, 1, 1), -2)}, work=['Without the approximation pH=%.2f' % near], bad='Ka=3.98e-3; pH=1.80; Conc. of weak acid=0.0200; Conc. of salt=0.0200; Total volume=100')
+h = 10 ** -6.70                                 # [A-] is [H+] less what the water gives
+case(B, 'Weak Acid: Ka, pH', 'pH=6.70; Concentration=0.00200', {'Ka': sf(h * (h - 1e-14 / h) / .00200, 3, 'mol dm-3')}, bad='pH=7.60; Concentration=0.0300')
+case(E, 'Arrhenius Equation', 'Rate constant k=4.10e-4 dm3 mol-1 s-1; Activation=71.5; Temperature=320', {'Constant A': sf(4.10e-4 * exp(71500 / 8.31 / 320), 3, 'dm3 mol-1 s-1')})
+case(O, 'Arrhenius Equation', 'Pre-exp. A=6.20e8 dm3 mol-1 s-1; Activation=71.5; Temperature=320', {'Rate constant k': sf(6.20e8 * exp(-71500 / 8.314 / 320), 3, 'dm3 mol-1 s-1')})
+a = 'k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318'
+case(O, 'Arrhenius: Two k', a, {'Activation energy Ea': sf(8.314 * log(1.50e-3 / 3.20e-4) / (1 / 300 - 1 / 318) / 1000, 3, 'kJ mol-1')}, bad=a + '; Activation=95.0')
+case(O, 'Mean Titre', '', {'Mean titre': sf((22.40 + 22.50) / 2, 4, 'cm3')}, table=[['', '', '22.40'], ['', '', '22.50']], bad=[['22.75', '0.25', '22.80'], ['', '', '22.50']])
+case(B, 'Protons and Electrons', 'or symbol=PbI2', {'Protons': str(82 + 2 * 53)}, bad='Atomic=119')         # (more than 118 in a formula is right)
+g = 'Ionisation Energies'
+ie(B, 'B', 3, 801, 2427, 3660, 25026, bad=[['801'], [''], ['3660'], ['25026']], miss=[[''], ['2427'], ['3660'], ['25026']])
+case(B, '% Uncertainty', 'Value measured=18.20; Accepted=18.72', {'Percentage error': sf(100 * (18.72 - 18.20) / 18.72, 4, '%')}, work=['{difference}/{accepted value}', '{18.72-18.2}/{18.72}'])
 
 def key(c): return c[0], c[1], str(c[3].get('table')), str(c[3]['board'])
 if __name__ == '__main__':

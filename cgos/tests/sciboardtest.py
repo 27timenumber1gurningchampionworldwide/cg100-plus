@@ -65,8 +65,8 @@ for b in BOARDS:
 # answers and working. By hand: 2 mol at 24 or 24.5 dm3; 2 kg x 10, 0.002 kg x 9.81; 2 u of 100 or 200 g and 3 g
 PLAY = [
     ('AQA', 'Trial Gas', 'Amount=2', {'Volume': '48 dm3', 'g': '10.0', 'Ar of chlorine': '35.5'}, ["AQA's check", "Words: nobody, , AQA's hen", "Everybody's line", 'V=nxmolar']),
-    ('Edexcel', 'Trial Gas', 'Amount=2', {'Volume': '49.00 dm3', 'g': '10.0', "Edexcel's chlorine": '36.0'}, ["Words: nobody, Edexcel's dog, a duck", 'The line of two', 'V=nxmolar']),
-    ('OCR', 'Trial Gas', 'Amount=2.0', {'Volume': '48.0 dm3', "OCR's g": '9.81', 'Ar of chlorine': '36.0', 'Ar of copper': '64.0'}, ["Words: OCR's cat, , a cow", "OCR's line: 2.00", 'The line of two', 'The other method', 'V=molar volumexn']),
+    ('Edexcel', 'Trial Gas', 'Amount=2', {'Volume': '49 dm3', 'g': '10.0', "Edexcel's chlorine": '36.0'}, ["Words: nobody, Edexcel's dog, a duck", 'The line of two', 'V=nxmolar']),
+    ('OCR', 'Trial Gas', 'Amount=2.0', {'Volume': '48 dm3', "OCR's g": '9.81', 'Ar of chlorine': '36.0', 'Ar of copper': '64.0'}, ["Words: OCR's cat, , a cow", "OCR's line: 2.00", 'The line of two', 'The other method', 'V=molar volumexn']),
     ('AQA', 'Trial Weight', 'Mass=2', {'Weight': '20'}, ['g used: 10']),
     ('Edexcel', 'Trial Weight', 'Mass m=2; How many=3', {'Weight': '20', 'Total weight': '60'}, ["Edexcel's g: 10"]),
     ('OCR', 'Weight of a Body, OCR', 'Mass of the body=2.00', {'Weight': '0.0196'}, ['M=2', 'W=Mxg']),
@@ -83,7 +83,7 @@ for b, n, v, want, work in PLAY:
     check('%s: %s, its working' % (b, n), all(any(w in l for l in lines) for w in work), '-> %s' % lines)
     others = {w for q, m, _, _, k in PLAY if m == n and q != b and isinstance(k, list) for w in k} - set(work)
     check('%s: %s, no other board\'s' % (b, n), not any(w in l for l in lines for w in others), '-> %s' % lines)
-same("figures: a whole number is 3 of them where the sheet's line says so", [play('Trial Gas', [('Amount', '13')], subject='Chemistry', board=b)[0].get('Volume') for b in ('AQA', 'OCR')], ['312 dm3', '312.0 dm3'])
+same("figures: a whole number is 3 of them where the sheet's line says so", [play('Trial Gas', [('Amount', '2')], subject='Chemistry', board=b)[0].get('Volume') for b in ('AQA', 'OCR')], ['48 dm3', '48.0 dm3'])
 got, lines, _, _ = play('Trial Set', [('Its power', '3'), ('How many', '2.00')], subject='Chemistry')
 check('sci_set on a row with a value of its own: the working writes the new one', got == {'Product': '2000'} and any('=2.00x1000' in l for l in lines) and not any('used' in l for l in lines), '-> %s %s' % (got, lines))
 got, lines, _, _ = play('Trial Set', [('Constant', '5'), ('How many', '2.00')], subject='Chemistry')

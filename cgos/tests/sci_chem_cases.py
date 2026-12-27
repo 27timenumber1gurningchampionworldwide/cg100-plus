@@ -708,6 +708,19 @@ CASES = [
  ('Mass Spectrum of X2', '', {'Peak at m/z 158': '25.7 %', 'Peak at m/z 160': '50.0 %', 'Peak at m/z 162': '24.3 %'}, dict(table=[['79', '50.7'], ['81', '']], work=['100-50.7=49.3'], bad=[['79', '50.7'], ['79', '49.3']], board='Edexcel')),
  ('Mass Spectrum of X2', '', {'Peak at m/z 48': '62.4 %', 'Peak at m/z 49': '15.8 %', 'Peak at m/z 50': '18.4 %', 'Peak at m/z 51': '2.20 %', 'Peak at m/z 52': '1.21 %'}, dict(table=[['24', '79.0'], ['25', '10.0'], ['26', '11.0']], work=['their heights are added'], bad=[['24', '79.0'], ['25', '-10.0'], ['26', '31.0']], board='Edexcel')),
  ('Mass Spectrum of X2', '', {'Peak at m/z 38': '100 %'}, dict(table=[['19', '100']], miss=[['', '100']], board='Edexcel')),
+ ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"], board=['Edexcel', 'OCR'])),
+ ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=12.5', {'pH': '2.40'}, dict(work=['Without the approximation pH=2.46', 'A poor approximation'], board=['Edexcel', 'OCR'])),
+ ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120', {'Volume at equivalence': '25.0 cm3', 'pH at the start': '1.61', 'pH at half-equivalence': '2.40'}, dict(work=['Without the approximation pH=1.65', 'Without the approximation pH=2.46'], board=['Edexcel', 'OCR'])),
+ ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.150; Volume of acid=20.0; Conc. of alkali=0.120; Its volume=1.50', {'pH': '1.76'}, dict(board=['Edexcel', 'OCR'])),
+ ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.150; Volume of acid=20.0; Conc. of alkali=0.120; Its volume=12.5', {'pH': '2.40'}, dict(work=['Without the approximation pH=2.46'], bad='Ka=3.98e-3; pH=1.80; Conc. of weak acid=0.0200; Conc. of salt=0.0200; Total volume=100', board=['Edexcel', 'OCR'])),
+ ('Weak Acid: Ka, pH', 'pH=6.70; Concentration=0.00200', {'Ka': '1.49x10-11 mol dm-3'}, dict(bad='pH=7.60; Concentration=0.0300', board=['Edexcel', 'OCR'])),
+ ('Arrhenius Equation', 'Rate constant k=4.10e-4 dm3 mol-1 s-1; Activation=71.5; Temperature=320', {'Constant A': '1.95x108 dm3 mol-1 s-1'}, dict(board='Edexcel')),
+ ('Arrhenius Equation', 'Pre-exp. A=6.20e8 dm3 mol-1 s-1; Activation=71.5; Temperature=320', {'Rate constant k': '0.00132 dm3 mol-1 s-1'}, dict(board='OCR')),
+ ('Arrhenius: Two k', 'k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318', {'Activation energy Ea': '68.1 kJ mol-1'}, dict(bad='k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318; Activation=95.0', board='OCR')),
+ ('Mean Titre', '', {'Mean titre': '22.45 cm3'}, dict(table=[['', '', '22.40'], ['', '', '22.50']], bad=[['22.75', '0.25', '22.80'], ['', '', '22.50']], board='OCR')),
+ ('Protons and Electrons', 'or symbol=PbI2', {'Protons': '188'}, dict(bad='Atomic=119', board=['Edexcel', 'OCR'])),
+ ('Ionisation Energies', '', {'Electrons in outer shell': '3', 'Group': '3 (13 of 18)'}, dict(table=[['801'], ['2427'], ['3660'], ['25026']], bad=[['801'], [''], ['3660'], ['25026']], miss=[[''], ['2427'], ['3660'], ['25026']], board=['Edexcel', 'OCR'])),
+ ('% Uncertainty', 'Value measured=18.20; Accepted=18.72', {'Percentage error': '2.778 %'}, dict(work=['{difference}/{accepted value}', '{18.72-18.2}/{18.72}'], board=['Edexcel', 'OCR'])),
  # (the end of those)
  # faults an independent check found (December): the pH values are from the balance of all the charges, solved by bisection in Python
  ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"])),       # Ka[HA]/[A-] says 0.98, lower than before any alkali
@@ -734,20 +747,6 @@ CASES = [
  ('Protons and Electrons', 'Atomic=118', {'Protons': '118'}, dict(bad='Atomic=119')),
  ('Mean Titre', '', {'Mean titre': '22.45 cm3'}, dict(table=[['', '', '22.40'], ['', '', '22.50']])),
  ('ln k Graph: Data', 'Second=ln k', {'Activation energy Ea': '91.9 kJ mol-1'}, dict(table=[['400', '-9.00'], ['440', '-6.40'], ['480', '-4.40']])),
- # the same faults at Edexcel and OCR: the usual equation stays while it is less than 0.2 away, with what is right beside it
- ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=1.50', {'pH': '1.76'}, dict(work=["isn't small beside"], board=['Edexcel', 'OCR'])),
- ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120; Volume added=12.5', {'pH': '2.40'}, dict(work=['Without the approximation pH=2.46', 'A poor approximation'], board=['Edexcel', 'OCR'])),
- ('Titration Curve', 'Acid=Weak; Conc. of acid=0.150; Volume of acid=20.0; Ka=3.98e-3; Conc. of base=0.120', {'Volume at equivalence': '25.0 cm3', 'pH at the start': '1.61', 'pH at half-equivalence': '2.40'}, dict(work=['Without the approximation pH=1.65', 'Without the approximation pH=2.46'], board=['Edexcel', 'OCR'])),
- ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.150; Volume of acid=20.0; Conc. of alkali=0.120; Its volume=1.50', {'pH': '1.76'}, dict(board=['Edexcel', 'OCR'])),
- ('Buffer', 'Ka=3.98e-3; Conc. of weak acid=0.150; Volume of acid=20.0; Conc. of alkali=0.120; Its volume=12.5', {'pH': '2.40'}, dict(work=['Without the approximation pH=2.46'], bad='Ka=3.98e-3; pH=1.80; Conc. of weak acid=0.0200; Conc. of salt=0.0200; Total volume=100', board=['Edexcel', 'OCR'])),
- ('Weak Acid: Ka, pH', 'pH=6.70; Concentration=0.00200', {'Ka': '1.49x10-11 mol dm-3'}, dict(bad='pH=7.60; Concentration=0.0300', board=['Edexcel', 'OCR'])),
- ('Arrhenius Equation', 'Rate constant k=4.10e-4 dm3 mol-1 s-1; Activation=71.5; Temperature=320', {'Constant A': '1.95x108 dm3 mol-1 s-1'}, dict(board='Edexcel')),
- ('Arrhenius Equation', 'Pre-exp. A=6.20e8 dm3 mol-1 s-1; Activation=71.5; Temperature=320', {'Rate constant k': '0.00132 dm3 mol-1 s-1'}, dict(board='OCR')),       # with R=8.314
- ('Arrhenius: Two k', 'k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318', {'Activation energy Ea': '68.1 kJ mol-1'}, dict(bad='k at temperature 1=3.20e-4; Temperature 1=300; k at temperature 2=1.50e-3; Temperature 2=318; Activation=95.0', board='OCR')),
- ('Mean Titre', '', {'Mean titre': '22.45 cm3'}, dict(table=[['', '', '22.40'], ['', '', '22.50']], bad=[['22.75', '0.25', '22.80'], ['', '', '22.50']], board='OCR')),
- ('Protons and Electrons', 'or symbol=PbI2', {'Protons': '188'}, dict(bad='Atomic=119', board=['Edexcel', 'OCR'])),       # 82+2x53: more than 118 in a formula is right
- ('Ionisation Energies', '', {'Electrons in outer shell': '3', 'Group': '3 (13 of 18)'}, dict(table=[['801'], ['2427'], ['3660'], ['25026']], bad=[['801'], [''], ['3660'], ['25026']], miss=[[''], ['2427'], ['3660'], ['25026']], board=['Edexcel', 'OCR'])),
- ('% Uncertainty', 'Value measured=18.20; Accepted=18.72', {'Percentage error': '2.778 %'}, dict(work=['{difference}/{accepted value}', '{18.72-18.2}/{18.72}'], board=['Edexcel', 'OCR'])),
 ]
 WORDS = {'vaporisation': 'Calorimetry', 'solubility': 'Moles', 'heater': 'Calorimetry', 'hydrolysed': 'Back Titration', 'anhydrous': 'n or M', 'back titration': 'Back Titration', 'excess': 'Back Titration', 'gas volumes': 'Reacting Gas',
  'combustion analysis': 'Combustion Analysis', 'hydrocarbon': 'CxHy', 'mole fraction': 'Mole Fraction', 'overall yield': 'Overall Yield', 'cell representation': 'Cell from', 'ligand': 'Oxidation State', 'atomisation': 'Bond Enthalpies', 'isotopes': 'Relative Atomic Mass',
