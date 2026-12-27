@@ -14,6 +14,9 @@ find: find the integral, integrate root x, integrate (2x+1)^5, integrate sin^2 x
 | cos kx | sin kx/k | learn |
 | tan x | ln\|sec x\| | given |
 | cot x | ln\|sin x\| | given |
+@ edexcel
+The booklet also has sec² kx, sec kx, cosec kx, and tan and cot with kx.
+@ all
 ! Dividing by k, not times k. And **−cos** for sin.
 
 ## Powers of x
@@ -46,6 +49,8 @@ find: top is the derivative of the bottom, ln of the bottom, integrate by recogn
 **∫ f'(x)/f(x) dx = ln|f(x)| + c**
 @ aqa
 This one is in the booklet.
+@ edexcel
+This one is **not** in the booklet: learn it.
 @ all
 
 **∫ x/(x² + 1) dx** = ½ ln(x² + 1). The top is half of the derivative of the bottom.

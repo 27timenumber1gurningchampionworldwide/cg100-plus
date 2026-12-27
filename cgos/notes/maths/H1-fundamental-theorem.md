@@ -9,12 +9,13 @@ find: given f'(x) and a point on the curve find f(x), find the equation of the c
 $$∫f(x)dx=F(x)+c$$ learn
 $$int(f(x),a,b)=F(b)-F(a)$$ learn
 - Without limits: always **+ c**.
+- And back: the derivative of the integral of f from a to x is **f(x)**.
 - With limits: a number, no c. It is the area under the curve while f(x) ≥ 0.
 
 ## With limits
 find: definite integral worked example, square brackets, top limit minus bottom limit
 
-$$int(3x^2-2,1,3)$$
+$$int((3x^2-2),1,3)$$
 1. = [x³ − 2x] from 1 to 3
 2. = (27 − 6) − (1 − 2)
 3. = 21 − (−1) = **22**
