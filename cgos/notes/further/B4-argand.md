@@ -28,8 +28,8 @@ text 214 88 "in the real axis"
 
 ## The formulas
 $$abs(z)=sqrt(x²+y²)$$ learn
-z = r(cos θ + i sin θ) is the **modulus-argument form**.
-r = |z| and θ = arg z, with **−π < θ ≤ π**.
+$z=r(cosθ+i*sinθ)$ is the **modulus-argument form**.
+r = |z| and θ is arg z, with **−π < θ ≤ π**.
 
 ## The argument, quadrant by quadrant
 find: argument in second quadrant third quadrant, tan inverse gives wrong angle
@@ -49,11 +49,12 @@ text 180 10 "Im" grey
 ! Typing arctan(y ÷ x) and stopping. It is wrong by π on the left half. **Draw it first.**
 
 ## Worked example
-Write z = −3 + √3 i in modulus-argument form.
-1. r = √(9 + 3) = √12 = 2√3
-2. α = arctan(√3 ÷ 3) = π/6
-3. z is top left, so θ = π − π/6 = 5π/6
-4. z = 2√3(cos 5π/6 + i sin 5π/6)
+Write $z=-3+√3*i$ in modulus-argument form.
+1. $r=√(9+3)=√12=2√3$
+2. $α="arctan"(√3/3)=π/6$
+3. z is top left, so $θ=π-π/6=5π/6$
+4. Put them in:
+**$$z=2√3*(cos(5π/6)+i*sin(5π/6))$$**
 
 ## Reflect and turn
 find: reflection in the imaginary axis, reflection in the real axis, minus z star

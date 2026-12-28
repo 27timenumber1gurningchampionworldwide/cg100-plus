@@ -5,12 +5,12 @@ find: by considering C + iS show that, sums of series using de moivre, find the 
 
 # Series: C + iS
 
-A sum of cosines C and the matching sum of sines S make **C + iS**, a geometric or binomial series in e^(iθ). Sum it, then take the real or imaginary part.
+A sum of cosines C and the matching sum of sines S make **C + iS**, a geometric or binomial series in $e^(iθ)$. Sum it, then take the real or imaginary part.
 
 ## Method
 1. Write S with the same coefficients as C (or the other way round).
-2. C + iS: each cos nθ + i sin nθ is e^(inθ).
-3. Sum the geometric series, or spot (1 + e^(iθ))ⁿ.
+2. C + iS: each $cos(nθ)+i*sin(nθ)$ is $e^(niθ)$
+3. Sum the geometric series, or spot $(1+e^(iθ))^n$
 4. Make the bottom real (below).
 5. Real part is C, imaginary part is S.
 
@@ -19,19 +19,23 @@ find: multiply by conjugate e^-i theta, 1 + e^i theta = 2cos(theta/2)
 
 | Bottom | Do |
 |---|---|
-| 1 − a e^(iθ) | × 1 − a e^(−iθ): gives 1 − 2a cos θ + a² |
-| e^(iθ) − 1 | = 2i sin(θ/2) e^(iθ/2) |
-| e^(iθ) + 1 | = 2 cos(θ/2) e^(iθ/2) |
+| $1-a*e^(iθ)$ | $"times "1-a*e^(-iθ)" is "1-2a*cosθ+a^2$ |
+| $e^(iθ)-1$ | $=2i*sin(θ/2)*e^(iθ/2)$ |
+| $e^(iθ)+1$ | $=2cos(θ/2)*e^(iθ/2)$ |
 
 ## Worked example
-C = 1 + ½ cos θ + ¼ cos 2θ + ... for ever. Find C.
-1. C + iS = 1 + ½e^(iθ) + ¼e^(2iθ) + ...
-2. Geometric, first term 1, ratio ½e^(iθ). Its modulus is ½ < 1, so it converges.
-3. $C+iS=1/(1-½e^(iθ))=2/(2-e^(iθ))$
-4. × (2 − e^(−iθ)): bottom = 4 − 4 cos θ + 1
-5. Top = 4 − 2 cos θ + 2i sin θ
-6. $C=(4-2cosθ)/(5-4cosθ)$
-7. The imaginary part gives $S=(2sinθ)/(5-4cosθ)$
+Find C, a sum for ever:
+$$C=1+1/2*cosθ+1/4*cos(2θ)+...$$
+1. $C+iS=1+1/2*e^(iθ)+1/4*e^(2iθ)+...$
+2. Geometric, first term 1, ratio $1/2*e^(iθ)$. Its modulus is $1/2$, less than 1, so it converges.
+3. Sum to infinity:
+$$C+iS=1/(1-1/2*e^(iθ))=2/(2-e^(iθ))$$
+4. Top and bottom × $(2-e^(-iθ))$. Bottom: $4-4cosθ+1$
+5. Top: $4-2cosθ+2i*sinθ$
+6. The real part is C:
+**$$C=(4-2cosθ)/(5-4cosθ)$$**
+7. The imaginary part is S:
+$$S=(2sinθ)/(5-4cosθ)$$
 + Say why it converges: the modulus of the ratio is less than 1.
 
 ## Go on

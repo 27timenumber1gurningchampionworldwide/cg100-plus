@@ -29,7 +29,7 @@ nodes
 | SB + AB − BT = 0 | B: in = out |
 | AT + BT = 1 | one arc reaches T |
 
-Answer: SA = AB = BT = 1, the rest 0: length **8**.
+Answer: SA, AB and BT are 1, the rest 0: length **8**.
 
 ## The six types
 find: which LP for which problem
@@ -47,8 +47,9 @@ An undirected arc needs **two** variables: AB and BA.
 
 ## Maximum flow
 The same network with the numbers as capacities: maximise SA + SB
-1. SA − AB − AT = 0, SB + AB − BT = 0
+1. In = out: $SA-AB-AT=0$ and $SB+AB-BT=0$
 2. SA ≤ 3, SB ≤ 5, AB ≤ 1, AT ≤ 7, BT ≤ 4
+
 Answer: SA = 3, AT = 3, SB = 4, BT = 4: flow **7**. Cut SA, BT: 3 + 4 = 7, so it is maximal.
 
 ## Longest path
@@ -58,7 +59,9 @@ Directed arcs, maximise 3SA + 5SB + AB + 7AT + 4BT: SA, AT, length **10**. For a
 find: allocation problem LP transportation problem LP matching
 
 A1 = 1 if A gets job 1. Minimise 5A1 + 2A2 + … with
-- A1 + A2 + A3 = 1 for each person, A1 + B1 + C1 = 1 for each job
+- each person: A1 + A2 + A3 = 1
+- each job: A1 + B1 + C1 = 1
+
 Transportation: A1 = the **number** of units from A to 1. The right sides are the supplies and the demands.
 ! Only half of the constraints: every row **and** every column.
 

@@ -10,33 +10,33 @@ If the coefficients are **real**, complex roots come in **conjugate pairs**: if 
 
 ## The factor from a pair
 $$z²-2az+(a²+b²)$$ learn
-z² − (sum of the pair)z + (product of the pair).
+That is $z^2-("sum")*z+"product"$ of the pair.
 
 ## Quadratics
 find: discriminant negative, square root of a negative number
 
-Use the formula with √(−36) = 6i. Solve z² − 4z + 13 = 0.
+Use the formula with $√(-36)=6i$. Solve $z^2-4z+13=0$
 1. $z=(4±sqrt(16-52))/2$
-2. $z=(4±6i)/2$ so z = 2 ± 3i
+2. $z=(4±6i)/2$ so **$z=2±3i$**
 
 No real roots means **b² − 4ac < 0**. For x² + 6x + c: 36 − 4c < 0, so c > 9.
 
 ## Cubics
 find: solve cubic with one real root, factor theorem
 
-A cubic with real coefficients has at least **one real root**. Solve z³ − 5z² + 17z − 13 = 0.
-1. Try small numbers: f(1) = 1 − 5 + 17 − 13 = 0, so (z − 1) is a factor.
-2. Divide: (z − 1)(z² − 4z + 13) = 0
-3. z = 1, 2 + 3i, 2 − 3i
+A cubic with real coefficients has at least **one real root**. Solve $z^3-5z^2+17z-13=0$
+1. Try small numbers: $f(1)=1-5+17-13=0$, so (z − 1) is a factor.
+2. Divide: $(z-1)(z^2-4z+13)=0$
+3. z = 1, **2 + 3i**, **2 − 3i**
 
 ## Quartics
 find: one complex root of a quartic given, find the other three roots
 
-1 + 2i is a root of z⁴ + 3z² + 6z + 10 = 0. Find the others.
+1 + 2i is a root of $z^4+3z^2+6z+10=0$. Find the others.
 1. The coefficients are real, so 1 − 2i is a root too.
-2. Factor: sum 2, product 1² + 2² = 5, so z² − 2z + 5.
-3. Divide: (z² − 2z + 5)(z² + 2z + 2)
-4. z² + 2z + 2 = 0 gives z = −1 ± i.
+2. Sum 2, product $1^2+2^2=5$: the factor is $z^2-2z+5$
+3. Divide: $(z^2-2z+5)(z^2+2z+2)=0$
+4. $z^2+2z+2=0$ gives **$z=-1±i$**
 + **Say why** the conjugate is a root: "the coefficients are real".
 + Unknown coefficients: multiply the factors out and compare, or use the sum and product of the roots.
 ! Using conjugate pairs when a coefficient is complex.

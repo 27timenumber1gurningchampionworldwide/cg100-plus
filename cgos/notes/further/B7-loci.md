@@ -36,7 +36,7 @@ arc 130 100 34 0 30
 text 172 90 "θ"
 cap **arg(z − a) = θ**: a half-line from a at angle θ. The point a itself is **not** in it.
 ```
-+ |z + 2 − i| = |z − (−2 + i)|: the centre is −2 + i. **Both signs change.**
++ $|z+2-i|=|z-(-2+i)|$: the centre is −2 + i. **Both signs change.**
 ! A full line for arg(z − a) = θ. It goes one way only.
 @ aqa
 - AQA asks for the circle and the half-line. The second drawing, |z − a| = |z − b|, is for the other boards.
@@ -83,7 +83,8 @@ cap arg of the centre + arcsin(r ÷ d) = arctan(4/3) + arcsin(2/5) = 0.927 + 0.4
 ## Turn it into x and y
 find: cartesian equation of the locus
 
-Put z = x + iy. |z − 3 − 4i| = 2 becomes (x − 3)² + (y − 4)² = 4.
+Put z = x + iy. Then $|z-3-4i|=2$ becomes
+$$(x-3)^2+(y-4)^2=4$$
 
 ## Go on
 [Draw one](solve:Further: Argand Diagram, Loci)

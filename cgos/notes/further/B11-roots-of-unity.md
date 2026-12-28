@@ -6,16 +6,18 @@ find: 1 + omega + omega^2 = 0, find the other vertices of the regular polygon, t
 
 # Roots of Unity
 
-The n roots of zⁿ = 1 are 1, ω, ω², ..., ωⁿ⁻¹ with ω = e^(2πi/n). They **add up to 0**, and ωⁿ = 1.
+The n roots of $z^n=1$ are 1, ω, ω², ..., $ω^(n-1)$ with $ω=e^(2πi/n)$. They **add up to 0**, and $ω^n=1$.
 
 $$1+ω+ω²+...+ω^(n-1)=0$$ learn
-**Why:** it is a geometric series: (ωⁿ − 1)/(ω − 1), and ωⁿ − 1 = 0 while ω ≠ 1.
+**Why:** it is a geometric series with sum $(ω^n-1)/(ω-1)$, and $ω^n-1=0$ while ω ≠ 1.
 
 ## Simplifying with ω
 find: evaluate (1+omega)(1+omega^2), simplify expression in omega
 
-For cube roots: ω³ = 1 and 1 + ω + ω² = 0. Any higher power comes down by taking off 3s, and 1 + ω = −ω².
-Example: (1 + ω)(1 + ω²) = 1 + ω + ω² + ω³ = 0 + 1 = **1**
+For cube roots, $ω^3=1$ and $1+ω+ω^2=0$. Any higher power comes down by taking off 3s, and $1+ω=-ω^2$.
+Example:
+$$(1+ω)(1+ω^2)=1+ω+ω^2+ω^3$$
+**$$=0+1=1$$**
 
 ## Corners of a polygon
 find: centre and one vertex given, find the other vertices of a square, equilateral triangle on argand diagram
@@ -35,17 +37,17 @@ arrow 1 1 0 -0.732 purple thick
 step 1
 cap Equilateral triangle, centre 1 + i, one corner 3 + i. The arrow is **2**.
 step 2
-cap Turn by 2π/3: 2ω = −1 + √3 i. Add the centre: **(1 + √3)i**
+cap Turn by 120°: 2ω = −1 + √3 i. Add the centre: **(1 + √3)i**
 step 3
 cap Again: 2ω² = −1 − √3 i. Add the centre: **(1 − √3)i**
 ```
 ! Multiplying the corner itself by ω. That turns it about O, not about the centre.
-A square uses i (a quarter turn): corners c + (v − c)i, c − (v − c), c − (v − c)i.
+A square uses i (a quarter turn): corners $c+(v-c)*i$, $c-(v-c)$, $c-(v-c)*i$.
 
 ## Show that a triangle is equilateral
 find: prove that the triangle is equilateral
 
-Take the two sides that start at the **same corner** a. Show that c − a = (b − a)e^(iπ/3), or with e^(−iπ/3): same length, 60° apart.
+Take the two sides that start at the **same corner** a. Show that $c-a=(b-a)*e^(iπ/3)$, or with $e^(-iπ/3)$: same length, 60° apart.
 ! Sides taken round the triangle, b − a and c − b. They are 120° apart as arrows.
 
 ## Go on
