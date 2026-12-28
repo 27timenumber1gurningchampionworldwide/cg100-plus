@@ -18,6 +18,7 @@
 #include "theme.h"
 #include "advanced.h"
 #include "oshook.h"
+#include "usblink.h"
 #include "save.h"
 #include "cas.h"
 #include "elog.h"
