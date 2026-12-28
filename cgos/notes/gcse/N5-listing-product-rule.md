@@ -15,6 +15,8 @@ find: no digit used twice, repeated digits allowed, how many codes
 |---|---|
 | repeats allowed | 10 × 10 × 10 = 1000 |
 | all different | 10 × 9 × 8 = 720 |
+A **number** can't start with 0, a code can: there are 9 × 10 × 10 = 900 three-digit numbers.
+
 Fill the place with a rule **first**.
 > 3-digit **even** numbers from 1, 2, 3, 4, 5, no repeats.
 1. Last digit: 2 or 4, so 2 ways

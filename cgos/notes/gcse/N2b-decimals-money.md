@@ -28,7 +28,7 @@ find: divide by 0.3, long division
 1. Make the second number whole. × 100 for both: 840 ÷ 35
 2. 35 × 20 = 700, leaves 140 = 35 × 4
 3. **24**
-Dividing by a number less than 1 makes it **bigger**.
+Dividing by a number between 0 and 1 makes it **bigger**.
 
 ## Use a sum you know
 find: given that 47 x 23 = 1081 work out, place value

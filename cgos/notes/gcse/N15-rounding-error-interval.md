@@ -10,6 +10,7 @@ find: write down the error interval, complete the error interval, correct to 1 d
 **Truncated** (cut off): a whole unit, upwards only.
 > x = 8.3 truncated to 1 decimal place: **8.3 ≤ x < 8.4**
 + ≤ on the left, < on the right.
+! "The most 8.3 can be is 8.349." 8.3499 rounds to 8.3 too, so write < 8.35.
 
 ## See it
 find: number line error interval, half a unit

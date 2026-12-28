@@ -10,7 +10,7 @@ find: write as a single power of, work out the value of 16 to the power 3/4, fin
 | aᵐ × aⁿ | aᵐ⁺ⁿ (add) |
 | aᵐ ÷ aⁿ | aᵐ⁻ⁿ (take away) |
 | (aᵐ)ⁿ | aᵐⁿ (multiply) |
-| a⁰ | 1 |
+| a⁰ | 1 (a is not 0) |
 $$a^(-n)=1/a^n$$ learn
 $$a^(m/n)=(root(n,a))^m$$ learn
 Bottom number: the **root**. Top number: the **power**. Minus: **one over**.

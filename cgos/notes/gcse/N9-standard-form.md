@@ -6,7 +6,7 @@ find: write in standard form, write as an ordinary number, how many times bigger
 # Standard Form
 
 $$A×10^n$$ learn
-**1 ≤ A < 10** and n is a whole number.
+**1 ≤ A < 10** and n is a whole number, which can be negative.
 | Number | Standard form |
 |---|---|
 | 47 000 | 4.7 × 10⁴ |
