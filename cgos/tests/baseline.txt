@@ -247,7 +247,7 @@ sizetest 4 4
 unlztest 132 132
 v200animalltest 68 68
 v200realtest 46 46
-v200subjtest 376 376
+v200subjtest 413 413
 giacparttest 53 53
 v210detest 137 137
 v210cg50test 70 70

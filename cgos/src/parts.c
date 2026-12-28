@@ -455,10 +455,10 @@ void parts_look_again(void)
     giac_look_again();
 }
 /* One search of storage for all of them (V210NOTES: and for the subjects' notes, which are asked for again when giac's is) */
-static uint8_t notes_seen;                      /* a bit each; NSJ's: looked */
+static uint16_t notes_seen;                     /* a bit each; NSJ's: looked */
 static void look(void)
 {
-    enum { FILES = PARTS_MAX + 24 };            /* (the languages' too) */
+    enum { FILES = PARTS_MAX + 24 };            /* (giac's, the languages' and the notes' too: 16 now) */
     file_find_t *f = malloc(FILES * sizeof *f);
     cg_file_watch = GIAC_PART_FILE;             /* (from now on) */
     int n = f ? file_find("CG*.CGP", f, FILES) : -1;
@@ -469,7 +469,7 @@ static void look(void)
         for(int j = 0; j < n; j++) if(!strcmp(f[j].name, k < 0 ? GIAC_PART_FILE : part_list[k].file)) *seen = 1;
     }
     notes_seen = 1 << NSJ;
-    for(int j = 0; j < n; j++) for(int s = 0; s < NSJ; s++) if(!strcmp(f[j].name, notes_file[s])) notes_seen |= (uint8_t)(1 << s);
+    for(int j = 0; j < n; j++) for(int s = 0; s < NSJ; s++) if(!strcmp(f[j].name, notes_file[s])) notes_seen |= (uint16_t)(1 << s);
     free(f);
 }
 uint32_t notes_files(void) { if(!notes_seen) look(); return notes_seen; }

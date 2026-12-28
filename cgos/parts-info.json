@@ -232,6 +232,54 @@
    ],
    "storage": "15 MB"
   },
+  "CGNGBIO.CGP": {
+   "version": "1",
+   "title": "GCSE Biology",
+   "about": "Notes for AQA GCSE Biology (8461) and Combined Science, Higher",
+   "listed": false,
+   "default": false,
+   "required": false,
+   "needs": [
+    "CGNOTES.CGP"
+   ],
+   "subject": "gcsebio",
+   "level": "GCSE",
+   "boards": [
+    "aqa"
+   ]
+  },
+  "CGNGCHEM.CGP": {
+   "version": "1",
+   "title": "GCSE Chemistry",
+   "about": "Notes for AQA GCSE Chemistry (8462) and Combined Science, Higher",
+   "listed": false,
+   "default": false,
+   "required": false,
+   "needs": [
+    "CGNOTES.CGP"
+   ],
+   "subject": "gcsechem",
+   "level": "GCSE",
+   "boards": [
+    "aqa"
+   ]
+  },
+  "CGNGPHYS.CGP": {
+   "version": "1",
+   "title": "GCSE Physics",
+   "about": "Notes for AQA GCSE Physics (8463) and Combined Science, Higher",
+   "listed": false,
+   "default": false,
+   "required": false,
+   "needs": [
+    "CGNOTES.CGP"
+   ],
+   "subject": "gcsephys",
+   "level": "GCSE",
+   "boards": [
+    "aqa"
+   ]
+  },
   "CGLANGFR.CGP": {
    "version": "1",
    "title": "French",

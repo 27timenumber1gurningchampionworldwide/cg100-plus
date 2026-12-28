@@ -2983,6 +2983,7 @@ static char const *sci_name(int i, char const **keys)
     sci_subject_t const *sb = NULL;
     int s = i - sci_count(), own = s - NSJ;             /* behind the forms: the subjects, then Computer Science's tools */
     char const *k = "", *l, *where;
+    if(s >= 0 && s < NSJ && !subject_listed(s)) { if(keys) *keys = k; return k; }        /* (it has no name while there is nothing of it) */
     if(s < 0) {
         sci_row_t const *f = sci_form(i, &sb);
         l = f->name; k = f->keys; where = sb->name;
@@ -3013,7 +3014,7 @@ static void sci_rows_same(void)             /* a part put there since: its rows 
 {
     static int was = -1;
     int now = cs_count();
-    for(int s = 0; s < NSJ; s++) now = now << 1 | subjects[s].there();
+    for(int s = 0; s < NSJ; s++) now = now << 1 | subject_there(s);
     if(now == was) return;
     if(was < 0) has = malloc(sizeof *has);
     was = now;
@@ -3529,6 +3530,7 @@ static int installed(uint16_t *found, int n)
 /* V200NOTEFIND: the words inside My files, HOME's last row. The files are read when it is picked, not at a key: a letter
    typed on HOME costs what it did. inside_q: what is typed; inside_maths: with signs in it, so its letters stay small */
 static int nother;                          /* V200SUBJ: how many rows "Other subjects" stands for (others_apart) */
+static bool only_others;                    /* ... or the whole list is theirs: nobody here takes any of what was found */
 static char const *inside_q = "";
 /* V200SUBJSEARCH: the lines found inside the pages, for NOTE0's rows */
 static note_hit_t notes[NNOTES];
@@ -4098,7 +4100,7 @@ static int subject_first(char const *q, uint16_t *found, int n)
     if(!strcasecmp(q, "subjects")) return put_first(row_by_label("My Subjects"), found, n);      /* (the list itself, not "Change the Subject") */
     for(int other = 0; other < 2 && !put; other++)
         for(int s = NSJ - 1; s >= 0; s--)
-            if(subject_taken(s) != other && subject_named(s, q)) { n = put_first(SCI0 + SCISUB + s, found, n); put++; }
+            if(subject_taken(s) != other && subject_listed(s) && subject_named(s, q)) { n = put_first(SCI0 + SCISUB + s, found, n); put++; }
     return n;
 }
 /* Is this row of subjects nobody here takes? What GCSE Maths has is no other subject to somebody who takes A-level maths: 2, told only when there is
@@ -4119,6 +4121,7 @@ static char others_q[72];                   /* ... in the search for this */
 static int others_apart(char const *q, uint16_t *found, int n)
 {
     nother = 0;
+    only_others = false;
     if(!os_extras) return n;
     if(!other && !(other = malloc(OTHER_MAX * sizeof *other))) return n;
     if(strcmp(others_q, q)) others_on = false;
@@ -4131,6 +4134,7 @@ static int others_apart(char const *q, uint16_t *found, int n)
     if(k && !(others_on && nother)) { others_on = false; return k; }
     memcpy(found, other, (size_t)nother * sizeof *found);
     k = nother;
+    only_others = k && !others_on;
     nother = 0;
     return k;
 }
@@ -4308,7 +4312,7 @@ static bool screen_open(cat_screen_t const *sc, cursor_t *c, bool *typed)
 static bool sci_pick(int picked)
 {
     int i = picked - SCI0, s = i - SCISUB;
-    return s < 0 ? sci_open(i) : s >= NSJ ? cs_open_any(s - NSJ) : subject_on(s) ? subjects[s].run() : subject_page_at(s);
+    return s < 0 ? sci_open(i) : s >= NSJ ? cs_open_any(s - NSJ) : subject_on(s) ? subject_run(s) : subject_page_at(s);
 }
 static int home_pick(int picked, cursor_t *c)
 {
@@ -4438,6 +4442,7 @@ static int row_has(int it, char const (*w)[32], int8_t const *stem, int k, bool 
     bool const element = !l && it >= ELEM0 && it < ELEM0 + 119;
     if(element) l = hs_elem_name(it - ELEM0);
     if(!l) return FULL;                     /* (a constant, a file: by its name) */
+    if(it >= SCI0 + SCISUB && it < SCI0 + SCISUB + NSJ) keys = subjects[it - SCI0 - SCISUB].keys;       /* (COMBINED SCIENCE: subject_first put it there) */
     for(int j = 0; j < k; j++) {
         int const n = stem[j] > 3 ? stem[j] : (int)strlen(w[j]);
         if(notes_asks(w[j])) continue;
@@ -4491,7 +4496,7 @@ static int topic_rows(char const *q, char const (*w)[32], int8_t const *stem, in
     }
     int at = scope ? n : 0, rows = 0;
     bool const titled = ntopics && notes[0].id >= 0 && in_name(notes_title(notes[0].src - NS_TOPIC, notes[0].id, false), q);
-    if(said >= 0 && ntopics && notes[0].id < 0) at = 0;
+    if(ntopics && ((said >= 0 && notes[0].id < 0) || only_others)) at = 0;        /* (a note of a subject taken, over the tools of one that isn't) */
     else if(!scope) {
         int r = 0;
         for(int some = 0; at < n && (r = row_has(found[at], mw, mstem, mk, titled)) && (r == FULL || some++ < (titled ? 2 : 5)); ) at++;
@@ -4556,7 +4561,7 @@ static bool topics_ready(void)
 static uint32_t note_sources(void)
 {
     uint32_t src = 0;
-    for(int i = 0; i < NS_SHEETS; i++) if(subject_taken(note_sj[i]) && subjects[note_sj[i]].there()) src |= 1u << i;
+    for(int i = 0; i < NS_SHEETS; i++) if(subject_taken(note_sj[i]) && subject_there(note_sj[i])) src |= 1u << i;
     return src | (uint32_t)(subject_maths() || subject_taken(SJ_GCSE)) << NS_SHEETS;
 }
 /* q has a word that is not one of the little ones (EXACT VALUES has none) */
