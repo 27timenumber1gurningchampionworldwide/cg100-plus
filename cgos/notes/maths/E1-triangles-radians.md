@@ -46,7 +46,8 @@ text 240 72 "Red B is"
 text 240 90 "180° − green B"
 ```
 > A = 30°, a = 6, b = 10
-1. sin B = 10 sin 30°/6 = 0.8333
+1. The sine rule for B:
+$$sin(B)=(10sin(30°))/6=0.8333$$
 2. B = 56.4° or 180° − 56.4° = **123.6°**
 3. Keep an angle only if A + B < 180°. Here both do.
 + Read the question for "obtuse", "acute" or "longest side".
@@ -55,17 +56,18 @@ text 240 90 "180° − green B"
 ## Radians
 find: convert, pi radians, degrees into radians, 1 radian
 
-**180° = π radians.** Degrees to radians: × π/180. Radians to degrees: × 180/π. 1 radian is about 57.3°. The angles of a triangle add up to **π**.
+**180° = π radians.** 1 radian is about 57.3°. The angles of a triangle add up to **π**.
+Degrees to radians: times $π/180$. Radians to degrees: times $180/π$.
 One radian is the angle at the centre when the arc is as long as the radius.
 
 | ° | 30 | 45 | 60 | 90 | 180 |
 |---|---|---|---|---|---|
-| rad | π/6 | π/4 | π/3 | π/2 | π |
+| rad | $π/6$ | $π/4$ | $π/3$ | $π/2$ | π |
 
 ## Arc, sector, segment
 find: s = r theta, half r squared theta, arc length, perimeter of a sector, area of a segment, minor major
 
-```fig 112
+```fig 146
 shape 141.4 74.0 137.1 64.3 131.5 55.3 124.7 47.2 116.8 40.1 108.0 34.2 98.5 29.5 88.4 26.3 77.9 24.4 67.3 24.0 56.8 25.2 fill:teal
 arc 70 100 76 20 100 blue thick
 line 70 100 141.4 74.0 blue thick
@@ -76,16 +78,23 @@ text 88 82 "θ"
 text 104 98 "r"
 text 50 62 "r"
 text 128 36 "s"
-text 176 16 "Arc: s = rθ" bold
-text 176 38 "Sector: A = ½r²θ" bold
-text 176 60 "Triangle: ½r² sin θ" bold
-text 176 82 "Segment = sector"
-text 176 100 "− triangle"
+text 176 14 "Arc: s = rθ" bold
+text 176 40 "Sector:" bold
+math 232 24 "1/2*r^2*θ"
+text 176 82 "Triangle:" bold
+math 240 66 "1/2*r^2*sin(θ)"
+text 176 116 "Segment = sector"
+text 176 134 "− triangle"
 ```
 $$s=r*θ$$ learn
 $$A=1/2*r^2*θ$$ learn
 ! θ must be in **radians**. The calculator too.
-**r = 6 cm, θ = 1.2:** arc 7.2 cm, **perimeter** 7.2 + 6 + 6 = 19.2 cm, sector 21.6 cm², triangle 18 sin 1.2 = 16.8 cm², segment 4.82 cm².
+> r = 6 cm, θ = 1.2
+- Arc: $6×1.2=7.2$ cm
+- **Perimeter**: 7.2 + 6 + 6 = 19.2 cm
+- Sector: $1/2×6^2×1.2=21.6$ cm²
+- Triangle: $1/2×6^2×sin(1.2)=16.8$ cm²
+- Segment, not rounded before: 4.82 cm²
 ! The perimeter of a sector has the two radii in it.
 
 ## Any angle

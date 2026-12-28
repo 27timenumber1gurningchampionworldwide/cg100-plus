@@ -6,7 +6,9 @@ find: find the centre and radius, find the equation of the tangent to the circle
 # Circles
 
 $$(x-a)^2+(y-b)^2=r^2$$ learn
-Centre (a, b), radius r. **(x − 3)² + (y + 2)² = 25**: centre (3, −2), radius 5.
+Centre (a, b), radius r.
+$$(x-3)^2+(y+2)^2=25$$
+has the centre (3, −2) and the radius 5.
 ! Signs turn round, and the right side is r **squared**: 25 means r = 5.
 
 ## Three facts
@@ -44,30 +46,35 @@ text 300 114 "tangent" c
 ## Find the centre and radius
 find: x^2 + y^2 + 6x - 4y = 3, complete the square for x and y, write in the form (x-a)^2+(y-b)^2
 
-> x² + y² − 6x + 4y − 12 = 0
-1. (x − 3)² − 9 + (y + 2)² − 4 − 12 = 0
-2. (x − 3)² + (y + 2)² = 25
+> $x^2+y^2-6x+4y-12=0$
+1. Complete both squares:
+$$(x-3)^2-9+(y+2)^2-4-12=0$$
+2. Numbers to the right:
+$$(x-3)^2+(y+2)^2=25$$
 3. **Centre (3, −2), radius 5**
 @ edexcel
-Also written x² + y² + 2fx + 2gy + c = 0: centre (−f, −g), radius √(f² + g² − c).
+Also written $x^2+y^2+2fx+2gy+c=0$: centre (−f, −g), radius $√(f^2+g^2-c)$.
 @ all
 If the right side comes out negative, there is no such circle.
 
 ## Tangent at a point
 find: equation of the tangent to the circle at the point, normal to a circle, gradient of the radius
 
-> Tangent to (x − 3)² + (y + 2)² = 25 at P(6, 2)
-1. Gradient of the radius: (2 − (−2))/(6 − 3) = 4/3
-2. Tangent: −3/4, because it is perpendicular to the radius
-3. **y − 2 = −(3/4)(x − 6)**, or 3x + 4y − 26 = 0
+> Tangent to $(x-3)^2+(y+2)^2=25$ at P(6, 2)
+1. Gradient of the radius:
+$$(2-(-2))/(6-3)=4/3$$
+2. The tangent is perpendicular to it: $-3/4$
+3. Through P:
+$$y-2=-3/4*(x-6)$$
+or 3x + 4y − 26 = 0.
 The **normal** at P is the radius made longer: it goes through the centre.
-Length of a tangent from a point T: Pythagoras, √(CT² − r²).
+Length of a tangent from a point T: Pythagoras, $√(CT^2-r^2)$.
 
 ## Line and circle
 find: intersect, does the line meet the circle, shortest distance from the circle, tangent to the circle find k, length of chord
 
 Put the line into the circle and use the discriminant: > 0 two points, = 0 a **tangent**, < 0 it misses.
-**Chord length:** half of it is √(r² − d²), d = distance from the centre to the chord.
+**Chord length:** half of it is $√(r^2-d^2)$, d = distance from the centre to the chord.
 **In, on or out?** Work out the distance from the point to the centre. Less than r: inside. More: outside.
 **Two circles**, distance between the centres d: they touch outside when d = r₁ + r₂, inside when d is the difference of the radii.
 

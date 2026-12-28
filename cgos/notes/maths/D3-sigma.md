@@ -12,21 +12,26 @@ $$sum(2*r+1,r,1,5)$$
 ## Rules
 find: sum of a constant, take out a factor, split the sum, sum from k to n
 
-- Split it: Σ(aᵣ + bᵣ) = Σaᵣ + Σbᵣ
-- Take a number out: Σ5aᵣ = 5Σaᵣ
+- Split it: $∑(a_r+b_r)=∑a_r+∑b_r$
+- Take a number out: $∑5a_r=5∑a_r$
 - Σ of a constant c, n terms: **nc**. Σ of 1 from r = 1 to n is n.
-- Start later: Σ from 5 to 20 = Σ from 1 to 20 − Σ from 1 to **4**
+- Start later: all of them, less those **before** the start:
+$$∑_(r=5)^20 a_r=∑_(r=1)^20 a_r-∑_(r=1)^4 a_r$$
 ! Take away up to the term **before** the start, not up to the start.
 
 ## Which kind of series?
 find: arithmetic or geometric, sum to infinity sigma notation, sum of 3 x 2^r
 
 Write the first three terms and look.
-**Σ (3r + 1), r = 1 to 40:** 4, 7, 10: arithmetic, a = 4, d = 3, n = 40.
-S = 20(8 + 39 × 3) = **2500**
-**Σ 5 × 2ʳ, r = 1 to 8:** 10, 20, 40: geometric, a = 10, r = 2, n = 8.
-S = 10(2⁸ − 1)/(2 − 1) = **2550**
-**Σ 6(1/3)ʳ, r = 0 to ∞:** a = 6, ratio 1/3: 6/(1 − 1/3) = **9**
+> $∑_(r=1)^40 (3r+1)$
+4, 7, 10: arithmetic, a = 4, d = 3, n = 40.
+$$S=20(8+39×3)=2500$$
+> $∑_(r=1)^8 5×2^r$
+10, 20, 40: geometric, a = 10, r = 2, n = 8.
+$$S=(10(2^8-1))/(2-1)=2550$$
+> $∑_(r=0)^∞ 6*(1/3)^r$
+a = 6, ratio $1/3$, for ever:
+$$S_∞=6/(1-1/3)=9$$
 ! r = 0 at the bottom: the first term is the one with r = 0.
 
 ## On the calculator

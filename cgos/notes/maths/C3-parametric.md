@@ -8,28 +8,42 @@ find: find the cartesian equation, show that the cartesian equation is, state th
 x and y are both given by a third letter, the **parameter** t (or θ). Each t gives one point.
 **To get the Cartesian equation** (only x and y):
 - **No sin or cos:** make t the subject of the easier one, put it into the other.
-- **sin and cos:** use **sin²θ + cos²θ = 1**, or 1 + tan²θ = sec²θ.
+- **sin and cos:** use $sin^2(θ)+cos^2(θ)=1$, or $1+tan^2(θ)=sec^2(θ)$.
 
 ## Get rid of t
 find: eliminate the parameter, express t in terms of x
 
-> x = 2t + 1, y = t² − 3
-1. t = (x − 1)/2
-2. **y = ((x − 1)/2)² − 3**
-**x = t + 1/t, y = t − 1/t:** square both and take away: x² − y² = 4.
+> $x=2t+1$ and $y=t^2-3$
+1. t from the first one:
+$$t=(x-1)/2$$
+2. Into the other:
+$$y=((x-1)/2)^2-3$$
+
+> $x=t+1/t$ and $y=t-1/t$
+Square both and take away:
+$$x^2-y^2=4$$
 
 ## With trig
 find: x = 3cos t y = 2 sin t, circle in parametric form, double angle parametric, use an identity to
 
 > x = 2 + 5cos θ, y = −1 + 5sin θ
-1. cos θ = (x − 2)/5 and sin θ = (y + 1)/5
-2. Square and add: **(x − 2)² + (y + 1)² = 25**, a circle.
+1. cos and sin alone:
+$$cos(θ)=(x-2)/5$$
+$$sin(θ)=(y+1)/5$$
+2. Square and add, times 25:
+$$(x-2)^2+(y+1)^2=25$$
+That is a circle.
 
 | Equations | Curve |
 |---|---|
 | r cos θ, r sin θ | circle, radius r |
-| a cos θ, b sin θ | ellipse (x/a)² + (y/b)² = 1 |
-**x = sin θ, y = cos 2θ:** cos 2θ = 1 − 2sin²θ, so **y = 1 − 2x²**, and only for −1 ≤ x ≤ 1.
+| a cos θ, b sin θ | ellipse |
+The ellipse: $(x/a)^2+(y/b)^2=1$
+
+> x = sin θ, y = cos 2θ
+$$cos(2θ)=1-2sin^2(θ)$$
+$$y=1-2x^2$$
+and only for −1 ≤ x ≤ 1.
 
 ## Watch it being drawn
 ```fig 128
