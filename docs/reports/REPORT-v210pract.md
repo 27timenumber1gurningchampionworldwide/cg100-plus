@@ -45,7 +45,7 @@ Missing, and added:
 ## 2. The standard of the other notes
 
 The short answer first, one step a line, formulas drawn, and at the end the forms that do the sums. Karanvir's titles stay, and the wording where it was right.
-Four pictures are new: the string (Physics RP1), the cooling curve (Chemistry RP2), the osmosis graph (Biology RP3), and tables where there were two methods.
+Three drawings are new: the string (Physics RP1), the cooling curve (Chemistry RP2) and the osmosis graph (Biology RP3); and there are tables where a practical has two methods.
 
 | Page | Before and after |
 | --- | --- |
@@ -76,7 +76,7 @@ Every page was looked at in normal, small and large letters, three in the OLED t
 
 ## Tests
 
-- New: `v210practicaltest`, 186 checks in about 5 seconds: every page is there with its number, words, safety and links; the list; 38 searches a subject from HOME; the science that was wrong; the lines in three sizes. With the old
+- New: `v210practicaltest`, 186 checks in about 5 seconds: every page is there with its number, words, safety and links; the list; 41 searches a subject from HOME; the science that was wrong; the lines in three sizes. With the old
   code 33 of them fail.
 - It runs too when only notes change (`tests/groups.py`), beside `v210notestest` (225 of 225).
 - `v210notestest`, `notestest` (97) and `groupstest` (105) pass.
