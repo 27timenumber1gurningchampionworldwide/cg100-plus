@@ -177,6 +177,9 @@ enum {
     /* V210TEX: Display Settings > Bold Maths, and in a note's TOOLS (0 Off, the default; 1 On): the maths of the pages that are read (tex.h) in thicker
        strokes. + on only. Appended: older files load as Off */
     SI_BOLDMATHS,
+    /* V220TOPBAR: System > Display Settings > Top Bar (topbar.h TB_*: 0 Solid, the default, Casio's; 1 Light Tint; 2 Dark Tint) and Hide on
+       Scroll (0 Off, the default; 1 On). + on only. Appended: older files load as Solid and Off */
+    SI_TOPBAR, SI_BARHIDE,
     SI_COUNT
 };
 

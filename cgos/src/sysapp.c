@@ -8,6 +8,7 @@
 #include "sys_assets.h"
 #include "theme.h"
 #include "greatsage.h"
+#include "topbar.h"
 #include "settings.h"
 #include "subject.h"
 #include "notes.h"
@@ -1208,6 +1209,8 @@ static cgrow_t const cg_all[] = {
     { "Colour-blind Safe", PG_DISPLAY, CK_TOG, SI_GRAPHCOL, TG(TG_READ, 5), "Graphs in these colours" },
     { "Graph Lines", PG_DISPLAY, CK_LIST, SI_LINES, TG(TG_EXTRA, 3), "Curves drawn like this" },           /* V200SMOOTH (lines.h) */
     { "Behind Menus", PG_DISPLAY, CK_LIST, SI_BEHIND, TG(TG_LOOK, 5), "The screen behind an open menu" },         /* V200DIM (theme.h) */
+    { "Top Bar", PG_DISPLAY, CK_LIST, SI_TOPBAR, 0, NULL },          /* V220TOPBAR (topbar.h) */
+    { "Hide on Scroll", PG_DISPLAY, CK_TOG, SI_BARHIDE, 0, NULL },
     { "Opening Animations", PG_DISPLAY, CK_LIST, SI_MENUANIM, TG(TG_MOVE, 1), "How apps, pages and menus appear" }, /* V110MYTHEME, V200ANIM (menuanim.c) */
     { "Selector Animation", PG_DISPLAY, CK_TOG, SI_SELANIM, TG(TG_MOVE, 2), "The lit bar glides from row to row" },   /* V200HOMETILE */
     { "Animation Speed", PG_DISPLAY, CK_LIST, SI_ANIMSPEED, TG(TG_MOVE, 3), "How long both of them take" },   /* V200ANIM: for both; only while one is on */
@@ -1266,6 +1269,7 @@ static char const *const fx_names[FX_COUNT] = { "CRT", "Fade" };
 static char const *const anim_names[ANIM_STYLES] = { "Off", "Slide", "Fade", "Zoom", "Push", "CRT" };
 static char const *const speed_names[3] = { "Fast", "Normal", "Relaxed" };
 static char const *const line_names[2] = { "Smooth", "Casio" };
+static char const *const bar_names[TB_LOOKS] = { "Solid (Casio)", "Light Tint", "Dark Tint" };
 static char const *const behind_names[BM_STYLES] = { "Automatic", "Casio", "Darken", "Darken More" };
 static char const *const start_names[SU_COUNT] = { "Your Screen", "CG100+", "Fade", "CRT", "Your Own", "Great Sage" };   /* V200CARET: was "None": the screen you left, at once */
 static char const *const caret_names[CARET_SPEEDS] = { "Off", "Slow", "Medium", "Fast" };
@@ -1289,7 +1293,7 @@ static cglist_t const cg_lists[] = {
     { SI_STARTANIM, SU_COUNT, start_names, "Start-up Animation:" }, { SI_LEVEL, 2, level_names, "Level:" },
     { SI_LINES, 2, line_names, "Graph Lines:" },
     { SI_CARET, CARET_SPEEDS, caret_names, "Smooth Cursor:" }, { SI_CARETBLINK, BLINK_COUNT, blink_names, "Blink:" }, { SI_CARETSHAPE, SHAPE_COUNT, shape_names, "Shape:" },
-    { SI_BEHIND, BM_STYLES, behind_names, "Behind Menus:" }, { SI_POWERMODE, 3, sys_pm_names, "Power Mode:" },
+    { SI_BEHIND, BM_STYLES, behind_names, "Behind Menus:" }, { SI_TOPBAR, TB_LOOKS, bar_names, "Top Bar:" }, { SI_POWERMODE, 3, sys_pm_names, "Power Mode:" },
     { SI_TOOLSOPEN, 2, tools_names, "TOOLS on Casio's HOME opens:" }, { SI_INKEY, 3, inkey_names, "Extra key on Casio's HOME:" }, { SI_OUTKEY, 3, outkey_names, "Exit to Casio's HOME:" },
 };
 static cglist_t const *cg_list(int item)
