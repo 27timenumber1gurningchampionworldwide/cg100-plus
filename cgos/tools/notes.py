@@ -471,13 +471,17 @@ def tokens(text, pairs=False):
     return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 1 and len(w) < 32]
 
 
-def raw_names():
-    """a form's or a type's name as people type it: as the calculator has it"""
-    r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+def raw_names(said=None):
+    """a form's or a type's name as people type it: as the calculator has it. said: what the simulator said (tools/notes-files.py)"""
+    if said is None:
+        r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+        said = r.stdout
+        if not said:                    # (without the names every link to a form would be left out)
+            sys.exit('notes.py: the simulator does not say the names of the forms: ' + r.stderr.decode(errors='replace')[-300:])
     sys.path.insert(0, HERE)
     import langpack
     out = {}
-    for l in r.stdout.split(b'\n'):
+    for l in said.split(b'\n'):
         k, _, n = l.split(b'\t')[0].partition(b' ')
         out.setdefault((k.decode('latin-1'), typed(n)), n)
     return out
@@ -707,9 +711,9 @@ def offsets(packed):
     return out
 
 
-def build(out, folders, sizes):
+def build(out, folders, sizes, said=None):
     os.makedirs(out, exist_ok=True)
-    raw = raw_names()
+    raw = raw_names(said)
     subjects = {}
     for s in SUBJECTS:
         ns = [Note(os.path.join(d, s, f)) for d in folders if os.path.isdir(os.path.join(d, s)) for f in sorted(os.listdir(os.path.join(d, s))) if f.endswith('.md')]
