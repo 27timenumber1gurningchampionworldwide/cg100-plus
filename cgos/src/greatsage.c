@@ -4,6 +4,7 @@
 #include "greatsage.h"
 #include "batlog.h"                     /* os_rtc_s() */
 #include "menuanim.h"
+#include <stdlib.h>
 #include <string.h>
 #include "greatsage_art.h"
 
@@ -62,19 +63,28 @@ static uint16_t colour(int c) { return c < P_LIGHTS ? lights[lit][c] : fixed[c -
 static int wave(int y) { return (y < 72 ? 72 - y : y - 72) - 12 * step; }
 static uint8_t light_at(int y) { return act == WAVE && wave(y) > 0 ? light_was : light; }
 
-static uint16_t line[DWIDTH];
-static int8_t cover[DWIDTH + 2];        /* how much more of each pixel is inside than of the one before it, in sixteenths */
+static uint16_t line[DWIDTH] __attribute__((aligned(4)));
+typedef uint32_t __attribute__((may_alias)) two_t;
+static int8_t cover[DWIDTH + 4] __attribute__((aligned(4)));        /* how much more of each pixel is inside than of the one before it, in sixteenths */
 
 /* row y of a polygon, four lines to a pixel; its place and the length of a point's step in 16ths. Each side counts the pixels right of it in or
    out, by the way it goes; what is counted twice (a feather's bend) is once */
+__attribute__((optimize("O2")))
 static void polygon(shape_t const *s, int ox, int oy, int unit, int y, int c)
 {
+    static uint8_t reach[sizeof shapes / sizeof *shapes][2];        /* its first and last row, found once: most rows have few of the shapes */
+    uint8_t *const re = reach[s - shapes];
     int const top = 16 * y - oy, w = FR_W;
     int lo = w, hi = 0, in = 0;
-    if(top + 16 <= 0 || top > 255 * unit) return;
     uint8_t const *p = points + 2 * s->at;
+    if(!re[1]) {
+        re[0] = 255;
+        for(int i = 0; i < s->n; i++) { if(p[2 * i + 1] < re[0]) re[0] = p[2 * i + 1]; if(p[2 * i + 1] > re[1]) re[1] = p[2 * i + 1]; }
+    }
+    if(top + 16 <= re[0] * unit || top > re[1] * unit) return;
     for(int i = 0, j = s->n - 1; i < s->n; j = i++) {
         int y0 = p[2 * j + 1] * unit, y1 = p[2 * i + 1] * unit, x0 = p[2 * j] * unit, x1 = p[2 * i] * unit;
+        if((y0 <= top + 2 && y1 <= top + 2) || (y0 > top + 14 && y1 > top + 14)) continue;       /* (not in this row) */
         for(int l = top + 2; l < top + 16; l += 4) {
             if((y0 <= l) == (y1 <= l)) continue;
             int x = (ox + x0 + (l - y0) * (x1 - x0) / (y1 - y0) + 2) >> 2;
@@ -89,11 +99,19 @@ static void polygon(shape_t const *s, int ox, int oy, int unit, int y, int c)
             if(x > hi) hi = x;
         }
     }
+    uint16_t const full = colour(c);
     for(int x = lo; x < w && (in || x <= hi + 1); x++) {
         in += cover[x];
-        int k = 2 * (in < 0 ? -in : in);
-        if(k) line[x] = theme_mix32(colour(c), line[x], k > 32 ? 32 : k);
         cover[x] = 0;
+        int k = 2 * (in < 0 ? -in : in);
+        if(k >= 32) {           /* (all inside: as it is, up to the next side) */
+            line[x] = full;
+            for(x++; x & 3 && x < w && !cover[x]; x++) line[x] = full;
+            if(!(x & 3)) for(; x < w && !*(two_t const *)(cover + x); x += 4) *(two_t *)(line + x) = *(two_t *)(line + x + 2) = full * 0x10001u;
+            for(; x < w && !cover[x]; x++) line[x] = full;
+            x--;
+        }
+        else if(k) line[x] = theme_mix32(full, line[x], k);
     }
     cover[w] = 0;
 }
@@ -132,13 +150,31 @@ static void far_things(int mid, int y)
     }
 }
 
+static uint16_t const *make_row(int y);
+/* The finished picture, while HOME needs it: a row is only made again when something in it changed. An app that finds no memory gets
+   it back (menuanim.c, as the kept frame); without it each row is made each time */
+static struct { uint32_t look[DHEIGHT]; uint16_t px[DHEIGHT][DWIDTH]; } *kept;
+static int kept_db;
+bool sage_afresh;                       /* (the simulator's check of every frame: each row made again) */
+int sage_held(void) { return kept ? (int)sizeof *kept : 0; }
+void sage_give(void) { free(kept); kept = NULL; }
 uint16_t const *sage_row(int y)
+{
+    if(!kept || !sage_wall || sage_afresh) return make_row(y);
+    if(kept_db != FR_DB) { memset(kept->look, 0, sizeof kept->look); kept_db = FR_DB; }
+    uint32_t look = sage_look(y + FR_Y);
+    if(kept->look[y] != look) { memcpy(kept->px[y], make_row(y), FR_W * 2); kept->look[y] = look; }
+    return kept->px[y];
+}
+__attribute__((optimize("O2")))
+static uint16_t const *make_row(int y)
 {
     int const w = FR_W, mid = w / 2;
     int k = y < 23 ? 0 : (y - 23) * 64 / (FR_H - 23);
     lit = light_at(y - FR_DB);
     /* the sky, a dither finer than the mix; at night some stars */
-    for(int x = 0; x < w; x++) line[x] = theme_mix32(skies[lit], C8(0x0A1030), (k + ((x ^ y) & 1)) >> 1);
+    uint16_t const sky[2] = { theme_mix32(skies[lit], C8(0x0A1030), (k + (y & 1)) >> 1), theme_mix32(skies[lit], C8(0x0A1030), (k + (~y & 1)) >> 1) };
+    for(int x = 0; x < w; x += 2) { line[x] = sky[0]; line[x + 1] = sky[1]; }
     uint32_t h = (uint32_t)y * 2654435761u;
     if(lit == NIGHT && y < 130 && h >> 24 < 60) line[(h >> 8 & 0xffff) * w >> 16] = C8(0x7C8494);
     y -= FR_DB;             /* (Full Screen: the ground stays at the bottom) */
@@ -163,6 +199,7 @@ uint16_t const *sage_row(int y)
 
 void sage_set(void)
 {
+    sage_give();
     presses = 0;
     hairs = code_at = 0;
     act = STILL;
@@ -173,7 +210,9 @@ uint32_t sage_look(int y)
 {
     if(!sage_wall) return 0;
     y -= FR_Y + FR_DB;
-    uint32_t h = 1 + light_at(y) * 2 + hairs * 8 + hair_due * 64;
+    uint32_t h = 1 + light_at(y) * 2;
+    for(int k = 0; k < hairs; k++)      /* (each only where it stands) */
+        if((unsigned)(y - ledges[k][1] + 30) < 36) h += (8u << k) + (k == hairs - 1 && hair_due ? 128 : 0);
     if(y >= 71 && y < 76) h += (1 + eye_col + eye_row * 4) << 8;
     if(act == WAVE ? (unsigned)wave(y) < 4 : act && y >= acts[act].y0 && y < acts[act].y1)
         h += (uint32_t)(act * 64 + step) << 16;
@@ -194,6 +233,7 @@ void sage_home(int col, int row)
     eye_col = col > 2 ? 2 : (uint8_t)(col ? 1 : 0);
     eye_row = (uint8_t)row;
     sage_wall = true;
+    if(!kept && (kept = malloc(sizeof *kept))) memset(kept->look, 0, sizeof kept->look);
 }
 void sage_opened(void)
 {
@@ -291,22 +331,39 @@ int sage_start(int ms, uint16_t *out, uint16_t const *pic, int rows[2])
 }
 
 //--- Every screen ----------------------------------------------------------------
+__attribute__((optimize("O2")))
 void sage_over(uint16_t *dst, uint16_t const *src, int x0, int y, seg_t const *s, int n)
 {
     static uint8_t const ring[8] = { 0x18, 0x24, 0x42, 0x81, 0x81, 0x42, 0x24, 0x18 };      /* linked rings, 8 x 8 */
-    bool const trim = sage_trim(y);
+    bool const trim = sage_trim(y), wall = sage_wall && !theme_fb_plain;
+    uint16_t const *w = NULL;
     for(; n--; s++) {
         if(s->m & ~1) continue;
-        uint16_t const *w = !s->m && sage_wall && !theme_fb_plain ? sage_row(y - FR_Y) + x0 - FR_X : NULL;
-        int links = trim ? 255 : ring[(y - FR_Y) & 7], end = y < FR_Y + 24 && !trim ? FR_X + FR_W - 40 - x0 : DWIDTH;     /* (none where the busy ring turns) */
-        for(int i = s->a; i < s->b; i++) {
-            int const c = src[i], g = c >> 11;
-            if(s->m) {      /* off every letter and icon */
-                if(!(c | (i > s->a ? src[i - 1] : 0) | (i < s->b - 1 ? src[i + 1] : 0)) && i < end && links >> ((x0 + i - FR_X) & 7) & 1) dst[i] = trim ? SAGE_TRIM : SAGE_MAIL;
+        int i = s->a;
+        if(s->m) {              /* off every letter and icon */
+            int const links = trim ? 255 : ring[(y - FR_Y) & 7];
+            int end = y < FR_Y + 24 && !trim ? FR_X + FR_W - 40 - x0 : DWIDTH;     /* (none where the busy ring turns) */
+            if(end > s->b) end = s->b;
+            for(; i < end; i++)
+                if(links >> ((x0 + i - FR_X) & 7) & 1 && !(src[i] | (i > s->a ? src[i - 1] : 0) | (i < s->b - 1 ? src[i + 1] : 0))) dst[i] = trim ? SAGE_TRIM : SAGE_MAIL;
+            continue;
+        }
+        if(wall && !w) w = sage_row(y - FR_Y) + x0 - FR_X;
+        if(!wall) {
+            if(trim) for(; i < s->b; i++) if(src[i] == TH_T_SEL) dst[i] = SAGE_TRIM;
+            continue;
+        }
+        bool const two = !(((uintptr_t)dst | (uintptr_t)src | (uintptr_t)w) & 3);      /* most of it is empty page: two pixels at once */
+        for(; i < s->b; i++) {
+            if(two && !(i & 1)) {
+                while(i + 1 < s->b && *(two_t const *)(src + i) == 0xffffffff) { *(two_t *)(dst + i) = *(two_t const *)(w + i); i += 2; }
+                if(i >= s->b) break;
             }
+            int const c = src[i], g = c >> 11;
+            if(c == 0xffff) dst[i] = w[i];
+            else if(!c) continue;
             else if(trim && c == TH_T_SEL) dst[i] = SAGE_TRIM;
-            else if(w && c == 0xffff) dst[i] = w[i];
-            else if(w && c && g == (c >> 6 & 31) && g == (c & 31) && !(i && src[i - 1] == TH_T_SEL)) dst[i] = theme_mix32(theme_pal(theme_cur)->ink, w[i], 32 - g);     /* half ink: a letter's edge (and not a lit box's) */
+            else if(g == (c >> 6 & 31) && g == (c & 31) && !(i && src[i - 1] == TH_T_SEL)) dst[i] = theme_mix32(theme_pal(theme_cur)->ink, w[i], 32 - g);     /* half ink: a letter's edge (and not a lit box's) */
         }
     }
 }

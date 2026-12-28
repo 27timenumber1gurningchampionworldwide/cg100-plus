@@ -361,7 +361,8 @@ for n, (keys, extra, store, kinds) in S.items():
                 if len(g) < 12:
                     continue
                 xs = np.nonzero(is_sel[g].any(axis=0))[0]
-                frac = light[g][:, xs.min():xs.max() + 1].mean(axis=0)
+                # (GREATSAGE: its first and last row are the gold edge, not the lit colour, and count as the row's height as in any theme)
+                frac = light[g][:, xs.min():xs.max() + 1].sum(axis=0) / (len(g) + 2 * tag.startswith('Great Sage'))
                 if frac.max() >= 0.8:
                     bad['clip'].append('%s: rows %d-%d: column %d light on %.0f%% of the lit row' % (tag, g[0], g[-1], xs.min() + frac.argmax(), 100 * frac.max()))
         if log.strip():

@@ -1504,7 +1504,7 @@ static bool get_behind(void)
     return behind;
 }
 /* V210PARTERR (parts.c, shut_one): memory is short: given back when no pixel in VRAM is one of it */
-int theme_held(void)
+static int behind_held(void)
 {
 #ifndef M2_HOST
     if(!behind || popn) return 0;
@@ -1514,9 +1514,11 @@ int theme_held(void)
     return 0;
 #endif
 }
+int theme_held(void) { return sage_held() + behind_held(); }
 bool theme_give(void)
 {
-    if(!theme_held()) return false;
+    if(sage_held()) { sage_give(); return true; }       /* GREATSAGE: HOME's picture first */
+    if(!behind_held()) return false;
     kfree(behind);
     behind = NULL;
     return true;

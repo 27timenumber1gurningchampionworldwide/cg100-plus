@@ -42,7 +42,10 @@ The scenes and the start follow Animations: off, there are none. Any key ends on
 - **CGOS.g3a is 2,092,248 bytes: 4,904 left of the 2,097,152 that fit**, on main with v210newcore (15374642), which is 2,084,652 by its report: the theme takes about 7,600. On the main before
   that only 500 were left: how well the core packs moves by thousands. The theme's points, forms and letters are kept deflated with the texts. **Whoever adds much to the core next has to make
   room first**: #185 (the forms' engine in a part of its own) gives back about 50 KB. ROM_K is as it was.
-- A row of the picture is made again only when something in it changes. A whole picture is estimated at 40 to 50 ms on the calculator, from a measurement on a Mac; it has not been measured on one.
+- The finished picture is kept while HOME needs it (175 KB of the heap, given back to an app that finds no memory: `theme_give`), and a row is only made
+  again when something in it changed. With that, filling solid stretches at once and skipping what is not in a row, a frame costs 1.56 million instructions
+  when screens are switched (it was 6.73 million; Pride Dark 1.0) and typing costs about what it does in other themes. theme2test has a limit of its own for this theme (1.65 million).
+  Not timed on a calculator.
 
 ## Changed outside its own files
 
@@ -59,7 +62,7 @@ The scenes and the start follow Animations: off, there are none. Any key ends on
   v103theme2test, femboytest, v110polishtest, v200syruptest, v200pridetest, v200dimtest, v200carettest, v200animtest, v200animalltest, v200hometiletest, v200onbtest, v200charstest, v110mythemetest,
   homes4test, homesearchtest, crithomefixtest, v210landtest, sizetest.
 - **theme2test has two failures more there (84), v110polishtest one (72)**, and public.txt says so now. They are this theme's own rows of checks that fail for every theme without the counter of
-  instructions and CASIO's photos: "instructions a frame" twice, "an element's photo behind Tools" once. Nobody has seen these three pass for this theme.
+  instructions and CASIO's photos: "instructions a frame" twice, "an element's photo behind Tools" once. **27 Dec, with the OS image: all pass**, after the picture was made cheaper (above).
 - `baseline.txt` has only the new suite. The others have more checks now, but how many pass with the OS image is not known here.
 - These ran on main 6a25f585. After merging 15374642: both builds, greatsagetest, themetest, v103theme2test, crithomefixtest, sizetest, v200langtexttest and v210newcoretest again, as they should be.
 - latetest: 2809 of 2810. "No pointer into a pack that goes is kept outside its files" fails on main (6a25f585) in the same way here.

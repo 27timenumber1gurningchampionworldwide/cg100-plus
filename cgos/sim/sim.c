@@ -486,7 +486,10 @@ static void panel_frame(void)
     if(chk) {
         static uint16_t fresh[DWIDTH * DHEIGHT];
         theme_frame();
+        extern bool sage_afresh __attribute__((weak));      /* GREATSAGE: HOME's picture too, not the kept one */
+        if(&sage_afresh) sage_afresh = true;
         for(int y = 0; y < DHEIGHT; y++) theme_row(fresh + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        if(&sage_afresh) sage_afresh = false;
         int bad = 0, first = -1;
         for(int y = 0; y < DHEIGHT; y++)
             if(memcmp(fresh + DWIDTH * y, sim_panel + DWIDTH * y, DWIDTH * 2)) { bad++; if(first < 0) first = y; }

@@ -131,5 +131,16 @@ with tempfile.TemporaryDirectory() as st:
     t = run(PICK + ' OK', SIM_THEME='0', SIM_STORE=st)[2]
     check('OK: Display Settings has its name', NAME in t, t)
     check('a restart starts in it', (run('RIGHT', SIM_THEME=None, SIM_STORE=st)[0] == run('RIGHT')[0]).all())
+#--- 6. the finished picture is kept (greatsage.c, kept): each frame is what it would be with every row made again
+CODES = 'UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT'
+WAYS = ['RIGHT RIGHT DOWN DOWN DOWN UP PGDOWN PGUP', ' '.join(['OK HOME PAUSE=1500 RIGHT'] * 5), CODES + ' PAUSE=9000 ' + CODES + ' PAUSE=9000 LEFT',
+        'OK HOME PAUSE=900 LEFT PAUSE=3000 OK HOME PAUSE=12000 DOWN', 'OK TOOLS BACK HOME CATALOG DOWN BACK HOME RIGHT']
+with tempfile.TemporaryDirectory() as d:
+    jobs = [(k, dict(m, SIM_RTC=h, SIM_PANELCHECK='%s/%d%d%d' % (d, i, j, n)))
+            for i, k in enumerate(WAYS) for j, m in enumerate(({}, ON, dict(ON, SIM_FULL='1'))) for n, h in enumerate((NIGHT, DAY))]
+    par(jobs)
+    for i, k in enumerate(WAYS):
+        bad = [open(e['SIM_PANELCHECK']).readline()[:200] for q, e in jobs if q == k and os.path.exists(e['SIM_PANELCHECK'])]
+        check('the kept picture is never an old one: %s' % k[:40], not bad, bad[:2])
 print('passed %d of %d' % (passed, total))
 sys.exit(passed != total)

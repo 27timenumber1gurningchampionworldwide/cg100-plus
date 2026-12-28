@@ -13,6 +13,9 @@ extern bool sage_wall;              /* the picture is behind this screen: HOME's
 /* theme.c */
 void sage_set(void);                /* a theme was chosen: his forms and the picture from the start */
 uint16_t const *sage_row(int y);    /* the picture's row y of the frame, FR_W pixels */
+extern bool sage_afresh;            /* (the simulator's SIM_PANELCHECK) */
+int sage_held(void);                /* the finished picture's bytes, */
+void sage_give(void);               /* given back (menuanim.c: with the kept frame) */
 uint32_t sage_look(int y);          /* changes when the picture does in row y of the panel */
 typedef struct { int16_t a, b; int8_t m; } seg_t;   /* (theme.c's stretches of a row [a, b): on the page (m 0), on a bar (1), others) */
 /* over the mapped row y of the panel, x0 its first pixel: the mail, the gold edges, the picture */
