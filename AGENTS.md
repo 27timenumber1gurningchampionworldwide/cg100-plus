@@ -48,6 +48,7 @@ Every pull request and every push to `main` goes through `.github/workflows/buil
   red on `main` already is listed apart and doesn't count against you.
 - **A check you added that needs the real screen** can't pass there: look at it, then `cgos/tests/run.sh --public --update SUITE` and commit public.txt. A new suite
   gets its line the same way. Never do that to make a red one go away.
+- **Every night** `nightly.yml` asks the simulator made up questions on 16 machines and checks them with SymPy (cgos/tests/README.md, "Every night"). Red: a new wrong answer, with the command to see it.
 - Never put the OS image, frames or fonts made from it, or the emulator and its states on GitHub: not in the repository, a workflow, a cache, an
   artifact or a release, not encrypted either. Workflows use standard runners only, read-only permissions, and actions pinned to a commit.
 

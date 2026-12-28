@@ -62,6 +62,21 @@
   before as well: what was no better there is not the change's fault.
 - A suite that opens a private file should go on without it: a check that fails, not a Python error, or none of its other checks count.
 
+## Every night: wrong answers (V210NIGHTLY)
+
+    cgos/tests/nightly.py run --minutes 5             questions from today's seed, in the simulator, checked by SymPy and mpmath; exit 1: a new wrong answer
+    cgos/tests/nightly.py again SEED KIND             one of them once more: what is typed, what CG100+ says, what is right, the smallest question like it
+    cgos/tests/nightly.py show findings.json          a night's file as a page
+
+- On GitHub (`.github/workflows/nightly.yml`, 02:40 UTC): 16 machines, 18 minutes each. Red: open the run, its page has each new wrong answer once, smallest
+  form first, with the command to see it here; `findings.json` is there for 14 days. Three nights a week for one state of main, more only after a change.
+- A wrong value, a root missing or too many, a line of Working that isn't true, a crash, over 20 seconds. "Math ERROR" is only counted.
+- `nightly-known.txt`: known ones, each with a reason. Mend rather than add.
+- `nightly_kinds.py` has the kinds of question. **A new form or command with an answer of its own needs a kind there**: how to make one, what is typed, what is
+  right by SymPy or mpmath, never by CG100+. When the checker can't tell it says so (`Unsure`); a right answer called wrong costs more than a miss.
+- `nightlytest.py`: the search itself: right answers pass, the same with a changed number are caught in every kind, a simulator that crashes, hangs or lies, the
+  workflow's rules, and what was mended.
+
 ## Temporary files (V200CI)
 
 - `import scratch` in a suite: everything it makes with tempfile (or as `scratch.DIR + '/name'`) is in one folder, deleted when it ends, also after an
