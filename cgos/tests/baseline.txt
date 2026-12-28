@@ -73,7 +73,7 @@ searchtest 692 692
 homesearchtest 48 48
 ez1test 53 53
 ez2test 29 29
-themetest 1163 1163
+themetest 1190 1190
 femboytest 424 424
 pwr1test 130 130
 boot1test 63 63
@@ -82,11 +82,11 @@ clk1test 84 84
 ez3test 24 24
 boot2test 72 72
 keys1test 62 62
-theme2test 599 599
+theme2test 612 612
 basen1test 205 205
 apps1test 112 112
 gint1test 135 135
-opt1test 407 407
+opt1test 408 408
 batlogtest 105 105
 giac1test 131 131
 nb1test 57 57
@@ -124,7 +124,7 @@ v101filestest 112 112
 v101insttest 40 40
 v101crashtest 54 54
 v103themetest 123 123
-v103theme2test 647 647
+v103theme2test 663 663
 v110tracetest 159 159
 v110slidertest 108 108
 v110implicittest 80 80
@@ -145,7 +145,7 @@ v110idletest 54 54
 v110ontest 25 25
 v110fixtest 98 98
 v1dynatest 423 429
-v110polishtest 1919 1919
+v110polishtest 1964 1964
 v110mythemetest 157 157
 v110edexceltest 152 152
 v1fintest 2231 2243
@@ -235,9 +235,9 @@ v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
 groupstest 104 104
-v200carettest 331 331
+v200carettest 333 333
 v200caretemutest 14 14
-v200dimtest 1520 1520
+v200dimtest 1551 1551
 menunumtest 608 608
 v200geomboxtest 161 161
 v200kin173test 225 225
@@ -285,7 +285,7 @@ v210worksweep 675 675
 v210findtest 835 835
 v210checktest 110 110
 v210checkemutest 22 22
-v200pridetest 297 297
+v200pridetest 298 298
 simanytest 350 350
 v200subjsearchtest 287 287
 v210formstest 7436 7436
@@ -304,6 +304,7 @@ v210notesemutest 11 11
 v210landtest 22 22
 v210glidetest 131 131
 v210glideemutest 18 18
+greatsagetest 70 70
 v210newcoretest 64 64
 v210keystest 342 342
 v210keysemutest 96 96
