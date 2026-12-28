@@ -73,11 +73,15 @@ The emulated calculator, SHIFT AC after a calculation, in ms. "Frames" are those
 - **The power-off in other add-ins could write to address 0** with CG100+'s picture: the OS hook had no room for the new tables. They now lie where its table area is free; v1pwrtest found it and passes. This was in this job's own code, never in a release.
 - The new styles made each key's wait cost slightly more; put right, v200powertest is back at its number.
 
+- **v210glideemutest fails one check of 18, here and on main** ("Light, held": 50.8 ms here, 50.7 on main 1ff50ee22's merge). While DOWN is held and the list scrolls, two frames now and then become one, by how the
+  clock falls; with one small file more in storage main passes and with two it fails again. Not from this job, and left to the one who owns it.
+- v200pridetest checked the flag as the sun of the style Theme. It checks now that CRT closes in each flag theme's own colour. Nonbinary's lit row is grey, so its beam takes the violet of its icons.
+
 ## How it was checked
 
 - v200animtest has 317 checks (204 before): each style with both effects, frame times, old settings files read from storage, names, a photo, damaged files, a key in the middle, and no memory: each big allocation refused in turn.
 - At their baseline after merging main: v200animalltest 68, v103powertest 43, v200powertest 182, v200boottest 177, v1pwrtest 46, v1hookstest 59, v200crashtest 71, greatsagetest 70, opt1test 408, latetest 2839, crithomefixtest 236.
-  The full `run.sh --touched` runs after this commit.
+  The full `run.sh --touched` ran before (313 suites, all at baseline but the two above) and runs again after this commit.
 - All four builds compile. No warning is in the files of this job.
 - The frames were looked at large in all four themes, and in Great Sage.
 
