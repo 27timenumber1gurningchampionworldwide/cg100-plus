@@ -10,7 +10,7 @@ It starts by itself once this is on `main`. It has not run on GitHub yet: each s
 |---|---|---|---|
 | `dsolve(sqrt(Y),0,1)` | y = x²/4 − x + 1 | y = x²/4 + x + 1 | A wrong answer. The constant was taken after squaring, so it could belong to the other root. It is now taken from the line before (2√y = x + C). `cas_ode.c` |
 | `integrate((x+5)e^(~3x),1,4)` after another integral by parts | "F(x)=−5(x+5)+1/3" in the Working | the same lines as by itself | The parts of the integral before were still there. The answer was right. `cas_int.c` |
-| Discrete X, values −4 and −2 | "E(X²) = −4²×1/2+..." in the Working | "(−4)²×1/2+..." | No brackets round a negative that a small ² follows. `cas_cmd.c`: for every line made that way |
+| Discrete X, values −4 and −2 | "E(X²) = −4²×1/2+..." in the Working | "(−4)²×1/2+..." | No brackets round a negative that a small ² follows. `cas_cmd.c`: for every line made that way (√3² stays without) |
 | Mean value of sin x, 1 to 4 | "Mean = cos(1)−cos(4)÷3" in the Working | "(cos(1)−cos(4))÷3" | No brackets round a sum that is divided. The same place |
 
 Each has its checks in `nightlytest.py`, part 5.

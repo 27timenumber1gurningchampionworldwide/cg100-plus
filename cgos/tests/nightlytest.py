@@ -10,7 +10,8 @@
 6. workflow only free machines, nothing of CASIO's, read only, actions pinned, an end to every job
     nightlytest.py [-v]
 Needs SymPy (CG_VENV)."""
-import contextlib, io, json, os, re, scratch, shutil, stat, sys, tempfile
+import contextlib, io, json, os, re, shutil, stat, sys, tempfile
+import scratch
 from concurrent.futures import ProcessPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '.')
