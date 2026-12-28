@@ -355,7 +355,7 @@ ok('R10-proportion',
    near(72/2**2, 18, 1e-9),
    )
 ok('R11-compound-units',
-   (60+90)/(60/40+90/60) == 50,
+   (60+60)/(60/40+60/60) == 48,
    (200*8+300*3)/500 == 5,
    near(240/(.5*.4), 1200, 1e-6),
    1+Fr(20,60) == Fr(4,3),
@@ -547,5 +547,15 @@ ok('S4b-grouped-mean',
 ok('S4c-box-plots-compare',
    34-18 == 16,
    (12/4, 12/2, 3*12/4) == (3,6,9),
+   )
+# added when the notes were checked by somebody else (v210cgcse)
+ok('checked again',
+   len([q for q in range(100, 1000)]) == 9*10*10,
+   same((3*n+2)*(n+1), 3*n**2+5*n+2),
+   [4*q-2 for q in (2, 5)] == [6, 18],
+   near(sind(330), -.5, 1e-9) and near(sind(210), -.5, 1e-9),
+   120/(60/40+60/60) == 48,
+   round(8.3499, 1) == 8.3,
+   solveset(x**2-x-12 < 0, x, S.Reals) == Interval.open(-3, 4),
    )
 print('%d facts right' % done)
