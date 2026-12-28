@@ -149,7 +149,9 @@ static unsigned long running(void)
     for(unsigned long *q = &here; q < end; q++)
         for(int k = 0; pack[k].p; k++) if(pack[k].part && !(on >> k & 1) && *q >= (unsigned long)pack[k].p->ram && *q < (unsigned long)pack[k].p->ram + pack[k].p->len) {
             /* (where a function starts is no place to return to: it is what fault() left there when it opened the part, and how much of that
-               stays depends on the processor. On some the sciences' engine was never closed for it) */
+               stays depends on the processor. On some the sciences' engine was never closed for it.) Nor is the start of its memory, which is
+               what open_it() gave mprotect(): there is no code in the first page (PAD) */
+            if(*q == (unsigned long)pack[k].p->ram) continue;
             int w = 0;
             while(ways[w] && (unsigned long)ways[w] != *q) w++;
             if(!ways[w]) on |= 1ul << k;
@@ -229,7 +231,9 @@ try:
     for f in ('head', 'hook', 'tail'):
         pads.append('%s/%s_.o' % (tmp, f))
         made.append((subprocess.run(['gcc', '-w', '-fno-pie', '-DCG_LATE_TEST', '-I../src', '-c', '%s/%s.c' % (tmp, f), '-o', pads[-1]]).returncode, ''))
-    rc = subprocess.run(['gcc', '-w', '-no-pie', '-Wl,--wrap=os_text', '-Wl,--wrap=m2_draw', '-Wl,--wrap=m2_draw_color', '-Wl,-Map=' + tmp + '/map', *AT, '-o', tmp + '/sim', pads[0], pads[1]]
+    # (-z now: bound at its first call, a function of the C library leaves all registers on the stack, how and where depends on the processor;
+    # running() took an old address among them for a call in progress, and on GitHub's machines Python was never closed for the Solve forms)
+    rc = subprocess.run(['gcc', '-w', '-no-pie', '-Wl,-z,now', '-Wl,--wrap=os_text', '-Wl,--wrap=m2_draw', '-Wl,--wrap=m2_draw_color', '-Wl,-Map=' + tmp + '/map', *AT, '-o', tmp + '/sim', pads[0], pads[1]]
                         + [o for _, o in made if o] + rest + ['../sim/build/assets.o', pads[2], '-lm']).returncode
     check('the simulator with hidden packs builds', not any(r for r, _ in made) and not rc)
     env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
@@ -369,6 +373,9 @@ try:
     # (the sciences' engine opens before the subject whose form it is: what had to go for the two is gone by then, unless the engine was still open)
     pairs = {(a, b) for a, b in pairs if (a, b) not in turns and not (b in SCI and (a, 'sci') in turns)}
     check('parts: each took the place of the others', not pairs, ('never', pairs))
+    # and as on a processor that saves its registers another way (without XSAVE), bound at the first call or not
+    old = shot(tmp + '/sim', ('POW NEXTTAB 2 POW 1 0 EXE BACK BACK BACK BACK HOME ' + W('TANGENT') + ' OK',), GLIBC_TUNABLES='glibc.cpu.hwcaps=-XSAVEC,-XSAVE')[0]
+    check('parts: Python is closed for a form on another processor too', old[0] == 0 and 'LATE turn pyplus solve' in old[4], old[3])
     check("parts: the sciences' engine was closed too, and opened again", {'sci'} <= {a for a, b in turns} and {'sci'} <= {b for a, b in turns}, sorted(x for x in turns if 'sci' in x))
     seen = set().union(*(b[2] for A, B in res + res3 for b in B))
     check('every pack was used by some of these', seen >= {n for n in SRC if n not in SCI or n in sciences}, seen)
