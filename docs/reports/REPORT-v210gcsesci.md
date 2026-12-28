@@ -50,7 +50,10 @@ requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 
 - `v200fonttest` has one failure of 191, on main too: a lit row in the new theme Great Sage. Above its baseline.
 - `scitest` has one failure of 11,543, on main too: the search "ion" has Specific Charge fourth, behind the new Tests for Ions, not in the first three.
   It is above its baseline, so no run stops for it.
-- The last `--touched` run is on the commit this branch ends with.
+- **The last `--touched` run does not end with ALL AT BASELINE.** One suite is below its baseline, and it is on main as well: `v210glideemutest`, 17 of 18
+  ("Light, held: 24 frames both ways": 22 in the list of long names, the latest 71.8 ms late). A clean build of main (94dcfa9ef) gives the same 17 of 18 with the same
+  numbers. It passed here before main was merged the last time, so something merged into main since then set it off. Not mended here. Every other suite of that run is at its
+  baseline or above. After it only this report changed.
 
 ## Pictures
 | | |
