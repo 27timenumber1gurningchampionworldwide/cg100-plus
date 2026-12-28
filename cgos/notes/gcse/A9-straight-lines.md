@@ -7,7 +7,7 @@ find: find the equation of the line through two points, work out the gradient, w
 
 $$y=mx+c$$ learn
 **m** is the gradient: how much y goes up for 1 across. **c** is where it crosses the y-axis.
-gradient = change in y ÷ change in x
+$$"gradient"="change in y"/"change in x"$$
 
 ```fig 128
 slider M 1 -3 3 0.5 "Gradient m"
@@ -25,7 +25,7 @@ line 0 C 1 C 1 C+M green
 find: equation of the line passing through (2,1) and (6,13)
 
 > (2, 1) and (6, 13)
-1. m = (13 − 1)/(6 − 2) = 3
+1. $m=(13-1)/(6-2)=3$
 2. y = 3x + c. Put (2, 1) in: 1 = 6 + c
 3. c = −5, so **y = 3x − 5**
 Check with (6, 13): 18 − 5 = 13.
@@ -34,7 +34,9 @@ Check with (6, 13): 18 − 5 = 13.
 ## Not in the form y = mx + c
 find: gradient of 3x + 2y = 8, rearrange
 
-> 3x + 2y = 8. 2y = −3x + 8, so y = −1.5x + 4. Gradient **−1.5**, intercept 4.
+> 3x + 2y = 8
+1. 2y = −3x + 8
+2. y = −1.5x + 4: gradient **−1.5**, intercept 4
 ! Gradient 3, read from 3x + 2y = 8. y must stand alone first.
 
 ## Draw it

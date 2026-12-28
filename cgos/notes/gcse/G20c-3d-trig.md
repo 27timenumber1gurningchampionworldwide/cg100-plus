@@ -31,11 +31,11 @@ text 330 26 "G" c bold
 text 260 110 "√52" c red
 text 332 66 "3" c blue
 ```
-1. Diagonal of the base: AC² = 6² + 4² = 52
-2. AG² = 52 + 3² = 61, **AG = 7.81**
-3. Angle of AG with the base: tan x = 3/√52, **x = 22.6°**
-In one go: AG = √(6² + 4² + 3²).
-+ Keep √52, don't round it.
+1. Diagonal of the base: $AC^2=6^2+4^2=52$
+2. $AG^2=52+3^2=61$, **AG = 7.81**
+3. Angle of AG with the base: $tan(x)=3/sqrt(52)$, **x = 22.6°**
+In one go: $AG=sqrt(6^2+4^2+3^2)$.
++ Keep $sqrt(52)$, don't round it.
 
 ## Angle between a line and a plane
 find: angle with the base, shadow of the line
@@ -46,9 +46,9 @@ Drop a perpendicular from the top of the line to the plane. The angle is between
 find: square based pyramid, vertical height, sloping edge
 
 > Square base 10, sloping edge 13. The top is above the **middle**.
-1. Diagonal of the base: √200, half: √50
-2. Height: √(169 − 50) = √119 = **10.9**
-3. Edge and base: cos x = √50/13, **x = 57.0°**
+1. Diagonal of the base: $sqrt(200)$, half: $sqrt(50)$
+2. Height: $sqrt(169-50)=sqrt(119)$ = **10.9**
+3. Edge and base: $cos(x)=sqrt(50)/13$, **x = 57.0°**
 ! Half of the side, 5. The edge starts at a corner, so half the **diagonal**.
 A side **face**: there it is half of the side.
 

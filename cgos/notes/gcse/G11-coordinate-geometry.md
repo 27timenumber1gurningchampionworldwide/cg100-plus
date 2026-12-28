@@ -9,8 +9,8 @@ find: work out the coordinates of the midpoint, find the length of AB, AP : PB =
 | Find | How | Here |
 |---|---|---|
 | midpoint | mean of the x, mean of the y | (4, 6) |
-| length | Pythagoras: √(6² + 8²) | 10 |
-| gradient | 8 ÷ 6 | 4/3 |
+| length | $"Pythagoras: "sqrt(6^2+8^2)$ | 10 |
+| gradient | $8/6$ | $4/3$ |
 
 ```fig 118
 view 30 6 190 112 -1 9 -1 11.5
@@ -33,10 +33,10 @@ text 215 74 "M = (4, 6)" red
 find: AP : PB = 1 : 3, ratio, divides the line
 
 > A(1, 2), B(11, 7), AP : PB = 2 : 3
-1. P is 2/5 of the way from A
-2. Across 10, up 5: 2/5 of them is 4 and 2
+1. P is $2/5$ of the way from A
+2. Across 10, up 5: $2/5$ of them is 4 and 2
 3. **P(5, 4)**
-! 2/3 of the way. There are 2 + 3 = 5 parts.
+! $2/3$ of the way. There are 2 + 3 = 5 parts.
 
 ## Go past B
 > AB : BC = 1 : 2, A(1, 1), B(3, 4): B to C is twice (2, 3): **C(7, 10)**.

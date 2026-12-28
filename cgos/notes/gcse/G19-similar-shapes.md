@@ -11,7 +11,7 @@ Same shape, other size: angles equal, all lengths × **k**.
 | length | **k** |
 | area, surface | **k²** |
 | volume, mass | **k³** |
-k = big length ÷ small length.
+$$k="big length"/"small length"$$
 ! Volume × k. Twice as long is 8 times the volume.
 
 ## Lengths
@@ -31,16 +31,18 @@ text 200 20 "BC is parallel to DE:"
 text 200 40 "ABC and ADE are similar" bold
 text 200 60 "k = AD ÷ AB (not BD ÷ AB)" red
 ```
-> AB = 5, BD = 4, BC = 10. k = 9/5, DE = 10 × 9/5 = **18**.
-! 4/5. BD is not a side of either triangle.
+> AB = 5, BD = 4, BC = 10
+1. $k=9/5$
+2. DE: $10×9/5$ = **18**
+! $4/5$. BD is not a side of either triangle.
 
 ## From area or volume back to length
 find: ratio of volumes 8:27, areas are in the ratio
 
-k = √(area ratio), or cube root of the volume ratio.
+$k=sqrt("area ratio")$, or $k=root(3,"volume ratio")$.
 > Volumes 54 and 250. Area of the small one is 36.
-1. 250/54 = 125/27, k = 5/3
-2. Area: × 25/9
+1. $k^3=250/54=125/27$, so $k=5/3$
+2. Area: $36×25/9$
 3. **100**
 + Always go through **k**.
 

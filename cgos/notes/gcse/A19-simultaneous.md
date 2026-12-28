@@ -21,8 +21,8 @@ find: one linear one quadratic, y = x + 1 and x^2 + y^2 = 13, substitution
 > y = x + 1 and x² + y² = 13
 1. Put the line in: $x^2+(x+1)^2=13$
 2. 2x² + 2x − 12 = 0, so x² + x − 6 = 0
-3. (x + 3)(x − 2) = 0: x = −3 or x = 2
-4. y = x + 1: y = −2 or y = 3
+3. (x + 3)(x − 2) = 0, so x is −3 or 2
+4. Put them in y = x + 1: y is −2 or 3
 5. **x = −3, y = −2** and **x = 2, y = 3**
 + Give the answers in **pairs**.
 ! $(x+1)^2=x^2+1$. That loses the method.

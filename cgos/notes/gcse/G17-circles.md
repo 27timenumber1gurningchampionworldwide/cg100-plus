@@ -5,24 +5,26 @@ find: work out the area of the circle, give your answer in terms of pi, perimete
 
 # Circle: Area, Circumference
 
-Circumference **2πr** = πd. Area **πr²**. Both given on the sheet.
+Circumference **2πr** = πd. Area **$πr^2$**. Both given on the sheet.
 | r = 5 | In terms of π | 3 s.f. |
 |---|---|---|
 | circumference | 10π | 31.4 |
 | area | 25π | 78.5 |
 ! Using the diameter in πr². Halve it first.
-! π × 5 × 2 for 5². It is 25.
+! π × 5 × 2 for $5^2$. It is 25.
 
 ## Half and quarter circles
 find: semicircle perimeter, quadrant
 
 The perimeter needs the **straight** sides too.
-> Semicircle, diameter 12: arc 6π, plus 12: **6π + 12** = 30.8. Area ½ × π × 6² = **18π**.
+> Semicircle, diameter 12
+1. Perimeter: arc 6π, plus 12: **6π + 12** = 30.8
+2. Area: $1/2×π×6^2$ = **18π**
 
 ## Backwards
 find: given the area find the radius, circumference to area
 
-> Area 60: r² = 60/π = 19.1, r = **4.37**
+> Area 60: $r^2=60/π=19.1$, so r = **4.37**
 > Circumference 20π: r = 10, area = **100π**
 
 ## Shaded parts

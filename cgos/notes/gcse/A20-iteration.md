@@ -30,8 +30,8 @@ find: change of sign, lies between, show that a solution
 find: show that x^3 - 4x - 5 = 0 can be written as
 
 Start with the equation, one change a line:
-1. x³ − 4x − 5 = 0
-2. x³ = 4x + 5
+1. $x^3-4x-5=0$
+2. $x^3=4x+5$
 3. $x=root(3,4x+5)$
 
 ## The solution to 2 d.p.

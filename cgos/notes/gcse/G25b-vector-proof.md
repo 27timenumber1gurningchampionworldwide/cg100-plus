@@ -14,8 +14,8 @@ find: midpoints of two sides of a triangle
 
 > OA = a, OB = b. M and N are the midpoints of OA and OB. Prove that MN is parallel to AB.
 1. AB = b − a
-2. MN = −½a + ½b = ½(b − a)
-3. MN = ½AB, so MN is **parallel** to AB and half as long.
+2. $MN=-1/2*a+1/2*b=1/2*(b-a)$
+3. $MN=1/2*AB$, so MN is **parallel** to AB and half as long.
 
 ## Worked example: straight line
 find: show that O, P and Q lie on a straight line
@@ -36,8 +36,8 @@ text 180 24 "OA = a, OB = b"
 text 180 44 "P on AB, AP : PB = 1 : 2"
 text 180 64 "OQ = 2a + b"
 ```
-1. OP = a + ⅓(b − a) = ⅔a + ⅓b
-2. = ⅓(2a + b)
+1. $OP=a+1/3*(b-a)=2/3*a+1/3*b$
+2. $=1/3*(2a+b)$
 3. OQ = 2a + b = 3 × OP
 4. OP and OQ are parallel and share O, so **O, P, Q is a straight line**.
 OP : PQ = 1 : 2.
@@ -46,9 +46,10 @@ OP : PQ = 1 : 2.
 find: find the value of k, OX = k OP, ratio
 
 Write the vector in **two** ways; the numbers of a must match, and the numbers of b.
-> X is on OP: OX = k(⅔a + ⅓b). X is also on the line from B to the midpoint of OA: OX = b + m(½a − b).
-1. a: 2k/3 = m/2. b: k/3 = 1 − m
-2. m = 4k/3, so k/3 = 1 − 4k/3, **k = 3/5**, m = 4/5
+> X is on OP: $OX=k(2/3*a+1/3*b)$. X is also on the line from B to the midpoint of OA: $OX=b+m(1/2*a-b)$.
+1. a: $(2k)/3=m/2$. b: $k/3=1-m$
+2. $m=(4k)/3$, so $k/3=1-(4k)/3$
+3. **$k=3/5$**, $m=4/5$
 
 ## Set out the answer
 1. A route for each vector, in letters first: MN = MO + ON

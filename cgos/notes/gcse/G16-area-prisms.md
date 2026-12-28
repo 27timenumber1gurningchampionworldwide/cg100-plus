@@ -34,13 +34,17 @@ The height is at **90°** to the base. Trapezium and prism are given, the others
 find: total surface area of a prism, net, curved surface of a cylinder
 
 Add the areas of **all** faces. Count them first: a triangular prism has 5.
-Cylinder: 2πr² + 2πrh. The curved part unrolls to a rectangle, 2πr by h.
-> r = 3, h = 10: volume 90π = 283, total surface 18π + 60π = 78π = 245 (3 s.f.)
+Cylinder: $2πr^2+2πrh$. The curved part unrolls to a rectangle, 2πr by h.
+> r = 3, h = 10
+1. Volume: $π×3^2×10=90π$, which is 283
+2. Total surface: 18π + 60π = 78π, which is 245 (3 s.f.)
 
 ## Find a missing length
 find: work out the height, given the volume
 
-> Trapezium area 45, a = 6, b = 9. 45 = ½ × 15 × h, h = **6**.
+> Trapezium area 45, a = 6, b = 9
+1. $45=1/2×15×h$
+2. h = **6**
 + Write the formula with the numbers in, then solve.
 
 ## Shapes in parts

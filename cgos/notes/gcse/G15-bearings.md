@@ -45,7 +45,7 @@ find: how far north, how far east, bearing calculation using trigonometry
 > 40 km on a bearing of 065°
 - north: 40 cos 65° = **16.9 km**
 - east: 40 sin 65° = **36.3 km**
-> 7 km east and 4 km north of A: tan⁻¹(7/4) = 60.3°: bearing **060°**.
+> 7 km east and 4 km north of A: $tan^(-1)(7/4)=60.3°$, bearing **060°**.
 Two legs with no right angle: cosine rule for the distance, sine rule for the angle.
 
 ## Go on

@@ -16,16 +16,16 @@ text 88 34 "c" c bold red
 text 170 24 "long side: add, root" red
 text 170 48 "short side: take away, root"
 ```
-- Long side of 5 and 12: √(25 + 144) = **13**
-- Short side, 10 and 6: √(100 − 36) = **8**
+- Long side of 5 and 12: $sqrt(25+144)$ = **13**
+- Short side, 10 and 6: $sqrt(100-36)$ = **8**
 ! Adding when you want a short side. The answer must be shorter than c.
 
 ## Is there a right angle?
 find: show that the triangle is right angled, not a right angled triangle
 
 Work out both sides, compare.
-> 7, 24, 25: 49 + 576 = 625 = 25². **Yes**.
-+ "7² + 24² = 25², so it is right-angled."
+> 7, 24, 25: $49+576=625=25^2$. **Yes**.
++ "$7^2+24^2=25^2$, so it is right-angled."
 
 ## Hidden right angles
 find: isosceles triangle height, area of an isosceles triangle, distance between points
@@ -37,19 +37,22 @@ find: isosceles triangle height, area of an isosceles triangle, distance between
 | two points | change in x, change in y |
 | chord | radius, half the chord |
 | ladder, ship | wall and ground, N and E |
-> Isosceles, sides 13, 13, 10: height √(169 − 25) = 12, area **60**.
+> Isosceles, sides 13, 13, 10: height $sqrt(169-25)=12$, area **60**.
 
 ## With surds or x
 find: exact length, form an equation using pythagoras
 
-> Sides x, x + 1 and hypotenuse 5: x² + (x + 1)² = 25, x² + x − 12 = 0, **x = 3**.
+> Sides x, x + 1 and hypotenuse 5
+1. $x^2+(x+1)^2=25$
+2. $2x^2+2x-24=0$, so $x^2+x-12=0$
+3. (x + 4)(x − 3) = 0, so **x = 3**
 
 ## Shapes on the three sides
 find: semicircles on the sides of a right angled triangle, show that area A = area B + area C
 > Semicircles on the sides a, b and c (the hypotenuse). Show that the big one equals the other two.
-1. Areas: πa²/8, πb²/8, πc²/8, because the radius is half the side
-2. πa²/8 + πb²/8 = π(a² + b²)/8
-3. a² + b² = c², so this is **πc²/8**, the big one.
+1. Areas: $(πa^2)/8*", "*(πb^2)/8*", "*(πc^2)/8$, because the radius is half the side
+2. Add two: $(πa^2)/8+(πb^2)/8=(π(a^2+b^2))/8$
+3. $a^2+b^2=c^2$, so this is **$(πc^2)/8$**, the big one.
 
 ## Go on
 [Right-Angled Triangle](form:Right-Angled Triangle)

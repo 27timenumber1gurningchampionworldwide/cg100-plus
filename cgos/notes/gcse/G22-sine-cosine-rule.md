@@ -10,7 +10,7 @@ find: work out the length of BC, work out the size of angle ABC, work out the ar
 | a side and its **opposite** angle, and one more | **sine** rule |
 | two sides and the angle **between** | **cosine** rule |
 | three sides | **cosine** rule |
-| two sides, angle between, want area | ½ab sin C |
+| two sides, angle between, want area | $1/2*ab*sin(C)$ |
 
 ```fig 74
 poly 30 62 170 62 120 10 fill:blue blue
@@ -28,17 +28,22 @@ text 200 42 "b opposite B, c opposite C."
 find: side over sin, find an angle with the sine rule
 
 $$a/sin(A)=b/sin(B)$$ given
-> A = 40°, B = 75°, a = 9. b = 9 sin 75° ÷ sin 40° = **13.5**
-> For an **angle** turn it over: a = 9, b = 12, A = 40°. sin B = 12 sin 40° ÷ 9 = 0.857, B = **59.0°**, or 180° − 59.0° = 121.0° if B is **obtuse**.
+> A = 40°, B = 75°, a = 9
+1. $b=(9sin(75°))/sin(40°)$ = **13.5**
+> For an **angle** turn it over: a = 9, b = 12, A = 40°.
+1. $sin(B)=(12sin(40°))/9=0.857$
+2. B = **59.0°**, or 180° − 59.0° = 121.0° if B is **obtuse**
 
 ## Cosine rule
 find: three sides find the angle, two sides and included angle
 
 $$a^2=b^2+c^2-2b*c×cos(A)$$ given
-> b = 7, c = 10, A = 50°. a² = 49 + 100 − 140 cos 50° = 59.0, a = **7.68**
+> b = 7, c = 10, A = 50°
+1. $a^2=49+100-140cos(50°)=59.0$
+2. a = **7.68**
 > Three sides 5, 7, 9, angle opposite 9:
-1. 81 = 25 + 49 − 70 cos A
-2. cos A = (25 + 49 − 81)/70 = −0.1
+1. $81=25+49-70cos(A)$
+2. $cos(A)=(25+49-81)/70=-0.1$
 3. A = **95.7°**
 ! (149 − 140) cos 50°. The − 2bc belongs to the cos.
 ! Forgetting the square root.
@@ -46,8 +51,8 @@ $$a^2=b^2+c^2-2b*c×cos(A)$$ given
 ## Area
 find: area of triangle using sine, find the side given the area
 
-**½ab sin C**: C is the angle **between** a and b. On the sheet.
-> Sides 8 and 11, angle between 30°: ½ × 8 × 11 × 0.5 = **22**
+**$1/2*ab*sin(C)$**: C is the angle **between** a and b. On the sheet.
+> Sides 8 and 11, angle between 30°: $1/2×8×11×0.5$ = **22**
 > Area 22, sides 8 and 11: sin C = 0.5, C = 30° **or 150°**.
 
 ## In longer questions

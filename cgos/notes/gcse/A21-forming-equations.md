@@ -28,7 +28,7 @@ find: angles in a triangle algebra, perimeters are equal, isosceles
 | on a line, co-interior | = 180° |
 | quadrilateral, around a point | = 360° |
 | isosceles, opposite sides | one = the other |
-| right angle | a² + b² = c² |
+| right angle | $a^2+b^2=c^2$ |
 | "the same area" | area = area |
 | probabilities | add up to 1 |
 | mean of n numbers | total = n × mean |
@@ -44,7 +44,7 @@ text 176 34 "x" l
 text 210 34 "x(x + 3) = 40"
 ```
 1. x(x + 3) = 40
-2. x² + 3x = 40, so **x² + 3x − 40 = 0**
+2. $x^2+3x=40$, so **$x^2+3x-40=0$**
 3. (x + 8)(x − 5) = 0: x = −8 or 5
 4. A length is positive, so **x = 5**: 5 cm by 8 cm
 + "Show that" ends exactly at the printed equation. Lines 3 and 4 are for the next part.
