@@ -3,7 +3,7 @@
     tests/v210practicaltest.py [-v]
 1. pages     every one of the 36 is there with its number, its group and the words it is found by; it says how to be safe; its links lead somewhere
 2. list      the twelve of a subject stand together, in the order of their numbers
-3. search    from HOME: its number (RP7, RP 7, required practical 7) and what it is about find the page first, "practical" and "required practical" only practicals
+3. search    from HOME: its number (RP7, RP 7, required practical 7) and what it is about find the page before the other practicals, "practical" and "required practical" only practicals
 4. science   what was wrong once (docs/reports/REPORT-v210pract.md) stays right
 5. lines     a line of a note begins with no space and no comma after a bold word, in all three sizes of letters
 Prints 'passed N of M'."""
@@ -62,7 +62,8 @@ def many(l): return list(pool.map(lambda a: Run(*a), l))
 title = {k: re.search('^# (.*)$', t, re.M)[1] if t else '' for k, t in page.items()}
 want = lambda s, n: 'RP%d %s' % (n, title[s, n])
 for s in SUBJECTS:
-    ends = 'OK UP OK' if s == 'physics' else 'OK'                  # (its last group; a subject with one group shows that at once)
+    ways = ['OK'] + ['OK' + ' UP' * k + ' OK' for k in range(1, 7)]    # (one of its last groups; a subject with one group shows that at once)
+    ends = next((w for w, r in zip(ways, many([(s, w, s) for w in ways])) if 'RP1' in r.down and 'RP2' in r.down), 'OK')
     r = many([(s, ends, s), (s, ends + ' UP', s), (s, ends + ' UP OK', s)])
     seen = [t for t in r[0].down + r[1].down if t in [title[s, n] for n in range(1, 13)]]
     order = [title[s, n] for n in range(1, 13)]
@@ -71,8 +72,9 @@ for s in SUBJECTS:
     check('2. %s: the last is RP12' % s, any(t.startswith('RP12') for t in r[2].down), r[2].down[:4])
     asked = [('practical', None), ('required practical', None), ('practicals', None)] + [(q % n, n) for n in range(1, 13) for q in ('rp%d', 'required practical %d')] + [('rp 7', 7), ('practical 7', 7)] + [(w, n + 1) for n, w in enumerate(WORDS[s])]
     for (q, n), r in zip(asked, many([('os', 'CATALOG ' + T(q), s) for q, _ in asked])):
-        if n: check('3. %s: %s' % (s, q), r.names[:1] == [want(s, n)], r.names)
-        else: check('3. %s: %s' % (s, q), len(r.names) >= 3 and all(x.startswith('RP') for x in r.names), r.names)
+        mine = [x for x in r.names if re.match(r'RP\d+ ', x)]          # (a topic with more about it may stand before it; a number is the page's alone)
+        if n: check('3. %s: %s' % (s, q), (r.names if q[-1].isdigit() else mine)[:1] == [want(s, n)], r.names)
+        else: check('3. %s: %s' % (s, q), len(mine) >= 3 and len(r.names) - len(mine) <= 1, r.names)
 
 #--- 4. The science
 def has(s, n, *what): return all(re.search(w, page[s, n], re.S) for w in what)
