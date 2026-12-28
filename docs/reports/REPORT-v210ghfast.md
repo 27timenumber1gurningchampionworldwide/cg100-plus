@@ -23,11 +23,12 @@ did minutes of arithmetic on one processor while three stood still. And a red ru
 
 - **The checking simulator is made once** (`crashhunt.py --build`), for both suites, and not again while its sources are the same. They took 708 and 698 processor seconds, now 3 and 11. Building it takes about as long as all the rest, so on
   GitHub a job of its own, `checking`, builds it and runs the two; nothing waits for it. On a PC `run.sh` gains the same.
-- **v103themetest** runs each screen once instead of twice (`SIM_THEMECHECK=2`: the frame as it is seen, and checked), and does its arithmetic in several processes, four times faster. Checked: 504 frames and
-  their logs are the same in one run as in two; its findings on a sample of four themes are the same file, byte for byte, as the old code's.
+- **v103themetest: from 630 processor seconds to 190**, a minute in a container. It runs each screen once instead of twice (`SIM_THEMECHECK=2`: the frame as it is seen, and checked), and its arithmetic is NumPy's, in
+  several processes. Checked: 504 frames and their logs are the same in one run as in two; its findings on a sample of four themes are the same file, byte for byte, as the old code's; so are its counts for 156 of the Database's frames,
+  with the stand-in (all differ) and with the OS image (none does).
 - **14 parts.** Each costs about 25 s to set up. With 14, a part has about 500 processor seconds, a little over two minutes. 18 would save about 25 s, and with 21 jobs a run two pushes at once would go over the 40 jobs the account may have.
 - **Equal parts.** `public.py plan` shares the suites out by the seconds they took in the last run kept from `main`, on GitHub's own machines; without one by `public.txt`. In the rehearsal 11 of the 14 parts were between 475 and 563
-  processor seconds; the others were v103themetest alone (722, since made cheaper), latetest's (602) and v110polishtest's (361, as it is quicker than its number said).
+  processor seconds; the others were v103themetest alone (722 there, before it was made cheaper), latetest's (602) and v110polishtest's (361, as it is quicker than its number said).
 - **Before and after.** Every push to `main` keeps what each suite said (`results-COMMIT` in GitHub's cache), of a red run too. A worse suite is compared with that. If that push's own run is still going, it gets two minutes. Only then is the commit before built and
   run as it used to be (`tools/ci-before.sh`, tried on 5eefbaba2: it finds that commit's own red check).
 - **Cached:** the packages the machines lack and NumPy, Pillow, SymPy (`tools/ci-host.sh`; each Python file's checksum is in `tools/ci-python.txt`), the compiler, and what the compiler made of unchanged files (ccache; build 767 → 170 processor seconds).
@@ -78,6 +79,8 @@ Not tried against GitHub; its filter was tried on made-up answers.
 - **New: v210ghfasttest, 44 checks**: the score, the plan, the page for each way a run can end, what is kept, the one line of a build that fails, the workflow's rules.
 - Rehearsed in the containers: both builds with empty and with full caches, `checking` (481 s with everything to compile, 83 s after), all 14 parts, the fallback for the commit before. Every suite was as it should be there but loadertest and v110polishtest's
   number, both above; those two, v103themetest and theme2test were run there again after the changes, and pass as public.txt says.
+- **`run.sh --touched`: ALL AT BASELINE**, 265 suites (v110mergetest at the second try). Its last step, the changed suites without the image, stopped v103themetest at the limit of 25 minutes: a loop over every pixel, on one processor, at low priority
+  on the full PC. That loop is NumPy's now. After that only v103themetest, groupstest and v210ghfasttest were run again, with the image, and v103themetest without it, on the PC and in a container: all as they should be.
 - **Not rehearsed:** GitHub's own steps (cache, artifacts, conditions between jobs). actionlint is not on this PC; the file was read as YAML and by v210ghfasttest.
 - No source file of the add-in changed. Nothing for a real calculator to confirm.
 
