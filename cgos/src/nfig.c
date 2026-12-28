@@ -744,6 +744,18 @@ void nfig_close(nfig_t *f)
 }
 #define SLH 20                              /* a slider's row */
 int nfig_high(nfig_t const *f) { return f->kind != NF_FIG ? f->h : f->h + f->nsl * SLH + f->capn * rt_high() + (f->steps > 1 && !f->capn ? 0 : 0) + 4; }
+int nfig_stop(nfig_t const *f, int y, int d)
+{
+    int at = 0;
+    if(f->kind == NF_FIG) return y;
+    for(int r = 0; r < f->n; r++) {
+        int const next = at + (f->kind == NF_TABLE ? f->rowh[r] : MONO_H + (r ? 0 : 2));
+        if(y <= at) return at;
+        if(y < next) return d < 0 ? at : next;
+        at = next;
+    }
+    return d < 0 ? at : f->h;
+}
 bool nfig_lights(nfig_t const *f) { return f->steps > 1 || f->nsl || f->clock < 26 || (f->cover && f->nlab); }
 
 //--- Showing it -----------------------------------------------------------------------------------------------------------------------

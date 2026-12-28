@@ -163,6 +163,9 @@
   off files, each with its message, AC, and the good one after it; how much later HOME comes; Casio's apps opened while HOME waits, and keys in the middle of that
 - v210newcoretest.py (V210NEWCORE): CGOS.g3a replaced while CG100+ runs, in a USB Flash session on Casio's OS: a new build starts by itself, the same one says nothing, a cut off,
   damaged or missing one is said and not started, a part of another build alone; the words in all six languages (the simulator)
+- v210keystest.py (V210KEYS): System > CG100+ > Shortcut Keys in the simulator: the page in six languages, CUKEYS.BIN and the settings file, SHIFT HOME and ALPHA HOME out of
+  every app, popup and dialog, the questions for unsaved work. v210keysemutest.py: the same on Casio's OS in the emulator, with the loader and the OS image that know the keys (CU_KEYS,
+  ~/dev/cu-loader-v210keys built): each way in, each way out, 24 rounds, damaged files, older loaders and images.
 - v210landtest.py (V210LAND): in a theme, the tab bars and the lit rows of the five languages, on the screens of crashhunt's routes: Casio's own colours say what is
   one bar, one tab, one row (LAND_SIM=another build's simulator)
 - v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other

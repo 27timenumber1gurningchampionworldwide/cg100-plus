@@ -77,15 +77,74 @@ for good in ('[[1,2],[3,4]][[x],[y]]', 'det([[a,b],[c,d]])=ad-bc', 'bar(A·B)=ba
 check('3. 64 points', not wrong(FIG % ('curve' + ' 100.5 20.5' * 64 + ' blue dash')), wrong(FIG % ('curve' + ' 100.5 20.5' * 64 + ' blue dash')))
 #    V210NSEARCH: a formula is drawn as it is written: { } is what stands over, under or in something
 def drawn(l): return subprocess.run([notes.SIM, '--cudb-math'], input='\n'.join(l + ['']).encode(), capture_output=True, timeout=60).stdout.decode().split('\n')
-SUM, INT = '<e551>', '<e6bb>'
+SUM, INT = 'sum', 'int'                 # (V210TYPESET: a sign and its ends are one thing: int{0}{1})
 DRAWN = [('det(M-λI)=0', 'det(M-<e64a>I)=0'), ('det(kM)', 'det(kM)'), ('det([[a,b],[c,d]])=ad-bc', 'det{grid{{a}{b}{c}{d}}}=ad-bc'),
          ('∑(O-E)^2/E', SUM + 'frac{(O-E)^{2}}{E}'), ('∑((O-E)^2/E)', SUM + '(frac{(O-E)^{2}}{E})'), ('6∑d^2/(n(n^2-1))', '6' + SUM + 'frac{d^{2}}{n(n^{2}-1)}'),
-         ('(∑x)/n', 'frac{%sx}{n}' % SUM), ('∑fx/∑f', 'frac{%sfx}{%sf}' % (SUM, SUM)), ('∑_(i=1)^n x_i/n', SUM + '_{i=1}^{n}frac{x_{i}}{n}'),
-         ('∫1/x*dx', INT + 'frac{1}{x}dx'), ('∫_0^1 x/2*dx', INT + '_{0}^{1}frac{x}{2}dx'), ('∫y*dx/dt*dt', INT + 'yfrac{dx}{dt}dt'),
+         ('(∑x)/n', 'frac{%sx}{n}' % SUM), ('∑fx/∑f', 'frac{%sfx}{%sf}' % (SUM, SUM)), ('∑_(i=1)^n x_i/n', SUM + '{i=1}{n}frac{x_{i}}{n}'),
+         ('∫1/x*dx', INT + 'frac{1}{x}dx'), ('∫_0^1 x/2*dx', INT + '{0}{1}frac{x}{2}dx'), ('∫y*dx/dt*dt', INT + 'yfrac{dx}{dt}dt'),
          ('d^2*y/dx^2+4y=0', 'frac{d^{2}y}{dx^{2}}+4y=0'), ('(d^2*y)/dx^2', 'frac{d^{2}y}{dx^{2}}'), ('d^2y/dx^2', 'frac{d^{2}y}{dx^{2}}'), ('m*d^2*x/dt^2', 'mfrac{d^{2}x}{dt^{2}}'),
-         ('πd^2*h/4', '<e64f>d^{2}frac{h}{4}'), ('lim(t→∞,f(t))', 'lim{t<e691><7f53>}f(t)')]
+         ('πd^2*h/4', '<e64f>d^{2}frac{h}{4}'), ('lim(t→∞,f(t))', 'lim{t<e691><7f53>}f(t)'),
+         ('int(f,u,0,2)', 'int{0}{2}fdu'), ('int(x^2,0,1)', 'int{0}{1}x^{2}dx'), ('int(1/u,u)', 'intfrac{1}{u}du'), ('int(2-u,u,0,2)', 'int{0}{2}(2-u)du'), ('int((1-u)^2,u,0,2)', 'int{0}{2}(1-u)^{2}du'),
+         ('∫_(-1)^(π/2) sin(θ)*dθ', 'int{-1}{frac{<e64f>}{2}}sin(<e647>)d<e647>'), ('∫^b_a f*dt', 'int{a}{b}fdt'), ('sum(r^2,r,1,n)', 'sum{r=1}{n}r^{2}'), ('sum(2r+1,r,0,5)', 'sum{r=0}{5}(2r+1)'), ('∏_(k=1)^n k', 'prod{k=1}{n}k'),
+         ('[x^3/3]_0^2=8/3', 'ends{frac{x^{3}}{3}}{0}{2}=frac{8}{3}'), ('[H]^2', '[H]^{2}'), ('2π√(l/g)', '2<e64f>sqrt{frac{l}{g}}'), ('√a*√2', 'sqrt{a}sqrt{2}'), ('(√x)/2', 'frac{sqrt{x}}{2}'), ('√|a|', '<86>|a|'), ('col(1,-2,3)', 'col{grid{{1}{-2}{3}}}'), ('col([[a,b],[c,d]])', 'col{grid{{a}{b}{c}{d}}}'),
+         ('f(x)=cases([[x^2,x<0],[1,x>=0]])', 'f(x)=cases{grid{{x^{2}}{x<0}{1}{x<12>0}}}'), ('x"if"y', 'xify'), ('[x]_', '?'), ('∫_', '?'), ('cases(x)', '?'), ('col()', '?'), ('"open', '?')]
 for (f, want), got in zip(DRAWN, drawn([f for f, _ in DRAWN])):
     check('3. drawn as written: ' + f, got.split('\t')[0] == want, got)
+#    V210TYPESET: the page of a note. '=' is two bars 14 wide in the large letters: where they stand on the picture
+def grey(p): return Image.open(io.BytesIO(p)).convert('L')
+def equals(im):
+    px, w, h = im.load(), im.width, im.height
+    ink = lambda x, y: 0 <= x < w and y < h and px[x, y] < 128
+    bar = lambda x, y: all(ink(x + i, y) for i in range(14)) and not ink(x - 1, y) and not ink(x + 14, y)
+    return [(y, x) for y in range(26, h - 7) for x in range(w - 20) if bar(x, y) and not ink(x + 5, y - 1) and any(bar(x, y + d) for d in (4, 5, 6)) and not any(ink(x + 5, y + 3 + k) for k in (0,))]
+def page(body, scroll='0'):
+    p = os.path.join(tempfile.mkdtemp(), 't.txt')
+    open(p, 'w', encoding='utf-8').write(body)
+    e = notes.sim(p, 't', '-1').stderr.decode('utf-8', 'replace')
+    return [tuple(map(int, m)) for m in re.findall(r'^PAGE (\d+) to (\d+)', e, re.M)], lambda s, **k: grey(notes.sim(p, 't', str(s), k).stdout), e
+STEPS = '$$y+1=(x-1)^2+2$$\n$$=x^2-2x+3$$\n1. Words between two steps\n$$=3$$\n'
+_, shot_at, _ = page(STEPS)
+xs = [x for _, x in equals(shot_at(0))]
+check('3. steps: three = signs in one column', len(xs) == 3 and len(set(xs)) == 1, xs)
+_, shot_at, _ = page(STEPS.replace('1. Words', '## Words'))
+xs = [x for _, x in equals(shot_at(0))]
+check('3. steps: a heading ends the column', len(xs) == 3 and xs[0] == xs[1] != xs[2], xs)
+LONG = '$$∫e^x*sin(x)*dx=e^x*sin(x)-∫e^x*cos(x)*dx=e^x*sin(x)-e^x*cos(x)-∫e^x*sin(x)*dx$$'
+check('3. a step too wide goes on in the next row', not wrong(LONG), wrong(LONG))
+check('3. one that has no = or + is reported', 'wider than the page' in wrong('$$' + 'abcdefgh' * 8 + '$$'))
+#    a page turn: nothing is cut. A formula of every height, tables and code, so that each kind comes to stand at both edges: the first row under the title is empty
+#    (or a table's own line), and what is left out at the bottom is what the next page begins with
+MIX = ''.join('Line %d of words\n%s$$x_%d=%s$$\n' % (i, 'And one more\n' * (i % 3), i, '1/(1+1/x)' if i % 2 else 'sqrt(a/b)+∫_0^1 x*dx') for i in range(12)) + '| a | b |\n' + ''.join('| %d | $1/%d$ |\n' % (i, i + 1) for i in range(14)) + 'The end\n'
+for name, more in (('', {}), (', without Full Screen', {'SIM_FULL': None})):
+    p = os.path.join(tempfile.mkdtemp(), 't.txt')
+    open(p, 'w', encoding='utf-8').write(MIX)
+    e = notes.sim(p, 't', '-1', more).stderr.decode('utf-8', 'replace')
+    P = [tuple(map(int, m)) for m in re.findall(r'^PAGE (\d+) to (\d+)', e, re.M)]
+    view = int(re.search(r'view (\d+)', e)[1])
+    pics = list(pool.map(lambda s: grey(notes.sim(p, 't', str(s[0]), more).stdout), P))
+    row = lambda im, y: sum(im.getpixel((x, 23 + y)) < 128 for x in range(2, 370))
+    cut = [(s, row(im, 0)) for (s, _), im in zip(P, pics) if 0 < row(im, 0) < 300]
+    low = [(s, y) for (s, end), im in zip(P[:-1], pics) for y in range(end - s + 1, view) if row(im, y)]
+    check('3. pages: nothing is cut at the top' + name, len(P) > 8 and not cut, (P, cut))
+    check('3. pages: nothing is begun at the bottom' + name, len(P) > 8 and not low, (P, low[:5]))
+    check('3. pages: each begins where the one before ends' + name, all(0 <= b[0] - a[1] <= 12 for a, b in zip(P[:-2], P[1:])) and P[-1][0] < P[-2][1] + 1, P)
+#    maths in a line stands on the words' base line: the feet of x in $x$ and of the word before it
+_, shot_at, _ = page('mmm $xxx$')
+im = shot_at(0)
+feet = lambda a, b: max(y for y in range(24, 44) for x in range(a, b) if im.getpixel((x, y)) < 128)
+cols = [x for x in range(4, 200) if any(im.getpixel((x, y)) < 128 for y in range(24, 44))]
+gap = max(range(1, len(cols)), key=lambda i: cols[i] - cols[i - 1])
+check('3. on the words\' base line, a word\'s space before it', feet(4, cols[gap - 1] + 1) == feet(cols[gap], cols[-1] + 1) and 4 <= cols[gap] - cols[gap - 1] <= 9, (cols[gap - 1], cols[gap]))
+#    typed-out maths: a WARNING with the line's number
+for l in ('∫ 2u/(1 + u) du', 'so √x is', 'v = ½e²ˣ', '½mv²', 'F/m is a', 'dy/dx = 0', '(x + 1)/(x − 2)', '= 2x = 4y = 1', 'eˣ', 'x⁻¹', '| a | T/(4l²) |', '3. 2x = 4, so x = y = 2'):
+    check('3. typed out: ' + l, notes.typed_maths(l), l)
+for l in ('x = 3 and y = −2', 'm = 1 or m = −2', '12 m/s and 5 km/h', 'and/or', '27/12/2026', 't / s', 'g/cm³', 'H₂SO₄, SO₄²⁻, Na⁺', '3.0 m s⁻¹', '10⁻³', 'x² + 3x − 4', '$a/b$ and $√x$', 'the m/z value', '2C + ½O₂', 'I/O', '[SHM](form:SHM)', 'find: dy/dx = √x'):
+    check('3. not typed out: ' + l, not notes.typed_maths(l), notes.typed_maths(l))
+p = os.path.join(tempfile.mkdtemp(), 'maths')
+os.mkdir(p)
+open(p + '/t.md', 'w', encoding='utf-8').write(HEAD + 'All well.\nThen dy/dx is it.\n')
+r3, ok = one(p + '/t.md')
+check('3. ... with its line, and only a WARNING', ok and 'WARNING line 8: maths typed out: dy/dx' in r3, r3)
 #    a sign that the small letters have no picture for stood there as nothing (the infinity under lim)
 SIGNS = 'αβγδεθλμνπρστφχψωΓΔΘΛΣΦΨΩ∞∂∇∑∏∫√±×÷·≤≥≠≈≡∈∉∩∪⊂⊕→←⇒⇌↔∴°′½¼¾²³⁻¹₀₁₂'
 none = [c for c, got in zip(SIGNS, drawn(['a' + c + 'b^(' + c + ')' for c in SIGNS])) if '\t' in got]

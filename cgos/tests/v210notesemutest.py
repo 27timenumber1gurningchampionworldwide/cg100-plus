@@ -26,7 +26,11 @@ if need: print('needs: %s' % need); sys.exit(1)
 A.build()
 D = A.WORK + '/packs'
 os.makedirs(D, exist_ok=True)
-with contextlib.redirect_stdout(io.StringIO()): notes.build(D, [os.path.join(HERE, '..', 'notes')], False)
+X = A.WORK + '/more/physics'                              # (V210TYPESET: three pages of twelve formulas each, drawn small and full size)
+os.makedirs(X, exist_ok=True)
+SMALL = 'Then $x=-b/(2a)$ and $∫_0^2 3x^2 dx$ with $√(l/g)$ is it.'
+open(X + '/zz.md', 'w', encoding='utf-8').write('ref: 3.99.1\ngroup: Further mechanics\n\n# Zebra Formulas\n\n' + (SMALL + '\n') * 12)
+with contextlib.redirect_stdout(io.StringIO()): notes.build(D, [os.path.join(HERE, '..', 'notes'), A.WORK + '/more'], False)
 P = D + '/CGNPHYS.CGP'
 b = bytearray(open(P, 'rb').read())
 b[-9] ^= 0x41
@@ -55,22 +59,27 @@ def sim(*k):
     return Image.open(io.BytesIO(r.stdout)).convert('RGB')
 
 
-def same(a, b):                                          # below the title. (the driver's shot is the OS's part of the panel, 384 x 216)
-    cut = lambda i: i.crop((6, 22, 390, 216) if i.width == 396 else (0, 22, 384, 216)).tobytes()
+def same(a, b, y0=22, y1=216):                           # below the title. (the driver's shot is the OS's part of the panel, 384 x 216)
+    cut = lambda i: i.crop((6, y0, 390, y1) if i.width == 396 else (0, y0, 384, y1)).tobytes()
     return a is not None and cut(a) == cut(b)
 
 
 S = 'SHIFT CATALOG '
 W = 'resonance'
 jobs = dict(open=(there, S + T('simple harmonic') + ' DOWN', 'EXE', 4000), next=(there, S + T('simple harmonic') + ' DOWN' + ' EXE', 'PGDOWN'), fig=(there, S + T('simple harmonic') + ' DOWN' + ' EXE PGDOWN', 'PGDOWN'),
+            twelve=(there, S + T('zebra formulas') + ' EXE', 'PGDOWN'),
             bad=(bad, S + T('simple harmonic') + ' DOWN', 'EXE'), home0=(none, 'RIGHT', 'RIGHT'), home1=(there, 'RIGHT', 'RIGHT'),
             icon=(there, 'LEFT', 'EXE'),
             **{'%s%d' % (n, i): (s, S + T(W[:i]), LET[W[i]]) for n, s in (('none', none), ('there', there)) for i in range(len(W))})
 with ThreadPoolExecutor(6) as pool: R = dict(zip(jobs, pool.map(lambda n: run(n, *jobs[n]), jobs)))
 check('a topic opens in 250 ms', 0 < R['open'][0] < 250, '%.0f ms %s' % (R['open'][0], R['open'][2][-200:] if not R['open'][0] else ''))
-for n, more in (('open', ''), ('next', ' PGDOWN'), ('fig', ' PGDOWN PGDOWN')):
+for n, more in (('open', ''), ('next', ' PGDOWN')):
     check('... as in the simulator: ' + n, same(R[n][1], sim('CATALOG', T('simple harmonic'), 'DOWN EXE', more)), '%s/%s.png' % (A.WORK, n))
+s = sim('CATALOG', T('simple harmonic'), 'DOWN EXE PGDOWN PGDOWN')      # (V210TYPESET: the page stops at the whole drawing, so its clock runs here; the simulator's stands)
+check('... as in the simulator: fig, what stands still; the rest moves', same(R['fig'][1], s, 165) and not same(R['fig'][1], s, 22, 150), '%s/fig.png' % A.WORK)
 check('a page on in 100 ms', 0 < R['next'][0] < 100 and 0 < R['fig'][0] < 100, '%.0f %.0f ms' % (R['next'][0], R['fig'][0]))
+check('a page of twelve formulas: as in the simulator', same(R['twelve'][1], sim('CATALOG', T('zebra formulas'), 'EXE PGDOWN')), '%s/twelve.png' % A.WORK)
+check('... in 100 ms', 0 < R['twelve'][0] < 100, '%.0f ms' % R['twelve'][0])
 check('a damaged file: a message, and it goes on', R['bad'][1] is not None and not same(R['bad'][1], R['open'][1]) and len(R['bad'][1].getcolors(99999)) > 1, 'bad.png')
 check('Notes on HOME opens: as in the simulator', same(R['icon'][1], sim('LEFT EXE')) and 0 < R['icon'][0] < 250, '%.0f ms %s/icon.png' % (R['icon'][0], A.WORK))
 check('HOME is as fast', abs(R['home1'][0] - R['home0'][0]) < 5, '%.0f ms, without %.0f' % (R['home1'][0], R['home0'][0]))
