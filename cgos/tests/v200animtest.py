@@ -564,6 +564,22 @@ if want('off'):
     for s, f in ((4, 0), (5, 0), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)):
         r = [px(b) for w, b in frames(OFFK, 'Amber', s, f)[0] if w.startswith('off-')]
         check('a style %d and effect %d from before: CG100+ with CRT' % (s, f), r == LOGO, len(r))
+    # ... and read from a settings file as 2.0.0 wrote it: the page says what is shown, one more start and it is still so
+    def oldfile(job):
+        s, f = job
+        st = tempfile.mkdtemp()
+        for n, b in saver(SI_POWERMODE=1, SI_OFFANIM=s, SI_OFFFX=f).items(): open(st + '/' + n, 'wb').write(b)
+        said = []
+        for k in ('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN OK', 'TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN OK DOWN OK'):
+            t = [l.split(' ', 3)[3] for l in run(k, 0, store=st).err.split('KEY ')[-1].split('\n') if l.startswith('TEXT ') and l.count(' ') > 2]
+            said.append(t)
+        shutil.rmtree(st)
+        return said
+    old = [(s, f) for s in (1, 3, 4, 5) for f in range(6)]
+    for (s, f), (page, lst) in zip(old, par(oldfile, old)):
+        want_s, want_f = 'Your Screen' if s == 3 else 'CG100+', 'Fade' if f == 1 else 'CRT'
+        said = [page[page.index(x) + 1] if x in page[:-1] else None for x in ('Style', 'Effect')]
+        check('a settings file with style %d and effect %d: %s, %s' % (s, f, want_s, want_f), said == [want_s, want_f] and not {'Shutter', 'Dissolve', 'Glitch', 'Rings', ''} & set(lst), (page, lst))
     f = frames(OFFK, 'Amber', 2, 0)[0]
     check('Casio: none of ours', not [w for w, _ in f if w in ('off-crt', 'off-still')], [w for w, _ in f])
     f = frames(OFFK, 'Amber', 0, 0)[0]
@@ -777,6 +793,43 @@ if want('hook'):
     r3 = run('OK IDLE', 0, 'OLED', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='6', files=owner(), SIM_FILELOG='1')
     w = ['CUHOOKS' in r.err for r in (r1, r2, r3)]
     check('written once, not again at the next start, again in another theme', w == [True, False, True], w)
+
+# --- nomem -----------------------------------------------------------------------------------------------------
+# V210OFF: no memory: each allocation of 4 KB and more is refused once, alone and with all after it. It goes off and comes back all the same
+if want('nomem'):
+    open(TMP + '/nm.c', 'w').write(r'''
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+extern void *__libc_malloc(size_t), *__libc_calloc(size_t, size_t);
+static int n, from = -1, upto, on;
+static int no(size_t s)
+{
+    if(s < 4096) return 0;
+    char const *e = on++ ? NULL : getenv("NM_FROM");
+    if(e) sscanf(e, "%d:%d", &from, &upto);
+    int i = n++;
+    return from >= 0 && i >= from && i < upto;
+}
+void *malloc(size_t s) { return no(s) ? NULL : __libc_malloc(s); }
+void *calloc(size_t a, size_t b) { return no(a * b) ? NULL : __libc_calloc(a, b); }
+__attribute__((destructor)) static void end(void) { char b[40]; int k = snprintf(b, 40, "\nNM %d\n", n); if(write(2, b, k)) {} }
+''')
+    subprocess.run(['gcc', '-shared', '-fPIC', '-O1', '-o', TMP + '/nm.so', TMP + '/nm.c'], check=True)
+    def short(keys, s, f, su, refuse=None, **env):
+        r = run(keys, 0, 'Amber', files=owner(), SIM_OFFSTYLE=str(s), SIM_OFFFX=str(f), SIM_STARTANIM=str(su), SIM_BOOTLOG='1', LD_PRELOAD=TMP + '/nm.so', NM_FROM=refuse, **env)
+        r.took = int((re.findall(r'^NM (\d+)', r.err, re.M) or [0])[-1])
+        return r
+    typed, homeraw = run('OK 1 PLUS 2 7 EXE', 0, 'Amber').raw, run('RIGHT', 0, 'Amber').raw
+    for s, f in [(s, f) for s in (1, 3, 6) for f in (0, 1)]:
+        a, b = short('OK 1 PLUS 2', s, f, 0).took, short('OK 1 PLUS 2 SHIFT AC ON 7 EXE', s, f, 0).took
+        J = ['%d:%d' % (i, j) for i in range(a, b) for j in (i + 1, 9999)]
+        bad = [(j, r.rc) for j, r in zip(J, par(lambda j: short('OK 1 PLUS 2 SHIFT AC ON 7 EXE', s, f, 0, j), J)) if r.rc or r.raw != typed]
+        check('no memory at SHIFT AC, %s, %s: %d ways' % (OFF_STYLES[s], EFFECTS[f], len(J)), len(J) >= 8 and not bad, bad)
+    for su in (1, 2, 3):
+        J = ['%d:%d' % (i, j) for i in range(short('IDLE RIGHT', 1, 0, su, SIM_POWERON='1').took) for j in (i + 1, 9999)]
+        bad = [(j, r.rc) for j, r in zip(J, par(lambda j: short('IDLE RIGHT', 1, 0, su, j, SIM_POWERON='1'), J)) if r.rc or r.raw != homeraw]
+        check('no memory at ON, %s: %d ways' % (['', 'CG100+', 'Fade', 'CRT'][su], len(J)), len(J) >= 8 and not bad, bad)
 
 # --- found -----------------------------------------------------------------------------------------------------
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))

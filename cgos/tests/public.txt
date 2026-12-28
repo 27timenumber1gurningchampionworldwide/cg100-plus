@@ -219,7 +219,7 @@ v1solve2test 79 0 3
 v1solvetest 127 0 4
 v1trigtest 142 0 3
 v200animalltest 68 0 70
-v200animtest 230 4 120 image emulator
+v200animtest 263 4 168 image emulator
 v200aqafmtest 208 0 7
 v200aqamathstest 79 0 3
 v200binomtest 734 1 12 image
