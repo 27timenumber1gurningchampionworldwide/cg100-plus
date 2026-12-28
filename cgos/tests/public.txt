@@ -53,6 +53,9 @@ gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
+greatsagetest 70 0 6
+greatsagetest 65 0 3
+groupstest 103 0 15
 greatsagetest 70 0 5
 groupstest 104 0 19
 gt4test 35 74 6 image
@@ -67,19 +70,21 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
+latecalltest 35 0 4
+latetest 3773 0 563
 latecalltest 29 0 4
 latetest 2839 0 431
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
-loadertest 9 0 0
+loadertest 11 0 0
 mattest 3205 60 11 image
 memfilestest 267 0 13
 menunumtest 608 0 61
 nb1test 57 0 2
 nightlytest 206 0 40
 noexamtest 7 0 1
-noparttest 116 0 6
+noparttest 188 0 10
 normgttest 44 1 2 image
 notestest 94 3 4 image
 nov0fix1test 37 0 1
@@ -101,6 +106,9 @@ numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
 onbtest 203 21 7 image emulator
+opt1test 178 229 26 image
+packcoreemutest 0 0 0 image
+packcoretest 45 0 7
 opt1test 179 229 27 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
@@ -261,7 +269,7 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 82 0 18
-v200selftest 460 0 13
+v200selftest 461 0 12
 v200selftestemu 0 1 0 image
 v200smoothtest 368 8 25 image
 v200snaptest 26 26 7 image emulator

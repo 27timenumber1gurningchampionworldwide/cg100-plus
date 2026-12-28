@@ -6,10 +6,22 @@
 #include "database.h"
 #include "os.h"
 #include "osfont.h"
+#include "inflate.h"
 #include "slide.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* Formulae's text (tools/sheets.c), for its pages (dblearn.c) too. V210PACK: here, as a search looks into it and is no part */
+extern int const sheets_len, sheets_zlen;
+extern uint8_t const sheets_z[];
+char *sheets_text(int *len)                 /* (for the searches too, notefind.c: sheet after sheet, each ends with an empty row) */
+{
+    char *t = malloc(sheets_len);
+    *len = sheets_len;
+    if(t && zinflate_packed((uint8_t *)t, sheets_len, sheets_z, sheets_zlen) != sheets_len) { free(t); t = NULL; }
+    return t;
+}
 
 static char *all[NSRC];                     /* a source's text, from the first look into it until notes_free */
 static int all_len[NSRC];

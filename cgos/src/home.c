@@ -506,7 +506,7 @@ static void subject_open(int s)
     db_resume = left == s;
     left = subject_run(s) ? (int8_t)s : -1;
     db_resume = false;
-    db_img_free();
+    if(PART_IS_OPEN(data)) db_img_free();
     os_cur_app = os_cur_subject = -1;
     os_home_clear();
     ELOG(elog_app, NULL);
@@ -525,7 +525,7 @@ static void notes_app_open(void)
     parts_look_again();
     os_key_last = -1;
     notes_home();
-    db_img_free();
+    if(PART_IS_OPEN(data)) db_img_free();
     os_cur_app = os_cur_subject = -1;
     os_home_clear();
     ELOG(elog_app, NULL);
@@ -616,8 +616,12 @@ static int home_pick(void)
         }
     wait:;
         /* V200KINFIX: a cable put in while HOME is showing: "Select Connection Mode", as on Casio's HOME */
+        static bool ahead = true;
+        parts_ahead_on = ahead;
         int move = sage_wait(), look = link_watched() ? link_look() : -1;      /* GREATSAGE: the picture behind HOME moves now and then */
         int k = look >= 0 ? os_key_wait_watch(move >= 0 && move < look ? move : look) : move >= 0 ? key_wait_timeout(move) : key_wait();
+        ahead = parts_ahead_on;
+        parts_ahead_on = false;
         if(k < 0 && sage_step()) goto wait;
         if(k < 0) {
             if(set_full_waits && !cg_screen_on()) { link_watch(false); continue; }

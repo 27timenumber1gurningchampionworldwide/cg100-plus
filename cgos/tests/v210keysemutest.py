@@ -130,7 +130,8 @@ def main():
     for r, s in (('menu', 'open'), ('on', 'on'), ('on', 'again'), ('rounds', 'in'), ('cold', 'cg'), ('cold', 'in')): is_(r, s, 'cg', '%s: CG100+ (%s)' % (r, s))
     ram = [np.frombuffer(open('%s/ram-%d.bin' % (W, n), 'rb').read(), '>u4') for n in (4, 14, 24)]
     # (Not the OS's flash buffer, 512 bytes at 8C0B281C: it holds the sector of the OS's own wear counters, or nothing when that is in the other buffer.)
-    d = [np.array([w for w in np.nonzero(ram[i] != ram[i + 1])[0] if not 0xB281C <= 4 * w < 0xB2A1C], int) for i in (0, 1)]
+    # Nor its four sectors of the storage at 8C0ECFBC (what was read last: the folder's names, the FAT): HOME opens Casio's apps ahead, so which ones those are changes.
+    d = [np.array([w for w in np.nonzero(ram[i] != ram[i + 1])[0] if not 0xB281C <= 4 * w < 0xB2A1C and not 0xECFBC <= 4 * w < 0xED7EC], int) for i in (0, 1)]
     if V: print('    words of the OS\'s RAM that changed in ten rounds:', *[len(x) for x in d], ['%x' % (0x8C000000 + 4 * i) for i in d[1][:60]])
     check('rounds: the OS\'s memory is as it was', len(ram[0]) == 0x160000 // 4 and max(map(len, d)) < 120, [len(x) for x in d])
     for r in [k for k in R if k.startswith('bad ')]:
