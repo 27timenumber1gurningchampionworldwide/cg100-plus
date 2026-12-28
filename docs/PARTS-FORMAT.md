@@ -23,13 +23,17 @@ One list, with these names and in this order. It is the same list as in CG100+ (
 | physics | Physics | none: "Made for AQA" | CGPHYS.CGP |
 | computing | Computer Science | none: "Made for AQA" | CGCS.CGP |
 | gcse | GCSE Maths | aqa, edexcel | CGGCSE.CGP |
+| gcsebio | GCSE Biology | none: "Made for AQA" | CGNGBIO.CGP (notes only; not in parts.json yet) |
+| gcsechem | GCSE Chemistry | none: "Made for AQA" | CGNGCHEM.CGP (the same) |
+| gcsephys | GCSE Physics | none: "Made for AQA" | CGNGPHYS.CGP (the same) |
 Boards are shown as AQA, Edexcel, OCR, OCR MEI, All boards.
 - Don't write this table into the installer. Build it from parts.json: the parts with a "subject", in the order of the table; a subject's files are all the
   parts with its name in "subject"; its boards are those of the first of them. One board only = no choice, show "Made for AQA".
 - Send a ticked subject's files, what they need ("needs", and what those need), and every part that is "required".
 - A part with no "subject" (Python; Geometry, Financial; giac) is a tick of its own, as "default" says.
 - Nobody has chosen yet: tick maths with aqa, and nothing else. That is what CG100+ itself does when its question is skipped.
-- A subject may be ticked without its file: CG100+ lists it and says which file it needs. So "tick now, send later" is fine.
+- A subject may be ticked without its file: CG100+ lists it and says which file it needs. So "tick now, send later" is fine. (One that has only notes is
+  in no list until its file is there; the tick is kept.)
 
 ## CGSUBJ.TXT: the installer's answers
 A text file in the root of the storage, beside the parts. At most 400 bytes, ASCII, lines ended by LF or CR LF:
@@ -189,3 +193,6 @@ are still in the language, and choosing it in System > Language says which file 
   sends it to everyone and shows no tick; the four subjects have it in "needs". Without it they count as not installed. The format did not change; 27 packs now.
 - 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into
   CGMATHS.CGP, which only its list draws. The format did not change.
+- 28 Dec (v210gcsesci, for 2.1): three subjects more, gcsebio, gcsechem and gcsephys, "level": "GCSE". They have notes and no tools, so their file is one of notes,
+  with the mark `CGNOTE_1` where a part has its set id: it fits every build. Their entries are in cgos/parts-info.json, "listed": false like CGNOTES.CGP, which they
+  need: they come into parts.json when the notes do. The format did not change.

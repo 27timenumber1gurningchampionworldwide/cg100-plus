@@ -28,7 +28,8 @@ typedef struct {
     uint32_t *sums;                         /* of each block */
 } nindex_t;
 static nindex_t ix[NSJ];
-static uint8_t bad;                         /* a bit for a subject whose file can't be read: not tried again until notes_close */
+_Static_assert(NSJ < 16, "NSJ");       /* (a bit for each: bad, and notes_seen in parts.c) */
+static uint16_t bad;                        /* a bit for a subject whose file can't be read: not tried again until notes_close */
 
 static inline uint32_t be16(uint8_t const *b) { return (uint32_t)b[0] << 8 | b[1]; }
 static inline uint32_t be32(uint8_t const *b) { return (uint32_t)b[0] << 24 | (uint32_t)b[1] << 16 | (uint32_t)b[2] << 8 | b[3]; }
@@ -96,7 +97,7 @@ bool notes_load(int s)
 {
     if(ix[s].b) return true;
     if(bad >> s & 1 || !notes_there(s)) return false;
-    if(!load(s)) bad |= (uint8_t)(1 << s);
+    if(!load(s)) bad |= (uint16_t)(1 << s);
     return ix[s].b != NULL;
 }
 void notes_close(void) { for(int s = 0; s < NSJ; s++) if(ix[s].b) drop(s); bad = 0; }

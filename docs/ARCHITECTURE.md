@@ -25,7 +25,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |
 | `CGUNITS.CGP` | Units in Calculate: their arithmetic, lists, conversions (`units.c`; the letters' and Ans's units and what a line needs to know of them are `unit.c`, in the core) | |
 | `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). Not finished: `"listed": false` in parts-info.json keeps it out of `parts.json`, so no installer offers it | |
-| `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
+| `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP`, `CGNGBIO.CGP`, `CGNGCHEM.CGP`, `CGNGPHYS.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
 | `CGPRACT.CGP` | Practise: questions with new numbers each time, a verdict on the answer, the Working (docs/PRACTISE.md) | what it asks about: the sciences' parts, `CGMATHS.CGP` |
@@ -85,6 +85,7 @@ It goes in a part, not in the core. What it costs everyone is its names and key 
 5. It may not be installed. Rows of it: only if `PART_THERE(name)`. An app of its own: `if(!PART_READY(name, behind)) return;` says why it
    can't be opened. An extra to something else (an exact form beside a decimal): `PART_QUIET(name)`, and nothing is said.
 6. A school subject: its row in the list of subjects, `cgos/src/subject.h` says how. My Subjects, HOME and the searches follow.
+   One with notes and no tools (GCSE Biology) is a row there and nothing else: no part, no icon of its own; about 300 bytes of the core each.
    `subject`, `level` and `boards` in parts-info.json are what the installer asks by (docs/PARTS-FORMAT.md): the same names as in the table.
 7. `tests/latetest.py` (no pointer into it is left outside), `tests/partstest.py` (its files on the emulated calculator),
    `tests/noparttest.py` (CG100+ without it): add its case to the last two. A subject: `tests/v200subjtest.py` too.
