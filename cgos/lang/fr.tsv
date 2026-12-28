@@ -5557,7 +5557,6 @@ Displacement	Élongation
 Displacement = area (below the axis: minus)	Déplacement = aire (sous l'axe : moins)
 Displacement s	Déplacement s
 Displacement: end - start	Déplacement : arrivée - départ
-Dissolve	Dissoudre
 Distance %s to %s=	Distance de %s à %s=
 Distance = area under the graph	Distance = aire sous le graphe
 Distance A to B	Distance de A à B
@@ -7780,7 +7779,6 @@ Given: ⑥0 is %s. To show: %s is %s	Donné : ⑥0 est %s. À montrer : %s est %
 Gives	Donne
 Glasses for an Eye	Lunettes pour un œil
 Glasses for an Eye (list)	Lunettes
-Glitch	Parasites
 Go from A along n, at right angles to the plane	Partir de A selon n, perpendiculairement au plan
 Go on year by year	Continuer année par année
 Go to End	Aller à la fin
@@ -13732,7 +13730,6 @@ Rigid or lamina	Rigide ou plaque
 Rigid, lamina	Rigide, plaque
 Rigid: it does not bend. Lamina: it is flat, with no thickness	Rigide : il ne plie pas. Plaque : elle est plane, sans épaisseur
 Ring on a string	Anneau sur un fil
-Rings	Anneaux
 Rise of internal energy	Hausse d'énergie interne
 Rises by	Monte de
 Rises to h	Remonte à h
@@ -14234,7 +14231,6 @@ Shown	Démontré
 Shown (below)	Démontré (ci-dessous)
 Shown if %s0	Démontré si %s0
 Shown: stationary there	Démontré : stationnaire là
-Shutter	Obturateur
 Shuttle sort	Tri par insertion (shuttle)
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle : le nombre suivant recule jusqu'à sa place. Au plus n(n - 1)/2 = %d comparaisons
 Side	Côté

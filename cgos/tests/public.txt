@@ -186,7 +186,7 @@ v110colourtest 0 0 1 image emulator private
 v110conictest 123 0 34
 v110dailytest 81 0 4
 v110edexceltest 126 26 11 image
-v110filestest 37 2 5 image installer
+v110filestest 37 2 6 image installer
 v110fixtest 98 0 4
 v110fmmechtest 195 0 15
 v110fmpuretest 154 0 12
@@ -228,7 +228,7 @@ v1solve2test 79 0 3
 v1solvetest 127 0 4
 v1trigtest 142 0 3
 v200animalltest 68 0 70
-v200animtest 165 2 117 image emulator
+v200animtest 263 4 168 image emulator
 v200aqafmtest 208 0 7
 v200aqamathstest 79 0 3
 v200binomtest 734 1 12 image
@@ -239,6 +239,7 @@ v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
 v200crashtest 71 0 9
+v200crashtest 71 0 899
 v200cstest 1933 0 4
 v200dimtest 1527 24 70 image
 v200disctest 1550 0 12
@@ -258,7 +259,7 @@ v200kin173test 225 0 19
 v200kinbigtest 7248 0 4
 v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
-v200langtexttest 43 118 78 image
+v200langtexttest 43 118 80 image
 v200notefindtest 48 0 5
 v200onbtest 398 0 25
 v200paperstest 97 0 6

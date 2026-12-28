@@ -313,7 +313,7 @@ static fbx_t const fbx[] = {
     { .n = 6, .flag = 5, .g = { 0x700606, 0x683400, 0x504600, 0x00481A, 0x1C3070, 0x4C1C58 } },
     G2(0x16245C, 0x16245C, FX(0, 0, 0)),                   /* Great Sage: one blue, the mail is over it (greatsage.c) */
 };
-/* V200PRIDE: the flags' real colours, in stripes: on the bars' edge, and the sun of the power-off style Theme */
+/* V200PRIDE: the flags' real colours, in stripes: on the bars' edge */
 static struct { uint8_t n; uint16_t c[6]; } const flags[] = {
     { 5, { C8(0x5BCEFA), C8(0xF5A9B8), C8(0xFFFFFF), C8(0xF5A9B8), C8(0x5BCEFA) } },
     { 5, { C8(0xD52D00), C8(0xFF9A56), C8(0xFFFFFF), C8(0xD362A4), C8(0xA30262) } },
