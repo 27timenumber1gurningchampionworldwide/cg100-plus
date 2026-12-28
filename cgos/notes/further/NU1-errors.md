@@ -22,7 +22,7 @@ To n places, one unit u in the last place:
 | rounding | $-u/2*" to "*u/2$ | 0 |
 | chopping | −u to 0 | $-u/2$ |
 
-Chopping always makes a positive number too **small**. 7.86 to 1 d.p.: rounded 7.9, chopped 7.8.
+Chopping always makes a positive number **too small**. 7.86 to 1 d.p.: rounded 7.9, chopped 7.8.
 **Sum of 200 numbers with 1 d.p., each chopped to a whole number:** most for one is 0.9, so at most 200 × 0.9 = 180. On average 0.45 each: expect **90** too small.
 Rounded instead, the errors mostly cancel.
 

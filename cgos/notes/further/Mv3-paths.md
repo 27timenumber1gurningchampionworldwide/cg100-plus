@@ -28,7 +28,7 @@ find: equation of trajectory tan alpha quadratic
 1. Across: $x=V*cos(α)*t$, so $t=x/(V*cos(α))$
 2. Up: $y=V*sin(α)*t-1/2*g*t^2$
 3. Put t in, $1/cos^2(α)=1+tan^2(α)$:
-$$y=x*tan(α)-(g*x^2*(1+tan(α)^2))/(2V^2)$$
+$$y=x*tan(α)-(g*x^2*(1+tan^2(α)))/(2V^2)$$
 
 V = 25, through (30, 10):
 1. $10=30T-7.056(1+T^2)$, T = tan α
