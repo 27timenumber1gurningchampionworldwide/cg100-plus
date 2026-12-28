@@ -69,6 +69,9 @@ GCSE G18 Arcs and Sectors: ![G18](../shots/v210tsci-private/gcse-G18.png)
 - "$V_1$ = 0.40 V, $V_2$ = 0.30 V" are two values, not two steps: no warning any more.
 - Words after a fraction with square brackets at the bottom go under its line, `[H⁺]/[HA]", "`: a warning now.
 - `v210notestest` has 4 new checks (267).
+- `v210notesemutest`, a damaged file: the check put one wrong byte near the end of the Physics file and opened Simple Harmonic Motion. The notes
+  now fill 17 blocks of text and that topic isn't in the last one, so it opened as it should and the check failed. Now every block has a wrong
+  byte, and the message has to look as in the simulator (before, any other picture was enough).
 
 ## How it was looked at
 
