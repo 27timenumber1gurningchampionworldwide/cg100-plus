@@ -300,7 +300,7 @@ v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
-v210notestest 259 4 32
+v210notestest 263 4 32
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52

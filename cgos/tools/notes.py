@@ -240,7 +240,7 @@ def typed_maths(line, code=False):
             return m[0] + re.match(r'\S*', t[m.end():])[0]
         # x = 3, y = −2, f(2) = 1, y = f(x) are values, not maths to follow. What is left is: a = b = c, or two steps in one line
         steps = lambda x: len(re.findall(r'(?<![<>=!:])=(?!=)', x))
-        left = steps(re.sub(r'[\w%₀-₉]+(?:\([^()=]*\))? ?= ?[−-]?(?:[\d.]+|[A-Za-zα-ω](?:\([a-zα-ω]\)|(?![\w(])))(?! ?[(×÷+−/*√^\d²³=-])|[A-Za-z%]{4,} = [A-Za-z%]{4,}', '', t))
+        left = steps(re.sub(r'[\w%₀-₉¤]+(?:\([^()=]*\))? *= ?[−-]?(?:[\d.]+|[A-Za-zα-ω](?:\([a-zα-ω]\)|(?![\w(])))(?! ?[(×÷+−/*√^\d²³=-])|[A-Za-z%]{4,} = [A-Za-z%]{4,}', '', t))
         if not code and (left > 1 or (left and steps(t) > 2)):
             return 'more than one = in a line: a line a step'
     return None
@@ -250,7 +250,7 @@ def drawn_oddly(line):
     """a formula that can be read but is drawn as another one (docs/NOTES.md, "Maths is drawn"), as a few words, or None"""
     for f in re.findall(r'\$\$?([^$]+)\$', line):
         f = f.replace('\\|', '|')
-        m = re.search(r'/((?:[\w.]+|\w*\([^()]*(?:\([^()]*\)[^()]*)*\))(?:\^(?:\w+|\([^()]*\)))? ?"[^"]*"|\d[\d.]*(?:[A-Za-zα-ωΑ-Ω√]\w*|\())', f)
+        m = re.search(r'/((?:[\w.]+|\[[^\[\]]*\]|\w*\([^()]*(?:\([^()]*\)[^()]*)*\))(?:\^(?:\w+|\([^()]*\)))? ?"[^"]*"|\d[\d.]*(?:[A-Za-zα-ωΑ-Ω√]\w*|\())', f)
         if m:
             return '/%s is all under the line: * after the fraction, or brackets round what is below' % m[1]
         bars = f.split('|')
