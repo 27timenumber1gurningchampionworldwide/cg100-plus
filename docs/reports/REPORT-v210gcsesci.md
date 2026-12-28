@@ -29,15 +29,23 @@ Every subject also had to have tools: the table in `subject.c` had no way to say
 3. A row in the one table with nothing in the two fields for tools. Taken: a later subject of this kind is one row, and one that gets tools later fills in the fields.
 
 ## Size
-The core: 2,040,536 to 2,041,516 bytes, 980 more, of 2,097,152 (measured before main was merged; 2,041,284 with it). CGNOTES.CGP and CGMATHS.CGP are the same size to within 100 bytes. The notes' files, from the pull
+The core: 744 bytes more, 2,049,668 on main and 2,050,412 here, of 2,097,152 (both built on the same day from the same main). CGNOTES.CGP and CGMATHS.CGP are the same size to within 100 bytes. The notes' files, from the pull
 requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 bytes.
 
 ## How it was checked
 - `v200subjtest`, a new part 11 (37 checks, 376 to 413), with small notes made by the test: no file, one, three; ticked, saved, the file taken away and put back; four kinds of older
   settings files; CGSUBJ.TXT; the tour; the search; a link from one subject's note into another's; the + off.
 - With the real notes of the three pull requests, merged only in a folder outside the repository: the lists, a page and the search, by eye (below).
-- `v210notestest`, `noparttest` and what `--touched` picks: see the last lines.
+- `v210notestest`, `noparttest` and what `--touched` picks: "Test runs" below.
 - **Not run on a real calculator.** Nothing here was copied to one.
+
+## Test runs
+- The first `--touched` run, on an older main, had two suites with failures. `v210keysemutest` (95 of 96) was mended on main in the meantime.
+  `partstest` said "better" (477 against a baseline of 468) and still had 9 failures of 486, all about a damaged or whole A-level Maths file. After merging main
+  and building again it is 486 of 486, as is main itself. What made the 9 fail in that one run was not found.
+- `scitest` has one failure of 11,543, on main too: the search "ion" has Specific Charge fourth, behind the new Tests for Ions, not in the first three.
+  It is above its baseline, so no run stops for it.
+- The last `--touched` run is on the commit this branch ends with.
 
 ## Pictures
 | | |
@@ -53,6 +61,7 @@ requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 
 ## For Criftal
 - Each of #186, #189 and #190 changes the same three lines of `cgos/tools/notes.py`, so the second and third will conflict with the first: keep all the entries.
 - The groups are named in two ways: Chemistry and Physics have the number ("4.1 Energy"), Biology has not ("Cell biology").
+- `scitest`: the search "ion" (above): the new form Tests for Ions pushes Specific Charge to the fourth row.
 - "Also in Combined Science (8464)" is the first line of most notes, so it is what the search shows under a topic's name instead of what the topic is about.
 
 ## For whoever puts the notes in a release
