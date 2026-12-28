@@ -194,7 +194,7 @@ enum { NW = 8 };
 /* the words a question begins with, and others that name nothing: only looked for when there is nothing else (sorted by nothing: few) */
 bool notes_asks(char const *w)
 {
-    static char const words[] = " what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare "
+    static char const words[] = " what why how does do is but when where which who explain describe suggest state give name calculate work out evaluate discuss compare "
         "define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they "
         "happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will "
         "a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each "

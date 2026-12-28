@@ -72,6 +72,7 @@ latecalltest 35 0 4
 latetest 3774 0 469
 latecalltest 38 0 4
 latetest 3797 0 555
+latetest 3773 0 563
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -304,6 +305,7 @@ v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
 v210notestest 225 1 9
+v210notestest 263 4 32
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52

@@ -80,6 +80,7 @@ Numbers that start with 0 are for what goes with no topic, and stand first in th
 | ! text | A red cross: a usual mistake |
 | > text | A line at its left: a statement to know as it stands |
 | **words** | Bold: the key words. "Cover the Answers" covers them |
+| **$x=2$**, **$$x=2$$** | A formula that is covered too: the result of an example. Without "Cover the Answers" it looks as it does without the stars |
 | Word :: what it means | A definition. Its meaning is covered as a whole |
 | $a=F/m$ | Maths in a line |
 | $$a=-ω^2x$$ | Maths on a line of its own |
@@ -122,6 +123,16 @@ Good:
 
 The check has a WARNING, with the line's number, for maths that is typed out: a / between letters or brackets, ∫ or √ outside $ signs, ½e²ˣ, more than one = in a line. It
 leaves units (m/s), and/or and dates alone. It is sometimes wrong: then leave the line as it is.
+
+Five formulas can be read but are drawn as something else, and the check has a WARNING for them too:
+
+- What stands straight after a fraction goes under its line: 2/3x is 2/(3x), and so are words, a/b "and" r. Write 2/3*x and a/b*" and "*r. The same after [..]: [H⁺]/[HA]*", "*pK_a.
+- |a/b| comes apart at the line. Write abs(a/b).
+- 5*6 is drawn with nothing between the numbers. Write 5×6.
+- What stands straight before a fraction goes on top of it: "at "1/c and lim_(x→0) y/x. Write "at "*1/c and lim_(x→0) (y/x).
+- root(3-x,3) is the (3 − x)th root of 3: the index comes first. Write root(3,3-x).
+
+Words in a formula need their own spaces, inside the quotes: x=1" or "x=2.
 
 In a line of words maths is small, on a line of its own ($$) large. Steps that are too wide are all drawn small, and one that still is goes on in the next row, before an = or a +.
 A formula in a line of words can't go on: the check reports it. A page turn never cuts a formula, a line or a table's row: what doesn't fit is on the next page.
@@ -236,7 +247,7 @@ is centred or ends at its place). Only these colours: they are right in every th
 |---|---|
 | text x y "words" | Small letters; y is their middle |
 | label x y tox toy "words" | A name with a thin line to what it names. "Cover the Answers" makes it a question mark, OK brings back one after the other. Use it for everything a student has to be able to name |
-| math x y "F=ma" | Maths as between $ signs. It is large: text is usually better |
+| math x y "F=ma" | Maths as between $ signs. It is large: text is usually better. y is the top of an ordinary letter: a fraction starts about 12 above it and ends about 36 below, so 48 from one to the next |
 | num x y "T = " number figures "s" | A number that is worked out, to so many significant figures |
 | cap words | The caption under the drawing. It wraps, and has ** for bold. No quotes |
 
