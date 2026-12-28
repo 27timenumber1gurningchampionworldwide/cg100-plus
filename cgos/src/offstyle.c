@@ -156,16 +156,20 @@ int off_style(void)
 bool off_moves(void) { int s = off_style(); return s != ST_OFF && s != ST_CASIO; }
 int off_fx(void) { return off_moves() && set_v[SI_OFFFX] == FX_FADE ? FX_FADE : FX_CRT; }
 /* the theme's colour is in it: 0x1000000 and the colour, else 0 */
-static uint32_t tinted(void)
+static uint32_t tint_of(int s, int fx)
 {
-    int s = off_style();
-    if(!off_moves() || s == ST_CG || (s != ST_NAME && off_fx() == FX_FADE)) return 0;
+    if(s < ST_SCREEN || (s != ST_NAME && fx == FX_FADE)) return 0;      /* (Off, CG100+, Casio) */
     uint8_t c[3];
     off_tint(c);
     return 1u << 24 | (uint32_t)c[0] << 16 | c[1] << 8 | c[2];
 }
-bool off_tinted(void) { return tinted() != 0; }
-uint32_t off_key(void) { return tinted() ^ (uint32_t)(off_style() | off_fx() << 4 | 1 << 7) << 24; }
+bool off_tinted(void) { return tint_of(off_style(), off_fx()) != 0; }
+/* (asked at every wake-up: the style once) */
+uint32_t off_key(void)
+{
+    int s = off_style(), fx = set_v[SI_OFFFX] == FX_FADE ? FX_FADE : FX_CRT;
+    return tint_of(s, fx) ^ (uint32_t)(s | fx << 4 | 1 << 7) << 24;
+}
 
 /* what the picture is made of, in a word (the OS hook's file keeps it, oshook.c): the style, the effect and the theme's
    colours, the name, the file */
@@ -177,7 +181,7 @@ static uint32_t sum(uint32_t h, void const *p, int n)
 uint32_t off_sum(void)
 {
     int s = off_style();
-    uint32_t h = (0x811C9DC5u ^ (uint32_t)(s | off_fx() << 4)) * 0x01000193, c = tinted();
+    uint32_t h = (0x811C9DC5u ^ (uint32_t)(s | off_fx() << 4)) * 0x01000193, c = tint_of(s, off_fx());
     h = sum(h, &c, sizeof c);
     if(s == ST_CG || s == ST_NAME) {
         char t[2][OWNER_MAX];

@@ -41,12 +41,15 @@ With Battery Saver the cursor doesn't glide or fade. Solid and the shapes stay.
 **Power-off** has a **Style** (what is shown) and an **Effect** (how it goes to black). A small picture under the two shows
 the choice, and it plays when you pick it.
 
-- Styles: CG100+, Casio, Your Screen (the quickest: what you were doing goes to black), Theme, Minimal, Name (your User
-  Name, when one is set), Your Own File, Off.
-- Effects: CRT, Fade, Shutter, Dissolve, Glitch, Rings.
+- Styles: CG100+, Your Screen (the quickest: what you were doing goes to black), Name (your User Name, when one is set: its first
+  letter big, the name beside it), Your Own File, Casio, Off.
+- Effects: CRT closes the picture as an old television does, to a line and then a dot that lingers, in the theme's colour (CG100+'s own
+  picture keeps its red). Fade goes to black.
 
-**Start-up Animation** starts as Your Screen (no animation): the screen you left is there at once. The others are CG100+, Fade,
-CRT and Your Own File. Any key ends an animation. Your Screen needs no file, here or in Power-off.
+A long name gets smaller; when that isn't enough, only its first word is shown.
+
+**Start-up Animation** starts as Your Screen (no animation): the screen you left is there at once. The others are CG100+ (its
+picture comes on as an old television does, then your screen), Fade, CRT (the one of Power-off, backwards) and Your Own File. Any key ends an animation. Your Screen needs no file, here or in Power-off.
 
 ## Your Own File
 

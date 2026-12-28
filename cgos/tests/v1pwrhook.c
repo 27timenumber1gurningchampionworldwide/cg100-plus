@@ -45,6 +45,6 @@ int main(int argc, char **argv)
     hook_ctx_t ctx = { 32, 1, 1, 0, 0x0220, 1, 0x8C000000, 0x8C028800, 0 };
     int r = hook_main(&ctx);
     fclose(out);
-    printf("%d %d %d %d\n", r, (int)(CRT_STILL + 16384 * 4 + sizeof(shapes_t)), host_window_calls, host_rows);
+    printf("%d %d %d %d\n", r, (int)(CRT_STILL + 16384 * 4), host_window_calls, host_rows);
     return 0;
 }

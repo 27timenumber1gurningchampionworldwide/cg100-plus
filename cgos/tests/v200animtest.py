@@ -409,15 +409,15 @@ if want('saved'):
     na, no, ns = down_to('Opening Animations'), down_to('Power-off'), down_to('Start-up Animation')
     check('Display Settings has the pages', min(na, no, ns) > 0, (na, no, ns))
     pick('Opening Animations: Zoom', DISP + 'DOWN ' * na + 'OK DOWN DOWN DOWN OK', 'SI_MENUANIM', 3)
-    pick('Power-off, Style: Theme', DISP + 'DOWN ' * no + 'OK OK DOWN DOWN OK OK', 'SI_OFFANIM', 4)
+    pick('Power-off, Style: Your Screen', DISP + 'DOWN ' * no + 'OK OK DOWN OK OK', 'SI_OFFANIM', 3)
     pick('Power-off, Effect: Fade', DISP + 'DOWN ' * no + 'OK DOWN OK DOWN OK OK', 'SI_OFFFX', 1)
     pick('Start-up Animation: Fade', DISP + 'DOWN ' * ns + 'OK DOWN DOWN OK', 'SI_STARTANIM', 2)
     r = run(DISP + 'DOWN ' * no + 'OK OK', 0)
-    check('Style without a User Name: no Name', 'Minimal' in rows(r) and 'Name' not in rows(r) and 'Your Own File' in rows(r), rows(r))
+    check('Style without a User Name: no Name, no empty row', rows(r)[-5:] == ['CG100+', 'Your Screen', 'Your Own File', 'Casio', 'Off'], rows(r))
     r = run(DISP + 'DOWN ' * no + 'OK OK', 0, files=owner())
-    check('... with one: Name', 'Name' in rows(r), rows(r))
+    check('... with one: Name', rows(r)[-5:] == ['CG100+', 'Your Screen', 'Name', 'Your Own File', 'Casio'], rows(r))
     r = run(DISP + 'DOWN ' * no + 'OK DOWN OK', 0, SIM_OFFSTYLE='5')
-    check('Effect with Minimal: no Shutter', 'Rings' in rows(r) and 'Shutter' not in rows(r), rows(r))
+    check('Effect: CRT and Fade; a style from before reads CG100+', rows(r)[-2:] == ['CRT', 'Fade'] and 'CG100+' in rows(r), rows(r))
     r = run(DISP + 'DOWN ' * na, 0)
     check('both Off: no Animation Speed row', 'Animation Speed' not in rows(r) and 'Opening Animations' in rows(r), rows(r))
     r = run(DISP + 'DOWN ' * (na + 2), 1)
@@ -527,12 +527,13 @@ if want('off'):
     l = [light(p) for p in own[(3, 0, 'Light')]]
     check('Light, Your Screen: never brighter than the screen was, darker with each picture', all(b <= a + .004 for a, b in zip(l, l[1:12])), [round(x, 3) for x in l[:14]])
     # a dark one gets brighter for its size
-    band = [max(rows_of(p)) for p in own[(3, 0, 'Amber')]]
-    check('Amber, Your Screen: its rows get brighter as they close', max(band[8:12]) > 1.5 * band[0], [round(x) for x in band[:14]])
+    moves = lambda fr: fr[next(i for i in range(len(fr)) if fr[i] != fr[0]):]       # (from the first picture that moved)
+    band = [max(rows_of(p)) for p in moves(own[(3, 0, 'Amber')])]
+    check('Amber, Your Screen: its rows get brighter as they close', max(band[3:8]) > 1.5 * band[0], [round(x) for x in band[:14]])
     # its ends are soft: from dark to its light over some rows, not at once
     for th in ('Amber', 'Light', 'Femboy Dark', 'OLED'):
         worst = 0
-        for p in own[(3, 0, th)][6:11]:
+        for p in moves(own[(3, 0, th)])[2:7]:
             r = rows_of(p)
             y = next(i for i in range(224) if r[i] > .02 * max(r))
             worst = max(worst, max(r[y:y + 3]) / max(r))
@@ -818,18 +819,29 @@ if want('emu'):
         # The two files saved meanwhile are the same size every time, but Casio's file system now and then writes 1 to 4 blocks of its own
         # records with them (5 ms each): one build is dark after 773 to 801 ms by what else is on the storage (v200aqamaths, measured on
         # main too: 780 to 804). So a time over the limit is taken again with one small file more there: slower code fails both
+        put = []
+        for n, b in dict(owner(), **{'POWEROFF.CGA': MY['My files/POWEROFF.CGA']}).items():
+            open(TMP + '/' + n, 'wb').write(b); put.append((TMP + '/' + n, n))
+        def longest(j): return 2300 if j[0] == 7 else 1250 if j[3] else 1000 if j[1] == 0 else 800      # (one's own file: its own time; an app's place to save)
         def off(j):
+            s, f, th, keys = j
             for files in ((), ((A.__file__, 'X0.TXT'),)):
-                st = A.installed('t_o%d%d%d%s' % (*j, 'x' * len(files)), dict(OFFANIM=j[0], OFFFX=j[1], THEME=j[2]), files=files)
-                t = TR(A.drv('load=' + st, *SUM, 'slice=1', 't0', 'down=AC', 'trace=1:2300'))
-                if t and t[-1][0] <= (1000 if j[1] == 0 else 800): break
+                st = A.installed('t_o%d%d%d%s' % (s, f, th, 'x' * len(files)), dict(OFFANIM=s, OFFFX=f, THEME=th), files=[*put, *files])
+                go = SUM if not keys else [x for k in keys.split() if k != 'HOME' for x in ('press=' + k, 'wait=2500')] + SUM[-2:]
+                t = TR(A.drv('load=' + st, *go, 'slice=1', 't0', 'down=AC', 'trace=1:2600'))
+                if t and t[-1][0] <= longest(j): break
             return t
-        J = [(1, 0, 19), (3, 1, 19), (4, 2, 23), (4, 5, 22), (5, 3, 19), (3, 4, 23)]
-        for j, t in zip(J, par(off, J)):
-            most = 1000 if j[1] == 0 else 800
+        # V210OFF: every style with both effects; and CRT over the screens that have the most in them. Of what moves no picture is late
+        # (Your Screen's Fade was once, in 2.0.0, and is as it was)
+        J = [(1, 0, 19, ''), (1, 0, 0, ''), (1, 1, 19, ''), (3, 0, 19, ''), (3, 0, 0, ''), (3, 0, 22, ''), (3, 1, 19, ''), (6, 0, 19, ''), (6, 0, 23, ''), (6, 1, 0, ''),
+             (7, 0, 19, ''), (7, 1, 19, ''), (3, 0, 19, 'HOME'), (3, 0, 0, 'HOME'), (3, 0, 23, 'HOME'), (3, 0, 0, 'SETTINGS'), (3, 0, 23, 'CATALOG'), (3, 0, 0, '5 XTT EXE EXE')]
+        for j, t in zip(J, par(off, J, 6)):
             g = gaps([x[0] for x in t[1:]])[1:-2]         # (then the black, and the light off)
-            check('emu: SHIFT AC, %s, %s: the first picture after %.0f ms, dark after %.0f' % (OFF_STYLES[j[0]], EFFECTS[j[1]], t[0][0] if t else -1, t[-1][0] if t else -1),
-                  t and t[0][0] <= 20 and t[-1][0] <= most and t[-1][1] == 0 and max(g or [99]) <= 33.4, (t[:3], t[-3:], max(g or [0])))
+            if j[0] == 7: g = g[-(34 if j[1] == 0 else 14):]     # (after the file's own)
+            even = 33.4 if j[:2] == (3, 1) else 17.5
+            check('emu: SHIFT AC, %s, %s, theme %d%s: the first picture after %.0f ms, dark after %.0f, %.0f ms apart at most' % (OFF_STYLES[j[0]], EFFECTS[j[1]], j[2],
+                  ', on ' + j[3] if j[3] else '', t[0][0] if t else -1, t[-1][0] if t else -1, max(g or [0])),
+                  t and t[0][0] <= 20 and t[-1][0] <= longest(j) and t[-1][1] == 0 and len(g) > 10 and max(g) <= even, (t[:3], t[-3:], g))
         def white(p):
             q = list(Image.open(p).convert('RGB').resize((60, 40)).getdata())
             return sum(min(a) > 235 for a in q) / len(q)

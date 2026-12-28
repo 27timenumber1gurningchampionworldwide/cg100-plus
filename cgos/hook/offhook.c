@@ -454,9 +454,13 @@ int hook_main(hook_ctx_t const *ctx)
     boot_owner = hook_owner.x1 ? (boot_owner_t const *)&hook_owner : NULL;
     /* the still, to the panel as it is drawn (the cut) */
     panel_window(0, H - 1);
+    /* its shapes lie where the tables come after it: both don't fit */
+    _Static_assert(sizeof(shapes_t) + sizeof mspan <= CRT_STILL, "the shapes in the tables' place");
+    sh = (shapes_t *)crt;
     still_rows = true;
     boot_still();
     still_rows = false;
+    beam_tables();
     HOST_FRAME(0);
 close:
     t0 = now_ms();

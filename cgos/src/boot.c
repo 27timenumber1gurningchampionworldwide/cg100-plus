@@ -870,9 +870,7 @@ static void glow_begin(void)
 }
 static void still_begin(void)
 {
-#ifdef BOOT_HOOK
-    sh = boot_hook_alloc(sizeof *sh);   /* (offhook.c has made sure of the room) */
-#elif defined(BOOT_NO_PLAY)
+#if defined(BOOT_NO_PLAY) && !defined(BOOT_HOOK)
     static shapes_t shapes;
     sh = &shapes;
 #endif
@@ -1178,6 +1176,8 @@ static inline uint16_t emit(int R, int G, int B, int spill, int d)
     }
     return out565(R, G, B, d);
 }
+/* emit() where it isn't called for every pixel: one copy, not one each */
+static uint16_t __attribute__((noinline)) emit_some(int r, int g, int b, int spill, int d) { return emit(r, g, b, spill, d); }
 
 #if defined(BOOT_HOOK)
 static void *crt_alloc(unsigned n) { return boot_hook_alloc(n); }
@@ -1281,7 +1281,7 @@ static void off_tables(void)
     for(int i = 0; i < GLUT_N; i++) {
         for(int j = 0; j < 3; j++) bar[i][j] = (uint16_t)(i * 16 * tint.c[j] / 255);
         for(int p = 0; p < 4; p++)
-            for(int j = 0; j < 4; j++) glut[p][i][j] = emit(bar[i][0], bar[i][1], bar[i][2], SPILL, bayer[p][j]);
+            for(int j = 0; j < 4; j++) glut[p][i][j] = emit_some(bar[i][0], bar[i][1], bar[i][2], SPILL, bayer[p][j]);
     }
 }
 static void beam_tables(void)
@@ -1467,10 +1467,16 @@ static void __attribute__((noinline, optimize("O2"))) glow_row(uint32_t *o, uint
     }
 }
 
-/* emit() with its last two in one word, apart: the boxes' four copies below share it */
+/* emit() for a pixel whose tint channel is over full, apart: the boxes' four copies below share it. That channel stays full; what is
+   over goes into the other two. sd: the spill and the dither */
 static uint16_t __attribute__((noinline, optimize("O2"))) emit_px(int r, int g, int b, int sd)
 {
-    return emit(r, g, b, sd >> 8, sd & 255);
+    int const m = tint.main, d = sd & 255, s = ((m == 0 ? r : m == 1 ? g : b) - 4080) * (sd >> 8) >> 8;
+    int r5 = 31, g6 = 63, b5 = 31;
+    if(m != 0) { r5 = (r + (s * tint.white[0] >> 2) + d * 8) >> 7; if(r5 > 31) r5 = 31; }
+    if(m != 1) { g6 = (g + (s * tint.white[1] >> 2) + d * 4) >> 6; if(g6 > 63) g6 = 63; }
+    if(m != 2) { b5 = (b + (s * tint.white[2] >> 2) + d * 8) >> 7; if(b5 > 31) b5 = 31; }
+    return (uint16_t)(r5 << 11 | g6 << 5 | b5);
 }
 
 /* the squash on output row y: false if it is black there. light: its light
@@ -1482,8 +1488,8 @@ static bool __attribute__((noinline, optimize("O2"))) squash_row(look_t const *k
     int v0 = y * 256 > top ? y * 256 : top, v1 = (y + 1) * 256 < bot ? (y + 1) * 256 : bot;
     if(v1 <= v0) return false;
     /* the rows of the picture under it, Q8, and their shares (Q4) */
-    int64_t span = 2 * (int64_t)k->hh;
-    int s0 = (int)(((int64_t)(v0 - top) * (H * 256)) / span), s1 = (int)(((int64_t)(v1 - top) * (H * 256)) / span);
+    uint32_t span = 2 * k->hh;      /* (both at most H * 256: the product has room in 32 bits, and a 64-bit division takes 5 times as long) */
+    int s0 = (int)((uint32_t)(v0 - top) * (H * 256) / span), s1 = (int)((uint32_t)(v1 - top) * (H * 256) / span);
     if(s1 > H * 256) s1 = H * 256;
     int r0 = s0 >> 8, r1 = (s1 - 1) >> 8;
     if(r1 - r0 > 255) r1 = r0 + 255;
@@ -1574,7 +1580,11 @@ static bool __attribute__((noinline, optimize("O2"))) squash_row(look_t const *k
             }
             else if(named && r >= OWNER_Y && r < OWNER_Y + OWNER_H) {
                 uint8_t const *nb = own->bits[r - OWNER_Y];
-                for(int x = nx0; x < nx1; x++) if(owner_bit(nb, x)) acc[x] += wr * (31u | 0x7e0u << 6 | 31u << 22);
+                uint32_t const c = wr * (31u | 0x7e0u << 6 | 31u << 22);
+                for(int i = own->x0 >> 3; i <= (own->x1 - 1) >> 3; i++) {
+                    uint32_t *a8 = acc + OWNER_X + i * 8;
+                    for(uint32_t m = (uint32_t)nb[i] << 24; m; m <<= 1, a8++) if((int32_t)m < 0) *a8 += c;
+                }
             }
             else if(gy[r]) {
                 uint8_t const *d = bayer[r & 3];
@@ -1627,7 +1637,7 @@ static bool __attribute__((noinline, optimize("O2"))) squash_row(look_t const *k
             uint32_t c = acc[x];
             uint32_t rb = nfl ? trb[x] : (c & 2047) | (c >> 22) << 16;
             int sg = nfl ? (int)tg[x] : (int)(c >> 11 & 2047);
-            o[x] = emit_px(((int)(rb & 0xffff) * mr) >> 8, (sg * mg) >> 8, ((int)(rb >> 16) * mb) >> 8, spill << 8 | br[x & 3]);
+            o[x] = emit_some(((int)(rb & 0xffff) * mr) >> 8, (sg * mg) >> 8, ((int)(rb >> 16) * mb) >> 8, spill, br[x & 3]);
             x++;
         }
 #undef SUMS_PIX
@@ -1684,7 +1694,7 @@ static void beam_row(look_t const *k, int y, uint16_t *o)
         if(x == ia && ib > ia) {
             beam_at(k, 0, dy2, c3, &R, &G, &Bl);
             uint16_t v[4];
-            for(int j = 0; j < 4; j++) v[j] = emit(R, G, Bl, k->spill, br[j]);
+            for(int j = 0; j < 4; j++) v[j] = emit_some(R, G, Bl, k->spill, br[j]);
             for(; x < ib; x++) o[x] = v[x & 3];
             if(x >= b) break;
         }
@@ -1826,7 +1836,7 @@ static inline void off_row(look_t const *k, int y, uint16_t *o, int n0, int n1, 
     uint16_t alone[4];
     uint8_t const *br = bayer[y & 3];
     beam_in(k, y, v);
-    for(int j = 0; j < 4; j++) alone[j] = emit(v[0], v[1], v[2], k->spill, br[j]);
+    for(int j = 0; j < 4; j++) alone[j] = emit_some(v[0], v[1], v[2], k->spill, br[j]);
     for(int x = 0; x < e0; x++) o[x] = alone[x & 3];
     for(int x = e0; x < e1; x++) o[x] = emit(lr[x] + v[0], lg[x] + v[1], lb[x] + v[2], k->spill, br[x & 3]);
     for(int x = e1; x < W; x++) o[x] = alone[x & 3];
