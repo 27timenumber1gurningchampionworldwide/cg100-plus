@@ -29,7 +29,7 @@ find: choose two from, pairs, teams, chooses 2 students
 | From 10 people | Ways |
 |---|---|
 | a captain and a deputy | 10 × 9 = 90 |
-| two people for a team | 90 ÷ 2 = **45** |
+| two people for a team | $90/2=45$ |
 For a pair each choice was counted twice (AB and BA), so halve it.
 ! Forgetting to halve when the two are the same kind.
 

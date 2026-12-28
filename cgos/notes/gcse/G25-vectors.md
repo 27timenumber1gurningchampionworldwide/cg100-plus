@@ -25,17 +25,19 @@ Top: across. Bottom: up. Do them separately.
 find: AB = OB - OA, midpoint, in terms of a and b
 
 OA = **a**, OB = **b**. From A to B: back to O, then to B:
-> **AB = −a + b = b − a**
+> AB = −a + b, so **AB = b − a**
 ! AB = a + b, or a − b.
-> M is the midpoint of AB. OM = a + ½(b − a) = **½a + ½b**
-> P on AB with AP : PB = 2 : 1. OP = a + ⅔(b − a) = **⅓a + ⅔b**
+> M is the midpoint of AB. $OM=a+1/2*(b-a)$ = **$1/2*a+1/2*b$**
+> P on AB with AP : PB = 2 : 1. $OP=a+2/3*(b-a)$ = **$1/3*a+2/3*b$**
 
 ## Parallel
 find: show that the vectors are parallel, multiple, ratio of lengths of vectors
 
 One is a **number times** the other: 2a − 4b = 2(a − 2b), so it is parallel to a − 2b and twice as long.
 A **negative** number: parallel, the opposite way. Lengths have no minus.
-> PQ = 2a + 4b and QR = −5a − 10b. QR = −2.5PQ, so PR = −1.5PQ. Lengths PR : PQ = 1.5 : 1 = **3 : 2**.
+> PQ = 2a + 4b and QR = −5a − 10b
+1. QR = −2.5PQ, so PR = −1.5PQ
+2. Lengths PR : PQ = 1.5 : 1 = **3 : 2**
 
 ## Find numbers in vectors
 find: find p and q, column vector equation

@@ -53,7 +53,7 @@ find: exterior angle of a triangle, isosceles triangle angles
 - An **exterior** angle equals the two opposite interior angles added.
 - Isosceles: the equal angles are at the ends of the equal **sides** (small marks).
 - Equilateral: 60° each.
-> Isosceles with top angle 40°: (180 − 40)/2 = **70°** each.
+> Isosceles with top angle 40°: $(180-40)/2$ = **70°** each.
 
 ## Prove lines are parallel
 find: prove that AB and CD are parallel

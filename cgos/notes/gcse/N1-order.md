@@ -6,14 +6,14 @@ find: put these in order of size, which is bigger, write a number between, not e
 # Ordering Numbers
 
 Change them all to the **same kind** (decimals), then compare place by place from the left.
-> Order 0.35, 3/8, 0.305, 34%
+> Order 0.35, $3/8$, 0.305, 34%
 | Printed | Decimal |
 |---|---|
 | 0.35 | 0.350 |
-| 3/8 | 0.375 |
+| $3/8$ | 0.375 |
 | 0.305 | 0.305 |
 | 34% | 0.340 |
-**0.305, 34%, 0.35, 3/8**
+**0.305, 34%, 0.35,** **$3/8$**
 + Write the numbers in the form they were given.
 
 ## Negative numbers

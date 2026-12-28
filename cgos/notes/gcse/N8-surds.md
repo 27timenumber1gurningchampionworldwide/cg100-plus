@@ -8,16 +8,18 @@ find: write in the form a root b, give your answer in the form a + b root 3, sho
 $$√(ab)=√a*√b$$ learn
 $$√(a/b)=√a/√b$$ learn
 **Simplify**: take out the biggest square number.
-> √72 = √36 × √2 = **6√2**
-! √(a + b) = √a + √b. But √(9 + 16) is 5, not 7.
+> $sqrt(72)=sqrt(36)×sqrt(2)$ = **$6sqrt(2)$**
+! $sqrt(a+b)=sqrt(a)+sqrt(b)$. But $sqrt(9+16)$ is 5, not 7.
 
 ## Add, multiply
 find: root 12 + root 27, expand (2 + root 3) squared, simplify
 
-- √12 + √27 = 2√3 + 3√3 = **5√3** (only like roots add)
-- 2√3 × 5√6 = 10√18 = 10 × 3√2 = **30√2**
-> (4 + √3)² = 16 + 4√3 + 4√3 + 3 = **19 + 8√3**
-! (4 + √3)² = 16 + 3. Two brackets give four terms.
+- $sqrt(12)+sqrt(27)=2sqrt(3)+3sqrt(3)$ = **$5sqrt(3)$** (only like roots add)
+- $2sqrt(3)×5sqrt(6)=10sqrt(18)=10×3sqrt(2)$ = **$30sqrt(2)$**
+> $(4+sqrt(3))^2$
+1. $16+4sqrt(3)+4sqrt(3)+3$
+2. **$19+8sqrt(3)$**
+! $(4+sqrt(3))^2=16+3$. Two brackets give four terms.
 
 ## Rationalise the denominator
 find: remove the root from the bottom, denominator with two terms
@@ -25,17 +27,17 @@ find: remove the root from the bottom, denominator with two terms
 One term: multiply top and bottom by the root.
 $$6/√3=(6√3)/3=2√3$$
 Two terms: multiply by the same with the **other sign**.
-> 10/(4 − √6)
-1. Top: 10(4 + √6)
-2. Bottom: (4 − √6)(4 + √6) = 16 − 6 = 10
-3. **4 + √6**
-+ Write the line with × (4 + √6)/(4 + √6). It is the method mark.
+> $10/(4-sqrt(6))$
+1. Top: $10(4+sqrt(6))$
+2. Bottom: $(4-sqrt(6))(4+sqrt(6))=16-6=10$
+3. **$4+sqrt(6)$**
++ Write the line with $×(4+sqrt(6))/(4+sqrt(6))$. It is the method mark.
 
 ## Exact with π
 find: leave your answer in terms of pi, exact area
 
 Treat π like a letter: 9π + 4π = 13π. Exact means no decimals.
-> A circle has area 50π. r² = 50, so r = √50 = **5√2**.
+> A circle has area 50π. $r^2=50$, so $r=sqrt(50)$ = **$5sqrt(2)$**.
 
 ## Go on
 [Index laws](note:N7)

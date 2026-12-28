@@ -41,7 +41,7 @@ find: profit, percentage profit, VAT, tax free allowance, balance
 
 Profit :: selling price − cost price
 Loss :: cost price − selling price
-Percentage profit :: profit ÷ **cost price** × 100
+Percentage profit :: $"profit"/"cost price"×100$
 Credit :: money paid in
 Debit :: money paid out
 Balance :: what is in the account: credits − debits
@@ -53,8 +53,9 @@ Income tax :: paid only on what is above the tax-free amount
 ## Costs, faults and profit
 find: scrapped, faulty, minimum price to make a profit, selling price for 70% profit
 > 200 mugs cost £3 each to make, 10% break. Price for 50% profit?
-1. Cost: 200 × 3 = £600. Wanted: 600 × 1.5 = £900
-2. Only 180 are sold: 900 ÷ 180 = **£5**
+1. Cost: 200 × 3 = £600
+2. Wanted: 600 × 1.5 = £900
+3. Only 180 are sold: $900/180$ = **£5**
 Fewer break: the price could be lower.
 
 ## Go on

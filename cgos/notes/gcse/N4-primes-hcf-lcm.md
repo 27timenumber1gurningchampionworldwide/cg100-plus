@@ -6,11 +6,11 @@ find: write as a product of its prime factors, lights flash together again, buse
 # Primes, HCF and LCM
 
 **HCF**: the biggest number that divides both. **LCM**: the smallest number both go into.
-> 60 = 2² × 3 × 5 and 72 = 2³ × 3²
+> $60=2^2×3×5$ and $72=2^3×3^2$
 | | Take | |
 |---|---|---|
-| **HCF** | shared primes, **lower** power | 2² × 3 = **12** |
-| **LCM** | all primes, **higher** power | 2³ × 3² × 5 = **360** |
+| **HCF** | shared primes, **lower** power | $2^2×3=12$ |
+| **LCM** | all primes, **higher** power | $2^3×3^2×5=360$ |
 Check: HCF × LCM = 60 × 72.
 
 ## Factor tree
@@ -75,7 +75,9 @@ find: next time together, same time, equal groups, packs of
 find: smallest number to multiply by to make a square number, is it a cube number
 
 A square number has only **even** powers; a cube has powers in the 3 times table.
-> 60 × n is a square. 60 = 2² × 3 × 5, so n = 3 × 5 = **15** (900 = 30²).
+> 60 × n is a square.
+1. $60=2^2×3×5$: 3 and 5 are alone
+2. n is 3 × 5 = **15** ($900=30^2$)
 
 ## Go on
 [HCF and LCM, Primes](form:HCF and LCM, Primes)

@@ -9,7 +9,7 @@ Find the bounds of each number **first**, then choose:
 | For the biggest | Use |
 |---|---|
 | a + b, a × b | big and big |
-| a − b, a ÷ b | **big** a and **small** b |
+| $a-b*", "*a/b$ | **big** a and **small** b |
 For the smallest: the other way round.
 ! Working it out first and adding half a unit at the end.
 
@@ -19,7 +19,7 @@ find: greatest possible speed, upper bound of a division
 > d = 240 m to the nearest 10 m, t = 32 s to the nearest second. Upper bound of the speed?
 1. d: 235 to 245. t: 31.5 to 32.5
 2. Fastest: biggest distance, **smallest** time
-3. 245 ÷ 31.5 = **7.78 m/s** (3 s.f.)
+3. $245/31.5$ = **7.78 m/s** (3 s.f.)
 + Write both bounds of both numbers: a mark even if the choice is wrong.
 The upper bound itself is used, 245, not 244.9.
 

@@ -17,9 +17,9 @@ find: convert cm2 to m2, m3 to cm3, square metres
 
 | Area, volume | Is |
 |---|---|
-| 1 cm² | 10² = 100 mm² |
-| 1 m² | 100² = **10 000** cm² |
-| 1 m³ | 100³ = **1 000 000** cm³ |
+| 1 cm² | $10^2=100" mm²"$ |
+| 1 m² | $100^2=" 10 000 cm²"$ |
+| 1 m³ | $100^3=" 1 000 000 cm³"$ |
 | 1 m³ | 1000 litres |
 ! 1 m² = 100 cm². The 100 has to be squared.
 
@@ -29,7 +29,7 @@ find: km/h to m/s, g/cm3 to kg/m3, compound units
 > 72 km/h in m/s
 1. 72 km = 72 000 m
 2. 1 hour = 3600 s
-3. 72 000 ÷ 3600 = **20 m/s**
+3. $72000/3600$ = **20 m/s**
 - km/h to m/s: ÷ 3.6
 - g/cm³ to kg/m³: × 1000
 
@@ -37,7 +37,7 @@ find: km/h to m/s, g/cm3 to kg/m3, compound units
 find: decimal hours, 2.4 hours in minutes, 24 hour clock
 
 - 0.4 h = 0.4 × 60 = 24 min. So 2.4 h is **2 h 24 min**.
-- 50 min = 50/60 h
+- 50 min = $50/60$ h
 ! 2 h 24 min = 2.24 h. It is 2.4 h.
 
 ## Miles, pounds, pints

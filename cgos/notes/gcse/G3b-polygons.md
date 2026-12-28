@@ -10,7 +10,7 @@ find: work out the number of sides, the interior angle of a regular polygon is, 
 | exterior angles add up to | **360°** |
 | interior angles add up to | (n − 2) × 180° |
 | interior + exterior | 180° |
-**Regular**: exterior angle = 360 ÷ n.
+**Regular**: exterior angle = $360/n$.
 
 ```fig 110
 poly 60 14 108 14 132 55 108 96 60 96 36 55 fill:blue blue
@@ -27,9 +27,11 @@ text 200 68 "sum: 4 × 180 = 720°"
 ## Find the number of sides
 find: interior angle is 162 how many sides
 
-> Interior angle 162°. Exterior: 180 − 162 = 18°. n = 360 ÷ 18 = **20 sides**.
+> Interior angle 162°
+1. Exterior: 180 − 162 = 18°
+2. $n=360/18$ = **20 sides**
 ! 360 ÷ 162. Use the **exterior** angle.
-> Interior is 8 times the exterior: 9e = 180, e = 20, n = **18**.
+> Interior is 8 times the exterior: 9e = 180, e = 20, so n is **18**.
 
 Interior **smaller** than exterior: only the triangle (60° and 120°). In a square they are equal.
 

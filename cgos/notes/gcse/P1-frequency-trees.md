@@ -45,10 +45,10 @@ Fill in a row or column with one gap first. Rows and columns must add up.
 ## Then the probability
 find: probability from a two way table, given that
 
-- P(girl who passes) = 35/80 = 7/16
-- P(passes) = 53/80
-- P(passes, **given** a girl) = 35/**50**
-! 35/80 for "given a girl". The bottom number is the group named.
+- P(girl who passes) = $35/80=7/16$
+- P(passes) = $53/80$
+- P(passes, **given** a girl) = $35/50$
+! $35/80$ for "given a girl". The bottom number is the group named.
 
 ## Go on
 [Two-Way Table](form:Two-Way Table)

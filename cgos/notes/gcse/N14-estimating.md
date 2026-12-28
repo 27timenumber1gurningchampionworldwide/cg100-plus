@@ -21,7 +21,7 @@ find: divide by 0.5, estimate with 0.2
 | 0.25 | 4 |
 
 ## Roots
-> √(98.7 + 24.1) ≈ √(100 + 20) = √120, about **11**
+> $sqrt(98.7+24.1)≈sqrt(100+20)=sqrt(120)$, about **11**
 If the numbers don't give a square, use the nearest one.
 
 ## Too big or too small?
