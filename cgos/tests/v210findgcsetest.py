@@ -8,7 +8,7 @@ Four calculators: A-level Maths alone; with CGGCSE.CGP there but GCSE Maths not 
 4. under    under A-level's own rows with every word, under an app or a setting typed by its name; two at most
 5. loose    a word far back in a tool's key words, an everyday word of A-level maths: no row of GCSE Maths
 6. lists    the words of edxsearch_words.txt and edxsearch_aqa.txt: the first five rows are A-level's own, and the same with and without the file
-7. others   Calculate's search and Question's over HOME have them too, behind their own rows; with the + off nothing of it is there
+7. others   Question's search over HOME has them too, behind its own rows, Calculate's Catalog has not; with the + off nothing of it is there
     python3 tests/v210findgcsetest.py [-v]"""
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -110,10 +110,9 @@ for w, a, b in zip(L, A, B):
     check('lists: ' + w, ga == gb and b.ids[:min(5, len(gb))] == gb[:5] and a.ids[:min(5, len(ga))] == ga[:5], (a.rows[:7], b.rows[:7]))
 
 #--- 7. Calculate's search; the + off
-r = Run('rearrange', THERE, app='calc', start='1 SHIFT CATALOG')
-check('Calculate: rearrange', CS in r.rows, r.rows[:6])
-r = Run('triangle', THERE, app='calc', start='1 SHIFT CATALOG')
-check("Calculate: triangle, none", not tools(r) and r.rows, r.rows[:6])
+for w in ('approx', 'integral'):
+    r = Run(w, THERE, app='calc', start='1 SHIFT CATALOG')
+    check("Calculate's Catalog is as it was: " + w, not tools(r) and r.rows, r.rows[:6])
 r = Run('rearrange', THERE, start='0')
 check("Question over HOME: rearrange, behind its own", CS in r.rows and not r.ids[0] in TOOLS, r.rows[:6])
 check('... OK opens it', Run('rearrange', THERE, 'DOWN ' * r.rows.index(CS) + 'OK' if CS in r.rows else '', start='0').t[:1] == [CS])

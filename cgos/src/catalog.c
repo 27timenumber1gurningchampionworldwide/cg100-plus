@@ -4851,7 +4851,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); n = gcse_named(q, found, n, !home); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home) n = gcse_named(q, found, n, false); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
             else nother = 0;
             if(home && nq > 1 && !others_on) {   /* V200SUBJSEARCH (two letters: LN, pH; the subjects' own pages from three) */
                 if(search_ahead()) { fresh = true; continue; }
