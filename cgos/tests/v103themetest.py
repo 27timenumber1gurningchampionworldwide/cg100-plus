@@ -503,7 +503,7 @@ from conform import strip_keep          # noqa: E402
 import json                             # noqa: E402
 REF = os.path.join(HERE, 'v1db_ref')
 CASES = {n: c for n, c in json.load(open(os.path.join(REF, 'cases.json'))).items() if not n.startswith('top')}
-MARKS = {(0, g, 0) for g in (8, 12, 16, 20, 24)}
+MARKS = (8, 12, 16, 20, 24)               # (0, that, 0)
 
 
 def keys_case(j):
@@ -515,13 +515,12 @@ def keys_case(j):
     ref = np.asarray(Image.open(os.path.join(REF, CASES[n]['ref'])).convert('RGB'), dtype=np.int32)
     if im is None or im.shape != ref.shape:
         return n, how, -1
-    a, b = im.reshape(-1), ref.reshape(-1)
-    bad = 0
-    for i in strip_keep(len(a)):
-        if abs(a[i] - b[i]) + abs(a[i + 1] - b[i + 1]) + abs(a[i + 2] - b[i + 2]) > 48 and \
-                not (how in ('Dark', 'OLED') and ((b[i], b[i + 1], b[i + 2]) in MARKS or n == 's_no_bad' and i // 1152 == 168)):      # (V200DIM: the shadow's last row, not in the OS's picture)
-            bad += 1
-    return n, how, bad
+    off = np.abs(im - ref).sum(-1) > 48
+    if how in ('Dark', 'OLED'):
+        off &= ~((ref[..., 0] == 0) & (ref[..., 2] == 0) & np.isin(ref[..., 1], MARKS))
+        if n == 's_no_bad': off[168] = False      # (V200DIM: the shadow's last row, not in the OS's picture)
+    keep = np.fromiter(strip_keep(im.size), dtype=np.int64)
+    return n, how, int(off.reshape(-1)[keep // 3].sum())
 
 
 with ThreadPoolExecutor(os.cpu_count() or 8) as ex:
