@@ -46,7 +46,7 @@ requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 
 - `v200eqfastemutest` failed on this branch and not on main (118 of 119): "the loading bar only grows" read 174, then 166 thousandths. The bar was right: it had
   gone from 66 to 109 pixels. The core is a little longer, so one picture was taken in the middle of a row being sent: its first 64 pixels at the fade-in's next step, the others
   still at the one before, and those were too dark for the test to count as lit. The test now counts a pixel from 0.45 of the brightest on (it was 0.75; the track is
-  0.2). 119 checks, as before.
+  0.2), and allows one pixel (2.6 thousandths), as near as the bar's soft end can be read. 119 checks, as before.
 - `v200fonttest` has one failure of 191, on main too: a lit row in the new theme Great Sage. Above its baseline.
 - `scitest` has one failure of 11,543, on main too: the search "ion" has Specific Charge fourth, behind the new Tests for Ions, not in the first three.
   It is above its baseline, so no run stops for it.

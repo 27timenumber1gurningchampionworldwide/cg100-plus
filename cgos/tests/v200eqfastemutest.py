@@ -110,7 +110,7 @@ if 'heavy' in PARTS:
         v = [x for _, x in b]
         still = j[1] == 'still'                                 # (the full bar and the picture come together)
         check(n + ': ... after 100 ms, in the first half second', 95 <= b[0][0] <= 520, b[:3])
-        check(n + ': ... only grows', all(q >= p for p, q in zip(v, v[1:])), v)
+        check(n + ': ... only grows', all(q >= p - 3 for p, q in zip(v, v[1:])), v)     # (a pixel is 2.6, cut to a whole number: its soft end is read no closer)
         check(n + ': ... begins empty and is full in the end', v[0] < 300 and (still or j[4] == 10000 or v[-1] >= 990), (v[0], v[-1]))
         check(n + ': ... glides', max([q - p for p, q in zip(v, v[1:-1])] or [0]) <= 330, v)
         if j[4] == 10000: continue
