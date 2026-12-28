@@ -68,6 +68,7 @@ Also in docs/NOTES.md, but not checked: words in a formula need their spaces ins
 - **Chemistry 3.2.6**, the table that is too wide, is in neither this branch nor `main`: not mended.
 - Physics 3.6.1.3 still has two lines with typed maths (48 and 83). Physics was not part of this job.
 - `public.txt` had two lines for `v210notestest`, left from a merge. There is one now.
+- `v200langtest` was one below its baseline: v210cmaths had put "is" and "but" into the search's word list (`notes.c`), and `lang/same.txt` had the old list. Mended.
 - Branches in other repositories: none. Inbox notes: none came.
 
 ## For Criftal
