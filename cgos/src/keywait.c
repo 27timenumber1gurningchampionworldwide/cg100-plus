@@ -1440,7 +1440,7 @@ int os_key_wait_timeout(int ms)
         int look = glide >= 0 ? glide : soft ? caret_blink_left(gone) : demo ? BLINK_MS - gone % BLINK_MS : t;
         int go = still ? -1 : slide_next();
         if(go >= 0 && go < look && go < t) look = go; else go = -1;
-        int soon = os_wait_live ? quiet_left() : -1;    /* V210PACK: (HOME's wait, which looks for a cable too, made nothing ready since V200KINFIX) */
+        int soon = os_wait_live || parts_ahead_on ? quiet_left() : -1;      /* V210PACK: (HOME's waits with a time: a cable, a picture that moves) */
         if(soon >= 0 && soon < look) { look = soon; go = -1; }
         int k = taken(key_wait_timeout(look < t ? look : t));
         if(k == -2) continue;

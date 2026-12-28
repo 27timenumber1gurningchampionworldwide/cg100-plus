@@ -24,6 +24,7 @@
 #include "os.h"
 #include "catalog.h"
 #include "theme.h"
+#include "greatsage.h"
 #include "menuanim.h"
 #include "osfont.h"
 #include "slide.h"
@@ -289,6 +290,7 @@ static int8_t recent[RECENT] = { -1, -1, -1, -1 };
 static void draw_screen(void);
 void home_opened(int app)
 {
+    sage_opened();
     int i = 0;
     while(i < RECENT - 1 && recent[i] != app) i++;
     memmove(recent + 1, recent, i);
@@ -390,6 +392,7 @@ static void draw_screen(void)
 {
     theme_blend_tidy();         /* V200SMOOTH */
     os_clear();
+    sage_home(sel % COLS, sel / COLS - scroll);
     /* the title stays in the middle; the battery and "UK" stay left */
     os_status(&img_statusbar_home);
     draw_country_badge();
@@ -432,6 +435,7 @@ static void cells(int was)
         int y = FR_Y + 24 + CELL_H * row + FR_DB * row / (ROWS - 1);
         draw_item(i, x, y);
     }
+    sage_home(sel % COLS, sel / COLS - scroll);
     dupdate();
 }
 
@@ -614,9 +618,11 @@ static int home_pick(void)
         /* V200KINFIX: a cable put in while HOME is showing: "Select Connection Mode", as on Casio's HOME */
         static bool ahead = true;
         parts_ahead_on = ahead;
-        int k = link_watched() ? os_key_wait_watch(link_look()) : key_wait();
+        int move = sage_wait(), look = link_watched() ? link_look() : -1;      /* GREATSAGE: the picture behind HOME moves now and then */
+        int k = look >= 0 ? os_key_wait_watch(move >= 0 && move < look ? move : look) : move >= 0 ? key_wait_timeout(move) : key_wait();
         ahead = parts_ahead_on;
         parts_ahead_on = false;
+        if(k < 0 && sage_step()) goto wait;
         if(k < 0) {
             if(set_full_waits && !cg_screen_on()) { link_watch(false); continue; }
             if(!link_watched() || !link_watch(false)) goto wait;
@@ -625,6 +631,7 @@ static int home_pick(void)
             continue;
         }
         if(os_leave_take()) return HOME_EXIT;
+        sage_key(k);
         if(k == K_ALPHA && os_extras) { alpha = !alpha; was = sel; continue; }
         if(alpha) {                 /* V201HOMEKEYS: as OK on that cell */
             int c = letter_cell(k);
