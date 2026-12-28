@@ -23,7 +23,7 @@ Same units first.
 find: area on a map, square cm represents
 
 Square the length scale.
-> 1 cm is 0.5 km, so 1 cm² is 0.5² = 0.25 km². A lake of 8 cm² is **2 km²**.
+> 1 cm is 0.5 km, so 1 cm² is $0.5^2=0.25$ km². A lake of 8 cm² is **2 km²**.
 
 ## Measure
 Length to the nearest mm, an angle to the nearest degree: accepted are about 2 mm and 2° either way.

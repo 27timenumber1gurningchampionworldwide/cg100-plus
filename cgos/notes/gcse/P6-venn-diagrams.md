@@ -56,8 +56,8 @@ text 226 64 "40 − 30 = 10 outside"
 Both not known: 22 + 17 − (number in at least one).
 
 ## Probabilities
-- P(T ∩ G) = 9/40, P(T ∪ G) = 30/40
-- P(T, given G) = 9/**17**
+- $P(T∩G)=9/40$, $P(T∪G)=30/40$
+- P(T, given G) = $9/17$
 $$P(A∪B)=P(A)+P(B)-P(A∩B)$$ given
 
 ## Three circles

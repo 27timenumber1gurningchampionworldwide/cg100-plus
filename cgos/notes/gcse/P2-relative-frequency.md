@@ -6,9 +6,9 @@ find: is the dice biased, how many times would you expect, work out the relative
 # Expected, Relative Frequency
 
 expected number = **probability × number of trials**
-relative frequency = **times it happened ÷ trials**
+$$"relative frequency"="times it happened"/"trials"$$
 > P(red) = 0.35, 200 spins: 0.35 × 200 = **70** reds expected.
-> 18 heads in 50 throws: relative frequency 18/50 = **0.36**.
+> 18 heads in 50 throws: relative frequency $18/50$ = **0.36**.
 
 ## Is it biased?
 find: is the coin fair, give a reason, do you think the spinner is biased
@@ -23,7 +23,7 @@ Few trials: you can't tell.
 find: more trials better estimate, combine results of three people
 
 The **most trials** give the best estimate. Several people: add all wins and all trials.
-> 7 of 20, 33 of 100, 26 of 80: 66/200 = **0.33**
+> 7 of 20, 33 of 100, 26 of 80: $66/200$ = **0.33**
 ! The mean of the three relative frequencies.
 
 ## A graph of relative frequency

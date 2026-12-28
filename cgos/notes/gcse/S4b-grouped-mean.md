@@ -12,7 +12,7 @@ find: work out an estimate for the mean, explain why it is an estimate, write do
 | 10 < t ≤ 20 | 14 | 15 | 210 |
 | 20 < t ≤ 40 | 20 | 30 | 600 |
 | total | **40** | | **840** |
-840 ÷ 40 = **21**
+$840/40$ = **21**
 + The midpoints, the products, the division: three marks.
 ! Dividing by 3, the number of groups, or using the ends instead of the midpoints.
 

@@ -6,10 +6,10 @@ find: work out the value of the car after 3 years, how many years until, work ou
 # Growth and Decay
 
 $$P*(1+r/100)^n$$ given
-**start × multiplierⁿ**. Growth: above 1. Decay: below 1.
-> £2000 at 2.5% compound interest for 3 years: 2000 × 1.025³ = **£2153.78**
+**$"start"×"multiplier"^n$**. Growth: above 1. Decay: below 1.
+> £2000 at 2.5% compound interest for 3 years: $2000×1.025^3$ = **£2153.78**
 Interest only: £153.78.
-> A car, £12 000, loses 18% a year. After 4 years: 12 000 × 0.82⁴ = **£5425.46**
+> A car, £12 000, loses 18% a year. After 4 years: $12000×0.82^4$ = **£5425.46**
 
 ## See the difference
 find: simple or compound interest graph
@@ -32,8 +32,8 @@ Compound: blue. Simple: dashed. Both start with £100.
 find: work out the value of r, percentage rate
 
 > £5000 becomes £5618 in 2 years.
-1. m² = 5618 ÷ 5000 = 1.1236
-2. m = √1.1236 = 1.06
+1. $m^2=5618/5000=1.1236$
+2. $m=sqrt(1.1236)=1.06$
 3. **6%**
 For 3 years: cube root.
 ! Dividing the total change by the number of years.
@@ -42,11 +42,11 @@ For 3 years: cube root.
 find: how many complete years, after how many years will it be worth less than half
 
 Try values of n, and write them down.
-> 500 × 1.04ⁿ > 600: n = 4 gives 584.93, n = 5 gives 608.33. **5 years**.
+> $500×1.04^n>600$: n = 4 gives 584.93, n = 5 gives 608.33. **5 years**.
 + Show the value just before and just after.
 
 ## Different rates
-> 3% the first year, then 1.5% for 2 years: P × 1.03 × 1.015²
+> 3% the first year, then 1.5% for 2 years: $P×1.03×1.015^2$
 
 ## Year after year with a change
 find: iterative growth, adds 50 each year

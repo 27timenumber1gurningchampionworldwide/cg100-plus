@@ -32,9 +32,9 @@ text 212 48 "5/8 × 3/7 = 15/56" green
 text 212 80 "3/8 × 5/7 = 15/56" green
 text 212 116 "3/8 × 2/7 = 6/56"
 ```
-P(one of each) = 15/56 + 15/56 = **30/56 = 15/28**. The branches from one point add up to 1.
+One of each: $15/56+15/56=30/56$ = **$15/28$**. The branches from one point add up to 1.
 + The changed bottom number, 7, is a mark.
-! 5/8 × 5/8. Without replacement the second one is out of 7.
+! $5/8×5/8$. Without replacement the second one is out of 7.
 
 ## Which way?
 find: and rule, or rule, multiply or add
@@ -45,7 +45,7 @@ find: and rule, or rule, multiply or add
 | either ... or (separate routes) | + |
 | **at least one** | **1 − P(none)** |
 | exactly one | two routes, added |
-> P(at least one red) = 1 − 6/56 = 50/56 = **25/28**
+> At least one red: $1-6/56=50/56$ = **$25/28$**
 
 ## Independent
 find: show that the events are independent, assumption
@@ -65,18 +65,18 @@ find: three cards taken at random, the sum is even, odd and even numbers
 List the routes, count the **orders**.
 > Cards 1 to 7, three are taken. P(the sum is even)?
 1. 4 odd, 3 even. Even sum: E E E, or two odd and one even
-2. E E E: 3/7 × 2/6 × 1/5 = 6/210
-3. O O E: 4/7 × 3/6 × 3/5 = 36/210, in 3 orders: 108/210
-4. 114/210 = **19/35**
+2. E E E: $3/7×2/6×1/5=6/210$
+3. O O E: $4/7×3/6×3/5=36/210$, in 3 orders: $108/210$
+4. Add: $114/210$ = **$19/35$**
 
 ## Unknown number: an equation
 find: there are n counters in a bag, show that n^2, probability both are red is 1/3
 
-> n counters, 6 are red. Two taken without replacement: P(both red) = 1/3. Show that n² − n − 90 = 0.
+> n counters, 6 are red. Two taken without replacement: P(both red) = $1/3$. Show that $n^2-n-90=0$.
 1. $6/n×5/(n-1)=1/3$
 2. 30 × 3 = n(n − 1)
-3. 90 = n² − n, so **n² − n − 90 = 0**
-4. (n − 10)(n + 9) = 0, **n = 10** (not −9)
+3. $90=n^2-n$, so **$n^2-n-90=0$**
+4. (n − 10)(n + 9) = 0, so n is **10** (not −9)
 
 ## Go on
 [Tree Diagram](form:Tree Diagram)

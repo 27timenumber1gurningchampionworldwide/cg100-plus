@@ -26,16 +26,16 @@ text 282 62 "P" c bold
 text 318 62 "A" c bold
 ```
 Cover what you want: side by side is ×, one above the other is ÷.
-speed = distance ÷ time, density = mass ÷ volume, pressure = force ÷ area
+$"speed"="distance"/"time"$, $"density"="mass"/"volume"$, $"pressure"="force"/"area"$
 The unit tells you the formula: **g/cm³** is grams ÷ cm³.
 
 ## Average speed
 find: average speed whole journey, two parts, time in hours and minutes
 
-**total** distance ÷ **total** time
+$$"average speed"="total distance"/"total time"$$
 > 60 km at 40 km/h, then 60 km at 60 km/h
-1. Times: 60 ÷ 40 = 1.5 h, 60 ÷ 60 = 1 h
-2. 120 ÷ 2.5 = **48 km/h**
+1. Times: $60/40=1.5$ h and $60/60=1$ h
+2. $120/2.5$ = **48 km/h**
 ! 50 km/h, the mean of the two speeds. That is only right for equal times.
 ! 1 h 20 min = 1.2 h. It is 1$1/3$ h.
 
@@ -44,11 +44,11 @@ find: density of an alloy, mixed, total mass
 
 > 200 cm³ of 8 g/cm³ and 300 cm³ of 3 g/cm³
 1. Masses: 1600 g and 900 g
-2. Density = 2500 ÷ 500 = **5 g/cm³**
+2. Density: $2500/500$ = **5 g/cm³**
 ! Adding or averaging the densities.
 
 ## Pressure
-> A box of 240 N stands on a face 0.5 m by 0.4 m: 240 ÷ 0.2 = **1200 N/m²**.
+> A box of 240 N stands on a face 0.5 m by 0.4 m: $240/0.2$ = **1200 N/m²**.
 A smaller area gives a bigger pressure.
 
 ## Change the units

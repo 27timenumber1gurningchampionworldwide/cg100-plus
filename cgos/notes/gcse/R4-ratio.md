@@ -27,18 +27,18 @@ This one step decides the question.
 find: simplest form, 1:n, units
 
 - Same units first: 40p : £2 = 40 : 200 = **1 : 5**
-- Fractions: 1/2 : 1/3, × 6, = **3 : 2**
+- Fractions: $1/2$ : $1/3$, × 6, = **3 : 2**
 - 1 : n: divide by the first. 5 : 8 = **1 : 1.6** (n may be a decimal)
 
 ## Ratio and fraction
 find: what fraction of the total, ratio to fraction, times as many
 
 Boys : girls = 3 : 5
-- boys are **3/8** of all
-- boys are **3/5** of the number of girls
-- there are 5/3 times as many girls as boys
-! Boys are 3/5 of the class.
-The other way: 2/7 are red, the rest blue: red : blue = 2 : 5.
+- boys are **$3/8$** of all
+- boys are **$3/5$** of the number of girls
+- there are $5/3$ times as many girls as boys
+! Boys are $3/5$ of the class.
+The other way: $2/7$ are red, the rest blue: red : blue = 2 : 5.
 
 ## Go on
 [Share in a Ratio](form:Share in a Ratio)

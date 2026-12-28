@@ -17,7 +17,7 @@ find: draw a pie chart, how many people, criticise the graph, describe the trend
 ## Pie chart
 find: angles of a pie chart, degrees per person, compare two pie charts
 
-360° ÷ total = degrees for one.
+Degrees for one: $"360°"/"total"$.
 > 60 people: 6° each. 14 people: **84°**. 150°: 150 ÷ 6 = **25** people.
 ! "More people, because the slice is bigger", with two pie charts. It depends on the totals.
 

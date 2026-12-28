@@ -6,7 +6,7 @@ find: complete the histogram, use the histogram to work out, estimate the number
 # Histograms
 
 **Area** of a bar = frequency.
-frequency density = frequency ÷ class width
+$$"frequency density"="frequency"/"class width"$$
 | Time t | f | Width | Density |
 |---|---|---|---|
 | 0 < t ≤ 10 | 8 | 10 | 0.8 |
@@ -46,7 +46,7 @@ It is an estimate: we take the values as spread evenly in the group.
 ## Median from a histogram
 find: median, half of the area
 
-> 38 in all: the 19th. 8 are in the first bar, so 11 more into the 2nd: 10 + 11/2.4 = **14.6 min**.
+> 38 in all: the 19th. 8 are in the first bar, so 11 more into the 2nd: $10+11/2.4$ = **14.6 min**.
 
 ## Go on
 [Histogram](form:Histogram)

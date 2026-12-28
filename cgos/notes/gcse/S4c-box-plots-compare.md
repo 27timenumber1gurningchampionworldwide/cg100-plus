@@ -30,7 +30,7 @@ line 27 2.7 27 3.3
 line 34 2.7 34 3.3
 line 45 2.7 45 3.3
 ```
-**Interquartile range** = UQ − LQ = 34 − 18 = **16**: the spread of the middle half.
+**Interquartile range** = UQ − LQ. Here 34 − 18 = **16**: the spread of the middle half.
 A quarter of the values lie in each of the four parts.
 
 ## Compare two groups
@@ -46,7 +46,7 @@ Always **two** sentences, with the numbers and in the story's words:
 ## Quartiles from a list
 find: find the quartiles of 11 numbers
 
-> 11 values in order: LQ is the 3rd, median the 6th, UQ the 9th. Places (n + 1)/4, (n + 1)/2, 3(n + 1)/4.
+> 11 values in order: LQ is the 3rd, median the 6th, UQ the 9th. Places $(n+1)/4$, $(n+1)/2$, $(3(n+1))/4$.
 
 ## Outliers
 find: outlier, effect on the range

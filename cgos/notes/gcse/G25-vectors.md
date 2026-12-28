@@ -25,7 +25,7 @@ Top: across. Bottom: up. Do them separately.
 find: AB = OB - OA, midpoint, in terms of a and b
 
 OA = **a**, OB = **b**. From A to B: back to O, then to B:
-> AB = −a + b, so **AB = b − a**
+> AB is −a + b: **AB = b − a**
 ! AB = a + b, or a − b.
 > M is the midpoint of AB. $OM=a+1/2*(b-a)$ = **$1/2*a+1/2*b$**
 > P on AB with AP : PB = 2 : 1. $OP=a+2/3*(b-a)$ = **$1/3*a+2/3*b$**

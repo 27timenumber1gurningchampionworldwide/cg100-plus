@@ -31,7 +31,9 @@ Work it out for **each** ingredient. The **smallest** answer decides.
 ## Exchange rates
 find: exchange rate, cheaper in which country
 
-> £1 = €1.15. £80 = 80 × 1.15 = **€92**. €46 = 46 ÷ 1.15 = **£40**.
+> £1 = €1.15
+1. £80 is 80 × 1.15 = **€92**
+2. €46 is $46/1.15$ = **£40**
 To compare two countries, change one price into the other money.
 ! Multiplying both ways.
 

@@ -8,7 +8,7 @@ find: in a sale prices are reduced by 20% the sale price is, work out the origin
 The number you have is **after** the change. **Divide** by the multiplier.
 > After 20% off, a coat costs £68. What was the price?
 1. 100% − 20% = 80%, so × 0.8 was done
-2. 68 ÷ 0.8 = **£85**
+2. $68/0.8$ = **£85**
 Check: 20% of 85 is 17, 85 − 17 = 68.
 ! 20% of 68 added on: £81.60. The 20% was of the old price.
 
@@ -30,7 +30,9 @@ find: reverse percentage non calculator, find 1%
 2. 100% is **£85**
 
 ## Two changes
-> Up 10%, then down 20%, now 264. Original = 264 ÷ (1.1 × 0.8) = 264 ÷ 0.88 = **300**.
+> Up 10%, then down 20%, now 264.
+1. 1.1 × 0.8 = 0.88
+2. $264/0.88$ = **300**
 
 ## Go on
 [Percentage Change](form:Percentage Change)

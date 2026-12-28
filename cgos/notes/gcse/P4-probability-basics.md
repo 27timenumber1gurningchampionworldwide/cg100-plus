@@ -5,12 +5,13 @@ find: complete the table of probabilities, work out the value of x, twice as lik
 
 # Probability: the Basics
 
-P = ways it can happen ÷ all outcomes (all equally likely).
+$$P="ways it can happen"/"all outcomes"$$
+All outcomes must be equally likely.
 **All the probabilities add up to 1.** P(not A) = 1 − P(A).
 | Colour | red | blue | green |
 |---|---|---|---|
 | P | 0.3 | 2x | x |
-> 0.3 + 3x = 1, so x = 0.7/3 = 7/30.
+> 0.3 + 3x = 1, so $x=0.7/3=7/30$.
 ! "1 in 5" or "1 : 5". Write a fraction, a decimal or a %.
 
 ## A table with a rule
@@ -44,10 +45,10 @@ text 212 46 "6 × 6 = 36 outcomes"
 text 212 68 "P(7) = 6/36 = 1/6" blue
 text 212 90 "P(more than 9) = 6/36" red
 ```
-! P(7) = 1/11. There are 11 totals, 2 to 12, but they are not equally likely.
+! $P(7)=1/11$. There are 11 totals, 2 to 12, but they are not equally likely.
 
 ## Numbers in the bag
-> P(red) = 0.15 and there are 12 red. All: 12 ÷ 0.15 = **80**.
+> P(red) = 0.15 and there are 12 red. All: $12/0.15$ = **80**.
 
 ## Go on
 [Probability Table](form:Probability Table)

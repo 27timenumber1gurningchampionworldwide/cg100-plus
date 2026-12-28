@@ -7,15 +7,15 @@ find: y is directly proportional to the square of x, y is inversely proportional
 
 | y is proportional to | Formula |
 |---|---|
-| x | y = kx |
-| x² | y = kx² |
-| √x | y = k√x |
-| **inversely** to x | y = k/x |
-| **inversely** to x² | y = k/x² |
+| x | $y=kx$ |
+| $x^2$ | $y=kx^2$ |
+| $sqrt(x)$ | $y=k*sqrt(x)$ |
+| **inversely** to x | $y=k/x$ |
+| **inversely** to x² | $y=k/x^2$ |
 > y is directly proportional to x². y = 45 when x = 3. Find y when x = 4.
-1. y = kx²
+1. $y=kx^2$
 2. 45 = 9k, so k = 5
-3. **y = 5x²**
+3. **$y=5x^2$**
 4. y = 5 × 16 = **80**
 + Lines 1 and 2 are marks. Write the formula with k.
 ! y = kx when it says "the square of x".
@@ -23,16 +23,16 @@ find: y is directly proportional to the square of x, y is inversely proportional
 ## Inverse
 find: inverse square, y = k/x
 
-> y is inversely proportional to √x. y = 6 when x = 4.
-1. y = k/√x
-2. 6 = k/2, k = 12
-3. **y = 12/√x**. x = 9: y = 4.
+> y is inversely proportional to $sqrt(x)$. y = 6 when x = 4.
+1. $y=k/sqrt(x)$
+2. $6=k/2$, so k = 12
+3. **$y=12/sqrt(x)$**. x = 9: y = 4.
 
 ## What happens if
 find: x is doubled, percentage change in y
 
-y = kx²: x × 3 gives y × 9. y = k/x: x × 2 gives y ÷ 2.
-> y = k/x² and x goes up 25%: y × 1/1.25² = 0.64, **36% less**.
+$y=kx^2$: x × 3 gives y × 9. $y=k/x$: x × 2 gives y ÷ 2.
+> $y=k/x^2$ and x goes up 25%: y is times $1/1.25^2=0.64$, **36% less**.
 
 ## Graphs
 find: graph of direct proportion, graph of inverse proportion
@@ -67,9 +67,9 @@ More people, **less** time. Assumption: all work at the same rate.
 find: y is proportional to x and x is inversely proportional to t, find a formula for y in terms of t
 Find **both** formulas, each with its own k, then put one into the other.
 > y ∝ x², y = 18 when x = 3. x is inversely proportional to t, x = 3 when t = 2.
-1. y = kx²: 18 = 9k, y = 2x²
-2. x = c/t: c = 6, x = 6/t
-3. y = 2 × (6/t)² = **72/t²**
+1. $y=kx^2$: 18 = 9k, so $y=2x^2$
+2. $x=c/t$: c = 6, so $x=6/t$
+3. $y=2(6/t)^2$ = **$72/t^2$**
 ∝ means "is proportional to".
 
 ## Go on

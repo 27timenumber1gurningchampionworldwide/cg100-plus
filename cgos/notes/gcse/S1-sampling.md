@@ -25,21 +25,21 @@ find: why might the sample be biased, give one reason, not representative
 ## Sample to population
 find: estimate for the whole school, scale up
 
-> 12 of 80 asked are vegetarian. School of 1100: 12/80 × 1100 = **165**.
+> 12 of 80 asked are vegetarian. School of 1100: $12/80×1100$ = **165**.
 Assumption: the sample is like the whole school.
 
 ## Stratified
 find: stratified sample, how many from each year
 
-Each group gets its **fair share**: group ÷ total × sample size.
-> 240 girls and 160 boys, sample of 50: girls 240/400 × 50 = **30**.
+Each group gets its **fair share**: $"group"/"total"×"sample size"$.
+> 240 girls and 160 boys, sample of 50: girls $240/400×50$ = **30**.
 
 ## Capture–recapture
 find: capture recapture, tagged fish, marked
 
 > 60 fish are tagged. Later 50 are caught, 8 have tags.
-1. 8/50 = 60/N
-2. N = 60 × 50 ÷ 8 = **375**
+1. $8/50=60/N$
+2. $N=(60×50)/8$ = **375**
 Assumptions: the tagged ones **mix** in, none lose their tag, none are born, die or leave, all are as easy to catch.
 
 ## Kinds of data
