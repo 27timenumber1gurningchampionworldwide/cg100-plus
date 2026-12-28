@@ -26,8 +26,13 @@ Not given as it stands: it comes from the distribution of the sample mean, which
 ## Worked examples
 find: confidence interval with t distribution example
 
-**z:** mean 52.3, σ = 6, n = 36, 95%: 52.3 ± 1.96 × 6/6 = **(50.3, 54.3)**
-**t:** mean 12.4, s = 1.5, n = 8, 95%, ν = 7, t = 2.365: 12.4 ± 2.365 × 1.5/√8 = **(11.1, 13.7)**
+**z:** mean 52.3, σ = 6, n = 36, 95%:
+1. $σ/√n=6/6=1$
+2. 52.3 ± 1.96 × 1 = **(50.3, 54.3)**
+
+**t:** mean 12.4, s = 1.5, n = 8, 95%, ν = 7, t = 2.365:
+1. $s/√n=1.5/√8=0.530$
+2. 12.4 ± 2.365 × 0.530 = **(11.1, 13.7)**
 @ aqa
 + 95% means 2.5% in each tail: look for **0.975** in the table of t. Its last row, ν = ∞, has the values of z.
 @ edexcel
@@ -53,8 +58,11 @@ It is the same as a two-tailed test: 95% goes with 5%.
 ## Width
 find: width of the confidence interval, sample size needed
 
-Width = 2z σ/√n. Smaller with a larger n, larger with more confidence. Half the width: **4** times the sample.
-σ = 6, 95%, width at most 2: 2 × 1.96 × 6/√n ≤ 2, √n ≥ 11.76, n ≥ 138.3, so **139**.
+Width = $(2z*σ)/√n$. Smaller with a larger n, larger with more confidence. Half the width: **4** times the sample.
+σ = 6, 95%, width at most 2:
+1. $(2×1.96×6)/√n≤2$
+2. $√n≥11.76$
+3. n ≥ 138.3, so **139**
 
 ## The large-sample case
 find: central limit theorem

@@ -8,7 +8,7 @@ find: state the conditions for a binomial distribution, find the mean and varian
 # Binomial, Normal
 
 X ~ B(n, p): how many successes in n tries.
-> P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ
+> P(X = r) = ⁿCᵣ × $p^r*(1-p)^(n-r)$
 > **Mean np, variance np(1 − p)**
 
 ## Conditions
@@ -22,13 +22,14 @@ In context: "whether one seed grows doesn't change the chance of another".
 find: at least one binomial
 
 B(20, 0.15): mean 3, variance 2.55, SD 1.60.
-P(X ≥ 1) = 1 − 0.85²⁰ = **0.961**
+P(X ≥ 1): $1-0.85^20$ = **0.961**
 
 ## Why np?
 find: prove the mean and variance of the binomial distribution
 
 X = X₁ + X₂ + … + Xₙ, each Xᵢ is 1 with probability p, else 0.
-1. E(Xᵢ) = p, E(Xᵢ²) = p, so Var(Xᵢ) = p − p² = p(1 − p)
+1. $E(X_i)=p$ and $E(X_i^2)=p$, so
+$$Var(X_i)=p-p^2=p(1-p)$$
 2. Means add: E(X) = np
 3. **Independent**, so variances add: Var(X) = np(1 − p)
 

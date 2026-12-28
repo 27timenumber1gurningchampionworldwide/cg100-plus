@@ -10,7 +10,7 @@ find: use the simulation output to estimate the probability, how could the estim
 
 **Simulation:** let a spreadsheet play the situation many times. Estimate of P = times it happened ÷ number of plays.
 + More plays, better estimate: "increase the number of trials", say by copying down more rows.
-Error of the estimate about √(p(1 − p)/N): 4 times the plays, half the error.
+Error of the estimate about $√((p(1-p))/N)$: 4 times the plays, half the error.
 
 ## Read a spreadsheet
 find: what does the formula in the cell do, RAND, RANDBETWEEN

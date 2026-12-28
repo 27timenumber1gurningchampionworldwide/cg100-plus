@@ -13,9 +13,10 @@ $$f(x)=λ*e^(-λ*x)$$ learn
 @ ocr
 $$f(x)=λ*e^(-λ*x)$$ given
 @ all
-> F(x) = 1 − e^(−λx), for x ≥ 0
-> **P(X > x) = e^(−λx)**
-Mean 1/λ, variance 1/λ², SD 1/λ.
+$$F(x)=1-e^(-λ*x)$$
+for x ≥ 0, and so
+**$$P(X>x)=e^(-λ*x)$$**
+Mean $1/λ$, variance $1/λ^2$, SD $1/λ$.
 @ ocr
 The mean and variance are given too.
 @ all
@@ -35,31 +36,40 @@ find: intervals between Poisson events, number of events in an hour
 
 λ events an hour, Po(λ) → time between them, in **hours**, exponential with the same λ.
 Calls: 3 an hour.
-1. More than 30 minutes until the next: e^(−3 × 0.5) = **0.223**
-2. Less than 20 minutes: 1 − e^(−3 × ⅓) = **0.632**
-3. Mean time 1/3 hour = 20 minutes
+1. More than 30 minutes until the next: $e^(-3×0.5)$ = **0.223**
+2. Less than 20 minutes: $1-e^(-3×1/3)$ = **0.632**
+3. Mean time $1/3$ hour = 20 minutes
 ! Minutes with a rate per hour. Same unit for both.
-! λ = 20 when the mean is 20 minutes. λ = **1/20**.
+! λ = 20 when the mean is 20 minutes. **$λ=1/20$**.
 
 ## Why
-P(X > x) = P(no event in x) = Poisson with λx, 0 events = e^(−λx). So F(x) = 1 − e^(−λx); differentiate for f.
+1. P(X > x) = P(no event in x): Poisson with mean λx, 0 events
+2. $P(X>x)=((λx)^0*e^(-λ*x))/0!=e^(-λ*x)$
+3. $F(x)=1-e^(-λ*x)$; differentiate for f.
 
 ## Prove the mean
 find: proof mean and variance exponential integration by parts
 
-1. E(X) = ∫xλe^(−λx) dx from 0 to ∞
-2. By parts: [−xe^(−λx)] + ∫e^(−λx) dx
-3. The bracket is 0 at both ends (xe^(−λx) → 0)
-4. = [−e^(−λx)/λ] = **1/λ**
+$$E(X)=∫_0^∞ x*λ*e^(-λ*x)*dx$$
+1. By parts:
+$$=[-x*e^(-λ*x)]_0^∞+∫_0^∞ e^(-λ*x)*dx$$
+2. The bracket is 0 at both ends, as $x*e^(-λ*x)$ → 0
+3. The rest:
+$$=[-1/λ*e^(-λ*x)]_0^∞$$
+**$$=1/λ$$**
 
 ## Prove the variance
-1. E(X²) = [−x²e^(−λx)] + 2∫xe^(−λx) dx
-2. = 0 + (2/λ) × E(X) = 2/λ²
-3. Var(X) = 2/λ² − 1/λ² = **1/λ²**
-+ Then SD = 1/λ.
+1. By parts:
+$$E(X^2)=[-x^2*e^(-λ*x)]_0^∞+2∫_0^∞ x*e^(-λ*x)*dx$$
+2. The bracket is 0, the integral is $1/λ*E(X)$:
+$$=2/λ×1/λ=2/λ^2$$
+3. Take the mean squared away:
+$$Var(X)=2/λ^2-1/λ^2$$
+**$$=1/λ^2$$**
++ Then the SD is its root, $1/λ$.
 
 ## Median, no memory
-Median: e^(−λm) = ½, m = ln 2 ÷ λ: less than the mean.
+Median: $e^(-λ*m)=1/2$, so $m=ln(2)/λ$: less than the mean.
 Having waited already makes no difference: P(X > a + b given X > a) = P(X > b).
 
 ## Go on

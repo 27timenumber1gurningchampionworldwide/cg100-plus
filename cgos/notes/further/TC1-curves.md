@@ -28,29 +28,32 @@ find: line of symmetry of a curve polar parametric
 ## Change the form
 find: convert polar to parametric cartesian
 
-- Polar r = f(θ): x = f(θ) cos θ, y = f(θ) sin θ: **parametric** at once.
-- Polar to cartesian: r² = x² + y², r cos θ = x, r sin θ = y.
-- Parametric to cartesian: remove the parameter, often with cos² + sin² = 1.
+- Polar r = f(θ): $x=f(θ)*cos(θ)$ and $y=f(θ)*sin(θ)$: **parametric** at once.
+- Polar to cartesian: $r^2=x^2+y^2$, with $r*cos(θ)=x$ and $r*sin(θ)=y$.
+- Parametric to cartesian: remove the parameter, often with $cos^2(t)+sin^2(t)=1$.
 
 ## Gradient
 find: gradient of the tangent polar parametric dy/dx normal chord
 
 $$dy/dx=(dy/dt)/(dx/dt)$$
 Polar: use θ as t. Implicit: differentiate with y as a function of x, or let CAS do it.
-**Chord** from t = p to t = q: gradient (y(q) − y(p))/(x(q) − x(p)); q → p gives the tangent.
+**Chord** from t = p to t = q: gradient $(y(q)-y(p))/(x(q)-x(p))$; q → p gives the tangent.
 
 ## Asymptotes
 find: oblique asymptote limit as x tends to infinity
 
-y = (x² + 1)/(x − 1) = x + 1 + 2/(x − 1): vertical **x = 1**, oblique **y = x + 1**.
-In general y = mx + c with m = lim y/x and c = lim (y − mx), x → ∞.
-Say from which side: 2/(x − 1) > 0 for large x, so the curve is above the line.
+1. Divide:
+$$y=(x^2+1)/(x-1)=x+1+2/(x-1)$$
+2. Bottom 0: vertical **x = 1**
+3. Large x: oblique **y = x + 1**
+In general y = mx + c with $m=lim_(x→∞) (y/x)$ and $c=lim_(x→∞) (y-mx)$.
+Say from which side: $2/(x-1)>0$ for large x, so the curve is above the line.
 
 ## Cusp
 find: show that there is a cusp at limit of the gradient
 
 Two branches meet with the **same tangent**.
-x = t², y = t³: dy/dx = 3t/2.
+$x=t^2$ and $y=t^3$: $dy/dx=(3t^2)/(2t)=(3t)/2$.
 1. The point t = 0 is (0, 0).
 2. t → 0⁺ and t → 0⁻: both gradients → 0
 3. Two branches (y > 0 and y < 0) with the common tangent y = 0: a cusp.
@@ -77,7 +80,12 @@ find: envelope of a family of curves eliminate the parameter
 The curve that **every** member of the family touches. For f(x, y, p) = 0:
 1. Differentiate with p, x and y constant: ∂f/∂p = 0
 2. Remove p from the two equations.
-Lines y = px − p²: f = y − px + p², −x + 2p = 0, p = x/2, so **y = ¼x²**.
+
+Lines $y=px-p^2$:
+1. $f=y-px+p^2$
+2. With p: $-x+2p=0$, so $p=x/2$
+3. Into the line: $y=x^2/2-x^2/4$
+**$$y=1/4*x^2$$**
 With a parameter hard to remove: give x and y in terms of p.
 
 ## Arc length

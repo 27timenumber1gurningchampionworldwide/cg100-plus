@@ -7,7 +7,7 @@ find: sketch the tangent field, sketch the solution curve through the point, use
 
 # Tangent Fields, Runge-Kutta
 
-dy/dx = f(x, y): at every point the equation tells the **slope**. A short line with that slope at each point is the **tangent field**. A solution curve follows the lines.
+$dy/dx=f(x,y)$: at every point the equation tells the **slope**. A short line with that slope at each point is the **tangent field**. A solution curve follows the lines.
 ```fig 140
 view 16 4 220 134 0 3.2 0 3.2
 axes "x" "y"
@@ -87,7 +87,9 @@ text 236 86 "slope 0" green
 ## Isoclines
 find: isocline where the gradient is constant
 
-An **isocline** joins points with the same slope: f(x, y) = c. For x − y = c: the straight lines y = x − c. On y = x − 1 the slope is 1, which is its own slope: that line is itself a solution.
+An **isocline** joins points with the same slope: f(x, y) = c.
+- For x − y = c: the straight lines y = x − c.
+- On y = x − 1 the slope is 1, which is its own slope: that line is itself a solution.
 **Maximum or minimum of solutions:** on the isocline f(x, y) = 0.
 
 ## Sketch a solution
@@ -98,28 +100,34 @@ An **isocline** joins points with the same slope: f(x, y) = c. For x − y = c: 
 ## Check a solution
 find: verify the particular solution family of solutions
 
-y = 2e^(−x) + x − 1: dy/dx = −2e^(−x) + 1, and x − y = −2e^(−x) + 1: the same. At x = 0: y = 1. **Both** parts are needed.
-All solutions: y = Ae^(−x) + x − 1, one for each A.
+Is $y=2e^(-x)+x-1$ the solution through (0, 1)?
+1. $dy/dx=-2e^(-x)+1$
+2. $x-y=-2e^(-x)+1$: the same
+3. At x = 0: y = 1. **Both** parts are needed.
+All solutions: $y=A*e^(-x)+x-1$, one for each A.
 
 ## Step by step
 find: euler method modified euler runge kutta order 2 order 4
 
-| Method | k | New y |
-|---|---|---|
-| Euler | k₁ = hf(x, y) | y + k₁ |
-| modified Euler (order 2) | k₂ = hf(x + h, y + k₁) | y + ½(k₁ + k₂) |
-| Runge-Kutta (order 4) | k₂ = hf(x + ½h, y + ½k₁), k₃ the same with k₂, k₄ = hf(x + h, y + k₃) | y + ⅙(k₁ + 2k₂ + 2k₃ + k₄) |
+**Euler:** new y = y + k₁
+$$k_1=h*f(x,y)$$
+**Modified Euler** (order 2): new y = y + $1/2*(k_1+k_2)$
+$$k_2=h*f(x+h,y+k_1)$$
+**Runge-Kutta** (order 4): new y = y + $1/6*(k_1+2k_2+2k_3+k_4)$
+$$k_2=h*f(x+h/2,y+k_1/2)$$
+$$k_3=h*f(x+h/2,y+k_2/2)$$
+$$k_4=h*f(x+h,y+k_3)$$
 
 All given. Each k is a slope × h; the new y uses a weighted mean of them.
-dy/dx = x + y, y(0) = 1, one step h = 0.2:
+$dy/dx=x+y$, y(0) = 1, one step h = 0.2:
 - k₁ = 0.2, k₂ = 0.24, k₃ = 0.244, k₄ = 0.2888
-- Runge-Kutta: y(0.2) = **1.242 80** (exact 1.242 81)
+- Runge-Kutta: $1+1/6*(0.2+0.48+0.488+0.2888)$ = **1.242 80** (exact 1.242 81)
 - modified Euler: 1.24, Euler: 1.2
 
 ## In a spreadsheet
 find: spreadsheet formulae for the columns
 
-h in F1, x in A2, y in B2, for dy/dx = x + y:
+h in F1, x in A2, y in B2, for $dy/dx=x+y$:
 ```code
 C2  =$F$1*(A2+B2)
 D2  =$F$1*(A2+$F$1/2+B2+C2/2)
