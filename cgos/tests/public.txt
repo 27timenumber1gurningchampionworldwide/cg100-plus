@@ -54,9 +54,6 @@ giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
 greatsagetest 70 0 6
-greatsagetest 65 0 3
-groupstest 103 0 15
-greatsagetest 70 0 5
 groupstest 104 0 19
 gt4test 35 74 6 image
 gt5test 9 19 2 image
@@ -72,8 +69,6 @@ inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 35 0 4
 latetest 3773 0 563
-latecalltest 29 0 4
-latetest 2839 0 431
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -106,10 +101,9 @@ numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
 onbtest 203 21 7 image emulator
-opt1test 178 229 26 image
+opt1test 179 229 27 image
 packcoreemutest 0 0 0 image
 packcoretest 45 0 7
-opt1test 179 229 27 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -306,7 +300,7 @@ v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
-v210notestest 249 4 18
+v210notestest 259 4 32
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52

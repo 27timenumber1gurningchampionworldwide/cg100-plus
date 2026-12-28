@@ -48,16 +48,16 @@ $∫(2x+5)/(x^2+9)*dx=ln(x^2+9)+5/3*"arctan"(x/3)+c$
 ! Dividing by a for arcsin. Only arctan has $1/a$.
 
 **By parts,** with 1 as the other factor:
-$$∫"arctan"(x)*dx=x*"arctan"(x)-1/2*ln(1+x^2)+c$$
-$$∫"arcsin"(x)*dx=x*"arcsin"(x)+√(1-x^2)+c$$
+$$∫"arctan"(x)*dx=x*" arctan"(x)-1/2*ln(1+x^2)+c$$
+$$∫"arcsin"(x)*dx=x*" arcsin"(x)+√(1-x^2)+c$$
 
-**"Hence" after a derivative:** find $∫2x*"arctan"(x)*dx$
+**"Hence" after a derivative:** find $∫2x*" arctan"(x)*dx$
 1. The derivative, by the product rule:
-$$d/dx*(x^2*"arctan"(x))=2x*"arctan"(x)+x^2/(1+x^2)$$
+$$d/dx*(x^2*" arctan"(x))=2x*" arctan"(x)+x^2/(1+x^2)$$
 2. Integrate it all, turn it round:
-$$∫2x*"arctan"(x)*dx=x^2*"arctan"(x)-∫x^2/(1+x^2)*dx$$
+$$∫2x*" arctan"(x)*dx=x^2*" arctan"(x)-∫x^2/(1+x^2)*dx$$
 3. $x^2/(1+x^2)=1-1/(1+x^2)$, so
-**$$=x^2*"arctan"(x)-x+"arctan"(x)+c$$**
+**$$=x^2*" arctan"(x)-x+"arctan"(x)+c$$**
 
 ## Substitutions
 find: which substitution, x = a sin theta, x = a tan theta
