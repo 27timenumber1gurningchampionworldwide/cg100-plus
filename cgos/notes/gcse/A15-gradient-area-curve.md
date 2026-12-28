@@ -35,7 +35,8 @@ step 2
 text 225 40 "Chord, t = 1 to 5" green
 cap **Average** over a time: the two points on the curve.
 ```
-Gradient = change in y ÷ change in x, read with the **scales** of the axes.
+$$"gradient"="change in y"/"change in x"$$
+read with the **scales** of the axes.
 + The tangent drawn is a mark. Then a triangle on it.
 ! y ÷ x at the point. That is not the gradient.
 
@@ -43,9 +44,9 @@ Gradient = change in y ÷ change in x, read with the **scales** of the axes.
 find: trapezium rule gcse, estimate the distance travelled, equal strips
 
 > Speeds at t = 0, 2, 4, 6 s: 0, 7, 10, 11 m/s. Three strips, 2 wide.
-1. Triangle: ½ × 2 × 7 = 7
-2. Trapezium: ½ × (7 + 10) × 2 = 17
-3. Trapezium: ½ × (10 + 11) × 2 = 21
+1. Triangle: $1/2×2×7=7$
+2. Trapezium: $1/2×(7+10)×2=17$
+3. Trapezium: $1/2×(10+11)×2=21$
 4. Distance ≈ **45 m**
 
 ```fig 110

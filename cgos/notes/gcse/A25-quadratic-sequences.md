@@ -32,7 +32,7 @@ find: subtract 2n^2, find b and c
 | 2n² | 2 | 8 | 18 | 32 |
 | **left** | 3 | 4 | 5 | 6 |
 The row left over, 3, 4, 5, 6, has nth term n + 2.
-**2n² + n + 2**
+**$2n^2+n+2$**
 + Check with n = 3: 18 + 3 + 2 = 23.
 ! Writing 4n², the whole second difference.
 
@@ -48,7 +48,9 @@ For an² + bn + c:
 a = 2, b = 1, c = 2.
 
 ## Which term is it?
-> Which term of n² + 3n is 130? n² + 3n − 130 = 0, (n + 13)(n − 10) = 0, so the **10th**.
+> Which term of n² + 3n is 130?
+1. n² + 3n − 130 = 0
+2. (n + 13)(n − 10) = 0, so the **10th**
 
 ## Go on
 [nth Term of a Sequence](form:nth Term of a Sequence)

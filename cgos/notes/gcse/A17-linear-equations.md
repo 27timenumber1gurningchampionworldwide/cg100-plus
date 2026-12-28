@@ -17,18 +17,20 @@ Check: 5 × 5 = 25 and 14 + 11 = 25.
 ## With fractions
 find: x over 3, multiply both sides, cross multiply
 
-> (x + 5)/3 = 2x − 5
+> $(x+5)/3=2x-5$
 1. × 3: x + 5 = 6x − 15
 2. 20 = 5x, **x = 4**
 
-> (2x − 1)/3 + (x + 2)/4 = 5
+> $(2x-1)/3+(x+2)/4=5$
 1. × 12: 4(2x − 1) + 3(x + 2) = 60
 2. 11x + 2 = 60
-3. **x = 58/11**
+3. **$x=58/11$**
 ! Multiplying only one term. Every term gets the 12, the 5 too.
 
 ## x at the bottom
-> 12/(x − 1) = 3: 12 = 3(x − 1), so x − 1 = 4 and **x = 5**.
+> $12/(x-1)=3$
+1. × (x − 1): 12 = 3(x − 1)
+2. ÷ 3: 4 = x − 1, so **x = 5**
 
 ## From a graph
 find: use the graph to solve, approximate solution
@@ -36,7 +38,7 @@ find: use the graph to solve, approximate solution
 x where the two graphs cross: for 2x + 1 = 7 where y = 2x + 1 meets y = 7.
 
 ## Answers
-A fraction or a negative is fine: x = −7/3. Leave it as a fraction unless told.
+A fraction or a negative is fine: $x=-7/3$. Leave it as a fraction unless told.
 
 ## Go on
 [Solve an Equation](form:Solve an Equation)

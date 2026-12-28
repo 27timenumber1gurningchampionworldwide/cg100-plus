@@ -23,10 +23,10 @@ find: ab means, 3y means, coefficient
 | ab | a × b |
 | 3y | y + y + y |
 | a²b | a × a × b |
-| a/b | a ÷ b |
+| $a/b$ | a ÷ b |
 | 2(x + 1) | 2 × all of (x + 1) |
 The **coefficient** is the number in front: in −3y it is −3.
-! 2a² means (2a)². Only the a is squared.
+! $2a^2$ means $(2a)^2$. Only the a is squared.
 
 ## Collect like terms
 find: simplify by collecting like terms
@@ -46,7 +46,7 @@ find: write an expression for, translate into algebra
 | 5 less than x | x − 5 |
 | twice x, then add 3 | 2x + 3 |
 | add 3, then double | 2(x + 3) |
-| x shared between 4 | x/4 |
+| x shared between 4 | $x/4$ |
 | age n years ago | x − n |
 
 ## Go on

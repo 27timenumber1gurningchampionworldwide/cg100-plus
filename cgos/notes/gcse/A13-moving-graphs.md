@@ -44,7 +44,7 @@ Two changes in one: do both to the point. f(−x) + 2 sends (2, 5) to (−2, 7).
 ## The new equation
 find: translate the curve by the vector, equation after translation
 
-> y = x² moved by 4 right and 1 down: **y = (x − 4)² − 1**
+> y = x² moved by 4 right and 1 down: **$y=(x-4)^2-1$**
 > y = x² + 3x reflected in the x-axis: **y = −x² − 3x**
 > Reflected in the y-axis, x becomes −x: **y = x² − 3x**
 

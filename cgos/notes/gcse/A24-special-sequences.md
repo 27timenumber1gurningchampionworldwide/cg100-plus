@@ -9,17 +9,17 @@ find: write down the name of the sequence, fibonacci type sequence with a and b,
 |---|---|---|
 | square | 1, 4, 9, 16 | n² |
 | cube | 1, 8, 27, 64 | n³ |
-| triangular | 1, 3, 6, 10, 15 | n(n + 1)/2 |
-| powers of 2 | 2, 4, 8, 16 | 2ⁿ |
+| triangular | 1, 3, 6, 10, 15 | $(n(n+1))/2$ |
+| powers of 2 | 2, 4, 8, 16 | $2^n$ |
 | arithmetic | same step, + d | linear |
-| geometric | same factor, × r | rⁿ in it |
+| geometric | same factor, × r | $r^n*" in it"$ |
 | Fibonacci | 1, 1, 2, 3, 5, 8 | add the last two |
 
 ## Geometric
 find: common ratio, next term of a geometric progression, surds
 
 Ratio r = a term ÷ the one before.
-> 3, 3√5, 15, ...: r = √5. Next: **15√5**, then 75.
+> 3, $3*sqrt(5)$, 15, ...: $r=sqrt(5)$. Next: **$15*sqrt(5)$**, then 75.
 Two terms known: 1st is 4, 3rd is 36. r² = 9, r = 3 or −3.
 ! 4, 20, 36: that is adding the same, not multiplying.
 
@@ -51,7 +51,10 @@ text 86 10 "3" c
 text 152 5 "6" c
 text 200 30 "Add 2, then 3, then 4 ..."
 ```
-> n(n + 1)/2 + (n + 1)(n + 2)/2 = (n + 1)(2n + 2)/2 = **(n + 1)²**, a square number.
+> Two neighbours added make a square number:
+$$(n(n+1))/2+((n+1)(n+2))/2$$
+$$=((n+1)(2n+2))/2$$
+**$$=(n+1)^2$$**
 
 ## Go on
 [Special Sequences](form:Special Sequences)

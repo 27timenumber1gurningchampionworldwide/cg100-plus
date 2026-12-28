@@ -27,8 +27,9 @@ label 225 26 58 66 "steady speed" l
 label 225 52 100 28 "flat: stopped" l
 label 225 78 143 66 "coming back" l
 ```
-Out: 40 km ÷ 2 h = **20 km/h**. A curve that gets steeper: speeding up.
-**Average speed** = total distance ÷ total time = 80 ÷ 5.5 = 14.5 km/h.
+Out: $40/2=20$, so **20 km/h**. A curve that gets steeper: speeding up.
+$$"average speed"="total distance"/"total time"$$
+$$=80/5.5=14.5" km/h"$$
 ! Leaving the flat part out of the total time.
 
 ## Velocity–time
@@ -49,7 +50,8 @@ label 225 52 112 22 "constant speed" l
 label 225 78 151 64 "slowing: −6 m/s²" l
 label 225 104 110 80 "area = distance" l
 ```
-Distance = ½ × (10 + 4) × 12 = **84 m** (a trapezium).
+Distance, a trapezium:
+**$$1/2×(10+4)×12=84" m"$$**
 ! "Flat, so it has stopped." Here flat is a steady speed.
 
 ## Straight-line rates

@@ -42,22 +42,22 @@ find: highest power, equation of the graph
 | y = 3x − 1 | straight line |
 | y = x² ... | U, or ∩ with −x² |
 | y = x³ ... | S shape: up, or down with −x³ |
-| y = k/x | two branches, never touch the axes |
-| y = kˣ, k > 1 | grows faster and faster |
-| y = kˣ, 0<k<1 | falls towards 0 |
+| $y=k/x$ | two branches, never touch the axes |
+| $y=k^x", k > 1"$ | grows faster and faster |
+| $y=k^x", 0 < k < 1"$ | falls towards 0 |
 
 ## Exponential: y = kˣ
 find: exponential graph find a and b, y = ab^x passes through, never touches the x-axis
 
-- Always through **(0, 1)**, because k⁰ = 1.
+- Always through **(0, 1)**, because $k^0=1$.
 - Always above the x-axis, gets close, never touches.
-> y = abˣ goes through (0, 5) and (2, 45).
+> $y=ab^x$ goes through (0, 5) and (2, 45).
 1. x = 0: a = **5**
-2. 45 = 5b², b² = 9, **b = 3** (b is positive)
-! A graph of kˣ through (0, 0), or ending on the x-axis.
+2. x = 2: $45=5b^2$, so $b^2=9$ and **b = 3** (b is positive)
+! A graph of $k^x$ through (0, 0), or ending on the x-axis.
 
 ## Reciprocal: y = 1/x
-x can't be 0. In y = k/x with k > 0 the branches are top right and bottom left; with k < 0, such as y = −1/x, top left and bottom right.
+x can't be 0. In $y=k/x$ with k > 0 the branches are top right and bottom left; with k < 0, such as $y=-1/x$, top left and bottom right.
 
 ## Cubic
 Crosses the x-axis up to three times. (x − 1)(x + 2)(x − 3) crosses at 1, −2 and 3; y-axis at (−1)(2)(−3) = 6.
@@ -65,7 +65,7 @@ Crosses the x-axis up to three times. (x − 1)(x + 2)(x − 3) crosses at 1, �
 ## Plot from a table
 find: complete the table of values, draw the graph
 
-Put negative x in brackets: x = −2 in x³ − 3x is (−2)³ − 3(−2) = −2. Join with one smooth curve.
+Put negative x in brackets: x = −2 in $x^3-3x$ is $(-2)^3-3(-2)=-2$. Join with one smooth curve.
 
 ## Go on
 [Graph Shapes](form:Graph Shapes)
