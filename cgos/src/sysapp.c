@@ -1121,8 +1121,8 @@ static os_next_t user_page(void)
 }
 
 /* Reset: the OS's five kinds. Settings and Main Memory are CG100+'s own (its
-   settings, and its variables, lists, matrices, functions and history); the
-   storage ones would wipe the calculator's files, CG100+ included, so they
+   settings, and its variables, lists, matrices, functions and history), and with
+   CG100+ on Initialize All is both; the storage ones would wipe the calculator's files, CG100+ included, so they
    are left to the OS's own System app, and the page says so. */
 static int rsel;
 static char const *const reset_names[5] = { "Settings", "Main Memory", "Storage Memory", "Main&Storage",
@@ -1156,6 +1156,15 @@ static os_next_t reset_page(void)
         /* V110KEYS (measured): it asks first */
         static char const *const ask[3] = { "Reset OK?\nStorage Memory", "Reset OK?\nMain Memory\nStorage Memory", "Reset OK?\nInitialize All" };
         static char const *const yn2[2] = { "OK", "Cancel" };
+        /* RESETALL: Initialize All is all that is CG100+'s own, settings and memory. The files stay (CG100+ is one of them), and it says so */
+        if(rsel == 4 && os_extras) {
+            if(popup_ask(ask[2], yn2, 2, draw_reset) != 0) continue;
+            settings_reset_all();
+            vars_reset_all();
+            calc_reset_memory();
+            popup_message("Reset!", "Your files are still there.", draw_reset);
+            continue;
+        }
         if(rsel >= 2) {
             if(!os_extras && popup_ask(ask[rsel - 2], yn2, 2, draw_reset) != 0) continue;
             popup_message("Storage is reset by", "the OS's own System app", draw_reset);
@@ -1163,7 +1172,7 @@ static os_next_t reset_page(void)
         }
         static char const *const yn[2] = { "OK", "Cancel" };
         if(popup_ask(rsel ? "Reset OK?\nMain Memory" : "Reset OK?\nSettings", yn, 2, draw_reset) != 0) continue;
-        if(rsel == 0) settings_reset_setup();
+        if(rsel == 0) settings_reset_all();
         else { vars_reset_all(); calc_reset_memory(); }
         popup_message("Reset!", NULL, draw_reset);
     }
