@@ -24,8 +24,8 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
 | `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |
 | `CGUNITS.CGP` | Units in Calculate: their arithmetic, lists, conversions (`units.c`; the letters' and Ans's units and what a line needs to know of them are `unit.c`, in the core) | |
-| `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). Not finished: `"listed": false` in parts-info.json keeps it out of `parts.json`, so no installer offers it | |
-| `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP`, `CGNGBIO.CGP`, `CGNGCHEM.CGP`, `CGNGPHYS.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
+| `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). In every installation: `"required": true` | |
+| `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP`, `CGNGBIO.CGP`, `CGNGCHEM.CGP`, `CGNGPHYS.CGP` | A subject's notes; no code in them. `./build.sh cgos` makes one of each folder of `cgos/notes/` that has topics (`tools/notes-files.py`; docs/NOTES.md, "The files"), and an installer sends it with its subject | `CGNOTES.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
 | `CGPRACT.CGP` | Practise: questions with new numbers each time, a verdict on the answer, the Working (docs/PRACTISE.md) | what it asks about: the sciences' parts, `CGMATHS.CGP` |

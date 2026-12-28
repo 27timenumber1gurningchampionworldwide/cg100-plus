@@ -171,7 +171,7 @@ scitabletest 1810 1810
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 3797 3797
+latetest 3801 3801
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -300,8 +300,9 @@ v210unitsemutest 23 23
 v210numpytest 797 797
 v210numpyemutest 24 24
 v210notestest 268 268
+v210notesbuildtest 31 31
 v210notesemutest 12 12
-v210practicaltest 186 186
+v210practicaltest 188 188
 v210textest 121 121
 v210landtest 22 22
 v210glidetest 133 133

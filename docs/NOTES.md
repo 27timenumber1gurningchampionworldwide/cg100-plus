@@ -296,8 +296,11 @@ Letters are capitals, A to Z; x is only for plot. A drawing can have steps, or s
 
 `cgos/tools/notes.py build DIR` packs the notes for the calculator, one file a subject, so that nobody carries a subject they don't take: CGNMATHS.CGP, CGNFURTH.CGP,
 CGNBIO.CGP, CGNCHEM.CGP, CGNPHYS.CGP, CGNCS.CGP, CGNGCSE.CGP, CGNGBIO.CGP, CGNGCHEM.CGP, CGNGPHYS.CGP. A subject without notes gets no file. `--notes FOLDER` takes notes from another folder too, `--sizes` says what
-each takes. What draws, lists and searches them is one part, CGNOTES.CGP, which `./build.sh cgos` makes. While the notes are being written no build makes the subjects' files
-and no installer is told of the part.
+each takes. What draws, lists and searches them is one part, CGNOTES.CGP.
+
+`./build.sh cgos` makes all of these beside CGOS.g3a and lists them in parts.json, each with its subject: whoever takes the subject gets its notes. So a changed note is on
+the calculator with the next build, and a new subject needs its folder here, its lines in `tools/notes.py` and its entry in `cgos/parts-info.json`.
+`tests/v210notesbuildtest.py` says when one is missing or old.
 
 **To try them** in the simulator, as on a calculator that has the files:
 
