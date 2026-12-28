@@ -143,6 +143,8 @@
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)
+- resetalltest.py (RESETALL): System > Reset with CG100+ on: a settings file with every setting changed is a new CG100+'s after Settings and after Initialize All, but for
+  the subjects, the language, the country and the brightness; a setting added to settings.h is in it by itself
 - v210notestest.py (V210NOTES): the subjects' notes (docs/NOTES.md): each subject's folder through tools/notes.py, the page with every kind of drawing, what the
   check has to find, the page's keys; the calculator's files, their lists, links and search, damaged files. When only cgos/notes/ changed, `run.sh --touched` runs this one and v210practicaltest.py, nothing else
 - v210practicaltest.py (V210PRACT): the 36 required practicals (cgos/notes/*/RP*.md): all there, listed together, found by number and by what they are about, what was wrong
