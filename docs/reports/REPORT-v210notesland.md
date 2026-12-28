@@ -52,6 +52,11 @@ docs/PARTS-FORMAT.md. An installer has to add up what is ticked; copying every f
 - Kept in the repository as files: nothing to build, but 1.3 MB more in the history at each change, and links go stale when a form is renamed.
 - Made by the release script only: then the suites and the nightly builds never see what people get.
 
+## The suites
+
+`run.sh --touched` chose every suite, the 54 slow ones too, and all are at baseline. Four count more now and their baselines went up: `partstest` 535 and `partsgiactest` 391 (they check the
+notes' files as they do every part), `crithomefixtest` 238, `resetalltest` 235. The four builds have no errors.
+
 ## Not done
 
 - **Nothing was run on a real calculator by this job.** One line is added to DEVICE-TODO.md.

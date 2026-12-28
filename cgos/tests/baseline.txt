@@ -211,8 +211,8 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 511 511
-partsgiactest 367 367
+partstest 535 535
+partsgiactest 391 391
 noparttest 188 188
 v200cstest 1933 1933
 latecalltest 38 38
@@ -259,7 +259,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 236 236
+crithomefixtest 238 238
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -318,4 +318,4 @@ v210findgcsetest 1283 1283
 v210ghfasttest 44 44
 nightlytest 206 206
 v210codespacetest 42 42
-resetalltest 233 233
+resetalltest 235 235
