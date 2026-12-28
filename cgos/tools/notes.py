@@ -205,6 +205,47 @@ def strange(text):
     return [c for c, l in zip(cs, rows) if l.split('|')[0] in ('3f', 'd8', '') or c == 'ᶿ' or full_size(c, l.split('|')[0])]          # (d8: Casio's box for what it has no picture for)
 
 
+# Maths that is typed out where it should be drawn (docs/NOTES.md, "Maths is drawn"): only a WARNING, so rather one too few than one too many
+UNITS = set('m s kg g mg cm mm km nm dm ml l h hr min day year yr mol n j k a v w pa hz t rad c ev mev gev kj kw kwh kpa mpa mv ma mj ms ns ps px b kb mb gb bit bits byte bytes mph tesla ohm °c mm³ cfu'.split())
+PROSE = {'i/o', 'n/a', 'r/w', 'w/v', 'm/z'}
+RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ᵃᵇᶜᵈᵉᶠᵏᵐⁿᵖʳˢᵗˣʸᶻᶿ'
+
+
+def typed_maths(line, code=False):
+    """what is typed-out maths in a line of a note, as a few words, or None. code: a subject where = is also a program's"""
+    if line.startswith(('find:', '#', '@', '`')) or re.match(r'^\[[^\]]*\]\(.*\)\s*$', line):
+        return None
+    for part in line.split('|') if line.startswith('|') else [line]:
+        t = re.sub(r'\$\$?[^$]*\$\$?', ' ¤ ', part).replace('**', '')
+        m = re.search(r'[∫∑√∛∏]', t)
+        if m:
+            return 'a %s outside $' % m[0]
+        m = re.search(r'[½⅓⅔¼¾⅕⅙⅛](?=[A-Za-zα-ωΑ-Ω(])(?![A-Z][a-z]?[₀-₉])', t)       # (not ½O₂)
+        if m:
+            return t[m.start():].split()[0]
+        for m in re.finditer(r'([\w)\]°]*)([%s]+)' % RAISED, t):
+            base, up = m[1], m[2]
+            unit = re.sub(r'^[\d.]+', '', base).lower() in UNITS or base.endswith('10')
+            if (len(up) == 1 and up in '⁰¹²³⁴⁵⁶⁷⁸⁹') or up[-1] in '⁺⁻' or (up[0] == '⁻' and unit) or not base:
+                continue                    # (x², an ion, s⁻¹, 10⁻³)
+            return m[0]
+        for m in re.finditer(r"([\w'.²³⁴°]+|[)\]])\s?/\s?(-?[\w'²³⁴°]+|[(\[])", t):
+            a, b = m[1], m[2]
+            word = lambda x: re.fullmatch(r"[A-Za-z']{3,}\.?", x) or re.fullmatch(r'[A-Z]{2,}', x)
+            unit = lambda x: re.sub(r'[²³⁴]|^[\d.]+', '', x).lower() in UNITS or not re.sub(r'^[\d.]+', '', x)
+            if (word(a) and not b == '(') or word(b) or (a + '/' + b).lower() in PROSE or unit(b) and (unit(a) or ' /' in m[0] or a in ')]'):
+                continue                    # (and/or, m/s, 27/12, t / s)
+            if re.match(r"\s?/", t[m.end():]):
+                continue                    # (a/b/c: choices)
+            return m[0] + re.match(r'\S*', t[m.end():])[0]
+        # x = 3 and y = −2 are values, not maths to follow. What is left is: a = b = c, or two steps in one line
+        steps = lambda x: len(re.findall(r'(?<![<>=!:])=(?!=)', x))
+        left = steps(re.sub(r'[\w%₀-₉]+ ?= ?[−-]?[\d.]+(?! ?[(×÷+−/*√^\d²³-])|[A-Za-z%]{4,} = [A-Za-z%]{4,}', '', t))
+        if not code and (left > 1 or (left and steps(t) > 2)):
+            return 'more than one = in a line: a line a step'
+    return None
+
+
 def words(text):
     """the note's words alone, for its length"""
     t = re.sub(r'```.*?\n```', '', text, flags=re.S)
@@ -225,6 +266,9 @@ def check(path, args):
                 if c in re.sub(r'\$\$?[^$]*\$\$?', '', r):
                     n.bad(n.first + i, 'the calculator shows this letter without %s: write it as maths, $bar(x)$ $dot(x)$ $ddot(x)$' % name)
                     break
+            m = typed_maths(r, n.subject == 'computing')
+            if m:
+                n.warn.append('line %d: maths typed out: %s' % (n.first + i + 1, m))
             for m in re.finditer(r'^\[[^\]]*\]\((.*)\)\s*$', r):
                 w = link_wrong(n, m[1])
                 if w:
@@ -265,11 +309,13 @@ def pages(n, board, text, at, args, out):
         k = raw[:byte].count(b'\n')
         return at[k] + 1 if k < len(at) else 0
     r = sim(tmp, title, '-1')
-    high, view, step, blocks, heads = 0, 1, 1, [], []
+    high, view, blocks, heads, starts = 0, 1, [], [], []
     for l in r.stderr.decode('utf-8', 'replace').split('\n'):
         w = l.split()
         if l.startswith('NOTE '):
-            high, view, step = int(w[4]), int(w[6]), int(w[8])
+            high, view = int(w[4]), int(w[6])
+        elif l.startswith('PAGE '):
+            starts.append(int(w[1]))
         elif l.startswith('BLOCK '):
             blocks.append((int(w[1]), int(w[3]), int(w[5]), int(w[7])))
         elif l.startswith('HEAD '):
@@ -303,12 +349,7 @@ def pages(n, board, text, at, args, out):
         more['SIM_THEME'] = args.theme
     if args.cover:
         more['SIM_NOTECOVER'] = '1'
-    shots, y = [], 0
-    while True:                             # a screen at a time, one line of the last kept
-        shots.append(('%d' % y, 'screen %d' % (len(shots) + 1)))
-        if y + view >= high:
-            break
-        y = min(y + view - step, high - view)
+    shots = [('%d' % y, 'screen %d' % (i + 1)) for i, y in enumerate(starts)]          # as RIGHT turns the pages
     for row, yy, bh, s in blocks:
         for k in range(s):
             shots.append(('%d %d %d' % (yy, row, k), 'drawing at line %d, step %d' % (line_of_row(r, row, line_of), k + 1)))
