@@ -530,6 +530,7 @@ Inverse = (1/det)
 Italiano
 Its length = ⑥0
 Its maths: Computer Modern, (C) AMS, SIL OFL 1.1
+Its code: JetBrains Mono, (C) its authors, SIL OFL 1.1
 Its new duration: a number
 Its value: %s=0
 Iₙ = ∫⑥0 dx-∫⑥0sech² dx

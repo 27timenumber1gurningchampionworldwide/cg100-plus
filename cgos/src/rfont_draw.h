@@ -1,4 +1,4 @@
-/* V200FONT: a size of the reading letters: its text drawn or measured. In each of rfont_s.c, rfont_n.c and rfont_l.c, after its letters (made by
+/* V200FONT: a size of the reading letters: its text drawn or measured. In each of rfont_s.c, rfont_n.c, rfont_l.c and rfont_c.c, after its letters (made by
    tools/mkreadfont.py): each is a pack of its own in CGFONT.CGP (docs/ARCHITECTURE.md), so only the size in use takes memory. Asked for by
    readtext.c alone.
 
@@ -36,8 +36,13 @@ int RF_NAME(int x, int y, uint16_t color, char const *str, int bold, int draw)
         int const g = page < 5 ? rf_index[page][*s] : 0;
         s++;
         if(!g) {
+#ifdef RF_STEP                              /* (code: Casio's that are as wide as each other too) */
+            if(draw) m2_small_char(x - FR_X, y - RT_CODE_BASE - FR_Y, one[1] ? (uint16_t)((uint8_t)one[0] << 8 | (uint8_t)one[1]) : (uint8_t)one[0], color);
+            x += RF_STEP;
+#else
             if(draw) os_text_raw(x, y - RF_CASIO_BASE, OSF_MENU, color, one);
             x += os_text_raw_width(OSF_MENU, one);
+#endif
             continue;
         }
         rf_glyph_t const *q = &set[g - 1];

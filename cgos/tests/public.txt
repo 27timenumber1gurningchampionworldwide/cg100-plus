@@ -67,8 +67,8 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 38 0 4
-latetest 3801 0 526
+latecalltest 39 0 2
+latetest 3806 0 501
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -252,7 +252,7 @@ v200keyreptest 302 0 20
 v200kin173test 225 0 19
 v200kinbigtest 7248 0 4
 v200kinfixtest 132 0 5 image
-v200langtest 12 16 24 image
+v200langtest 12 16 17 image
 v200langtexttest 43 118 80 image
 v200notefindtest 48 0 5
 v200onbtest 400 0 26
@@ -309,6 +309,7 @@ v210practest 1923 0 52
 v210practicaltest 188 0 19
 v210showemu 0 1 0 image
 v210showtest 523 7 31 image
+v210signstest 172 0 4
 v210textest 121 0 12
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2

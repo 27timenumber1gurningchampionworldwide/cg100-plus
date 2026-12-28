@@ -230,9 +230,17 @@ ptrs = struct.unpack('>8I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', 
 ptrs = [p for p in ptrs if p]
 o = A.drv('load=' + state(), *['peek=%x:20' % p for p in ptrs])
 arenas = [struct.unpack('>5I', bytes.fromhex(x.replace(' ', ''))) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
-o = A.drv('load=' + state(), *['peek=%x:4' % a[4] for a in arenas])
-ld1 = [p for p, x in zip(ptrs, re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)) if bytes.fromhex(x.replace(' ', '')) == b'_ld1']
-check('the heap that parts use', len(ld1) == 1, ptrs)
+def const(a, n):
+    """n bytes at a in the build's own file. (V210SIGNS: not from the emulated calculator: a constant's page is only to be read there while the processor
+    has it in its table, a TLB miss gives zeros, and which page a name is in changes with every build)"""
+    b = open(ELF, 'rb').read()
+    at, size, rows = struct.unpack('>I', b[28:32])[0], *struct.unpack('>HH', b[42:46])
+    for i in range(rows):
+        kind, off, va, _, filled = struct.unpack('>5I', b[at + size * i:at + size * i + 20])
+        if kind == 1 and va <= a and a + n <= va + filled: return b[off + a - va:off + a - va + n]
+    return b''
+ld1 = [p for p, a in zip(ptrs, arenas) if const(a[4], 5) == b'_ld1\0']
+check('the heap that parts use', len(ld1) == 1, (ptrs, [const(a[4], 5) for a in arenas]))
 if ld1:
     was = arenas[ptrs.index(ld1[0])][0]
     none = struct.unpack('>I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', A.drv('load=' + state(), 'peek=%x:4' % sym('kmalloc_arena_osheap')), re.M).group(1).replace(' ', '')))[0]

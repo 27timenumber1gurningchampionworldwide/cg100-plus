@@ -19,6 +19,9 @@ Exceptions:
 - `cgos/src/readfont_small.h`, `readfont_normal.h` and `readfont_large.h` (Smooth Text, `CGFONT.CGP`) are made from Inter by `tools/mkreadfont.py`:
   three sizes, two weights, moved to whole pixels, with signs of our own added. Copyright 2020 The Inter Project Authors
   (https://github.com/rsms/inter), SIL Open Font License 1.1 (`docs/licences/Inter-OFL.txt`); the changed letters are under the same licence.
+- `cgos/src/readfont_code.h` (code in notes, `CGFONT.CGP`) is made from JetBrains Mono by the same tool: one size, one weight, moved to whole pixels.
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1
+  (`docs/licences/JetBrainsMono-OFL.txt`); the changed letters are under the same licence.
 - `cgos/src/texfont.h` and `texfont_15.h` to `texfont_28.h` (the maths of what is read, `CGFONT.CGP`) are made from the AMS's Computer Modern fonts (CMR, CMMI, CMBX,
   CMSY, CMEX, MSAM, MSBM) by `tools/mktexfont.py`: five sizes, moved to whole pixels, some signs drawn anew. Copyright (c) 1997, 2009 American Mathematical
   Society (http://www.ams.org), SIL Open Font License 1.1 (`docs/licences/AMSFonts-OFL.txt`); the changed letters are under the same licence and don't bear the fonts'

@@ -30,6 +30,12 @@ int rt_hold(int at);                    /* the place (a page's own number) at th
 void rt_label_page(void);               /* as rt_page, for these */
 int rt_label(int x, int y, uint16_t color, char const *s, bool bold);
 int rt_label_width(char const *s, bool bold);
+/* V210SIGNS: code in a note: letters all RT_CODE_W wide, one size whatever Text Size is, so a line holds as many as before; Casio's small maths letters
+   (as in the Python app) with Smooth Text off or without the file */
+#define RT_CODE_W 9
+#define RT_CODE_BASE 13                 /* the base line, from the top row */
+void rt_code_page(void);                /* as rt_page, for these */
+void rt_code(int x, int y, uint16_t color, char const *s);      /* s in Casio's codes; a space draws nothing */
 /* V210TEX: maths on such a page: which size m2_tex_size (math2d.h) is to have, -1: Casio's letters. After rt_page, and as it: opens the letters */
 int rt_maths(void);
 popitem_t rt_bold_item(void);           /* Bold Maths, for its TOOLS, if rt_maths() >= 0; chosen: rt_bold_turn(), then lay it out again as after another size */
