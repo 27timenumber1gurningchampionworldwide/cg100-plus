@@ -38,8 +38,8 @@ def builds():
             c = open(of).read().strip() if os.path.exists(of) else ''
             if tidy and (not c or git('diff', '--quiet', c, 'HEAD', '--', *GIAC) is None): bad.append((f, how, 'not of this code'))
             continue
-        m = re.search(rb'CGBUILD:([-A-Za-z0-9]+)', open(p, 'rb').read())
-        c = re.search(r'-([0-9a-f]{7,})-\d{4}-\d{4}$', m[1].decode()) if m else None
+        m = re.search(rb'CGBUILD:([-.A-Za-z0-9]+)', open(p, 'rb').read())
+        c = re.search(r'-g?([0-9a-f]{7,})-\d{4}-\d{4}$', m[1].decode()) if m else None
         if tidy and (not c or b'-dirty-' in m[1] or git('diff', '--quiet', c[1], 'HEAD', '--', *CODE) is None): bad.append((f, how, 'not of this code'))
     return bad
 
