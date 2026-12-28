@@ -32,6 +32,12 @@ enum { ND_BAR, ND_DOT, ND_DOTS, ND_LINE, ND_SUB, ND_LIM, ND_DET,       /* a line
                                                                            line; lim and a under it; a matrix between the bars of a determinant */
        ND_COL, ND_CASES,                                                /* V210TYPESET: a matrix between round brackets (a column vector), behind one brace */
        ND_INT, ND_SUM, ND_PROD, ND_ENDS };                              /* the sign alone, from b to c (NULL: none); a in square brackets, from b to c */
+extern int m2_tex_size;                 /* V210TEX: -1: off. Else maths is TeX's (tex.h), of this size: readtext.h's rt_maths() says which. A page that is read has it on while
+                                           it is laid out and drawn, nothing else ever: M2_TEX() */
+extern bool m2_tex_bold;                /* Bold Maths */
+/* until the block it is in ends, whichever way that is left */
+static inline void m2_tex_back(int *was) { m2_tex_size = *was; }
+#define M2_TEX(size) int m2_tex_was __attribute__((cleanup(m2_tex_back), unused)) = m2_tex_size; m2_tex_size = (size)
 bool m2_notes_face(bool on);            /* maths is drawn as in a note (letters set close, room round = and +), not as Casio does; what it was */
 int m2_sign_kind(uint16_t code);        /* 2: = and what stands like it, 1: + and the like, 0: neither */
 
@@ -49,6 +55,7 @@ typedef struct expr expr_t;
 
 typedef struct {
     uint8_t kind;
+    uint8_t up;             /* V210TEX: IT_CHAR of a note: it was in "quotes": a word, not letters for numbers */
     uint16_t code;          /* IT_CHAR: Casio code (one byte, or lead << 8 | second) */
     expr_t *a, *b, *c, *d;  /* slots, in typing order */
 } item_t;
@@ -59,6 +66,7 @@ struct expr {
     expr_t *parent;         /* NULL for a line */
     int parent_item;        /* index of the template in the parent */
     bool small;             /* drawn in the small font (exponents, indices) */
+    uint8_t less;           /* V210TEX: a page's formula: how many sizes smaller than the page's, so that it fits (tex.c) */
     uint8_t why;            /* a line of a Working: 1 + its reason's place in cas_why.c's table, 0: not looked up */
 };
 

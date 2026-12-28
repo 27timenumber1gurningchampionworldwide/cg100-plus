@@ -177,9 +177,10 @@ Copy those files to the top folder of the calculator in USB Flash mode. Add-ins 
 - [MicroPython](https://micropython.org) by Damien P. George and others.
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson, for Smooth Text; [Michroma](https://github.com/googlefonts/Michroma-font) and
   [Orbitron](https://github.com/theleagueof/orbitron), for the name on the power-off picture.
+- Computer Modern by Donald Knuth, in the [AMS's version](https://ctan.org/pkg/amsfonts), for the maths in notes.
 
 ## Licence
 
-CG100+ (`cgos/`) is GPL-3.0-or-later. The add-in base (`lib/`) and the rest are LGPL-3.0-or-later. MicroPython is MIT, Inter, Michroma and Orbitron are OFL 1.1. Casio's screen artwork isn't covered by these, and its OS and fonts aren't included. The details are in [NOTICE.md](NOTICE.md).
+CG100+ (`cgos/`) is GPL-3.0-or-later. The add-in base (`lib/`) and the rest are LGPL-3.0-or-later. MicroPython is MIT, Inter, Michroma, Orbitron and Computer Modern are OFL 1.1. Casio's screen artwork isn't covered by these, and its OS and fonts aren't included. The details are in [NOTICE.md](NOTICE.md).
 
 Not affiliated with or endorsed by Casio.
