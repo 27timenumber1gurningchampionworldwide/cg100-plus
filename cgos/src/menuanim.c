@@ -19,6 +19,7 @@
    the next repeat is due (hold_*): a row takes as long as from one repeat to the next. It slows down when the key is let go,
    and on its way to the last row. No time for two steps: the row jumps, as without animations. */
 #include "os.h"
+#include "topbar.h"
 #include "settings.h"
 #include "theme.h"
 #include "menuanim.h"
@@ -1327,6 +1328,7 @@ static bool new_title(uint16_t const *f)
     int n = 0, t = 0;
     for(int y = PY0; y <= PY1; y++) n += d1[y] >= 0;
     if(2 * n < PY1 - PY0) return false;
+    if(BAR_ON(bar_live)) return bar_retitled();
     for(int y = FR_Y; y < PY0; y++) t += d1[y] >= 0 && memcmp(was + W * y + PX0 + 40, anim_row(f, y) + PX0 + 40, 270 * 2);
     return t >= 6;
 }

@@ -10,6 +10,7 @@
    - Saved with TOOLS > Save, or when it is left (asked). On a pause and at power-off what is not saved goes to
      CG100P.DFT, not to the file; Memory asks about it the next time (ted_restore). */
 #include "os.h"
+#include "topbar.h"
 #include "osfont.h"
 #include "slide.h"
 #include "math2d.h"
@@ -295,7 +296,8 @@ static void draw_with(bool cursor)
         row_fit_raw(FR_X + 43, FR_Y + 3, OSF_MENU, OS_WHITE, t, mx - 50, ROW_TITLE);
     }
     int m0 = !marking ? -1 : mark < cur ? mark : cur, m1 = !marking ? -1 : mark < cur ? cur : mark;
-    for(int i = top; i < top + ROWS && i < nrow; i++) {
+    int const up = bar_open(TOP, (uint32_t)top, BAR_PAGE) ? top < 2 ? top : 2 : 0;        /* V220TOPBAR */
+    for(int i = top - up; i < top + ROWS && i < nrow; i++) {
         int y = TOP + PITCH * (i - top), x = LEFT, e = i + 1 < nrow ? row[i + 1] : tn;
         char run[96];                   /* (drawn a stretch at a time) */
         int k = 0, x0 = x;
@@ -320,6 +322,7 @@ static void draw_with(bool cursor)
             p += n;
         }
     }
+    bar_close();
     if(!tn) os_text(FR_X + LEFT + 6, FR_Y + TOP, OSF_MENU, GREY, "Empty: type here");
     if(nrow > ROWS) {
         int h = FR_H - TOP - 2, a = TOP + (int)((long)h * top / nrow), b = TOP + (int)((long)h * (top + ROWS) / nrow) - 1, x = FR_X + LIST_SB_X;

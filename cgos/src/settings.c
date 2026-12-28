@@ -146,6 +146,8 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_NOTESHOME]  = { "Notes on HOME", NULL, T_TOG },              /* V210NOTES */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
+    [SI_TOPBAR]     = { "Top Bar", "Solid (Casio)\nLight Tint\nDark Tint", T_LIST },     /* V220TOPBAR */
+    [SI_BARHIDE]    = { "Hide on Scroll", NULL, T_TOG },
 };
 
 /* Each app's list, Casio's order (OS 02.20 frames) */
@@ -253,7 +255,9 @@ static void push(void)
    Version 0 ("CG12", 12 bytes) is still read. A damaged file is ignored. */
 #define CFG_VALUES 80
 #define CFG_MORE   28       /* V200STOP, V200CARET: the values past the 80th, in a block of their own after the rest */
-_Static_assert(SI_COUNT < CFG_VALUES + CFG_MORE, "CG100P.CFG is full");
+#define CFG_THIRD  (CFG_VALUES + CFG_MORE - 1)
+#define CFG_LAST   16       /* V220TOPBAR: and past the 107th: that block was full */
+_Static_assert(SI_COUNT < CFG_THIRD + CFG_LAST, "CG100P.CFG is full");
 typedef struct { uint32_t magic; uint8_t angle, bigint, format_menu, complex, full, reasons, backlight, exactlog; } cfg0_t;
 typedef struct {
     uint32_t magic;
@@ -265,7 +269,7 @@ typedef struct {
 /* The first part is the whole file of an older CG100+, which reads that much and no more: its count is never over 80, so all
    of its settings stay when somebody goes back a version (a larger count was taken for a damaged file). n: how many values the
    second part has. A file with only the first part, or a damaged second one: these start as they come */
-typedef struct { cfg_t c; uint8_t v[CFG_MORE - 1], n; uint32_t sum; } cfg2_t;
+typedef struct { cfg_t c; uint8_t v[CFG_MORE - 1], n; uint32_t sum; uint8_t w[CFG_LAST - 1], wn; uint32_t wsum; } cfg2_t;
 #define CFG0_MAGIC 0x43473132u      /* "CG12" */
 #define CFG_MAGIC  0x43473133u      /* "CG13" */
 #define CFG_VERSION 1
@@ -282,6 +286,14 @@ static uint32_t checksum2(cfg2_t const *f)
 {
     uint32_t s = 0x5a;
     for(int i = 0; i < CFG_MORE; i++) s = s * 31 + (i < CFG_MORE - 1 ? f->v[i] : f->n);
+    return s;
+}
+
+/* the third part, the same way: a version from before it reads the first two and no more */
+static uint32_t checksum3(cfg2_t const *f)
+{
+    uint32_t s = 0x5b;
+    for(int i = 0; i < CFG_LAST; i++) s = s * 31 + (i < CFG_LAST - 1 ? f->w[i] : f->wn);
     return s;
 }
 
@@ -337,10 +349,12 @@ static void cfg_write(void)
     c.backlight = (uint8_t)os_backlight;
     c.gridspace = set_gridspace;
     memcpy(c.v, set_v, c.count);
-    for(int i = CFG_VALUES; i < SI_COUNT; i++) f.v[f.n++] = set_v[i];
+    for(int i = CFG_VALUES; i < SI_COUNT && i < CFG_THIRD; i++) f.v[f.n++] = set_v[i];
+    for(int i = CFG_THIRD; i < SI_COUNT; i++) f.w[f.wn++] = set_v[i];
     c.sum = checksum(&c);
     f.c = c;
     f.sum = checksum2(&f);
+    f.wsum = checksum3(&f);
     uint8_t *p = malloc(SAVE_CAP(sizeof f));
     if(!p) return;
     memcpy(p, &f, sizeof f);
@@ -442,7 +456,8 @@ bool settings_fresh;
 static int cfg_read(char const *name, cfg2_t *f)
 {
     int got = file_read(name, f, sizeof *f);
-    if(got != (int)sizeof *f || f->sum != checksum2(f) || f->n > CFG_MORE - 1) f->n = 0;
+    if(got != (int)sizeof *f || f->wsum != checksum3(f) || f->wn > CFG_LAST - 1) f->wn = 0;
+    if(got < (int)offsetof(cfg2_t, w) || f->sum != checksum2(f) || f->n > CFG_MORE - 1) f->n = f->wn = 0;
     else if(f->c.count > CFG_VALUES) f->n = f->c.count - CFG_VALUES;        /* (as V200STOP wrote it: one count for both parts) */
     return got >= (int)sizeof f->c ? (int)sizeof f->c : got;
 }
@@ -507,6 +522,8 @@ void calc_load_settings(void)
     memcpy(set_v, c->v, n);
     for(int i = CFG_VALUES; i < SI_COUNT && i - CFG_VALUES < u.f.n; i++)
         if(u.f.v[i - CFG_VALUES] < count_opts(i)) set_v[i] = u.f.v[i - CFG_VALUES];
+    for(int i = CFG_THIRD; i < SI_COUNT && i - CFG_THIRD < u.f.wn; i++)
+        if(u.f.w[i - CFG_THIRD] < count_opts(i)) set_v[i] = u.f.w[i - CFG_THIRD];
     if(c->count < CFG_VALUES || CFG_VALUES + u.f.n <= SI_SELANIM) set_v[SI_SELANIM] = set_v[SI_MENUANIM] != 0;     /* V200HOMETILE: from before the two were apart */
     /* V200SUBJ: from before the list. A board of a later version: AQA, the other settings stay */
     if(c->count < CFG_VALUES || CFG_VALUES + u.f.n <= SI_SUBJ || !set_v[SI_SUBJ]) subject_carry(c->count > SI_BOARD ? set_v[SI_BOARD] : -1);
@@ -882,6 +899,8 @@ static srow_t const sys_rows[] = {
     { "Blink", "Cursor Settings", "cursor caret blinking fade pulse solid typing", W_CG, SP_DISPLAY, SI_CARETBLINK },
     { "Shape", "Cursor Settings", "cursor caret block outline underline thin bar typing", W_CG, SP_DISPLAY, SI_CARETSHAPE },
     { "Behind Menus", "Display Settings", "dim dimmed darken dark darker shadow background grid dots menu popup", W_CG, SP_DISPLAY, SI_BEHIND },    /* V200DIM */
+    { "Top Bar", "Display Settings", "status bar see through transparent translucent tint glass solid top", W_CG, SP_DISPLAY, SI_TOPBAR },    /* V220TOPBAR */
+    { "Hide on Scroll", "Display Settings", "status bar top bar autohide auto hide scrolling full", W_CG, SP_DISPLAY, SI_BARHIDE },
     { "Exam Board", "System > CG100+", "exam board aqa edexcel pearson specification gcse 8300 1ma1", W_CG, SP_CG, SI_SUBJ },   /* V110EDEXCEL; V200UX: My Subjects at once, where each subject has its own */
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */

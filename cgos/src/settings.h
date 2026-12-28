@@ -170,6 +170,9 @@ enum {
     /* V210NOTES: System > CG100+ > Notes on HOME (1 On, the default; 0 Off): the last icon on HOME (home.c). It and its row are only there with
        notes on the calculator. + on only. Appended: a file without it starts as a new one */
     SI_NOTESHOME,
+    /* V220TOPBAR: System > Display Settings > Top Bar (topbar.h TB_*: 0 Solid, the default, Casio's; 1 Light Tint; 2 Dark Tint) and Hide on
+       Scroll (0 Off, the default; 1 On). + on only. Appended: older files load as Solid and Off */
+    SI_TOPBAR, SI_BARHIDE,
     SI_COUNT
 };
 

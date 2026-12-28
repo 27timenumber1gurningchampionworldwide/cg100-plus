@@ -151,7 +151,7 @@ static uint32_t const over_cursor[22] = {0x78000000,0x78000000,0x78000000,0x7800
     0x78300000,0x78380000,0x783c0000,0x783e0000,0x7fff0000,0x7fff8000,0x7fff8000,0x7fff0000,
     0x783e0000,0x783c0000,0x78380000,0x78300000,0x78200000,0x78000000,0x78000000,0x78000000,0x78000000};
 
-void m2_clip(int y0, int y1) { clip0 = y0; clip1 = y1; }
+void m2_clip(int y0, int y1) { clip0 = bar_open_to && y0 <= 27 && y0 >= 0 ? 0 : y0; clip1 = y1; }    /* (V220TOPBAR) */
 void m2_clip_x(int x0, int x1) { clipx0 = x0; clipx1 = x1; }
 void m2_clip_get(int *y0, int *y1, int *x0, int *x1) { *y0 = clip0; *y1 = clip1; *x0 = clipx0; *x1 = clipx1; }
 

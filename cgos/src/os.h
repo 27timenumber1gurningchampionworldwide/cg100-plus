@@ -50,6 +50,9 @@ static inline int at_mid_y(int y)  { return y + FR_DB / 2; }
 #define TABS_END at_bottom(191)         /* ... and above a tab bar: TO_TABS (less code at each call) */
 enum { TO_PAGE = -1, TO_TABS = -2 };
 bool page_row(int y, int h, int y0, int y1);
+/* V220TOPBAR (topbar.h): a page is drawing what lies under the see-through bar too: its first row; 0: no. (weak: one, whichever files a test has) */
+__attribute__((weak)) int bar_open_to;
+#define PAGE_TOP (bar_open_to ? 0 : 23)     /* the first row a page may draw on */
 void page_row_end(void);
 
 /* V200READING: a page that is read (readpage.c): its title is its first line and goes with the text, so what is read has the whole
@@ -66,6 +69,10 @@ int read_fits(read_page_t const *r, int p);             /* the line after the la
 int read_last(read_page_t const *r);                    /* the last place: the end of the text is on show */
 int read_key(read_page_t const *r, int k, int p);       /* UP DOWN a line, PGUP PGDOWN what is on show less a line; other keys: p in its limits */
 void read_bar(read_page_t const *r, int p);             /* the scroll bar, when there is more than the page holds */
+/* V220TOPBAR: where the lines are drawn from: read_line's and *y read_y's, or with a see-through top bar the lines further up that lie under it,
+   too. *title: the title's row, -99: it isn't on the screen. After the lines, read_bar() */
+int read_from(read_page_t const *r, int p, int *y, int *title);
+void read_title(int y, char const *s);                  /* ... the title there, as eq_title has it (nothing at -99) */
 
 /* V101FIX: ONE WIDTH FOR EVERY LIST (Sayer, 18 Dec: his rule wins over Casio's, so it
    holds with SIM_VANILLA too). With no scrollbar a list's lit bar and its rows run the

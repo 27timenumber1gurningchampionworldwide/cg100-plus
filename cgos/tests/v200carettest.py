@@ -239,7 +239,7 @@ def csum(b):
 def cfg(st):
     """the saved settings by name, the file"""
     d = open(st + '/CG100P.CFG', 'rb').read()
-    v = d[12:12 + d[5]] + (d[96:96 + d[123]] if len(d) == 128 else b'')
+    v = d[12:12 + d[5]] + (d[96:96 + d[123]] if len(d) >= 128 else b'') + (d[128:128 + d[143]] if len(d) >= 148 else b'')
     return dict(zip(SI, v)), d
 def put(st, d): open(st + '/CG100P.CFG', 'wb').write(d)
 def new():
@@ -260,7 +260,7 @@ if want('pages'):
     check('... Shape\'s', [x for x in t if x in SHAPES][-5:] == SHAPES, t)
     st = new()
     v0, d0 = cfg(st)
-    check('the file: 80 values where they were, the rest after them (12 are kept for My Subjects, then Key Repeat, Selector Animation, whether they were asked for, Menu Numbers, Smooth Text, Text Size, CG100+ Help, CAS, Notes on HOME)', len(d0) == 128 and d0[5] == 80 and d0[123] == SI.index('SI_SUBJ') + 21 - 80 and csum(d0[:92]) == d0[92:96], (len(d0), d0[5], d0[123:124]))
+    check('the file: 80 values where they were, the rest after them (12 are kept for My Subjects, then Key Repeat, Selector Animation, whether they were asked for, Menu Numbers, Smooth Text, Text Size, CG100+ Help, CAS, Notes on HOME; then a third part, V220TOPBAR)', len(d0) == 148 and d0[5] == 80 and d0[123] == SI.index('SI_SUBJ') + 21 - 80 and csum(d0[:92]) == d0[92:96], (len(d0), d0[5], d0[123:124]))
     for what, keys, si, val in (('Smooth Cursor: Fast', 'OK DOWN OK', 'SI_CARET', 3), ('Smooth Cursor: Off', 'OK UP UP OK', 'SI_CARET', 0), ('Blink: Solid', 'DOWN OK DOWN DOWN OK', 'SI_CARETBLINK', 3),
                                 ('Shape: Underline', 'DOWN DOWN OK UP OK', 'SI_CARETSHAPE', 4)):
         s2 = tempfile.mkdtemp()
@@ -306,7 +306,7 @@ if want('file'):
         # a change, so that all of it is written again: what is there then is what was read
         run(CURSOR + 'DOWN DOWN OK DOWN OK HOME IDLE', store=s2, **env)
         v, d = cfg(s2)
-        return r, (v, d) if v['SI_CARETSHAPE'] == 1 and len(d) == 128 else ({k: None for k in SI}, d)
+        return r, (v, d) if v['SI_CARETSHAPE'] == 1 and len(d) == 148 else ({k: None for k in SI}, d)
     first = bytearray(d0[:92]); first[12 + SI.index('SI_THEME')] = 19
     first = bytes(first) + csum(first)
     r, (v, d) = start(first)

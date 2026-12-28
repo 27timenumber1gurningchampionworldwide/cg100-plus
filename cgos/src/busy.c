@@ -9,6 +9,7 @@
    for it, and nothing waits for it. */
 #include "os.h"
 #include "theme.h"
+#include "topbar.h"
 #include "menuanim.h"
 #include <string.h>
 #include "cg.h"
@@ -83,6 +84,7 @@ static void work_icon(void)
     for(int j = 0; j < 22; j++) memcpy(keep[j], gint_vram + DWIDTH * (y + j) + x, sizeof keep[j]);
     busy_draw(work_phase++);
     work_shown = theme_busy = true;
+    BAR_DO(bar_work)();                    /* V220TOPBAR: it is never away while a sum runs */
     cg_update_rect(x, y, x + 29, y + 21);
     for(int j = 0; j < 22; j++) memcpy(gint_vram + DWIDTH * (y + j) + x, keep[j], sizeof keep[j]);
 }
@@ -107,7 +109,7 @@ static struct {
 bool volatile work_no_bar __attribute__((used));               /* (v200eqfastemutest.py: the time a graph takes without it) */
 static uint16_t bar_clean[BAR_ROWS][DWIDTH];    /* the panel's rows without it */
 
-static void bar_off(void);
+static void meter_off(void);
 void work_meter(int left)
 {
 #ifndef M2_HOST
@@ -115,7 +117,7 @@ void work_meter(int left)
 #endif
     if(meter.on) { meter.depth = work_on; return; }
     if(work_on != 1 || !os_extras || work_no_bar || work_leaving || key_held_ms() > 0) return;        /* (a held key: the next picture comes) */
-    if(meter.up) bar_off();
+    if(meter.up) meter_off();
     meter.on = true;
     meter.depth = 1;
     meter.left = left;
@@ -176,7 +178,7 @@ static void bar_send(int x0, int x1)
 #ifdef M2_HOST
 int work_bar_at(void) { return meter.up ? meter.pos * 1000 / METER_ONE : -1; }      /* (sim.c's SIM_BARLOG) */
 #endif
-static void bar_off(void)
+static void meter_off(void)
 {
     bool up = meter.up;
     meter.up = meter.due = false;
@@ -220,7 +222,7 @@ static void meter_end(int how)
     bool up = meter.up;
     meter.on = false;
     if(!up) return;
-    if(how) { bar_off(); return; }
+    if(how) { meter_off(); return; }
     meter.pos = METER_ONE;
     meter.alpha = 32;
     meter.due = true;
@@ -236,7 +238,7 @@ static void bar_fade(void)
         bar_all();
         cg_sleep_ms(METER_STEP_MS);
     }
-    bar_off();
+    meter_off();
 }
 /* V103PERF: a key is waited for: no picture came after the work (Trace's key points, and none at the cursor), the full bar stayed */
 void work_bar_rest(void) { if(meter.due && !work_on) bar_fade(); }
@@ -278,7 +280,7 @@ static void work_turn(void)
     if(st_on || show_on) return;        /* V200SELFTEST: it comes by the clock */
 #endif
     uint32_t now = cg_ms();
-    if(meter.due && (int)(now - meter.step) > METER_FIRST_MS) bar_off();        /* (no frame yet, but more work after it) */
+    if(meter.due && (int)(now - meter.step) > METER_FIRST_MS) meter_off();        /* (no frame yet, but more work after it) */
     if(work_waited) {
         work_waited = work_shown = theme_busy = false;
         work_next = now + WORK_SHOW_MS;

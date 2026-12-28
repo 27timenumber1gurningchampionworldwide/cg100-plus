@@ -102,6 +102,9 @@ static inline uint16_t theme_mix32(uint16_t a, uint16_t b, int k)
 void theme_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y);
 /* Once per frame, before theme_row: tags the lit rows, finds the status bar and a tab bar */
 void theme_frame(void);
+/* V220TOPBAR: the same with no theme too: the row as the panel has it (the see-through bar); a page's row, wherever it is shown */
+void theme_shown(uint16_t *dst, uint16_t const *src, int x0, int n, int y);
+void theme_page_row(uint16_t *dst, uint16_t const *src, int a, int b, bool lit);
 /* ... and whether VRAM row y was found to be a bar's (tests) */
 bool theme_bar_row(int y);
 /* THEME2: ... and whether (x, y) is on the active tab (tests) */

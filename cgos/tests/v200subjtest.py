@@ -61,7 +61,7 @@ pool = ThreadPoolExecutor(8)
 with tempfile.TemporaryDirectory() as st:
     run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK', SIM_STORE=st, SIM_SUBJ='maths')         # (something is written)
     now = open(st + '/CG100P.CFG', 'rb').read()
-check('the file has its second part', len(now) == 128 and now[123] > SUBJ - 80, (len(now), now[96:].hex()))
+check('the file has its second part', len(now) == 148 and now[123] > SUBJ - 80, (len(now), now[96:].hex()))
 def cfg(board, count=80, more=None, subj=None):
     """a CG100P.CFG: count values, a second part with more of them (None: none), the list's own (None: as an older CG100+: not there)"""
     v = bytearray(now[:92])

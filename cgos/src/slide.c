@@ -10,6 +10,7 @@
    (or the power saver) it goes in jumps, a second each. */
 #include "os.h"
 #include "theme.h"
+#include "topbar.h"
 #include "math2d.h"
 #include "menuanim.h"
 #include "caret.h"
@@ -143,8 +144,7 @@ static void show(line_t *l, int off)
     for(int r = 0; r < l->h; r++) {
         int const y = l->y + r;
         uint16_t const *s = off < 0 ? gint_vram + DWIDTH * y + l->x : l->pic + l->all * r + off;
-        if(theme_cur) theme_row(px, s, l->x, l->w, y);
-        else memcpy(px, s, (size_t)l->w * 2);
+        theme_shown(px, s, l->x, l->w, y);
         anim_put(px, l->w);
         anim_keep_box(l->x, y, l->x + l->w - 1, y, px, 0);
     }

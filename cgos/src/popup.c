@@ -23,6 +23,7 @@
 #include "err_assets.h"
 #include "settings.h"
 #include "theme.h"
+#include "topbar.h"
 #include "elog.h"
 #include "menuanim.h"
 #include "slide.h"
@@ -51,6 +52,7 @@ __attribute__((noinline)) void os_clear(void)
     theme_black_drop();         /* V103THEME: ... and a black page */
     anim_clear();               /* V110MYTHEME */
     SLIDE(slide_clear)();       /* V210GLIDE */
+    BAR_DO(bar_clear)();           /* V220TOPBAR */
     dclear(OS_WHITE);
     if(FR_Y > 0) {
         drect(0, 0, DWIDTH - 1, FR_Y - 1, OS_BLACK);
@@ -98,6 +100,7 @@ extern bopti_image_t img_calc_status_deg, img_calc_status_gra, img_status_list, 
 void os_status(bopti_image_t const *img)
 {
     anim_status();              /* V200ANIMALL */
+    BAR_DO(bar_status)();
     os_strip(0, img, OS_W);
     if(ev_angle != 0 /* ANGLE_RAD */ && (img == &img_status_list || img == &img_stat_status || img == &img_eq_status_abi
                          || img == &img_dist_status))
@@ -145,6 +148,7 @@ void popup_dim(void)
     m2_blink_drop();            /* INP2: nothing blinks behind a popup */
     anim_popup();               /* V110MYTHEME */
     SLIDE(slide_clear)();
+    BAR_DO(bar_popup)();
     if(theme_cur) { theme_popup_dim(); return; }    /* (what is lit behind it stays lit, dimmed: V110POLISH) */
     if(theme_behind_style() != BM_CASIO) { theme_dim_plain(); return; }     /* V200DIM: Behind Menus */
     /* Content rows only: the status bar stays as it is. One checkerboard
