@@ -109,6 +109,16 @@ check('3. steps: three = signs in one column', len(xs) == 3 and len(set(xs)) == 
 _, shot_at, _ = page(STEPS.replace('1. Words', '## Words'))
 xs = [x for _, x in equals(shot_at(0))]
 check('3. steps: a heading ends the column', len(xs) == 3 and xs[0] == xs[1] != xs[2], xs)
+#    V210TMATHS: a formula between ** looks as it does without them, and "Cover the Answers" covers it: grey, with nothing of the formula left
+STARS = 'So **$x=1/2$**, then\n**$$=x^2+1/y$$**\nand\n**$$a=b/c$$** learn\n$$z=3$$\n'
+_, with_stars, _ = page(STARS)
+_, plain, _ = page(STARS.replace('*', ''))
+check('3. a formula between ** looks the same', with_stars(0).tobytes() == plain(0).tobytes())
+hid = with_stars(0, SIM_NOTECOVER='1')
+ink = lambda im, y0, y1: sum(im.getpixel((x, y)) < 60 for x in range(30, 330) for y in range(y0, y1))
+grey_at = lambda im: [y for y in range(24, 220) if sum(110 < im.getpixel((x, y)) < 215 for x in range(30, 330)) > 40]
+rows = grey_at(hid)
+check('3. and is covered', plain(0, SIM_NOTECOVER='1').tobytes() == plain(0).tobytes() and len([y for y in rows if y - 1 not in rows]) == 3 and 0 < ink(hid, 24, 220) < ink(plain(0), 24, 220) / 2, (rows, ink(hid, 24, 220), ink(plain(0), 24, 220)))
 LONG = '$$∫e^x*sin(x)*dx=e^x*sin(x)-∫e^x*cos(x)*dx=e^x*sin(x)-e^x*cos(x)-∫e^x*sin(x)*dx$$'
 check('3. a step too wide goes on in the next row', not wrong(LONG), wrong(LONG))
 check('3. one that has no = or + is reported', 'wider than the page' in wrong('$$' + 'abcdefgh' * 8 + '$$'))
@@ -136,10 +146,16 @@ cols = [x for x in range(4, 200) if any(im.getpixel((x, y)) < 128 for y in range
 gap = max(range(1, len(cols)), key=lambda i: cols[i] - cols[i - 1])
 check('3. on the words\' base line, a word\'s space before it', feet(4, cols[gap - 1] + 1) == feet(cols[gap], cols[-1] + 1) and 4 <= cols[gap] - cols[gap - 1] <= 9, (cols[gap - 1], cols[gap]))
 #    typed-out maths: a WARNING with the line's number
-for l in ('∫ 2u/(1 + u) du', 'so √x is', 'v = ½e²ˣ', '½mv²', 'F/m is a', 'dy/dx = 0', '(x + 1)/(x − 2)', '= 2x = 4y = 1', 'eˣ', 'x⁻¹', '| a | T/(4l²) |', '3. 2x = 4, so x = y = 2'):
+for l in ('∫ 2u/(1 + u) du', 'so √x is', 'v = ½e²ˣ', '½mv²', 'F/m is a', 'dy/dx = 0', '(x + 1)/(x − 2)', '= 2x = 4y = 1', 'eˣ', 'x⁻¹', '| a | T/(4l²) |', '3. 2x = 4, so x = y = 2', 'y = 3 − 5 = −2, not y = 3'):
     check('3. typed out: ' + l, notes.typed_maths(l), l)
-for l in ('x = 3 and y = −2', 'm = 1 or m = −2', '12 m/s and 5 km/h', 'and/or', '27/12/2026', 't / s', 'g/cm³', 'H₂SO₄, SO₄²⁻, Na⁺', '3.0 m s⁻¹', '10⁻³', 'x² + 3x − 4', '$a/b$ and $√x$', 'the m/z value', '2C + ½O₂', 'I/O', '[SHM](form:SHM)', 'find: dy/dx = √x'):
+for l in ('x = 3 and y = −2', 'm = 1 or m = −2', '12 m/s and 5 km/h', 'and/or', '27/12/2026', 't / s', 'g/cm³', 'H₂SO₄, SO₄²⁻, Na⁺', '3.0 m s⁻¹', '10⁻³', 'x² + 3x − 4', '$a/b$ and $√x$', 'the m/z value', '2C + ½O₂', 'I/O', '[SHM](form:SHM)', 'find: dy/dx = √x',
+          'x = a, no gradient, and y = b', 's(0) = 0, s(1) = 4, s(3) = 0', 'y = f(x) and y = g(x) cross once'):
     check('3. not typed out: ' + l, not notes.typed_maths(l), notes.typed_maths(l))
+#    a formula that can be read, but as another one: what follows a fraction goes under its line, |a/b| comes apart, 5*6 has no sign
+for l in ('$a/b "and" r$', '$1/(a+b)^2 "for" x$', '$2/3x$', '$1/2(x+1)$', '$$|a/b|<1$$', '$1/2*6*5$', '| $2/3x$ | b |'):
+    check('3. drawn as another: ' + l, notes.drawn_oddly(l), l)
+for l in ('$a/b*"and"*r$', '$2/3*x$', '$1/2*(x+1)$', '$1/(2x)$', '$dy/dx$', '$abs(a/b)<1$', '$|x|<4/3$', '$|2x-3|=x$', '$ln|x|/2$', '$1/2×6×5$', '$P(A|B)=(P(A∩B))/(P(B))$', 'a/2b and 5*6', '| $ln\\|x\\|$ | $1/x$ |'):
+    check('3. not drawn as another: ' + l, not notes.drawn_oddly(l), notes.drawn_oddly(l))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
 os.mkdir(p)
 open(p + '/t.md', 'w', encoding='utf-8').write(HEAD + 'All well.\nThen dy/dx is it.\n')
@@ -278,9 +294,12 @@ check('5. only subjects taken', not r[5].rows and r[6].names == ['3.2.1.1 Atoms 
 SHM = '3.6.1.3 Simple Harmonic Motion'
 Q = [('simple harmonic', SHM), ('oscillations', SHM), ('oscilation', SHM), ('explain how long one swing takes', SHM), ('restoring force', SHM), ('nuclei', '3.2.1.1 Atoms Inside'), ('neutron', '3.2.1.1 Atoms Inside'),
      ('why does glass shatter', '3.6.1.4 Forced Vibrations'), ('resonance', '3.6.1.4 Forced Vibrations'), ('ascending powers', 'D1 Binomial Expansion'),
-     ('p value', 'O1 Hypothesis Tests'), ('ln', 'O1 Hypothesis Tests'), ('fully justify', 'D9 Values and Justifying'), ('what is the p value of each', 'O1 Hypothesis Tests')]
+     ('p value', 'O1 Hypothesis Tests'), ('is resonance', '3.6.1.4 Forced Vibrations'), ('ln', 'O1 Hypothesis Tests'), ('fully justify', 'D9 Values and Justifying'), ('what is the p value of each', 'O1 Hypothesis Tests')]
 for (q, want), r in zip(Q, many([('os', 'CATALOG ' + T(q)) for q, _ in Q])):
     check('6. ' + q, r.names[:1] == [want], r.rows)
+src_c = open(os.path.join(HERE, '..', 'src', 'notes.c'), encoding='utf-8').read().split('bool notes_asks', 1)[1].split('char t[36]', 1)[0]
+asks = set(' '.join(re.findall('"([^"]*)"', src_c)).split())
+check('6. a word that no index has is none that the search needs', not notes.STOP - asks, notes.STOP - asks)
 r = many([(P, 'OK CATALOG'), (P, 'OK CATALOG ALPHA 3 DOT 6'), (P, 'OK CATALOG ' + T('zzzz')), (P, 'CATALOG ' + T('pendulum')), (P, 'OK CATALOG ' + T('swing') + ' OK'), (P, 'OK CATALOG ' + T('swing') + ' OK BACK'), (P, 'OK CATALOG ' + T('swing')), ('os', 'CATALOG ' + T('notes'))])
 r9 = Run('os', 'CATALOG ' + T('stack'), SIM_SUBJ='maths=aqa,computing')
 check('6. a definition has a colon in the search', ': the last one in' in r9.all and '::' not in r9.all, r9.all)
