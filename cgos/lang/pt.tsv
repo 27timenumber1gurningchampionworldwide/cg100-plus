@@ -5646,7 +5646,6 @@ Displacement	Elongação
 Displacement = area (below the axis: minus)	Deslocamento = área (abaixo do eixo: menos)
 Displacement s	Deslocamento s
 Displacement: end - start	Deslocamento: fim - início
-Dissolve	Dissolver
 Distance	Distância
 Distance %s to %s=	Distância de %s a %s=
 Distance 1	Distância 1
@@ -7891,7 +7890,6 @@ Given: ⑥0 is %s. To show: %s is %s	Dado: ⑥0 é %s. A mostrar: %s é %s
 Gives	Dá
 Glasses for an Eye	Óculos para um olho
 Glasses for an Eye (list)	Óculos
-Glitch	Interferência
 Go from A along n, at right angles to the plane	Vá de A segundo n, perpendicular ao plano
 Go on year by year	Continue ano a ano
 Go to End	Ir para o fim
@@ -10433,7 +10431,6 @@ Millikan's Oil Drop	Gota de óleo de Millikan
 Min	Mín
 Min -R when	Mín -R quando
 Min area	Área mín
-Minimal	Mínimo
 Minimax: least worst	Minimax: o menor dos piores
 Minimise	Minimizar
 Minimising P is maximising Q = -P	Minimizar P é maximizar Q = -P
@@ -13880,7 +13877,6 @@ Rigid or lamina	Rígido ou placa
 Rigid, lamina	Rígido, placa
 Rigid: it does not bend. Lamina: it is flat, with no thickness	Rígido: não dobra. Placa: é plana, sem espessura
 Ring on a string	Anel numa corda
-Rings	Anéis
 Rise of internal energy	Aumento de energia interna
 Rises by	Sobe
 Rises to h	Sobe até h
@@ -14384,7 +14380,6 @@ Shown	Demonstrado
 Shown (below)	Demonstrado (em baixo)
 Shown if %s0	Demonstrado se %s0
 Shown: stationary there	Mostrado: aí é estacionário
-Shutter	Obturador
 Shuttle sort	Orden. inserção (shuttle)
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: o número seguinte recua até ao seu lugar. No máximo n(n - 1)/2 = %d comparações
 Side	Lado

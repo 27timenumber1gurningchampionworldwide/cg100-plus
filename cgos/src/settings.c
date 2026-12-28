@@ -7,6 +7,7 @@
 #include "os.h"
 #include "eval.h"
 #include "settings.h"
+#include "offstyle.h"
 #include "parts.h"
 #include "board.h"
 #include "subject.h"
@@ -106,7 +107,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_BOOTSTART]  = { "Start in CG100+", NULL, T_TOG },
     [SI_POWERMODE]  = { "Power Mode", "Battery Saver\nNormal\nFast", T_LIST },
     [SI_LOWER]      = { "Lowercase Letters", NULL, T_TOG },
-    [SI_OFFANIM]    = { "Power-off Style", "Off\nCG100+\nCasio\nYour Screen\nTheme\nMinimal\nName\nYour Own", T_LIST },   /* V1IMP: was "Power-off Animation", which ran into its toggle; V1PWR: a choice of three */
+    [SI_OFFANIM]    = { "Power-off Style", "Off\nCG100+\nCasio\nYour Screen\n\n\nName\nYour Own", T_LIST },   /* V1IMP: was "Power-off Animation", which ran into its toggle; V1PWR: a choice of three */
     [SI_CSVSEP]     = { "Separator", "Comma\nSemi-Colon", T_LIST },
     [SI_CSVDEC]     = { "Decimal Separator", "Period\nComma", T_LIST },
     [SI_CSVSUB]     = { "Import Sub Name", NULL, T_TOG },
@@ -126,7 +127,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_MENUNUM]    = { "Menu Numbers", NULL, T_TOG },     /* V200MENUNUM */
     [SI_HELP]       = { "CG100+ Help", NULL, T_TOG },      /* V200ONB */
     [SI_ANIMSPEED]  = { "Animation Speed", "Fast\nNormal\nRelaxed", T_LIST },
-    [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade\nShutter\nDissolve\nGlitch\nRings", T_LIST },
+    [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade", T_LIST },
     [SI_STARTANIM]  = { "Start-up", "Your Screen\nCG100+\nFade\nCRT\nYour Own\nGreat Sage", T_LIST },
     [SI_CARET]      = { "Smooth Cursor", "Off\nSlow\nMedium\nFast", T_LIST },          /* V200CARET */
     [SI_CARETBLINK] = { "Blink", "Casio\nFade\nPulse\nSolid", T_LIST },
@@ -559,6 +560,11 @@ void calc_load_settings(void)
        || c->gridspace < 1 || c->gridspace > 100000)
         return;                     /* corrupt or foreign: factory settings */
     int n = c->count < CFG_VALUES ? c->count : CFG_VALUES;
+    /* V210OFF: effects and styles of 2.0 that are gone: CRT, and CG100+. (An effect past the last one would be a foreign file: all
+       the settings would go back to the factory's) */
+    _Static_assert(SI_OFFANIM < CFG_VALUES && SI_OFFFX < CFG_VALUES, "both in the first part");
+    if(n > SI_OFFFX && c->v[SI_OFFFX] >= FX_COUNT && c->v[SI_OFFFX] < 6) c->v[SI_OFFFX] = FX_CRT;
+    if(n > SI_OFFANIM && (c->v[SI_OFFANIM] == ST_GONE1 || c->v[SI_OFFANIM] == ST_GONE2)) c->v[SI_OFFANIM] = ST_CG;
     for(int i = 0; i < n; i++)
         if(c->v[i] >= count_opts(i) && !(i == SI_THEME && c->v[i] >= TH_CUSTOM && c->v[i] < TH_EDIT)) return;     /* (V110MYTHEME: a custom theme) */
     memcpy(set_v, c->v, n);
@@ -913,7 +919,7 @@ static srow_t const sys_rows[] = {
     /* CG100+'s own, on Casio's pages (sysapp.c) and in Calculate's Settings (l_calc) */
     { "Theme", "Display Settings", "themes colour colours color colors dark light look appearance oled black night amoled custom personalise", W_CG, SP_DISPLAY, SI_THEME },
     { "Full Screen", "Display Settings", "fullscreen border bigger frame", W_CG, SP_DISPLAY, CG_FULL },
-    { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot", W_CG, SP_DISPLAY, SI_OFFANIM },
+    { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot crt fade", W_CG, SP_DISPLAY, SI_OFFANIM },
     { "Power Mode", "Power Properties", "speed fast faster slow slower battery saver clock performance", W_CG, SP_POWER, 2 },
     { "Start in CG100+", "Power Properties", "startup autostart launch boot", W_CG, SP_POWER, 3 },
     { "Battery Warning", "Battery Settings", "low battery batteries flat replace alert power", W_CG, SP_BATTERY, 2 },   /* V1HOOKS */
@@ -934,7 +940,7 @@ static srow_t const sys_rows[] = {
     { "Opening Animations", "Display Settings", "menu animation animate slide transition transitions motion effect effects", W_CG, SP_DISPLAY, SI_MENUANIM },   /* V110MYTHEME */
     { "Selector Animation", "Display Settings", "menu animations glide gliding highlight", W_CG, SP_DISPLAY, SI_SELANIM },   /* V200HOMETILE */
     { "Animation Speed", "Display Settings", "animations transition", W_CG, SP_DISPLAY, SI_ANIMSPEED },    /* V200ANIM */
-    { "Start-up", "Display Settings", "startup animation animations transition effect effects boot last screen none off resume", W_CG, SP_DISPLAY, SI_STARTANIM },
+    { "Start-up", "Display Settings", "startup animation animations transition effect effects boot last screen none off resume crt fade", W_CG, SP_DISPLAY, SI_STARTANIM },
     { "Graph Lines", "Display Settings", "smooth smoother thin thinner line jagged edges antialias", W_CG, SP_DISPLAY, SI_LINES },    /* V200SMOOTH */
     /* V200CARET */
     { "Smooth Cursor", "Cursor Settings", "caret smooth typing glide animation animations", W_CG, SP_DISPLAY, SI_CARET },
