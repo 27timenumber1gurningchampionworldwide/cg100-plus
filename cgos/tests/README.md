@@ -383,6 +383,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
 - `v200kin173test.py`: HOME behind its search; constants from the search; Question's letters; a number has EXE's animation; every calculation of
   Financial with its cards against the + off (144 random ones); what can be typed there and in Geometry's strip, wrong input, BACK and AC half way.
 - `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Contributors (every name and what they did, scrolling, + off).
+- `greatsagetest.py`: the theme Great Sage by Wukong (its colours, the picture behind HOME and what can be read on it, its scenes and that they end, its own start-up, the picker).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
 

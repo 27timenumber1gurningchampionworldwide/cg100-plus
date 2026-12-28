@@ -54,6 +54,8 @@ giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
 groupstest 103 0 15
+greatsagetest 65 0 3
+groupstest 101 0 17
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -134,7 +136,7 @@ stattest2 6 144 9 image
 statvartest 84 0 1
 stdformtest 16 0 1
 tailtest 25 0 1
-theme2test 517 82 44 image counter
+theme2test 528 84 33 image counter
 themetest 1163 0 59
 titletest 40 0 2
 toktest 520 27 27 image
@@ -194,7 +196,7 @@ v110merge2test 48 8 22 image
 v110mergetest 35 1 4 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1848 71 186 image
+v110polishtest 1892 72 316 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8

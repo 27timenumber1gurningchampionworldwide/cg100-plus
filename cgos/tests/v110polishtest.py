@@ -444,6 +444,7 @@ FLAG_END = {'Trans': (0x5B, 0xCE, 0xFA), 'Trans Dark': (0x1A, 0x5C, 0x80), 'Lesb
             'Bi': (0x00, 0x38, 0xA8), 'Bi Dark': (0x06, 0x24, 0x68), 'Nonbinary': (0xAC, 0x70, 0xDC), 'Nonbinary Dark': (0x1C, 0x1C, 0x1C),
             'Pride': (0x73, 0x29, 0x82), 'Pride Dark': (0x4C, 0x1C, 0x58)}
 GAY_END.update(FLAG_END)
+GOLD_END = r'Great Sage by \xe8\x80\xe8\x81'       # (GREATSAGE: the bar's last row is its gold edge)
 def end_tol(t): return 72 if t == 'Trans' else 40 if 'Femboy' in t or t in GAY_END else 12      # (Trans: pink to blue in the bar's last quarter)
 def bar_end(t): r, g, b = GAY_END.get(t, (0, 0, 0)); return rgb((r >> 3) << 11 | (g >> 2) << 5 | b >> 3) if t in GAY_END else rgb(PAL[t]['bar'])
 for t, full, n, ims, last in par(busy, [(t, f) for t in THEMES + ['Light'] for f in (0, 1)]):
@@ -458,7 +459,7 @@ for t, full, n, ims, last in par(busy, [(t, f) for t in THEMES + ['Light'] for f
     H, Wd = ims[0].shape[:2]                    # (the panel's own 396 x 224)
     fx, fy = (0, 0) if full else ((Wd - 384) // 2, (H - 216) // 2)
     x1 = Wd - fx
-    a = ims[0][fy:fy + (21 if t in FLAG_END else 23), x1 - 40:x1]
+    a = ims[0][fy:fy + (21 if t in FLAG_END or t == GOLD_END else 23), x1 - 40:x1]
     ok = between(a, bar, ink, end_tol(t))
     inkpx = (np.abs(a - bar).max(2) > 60).sum()
     yy, xx = np.nonzero(np.abs(a - bar).max(2) > 60)     # (the ring: the four corners round it are bare bar, not a box)
@@ -470,7 +471,7 @@ GO = 'XTT TOOLS 1 1 NEXTTAB TOOLS 1 1 EXE 3 EXE BACK 2 4 BACK UP OK OK PAUSE=900
 for (t, full), im in zip([(t, f) for t in THEMES + ['Light'] for f in (0, 1)],
                          par(lambda j: run(GO, SIM_THEME=j[0], **dict(Q0, **({'SIM_FULL': '1'} if j[1] else {}))), [(t, f) for t in THEMES + ['Light'] for f in (0, 1)])):
     bar, ink = bar_end(t), rgb(PAL[t]['bar_ink'])
-    a = im[1:21 if t in FLAG_END else 23, im.shape[1] - 30:]
+    a = im[1:21 if t in FLAG_END or t == GOLD_END else 23, im.shape[1] - 30:]
     n = int((np.abs(a - bar).max(2) > 60).sum())
     edge = max(int(np.abs(a[y, x] - bar).max()) for y in (0, len(a) - 1) for x in (0, 29))
     check('busy: Dyna Graph: %s%s: the ring at the bar\'s end, on its own colour' % (t, ', Full Screen' if full else ''),
