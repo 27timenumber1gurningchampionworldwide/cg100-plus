@@ -35,4 +35,5 @@ find: heating, intercept, contact resistance, uncertainty
 - a thin wire with a large current gets hot: keep the current small, and don't touch it
 
 ## Go on
+[The topic, in detail](note:3.5.1.3b)
 [Resistivity: put numbers in](form:Resistivity)

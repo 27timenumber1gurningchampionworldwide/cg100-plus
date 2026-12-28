@@ -35,4 +35,5 @@ find: ethical, safety, treat animals
 - don't touch silica gel that shows its colour; wash your hands
 
 ## Go on
+[The topic, in detail](note:3.6.1.1b)
 [Chi-squared: put numbers in](form:Chi²: Ratio)

@@ -31,4 +31,5 @@ find: flammable solvent
 - the solvents are flammable: no naked flames, and use a ventilated room
 
 ## Go on
+[The topic, in detail](note:3.5.1d)
 [Rf: put numbers in](form:Rf Value)

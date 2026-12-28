@@ -43,6 +43,12 @@ check('1. every page has its safety', not goggles, goggles)
 refs = {s: {r for f in glob.glob('%s/%s/*.md' % (notes.NOTES, s)) for r in notes.Note(f).ref.values()} for s in SUBJECTS}
 dead = [(k, l) for k, t in page.items() for l in re.findall(r'\]\(note:([^)#/]+)', t) if l not in refs[k[0]]]
 check('1. no link to a note that is not there', not dead, dead)
+# (V210NOTESLAND: from the topic it is about to the practical, and from there to a topic)
+links = {s: {r for f in glob.glob('%s/%s/*.md' % (notes.NOTES, s)) if not os.path.basename(f).startswith('RP') for r in re.findall(r'\]\(note:(RP\d+)', open(f, encoding='utf-8').read())} for s in SUBJECTS}
+lost = [(s, n) for s, n in page if 'RP%d' % n not in links[s]]
+check('1. every practical is linked from a topic', not lost, lost)
+alone = [k for k, t in page.items() if not re.search(r'\]\(note:\d', t)]
+check('1. every practical links to its topic', not alone, alone)
 
 #--- 2, 3. The calculator's files, the list, the search
 LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))

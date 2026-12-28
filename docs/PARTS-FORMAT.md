@@ -16,14 +16,14 @@ The sizes and the list still move: read them from parts.json, never from this pa
 One list, with these names and in this order. It is the same list as in CG100+ (its welcome, and System > CG100+ > My Subjects).
 | subject (parts.json, CGSUBJ.TXT) | show it as | exam boards to choose from | its files |
 |---|---|---|---|
-| maths | A-level Maths | aqa, edexcel | CGMATHS.CGP (always sent) |
-| further | Further Maths | aqa, edexcel, ocr, mei, all | CGFURTH.CGP, CGDISC.CGP |
-| biology | Biology | none: "Made for AQA" | CGBIO.CGP |
-| chemistry | Chemistry | none: "Made for AQA" | CGCHEM.CGP |
-| physics | Physics | none: "Made for AQA" | CGPHYS.CGP |
-| computing | Computer Science | none: "Made for AQA" | CGCS.CGP |
-| gcse | GCSE Maths | aqa, edexcel | CGGCSE.CGP |
-| gcsebio | GCSE Biology | none: "Made for AQA" | CGNGBIO.CGP (notes only; not in parts.json yet) |
+| maths | A-level Maths | aqa, edexcel | CGMATHS.CGP (always sent), CGNMATHS.CGP |
+| further | Further Maths | aqa, edexcel, ocr, mei, all | CGFURTH.CGP, CGDISC.CGP, CGNFURTH.CGP |
+| biology | Biology | none: "Made for AQA" | CGBIO.CGP, CGNBIO.CGP |
+| chemistry | Chemistry | none: "Made for AQA" | CGCHEM.CGP, CGNCHEM.CGP |
+| physics | Physics | none: "Made for AQA" | CGPHYS.CGP, CGNPHYS.CGP |
+| computing | Computer Science | none: "Made for AQA" | CGCS.CGP, CGNCS.CGP |
+| gcse | GCSE Maths | aqa, edexcel | CGGCSE.CGP, CGNGCSE.CGP |
+| gcsebio | GCSE Biology | none: "Made for AQA" | CGNGBIO.CGP (notes only; in parts.json when its notes are written) |
 | gcsechem | GCSE Chemistry | none: "Made for AQA" | CGNGCHEM.CGP (the same) |
 | gcsephys | GCSE Physics | none: "Made for AQA" | CGNGPHYS.CGP (the same) |
 Boards are shown as AQA, Edexcel, OCR, OCR MEI, All boards.
@@ -94,7 +94,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 - needs: file names that must be there too.
 - subject, level, boards: whose part it is (the table above); not there for a part that is no subject's. level: "A-level" or "GCSE".
   Two parts may have the same subject.
-- A part that is still being made ("listed": false in cgos/parts-info.json; now CGNOTES.CGP) is built beside the others and is not in this file: don't send it.
+- A part that is still being made ("listed": false in cgos/parts-info.json; none now but CGPY194.CGP, which is for tests) is built beside the others and is not in this file: don't send it.
 - A file name, a subject or a board the installer doesn't know is not an error: show its title and about.
 
 ## The list as it stands (2.1, built 28 Dec)
@@ -114,7 +114,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGPYTHON.CGP | Python | 137 | | | no | yes |
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
-| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
+| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes; the maths in notes) | 239 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 49 | | | no | no |
 | CGCAS.CGP | CAS (experimental, off by default) | 98 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
@@ -122,10 +122,32 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
 | CGSHOW.CGP | Show Me (lessons that press the keys; HOME's search) | 19 | | | no | yes |
 | CGPRACT.CGP | Practise (HOME's search; TOOLS of a form) | 30 | | | no | yes |
+| CGNOTES.CGP | Notes (what draws and searches the subjects' notes) | 28 | | | yes | yes |
+| CGNMATHS.CGP | A-level Maths: notes, 94 topics | 129 | CGNOTES.CGP | maths | no | yes |
+| CGNFURTH.CGP | Further Maths: notes, 180 topics | 240 | CGNOTES.CGP | further | no | yes |
+| CGNBIO.CGP | Biology: notes, 102 topics | 186 | CGNOTES.CGP | biology | no | yes |
+| CGNCHEM.CGP | Chemistry: notes, 110 topics | 178 | CGNOTES.CGP | chemistry | no | yes |
+| CGNPHYS.CGP | Physics: notes, 173 topics | 280 | CGNOTES.CGP | physics | no | yes |
+| CGNCS.CGP | Computer Science: notes, 97 topics | 150 | CGNOTES.CGP | computing | no | yes |
+| CGNGCSE.CGP | GCSE Maths: notes, 95 topics | 101 | CGNOTES.CGP | gcse | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 501 to 514 each | | | no | the calculator's language only |
 
-All of it without giac and languages: 4,513,880 bytes, and 4,367,244 of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, the person's own files included: **both fit there**, but not with a language too (default and French: 4,880,732; without Further Maths 4,470,928). So an installer adds up what is ticked and compares it with what is free: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.8 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+All of what is "default": yes, core included: 5,775,004 bytes (1,265,656 of them the subjects' notes); giac, the languages, CAS and Documents come on top. A calculator without the 15 MB unlock holds 4,718,592, the
+person's own files included: **everything no longer fits there, one person's subjects mostly do.** With everything else that is "default": yes and no subject's (Python, Geometry, Smooth Text ...):
+
+| subjects | bytes | on 4,718,592 |
+|---|---|---|
+| A-level Maths | 3,615,260 | fits |
+| GCSE Maths | 3,816,744 | fits |
+| A-level Maths, Biology, Chemistry | 4,092,676 | fits |
+| A-level Maths, Physics, Chemistry | 4,215,932 | fits |
+| A-level Maths, Further Maths | 4,461,972 | fits, but not with a language |
+| A-level Maths, Further Maths, Computer Science | 4,612,064 | fits, 106 KB left for the person's own files |
+| A-level Maths, Further Maths, Physics | 4,816,568 | **98 KB too much**: Python with numpy (182 KB) or Geometry, Financial (127 KB) has to go |
+
+So an installer adds up what is ticked and compares it with what is free: "default" says what to tick where there is room, and what is no subject's goes first. CAS and Documents are never
+ticked by themselves. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
@@ -134,6 +156,11 @@ addresses in them, so a file fits every build and nothing is deleted or refused 
 `cgos/tools/langpack.py`. Send the one the person's calculator is set to (more do no harm). Without it CG100+'s own words are in English, Casio's
 are still in the language, and choosing it in System > Language says which file is missing.
 
+## CGN*.CGP: a subject's notes
+One file a subject, the header and one row as above with the mark `CGNOTE_1` where a part has its set id ("mark" in parts.json, as for giac and the languages): there is no code in them, so a
+file fits every build of 2.1. Its entry has the subject, level and boards of the subject's tools and stands behind theirs: a subject's files are all the parts with its name, so its
+notes come with its tick and are no choice of their own. Send it when its size or sha256 differ, at an update too. Without the file the subject has no notes, and nothing else changes.
+
 ## What may be missing
 - Any .CGP may be missing: CG100+ starts, hides what needs it or says in one line that it isn't installed.
   Adding the file later is enough, there is nothing to switch on.
@@ -141,7 +168,7 @@ are still in the language, and choosing it in System > Language says which file 
 - CG100P.CFG, CG100P.VAR, CG100P.LOG and everything else on the drive belong to the person: never delete them.
 
 ## The order of an update
-1. Work out the room first: the new files less the old ones of the same names (all of it is 4.5 MB, nearly all that a normal calculator holds; a language is 0.5 more).
+1. Work out the room first: the new files less the old ones of the same names (all of it is 5.8 MB, more than a normal calculator holds; a language is 0.5 more).
 2. The .CGP files, one after the other. 3. CGSUBJ.TXT, if there is one. 4. CGOS.g3a last.
 - Cable pulled during 2: the old core still starts; parts that are of the other build are not run, it says so.
 - Cable pulled during 4: CGOS.g3a is cut off, as with an update of 1.0.x today. The loader and the parts are fine: send CGOS.g3a again.
@@ -196,3 +223,7 @@ are still in the language, and choosing it in System > Language says which file 
 - 28 Dec (v210gcsesci, for 2.1): three subjects more, gcsebio, gcsechem and gcsephys, "level": "GCSE". They have notes and no tools, so their file is one of notes,
   with the mark `CGNOTE_1` where a part has its set id: it fits every build. Their entries are in cgos/parts-info.json, "listed": false like CGNOTES.CGP, which they
   need: they come into parts.json when the notes do. The format did not change.
+- 28 Dec (v210tex, for 2.1): CGFONT.CGP is 112 KB larger: the maths of notes and My files in TeX's letters, three packs more (30 of 32 in all). The format did not change. Without the part
+  that maths is in Casio's letters.
+- 28 Dec (v210notesland, for 2.1): the subjects' notes are there: seven files CGN*.CGP, 1,265,656 bytes together, "default": true, each with its subject; and CGNOTES.CGP, "required": true.
+  The GCSE sciences' entries are no longer held back: they come into parts.json with their files. The format did not change. **With everything ticked a calculator without the 15 MB unlock is too small now.**

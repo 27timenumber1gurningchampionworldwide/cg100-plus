@@ -37,5 +37,6 @@ find: uncertainty, timing, reaction time
 - clamp the stand to the bench, and don't stretch the spring too far
 
 ## Go on
+[The topic, in detail](note:3.6.1.3b)
 [Pendulum and spring: put numbers in](form:Pendulum and Spring)
 [Simple harmonic motion](note:3.6.1.3)

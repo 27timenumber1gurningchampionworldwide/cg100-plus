@@ -31,4 +31,5 @@ find: why filter, range, why a red filter
 - wear goggles: Benedict's solution irritates the eyes, and the water bath is hot
 
 ## Go on
+[The topic, in detail](note:3.6.4.2b)
 [Dilution: put numbers in](form:Dilution, Stock)

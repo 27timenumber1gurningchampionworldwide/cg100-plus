@@ -38,5 +38,6 @@ Some energy is transferred inside the cell. The "lost volts" are Ir, and they gr
 - never join the ends of the cell with a wire: it gets hot
 
 ## Go on
+[The topic, in detail](note:3.5.1.6)
 [EMF: put numbers in](form:EMF, Internal R)
 [EMF from two readings](form:EMF: Two Readings)

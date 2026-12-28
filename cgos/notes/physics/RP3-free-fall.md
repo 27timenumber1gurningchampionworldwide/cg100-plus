@@ -41,4 +41,5 @@ find: systematic error, delay
 - put a soft pad where the ball lands, and clamp the stand
 
 ## Go on
+[The topic, in detail](note:3.4.1.3b)
 [Constant acceleration: put numbers in](form:Constant Acceleration)

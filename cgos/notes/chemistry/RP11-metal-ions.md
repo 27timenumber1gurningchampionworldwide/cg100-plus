@@ -35,3 +35,6 @@ find: acidity 3+ ions, amphoteric, ligand substitution, why does carbonate give 
 
 ## Safety
 - wear goggles: sodium hydroxide is corrosive. Use ammonia where there is fresh air
+
+## Go on
+[The topic, in detail](note:3.2.6)

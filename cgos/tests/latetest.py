@@ -331,10 +331,16 @@ try:
     # the subjects' notes: a list, a topic, its drawing at work, a link from it to a form, the search; with a file made here
     sys.path.insert(0, '../tools')
     import contextlib, io, notes
-    with contextlib.redirect_stdout(io.StringIO()): notes.build(tmp + '/notes', ['../notes'], False)
+    # (V210NOTESLAND: this one topic alone, so that these keys get to it however many there are: with all of Physics they stopped at a list. The form is the last link: Contents, its last heading)
+    os.makedirs(tmp + '/one/physics')
+    shutil.copy('../notes/physics/3.6.1.3-shm.md', tmp + '/one/physics')
+    with contextlib.redirect_stdout(io.StringIO()): notes.build(tmp + '/notes', [tmp + '/one'], False)
     O = W('PHYSICS') + ' OK OK OK'
-    for m in [W('PHYSICS') + ' OK OK', O + ' PGDOWN RIGHT RIGHT', O + ' TOOLS 1', O + ' CATALOG', O + ' UP OK 1 EXE', W('SHM') + ' DOWN OK', W('SHM') + ' OK 1 EXE TOOLS UP OK',
-              O + ' PGDOWN PGDOWN PGUP TOOLS 2 OK OK PGDOWN', O + ' TOOLS 3 ' + W('PERIOD')[8:] + ' EXE NEXTTAB']:      # (the page's own keys, in notepage.c: Cover the Answers, Find)
+    for k, want in ((O, 'object'), (O + ' PLUS', 'object'), (O + ' TOOLS 1 UP OK OK', 'Maximum speed')):
+        said = shot('../sim/build/sim', (k,), SIM_NOTES=tmp + '/notes', SIM_TEXTLOG='1')[0][4]
+        check('notes: %s: gets to the topic, and to its form' % k[len(O):], want in '\n'.join(said.split('\n')[-150:]), said[-300:])
+    for m in [W('PHYSICS') + ' OK OK', O + ' PGDOWN RIGHT RIGHT', O + ' TOOLS 1', O + ' CATALOG', O + ' PLUS PGDOWN MINUS MINUS', O + ' TOOLS 1 UP OK OK 1 EXE', W('SHM') + ' DOWN OK', W('SHM') + ' OK 1 EXE TOOLS UP OK',
+              O + ' PGDOWN PGDOWN PGUP TOOLS 2 OK OK PGDOWN', O + ' TOOLS 3 ' + W('PERIOD')[8:] + ' EXE NEXTTAB']:      # (the page's own keys, in notepage.c: Cover the Answers, Find; V210TEX: its maths in every size)
         trips += [((t,), {'SIM_NOTES': tmp + '/notes'}) for a in A[:3] + B[:3] for t in ('%s HOME %s HOME %s' % (a, m, a), '%s HOME %s HOME %s' % (m, a, m))]
     # GCSE Maths' names are indexed when it is ticked, which may be long after the start; and with it ticked, forms of every pack in turn
     if 'gcse' in sciences:

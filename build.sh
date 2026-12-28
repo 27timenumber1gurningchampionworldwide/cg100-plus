@@ -52,6 +52,8 @@ if [ -f build-cg/parts/parts.json ]; then
     [ ! -d giac ] || [ -n "${CG_NO_GIAC:-}" ] || CG_TOOLCHAIN=$TC CG_GIAC_OPTIONAL=0 ../tools/build-giac.sh
     # V200LANGTEXT: and CG100+'s own words in the OS's other languages
     [ ! -d lang ] || python3 tools/langpack.py .
+    # V210NOTESLAND: and the notes, a file a subject
+    [ ! -d notes ] || python3 ../tools/notes-files.py "$(basename "$PWD")" "$PWD"
     python3 ../lib/partsjson.py build-cg/parts/parts.json "$(grep -l "CGSET:$(sed -n 's/.*"set": "\([0-9a-f]*\)".*/\1/p' build-cg/parts/parts.json)" ./*.g3a | head -1 | cut -c3-)" "$id" parts.json
     ls -la ./*.CGP
 fi

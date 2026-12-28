@@ -245,11 +245,32 @@ def typed_maths(line, code=False):
             if re.match(r"\s?/", t[m.end():]):
                 continue                    # (a/b/c: choices)
             return m[0] + re.match(r'\S*', t[m.end():])[0]
-        # x = 3 and y = −2 are values, not maths to follow. What is left is: a = b = c, or two steps in one line
+        # x = 3, y = −2, f(2) = 1, y = f(x) are values, not maths to follow. What is left is: a = b = c, or two steps in one line
         steps = lambda x: len(re.findall(r'(?<![<>=!:])=(?!=)', x))
-        left = steps(re.sub(r'[\w%₀-₉]+ ?= ?[−-]?[\d.]+(?! ?[(×÷+−/*√^\d²³-])|[A-Za-z%]{4,} = [A-Za-z%]{4,}', '', t))
+        left = steps(re.sub(r'[\w%₀-₉¤]+(?:\([^()=]*\))? *= ?[−-]?(?:[\d.]+|[A-Za-zα-ω](?:\([a-zα-ω]\)|(?![\w(])))(?! ?[(×÷+−/*√^\d²³=-])|[A-Za-z%]{4,} = [A-Za-z%]{4,}', '', t))
         if not code and (left > 1 or (left and steps(t) > 2)):
             return 'more than one = in a line: a line a step'
+    return None
+
+
+def drawn_oddly(line):
+    """a formula that can be read but is drawn as another one (docs/NOTES.md, "Maths is drawn"), as a few words, or None"""
+    for f in re.findall(r'\$\$?([^$]+)\$', line):
+        f = f.replace('\\|', '|')
+        m = re.search(r'/((?:[\w.]+|\[[^\[\]]*\]|\w*\([^()]*(?:\([^()]*\)[^()]*)*\))(?:\^(?:\w+|\([^()]*\)))? ?"[^"]*"|\d[\d.]*(?:[A-Za-zα-ωΑ-Ω√]\w*|\())', f)
+        if m:
+            return '/%s is all under the line: * after the fraction, or brackets round what is below' % m[1]
+        bars = f.split('|')
+        if len(bars) % 2 and any('/' in b for b in bars[1::2]):
+            return 'a fraction between | signs: write abs(a/b)'
+        m = re.search(r'[\d)]\*\d[\d.]*', f)
+        if m:
+            return '%s has no sign between the two numbers: write ×' % m[0]
+        m = re.search(r'("[^"]* "|\blim_\((?:[^()]|\([^()]*\))*\)) ?(?:[\w.∞]+|\w*\((?:[^()]|\([^()]*\))*\))(?:\^(?:\w+|\([^()]*\)))?/', f)
+        if m:
+            return '%s is all above the line: * after words, brackets round the fraction after lim' % m[0][:-1]
+        if re.search(r'root\([^,()]*[+\-−][^,()]*,\d+\)', f):
+            return 'the index of a root comes first: root(3,x)'
     return None
 
 
@@ -276,6 +297,9 @@ def check(path, args):
             m = typed_maths(r, n.subject == 'computing')
             if m:
                 n.warn.append('line %d: maths typed out: %s' % (n.first + i + 1, m))
+            m = drawn_oddly(r)
+            if m:
+                n.warn.append('line %d: maths drawn as something else: %s' % (n.first + i + 1, m))
             for m in re.finditer(r'^\[[^\]]*\]\((.*)\)\s*$', r):
                 w = link_wrong(n, m[1])
                 if w:
@@ -447,13 +471,17 @@ def tokens(text, pairs=False):
     return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 1 and len(w) < 32]
 
 
-def raw_names():
-    """a form's or a type's name as people type it: as the calculator has it"""
-    r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+def raw_names(said=None):
+    """a form's or a type's name as people type it: as the calculator has it. said: what the simulator said (tools/notes-files.py)"""
+    if said is None:
+        r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+        said = r.stdout
+        if not said:                    # (without the names every link to a form would be left out)
+            sys.exit('notes.py: the simulator does not say the names of the forms: ' + r.stderr.decode(errors='replace')[-300:])
     sys.path.insert(0, HERE)
     import langpack
     out = {}
-    for l in r.stdout.split(b'\n'):
+    for l in said.split(b'\n'):
         k, _, n = l.split(b'\t')[0].partition(b' ')
         out.setdefault((k.decode('latin-1'), typed(n)), n)
     return out
@@ -683,9 +711,9 @@ def offsets(packed):
     return out
 
 
-def build(out, folders, sizes):
+def build(out, folders, sizes, said=None):
     os.makedirs(out, exist_ok=True)
-    raw = raw_names()
+    raw = raw_names(said)
     subjects = {}
     for s in SUBJECTS:
         ns = [Note(os.path.join(d, s, f)) for d in folders if os.path.isdir(os.path.join(d, s)) for f in sorted(os.listdir(os.path.join(d, s))) if f.endswith('.md')]

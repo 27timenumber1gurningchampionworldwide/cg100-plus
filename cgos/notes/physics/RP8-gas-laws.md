@@ -42,4 +42,5 @@ Plot length against θ in °C and extend the line back: it meets zero length nea
 - wear goggles: the acid is corrosive
 
 ## Go on
+[The topic, in detail](note:3.6.2.2b)
 [Gas laws: put numbers in](form:Gas Before and After)

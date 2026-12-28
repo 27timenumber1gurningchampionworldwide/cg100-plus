@@ -36,4 +36,5 @@ find: radiation hazard
 ! forgetting to subtract the background
 
 ## Go on
+[The topic, in detail](note:3.8.1.2b)
 [Inverse square law: put numbers in](form:Inverse Square Law)

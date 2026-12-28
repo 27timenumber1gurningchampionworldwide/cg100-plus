@@ -39,4 +39,5 @@ find: tube in the dark, purpose of the control
 - a lamp gets hot: keep water away from it. Wear goggles
 
 ## Go on
+[The topic, in detail](note:3.5.1e)
 [Rate from a time](form:Rate=1/Time)

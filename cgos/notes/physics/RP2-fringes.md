@@ -40,5 +40,6 @@ find: laser safety
 - use a warning sign and point the laser at the screen
 
 ## Go on
+[The topic, in detail](note:3.3.2.1b)
 [Double slit: put numbers in](form:Double Slit)
 [Grating: put numbers in](form:Diffraction Grating)

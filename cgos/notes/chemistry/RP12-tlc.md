@@ -31,4 +31,5 @@ find: purpose pencil gloves lid, explain why the spots separate
 - the solvent is flammable: no flames, and a **fume cupboard**. Ninhydrin is harmful: gloves
 
 ## Go on
+[The topic, in detail](note:3.3.16)
 [Rf: put numbers in](form:Rf Value)

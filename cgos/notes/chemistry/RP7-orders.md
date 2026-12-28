@@ -41,5 +41,6 @@ Or plot $1/t$ against concentration: a straight line through the origin is first
 - wear goggles. Hydrogen is flammable: no flames near it
 
 ## Go on
+[The topic, in detail](note:3.1.9.2b)
 [Orders from rates](form:Orders from Rates)
 [Rate from a graph](form:Rate from a Graph)

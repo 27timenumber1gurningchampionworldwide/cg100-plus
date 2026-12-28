@@ -66,4 +66,5 @@ find: heat loss, assumptions, why is the value less exothermic
 - wear goggles: the solutions can irritate the eyes, and a metal powder must not be breathed in
 
 ## Go on
+[The topic, in detail](note:3.1.4.2)
 [Calorimetry: put numbers in](form:Calorimetry q=mcΔT)

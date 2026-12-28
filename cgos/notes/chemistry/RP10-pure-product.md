@@ -42,4 +42,5 @@ $$"percentage yield"="actual"/"theoretical"×100$$
 - warm a flammable solvent in a **water bath**, not over a flame
 
 ## Go on
+[The topic, in detail](note:3.3.9.2b)
 [Yield: put numbers in](form:Reacting Mass, Yield)

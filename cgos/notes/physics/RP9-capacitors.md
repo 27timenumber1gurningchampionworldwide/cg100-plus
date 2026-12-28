@@ -41,4 +41,5 @@ find: uncertainty, data logger
 - keep below the **voltage** written on the capacitor, and join + to +: it can burst
 
 ## Go on
+[The topic, in detail](note:3.7.4.4b)
 [Capacitor discharge: put numbers in](form:Capacitor Discharge)

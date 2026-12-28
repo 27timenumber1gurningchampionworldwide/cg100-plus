@@ -31,4 +31,5 @@ find: purpose of salt bridge, standard conditions, why high resistance
 - propanone is flammable: no flames near it
 
 ## Go on
+[The topic, in detail](note:3.1.11.1)
 [Cell from its half-cells](form:Cell from Half-Cells)

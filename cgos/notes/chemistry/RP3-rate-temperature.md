@@ -40,4 +40,5 @@ find: control variables, hazard
 - judging by eye when the cross has gone is the main uncertainty
 
 ## Go on
+[The topic, in detail](note:3.1.5.3)
 [Activation energy from the readings](form:ln k Graph: Data)

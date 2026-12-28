@@ -54,4 +54,5 @@ find: uncertainty, resonance
 - wear goggles in case the string snaps, and keep feet away from under the masses
 
 ## Go on
+[The topic, in detail](note:3.3.1.3b)
 [Stationary waves: put numbers in](form:Stationary Waves)

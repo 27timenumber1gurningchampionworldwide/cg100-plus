@@ -39,3 +39,6 @@ find: how much to use, dropwise
 - about 10 drops of each in a clean test tube. Add drop by drop, shake, then in excess.
 - barium chloride is toxic. Use concentrated ammonia in a **fume cupboard**.
 + write what you see, also "no visible change"
+
+## Go on
+[The topic, in detail](note:3.2.3.2b)

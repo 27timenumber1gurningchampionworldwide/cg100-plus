@@ -37,4 +37,5 @@ find: oxidise a primary alcohol, reflux or distil, acidified potassium dichromat
 - For a carboxylic acid, heat under **reflux** first.
 
 ## Go on
+[The topic, in detail](note:3.3.5.3b)
 [Yield: put numbers in](form:Reacting Mass, Yield)

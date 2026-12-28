@@ -35,4 +35,5 @@ find: uncertainty, volts per division
 - the large coil gets warm: switch it off between readings
 
 ## Go on
+[The topic, in detail](note:3.7.5.3)
 [Flux and linkage: put numbers in](form:Flux and Linkage)
