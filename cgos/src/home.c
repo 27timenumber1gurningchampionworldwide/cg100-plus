@@ -504,7 +504,7 @@ static void subject_open(int s)
     parts_look_again();
     os_key_last = -1;
     db_resume = left == s;
-    left = subjects[s].run() ? (int8_t)s : -1;
+    left = subject_run(s) ? (int8_t)s : -1;
     db_resume = false;
     db_img_free();
     os_cur_app = os_cur_subject = -1;

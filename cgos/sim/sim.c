@@ -2841,7 +2841,7 @@ int main(int argc, char **argv)
         ELOG(elog_start);
         ELOG(elog_app, subjects[i].name);
         if(&os_cur_app) { os_cur_app = 11; os_cur_subject = i; }
-        while(1) { vars_save_if_dirty(); if(memory_app_opened) memory_app_opened(11); db_resume = subjects[i].run(); if(os_home_clear) os_home_clear(); vars_app_leave(); }
+        while(1) { vars_save_if_dirty(); if(memory_app_opened) memory_app_opened(11); db_resume = subject_run(i); if(os_home_clear) os_home_clear(); vars_app_leave(); }
     }
     /* V210NOTES: SIM_APP=note SIM_NOTE=<file> SIM_NOTETITLE=...: one note's text, as tools/notes.py makes it for a board (sim_note, cudb.c) */
     extern void sim_note(void) __attribute__((weak));

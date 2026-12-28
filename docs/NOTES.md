@@ -34,6 +34,9 @@ covered), --theme OLED, --theme Amber, --board edexcel, --no-picture. WRONG must
 | cgos/notes/physics | Physics | aqa |
 | cgos/notes/computing | Computer Science | aqa |
 | cgos/notes/gcse | GCSE Maths (Higher) | aqa, edexcel |
+| cgos/notes/gcsebio | GCSE Biology (Higher; Combined Science marked) | aqa |
+| cgos/notes/gcsechem | GCSE Chemistry (the same) | aqa |
+| cgos/notes/gcsephys | GCSE Physics (the same) | aqa |
 
 One file is one topic: what a student would revise in one go, about 200 to 600 words and 3 to 10 screens. The file's name is the topic's number and a
 short name: 3.6.1.3-shm.md. A new file is all it takes. There is no list to add it to.
@@ -277,7 +280,7 @@ Letters are capitals, A to Z; x is only for plot. A drawing can have steps, or s
 ## The files
 
 `cgos/tools/notes.py build DIR` packs the notes for the calculator, one file a subject, so that nobody carries a subject they don't take: CGNMATHS.CGP, CGNFURTH.CGP,
-CGNBIO.CGP, CGNCHEM.CGP, CGNPHYS.CGP, CGNCS.CGP, CGNGCSE.CGP. A subject without notes gets no file. `--notes FOLDER` takes notes from another folder too, `--sizes` says what
+CGNBIO.CGP, CGNCHEM.CGP, CGNPHYS.CGP, CGNCS.CGP, CGNGCSE.CGP, CGNGBIO.CGP, CGNGCHEM.CGP, CGNGPHYS.CGP. A subject without notes gets no file. `--notes FOLDER` takes notes from another folder too, `--sizes` says what
 each takes. What draws, lists and searches them is one part, CGNOTES.CGP, which `./build.sh cgos` makes. While the notes are being written no build makes the subjects' files
 and no installer is told of the part.
 
