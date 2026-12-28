@@ -946,13 +946,15 @@ bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* takes x 
     if(mark) vrows[nvrows - 1].blk = (int16_t)mark;
     return true;
 }
+/* V210TEX: a page's maths. The letters are opened for a page that can have some (a drawing too), not for every text: 45 ms */
+static int page_tex(void) { return nt.on || (nn > 0 && memchr(nb, '$', (size_t)nn)) ? rt_maths() : -1; }
 /* lay out the whole text: atoms, then rows of at most the width */
 bool note_layout(bool sheet, bool cut)
 {
     int at = 0;
     int width = VIEW_W - 10;
     rt_page();
-    M2_TEX(rt_maths());
+    M2_TEX(page_tex());
     while(at <= nn) {
         row_at = at;
         row_base = rt_base();
@@ -1096,7 +1098,7 @@ int note_max(void)
 void draw_note(int scroll, bool cut)
 {
     rt_page();
-    M2_TEX(rt_maths());
+    M2_TEX(nt.on || nmaths ? rt_maths() : -1);
     os_clear();
     if(fnd.n) find_status();
     else status_title(NULL);

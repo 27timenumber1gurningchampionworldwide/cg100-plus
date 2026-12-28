@@ -106,7 +106,7 @@ def damaged(good):
         at, zlen = struct.unpack('>II', b[96 + 32 * i + 12:96 + 32 * i + 20])
         b[at + zlen // 2] ^= 0x10
     return bytes(b)
-MAKE = {'there': lambda g: g, 'missing': None, 'other': other, 'damaged': damaged, 'short': lambda g: g[:len(g) // 3], 'empty': lambda g: b'\0' * 40}
+MAKE = {'there': lambda g: g, 'missing': None, 'other': other, 'damaged': damaged, 'short': lambda g: g[:len(g) // 4], 'empty': lambda g: b'\0' * 40}
 WHY = {'there': 0, 'missing': 1, 'other': 2, 'damaged': 3, 'short': 3, 'empty': 3}
 def variant(name, f):
     p = os.path.join(A.WORK, '%s_%s' % (name, f))

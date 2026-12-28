@@ -930,7 +930,7 @@ static srow_t const sys_rows[] = {
     { "Large Text", "Display Settings", "big bigger larger font size text letters read reading see eyesight vision "
       "zoom magnify accessibility", W_CG, SP_DISPLAY, SI_LARGETEXT },
     { "Smooth Text", "Display Settings", "font fonts typeface letters text size smooth sharp notes reading read bigger smaller", W_CG, SP_DISPLAY, SI_SMOOTHTEXT },   /* V200FONT */
-    { "Bold Maths", "Display Settings", "formula formulas equations tex latex computer modern thick thicker thin heavier weight notes", W_CG, SP_DISPLAY, SI_BOLDMATHS },   /* V210TEX */
+    { "Bold Maths", "Display Settings", "formula formulas equations tex latex thick thicker thin heavier weight notes", W_CG, SP_DISPLAY, SI_BOLDMATHS },   /* V210TEX */
     { "Colour-blind Safe", "Display Settings", "colour color colours colors blind colourblind colorblind blindness "
       "graph graphs red green daltonism deuteranopia protanopia tritanopia lines accessibility", W_CG, SP_DISPLAY, SI_GRAPHCOL },
     { "Opening Animations", "Display Settings", "menu animation animate slide transition transitions motion effect effects", W_CG, SP_DISPLAY, SI_MENUANIM },   /* V110MYTHEME */

@@ -72,7 +72,7 @@ if 'forms' in PARTS:
 
 if 'rules' in PARTS:
     F = ['a', 'b', 'ab', '2ab', '2', 'a+b', 'a-b', 'a=b', '-b', '-', '+', '=', 'a<b', 'cos(b)', 'a+cos(b)', 'cos(b)+a', 'log(2,b)', 'a+log(2,b)', 'log(2,b)+a', '2cos(b)', 'a+b "if" a', 'b "if" a', 'a×b', '(a)', '(a)b', 'a/b', 'a*b', '(a/b)', '(x)', 'abs(a/b)', 'abs(x)',
-         '√(a/b)', '√x', '[a/b]_0^2', 'x^(a+b)', 'x^(ab)', 'a*x', 'x', '∫a*dx', '∫a', 'dx', '[[a],[b],[a]]', '[[a]]', 'In $a/b$ it', 'In $a$ it', 'In $∑_(r=1)^n a$ it', '∑_(r=1)^n a', '∑a']
+         '√(a/b)', '√x', '[a/b]_0^2', 'x^(a+b)', 'x^(ab)', 'a*x', 'x', '∫a*dx', '∫a', 'dx', '[[a],[b],[a]]', '[[a]]', 'In $a/b$ it', 'In $a$ it', 'In $∑_(r=1)^n a$ it', '∑_(r=1)^n a', '∑a', '2 "N"', '"N"', 'a "N"']
     B = boxes(F)
     w = lambda f: B[f][0]
     high = lambda f: B[f][1] + B[f][2]
@@ -84,6 +84,7 @@ if 'rules' in PARTS:
     check('rules: ... and behind its bracket', w('cos(b)+a') - w('a') - w('cos(b)') == plus and w('log(2,b)+a') - w('a') - w('log(2,b)') == plus, B)
     check('rules: ... and with words behind it', w('a+b "if" a') - w('b "if" a') - w('a') == plus, B)
     check('rules: a thin space: 2 cos, and before dx', 2 <= w('2cos(b)') - w('2') - w('cos(b)') <= 5 and 2 <= w('∫a*dx') - w('∫a') - w('dx') <= 5, B)
+    check('rules: a unit behind a number', 2 <= w('2 "N"') - w('2') - w('"N"') <= 5 and w('a "N"') == w('a') + w('"N"'), B)
     check('rules: what is raised has none', w('x^(a+b)') - w('x^(ab)') < plus, B)
     check('rules: a fraction is full size on a line of its own, small in a sentence', high('a/b') > 1.4 * (high('In $a/b$ it')) and B['a/b'][1] > 20, B)
     check('rules: brackets, bars, a root, [ ] as high as a fraction', all(high(f) >= high('a/b') > high('(x)') for f in ('(a/b)', 'abs(a/b)', '√(a/b)', '[a/b]_0^2')) and high('√(a/b)') > high('√x') + 15, B)
@@ -154,13 +155,13 @@ if 'heavier' in PARTS:
     check('heavier: the row comes and goes with the switch above it', 'Bold Maths' not in sim(PAGE + ' UP OK')[1] and 'Bold Maths' in sim(PAGE + ' UP OK OK DOWN')[1])
 
 if 'themes' in PARTS:
-    names = re.findall(r'^\s*PAL\("([^"]+)"', open('../src/theme.c').read(), re.M)
+    names = re.findall(r'^\s*PALX?\("([^"]+)"', open('../src/theme.c').read(), re.M)       # (in their order: a theme's number)
     def lum(c):
         c = np.asarray(c) / 255.
         c = np.where(c <= .03928, c / 12.92, ((c + .055) / 1.055) ** 2.4)
         return c @ [.2126, .7152, .0722]
     def contrast(n):
-        a, _ = page('$$x^2+u_n$$\nIn $x$ it', SIM_THEME=n)
+        a, _ = page('$$x^2+u_n$$\nIn $x$ it', SIM_THEME=names.index(n))
         a = a[26:120, :380]
         g = lum(np.median(a.reshape(-1, 3), axis=0))
         l = lum(a)
@@ -170,7 +171,7 @@ if 'themes' in PARTS:
         c = first.max(0)
         return float(np.median(c[c > 2]))
     C = dict(zip(names, pool.map(contrast, names)))
-    check('themes: all of them', len(C) == len(names) > 25, names)
+    check('themes: all of them', len(C) == len(names) > 40 and len({page('x', SIM_THEME=k)[0].tobytes() for k in range(len(names))}) == len(names), names)
     for n, v in C.items(): check('themes: %s: a thin letter\'s lines stand out 4.5 to 1' % n, v >= 4.5, '%.1f' % v)
 
 if 'off' in PARTS:
@@ -181,6 +182,8 @@ if 'off' in PARTS:
     check('off: Smooth Text off: tex.c isn\'t asked, the file missing is the same, Bold Maths changes nothing', not t and not t2 and not t3 and same(a, b) and same(a, c), (len(t), len(t2), len(t3)))
     k = ink(a)
     check('off: ... and it is in Casio\'s letters: no grey', ((k > .1) & (k < .9)).sum() == 0, ((k > .1) & (k < .9)).sum())
+    x = page('Words alone, and 5 of them.\\n', SIM_NOPART='tex')[0]
+    check('off: a note without maths is the same without it', same(x, page('Words alone, and 5 of them.\\n')[0]))
     for part in ('tex', 'texm'):
         a, t = page(T, SIM_NOPART=part)
         check('off: without %s alone the words stay smooth, the maths is Casio\'s' % part, not t and not same(a, b), len(t))

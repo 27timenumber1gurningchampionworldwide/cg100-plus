@@ -143,7 +143,7 @@ v110conictest 122 122
 v110linktest 54 54
 v110idletest 54 54
 v110ontest 25 25
-v110fixtest 98 98
+v110fixtest 101 101
 v1dynatest 423 429
 v110polishtest 1964 1964
 v110mythemetest 157 157
@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2839 2839
+latetest 2863 2863
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -211,7 +211,7 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 468 468
+partstest 489 489
 partsgiactest 336 336
 noparttest 116 116
 v200cstest 1933 1933
@@ -301,7 +301,7 @@ v210numpytest 797 797
 v210numpyemutest 24 24
 v210notestest 226 226
 v210notesemutest 12 12
-v210textest 89 89
+v210textest 107 107
 v210landtest 22 22
 v210glidetest 131 131
 v210glideemutest 18 18

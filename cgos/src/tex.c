@@ -567,6 +567,8 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
                 }
                 i = k;
                 flat = true;
+                item_t const *const p1 = from > a ? &e->it[from - 1] : NULL;
+                if(!spaced && p1 && c1 != ' ' && !p1->up && (p1->kind == IT_POW || (p1->kind == IT_CHAR && p1->code >= '0' && p1->code <= '9'))) before = part(s, 167);      /* 9 "N": a unit */
                 break;
             }
             cl = class_of(c);

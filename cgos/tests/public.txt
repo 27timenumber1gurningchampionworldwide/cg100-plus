@@ -68,7 +68,7 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 29 0 4
-latetest 2820 0 342
+latetest 2863 0 481
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -178,7 +178,7 @@ v110conictest 122 0 32
 v110dailytest 81 0 4
 v110edexceltest 126 26 11 image
 v110filestest 37 2 5 image installer
-v110fixtest 98 0 4
+v110fixtest 101 0 4
 v110fmmechtest 195 0 15
 v110fmpuretest 154 0 12
 v110fmstatstest 164 0 14
@@ -251,7 +251,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
 v200langtexttest 43 118 78 image
 v200notefindtest 48 0 5
-v200onbtest 398 0 25
+v200onbtest 400 0 26
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
@@ -295,12 +295,13 @@ v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
-v210notestest 222 3 9
+v210notestest 225 1 10
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52
 v210showemu 0 1 0 image
 v210showtest 523 7 31 image
+v210textest 107 0 13
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
 v210usbscreensemutest 0 77 0 image
