@@ -1,11 +1,12 @@
-ref: 3.8.1.2
-group: Nuclear physics
-find: gamma inverse square law geiger count rate background required practical 12
+ref: RP12
+group: Required practicals
+find: required practical 12, RP12, practicals, inverse square law, gamma radiation, geiger tube, geiger muller, count rate, background, nuclear physics, radioactive source
 
 # Gamma Practical
 
 Test whether gamma intensity follows an **inverse square law**.
-$$I=k/x^2$$
+$$I=k/x^2$$ given
++ subtract the **background**, then plot d against $1/sqrt(C)$: a straight line supports the law
 
 ## Method
 1. With the source far away, measure the **background** count for several minutes.
@@ -15,14 +16,17 @@ $$I=k/x^2$$
 5. Subtract the background rate from each count rate to get C.
 
 ## Graph
-find: systematic distance error, intercept
-The true distance is d + e, where e is unknown.
+find: systematic distance error, intercept, why not plot against 1/d squared
+The true distance is d + e, where e is unknown: nobody can see where in the source and in the tube it begins and ends.
+1. The law:
 $$C=k/(d+e)^2$$
-$$d=sqrt(k)/sqrt(C)-e$$
+2. Take the square root and turn it round:
+$$d=sqrt(k)×1/sqrt(C)-e$$
 Plot d against $1/sqrt(C)$. A **straight line** supports the law, and the intercept is −e.
 
 ## Accuracy
-+ count for longer where the rate is low: decay is **random**
+find: uncertainty, random decay
++ count for longer where the rate is low: decay is **random**, and more counts give a smaller percentage uncertainty
 
 ## Safety
 find: radiation hazard
@@ -30,3 +34,6 @@ find: radiation hazard
 - keep it at a distance and for a short time
 - return it to its lead-lined box
 ! forgetting to subtract the background
+
+## Go on
+[Inverse square law: put numbers in](form:Inverse Square Law)

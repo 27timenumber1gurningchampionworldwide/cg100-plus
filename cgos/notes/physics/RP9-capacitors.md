@@ -1,11 +1,15 @@
-ref: 3.7.4.4
-group: Capacitance
-find: capacitor charge discharge time constant log graph required practical 9
+ref: RP9
+group: Required practicals
+find: required practical 9, RP9, practicals, capacitor charge and discharge, time constant, exponential decay, log graph, capacitance from a graph
 
 # Capacitor Practical
 
-Record the p.d. as a capacitor **charges** and **discharges** through a resistor.
-$$V=V_0*e^(-t/(RC))$$
+Record the pd as a capacitor **charges** and **discharges** through a resistor.
+| Discharging | Charging |
+|---|---|
+| $V=V_0*e^(-t/(R*C))$ | $V=V_0*(1-e^(-t/(R*C)))$ |
+
++ discharging: plot ln V against t. The gradient is $-1/(R*C)$
 
 ## Method
 1. Connect a supply, a two-way switch, a capacitor and a resistor, with a voltmeter across the capacitor.
@@ -15,15 +19,26 @@ $$V=V_0*e^(-t/(RC))$$
 5. For charging, start empty and record V as it rises.
 
 ## Graph
-find: ln v against t, half life
-$$ln(V)=ln(V_0)-t/(RC)$$
-Plot ln V against t. It is a straight line with gradient −1/RC.
+find: ln v against t, find the capacitance from the gradient
+For the discharge:
+$$ln(V)=ln(V_0)-t/(R*C)$$
+1. Plot ln V against t: a straight line.
+2. Its gradient is $-1/(R*C)$, so:
+$$C=-1/("gradient"×R)$$
 
 ## Time constant
+find: 37%, half life, time to halve
 + τ = RC is the time to fall to **37%** of V₀
-$$T_(1/2)=0.69RC$$
++ the half-life T½ is $0.69*R*C$ (given)
 
 ## Accuracy
+find: uncertainty, data logger
 + a large RC gives more time to take readings
 + a data logger takes many readings with no reaction time
 ! connecting an electrolytic capacitor the wrong way round
+
+## Safety
+- keep below the **voltage** written on the capacitor, and join + to +: it can burst
+
+## Go on
+[Capacitor discharge: put numbers in](form:Capacitor Discharge)

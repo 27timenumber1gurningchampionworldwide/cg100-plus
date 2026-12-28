@@ -1,12 +1,13 @@
-ref: 3.2.3.1
-group: Group 7
-find: test ions cations anions precipitate halide sulfate carbonate ammonium required practical 4
+ref: RP4
+group: Required practicals
+find: required practical 4, RP4, practicals, test ions, cations anions, precipitate, halide, sulfate, sulphate, carbonate, ammonium, hydroxide, group 7, silver nitrate, barium chloride
 
 # Ion Test Practical
 
-Test **anions** in this order: carbonate, sulfate, halide.
+Test **anions** in this order: **carbonate, sulfate, halide**.
 
 ## Anions
+find: test for chloride bromide iodide, ammonia
 | Add | See | Ion |
 |---|---|---|
 | dilute acid | fizzes, limewater cloudy | CO₃²⁻ |
@@ -17,16 +18,24 @@ Test **anions** in this order: carbonate, sulfate, halide.
 | red litmus | turns blue | OH⁻ |
 
 ## Cations
-find: group 2
+find: group 2 metal ions, magnesium calcium strontium barium
 | Ion | With NaOH | With H₂SO₄ |
 |---|---|---|
 | Mg²⁺ | white precipitate | no precipitate |
-| Ca²⁺ | slight precipitate | slight precipitate |
+| Ca²⁺ | slight white precipitate | slight white precipitate |
 | Sr²⁺ | very slight | white precipitate |
 | Ba²⁺ | no precipitate | white precipitate |
 
-**NH₄⁺**: warm with NaOH. The gas turns damp red litmus **blue**.
+**NH₄⁺**: warm with NaOH. The gas, ammonia, turns damp red litmus **blue**.
 
 ## Why the acid
+find: why is nitric acid added, why not hydrochloric acid
 + the acid removes **carbonate**, which would give a false precipitate
 ! using HCl before silver nitrate adds chloride ions
+! using H₂SO₄ before barium chloride adds sulfate ions
+
+## Method and safety
+find: how much to use, dropwise
+- about 10 drops of each in a clean test tube. Add drop by drop, shake, then in excess.
+- barium chloride is toxic. Use concentrated ammonia in a **fume cupboard**.
++ write what you see, also "no visible change"

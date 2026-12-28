@@ -301,6 +301,7 @@ v210numpytest 797 797
 v210numpyemutest 24 24
 v210notestest 225 225
 v210notesemutest 11 11
+v210practicaltest 186 186
 v210landtest 22 22
 v210glidetest 133 133
 v210glideemutest 20 20

@@ -1,11 +1,12 @@
-ref: 3.5.1.3
-group: Electricity
-find: resistivity wire micrometer ammeter voltmeter resistance length required practical 5
+ref: RP5
+group: Required practicals
+find: required practical 5, RP5, practicals, resistivity of a wire, micrometer, ammeter, voltmeter, resistance against length, electricity, constantan
 
 # Resistivity Practical
 
 Measure the **resistance** of different lengths of a wire.
 $$R=(ρ*L)/A$$
++ plot R against L, then $ρ="gradient"×A$
 
 ## Method
 1. Measure the diameter with a **micrometer** in several places and take the mean.
@@ -15,13 +16,23 @@ $$R=(ρ*L)/A$$
 5. Repeat for at least six lengths.
 
 ## Calculate
-$$A=π*d^2/4$$
-Plot R against L. The gradient is $ρ/A$, so:
-$$ρ="gradient" × A$$
+find: gradient, cross-sectional area
+1. The area, with d in metres:
+$$A=(π*d^2)/4$$
+2. Plot R against L. The gradient is $ρ/A$, so:
+$$ρ="gradient"×A$$
+ρ is in Ω m.
 
 ## Accuracy
-find: heating, intercept, contact resistance
+find: heating, intercept, contact resistance, uncertainty
 + keep the current **small** and switch off between readings, so the wire does not heat up
++ keep the wire straight along the ruler, without kinks
 + an intercept shows **contact resistance**, and the gradient is not affected
-- the diameter gives the largest percentage uncertainty, counted twice
+- the diameter usually gives the largest percentage uncertainty, counted twice
 ! using the diameter as the radius
+
+## Safety
+- a thin wire with a large current gets hot: keep the current small, and don't touch it
+
+## Go on
+[Resistivity: put numbers in](form:Resistivity)

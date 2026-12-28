@@ -18,7 +18,7 @@ all: lib/* tools/build-* build.sh cgos/stub/* cgos/tools/packcore.py cgos/CMakeL
 # themselves (those are looked at)
 none: cgos/notes/* cgos/sim/* docs/* *.md .github/* .devcontainer/* .gitignore .gitattributes LICENSE */COPYING COPYING */LICENSE */CHANGES badapple/* tear/* cucheck/* demo/* hello/* voxel/* new-addin.sh tools/get-* tools/ci-* tools/mk* tools/cbpalette.py tools/cudb.py cgos/tools/*
 
-# only the subjects' notes changed: this one suite and nothing else (docs/NOTES.md)
+# only the subjects' notes changed: v210notestest, v210practicaltest and nothing else (docs/NOTES.md)
 notes: cgos/notes/* docs/NOTES.md
 
 # compiled away in the simulator, or only there

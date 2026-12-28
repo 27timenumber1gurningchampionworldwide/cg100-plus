@@ -282,6 +282,26 @@ static note_hit_t hit(int s, int t, int sect, int score)
     char const *h = str(&ix[s], section(&ix[s], sect) + 4);
     return (note_hit_t){ .id = (int16_t)t, .line = (int16_t)(sect - T_FIRST(topic(&ix[s], t))), .src = (uint8_t)(NS_TOPIC + s), .page = true, .score = (uint8_t)(score > 255 ? 255 : score), .len = (uint16_t)strlen(h), .s = h };
 }
+/* "required practical 7", "practical 7", "rp 7", "rp7": the ref the practical has, RP7 (one digit is no word of the index) */
+static bool practical(char const *q, char *ref)
+{
+    int e = (int)strlen(q), d, a;
+    while(e && q[e - 1] == ' ') e--;
+    for(d = e; d && q[d - 1] >= '0' && q[d - 1] <= '9'; ) d--;
+    if(d == e || e - d > 2) return false;
+    for(a = d; a && q[a - 1] == ' '; ) a--;
+    int const l = a;
+    while(a && q[a - 1] != ' ') a--;
+    char w[12];
+    if(l - a >= (int)sizeof w) return false;
+    for(int i = a; i < l; i++) w[i - a] = (char)(q[i] | 32);
+    w[l - a] = 0;
+    if(strcmp(w, "rp") && strcmp(w, "practical")) return false;
+    memcpy(ref, "RP", 2);
+    memcpy(ref + 2, q + d, (size_t)(e - d));
+    ref[2 + e - d] = 0;
+    return true;
+}
 int notes_had;
 int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, int nw, bool loose, note_hit_t *out, int max)
 {
@@ -307,6 +327,14 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
             if(k < l || (r[k] >= '0' && r[k] <= '9' && q[k - 1] != '.')) continue;
             int const t = (int)be16(list + LISTED * i);
             put(out, &n, max, hit(s, t, T_FIRST(topic(x, t)), 255), 100000 - i - (r[k] != 0) * 1000, scores);
+        }
+        if(n) return n;
+    }
+    char rp[8];
+    if(practical(q, rp)) {
+        for(int i = 0; i < nl && !n; i++) {
+            int const t = (int)be16(list + LISTED * i);
+            if(!strcmp(str(x, list + LISTED * i + 4), rp)) put(out, &n, max, hit(s, t, T_FIRST(topic(x, t)), 255), 100000, scores);
         }
         if(n) return n;
     }
