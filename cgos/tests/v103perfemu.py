@@ -268,7 +268,9 @@ def measured():
                 sent = d['bursts'] or [d['first']]
                 last = [x for x, y in zip(sent, [-1e9] + sent) if not 485 < x - y < 515][-1]
                 blink = d['busy'] > last + 400 and ((d['busy'] - last + 15) % 500 < 30 or 995 < d['busy'] < 1010 or d['awake'] < last + 6)       # (the clock's second: 5 ms awake, whenever it comes)
-                r['%s | %d %s' % (n, i + 1, d['key'])] = [d['first'], last, last if blink else d['busy']]
+                # (V210PACK: the same second after a key whose work goes on behind its last change: awake all in all, less those 5 ms)
+                far = not blink and d['busy'] > last + 400 and d['awake'] < last + 60
+                r['%s | %d %s' % (n, i + 1, d['key'])] = [d['first'], last, last if blink else max(last, d['awake'] - 5) if far else d['busy']]
         for n, f in b:
             for d in f.result(): r['%s | held %s' % (n, d['key'])] = [d['mean'], d['awake']]
     return r

@@ -72,6 +72,9 @@ Whoever is quicker than that waits for the one block, 10 to 60 ms. A key pressed
 **A crash found on the way, on `main` too.** When an app is left, its state is packed by a function called by its address. No stub counts such a call, so with little memory its part could be closed while it
 ran: an illegal instruction, CG100+ stops. Financial and Geometry could do it already. Such calls go through `part_run()` now.
 
+**A rule of the processor that was not kept, on `main` too.** After a write to the TLB's arrays the SH-4A asks for an `icbi` before the next address that goes through it. Opening and closing a part
+had none (`lib/codemap.S`). The strict emulator says so now that 3D Graph is in a part (`v200g3dhwtest`); no fault was ever seen from it. One instruction.
+
 **What takes the room now**: the 40 largest, in bytes.
 
 | bytes | | name | bytes | | name |
@@ -169,7 +172,11 @@ Send every part that `parts.json` calls required (`CGCASIO.CGP` and `CGFORMS.CGP
 - New: `packcoretest` (45 checks: the stub's unpacker instruction by instruction, each block's sum, what others read in the file; also on GitHub) and `packcoreemutest` (68: loaders, damage, time, opening ahead, keys during it).
 - The unpacked bytes are the linked core's, every one.
 - Changed, because they looked at the file where the running code is: `v200selftestemu`, `v200usbtest`, `v210usbscreensemutest`, `v200realtest`, `v210newcoretest`, `partstest`, `v103perfemu`, `v200powertest`,
-  `v101crashtest`. They ask the same as before. `v210keysemutest` leaves out four more sectors that the OS keeps of the storage, as others are read last now.
+  `v101crashtest`. They ask the same as before.
+  `giacparttest`, `v200g3dboxtest`, `v201cachetest` fill the memory: they close the apps that HOME opened ahead first, for those give theirs back. `v103perftest`: the clock's second is not counted as a key's work when it comes
+  after a key that goes on working behind its last change. `v210keysemutest` leaves out four more sectors that the OS keeps of the storage, as others are read last now.
+- Two checks fail on `main` as well, and their suites are above their baselines all the same: `scitest` (search "ion": Specific Charge is the fourth row, since Tests for Ions is there) and `v200fonttest`
+  (Great Sage: 39 pixels of a lit row's text are no mixture of its two colours). The first is **for Criftal**.
 - `v200teartest`, "pace: files, OLED full": 43 of 45 now and then, on `main` too; it depends on where the panel's scan is.
 
 **Only a real calculator can say**: the start's time, the message and its AC, an app opened right after HOME, a USB session. They are in the list of things to try.

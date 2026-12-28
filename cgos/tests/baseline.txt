@@ -136,10 +136,10 @@ v110mergetest 36 36
 v110filestest 42 42
 v110merge2test 56 56
 v101geomtest 735 789
-v110geomtest 98 98
+v110geomtest 100 100
 v101geom3test 25 25
 v101conictest 1059 1182
-v110conictest 122 122
+v110conictest 123 123
 v110linktest 54 54
 v110idletest 54 54
 v110ontest 25 25
@@ -167,7 +167,7 @@ edxstatstest 90 90
 lettertest 3818 3818
 edxmechtest 132 132
 scitest 11537 11537
-scitabletest 1808 1808
+scitabletest 1810 1810
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
@@ -212,7 +212,7 @@ packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
 partstest 508 508
-partsgiactest 336 336
+partsgiactest 364 364
 noparttest 188 188
 v200cstest 1933 1933
 latecalltest 35 35
@@ -229,12 +229,12 @@ v200stoptest 314 314
 v200g3dtest 203 203
 v200g3dboxtest 225 225
 v200g3dhwtest 140 140
-v200smoothtest 374 374
+v200smoothtest 376 376
 v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 104 104
+groupstest 105 105
 v200carettest 333 333
 v200caretemutest 14 14
 v200dimtest 1551 1551
@@ -288,7 +288,7 @@ v210checkemutest 22 22
 v200pridetest 298 298
 simanytest 350 350
 v200subjsearchtest 287 287
-v210formstest 7436 7436
+v210formstest 7508 7508
 v210showtest 530 530
 v210showemu 56 56
 v210practest 1923 1923
@@ -302,7 +302,7 @@ v210numpyemutest 24 24
 v210notestest 225 225
 v210notesemutest 11 11
 v210landtest 22 22
-v210glidetest 131 131
+v210glidetest 133 133
 v210glideemutest 18 18
 greatsagetest 70 70
 v210newcoretest 64 64
