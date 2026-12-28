@@ -7,17 +7,21 @@ find: show that the equation has a root between 1.3 and 1.4, explain why the cha
 
 If f is **continuous** and f(a) and f(b) have **opposite signs**, there is a **root between a and b**.
 
-> Show x³ + 2x − 5 = 0 has a root between 1.3 and 1.4
-1. f(x) = x³ + 2x − 5 (all on one side)
-2. f(1.3) = −0.203, f(1.4) = 0.544
+> Show $x^3+2x-5=0$ has a root between 1.3 and 1.4
+1. All on one side:
+$$f(x)=x^3+2x-5$$
+2. f(1.3) = −0.203 and f(1.4) = 0.544
 3. "**Change of sign** and f is **continuous**, so there is a root between 1.3 and 1.4."
 + Both numbers, both signs, "change of sign", "continuous", and what follows from it.
 
 ## Right to 3 decimal places
 find: correct to 3 decimal places, upper bound lower bound, suitable interval
 
-Take the two bounds of the rounded number. **For 1.328:** f(1.3275) and f(1.3285).
-f(1.3275) = −0.0056, f(1.3285) = 0.0017: a change of sign, so the root is **1.328 to 3 d.p.**
+Take the two bounds of the rounded number.
+> Show the root is 1.328
+- f(1.3275) = −0.0056
+- f(1.3285) = 0.0017
+A change of sign, so the root is **1.328 to 3 d.p.**
 ! f(1.327) and f(1.329) are too wide.
 
 ## When it goes wrong

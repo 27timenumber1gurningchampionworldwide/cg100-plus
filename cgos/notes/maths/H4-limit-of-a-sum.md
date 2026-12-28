@@ -22,17 +22,22 @@ poly ((7+N-abs(7-N))*2/N) 0 ((8+N-abs(8-N))*2/N) 0 ((8+N-abs(8-N))*2/N) 0.25*((7
 plot 0.25*x^2 0 4 red thick
 axes "" ""
 view
-text 200 16 "y = x²/4 from 0 to 4" red
+math 200 -2 "y=x^2/4" red
+text 266 16 "from 0 to 4" red
 num 200 40 "Rectangles: " 8*(N-1)*(2*N-1)/(3*N*N) 3
-text 200 60 "Area: 16/3 = 5.33"
-text 200 84 "More of them: closer."
+text 200 66 "Area:"
+math 238 50 "16/3=5.33"
+text 200 96 "More of them: closer."
 ```
 
 ## In a question
 find: limit sigma 2x delta x, write as an integral
 
-> The limit of Σ 2x δx, from x = 1 to x = 4, as δx → 0
-= ∫ 2x dx from 1 to 4 = [x²] = 16 − 1 = **15**
+> The limit of $∑2x*δx$, from x = 1 to x = 4, as δx → 0
+1. It is this integral:
+$$=∫_1^4 2x*dx$$
+2. Work it out:
+$$=[x^2]_1^4=16-1=15$$
 + The integral sign with its limits and "dx" is the first mark. The value is the second.
 The Σ has gone, so there is no "lim" and no δx in the integral.
 

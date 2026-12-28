@@ -5,7 +5,7 @@ find: use the iterative formula to find x2 x3 x4, draw a cobweb diagram, explain
 
 # Iteration, Newton-Raphson
 
-**xₙ₊₁ = g(xₙ):** put x₁ in, put the answer in again, and so on. If it settles at a number α, then α = g(α), a root of x = g(x).
+$x_(n+1)=g(x_n)$: put x₁ in, put the answer in again, and so on. If it settles at a number α, then α = g(α), a root of x = g(x).
 $$x_(n+1)=x_n-(f(x_n))/(f'(x_n))$$ given
 That is **Newton-Raphson**, for f(x) = 0.
 **On the calculator:** x₁, EXE, then the formula with Ans for x, and EXE again and again.
@@ -13,8 +13,13 @@ That is **Newton-Raphson**, for f(x) = 0.
 ## Rearrange
 find: show that x^3 + 2x - 5 = 0 can be written as x =, make x the subject
 
-**x³ + 2x − 5 = 0:** x³ = 5 − 2x, so **x = ∛(5 − 2x)**
-x₁ = 1.3: x₂ = 1.3389, x₃ = 1.3243, x₄ = 1.3298. It goes to 1.328.
+> $x^3+2x-5=0$
+1. x³ alone: $x^3=5-2x$
+2. Take the cube root:
+$$x=root(3,5-2x)$$
+3. With x₁ = 1.3:
+$$x_2=root(3,5-2×1.3)=1.3389$$
+Then x₃ = 1.3243 and x₄ = 1.3298. It goes to 1.328.
 + Keep all the digits in the calculator, and write as many as asked.
 
 ## Staircase
@@ -72,16 +77,18 @@ cap Start on the x-axis at x₁. Always go to the curve first.
 step 2-
 cap The web closes in on the crossing: it converges.
 ```
-It **converges** when the curve is less steep than y = x there: **|g'(x)| < 1** near the root. Else each step goes further from the crossing: it **diverges**.
+It **converges** when the curve is less steep than y = x there: $|g'(x)|<1$ near the root. Else each step goes further from the crossing: it **diverges**.
 + In your drawing, mark x₁, x₂, x₃ on the x-axis.
 
 ## Newton-Raphson
 find: worked example, tangent, second approximation
 
-> f(x) = x³ + 2x − 5, x₁ = 1.3
-1. f'(x) = 3x² + 2
-2. x₂ = 1.3 − (−0.203)/7.07 = **1.3287**
-3. x₃ = **1.3283**
+> $f(x)=x^3+2x-5$ with $x_1=1.3$
+1. Differentiate:
+$$f'(x)=3x^2+2$$
+2. Into the formula:
+$$x_2=1.3-(-0.203)/7.07=1.3287$$
+3. Again, with x₂: x₃ = **1.3283**
 + Write f'(x) and one line with the numbers in.
 
 ```fig 118
@@ -104,7 +111,7 @@ text 212 82 "x₃ = 1.46, root 1.41"
 ## When Newton-Raphson fails
 find: explain why x1 = cannot be used, stationary point, horizontal tangent, divide by zero
 
-- **f'(x₁) = 0**, a stationary point: the tangent is **horizontal** and never meets the axis (dividing by 0).
+- $f'(x_1)=0$, a stationary point: the tangent is **horizontal** and never meets the axis (dividing by 0).
 - **x₁ close to a turning point:** the tangent goes far away, perhaps to another root.
 - The next x lies outside the domain, such as ln of a negative number.
 

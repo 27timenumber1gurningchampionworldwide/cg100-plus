@@ -60,8 +60,9 @@ find: linearise cooling model, ln(21 - T) against t, rearrange to obtain ln, sho
 1. The e part alone:
 $$A*e^(-kt)=25-T$$
 2. Take ln:
-$$ln(25-T)=ln(A)-kt$$
-3. Plot ln(25 − T) against t: gradient **−k**, intercept **ln A**.
+$$ln(25-T)=ln(A)+ln(e^(-kt))$$
+$$=ln(A)-kt$$
+3. Plot ln(25 − T) against t: the gradient is **−k**, the intercept **ln A**
 **The line through (0, 3) and (15, 0):**
 $$A=e^3=20.1$$
 $$k=3/15=0.2$$
