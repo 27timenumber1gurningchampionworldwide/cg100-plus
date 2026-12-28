@@ -16,7 +16,7 @@ styles and effects, Start-up Animation, animations from a file.
  emu     Casio's OS 02.20 in cgemu: steps a second, SHIFT AC to the first picture and to black, ON with a start
 
 Prints 'passed N of M'."""
-import io, random, re, struct, sys, partfiles
+import math, io, random, re, struct, sys, partfiles
 import scratch
 from v200animlib import *
 from onbcfg import settings
@@ -449,6 +449,13 @@ if want('files') or want('hook') or want('emu') or want('off'):
     p1, p2 = mk('a.gif', 'POWEROFF.CGA'), mk('a.gif', 'STARTUP.CGA')
     OWN = open(TMP + '/POWEROFF.CGA', 'rb').read() if p1.returncode == 0 else b''
     MY = {'My files/POWEROFF.CGA': OWN, 'My files/STARTUP.CGA': OWN}
+    from PIL import Image
+    im = Image.new('RGB', (396, 224))
+    im.putdata([(int(127 + 120 * math.sin(x / 61 + y / 90)), int(127 + 120 * math.sin(y / 37 + 1)), int(127 + 120 * math.cos((x - y) / 80))) for y in range(224) for x in range(396)])
+    im.save(TMP + '/photo.png')
+    os.mkdir(TMP + '/ph')
+    subprocess.run([sys.executable, HERE + '/../tools/mkanim.py', TMP + '/photo.png', TMP + '/ph/POWEROFF.CGA'], check=True, stdout=subprocess.DEVNULL)
+    PHOTO = open(TMP + '/ph/POWEROFF.CGA', 'rb').read()
 # --- off -------------------------------------------------------------------------------------------------------
 OFFK = 'OK 1 PLUS 2 SHIFT AC'
 CUR = 60                    # pixels the cursor may differ in
@@ -538,6 +545,12 @@ if want('off'):
             y = next(i for i in range(224) if r[i] > .02 * max(r))
             worst = max(worst, max(r[y:y + 3]) / max(r))
         check('%s, Your Screen: no hard line at its upper end (%.2f of its light in the first rows)' % (th, worst), worst < .5)
+    # a photo: more colours than there is a list for
+    photo = [px(b) for w, b in frames(OFFK, 'Amber', 7, 0, files={'My files/POWEROFF.CGA': PHOTO})[0] if w.startswith('off-')]
+    q = moves(photo)
+    check('a photo closes as the others: %d pictures, then the same line and dot' % len(q), photo[-1] == BLACK and q[-26:] == own[(7, 0, 'Amber')][-26:], len(q))
+    edge = [max(abs(a - b) for a, b in zip(r, r[1:])) / max(r) for r in map(rows_of, q[2:6])]
+    check('... its ends are soft too: %.2f of its light from a row to the next' % max(edge), max(edge) < .35, edge)
     fr = [(w, b) for w, b in offs((3, 1, 'OLED'))[1]]
     l = [sum(px(b)[::50]) for w, b in fr if w.startswith('off-')]
     check('Fade never gets brighter again', all(b <= a * 1.02 for a, b in zip(l, l[1:])), l)
@@ -842,6 +855,12 @@ if want('emu'):
             check('emu: SHIFT AC, %s, %s, theme %d%s: the first picture after %.0f ms, dark after %.0f, %.0f ms apart at most' % (OFF_STYLES[j[0]], EFFECTS[j[1]], j[2],
                   ', on ' + j[3] if j[3] else '', t[0][0] if t else -1, t[-1][0] if t else -1, max(g or [0])),
                   t and t[0][0] <= 20 and t[-1][0] <= longest(j) and t[-1][1] == 0 and len(g) > 10 and max(g) <= even, (t[:3], t[-3:], g))
+        # a photo has the most to draw (70 ms a frame): it stands until its closing can go through without a stop
+        st = A.installed('t_photo', dict(OFFANIM=7, OFFFX=0, THEME=0), files=[(TMP + '/ph/POWEROFF.CGA', 'POWEROFF.CGA')])
+        t = TR(A.drv('load=' + st, *SUM, 'slice=1', 't0', 'down=AC', 'trace=1:2600'))
+        g = gaps([x[0] for x in t[1:]])[1:-2]
+        check('emu: a photo: it stands for %.0f ms, then closes, %.0f ms apart at most' % (t[2][0] if len(t) > 2 else -1, max(g or [0])),
+              len(g) > 30 and max(g) <= 17.5 and t[2][0] <= 800 and t[-1][1] == 0, (t[:3], g))
         def white(p):
             q = list(Image.open(p).convert('RGB').resize((60, 40)).getdata())
             return sum(min(a) > 235 for a in q) / len(q)

@@ -387,7 +387,7 @@ static void build_text(void)
 #include "offstyle.h"
 extern uint8_t const namefont_z[];
 extern int const namefont_len, namefont_zlen, namefont_n;
-#define NAME_CAP    100         /* a capital's height in the outlines: the name's ... */
+#define NAME_CAP    80          /* a capital's height in the outlines: the name's ... */
 #define BIG_CAP     180         /* ... and the big letter's */
 #define BIG_PX      84          /* the big letter on the panel (the C: 88) */
 #define NAME_PX     26          /* the name's capitals at most, as CG100+'s */
@@ -1405,7 +1405,7 @@ static void look_at(int ms, look_t *k)
             int one = 4080 * 4096 / 992;                /* (a sum of 32 shares: 992 is full) */
             k->own = (one * gain >> 8) * t >> 8;
             for(int i = 0; i < 3; i++) k->sum[i] = ((one * gain >> 8) * (256 - t) >> 8) * tint.c[i] / 255;
-            k->soft = EDGE_MIN * 256 + (EDGE_MAX - EDGE_MIN) * m;
+            k->soft = (EDGE_MIN * 256 + (EDGE_MAX - EDGE_MIN) * m) * (128 + whole_lit) >> 7;       /* (the lighter, the softer: it would be seen) */
             if(k->soft > hh / 2) k->soft = hh / 2;
             k->veil = ((VEIL * (dark * dark >> 8) >> 8) * (m * m >> 8) >> 8) * whole_grey >> 8;
             k->end = (SPILL_AMP * (m < 64 ? m * 4 : 256) >> 8) * (256 - (whole_lit * 5 >> 3)) >> 8;    /* (never brighter than itself) */

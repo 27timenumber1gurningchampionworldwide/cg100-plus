@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from deflate import pack
 from langlist import ACCENTS
-CAP = (100, 180)                        # (boot.c: NAME_CAP)
+CAP = (80, 180)                         # (boot.c: NAME_CAP)
 BOLD = 0.017                            # of a capital's height: what each side of a stroke grows by (mkboot.py's 0.45 px of 26)
 big = instancer.instantiateVariableFont(TTFont(sys.argv[1]), {'wght': 900})
 small = TTFont(sys.argv[2])
