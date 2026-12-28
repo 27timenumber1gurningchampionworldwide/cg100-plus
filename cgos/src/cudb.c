@@ -813,7 +813,8 @@ static void line_atoms(int at, int n, bool sheet, int kind)
     int const in = nt.group, all = nt.on ? groups : 0;
     for(int r = 0; r < nr; r++) {
         int s = at + runs[r].at, e = s + runs[r].len;
-        if(!in) nt.group = nt.on && runs[r].kind == RUN_BOLD && !heading && kind != ML_LINK && all < 250 ? ++groups : 0;
+        bool const key = runs[r].kind == RUN_BOLD || (runs[r].kind == RUN_MATH && s >= at + 3 && !memcmp(nb + s - 3, "**$", 3));     /* (a formula between ** too) */
+        if(!in) nt.group = nt.on && key && !heading && kind != ML_LINK && all < 250 ? ++groups : 0;
         if(runs[r].kind == RUN_MATH) {
             expr_t *x = runs[r].len <= CUDB_MATH_MAX ? cudb_math(nb + s, runs[r].len) : NULL;
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
@@ -917,6 +918,7 @@ static int own_kind(char const *s, int n, int kind, int *body)
     if(n > 2 && (*s == '+' || *s == '!') && s[1] == ' ') { *body = 2; return *s == '+' ? ML_TICK : ML_CROSS; }
     if(n > 4 && *s == '[' && s[n - 1] == ')') for(int i = 1; i < n - 2; i++) if(s[i] == ']' && s[i + 1] == '(') { *body = 1; return ML_LINK; }
     if(n > 9 && *s == '$' && s[1] == '$' && s[n - 1] == 'n' && (!memcmp(s + n - 8, "$$ given", 8) || !memcmp(s + n - 8, "$$ learn", 8))) { *body = 2; return ML_MATH; }
+    if(n > 8 && !memcmp(s, "**$$", 4) && (!memcmp(s + n - 4, "$$**", 4) || (n > 14 && (!memcmp(s + n - 10, "$$** given", 10) || !memcmp(s + n - 10, "$$** learn", 10))))) { *body = 4; return ML_MATH; }     /* (one that "Cover the Answers" covers) */
     if(kind == ML_TEXT) for(int i = 1; i + 4 < n; i++) if(!memcmp(s + i, " :: ", 4)) return ML_TERM;
     return kind;
 }
@@ -925,7 +927,7 @@ static int own_kind(char const *s, int n, int kind, int *body)
 /* "s⁻¹": stays with the word before it */
 static bool unit_at(int i)
 {
-    if(i && atoms[i - 1].font == F_MATH && atoms[i].font != F_MATH && atoms[i].at == atoms[i - 1].at + atoms[i - 1].len + 1 && strchr(",.;:)?!", nb[atoms[i].at])) return true;     /* "$x$," */
+    if(i && atoms[i - 1].font == F_MATH && atoms[i].font != F_MATH && (atoms[i].at == atoms[i - 1].at + atoms[i - 1].len + 1 || (atoms[i].at == atoms[i - 1].at + atoms[i - 1].len + 3 && nb[atoms[i].at - 1] == '*')) && strchr(",.;:)?!", nb[atoms[i].at])) return true;     /* "$x$," */
     if(atoms[i].font == F_MATH || atoms[i].len > 12) return false;
     for(int k = 0; k + 2 < atoms[i].len; k++) if(!memcmp(nb + atoms[i].at + k, "\xe2\x81\xbb", 3)) return true;
     return false;
@@ -965,7 +967,10 @@ bool note_layout(bool sheet, bool cut)
             expr_t *x = len > 0 && len <= CUDB_MATH_MAX ? cudb_math(nb + s, len) : NULL;
             if(x) {
                 int const mark = nt.on && end < e && nb[e - 1] == 'n' ? nb[e - 2] == 'r' ? BK_LEARN : BK_GIVEN : 0;
-                if(!(nt.on ? maths_rows(x, s, len, mark) : maths_row(x, s, len, true, 0))) return false;
+                nt.group = nt.on && body == 4 && groups < 250 ? ++groups : 0;
+                bool const ok = nt.on ? maths_rows(x, s, len, mark) : maths_row(x, s, len, true, 0);
+                nt.group = 0;
+                if(!ok) return false;
             }
             else {
                 kind = ML_TEXT;
@@ -1121,6 +1126,7 @@ void draw_note(int scroll, bool cut)
             m2_measure(maths[a->math], &w, &up, &down);
             int mx = v->x;
             if((v->blk == BK_GIVEN || v->blk == BK_LEARN) && w <= VIEW_W - 12 - GIVEN_W && mx + w > VIEW_W - 8 - GIVEN_W) mx = VIEW_W - 8 - GIVEN_W - w;      /* (beside its mark) */
+            if(nt.cover && a->kind > nt.shown) { fill(mx, y + 3, mx + w - 1, y + v->h - 4, a->kind == nt.shown + 1 ? 0x7bef : LIGHT); continue; }
             if(fnd.n) draw_marks(a, NULL, mx - 2, y, v->h - 1, 0);
             m2_draw(maths[a->math], mx, y + 3 + up, NULL);
             continue;
