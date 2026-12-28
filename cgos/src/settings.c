@@ -7,6 +7,7 @@
 #include "os.h"
 #include "eval.h"
 #include "settings.h"
+#include "offstyle.h"
 #include "parts.h"
 #include "board.h"
 #include "subject.h"
@@ -106,7 +107,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_BOOTSTART]  = { "Start in CG100+", NULL, T_TOG },
     [SI_POWERMODE]  = { "Power Mode", "Battery Saver\nNormal\nFast", T_LIST },
     [SI_LOWER]      = { "Lowercase Letters", NULL, T_TOG },
-    [SI_OFFANIM]    = { "Power-off Style", "Off\nCG100+\nCasio\nYour Screen\nTheme\nMinimal\nName\nYour Own", T_LIST },   /* V1IMP: was "Power-off Animation", which ran into its toggle; V1PWR: a choice of three */
+    [SI_OFFANIM]    = { "Power-off Style", "Off\nCG100+\nCasio\nYour Screen\n\n\nName\nYour Own", T_LIST },   /* V1IMP: was "Power-off Animation", which ran into its toggle; V1PWR: a choice of three */
     [SI_CSVSEP]     = { "Separator", "Comma\nSemi-Colon", T_LIST },
     [SI_CSVDEC]     = { "Decimal Separator", "Period\nComma", T_LIST },
     [SI_CSVSUB]     = { "Import Sub Name", NULL, T_TOG },
@@ -126,8 +127,8 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_MENUNUM]    = { "Menu Numbers", NULL, T_TOG },     /* V200MENUNUM */
     [SI_HELP]       = { "CG100+ Help", NULL, T_TOG },      /* V200ONB */
     [SI_ANIMSPEED]  = { "Animation Speed", "Fast\nNormal\nRelaxed", T_LIST },
-    [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade\nShutter\nDissolve\nGlitch\nRings", T_LIST },
-    [SI_STARTANIM]  = { "Start-up", "Your Screen\nCG100+\nFade\nCRT\nYour Own", T_LIST },
+    [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade", T_LIST },
+    [SI_STARTANIM]  = { "Start-up", "Your Screen\nCG100+\nFade\nCRT\nYour Own\nGreat Sage", T_LIST },
     [SI_CARET]      = { "Smooth Cursor", "Off\nSlow\nMedium\nFast", T_LIST },          /* V200CARET */
     [SI_CARETBLINK] = { "Blink", "Casio\nFade\nPulse\nSolid", T_LIST },
     [SI_CARETSHAPE] = { "Shape", "Casio\nThin\nBlock\nOutline\nUnderline", T_LIST },
@@ -144,6 +145,9 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_LINES]      = { "Graph Lines", "Smooth\nCasio", T_LIST },     /* V200SMOOTH */
     [SI_CASHOME]    = { "CAS (Experimental)", NULL, T_TOG },         /* V210CAS */
     [SI_NOTESHOME]  = { "Notes on HOME", NULL, T_TOG },              /* V210NOTES */
+    [SI_TOOLSOPEN]  = { "TOOLS Key", "Add-in Menu\nCG100+", T_LIST },     /* V210KEYS */
+    [SI_INKEY]      = { "Extra Key", "Off\nCATALOG\nVARIABLE", T_LIST },
+    [SI_OUTKEY]     = { "Exit Key", "Off\nSHIFT HOME\nALPHA HOME", T_LIST },
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
 };
@@ -253,7 +257,8 @@ static void push(void)
    Version 0 ("CG12", 12 bytes) is still read. A damaged file is ignored. */
 #define CFG_VALUES 80
 #define CFG_MORE   28       /* V200STOP, V200CARET: the values past the 80th, in a block of their own after the rest */
-_Static_assert(SI_COUNT < CFG_VALUES + CFG_MORE, "CG100P.CFG is full");
+#define CFG_THIRD  32       /* V210KEYS: and past the 107th, in a third: a longer second one would have been a damaged one to every other version */
+_Static_assert(SI_COUNT <= CFG_VALUES + CFG_MORE - 1 + CFG_THIRD, "CG100P.CFG is full");
 typedef struct { uint32_t magic; uint8_t angle, bigint, format_menu, complex, full, reasons, backlight, exactlog; } cfg0_t;
 typedef struct {
     uint32_t magic;
@@ -266,6 +271,9 @@ typedef struct {
    of its settings stay when somebody goes back a version (a larger count was taken for a damaged file). n: how many values the
    second part has. A file with only the first part, or a damaged second one: these start as they come */
 typedef struct { cfg_t c; uint8_t v[CFG_MORE - 1], n; uint32_t sum; } cfg2_t;
+/* The same again: an older CG100+ reads the first two and finds them whole */
+#define CFG_TWO (CFG_VALUES + CFG_MORE - 1)
+typedef struct { cfg2_t f; uint8_t v[CFG_THIRD], n, none[3]; uint32_t sum; } cfg3_t;
 #define CFG0_MAGIC 0x43473132u      /* "CG12" */
 #define CFG_MAGIC  0x43473133u      /* "CG13" */
 #define CFG_VERSION 1
@@ -276,6 +284,13 @@ static uint32_t checksum(cfg_t const *c)
     uint8_t const *b = (uint8_t const *)c;
     for(unsigned i = 0; i < offsetof(cfg_t, sum); i++) s = s * 31 + b[i];
     return s;
+}
+
+static uint32_t checksum3(cfg3_t const *t)
+{
+    uint32_t s = 0x5b;
+    for(int i = 0; i < CFG_THIRD; i++) s = s * 31 + t->v[i];
+    return s * 31 + t->n;
 }
 
 static uint32_t checksum2(cfg2_t const *f)
@@ -290,7 +305,7 @@ static uint32_t checksum2(cfg2_t const *f)
    CG100+'s exit; the simulator at the end of its keys), so a toggle's row is drawn again at once.
    Each write of CG100P.CFG took about 0.2 s before the row came back (cgemu, OS 02.20), Start in
    CG100+ 1 s (its two files too: settings_files_later). */
-static bool cfg_dirty, files_dirty, hook_due;
+static bool cfg_dirty, files_dirty, hook_due, keys_due;
 /* V200SNAP: a piece at a time, a second copy first (save.c) */
 static savefile_t cfg_file = { .name = "CG100P.CFG", .copy = "CG100P.CF2", .exact = true };
 void calc_save_settings(void)
@@ -318,16 +333,19 @@ void os_save_due(void)
 
 bool settings_unsaved(void)
 {
-    return cfg_dirty || files_dirty || hook_due || subject_took || save_busy(&cfg_file) || oshook_busy();
+    return cfg_dirty || files_dirty || keys_due || hook_due || subject_took || save_busy(&cfg_file) || oshook_busy();
 }
 
 bool set_full_waits;
+static bool third_there;        /* V210KEYS: CG100P.CFG or its second copy has the third block */
 
 static void cfg_write(void)
 {
     pull();
+    cfg3_t t;
     cfg2_t f;
     cfg_t c;
+    memset(&t, 0, sizeof t);
     memset(&f, 0, sizeof f);
     memset(&c, 0, sizeof c);
     c.magic = CFG_MAGIC;
@@ -337,23 +355,32 @@ static void cfg_write(void)
     c.backlight = (uint8_t)os_backlight;
     c.gridspace = set_gridspace;
     memcpy(c.v, set_v, c.count);
-    for(int i = CFG_VALUES; i < SI_COUNT; i++) f.v[f.n++] = set_v[i];
+    for(int i = CFG_VALUES; i < SI_COUNT && i < CFG_TWO; i++) f.v[f.n++] = set_v[i];
+    for(int i = CFG_TWO; i < SI_COUNT; i++) t.v[t.n++] = set_v[i];
     c.sum = checksum(&c);
     f.c = c;
     f.sum = checksum2(&f);
-    uint8_t *p = malloc(SAVE_CAP(sizeof f));
+    t.f = f;
+    t.sum = checksum3(&t);
+    /* (its third block is there once something in it wasn't as it starts, 0: until then the file is the one it always was. It never goes
+       again: a file doesn't get shorter in its place, and the old block would be read) */
+    for(int i = 0; i < CFG_THIRD; i++) if(t.v[i]) third_there = true;
+    int const size = third_there ? sizeof t : sizeof f;
+    uint8_t *p = malloc(SAVE_CAP(size));
     if(!p) return;
-    memcpy(p, &f, sizeof f);
-    save_begin(&cfg_file, p, sizeof f);
+    memcpy(p, &t, size);
+    save_begin(&cfg_file, p, size);
 }
 
+static void keys_sync(void);
 /* One piece: one storage call at most. True while there is more */
 bool settings_flush_step(void)
 {
     if(save_busy(&cfg_file)) save_step(&cfg_file);
     else if(cfg_dirty) { cfg_dirty = false; cfg_write(); }
     else if(subject_took) subject_take_done();      /* V200SUBJ: the installer's answers are in the settings now */
-    else if(files_dirty) { files_dirty = false; hook_due = true; settings_start_sync(); }
+    else if(files_dirty) { files_dirty = false; hook_due = true; settings_start_sync(); keys_due = true; }
+    else if(keys_due) { keys_due = false; keys_sync(); }
     else if(hook_due) { hook_due = false; oshook_begin(); }
     else return oshook_step();
     return true;
@@ -384,6 +411,34 @@ void settings_start_sync(void)
     cg_remote_hold();
     if(on) file_write(START_FILE, flag, sizeof flag);
     else file_delete(START_FILE);
+    cg_remote_release();
+}
+
+/* V210KEYS: Shortcut Keys for the loader: CUKEYS.BIN, 32 bytes: "CUKEYS01", what TOOLS on Casio's HOME opens ('M' the add-in menu, 'A' the
+   add-in named), the second key ('0', 'C', 'V'), the add-in's file name NUL-padded. There only when one of them is chosen. No file, or a
+   damaged one: the menu, by TOOLS alone (cu-loader src/keys.c) */
+#define KEYS_FILE "CUKEYS.BIN"
+int settings_key_caps(void)
+{
+#ifdef M2_HOST
+    char const *s = getenv("SIM_KEYCAPS");
+    return s ? atoi(s) : 3;
+#else
+    return (int)cg_load_tag(0x22) & 3;
+#endif
+}
+static void keys_sync(void)
+{
+    int const caps = settings_key_caps(), key = caps & 2 && set_v[SI_INKEY] < 3 ? set_v[SI_INKEY] : 0;
+    bool const at_once = set_v[SI_TOOLSOPEN] == 1, on = os_extras && (caps & 1) && (at_once || key);
+    char want[32] = "CUKEYS01M0" "CGOS.g3a", got[33];
+    if(at_once) want[8] = 'A';
+    want[9] = "0CV"[key];
+    int n = file_read(KEYS_FILE, got, sizeof got);
+    if(on ? n == 32 && !memcmp(got, want, 32) : n < 0) return;
+    cg_remote_hold();
+    if(on) file_write(KEYS_FILE, want, sizeof want);
+    else file_delete(KEYS_FILE);
     cg_remote_release();
 }
 
@@ -439,10 +494,13 @@ static bool index_form_on(void) { return os_extras && set_v[SI_ANSFORM] == 1; }
 bool settings_fresh;
 /* V200SNAP: whole, by its sum */
 /* V200STOP: the file; its second part, if that is whole, else none of it; gives the first part's length (else what was read) */
-static int cfg_read(char const *name, cfg2_t *f)
+static int cfg_read(char const *name, cfg3_t *t)
 {
-    int got = file_read(name, f, sizeof *f);
-    if(got != (int)sizeof *f || f->sum != checksum2(f) || f->n > CFG_MORE - 1) f->n = 0;
+    cfg2_t *f = &t->f;
+    int got = file_read(name, t, sizeof *t);
+    if(got > (int)sizeof *f) third_there = true;
+    if(got != (int)sizeof *t || t->sum != checksum3(t) || t->n > CFG_THIRD) t->n = 0;
+    if(got < (int)sizeof *f || f->sum != checksum2(f) || f->n > CFG_MORE - 1) f->n = 0;
     else if(f->c.count > CFG_VALUES) f->n = f->c.count - CFG_VALUES;        /* (as V200STOP wrote it: one count for both parts) */
     return got >= (int)sizeof f->c ? (int)sizeof f->c : got;
 }
@@ -463,14 +521,14 @@ void calc_load_settings(void)
     if(!settings_default_anim) set_v[SI_MENUANIM] = set_v[SI_SELANIM] = set_v[SI_CARET] = set_v[SI_CARETBLINK] = 0;
     set_gridspace = 100;
     push();
-    union { cfg0_t old; cfg_t c; cfg2_t f; } u;
-    int got = cfg_read("CG100P.CFG", &u.f);
+    union { cfg0_t old; cfg_t c; cfg2_t f; cfg3_t t; } u;
+    int got = cfg_read("CG100P.CFG", &u.t);
     if(!cfg_whole(&u.c, got) && !(got >= 4 && u.old.magic == CFG0_MAGIC)) {
         /* V200SNAP: the power went while it was written: its second copy is whole */
-        cfg2_t c2;
-        if(cfg_whole(&c2.c, cfg_read(cfg_file.copy, &c2))) {
-            u.f = c2;
-            got = sizeof c2.c;
+        cfg3_t c2;
+        if(cfg_whole(&c2.f.c, cfg_read(cfg_file.copy, &c2))) {
+            u.t = c2;
+            got = sizeof c2.f.c;
             cfg_file.torn = cfg_dirty = true;
         }
     }
@@ -502,11 +560,18 @@ void calc_load_settings(void)
        || c->gridspace < 1 || c->gridspace > 100000)
         return;                     /* corrupt or foreign: factory settings */
     int n = c->count < CFG_VALUES ? c->count : CFG_VALUES;
+    /* V210OFF: effects and styles of 2.0 that are gone: CRT, and CG100+. (An effect past the last one would be a foreign file: all
+       the settings would go back to the factory's) */
+    _Static_assert(SI_OFFANIM < CFG_VALUES && SI_OFFFX < CFG_VALUES, "both in the first part");
+    if(n > SI_OFFFX && c->v[SI_OFFFX] >= FX_COUNT && c->v[SI_OFFFX] < 6) c->v[SI_OFFFX] = FX_CRT;
+    if(n > SI_OFFANIM && (c->v[SI_OFFANIM] == ST_GONE1 || c->v[SI_OFFANIM] == ST_GONE2)) c->v[SI_OFFANIM] = ST_CG;
     for(int i = 0; i < n; i++)
         if(c->v[i] >= count_opts(i) && !(i == SI_THEME && c->v[i] >= TH_CUSTOM && c->v[i] < TH_EDIT)) return;     /* (V110MYTHEME: a custom theme) */
     memcpy(set_v, c->v, n);
     for(int i = CFG_VALUES; i < SI_COUNT && i - CFG_VALUES < u.f.n; i++)
         if(u.f.v[i - CFG_VALUES] < count_opts(i)) set_v[i] = u.f.v[i - CFG_VALUES];
+    for(int i = CFG_TWO; i < SI_COUNT && i - CFG_TWO < u.t.n; i++)
+        if(u.t.v[i - CFG_TWO] < count_opts(i)) set_v[i] = u.t.v[i - CFG_TWO];
     if(c->count < CFG_VALUES || CFG_VALUES + u.f.n <= SI_SELANIM) set_v[SI_SELANIM] = set_v[SI_MENUANIM] != 0;     /* V200HOMETILE: from before the two were apart */
     /* V200SUBJ: from before the list. A board of a later version: AQA, the other settings stay */
     if(c->count < CFG_VALUES || CFG_VALUES + u.f.n <= SI_SUBJ || !set_v[SI_SUBJ]) subject_carry(c->count > SI_BOARD ? set_v[SI_BOARD] : -1);
@@ -854,7 +919,7 @@ static srow_t const sys_rows[] = {
     /* CG100+'s own, on Casio's pages (sysapp.c) and in Calculate's Settings (l_calc) */
     { "Theme", "Display Settings", "themes colour colours color colors dark light look appearance oled black night amoled custom personalise", W_CG, SP_DISPLAY, SI_THEME },
     { "Full Screen", "Display Settings", "fullscreen border bigger frame", W_CG, SP_DISPLAY, CG_FULL },
-    { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot", W_CG, SP_DISPLAY, SI_OFFANIM },
+    { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot crt fade", W_CG, SP_DISPLAY, SI_OFFANIM },
     { "Power Mode", "Power Properties", "speed fast faster slow slower battery saver clock performance", W_CG, SP_POWER, 2 },
     { "Start in CG100+", "Power Properties", "startup autostart launch boot", W_CG, SP_POWER, 3 },
     { "Battery Warning", "Battery Settings", "low battery batteries flat replace alert power", W_CG, SP_BATTERY, 2 },   /* V1HOOKS */
@@ -875,14 +940,14 @@ static srow_t const sys_rows[] = {
     { "Opening Animations", "Display Settings", "menu animation animate slide transition transitions motion effect effects", W_CG, SP_DISPLAY, SI_MENUANIM },   /* V110MYTHEME */
     { "Selector Animation", "Display Settings", "menu animations glide gliding highlight", W_CG, SP_DISPLAY, SI_SELANIM },   /* V200HOMETILE */
     { "Animation Speed", "Display Settings", "animations transition", W_CG, SP_DISPLAY, SI_ANIMSPEED },    /* V200ANIM */
-    { "Start-up", "Display Settings", "startup animation animations transition effect effects boot last screen none off resume", W_CG, SP_DISPLAY, SI_STARTANIM },
+    { "Start-up", "Display Settings", "startup animation animations transition effect effects boot last screen none off resume crt fade", W_CG, SP_DISPLAY, SI_STARTANIM },
     { "Graph Lines", "Display Settings", "smooth smoother thin thinner line jagged edges antialias", W_CG, SP_DISPLAY, SI_LINES },    /* V200SMOOTH */
     /* V200CARET */
     { "Smooth Cursor", "Cursor Settings", "caret smooth typing glide animation animations", W_CG, SP_DISPLAY, SI_CARET },
     { "Blink", "Cursor Settings", "cursor caret blinking fade pulse solid typing", W_CG, SP_DISPLAY, SI_CARETBLINK },
     { "Shape", "Cursor Settings", "cursor caret block outline underline thin bar typing", W_CG, SP_DISPLAY, SI_CARETSHAPE },
     { "Behind Menus", "Display Settings", "dim dimmed darken dark darker shadow background grid dots menu popup", W_CG, SP_DISPLAY, SI_BEHIND },    /* V200DIM */
-    { "Exam Board", "System > CG100+", "exam board aqa edexcel pearson specification gcse 8300 1ma1", W_CG, SP_CG, SI_SUBJ },   /* V110EDEXCEL; V200UX: My Subjects at once, where each subject has its own */
+    { "Exam Board", "System > CG100+", "exam board aqa edexcel pearson ocr mei specification gcse 8300 1ma1", W_CG, SP_CG, SI_SUBJ },   /* V110EDEXCEL; V200UX: My Subjects at once, where each subject has its own */
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
@@ -890,6 +955,7 @@ static srow_t const sys_rows[] = {
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
     { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "Notes on HOME", "System > CG100+", "home icon cell", W_CG, SP_CG, SI_NOTESHOME },   /* V210NOTES (without notes: none) */
+    { "Shortcut Keys", "System > CG100+", "key keybind keybinds keybinding shortcut hotkey tools exit add-in addin menu casio home catalog", W_CG, SP_CG, SI_TOOLSOPEN },   /* V210KEYS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
 #define NPAGE 13
