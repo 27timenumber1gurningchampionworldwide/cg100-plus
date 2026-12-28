@@ -152,6 +152,8 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_OUTKEY]     = { "Exit Key", "Off\nSHIFT HOME\nALPHA HOME", T_LIST },
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
+    [SI_TOPBAR]     = { "Top Bar", "Solid (Casio)\nLight Tint\nDark Tint", T_LIST },     /* V220TOPBAR */
+    [SI_BARHIDE]    = { "Hide on Scroll", NULL, T_TOG },
 };
 
 /* Each app's list, Casio's order (OS 02.20 frames) */
@@ -983,6 +985,8 @@ static srow_t const sys_rows[] = {
     { "Blink", "Cursor Settings", "cursor caret blinking fade pulse solid typing", W_CG, SP_DISPLAY, SI_CARETBLINK },
     { "Shape", "Cursor Settings", "cursor caret block outline underline thin bar typing", W_CG, SP_DISPLAY, SI_CARETSHAPE },
     { "Behind Menus", "Display Settings", "dim dimmed darken dark darker shadow background grid dots menu popup", W_CG, SP_DISPLAY, SI_BEHIND },    /* V200DIM */
+    { "Top Bar", "Display Settings", "status bar see through transparent translucent tint glass solid top", W_CG, SP_DISPLAY, SI_TOPBAR },    /* V220TOPBAR */
+    { "Hide on Scroll", "Display Settings", "status bar top bar autohide auto hide scrolling full", W_CG, SP_DISPLAY, SI_BARHIDE },
     { "Exam Board", "System > CG100+", "exam board aqa edexcel pearson specification gcse 8300 1ma1", W_CG, SP_CG, SI_SUBJ },   /* V110EDEXCEL; V200UX: My Subjects at once, where each subject has its own */
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */

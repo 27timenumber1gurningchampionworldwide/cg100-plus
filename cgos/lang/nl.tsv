@@ -5328,6 +5328,7 @@ DOWN: conclusion	DOWN: conclusie
 D^(⑥0): each λ to that power	D^(⑥0): elke λ tot die macht
 Damped Oscillation	Gedempte trilling
 Dark	Donker
+Dark Tint	Donkere tint
 Dark again at	Weer donker bij
 Darken	Donkerder
 Darken More	Nog donkerder
@@ -8204,6 +8205,7 @@ Hess: Same Product	Hess: = producten
 Hess: Same Products	Hess: zelfde producten
 Hex, 4 bits a digit: %s	Hex, 4 bits per cijfer: %s
 Hexadecimal	Hexadecimaal
+Hide on Scroll	Weg bij scrollen
 High (ours)	Hoog
 High Contrast	Hoog contrast
 High Contrast Dark	Hoog contrast donker
@@ -22801,6 +22803,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ heeft rest ⑥2 bij deling door ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, dus het glijdt eerst, zonder te kantelen
 Show Me	Laat zien
+Solid (Casio)	Dicht (Casio)
 Your Turn	Nu u
 Pause	Pauze
 Too much is typed in this form	Er is hier te veel ingevuld
@@ -22895,7 +22898,9 @@ Due Today (%d)	Voor vandaag (%d)
 It comes back tomorrow	Hij komt morgen terug
 It comes back in %d days	Hij komt over %d dagen terug
 Learnt: it was right three times	Geleerd: drie keer goed
+Light Tint	Lichte tint
 That was all for today	Dat was alles voor vandaag
+Top Bar	Bovenbalk
 Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked	Sluit CG100+ af en open het opnieuw. Komt dit terug, herstel het dan met Casio Unlocked
 CG100+ was updated.	CG100+ is bijgewerkt.
 It starts again now.	Het start nu opnieuw.
