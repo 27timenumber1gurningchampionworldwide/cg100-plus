@@ -56,6 +56,10 @@ All 851 notes at three sizes (2,553 pages): no new complaint from the page (too 
 - New: `v210signstest`, 172 checks. With the old letters 61 of the 145 that look at the letters fail.
 - `latetest`: its note has a line of code, so the new pack is tried with the others: 5 checks more.
 - Stored again: the Licence page (`v101tlbtest`, `v1giactest`), with its new line.
+- `partstest`: it looked for the heap that parts use by its name, read from the emulated calculator's memory. A constant can only be read there while the
+  processor has its page in its table. This build moved the name to another page, so the heap seemed to be gone (it wasn't: the parts opened). The name is read
+  from the build's file now.
+- Baselines up: `latecalltest` 39, `partstest` 536, `partsgiactest` 392: one more each for the new pack.
 - `groups.txt`: a change to the reading letters runs the notes' emulator suite.
 
 ## Left
