@@ -248,7 +248,7 @@ if 'bar' in PARTS:
             check(name + 'the signs stay', (a[1:22][ink] == s[1:22][ink]).all())
             q = ratio(a[1:22][near(ink) & bg], s[1:22][ink].mean(0))
             check(name + 'the signs read: 4.5 to 1 at least', len(q) and q.min() >= 4.5, len(q) and q.min())
-            check(name + 'something of the page shows', len({tuple(c) for c in a[1:22, 250:][bg[:, 250:]]}) > 1)
+            check(name + 'something of the page shows', len({tuple(c) for c in a[1:22][bg]}) > 1)
             if len(r) > 3:
                 p = r[3 + b]
                 far = p[1:22][(r[3][1:22] == paper).all(2)]

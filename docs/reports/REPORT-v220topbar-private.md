@@ -117,3 +117,14 @@ files and a graph are slower too: the bar's rows are drawn each time, which were
 - The two settings are not in the welcome tour: its page Look has its five rows (`v200onbtest` has the reason).
 
 "Solid (Casio)": in the other languages "Solid" alone is the solid of geometry.
+
+## 28 Dec: no patches behind the signs (Sayer)
+
+The first look had a darker patch behind each sign that faded out beside it. Sayer didn't like it on the calculator. Now the bar is one even tint, and
+what lies under it is blurred (frosted glass), so that text behind the bar's text is a shade and not a second text. The blur is worked out once a frame
+on a grid of 2 x 2 pixels, already tinted; pixel by pixel it was 15 ms a frame in Light and 25 in a theme.
+
+Emulator, a held key, ms between two steps (the middle one, the slowest): Light, Calculate UP: Solid 47, 51; tint 47, 55. Notes DOWN: 46, 53; 46, 54.
+OLED, Calculate UP: 47, 57; 47, 66. Notes DOWN: 46, 54; 55, 64.
+
+`v200dimtest`: 2064 of 2064; "something of the page shows" looks along the whole bar now (before: right of the signs only, for the patches hid the rest).

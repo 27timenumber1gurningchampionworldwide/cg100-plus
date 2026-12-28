@@ -1,8 +1,8 @@
 /* V220TOPBAR: the see-through top bar (Sayer, 27 Dec) and Hide on Scroll (Kin1009's idea). topbar.h says how a page takes part.
 
    The bar's black is mixed over what lies under it: the page's colour, or what has scrolled off its top. In a theme the bar's own colour is the
-   tint. Behind the bar's signs it is nearly solid, for text behind text can't be read: a soft-edged patch as wide as each group of signs.
-   Each theme's tint is as strong as it has to be for the bar's text to keep 4.5 : 1 on the bare page. */
+   tint, and one even tint all along. What lies under it is blurred, as frosted glass, so that text behind the bar's text is a shade and no
+   second text (BARGLASS, Sayer, 28 Dec: the patches that were behind the signs, fading out beside them, went). Each theme's tint is as strong as it has to be for the bar's text to keep 4.5 : 1 on the bare page. */
 #include "os.h"
 #include "theme.h"
 #include "settings.h"
@@ -14,13 +14,19 @@
 
 #define SLIDE_MS 110
 #define STEP_MS 16
-#define NEAR 29                         /* 32nds of the bar's colour behind its signs */
+#define MOST 29                         /* 32nds of the bar's colour, at most */
 #define N (TOP_ROWS * DWIDTH)
 
 static uint16_t *under, *solid;         /* one block: what is under the bar (VRAM's colours); Light: the bar's rows of VRAM while the mix is in them */
+/* under, in the panel's colours and blurred, a colour for each 2 x 2 pixels, and that with the bar's colour over it: made when it is another (glass_of) */
+#define CW (DWIDTH / 2)
+#define CH ((TOP_ROWS + 1) / 2)
+typedef struct { uint32_t line[CH][CW]; uint16_t page[CH][CW], bar[CH][CW]; } glass_t;
+static glass_t *glass;
+static uint32_t glass_sum;
 static uint16_t *saved;                 /* the rows of VRAM a page draws over while it is open */
 static int saved_rows, open_kind;
-static bool has, bare, raw, tagged, there, popup, black, live, in_vram;
+static bool has, raw, tagged, there, popup, black, live, in_vram;
 static uint32_t sum, look_sum, place, frame_place;
 static int kind, frame_kind;
 static int16_t litr[4][4], pan[4];
@@ -30,9 +36,8 @@ static int at, from, to;                /* how far up it is, on its way from and
 static bool going;
 static uint32_t t0, stepped, title_sum;
 static bool retitled;
-static uint8_t al[DWIDTH];              /* each column's tint, 32nds */
-static uint16_t base[DWIDTH] __attribute__((aligned(4)));       /* the bare bar over the bare page, mixed: most of the bar */
-static uint16_t base_bar, base_page;
+static int amount;                      /* the tint, 32nds */
+static uint16_t base_bar;
 
 static int look(void) { return os_extras && set_v[SI_TOPBAR] < TB_LOOKS ? set_v[SI_TOPBAR] : TB_SOLID; }
 static bool hides(void) { return os_extras && set_v[SI_BARHIDE]; }
@@ -40,7 +45,7 @@ bool bar_sees(void) { return look() || hides(); }
 
 static bool room(void)
 {
-    if(!under && (under = malloc(2 * N * sizeof *under))) solid = under + N;
+    if(!under && (under = malloc(2 * N * sizeof *under + sizeof *glass))) { solid = under + N; glass = (glass_t *)(solid + N); }
     return under;
 }
 
@@ -72,16 +77,6 @@ static uint32_t sum_of(uint16_t const *p, int n)
     return h;
 }
 
-/* a plot that doesn't reach the bar (a 3D box): no patches behind the signs. A page's have them in a gap between two lines as well: they would come and go */
-static bool nothing(void)
-{
-    if(!(kind & BAR_PLOT)) return false;
-    uint16_t const c = under[FR_X];
-    for(int y = 0; y < TOP_ROWS; y++)
-        for(uint16_t const *p = under + DWIDTH * y + FR_X, *e = p + FR_W; p < e; p++) if(*p != c) return false;
-    return true;
-}
-
 void bar_close(void)
 {
     if(!bar_open_to) return;
@@ -95,7 +90,6 @@ void bar_close(void)
     tagged = nlit > 0;
     sum = sum_of(under, N);
     has = true;
-    bare = nothing();
     /* the bar again; the few rows between it and the page's first one keep what was drawn there: a letter is not cut in two */
     int const top = (FR_Y + TOP_ROWS) * DWIDTH;
     memcpy(gint_vram, saved, (size_t)top * 2);
@@ -114,7 +108,6 @@ void bar_rows_put(uint16_t const *f, uint32_t p, int k)
     memcpy(under, f, N * 2);
     sum = sum_of(under, N);
     has = true;
-    bare = nothing();
 }
 
 void bar_clear(void) { has = there = popup = black = tagged = false; nlit = 0; pan[2] = -1; place = 0; kind = 0; }
@@ -152,48 +145,82 @@ static int tint(void)
     if(theme == theme_cur && of == look() && bg == p->bg) return a;
     theme = theme_cur; of = look(); bg = p->bg;
     a = of == TB_DARK ? 24 : 19;                        /* 75 %, 60 % */
-    while(a < NEAR && theme_contrast(p->bar_ink, theme_mix32(p->bar, p->bg, a)) < 45) a++;
+    while(a < MOST && theme_contrast(p->bar_ink, theme_mix32(p->bar, p->bg, a)) < 45) a++;
     if(of == TB_DARK) {                                 /* (never the same as Light Tint) */
         int l = 19;
-        while(l < NEAR && theme_contrast(p->bar_ink, theme_mix32(p->bar, p->bg, l)) < 45) l++;
+        while(l < MOST && theme_contrast(p->bar_ink, theme_mix32(p->bar, p->bg, l)) < 45) l++;
         if(a < l + 3) a = l + 3 < 31 ? l + 3 : 31;
     }
     return a;
 }
 
-/* each column's tint: with something under the bar nearly solid where the signs stand, one patch for all with less than GAP between them (a patch each looked like stripes),
-   then softer over FADE columns */
-#define GAP 32
-#define EDGE 3
-#define FADE 16
-static void columns_of(void)
-{
-    int const a = tint();
-    bool const some = has && !bare;
-    typedef uint32_t __attribute__((may_alias)) two_t;
-    uint32_t any[DWIDTH / 2] = { 0 };
-    for(int y = 1; y < TOP_ROWS; y += 2) {              /* (no sign is one row high) */
-        two_t const *v = (two_t const *)(gint_vram + DWIDTH * (FR_Y + y));
-        for(int x = FR_X / 2; x < (FR_X + FR_W) / 2; x++) any[x] |= v[x];
-    }
-    uint16_t const *s = (uint16_t const *)any;
-    for(int x = 0, last = -999; x < DWIDTH; ) {
-        if(s[x]) { al[x] = some && NEAR > a ? NEAR : a; last = x++; continue; }
-        int e = x;
-        while(e < DWIDTH && !s[e]) e++;
-        int const next = e < DWIDTH ? e : 999;
-        for(; x < e; x++) {
-            int const l = x - last, r = next - x, d = next - last <= GAP ? 0 : l < r ? l : r;
-            al[x] = (uint8_t)(a >= NEAR || !some || d >= EDGE + FADE ? a : d <= EDGE ? NEAR : NEAR - (NEAR - a) * (d - EDGE) / FADE);
-        }
-    }
-}
-
 static void base_of(void)
 {
+    amount = tint();
     base_bar = theme_cur ? theme_pal(theme_cur)->bar : OS_BLACK;
-    base_page = theme_cur ? theme_map(OS_WHITE, 0) : OS_WHITE;
-    for(int x = 0; x < DWIDTH; x++) base[x] = x && al[x] == al[x - 1] ? base[x - 1] : theme_mix32(base_bar, base_page, al[x]);
+}
+
+/* each 2 x 2 is the mean of the 8 x 8 round it (at the edge: of what there is, the last one again). Red, green and blue are added side by side in one
+   number, up to 32 of them. Each pixel by itself was 15 ms a frame in Light, 25 in a theme: a blurred page has no two alike to mix once */
+#define FIELDS 0x07e0f81fu
+#define SPREAD(c) (((uint32_t)(c) << 16 | (c)) & FIELDS)
+#define PACK(s) ((uint16_t)((s) | (s) >> 16))
+static uint16_t glass_bare(void)        /* what is under it where nothing is known of it */
+{
+    if(black) return theme_cur ? theme_map(0x0000, TH_ON_BLACK) : OS_BLACK;
+    return theme_cur ? theme_map(OS_WHITE, 0) : OS_WHITE;
+}
+__attribute__((optimize("O2")))
+static void glass_of(void)
+{
+    int const w = FR_W / 2;
+    uint16_t const bare = glass_bare();
+    uint32_t const s0 = ((has ? sum : bare) ^ (uint32_t)(has << 17 | theme_cur << 4 | tagged << 3 | raw << 2) << 8 ^ (uint32_t)base_bar << 16 ^ (uint32_t)amount << 3) * 16777619u | 1;
+    if(s0 == glass_sum) return;
+    glass_sum = s0;
+    uint32_t const over = SPREAD(base_bar) * (uint32_t)amount, rest = 32 - (uint32_t)amount;
+    if(!has) {
+        uint16_t const m = PACK((over + SPREAD(bare) * rest) >> 5 & FIELDS);
+        for(int y = 0; y < CH; y++) for(int x = 0; x < CW; x++) { glass->page[y][x] = bare; glass->bar[y][x] = m; }
+        return;
+    }
+    uint16_t rows[2][DWIDTH] __attribute__((aligned(4)));
+    for(int y = 0; y < CH; y++) {                       /* four pixels, and four of those along */
+        uint16_t const *u[2];
+        for(int k = 0; k < 2; k++) {
+            int const at_row = 2 * y + k < TOP_ROWS ? 2 * y + k : TOP_ROWS - 1;
+            if(k && at_row == 2 * y) { u[1] = u[0]; break; }
+            u[k] = under + DWIDTH * at_row;
+            if(theme_cur && !raw) { theme_page_row(rows[k], u[k], FR_X, FR_X + FR_W, tagged); u[k] = rows[k]; }
+            u[k] += FR_X;
+        }
+        uint32_t four[CW + 3], *f = four + 2, *l = glass->line[y];
+        for(int x = 0; x < w; x++) {
+            uint16_t const *p = u[0] + 2 * x, *q = u[1] + 2 * x;
+            f[x] = p[0] == p[1] && p[0] == q[0] && p[0] == q[1] ? SPREAD(p[0]) * 4 : SPREAD(p[0]) + SPREAD(p[1]) + SPREAD(q[0]) + SPREAD(q[1]);
+        }
+        f[-1] = f[-2] = f[0];
+        f[w] = f[w - 1];
+        uint32_t v = f[-2] + f[-1] + f[0];
+        for(int x = 0; x < w; x++) {
+            v += f[x + 1];
+            l[x] = v >> 1 & (FIELDS << 3 | FIELDS);     /* (eight pixels' worth: four rows of it fit) */
+            v -= f[x - 2];
+        }
+    }
+    for(int y = 0; y < CH; y++) {                       /* and four down */
+        uint32_t const *l0 = glass->line[y < 2 ? 0 : y - 2], *l1 = glass->line[y < 1 ? 0 : y - 1], *l2 = glass->line[y], *l3 = glass->line[y + 1 < CH ? y + 1 : y];
+        uint16_t *p = glass->page[y], *b = glass->bar[y];
+        uint32_t was = 0;
+        for(int x = 0; x < w; x++) {
+            uint32_t const v = l0[x] + l1[x] + l2[x] + l3[x];
+            if(x && v == was) { p[x] = p[x - 1]; b[x] = b[x - 1]; continue; }
+            was = v;
+            uint32_t const c = v >> 5 & FIELDS;
+            p[x] = PACK(c);
+            b[x] = PACK((over + c * rest) >> 5 & FIELDS);
+        }
+    }
 }
 
 static int gone_now(void)
@@ -228,7 +255,7 @@ void bar_ready(void)
     at = gone_now();
     if(at == to) going = false;
     if(live && !look() && !at && !going) live = false;          /* Solid, and it is there: VRAM's */
-    if(live && look()) { columns_of(); base_of(); }
+    if(live && look()) { base_of(); glass_of(); }
     if(live && anim_glides()) {
         uint32_t h = 0;
         for(int y = FR_Y; y < FR_Y + TOP_ROWS; y++) h = h * 31 + sum_of(gint_vram + DWIDTH * y + FR_X + 40, 270);
@@ -254,54 +281,47 @@ void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
     if(a < 0) a = 0;
     if(b > n) b = n;
     if(a >= b) return;
-    /* what is under it, as the page's rows are shown */
-    uint16_t ub[DWIDTH] __attribute__((aligned(4))), up[DWIDTH] __attribute__((aligned(4)));
-    uint16_t const *u = ub;
-    if(has) {
-        uint16_t const *s = under + DWIDTH * r + x0;
-        if(theme_cur && !raw) theme_page_row(ub, s, a, b, tagged);
-        else u = s;
-    }
-    else {
-        uint16_t const c = black ? theme_cur ? theme_map(0x0000, TH_ON_BLACK) : OS_BLACK : theme_cur ? theme_map(OS_WHITE, 0) : OS_WHITE;
-        for(int i = a; i < b; i++) ub[i] = c;
-    }
-    if(at) {                            /* on its way: the bar's row that is here now */
-        if(r + at >= TOP_ROWS) { memcpy(dst + a, u + a, (size_t)(b - a) * 2); return; }
+    if(at) {                            /* on its way: the bar's row that is here now, or none: the page's, as it is shown */
+        if(r + at >= TOP_ROWS) {
+            uint16_t ub[DWIDTH] __attribute__((aligned(4)));
+            uint16_t const *u = under + DWIDTH * r + x0;
+            if(!has) for(int i = a; i < b; i++) dst[i] = glass_bare();
+            else if(theme_cur && !raw) { theme_page_row(ub, u, a, b, tagged); memcpy(dst + a, ub + a, (size_t)(b - a) * 2); }
+            else memcpy(dst + a, u + a, (size_t)(b - a) * 2);
+            return;
+        }
+        uint16_t up[DWIDTH] __attribute__((aligned(4)));
         src = (in_vram ? solid : gint_vram + DWIDTH * FR_Y) + DWIDTH * (r + at) + x0;
         if(theme_cur) { plain = true; theme_row(up, src, x0, n, y + at); plain = false; }
         else memcpy(up, src, (size_t)n * 2);
         memcpy(dst + a, up + a, (size_t)(b - a) * 2);
     }
     if(!look()) return;
+    uint16_t const *page = glass->page[r >> 1], *tinted = glass->bar[r >> 1];
+    int const c0 = x0 - FR_X;
     bool const panel = pan[2] >= 0 && y >= pan[1] && y <= pan[3];
-    /* (most of a row is one colour on one colour: a mix is worked out when one of the three is another. A mix a pixel was 15 ms a frame) */
-    uint32_t was = 0, now;
-    int wa = -1;
-    uint16_t m = 0;
-    uint8_t const *t = al + x0;
     typedef uint32_t __attribute__((may_alias)) two_t;
-    bool const pairs = !panel && !(x0 & 1) && !(((uintptr_t)src | (uintptr_t)dst | (uintptr_t)u) & 3);
-    uint32_t const bar2 = (uint32_t)base_bar << 16 | base_bar, page2 = (uint32_t)base_page << 16 | base_page;
+    bool const pairs = !panel && !(x0 & 1) && !(((uintptr_t)src | (uintptr_t)dst) & 3);
+    uint32_t const bar2 = (uint32_t)base_bar << 16 | base_bar;
     for(int i = a; i < b; i++) {
-        if(pairs && !(i & 1)) {
-            two_t const *s2 = (two_t const *)(src + i), *u2 = (two_t const *)(u + i), *m2 = (two_t const *)(base + x0 + i);
+        if(pairs && !(i & 1)) {         /* most of a row: no sign, the bare bar */
+            two_t const *s2 = (two_t const *)(src + i);
             two_t *d2 = (two_t *)(dst + i), *e2 = (two_t *)(dst + (b & ~1));
-            while(d2 < e2 && !*s2 && *u2 == page2 && *d2 == bar2) { *d2++ = *m2++; s2++; u2++; }
+            uint16_t const *g = tinted + ((c0 + i) >> 1);
+            while(d2 < e2 && !*s2 && *d2 == bar2) { uint32_t const c = *g++; *d2++ = c << 16 | c; s2++; }
             i = (int)((uint16_t *)d2 - dst);
             if(i >= b) break;
         }
         uint16_t const s = src[i];
         if(s == OS_WHITE) continue;
         if(panel && x0 + i >= pan[0] && x0 + i <= pan[2]) continue;
-        now = (uint32_t)dst[i] << 16 | u[i];
-        if(now != was || t[i] != wa) { was = now; wa = t[i]; m = theme_mix32(dst[i], u[i], wa); }
-        if(!s) { dst[i] = m; continue; }
+        int const cell = (c0 + i) >> 1;
+        if(!s) { dst[i] = dst[i] == base_bar ? tinted[cell] : theme_mix32(dst[i], page[cell], amount); continue; }
         if(theme_cur && (s == TH_T_DIM || s == TH_T_DIM2)) continue;           /* (behind a popup: it is as it was shown) */
         int k = s >> 5 & 63;            /* a sign's soft edge */
         if((s >> 11) * 2 > k) k = (s >> 11) * 2;
         if((s & 31) * 2 > k) k = (s & 31) * 2;
-        dst[i] = theme_mix32(dst[i], m, (k + 1) >> 1);
+        dst[i] = theme_mix32(dst[i], theme_mix32(dst[i], page[cell], amount), (k + 1) >> 1);
     }
 }
 
