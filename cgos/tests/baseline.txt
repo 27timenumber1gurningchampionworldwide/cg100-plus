@@ -274,7 +274,7 @@ v200eqfasttest 310 310
 v200eqfastemutest 119 119
 critsubjectsfixtest 75 75
 v200readingtest 1209 1209
-costtest 579 579
+costtest 598 598
 v103perftest 93 93
 v200langtexttest 161 161
 v200onbtest 398 398
@@ -309,3 +309,5 @@ v210newcoretest 64 64
 v210keystest 342 342
 v210keysemutest 96 96
 chemteststest 38 38
+v210findgcsetest 1283 1283
+v210codespacetest 42 42
