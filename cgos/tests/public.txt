@@ -34,7 +34,7 @@ edxfix3test 74 0 6
 edxfix5test 175 0 17
 edxhunttest 166 0 9
 edxmechtest 132 0 15
-edxsearchtest 1368 8 71 image
+edxsearchtest 1368 8 69 image
 edxstatstest 90 0 7
 eqtest 0 0 0 image
 evaltest 20068 9 1 image
@@ -53,6 +53,7 @@ gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
+greatsagetest 65 0 3
 groupstest 103 0 15
 gt4test 35 74 6 image
 gt5test 9 19 2 image
@@ -134,7 +135,7 @@ stattest2 6 144 9 image
 statvartest 84 0 1
 stdformtest 16 0 1
 tailtest 25 0 1
-theme2test 517 82 44 image counter
+theme2test 528 84 33 image counter
 themetest 1163 0 59
 titletest 40 0 2
 toktest 520 27 27 image
@@ -194,7 +195,7 @@ v110merge2test 48 8 22 image
 v110mergetest 35 1 4 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1848 71 186 image
+v110polishtest 1892 72 316 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
@@ -283,6 +284,7 @@ v210checktest 110 0 3
 v210detest 137 0 25
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
+v210findgcsetest 1283 0 97
 v210findtest 835 0 17
 v210formstest 7436 0 163
 v210glideemutest 0 0 0 image

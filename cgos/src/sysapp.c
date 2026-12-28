@@ -7,6 +7,7 @@
 #include "osfont.h"
 #include "sys_assets.h"
 #include "theme.h"
+#include "greatsage.h"
 #include "settings.h"
 #include "subject.h"
 #include "notes.h"
@@ -268,14 +269,14 @@ static void theme_chip(int t, int x, int y)
     px(x, y, tp_c(0x8410)); px(x + TP_CW - 1, y, tp_c(0x8410));
 }
 
-/* the list's four groups (V110MYTHEME): one's own themes with "New Theme" on top, light themes, dark ones, then
-   LGBTQ+ (a row that opens the section) and Syrup */
+/* the list's four groups (V110MYTHEME): one's own themes with "New Theme" on top, light themes, dark ones (Great Sage by Wukong
+   the last of them), then LGBTQ+ (a row that opens the section) and Syrup */
 #define TP_NEW 255
 #define TP_PRIDE 254
 static bool tp_sec;             /* the section's list */
 static uint8_t tp_order[TP_MAX];
 static int tp_n, tp_k, tp_top, tp_cur;
-static int theme_group(int t) { return t == TP_PRIDE ? 3 : t >= TH_CUSTOM ? 0 : palettes[t].extras ? 3 : theme_dark(t) ? 2 : 1; }
+static int theme_group(int t) { return t == TP_PRIDE ? 3 : t >= TH_CUSTOM ? 0 : palettes[t].extras && palettes[t].extras != EX_SAGE ? 3 : theme_dark(t) ? 2 : 1; }
 
 /* the list's rows, theme t's lit: the section's if t is in it */
 static void theme_rows(int t)
@@ -342,6 +343,8 @@ static void theme_keep(int t)
 {
     if(t != set_v[SI_THEME]) {
         set_v[SI_THEME] = (uint8_t)t;
+        /* GREATSAGE: chosen, it starts its own way, where there was no animation (Start-up has it as any other; in another theme it is none) */
+        if(theme_pal(t)->extras == EX_SAGE && set_v[SI_STARTANIM] == SU_NONE) { set_v[SI_STARTANIM] = SU_SAGE; start_changed(); }
         if(off_style() == ST_THEME || off_style() == ST_NAME) settings_files_later();     /* (the OS hook's picture is in its colours) */
         else calc_save_settings();
     }
@@ -1255,7 +1258,7 @@ static char const *const anim_names[ANIM_STYLES] = { "Off", "Slide", "Fade", "Zo
 static char const *const speed_names[3] = { "Fast", "Normal", "Relaxed" };
 static char const *const line_names[2] = { "Smooth", "Casio" };
 static char const *const behind_names[BM_STYLES] = { "Automatic", "Casio", "Darken", "Darken More" };
-static char const *const start_names[SU_COUNT] = { "Your Screen", "CG100+", "Fade", "CRT", "Your Own" };   /* V200CARET: was "None": the screen you left, at once */
+static char const *const start_names[SU_COUNT] = { "Your Screen", "CG100+", "Fade", "CRT", "Your Own", "Great Sage" };   /* V200CARET: was "None": the screen you left, at once */
 static char const *const caret_names[CARET_SPEEDS] = { "Off", "Slow", "Medium", "Fast" };
 static char const *const blink_names[BLINK_COUNT] = { "Casio", "Fade", "Pulse", "Solid" };
 static char const *const shape_names[SHAPE_COUNT] = { "Casio", "Thin", "Block", "Outline", "Underline" };
@@ -1289,6 +1292,7 @@ static cglist_t const *cg_list(int item)
 static int cg_now(int item)
 {
     int v = item == SI_OFFANIM ? off_style() : item == SI_OFFFX ? off_fx() : item == SI_LEVEL ? set_v[item] & 1 : set_v[item];
+    if(item == SI_STARTANIM && v == SU_SAGE && !sage_on()) return SU_NONE;
     return v < cg_list(item)->n ? v : 0;
 }
 static cgrow_t const *cg_rows[CG_ALL];
@@ -1618,6 +1622,7 @@ static os_next_t cg_page(int page, int item)
             int v = item == SI_OFFANIM ? style_order[i] : i;
             if(item == SI_OFFANIM && v == ST_NAME && !off_name_set()) continue;
             if(item == SI_OFFFX && !off_pair(off_style(), v)) continue;
+            if(item == SI_STARTANIM && v == SU_SAGE && !sage_on()) continue;     /* (GREATSAGE: its theme's own) */
             if(v == cg_now(item)) cur = n;
             names[n] = choice_name(item, v, l->names[v]);
             val[n++] = (uint8_t)v;

@@ -127,6 +127,7 @@ $x^(2)+Kx+{@1*@1}=0$ has equal roots. Find both values of k
 1+tan²u=sec²u
 1-cos²u=sin²u
 1-sin²u=cos²u
+108,000 li a leap
 15 Min
 1st time: v
 1÷cos²θ=1+tan²θ
@@ -140,6 +141,7 @@ $x^(2)+Kx+{@1*@1}=0$ has equal roots. Find both values of k
 30 Min
 5 Min
 5 [km/h] × 20 [min]
+72 changes, 1 staff
 : it gives 0, so
 <[0..2]>Z=[6..20];A={2*@2+@1};?'Neutrons'
 <digit>::=0
@@ -398,6 +400,7 @@ Edges: a whole number
 Elements: 1,3,7,9
 Elements: E,A,B,C
 Energy lost = ①1②2③×⑥0(⑥1-⑥2) = ⑥3
+Equal to Heaven
 Equal: %s = %s, so p = %s
 Equal: %s = %s, so q = %s
 Equations: in z, w, z*, w*
@@ -472,6 +475,8 @@ Gradient of 1st line=①%s-%s②%s-%s②=%s
 Gradient=(%s y₂-%s y₁)÷(%sx₂-%sx₁)=%s
 Gradient=(cos %s cos %s-sin %s sin %s-cos %s)÷h
 Gradient=(sin %s cos %s+cos %s sin %s-sin %s)÷h
+Great Sage
+Great Sage by \xe8\x80\xe8\x81
 Greatest = U²÷(g(1+sin α)) = ⑥0
 Greatest = U²÷(g(1-sin α)) = ⑥0
 Greatest = ⑥0
@@ -488,6 +493,7 @@ Height = ⑥0
 Height above the lowest point = r+r×⑥0 = ⑥1
 Height above the lowest point = r-r×⑥0 = ⑥1
 Height: %s+%s×%s−%s×%s²=%s m
+Hello, Destined One
 Highest: x
 How many: %s
 How many=%s
@@ -637,6 +643,7 @@ Numbers: 7,3,12
 O(log n)
 O(n log n)
 Odd: P
+Only 500 years late
 Operand Bits: 0 to 64
 Outlier: %s
 Output: %s
