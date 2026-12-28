@@ -3,7 +3,7 @@
 **Release: 2.1. Not to be merged before Sayer has looked at the pictures. Checked in the simulator and on the emulated calculator. Nothing here has run on a real one.**
 
 CG100+ with CRT is as it was, to the pixel and the tick. Every other style now closes the same way, with the same code. Shutter, Dissolve, Glitch, Rings, Theme and
-Minimal are gone. CGOS.g3a is **232 bytes smaller** than main's (2,051,228 against 2,051,460): what went paid for the new letters and the new tube, and not much more.
+Minimal are gone. CGOS.g3a is **228 bytes smaller** than main's (2,051,232 against 2,051,460): what went has paid for the new letters and the new tube, and little more.
 
 ![2.0.0 above, now below, beside CG100+ with CRT](../shots/v210off-private/now-against-new.png)
 
