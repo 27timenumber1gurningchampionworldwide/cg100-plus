@@ -78,6 +78,7 @@ mattest 3205 60 11 image
 memfilestest 267 0 13
 menunumtest 608 0 61
 nb1test 57 0 2
+nightlytest 206 0 40
 noexamtest 7 0 1
 noparttest 188 0 10
 normgttest 44 1 2 image
