@@ -327,7 +327,7 @@ if 'setting' in PARTS:
             check('setting: %s chosen and kept after the end' % v, value(SET, SIM_STORE=d) == v, value(SET, SIM_STORE=d))
         texts(SET + ' OK 3 HOME', SIM_STORE=d)
         c = bytearray(open(f, 'rb').read())
-        check('setting: in the file\'s second part, its first 96 bytes as before', c[96 + at - 80] == DARKEN and c[5] == 80 and c[123] + c[143] == len(SI) - 80 and c[92:96] == csum(c[:92]) and c[124:128] == csum(c[96:124]), c.hex())
+        check('setting: in the file\'s second part, its first 96 bytes as before', c[96 + at - 80] == DARKEN and c[5] == 80 and c[123] == min(len(SI), 107) - 80 and c[92:96] == csum(c[:92]) and c[124:128] == csum(c[96:124]), c.hex())
         c[96 + at - 80] = 0; c[123] = at - 80; c[12 + SI.index('SI_THEME')] = 1
         c[92:96] = csum(c[:92]); c[124:128] = csum(c[96:124])
         open(f, 'wb').write(c)
@@ -340,10 +340,10 @@ if 'setting' in PARTS:
         check('setting: Top Bar, Solid at first', 'Top Bar' in t and t[t.index('Top Bar') + 1] == 'Solid (Casio)', t)
         texts(ROW + ' OK 3 DOWN OK HOME', SIM_STORE=d)
         c = bytearray(open(f, 'rb').read())
-        i, j = SI.index('SI_TOPBAR') - 107, SI.index('SI_BARHIDE') - 107
+        i, j = SI.index('SI_TOPBAR') - 107, SI.index('SI_BARHIDE') - 107     # (settings.c, cfg3_t)
         x = 0x5b
-        for v in c[128:144]: x = (x * 31 + v) & 0xffffffff
-        check('setting: Dark Tint and Hide on Scroll are in it', len(c) == 148 and (c[128 + i], c[128 + j]) == (2, 1) and c[144:148] == struct.pack('<I', x), c[128:].hex())
+        for v in c[128:161]: x = (x * 31 + v) & 0xffffffff
+        check('setting: Dark Tint and Hide on Scroll are in it', len(c) == 168 and (c[128 + i], c[128 + j]) == (2, 1) and c[164:168] == struct.pack('<I', x), c[128:].hex())
         t = texts(ROW, SIM_STORE=d)
         check('setting: and read at the next start', t[t.index('Top Bar') + 1] == 'Dark Tint', t)
         for what, b in (('from before it', bytes(c[:128])), ('with a damaged third part', bytes(c[:130]) + b'\x07' + bytes(c[131:]))):

@@ -81,16 +81,20 @@ def cfg(name, vals):
     if 'MENUANIM' in vals: vals = dict(dict(SELANIM=int(vals['MENUANIM'] != 0)), **vals)      # (V200HOMETILE: both, as before there were two)
     for k, v in vals.items():
         if k == 'full': d[6] = v
-        else: i = si.index('SI_' + k); d[12 + i if i < 80 else 96 + i - 80 if i < 107 else 128 + i - 107] = v
+        else:
+            i = si.index('SI_' + k)
+            if i >= 107 and len(d) == 128: d += bytes(32) + bytes([len(si) - 107, 0, 0, 0]) + bytes(4)      # (V210KEYS: the third part, settings.c, cfg3_t)
+            d[12 + i if i < 80 else 96 + i - 80 if i < 107 else 128 + i - 107] = v
     s = 0x5a
     for x in d[:92]: s = (s * 31 + x) & 0xffffffff
     d[92:96] = struct.pack('>I', s)
     s = 0x5a                                # (V200CARET: the values past the 80th)
     for x in d[96:124]: s = (s * 31 + x) & 0xffffffff
     d[124:128] = struct.pack('>I', s)
-    s = 0x5b                                # (V220TOPBAR: and past the 107th)
-    for x in d[128:144]: s = (s * 31 + x) & 0xffffffff
-    if len(d) > 128: d[144:148] = struct.pack('>I', s)
+    if len(d) > 128:
+        s = 0x5b
+        for x in d[128:161]: s = (s * 31 + x) & 0xffffffff
+        d[164:168] = struct.pack('>I', s)
     p = os.path.join(WORK, name + '.cfg')
     open(p, 'wb').write(d)
     return p

@@ -2264,6 +2264,7 @@ int main(int argc, char **argv)
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
     if(getenv("SIM_MENUANIM")) set_v[SI_SELANIM] = (set_v[SI_MENUANIM] = atoi(getenv("SIM_MENUANIM"))) != 0;
     if(getenv("SIM_MENUNUM")) set_v[SI_MENUNUM] = atoi(getenv("SIM_MENUNUM"));    /* V200MENUNUM: Menu Numbers: 0 Off, 1 On */
+    if(getenv("SIM_OUTKEY")) set_v[SI_OUTKEY] = (uint8_t)atoi(getenv("SIM_OUTKEY"));             /* V210KEYS */
     if(getenv("SIM_HELP")) set_v[SI_HELP] = atoi(getenv("SIM_HELP"));    /* V200ONB: CG100+ Help: 0 Off (as it starts), 1 On */
     if(getenv("SIM_SELANIM")) set_v[SI_SELANIM] = atoi(getenv("SIM_SELANIM"));
     if(getenv("SIM_CARET")) set_v[SI_CARET] = atoi(getenv("SIM_CARET"));
@@ -2828,6 +2829,7 @@ int main(int argc, char **argv)
         while(1) {
             int a = resume >= 0 ? resume : home_run();
             if(resume >= 0) { home_select(resume); resume = -1; }
+            if(a == HOME_EXIT && getenv("SIM_EXITLOG")) { fprintf(stderr, "EXIT\n"); dump(); }        /* V210KEYS: CG100+ is left (the keys after it were for Casio's HOME) */
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
     }

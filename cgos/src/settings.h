@@ -170,6 +170,10 @@ enum {
     /* V210NOTES: System > CG100+ > Notes on HOME (1 On, the default; 0 Off): the last icon on HOME (home.c). It and its row are only there with
        notes on the calculator. + on only. Appended: a file without it starts as a new one */
     SI_NOTESHOME,
+    /* V210KEYS: System > CG100+ > Shortcut Keys, for who uses Casio's OS beside CG100+. What TOOLS on Casio's HOME opens (0 the add-in menu,
+       as ever; 1 CG100+), a second key that does the same (0 none, 1 CATALOG, 2 VARIABLE): the loader's, by CUKEYS.BIN; and the keys that leave
+       CG100+ for Casio's HOME from any page (0 none, 1 SHIFT HOME, 2 ALPHA HOME: keywait.c). + on only. Appended: older files load as 0 */
+    SI_TOOLSOPEN, SI_INKEY, SI_OUTKEY,
     /* V220TOPBAR: System > Display Settings > Top Bar (topbar.h TB_*: 0 Solid, the default, Casio's; 1 Light Tint; 2 Dark Tint) and Hide on
        Scroll (0 Off, the default; 1 On). + on only. Appended: older files load as Solid and Off */
     SI_TOPBAR, SI_BARHIDE,
@@ -189,6 +193,7 @@ extern int32_t set_gridspace;
 /* BOOT1: the start flag file (CUSTART.BIN) made to agree with Start in CG100+:
    written when it is On, deleted when Off. Nothing is written if it already agrees. */
 void settings_start_sync(void);
+int settings_key_caps(void);        /* V210KEYS: bit 0: this loader reads CUKEYS.BIN; bit 1: this OS image hands CATALOG and VARIABLE on */
 /* CLK1: the CPU clock follows Power Mode (Normal whenever CG100+'s extras are off) */
 void settings_power_apply(void);
 /* APPS1: System > Reset > Settings: every app's Settings item and System's CSV Format back

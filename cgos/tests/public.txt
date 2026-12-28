@@ -12,6 +12,7 @@ boot1test 63 0 6
 boot2test 17 1 2 image loader
 calctest 15 93 9 image
 catalogtest 19 294 18 image
+chemteststest 33 5 0
 cleartest 28 0 2
 clk1test 64 4 1 image loader private
 costtest 0 1 2 image
@@ -20,7 +21,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 234 0 9
+crithomefixtest 236 0 10
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 3
@@ -52,7 +53,7 @@ gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
-groupstest 101 0 17
+groupstest 103 0 15
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -72,7 +73,7 @@ leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
 mattest 3205 60 11 image
-memfilestest 262 0 12
+memfilestest 267 0 13
 menunumtest 608 0 61
 nb1test 57 0 2
 noexamtest 7 0 1
@@ -97,8 +98,8 @@ nov4fix3test 36 0 3
 numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
-onbtest 203 21 6 image emulator
-opt1test 178 229 28 image
+onbtest 203 21 7 image emulator
+opt1test 178 229 26 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -113,7 +114,7 @@ puttest 23 0 5
 pwr1test 14 2 1 image loader
 py129libtest 93 0 3
 py129safetest 69 0 4
-py129test 122 27 27 image
+py129test 123 27 24 image
 pycmptest 797 0 3
 recurtest 2413 49 157 image
 rigtest 31 0 22
@@ -230,7 +231,7 @@ v200countrytest 53 0 3 emulator
 v200crashtest 71 0 698
 v200cstest 1933 0 4
 v200dimtest 1496 24 71 image
-v200disctest 1550 0 15
+v200disctest 1550 0 12
 v200edgestest 681 83 220 image
 v200eqfastemutest 0 1 0 image
 v200eqfasttest 190 120 10 image
@@ -249,7 +250,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
 v200langtexttest 43 118 78 image
 v200notefindtest 48 0 5
-v200onbtest 391 0 26
+v200onbtest 398 0 25
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
@@ -285,12 +286,14 @@ v210doctest 87 0 6
 v210findtest 835 0 17
 v210formstest 7436 0 163
 v210glideemutest 0 0 0 image
-v210glidetest 128 2 63 image
+v210glidetest 129 2 63 image
+v210keysemutest 0 96 0 image
+v210keystest 337 5 40 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
-v210notestest 159 0 9
+v210notestest 222 3 9
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52

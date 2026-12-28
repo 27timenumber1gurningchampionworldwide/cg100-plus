@@ -32,7 +32,7 @@ def seen_cfg(**also):
     v = bytearray(le[12:92])
     v[si.index('SI_REGION')] = 0            # V200COUNTRY: the United Kingdom, whatever the emulator's OS has
     more = bytearray(le[96:124])            # V200CARET: the values past the 80th (settings.c, cfg2_t)
-    last = bytearray(le[128:144])           # V220TOPBAR: and past the 107th
+    last = bytearray(33)                    # V210KEYS: and past the 107th, then how many (cfg3_t): only once one is chosen
     for k, x in also.items():
         i = si.index(k)
         if i < 80: v[i] = x
@@ -43,16 +43,17 @@ def seen_cfg(**also):
     for x in head:
         s = (s * 31 + x) & 0xffffffff
     data = head + struct.pack('>I', s)
-    if len(le) >= 128:
+    if len(le) == 128:
         s = 0x5a
         for x in more:
             s = (s * 31 + x) & 0xffffffff
         data += more + struct.pack('>I', s)
-    if len(le) >= 148:
+    if any(last):
+        last[32] = len(si) - 107
         s = 0x5b
         for x in last:
             s = (s * 31 + x) & 0xffffffff
-        data += last + struct.pack('>I', s)
+        data += last + bytes(3) + struct.pack('>I', s)
     assert count == min(80, len(si)) and data[12 + si.index('SI_WELCOME')] >= 1, 'onbcfg: the flag is not set'
     if not os.path.exists(path) or open(path, 'rb').read() != data:
         open(path, 'wb').write(data)

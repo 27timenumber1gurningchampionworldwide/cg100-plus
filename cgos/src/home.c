@@ -598,6 +598,7 @@ static int home_pick(void)
     link_watch(true);
     bool alpha = false;         /* ALPHA was the last key */
     while(1) {
+        if(os_leave_take()) return HOME_EXIT;       /* V210KEYS: pressed in what is closed now */
         cas_free();
         if(set_full_waits && !cg_screen_on()) { link_full_back(); was = -1; }      /* V200CASIOLINK */
         if(was >= 0 && was_scroll == scroll && !OS_SLOW) cells(was);
@@ -622,6 +623,7 @@ static int home_pick(void)
             was = -1;
             continue;
         }
+        if(os_leave_take()) return HOME_EXIT;
         if(k == K_ALPHA && os_extras) { alpha = !alpha; was = sel; continue; }
         if(alpha) {                 /* V201HOMEKEYS: as OK on that cell */
             int c = letter_cell(k);

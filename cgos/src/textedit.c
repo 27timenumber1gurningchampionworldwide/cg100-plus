@@ -581,7 +581,7 @@ static bool edit(void)
         os_mod_own = false;
         if(os_type_again()) shift = shift_was;
         else if(k != K_SHIFT) shift_was = shift;
-        if(k == K_HOME) { os_home_clear(); if(leave()) { home = true; break; } continue; }
+        if(k == K_HOME) { os_home_clear(); if(leave()) { home = true; break; } os_leave_drop(); continue; }
         if(k == K_UNDO || k == K_REDO) { shift = marking = false; undo(k == K_REDO); continue; }
         if(k == K_SHIFT) { shift = !shift; continue; }
         bool sh = shift;

@@ -41,6 +41,7 @@ giacparttest: cgos/src/giac_* cgos/giac/*
 v200g3dboxtest: cgos/src/g3d* cgos/src/parts*
 v200g3dhwtest: cgos/src/g3d* cgos/src/parts* cgos/tests/v200real_emu/*
 v200smoothtest: cgos/src/lines* cgos/src/g3d_draw.c cgos/src/theme.* +cgos/src/gt_*.c
+v210keysemutest: cgos/src/settings.* cgos/src/keywait.c cgos/src/home.c cgos/src/sysapp.c
 v200boottest: cgos/src/oshook.* cgos/hook/* cgos/src/keepscr.*
 v103powertest: cgos/src/keywait.c cgos/src/powertime.c cgos/src/oshook.* cgos/hook/* cgos/src/offfx.* cgos/src/offstyle.* cgos/src/keepscr.*
 v200animtest: cgos/src/menuanim.* cgos/src/animstep.* cgos/src/offfx.* cgos/src/offstyle.* cgos/src/theme.* cgos/src/keepscr.* cgos/tools/mkanim.py cgos/tests/sizes.txt
@@ -72,7 +73,7 @@ v210showemu: cgos/src/showme* cgos/lessons/* cgos/src/strun.c cgos/src/selftest_
 v110colourtest: colour18/*
 v210docemutest: cgos/src/doc* cgos/src/cudb.* cgos/src/textedit.c cgos/src/keywait.c cgos/src/math2d.* cgos/src/eval.*
 v210checkemutest: cgos/src/chk.* cgos/src/doc.* cgos/src/doc_calc.c cgos/src/doc_text.c cgos/src/math2d.* cgos/src/eval.*
-v210notesemutest: cgos/src/notes.* cgos/src/nfig.* cgos/src/cudb.* cgos/src/lines.* cgos/src/math2d.* cgos/tools/notes.py
+v210notesemutest: cgos/src/notes.* cgos/src/nfig.* cgos/src/notepage.* cgos/src/cudb.* cgos/src/lines.* cgos/src/math2d.* cgos/tools/notes.py
 v210casemutest: cgos/src/cw_* cgos/src/cw.h cgos/src/casapp.h cgos/src/doc_cas.* cgos/src/giac_* cgos/giac/*
 v210cg50test: cg50/*
 v200catbacktest: cgos/src/keywait.c cgos/src/catalog.c cgos/src/homesearch.c cgos/src/cudb.c cgos/src/menuanim.* cgos/src/animstep.* cgos/src/popup.c cgos/src/parts*
