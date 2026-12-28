@@ -172,7 +172,7 @@ either, the words are broken, and the check says how much too wide it is.
     |---|---|
     | two cells, the same | four cells, all **different** |
 
-**Code.** Between a line ```code and a line ```: pseudo-code, a program, SQL, assembly language. The letters are all as wide as each other, spaces stay, and
+**Code.** Between a line ```code and a line ```: pseudo-code, a program, SQL, assembly language. The letters are all as wide as each other (JetBrains Mono; CASIO's with Smooth Text off), one size, spaces stay, and
 nothing in it means anything else. Up to 39 characters a line.
 
 ## Boards

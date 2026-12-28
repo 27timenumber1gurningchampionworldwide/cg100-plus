@@ -254,23 +254,16 @@ static int places(int from, float *x, float *y, int max)
 //--- Words in it ----------------------------------------------------------------------------------------------------------------
 
 static void casio(char const *s, char *t, int size) { cudb_text(s, (int)strlen(s), t, size); }
-#define MONO_W 9                            /* letters all as wide as each other: the small maths font (on the panel) */
+#define MONO_W RT_CODE_W                    /* letters all as wide as each other (rt_code) */
 #define MONO_H 17
 static int mono_len(char const *t) { int n = 0; for(; *t; t += cudb_char_len(t)) n++; return n; }
-static void mono(int x, int y, char const *t, uint16_t c)
-{
-    for(; *t; t += cudb_char_len(t), x += MONO_W) {
-        uint16_t const code = cudb_char_len(t) == 2 ? (uint16_t)((uint8_t)t[0] << 8 | (uint8_t)t[1]) : (uint8_t)*t;
-        if(code != ' ') m2_small_char(x - FR_X, y - FR_Y, code, c);
-    }
-}
 static int text_px(double x, double y, char const *utf, char side, uint16_t c, bool bold)      /* y: its middle */
 {
     char t[160];
     casio(utf, t, sizeof t);
     int const w = st.mono ? mono_len(t) * MONO_W : rt_label_width(t, bold), at = (int)floor(x + .5) - (side == 'c' ? w / 2 : side == 'r' ? w : 0);
     if(at < ox - 2 || at + w > ox + fw + 2) wrong("a text outside the drawing", utf);
-    if(st.mono) mono(at, (int)floor(y + .5) - MONO_H / 2, t, c);
+    if(st.mono) { rt_code_page(); rt_code(at, (int)floor(y + .5) - MONO_H / 2, c, t); }
     else rt_label(at, (int)floor(y + .5) - RT_LABEL_H / 2, c, t, bold);
     return w;
 }
@@ -692,6 +685,7 @@ nfig_t *nfig_open(int kind, char const *arg, int narg, char const *s, int n, int
         if(!*q) break;
     }
     if(kind == NF_CODE) {
+        rt_code_page();                     /* (its file is read here, not half way through a page) */
         for(char *p = f->s; *p; ) { char const *e = line_end(p); f->ln[f->n++].p = p; p = (char *)(*e ? e + 1 : e); }
         f->h = (int16_t)(f->n * MONO_H + 8);
         return f;
@@ -806,6 +800,7 @@ static void draw_table(nfig_t *f, int x, int y)
 }
 static void draw_code(nfig_t *f, int x, int y)
 {
+    rt_code_page();
     drect(x, y, x + f->w - 1, y + f->h - 5, tint(7, 3));
     drect(x, y, x + 1, y + f->h - 5, ink(7));
     for(int r = 0; r < f->n; r++) {
@@ -814,7 +809,7 @@ static void draw_code(nfig_t *f, int x, int y)
         char t[200];
         cudb_text(s, n > 180 ? 180 : n, t, sizeof t);
         if(mono_len(t) * MONO_W + 8 > f->w) { char w[60]; int const k = n > 59 ? 59 : n; memcpy(w, s, (size_t)k); w[k] = 0; wrong("a line of code over 39 characters", w); }
-        mono(x + 7, y + 2 + r * MONO_H, t, OS_BLACK);
+        rt_code(x + 7, y + 2 + r * MONO_H, OS_BLACK, t);
     }
 }
 /* < 2 of 6 >, or a triangle and two bars: what the keys do to it now */

@@ -81,6 +81,22 @@ int rt_label(int x, int y, uint16_t color, char const *s, bool bold)
 }
 int rt_label_width(char const *s, bool bold) { return small ? rfont_s(0, 0, 0, s, bold, 0) : os_text_raw_width(OSF_NARROW, s) + bold; }
 
+static bool code;
+void rt_code_page(void) { code = os_extras && set_v[SI_SMOOTHTEXT] && PART_QUIET(rfc); }
+void rt_code(int x, int y, uint16_t color, char const *s)
+{
+#ifdef M2_HOST
+    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+#endif
+    if(code) { rfont_c(x, y + RT_CODE_BASE, color, s, 0, 1); return; }
+    for(; *s; s++, x += RT_CODE_W) {
+        uint8_t const c = (uint8_t)*s;
+        bool const two = (c == 0x7f || (c >= 0xe5 && c <= 0xe8)) && s[1];
+        if(two) s++;
+        if(c != ' ') m2_small_char(x - FR_X, y - FR_Y, two ? (uint16_t)(c << 8 | (uint8_t)*s) : c, color);
+    }
+}
+
 static bool set_size(int s)
 {
     if(s < 0 || s >= RT_SIZES || s == rt_size()) return false;

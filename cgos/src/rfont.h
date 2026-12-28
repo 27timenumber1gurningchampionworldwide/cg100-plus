@@ -6,3 +6,4 @@ typedef struct { uint16_t at; int8_t x, y; uint8_t w, h, adv; } rf_glyph_t;     
 int rfont_s(int x, int y, uint16_t color, char const *s, int bold, int draw);
 int rfont_n(int x, int y, uint16_t color, char const *s, int bold, int draw);
 int rfont_l(int x, int y, uint16_t color, char const *s, int bold, int draw);
+int rfont_c(int x, int y, uint16_t color, char const *s, int bold, int draw);     /* V210SIGNS: code */

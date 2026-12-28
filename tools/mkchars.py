@@ -3,7 +3,7 @@
 Writes cgos/src/chars_map.h (cudb_parse.c: Unicode -> the character shown, what it is called in a search, which accent joins which
 letter) and cgos/src/chars_own.h (osfont.c: our own characters, E8 21 to E8 FF). CASIO has no character that starts with E8.
 Nothing of a font is in here: ours are drawn below; an accented letter CASIO lacks is CASIO's letter, read from the calculator when
-it is drawn, with one of our accents on it. --list: every character shown, one a line."""
+it is drawn, with one of our accents on it. After a new character run tools/mkreadfont.py too (Smooth Text's letters). --list: every character shown, one a line."""
 import os, re, sys, unicodedata as ud
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = HERE + '/../cgos/src/'

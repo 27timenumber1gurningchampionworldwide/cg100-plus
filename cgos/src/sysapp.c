@@ -749,16 +749,17 @@ static void draw_version(void)
 /* V101TLB: the licence notice (GPL-3 section 5(d)) and where the source of what is in this file can be
    had, as the public README and NOTICE.md say it. Both builds: CG100+ is GPL-3.0-or-later from 1.0.0. */
 static struct { int x, y; char const *s; } const licence_lines[] = {
-    { 8, 47, "CG100+ is free software: GPL-3.0 or later," },
-    { 8, 62, "no warranty. Source:" },
-    { 22, 77, "github.com/PointOfPressure/cg100-plus" },
-    { 22, 92, "(lib/: LGPL-3.0 or later)" },
-    { 8, 109, "giac (C) Bernard Parisse, GPL-3.0 or later," },
-    { 8, 124, "and gint-cu, both on branch v1giac:" },
-    { 22, 139, "github.com/PointOfPressure/khicas-cg100" },
-    { 22, 154, "github.com/PointOfPressure/gint-cu" },
-    { 8, 172, "Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1" },      /* V200FONT */
-    { 8, 188, "Its maths: Computer Modern, (C) AMS, SIL OFL 1.1" },            /* V210TEX */
+    { 8, 44, "CG100+ is free software: GPL-3.0 or later," },
+    { 8, 58, "no warranty. Source:" },
+    { 22, 72, "github.com/PointOfPressure/cg100-plus" },
+    { 22, 86, "(lib/: LGPL-3.0 or later)" },
+    { 8, 102, "giac (C) Bernard Parisse, GPL-3.0 or later," },
+    { 8, 116, "and gint-cu, both on branch v1giac:" },
+    { 22, 130, "github.com/PointOfPressure/khicas-cg100" },
+    { 22, 144, "github.com/PointOfPressure/gint-cu" },
+    { 8, 161, "Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1" },      /* V200FONT */
+    { 8, 176, "Its maths: Computer Modern, (C) AMS, SIL OFL 1.1" },            /* V210TEX */
+    { 8, 191, "Its code: JetBrains Mono, (C) its authors, SIL OFL 1.1" },      /* V210SIGNS */
 };
 static void draw_licence(void)
 {

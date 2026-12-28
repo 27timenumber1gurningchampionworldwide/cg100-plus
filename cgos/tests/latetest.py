@@ -333,11 +333,13 @@ try:
     import contextlib, io, notes
     # (V210NOTESLAND: this one topic alone, so that these keys get to it however many there are: with all of Physics they stopped at a list. The form is the last link: Contents, its last heading)
     os.makedirs(tmp + '/one/physics')
-    shutil.copy('../notes/physics/3.6.1.3-shm.md', tmp + '/one/physics')
+    shm = open('../notes/physics/3.6.1.3-shm.md', encoding='utf-8').read()      # (V210SIGNS: and a line of code in it, whose letters are a pack too)
+    open(tmp + '/one/physics/3.6.1.3-shm.md', 'w', encoding='utf-8').write(re.sub(r'^(# .*\n)', lambda m: m[1] + '```code\nx ← 0\n```\n', shm, count=1, flags=re.M))
     with contextlib.redirect_stdout(io.StringIO()): notes.build(tmp + '/notes', [tmp + '/one'], False)
     O = W('PHYSICS') + ' OK OK OK'
     for k, want in ((O, 'object'), (O + ' PLUS', 'object'), (O + ' TOOLS 1 UP OK OK', 'Maximum speed')):
         said = shot('../sim/build/sim', (k,), SIM_NOTES=tmp + '/notes', SIM_TEXTLOG='1')[0][4]
+        if k == O: check('notes: a line of code has its pack', 'rfc' in shot(tmp + '/sim', (k,), SIM_NOTES=tmp + '/notes')[0][2])
         check('notes: %s: gets to the topic, and to its form' % k[len(O):], want in '\n'.join(said.split('\n')[-150:]), said[-300:])
     for m in [W('PHYSICS') + ' OK OK', O + ' PGDOWN RIGHT RIGHT', O + ' TOOLS 1', O + ' CATALOG', O + ' PLUS PGDOWN MINUS MINUS', O + ' TOOLS 1 UP OK OK 1 EXE', W('SHM') + ' DOWN OK', W('SHM') + ' OK 1 EXE TOOLS UP OK',
               O + ' PGDOWN PGDOWN PGUP TOOLS 2 OK OK PGDOWN', O + ' TOOLS 3 ' + W('PERIOD')[8:] + ' EXE NEXTTAB']:      # (the page's own keys, in notepage.c: Cover the Answers, Find; V210TEX: its maths in every size)
