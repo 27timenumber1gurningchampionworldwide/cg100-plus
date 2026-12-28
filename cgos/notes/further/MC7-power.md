@@ -21,18 +21,21 @@ text 62 82 "θ"
 ```
 
 ## Method
-1. Driving force = P ÷ v.
-2. F = ma along the road: **P/v − R − mg sin θ = ma** (up a hill).
+1. Driving force = $P/v$.
+2. F = ma along the road, up a hill:
+**$$P/v-R-mg*sin(θ)=ma$$**
 3. **Greatest speed:** a = 0.
 
 ## Worked example
 1200 kg, 30 kW, resistance 600 N.
-1. Level, greatest speed: 30 000/v = 600, **v = 50 m s⁻¹**
-2. Level, at 20 m s⁻¹: 1500 − 600 = 1200a, **a = 0.75 m s⁻²**
-3. Up a hill with sin θ = 1/20: 30 000/v = 600 + 588, **v = 25.3 m s⁻¹**
+1. Level, greatest speed: $30000/v=600$, **v = 50 m s⁻¹**
+2. Level, at 20 m s⁻¹: $30000/20=1500$, so 1500 − 600 = 1200a, **a = 0.75 m s⁻²**
+3. Up a hill with $sin(θ)=1/20$: the weight's part is $1200×9.8×1/20=588$
+$$30000/v=600+588$$
+**v = 25.3 m s⁻¹**
 - kW: multiply by 1000.
 ! suvat. With constant power the force, so the acceleration, changes with v.
-+ Resistance kv: greatest speed from P/v = kv, so v² = P/k.
++ Resistance kv: greatest speed from $P/v=kv$, so $v^2=P/k$.
 
 ## Average power
 Work done ÷ time. Pumping water: (gain in PE + gain in KE) each second.

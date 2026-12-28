@@ -19,11 +19,13 @@ $$v_2-v_1=e*(u_1-u_2)$$ given
 | 0 | perfectly inelastic: they move on together |
 
 ## Two particles
-2 kg at 5 m s⁻¹ hits 3 kg at rest, e = ½.
-1. Momentum: 2v₁ + 3v₂ = 10
-2. Restitution: v₂ − v₁ = ½ × 5 = 2.5
+2 kg at 5 m s⁻¹ hits 3 kg at rest, $e=1/2$.
+1. Momentum: $2v_1+3v_2=10$
+2. Restitution: $v_2-v_1=1/2×5=2.5$
 3. Together: **v₂ = 3, v₁ = 0.5 m s⁻¹**
-4. Kinetic energy lost: 25 − (0.25 + 13.5) = **11.25 J**
+4. Kinetic energy before: $1/2×2×5^2=25$ J
+5. After: $1/2×2×0.5^2+1/2×3×3^2=13.75$ J
+6. Lost: 25 − 13.75 = **11.25 J**
 + Draw both velocities after in the **same** direction. A minus sign then tells you that one turned round.
 - u₁ − u₂ and v₂ − v₁: swap the order from one side to the other. The other way round gives a negative e.
 
@@ -31,7 +33,7 @@ $$v_2-v_1=e*(u_1-u_2)$$ given
 find: ball bounces on the floor, rebound height
 
 Speed after = e × speed before, the other way.
-Dropped from height h: it comes back to **e²h**. Hits with √(2gh), leaves with e√(2gh).
+Dropped from height h: it hits with $√(2gh)$, leaves with $e*√(2gh)$ and comes back to **$e^2*h$**.
 
 ## Another collision?
 find: show that there is a second collision, condition for further collision

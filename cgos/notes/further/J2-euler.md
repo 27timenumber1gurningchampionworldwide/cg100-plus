@@ -7,7 +7,7 @@ find: use Euler's method with h = 0.1 to find an approximation to y(1.2), use th
 
 # Euler's Method
 
-dy/dx = f(x, y). Go along the tangent, a step h at a time:
+$dy/dx=f(x,y)$. Go along the tangent, a step h at a time:
 @ aqa
 $$y_(r+1)=y_r+h*f(x_r,y_r)$$ given
 **Improved:** start one step back, use the slope in the **middle**.
@@ -20,7 +20,7 @@ $$y_1=y_(-1)+2h*(dy/dx)_0$$ learn
 @ all
 
 ## Worked example
-dy/dx = x + y, y = 1 at x = 0, h = 0.1
+$dy/dx=x+y$, y = 1 at x = 0, h = 0.1
 | x | y | f = x + y | next y |
 |---|---|---|---|
 | 0 | 1 | 1 | 1 + 0.1 × 1 |
@@ -31,7 +31,7 @@ dy/dx = x + y, y = 1 at x = 0, h = 0.1
 find: improved Euler method example, two-step method
 
 It needs **two** values to start, so the first step is plain Euler: y(0.1) = 1.1.
-1. y(0.2) = y(0) + 2h × f(0.1, 1.1)
+1. $y(0.2)=y(0)+2h*f(0.1,1.1)$
 2. = 1 + 0.2 × 1.2 = **1.24**
 The exact value is 1.2428: much nearer than 1.22.
 ! y₁ + 2h f. It starts from the value **before**, y₀.

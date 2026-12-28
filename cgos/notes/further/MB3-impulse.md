@@ -23,7 +23,7 @@ find: impulse with i and j, find the velocity after the impulse
 0.5 kg with 6i − 2j gets the impulse (2i + 5j) N s:
 1. 2i + 5j = 0.5v − 0.5(6i − 2j)
 2. **v = 10i + 8j m s⁻¹**
-Size √(10² + 8²), angle tan⁻¹(8/10) to i.
+Size $√(10^2+8^2)=12.8$, angle $tan^(-1)(8/10)=38.7$° to i.
 + Or draw the triangle mu + I = mv and use the cosine rule.
 
 ## Force that changes
@@ -31,7 +31,11 @@ find: impulse of a variable force, integrate force with respect to time, area un
 
 @ aqa ocr mei
 $$I=∫F*dt$$ learn
-F = 6t − 3t² from 0 to 2 s: I = [3t² − t³] = **4 N s**.
+$F=6t-3t^2$ from 0 to 2 s:
+$$I=∫_0^2 (6t-3t^2)*dt$$
+$$=[3t^2-t^3]_0^2$$
+**$$=4$$**
+in N s.
 @ all
 It is the **area** under the force-time graph.
 ```fig 92

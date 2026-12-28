@@ -30,7 +30,8 @@ text 240 70 "purple: central" purple l
 The chord on both sides of the point is nearly parallel to the tangent.
 
 ## Worked example
-f(x) = 2ˣ at x = 3. Exact 8 ln 2 = 5.5452.
+$f(x)=2^x$ at x = 3. Exact 8 ln 2 = 5.5452.
+With h = 0.1: forward $(2^3.1-2^3)/0.1$, central $(2^3.1-2^2.9)/0.2$.
 | h | Forward | Central |
 |---|---|---|
 | 0.1 | 5.7419 | 5.5496 |
@@ -46,7 +47,9 @@ Smaller h is better, until it is **too** small: then two nearly equal numbers ar
 + Quote the figures on which neighbouring estimates agree.
 
 ## From a table
-Only values at 1.9, 2.0, 2.1? h = 0.1: forward uses 2.0 and 2.1, central 1.9 and 2.1.
+Only values at 1.9, 2.0, 2.1? h = 0.1:
+- Forward: $(f(2.1)-f(2))/0.1$
+- Central: $(f(2.1)-f(1.9))/0.2$
 ! Dividing the central difference by h. It is **2h**.
 
 ## Go on

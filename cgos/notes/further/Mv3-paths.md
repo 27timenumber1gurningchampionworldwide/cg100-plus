@@ -16,21 +16,23 @@ find: find the cartesian equation of the path, find the possible angles of proje
 find: vector force newtons second law find position
 
 2 kg, F = 12t **i** − 4 **j** N. At t = 0: v = 3**j**, at the origin.
-1. a = 6t **i** − 2 **j**
-2. v = 3t² **i** + (3 − 2t) **j**
-3. r = t³ **i** + (3t − t²) **j**
-4. At t = 2: speed = √(12² + 1²) = **12.0 m s⁻¹**
+1. **a** = 6t **i** − 2 **j**
+2. **v** = $3t^2$ **i** + (3 − 2t) **j**
+3. **r** = $t^3$ **i** + $(3t-t^2)$ **j**
+4. At t = 2: v = 12**i** − **j**, speed $√(12^2+1^2)$ = **12.0 m s⁻¹**
 ! The constant of integration left out: at t = 0 it gives v = 3**j**.
 
 ## Path of a projectile
 find: equation of trajectory tan alpha quadratic
 
-x = V cos α · t, y = V sin α · t − ½gt²:
+1. Across: $x=V*cos(α)*t$, so $t=x/(V*cos(α))$
+2. Up: $y=V*sin(α)*t-1/2*g*t^2$
+3. Put t in, $1/cos^2(α)=1+tan^2(α)$:
 $$y=x*tan(α)-(g*x^2*(1+tan(α)^2))/(2V^2)$$
 
 V = 25, through (30, 10):
-1. 10 = 30T − 7.056(1 + T²), T = tan α
-2. 7.056T² − 30T + 17.056 = 0
+1. $10=30T-7.056(1+T^2)$, T = tan α
+2. $7.056T^2-30T+17.056=0$
 3. T = 0.676 or 3.576: **34.1° or 74.4°**
 + Two angles, one low, one high. No real roots: out of reach.
 

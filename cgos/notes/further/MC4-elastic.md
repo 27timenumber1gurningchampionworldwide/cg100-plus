@@ -9,12 +9,14 @@ find: find the greatest extension of the string, find the speed when the string 
 
 $$T=(λ*x)/l$$ learn
 $$EPE=(λ*x^2)/(2l)$$ learn
-λ is the **modulus of elasticity** (N), l the natural length, x the extension. With stiffness k = λ/l: T = kx, EPE = ½kx².
+λ is the **modulus of elasticity** (N), l the natural length, x the extension. With stiffness $k=λ/l$: T = kx and $EPE=1/2*k*x^2$.
 
 ## Where the energy comes from
 find: derive the elastic potential energy, work done by a variable force integral F dx
 
-Work of a changing force = ∫F dx = ∫(λx/l) dx from 0 to x = **λx²/(2l)**: the area under the line.
+Work of a changing force = $∫F*dx$, the area under the line:
+$$∫_0^x (λx)/l*dx$$
+**$$=(λx^2)/(2l)$$**
 ```fig 92
 view 40 6 260 84 -0.1 2.3 -0.2 2.3
 axes "x" "T"
@@ -25,15 +27,18 @@ text 1.25 0.5 "EPE" c
 ## Hanging at rest
 find: equilibrium extension
 
-0.5 kg, natural length 1.2 m, λ = 60 N: 60e/1.2 = 0.5 × 9.8, e = **0.098 m**.
+0.5 kg, natural length 1.2 m, λ = 60 N:
+1. Tension = weight: $(60e)/1.2=0.5×9.8$
+2. 50e = 4.9, e = **0.098 m**
 
 ## Greatest extension
 find: dropped from the fixed end, lowest point, bungee jump
 
 The same mass is dropped from rest at the fixed end O.
 1. At the lowest point v = 0
-2. PE lost = EPE gained: 0.5 × 9.8 × (1.2 + x) = 60x²/2.4
-3. 25x² − 4.9x − 5.88 = 0
+2. PE lost = EPE gained:
+$$0.5×9.8×(1.2+x)=(60x^2)/2.4$$
+3. $25x^2-4.9x-5.88=0$
 4. x = 0.593, so it falls **1.79 m**
 + Only the **positive** root.
 ! Using T = mg at the lowest point. There it is not in equilibrium: it is pulled back up.

@@ -23,23 +23,23 @@ text 214 82 "β"
 text 190 12 "along: u cos α = v cos β"
 text 190 28 "across: e u sin α = v sin β"
 ```
-> tan β = e tan α
+> $tan(β)=e*tan(α)$
 
 ## Worked example
-10 m s⁻¹ at 60° to the wall, e = ½.
+10 m s⁻¹ at 60° to the wall, $e=1/2$.
 1. Along: 10 cos 60° = 5, stays 5
 2. Across: 10 sin 60° = 8.66, becomes 4.33
-3. Speed √(5² + 4.33²) = **6.61 m s⁻¹**
-4. Angle tan⁻¹(4.33/5) = **40.9°** to the wall
+3. Speed $√(5^2+4.33^2)$ = **6.61 m s⁻¹**
+4. Angle $tan^(-1)(4.33/5)$ = **40.9°** to the wall
 + Say why the part along the wall stays: "the wall is smooth, so there is no impulse along it".
 ! Taking the angle with the wall for the angle with the normal. Mark it in the sketch.
 
-**A wall that isn't smooth:** friction gives an impulse **along** the wall too. The part along it gets smaller, the total impulse larger: √(I² + J²).
+**A wall that isn't smooth:** friction gives an impulse **along** the wall too. The part along it gets smaller, the total impulse larger: $√(I^2+J^2)$.
 
 ## With vectors
 find: collision with a wall vectors i j, wall parallel to i
 
-Wall along i, u = 4i − 6j, e = ½: v = 4i + 3j.
+Wall along i, u = 4i − 6j, $e=1/2$: v = 4i + 3j.
 A wall in another direction: use scalar products with a unit vector along it and one across it.
 
 ## A corner
@@ -50,8 +50,9 @@ Two walls at right angles, both smooth: one bounce changes one part, the next th
 find: oblique impact of two smooth spheres, line of centres
 
 Only the parts **along the line of centres** change. For these use momentum and restitution; the parts across stay.
-A, 2 kg, moves with 4i + 3j; B, 1 kg, is at rest; the line of centres is i; e = ½.
-1. Along i: 2a + b = 8 and b − a = ½ × 4 = 2
+A, 2 kg, moves with 4i + 3j; B, 1 kg, is at rest; the line of centres is i; $e=1/2$.
+1. Momentum along i: 2a + b = 2 × 4 = 8
+Restitution: $b-a=1/2×4=2$
 2. a = 2, b = 4
 3. **A: 2i + 3j. B: 4i**
 + The struck sphere, at rest before, moves off **along the line of centres**.

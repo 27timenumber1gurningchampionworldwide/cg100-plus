@@ -34,23 +34,29 @@ num 282 60 "R = " R 2 " V²/g" red
 ```
 
 ## Method
-1. Across: 0 = V sin α · t − ½g cos β · t², so t = 2V sin α/(g cos β)
-2. Along: R = V cos α · t − ½g sin β · t²
+1. Across: $0=V*sin(α)*t-1/2*g*cos(β)*t^2$, so
+$$t=(2V*sin(α))/(g*cos(β))$$
+2. Along:
+$$R=V*cos(α)*t-1/2*g*sin(β)*t^2$$
 **Down** the slope: the acceleration along it is **+g sin β**.
-V = 20 m s⁻¹, β = 30°, α = 40°: t = **3.03 s**, R = 15.32 × 3.03 − ½ × 4.9 × 3.03² = **23.9 m**
+V = 20 m s⁻¹, β = 30°, α = 40°:
+1. $t=(40sin(40))/(9.8cos(30))$ = **3.03 s** (angles in degrees)
+2. $R=15.32×3.03-1/2×4.9×3.03^2$ = **23.9 m**
 - The angle with the horizontal is α + β going up, not α. Read which one is given.
 ! g cos β for the acceleration along the slope.
 
 ## Maximum range
 find: greatest range up the plane angle bisects
 
-1. R = 2V² sin α cos(α + β)/(g cos²β)
-2. 2 sin α cos(α + β) = sin(2α + β) − sin β
-3. Greatest when 2α + β = 90°: **α = 45° − ½β**
-| | Greatest range |
-|---|---|
-| up | V²/(g(1 + sin β)) |
-| down | V²/(g(1 − sin β)), α = 45° + ½β |
+1. Put t in:
+$$R=(2V^2*sin(α)*cos(α+β))/(g*cos^2(β))$$
+2. $2sin(α)*cos(α+β)=sin(2α+β)-sin(β)$
+3. Greatest when 2α + β = 90°: **$α=45-1/2*β$** (degrees)
+
+| | Greatest range | At α = |
+|---|---|---|
+| up | $V^2/(g(1+sin(β)))$ | $45-1/2*β$ |
+| down | $V^2/(g(1-sin(β)))$ | $45+1/2*β$ |
 
 V = 20, β = 30°: up **27.2 m** at α = 30°, down 81.6 m.
 + The best direction halves the angle between the slope and the vertical.

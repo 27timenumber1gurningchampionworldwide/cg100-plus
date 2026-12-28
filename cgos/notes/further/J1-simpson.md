@@ -8,16 +8,17 @@ find: use Simpson's rule with five ordinates, use the mid-ordinate rule with fou
 # Simpson, Mid-ordinate
 
 @ aqa
-$$h/3*(y_0+y_n+4*odd+2*even)$$ given
-**odd** = y₁ + y₃ + …, **even** = y₂ + y₄ + … (without the ends). h = (b − a)/n, and n must be **even**.
+$$h/3*(y_0+y_n+4*"odd"+2*"even")$$ given
+**odd** = y₁ + y₃ + …, **even** = y₂ + y₄ + … (without the ends). $h=(b-a)/n$, and n must be **even**.
 Mid-ordinate rule: **h × (sum of the heights at the middle of each strip)**, given.
 @ edexcel
-$$h/3*(y_0+y_n+4*odd+2*even)$$ learn
-**odd** = y₁ + y₃ + …, **even** = y₂ + y₄ + … (without the ends). h = (b − a)/n, and n must be **even**.
+$$h/3*(y_0+y_n+4*"odd"+2*"even")$$ learn
+**odd** = y₁ + y₃ + …, **even** = y₂ + y₄ + … (without the ends). $h=(b-a)/n$, and n must be **even**.
 @ all
 
 ## Worked example
-∫ e^(x²) dx from 0 to 1, 4 strips: h = 0.25
+$$∫_0^1 e^(x^2)*dx$$
+4 strips: h = 0.25
 | x | y | × |
 |---|---|---|
 | 0 | 1 | 1 |
@@ -26,7 +27,8 @@ $$h/3*(y_0+y_n+4*odd+2*even)$$ learn
 | 0.75 | 1.755055 | 4 |
 | 1 | 2.718282 | 1 |
 
-(0.25/3) × 17.56453 = **1.464** (4 s.f.)
+The last column times y, added up: 17.56453
+$0.25/3×17.56453$ = **1.464** (4 s.f.)
 + Keep 6 decimals in the table, round once at the end.
 ! 4 strips have **5** ordinates. "5 ordinates" means n = 4.
 @ aqa
@@ -35,7 +37,10 @@ $$h/3*(y_0+y_n+4*odd+2*even)$$ learn
 find: mid-ordinate rule example
 
 The same integral. The middles are 0.125, 0.375, 0.625, 0.875:
-0.25 × (1.015748 + 1.150993 + 1.477904 + 2.150338) = **1.449**
+1. Add the heights there:
+$$1.015748+1.150993+1.477904+2.150338$$
+$$=5.794983$$
+2. Times h: 0.25 × 5.794983 = **1.449**
 ```fig 110
 view 40 6 300 100 -0.1 1.15 -0.1 3
 axes

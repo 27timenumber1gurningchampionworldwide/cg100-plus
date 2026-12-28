@@ -8,9 +8,9 @@ find: show that the particle performs complete circles, find the angle when the 
 
 # Vertical Circles
 
-Always the same two lines: **energy** for the speed, **F = mv²/r towards the centre** for the force. θ from the lowest point, speed u there:
-> v² = u² − 2gr(1 − cos θ)
-> T − mg cos θ = mv²/r
+Always the same two lines: **energy** for the speed, **force towards the centre = $(m*v^2)/r$**. θ from the lowest point, speed u there:
+> $v^2=u^2-2gr(1-cos(θ))$
+> $T-mg*cos(θ)=(m*v^2)/r$
 ```fig 118
 slider Q 60 0 180 15 "θ / °"
 let S=sin(Q*pi/180)
@@ -32,8 +32,8 @@ find: condition for complete circles, minimum speed at the lowest point
 
 | | Must hold at the top | So |
 |---|---|---|
-| **string**, or **inside** a loop | T (or R) ≥ 0 | u² ≥ 5gr |
-| **rod**, bead on a wire, tube | v² ≥ 0 | u² ≥ 4gr |
+| **string**, or **inside** a loop | T (or R) ≥ 0 | $u^2≥5gr$ |
+| **rod**, bead on a wire, tube | v² ≥ 0 | $u^2≥4gr$ |
 
 A string can only pull; a rod can also push. With u² = 4gr exactly, the rod's mass only just gets to the top: its speed there is 0. r = 0.5 m: string u ≥ 4.95, rod u ≥ 4.43 m s⁻¹.
 ! v = 0 at the top for a string. There it needs v² ≥ gr.
@@ -43,28 +43,32 @@ find: string goes slack, projectile motion after leaving the circle
 
 - **u² ≤ 2gr:** it swings to and fro below the centre. Greatest height where v = 0.
 - **2gr < u² < 5gr**, string: it goes slack above the centre, where **T = 0**. Then it is a projectile.
-Example r = 0.5 m, u = 4 m s⁻¹: T = 0 gives u² = gr(2 − 3 cos θ), cos θ = −0.422, **θ = 115°**
+Example r = 0.5 m, u = 4 m s⁻¹:
+1. T = 0: $v^2=-gr*cos(θ)$
+2. Into the energy line: $u^2=gr(2-3cos(θ))$
+3. $16=4.9(2-3cos(θ))$, $cos(θ)=-0.422$, **θ = 115°**
 
 ## Outside of a sphere
 find: particle slides off a smooth sphere, loses contact
 
 From rest at the top, α from the **upward** vertical:
-1. v² = 2gr(1 − cos α)
-2. mg cos α − R = mv²/r
-3. It leaves when **R = 0**: cos α = 2(1 − cos α), cos α = ⅔, α = 48.2°
+1. $v^2=2gr(1-cos(α))$
+2. $mg*cos(α)-R=(m*v^2)/r$
+3. It leaves when **R = 0**: $cos(α)=2(1-cos(α))$
+4. $3cos(α)=2$, **$cos(α)=2/3$**, α = 48.2°
 + R points **out** here, so it is mg cos α − R.
 
 @ edexcel ocr mei
 ## Two accelerations
 find: radial and tangential acceleration in vertical circular motion
 
-- **Radial**, towards the centre: v²/r = rω²
+- **Radial**, towards the centre: $v^2/r=r*ω^2$
 - **Tangential**, along the circle: g sin θ, slowing it on the way up. Only the weight has a part along the circle.
 @ all
 
 ## Marks
 + The energy equation, with "no friction, so energy is conserved".
-+ F = mv²/r along the radius, all forces.
++ $F=(m*v^2)/r$ along the radius, all forces.
 + The condition in words: "for complete circles T ≥ 0 at the top".
 
 + In real life there is air resistance: energy is lost, so the starting speed must be **greater** than the model says. Give an inequality.

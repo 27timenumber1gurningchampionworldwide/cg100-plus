@@ -8,14 +8,14 @@ find: find T2n, M2n and S4n, state the value of the integral as accurately as po
 # Midpoint, Trapezium, Simpson
 
 > Mₙ = h × (sum of the heights in the **middle** of each strip)
-> Tₙ = ½h × (ends + 2 × the others)
-> S₂ₙ = ⅓h × (ends + 4 × odd + 2 × even), here h = (b − a)/(2n)
+> Tₙ = $1/2*h$ × (ends + 2 × the others)
+> S₂ₙ = $1/3*h$ × (ends + 4 × odd + 2 × even), here $h=(b-a)/(2n)$
 All given, and so are the short cuts:
 $$T_(2n)=1/2*(M_n+T_n)$$ given
 $$S_(2n)=1/3*(2M_n+T_n)=1/3*(4T_(2n)-T_n)$$ given
 
 ## Fill in a table
-Integral of e^(−x²) from 0 to 1:
+$$∫_0^1 e^(-x^2)*dx$$
 | n | Mₙ | Tₙ | S₂ₙ |
 |---|---|---|---|
 | 1 | 0.778 801 | 0.683 940 | 0.747 180 |
@@ -23,7 +23,10 @@ Integral of e^(−x²) from 0 to 1:
 | 4 | 0.748 747 | 0.742 984 | 0.746 826 |
 | 8 | 0.747 304 | 0.745 866 | 0.746 824 |
 
-T₂ = ½(0.778 801 + 0.683 940) = 0.731 370. S₂ = ⅓(2 × 0.778 801 + 0.683 940) = 0.747 180.
+$$T_2=1/2*(0.778801+0.683940)$$
+**$$=0.731370$$**
+$$S_2=1/3*(2×0.778801+0.683940)$$
+**$$=0.747180$$**
 Answer: **0.7468**, or 0.746 82: the last two Simpson values agree.
 + Only M needs new values of f. T and S come from the row before.
 
@@ -52,7 +55,7 @@ text 70 20 "trapezium" red c
 
 ## Order
 Midpoint and trapezium: second order: twice the strips, error ÷ 4. Simpson: fourth order: error ÷ 16.
-Not if a derivative is infinite somewhere, such as √x at 0: check with the ratio of differences.
+Not if a derivative is infinite somewhere, such as $√x$ at 0: check with the ratio of differences.
 
 ## Go on
 [Work one out](solve:Further: Midpoint, Trapezium)

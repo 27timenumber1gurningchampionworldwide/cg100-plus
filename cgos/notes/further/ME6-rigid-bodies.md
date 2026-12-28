@@ -31,16 +31,19 @@ text 190 60 "R = mg"
 text 190 76 "F = S"
 ```
 Length 2a, mass m, θ to the ground. Moments about the foot:
-1. S × 2a sin θ = mg × a cos θ
-2. S = mg ÷ (2 tan θ)
-3. F ≤ μR: **μ ≥ 1 ÷ (2 tan θ)**. For θ = 60°: μ ≥ 0.289
+1. $S×2a*sin(θ)=mg×a*cos(θ)$
+2. Divide by 2a sin θ:
+$$S=(mg)/(2tan(θ))$$
+3. F ≤ μR with F = S and R = mg:
+**$$μ≥1/(2tan(θ))$$**
+For θ = 60°: μ ≥ 0.289
 + Take moments where the most unknown forces meet: they drop out.
 ! F = μR when it isn't about to slip. In general F ≤ μR.
 
 ## A hinge
 find: reaction at the hinge, magnitude and direction
 
-Two unknown parts, X across and Y up. Moments about the hinge give the other force; then X and Y by resolving. Size √(X² + Y²), angle tan⁻¹(Y/X).
+Two unknown parts, X across and Y up. Moments about the hinge give the other force; then X and Y by resolving. Size $√(X^2+Y^2)$, angle $tan^(-1)(Y/X)$.
 
 ## Couples
 find: couple, equivalent to a couple, moment of a couple
@@ -57,13 +60,15 @@ Moment = **one force × the distance between the lines**, the same about **every
 find: reduce to a single force, line of action
 
 If the total force is not 0, the system is one force R. Its line: moment of the system about O = Rd.
-+ A force R together with a couple G is the same force moved sideways by G/R.
++ A force R together with a couple G is the same force moved sideways by $G/R$.
 
 ## Moment as a vector
 find: moment of a force about the origin vector r x F magnitude of the moment
 
 Moment about O = **r × F**, r from O to any point on the force's line.
-F = (2, −1, 3) acts at (1, 2, 0): (1, 2, 0) × (2, −1, 3) = (6, −3, −5), size √70 = 8.37 N m.
+F = (2, −1, 3) acts at (1, 2, 0):
+$$col(1,2,0)×col(2,-1,3)=col(6,-3,-5)$$
+Size $√(6^2+3^2+5^2)=√70$ = **8.37 N m**.
 ! F × r has the wrong sign.
 [Vector product](note:F5)
 

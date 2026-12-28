@@ -37,26 +37,32 @@ text 158 70 "2"
 ## Where standard shapes have it
 find: centre of mass of a triangle semicircle hemisphere cone arc sector
 
-| Shape | Centre of mass |
-|---|---|
-| triangle | ⅔ along the median from the corner |
-| arc, angle 2α | r sin α/α from the centre |
-| sector, angle 2α | 2r sin α/(3α) from the centre |
-| semicircle, area | 4r/(3π) from the centre |
-| hemisphere, solid | ⅜r from the centre |
-| hemisphere, shell | ½r from the centre |
-| cone, solid | ¼h above the base |
-| cone, shell | ⅓h above the base |
+| Shape | Distance | From |
+|---|---|---|
+| triangle | $2/3$ | the corner, along the median |
+| arc, angle 2α | $(r*sin(α))/α$ | the centre |
+| sector, angle 2α | $(2r*sin(α))/(3α)$ | the centre |
+| semicircle, area | $(4r)/(3π)$ | the centre |
+| hemisphere, solid | $3/8*r$ | the centre |
+| hemisphere, shell | $1/2*r$ | the centre |
+| cone, solid | $1/4*h$ | the base |
+| cone, shell | $1/3*h$ | the base |
 
 @ aqa edexcel ocr
-Given (the semicircle: put α = π/2 in the sector).
+Given (the semicircle: put $α=π/2$ in the sector).
 @ mei
 Not in the booklet. Know the triangle; the question gives any other that you need.
 @ all
 - α is **half** the angle, in radians.
 
 ## Two solids
-A cone, r = 3, h = 4, on a solid hemisphere, r = 3, same material. Volumes 12π and 18π. From the join, up is +: (12 × 1 − 18 × 9/8) ÷ 30 = **−0.275**: just inside the hemisphere.
+A cone, r = 3, h = 4, on a solid hemisphere, r = 3, same material.
+1. Volumes 12π and 18π
+2. From the join, up is +: the cone at $1/4×4=1$, the hemisphere at $-3/8×3=-9/8$
+3. Together:
+$$(12×1-18×9/8)/30$$
+**$$=-0.275$$**
+just inside the hemisphere.
 + Different density: multiply the volume by it.
 
 ## A wire

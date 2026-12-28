@@ -9,8 +9,8 @@ find: use an energy method to find the speed, find the work done against frictio
 
 | | |
 |---|---|
-| Work | Fd cos θ |
-| Kinetic energy | ½mv² |
+| Work | $F*d*cos(θ)$ |
+| Kinetic energy | $1/2*m*v^2$ |
 | Potential energy | mgh |
 
 All learned, all in **joules** (J). θ is between the force and the motion.
@@ -23,8 +23,8 @@ find: particle slides down a rough plane energy
 1. Height lost: 5 sin 30° = 2.5 m
 2. PE lost: 2 × 9.8 × 2.5 = 49 J
 3. Work against friction: 4 × 5 = 20 J
-4. ½ × 2 × v² = 49 − 20 = 29
-5. **v = 5.39 m s⁻¹**
+4. Kinetic energy: $1/2×2×v^2=49-20=29$
+5. $v=√29$: **v = 5.39 m s⁻¹**
 ! mg × 5: h is the **vertical** height.
 - The normal reaction does **no** work: it is at right angles to the motion.
 
@@ -35,7 +35,7 @@ find: force at an angle work done, rough horizontal surface
 1. R = 4g − 30 sin 20° = 28.9 N
 2. Friction 0.2R = 5.79 N
 3. Work: 30 cos 20° × 10 − 5.79 × 10 = 224 J
-4. ½ × 4 × v² = 224, **v = 10.6 m s⁻¹**
+4. $1/2×4×v^2=224$, so $v=√112$: **v = 10.6 m s⁻¹**
 ! R = mg. The force lifts a little.
 
 ## When is energy the quick way?
@@ -44,7 +44,7 @@ find: force at an angle work done, rough horizontal surface
 + "Conservation of energy" alone needs: only gravity (or springs) does work. Say it.
 @ ocr
 ## Work with vectors
-Work = F·d, and kinetic energy = ½m v·v. For a force that changes, the integral of F·dx.
+Work = F·d, and kinetic energy = $1/2*m$ v·v. For a force that changes, the integral of F·dx.
 @ mei
 ## Work with vectors
 Work = F·d for a constant force.

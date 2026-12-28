@@ -6,7 +6,9 @@ find: show that the tension is, find the angle the string makes with the vertica
 
 # Conical Pendulum
 
-A mass on a string goes round in a **horizontal** circle. **Up:** T cos θ = mg. **Towards the centre:** T sin θ = mrω², with r = l sin θ.
+A mass on a string goes round in a **horizontal** circle, with r = l sin θ.
+**Up:** $T*cos(θ)=mg$
+**Towards the centre:** $T*sin(θ)=m*r*ω^2$
 ```fig 124
 line 90 8 90 100 grey dash
 line 90 8 170 86 blue thick
@@ -27,20 +29,20 @@ text 210 56 "r = l sin θ"
 text 210 80 "so T = m l ω²" bold
 text 210 98 "cos θ = g ÷ (l ω²)" bold
 ```
-! T sin θ = mlω². The radius is l sin θ, not l.
+! $T*sin(θ)=m*l*ω^2$. The radius is l sin θ, not l.
 
 ## Worked example
 0.3 kg, l = 0.8 m, ω = 5 rad s⁻¹
-1. T sin θ = 0.3 × 0.8 sin θ × 25, so **T = 6 N**
-2. 6 cos θ = 0.3 × 9.8, cos θ = 0.49, **θ = 60.7°**
+1. In: $T*sin(θ)=0.3×0.8*sin(θ)×25$, so **T = 6 N**
+2. Up: $6cos(θ)=0.3×9.8$, $cos(θ)=0.49$, **θ = 60.7°**
 + T cos θ = mg shows that θ can never be 90°: some part of T must hold the weight.
 
 ## Two strings
 find: two strings conical pendulum both taut
 
 Upper string at angle α, lower at β to the vertical, both taut:
-1. Up: T₁ cos α = mg **+** T₂ cos β
-2. In: T₁ sin α + T₂ sin β = mrω²
+1. Up: $T_1*cos(α)=mg+T_2*cos(β)$
+2. In: $T_1*sin(α)+T_2*sin(β)=m*r*ω^2$
 3. The lower one is taut only if **T₂ ≥ 0**: put T₂ = 0 for the least ω.
 - The lower string pulls **down**.
 
@@ -48,7 +50,7 @@ Upper string at angle α, lower at β to the vertical, both taut:
 ## An elastic string
 find: elastic string conical pendulum extension
 
-Natural length l, stretched by x: T = λx/l, and the radius is **(l + x)** sin θ.
+Natural length l, stretched by x: $T=(λx)/l$, and the radius is **(l + x)** sin θ.
 @ all
 
 ## Threaded through a ring

@@ -15,7 +15,7 @@ find: freely suspended from a corner, equilibrium angle
 1. Find the centre of mass G.
 2. Draw the line from the point A to G: that is the vertical.
 3. The angle: tan θ = (one distance) ÷ (the other), from A.
-A lamina hung at the corner A, G is 2.6 along AB and 1.8 across: AB makes tan⁻¹(1.8/2.6) = **34.7°** with the vertical.
+A lamina hung at the corner A, G is 2.6 along AB and 1.8 across: AB makes $tan^(-1)(1.8/2.6)$ = **34.7°** with the vertical.
 ! Distances from another corner. Take them from A.
 
 ## On a slope
@@ -39,7 +39,9 @@ text 262 92 "21.8°" grey
 | **topples** | tan θ > (half the base) ÷ (height of G) |
 | **slides** | tan θ > μ |
 
-Base 0.4 m, height 1 m: 0.2 ÷ 0.5 = 0.4, so it topples at 21.8°. With μ = 0.5 it would slide only at 26.6°: **it topples first**.
+Base 0.4 m, height 1 m:
+1. Topples when $tan(θ)=0.2/0.5=0.4$: at 21.8°
+2. With μ = 0.5 it would slide only at 26.6°: **it topples first**.
 + Compare the two numbers and say which comes first as θ grows.
 
 ## Pushed
@@ -47,7 +49,7 @@ find: horizontal force applied to the top, slide or topple block pushed
 
 A push P at height h, block of weight W, base b:
 1. Slides when P = μW
-2. Topples about the far edge when Ph = W × b/2: the reaction then acts **at that edge**
+2. Topples about the far edge when $P*h=W×b/2$: the reaction then acts **at that edge**
 3. The smaller P happens first.
 
 ## Marks

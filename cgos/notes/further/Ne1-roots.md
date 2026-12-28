@@ -14,10 +14,10 @@ find: use the secant method, use the method of false position, explain why the i
 | false position | where the chord meets the x-axis | a change of sign |
 | secant | the same, with the **last two** values | two starts |
 | Newton-Raphson | where the tangent meets the axis | f′, one start |
-| fixed point | xₙ₊₁ = g(xₙ) | x = g(x) |
+| fixed point | $x_(n+1)=g(x_n)$ | x = g(x) |
 
 ## See them
-x³ + x − 3 = 0, root 1.213 412:
+$x^3+x-3=0$, root 1.213 412:
 ```fig 140
 step 1-3
 view 20 4 280 126 0.7 2.1 -2.5 8
@@ -66,14 +66,15 @@ g′ at the root:
 | below −1 or above 1 | diverges |
 | positive, negative | staircase, cobweb |
 
-∛(3 − x): g′ = −0.23, fast. 3 − x³: g′ = −4.4: 1, 2, −5, 128: diverges.
+- $g(x)=root(3,3-x)$: $g'=-0.23$, fast.
+- $g(x)=3-x^3$: $g'=-4.4$: 1, 2, −5, 128: diverges.
 
 ## Relaxation
 find: relaxed iteration lambda accelerate convergence
 
 $$x_(n+1)=(1-λ)*x_n+λ*g(x_n)$$ given
-It can speed an iteration up, or make a divergent one converge. g(x) = 3 − x³ with λ = 0.2 from 1: 1.2, 1.2144, 1.2133, 1.2134.
-+ Its gradient is 1 − λ + λg′: good when that is near 0. Here 0.8 − 0.2 × 4.417 = −0.08.
+It can speed an iteration up, or make a divergent one converge. $g(x)=3-x^3$ with λ = 0.2 from 1: 1.2, 1.2144, 1.2133, 1.2134.
++ Its gradient is $1-λ+λg'$: good when that is near 0. Here 0.8 − 0.2 × 4.417 = −0.08.
 
 ## Compare
 find: relative merits of the methods failure
@@ -86,7 +87,7 @@ find: relative merits of the methods failure
 | Newton-Raphson | very fast: second order | fails near f′ = 0, may find another root |
 | fixed point | easy | first order, may diverge |
 
-Bisection from width 1 to error below 0.0005: (½)ⁿ⁺¹ < 0.0005, n = 10 steps.
+Bisection from width 1 to error below 0.0005: $(1/2)^(n+1)<0.0005$, n = 10 steps.
 
 ## Prove the accuracy
 find: justify the accuracy, correct to 3 decimal places change of sign

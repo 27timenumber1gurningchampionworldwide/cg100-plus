@@ -41,7 +41,7 @@ text 250 94 "F up the slope" green l
 1. R = 39.2 cos 25° = 35.5 N, so friction at most 0.3R = 10.7 N
 2. Down the slope: 39.2 sin 25° = 16.6 N > 10.7: it **slides**
 3. 16.57 − 10.66 = 4a: a = **1.48 m s⁻²**
-**About to slide** under its weight alone: W sin α = μW cos α, so **tan α = μ**, whatever the mass.
+**About to slide** under its weight alone: $W*sin(α)=μ*W*cos(α)$. Divide by W cos α: **tan α = μ**, whatever the mass.
 
 ## A pull at an angle
 find: force at an angle to the horizontal reduces the reaction
@@ -55,14 +55,15 @@ find: force at an angle to the horizontal reduces the reaction
 ## Resultant
 find: resultant of several forces components bearing
 
-Add the parts: X = sum of F cos θ, Y = sum of F sin θ. Size √(X² + Y²), direction tan θ = Y/X: draw it to see the quadrant.
+Add the parts: X = sum of F cos θ, Y = sum of F sin θ. Size $√(X^2+Y^2)$, direction $tan(θ)=Y/X$: draw it to see the quadrant.
 
 ## Equilibrium of a particle
 find: triangle of forces, polygon of forces closed
 
 Forces drawn head to tail make a **closed** figure. Three forces: a triangle, use the sine or cosine rule.
 20 N lamp on two strings at 30° and 60° to the horizontal: the strings are at right angles, so the triangle is too:
-T₁ = 20 cos 60° = **10 N** (the 30° string), T₂ = 20 cos 30° = **17.3 N**.
+1. The 30° string: T₁ = 20 cos 60° = **10 N**
+2. The 60° string: T₂ = 20 cos 30° = **17.3 N**
 
 ## Go on
 [Forces at a point](solve:Further: Forces at a Point)
