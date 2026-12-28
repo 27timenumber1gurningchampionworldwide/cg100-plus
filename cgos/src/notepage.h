@@ -62,6 +62,7 @@ typedef struct { int32_t at; int16_t len; uint8_t kind; uint8_t font; int16_t w;
 typedef struct { int32_t a0; int16_t na; uint8_t kind; uint8_t first; int16_t h, base; int32_t y, at; int16_t blk, x; } vrow_t;      /* base: the letters' base line from its top; at: its line's first byte */
 enum { BK_GIVEN = -3, BK_LEARN = -2 };
 #define MATHS_W (VIEW_W - 12)
+#define NUMBER_IN 16                        /* a note's numbered line goes on under its words */
 #define GO_ON 24                            /* how far a line that goes on is set in */
 #define GIVEN_W 60                          /* what the mark "Given" takes at the right */
 #define EOL(i) while(i < nn && nb[i] != '\n') i++

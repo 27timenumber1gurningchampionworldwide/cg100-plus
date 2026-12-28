@@ -809,6 +809,12 @@ static int word_part(int s, int e, int font, int width)
 
 int groups;                          /* V210NOTES: how many places can be covered */
 /* one source line's atoms: words (a word with the spaces after it) and maths */
+/* V210TEX: how large a page's formula is. One wider than its row and in no place to be broken is in the next smaller letters, as a table is: never cut */
+static void maths_fit(expr_t *x, int wide, int *w, int *up, int *down)
+{
+    m2_measure(x, w, up, down);
+    while(*w > wide && m2_tex_size > x->less) { x->less++; m2_measure(x, w, up, down); }
+}
 static void line_atoms(int at, int n, bool sheet, int kind)
 {
     cudb_run_t runs[64];
@@ -823,7 +829,7 @@ static void line_atoms(int at, int n, bool sheet, int kind)
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
                 if(nt.on || m2_tex_size >= 0) m2_set_small(x);      /* (V210TEX: as high as the words) */
-                m2_measure(x, &w, &up, &down);
+                maths_fit(x, MATHS_W - 2 - indent_of(kind) - (kind == ML_NUMBER) * NUMBER_IN, &w, &up, &down);
                 maths[nmaths] = x;
                 add_atom(s, runs[r].len, F_MATH, (int16_t)(w + (nt.on || m2_tex_size >= 0 ? 2 : 4)), nmaths++);       /* (a note's letters have their room themselves) */
                 continue;
@@ -925,7 +931,6 @@ static int own_kind(char const *s, int n, int kind, int *body)
     return kind;
 }
 
-#define NUMBER_IN 16                        /* a note's numbered line goes on under its words */
 /* "s⁻¹": stays with the word before it */
 static bool unit_at(int i)
 {
@@ -939,7 +944,7 @@ bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* takes x 
 {
     int w, up, down, a0 = natoms;
     if(!grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) { m2_free(x); return false; }
-    m2_measure(x, &w, &up, &down);
+    maths_fit(x, MATHS_W - !first * GO_ON, &w, &up, &down);
     maths[nmaths] = x;
     if(!add_atom(at, len, F_MATH, w, nmaths++) || !add_row(a0, 1, ML_MATH, first, up + down + 6 + (mark && w > MATHS_W - GIVEN_W) * 18)) return false;
     vrows[nvrows - 1].x = (int16_t)((VIEW_W - w) / 2);

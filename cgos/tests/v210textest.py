@@ -95,6 +95,11 @@ if 'rules' in PARTS:
     runs = [(y, x, n) for y in range(k.shape[0]) for m in re.finditer(r'1{9,}', ''.join('01'[int(v)] for v in k[y])) for x, n in ((m.start(), m.end() - m.start()),)]
     check("rules: a fraction's bar stands in the middle of the =", len(runs) == 3 and runs[1][0] * 2 == runs[0][0] + runs[2][0] and runs[0][2] == runs[2][2], runs)
 
+    # (v210texland: the power's own index put the power below the line)
+    N = boxes(['a^(b/c)', 'a^(b_n/c)', 'a^(b_n)', 'a_(b^n)', 'a_n', 'In $a^(b/c)$ it', 'In $a^(b_n/c)$ it'])
+    check('rules: a power that has an index in it stands as high as one without', all(N[p][1] - N[q][1] in range(0, 5) and N[p][2] <= N[q][2] + 2 for p, q in (('a^(b_n/c)', 'a^(b/c)'), ('In $a^(b_n/c)$ it', 'In $a^(b/c)$ it'))) and N['a^(b_n)'][1] > N['a_n'][1] + 3, N)
+    check('rules: an index that has a power in it stays below', N['a_(b^n)'][2] >= N['a_n'][2] and N['a_(b^n)'][1] < N['a^(b_n)'][1], N)
+
 if 'sizes' in PARTS:
     S = [boxes(['x', 'a/b', 'In $x$ it'], SIM_TEXTSIZE=z) for z in (0, 1, 2)]
     check('sizes: Small, Normal, Large grow', S[0]['x'][1] < S[1]['x'][1] < S[2]['x'][1] and S[0]['a/b'][1] < S[1]['a/b'][1] < S[2]['a/b'][1], S)
@@ -111,6 +116,14 @@ if 'sizes' in PARTS:
         cut = np.argmax(np.diff(cols))
         rows = [np.where(a[:, c].any(1))[0] for c in (cols[:cut + 1], cols[cut + 1:])]
         check('sizes: a formula in a sentence, size %d: on the base line, as high as the words within 1 px' % z, rows[0][-1] == rows[1][-1] and abs(len(rows[0]) - len(rows[1])) <= 1, [(r[0], r[-1]) for r in rows])
+
+    # (v210texland: one in a sentence that is wider than its row was cut at the right)
+    LONG = '∫(2x+5)/(x^2+9)*dx=ln(x^2+9)+5/3*"arctan"(x/3)+c'
+    for z in (1, 2):
+        for f in ('$%s$' % LONG, '2. In: $∫_0^(π/2) 4cos^2(θ)*dθ=∫_0^(π/2) 2(1+cos(2θ))*dθ$', '- So $%s$' % LONG):
+            a = ink(page(f, SIM_TEXTSIZE=z)[0], x1=396) > .25
+            right = np.where(a.any(0))[0][-1]
+            check('sizes: a long formula in a sentence, size %d: not cut (%s)' % (z, f[:6]), 300 < right < 388, right)
 
 STORE = tempfile.mkdtemp()
 os.makedirs(STORE + '/My files')

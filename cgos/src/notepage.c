@@ -393,7 +393,7 @@ static void own_dump(void)
         for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { char w[41]; snprintf(w, sizeof w, "%s", nb + atoms[i].at); fprintf(stderr, "WRONG maths can't be read near byte %d: %s\n", atoms[i].at, w); }
         for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) {
             atom_t const *a = &atoms[vrows[r].a0 + i];
-            int const wide = MATHS_W - (nt.on && vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind));      /* (a formula's own row is placed, not indented) */
+            int const wide = MATHS_W - (nt.on && vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind) + (vrows[r].kind == ML_NUMBER && !vrows[r].first) * NUMBER_IN);      /* (a formula's own row is placed, not indented) */
             if(a->font == F_MATH && a->w > wide) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, wide, a->at);
         }
         m2_look = true;

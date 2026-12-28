@@ -345,7 +345,7 @@ static int scripts(expr_t const *e, int i, int b, box_t *n, int s, int look, boo
     box_t hi = { 0, 0, 0 }, lo = { 0, 0, 0 };
     int const t = up(s), at = tn;
     int his = 0;                            /* (the raised ones are kept first in the list by a mark: their y is moved after) */
-    static uint8_t which[64];
+    uint8_t which[64];                      /* (not static: what is raised can have scripts of its own) */
     int groups = 0, start[64];
     for(; i < b && is_script(&e->it[i]); i++) {
         item_t const *it = &e->it[i];
@@ -670,7 +670,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
 
 static box_t all(expr_t const *e, int size)
 {
-    now = sizes[size][e->small];
+    now = sizes[size > e->less ? size - e->less : 0][e->small];
     tn = 0;
     bad = false;
     return put(e, 0, e->n, e->small ? ST : SD, L_SLANT, false);
