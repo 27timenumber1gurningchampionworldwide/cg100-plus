@@ -118,13 +118,13 @@ files and a graph are slower too: the bar's rows are drawn each time, which were
 
 "Solid (Casio)": in the other languages "Solid" alone is the solid of geometry.
 
-## 28 Dec: no patches behind the signs (Sayer)
+## 28 Dec: only a tint (Sayer)
 
-The first look had a darker patch behind each sign that faded out beside it. Sayer didn't like it on the calculator. Now the bar is one even tint, and
-what lies under it is blurred (frosted glass), so that text behind the bar's text is a shade and not a second text. The blur is worked out once a frame
-on a grid of 2 x 2 pixels, already tinted; pixel by pixel it was 15 ms a frame in Light and 25 in a theme.
+The first look had a darker patch behind each sign that faded out beside it; a blurred page instead was tried the same day. Sayer wanted neither: "i just
+want top bar to be tint and thats it". Now it is one even tint and the page shows through as it is. A theme's tint is strong enough for the bar's text to
+read (4.5 : 1) on the page and on the page's own text: Dark, Midnight and Ocean got a little stronger for it.
 
-Emulator, a held key, ms between two steps (the middle one, the slowest): Light, Calculate UP: Solid 47, 51; tint 47, 55. Notes DOWN: 46, 53; 46, 54.
-OLED, Calculate UP: 47, 57; 47, 66. Notes DOWN: 46, 54; 55, 64.
+Emulator, a held key, ms between two steps (the middle one, the slowest): Light, Calculate UP: Solid 48, 51; tint 47, 51. Notes DOWN: 46, 53; 45, 59.
+OLED, Calculate UP: 47, 57; 47, 63. Notes DOWN: 45, 54; 52, 63.
 
 `v200dimtest`: 2064 of 2064; "something of the page shows" looks along the whole bar now (before: right of the signs only, for the patches hid the rest).
