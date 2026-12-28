@@ -345,7 +345,7 @@ static void theme_keep(int t)
         set_v[SI_THEME] = (uint8_t)t;
         /* GREATSAGE: chosen, it starts its own way, where there was no animation (Start-up has it as any other; in another theme it is none) */
         if(theme_pal(t)->extras == EX_SAGE && set_v[SI_STARTANIM] == SU_NONE) { set_v[SI_STARTANIM] = SU_SAGE; start_changed(); }
-        if(off_style() == ST_THEME || off_style() == ST_NAME) settings_files_later();     /* (the OS hook's picture is in its colours) */
+        if(off_tinted()) settings_files_later();     /* (the OS hook's picture is in its colours) */
         else calc_save_settings();
     }
 }
@@ -1251,9 +1251,9 @@ static int cg_place(cgrow_t const *r, int pg)
 }
 static char const *const level_names[2] = { "Student", "Advanced" };
 /* V200ANIM: the choices of a list by their saved numbers, and the order they are shown in (V1PWR: Off last) */
-static char const *const style_names[ST_COUNT] = { "Off", "CG100+", "Casio", "Your Screen", "Theme", "Minimal", "Name", "Your Own" };
-static uint8_t const style_order[ST_COUNT] = { ST_CG, ST_SCREEN, ST_THEME, ST_MINIMAL, ST_NAME, ST_OWN, ST_CASIO, ST_OFF };
-static char const *const fx_names[FX_COUNT] = { "CRT", "Fade", "Shutter", "Dissolve", "Glitch", "Rings" };
+static char const *const style_names[ST_COUNT] = { "Off", "CG100+", "Casio", "Your Screen", "", "", "Name", "Your Own" };
+static uint8_t const style_order[] = { ST_CG, ST_SCREEN, ST_NAME, ST_OWN, ST_CASIO, ST_OFF };
+static char const *const fx_names[FX_COUNT] = { "CRT", "Fade" };
 static char const *const anim_names[ANIM_STYLES] = { "Off", "Slide", "Fade", "Zoom", "Push", "CRT" };
 static char const *const speed_names[3] = { "Fast", "Normal", "Relaxed" };
 static char const *const line_names[2] = { "Smooth", "Casio" };
@@ -1514,7 +1514,7 @@ static void cg_rows_build(int item)
         if(r->item == CG_HELP && r->kind == CK_PAGE && !set_v[SI_HELP]) continue;
         if(r->item == SI_NOTESHOME && r->kind == CK_TOG && !notes_home_can()) continue;
         if(r->kind == CK_LIST && ((r->item == SI_TOOLSOPEN && !(settings_key_caps() & 1)) || (r->item == SI_INKEY && !(settings_key_caps() & 2)))) continue;     /* V210KEYS: a loader, an OS image without it */
-        if(r->item == SI_OFFFX && !off_pair(off_style(), FX_CRT)) continue; /* (Casio, Off: nothing of ours) */
+        if(r->item == SI_OFFFX && !off_moves()) continue; /* (Casio, Off: nothing of ours) */
         if(r->kind != CK_LINE || adv_summary()) cg_rows[cg_n++] = r;
     }
     cg_sel = 0;
@@ -1618,10 +1618,9 @@ static os_next_t cg_page(int page, int item)
         char const *names[8];
         uint8_t val[8];
         int n = 0, cur = 0;
-        for(int i = 0; i < l->n; i++) {
+        for(int i = 0; i < (item == SI_OFFANIM ? (int)sizeof style_order : l->n); i++) {
             int v = item == SI_OFFANIM ? style_order[i] : i;
             if(item == SI_OFFANIM && v == ST_NAME && !off_name_set()) continue;
-            if(item == SI_OFFFX && !off_pair(off_style(), v)) continue;
             if(item == SI_STARTANIM && v == SU_SAGE && !sage_on()) continue;     /* (GREATSAGE: its theme's own) */
             if(v == cg_now(item)) cur = n;
             names[n] = choice_name(item, v, l->names[v]);

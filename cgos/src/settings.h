@@ -125,7 +125,7 @@ enum {
        setting: this), 2 Fade, 3 Zoom, 4 Push, 5 CRT (menuanim.h). Animation Speed: 0 Fast, 1 Normal, 2 Relaxed. Appended */
     SI_ANIMSPEED,
     /* V200ANIM: System > Display Settings > Power-off. SI_OFFANIM is its Style (offfx.h OS_*: 0 Off, 1 CG100+, 2 Casio as
-       before, 3 Your Screen, 4 Theme, 5 Minimal, 6 Name, 7 Your Own), SI_OFFFX its Effect (FX_*: 0 CRT, as before).
+       before, 3 Your Screen, 6 Name, 7 Your Own; 4 and 5 are gone), SI_OFFFX its Effect (FX_*: 0 CRT, 1 Fade).
        Start-up Animation: 0 Your Screen (it was called None), the default, 1 CG100+, 2 Fade, 3 CRT, 4 Your Own. Appended */
     SI_OFFFX, SI_STARTANIM,
     /* V200STOP: Calculate's SETTINGS > EXE on Old Line: EXE on a lit calculation of the history: 0 Copy, the default:

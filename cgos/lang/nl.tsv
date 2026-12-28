@@ -5593,7 +5593,6 @@ Displacement	Uitwijking
 Displacement = area (below the axis: minus)	Verplaatsing = oppervlakte (onder de as: min)
 Displacement s	Verplaatsing s
 Displacement: end - start	Verplaatsing: eind - begin
-Dissolve	Oplossen
 Dist	Afst
 Distance	Afstand
 Distance %s to %s=	Afstand %s tot %s=
@@ -7828,7 +7827,6 @@ Given: ⑥0 is %s. To show: %s is %s	Gegeven: ⑥0 is %s. Te tonen: %s is %s
 Gives	Geeft
 Glasses for an Eye	Bril voor een oog
 Glasses for an Eye (list)	Bril voor een oog
-Glitch	Storing
 Go from A along n, at right angles to the plane	Ga vanuit A langs n, loodrecht op het vlak
 Go on year by year	Ga jaar voor jaar verder
 Go to End	Naar einde
@@ -10360,7 +10358,6 @@ Millikan Oil Drop	Millikan-druppel
 Millikan's Oil Drop	Oliedruppel van Millikan
 Min -R when	Min -R als
 Min area	Min oppervlakte
-Minimal	Minimaal
 Minimax: least worst	Minimax: minst slechte
 Minimise	Minimaliseer
 Minimising P is maximising Q = -P	P minimaliseren is Q = -P maximaliseren
@@ -13788,7 +13785,6 @@ Rigid or lamina	Star of plaat
 Rigid, lamina	Star, plaat
 Rigid: it does not bend. Lamina: it is flat, with no thickness	Star: het buigt niet. Plaat: vlak, zonder dikte
 Ring on a string	Ring aan een koord
-Rings	Ringen
 Rise of internal energy	Toename inwendige energie
 Rises by	Stijgt
 Rises to h	Stijgt tot h
@@ -14287,7 +14283,6 @@ Shown	Aangetoond
 Shown (below)	Aangetoond (hieronder)
 Shown if %s0	Aangetoond als %s0
 Shown: stationary there	Aangetoond: daar stationair
-Shutter	Sluiter
 Shuttle sort	Shuttlesort
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: het volgende getal schuift terug tot het op zijn plaats staat. Hoogstens n(n - 1)/2 = %d vergelijkingen
 Side	Zijde
