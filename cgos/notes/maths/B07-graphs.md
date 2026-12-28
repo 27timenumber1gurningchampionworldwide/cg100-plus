@@ -31,12 +31,12 @@ text 299 102 "−x³" c
 ```
 - **+x³** starts bottom left, ends top right. **−x³** the other way.
 - x² as a factor: it touches the axis at 0.
-**Quartic** (x⁴): +x⁴ starts and ends at the top, like a W. −x⁴: like an M. Read the factors the same way: x²(2x − 1)² touches at 0 and at 1/2.
+**Quartic** (x⁴): +x⁴ starts and ends at the top, like a W. −x⁴: like an M. Read the factors the same way: $x^2(2x-1)^2$ touches at 0 and at $1/2$.
 
 ## a/x and a/x²
 find: reciprocal graph, sketch y = 2/x + 3, vertical asymptote horizontal asymptote
 
-```fig 122
+```fig 136
 view 10 8 160 96 -4 4 -4 4
 axes
 plot 1/x -4 -0.26 blue thick
@@ -46,11 +46,11 @@ axes
 plot 1/x^2 -4 -0.38 blue thick
 plot 1/x^2 0.38 4 blue thick
 view
-text 85 110 "y = a/x, a > 0" c
-text 265 110 "y = a/x², a > 0" c
+math 58 100 "y=a/x"
+math 236 100 "y=a/x^2"
 ```
-Both have asymptotes **x = 0** and **y = 0**.
-$y=a/(x+b)+c$ is a/x moved: asymptotes **x = −b** and **y = c**.
+Here a > 0. Both have asymptotes **x = 0** and **y = 0**.
+$y=a/(x+b)+c$ is $a/x$ moved: asymptotes **x = −b** and **y = c**.
 ! Asymptotes are lines: write "x = −2", not "−2".
 
 ## The modulus graph
@@ -77,13 +77,18 @@ text 200 88 "x = 1 and x = 3"
 ## Solve with a modulus
 find: solve |2x-3| = x, modulus equation, modulus inequality, solve |x| <
 
-> Solve |2x − 3| = x.
-1. Right part: 2x − 3 = x, so x = 3
-2. Left part: −(2x − 3) = x, so x = 1
+> Solve $|2x-3|=x$.
+1. Right part of the V:
+$$2x-3=x$$
+so x = 3.
+2. Left part, with a minus:
+$$-(2x-3)=x$$
+so x = 1.
 3. **Check** both in the first equation: 3 = 3 and 1 = 1. Both are right.
-And |2x − 3| > x? From the graph the V is above the line for **x < 1 or x > 3**.
-! Some answers are false: in |2x − 3| = −x they give |...| = a negative number. Always check, or look at the graph.
-Two moduli, |ax + b| = |cx + d|: square both sides, or solve ax + b = ±(cx + d).
+And $|2x-3|>x$? From the graph the V is above the line for **x < 1 or x > 3**.
+! Some answers are false: in $|2x-3|=-x$ they give |...| = a negative number. Always check, or look at the graph.
+Two moduli, $|ax+b|=|cx+d|$: square both sides, or solve
+$$ax+b=±(cx+d)$$
 
 ## Solutions are crossings
 find: how many solutions does the equation have, by drawing a graph show, use the graph to solve
@@ -97,8 +102,8 @@ find: directly proportional, inversely proportional, constant of proportionality
 | In words | Equation | Graph |
 |---|---|---|
 | y ∝ x | y = kx | line through (0, 0) |
-| y ∝ x² | y = kx² | parabola |
-| y ∝ 1/x | y = k/x | reciprocal curve |
+| y ∝ x² | $y=kx^2$ | parabola |
+| $y ∝ 1/x$ | $y=k/x$ | reciprocal curve |
 Put in one pair of values to find **k** first.
 
 ## Go on

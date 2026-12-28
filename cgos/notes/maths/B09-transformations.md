@@ -10,9 +10,10 @@ find: describe fully the single transformation, describe a sequence of transform
 | f(x) + a | translation: **up** a |
 | f(x + a) | translation: **left** a |
 | a f(x) | stretch in y, scale factor a |
-| f(ax) | stretch in x, scale factor **1/a** |
+| f(ax) | stretch in x, **x divided by a** |
 | −f(x) | reflection in the x-axis |
 | f(−x) | reflection in the y-axis |
+For f(ax) the scale factor is $1/a$.
 **Outside** the bracket: y changes, as you expect. **Inside**: x changes, the **opposite** of what you expect.
 
 ## Try it
@@ -33,11 +34,11 @@ Dashed: y = sin x. Blue: y = a sin(bx + c) + d. OK goes to the next number, LEFT
 ## Say it for the marks
 find: describe the transformation that maps, words examiners accept
 
-- **Translation** by the vector (−3, 0) written as a column. Not "move", not "shift".
-- **Stretch**, **scale factor** 1/2, **parallel to the x-axis** (in the x-direction).
+- **Translation** by the vector $col(-3,0)$, written as a column. Not "move", not "shift".
+- **Stretch**, **scale factor** $1/2$, **parallel to the x-axis** (in the x-direction).
 - **Reflection** in the **x-axis**.
 + A stretch needs three things: the word, the scale factor, the direction.
-! A "stretch by 2 along x" is f(x/2). f(2x) squashes it: scale factor **1/2**.
+! A "stretch by 2 along x" is $f(x/2)$. f(2x) squashes it: scale factor $1/2$.
 
 ## Move a point
 find: the point (4, -2) on y = f(x) find the coordinates on, minimum point after transformation
@@ -56,8 +57,8 @@ The point **(4, −2)** lies on y = f(x). On the new graph it is at:
 find: sequence of two transformations, order of transformations matters, combined transformations
 
 - Outside: **times first, then plus**. 2f(x) + 3: stretch by 2 in y, then up 3.
-- Inside, f(ax + b): **translate by −b first, then stretch by 1/a**. f(2x + 6): left 6, then stretch by 1/2 in x.
-- Or take the factor out: f(2(x + 3)): stretch by 1/2 in x, then left 3. The same graph.
+- Inside, f(ax + b): **translate by −b first, then stretch by** $1/a$. f(2x + 6): left 6, then stretch by $1/2$ in x.
+- Or take the factor out: f(2(x + 3)): stretch by $1/2$ in x, then left 3. The same graph.
 - An inside change and an outside change can go in either order.
 ! Changing the order of a stretch and a translation in the **same** direction gives a different graph.
 

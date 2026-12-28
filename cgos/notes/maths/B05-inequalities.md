@@ -31,15 +31,18 @@ text 190 42 "(x + 2)(x − 3) > 0"
 text 190 64 "Red: above the axis"
 text 190 86 "x < −2 or x > 3" red bold
 ```
-For x² − x − 6 **<** 0 the answer is −2 < x < 3.
+For $x^2-x-6<0$ the answer is −2 < x < 3.
 
 ## With a fraction
 find: inequality with x in the denominator, 1/x > 2, multiply by x squared
 
 ! Don't multiply by x: it could be negative. Multiply by **x²**, which is positive.
-> Solve 6/x > 2, x ≠ 0.
-1. Times x²: 6x > 2x²
-2. 2x² − 6x < 0, so 2x(x − 3) < 0
+> Solve $6/x>2$, x ≠ 0.
+1. Times x²:
+$$6x>2x^2$$
+2. All on one side, then factorise:
+$$2x^2-6x<0$$
+$$2x(x-3)<0$$
 3. Between the roots: **0 < x < 3**
 
 ## Set notation
@@ -56,7 +59,10 @@ find: write in set notation, interval notation, union, intersection, and, or, sq
 find: values of x which satisfy both inequalities, number line
 
 Solve each one. Draw both on one number line. "Both" is where they **overlap**.
-**2x + 1 > 3 and x² < 16:** x > 1 and −4 < x < 4, so **1 < x < 4**.
+> $2x+1>3$ and $x^2<16$
+1. The first gives x > 1.
+2. The second gives −4 < x < 4.
+3. They overlap for **1 < x < 4**.
 
 ## Regions on a graph
 find: shade the region, label the region R, y > x + 1, dotted line, define the region by inequalities
@@ -69,10 +75,11 @@ plot x+1 -1 4.8 blue dash thick
 plot x^2/2-x+1 -1 4.3 red thick
 text 2 2 "R" c bold
 view
-text 190 24 "y < x + 1 : dashed" blue
-text 190 46 "y ≥ ½x² − x + 1 : solid" red
-text 190 74 "Dashed: < or >"
-text 190 94 "Solid: ≤ or ≥"
+text 190 14 "Dashed: y < x + 1" blue
+text 190 36 "Solid:" red
+math 190 44 "y≥1/2*x^2-x+1" red
+text 190 92 "Dashed: < or >"
+text 190 110 "Solid: ≤ or ≥"
 ```
 **y >** is above the line, **y <** is below it. To check, put one point in, such as (0, 0).
 

@@ -13,12 +13,17 @@ find: find the coordinates of the points where the line meets the curve, solve a
 ## Worked example
 find: line and circle, one linear and one quadratic
 
-> Solve y = x + 1 and x² + y² = 25.
-1. x² + (x + 1)² = 25
-2. 2x² + 2x − 24 = 0, so x² + x − 12 = 0
-3. (x + 4)(x − 3) = 0, so x = −4 or x = 3
-4. Into y = x + 1: **(−4, −3) and (3, 4)**
-! (x + 1)² is x² + 2x + 1, not x² + 1.
+> Solve y = x + 1 and $x^2+y^2=25$.
+1. Put the line into the curve:
+$$x^2+(x+1)^2=25$$
+2. Multiply out, all on one side:
+$$2x^2+2x-24=0$$
+3. Divide by 2 and factorise:
+$$x^2+x-12=0$$
+$$(x+4)(x-3)=0$$
+4. x = −4 or x = 3
+5. Into y = x + 1: **(−4, −3) and (3, 4)**
+! $(x+1)^2$ is $x^2+2x+1$, not $x^2+1$.
 
 ## How many times do they meet?
 find: tangent to the curve, touches, does not intersect, discriminant line and curve, number of points of intersection
@@ -42,10 +47,14 @@ text 180 102 "= 0: touches" c
 text 300 102 "< 0: none" c
 ```
 Put the line into the curve. The **discriminant** of that quadratic decides.
-> Example: y = 2x + k is a tangent to y = x² + 3. Find k.
-1. x² + 3 = 2x + k, so x² − 2x + (3 − k) = 0
-2. Touches once: 4 − 4(3 − k) = 0
-3. **k = 2**
+> Example: y = 2x + k is a tangent to $y=x^2+3$. Find k.
+1. Put them equal:
+$$x^2+3=2x+k$$
+2. All on one side:
+$$x^2-2x+(3-k)=0$$
+3. Touches once, so the discriminant is 0:
+$$4-4(3-k)=0$$
+4. **k = 2**
 
 ## Go on
 [Discriminant: How Many Roots](solve:Discriminant: How Many Roots)

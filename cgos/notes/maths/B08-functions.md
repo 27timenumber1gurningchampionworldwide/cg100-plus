@@ -7,12 +7,12 @@ find: find the range of f, state the domain of the inverse, explain why f has no
 
 **Domain**: the x values that go in. **Range**: the y values that come out.
 **fg(x)** means f(g(x)): do **g first**, then f.
-**f⁻¹** undoes f: swap x and y, then make y the subject.
-| | f | f⁻¹ |
+$f^(-1)$ undoes f: swap x and y, then make y the subject.
+| | $f$ | $f^(-1)$ |
 |---|---|---|
 | domain | D | **range of f** |
 | range | R | **domain of f** |
-! f⁻¹(x) is **not** 1/f(x).
+! $f^(-1)(x)$ is **not** $1/f(x)$.
 
 ## Domain and range
 find: find the range, largest possible domain, set of values of f(x)
@@ -37,24 +37,33 @@ text 190 86 "Range: 1 ≤ f(x) ≤ 5" bold
 ## Composite functions
 find: composite function, gf(x), ff(x), do g first, order of functions
 
-> f(x) = x² + 1 and g(x) = 2x − 3
-- fg(x) = f(2x − 3) = (2x − 3)² + 1
-- gf(x) = g(x² + 1) = 2(x² + 1) − 3 = 2x² − 1
-- fg(2) = f(1) = 2
+> $f(x)=x^2+1$ and $g(x)=2x-3$
+- **fg(x)**, g goes in first:
+$$f(2x-3)=(2x-3)^2+1$$
+- **gf(x)**, f goes in first:
+$$g(x^2+1)=2(x^2+1)-3=2x^2-1$$
+- **fg(2)**: g(2) = 1, and f(1) = 2
 **fg exists** only if the **range of g** fits inside the **domain of f**.
-! f²(x) here means ff(x), not (f(x))².
+! $f^2(x)$ here means ff(x), not $(f(x))^2$.
 
 ## Inverse functions
 find: find the inverse function, show that f is self inverse, f inverse of x
 
-> f(x) = (3x + 1)/(x − 2), x ≠ 2. Find f⁻¹(x).
-1. y = (3x + 1)/(x − 2)
-2. y(x − 2) = 3x + 1
-3. xy − 3x = 2y + 1, so x(y − 3) = 2y + 1
-4. x = (2y + 1)/(y − 3)
-5. **f⁻¹(x) = (2x + 1)/(x − 3), x ≠ 3**
+> $f(x)=(3x+1)/(x-2)$, x ≠ 2. Find $f^(-1)(x)$.
+1. Write y for f(x):
+$$y=(3x+1)/(x-2)$$
+2. Times the bottom:
+$$y(x-2)=3x+1$$
+3. All x on one side, x out:
+$$xy-3x=2y+1$$
+$$x(y-3)=2y+1$$
+4. Divide:
+$$x=(2y+1)/(y-3)$$
+5. Swap the letters:
+$$f^(-1)(x)=(2x+1)/(x-3)$$
+with x ≠ 3.
 + Swap the letters at the end, and give the domain if it asks for the **function**.
-f(f⁻¹(x)) = x. Self-inverse: ff(x) = x.
+$f(f^(-1)(x))=x$. Self-inverse: ff(x) = x.
 
 ## When is there an inverse?
 find: explain why f does not have an inverse, one-one, many-one, restrict the domain
@@ -78,7 +87,7 @@ text 180 46 "y = f⁻¹(x)" red bold
 text 180 68 "y = x" grey bold
 text 180 92 "(a, b) goes to (b, a)"
 ```
-A **reflection in y = x**. If f is increasing, f and f⁻¹ can only meet on y = x: solve f(x) = x.
+A **reflection in y = x**. If f is increasing, $f$ and $f^(-1)$ can only meet on y = x: solve f(x) = x.
 
 ## Go on
 [Function: Domain, Range, Inverse](solve:Function: Domain, Range, Inverse)

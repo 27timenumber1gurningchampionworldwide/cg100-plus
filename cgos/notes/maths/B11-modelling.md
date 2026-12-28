@@ -14,11 +14,12 @@ find: give a reason why the model may not be suitable, suggest an improvement, c
 find: interpret the constant, what does the value represent, initial value, long term value
 
 - Put **t = 0**: the value at the start ("initially").
-- Let **t get very large**: the value it settles at. e⁻ᵏᵗ goes to 0.
-- A **maximum or minimum**: complete the square, or dy/dt = 0.
+- Let **t get very large**: the value it settles at. $e^(-kt)$ goes to 0.
+- A **maximum or minimum**: complete the square, or $dy/dt=0$.
 - Give the **units**.
 
-**H = 20 + 60e⁻⁰·¹ᵗ** (temperature in °C, t in minutes): starts at 80 °C, falls towards 20 °C, which is the temperature of the room.
+$$H=20+60e^(-0.1t)$$
+H is a temperature in °C, t is in minutes: it starts at 80 °C, falls towards 20 °C, which is the temperature of the room.
 
 ## Limitations to look for
 find: why is the model not realistic, unrealistic, range of validity, breaks down
@@ -47,7 +48,7 @@ find: how could the model be improved, refine the model, more realistic
 | grows by the same percentage | exponential |
 | has one highest or lowest point | quadratic |
 | repeats | sine or cosine |
-| when one doubles the other halves | a/x |
+| when one doubles the other halves | $a/x$ |
 
 ## Go on
 [Assumptions, Comment on a Model](solve:Assumptions, Comment on a Model)
