@@ -1336,8 +1336,10 @@ static bool idle_step(void)
 static int quiet_wait(void) { return !late_quiet ? LATE_MS : parts_ahead_on ? AHEAD_MS : -1; }
 static int quiet_left(void)
 {
-    int w = quiet_wait(), left = w - (int)(cg_ms() - key_at);
-    return w < 0 ? -1 : left > 20 ? left : 20;          /* (20: a look at the keys between two) */
+    int w = quiet_wait();
+    if(w < 0) return -1;                    /* (before the clock is read: this is every wait of a blinking cursor) */
+    int left = w - (int)(cg_ms() - key_at);
+    return left > 20 ? left : 20;           /* (20: a look at the keys between two) */
 }
 static bool quiet_due(void) { int w = quiet_wait(); return w >= 0 && (int)(cg_ms() - key_at) >= w; }
 static void quiet_step(void)
