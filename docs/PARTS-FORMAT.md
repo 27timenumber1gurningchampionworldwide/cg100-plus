@@ -100,7 +100,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 ## The list as it stands (2.1, built 28 Dec)
 | file | title | about KB | needs | subject | required | default |
 |---|---|---|---|---|---|---|
-| CGOS.g3a | CG100+ (packed; the build stops at 2097 unpacked) | 1203 | | | yes | |
+| CGOS.g3a | CG100+ (packed; the build stops at 2097 unpacked) | 1204 | | | yes | |
 | CGCASIO.CGP | Casio's apps (all but Calculate, Memory and System) | 550 | | | yes | yes |
 | CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 990 | | maths | yes | yes |
 | CGFURTH.CGP | Further Maths | 410 | CGMATHS.CGP | further | no | yes |
@@ -125,7 +125,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 501 to 514 each | | | no | the calculator's language only |
 
-All of it without giac and languages: 4,513,004 bytes, and 4,366,360 of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, the person's own files included: **both fit there**, but not with a language too (default and French: 4,880,304; without Further Maths 4,470,484). So an installer adds up what is ticked and compares it with what is free: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.8 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+All of it without giac and languages: 4,513,880 bytes, and 4,367,244 of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, the person's own files included: **both fit there**, but not with a language too (default and French: 4,880,732; without Further Maths 4,470,928). So an installer adds up what is ticked and compares it with what is free: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.8 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
