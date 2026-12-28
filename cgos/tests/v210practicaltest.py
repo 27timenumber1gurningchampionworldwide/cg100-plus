@@ -62,7 +62,7 @@ def many(l): return list(pool.map(lambda a: Run(*a), l))
 title = {k: re.search('^# (.*)$', t, re.M)[1] if t else '' for k, t in page.items()}
 want = lambda s, n: 'RP%d %s' % (n, title[s, n])
 for s in SUBJECTS:
-    ways = ['OK'] + ['OK' + ' UP' * k + ' OK' for k in range(1, 7)]    # (one of its last groups; a subject with one group shows that at once)
+    ways = ['OK'] + ['OK' + ' UP' * k + ' OK' for k in range(1, 30)]   # (one of its last groups; a subject with one group shows that at once)
     ends = next((w for w, r in zip(ways, many([(s, w, s) for w in ways])) if 'RP1' in r.down and 'RP2' in r.down), 'OK')
     r = many([(s, ends, s), (s, ends + ' UP', s), (s, ends + ' UP OK', s)])
     seen = [t for t in r[0].down + r[1].down if t in [title[s, n] for n in range(1, 13)]]
