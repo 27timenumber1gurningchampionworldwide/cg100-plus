@@ -56,5 +56,6 @@ find: blot, percentage, repeats
 - cut on a tile, away from your fingers
 
 ## Go on
+[The topic, in detail](note:3.2.3c)
 [Dilution: put numbers in](form:Dilution, Stock)
 [Percentage change](form:Percentage Change)

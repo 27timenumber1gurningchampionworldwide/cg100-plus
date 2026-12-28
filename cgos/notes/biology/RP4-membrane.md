@@ -32,3 +32,6 @@ find: surface area, control, why a green filter
 ## Safety
 - ethanol is flammable: no flames
 - take care with hot water, blades and cork borers
+
+## Go on
+[The topic, in detail](note:3.2.3d)

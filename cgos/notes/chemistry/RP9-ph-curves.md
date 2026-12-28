@@ -36,4 +36,5 @@ find: why small additions, why calibrate
 - wear goggles: acids and alkalis harm the eyes. The glass of the probe breaks easily
 
 ## Go on
+[The topic, in detail](note:3.1.12.5)
 [Titration curve, drawn](form:Titration Curve)

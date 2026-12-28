@@ -39,4 +39,5 @@ find: control variables, control experiment
 - enzymes can irritate skin and eyes: wear goggles, and wash off splashes
 
 ## Go on
+[The topic, in detail](note:3.1.4.2b)
 [Rate from a time](form:Rate=1/Time)

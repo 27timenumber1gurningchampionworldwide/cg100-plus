@@ -34,3 +34,6 @@ find: disinfect, risk assessment
 - disinfect tools and surfaces and wash your hands
 - cover cuts before you start, and wear gloves
 - put the remains in the bag for them, not in the bin
+
+## Go on
+[The topic, in detail](note:3.3.4.1d)

@@ -36,3 +36,6 @@ find: silver nitrate, bromobutane, white cream yellow precipitate
 
 ## Safety
 - wear goggles. Dichromate is toxic: gloves, and little of it
+
+## Go on
+[The topic, in detail](note:3.3.6.1)

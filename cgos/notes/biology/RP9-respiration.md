@@ -43,4 +43,5 @@ find: control variables, boiled yeast
 - potassium hydroxide is corrosive: goggles and gloves
 
 ## Go on
+[The topic, in detail](note:3.5.2c)
 [Rate from a time](form:Rate=1/Time)

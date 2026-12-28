@@ -32,4 +32,5 @@ find: purpose of acid, one layer, do not twist, why the tip
 - take care with blades and glass
 
 ## Go on
+[The topic, in detail](note:3.2.2b)
 [Mitotic index: put numbers in](form:Mitotic Index)

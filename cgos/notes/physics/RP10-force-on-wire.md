@@ -39,4 +39,5 @@ find: newton third law, reading in grams, uncertainty
 - several amperes make the wire hot: let it cool before you touch it
 
 ## Go on
+[The topic, in detail](note:3.7.5.1)
 [Force on a wire: put numbers in](form:Force on a Wire)

@@ -52,6 +52,7 @@ $$"percentage uncertainty"=0.10/"titre"×100$$
 - wear goggles, and fill the pipette with a **pipette filler**, never by mouth
 
 ## Go on
+[The topic, in detail](note:3.1.2.5b)
 [Titration: put numbers in](form:Titration)
 [Mean titre](form:Mean Titre)
 [Percentage uncertainty](form:% Uncertainty)

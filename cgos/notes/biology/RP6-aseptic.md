@@ -32,3 +32,6 @@ find: purpose of flame, temperature, lid
 
 ## Safety
 - put used pipettes and spreaders straight into disinfectant, and wash your hands
+
+## Go on
+[The topic, in detail](note:3.4.4b)

@@ -41,4 +41,5 @@ The other way: hang the test wire from a beam beside a **reference wire** of the
 - wear goggles in case the wire snaps, and put a tray of sand under the masses
 
 ## Go on
+[The topic, in detail](note:3.4.2.2)
 [Young modulus: put numbers in](form:Young Modulus)

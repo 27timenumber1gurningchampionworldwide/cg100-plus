@@ -43,6 +43,7 @@ find: which statistical test
 - look out for uneven ground, water and weather, and wash your hands
 
 ## Go on
+[The topic, in detail](note:3.7.4b)
 [Density from quadrats](form:Quadrats, Density)
 [Spearman's rank](form:Spearman's Rank)
 [t-test](form:t-Test, Unpaired)
