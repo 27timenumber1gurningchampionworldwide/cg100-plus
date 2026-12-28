@@ -80,7 +80,8 @@ Not tried against GitHub; its filter was tried on made-up answers.
 - Rehearsed in the containers: both builds with empty and with full caches, `checking` (481 s with everything to compile, 83 s after), all 14 parts, the fallback for the commit before. Every suite was as it should be there but loadertest and v110polishtest's
   number, both above; those two, v103themetest and theme2test were run there again after the changes, and pass as public.txt says.
 - **`run.sh --touched`: ALL AT BASELINE**, 265 suites (v110mergetest at the second try). Its last step, the changed suites without the image, stopped v103themetest at the limit of 25 minutes: a loop over every pixel, on one processor, at low priority
-  on the full PC. That loop is NumPy's now. After that only v103themetest, groupstest and v210ghfasttest were run again, with the image, and v103themetest without it, on the PC and in a container: all as they should be.
+  on the full PC. That loop is NumPy's now. After that v103themetest, groupstest and v210ghfasttest were run again, with the image, and v103themetest without it, on the PC and in a container. Then `main` was merged, and all of it run once more: v210codespacetest,
+  new from `main`, looked for the list of packages in the workflow; it reads it from `tools/ci-host.sh` now.
 - **Not rehearsed:** GitHub's own steps (cache, artifacts, conditions between jobs). actionlint is not on this PC; the file was read as YAML and by v210ghfasttest.
 - No source file of the add-in changed. Nothing for a real calculator to confirm.
 
