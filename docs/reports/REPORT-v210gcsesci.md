@@ -29,7 +29,7 @@ Every subject also had to have tools: the table in `subject.c` had no way to say
 3. A row in the one table with nothing in the two fields for tools. Taken: a later subject of this kind is one row, and one that gets tools later fills in the fields.
 
 ## Size
-The core: 2,040,536 to CORESIZE bytes, SIZEDIFF more, of 2,097,152. CGNOTES.CGP and CGMATHS.CGP are the same size to within 100 bytes. The notes' files, from the pull
+The core: 2,040,536 to 2,041,516 bytes, 980 more, of 2,097,152 (measured before main was merged; 2,041,284 with it). CGNOTES.CGP and CGMATHS.CGP are the same size to within 100 bytes. The notes' files, from the pull
 requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 bytes.
 
 ## How it was checked
