@@ -5,11 +5,13 @@ find: use the substitution x = sinh u, show that the integral is ln
 
 # Integrals with x² ± a²
 
-| f(x) | ∫f(x) dx |
+| f(x) | $∫f(x)*dx$ |
 |---|---|
-| 1/√(x² + a²) | arsinh(x/a) |
-| 1/√(x² − a²), x > a | arcosh(x/a) |
-| 1/(a² − x²) | (1/a) artanh(x/a) |
+| $1/√(x^2+a^2)$ | $"arsinh"(x/a)$ |
+| $1/√(x^2-a^2)$ | $"arcosh"(x/a)$ |
+| $1/(a^2-x^2)$ | $1/a*"artanh"(x/a)$ |
+
+The second needs x > a.
 
 @ aqa edexcel
 Given, also as logarithms.
@@ -21,24 +23,38 @@ The minus on x² **under a root** is arcsin; a² + x² **without** a root is arc
 ## Examples
 find: complete the square, exact value as a logarithm
 
-1. ∫₀⁴ 1/√(x² + 9) dx = arsinh(4/3) = ln(4/3 + 5/3) = **ln 3**
-2. x² + 4x + 13 = (x + 2)² + 9, so ∫1/√(x² + 4x + 13) dx = **arsinh((x + 2)/3)** + c
-3. 1/√(4x² − 1) = ½ × 1/√(x² − ¼): **½ arcosh 2x** + c
-! Forgetting the ½ when there is a number in front of x².
-+ (x + 5)/√(x² + 9) splits: √(x² + 9) + 5 arsinh(x/3) + c.
+1. A table line with a = 3:
+$$∫_0^4 1/√(x^2+9)*dx=["arsinh"(x/3)]_0^4$$
+$$="arsinh"(4/3)=ln(4/3+5/3)$$
+**$$=ln(3)$$**
+2. Complete the square: $x^2+4x+13=(x+2)^2+9$
+$$∫1/√(x^2+4x+13)*dx$$
+**$$="arsinh"((x+2)/3)+c$$**
+3. Take the 4 out: $√(4x^2-1)=2√(x^2-1/4)$
+$$∫1/√(4x^2-1)*dx=1/2*∫1/√(x^2-1/4)*dx$$
+**$$=1/2*"arcosh"(2x)+c$$**
+! Forgetting the $1/2$ when there is a number in front of x².
++ $(x+5)/√(x^2+9)$ splits into $x/√(x^2+9)$ and $5/√(x^2+9)$:
+$$√(x^2+9)+5*"arsinh"(x/3)+c$$
 
 ## Substitutions
 find: which substitution hyperbolic, integrate sqrt(x^2+1)
 
 | You see | Put | Because |
 |---|---|---|
-| √(x² + a²) | x = a sinh u | sinh²u + 1 = cosh²u |
-| √(x² − a²) | x = a cosh u | cosh²u − 1 = sinh²u |
+| $√(x^2+a^2)$ | x = a sinh u | $sinh^2(u)+1=cosh^2(u)$ |
+| $√(x^2-a^2)$ | x = a cosh u | $cosh^2(u)-1=sinh^2(u)$ |
 
-∫√(x² + 1) dx: x = sinh u, dx = cosh u du
-1. = ∫cosh²u du = ½∫(cosh 2u + 1) du
-2. = ¼ sinh 2u + ½u = ½ sinh u cosh u + ½u
-3. = **½x√(x² + 1) + ½ arsinh x + c**
+$$∫√(x^2+1)*dx$$
+1. x = sinh u, so $dx=cosh(u)*du$ and the root is cosh u:
+$$=∫cosh^2(u)*du$$
+2. Double angle:
+$$=1/2*∫(cosh(2u)+1)*du$$
+3. Integrate:
+$$=1/4*sinh(2u)+1/2*u+c$$
+$$=1/2*sinh(u)*cosh(u)+1/2*u+c$$
+4. Back to x:
+**$$=1/2*x*√(x^2+1)+1/2*"arsinh"(x)+c$$**
 + Change the limits to u, or go back to x. Not both.
 
 ## Go on

@@ -20,32 +20,42 @@ text 188 58 "y = r sin θ"
 text 28 100 "O"
 text 240 90 "initial line" grey
 ```
-> x = r cos θ, y = r sin θ, r² = x² + y², tan θ = y/x (learn)
+> $x=r*cos(θ)$ and $y=r*sin(θ)$
+> $r^2=x^2+y^2$ and $tan(θ)=y/x$ (learn all four)
 
 ## Polar to Cartesian
 find: convert polar equation to cartesian
 
 Aim for r cos θ, r sin θ and r². Multiplying by r often helps.
-1. r = 4 cos θ
-2. r² = 4r cos θ
-3. x² + y² = 4x, so (x − 2)² + y² = 4: a circle, centre (2, 0), radius 2
+1. $r=4cos(θ)$
+2. Multiply by r: $r^2=4r*cos(θ)$
+3. Replace: $x^2+y^2=4x$
+4. Complete the square: $(x-2)^2+y^2=4$: a circle, centre (2, 0), radius 2
+
 | Polar | Cartesian |
 |---|---|
-| r = 3 sec θ | r cos θ = 3: x = 3 |
-| r = 2 cosec θ | y = 2 |
-| r² = sec 2θ | r²(cos²θ − sin²θ) = 1: x² − y² = 1 |
-| r = 6/(1 + cos θ) | r = 6 − x, y² = 36 − 12x |
+| $r=3sec(θ)$ | x = 3 |
+| $r=2*"cosec"(θ)$ | y = 2 |
+| $r^2=sec(2θ)$ | $x^2-y^2=1$ |
+| $r=6/(1+cos(θ))$ | $y^2=36-12x$ |
+
+**First line:** $r*cos(θ)=3$.
+**Third:** $r^2*(cos^2(θ)-sin^2(θ))=1$.
+**Last:** $r+r*cos(θ)=6$, so r = 6 − x. Square it: $x^2+y^2=(6-x)^2$.
 
 ## Cartesian to polar
-Put r cos θ for x, r sin θ for y. x² + y² = 6y: r² = 6r sin θ, so r = 6 sin θ.
-- tan θ = y/x has two answers. Look which quarter the point is in: (−1, −1) is θ = −3π/4, not π/4.
+Put r cos θ for x, r sin θ for y.
+1. $x^2+y^2=6y$
+2. $r^2=6r*sin(θ)$
+3. **$r=6sin(θ)$**
+- $tan(θ)=y/x$ has two answers. Look which quarter the point is in: (−1, −1) is $θ=-(3π)/4$, not $π/4$.
 
 ## One point, many names
 find: negative r, polar coordinates not unique
 
 θ and θ + 2π are the same direction, and the pole is r = 0 with any θ.
 @ aqa
-If r is negative, go |r| the **opposite** way: (−2, π/6) is the point (2, 7π/6).
+If r is negative, go |r| the **opposite** way: $(-2,π/6)$ is the point $(2,(7π)/6)$.
 @ all
 
 ## Go on

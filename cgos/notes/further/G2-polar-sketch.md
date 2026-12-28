@@ -5,7 +5,7 @@ find: sketch the curve with polar equation r = a(1 + cos theta), find the tangen
 
 # Polar Curves
 
-Make a table of r for θ = 0, π/6, π/4, π/3, π/2 … and look for **symmetry**: only cos θ in it, the curve is symmetrical in the initial line; only sin θ, in the line θ = π/2.
+Make a table of r for θ = 0, $π/6$, $π/4$, $π/3$, $π/2$ … and look for **symmetry**: only cos θ in it, the curve is symmetrical in the initial line; only sin θ, in the line $θ=π/2$.
 
 ## The shapes to know
 ```fig 140
@@ -46,8 +46,8 @@ cap r² = a² cos 2θ: two loops, only where cos 2θ ≥ 0
 |---|---|
 | r = a | circle, centre the pole |
 | θ = α | **half**-line from the pole |
-| r = a sec θ | the line x = a |
-| r = p sec(α − θ) | a line, distance p from the pole |
+| $r=a*sec(θ)$ | the line x = a |
+| $r=p*sec(α-θ)$ | a line, distance p from the pole |
 
 ## r = p + q cos θ
 find: loop, dimple, limacon
@@ -62,7 +62,7 @@ find: loop, dimple, limacon
 ## At the pole
 find: tangents at the pole
 
-Solve **r = 0**: those half-lines θ = … are the tangents at the pole. r = a cos 2θ: θ = ±π/4, ±3π/4.
+Solve **r = 0**: those half-lines θ = … are the tangents at the pole. $r=a*cos(2θ)$: $θ=±π/4$ and $θ=±(3π)/4$.
 
 ## Negative r
 find: r negative, broken line
@@ -77,7 +77,7 @@ Look at what the question says about r, often "r ≥ 0" or the range of θ.
 @ all
 
 ## On the sketch
-+ Label the pole, the initial line, and the distances where it crosses the axes: (2a, 0), (a, π/2).
++ Label the pole, the initial line, and the distances where it crosses the axes: (2a, 0), $(a,π/2)$.
 + The right behaviour at the pole: a cusp or a smooth loop.
 
 @ edexcel
@@ -86,10 +86,15 @@ find: tangent parallel to the initial line, tangent perpendicular to the initial
 
 | Tangent | Solve |
 |---|---|
-| parallel to the initial line | d(r sin θ)/dθ = 0 |
-| perpendicular to it | d(r cos θ)/dθ = 0 |
+| parallel to the initial line | $d/dθ*(r*sin(θ))=0$ |
+| perpendicular to it | $d/dθ*(r*cos(θ))=0$ |
 
-r = a(1 + cos θ), parallel: cos θ + cos 2θ = 0, cos θ = ½ (or −1, the pole). Points (3a/2, ±π/3).
+$r=a(1+cos(θ))$, parallel:
+1. $r*sin(θ)=a(sin(θ)+1/2*sin(2θ))$
+2. Differentiate: $cos(θ)+cos(2θ)=0$
+3. $2cos^2(θ)+cos(θ)-1=0$
+4. $cos(θ)=1/2$ (or −1, the pole)
+5. Points **$((3a)/2,±π/3)$**
 @ all
 
 ## Go on

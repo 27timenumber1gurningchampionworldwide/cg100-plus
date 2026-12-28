@@ -5,7 +5,7 @@ find: describe the type of damping, show that the motion is critically damped, f
 
 # Damped Oscillations
 
-A resistance proportional to the speed adds a term in dx/dt:
+A resistance proportional to the speed adds a term in $dx/dt$:
 $$m*ddot(x)+r*dot(x)+k*x=0$$
 | r² − 4mk | Roots | Damping |
 |---|---|---|
@@ -34,14 +34,14 @@ cap **Heavy:** back slowly, no oscillation
 find: solve x'' + 2x' + 10x = 0 released from rest
 
 $ddot(x)+2*dot(x)+10x=0$, x = 3 and at rest at t = 0
-1. λ = −1 ± 3i: light damping
-2. x = e⁻ᵗ(A cos 3t + B sin 3t), A = 3
+1. $λ^2+2λ+10=0$: λ = −1 ± 3i, light damping
+2. $x=e^(-t)*(A*cos(3t)+B*sin(3t))$, A = 3
 3. $dot(x)=0$ at t = 0: −A + 3B = 0, B = 1
-4. **x = e⁻ᵗ(3 cos 3t + sin 3t)**
-+ The time from one greatest value to the next is 2π/3: the 3 comes from the imaginary part.
+4. **$x=e^(-t)*(3cos(3t)+sin(3t))$**
++ The time from one greatest value to the next is $(2π)/3$: the 3 comes from the imaginary part.
 
 ## For what value is it critical?
-$2*ddot(x)+r*dot(x)+8x=0$: r² − 64 = 0, r = **8** (r > 0).
+$2*ddot(x)+r*dot(x)+8x=0$: $r^2-4×2×8=0$, r = **8** (r > 0).
 
 ## Set up the equation
 find: damping force proportional to velocity derive

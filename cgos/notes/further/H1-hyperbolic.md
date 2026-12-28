@@ -7,7 +7,7 @@ find: sketch the graph of y = cosh x, state the range of, using the definitions 
 
 $$sinh(x)=1/2*(e^x-e^(-x))$$ learn
 $$cosh(x)=1/2*(e^x+e^(-x))$$ learn
-tanh x = sinh x ÷ cosh x = (e²ˣ − 1)/(e²ˣ + 1). Learn it.
+$$tanh(x)=sinh(x)/cosh(x)=(e^(2x)-1)/(e^(2x)+1)$$ learn
 
 ## Graphs
 ```fig 140
@@ -55,8 +55,11 @@ cap **coth x** = 1/tanh x: x ≠ 0, y > 1 or y < −1
 ## Exact values
 find: exact value of sinh(ln 2)
 
-sinh(ln 3) = ½(3 − ⅓) = 4/3, cosh(ln 3) = ½(3 + ⅓) = 5/3, tanh(ln 3) = 4/5
-+ e^(ln a) = a and e^(−ln a) = 1/a.
+1. $e^(ln(3))=3$ and $e^(-ln(3))=1/3$
+2. $sinh(ln(3))=1/2*(3-1/3)$ = **$4/3$**
+3. $cosh(ln(3))=1/2*(3+1/3)$ = **$5/3$**
+4. $tanh(ln(3))=4/3÷5/3$ = **$4/5$**
++ $e^(ln(a))=a$ and $e^(-ln(a))=1/a$.
 - sinh is not "sin h": no degrees, no radians, no period.
 
 ## Go on

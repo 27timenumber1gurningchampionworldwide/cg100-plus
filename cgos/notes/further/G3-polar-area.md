@@ -11,16 +11,21 @@ The limits are the two **angles** (radians) that the region lies between.
 ## Worked example
 find: area of a cardioid
 
-r = 1 + cos θ, the whole curve
-1. A = 2 × ½∫(1 + cos θ)² dθ from 0 to π (symmetry)
-2. = ∫(1 + 2 cos θ + cos²θ) dθ
-3. cos²θ = ½(1 + cos 2θ)
-4. = [3θ/2 + 2 sin θ + ¼ sin 2θ] = **3π/2**
-- Squaring wrong: (1 + cos θ)² has the middle term 2 cos θ.
+$r=1+cos(θ)$, the whole curve
+1. Symmetry: twice the part from 0 to π
+$$A=2×1/2*∫_0^π (1+cos(θ))^2*dθ$$
+2. Square:
+$$=∫_0^π (1+2cos(θ)+cos^2(θ))*dθ$$
+3. $cos^2(θ)=1/2*(1+cos(2θ))$:
+$$=[(3θ)/2+2sin(θ)+1/4*sin(2θ)]_0^π$$
+**$$=(3π)/2$$**
+- Squaring wrong: $(1+cos(θ))^2$ has the middle term 2 cos θ.
 ! Forgetting ½.
 
 ## One loop
-Limits: two neighbouring solutions of r = 0. One petal of r = a cos 2θ: −π/4 to π/4, A = ½a²∫cos²2θ dθ = πa²/8.
+Limits: two neighbouring solutions of r = 0. One petal of $r=a*cos(2θ)$: $-π/4$ to $π/4$.
+$$A=1/2*a^2*∫_(-π/4)^(π/4) cos^2(2θ)*dθ$$
+**$$=(πa^2)/8$$**
 
 ## Two curves
 find: area common to both curves, inside one and outside the other
@@ -42,11 +47,15 @@ view
 text 252 12 "θ = π/3"
 text 252 142 "θ = −π/3"
 ```
-1. They meet where 1 + cos θ = 3 cos θ: cos θ = ½, θ = ±π/3
-2. **Inside both:** from 0 to π/3 the nearer curve is 1 + cos θ, from π/3 to π/2 it is 3 cos θ. Twice the sum of the two pieces: **5π/4**
-3. **Inside red, outside blue:** ½∫(9 cos²θ − (1 + cos θ)²) dθ from −π/3 to π/3 = **π**
+1. They meet where $1+cos(θ)=3cos(θ)$: $cos(θ)=1/2$, $θ=±π/3$
+2. **Inside both:** from 0 to $π/3$ the nearer curve is 1 + cos θ, from $π/3$ to $π/2$ it is 3 cos θ. Twice the two pieces:
+$$∫_0^(π/3) (1+cos(θ))^2*dθ+∫_(π/3)^(π/2) 9cos^2(θ)*dθ$$
+**$$=(5π)/4$$**
+3. **Inside red, outside blue:**
+$$1/2*∫_(-π/3)^(π/3) (9cos^2(θ)-(1+cos(θ))^2)*dθ$$
+**$$=π$$**
 + Draw the line from the pole to where they meet: it shows which curve bounds each piece.
-! (r₁ − r₂)² for the area between. It is r₁² − r₂².
+! $(r_1-r_2)^2$ for the area between. It is $r_1^2-r_2^2$.
 
 ## Go on
 [Work one out](solve:Further: Polar Curve)
