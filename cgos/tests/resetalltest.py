@@ -137,5 +137,5 @@ for what, keys, kept in (('Settings', 'OK OK', True), ('Initialize All', 'DOWN D
 case('CG100+ off: Casio\'s settings are reset', v['SI_DERIV'] == fresh['SI_DERIV'] and v['SI_COORD'] == fresh['SI_COORD'] and grid == fgrid)
 case('CG100+ off: CG100+\'s stay', all(v[n] == changed[n] for n in ('SI_THEME', 'SI_CARET', 'SI_KEYREP', 'SI_CAPTURE')) and full == 0,
      [(n, v[n]) for n in ('SI_THEME', 'SI_CARET', 'SI_KEYREP', 'SI_CAPTURE')])
-print('resetalltest: %d of %d' % (passed, total))
+print('resetalltest: passed %d of %d' % (passed, total))
 sys.exit(passed != total)
