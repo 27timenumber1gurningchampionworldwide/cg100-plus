@@ -122,7 +122,7 @@ leaves units (m/s), and/or and dates alone. It is sometimes wrong: then leave th
 
 Five formulas can be read but are drawn as something else, and the check has a WARNING for them too:
 
-- What stands straight after a fraction goes under its line: 2/3x is 2/(3x), and so are words, a/b "and" r. Write 2/3*x and a/b*" and "*r.
+- What stands straight after a fraction goes under its line: 2/3x is 2/(3x), and so are words, a/b "and" r. Write 2/3*x and a/b*" and "*r. The same after [..]: [H⁺]/[HA]*", "*pK_a.
 - |a/b| comes apart at the line. Write abs(a/b).
 - 5*6 is drawn with nothing between the numbers. Write 5×6.
 - What stands straight before a fraction goes on top of it: "at "1/c and lim_(x→0) y/x. Write "at "*1/c and lim_(x→0) (y/x).
