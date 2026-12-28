@@ -44,7 +44,7 @@ text 212 46 "6 × 6 = 36 outcomes"
 text 212 68 "P(7) = 6/36 = 1/6" blue
 text 212 90 "P(more than 9) = 6/36" red
 ```
-! 11 outcomes, 2 to 12. They are not equally likely.
+! P(7) = 1/11. There are 11 totals, 2 to 12, but they are not equally likely.
 
 ## Numbers in the bag
 > P(red) = 0.15 and there are 12 red. All: 12 ÷ 0.15 = **80**.

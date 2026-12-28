@@ -43,7 +43,7 @@ box 20 4 190 86
 circle 90 48 36 blue
 circle 140 48 36 red
 text 40 14 "T 22" blue bold
-text 186 14 "G 17" red bold
+text 178 14 "G 17" red bold
 text 76 48 "13" c bold
 text 115 48 "9" c bold
 text 154 48 "8" c bold
