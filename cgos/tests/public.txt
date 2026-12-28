@@ -21,7 +21,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 236 0 10
+crithomefixtest 240 0 10
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 3
@@ -99,7 +99,7 @@ numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
 onbtest 203 21 7 image emulator
-opt1test 178 229 26 image
+opt1test 178 229 27 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -209,7 +209,7 @@ v1giactest 6 27 0 image giac emulator
 v1graphtest 27 34 3 image
 v1hookstest 35 12 1 image loader
 v1hwtest 3 34 0 image emulator loader
-v1imptest 101 0 2
+v1imptest 110 0 2
 v1insttest 0 1 0 image installer
 v1mergetest 11 3 1 image history
 v1pwrtest 36 10 5 image loader
@@ -230,7 +230,7 @@ v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
 v200crashtest 71 0 698
 v200cstest 1933 0 4
-v200dimtest 1496 24 71 image
+v200dimtest 2009 24 77 image
 v200disctest 1550 0 12
 v200edgestest 681 83 220 image
 v200eqfastemutest 0 1 0 image
@@ -250,7 +250,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
 v200langtexttest 43 118 78 image
 v200notefindtest 48 0 5
-v200onbtest 398 0 25
+v200onbtest 402 0 25
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
