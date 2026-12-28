@@ -278,9 +278,12 @@ check('5. only subjects taken', not r[5].rows and r[6].names == ['3.2.1.1 Atoms 
 SHM = '3.6.1.3 Simple Harmonic Motion'
 Q = [('simple harmonic', SHM), ('oscillations', SHM), ('oscilation', SHM), ('explain how long one swing takes', SHM), ('restoring force', SHM), ('nuclei', '3.2.1.1 Atoms Inside'), ('neutron', '3.2.1.1 Atoms Inside'),
      ('why does glass shatter', '3.6.1.4 Forced Vibrations'), ('resonance', '3.6.1.4 Forced Vibrations'), ('ascending powers', 'D1 Binomial Expansion'),
-     ('p value', 'O1 Hypothesis Tests'), ('ln', 'O1 Hypothesis Tests'), ('fully justify', 'D9 Values and Justifying'), ('what is the p value of each', 'O1 Hypothesis Tests')]
+     ('p value', 'O1 Hypothesis Tests'), ('is resonance', '3.6.1.4 Forced Vibrations'), ('ln', 'O1 Hypothesis Tests'), ('fully justify', 'D9 Values and Justifying'), ('what is the p value of each', 'O1 Hypothesis Tests')]
 for (q, want), r in zip(Q, many([('os', 'CATALOG ' + T(q)) for q, _ in Q])):
     check('6. ' + q, r.names[:1] == [want], r.rows)
+src_c = open(os.path.join(HERE, '..', 'src', 'notes.c'), encoding='utf-8').read().split('bool notes_asks', 1)[1].split('char t[36]', 1)[0]
+asks = set(' '.join(re.findall('"([^"]*)"', src_c)).split())
+check('6. a word that no index has is none that the search needs', not notes.STOP - asks, notes.STOP - asks)
 r = many([(P, 'OK CATALOG'), (P, 'OK CATALOG ALPHA 3 DOT 6'), (P, 'OK CATALOG ' + T('zzzz')), (P, 'CATALOG ' + T('pendulum')), (P, 'OK CATALOG ' + T('swing') + ' OK'), (P, 'OK CATALOG ' + T('swing') + ' OK BACK'), (P, 'OK CATALOG ' + T('swing')), ('os', 'CATALOG ' + T('notes'))])
 r9 = Run('os', 'CATALOG ' + T('stack'), SIM_SUBJ='maths=aqa,computing')
 check('6. a definition has a colon in the search', ': the last one in' in r9.all and '::' not in r9.all, r9.all)

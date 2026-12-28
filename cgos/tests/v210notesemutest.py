@@ -31,6 +31,8 @@ os.makedirs(X, exist_ok=True)
 SMALL = 'Then $x=-b/(2a)$ and $∫_0^2 3x^2 dx$ with $√(l/g)$ is it.'
 open(X + '/zz.md', 'w', encoding='utf-8').write('ref: 3.99.1\ngroup: Further mechanics\n\n# Zebra Formulas\n\n' + (SMALL + '\n') * 12)
 with contextlib.redirect_stdout(io.StringIO()): notes.build(D, [os.path.join(HERE, '..', 'notes'), A.WORK + '/more'], False)
+for f in os.listdir(D):                                 # (physics alone, in the simulator as on the calculator)
+    if f.startswith('CGN') and f != 'CGNPHYS.CGP': os.remove(D + '/' + f)
 P = D + '/CGNPHYS.CGP'
 b = bytearray(open(P, 'rb').read())
 b[-9] ^= 0x41
