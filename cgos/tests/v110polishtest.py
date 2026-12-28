@@ -22,6 +22,7 @@ POLISH_THM=<a CG100P.THM> (V110MYTHEME, from v110mythemetest.py): 1 to 6 on that
 Prints 'passed N of M'."""
 import colorsys, glob, io, os, re, subprocess, sys, tempfile, shutil
 import scratch
+import ref_index
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
@@ -539,7 +540,9 @@ with tempfile.TemporaryDirectory() as st:
     for t, im in zip(THEMES, par(lambda t: run(keys, SIM_STORE=st, SIM_THEME=t), THEMES)):
         check('photos: %s: a picture in My files keeps its own colours' % t, (im[pic] == ref[pic]).all(), int((im[pic] != ref[pic]).any(2).sum()))
 ref = run('SQRT OK OK', **Q0)[24:52, 200:380]
-for t, im in zip(THEMES, par(lambda t: run('SQRT OK OK TOOLS', SIM_THEME=t, **Q0), THEMES)):
+# (CASIO's photos are in the OS image: without it there is none to look at, in any theme)
+photo = len(np.unique(ref[:9].reshape(-1, 3), axis=0)) > 8 or not ref_index.skip('the photos of the elements', len(THEMES))
+for t, im in zip(THEMES if photo else (), par(lambda t: run('SQRT OK OK TOOLS', SIM_THEME=t, **Q0), THEMES)):
     a = im[24:33, 200:380].reshape(-1, 3).astype(float)
     r = ref[:9].reshape(-1, 3).astype(float)
     # (dimmed: brighter pixels stay the brighter: the photo's light and dark, not turned over)
