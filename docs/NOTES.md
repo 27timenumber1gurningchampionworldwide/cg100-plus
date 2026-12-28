@@ -9,7 +9,7 @@ Check a note, or a folder, and get a picture of every screen of it:
     cgos/tools/notes.py check cgos/notes/physics/3.6.1.3-shm.md
 
 It prints what is wrong with the line's number, and writes cgos/notes/build/SUBJECT-NAME.png. **Look at the picture.** More: --cover (the answers
-covered), --theme OLED, --theme Amber, --board edexcel, --no-picture. WRONG must be mended. A WARNING is only worth a look.
+covered), --theme OLED, --theme Amber, --letters small, --letters large, --board edexcel, --no-picture. WRONG must be mended. A WARNING is only worth a look.
 
 ## Rules
 
@@ -61,6 +61,9 @@ short name: 3.6.1.3-shm.md. A new file is all it takes. There is no list to add 
 
 Where the boards differ, name them, with a comma between: "ref: aqa 3.6.1.3, edexcel 5.1". The same goes for group: and option:. A value without a board
 is for the boards not named. (So a comma can't be in a ref: or a group:.)
+
+A required practical is a topic of its own: "ref: RP7", "group: Required practicals", the file RP7-short-name.md. They stand last in the subject, RP1 to RP12, and
+"required practical 7", "practical 7" and "rp7" find it. What the practical is about stays in its own topic: link both ways.
 
 Numbers that start with 0 are for what goes with no topic, and stand first in the list without their number: 0.1 command words, 0.2 maths skills,
 0.3 practical questions.
