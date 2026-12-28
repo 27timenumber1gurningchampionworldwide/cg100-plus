@@ -5,7 +5,8 @@ import subprocess
 from pathlib import Path
 
 sim = os.getenv("COST_SIM", str(Path(__file__).resolve().parents[1] / "sim/build/sim"))
-env = dict(os.environ, SIM_APP="os", SIM_SEARCHLOG="1", SIM_TEXTLOG="1")
+env = {k: v for k, v in os.environ.items() if not k.startswith("SIM_")}
+env.update(SIM_APP="os", SIM_SEARCHLOG="1", SIM_TEXTLOG="1")
 
 
 def run(keys):
@@ -117,4 +118,4 @@ for path, action in [("", b"Hide"), ("OK OK OK OK", b"Hide"), ("TOOLS", b"Show")
     assert b" 45 TOOLS" in frame and b" 45 " + action in frame
     assert b" 45 EXE" not in frame
     count += 1
-print("passed", count, "keyboard comparisons")
+print(f"passed {count} of {count}")

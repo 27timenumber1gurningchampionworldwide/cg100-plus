@@ -3608,19 +3608,25 @@ static int symbol_list;
 static char const *symbol_text[];
 static int learn_item(int k) { return screens[k].kind != SC_LEARN ? -1 : screens[k].a ? screens[k].a - 1 : 0; }      /* the row of Formulae an entry of screens[] is */
 static char const *learn_row_name(int k) { char const *l = learn_name(learn_item(k)); return l ? l : ""; }
-/* Keep the toggle in the same place even when there are no matches. */
-static void search_title(char const *q, bool typing, bool browsing)
+/* Keep the title first in the draw order (also how the animation checks
+   recognise typing). Paint the toggle after the list, outside its rows. */
+static void search_hint(int x, bool typing)
+{
+    if(!x) return;
+    int end = x + 16 + os_text_raw_width(OSF_MENU, "TOOLS");
+    popup_key_outline(OS_X + x, OS_Y + 43, OS_X + end - 7, OS_Y + 64);
+    os_text_raw(OS_X + x + 5, OS_Y + 45, OSF_MENU, OS_BLACK, "TOOLS");
+    os_text_raw(OS_X + end, OS_Y + 45, OSF_MENU, OS_BLACK, typing ? "Hide" : "Show");
+}
+
+static void search_title(char const *q, bool typing, bool browsing, int *hint)
 {
     int right = 341;
     if(os_extras) {
         int show = os_text_raw_width(OSF_MENU, "Show");
         int hide = os_text_raw_width(OSF_MENU, "Hide");
-        int end = 344 - (show > hide ? show : hide);
-        int x = end - 16 - os_text_raw_width(OSF_MENU, "TOOLS");
-        popup_key_outline(OS_X + x, OS_Y + 43, OS_X + end - 7, OS_Y + 64);
-        os_text_raw(OS_X + x + 5, OS_Y + 45, OSF_MENU, OS_BLACK, "TOOLS");
-        os_text_raw(OS_X + end, OS_Y + 45, OSF_MENU, OS_BLACK, typing ? "Hide" : "Show");
-        right = x - 10;
+        *hint = 344 - (show > hide ? show : hide) - 16 - os_text_raw_width(OSF_MENU, "TOOLS");
+        right = *hint - 10;
     }
     char t[96];
     char const *pre = solve_pick ? "Question: " : "Search: ";    /* V1SOLVE */
@@ -3651,6 +3657,11 @@ static void search_title(char const *q, bool typing, bool browsing)
         if(!*q) {
             snprintf(t, sizeof t, "%s%s", pre, TR("type a word"));
             w = os_text_raw_width(OSF_MENU, t);
+            if(!typing && w > room && w <= 290) {
+                /* Preserve an empty subject's prompt until the first key. */
+                *hint = 0;
+                room = 297;
+            }
             if(w > room) {
                 snprintf(t, sizeof t, "%s", pre);
                 w = os_text_raw_width(OSF_MENU, t);
@@ -3951,9 +3962,10 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
         }
         panel();
     }
+    int hint = 0;
     if(win_all) {
         for(int k = 0; k < POP_ROWS; k++) srow[k].i = -1;
-        search_title(q, kb->open, kb->browsing);
+        search_title(q, kb->open, kb->browsing, &hint);
         if(kb->open) {
             if(!n) put_text(TEXT_X, ITEM0, OS_BLACK, "No Match");
             else {
@@ -3965,6 +3977,7 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
                 }
             }
             draw_keyboard(kb);
+            search_hint(hint, true);
             win_two = 0;
             win_end(false, 0, 0);
             return;
@@ -3976,6 +3989,7 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
     for(int k = 0; k < POP_ROWS && top + k < n; k++)
         if(todo >> k & 1) search_row(top + k, k, found[top + k], n, top + k == sel || (top + k == sel + 1 && win_two >> k & 1));
     popup_scrolls = false;
+    search_hint(hint, false);
     win_two = 0;
     int y0 = n ? 68 + 126 * top / n : 0, y1 = n ? 68 + 126 * (top + POP_ROWS) / n - 1 : 0;
     /* Casio's longest list (47 rows, the Catalog's) has a thumb of 13 rows; hundreds of rows found made it a dot */
