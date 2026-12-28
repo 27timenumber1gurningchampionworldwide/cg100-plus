@@ -114,7 +114,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGPYTHON.CGP | Python | 137 | | | no | yes |
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
-| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
+| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes; the maths in notes) | 239 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 49 | | | no | no |
 | CGCAS.CGP | CAS (experimental, off by default) | 98 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
@@ -196,3 +196,5 @@ are still in the language, and choosing it in System > Language says which file 
 - 28 Dec (v210gcsesci, for 2.1): three subjects more, gcsebio, gcsechem and gcsephys, "level": "GCSE". They have notes and no tools, so their file is one of notes,
   with the mark `CGNOTE_1` where a part has its set id: it fits every build. Their entries are in cgos/parts-info.json, "listed": false like CGNOTES.CGP, which they
   need: they come into parts.json when the notes do. The format did not change.
+- 28 Dec (v210tex, for 2.1): CGFONT.CGP is 112 KB larger: the maths of notes and My files in TeX's letters, three packs more (30 of 32 in all). The format did not change. Without the part
+  that maths is in Casio's letters.

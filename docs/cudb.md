@@ -162,7 +162,8 @@ address say, goes on on the next line). Nothing else is Markdown (no links, tabl
 Notes, formula sheets and tables are in CG100+'s smooth letters, in three sizes: [+] and [-] change them at once, or TOOLS > Text Size,
 and the status bar shows which one it is until the next key. The line at the top stays there. The size is kept, and is the same for
 everything that is read: Computer Science's and Discrete's results, the sciences' notes and tables, Statistics' Help, CG100+ Help. A character
-the smooth letters don't have is drawn as Casio's, and maths always is. System > Display Settings > Smooth Text off (or `CGFONT.CGP`
+the smooth letters don't have is drawn as Casio's. Maths in notes and sheets is in TeX's letters (V210TEX: Computer Modern, `tex.h`), heavier with TOOLS > Bold Maths or
+System > Display Settings > Bold Maths. System > Display Settings > Smooth Text off (or `CGFONT.CGP`
 not installed): all of it in Casio's menu font, one size. In pictures and PDFs + and - zoom.
 
 ## sheet: a formula sheet

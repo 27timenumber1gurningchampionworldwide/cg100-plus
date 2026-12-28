@@ -673,6 +673,7 @@ static void find_status(void)
     snprintf(t, sizeof t, LANG_RAW("%s%s"), w, tail);
     db_status(t);
 }
+static int nmaths;                          /* the formulas of the page that is open */
 /* TOOLS, and the keys that go from place to place: 1 the next, -1 the one before, 2 a new word is in w, 0 neither; text (V200FONT: its letters
    are readtext.h's): TEXT_SIZE: another size, by [+], [-] or TOOLS    last: more stands last */
 #define TEXT_SIZE 3
@@ -683,7 +684,7 @@ static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *mo
     if(fnd.n && (k == K_OK || k == K_EXE || k == K_NEXTTAB)) return 1;
     if(fnd.n && k == K_PREVTAB) return -1;
     if(k != K_TOOLS) return 0;
-    popitem_t it[5];
+    popitem_t it[6];
     int n = 0;
     if(more && !last) it[n++] = *more;               /* (first, where it was before there was a Find) */
     int const f = n;
@@ -691,12 +692,15 @@ static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *mo
     if(fnd.n > 1) { it[n++] = (popitem_t){ "Find Next", NULL, 0 }; it[n++] = (popitem_t){ "Find Previous", NULL, 0 }; }
     int const size = text && rt_smooth() ? n : -2;
     if(size > 0) it[n++] = rt_item();
+    int const heavy = text && nmaths && rt_maths() >= 0 ? n : -2;      /* V210TEX: a page with maths */
+    if(heavy > 0) it[n++] = rt_bold_item();
     if(more && last) it[n++] = *more;
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
     int r = popup_list("Tools", it, n, 0, behind);
     popup_whole_frame = whole;
     if(r == size) return rt_choose(behind) ? TEXT_SIZE : 0;
+    if(r == heavy) { rt_bold_turn(); return 0; }
     if(more && last && r == n - 1) { *picked = 1; return 0; }
     if(r >= 0 && r < f) *picked = 1;
     if(r < f) return 0;
@@ -732,7 +736,7 @@ vrow_t *vrows;
 int nvrows;
 static int cap_vrows;
 expr_t **maths;
-static int nmaths, cap_maths;
+static int cap_maths;
 
 /* V210NOTES: drawings and tables, one row each (vrow_t.blk; -1: none; a formula's: BK_GIVEN, BK_LEARN), and a subject's note's own things:
    on: this page is one; lit: the row the keys are for; cover: the words to know are covered, up to those shown (group: an atom's, from 1 on) */
@@ -761,7 +765,7 @@ static void casio_of(int at, int len, char *out, int size)
 int indent_of(int kind) { return kind == ML_BULLET || kind == ML_TICK || kind == ML_CROSS ? 20 : kind == ML_QUOTE || kind == ML_LINK ? 14 : kind == ML_NUMBER ? 4 : 4; }
 static int row_h(int kind) { int const h = rt_high(); return kind == ML_H1 ? h + 4 : kind == ML_H2 ? h + 2 + 4 * nt.on : kind == ML_LINK ? h + 6 : kind == ML_GAP ? h * 2 / 5 : kind == ML_RULE ? 10 : h; }
 #define MATH_BASE 20                        /* the base line of the maths font, from its line's top */
-static int math_base(int i) { return maths[i]->small ? 15 - nt.on : MATH_BASE; }         /* (V210NOTES: a subject's note has its maths in lines of words small) */
+static int math_base(int i) { return maths[i]->small ? 15 - (nt.on || m2_tex_size >= 0) : MATH_BASE; }         /* (V210NOTES: a subject's note has its maths in lines of words small) */
 
 static int row_at, row_base;                /* for the rows added now */
 static bool add_row(int a0, int na, int kind, bool first, int h)
@@ -805,6 +809,12 @@ static int word_part(int s, int e, int font, int width)
 
 int groups;                          /* V210NOTES: how many places can be covered */
 /* one source line's atoms: words (a word with the spaces after it) and maths */
+/* V210TEX: how large a page's formula is. One wider than its row and in no place to be broken is in the next smaller letters, as a table is: never cut */
+static void maths_fit(expr_t *x, int wide, int *w, int *up, int *down)
+{
+    m2_measure(x, w, up, down);
+    while(*w > wide && m2_tex_size > x->less) { x->less++; m2_measure(x, w, up, down); }
+}
 static void line_atoms(int at, int n, bool sheet, int kind)
 {
     cudb_run_t runs[64];
@@ -818,10 +828,10 @@ static void line_atoms(int at, int n, bool sheet, int kind)
             expr_t *x = runs[r].len <= CUDB_MATH_MAX ? cudb_math(nb + s, runs[r].len) : NULL;
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
-                if(nt.on) m2_set_small(x);
-                m2_measure(x, &w, &up, &down);
+                if(nt.on || m2_tex_size >= 0) m2_set_small(x);      /* (V210TEX: as high as the words) */
+                maths_fit(x, MATHS_W - 2 - indent_of(kind) - (kind == ML_NUMBER) * NUMBER_IN, &w, &up, &down);
                 maths[nmaths] = x;
-                add_atom(s, runs[r].len, F_MATH, (int16_t)(w + (nt.on ? 2 : 4)), nmaths++);       /* (a note's letters have their room themselves) */
+                add_atom(s, runs[r].len, F_MATH, (int16_t)(w + (nt.on || m2_tex_size >= 0 ? 2 : 4)), nmaths++);       /* (a note's letters have their room themselves) */
                 continue;
             }
             if(x) m2_free(x);
@@ -921,7 +931,6 @@ static int own_kind(char const *s, int n, int kind, int *body)
     return kind;
 }
 
-#define NUMBER_IN 16                        /* a note's numbered line goes on under its words */
 /* "s⁻¹": stays with the word before it */
 static bool unit_at(int i)
 {
@@ -938,19 +947,22 @@ bool maths_row(expr_t *x, int at, int len, bool first, int mark)     /* takes x 
 {
     int w, up, down, a0 = natoms;
     if(!grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) { m2_free(x); return false; }
-    m2_measure(x, &w, &up, &down);
+    maths_fit(x, MATHS_W - !first * GO_ON, &w, &up, &down);
     maths[nmaths] = x;
     if(!add_atom(at, len, F_MATH, w, nmaths++) || !add_row(a0, 1, ML_MATH, first, up + down + 6 + (mark && w > MATHS_W - GIVEN_W) * 18)) return false;
     vrows[nvrows - 1].x = (int16_t)((VIEW_W - w) / 2);
     if(mark) vrows[nvrows - 1].blk = (int16_t)mark;
     return true;
 }
+/* V210TEX: a page's maths. The letters are opened for a page that can have some (a drawing too), not for every text: 45 ms */
+static int page_tex(void) { return nt.on || (nn > 0 && memchr(nb, '$', (size_t)nn)) ? rt_maths() : -1; }
 /* lay out the whole text: atoms, then rows of at most the width */
 bool note_layout(bool sheet, bool cut)
 {
     int at = 0;
     int width = VIEW_W - 10;
     rt_page();
+    M2_TEX(page_tex());
     while(at <= nn) {
         row_at = at;
         row_base = rt_base();
@@ -1094,6 +1106,7 @@ int note_max(void)
 void draw_note(int scroll, bool cut)
 {
     rt_page();
+    M2_TEX(nt.on || nmaths ? rt_maths() : -1);
     os_clear();
     if(fnd.n) find_status();
     else status_title(NULL);
@@ -2172,6 +2185,7 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
             if(!code) { p->bad = true; return false; }
             p->s += (uint8_t)*p->s < 0x80 ? 1 : len;
             put(e, code == 'x' ? 0x90 : code);
+            if(e->n) e->it[e->n - 1].up = 1;        /* V210TEX: upright */
         }
         if(p->s >= p->e) { p->bad = true; return false; }
         p->s++;

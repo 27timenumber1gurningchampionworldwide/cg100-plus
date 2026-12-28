@@ -240,6 +240,7 @@ static int lit_key(int scroll)
         nfig_tick(f, (int)(now - last));
         last = now;
         m2_clip(pxy(TOP), pxy(FR_H - 1));
+        M2_TEX(rt_maths());
         if(page_row(y, v->h, TOP, TO_PAGE)) {
             fill(4, y, VIEW_W - 8, y + v->h - 1, OS_WHITE);
             nfig_draw(f, pxx(12), pxy(y + 2), true);
@@ -289,9 +290,11 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
         if(rt_key(k)) { if(!own_again(&scroll)) break; maxs = note_max(); if(scroll > maxs) scroll = maxs; continue; }
         if(fnd.n > 1 && (k == K_NEXTTAB || k == K_PREVTAB)) { find_step(k == K_NEXTTAB ? 1 : -1); note_to_hit(maxs); scroll = note_scroll; continue; }
         if(k == K_TOOLS) {
-            popitem_t it[5] = { { "Contents", NULL, 0 }, { nt.cover ? "Show the Answers" : "Cover the Answers", NULL, 0 }, { "Find", NULL, 0 }, { "Search All Notes", NULL, 0 } };
+            popitem_t it[6] = { { "Contents", NULL, 0 }, { nt.cover ? "Show the Answers" : "Cover the Answers", NULL, 0 }, { "Find", NULL, 0 }, { "Search All Notes", NULL, 0 } };
             int m = 4;
             if(rt_smooth()) it[m++] = rt_item();
+            int const heavy = rt_maths() >= 0 ? m : -2;     /* V210TEX */
+            if(heavy > 0) it[m++] = rt_bold_item();
             bool const whole = popup_whole_frame;
             popup_whole_frame = true;
             int const r = popup_list("Tools", it, m, 0, draw_note_again);
@@ -303,6 +306,7 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
                 if(ask_word(w) && note_find(w, CT_SHEET, true, note_byte(scroll), draw_note_again)) { note_to_hit(maxs); scroll = note_scroll; }
             }
             if(r == 3) { ret = "find"; break; }
+            if(r == heavy) rt_bold_turn();                  /* (its letters take the room they took: nothing moves) */
             if(r == 4 && rt_choose(draw_note_again) && !own_again(&scroll)) break;
             maxs = note_max();
             if(scroll > maxs) scroll = maxs;
@@ -389,7 +393,7 @@ static void own_dump(void)
         for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { char w[41]; snprintf(w, sizeof w, "%s", nb + atoms[i].at); fprintf(stderr, "WRONG maths can't be read near byte %d: %s\n", atoms[i].at, w); }
         for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) {
             atom_t const *a = &atoms[vrows[r].a0 + i];
-            int const wide = MATHS_W - (nt.on && vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind));      /* (a formula's own row is placed, not indented) */
+            int const wide = MATHS_W - (nt.on && vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind) + (vrows[r].kind == ML_NUMBER && !vrows[r].first) * NUMBER_IN);      /* (a formula's own row is placed, not indented) */
             if(a->font == F_MATH && a->w > wide) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, wide, a->at);
         }
         m2_look = true;
