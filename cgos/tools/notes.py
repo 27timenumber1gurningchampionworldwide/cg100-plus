@@ -7,6 +7,7 @@
          --notes FOLDER    other notes than cgos/notes (more than one: again); --sizes: what each topic takes
          --board edexcel   as that board's students see it (without: every board the note has, one after the other)
          --theme OLED      the picture in that theme
+         --letters large   ... and in those letters (small, normal, large: Text Size in TOOLS)
          --cover           the picture with the answers covered
          --no-picture      only the check
          --out DIR         where the pictures go (without: cgos/notes/build/)
@@ -116,10 +117,16 @@ class Note:
         return [r[3:].strip() for r in self.lines if r.startswith('## ')]
 
 
+LETTERS = {'small': '0', 'normal': '1', 'large': '2'}
+letters = None              # --letters
+
+
 def sim(text_path, title, shot, more=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}       # (tests/run.sh sets some for the other suites)
     env.update(SIM_APP='note', SIM_NOTE=text_path, SIM_NOTETITLE=title, SIM_NOTESHOT=shot)
     env['SIM_FULL'] = '1'                   # the whole panel, as the calculator shows CG100+
+    if letters:
+        env['SIM_TEXTSIZE'] = LETTERS[letters]
     env.update(more or {})
     env = {k: v for k, v in env.items() if v is not None}
     return subprocess.run([SIM], env=env, capture_output=True, timeout=60)
@@ -322,7 +329,8 @@ def check(path, args):
 def pages(n, board, text, at, args, out):
     os.makedirs(args.out, exist_ok=True)
     base = os.path.join(args.out, n.subject + '-' + os.path.splitext(os.path.basename(n.path))[0] + ('-' + board if board else '')
-                        + ('-' + args.theme.replace(' ', '') if args.theme else '') + ('-cover' if args.cover else ''))
+                        + ('-' + args.theme.replace(' ', '') if args.theme else '') + ('-cover' if args.cover else '')
+                        + ('-' + letters if letters else ''))
     tmp = base + '.txt'
     with open(tmp, 'w', encoding='utf-8') as f:
         f.write(text)
@@ -730,12 +738,15 @@ def main():
     ap.add_argument('paths', nargs='+')
     ap.add_argument('--board', choices=BOARDS)
     ap.add_argument('--theme')
+    ap.add_argument('--letters', choices=LETTERS)
     ap.add_argument('--cover', action='store_true')
     ap.add_argument('--no-picture', action='store_true')
     ap.add_argument('--out', default=os.path.join(NOTES, 'build'))
     ap.add_argument('--notes', action='append')
     ap.add_argument('--sizes', action='store_true')
     args = ap.parse_args()
+    global letters
+    letters = args.letters
     if not os.path.exists(SIM):
         sys.exit('the simulator is not built: cgos/sim/build.sh')
     if args.what == 'build':

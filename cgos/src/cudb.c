@@ -927,7 +927,11 @@ static int own_kind(char const *s, int n, int kind, int *body)
 /* "s⁻¹": stays with the word before it */
 static bool unit_at(int i)
 {
-    if(i && atoms[i - 1].font == F_MATH && atoms[i].font != F_MATH && (atoms[i].at == atoms[i - 1].at + atoms[i - 1].len + 1 || (atoms[i].at == atoms[i - 1].at + atoms[i - 1].len + 3 && nb[atoms[i].at - 1] == '*')) && strchr(",.;:)?!", nb[atoms[i].at])) return true;     /* "$x$," */
+    if(i && atoms[i].font != F_MATH && strchr(",.;:)?!", nb[atoms[i].at])) {         /* "$x$,"  "**word**," */
+        int const gap = atoms[i].at - atoms[i - 1].at - atoms[i - 1].len;
+        if(gap == (atoms[i - 1].font == F_MATH ? 1 : 2) && nb[atoms[i].at - 1] == (gap == 1 ? '$' : '*')) return true;
+        if(gap == 3 && atoms[i - 1].font == F_MATH && nb[atoms[i].at - 1] == '*') return true;      /* "**$x$**," */
+    }
     if(atoms[i].font == F_MATH || atoms[i].len > 12) return false;
     for(int k = 0; k + 2 < atoms[i].len; k++) if(!memcmp(nb + atoms[i].at + k, "\xe2\x81\xbb", 3)) return true;
     return false;
@@ -996,7 +1000,7 @@ text:;
             if(natoms == a0) { if(!add_row(a0, 0, kind, true, h)) return false; }
             for(int i = a0; i < natoms; i++) {
                 int w = atoms[i].w;
-                if(x + w > width && i > start) {
+                if(x + w > width && i > start && nb[atoms[i].at] != ' ') {     /* (the space after a bold word doesn't begin a line) */
                     if(nt.on && i > start + 1 && unit_at(i)) w = atoms[--i].w;
                     if(!add_row(start, i - start, kind, first, row_base + below)) return false;
                     first = false;
