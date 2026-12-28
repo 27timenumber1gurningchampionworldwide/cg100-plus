@@ -54,7 +54,7 @@ if os.path.exists(elf):
     print('CGOS.g3a: %d bytes of static RAM left' % (0x08180000 - end))
 else: print('no CGOS.g3a: ./build.sh cgos')
 check('ROM_K: the linker allows no larger image', re.findall(r'ROM_K (\d+)', read('../CMakeLists.txt')) == [str(CORE - G3A_HEADER >> 10)])
-check('CI looks for the same number', re.findall(r'-le (\d+) \]', read('../../.github/workflows/build.yml')) == [str(CORE)])
+check('CI looks for the same number', re.findall(r'-le (\d+) \]', read('../../tools/ci-build.sh')) == [str(CORE)])
 for f in ('../../AGENTS.md', '../../docs/DEVELOPING.md'): check(f[6:] + ' says it', '2,097,152' in read(f) and '3548 KiB' not in read(f))
 src = next((d + '/src/' for d in (os.environ.get('CU_LOADER', ''), '../../../cu-loader', os.path.expanduser('~/dev/cu-loader')) if d and os.path.exists(d + '/src/loader.h')), None)
 if src:

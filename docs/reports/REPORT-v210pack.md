@@ -175,8 +175,6 @@ Send every part that `parts.json` calls required (`CGCASIO.CGP` and `CGFORMS.CGP
   `v101crashtest`. They ask the same as before.
   `giacparttest`, `v200g3dboxtest`, `v201cachetest` fill the memory: they close the apps that HOME opened ahead first, for those give theirs back. `v103perftest`: the clock's second is not counted as a key's work when it comes
   after a key that goes on working behind its last change. `v210keysemutest` leaves out four more sectors that the OS keeps of the storage, as others are read last now.
-- Two checks fail on `main` as well, and their suites are above their baselines all the same: `scitest` (search "ion": Specific Charge is the fourth row, since Tests for Ions is there) and `v200fonttest`
-  (Great Sage: 39 pixels of a lit row's text are no mixture of its two colours). The first is **for Criftal**.
 - `v200teartest`, "pace: files, OLED full": 43 of 45 now and then, on `main` too; it depends on where the panel's scan is.
 
 **Only a real calculator can say**: the start's time, the message and its AC, an app opened right after HOME, a USB session. They are in the list of things to try.
