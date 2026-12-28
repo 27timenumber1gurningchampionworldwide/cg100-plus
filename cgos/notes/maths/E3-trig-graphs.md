@@ -42,31 +42,34 @@ find: exact value of sin cos tan, surd form, special angles, pi/6 pi/4 pi/3
 
 | | 0° | 30° | 45° | 60° | 90° |
 |---|---|---|---|---|---|
-| rad | 0 | π/6 | π/4 | π/3 | π/2 |
-| sin | 0 | 1/2 | √2/2 | √3/2 | 1 |
-| cos | 1 | √3/2 | √2/2 | 1/2 | 0 |
-| tan | 0 | √3/3 | 1 | √3 | none |
-√2/2 = 1/√2 and √3/3 = 1/√3.
+| rad | 0 | $π/6$ | $π/4$ | $π/3$ | $π/2$ |
+| sin | 0 | $1/2$ | $sqrt(2)/2$ | $sqrt(3)/2$ | 1 |
+| cos | 1 | $sqrt(3)/2$ | $sqrt(2)/2$ | $1/2$ | 0 |
+| tan | 0 | $sqrt(3)/3$ | 1 | $√3$ | none |
+Also printed as $sqrt(2)/2=1/sqrt(2)$ and $sqrt(3)/3=1/sqrt(3)$.
 ```fig 104
 poly 20 88 94 88 94 14 20 88 blue thick
 line 84 88 84 78
 line 84 78 94 78
 text 56 98 "1" c
 text 104 50 "1" c
-text 46 44 "√2" c
+math 32 28 "√2"
 text 40 80 "45°"
 poly 168 88 214 88 214 8.3 168 88 red thick
 line 204 88 204 78
 line 204 78 214 78
 text 191 98 "1" c
-text 228 50 "√3" c
+math 220 36 "√3"
 text 182 46 "2" c
 text 176 80 "60°"
 text 218 14 "30°"
-text 250 30 "Two triangles"
-text 250 48 "give the table."
+text 256 30 "Two triangles"
+text 256 48 "give the table."
 ```
-Other angles: use the graph. sin 120° = sin 60° = √3/2. cos 120° = −cos 60° = −1/2. sin 210° = −1/2.
+Other angles: use the graph.
+$$sin(120°)=sin(60°)=sqrt(3)/2$$
+$$cos(120°)=-cos(60°)=-1/2$$
+$$sin(210°)=-sin(30°)=-1/2$$
 
 ## Symmetry
 find: sin(180-x), cos(360-x), sin(-x), related angles, odd even
@@ -93,8 +96,8 @@ tick x 360 "360°"
 view
 text 200 14 "y = a sin(bx)" blue bold
 ```
-y = a sin(bx + c) + d has **amplitude** a, **period** 360°/b, and lies between d − a and d + a.
-tan(bx) has the period 180°/b.
+y = a sin(bx + c) + d has **amplitude** a, **period** $360°/b$, and lies between d − a and d + a.
+tan(bx) has the period $180°/b$.
 
 ## Go on
 [Transformations](note:B9)

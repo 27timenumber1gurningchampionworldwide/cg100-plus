@@ -5,10 +5,10 @@ find: explain why the graph is a straight line, use the graph to find the values
 
 # Straight Lines from Logs
 
-| Model | y = axⁿ | y = kbˣ |
+| Model | $y=ax^n$ | $y=kb^x$ |
 |---|---|---|
-| Take logs | log y = log a + n log x | log y = log k + x log b |
-| Plot | log y against **log x** | log y against **x** |
+| Take logs | $log(a)+n*log(x)$ | $log(k)+x*log(b)$ |
+| Plot log y against | **log x** | **x** |
 | Gradient | **n** | **log b** |
 | Intercept | **log a** | **log k** |
 
@@ -20,8 +20,8 @@ view 206 14 332 90 0 5 0 5
 axes "x" "log y"
 line 0 1.5 4.6 4.4 red thick
 view
-text 60 34 "y = axⁿ" blue bold c
-text 244 34 "y = kbˣ" red bold c
+math 36 16 "y=ax^n" blue
+math 218 16 "y=kb^x" red
 text 28 79 "log a"
 text 210 79 "log k"
 text 90 111 "x is logged too" c
@@ -31,30 +31,41 @@ text 270 111 "x stays x" c
 ## Show it is a straight line
 find: show that log y = , explain why linear, compare with y = mx + c
 
-> y = axⁿ
-1. log y = log(axⁿ) = log a + log xⁿ
-2. **log y = n log x + log a**
+> $y=ax^n$
+1. Take logs, then split the product:
+$$log(y)=log(a)+log(x^n)$$
+2. The power comes down:
+$$log(y)=n*log(x)+log(a)$$
 3. This is Y = mX + c with Y = log y, X = log x, m = n, c = log a.
 
 ## Find the numbers
 find: line passes through, find a and n, find k and b, undo the log
 
 > log₁₀ y against x: a line through (0, 0.7) and (5, 1.9)
-1. Gradient (1.9 − 0.7)/5 = 0.24 = log b, so b = 10⁰·²⁴ = **1.74**
-2. Intercept 0.7 = log k, so k = 10⁰·⁷ = **5.01**
-3. **y = 5.01 × 1.74ˣ**
+1. The gradient is log b:
+$$(1.9-0.7)/5=0.24$$
+$$b=10^0.24=1.74$$
+2. The intercept is log k:
+$$k=10^0.7=5.01$$
+3. Together:
+$$y=5.01×1.74^x$$
 **From a table:** work out the logs, plot them, draw one straight line through the middle of the points. Gradient from two points **on the line**, far apart.
-! The intercept is log k, **not** k. Undo it with 10ˣ (or eˣ if ln was used).
+! The intercept is log k, **not** k. Undo it with $10^x$ (or $e^x$ if ln was used).
 ! Read the intercept only where the horizontal axis is 0. Else use a point.
 
 ## With a level: T = 25 − Ae⁻ᵏᵗ
 find: linearise cooling model, ln(21 - T) against t, rearrange to obtain ln, show that ln(c - y) = -kt + ln A
 
-> T = 25 − Ae⁻ᵏᵗ
-1. Ae⁻ᵏᵗ = 25 − T
-2. ln(25 − T) = ln A + ln e⁻ᵏᵗ = **ln A − kt**
+> $T=25-A*e^(-kt)$
+1. The e part alone:
+$$A*e^(-kt)=25-T$$
+2. Take ln:
+$$ln(25-T)=ln(A)-kt$$
 3. Plot ln(25 − T) against t: gradient **−k**, intercept **ln A**.
-The line through (0, 3) and (15, 0): A = e³ = 20.1, k = 3/15 = 0.2. At t = 0: T = 25 − 20.1 = 4.9.
+**The line through (0, 3) and (15, 0):**
+$$A=e^3=20.1$$
+$$k=3/15=0.2$$
+At t = 0: T = 25 − 20.1 = 4.9.
 
 ## What the numbers mean
 find: interpret the value of b, interpret k in context

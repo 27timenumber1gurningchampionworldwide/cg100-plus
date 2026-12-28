@@ -65,33 +65,41 @@ find: sin 2x = , cos(3x - 20), multiple angles, change the interval, multiply th
 ## A quadratic
 find: 2 cos^2 x + 3 sin x = 3, factorise, quadratic equation in sin x, tan squared
 
-> 2 cos²x + 3 sin x = 3 for 0° ≤ x ≤ 360°
-1. cos²x = 1 − sin²x: 2 − 2 sin²x + 3 sin x = 3
-2. 2 sin²x − 3 sin x + 1 = 0
-3. (2 sin x − 1)(sin x − 1) = 0
-4. sin x = 1/2 or 1: **x = 30°, 150°, 90°**
+> $2cos^2(x)+3sin(x)=3$ for 0° ≤ x ≤ 360°
+1. Swap $cos^2(x)$ for $1-sin^2(x)$:
+$$2-2sin^2(x)+3sin(x)=3$$
+2. All on one side, then factorise:
+$$2sin^2(x)-3sin(x)+1=0$$
+$$(2sin(x)-1)(sin(x)-1)=0$$
+3. $sin(x)=1/2$ gives **30° and 150°**.
+4. sin x = 1 gives **90°**.
 + If one factor gives sin x = 2, say "no solutions, because −1 ≤ sin x ≤ 1".
 
 ## What to do first
 find: which identity to use, different angles, sin and cos in one equation, never divide by sin x
 
-| You see | Do |
+| You see | Use |
 |---|---|
-| a sin x = b cos x | tan x = b/a |
-| sin²x with cos x | sin²x = 1 − cos²x |
-| sec²x with tan x | sec²x = 1 + tan²x |
-| sin 2x with cos x | sin 2x = 2 sin x cos x |
-| cos 2x with sin x | cos 2x = 1 − 2 sin²x |
-| cos 2x with cos x | cos 2x = 2 cos²x − 1 |
+| a sin x = b cos x | $tan(x)=b/a$ |
+| $sin^2(x) "and" cos(x)$ | $sin^2(x)=1-cos^2(x)$ |
+| $sec^2(x) "and" tan(x)$ | $sec^2(x)=1+tan^2(x)$ |
+| sin 2x and cos x | $sin(2x)=2sin(x)*cos(x)$ |
+| cos 2x and sin x | $cos(2x)=1-2sin^2(x)$ |
+| cos 2x and cos x | $cos(2x)=2cos^2(x)-1$ |
 | a sin x + b cos x = c | R sin(x + α) = c |
-! **Never divide by something that can be 0.** sin 2x = cos x: 2 sin x cos x − cos x = 0, so cos x(2 sin x − 1) = 0. Dividing by cos x loses 90° and 270°.
+! **Never divide by something that can be 0.** For sin 2x = cos x:
+$$2sin(x)*cos(x)-cos(x)=0$$
+$$cos(x)*(2sin(x)-1)=0$$
+Dividing by cos x loses 90° and 270°.
 ! Squaring both sides makes false answers: put every one back into the first equation.
 
 ## With R sin(x + α)
 find: solve 3 sin x + 4 cos x = 2
 
 > 3 sin x + 4 cos x = 2, 0° ≤ x ≤ 360°
-1. 5 sin(x + 53.13°) = 2, so sin(x + 53.13°) = 0.4
+1. As R sin(x + α), then divide by 5:
+$$5sin(x+53.13°)=2$$
+$$sin(x+53.13°)=0.4$$
 2. x + 53.13° goes from 53.13° to 413.13°
 3. In that range: 156.42° and 383.58° (23.58° is too small)
 4. **x = 103.3° or 330.4°**

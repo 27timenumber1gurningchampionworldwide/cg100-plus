@@ -12,23 +12,25 @@ axes "" ""
 plot A^x -4 4 blue thick
 dot 0 1 4 red
 view
-text 214 20 "y = aˣ" blue bold
+math 214 6 "y=a^x" blue
 text 214 42 "always through (0, 1)" red
 text 214 60 "asymptote y = 0"
 text 214 78 "a > 1: goes up"
 text 214 96 "0 < a < 1: goes down"
 ```
-- aˣ is **always positive**. It gets close to 0 and never reaches it.
-- **e = 2.718...** is the number for which the gradient of eˣ is eˣ itself.
-- (1/2)ˣ = 2⁻ˣ: the graph of 2ˣ reflected in the **y-axis**.
+- $a^x$ is **always positive**. It gets close to 0 and never reaches it.
+- **e = 2.718...** is the number for which the gradient of $e^x$ is $e^x$ itself.
+- $(1/2)^x=2^(-x)$: the graph of $2^x$ reflected in the **y-axis**.
 
 ## Changed graphs
 find: y = 3e^(2x) - 5, transformations of e^x, y intercept, new asymptote, range
 
-> y = 3e²ˣ − 5
-1. x = 0: y = 3 − 5 = −2. It crosses at (0, −2), not at (0, 3).
-2. For x going to −∞, e²ˣ goes to 0: **asymptote y = −5**.
-3. y = 0: e²ˣ = 5/3, so x = ½ ln(5/3).
+> $y=3e^(2x)-5$
+1. x = 0 gives y = 3 − 5 = −2. It crosses at (0, −2), not at (0, 3).
+2. For x going to −∞, $e^(2x)$ goes to 0: **asymptote y = −5**.
+3. y = 0:
+$$e^(2x)=5/3$$
+$$x=1/2*ln(5/3)$$
 The range is y > −5.
 + On a sketch: the shape, the dashed asymptote with its equation, and both crossings.
 

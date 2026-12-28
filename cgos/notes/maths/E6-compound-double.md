@@ -5,42 +5,59 @@ find: express in the form R cos(x - a), find the maximum value and the smallest 
 
 # Compound and Double Angles
 
-**sin(A ± B) = sin A cos B ± cos A sin B**
-**cos(A ± B) = cos A cos B ∓ sin A sin B**
+$$sin(A±B)=sin(A)*cos(B)±cos(A)*sin(B)$$
+$$cos(A±B)=cos(A)*cos(B)∓sin(A)*sin(B)$$
 $$tan(A±B)=(tan(A)±tan(B))/(1∓tan(A)*tan(B))$$ given
 All three are given. **Double angles** (B = A) are not:
-**sin 2A = 2 sin A cos A**
-**cos 2A = cos²A − sin²A = 2cos²A − 1 = 1 − 2sin²A**
+$$sin(2A)=2sin(A)*cos(A)$$ learn
+$$cos(2A)=cos^2(A)-sin^2(A)$$ learn
+$$=2cos^2(A)-1$$
+$$=1-2sin^2(A)$$
 $$tan(2A)=(2tan(A))/(1-tan^2(A))$$ learn
 ! In cos(A + B) the sign turns round: it has a **minus**.
 
 ## Use them
 find: exact value of cos 15, sin 75, power reducing, half angles, sin squared in terms of cos 2x
 
-**sin 75°** = sin(45° + 30°) = (√2/2)(√3/2) + (√2/2)(1/2) = **(√6 + √2)/4**
-**To get rid of a square** (for integrals): sin²A = ½(1 − cos 2A), cos²A = ½(1 + cos 2A).
-**Half and other angles:** sin 4x = 2 sin 2x cos 2x. cos x = 2cos²(x/2) − 1.
-**sin 3x:** sin(2x + x) = 2 sin x cos²x + (1 − 2sin²x) sin x = **3 sin x − 4 sin³x**.
+> sin 75° exactly
+$$sin(45°+30°)=sin(45°)*cos(30°)+cos(45°)*sin(30°)$$
+$$=sqrt(2)/2×sqrt(3)/2+sqrt(2)/2×1/2$$
+$$=(sqrt(6)+sqrt(2))/4$$
+
+**To get rid of a square** (for integrals):
+$$sin^2(A)=1/2*(1-cos(2A))$$
+$$cos^2(A)=1/2*(1+cos(2A))$$
+**Half and other angles:**
+$$sin(4x)=2sin(2x)*cos(2x)$$
+$$cos(x)=2cos^2(x/2)-1$$
+
+> sin 3x, as sin(2x + x)
+$$=2sin(x)*cos^2(x)+(1-2sin^2(x))*sin(x)$$
+$$=3sin(x)-4sin^3(x)$$
 
 ## R sin(x + α)
 find: harmonic form, a sin x + b cos x, find R and alpha, wave form, combine
 
 > Write 3 sin x + 4 cos x as R sin(x + α), R > 0, 0° < α < 90°.
-1. R sin(x + α) = R cos α sin x + R sin α cos x
-2. Match: R cos α = 3 and R sin α = 4
-3. **R** = √(3² + 4²) = **5**
-4. tan α = 4/3, so **α = 53.1°**
+1. Expand:
+$$R*sin(x+α)=R*cos(α)*sin(x)+R*sin(α)*cos(x)$$
+2. Match with the question: R cos α = 3 and R sin α = 4
+3. Pythagoras:
+$$R=sqrt(3^2+4^2)=5$$
+4. Divide:
+$$tan(α)=4/3$$
+so **α = 53.1°**.
 5. **5 sin(x + 53.1°)**
 + Write line 2. It shows where tan α comes from.
-! Match it yourself each time: in R cos(x − α) for the same sum, tan α = 3/4.
+! Match it yourself each time: in R cos(x − α) for the same sum, $tan(α)=3/4$.
 
 ## Largest and smallest value
 find: maximum of 3 sin x + 4 cos x, minimum value of a fraction, value of x at which the maximum occurs
 
 R sin(x + α) lies between **−R and R**.
 - Maximum 5 when x + 53.1° = 90°, so x = 36.9°.
-- **1/(10 + 3 sin x + 4 cos x):** the bottom is from 5 to 15, so the largest value is 1/**5**.
-- Of (3 sin x + 4 cos x)²: largest 25, smallest **0**.
+- $1/(10+3sin(x)+4cos(x))$: the bottom is from 5 to 15, so the largest value is $1/5$.
+- Of $(3sin(x)+4cos(x))^2$: largest 25, smallest **0**.
 
 ## Prove the addition formula
 find: geometric proof of sin(A+B), proof of the compound angle formula
@@ -78,8 +95,10 @@ step 3
 cap The same angle A is at the top. That gives the green height.
 ```
 The top is **sin(A + B)** above the ground, and that is green + red:
-**sin(A + B) = sin A cos B + cos A sin B**
-For cos(A + B) do the same with the distances across: cos A cos B − sin A sin B. For minus, put −B for B.
+$$sin(A+B)=sin(A)*cos(B)+cos(A)*sin(B)$$
+For cos(A + B) do the same with the distances across:
+$$cos(A+B)=cos(A)*cos(B)-sin(A)*sin(B)$$
+For minus, put −B for B.
 
 ## Go on
 [R sin(x+α)](solve:R sin(x+α), Max and Min)

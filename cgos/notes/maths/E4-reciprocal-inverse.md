@@ -5,10 +5,12 @@ find: sketch y = sec x, state the domain and range, exact value of arcsin, graph
 
 # Sec, Cosec, Cot, Arcsin...
 
-**sec x = 1/cos x**, **cosec x = 1/sin x**, **cot x = 1/tan x** = cos x/sin x
+$$sec(x)=1/cos(x)$$ learn
+$$cosec(x)=1/sin(x)$$ learn
+$$cot(x)=1/tan(x)=cos(x)/sin(x)$$ learn
 Remember: the **third** letter. seC: Cos. coSec: Sin. coT: Tan.
-! sin⁻¹ x is **arcsin**, not 1/sin x.
-On the calculator type 1/cos(x).
+! $sin^(-1)(x)$ is **arcsin**, not $1/sin(x)$.
+On the calculator type 1 ÷ cos(x).
 
 ## Graphs of sec, cosec, cot
 find: sketch sec x, asymptotes of cosec, turning points of sec, range of sec x
@@ -72,16 +74,19 @@ text 302 115 "arctan x" c bold
 ```
 | | Domain (x) | Range (y) |
 |---|---|---|
-| arcsin | −1 ≤ x ≤ 1 | −π/2 ≤ y ≤ π/2 |
+| arcsin | −1 ≤ x ≤ 1 | $-π/2≤y≤π/2$ |
 | arccos | −1 ≤ x ≤ 1 | 0 ≤ y ≤ π |
-| arctan | every number | −π/2 < y < π/2 |
+| arctan | every number | $-π/2<y<π/2$ |
 sin, cos and tan are cut down to a part where they are **one-to-one**. Only then is there an inverse. Each graph is the mirror image in y = x.
-**Exact:** arcsin(1/2) = π/6, arccos(−1/2) = 2π/3, arctan 1 = π/4.
+**Exact:**
+$$"arcsin"(1/2)=π/6$$
+$$"arccos"(-1/2)=(2π)/3$$
+$$"arctan"(1)=π/4$$
 
 ## Solve with sec, cosec, cot
 find: solve sec x = 2, cosec x = -2
 
-Turn it over: **sec x = 2** means cos x = 1/2, so x = 60° or 300° (0° to 360°).
+Turn it over: **sec x = 2** means $cos(x)=1/2$, so x = 60° or 300° (0° to 360°).
 
 ## Go on
 [Trig identities](note:E5)
