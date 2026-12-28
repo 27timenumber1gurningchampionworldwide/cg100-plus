@@ -44,8 +44,8 @@ Every pull request and every push to `main` goes through `.github/workflows/buil
   what search finds, what a key does, crashes. About four fifths of all checks. `cgos/tests/public.txt` has how many of each suite.
 - **Only the maintainer's PC checks:** pixels against the real OS (`CG100_OS=...`, `tools/get-os-image.py`, and frames that can't be published), CASIO's OS in the
   emulator, giac, speed. GitHub lists these as skipped; skipped is not passed. They run after your pull request is merged, and may still find something.
-- **Read the check called `result`.** Its summary names each suite that got worse, the check, what it said before your change and what it says now. What was
-  red on `main` already is listed apart and doesn't count against you.
+- **Read the check called `result`**, about six minutes after your push. The first three lines of its summary say what is wrong and what to do; under them is each suite
+  that got worse, what it said before your change and what it says now. What was red on `main` already is listed apart and doesn't count against you.
 - **A check you added that needs the real screen** can't pass there: look at it, then `cgos/tests/run.sh --public --update SUITE` and commit public.txt. A new suite
   gets its line the same way. Never do that to make a red one go away.
 - **Every night** `nightly.yml` asks the simulator made up questions on 16 machines and checks them with SymPy (cgos/tests/README.md, "Every night"). Red: a new wrong answer, with the command to see it.

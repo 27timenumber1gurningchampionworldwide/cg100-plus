@@ -33,7 +33,9 @@ check('the toolchain, once', dev.get('onCreateCommand') == 'tools/get-toolchain.
 check('no secrets, no rights, no larger machine asked for', not {'secrets', 'privileged', 'capAdd', 'runArgs', 'mounts', 'hostRequirements', 'features', 'containerEnv', 'remoteEnv'} & set(dev), list(dev))
 check('extensions: C and Python', dev['customizations']['vscode']['extensions'] == ['ms-vscode.cpptools', 'ms-python.python'])
 check('the page\'s port, not public', dev['forwardPorts'] == [8100] and 'visibility' not in raw and "'--port', type=int, default=8100" in read('cgos/sim/page.py'))
-want = re.search(r'PACKAGES: (.*)', read('.github/workflows/build.yml'))[1].split()
+# (what GitHub's machines get: tools/ci-host.sh, less what only they use, and by pip what Ubuntu has as packages)
+want = [p for p in re.search(r'PACKAGES="(.*)"', read('tools/ci-host.sh'))[1].split() if p not in ('python3-pip', 'zstd')]
+want += [{'pillow': 'python3-pil', 'numpy': 'python3-numpy', 'sympy': 'python3-sympy'}[p] for p in re.findall(r'^(\w+)==', read('tools/ci-python.txt'), re.M) if p != 'mpmath']      # (python3-sympy brings that)
 check('every package GitHub\'s tests install', not set(want) - set(docker.split()), set(want) - set(docker.split()))
 
 # ---- 2. the page

@@ -11,7 +11,7 @@
 - Reference: the real OS frames, `~/dev/cg100/emu/ref/scrape` (index.json + frames/), linked as tests/ref.
 - A new app: add `src/<app>.c` defining its run function (see `src/apps.h`; the weak stub goes away by itself),
   copy disttest.py to <app>test.py, add a line to baseline.txt (`score.py --update <app>test`).
-- baseline.txt only ever goes up. A suite below its baseline = do not merge.
+- baseline.txt only ever goes up. A suite below its baseline = do not merge. A check that fails is FAIL also when the suite got new ones that pass.
 - vartest.py: the shared variable store (src/vars.c): the VARIABLE menu's filled rows against screens from the real OS
   (tests/varref/), save and reload through SIM_STORE, and damaged files. Also the apps on the store: Statistics,
   Graph&Table, Equation and Calculate's screens against real-OS frames, "stored in one app, read in another" and
@@ -58,8 +58,11 @@
   the processor's instruction counter ...). Fewer passing or more failing is "worse". A suite with 0 passing isn't started.
 - `public.py` copies the checkout to a temporary folder and gives the suites an empty home, so nothing private on your PC helps a check to pass.
   `run.sh --touched` ends with the same for the suites whose own files changed, and says if public.txt needs another number.
-- On GitHub (`.github/workflows/build.yml`): one job builds, six run the suites, `result` writes the summary. If a suite is worse, it runs on the commit
-  before as well: what was no better there is not the change's fault.
+- On GitHub (`.github/workflows/build.yml`): one job builds, 14 run the suites, shared out by how long they took on `main` last time (`public.py plan`), one builds the
+  simulator that checks its memory and runs the two suites that use it (`public.py` CHECKING), `result` writes the summary. What every suite said on each push to
+  `main` is kept in GitHub's cache: a suite that is worse is compared with that, and what was no better there is not the change's fault. Only when nothing is kept of
+  the commit before is that built and run too (minutes more).
+- A check that no theme, form or screen can pass there says so itself ("skipped N: ...", `ref_index.skip`) rather than fail once more for each new one.
 - A suite that opens a private file should go on without it: a check that fails, not a Python error, or none of its other checks count.
 
 ## Every night: wrong answers (V210NIGHTLY)

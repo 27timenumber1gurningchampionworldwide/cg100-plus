@@ -14,7 +14,8 @@
      SIM_THEME=<n|name>  a theme (theme.c), as if chosen in Display Settings;
                       SIM_FBPLAIN=1: Femboy's extras over the frame left out (tests);
                       SIM_THEMECHECK=1 SIM_THEMELOG=<file>: frames in Casio's
-                      colours, the themed frame checked (theme_check)
+                      colours, the themed frame checked (theme_check); =2: the frame
+                      as it is seen, checked
      RESTART (a key)  leave to a fresh start of the app from anywhere. */
 #define FXPRINTF_IMPL
 #include "fxprintf.h"
@@ -1366,7 +1367,10 @@ static void dump(void)
     else if(theme_cur) {
         theme_frame();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
-        if(getenv("SIM_THEMECHECK")) {
+        char const *check = getenv("SIM_THEMECHECK");
+        static uint16_t seen[DWIDTH * DHEIGHT];     /* (2: checked too, and written as it is seen: one run for both) */
+        if(check && check[0] == '2') { memcpy(seen, shown, sizeof seen); fb = seen; }
+        if(check) {
             /* FEMBOY: the extras over the frame (hearts, the cursor's heart) are not the
                screen's colours and are checked by tests/femboytest.py (they cover only
                empty page or bar): the frame is checked without them */
@@ -1377,7 +1381,7 @@ static void dump(void)
             }
             theme_check(gint_vram, shown);
             theme_blue_untag();         /* V103THEME2 */
-            for(int i = 0; i < DWIDTH * DHEIGHT; i++) gint_vram[i] = theme_untag_at(i);
+            if(fb != seen) for(int i = 0; i < DWIDTH * DHEIGHT; i++) gint_vram[i] = theme_untag_at(i);
         }
         else fb = shown;
     }
