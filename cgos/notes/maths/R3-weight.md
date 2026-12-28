@@ -18,7 +18,7 @@ $$W=m*g$$ learn
 | 9.8 | 2 s.f. |
 | 9.81 | 3 s.f. |
 @ all
-! "A 5 kg force" is wrong: its weight is 5g = 49 N.
+! "A 5 kg force" is wrong: its weight is $5g=49$ N.
 Keep g as a letter as long as you can. It often cancels.
 
 ## Go on

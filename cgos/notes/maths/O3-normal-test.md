@@ -5,7 +5,7 @@ find: test whether the mean has changed, the mean has reduced, has increased, ha
 
 # Test for a Mean
 
-If X ~ N(μ, σ²), the mean of a sample of n is **N(μ, σ²/n)**.
+If $X"~"N(μ,σ^2)$, the mean of a sample of n is $N(μ,σ^2/n)$.
 $$z=(bar(x)-μ)/(σ/sqrt(n))$$ given
 1. **H₀: μ = ...**, H₁: μ >, < or ≠. μ is the **population** mean.
 2. Work out z, or the p-value from the distribution of the sample mean.
@@ -37,17 +37,19 @@ find: mean mass of packets, sample of 25, sigma known, one tailed
 
 > Packets: σ = 12 g, mean should be 500 g. 25 packets have the mean 504.5 g. Is the mean higher? 5%.
 1. H₀: μ = 500, H₁: μ > 500
-2. z = (504.5 − 500)/(12/√25) = 4.5/2.4 = **1.875**
+2. The mean, less μ, divided by its own standard deviation:
+$$z=(504.5-500)/(12/sqrt(25))=4.5/2.4=1.875$$
 3. 1.875 > 1.645: **reject H₀**
 4. There is sufficient evidence to suggest that the mean mass is more than 500 g.
-**With a p-value:** P(mean > 504.5) = 0.0304 < 0.05. The same.
+**With a p-value:** $P(bar(X)>504.5)=0.0304$, below 0.05. The same.
 **"Has it changed?"** two tails: 1.875 < 1.96, **do not** reject.
-! Divide σ by **√n**. A single packet has σ = 12, the mean of 25 has 2.4.
+! Divide σ by $√n$. A single packet has σ = 12, the mean of 25 has 2.4.
 
 ## Critical region for the mean
 find: critical value of the sample mean, find the range of values of the sample mean
 
-500 + 1.6449 × 2.4 = 503.9: reject H₀ for a sample mean **over 503.9 g**.
+$$500+1.6449×2.4=503.9$$
+Reject H₀ for a sample mean **over 503.9 g**.
 
 ## What is assumed
 find: assumption, random sample, standard deviation unchanged

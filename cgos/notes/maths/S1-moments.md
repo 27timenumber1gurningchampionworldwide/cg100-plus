@@ -5,7 +5,8 @@ find: find the reaction at each support, the beam is on the point of tilting, fi
 
 # Moments
 
-**Moment = force × perpendicular distance** from the point, in N m. (learn)
+$$"moment"="force"×"distance"$$ learn
+The **perpendicular** distance from the point. In N m.
 **In equilibrium:**
 - moments **clockwise = anticlockwise** about any point
 - forces **up = down**, and left = right
@@ -38,9 +39,10 @@ text 284 54 "10 kg at B."
 find: beam on two supports, worked example, take moments to eliminate a force
 
 > The beam above, supports at A and C
-1. Moments about **A** (R has no moment there): S × 3 = 20g × 2 + 10g × 4
-2. 3S = 80g, **S = 261 N** (g = 9.8)
-3. Up = down: R + S = 30g, **R = 32.7 N**
+1. Moments about **A** (R has no moment there):
+$$S×3=20g×2+10g×4$$
+2. $3S=80g$, so **S = 261 N** (g = 9.8)
+3. Up = down: $R+S=30g$, so **R = 32.7 N**
 @ aqa
 With g = 9.8 write 2 s.f.: 260 N and 33 N.
 @ all
@@ -51,7 +53,9 @@ With g = 9.8 write 2 s.f.: 260 N and 33 N.
 find: on the point of tilting, about to turn, reaction is zero, how far can he walk
 
 **When it is about to tilt about C, the reaction at the other support is 0.**
-**Which mass at B tilts this beam?** About C: 20g × 1 = mg × 1, **m = 20 kg**.
+**Which mass at B tilts this beam?** About C:
+$$20g×1=m*g×1$$
+m = **20 kg**
 For a person who walks: x from the support, solve for x.
 **A string or rope** instead of a support: the same, with T.
 
@@ -68,7 +72,8 @@ The weight acts at an unknown distance x from one end. Use two facts (two reacti
 ## Force at an angle
 find: inclined force, perpendicular distance, component, resolve
 
-Moment = **F × d × sin θ**, with θ the angle between the force and the rod: the part across the rod × the distance.
+$$"moment"=F×d×sin(θ)$$
+θ is the angle between the force and the rod: the part across the rod × the distance.
 
 ## Ladder on a wall
 find: ladder rough ground smooth wall, coefficient of friction, limiting equilibrium, climb
@@ -83,7 +88,7 @@ arrow 87.3 106 54 106 red thick
 arrow 63.7 65 63.7 98 black thick
 text 82 24 "N (smooth wall)" green
 text 94 66 "R" green bold
-text 62 114 "F" red bold c
+text 98 113 "F" red bold c
 text 53 84 "W" bold c
 text 75 99 "θ" c
 text 200 24 "Up: R = W"
@@ -91,10 +96,12 @@ text 200 44 "Across: N = F"
 text 200 64 "Moments about the foot"
 ```
 > Uniform, length 2a, at θ = 60°, about to slip
-1. Up: R = W. Across: N = F
-2. Moments about the foot: N × 2a sin θ = W × a cos θ
-3. N = W/(2 tan 60°) = 0.289W
-4. F = μR, so **μ = 0.289**
+1. Up: $R=W$. Across: $N=F$
+2. Moments about the foot:
+$$N×2a*sin(θ)=W×a*cos(θ)$$
+3. Divide by $2a*sin(θ)$:
+$$N=W/(2tan(60°))=0.289W$$
+4. $F=μR$, so **μ = 0.289**
 A person on it: one more weight, at their distance from the foot.
 @ all
 ## Go on

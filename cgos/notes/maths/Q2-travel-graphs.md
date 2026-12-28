@@ -23,9 +23,9 @@ tick x 10 "10"
 tick x 13 "13"
 tick y 12 "12"
 view
-text 236 26 "speeds up: 12/4 = 3"
+text 236 26 "speeds up: 12 ÷ 4 = 3"
 text 236 44 "steady 12"
-text 236 62 "slows: −12/3 = −4"
+text 236 62 "slows: −12 ÷ 3 = −4"
 text 236 86 "Area = distance" blue bold
 ```
 
@@ -33,9 +33,10 @@ text 236 86 "Area = distance" blue bold
 find: area of a trapezium, distance from the graph
 
 > The graph above
-1. Trapezium, parallel sides 13 and 6: ½(13 + 6) × 12
-2. Distance = **114 m**
-3. Average speed 114/13 = 8.77 m s⁻¹
+1. A trapezium, parallel sides 13 and 6, height 12
+2. Its area is the distance:
+$$1/2*(13+6)×12=114$$
+3. Average speed: $114/13=8.77$ m s⁻¹
 **Unknown time T?** Write the area with T in it, = the distance, solve.
 
 ## Below the axis

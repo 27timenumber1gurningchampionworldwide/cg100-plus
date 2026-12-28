@@ -25,22 +25,26 @@ $$a=dv/dt=d^2r/dt^2$$ learn
 ## Worked example
 find: total distance, turns round, displacement, split the integral
 
-> v = 3t² − 12t + 9 (m s⁻¹), 0 ≤ t ≤ 4, at O when t = 0
-1. **At rest:** 3(t − 1)(t − 3) = 0: t = 1 and t = 3
-2. **a** = 6t − 12. At t = 1: −6 m s⁻²
-3. **Displacement:** s = t³ − 6t² + 9t + c, and c = 0
-4. s(0) = 0, s(1) = 4, s(3) = 0, s(4) = 4
+> $v=3t^2-12t+9$ (m s⁻¹), $0≤t≤4$, at O when t = 0
+1. **At rest:** $3(t-1)(t-3)=0$, so t = 1 and t = 3
+2. **Differentiate:** $a=6t-12$. At t = 1: −6 m s⁻²
+3. **Integrate:** $s=t^3-6t^2+9t+c$, and c = 0
+4. Where it is: s(0) = 0, s(1) = 4, s(3) = 0, s(4) = 4
 5. Displacement after 4 s: **4 m**
-6. **Distance:** 4 + 4 + 4 = **12 m**. It turned round at t = 1 and at t = 3.
-! ∫v dt from 0 to 4 is the displacement, not the distance, when v changes sign.
+6. **Distance:** 4 m out, 4 m back, 4 m out:
+$$4+4+4=12$$
+so **12 m**. It turned round at t = 1 and at t = 3.
+! $∫_0^4 v*dt$ is the displacement, not the distance, when v changes sign.
 
 ## With vectors
 find: moving parallel to each other, moving parallel to a vector, differentiate a vector, r in terms of i and j, integrate a vector, constant vector
 
 Do it for i and j on their own.
-**r = t³i + (2t² − 3)j:** v = 3t²i + 4tj, a = 6ti + 4j.
-At t = 1: v = 3i + 4j, speed 5 m s⁻¹.
-Integrating: the constant is a **vector**, c = pi + qj.
+> $vec(r)=t^3*vec(i)+(2t^2-3)*vec(j)$
+$$vec(v)=3t^2*vec(i)+4t*vec(j)$$
+$$vec(a)=6t*vec(i)+4vec(j)$$
+At t = 1: $vec(v)=3vec(i)+4vec(j)$, speed $sqrt(3^2+4^2)=5$ m s⁻¹.
+Integrating: the constant is a **vector**, $vec(c)=p*vec(i)+q*vec(j)$.
 **Moving parallel** to each other: their **velocities** are multiples, so the i parts and the j parts are in the same ratio.
 **Moving north-east:** the i and j parts of v are equal and positive.
 

@@ -88,7 +88,7 @@ find: explanatory variable, response variable, independent dependent, predict y,
 
 - **Explanatory** (independent) variable: x. **Response** (dependent) variable: y, the one it may change.
 - The line of y on x predicts **y from x**. Don't use it to find x from y.
-- **A curve:** with y = axⁿ or y = kbˣ, log y gives a straight line. See the note on logs.
+- **A curve:** with $y=a*x^n$ or $y=k*b^x$, log y gives a straight line. See the note on logs.
 [Straight lines from logs](note:F6)
 @ all
 ## Go on

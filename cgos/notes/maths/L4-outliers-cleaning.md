@@ -6,17 +6,18 @@ find: show that is an outlier, determine whether there are any outliers, explain
 # Outliers, Cleaning Data
 
 **Use the rule in the question.** The two usual ones:
-- Below **Q₁ − 1.5 × IQR** or above **Q₃ + 1.5 × IQR**
+- Below $Q_1-1.5×"IQR"$ or above $Q_3+1.5×"IQR"$
 - More than **2 (or 3) standard deviations** from the mean
 
 ## Show it
 find: worked example, boundaries, limits for outliers
 
 > Q₁ = 11, Q₃ = 24: is 45 an outlier?
-1. IQR = 13, 1.5 × 13 = 19.5
-2. Upper limit 24 + 19.5 = 43.5
-3. 45 > 43.5, so **yes**. (Lower limit: 11 − 19.5 = −8.5.)
-**Mean 5.4, SD 1.69, rule 2 SD:** 5.4 ± 3.37 is 2.03 to 8.77.
+1. IQR: $24-11=13$
+2. $1.5×13=19.5$
+3. Upper limit: $24+19.5=43.5$
+4. 45 > 43.5, so **yes**. (Lower limit: $11-19.5=-8.5$.)
+**Mean 5.4, SD 1.69, rule 2 SD:** $5.4±3.37$ is 2.03 to 8.77.
 + Work out the limit, **compare**, then say it.
 
 ## Leave it out?

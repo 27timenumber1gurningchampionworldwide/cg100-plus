@@ -6,9 +6,9 @@ find: estimate the number of, use the histogram, compare the two distributions, 
 # Histograms and Boxplots
 
 **Histogram: the area is the frequency.**
-$$density=frequency/(class·width)$$ learn
+$$"frequency density"="frequency"/"class width"$$ learn
 **Boxplot:** least, Q₁, median, Q₃, greatest. A cross is an outlier. The box is the middle half.
-**Cumulative frequency:** read the median at n/2, Q₁ at n/4, Q₃ at 3n/4.
+**Cumulative frequency:** read the median at $n/2$, Q₁ at $n/4$, Q₃ at $(3n)/4$.
 
 ```fig 118
 line 20 48 53 48
@@ -43,8 +43,8 @@ text 298 112 "histogram" c bold
 find: frequency from histogram, part of a class, area under the bar, estimate the number between
 
 The histogram above: density 3 for 15 ≤ x < 25.
-- **Frequency:** 3 × 10 = 30
-- **How many from 20 to 32?** 5 × 3 + 7 × 1 = **22**, an estimate: it takes the class as evenly spread.
+- **Frequency:** $3×10=30$
+- **How many from 20 to 32?** $5×3+7×1=22$, an estimate: it takes the class as evenly spread.
 ! The height is **not** the frequency. Bars of different widths need the area.
 + "Why frequency density?" Because the classes have **different widths**.
 When the vertical scale is missing: find what one square stands for from a bar you know.
@@ -70,9 +70,9 @@ text 300 76 "negative skew" c bold
 text 60 90 "tail to the right" c
 text 300 90 "tail to the left" c
 ```
-- Positive: Q₃ − Q₂ **>** Q₂ − Q₁, mean > median.
-- Negative: Q₃ − Q₂ **<** Q₂ − Q₁, mean < median.
-Boxplot above: 24 − 16 = 8 and 16 − 11 = 5, so **positive skew**.
+- Positive: $Q_3-Q_2>Q_2-Q_1$, mean > median.
+- Negative: $Q_3-Q_2<Q_2-Q_1$, mean < median.
+Boxplot above: $24-16=8$ and $16-11=5$. 8 > 5, so **positive skew**.
 
 ## Compare two sets
 find: compare the distributions, 2 marks, average and spread, in context

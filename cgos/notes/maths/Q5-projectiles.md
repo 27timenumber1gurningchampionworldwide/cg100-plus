@@ -10,8 +10,8 @@ find: find the horizontal distance, find the speed and direction when it hits th
 |---|---|
 | speed **u cos θ**, constant | starts with **u sin θ** |
 | a = 0 | a = **−g** |
-| x = u cos θ × t | y = u sin θ × t − ½gt² |
-As a vector the acceleration is **−g j**.
+| $x=u*cos(θ)*t$ | $y=u*sin(θ)*t-1/2*g*t^2$ |
+As a vector the acceleration is $-g*vec(j)$.
 
 ```fig 138
 clock Z 5
@@ -34,10 +34,15 @@ num 214 72 "height: " (20*sin(R))^2/19.6 3 " m"
 find: kicked at 20 m/s at 30 degrees, from the ground
 
 > u = 20, θ = 30°, from the ground, g = 9.8
-1. Across 20 cos 30° = 17.32, up 20 sin 30° = 10
-2. **Greatest height** (up speed 0): 0 = 10² − 19.6h, h = **5.10 m**
-3. **Time of flight** (y = 0): 10t − 4.9t² = 0, t = **2.04 s**
-4. **Range:** 17.32 × 2.04 = **35.3 m**
+1. Across: $20cos(30°)=17.32$
+2. Up: $20sin(30°)=10$
+3. **Greatest height:** up speed 0, so $v^2=u^2+2a*s$ gives
+$$0=10^2-19.6h$$
+h = **5.10 m**
+4. **Time of flight:** y = 0:
+$$10t-4.9t^2=0$$
+t = **2.04 s**
+5. **Range:** $17.32×2.04=35.3$ m
 @ aqa
 With g = 9.8 the last answers are 2 s.f.: 5.1 m, 2.0 s, 35 m.
 @ all
@@ -45,8 +50,13 @@ With g = 9.8 the last answers are 2 s.f.: 5.1 m, 2.0 s, 35 m.
 ## Speed and direction later
 find: find the speed after 1.5 seconds, angle to the horizontal, velocity at impact
 
-Across stays u cos θ. Up: v = u sin θ − gt. **Speed** = √(across² + up²), **angle:** tan α = up/across.
-After 1.5 s: up = 10 − 14.7 = −4.7, speed √(17.32² + 4.7²) = 17.9 m s⁻¹, 15.2° below the horizontal.
+Across stays $u*cos(θ)$. Up: $v=u*sin(θ)-g*t$.
+$$"speed"=sqrt("across"^2+"up"^2)$$
+$$tan(α)="up"/"across"$$
+**After 1.5 s, above:**
+1. Up: $10-9.8×1.5=-4.7$
+2. Speed: $sqrt(17.32^2+4.7^2)=17.9$ m s⁻¹
+3. $tan(α)=4.7/17.32$: 15.2° below the horizontal
 @ aqa
 To 2 s.f.: 18 m s⁻¹, 15°.
 @ all
@@ -54,24 +64,31 @@ To 2 s.f.: 18 m s⁻¹, 15°.
 ## From a height
 find: thrown from a cliff, horizontally, starts above the ground, y negative
 
-Start 30 m up: it lands at **y = −30**. Thrown horizontally: u sin θ = 0.
+Start 30 m up: it lands at $y=-30$. Thrown horizontally: $u*sin(θ)=0$.
 **"How long is it higher than 3 m?"** Solve y = 3: two times. The answer is the difference.
 
 ## The path
 find: equation of the trajectory, y = x tan theta - g x^2 / (2 u^2 cos^2), eliminate t
 
-1. t = x/(u cos θ)
-2. y = u sin θ × t − ½gt²
-3. **y = x tan θ − gx²/(2u² cos²θ)**
-Use sec²θ = 1 + tan²θ to find θ: a quadratic in tan θ, often with two angles.
+1. From x: $t=x/(u*cos(θ))$
+2. Put it into $y=u*sin(θ)*t-1/2*g*t^2$:
+$$y=x*tan(θ)-(g*x^2)/(2u^2*cos^2(θ))$$
+Use $sec^2(θ)=1+tan^2(θ)$ to find θ: a quadratic in tan θ, often with two angles.
 
 ## General formulas
 find: derive range formula, maximum range at 45 degrees, time of flight 2u sin theta / g
 
-From the ground: time = 2u sin θ/g, height = u² sin²θ/(2g), **range = u² sin 2θ/g**. The range is greatest at θ = 45°. They are not given: **derive** them.
-1. **Time:** y = 0: u sin θ × t − ½gt² = 0, so t = 2u sin θ/g
-2. **Height:** up speed 0: 0 = (u sin θ)² − 2gh
-3. **Range:** u cos θ × t = 2u² sin θ cos θ/g = u² sin 2θ/g
+From the ground. They are not given: **derive** them.
+1. **Time:** y = 0:
+$$u*sin(θ)*t-1/2*g*t^2=0$$
+$$t=(2u*sin(θ))/g$$
+2. **Height:** up speed 0:
+$$0=(u*sin(θ))^2-2g*h$$
+$$h=(u^2*sin^2(θ))/(2g)$$
+3. **Range:** across × time:
+$$u*cos(θ)*t=(2u^2*sin(θ)*cos(θ))/g$$
+$$"range"=(u^2*sin(2θ))/g$$
+Greatest at θ = 45°.
 
 ## Assumptions
 find: assumptions of the model, air resistance, particle, limitation

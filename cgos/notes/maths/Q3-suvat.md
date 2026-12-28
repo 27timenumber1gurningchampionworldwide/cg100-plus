@@ -7,11 +7,11 @@ find: stopping distance, find the time taken to reach the ground, find the great
 
 | Formula | Without |
 |---|---|
-| **v = u + at** | s |
-| **s = ut + ½at²** | v |
-| **s = vt − ½at²** | u |
-| **s = ½(u + v)t** | a |
-| **v² = u² + 2as** | t |
+| $v=u+a*t$ | s |
+| $s=u*t+1/2*a*t^2$ | v |
+| $s=v*t-1/2*a*t^2$ | u |
+| $s=1/2*(u+v)*t$ | a |
+| $v^2=u^2+2a*s$ | t |
 All five are given. s displacement, u first velocity, v last velocity, a acceleration, t time.
 1. Write s, u, v, a, t with what you know and "?" for what you want.
 2. Take the formula **without** the letter you neither know nor want.
@@ -22,10 +22,15 @@ find: thrown upwards, g = 9.8, negative displacement, hits the ground, greatest 
 
 > A ball is thrown up at 14.7 m s⁻¹ from 19.6 m above the ground. When does it land? How fast? (g = 9.8)
 1. **Up is positive:** u = 14.7, a = **−9.8**, s = **−19.6**
-2. −19.6 = 14.7t − 4.9t²
-3. t² − 3t − 4 = 0: t = 4 or −1. **t = 4 s**
-4. v = 14.7 − 9.8 × 4 = −24.5: **24.5 m s⁻¹** downwards
-**Greatest height:** v = 0: 0 = 14.7² − 19.6s, s = 11.0 m above the start.
+2. No v, so take $s=u*t+1/2*a*t^2$:
+$$-19.6=14.7t-4.9t^2$$
+3. Divide by 4.9, all to one side:
+$$t^2-3t-4=0$$
+4. $(t-4)(t+1)=0$, so t = 4 or −1. **t = 4 s**
+5. How fast: $v=14.7-9.8×4=-24.5$, so **24.5 m s⁻¹** downwards
+**Greatest height:** v = 0 there, so $v^2=u^2+2a*s$ gives
+$$0=14.7^2-19.6s$$
+s = 11.0 m above the start.
 @ aqa
 With g = 9.8 write the last answer to 2 s.f.: 25 m s⁻¹, 11 m.
 @ all
@@ -45,24 +50,37 @@ A constant acceleration would make the speed grow **for ever**. A real car reach
 ## With vectors i and j
 find: r = ut + half at squared, vector suvat, velocity vector, position vector after t seconds
 
-**v = u + at**, **r = r₀ + ut + ½at²**, each part on its own. There is no vector v² = u² + 2as.
+Each part on its own:
+$$vec(v)=vec(u)+vec(a)*t$$
+$$vec(r)=vec(r_0)+vec(u)*t+1/2*vec(a)*t^2$$
+There is no vector $v^2=u^2+2a*s$.
 @ aqa
 The booklet has the vector ones too.
 @ edexcel
 The booklet has the five **without** vectors only.
 @ all
-> u = 3i + 4j, a = 2i − j, t = 2
-- v = (3 + 4)i + (4 − 2)j = **7i + 2j**, speed √53 = 7.28 m s⁻¹
-- displacement = 6i + 8j + ½(2i − j) × 4 = **10i + 6j**
+> $vec(u)=3vec(i)+4vec(j)$ and $vec(a)=2vec(i)-vec(j)$, t = 2
+1. Velocity:
+$$vec(v)=(3+4)vec(i)+(4-2)vec(j)=7vec(i)+2vec(j)$$
+2. Speed: $sqrt(7^2+2^2)=√53=7.28$ m s⁻¹
+3. Displacement:
+$$6vec(i)+8vec(j)+1/2*(2vec(i)-vec(j))×4=10vec(i)+6vec(j)$$
 "Moving parallel to i": the j part of **v** is 0.
 
 ## Derive them
 find: prove the suvat equations, derive v = u + at from a graph, using integration
 
-- **From the graph:** the gradient is a = (v − u)/t, so v = u + at. The area is the trapezium s = ½(u + v)t.
-- **Put the first into the second:** s = ½(u + u + at)t = ut + ½at².
-- **No t:** t = (v − u)/a in s = ½(u + v)t gives 2as = v² − u².
-- **With calculus:** v = ∫ a dt = at + c, and v = u at t = 0. Then s = ∫ (u + at) dt = ut + ½at².
+**From the graph:** the gradient is a:
+$$a=(v-u)/t$$
+so $v=u+a*t$. The area is a trapezium:
+$$s=1/2*(u+v)*t$$
+**Put the first into the second:**
+$$s=1/2*(u+u+a*t)*t=u*t+1/2*a*t^2$$
+**No t:** put $t=(v-u)/a$ into $s=1/2*(u+v)*t$:
+$$2a*s=(v+u)(v-u)=v^2-u^2$$
+**With calculus:** v is u at t = 0, so c = u:
+$$v=∫a*dt=a*t+c=u+a*t$$
+$$s=∫(u+a*t)*dt=u*t+1/2*a*t^2$$
 
 ## Go on
 [Constant Acceleration](solve:Constant Acceleration)
