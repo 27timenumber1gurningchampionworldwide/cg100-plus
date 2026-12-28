@@ -95,10 +95,25 @@ if 'rules' in PARTS:
     runs = [(y, x, n) for y in range(k.shape[0]) for m in re.finditer(r'1{9,}', ''.join('01'[int(v)] for v in k[y])) for x, n in ((m.start(), m.end() - m.start()),)]
     check("rules: a fraction's bar stands in the middle of the =", len(runs) == 3 and runs[1][0] * 2 == runs[0][0] + runs[2][0] and runs[0][2] == runs[2][2], runs)
 
-    # (v210texland: the power's own index put the power below the line)
-    N = boxes(['a^(b/c)', 'a^(b_n/c)', 'a^(b_n)', 'a_(b^n)', 'a_n', 'In $a^(b/c)$ it', 'In $a^(b_n/c)$ it'])
-    check('rules: a power that has an index in it stands as high as one without', all(N[p][1] - N[q][1] in range(0, 5) and N[p][2] <= N[q][2] + 2 for p, q in (('a^(b_n/c)', 'a^(b/c)'), ('In $a^(b_n/c)$ it', 'In $a^(b/c)$ it'))) and N['a^(b_n)'][1] > N['a_n'][1] + 3, N)
-    check('rules: an index that has a power in it stays below', N['a_(b^n)'][2] >= N['a_n'][2] and N['a_(b^n)'][1] < N['a^(b_n)'][1], N)
+    # (v210texland: the power's own index put the power below the line. Its size was right all the same: so the picture)
+    def feet(f):
+        """the lowest and the highest row of its first letter, and of all of it"""
+        a = ink(page('$$%s$$' % f)[0]) > .4
+        cols = np.where(a.any(0))[0]
+        one = cols[:np.where(np.diff(cols) > 1)[0][0] + 1]
+        rows, first = np.where(a.any(1))[0], np.where(a[:, one].any(1))[0]
+        return first[-1], first[0], rows[-1], rows[0]
+    for f in ('m^(b_n/c)', 'm^(b_n)', 'm^(-b_n/(2c))', 'm^(b/c)'):
+        l, t, L, T = feet(f)
+        check('rules: %s: the power stands above' % f, L <= l + 2 and T < t - 3, (l, t, L, T))
+    # (the 0 touched the 2 of π/2 above it)
+    B2 = boxes(['In $∫_0^(π/2) a$ it', 'In $∫_0^2 a$ it', 'In $∫^(π/2) a$ it', 'X"~"N', 'X=N', 'XN', '"~"'])
+    check('rules: a fraction above an integral in a sentence does not touch what is below', B2['In $∫_0^(π/2) a$ it'][2] > B2['In $∫_0^2 a$ it'][2], B2)
+    B3 = boxes(['[a]_0^(π/2)', '[a]_0^2'], SIM_TEXTSIZE=0)
+    check('rules: nor does one at a square bracket', B3['[a]_0^(π/2)'][2] > B3['[a]_0^2'][2], B3)
+    check('rules: ~ has the room of =', B2['X"~"N'][0] - B2['XN'][0] - B2['"~"'][0] >= 8, B2)
+    l, t, L, T = feet('m_(b^n)')
+    check('rules: m_(b^n): the index stands below', L > l + 1 and T >= t - 3, (l, t, L, T))
 
 if 'sizes' in PARTS:
     S = [boxes(['x', 'a/b', 'In $x$ it'], SIM_TEXTSIZE=z) for z in (0, 1, 2)]

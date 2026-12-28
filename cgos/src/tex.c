@@ -437,6 +437,7 @@ static box_t large(item_t const *it, int s, int look)
     if(nd == ND_LIM) ly = part(s, 170);
     if(ly < l.h - part(s, 345)) ly = l.h - part(s, 345);
     if(-uy < h.d + 1) uy = -h.d - 1;
+    if(lo && hi && (ly - l.h) - (uy + h.d) < 2) ly = uy + h.d + l.h + 2;        /* (two rows between them, as in scripts()) */
     for(int i = mid; i < end; i++) { tp[i].x = (int16_t)(tp[i].x + n.w + (nd != ND_INT)); tp[i].y = (int16_t)(tp[i].y + ly); }
     move(end, n.w + over + 1, uy);
     if(lo) { grow(&n, &l, ly); if(n.w + l.w + 1 > w) w = n.w + l.w + 1; }
@@ -552,7 +553,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
                 }
                 if(p == 'd' && integral && from > a && i < b && e->it[i].kind == IT_CHAR && e->it[i].code != ' ' && class_of(e->it[i].code) == ORD && was != BIN && was != REL) before = part(s, 167);     /* ... du */
             }
-            if(it->up) {                                            /* "words": as they are, with a space round them */
+            if(it->up && !(c == '~' && !(i < b && e->it[i].up))) {      /* (X "~" N(0,1): a sign, not a word)   "words": as they are, with a space round them */
                 int k = from;
                 while(k < b && e->it[k].kind == IT_CHAR && e->it[k].up) k++;
                 int const c1 = m2_shown_code(e, from), c2 = k - from > 1 ? m2_shown_code(e, k - 1) : 0;
@@ -630,7 +631,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
                 box_t const lo = slot(it->b, t, look, true);
                 int const st2 = tn;
                 box_t const hi = slot(it->c, t, look, false);
-                int const u = n.h - S * 45 / 100, v = n.d + S / 8;
+                int const u = n.h - S * 45 / 100, v0 = n.d + S / 8, v1 = 2 - u + hi.d + lo.h, v = it->b && it->c && v1 > v0 ? v1 : v0;       /* (two rows between them) */
                 for(int k = st; k < st2; k++) { tp[k].x = (int16_t)(tp[k].x + n.w); tp[k].y = (int16_t)(tp[k].y + v); }
                 move(st2, n.w, -u);
                 if(it->b) grow(&n, &lo, v);
