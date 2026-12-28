@@ -5,6 +5,7 @@
 #include "boot.h"
 #include "owner.h"
 #include "offstyle.h"
+#include "greatsage.h"
 #include "inflate.h"
 #include <stdlib.h>
 #include <string.h>
@@ -526,9 +527,10 @@ uint16_t const *off_goes(bool first)
 #define SU_MIX  112                     /* then the screen comes through it */
 bool start_due;
 static uint16_t const *su_f;            /* the first screen */
-static int su_kind, su_ms;
+static int su_kind, su_ms, sage_ms;
 static uint16_t *su_first;
-bool start_anim_on(void) { return os_extras && set_v[SI_STARTANIM] && set_v[SI_STARTANIM] < SU_COUNT && set_v[SI_POWERMODE] != 0; }
+bool start_anim_on(void) { return os_extras && set_v[SI_STARTANIM] && set_v[SI_STARTANIM] < SU_COUNT && set_v[SI_POWERMODE] != 0
+    && (set_v[SI_STARTANIM] != SU_SAGE || sage_on()); }
 
 static bool su_prep(uint16_t *first, int step) { (void)first; (void)step; return false; }
 static bool su_begin(uint16_t const *first)
@@ -537,7 +539,7 @@ static bool su_begin(uint16_t const *first)
     if(!fxm) fxm = malloc(sizeof *fxm);
     if(!fxm) return false;
     fx_whole = true;
-    pic = su_kind == SU_CG || su_kind == SU_OWN ? cached(su_first) : cached(su_f);
+    pic = su_kind == SU_CG || su_kind == SU_OWN || su_kind == SU_SAGE ? cached(su_first) : cached(su_f);
     fx_start(su_kind == SU_CG ? FX_DISSOLVE : su_kind == SU_CRT ? FX_CRT : FX_FADE, fxm);
     lit0 = lit1 = 0;
     return true;
@@ -564,6 +566,7 @@ static int su_frame(int ms, uint16_t *out, int rows[2])
         rows[1] = H;
         return 1;
     }
+    if(su_kind == SU_SAGE) return ms < sage_ms ? sage_start(ms, out, pic, rows) : mix_at(ms - sage_ms, SU_MIX, out, rows);
     int len = fx_ms(su_kind == SU_CG ? FX_DISSOLVE : su_kind == SU_CRT ? FX_CRT : FX_FADE);
     if(ms <= len) return fx_frame(len - ms, out, rows);
     ms -= len;
@@ -577,7 +580,7 @@ off_effect_t const *start_effect(uint16_t const *f)
     su_kind = set_v[SI_STARTANIM];
     su_f = f;
     if(!fxm) fxm = malloc(sizeof *fxm);     /* V200CRASH: before the frame buffers take the free RAM (su_begin was refused it) */
-    if(su_kind == SU_OWN || su_kind == SU_CG) {
+    if(su_kind == SU_OWN || su_kind == SU_CG || su_kind == SU_SAGE) {
         if(su_kind == SU_OWN && !own_start.d && own_load(&own_start, OWN_START)) su_kind = SU_CG;
         if(!(su_first = off_first_frame())) su_kind = SU_FADE;
         else {
@@ -587,11 +590,12 @@ off_effect_t const *start_effect(uint16_t const *f)
                 boot_owner = NULL;
                 for(int i = 0; still_step(ST_CG, su_first, i); i++) {}
             }
+            else if(su_kind == SU_SAGE) sage_ms = sage_start_pic(su_first);
             else own_rewind(&own_start);
             uncache(su_first);
         }
     }
-    su_ms = su_kind == SU_OWN ? own_start.frames * own_start.per + SU_MIX : su_kind == SU_CG ? fx_ms(FX_DISSOLVE) + SU_HOLD + SU_MIX
+    su_ms = su_kind == SU_OWN ? own_start.frames * own_start.per + SU_MIX : su_kind == SU_SAGE ? sage_ms + SU_MIX : su_kind == SU_CG ? fx_ms(FX_DISSOLVE) + SU_HOLD + SU_MIX
           : fx_ms(su_kind == SU_CRT ? FX_CRT : FX_FADE);
     su.ms = su_ms;
     return &su;
