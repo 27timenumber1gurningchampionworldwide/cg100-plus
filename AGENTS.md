@@ -27,6 +27,8 @@ Keep the root clean: a report goes to `docs/reports/REPORT-NAME.md`, its picture
     ./build.sh cgos                 # -> cgos/CGOS.g3a
     cgos/sim/build.sh               # PC simulator -> cgos/sim/build/sim (plain gcc)
 
+In a GitHub Codespace (`.devcontainer/`) the packages and the toolchain are there already. `cgos/sim/page.py` shows the simulator on a page, there or on any PC.
+
 Host packages: curl, xz, git, cmake, make, gcc, python3 with Pillow, libpng; for the suites also python3's numpy and sympy.
 
 Without the OS image the simulator and most checks still run, with a stand-in for it made from this repository:

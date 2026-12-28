@@ -34,7 +34,7 @@ edxfix3test 74 0 6
 edxfix5test 175 0 17
 edxhunttest 166 0 9
 edxmechtest 132 0 15
-edxsearchtest 1368 8 71 image
+edxsearchtest 1368 8 69 image
 edxstatstest 90 0 7
 eqtest 0 0 0 image
 evaltest 20068 9 1 image
@@ -54,6 +54,7 @@ giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
 greatsagetest 70 0 6
+greatsagetest 65 0 3
 groupstest 103 0 15
 gt4test 35 74 6 image
 gt5test 9 19 2 image
@@ -283,9 +284,11 @@ v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
 v210checkemutest 0 0 0 image
 v210checktest 110 0 3
+v210codespacetest 42 0 2
 v210detest 137 0 25
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
+v210findgcsetest 1283 0 97
 v210findtest 835 0 17
 v210formstest 7436 0 163
 v210glideemutest 0 0 0 image
