@@ -21,27 +21,39 @@ Not in the booklet: the question gives the formula. MEI asks for arc length only
 ## Why
 find: derive the arc length
 
-A small piece of curve is the hypotenuse of δx and δy: (δs)² = (δx)² + (δy)². It sweeps out a band of length 2πy and width δs.
+A small piece of curve is the hypotenuse of δx and δy:
+$$(δs)^2=(δx)^2+(δy)^2$$
+It sweeps out a band of length 2πy and width δs.
 
 ## Method
 1. Differentiate.
-2. Work out 1 + (dy/dx)² (or $dot(x)^2+dot(y)^2$) and make it a **perfect square**. It nearly always is one.
+2. Work out $1+(dy/dx)^2$ (or $dot(x)^2+dot(y)^2$) and make it a **perfect square**. It nearly always is one.
 3. Take the root, integrate.
 + Show the perfect square: that line carries marks.
-- √(1 + f²) is not 1 + f.
+- $√(1+f^2)$ is not 1 + f.
 
 ## Worked example: Cartesian
 find: arc length of y = cosh x catenary
 
 y = cosh x from 0 to ln 2
-1. 1 + sinh²x = cosh²x
-2. s = ∫cosh x dx = sinh(ln 2) = ½(2 − ½) = **¾**
-3. S = 2π∫cosh²x dx = π[x + ½ sinh 2x] = **π(ln 2 + 15/16)**
+1. $dy/dx=sinh(x)$ and $1+sinh^2(x)=cosh^2(x)$
+2. Arc length:
+$$s=∫_0^(ln(2)) cosh(x)*dx=sinh(ln(2))$$
+**$$=1/2*(2-1/2)=3/4$$**
+3. Surface:
+$$S=2π∫_0^(ln(2)) cosh^2(x)*dx$$
+$$=π[x+1/2*sinh(2x)]_0^(ln(2))$$
+**$$=π(ln(2)+15/16)$$**
 
 ## Worked example: parametric
-x = 3t², y = 3t − t³, t from 0 to 1
-1. $dot(x)^2+dot(y)^2$ = 36t² + 9(1 − t²)² = 9(1 + t²)²
-2. s = ∫3(1 + t²) dt = [3t + t³] = **4**
+$x=3t^2$ and $y=3t-t^3$, t from 0 to 1
+1. $dot(x)=6t$ and $dot(y)=3-3t^2$
+2. Square and add:
+$$dot(x)^2+dot(y)^2=36t^2+9(1-t^2)^2$$
+$$=9(1+t^2)^2$$
+3. Take the root, integrate:
+$$s=∫_0^1 3(1+t^2)*dt$$
+**$$=[3t+t^3]_0^1=4$$**
 @ edexcel mei
 ## Polar curves
 find: arc length in polar coordinates
@@ -51,7 +63,11 @@ $$s=∫sqrt(r^2+(dr/dθ)^2)*dθ$$ given
 @ mei
 $$s=∫sqrt(r^2+(dr/dθ)^2)*dθ$$
 @ edexcel mei
-r = 1 + cos θ all the way round: r² + r′² = 2 + 2 cos θ = 4 cos²(θ/2), so s = 2∫2 cos(θ/2) dθ from 0 to π = **8**
+r = 1 + cos θ all the way round:
+1. $r^2+(dr/dθ)^2=2+2cosθ=4cos^2(θ/2)$
+2. Twice the upper half:
+$$s=2∫_0^π 2cos(θ/2)*dθ$$
+**$$=[8sin(θ/2)]_0^π=8$$**
 @ all
 
 ## Go on

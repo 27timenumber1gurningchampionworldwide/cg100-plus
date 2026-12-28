@@ -66,7 +66,7 @@ find: resource levelling heuristic
 find: edexcel D1 4.6, schedule the activities, minimum number of workers to complete the project in the shortest time
 
 Now one worker for each activity, and the project in its shortest time.
-1. **At least:** (sum of the durations) ÷ (shortest time), rounded up. Here 23 ÷ 14 = 1.6: **2**.
+1. **At least:** (sum of the durations) ÷ (shortest time), rounded up. Here $23/14=1.6$: **2**.
 2. A free worker takes an activity that **can start**. If there are several: the one with the smallest **latest finish**.
 3. Who begins an activity finishes it, without a break.
 | Worker | Activities |
@@ -81,7 +81,7 @@ Two workers do it in 14 weeks, and one can't: **2** is the least.
 ## Too few workers
 find: restricted resources, minimum number of workers
 
-- **At least:** (sum of duration × workers) ÷ time, rounded **up**. Here 2 + 12 + 9 + 3 + 4 + 10 = 40, 40 ÷ 14 = 2.9: **3 or more**.
+- **At least:** (sum of duration × workers) ÷ time, rounded **up**. Here $2+12+9+3+4+10=40$, and $40/14=2.9$: **3 or more**.
 - That is only a lower bound: it may not be enough.
 - With **3** workers the example takes **17** weeks: C needs all three, so C 9–12, then E and F from 12, F ends at 17.
 + Give each activity its new start and end, and say what they wait for.
@@ -90,7 +90,7 @@ find: restricted resources, minimum number of workers
 find: activity is delayed, new minimum completion time
 
 Delay ≤ float: the project isn't late. Delay > float: late by **delay − float**.
-E takes 3 weeks more: 3 − 1 = 2 weeks late: 16.
+E takes 3 weeks more: 3 − 1 = 2 weeks late, so 16 weeks.
 A shorter **critical** activity helps only until another path is the longest: work the times out again.
 
 ## Limits of the model

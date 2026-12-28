@@ -20,7 +20,9 @@ line 3.14159 0 3.14159 0.6366 red dash
 tick x 3.14159 "π"
 tick y 0.6366 "2/π"
 ```
-sin x from 0 to π: (1/π)[−cos x] = (1/π)(1 + 1) = **2/π**
+sin x from 0 to π:
+$$1/π*∫_0^π sin(x)*dx=1/π*[-cos(x)]_0^π$$
+**$$=1/π*(1+1)=2/π$$**
 
 ## Quick ones
 find: mean value of f(x)+k, 3f(x), mean of 2 - f(x)

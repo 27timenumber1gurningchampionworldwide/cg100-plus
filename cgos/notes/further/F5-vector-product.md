@@ -7,18 +7,18 @@ find: find a vector perpendicular to both, find the exact area of triangle ABC
 
 # Vector Product
 
-**a × b** is at right angles to both a and b. Its length is |a||b| sin θ.
-$$[[a_1],[a_2],[a_3]]×[[b_1],[b_2],[b_3]]=[[a_2*b_3-a_3*b_2],[a_3*b_1-a_1*b_3],[a_1*b_2-a_2*b_1]]$$
-Given.
+**a × b** is at right angles to both a and b. Its length is $|vec(a)||vec(b)|*sinθ$.
+$$col(a_1,a_2,a_3)×col(b_1,b_2,b_3)=col(a_2*b_3-a_3*b_2,a_3*b_1-a_1*b_3,a_1*b_2-a_2*b_1)$$ given
 
 ## Work it out
 find: how to calculate a cross product by hand
 
-(2, 1, 0) × (1, 1, 2):
-1. Top: 1 × 2 − 0 × 1 = 2
-2. Middle: 0 × 1 − 2 × 2 = −4
-3. Bottom: 2 × 1 − 1 × 1 = 1
-4. **(2, −4, 1)**
+$$col(2,1,0)×col(1,1,2)$$
+1. Top: $1×2-0×1=2$
+2. Middle: $0×1-2×2=-4$
+3. Bottom: $2×1-1×1=1$
+4. Answer:
+**$$col(2,-4,1)$$**
 + Check: its scalar product with each of the two is 0.
 ! The sign of the middle one.
 
@@ -35,24 +35,27 @@ find: a x b = -b x a, a x a = 0, parallel vectors
 
 **Direction:** right hand, fingers curl from a to b, the thumb is a × b.
 
-$$abs(a×b)^2+(a·b)^2=abs(a)^2*abs(b)^2$$ learn
-As sin² + cos² = 1. With |a × b| = 6, a·b = 8, |a| = 5: 36 + 64 = 25|b|², |b| = 2.
+$$|vec(a)×vec(b)|^2+(vec(a)·vec(b))^2=|vec(a)|^2*|vec(b)|^2$$ learn
+As sin² + cos² = 1. With $|vec(a)×vec(b)|=6$, $vec(a)·vec(b)=8$ and $|vec(a)|=5$:
+$$36+64=25|vec(b)|^2$$
+so $|vec(b)|=2$.
 
 ## Areas
 find: area of a triangle using the vector product
 
 | Shape | Area |
 |---|---|
-| parallelogram on a, b | \|a × b\| |
-| triangle ABC | ½\|AB × AC\| |
+| parallelogram on a, b | $\|vec(a)×vec(b)\|$ |
+| triangle ABC | $1/2*\|vec(AB)×vec(AC)\|$ |
 
-The triangle with AB = (2, 1, 0), AC = (1, 1, 2): ½√(4 + 16 + 1) = **½√21**
+The triangle with $vec(AB)=col(2,1,0)$ and $vec(AC)=col(1,1,2)$ has the area
+**$$1/2*√(4+16+1)=1/2*√21$$**
 @ aqa edexcel ocr
 
 ## A line
 find: (r-a) x b = 0
 
-(r − a) × b = 0 is the line through a with direction b: r − a is parallel to b. If you meet r × b = c, find one point r that fits; b is the direction.
+$(vec(r)-vec(a))×vec(b)=0$ is the line through a with direction b: r − a is parallel to b. If you meet $vec(r)×vec(b)=vec(c)$, find one point r that fits; b is the direction.
 @ edexcel ocr
 
 ## Triple product
@@ -61,8 +64,8 @@ find: scalar triple product a.(b x c), volume of a tetrahedron parallelepiped, 5
 a·(b × c) is the determinant with a, b, c as its rows.
 | Solid | Volume |
 |---|---|
-| parallelepiped | \|a·(b × c)\| |
-| tetrahedron | ⅙\|a·(b × c)\| |
+| parallelepiped | $\|vec(a)·(vec(b)×vec(c))\|$ |
+| tetrahedron | $1/6*\|vec(a)·(vec(b)×vec(c))\|$ |
 
 It is 0 when a, b, c lie in one plane.
 @ all

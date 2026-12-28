@@ -9,27 +9,30 @@ find: show that the operation is commutative, determine whether is associative, 
 A **binary operation** ∗ on a set S takes two elements of S and gives one answer. If all answers are in S, S is **closed** under ∗.
 | Property | Show |
 |---|---|
-| **commutative** | a ∗ b = b ∗ a for **all** a, b |
-| **associative** | (a ∗ b) ∗ c = a ∗ (b ∗ c) for **all** a, b, c |
-| **identity e** | a ∗ e = a **and** e ∗ a = a, for all a |
-| **inverse of a** | a ∗ b = e **and** b ∗ a = e |
+| **commutative** | $a∗b=b∗a$ |
+| **associative** | $(a∗b)∗c=a∗(b∗c)$ |
+| **identity e** | $a∗e=a*" and "*e∗a=a$ |
+| **inverse of a** | $a∗b=e*" and "*b∗a=e$ |
+All of them for **every** element of S.
 
 ## Prove or disprove
 find: fully justify, counter-example
 
 - **True:** letters, both sides worked out until they are the same.
-- **False:** **one** example with numbers. (5 − 3) − 1 = 1, 5 − (3 − 1) = 3: subtraction isn't associative.
+- **False:** **one** example with numbers. $(5-3)-1=1$ but $5-(3-1)=3$: subtraction isn't associative.
 ! Showing it for a few numbers: no proof.
 Known: matrix multiplication and doing one function after another are associative, but usually not commutative. + and × are both.
 
 ## Worked example
 find: x*y = x + y + xy
 
-x ∗ y = x + y + xy on the real numbers except −1.
-**Commutative:** y ∗ x = y + x + yx = x ∗ y, as + and × are.
-**Associative:** (x ∗ y) ∗ z = x + y + z + xy + xz + yz + xyz, and x ∗ (y ∗ z) gives the same.
-**Identity:** x ∗ e = x: e + xe = 0, e(1 + x) = 0 for all x: **e = 0**
-**Inverse:** x + y + xy = 0: y = **−x/(1 + x)**
+$x∗y=x+y+xy$ on the real numbers except −1.
+1. **Commutative:** $y∗x=y+x+yx=x∗y$, as + and × are.
+2. **Associative:** $x∗(y∗z)$ gives the same as
+$$(x∗y)∗z=x+y+z+xy+xz+yz+xyz$$
+3. **Identity:** x ∗ e = x gives $e+xe=0$, so $e(1+x)=0$ for all x: **e = 0**
+4. **Inverse:** $x+y+xy=0$ gives
+**$$y=-x/(1+x)$$**
 + Elements can be pairs or matrices: the same steps. For an inverse write (a, b) ∗ (x, y) = e and solve for x and y.
 + Not commutative? Then check e and the inverse on **both** sides.
 
@@ -47,7 +50,7 @@ Row first, then column: a ∗ b is in row a, column b.
 
 - **Closed:** only elements of the set in it.
 - **Identity:** its row and column repeat the headings.
-- **Inverse:** find e in a's row: 2 × 3 = 1, so 2⁻¹ = 3.
+- **Inverse:** find e in a's row: 2 × 3 = 1, so $2^(-1)=3$.
 - **Commutative:** symmetric about the diagonal.
 - Associative can't be seen in a table.
 
@@ -70,7 +73,7 @@ find: mei XS1 XS2, set notation set difference complement empty set subset ratio
 | ∅ | the empty set, a subset of every set |
 | n(A) | how many elements A has |
 
-Rational + irrational is always **irrational**. Irrational + irrational can be either: √2 + (1 − √2) = 1.
+Rational + irrational is always **irrational**. Irrational + irrational can be either: $√2+(1-√2)=1$.
 @ all
 
 ## Go on

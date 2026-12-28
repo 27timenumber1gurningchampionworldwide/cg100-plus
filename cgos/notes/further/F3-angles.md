@@ -5,8 +5,9 @@ find: aqa F4, edexcel 6.4, ocr 4.04d, mei Pv6 Pv10 Pv15, perpendicular vectors f
 
 # Scalar Product, Angles
 
-$$a·b=abs(a)*abs(b)*cosθ$$ learn
-a·b = a₁b₁ + a₂b₂ + a₃b₃. **a·b = 0** means perpendicular (a, b not 0).
+$$vec(a)·vec(b)=|vec(a)||vec(b)|*cosθ$$ learn
+$$vec(a)·vec(b)=a_1*b_1+a_2*b_2+a_3*b_3$$
+**a·b = 0** means perpendicular (a, b not 0).
 
 ## Which angle?
 | Between | Use |
@@ -34,20 +35,21 @@ text 236 66 "|b·n| ÷ (|b||n|)" bold
 ```
 
 ## Worked example
-b = (1, 2, 2), n = (2, 3, 6)
-1. b·n = 2 + 6 + 12 = 20
-2. |b| = 3, |n| = 7
-3. 20/21: as two **lines**: θ = cos⁻¹(20/21) = 17.8°
-4. As a line and a **plane** with normal n: θ = sin⁻¹(20/21) = 72.2°
+$$vec(b)=col(1,2,2)*",  "*vec(n)=col(2,3,6)$$
+1. $vec(b)·vec(n)=2+6+12=20$
+2. $|vec(b)|=√(1+4+4)=3$ and $|vec(n)|=√(4+9+36)=7$
+3. $20/(3×7)=20/21$
+4. As two **lines**: $θ=cos^(-1)(20/21)$ = **17.8°**
+5. As a line and a **plane** with normal n: $θ=sin^(-1)(20/21)$ = **72.2°**
 ! Giving 17.8° for the line and the plane. That is the angle with the normal.
 
 ## Perpendicular, parallel
 find: find the value of p such that the vectors are perpendicular
 
-(2, p, 1)·(3, −1, 4) = 0: 6 − p + 4 = 0, p = 10.
+$col(2,p,1)·col(3,-1,4)=0$ gives $6-p+4=0$, so p = 10.
 **Parallel:** one is a multiple of the other.
 @ aqa
-The **resolved part** of a in the direction of b is a·b/|b| (given).
+The **resolved part** of a in the direction of b is $(vec(a)·vec(b))/(|vec(b)|)$ (given).
 @ all
 
 ## Go on

@@ -40,14 +40,17 @@ text 180 76 "Test −4, −2, 0, 3 in the factorised form" c grey
 ## Or multiply by a square
 find: multiply by (cx+d)^2
 
-(x + 1)² is never negative, so 6(x + 1) < x(x + 1)². Bring over and take out (x + 1): (x + 1)(x + 3)(x − 2) > 0. The same critical values.
+1. $(x+1)^2$ is never negative, so $6(x+1)<x(x+1)^2$
+2. Bring over and take out (x + 1):
+$$(x+1)(x+3)(x-2)>0$$
+3. The same critical values.
 ! Cancelling (x + 1). It is a factor to keep.
 
 ## Cubics and quartics
 find: solve cubic inequality, polynomial inequality
 
-x³ > 4x
-1. x(x − 2)(x + 2) > 0
+$$x^3>4x$$
+1. $x(x-2)(x+2)>0$
 2. Critical values −2, 0, 2. Sketch the cubic, or test.
 3. **−2 < x < 0 or x > 2**
 + A squared factor touches the axis: the sign does **not** change there.

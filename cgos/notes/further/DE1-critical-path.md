@@ -88,7 +88,10 @@ arrow 220 106 278 106
 ```
 Each box: earliest start, duration, latest finish.
 Shortest time: 6 + 3 + 5 = **14 weeks**
-Floats: A 6 − 0 − 2 = **4**, C 10 − 2 − 3 = **5**, E 14 − 9 − 4 = **1**
+Floats:
+- A: $6-0-2=4$
+- C: $10-2-3=5$
+- E: $14-9-4=1$
 @ edexcel ocr mei
 
 ## Worked example
@@ -135,7 +138,10 @@ text 344 82 "14 | 14" c
 cap Early | late time at each event. Broken: **dummies**, 0 weeks. Red: critical
 ```
 Shortest time: 6 + 3 + 5 = **14 weeks**, critical **B D F**
-Float = late time at its end − early time at its start − duration: A 6 − 0 − 2 = **4**, C 10 − 2 − 3 = **5**, E 14 − 9 − 4 = **1**
+Float = late time at its end − early time at its start − duration:
+- A: $6-0-2=4$
+- C: $10-2-3=5$
+- E: $14-9-4=1$
 
 ## Why dummies?
 find: explain the purpose of the dummy activity

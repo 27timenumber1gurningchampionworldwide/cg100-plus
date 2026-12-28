@@ -8,7 +8,7 @@ find: find the number of edges in K_n, draw the complement of the graph, write d
 
 | Graph | What | Edges |
 |---|---|---|
-| **Kₙ** complete | every two joined | ½n(n − 1) |
+| **Kₙ** complete | every two joined | $1/2*n(n-1)$ |
 | **Kₘ,ₙ** complete bipartite | two sets; every one joined to all of the **other** set | mn |
 | tree | connected, no cycles | n − 1 |
 ```fig 100
@@ -66,7 +66,7 @@ Row i, column j: how many edges join i and j. A loop counts **2** in an undirect
 find: complement of a graph
 
 The same vertices; joined exactly when they are **not** joined in G.
-> edges of G + edges of the complement = ½n(n − 1)
+> edges of G + edges of the complement = $1/2*n(n-1)$
 A vertex with degree d has degree n − 1 − d in the complement.
 @ all
 

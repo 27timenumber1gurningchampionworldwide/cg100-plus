@@ -6,11 +6,12 @@ find: find the shortest distance between the lines, find the reflection of the p
 # Distances in 3D
 
 The shortest distance is always at **right angles**.
-| From | To | Distance |
-|---|---|---|
-| P | plane r·n = d | \|p·n − d\| ÷ \|n\| |
-| P | line a + λb | \|AP × b\| ÷ \|b\| |
-| line a + λb | skew line c + μd | \|(c − a)·(b × d)\| ÷ \|b × d\| |
+1. From P to the plane $vec(r)·vec(n)=d$:
+$$(|vec(p)·vec(n)-d|)/(|vec(n)|)$$
+2. From P to the line $vec(a)+λ*vec(b)$:
+$$(|vec(AP)×vec(b)|)/(|vec(b)|)$$
+3. From $vec(a)+λ*vec(b)$ to a skew line $vec(c)+μ*vec(d)$:
+$$(|(vec(c)-vec(a))·(vec(b)×vec(d))|)/(|vec(b)×vec(d)|)$$
 
 @ aqa
 None is given: learn them, or work from a diagram as below.
@@ -22,13 +23,14 @@ The skew-line and the point-to-plane distances are given; point to line only in 
 
 ## Point to plane
 P(1, 2, 3) and 2x − 2y + z = 4
-|2 − 4 + 3 − 4| ÷ √(4 + 4 + 1) = 3/3 = **1**
+$$(|2-4+3-4|)/√(4+4+1)=3/3$$
+Distance **1**.
 **Foot and reflection:**
 find: reflect a point in a plane, foot of the perpendicular
 
-1. Line through P along n: (1, 2, 3) + λ(2, −2, 1)
-2. Into the plane: −3 + 9λ = 0, λ = ⅓: the **foot** (5/3, 4/3, 10/3)
-3. Go on as far again, λ = ⅔: the **reflection** (7/3, 2/3, 11/3)
+1. Line through P along n: $col(1,2,3)+λ*col(2,-2,1)$
+2. Into the plane: $-3+9λ=0$, so $λ=1/3$: the **foot** $(5/3,4/3,10/3)$
+3. Go on as far again, $λ=2/3$: the **reflection** $(7/3,2/3,11/3)$
 
 ## Point to line
 find: foot of the perpendicular from a point to a line
@@ -46,20 +48,25 @@ text 210 68 "F"
 text 214 30 "FP·b = 0" red
 text 296 58 "b" blue bold
 ```
-P(4, −1, 4), line (1, 0, 2) + λ(2, 1, 2)
-1. F = (1 + 2λ, λ, 2 + 2λ), FP = (3 − 2λ, −1 − λ, 2 − 2λ)
-2. FP·b = 0: 6 − 4λ − 1 − λ + 4 − 4λ = 0, λ = 1
-3. F = (3, 1, 4), FP = (1, −2, 0), distance **√5**
+P is (4, −1, 4), the line is
+$$vec(r)=col(1,0,2)+λ*col(2,1,2)$$
+1. F is (1 + 2λ, λ, 2 + 2λ), so
+$$vec(FP)=col(3-2λ,-1-λ,2-2λ)$$
+2. $vec(FP)·vec(b)=0$ gives
+$$2(3-2λ)+(-1-λ)+2(2-2λ)=0$$
+$$9-9λ=0$$
+3. λ = 1: F is (3, 1, 4) and $vec(FP)=col(1,-2,0)$
+4. Distance $√(1+4+0)$ = **$√5$**
 + The way with F also gives the foot and the reflection of P.
 
 ## Skew lines
 find: shortest distance between two skew lines
 
-(1, 0, 2) + λ(1, 1, 0) and (2, 3, 5) + μ(0, 1, 1)
-1. b × d = (1, −1, 1), length √3
-2. c − a = (1, 3, 3)
-3. (1, 3, 3)·(1, −1, 1) = 1
-4. Distance **1/√3**
+$$col(1,0,2)+λ*col(1,1,0)*" and "*col(2,3,5)+μ*col(0,1,1)$$
+1. $vec(b)×vec(d)=col(1,-1,1)$, length $√3$
+2. $vec(c)-vec(a)=col(1,3,3)$
+3. $col(1,3,3)·col(1,-1,1)=1-3+3=1$
+4. Distance **$1/√3$**
 + The answer 0 means that they meet.
 
 ## Parallel lines

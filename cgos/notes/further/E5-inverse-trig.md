@@ -5,58 +5,77 @@ find: aqa E6, edexcel 5.6, ocr 4.08h, mei Pc6, use the substitution x = a sin th
 
 # Inverse Trig Calculus
 
-| y | dy/dx |
+| y | $dy/dx$ |
 |---|---|
-| arcsin x | 1/√(1 − x²) |
-| arccos x | −1/√(1 − x²) |
-| arctan x | 1/(1 + x²) |
+| arcsin x | $1/√(1-x^2)$ |
+| arccos x | $-1/√(1-x^2)$ |
+| arctan x | $1/(1+x^2)$ |
 
-| f(x) | ∫f(x) dx |
+| $f(x)$ | $∫f(x)*dx$ |
 |---|---|
-| 1/√(a² − x²) | arcsin(x/a) |
-| 1/(a² + x²) | (1/a) arctan(x/a) |
+| $1/√(a^2-x^2)$ | $"arcsin"(x/a)$ |
+| $1/(a^2+x^2)$ | $1/a*"arctan"(x/a)$ |
 
 All five are **given**.
 
 ## Prove a derivative
 find: derive the derivative of arcsin x, arctan x
 
-1. y = arcsin x, so sin y = x
-2. cos y × dy/dx = 1
-3. dy/dx = 1/cos y, and cos²y = 1 − sin²y = 1 − x²
-4. −π/2 ≤ y ≤ π/2, so cos y ≥ 0: take **+√(1 − x²)**
+1. y = arcsin x, so $sin(y)=x$
+2. Differentiate: $cos(y)*dy/dx=1$, so $dy/dx=1/cos(y)$
+3. $cos^2(y)=1-sin^2(y)=1-x^2$
+4. $-π/2≤y≤π/2$, so cos y ≥ 0. Take the **positive root**:
+**$$dy/dx=1/√(1-x^2)$$**
 + Step 4 is the mark people lose: say why it is the positive root.
-For arctan: tan y = x, sec²y dy/dx = 1, and sec²y = 1 + x².
+For arctan: $tan(y)=x$, then $sec^2(y)*dy/dx=1$, and $sec^2(y)=1+x^2$
 
 ## Chain rule
 find: differentiate arcsin 3x, arctan(x^2)
 
-arctan(x²): 1/(1 + x⁴) × 2x. arcsin 3x: 3/√(1 − 9x²).
+$$d/dx*("arctan"(x^2))=1/(1+x^4)×2x$$
+$$d/dx*("arcsin"(3x))=3/√(1-9x^2)$$
 
 ## Integrals
 find: integrate by completing the square, number in front of x^2
 
-**Number before x²:** 1/(4x² + 9) = ¼ × 1/(x² + 9/4), so ¼ × (2/3) arctan(2x/3) = **⅙ arctan(2x/3)** + c
-**Complete the square:** 5 − 4x − x² = 9 − (x + 2)², so
-∫1/√(5 − 4x − x²) dx = **arcsin((x + 2)/3)** + c
-**Split the top:** (2x + 5)/(x² + 9) gives ln(x² + 9) + (5/3) arctan(x/3) + c
-! Dividing by a for arcsin. Only arctan has 1/a.
+**Number before x²:** take it out first.
+$$∫1/(4x^2+9)*dx=1/4*∫1/(x^2+9/4)*dx$$
+$$=1/4×2/3*"arctan"(2x/3)+c$$
+**$$=1/6*"arctan"(2x/3)+c$$**
+**Complete the square:** $5-4x-x^2=9-(x+2)^2$, so
+$$∫1/√(5-4x-x^2)*dx="arcsin"((x+2)/3)+c$$
+**Split the top:**
+$$∫(2x+5)/(x^2+9)*dx=ln(x^2+9)+5/3*"arctan"(x/3)+c$$
+! Dividing by a for arcsin. Only arctan has $1/a$.
 
 **By parts,** with 1 as the other factor:
-∫arctan x dx = x arctan x − ½ ln(1 + x²) + c
-∫arcsin x dx = x arcsin x + √(1 − x²) + c
-"Hence" after a derivative: d/dx(x² arctan x) = 2x arctan x + x²/(1 + x²), so ∫2x arctan x dx = x² arctan x − ∫x²/(1 + x²) dx = **x² arctan x − x + arctan x** + c
+$$∫"arctan"(x)*dx=x*"arctan"(x)-1/2*ln(1+x^2)+c$$
+$$∫"arcsin"(x)*dx=x*"arcsin"(x)+√(1-x^2)+c$$
+
+**"Hence" after a derivative:** find $∫2x*"arctan"(x)*dx$
+1. The derivative, by the product rule:
+$$d/dx*(x^2*"arctan"(x))=2x*"arctan"(x)+x^2/(1+x^2)$$
+2. Integrate it all, turn it round:
+$$∫2x*"arctan"(x)*dx=x^2*"arctan"(x)-∫x^2/(1+x^2)*dx$$
+3. $x^2/(1+x^2)=1-1/(1+x^2)$, so
+**$$=x^2*"arctan"(x)-x+"arctan"(x)+c$$**
 
 ## Substitutions
 find: which substitution, x = a sin theta, x = a tan theta
 
 | You see | Put | Because |
 |---|---|---|
-| √(a² − x²) | x = a sin θ | 1 − sin²θ = cos²θ |
-| a² + x² | x = a tan θ | 1 + tan²θ = sec²θ |
+| $√(a^2-x^2)$ | $x=a*sin(θ)$ | $1-sin^2(θ)=cos^2(θ)$ |
+| $a^2+x^2$ | $x=a*tan(θ)$ | $1+tan^2(θ)=sec^2(θ)$ |
 
-∫√(4 − x²) dx from 0 to 2: x = 2 sin θ, dx = 2 cos θ dθ, limits 0 to π/2.
-= ∫4 cos²θ dθ = ∫2(1 + cos 2θ) dθ = **π** (a quarter of a circle of radius 2)
+$$∫_0^2 √(4-x^2)*dx$$
+1. $x=2sin(θ)$, $dx=2cos(θ)*dθ$, limits 0 to $π/2$
+2. Put them all in:
+$$=∫_0^(π/2) 4cos^2(θ)*dθ$$
+3. Double angle:
+$$=∫_0^(π/2) 2(1+cos(2θ))*dθ$$
+**$$=[2θ+sin(2θ)]_0^(π/2)=π$$**
+That is a quarter of a circle of radius 2.
 
 ## Go on
 [Integrals](solve:Further: Integral, Mean, Volume)

@@ -37,28 +37,32 @@ text 220 90 "r = n − 1" grey
 text 220 110 "r = n" grey
 text 20 138 "Left over: two at the start, two at the end."
 ```
+1. What is left:
 $$1/2*(1+1/2-1/(n+1)-1/(n+2))$$
-$$=3/4-(2n+3)/(2(n+1)(n+2))$$
+2. Over one denominator:
+**$$=3/4-(2n+3)/(2(n+1)(n+2))$$**
 + Show at least the first two or three rows and the last two: the marks are for seeing what cancels.
 + A gap of 2 between the terms leaves **two** at each end; a gap of 1 leaves one.
 
 ## To infinity
 find: sum to infinity, limit as n tends to infinity
 
-As n → ∞ the end terms → 0, so the sum is ¾.
-+ Say it: "as n → ∞, 1/(n + 1) → 0 and 1/(n + 2) → 0".
+As n → ∞ the end terms → 0, so the sum is $3/4$.
++ Say it: "as n → ∞, $1/(n+1)→0$ and $1/(n+2)→0$".
 
 ## Three terms in a row
 find: three partial fractions, 1/(r(r+1)(r+2))
 
-A split such as A/r + B/(r + 1) + C/(r + 2) cancels **down the diagonals**. Write four rows at the start and three at the end.
+A split such as $A/r+B/(r+1)+C/(r+2)$ cancels **down the diagonals**. Write four rows at the start and three at the end.
 
 ## Other kinds
-| Given | Then |
+| Term | Is |
 |---|---|
-| ln((r + 1)/r) | ln(r + 1) − ln r. Sum: ln(n + 1) |
-| (2r + 1)³ − (2r − 1)³ = 24r² + 2 | both sides summed prove Σr² |
-| r × r! | (r + 1)! − r!. Sum: (n + 1)! − 1 |
+| $ln((r+1)/r)$ | $ln(r+1)-ln(r)$ |
+| $24r^2+2$ | $(2r+1)^3-(2r-1)^3$ |
+| $r×r!$ | $(r+1)!-r!$ |
+
+Their sums from 1 to n: $ln(n+1)$ for the first, $(n+1)!-1$ for the last. The second proves $∑r^2$: sum both sides.
 
 ## Go on
 [Work one out](solve:Further: Sum of a Series)

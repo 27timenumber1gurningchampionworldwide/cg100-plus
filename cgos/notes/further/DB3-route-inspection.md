@@ -49,7 +49,7 @@ find: route starts and finishes at different vertices
 Then two odd vertices may stay odd: repeat only **one** pair. Choose the pair with the shortest path: CD = 4. Start at A, end at B: 39 + 4 = **43**.
 
 ## How often through a vertex?
-A closed route passes a vertex with (final) degree d exactly **d/2** times.
+A closed route passes a vertex with (final) degree d exactly $d/2$ times.
 
 ## Go on
 [Do one](form:Route Inspection)

@@ -26,7 +26,7 @@ find: show that H is a subgroup
 H is not empty, and:
 1. **closed:** a, b in H, then a ∗ b in H
 2. **e** is in H
-3. **inverses:** a in H, then a⁻¹ in H
+3. **inverses:** a in H, then $a^(-1)$ in H
 Associative comes from G.
 + For a **finite** H closed (and not empty) is enough.
 
@@ -45,7 +45,7 @@ find: find all of the subgroups
 | 1 | {1} |
 | 2 | {1, 6} = ⟨6⟩ |
 | 3 | {1, 2, 4} = ⟨2⟩ |
-| 6 | all = ⟨3⟩ = ⟨5⟩ |
+| 6 | all: ⟨3⟩, and also ⟨5⟩ |
 
 A cyclic group of order n has exactly **one** subgroup for each factor of n: as many as n has factors.
 **Triangle's symmetries:** {e, r, r²} and three of order 2: {e, q}, {e, qr}, {e, qr²}.

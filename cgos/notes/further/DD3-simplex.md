@@ -29,24 +29,24 @@ Maximise P = 3x + 2y with 2x + y ≤ 10, x + 3y ≤ 15, x, y ≥ 0.
 find: perform an iteration, pivot, ratio test
 
 1. **Column:** most negative in the P row: x.
-2. **Row:** value ÷ number in that column, positive numbers only: 10/2 = **5**, 15/1 = 15. The **smallest** wins: pivot 2.
+2. **Row:** value ÷ number in that column, positive numbers only: $10/2=5$ and $15/1=15$. The **smallest** wins: pivot 2.
 3. Divide the pivot row by the pivot.
 4. Take multiples of it from **all** other rows (P row too), so the rest of the column is 0.
 
 | P | x | y | r | s | Value |
 |---|---|---|---|---|---|
-| 1 | 0 | **−½** | 1½ | 0 | 15 |
-| 0 | 1 | ½ | ½ | 0 | 5 |
-| 0 | 0 | **[2½]** | −½ | 1 | 10 |
+| 1 | 0 | $-1/2$ | $3/2$ | 0 | 15 |
+| 0 | 1 | $1/2$ | $1/2$ | 0 | 5 |
+| 0 | 0 | $[5/2]$ | $-1/2$ | 1 | 10 |
 
-P = 15 at (5, 0). There is still −½: go on. 5 ÷ ½ = 10, 10 ÷ 2½ = **4**.
+P = 15 at (5, 0). There is still a $-1/2$: go on. $5÷1/2=10$ and $10÷5/2=4$: the last row.
 | P | x | y | r | s | Value |
 |---|---|---|---|---|---|
 | 1 | 0 | 0 | 1.4 | 0.2 | **17** |
 | 0 | 1 | 0 | 0.6 | −0.2 | **3** |
 | 0 | 0 | 1 | −0.2 | 0.4 | **4** |
 
-P = 17, x = 3, y = 4, r = s = 0.
+P = 17, x = 3, y = 4, and r and s are 0.
 + Write the row operations beside the rows: R1 + 3R2.
 
 ## Read a tableau

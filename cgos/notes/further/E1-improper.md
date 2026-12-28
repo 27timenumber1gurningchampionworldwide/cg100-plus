@@ -10,46 +10,51 @@ An integral is improper if a limit is **±∞**, or the function is **undefined*
 ## Infinite limit
 find: integral from 0 to infinity, exponential
 
-∫xe⁻²ˣ dx from 0 to ∞
+$$∫_0^∞ x*e^(-2x)*dx$$
 1. The limit of $∫_0^t x*e^(-2x)*dx$ as t → ∞
-2. By parts: [−½xe⁻²ˣ − ¼e⁻²ˣ] from 0 to t
-3. = −½te⁻²ᵗ − ¼e⁻²ᵗ + ¼
-4. As t → ∞, te⁻²ᵗ → 0 and e⁻²ᵗ → 0
-5. = **¼**
+2. By parts:
+$$=[-1/2*x*e^(-2x)-1/4*e^(-2x)]_0^t$$
+3. Put the ends in:
+$$=-1/2*t*e^(-2t)-1/4*e^(-2t)+1/4$$
+4. As t → ∞, $t*e^(-2t)→0$ and $e^(-2t)→0$:
+**$$=1/4$$**
 + Write the limit line. It has its own mark, even when the answer is easy.
-+ Quote: xᵏe⁻ˣ → 0 as x → ∞.
++ Quote: $x^k*e^(-x)→0$ as x → ∞.
 
 @ aqa
 ## Prove the limit
 find: prove that x^k e^-x tends to 0, show that the limit is 0
 
-Show that xᵏe⁻ˣ → 0 as x → ∞, for k > 0. Take a whole number n > k.
-1. For x > 0 every term of the series of eˣ is positive, so eˣ > xⁿ/n!
-2. 0 < xᵏe⁻ˣ < xᵏ × n!/xⁿ = n!/xⁿ⁻ᵏ
+Show that $x^k*e^(-x)→0$ as x → ∞, for k > 0. Take a whole number n > k.
+1. For x > 0 every term of the series of $e^x$ is positive, so $e^x>x^n/n!$
+2. Turn it over and multiply by $x^k$:
+$$0<x^k*e^(-x)<x^k*n!/x^n=n!/x^(n-k)$$
 3. n − k > 0, so the right side → 0. What lies between has to go to 0 too.
 @ all
 
 ## Undefined at an end
 find: ln x between 0 and 1, 1/sqrt(x)
 
-∫ln x dx from 0 to 1: improper as ln x is **not defined at x = 0**.
-1. From a to 1: [x ln x − x] = −1 − a ln a + a
-2. As a → 0⁺, a ln a → 0 and a → 0
-3. = **−1**
-+ Quote: xᵏ ln x → 0 as x → 0⁺ (k > 0).
+$$∫_0^1 ln(x)*dx$$
+Improper as ln x is **not defined at x = 0**.
+1. From a to 1: $[x*ln(x)-x]_a^1=-1-a*ln(a)+a$
+2. As a → 0⁺, $a*ln(a)→0$ and a → 0
+3. So the integral is **−1**
++ Quote: $x^k*ln(x)→0$ as x → 0⁺ (k > 0).
 
 ## Undefined in between
 find: split the integral, integrand undefined in the middle
 
-∫1/x² from −1 to 1 is undefined at 0. **Split it** at 0 and take two limits. Here both grow without limit, so the integral has no value.
-! Putting −1 and 1 straight in. That gives −2, which can't be right: 1/x² is never negative.
+$$∫_(-1)^1 1/x^2*dx$$
+It is undefined at 0. **Split it** at 0 and take two limits. Here both grow without limit, so the integral has no value.
+! Putting −1 and 1 straight in. That gives −2, which can't be right: $1/x^2$ is never negative.
 
 ## Does it converge?
 | Integral | Has a value when |
 |---|---|
-| 1/xᵖ from 1 to ∞ | p > 1 |
-| 1/xᵖ from 0 to 1 | p < 1 |
-| e⁻ᵏˣ from 0 to ∞ | k > 0 |
+| $∫_1^∞ 1/x^p*dx$ | p > 1 |
+| $∫_0^1 1/x^p*dx$ | p < 1 |
+| $∫_0^∞ e^(-kx)*dx$ | k > 0 |
 
 ## Explain why it is improper
 + "The upper limit is infinite" or "ln x is not defined at x = 0". Name the **place**.

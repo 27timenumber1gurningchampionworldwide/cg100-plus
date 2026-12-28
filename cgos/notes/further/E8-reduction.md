@@ -12,38 +12,53 @@ A rule that gives $I_n$ from $I_(n-1)$ or $I_(n-2)$. **Find it by parts**, then 
 ## Method
 1. Split: one part to differentiate that brings n down, one to integrate.
 2. Integrate by parts. Put in the limits.
-3. Write what is left with Iₙ₋₁ or Iₙ₋₂ (and Iₙ).
-4. Collect Iₙ on one side.
+3. Write what is left with $I_(n-1)$ or $I_(n-2)$ (and $I_n$).
+4. Collect $I_n$ on one side.
 
 ## A power times e
 find: x^n e^x
 
 $$I_n=∫_0^1 x^n*e^x*dx$$
-1. u = xⁿ, v′ = eˣ: [xⁿeˣ] − n∫xⁿ⁻¹eˣ dx
-2. **Iₙ = e − nIₙ₋₁**
-3. I₀ = e − 1, I₁ = 1, I₂ = e − 2, I₃ = e − 3(e − 2) = **6 − 2e**
+1. $u=x^n$ and $dv/dx=e^x$
+2. By parts:
+$$I_n=[x^n*e^x]_0^1-n∫_0^1 x^(n-1)*e^x*dx$$
+**$$=e-n*I_(n-1)$$**
+3. $I_0=∫_0^1 e^x*dx=e-1$
+4. Step up from it:
+$$I_1=e-(e-1)=1$$
+$$I_2=e-2×1=e-2$$
+**$$I_3=e-3(e-2)=6-2e$$**
 
 ## A power of sin or cos
 find: sin^n x cos^n x reduction formula 0 to pi/2
 
 $$I_n=∫_0^(π/2) sin^n(x)*dx$$
-1. Split sinⁿx = sinⁿ⁻¹x × sin x
-2. Parts: [−sinⁿ⁻¹x cos x] + (n − 1)∫sinⁿ⁻²x cos²x dx. The bracket is 0 for n ≥ 2.
-3. cos²x = 1 − sin²x: Iₙ = (n − 1)(Iₙ₋₂ − Iₙ)
-4. **nIₙ = (n − 1)Iₙ₋₂**
-5. I₄ = ¾ × ½ × I₀ = ¾ × ½ × π/2 = **3π/16**
+1. Split $sin^n(x)=sin^(n-1)(x)×sin(x)$
+2. By parts, from 0 to $π/2$:
+$$I_n=[-sin^(n-1)(x)*cos(x)]+(n-1)*∫sin^(n-2)(x)*cos^2(x)*dx$$
+The bracket is 0 for n ≥ 2.
+3. $cos^2(x)=1-sin^2(x)$:
+$$I_n=(n-1)(I_(n-2)-I_n)$$
+**$$n*I_n=(n-1)*I_(n-2)$$**
+4. For n = 4, with $I_0=π/2$:
+$$I_4=3/4×I_2=3/4×1/2×I_0$$
+**$$=3/4×1/2×π/2=3π/16$$**
 + Say which n it holds for (here n ≥ 2).
 
 ## Which split?
 | Integral | First step |
 |---|---|
-| xⁿ × eˣ, sin x, cos x | u = xⁿ |
-| (ln x)ⁿ | u = (ln x)ⁿ, v′ = 1 |
-| sinⁿx, cosⁿx | take one factor off |
-| tanⁿx | tan²x = sec²x − 1, no parts |
-| (1 − x²)ⁿ, xⁿ√(1 − x) | parts, then write x² or x with the bracket |
+| $x^n*e^x$ | $u=x^n$ |
+| $x^n*sin(x)$ | $u=x^n$ |
+| $(ln(x))^n$ | $u=(ln(x))^n$ |
+| $sin^n(x)*" or "*cos^n(x)$ | take one factor off |
+| $tan^n(x)$ | $tan^2(x)=sec^2(x)-1$ |
+| $(1-x^2)^n$ | parts, then write x² with the bracket |
+| $x^n*√(1-x)$ | parts, then write x with the bracket |
 
-! Stopping before the lowest one: work out I₀ or I₁ itself.
+For (ln x)ⁿ the other part is 1. cos goes as sin. The one with tan needs no parts.
+
+! Stopping before the lowest one: work out $I_0$ or $I_1$ itself.
 
 ## Go on
 [Work one out](solve:Further: Reduction Formula Iₙ)

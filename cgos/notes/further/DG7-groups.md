@@ -9,9 +9,9 @@ find: show that the set forms a group under, state the conditions necessary to f
 
 A set G with a binary operation ∗ is a **group** if:
 1. **Closure:** a ∗ b is in G for all a, b in G
-2. **Associativity:** (a ∗ b) ∗ c = a ∗ (b ∗ c)
-3. **Identity:** there is an e in G with a ∗ e = e ∗ a = a
-4. **Inverses:** each a has an a⁻¹ in G with a ∗ a⁻¹ = a⁻¹ ∗ a = e
+2. **Associativity:** $(a∗b)∗c=a∗(b∗c)$
+3. **Identity:** there is an e in G with $a∗e=e∗a=a$
+4. **Inverses:** each a has an $a^(-1)$ in G with $a∗a^(-1)=a^(-1)∗a=e$
 + All four, each with a reason. Only one has to fail to say "not a group".
 **Abelian:** also commutative.
 
@@ -20,7 +20,7 @@ A set G with a binary operation ∗ is a **group** if:
 1. Closed: the table has only 1, 2, 3, 4.
 2. Multiplication mod 5 is associative.
 3. Identity 1.
-4. 1⁻¹ = 1, 2⁻¹ = 3, 3⁻¹ = 2, 4⁻¹ = 4.
+4. $1^(-1)=1$, $2^(-1)=3$, $3^(-1)=2$, $4^(-1)=4$
 **A group**, and abelian. But {1, 2, 3} with ×₄: 2 × 2 = 0, not in it: **not closed**.
 | Not a group | Why |
 |---|---|
@@ -33,15 +33,15 @@ A set G with a binary operation ∗ is a **group** if:
 find: order of an element period of an element
 
 Order of a group :: how many elements it has
-Order (period) of an element a :: the smallest n ≥ 1 with aⁿ = e
-In ×₅: 2¹ = 2, 2² = 4, 2³ = 3, 2⁴ = 1: order **4**. 4² = 1: order **2**.
+Order (period) of an element a :: the smallest n ≥ 1 with $a^n=e$
+In ×₅ the powers of 2 are $2^1=2$, $2^2=4$, $2^3=3$, $2^4=1$: order **4**. 4² = 1: order **2**.
 Self-inverse: a² = e. The identity is the only element of order 1.
 
 ## Latin square
 find: Latin square property explain why the table can't be a group
 
 In a group's table each element stands **once** in every row and column. That fills gaps. (A Latin square need not be a group.)
-**Why:** a ∗ x = a ∗ y, times a⁻¹ on the left: x = y.
+**Why:** $a∗x=a∗y$, times $a^(-1)$ on the left: x = y.
 
 ## Cyclic
 find: cyclic group generator aqa DG11
@@ -49,7 +49,7 @@ find: cyclic group generator aqa DG11
 All elements are powers of one element g, a **generator**: G = ⟨g⟩. ×₅ on {1, 2, 3, 4} is ⟨2⟩, also ⟨3⟩.
 + To prove it: write down all the powers. Or: "it has an element whose order is the order of the group".
 - Every cyclic group is abelian. A group of **prime** order is cyclic: every element but e generates it.
-- In a cyclic group of order n, gᵏ is a generator when k and n have no common factor.
+- In a cyclic group of order n, $g^k$ is a generator when k and n have no common factor.
 
 ## Symmetries of a polygon
 find: symmetries of an equilateral triangle square rotations reflections dihedral group

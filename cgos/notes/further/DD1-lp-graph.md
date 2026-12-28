@@ -33,7 +33,7 @@ text 210 114 "P = 17" bold
 find: write down the constraints, define the variables
 
 1. **Let x be the number of …** (with units).
-2. Objective: maximise P = … or minimise C = …
+2. Objective: maximise P or minimise C, with its formula
 3. Each limit: an inequality with **whole-number** coefficients.
 4. x ≥ 0, y ≥ 0. Whole numbers? Say so.
 
@@ -66,9 +66,12 @@ Objective parallel to an edge: every point of that edge is best.
 find: effect of changing a coefficient in the objective, range of values for which the vertex stays optimal, ocr 7.06c ocr 7.06e
 
 P = ax + 2y instead: for which a is (3, 4) still best? The objective line must stay **between** the two edges that meet there.
-1. Edges: 2x + y = 10, gradient −2; x + 3y = 15, gradient −⅓
-2. −2 ≤ −a/2 ≤ −⅓
-3. **⅔ ≤ a ≤ 4**. Beyond 4: (5, 0). Below ⅔: (0, 5).
+1. Edges: 2x + y = 10 has gradient −2; x + 3y = 15 has gradient $-1/3$
+2. The objective line has gradient $-a/2$:
+$$-2≤-a/2≤-1/3$$
+3. Times −2, the signs turn round:
+**$$2/3≤a≤4$$**
+Beyond 4: (5, 0). Below $2/3$: (0, 5).
 Or compare with the neighbours: 3a + 8 ≥ 5a and 3a + 8 ≥ 10.
 
 ## Whole numbers

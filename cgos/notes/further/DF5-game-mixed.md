@@ -37,11 +37,12 @@ text 224 104 "largest at p = 0.6"
 ## Method
 1. A plays A₁ with probability p, A₂ with 1 − p.
 2. Expected pay-off against each column:
-B₁: 3p − 2(1 − p) = 5p − 2
-B₂: −p + 4(1 − p) = 4 − 5p
-B₃: 2p + (1 − p) = p + 1
+- B₁: $3p-2(1-p)=5p-2$
+- B₂: $-p+4(1-p)=4-5p$
+- B₃: $2p+(1-p)=p+1$
+
 3. Draw the lines for 0 ≤ p ≤ 1. The **lower edge** of them all is what A is sure of. Its **highest point** is best.
-4. There 5p − 2 = 4 − 5p, p = 0.6. Value: 5 × 0.6 − 2 = **1**
+4. There $5p-2=4-5p$, so p = 0.6. Value: $5×0.6-2=1$
 5. "A plays A₁ with probability 0.6 and A₂ with 0.4. The value of the game is 1."
 ! Taking any crossing. It must be on the lower edge: at p = 0.6, B₃ gives 1.6, above.
 ! Not saying the probability of **both** strategies.
@@ -51,7 +52,7 @@ The best point can also be at p = 0 or p = 1.
 find: optimal mixed strategy for the column player
 
 B₃ is above the best point, so B never plays it. B₁ with q, B₂ with 1 − q; both rows give the value:
-3q − (1 − q) = 1, so q = **0.5**. Check: −2q + 4(1 − q) = 1.
+$3q-(1-q)=1$, so q = **0.5**. Check: $-2q+4(1-q)=1$
 For an **n × 2** game: B's lines, the **upper** edge, its **lowest** point. Or change all signs, swap rows and columns, and do it as above for B; then change the sign of the value back.
 
 ## 2 × 2 at once

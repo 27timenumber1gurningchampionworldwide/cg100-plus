@@ -8,25 +8,28 @@ find: aqa D6, edexcel 4.6, find the first three non-zero terms in the series exp
 # Maclaurin Series
 
 $$f(x)=f(0)+x*f'(0)+x^2/2!*f''(0)+...$$ given
-The next is x³/3! × f‴(0). The general term is xʳ/r! × f⁽ʳ⁾(0). For a mixture of known functions, use the **known series** instead.
+The next is $x^3/3!*f'''(0)$. The general term is $x^r/r!*f^((r))(0)$. For a mixture of known functions, use the **known series** instead.
 
 ## The known series
 find: series for e^x ln(1+x) sin x cos x (1+x)^n, values of x for which it is valid
 
 All are given. You must know when they are **valid**.
-| f(x) | Series | Valid |
-|---|---|---|
-| eˣ | 1 + x + x²/2! + … + xʳ/r! | all x |
-| sin x | x − x³/3! + x⁵/5! − … | all x (radians) |
-| cos x | 1 − x²/2! + x⁴/4! − … | all x (radians) |
-| ln(1 + x) | x − x²/2 + x³/3 − … | −1 < x ≤ 1 |
-| (1 + x)ⁿ | 1 + nx + n(n − 1)x²/2! + … | −1 < x < 1; all x if n is 1, 2, 3 … |
+$$e^x=1+x+x^2/2!+...+x^r/r!+...$$
+Valid for all x.
+$$sin(x)=x-x^3/3!+x^5/5!-...$$
+$$cos(x)=1-x^2/2!+x^4/4!-...$$
+Both valid for all x (radians).
+$$ln(1+x)=x-x^2/2+x^3/3-...$$
+Valid for −1 < x ≤ 1.
+$$(1+x)^n=1+nx+(n(n-1))/2!*x^2+...$$
+Valid for −1 < x < 1; for all x if n is 1, 2, 3 …
 
 @ edexcel
-arctan x = x − x³/3 + x⁵/5 − … is given too, valid for −1 ≤ x ≤ 1.
+$$"arctan"(x)=x-x^3/3+x^5/5-...$$ given
+Valid for −1 ≤ x ≤ 1.
 @ all
-For ln(1 + 3x) put 3x for x everywhere: valid for −1 < 3x ≤ 1, so −⅓ < x ≤ ⅓.
-General term of ln(1 + 3x): (−1)ʳ⁺¹ 3ʳxʳ/r.
+For ln(1 + 3x) put 3x for x everywhere: valid for −1 < 3x ≤ 1, so $-1/3<x≤1/3$. Its general term:
+$$(-1)^(r+1)*(3^r*x^r)/r$$
 
 ## See it
 More terms fit sin x further out:
@@ -41,21 +44,23 @@ plot x-int((N+2)/4)*x^3/6+int((N+1)/4)*x^5/120-int(N/4)*x^7/5040 -7 7 red
 ## By differentiating
 find: find f'(0) f''(0), show that the series is
 
-f(x) = ln(1 + sin x):
+$f(x)=ln(1+sin(x))$:
 1. f(0) = 0
-2. f′(x) = cos x/(1 + sin x), f′(0) = 1
-3. f″(x) = −1/(1 + sin x), f″(0) = −1
-4. f‴(x) = cos x/(1 + sin x)², f‴(0) = 1
-5. f(x) = x − x²/2 + x³/6 + …
-! Leaving out the factorial: the x³ term is f‴(0)**/3!**.
+2. $f'(x)=cos(x)/(1+sin(x))$, so $f'(0)=1$
+3. $f''(x)=-1/(1+sin(x))$, so $f''(0)=-1$
+4. $f'''(x)=cos(x)/(1+sin(x))^2$, so $f'''(0)=1$
+5. Into the formula:
+**$$f(x)=x-x^2/2+x^3/6+...$$**
+! Leaving out the factorial: the x³ term is $f'''(0)/3!$
 
 ## By combining
 find: product of two series, compound function
 
-e^(2x) cos x up to x³:
-1. e^(2x) = 1 + 2x + 2x² + (4/3)x³
-2. cos x = 1 − x²/2
-3. Multiply, keep powers up to x³: 1 + 2x + (3/2)x² + (1/3)x³
+$e^(2x)*cos(x)$ up to x³:
+1. $e^(2x)=1+2x+2x^2+4/3*x^3+...$
+2. $cos(x)=1-x^2/2+...$
+3. Multiply, keep powers up to x³:
+**$$1+2x+3/2*x^2+1/3*x^3$$**
 + Write (2x)² with its bracket: 4x², not 2x².
 
 ## Go on

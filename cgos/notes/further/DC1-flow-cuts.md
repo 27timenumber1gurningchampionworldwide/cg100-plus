@@ -48,14 +48,14 @@ cap Cut {S, B} {A, T}: 10 + 9 = **19**. A to B goes the wrong way: **0**
 | S, B | 10 + 9 = 19 |
 | S, A, B | 7 + 9 = **16** |
 
-n vertices between S and T: **2ⁿ** cuts.
+n vertices between S and T: $2^n$ cuts.
 
 ## What a flow must do
 find: feasible flow conservation
 
 - On each arc: not above its capacity.
 - At each vertex except S and T: **in = out**.
-- Value of the flow = all out of S = all into T.
+- Value of the flow: all out of S, and also all into T.
 **Saturated** arc: flow = capacity.
 
 ## Prove that a flow is the largest
