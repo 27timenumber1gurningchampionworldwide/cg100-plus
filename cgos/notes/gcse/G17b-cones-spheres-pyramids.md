@@ -10,7 +10,7 @@ find: work out the volume of the frustum, total surface area of the hemisphere, 
 | sphere | $(4πr^3)/3$ | 4πr² |
 | cone | $(πr^2h)/3$ | πrl curved, + πr² base |
 | pyramid | ⅓ × base × h | add the faces |
-Cone and sphere are printed in the question. The pyramid is to learn.
+Cone and sphere are printed in the question. Learn the pyramid: it isn't on the sheet, and only some questions print it.
 
 ## Height or slant height?
 find: slant height l, pythagoras in a cone
@@ -21,7 +21,7 @@ ell 90 84 50 12
 line 90 10 90 84 dash blue
 line 90 84 140 84 red thick
 text 82 50 "h" c blue bold
-text 112 75 "r" c red bold
+text 112 79 "r" c red bold
 text 124 40 "l" c bold
 text 180 24 "l² = r² + h²" bold
 text 180 48 "volume: h" blue

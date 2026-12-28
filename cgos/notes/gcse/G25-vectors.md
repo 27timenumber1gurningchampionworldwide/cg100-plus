@@ -40,7 +40,10 @@ A **negative** number: parallel, the opposite way. Lengths have no minus.
 ## Find numbers in vectors
 find: find p and q, column vector equation
 
-> p(2, 1) + q(1, −1) = (7, 2), as columns: 2p + q = 7, p − q = 2, so **p = 3, q = 1**.
+> $p*[[2],[1]]+q*[[1],[-1]]=[[7],[2]]$
+1. Top: 2p + q = 7
+2. Bottom: p − q = 2
+3. Add: 3p = 9, so **p = 3, q = 1**
 
 ## Go on
 [Column Vectors](form:Column Vectors)

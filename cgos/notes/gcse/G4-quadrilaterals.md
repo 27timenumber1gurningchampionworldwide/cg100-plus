@@ -19,7 +19,7 @@ Bisect: cut in half. In the first four, opposite sides are parallel.
 ```fig 128
 poly 25 10 65 10 65 50 25 50 fill:blue
 poly 95 14 165 14 165 50 95 50 fill:blue
-poly 230 8 252 30 230 52 208 30 fill:blue
+poly 230 8 245 30 230 52 215 30 fill:blue
 poly 295 14 350 14 335 50 280 50 fill:blue
 text 45 60 "square" c
 text 130 60 "rectangle" c
@@ -27,7 +27,7 @@ text 230 60 "rhombus" c
 text 315 60 "parallelogram" c
 poly 50 72 72 86 50 114 28 86 fill:green
 poly 112 80 148 80 168 110 92 110 fill:green
-poly 230 74 252 110 208 110 fill:green
+poly 230 72 246 110 214 110 fill:green
 poly 285 74 345 110 285 110 fill:green
 text 50 122 "kite" c
 text 130 122 "trapezium" c
@@ -48,7 +48,7 @@ find: order of rotational symmetry, lines of symmetry
 | regular, n sides | n | order n |
 
 ## Angles
-Parallelogram, rhombus: **opposite** angles equal, next to each other 180°. Kite: one pair of equal angles.
+Square, rectangle: four right angles. Parallelogram, rhombus: **opposite** angles equal, next to each other 180°. Kite: one pair of equal angles.
 
 ## Triangles
 | Name | Has |

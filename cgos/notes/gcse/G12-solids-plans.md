@@ -19,12 +19,12 @@ line 180 20 180 45
 text 180 56 "plan" c green
 poly 150 118 210 118 210 93 180 93 180 68 150 68 fill:blue
 text 222 100 "front" l blue
-poly 285 118 315 118 315 68 285 68 fill:red
-line 285 93 315 93
-text 300 56 "side" c red
+poly 285 118 310 118 310 68 285 68 fill:red
+line 285 93 310 93
+text 298 56 "side" c red
 ```
 A line inside means a step: a change of height or depth.
-+ Same measurements as the solid: widths of plan and front agree.
++ Same measurements as the solid: plan and front have the same width, and the side is as wide as the plan is deep.
 ! A drawing with depth. An elevation is flat.
 
 ## Faces, edges, vertices

@@ -70,7 +70,7 @@ find: reasons for circle theorems, what do I write, state the theorem
 | 3 | Angles in the **same segment** are equal |
 | 4 | **Opposite** angles of a **cyclic quadrilateral** add up to 180° |
 | 5 | A **tangent** is at 90° to the **radius** |
-| 6 | Tangents from **one point** are **equal** in length |
+| 6 | Tangents from an **external point** are **equal** in length |
 | 7 | **Alternate segment** theorem |
 | 8 | The perpendicular from the centre to a **chord** **bisects** it |
 
@@ -83,7 +83,7 @@ find: which circle theorem, spot the triangle, two radii
 4. Four points on the circle joined up? Cyclic quadrilateral.
 5. Two angles standing on the same arc? Same segment, or centre.
 + Write each angle on the diagram, then a line for each: angle, size, reason.
-! Four points where one is the **centre**: that is not a cyclic quadrilateral.
+! Calling it cyclic when one of the four corners is the **centre**. All four must be on the circle.
 
 ## Worked example
 find: tangent TA and radius, isosceles triangle in a circle

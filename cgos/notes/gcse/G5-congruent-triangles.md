@@ -12,7 +12,7 @@ find: prove that the triangles are congruent, give reasons, hence prove that, ex
 | **SAS** | two sides and the angle **between** them |
 | **ASA** | two angles and a matching side |
 | **RHS** | right angle, hypotenuse, one side |
-! AAA: only the same shape. SSA: the angle is not between the sides.
+! Using AAA: that shows only the same shape. Or SSA: the angle is not between the sides.
 
 ## How to write it
 find: three pairs with reasons, common side

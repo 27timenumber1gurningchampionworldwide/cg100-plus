@@ -24,12 +24,12 @@ text 22 62 "1" c
 text 60 101 "1" c
 text 72 56 "√2" c bold
 text 64 85 "45°" c red
-poly 180 92 232 92 180 6 fill:green green
+poly 180 92 228 92 180 9 fill:green green
 line 180 85 187 85 187 92
-text 206 101 "1" c
+text 204 101 "1" c
 text 170 50 "√3" c
 text 216 44 "2" c bold
-text 212 84 "60°" c red
+text 209 84 "60°" c red
 text 177 14 "30°" r red
 text 250 24 "half a square"
 text 250 44 "half of an"

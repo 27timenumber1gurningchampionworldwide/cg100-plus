@@ -17,6 +17,7 @@ line 275 14 275 58 dash
 text 298 8 "a" c
 text 298 66 "½(a + b)h" c
 text 283 38 "h" c
+text 312 50 "b" c
 poly 20 118 60 118 40 88 fill:red red
 poly 60 118 130 104 110 74 40 88 fill:red red
 text 75 126 "area of the end × length" l
