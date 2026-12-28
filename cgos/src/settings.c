@@ -7,6 +7,7 @@
 #include "os.h"
 #include "eval.h"
 #include "settings.h"
+#include "offstyle.h"
 #include "parts.h"
 #include "board.h"
 #include "subject.h"
@@ -106,7 +107,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_BOOTSTART]  = { "Start in CG100+", NULL, T_TOG },
     [SI_POWERMODE]  = { "Power Mode", "Battery Saver\nNormal\nFast", T_LIST },
     [SI_LOWER]      = { "Lowercase Letters", NULL, T_TOG },
-    [SI_OFFANIM]    = { "Power-off Style", "Off\nCG100+\nCasio\nYour Screen\nTheme\nMinimal\nName\nYour Own", T_LIST },   /* V1IMP: was "Power-off Animation", which ran into its toggle; V1PWR: a choice of three */
+    [SI_OFFANIM]    = { "Power-off Style", "Off\nCG100+\nCasio\nYour Screen\n\n\nName\nYour Own", T_LIST },   /* V1IMP: was "Power-off Animation", which ran into its toggle; V1PWR: a choice of three */
     [SI_CSVSEP]     = { "Separator", "Comma\nSemi-Colon", T_LIST },
     [SI_CSVDEC]     = { "Decimal Separator", "Period\nComma", T_LIST },
     [SI_CSVSUB]     = { "Import Sub Name", NULL, T_TOG },
@@ -126,7 +127,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_MENUNUM]    = { "Menu Numbers", NULL, T_TOG },     /* V200MENUNUM */
     [SI_HELP]       = { "CG100+ Help", NULL, T_TOG },      /* V200ONB */
     [SI_ANIMSPEED]  = { "Animation Speed", "Fast\nNormal\nRelaxed", T_LIST },
-    [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade\nShutter\nDissolve\nGlitch\nRings", T_LIST },
+    [SI_OFFFX]      = { "Power-off Effect", "CRT\nFade", T_LIST },
     [SI_STARTANIM]  = { "Start-up", "Your Screen\nCG100+\nFade\nCRT\nYour Own", T_LIST },
     [SI_CARET]      = { "Smooth Cursor", "Off\nSlow\nMedium\nFast", T_LIST },          /* V200CARET */
     [SI_CARETBLINK] = { "Blink", "Casio\nFade\nPulse\nSolid", T_LIST },
@@ -559,6 +560,11 @@ void calc_load_settings(void)
        || c->gridspace < 1 || c->gridspace > 100000)
         return;                     /* corrupt or foreign: factory settings */
     int n = c->count < CFG_VALUES ? c->count : CFG_VALUES;
+    /* V210OFF: effects and styles of 2.0 that are gone: CRT, and CG100+. (An effect past the last one would be a foreign file: all
+       the settings would go back to the factory's) */
+    _Static_assert(SI_OFFANIM < CFG_VALUES && SI_OFFFX < CFG_VALUES, "both in the first part");
+    if(n > SI_OFFFX && c->v[SI_OFFFX] >= FX_COUNT && c->v[SI_OFFFX] < 6) c->v[SI_OFFFX] = FX_CRT;
+    if(n > SI_OFFANIM && (c->v[SI_OFFANIM] == ST_GONE1 || c->v[SI_OFFANIM] == ST_GONE2)) c->v[SI_OFFANIM] = ST_CG;
     for(int i = 0; i < n; i++)
         if(c->v[i] >= count_opts(i) && !(i == SI_THEME && c->v[i] >= TH_CUSTOM && c->v[i] < TH_EDIT)) return;     /* (V110MYTHEME: a custom theme) */
     memcpy(set_v, c->v, n);

@@ -425,86 +425,7 @@ if want('saved'):
     r = run('TAN DOWN DOWN DOWN DOWN OK', 0, SIM_VANILLA='1')
     check('SIM_VANILLA: none of it', not any('nimation' in x or 'Power-off' == x for x in rows(r)), rows(r))
 
-# --- off -------------------------------------------------------------------------------------------------------
-OFFK = 'OK 1 PLUS 2 SHIFT AC'
-CUR = 60                    # pixels the cursor may differ in
-
-
-def offs(job):
-    style, fx, th = job
-    return job, frames(OFFK, th, style, fx)[0]
-
-
-def last_ms(style, fx):
-    """the off's length by its frames in the simulator: one every 16 ms"""
-    return 16 * sum(1 for w, _ in offs((style, fx, 'Amber'))[1] if w == 'off-crt')
-
-
-if want('off'):
-    pairs = [(s, f) for s in (1, 3, 4, 5, 6) for f in range(6) if not (s in (5, 6) and f == 2)]
-    for th in ('Amber', 'Femboy Dark', 'Light'):
-        rs = par(offs, [(s, f, th) for s, f in pairs])
-        bad = []
-        for j, fr in rs:
-            anim = [px(b) for w, b in fr if w.startswith('off-')]
-            if len(anim) < 10 or anim[-1] != BLACK or len({hash(a) for a in anim}) < 8: bad.append(j)
-        check('%s: %d pairs of style and effect move and end in black' % (th, len(pairs)), not bad, bad)
-        if th == 'Amber':
-            first = {j[0]: px(fr[0][1]) for j, fr in rs}
-            check('five styles, five different pictures', len(set(first.values())) == 5)
-            n = {j: sum(1 for w, _ in fr if w.startswith('off-')) * 16 for j, fr in rs}
-            check('none longer than CG100+ with CRT (%d ms; the most %d)' % (n[(1, 0, th)], max(n.values())), max(n.values()) <= n[(1, 0, th)], n)
-            check('Your Screen is the quickest', max(v for k, v in n.items() if k[0] == 3) < n[(1, 0, th)], n)
-    fr = offs((3, 1, 'OLED'))[1]
-    lit = lambda b: sum(px(b)[::50])
-    l = [lit(b) for w, b in fr if w.startswith('off-')]
-    check('Fade never gets brighter again', all(b <= a * 1.02 for a, b in zip(l, l[1:])), l)
-    # dark themes: grey stays grey, brown brown: green never leads by more than a step of the panel
-    fr = offs((4, 1, 'Amber'))[1]
-    worst = max((g - max(r, b) for w, f in fr if w == 'off-crt' for r, g, b in zip(*[iter(px(f)[:396 * 3 * 80:1])] * 3)), default=0)
-    check('Fade in Amber: no green tint in its dark sky (%d)' % worst, worst <= 8, worst)
-    check('Name without a name: CG100+\'s picture', px(frames(OFFK, 'Amber', 6, 0, files={'CG100P.USR': bytes(40)})[0][0][1]) == px(offs((1, 0, 'Amber'))[1][0][1]))
-    check('Minimal with Shutter saved: CRT', [b for _, b in offs((5, 2, 'Amber'))[1]] == [b for _, b in offs((5, 0, 'Amber'))[1]])
-    f = frames(OFFK, 'Amber', 2, 0)[0]
-    check('Casio: none of ours', not [w for w, _ in f if w in ('off-crt', 'off-still')], [w for w, _ in f])
-    f = frames(OFFK, 'Amber', 0, 0)[0]
-    check('Off: black at once', len([w for w, _ in f if w.startswith('off-')]) == 1 and px([b for w, b in f if w == 'off-black'][0]) == BLACK, [w for w, _ in f])
-
-    def back(job):
-        s, f = job
-        a = run(OFFK + ' !ON 7 EXE', 0, 'Amber', SIM_OFFSTYLE=str(s), SIM_OFFFX=str(f), SIM_BOOTLOG='1')
-        b = run('OK 1 PLUS 2 7 EXE', 0, 'Amber')
-        return 'OFF cancelled' in a.err and a.rc == 0 and a.raw == b.raw
-    ok = par(back, pairs)
-    check('ON during each: the calculation as it was, and typing goes on', all(ok), [p for p, o in zip(pairs, ok) if not o])
-    f = frames('SHIFT AC', 'Amber', 6, 0, files=owner('Bartholomew Wolfe-X', 'Sixth Form College 1'))[0]
-    im = px(f[0][1])
-    col = [x for x in range(396) if any(im[(y * 396 + x) * 3] > 60 for y in range(0, 224, 2))]
-    check('Name: 19 letters fit, a margin each side (%s to %s)' % (min(col or [0]), max(col or [0])), col and min(col) >= 12 and max(col) <= 383)
-
-# --- start -----------------------------------------------------------------------------------------------------
-if want('start'):
-    for th in ('Amber', 'Light'):
-        for s in range(1, 4):
-            f, r = frames('IDLE RIGHT', th, 1, 0, s, SIM_POWERON='1')
-            a = [px(b) for w, b in f if w == 'start-anim']
-            k, _ = frames('IDLE RIGHT', th, 1, 0, 0, SIM_POWERON='1')
-            check('%s, %s: out of black, %d ms, moving' % (STARTS[s], th, 16 * len(a)), 10 < len(a) and 16 * len(a) < 700 and a[0] == BLACK and len({hash(x) for x in a}) > 8, len(a))
-            check('... and HOME as it is without', r.raw == frames('IDLE RIGHT', th, 1, 0, 0, SIM_POWERON='1')[1].raw)
-    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 0, SIM_POWERON='1')
-    check('None (as it starts): none', not [w for w, _ in f if w == 'start-anim'])
-    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 1)
-    check('CG100+ opened from the OS: none', not [w for w, _ in f if w == 'start-anim'])
-    f, r = frames('RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1')
-    check('a key at once: none of it, and the key is HOME\'s', 'START cancelled at 0 ms' in r.err and r.raw == run('RIGHT', 0, 'Amber').raw)
-    f, r = frames('OK 1 SHIFT AC ON', 'Amber', 1, 0, 3)
-    check('ON after an off: it plays, then the screen', len([1 for w, _ in f if w == 'start-anim']) > 10 and r.raw == run('OK 1 SHIFT AC ON', 0, 'Amber').raw)
-    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1', files=saver())
-    check('Battery Saver: none', not [w for w, _ in f if w == 'start-anim'])
-    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1', SIM_VANILLA='1')
-    check('SIM_VANILLA: none', not [w for w, _ in f if w == 'start-anim'])
-
-# --- files -----------------------------------------------------------------------------------------------------
+# --- a file of one's own (off, files, hook)
 TMP = tempfile.mkdtemp()
 
 
@@ -523,18 +444,202 @@ def mk(*a):
     return subprocess.run([sys.executable, HERE + '/../tools/mkanim.py', *a], capture_output=True, text=True, cwd=TMP)
 
 
-if want('files') or want('hook') or want('emu'):
+if want('files') or want('hook') or want('emu') or want('off'):
     pics = gif(TMP + '/a.gif')
     p1, p2 = mk('a.gif', 'POWEROFF.CGA'), mk('a.gif', 'STARTUP.CGA')
     OWN = open(TMP + '/POWEROFF.CGA', 'rb').read() if p1.returncode == 0 else b''
     MY = {'My files/POWEROFF.CGA': OWN, 'My files/STARTUP.CGA': OWN}
+# --- off -------------------------------------------------------------------------------------------------------
+OFFK = 'OK 1 PLUS 2 SHIFT AC'
+CUR = 60                    # pixels the cursor may differ in
+
+
+# V210OFF: Sayer, 27 Dec: CG100+ with CRT "is the only good one" and Fade "is fine": both to the pixel as they were in 2.0.0 (sha1 of
+# every frame, made with the build before the change)
+AS_IT_WAS = {(1, 0, 'Light', None): '50 a826ce5ee161f2bc', (1, 0, 'Amber', 'Alex Morgan'): '50 ac82a426daf28287',
+             (1, 1, 'Light', None): '28 53184cf3e06e9070', (1, 1, 'Amber', 'Alex Morgan'): '28 5ef4065a5d1ade34'}
+
+
+def sha(fr):
+    import hashlib
+    h = hashlib.sha1()
+    for w, b in fr:
+        if w.startswith('off-'): h.update(px(b))
+    return '%d %s' % (len([1 for w, _ in fr if w.startswith('off-')]), h.hexdigest()[:16])
+
+
+def light(p):
+    return sum(p[::53]) / (len(p[::53]) * 255)
+
+
+def rows_of(p):
+    """each row's light"""
+    return [sum(p[y * 1188:(y + 1) * 1188]) / 1188 for y in range(224)]
+
+
+def named(name, th='Amber', org='', fx=0):
+    return [px(b) for w, b in frames('SHIFT AC', th, 6, fx, files=owner(name, org))[0] if w.startswith('off-')]
+
+
+def ink(p, test, y0=0, y1=224):
+    """the columns with such a pixel"""
+    return [x for x in range(396) if any(test(*p[(y * 396 + x) * 3:(y * 396 + x) * 3 + 3]) for y in range(y0, y1))]
+
+
+WHITE = lambda r, g, b: min(r, g, b) > 150
+TINT = {'Amber': (255, 165, 16), 'OLED': (0, 206, 255), 'Light': (0, 117, 255), 'Femboy Dark': (255, 52, 156)}
+if want('off'):
+    pairs = [(s, f) for s in (1, 3, 6, 7) for f in range(2)]
+    own = {}
+    def offs(job):
+        style, fx, th = job
+        return job, frames(OFFK, th, style, fx, files=MY if style == 7 else None)[0]
+    for th in ('Amber', 'Femboy Dark', 'Light', 'OLED'):
+        rs = par(offs, [(s, f, th) for s, f in pairs])
+        bad = []
+        for j, fr in rs:
+            anim = [px(b) for w, b in fr if w.startswith('off-')]
+            own[j] = anim
+            if len(anim) < 10 or anim[-1] != BLACK or len({hash(a) for a in anim}) < 8: bad.append(j)
+        check('%s: %d pairs of style and effect move and end in black' % (th, len(pairs)), not bad, bad)
+        if th == 'Amber':
+            first = {j[0]: px(fr[0][1]) for j, fr in rs}
+            check('four styles, four different pictures', len(set(first.values())) == 4)
+            n = {j: len(own[j]) * 16 for j, _ in rs if j[0] != 7}
+            check('none longer than CG100+ with CRT (%d ms; the most %d)' % (n[(1, 0, th)], max(n.values())), max(n.values()) <= n[(1, 0, th)], n)
+            check('Your Screen is the quickest', max(v for k, v in n.items() if k[0] == 3) < n[(1, 0, th)], n)
+        # the beam: every picture's is the theme's colour, CG100+'s own is red, and all end the same way
+        c = TINT[th]
+        for s in (3, 6, 7):
+            a, ref = own[(s, 0, th)], own[(1, 0, th)]
+            line = a[-26]
+            # (the line's glow, two rows above its core)
+            q = line[(108 * 396 + 198) * 3:(108 * 396 + 198) * 3 + 3]
+            top = max(q) or 1
+            check('%s, %s with CRT: the line is in the theme\'s colour' % (th, OFF_STYLES[s]), max(q) > 40 and all(abs(q[i] * 255 // top - c[i]) < 48 for i in range(3)), (tuple(q), c))
+            lit = lambda p: [x for x in range(396) if max(p[(112 * 396 + x) * 3:(112 * 396 + x) * 3 + 3]) > 200]
+            check('... and closes as CG100+\'s does, picture by picture', all(abs(len(lit(a[-k])) - len(lit(ref[-k]))) <= 2 for k in range(20, 29)),
+                  [(len(lit(a[-k])), len(lit(ref[-k]))) for k in range(20, 29)])
+    for (s, f, th, nm), was in AS_IT_WAS.items():
+        now = sha(frames(OFFK, th, s, f, files=owner(nm) if nm else None)[0])
+        check('CG100+ with %s, %s%s: every frame as in 2.0.0' % (EFFECTS[f], th, ', a name' if nm else ''), now == was, now)
+    # a light page: it must not flash, and never go through white again
+    l = [light(p) for p in own[(3, 0, 'Light')]]
+    check('Light, Your Screen: never brighter than the screen was, darker with each picture', all(b <= a + .004 for a, b in zip(l, l[1:12])), [round(x, 3) for x in l[:14]])
+    # a dark one gets brighter for its size
+    band = [max(rows_of(p)) for p in own[(3, 0, 'Amber')]]
+    check('Amber, Your Screen: its rows get brighter as they close', max(band[8:12]) > 1.5 * band[0], [round(x) for x in band[:14]])
+    # its ends are soft: from dark to its light over some rows, not at once
+    for th in ('Amber', 'Light', 'Femboy Dark', 'OLED'):
+        worst = 0
+        for p in own[(3, 0, th)][6:11]:
+            r = rows_of(p)
+            y = next(i for i in range(224) if r[i] > .02 * max(r))
+            worst = max(worst, max(r[y:y + 3]) / max(r))
+        check('%s, Your Screen: no hard line at its upper end (%.2f of its light in the first rows)' % (th, worst), worst < .5)
+    fr = [(w, b) for w, b in offs((3, 1, 'OLED'))[1]]
+    l = [sum(px(b)[::50]) for w, b in fr if w.startswith('off-')]
+    check('Fade never gets brighter again', all(b <= a * 1.02 for a, b in zip(l, l[1:])), l)
+    # dark themes: grey stays grey, brown brown: green never leads by more than a step of the panel
+    worst = max((g - max(r, b) for p in own[(3, 1, 'Amber')] for r, g, b in zip(*[iter(p[:396 * 3 * 80:1])] * 3)), default=0)
+    check('Fade in Amber: no green tint in its dark sky (%d)' % worst, worst <= 8, worst)
+    LOGO = own[(1, 0, 'Amber')]
+    for what, usr in (('without a name', bytes(40)), ('a name of spaces', b'   '.ljust(40, b'\0'))):
+        check('Name %s: CG100+\'s own, every picture' % what, [px(b) for w, b in frames(OFFK, 'Amber', 6, 0, files={'CG100P.USR': usr})[0] if w.startswith('off-')] == LOGO)
+    # settings saved with what is gone (V210OFF): the good one instead
+    for s, f in ((4, 0), (5, 0), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)):
+        r = [px(b) for w, b in frames(OFFK, 'Amber', s, f)[0] if w.startswith('off-')]
+        check('a style %d and effect %d from before: CG100+ with CRT' % (s, f), r == LOGO, len(r))
+    f = frames(OFFK, 'Amber', 2, 0)[0]
+    check('Casio: none of ours', not [w for w, _ in f if w in ('off-crt', 'off-still')], [w for w, _ in f])
+    f = frames(OFFK, 'Amber', 0, 0)[0]
+    check('Off: black at once', len([w for w, _ in f if w.startswith('off-')]) == 1 and px([b for w, b in f if w == 'off-black'][0]) == BLACK, [w for w, _ in f])
+
+    def back(job):
+        s, f = job
+        a = run(OFFK + ' !ON 7 EXE', 0, 'Amber', SIM_OFFSTYLE=str(s), SIM_OFFFX=str(f), SIM_BOOTLOG='1', files=dict(MY, **owner()))
+        b = run('OK 1 PLUS 2 7 EXE', 0, 'Amber')
+        return 'OFF cancelled' in a.err and a.rc == 0 and a.raw == b.raw
+    ok = par(back, pairs)
+    check('ON during each: the calculation as it was, and typing goes on', all(ok), [p for p, o in zip(pairs, ok) if not o])
+    # names
+    amber = lambda r, g, b: r > 180 and b < 60
+    for nm, org in (('Bartholomew Wolfe-X', 'Sixth Form College 1'), ('WMWMWMWM MWMWMW', ''), ('iiiiiiiiiiiiiiiiiii', ''), ('Æsa WWWWWWWWWWW', 'WWWWWWWWWWWWWWWWWWW'), ('Zoë Müller', '')):
+        p = named(nm, org=org)[0]
+        col = ink(p, lambda r, g, b: WHITE(r, g, b) or amber(r, g, b))
+        check('Name "%s": it fits, a margin each side (%s to %s)' % (nm, min(col or [0]), max(col or [0])), col and min(col) >= 20 and max(col) <= 376)
+    p = named('A')[0]
+    check('one letter: the big one alone, in the middle', not ink(p, WHITE) and abs(sum(ink(p, amber)[i] for i in (0, -1)) / 2 - 197.5) <= 2, ink(p, amber)[:3])
+    p, q = named('Élodie')[0], named('Elodie')[0]
+    check('an accent on the big letter: above it, the letter itself the same height', min(y for y in range(224) if ink(p, amber, y, y + 1)) < 60 < 65 < min(y for y in range(224) if ink(q, amber, y, y + 1)))
+    check('... and in the name', len({hash(named(n)[0]) for n in ('Zoe', 'Zoë', 'Zoé', 'Zoè', 'Zoê')}) == 5)
+    p = named('12345')[0]
+    check('a name of digits: the first one big', ink(p, amber) and ink(p, WHITE))
+    p = named('*** !')[0]
+    check('a name of signs: itself in the glow, no big letter', ink(p, WHITE) and not ink(p, amber, 0, 60) and abs((ink(p, WHITE)[0] + ink(p, WHITE)[-1]) / 2 - 197.5) <= 6)
+    p, q = named('WWWMWWW WWWMWWWWMWW')[0], named('WWWMWWW')[0]
+    check('a name too long to read: its first word', p == q)
+    p = named('WWWWWWWWWWWWWWWWWWW')[0]
+    check('... one word too long: the big letter', ink(p, amber) and not ink(p, WHITE))
+    check('a second line is drawn too, greyer', named('Alex', org='School')[0] != named('Alex')[0])
+    p = named('Alex Morgan', th='OLED')
+    reds = [max(x[::3]) for x in p]     # (OLED's colour has none: what is white)
+    check('Name: it takes the theme\'s colour as it closes, then glows white', reds[15] < 200 <= reds[0] and reds[19] > 240 and p[-1] == BLACK, reds[:24])
+
+    # old settings files: one value from before must not cost the others (it did: the whole file was refused)
+    def oldfile(j):
+        s, f = j
+        st = tempfile.mkdtemp()
+        r = run('OK SETTINGS DOWN UP HOME IDLE', 0, store=st, files=saver(SI_POWERMODE=1, SI_OFFANIM=s, SI_OFFFX=f, SI_MENUANIM=3))
+        r = run('SHIFT AC', 0, 'Amber', store=st, SIM_FRAMEDIR=st)
+        c, _ = cfgfile(st)
+        shutil.rmtree(st, True)
+        return c['SI_MENUANIM'] == 3, (c['SI_OFFANIM'], c['SI_OFFFX'])
+    J = [(s, f) for s in range(1, 8) for f in range(6)]
+    R9 = par(oldfile, J)
+    check('%d old settings files: the other settings stay' % len(J), all(a for a, _ in R9), [j for j, r in zip(J, R9) if not r[0]])
+
+# --- start -----------------------------------------------------------------------------------------------------
+if want('start'):
+    for th in ('Amber', 'Light'):
+        for s in range(1, 4):
+            f, r = frames('IDLE RIGHT', th, 1, 0, s, SIM_POWERON='1')
+            a = [px(b) for w, b in f if w == 'start-anim']
+            k, _ = frames('IDLE RIGHT', th, 1, 0, 0, SIM_POWERON='1')
+            check('%s, %s: out of black, %d ms, moving' % (STARTS[s], th, 16 * len(a)), 10 < len(a) and 16 * len(a) < (900 if s == 1 else 400) and a[0] == BLACK and len({hash(x) for x in a}) > 8, len(a))
+            if s != 2:      # (V210OFF: the tube backwards: a dot, a line, then the picture opens from the middle)
+                lit = [[y for y, v in enumerate(rows_of(x)) if v > 1] for x in a]
+                high = [y[-1] - y[0] + 1 if y else 0 for y in lit]
+                check('... a tube coming on: never smaller again, from the middle (%s)' % high[:24:3], all(b >= q for q, b in zip(high[12:22], high[13:]))
+                      and 0 < high[4] < 80 and high[12] < 50 and high[22] > 100 and all(abs(y[0] + y[-1] - 223) < 30 for y in lit[2:22] if y), high)
+                core = lambda p: sum(max(p[(112 * 396 + x) * 3:(112 * 396 + x) * 3 + 3]) > 200 for x in range(396))
+                n = [core(x) for x in a[5:16]]
+                check('... its line grows from the dot to the panel\'s width', n[0] < 20 and n[-1] == 396 and all(q < b or b == 396 for q, b in zip(n, n[1:])), n)
+            check('... and HOME as it is without', r.raw == frames('IDLE RIGHT', th, 1, 0, 0, SIM_POWERON='1')[1].raw)
+    a = [px(b) for w, b in frames('IDLE RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1')[0] if w == 'start-anim']
+    logo = px(frames('SHIFT AC', 'Amber', 1, 0)[0][0][1])
+    check('CG100+: the mark stands as it is at the off, some 200 ms', 10 <= sum(x == logo for x in a) <= 14, sum(x == logo for x in a))
+    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 0, SIM_POWERON='1')
+    check('None (as it starts): none', not [w for w, _ in f if w == 'start-anim'])
+    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 1)
+    check('CG100+ opened from the OS: none', not [w for w, _ in f if w == 'start-anim'])
+    f, r = frames('RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1')
+    check('a key at once: none of it, and the key is HOME\'s', 'START cancelled at 0 ms' in r.err and r.raw == run('RIGHT', 0, 'Amber').raw)
+    f, r = frames('OK 1 SHIFT AC ON', 'Amber', 1, 0, 3)
+    check('ON after an off: it plays, then the screen', len([1 for w, _ in f if w == 'start-anim']) > 10 and r.raw == run('OK 1 SHIFT AC ON', 0, 'Amber').raw)
+    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1', files=saver())
+    check('Battery Saver: none', not [w for w, _ in f if w == 'start-anim'])
+    f, r = frames('IDLE RIGHT', 'Amber', 1, 0, 1, SIM_POWERON='1', SIM_VANILLA='1')
+    check('SIM_VANILLA: none', not [w for w, _ in f if w == 'start-anim'])
+
+# --- files -----------------------------------------------------------------------------------------------------
 if want('files'):
     check('mkanim.py: a GIF', p1.returncode == p2.returncode == 0 and OWN[:4] == b'CGAN', p1.stderr)
     f, r = frames(OFFK, 'Amber', 7, 0, files=MY)
     a = [px(b) for w, b in f if w.startswith('off-')]
     im = pics[-1]
     at = lambda b, x, y: tuple(b[(y * 396 + x) * 3:(y * 396 + x) * 3 + 3])
-    big = max(range(len(a)), key=lambda i: sum(a[i][::7]))
+    big = 600 // 16 - 1                 # (its twelfth and last)
     c = im.getpixel((60, 40))
     check('off: its frames in the middle, then CRT to black', all(abs(p - q) <= 8 for p, q in zip(at(a[big], 198, 112), c)) and at(a[big], 100, 112) == (0, 0, 0)
           and a[-1] == BLACK and len({hash(x) for x in a}) > 20, (at(a[big], 198, 112), c))
@@ -600,6 +705,7 @@ if want('hook'):
     p = subprocess.run(['cc', '-O2', '-Wall', '-Wno-unused-function', '-o', HK, 'v1pwrhook.c', '../src/fxdraw.c'], capture_output=True, text=True)
     check('the payload builds here (HOOK_HOST)', p.returncode == 0, p.stderr[-300:])
     LEN = int(re.search(r'offhook_len = (\d+)', open(SRC + 'offhook_bin.c').read()).group(1))
+    LOOK = int(re.search(r'offhook_look = (\d+)', open(SRC + 'offhook_bin.c').read()).group(1))
     NEED = int(re.search(r'offhook_need = (\d+)', open(SRC + 'offhook_bin.c').read()).group(1))
 
     def p565(b):
@@ -621,14 +727,16 @@ if want('hook'):
         open(d + '/st', 'wb').write(b[off + LEN:off + size])
         fr = [x for x in sorted(glob.glob(d + '/f/*off-*.ppm'))]
         fr = [open(x, 'rb').read() for x in fr]
+        look = b[off + LOOK:off + LOOK + 24]
         a = [HK, hex(mode), '100', '0', d + '/out', d + '/st' if size > LEN else '']
         if style == 3: open(d + '/scr', 'wb').write(p565(fr[0])); a.append(d + '/scr')
-        q = subprocess.run(a, capture_output=True, text=True)
+        q = subprocess.run(a, capture_output=True, text=True, env=dict(os.environ, HOOK_LOOK=look.hex()))
         raw, n = open(d + '/out', 'rb').read(), 396 * 224 * 2 + 4
         H = [(struct.unpack('<i', raw[i:i + 4])[0], raw[i + 4:i + n]) for i in range(0, len(raw), n)]
-        return dict(sum=h == s and off + size == len(b), mode=mode, still=size - LEN, H=H, fr=fr, rc=q.returncode)
-    jobs = [('Amber', 1, 1, None), ('Amber', 4, 0, None), ('Femboy Dark', 4, 2, None), ('Light', 4, 4, None), ('OLED', 5, 1, None), ('Amber', 6, 5, None),
-            ('Amber', 7, 1, MY), ('Femboy Dark', 4, 3, None), ('Amber', 3, 0, None), ('Amber', 3, 2, None), ('Amber', 3, 4, None)]
+        return dict(look=look, sum=h == s and off + size == len(b), mode=mode, still=size - LEN, H=H, fr=fr, rc=q.returncode)
+    jobs = [('Amber', 1, 1, None), ('Amber', 6, 0, None), ('Femboy Dark', 6, 0, None), ('Light', 6, 0, None), ('OLED', 6, 1, None), ('Amber', 6, 0, owner('Zoë Müller', 'School')),
+            ('Amber', 7, 1, MY), ('Femboy Dark', 7, 0, MY), ('Amber', 3, 0, None), ('Light', 3, 0, None), ('Amber', 3, 1, None)]
+    CRTS = int(re.search(r'CRT_STILL (\d+)', subprocess.run([HK], capture_output=True, text=True).stdout).group(1))
     for j, x in zip(jobs, par(hook, jobs)):
         name = '%s, %s, %s' % (OFF_STYLES[j[1]], EFFECTS[j[2]], j[0])
         if not x or x['rc'] or not x['H']:
@@ -637,18 +745,22 @@ if want('hook'):
         ok = x['sum'] and H[-1][1] == bytes(396 * 224 * 2) and len(H) > 10
         if j[1] != 3:
             fr = x['fr'][-len(H) + 1:]
-            ok = ok and 0 < x['still'] < 56000 and NEED + x['still'] + 8192 < 0x28800
-            if j[1] != 7: ok = ok and H[0][1] == p565(x['fr'][0])
-            if j[2] != 3 and j[1] != 7: ok = ok and all(H[k][1] == p565(fr[k - 1]) for k in (1, len(H) // 2, len(H) - 1))
-            check('%s: CG100+\'s picture and frames, black at the end (%d bytes)' % (name, x['still']), ok, (x['sum'], x['still'], len(H), len(x['fr'])))
+            # (the picture and what the tube takes: all of it before the area's end)
+            box = struct.unpack('<8h', x['look'][8:24]) if j[1] == 6 and not j[2] else (0,) * 8
+            pixels = sum(max(0, box[i + 2] - box[i]) * max(0, box[i + 3] - box[i + 1]) for i in (0, 4))
+            room = 0x28800 - NEED - x['still'] - 9 * 792 - CRTS - pixels * 4 - 128
+            ok = ok and x['still'] > 0 and room >= 0
+            same = [k for k in range(1, len(H)) if H[k][1] != p565(fr[k - 1])]
+            check('%s: CG100+\'s picture and all its %d frames, black at the end (%d bytes, %d left of the area)' % (name, len(H), x['still'], room), ok and not same and
+                  (j[1] == 7 or H[0][1] == p565(x['fr'][0])), (x['sum'], x['still'], len(H), len(x['fr']), room, same[:6]))
         else:
             check('%s: only drawn over what is there, black at the end' % name, ok and x['still'] == 0 and x['mode'] & 255 == 4, (x['mode'], len(H)))
     x = hook(('Amber', 1, 0, None))
     check('CG100+ with CRT (as it starts): the file as it was, no picture in it', x and x['mode'] & 255 == 1 and x['still'] == 0)
     st = tempfile.mkdtemp(dir=TMP)
-    r1 = run('OK IDLE', 0, 'Amber', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='4', SIM_FILELOG='1')
-    r2 = run('OK IDLE', 0, 'Amber', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='4', SIM_FILELOG='1')
-    r3 = run('OK IDLE', 0, 'OLED', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='4', SIM_FILELOG='1')
+    r1 = run('OK IDLE', 0, 'Amber', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='6', files=owner(), SIM_FILELOG='1')
+    r2 = run('OK IDLE', 0, 'Amber', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='6', files=owner(), SIM_FILELOG='1')
+    r3 = run('OK IDLE', 0, 'OLED', store=st, SIM_OSHOOK='3', SIM_OFFSTYLE='6', files=owner(), SIM_FILELOG='1')
     w = ['CUHOOKS' in r.err for r in (r1, r2, r3)]
     check('written once, not again at the next start, again in another theme', w == [True, False, True], w)
 

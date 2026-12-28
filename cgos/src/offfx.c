@@ -148,6 +148,8 @@ void off_prep_drop(void)
     off_styles_changed();
 }
 
+void off_prep_again(void) { begun = false; }
+
 void off_prep_step(void)
 {
     off_effect_t const *e = off_effect();
@@ -351,7 +353,7 @@ void start_play(uint16_t const *f)
     off_effect_t const *e = start_effect(f);
     if(!e || !off_panel_take()) return;
     dma_transfer_wait(0);
-    shown_at = cg_ms();
+    shown_at = cg_ms() + e->hold;       /* (black meanwhile: the first frames are ready before one goes out) */
     off_from = 0;
     run(e, start_ended);
     off_panel_give();
