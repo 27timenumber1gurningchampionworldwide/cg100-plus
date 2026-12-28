@@ -28,6 +28,8 @@ need = A.missing()
 if need: print('needs: %s' % need); sys.exit(1)
 os.makedirs(A.WORK, exist_ok=True)
 A.build()
+TOPICS = 20
+LAST = TOPICS - 1               # the frames DOWN held makes on its way from the first to the last
 LONG = 'Forced Vibrations, Resonance and the Effects of Damping on Both'
 
 
@@ -35,7 +37,7 @@ def pack(name, f):
     src, out = tempfile.mkdtemp(), A.WORK + '/' + name
     os.makedirs(out, exist_ok=True)
     os.mkdir(src + '/physics')
-    for i in range(1, 21): open('%s/physics/%02d.md' % (src, i), 'w').write('ref: 3.1.%d\ngroup: All\n\n# %s\n\nWords.\n' % (i, f % i))
+    for i in range(1, TOPICS + 1): open('%s/physics/%02d.md' % (src, i), 'w').write('ref: 3.1.%d\ngroup: All\n\n# %s\n\nWords.\n' % (i, f % i))
     with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
     return out
 P = {'long': pack('long', LONG + ', part %d'), 'short': pack('short', 'Forced Vibrations, Resonanc %d')}
@@ -93,6 +95,14 @@ for th in ('Light', 'Femboy Dark'):
     check('%s: a step every 16 ms' % th, len(d) > 50 and max(d) < 18 and 15.5 < sum(d) / len(d) < 16.5, d and '%.1f to %.1f ms' % (min(d), max(d)))
     for w in ('held', 'fast', 'mid'):
         a, b = R[th, 'short', w][0], R[th, 'long', w][0]
+        if w == 'held':
+            # The last row ends DOWN's way: the selector slows down onto it, in steps of about 22 ms, and what comes after it is the list drawn again
+            # as it stands. Whether that glide has four steps or five hangs on less than a millisecond, so on where the code lies: frames after it
+            # are not the same ones by number (MEND5)
+            ends = [x[LAST] - x[LAST - 1] if len(x) > LAST else 999 for x in (a, b)]
+            check('%s, held: the last row is reached both ways, its glide at most a step longer' % th, max(ends) < 140 and ends[1] - ends[0] < 31,
+                  '%.0f and %.0f ms' % tuple(ends))
+            a, b = a[:LAST], b[:LAST]
         late = max([y - x for x, y in zip(a, b)] or [99])
     # (eight names are measured up to their dots in each frame; before V210GLIDE this list's frames came 4 ms later still)
         check('%s, %s: %d frames both ways, none more than 8 ms later' % (th, w, len(a)), abs(len(a) - len(b)) < 2 and len(b) > 1 and late < 8, 'the latest %.1f ms; %d and %d' % (late, len(a), len(b)))
