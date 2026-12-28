@@ -11,10 +11,10 @@ find: a particle moves under the action of a variable force, resistance of magni
 F = ma, with the acceleration written the way the question needs:
 | Force in terms of | Wanted | Use a = |
 |---|---|---|
-| t | v or x | dv/dt |
-| x | v | **v dv/dx** |
-| v | the **time**, v and t | dv/dt |
-| v | the **distance**, v and x | **v dv/dx** |
+| t | v or x | $dv/dt$ |
+| x | v | $v*dv/dx$ |
+| v | the **time**, v and t | $dv/dt$ |
+| v | the **distance**, v and x | $v*dv/dx$ |
 
 ! Constant acceleration formulas (suvat). They are wrong as soon as the force changes.
 
@@ -37,8 +37,8 @@ find: resistance kv slows down comes to rest
 3. v = 0 at x = **32 m**
 **Time:**
 1. $2*dv/dt=-0.5v$
-2. ln v = −0.25t + ln 8
-3. v = **8e^(−0.25t)**: it never quite stops, but goes no further than 32 m.
+2. Separate, integrate: $ln(v)=-0.25t+ln(8)$
+3. **$v=8e^(-0.25t)$**: it never quite stops, but goes no further than 32 m.
 
 ## Falling: terminal speed
 find: terminal velocity limiting speed falls from rest air resistance
@@ -47,9 +47,9 @@ At the **terminal speed** the forces balance: a = 0. It is approached, not reach
 0.5 kg, resistance v N, from rest:
 1. $0.5*dv/dt=4.9-v$
 2. v = 4.9 m s⁻¹ makes a = 0: terminal speed
-3. $∫(1/(4.9-v))*dv=∫2*dt$
-4. −ln(4.9 − v) = 2t − ln 4.9
-5. v = **4.9(1 − e^(−2t))**
+3. Separate: $∫1/(4.9-v)*dv=∫2*dt$
+4. $-ln(4.9-v)=2t-ln(4.9)$
+5. **$v=4.9(1-e^(-2t))$**
 ```fig 100
 view 34 6 300 88 0 2.5 0 5.8
 axes "t" "v"
@@ -63,20 +63,22 @@ find: resistance proportional to the square of the speed
 
 0.5 kg falls from rest, resistance 0.1v² N:
 1. $v*dv/dx=9.8-0.2v^2$
-2. $∫(v/(9.8-0.2v^2))*dv=∫dx$
-3. −2.5 ln(9.8 − 0.2v²) = x + c
-4. v² = **49(1 − e^(−0.4x))**
+2. Separate:
+$$∫v/(9.8-0.2v^2)*dv=∫1*dx$$
+3. $-2.5ln(9.8-0.2v^2)=x+c$, with $c=-2.5ln(9.8)$
+4. **$v^2=49(1-e^(-0.4x))$**
 + The top is a multiple of the derivative of the bottom: ln.
 @ edexcel
 
 ## Gravitation
 find: inverse square law gravity rocket escape speed earth radius R
 
-Attraction = k/x², x from the **centre** of the planet. At the surface x = R it is the weight: k/R² = mg, so **k = mgR²**.
-1. $v*dv/dx=-g*R^2/x^2$
-2. $v^2/2=g*R^2/x+c$
-3. v = u at x = R: v² = u² − 2gR + 2gR²/x
-It never comes back if u² ≥ 2gR. R = 6.4 × 10⁶ m, g = 9.8: u ≥ **11 200 m s⁻¹**.
+Attraction = $k/x^2$, x from the **centre** of the planet. At the surface x = R it is the weight: $k/R^2=mg$, so **$k=mgR^2$**.
+1. $v*dv/dx=-(gR^2)/x^2$
+2. $v^2/2=(gR^2)/x+c$
+3. v = u at x = R:
+**$$v^2=u^2-2gR+(2gR^2)/x$$**
+It never comes back if u² ≥ 2gR. With R = 6.4 × 10⁶ m and g = 9.8 that is u ≥ **11 200 m s⁻¹**.
 ! x measured from the surface. The law needs the distance from the centre.
 @ mei
 

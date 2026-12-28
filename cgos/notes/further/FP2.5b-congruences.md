@@ -12,14 +12,14 @@ find: solve the congruence equation, find the least positive residue, explain wh
 |---|---|
 | add, subtract | a ± c ≡ b ± d |
 | multiply | ac ≡ bd |
-| power | aᵏ ≡ bᵏ |
+| power | $a^k≡b^k$ |
 
 - Dividing isn't allowed like that: ka ≡ kb (mod n) gives a ≡ b (mod **n/hcf(k, n)**).
 
 ## Large powers
 find: find the remainder when 3^100 is divided by 7
 
-Find a small power that is ±1, or square again and again. 2¹⁰ (mod 11): 2⁵ = 32 ≡ −1, so 2¹⁰ ≡ **1**.
+Find a small power that is ±1, or square again and again. $2^10$ (mod 11): $2^5=32≡-1$, so $2^10≡1$.
 
 ## ax ≡ b (mod n)
 find: condition for a solution, number of solutions
@@ -27,10 +27,10 @@ find: condition for a solution, number of solutions
 Solutions exist exactly when **hcf(a, n) divides b**. Then there are hcf(a, n) of them mod n.
 **hcf = 1:** multiply by the inverse of a.
 7x ≡ 3 (mod 19)
-1. Euclid: 1 = 3 × 19 − 8 × 7
-2. So 7⁻¹ ≡ −8 ≡ 11 (mod 19)
-3. x ≡ 33 ≡ **14** (mod 19)
-+ Check: 7 × 14 = 98 = 5 × 19 + 3.
+1. Euclid: $1=3×19-8×7$
+2. So the inverse of 7: $7^(-1)≡-8≡11$ (mod 19)
+3. x ≡ 3 × 11 = 33 ≡ **14** (mod 19)
++ Check: $7×14=98=5×19+3$
 
 **hcf > 1:** 6x ≡ 9 (mod 15): 3 divides 9. Divide **all** by 3: 2x ≡ 3 (mod 5), x ≡ 4 (mod 5): x ≡ **4, 9, 14** (mod 15).
 6x ≡ 8 (mod 15): 3 doesn't divide 8: **no solution**.

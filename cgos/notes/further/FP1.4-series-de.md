@@ -7,21 +7,26 @@ find: find a series solution for y in ascending powers of x up to and including 
 
 # Series for a DE
 
-For equations you can't solve: find y, y′, y″, … at the start point from the equation itself, then write the Taylor series.
+For equations you can't solve: find y, $y'$, $y''$, … at the start point from the equation itself, then write the Taylor series.
 
 ## Method
-1. Put the start values in: get y″ (or y′).
-2. **Differentiate the equation.** Products: product rule. y² gives 2yy′.
+1. Put the start values in: get $y''$ (or $y'$).
+2. **Differentiate the equation.** Products: product rule. $y^2$ gives $2y*y'$.
 3. Put the values in again: the next derivative. Go on.
-4. y = y(0) + y′(0)x + y″(0)x²/2! + y‴(0)x³/3! + …
+4. Write the series:
+$$y=y(0)+y'(0)*x+(y''(0))/2!*x^2+(y'''(0))/3!*x^3+...$$
 
 ## Worked example
-y″ + 2xy′ − y = 0, y = 1 and y′ = 1 at x = 0, up to x⁴
-1. x = 0: y″ = y − 2xy′ = **1**
-2. Differentiate: y‴ + 2xy″ + 2y′ − y′ = 0, so y‴ = −y′ = **−1**
-3. Again: y⁽⁴⁾ + 2xy‴ + 2y″ + y″ = 0, so y⁽⁴⁾ = −3y″ = **−3**
-4. y = 1 + x + x²/2 − x³/6 − 3x⁴/24
-**y = 1 + x + ½x² − ⅙x³ − ⅛x⁴ + …**
+$y''+2x*y'-y=0$ with y = 1 and $y'=1$ at x = 0, up to $x^4$
+1. x = 0: $y''=y-2x*y'=1$
+2. Differentiate:
+$$y'''+2x*y''+2y'-y'=0$$
+At x = 0: $y'''=-y'=-1$
+3. Again, with $y_4$ for the 4th derivative:
+$$y_4+2x*y'''+2y''+y''=0$$
+At x = 0: $y_4=-3y''=-3$
+4. Into the series, $3/4!=1/8$:
+**$$y=1+x+1/2*x^2-1/6*x^3-1/8*x^4+...$$**
 + Write each differentiated equation down before you put 0 in: it has its own mark.
 ! Putting x = 0 in first and then differentiating.
 ! Forgetting the factorials.

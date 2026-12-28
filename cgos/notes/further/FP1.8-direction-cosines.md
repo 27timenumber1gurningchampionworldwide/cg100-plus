@@ -12,18 +12,22 @@ find: find the direction cosines of the line, find the angles the line makes wit
 $$l^2+m^2+n^2=1$$ learn
 
 ## Worked example
-Line with direction (2, −1, 2): length √(4 + 1 + 4) = 3.
-l = 2/3, m = −1/3, n = 2/3
-Angles: **48.2°, 109.5°, 48.2°**
+Line with direction (2, −1, 2):
+1. Length: $√(4+1+4)=3$
+2. **$l=2/3$**, **$m=-1/3$**, **$n=2/3$**
+3. Angles with the axes: **48.2°, 109.5°, 48.2°**
+
 A direction and its opposite have opposite signs: both are right.
 
 ## Find the third
 find: line makes angles of 60 and 45 with the axes
 
-60° with x, 45° with y: ¼ + ½ + n² = 1, n = ±½: 60° or 120° with z.
+60° with x, 45° with y:
+$$1/4+1/2+n^2=1$$
+So $n=±1/2$: 60° or 120° with z.
 
 ## Two lines
-cos of the angle between them = l₁l₂ + m₁m₂ + n₁n₂.
+cos of the angle between them = $l_1*l_2+m_1*m_2+n_1*n_2$
 
 ## Go on
 [Work one out](solve:Further: Direction Cosines)

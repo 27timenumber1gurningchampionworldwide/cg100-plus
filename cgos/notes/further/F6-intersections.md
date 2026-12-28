@@ -10,11 +10,12 @@ find: show that the lines are skew, determine whether the lines intersect, find 
 ## Two lines
 find: skew lines, show lines do not intersect
 
-r = (1, 2, 3) + λ(2, 1, −1) and r = (4, 1, 1) + μ(−1, 2, 1)
+$$vec(r)=col(1,2,3)+λ*col(2,1,-1)$$
+$$vec(r)=col(4,1,1)+μ*col(-1,2,1)$$
 1. x: 1 + 2λ = 4 − μ
 2. y: 2 + λ = 1 + 2μ
-3. These give λ = 1, μ = 1
-4. z: 3 − 1 = 2 and 1 + 1 = 2. They agree.
+3. These give λ = 1 and μ = 1.
+4. z: $3-λ=2$ and $1+μ=2$. They agree.
 5. They meet at **(3, 3, 2)**
 | Directions | Third equation | The lines are |
 |---|---|---|
@@ -27,8 +28,8 @@ r = (1, 2, 3) + λ(2, 1, −1) and r = (4, 1, 1) + μ(−1, 2, 1)
 
 ## Line and plane
 The first line and 2x − 4y + z = 4:
-1. 2(1 + 2λ) − 4(2 + λ) + (3 − λ) = 4
-2. −3 − λ = 4, λ = −7
+1. $2(1+2λ)-4(2+λ)+(3-λ)=4$
+2. −3 − λ = 4, so λ = −7
 3. Point **(−13, −5, 10)**
 + λ disappears: 0 = 0 means the line is **in** the plane, 0 = 5 means it is **parallel** to it.
 
@@ -36,9 +37,11 @@ The first line and 2x − 4y + z = 4:
 find: line of intersection of two planes
 
 x + y + z = 6 and 2x − y + z = 3
-1. Direction n₁ × n₂ = (1, 1, 1) × (2, −1, 1) = (2, 1, −3)
-2. A point: put z = 0. x + y = 6, 2x − y = 3, so (3, 3, 0)
-3. **r = (3, 3, 0) + t(2, 1, −3)**
+1. Direction:
+$$col(1,1,1)×col(2,-1,1)=col(2,1,-3)$$
+2. A point: put z = 0. x + y = 6 and 2x − y = 3 give (3, 3, 0)
+3. The line:
+**$$vec(r)=col(3,3,0)+t*col(2,1,-3)$$**
 
 ## Go on
 [Work one out](solve:Further: 3D Lines and Planes)

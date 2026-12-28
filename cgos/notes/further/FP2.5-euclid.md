@@ -21,9 +21,11 @@ hcf = **21**
 find: Bezout's identity back substitution, find x and y with ax + by = hcf
 
 There are whole numbers x, y with **ax + by = hcf(a, b)**. Go back up the lines:
-1. 21 = 462 − 3 × 147
-2. = 462 − 3 × (1071 − 2 × 462)
-3. **21 = 7 × 462 − 3 × 1071**
+1. $21=462-3×147$
+2. Put 147 in:
+$$21=462-3×(1071-2×462)$$
+3. Collect:
+**$$21=7×462-3×1071$$**
 ! Multiplying the brackets out into one number. Keep 1071 and 462 as they are.
 + Check with the calculator: 3234 − 3213 = 21.
 ax + by = c has whole solutions exactly when the hcf divides c. All others: add b/h to x and take a/h from y.
@@ -32,7 +34,9 @@ ax + by = c has whole solutions exactly when the hcf divides c. All others: add 
 find: show that two expressions are coprime, relatively prime, Euclid's lemma
 
 hcf = 1: **coprime**. If d divides b and c, it divides **bx + cy** for all whole x, y.
-**Show** that 5n + 3 and 3n + 2 are coprime: a common factor d also divides 5(3n + 2) − 3(5n + 3) = 1, so d = 1.
+**Show** that 5n + 3 and 3n + 2 are coprime: a common factor d also divides
+$$5(3n+2)-3(5n+3)=1$$
+so d = 1.
 **Euclid's lemma:** a divides rs and hcf(a, r) = 1, then a divides s.
 **Fundamental theorem:** each whole number above 1 is a product of primes in one way only.
 

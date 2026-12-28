@@ -56,7 +56,7 @@ $$I_4=3/4×I_2=3/4×1/2×I_0$$
 | $(1-x^2)^n$ | parts, then write x² with the bracket |
 | $x^n*√(1-x)$ | parts, then write x with the bracket |
 
-For (ln x)ⁿ the other part is 1. cos goes as sin. The one with tan needs no parts.
+For the power of ln x the other part is 1. cos goes as sin. The one with tan needs no parts.
 
 ! Stopping before the lowest one: work out $I_0$ or $I_1$ itself.
 

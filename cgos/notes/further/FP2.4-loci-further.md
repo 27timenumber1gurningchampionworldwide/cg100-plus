@@ -7,18 +7,16 @@ find: show that the locus is a circle, find the centre and radius, sketch the lo
 
 # Further Loci
 
-| Condition | Locus |
-|---|---|
-| \|z − a\| = k\|z − b\|, k ≠ 1 | a **circle** (k = 1: perpendicular bisector) |
-| arg((z − a)/(z − b)) = β | an **arc** of a circle from a to b, without a and b |
+- $|z-a|=k|z-b|$, k ≠ 1: a **circle** (k = 1: perpendicular bisector)
+- $arg((z-a)/(z-b))=β$: an **arc** of a circle from a to b, without a and b
 
 ## |z − a| = k|z − b|
 find: circle of apollonius centre radius
 
-Example: |z − 6| = 2|z|
-1. z = x + iy, square: (x − 6)² + y² = **4**(x² + y²)
-2. 3x² + 3y² + 12x − 36 = 0, ÷ 3
-3. (x + 2)² + y² = 16: centre **−2**, radius **4**
+Example: $|z-6|=2|z|$
+1. z = x + iy, square: $(x-6)^2+y^2=4(x^2+y^2)$
+2. $3x^2+3y^2+12x-36=0$, divide by 3
+3. $(x+2)^2+y^2=16$: centre **−2**, radius **4**
 ! Forgetting to square k.
 
 ## The arc
@@ -45,12 +43,13 @@ text 246 70 "radius 2√2"
 ```
 | β | Arc |
 |---|---|
-| < π/2 | larger than half a circle |
-| π/2 | half a circle, ab the diameter |
-| > π/2 | smaller than half |
+| $β<π/2$ | larger than half a circle |
+| $β=π/2$ | half a circle, ab the diameter |
+| $β>π/2$ | smaller than half |
 
 **Which side?** β > 0: go round the arc from a to b **anticlockwise**. Test one point: z = 2 + 5i has arg(z − 4) > arg z, so above.
-**Centre:** on the perpendicular bisector of ab. The angle at the centre is **2β**: radius = ½|a − b|/sin β.
+**Centre:** on the perpendicular bisector of ab. The angle at the centre is **2β**:
+$$"radius"=(1/2*|a-b|)/sin(β)$$
 + Mark a and b with open circles.
 ! Drawing the whole circle.
 

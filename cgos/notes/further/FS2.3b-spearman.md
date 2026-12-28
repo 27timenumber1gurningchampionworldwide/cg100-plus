@@ -45,8 +45,10 @@ text 304 45 "1" c blue
 text 338 45 "1" c blue
 ```
 
-Σd² = 10. rₛ = 1 − 60/(8 × 63) = **0.881**
-! 1 − 6Σd² ÷ n(n² − 1) with the "1 −" inside the fraction.
+Σd² = 10:
+$$r_s=1-(6×10)/(8×63)$$
+**$$=0.881$$**
+! The "1 −" inside the fraction. It stands before it.
 + Σd must be 0: a quick check.
 
 ## Test

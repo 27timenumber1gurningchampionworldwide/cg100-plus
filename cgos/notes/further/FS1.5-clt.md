@@ -9,8 +9,8 @@ find: use the central limit theorem to estimate the probability that the mean of
 # Central Limit Theorem
 
 Take a random sample of n from **any** population with mean μ and variance σ². For **large n** the sample mean is approximately normal:
-> $bar(X)$ ≈ N(μ, σ²/n)
-The standard deviation σ/√n is the **standard error**.
+$$bar(X)≈N(μ,σ^2/n)$$
+The standard deviation $σ/√n$ is the **standard error**.
 @ ocr
 
 Large: about n > 25.
@@ -32,29 +32,36 @@ Large: about n > 30.
 find: sample of 50 from a Poisson distribution, mean of a sample greater than
 
 X ~ Po(3), sample of 50. P(mean > 3.4)?
-1. μ = 3, σ² = 3, so variance of the mean 3/50 = 0.06
-2. z = (3.4 − 3)/√0.06 = 1.633
-3. **0.0512**
+1. μ = 3, σ² = 3, so variance of the mean $3/50=0.06$
+2. Standardise:
+$$z=(3.4-3)/√0.06=1.633$$
+3. P(Z > 1.633) = **0.0512**
 Total instead of mean: ΣX ≈ N(nμ, nσ²).
-! Dividing by n twice, or forgetting it: use √(σ²/n).
+! Dividing by n twice, or forgetting it: use $√(σ^2/n)$.
 
 @ mei
 ## Continuity correction
 find: continuity correction discrete total
 
 A total of whole numbers: go to the half. X ~ Po(3), 50 of them: total ≈ N(150, 150).
-P(total > 170) = P(total ≥ 171) ≈ P(Y > **170.5**): z = 20.5/√150 = 1.674, **0.0471**
+1. P(total > 170) = P(total ≥ 171) ≈ P(Y > **170.5**)
+2. $z=20.5/√150=1.674$
+3. **0.0471**
 @ all
 
 ## How large must n be?
-P(mean within 0.2 of μ) ≥ 0.95: 0.2 ≥ 1.96σ/√n, n ≥ (1.96σ/0.2)². Round **up**.
+P(mean within 0.2 of μ) ≥ 0.95:
+1. $0.2≥(1.96σ)/√n$
+2. $√n≥(1.96σ)/0.2$
+3. $n≥((1.96σ)/0.2)^2$. Round **up**.
 @ ocr mei
 
 ## Test a mean
 find: hypothesis test population mean normal z test large sample unknown variance
 
 H₀: μ = 20, H₁: μ > 20, n = 40, mean 20.9, s² = 6.4
-1. z = 0.9/√(6.4/40) = 2.25
+1. The test value:
+$$z=(20.9-20)/√(6.4/40)=2.25$$
 2. 5%, one tail: 1.645. 2.25 > 1.645: reject H₀.
 3. "There is evidence that the mean … has gone up."
 Large n: s² may stand for σ². Small n, normal population, σ² unknown: t.

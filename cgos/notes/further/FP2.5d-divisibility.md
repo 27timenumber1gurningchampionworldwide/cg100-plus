@@ -21,10 +21,10 @@ find: prove the divisibility test for 11, find the missing digits so that the nu
 ## Prove one
 find: show that a number is divisible by 9 if and only if the sum of its digits
 
-N = a + 10b + 100c + …
-- **9 (and 3):** 10 ≡ 1, so N ≡ a + b + c + …
-- **11:** 10 ≡ −1, so N ≡ a − b + c − …
-- **4:** 100 ≡ 0, so N ≡ a + 10b
+$N=a+10b+100c+...$
+- **9 (and 3):** 10 ≡ 1, so $N≡a+b+c+...$
+- **11:** 10 ≡ −1, so $N≡a-b+c-...$
+- **4:** 100 ≡ 0, so $N≡a+10b$
 The remainder is the same too, so "if and only if" comes for free.
 
 ## By 36, 72, …
@@ -45,7 +45,9 @@ N = 10a + b (b the last digit). Find k with 10k ≡ 1 (mod p). Then p divides N 
 | 23 | a + 7b | 47 | a − 14b |
 | 29 | a + 3b | | |
 
-**Proof for 7:** 10a + b = 10(a − 2b) + 21b, 7 divides 21b, and hcf(10, 7) = 1.
+**Proof for 7:**
+$$10a+b=10(a-2b)+21b$$
+7 divides 21b, and hcf(10, 7) = 1.
 1001: 100 − 2 = 98, 9 − 16 = −7: divisible by 7.
 @ all
 

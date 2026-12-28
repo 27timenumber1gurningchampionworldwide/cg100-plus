@@ -7,14 +7,22 @@ find: show that an equation of the tangent at P is, find the equation of the loc
 
 # Conics: Tangents, Loci
 
-Find dy/dx with the parameter: **dy/dx = (dy/dt) ÷ (dx/dt)**, then y − y₁ = m(x − x₁). Normal: −1/m.
+Find $dy/dx$ with the parameter:
+$$dy/dx=dy/dt÷dx/dt$$
+Then $y-y_1=m(x-x_1)$. Normal: gradient $-1/m$.
 
-| Point | Tangent | Normal |
-|---|---|---|
-| (at², 2at) | ty = x + at² | y + tx = 2at + at³ |
-| (a cos t, b sin t) | bx cos t + ay sin t = ab | ax sin t − by cos t = (a² − b²) sin t cos t |
-| (a sec t, b tan t) | bx sec t − ay tan t = ab | ax sin t + by = (a² + b²) tan t |
-| (ct, c/t) | x + t²y = 2ct | t³x − ty = c(t⁴ − 1) |
+1. **Parabola** at $(at^2,2at)$
+Tangent: $ty=x+at^2$
+Normal: $y+tx=2at+at^3$
+2. **Ellipse** at $(a*cos(t),b*sin(t))$
+Tangent: $bx*cos(t)+ay*sin(t)=ab$
+Normal: $ax*sin(t)-by*cos(t)=(a^2-b^2)*sin(t)*cos(t)$
+3. **Hyperbola** at $(a*sec(t),b*tan(t))$
+Tangent: $bx*sec(t)-ay*tan(t)=ab$
+Normal: $ax*sin(t)+by=(a^2+b^2)*tan(t)$
+4. **xy = c²** at $(ct,c/t)$
+Tangent: $x+t^2*y=2ct$
+Normal: $t^3*x-ty=c(t^4-1)$
 
 + Unless the question says "write down", derive it.
 
@@ -23,9 +31,9 @@ find: condition for a line to touch the conic
 
 | Conic | Condition |
 |---|---|
-| parabola y² = 4ax | k = a/m |
-| ellipse | k² = a²m² + b² |
-| hyperbola | k² = a²m² − b² |
+| parabola y² = 4ax | $k=a/m$ |
+| ellipse | $k^2=a^2*m^2+b^2$ |
+| hyperbola | $k^2=a^2*m^2-b^2$ |
 
 **Why:** put the line into the conic, a quadratic in x, discriminant 0.
 
@@ -38,10 +46,16 @@ Points p and q on y² = 4ax: chord (p + q)y = 2x + 2apq. The tangents meet at (a
 find: find the locus, eliminate the parameter
 
 1. Write the point's x and y with t.
-2. Get rid of t: from one put into the other, or cos² + sin² = 1, sec² − tan² = 1.
+2. Get rid of t: from one put into the other, or $cos^2(t)+sin^2(t)=1$, $sec^2(t)-tan^2(t)=1$.
 3. Give the equation, and which part of it if t is limited.
-**Example:** the tangent at P(at², 2at) meets the y-axis at Q(0, at). Midpoint of PQ: x = ½at², y = (3/2)at.
-t = 2y/(3a), so x = ½a × 4y²/(9a²): **y² = (9/2)ax**, a parabola.
+**Example:** the tangent at $P(at^2,2at)$ meets the y-axis at $Q(0,at)$. Find the locus of the midpoint of PQ.
+1. $x=1/2*at^2$ and $y=3/2*at$
+2. From y: $t=(2y)/(3a)$
+3. Into x:
+$$x=1/2*a×(4y^2)/(9a^2)$$
+4. Tidy:
+**$$y^2=9/2*ax$$**
+a parabola.
 ! Mixing the t of the point with the x and y of the moving line. Name the fixed point's letter t only.
 
 ## Go on

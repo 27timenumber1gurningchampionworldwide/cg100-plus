@@ -11,7 +11,9 @@ find: find the equation of the regression line, interpret the value of b, commen
 y on x: **y = a + bx**, the line with the smallest sum of (residual)².
 $$b=S_(xy)/S_(xx)$$
 $$a=bar(y)-b*bar(x)$$
-It passes through the point of the means. Sxy = Σxy − ΣxΣy/n, Sxx = Σx² − (Σx)²/n.
+$$S_(xy)=∑xy-(∑x*∑y)/n$$
+$$S_(xx)=∑x^2-(∑x)^2/n$$
+The line passes through the point of the means.
 
 ## See it
 ```fig 118
@@ -33,7 +35,12 @@ text 244 44 "red: residuals" red
 text 244 64 "y − (a + bx)"
 text 244 84 "They add up to 0"
 ```
-x: 1, 2, 3, 4, 5, y: 2, 3, 5, 6, 9. Means 3 and 5, Sxx = 10, Sxy = 17: b = 1.7, a = 5 − 1.7 × 3 = **−0.1**
+x: 1, 2, 3, 4, 5, y: 2, 3, 5, 6, 9.
+1. Means 3 and 5
+2. $S_(xx)=55-15^2/5=10$
+3. $S_(xy)=92-(15×25)/5=17$
+4. $b=17/10$ = **1.7**
+5. a = 5 − 1.7 × 3 = **−0.1**
 
 ## Say what a and b mean
 find: interpret the gradient, interpret the intercept in context
@@ -47,7 +54,7 @@ find: interpolation extrapolation reliable
 - Outside: **extrapolation**, not reliable: the pattern may change.
 - y on x is for estimating **y** from x.
 @ mei
-- To estimate x from y use the line **x on y**: b′ = Sxy/Syy, also through the means. Only if both variables are random. The closer r is to ±1, the closer the two lines.
+- To estimate x from y use the line **x on y**: gradient $S_(xy)/S_(yy)$, also through the means. Only if both variables are random. The closer r is to ±1, the closer the two lines.
 @ all
 
 ## Residuals
@@ -56,14 +63,22 @@ find: residual sum of squares outlier linear model suitable pattern
 Residual = observed y − y on the line. Scattered around 0: a line fits. A **curve** in them: it doesn't. One very large: a possible outlier.
 @ edexcel
 $$RSS=S_(yy)-(S_(xy))^2/S_(xx)$$
-Here 30 − 17²/10 = **1.1** = 0.4² + 0.3² + 0² + 0.7² + 0.6².
-Smaller RSS, better fit: compare only for the same y data. RSS = Syy(1 − r²).
+Here
+$$RSS=30-17^2/10$$
+**$$=1.1$$**
++ Check with the residuals: $0.4^2+0.3^2+0^2+0.7^2+0.6^2=1.1$
+Smaller RSS, better fit: compare only for the same y data.
+$$RSS=S_(yy)*(1-r^2)$$
 @ all
 
 ## Coding
 find: coded data u = (x - a)/b regression line
 
-Find the line in the coded letters, then put the codes in and make y the subject. x = 10u + 50 and y = 3 + 2u: u = (x − 50)/10, y = 0.2x − 7.
+Find the line in the coded letters, then put the codes in and make y the subject.
+x = 10u + 50 and y = 3 + 2u:
+1. $u=(x-50)/10$
+2. $y=3+2*(x-50)/10$
+3. **y = 0.2x − 7**
 ! Only changing the numbers a and b by feeling.
 
 ## Go on

@@ -18,26 +18,29 @@ T sends each z to w = f(z). To find what a line or circle becomes: **make z the 
 ## Worked example
 find: w = (z + i)/(z - i)
 
-w = (z + i)/(z − i), |z| = 1
-1. w(z − i) = z + i, z(w − 1) = i(w + 1)
-2. z = i(w + 1)/(w − 1)
-3. |z| = 1: |w + 1| = |w − 1|
+$w=(z+i)/(z-i)$ with |z| = 1
+1. $w(z-i)=z+i$, so $z(w-1)=i(w+1)$
+2. Make z the subject:
+$$z=(i(w+1))/(w-1)$$
+3. |z| = 1 gives $|w+1|=|w-1|$
 4. Perpendicular bisector of −1 and 1: **the imaginary axis**, u = 0
 
 ## Condition on x or y
 find: image of the line x = 1, image of the real axis
 
-w = 1/z, line Re z = ½. z = 1/w = (u − iv)/(u² + v²)
-1. x = u/(u² + v²) = ½
-2. u² + v² − 2u = 0: (u − 1)² + v² = 1
-3. **Circle**, centre 1, radius 1 (without 0)
+$w=1/z$, line $"Re"(z)=1/2$
+1. z in terms of w:
+$$z=1/w=(u-iv)/(u^2+v^2)$$
+2. Its real part: $x=u/(u^2+v^2)=1/2$
+3. $u^2+v^2-2u=0$, so $(u-1)^2+v^2=1$
+4. **Circle**, centre 1, radius 1 (without 0)
 
 ## w = z²
-u = x² − y², v = 2xy. Line x = 1: u = 1 − y², v = 2y, so **v² = 4(1 − u)**, a parabola.
+$u=x^2-y^2$ and $v=2xy$. Line x = 1: $u=1-y^2$ and $v=2y$, so **$v^2=4(1-u)$**, a parabola.
 |z| = r becomes |w| = r². A wedge of angle α becomes one of 2α.
 
 ## Good to know
-- w = (az + b)/(cz + d) sends circles and lines to circles or lines.
+- $w=(az+b)/(cz+d)$ sends circles and lines to circles or lines.
 - A line comes out when the z with cz + d = 0 lies on the curve.
 - **Region:** test one point inside.
 - w = az + b: turn and enlarge by a, then move by b.

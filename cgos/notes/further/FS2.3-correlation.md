@@ -11,7 +11,9 @@ find: test whether there is evidence of positive correlation, state an assumptio
 $$r=S_(xy)/sqrt(S_(xx)*S_(yy))$$
 From −1 to 1. How close the points lie to a **straight line**: ±1 on it, 0 no linear correlation.
 **Coding** (x → ax + b with a > 0) doesn't change r.
-x: 1 to 5, y: 2, 3, 5, 6, 9: r = 17/√(10 × 30) = **0.981**
+x: 1 to 5, y: 2, 3, 5, 6, 9:
+$$r=17/√(10×30)$$
+**$$=0.981$$**
 
 ## Test
 find: hypothesis test for rho equals zero

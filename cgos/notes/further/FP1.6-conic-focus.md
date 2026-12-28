@@ -9,16 +9,19 @@ find: find the coordinates of the foci and the equations of the directrices, fin
 
 A conic is all points P with **SP = e × PM**: S the focus, PM the distance to the directrix, e the **eccentricity**.
 
-| | Ellipse | Hyperbola | Parabola |
-|---|---|---|---|
-| Equation | $x²/a²+y²/b²=1$ | $x²/a²-y²/b²=1$ | y² = 4ax |
-| e | 0 < e < 1 | e > 1 | e = 1 |
-| b² | a²(1 − e²) | a²(e² − 1) | |
-| Focus | (±ae, 0) | (±ae, 0) | (a, 0) |
-| Directrix | x = ±a/e | x = ±a/e | x = −a |
-| Points | (a cos t, b sin t) | (a sec t, b tan t) or (±a cosh t, b sinh t) | (at², 2at) |
+| | Ellipse | Hyperbola |
+|---|---|---|
+| Equation | $x^2/a^2+y^2/b^2=1$ | $x^2/a^2-y^2/b^2=1$ |
+| e | 0 < e < 1 | e > 1 |
+| b² | $a^2*(1-e^2)$ | $a^2*(e^2-1)$ |
+| Focus | (±ae, 0) | (±ae, 0) |
+| Directrix | $x=±a/e$ | $x=±a/e$ |
 
-The table is given. Learn SP = e × PM.
+Points of the ellipse: $(a*cos(t),b*sin(t))$
+Of the hyperbola: $(a*sec(t),b*tan(t))$ or $(±a*cosh(t),b*sinh(t))$
+**Parabola** $y^2=4ax$: e = 1, focus (a, 0), directrix x = −a, points $(at^2,2at)$.
+
+All this is given. Learn SP = e × PM.
 
 ## See it
 ```fig 120
@@ -39,20 +42,23 @@ num 4 26 "PM = " 6.25-5*cos(U) 3
 num 330 60 "" (5-4*cos(U))/(6.25-5*cos(U)) 2
 text 334 46 "ratio"
 ```
-x²/25 + y²/9 = 1: 9 = 25(1 − e²), **e = 0.8**, foci **(±4, 0)**, directrices **x = ±6.25**.
+For $x^2/25+y^2/9=1$:
+1. $9=25(1-e^2)$, so **e = 0.8**
+2. Foci at ±5 × 0.8: **(±4, 0)**
+3. Directrices $x=±5/0.8$ = **±6.25**
 For an ellipse also SP + S′P = **2a**, for a hyperbola the difference is 2a.
 
 ## Which way round?
 find: foci on the y axis
 
-If b > a in the ellipse, the foci are on the y-axis: a² = b²(1 − e²), foci (0, ±be), y = ±b/e.
+If b > a in the ellipse, the foci are on the y-axis: $a^2=b^2*(1-e^2)$, foci (0, ±be), directrices $y=±b/e$.
 - 1 − e² for the ellipse, e² − 1 for the hyperbola.
 
 ## Rectangular hyperbola
 find: xy = c^2 eccentricity root 2
 
-xy = c²: points (ct, c/t), the axes are its asymptotes. x² − y² = a² is one too. **e = √2**.
-Hyperbola's asymptotes: y = ±(b/a)x.
+$xy=c^2$: points $(ct,c/t)$, the axes are its asymptotes. $x^2-y^2=a^2$ is one too. **$e=√2$**.
+Hyperbola's asymptotes: $y=±b/a*x$
 
 ## Go on
 [Work one out](solve:Further: Conic from its Focus)

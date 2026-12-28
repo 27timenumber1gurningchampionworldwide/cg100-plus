@@ -14,7 +14,7 @@ E = total × probability from the model. Large X²: bad fit, **reject** (always 
 
 ## Method
 1. H₀ and H₁ with the model named.
-2. If a parameter isn't given, estimate it: λ = mean; binomial p = mean/n.
+2. If a parameter isn't given, estimate it: λ = mean; binomial $p="mean"/n$.
 3. E for each class. The last class is "**or more**": 1 − the others. The E add up to the total.
 @ edexcel ocr
 4. Any E below **5**: join it to its neighbour (O and E).
@@ -45,8 +45,11 @@ text 264 27 "6" c
 text 310 27 "11" c
 ```
 
-E = 10 each. X² = (4 + 4 + 1 + 16 + 16 + 1)/10 = **4.2**
-ν = 6 − 1 = 5, 5%: 11.07. 4.2 < 11.07: no evidence that it is unfair.
+1. E = 10 each.
+2. The differences squared, over 10:
+$$X^2=(4+4+1+16+16+1)/10$$
+**$$=4.2$$**
+3. ν = 6 − 1 = 5, 5%: 11.07. 4.2 < 11.07: no evidence that it is unfair.
 
 ## Poisson with λ from the data
 find: fit poisson mean estimated

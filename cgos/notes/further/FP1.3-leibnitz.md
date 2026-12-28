@@ -8,34 +8,39 @@ find: use Leibnitz's theorem to find the nth derivative, show that (1-x^2)y_(n+2
 # Leibnitz's Theorem
 
 The nth derivative of a product, with the numbers of the binomial theorem:
-(uv)ₙ = u vₙ + n u₁vₙ₋₁ + ½n(n − 1) u₂vₙ₋₂ + … + uₙv
-uᵣ means: differentiated r times. The coefficients are ⁿCᵣ.
+$$(uv)_n=u*v_n+n*u_1*v_(n-1)+(n(n-1))/2*u_2*v_(n-2)+...+u_n*v$$
+$u_r$ means: differentiated r times. The coefficients are ⁿCᵣ.
 
 ## Method
 1. Take the factor that **dies** (x, x², …) as u: only a few terms are left.
-2. Write v, vₙ, vₙ₋₁ …
+2. Write v, $v_n$, $v_(n-1)$ …
 3. Put them in, take out the common factor.
 
 | v | nth derivative |
 |---|---|
-| e^(ax) | aⁿe^(ax) |
-| sin ax | aⁿ sin(ax + ½nπ) |
-| cos ax | aⁿ cos(ax + ½nπ) |
+| $e^(ax)$ | $a^n*e^(ax)$ |
+| $sin(ax)$ | $a^n*sin(ax+1/2*nπ)$ |
+| $cos(ax)$ | $a^n*cos(ax+1/2*nπ)$ |
 
 ## Worked example
-y = x²e^(3x). u = x²: u₁ = 2x, u₂ = 2, then 0.
-1. yₙ = x² 3ⁿe^(3x) + n(2x) 3ⁿ⁻¹e^(3x) + ½n(n − 1)(2) 3ⁿ⁻²e^(3x)
-2. **yₙ = 3ⁿ⁻²e^(3x)(9x² + 6nx + n(n − 1))**
-+ Test with n = 1: 3⁻¹e^(3x)(9x² + 6x) = e^(3x)(3x² + 2x). Right.
+$y=x^2*e^(3x)$. Take $u=x^2$: $u_1=2x$, $u_2=2$, then 0.
+1. Three terms are left (in the third, $1/2$ × 2 = 1):
+$$y_n=3^n*x^2*e^(3x)+n×2x×3^(n-1)*e^(3x)+n(n-1)×3^(n-2)*e^(3x)$$
+2. Take out $3^(n-2)*e^(3x)$:
+**$$y_n=3^(n-2)*e^(3x)*(9x^2+6nx+n(n-1))$$**
++ Test with n = 1: $3^(-1)*e^(3x)*(9x^2+6x)=e^(3x)*(3x^2+2x)$. Right.
 
 ## On an equation
 find: differentiate the equation n times, recurrence between derivatives, maclaurin
 
-(1 − x²)y″ − xy′ = 0, as for y = arcsin x. n times:
-1. (1 − x²)yₙ₊₂ − 2nx yₙ₊₁ − n(n − 1)yₙ − xyₙ₊₁ − nyₙ = 0
-2. **(1 − x²)yₙ₊₂ − (2n + 1)xyₙ₊₁ − n²yₙ = 0**
-3. At x = 0: yₙ₊₂ = n²yₙ, which gives the Maclaurin series.
-- y″ is already differentiated twice: n more times is yₙ₊₂.
+$(1-x^2)*y''-x*y'=0$, as for y = arcsin x. n times:
+1. First product, u is $1-x^2$:
+$$(1-x^2)*y_(n+2)-2nx*y_(n+1)-n(n-1)*y_n$$
+2. Second product, u is x: $-x*y_(n+1)-n*y_n$
+3. Together:
+**$$(1-x^2)*y_(n+2)-(2n+1)*x*y_(n+1)-n^2*y_n=0$$**
+4. At x = 0: $y_(n+2)=n^2*y_n$, which gives the Maclaurin series.
+- $y''$ is already differentiated twice: n more times is $y_(n+2)$.
 
 ## Go on
 [Work one out](solve:Further: Leibnitz's Theorem)

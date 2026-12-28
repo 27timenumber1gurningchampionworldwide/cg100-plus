@@ -23,7 +23,9 @@ find: paired t-test differences
 Differences 3, 1, 4, −1, 2, 3 (after − before):
 1. H₀: mean difference = 0, H₁: mean difference > 0
 2. Mean 2, s² = 3.2, n = 6
-3. t = 2/√(3.2/6) = **2.74**
+3. The test value:
+$$t=2/√(3.2/6)$$
+**$$=2.74$$**
 4. ν = 5, 5% one tail: 2.015. Reject H₀.
 Condition: the **differences** are normal.
 Why pairs: the differences between the people drop out.
@@ -44,8 +46,11 @@ $$((n_1-1)s_1^2+(n_2-1)s_2^2)/(n_1+n_2-2)$$ given
 $$t=(bar(x)-bar(y))/(s*sqrt(1/n_1+1/n_2))$$ given
 ν = n₁ + n₂ − 2. Conditions: normal, independent, **equal variances** (test it with F).
 **Example:** n 8 and 10, means 24.5 and 22.1, s² 4.2 and 5.1
-1. s² = (7 × 4.2 + 9 × 5.1)/16 = 4.706
-2. t = 2.4/√(4.706 × 0.225) = **2.33**
+1. Pooled variance:
+$$s^2=(7×4.2+9×5.1)/16=4.706$$
+2. $1/8+1/10=0.225$, so
+$$t=(24.5-22.1)/√(4.706×0.225)$$
+**$$=2.33$$**
 3. ν = 16, 5% two tails: 2.120. Reject H₀: the means differ.
 4. 95% interval: 2.4 ± 2.120 × 1.029: **0.22 to 4.58**
 0 isn't in it: the same answer.
