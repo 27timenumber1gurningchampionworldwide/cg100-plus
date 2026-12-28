@@ -196,6 +196,8 @@ void settings_power_apply(void);
 /* APPS1: System > Reset > Settings: every app's Settings item and System's CSV Format back
    to the factory values (Display, Power, Battery, Capture Format and CG100+'s own stay), saved */
 void settings_reset_setup(void);
+/* RESETALL: the same with CG100+ on: every setting as a new CG100+ has it (the subjects, the language and the country stay) */
+void settings_reset_all(void);
 static inline int set_get(int item) { return set_v[item]; }
 
 /* Getters for the apps (graph apps: Grid 0 On 1 Off 2 Line; Axes 0 On 1 Off 2 Scale) */

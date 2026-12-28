@@ -121,6 +121,7 @@ py129safetest 69 0 4
 py129test 123 27 24 image
 pycmptest 797 0 3
 recurtest 2413 49 157 image
+resetalltest 233 0 0
 rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1810 0 138
