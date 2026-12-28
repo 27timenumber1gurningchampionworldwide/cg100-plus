@@ -22,6 +22,8 @@ Integrals, derivatives, equations and series give exact answers. Press TOOLS and
 
 On HOME, press CATALOG and type what the question asks for, like stationary points. Fill in what you are given. The answer comes with its method.
 
+In Search, press **TOOLS** to show or hide the QWERTY keyboard. Move with the arrows and press **OK** to type. The decimal point adds a space and **DEL** deletes a character. Press **TOOLS** again to browse all matches without losing your search. **EXE** opens a single match or shows the list when there are several.
+
 <p><img src="docs/img/solve.gif" width="792" alt="Typing stationary points on HOME, filling in a cubic, and reading its turning points and the method"></p>
 
 ### Choose your subjects
