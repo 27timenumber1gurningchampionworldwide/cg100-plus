@@ -746,15 +746,16 @@ static void draw_version(void)
 /* V101TLB: the licence notice (GPL-3 section 5(d)) and where the source of what is in this file can be
    had, as the public README and NOTICE.md say it. Both builds: CG100+ is GPL-3.0-or-later from 1.0.0. */
 static struct { int x, y; char const *s; } const licence_lines[] = {
-    { 8, 47, "CG100+ is free software: GPL-3.0 or later," },
-    { 8, 64, "no warranty. Source:" },
-    { 22, 81, "github.com/PointOfPressure/cg100-plus" },
-    { 22, 98, "(lib/: LGPL-3.0 or later)" },
-    { 8, 119, "giac (C) Bernard Parisse, GPL-3.0 or later," },
-    { 8, 136, "and gint-cu, both on branch v1giac:" },
-    { 22, 153, "github.com/PointOfPressure/khicas-cg100" },
-    { 22, 170, "github.com/PointOfPressure/gint-cu" },
-    { 8, 191, "Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1" },      /* V200FONT */
+    { 8, 42, "CG100+ is free software: GPL-3.0 or later," },
+    { 8, 58, "no warranty. Source:" },
+    { 22, 74, "github.com/PointOfPressure/cg100-plus" },
+    { 22, 90, "(lib/: LGPL-3.0 or later)" },
+    { 8, 109, "giac (C) Bernard Parisse, GPL-3.0 or later," },
+    { 8, 125, "and gint-cu, both on branch v1giac:" },
+    { 22, 141, "github.com/PointOfPressure/khicas-cg100" },
+    { 22, 157, "github.com/PointOfPressure/gint-cu" },
+    { 8, 176, "Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1" },      /* V200FONT */
+    { 8, 192, "Its maths: Computer Modern, (C) AMS, SIL OFL 1.1" },            /* V210TEX */
 };
 static void draw_licence(void)
 {
@@ -1191,6 +1192,7 @@ static cgrow_t const cg_all[] = {
     /* V110FILES: bigger letters in lists and menus (popup.c), graph colours apart for colour-blind eyes (theme.c) */
     { "Large Text", PG_DISPLAY, CK_TOG, SI_LARGETEXT, TG(TG_READ, 4), "Lists in these letters" },
     { "Smooth Text", PG_DISPLAY, CK_TOG, SI_SMOOTHTEXT, TG(TG_READ, 3), "Notes in these letters" },       /* V200FONT (readtext.h) */
+    { "Bold Maths", PG_DISPLAY, CK_TOG, SI_BOLDMATHS, 0, NULL },         /* V210TEX (tex.h): beside Smooth Text; also in a note's TOOLS */
     { "Colour-blind Safe", PG_DISPLAY, CK_TOG, SI_GRAPHCOL, TG(TG_READ, 5), "Graphs in these colours" },
     { "Graph Lines", PG_DISPLAY, CK_LIST, SI_LINES, TG(TG_EXTRA, 3), "Curves drawn like this" },           /* V200SMOOTH (lines.h) */
     { "Behind Menus", PG_DISPLAY, CK_LIST, SI_BEHIND, TG(TG_LOOK, 5), "The screen behind an open menu" },         /* V200DIM (theme.h) */
@@ -1504,6 +1506,7 @@ static void cg_rows_build(int item)
            switch that changes nothing would only confuse */
         if(r->item == SI_LEVEL && r->kind == CK_LIST && !adv_count()) continue;
         if(r->item == SI_ANIMSPEED && !set_v[SI_MENUANIM] && !set_v[SI_SELANIM]) continue;     /* V200ANIM */
+        if(r->item == SI_BOLDMATHS && !(set_v[SI_SMOOTHTEXT] && PART_THERE(tex))) continue;     /* V210TEX: Casio's letters have no second weight */
         if(r->item == CG_HELP && r->kind == CK_PAGE && !set_v[SI_HELP]) continue;
         if(r->item == SI_NOTESHOME && r->kind == CK_TOG && !notes_home_can()) continue;
         if(r->kind == CK_LIST && ((r->item == SI_TOOLSOPEN && !(settings_key_caps() & 1)) || (r->item == SI_INKEY && !(settings_key_caps() & 2)))) continue;     /* V210KEYS: a loader, an OS image without it */
@@ -1586,7 +1589,7 @@ static os_next_t cg_page(int page, int item)
             else set_v[r->item] = set_v[r->item] != 1;
             if(r->item == SI_BOOTSTART) settings_files_later();     /* (and the start hook's entry) */
             else calc_save_settings();
-            if(r->item == SI_HELP) { int const top = cg_top; cg_rows_build(SI_HELP); cg_top = top; cg_scroll(); }       /* (Open Help comes and goes) */
+            if(r->item == SI_HELP || r->item == SI_SMOOTHTEXT) { int const top = cg_top; cg_rows_build(r->item); cg_top = top; cg_scroll(); }       /* (Open Help, Bold Maths come and go) */
             if(r->item == SI_GRAPHCOL) theme_graph_colours();     /* V110FILES */
             if(r->item == SI_SELANIM) {                           /* V200HOMETILE (Animation Speed comes and goes with it) */
                 int top = cg_top;

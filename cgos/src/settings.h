@@ -174,6 +174,9 @@ enum {
        as ever; 1 CG100+), a second key that does the same (0 none, 1 CATALOG, 2 VARIABLE): the loader's, by CUKEYS.BIN; and the keys that leave
        CG100+ for Casio's HOME from any page (0 none, 1 SHIFT HOME, 2 ALPHA HOME: keywait.c). + on only. Appended: older files load as 0 */
     SI_TOOLSOPEN, SI_INKEY, SI_OUTKEY,
+    /* V210TEX: Display Settings > Bold Maths, and in a note's TOOLS (0 Off, the default; 1 On): the maths of the pages that are read (tex.h) in thicker
+       strokes. + on only. Appended: older files load as Off */
+    SI_BOLDMATHS,
     SI_COUNT
 };
 

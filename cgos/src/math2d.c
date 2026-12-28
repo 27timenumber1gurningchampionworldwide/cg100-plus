@@ -12,6 +12,7 @@
    Stacking of tall lines and some spacing inside nested templates are still
    approximations (see CG100-KNOWLEDGE.md section 22). */
 #include "math2d.h"
+#include "tex.h"
 #include "printed.h"
 #include "os.h"
 #include "osfont.h"
@@ -177,7 +178,8 @@ static void glyph1(int x, int y, uint16_t code, int small);
 
 /* V210TYPESET: what maths is drawn with, in one table: a letter's picture, the big signs, the brackets round something tall, and how letters stand beside
    each other. Calculate and the apps have Casio's (its cells and nothing else); a note has notes_face (m2_face). Other letters for the notes are
-   another table: nothing below asks which one it is */
+   another table: nothing below asks which one it is. (V210TEX: TeX's letters came to be no table here: they are slanted, lean over what is next to them, and
+   stand by TeX's rules, not in Casio's cells. tex.c sets them; this is what a note has without Smooth Text) */
 typedef struct { uint8_t const *bits; uint8_t rows, bytes, dy; } pic_t;     /* bytes a row (2 or 3), its first row dy below the line's top */
 typedef struct {
     uint32_t const *row;                    /* the leftmost column is bit wide - 1 */
@@ -1470,8 +1472,18 @@ static void measure_item_(item_t const *it, expr_t const *ce, int *w, int *up, i
     }
 }
 
+/* V210TEX: math2d.h. (the test programs that are built from this file alone have no tex.c) */
+int m2_tex_size = -1;
+bool m2_tex_bold;
+#ifdef M2_HOST
+bool tex_measure(expr_t const *e, int size, int *w, int *up, int *down) __attribute__((weak));
+bool tex_x_of(expr_t const *e, int size, int i, int *x) __attribute__((weak));
+bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold) __attribute__((weak));
+#endif
+
 void m2_measure(expr_t const *e, int *w, int *up, int *down)
 {
+    if(m2_tex_size >= 0 && tex_measure(e, m2_tex_size, w, up, down)) return;
     COST(COST_MEASURE);
     int W = 0, U = 0, D = e->small ? 17 : 21;
     if(e->n == 0)
@@ -1832,6 +1844,14 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c);
 static int draw_depth;
 void m2_draw(expr_t const *e, int x, int L, cursor_t const *c)
 {
+    if(m2_tex_size >= 0) {
+        tclip_t k = { (int16_t)(clipx0 > 0 ? clipx0 + FR_X : FR_X), (int16_t)(clip0 > 0 ? clip0 + FR_Y : FR_Y), (int16_t)(FR_X + (clipx1 < FR_W ? clipx1 : FR_W - 1)), (int16_t)(FR_Y + (clip1 < FR_H ? clip1 : FR_H - 1)) };
+        if(k.x1 >= DWIDTH) k.x1 = DWIDTH - 1;
+        if(k.y1 >= DHEIGHT) k.y1 = DHEIGHT - 1;
+        if(k.x0 < 0) k.x0 = 0;
+        if(k.y0 < 0) k.y0 = 0;
+        if(tex_draw(e, m2_tex_size, x + FR_X, L + FR_Y, ink, &k, m2_tex_bold)) return;
+    }
     if(!draw_depth) blink_fresh = sel_lit = false;
     draw_depth++;
     if(!meas_depth) meas_run++;     /* V200CRASH: sizes are kept through the drawing */
@@ -2156,6 +2176,8 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
 
 int m2_x_of(expr_t const *e, int i)
 {
+    int tx;
+    if(m2_tex_size >= 0 && tex_x_of(e, m2_tex_size, i, &tx)) return tx;
     int x = 0, w, up, down, before = 0, after;
     for(int k = 0; k < i; k++) { measure_item(&e->it[k], e, &w, &up, &down); x += w; }
     if(face->gap[0] && i < e->n && e->it[i].kind == IT_CHAR) sides(e, i, &before, &after);
