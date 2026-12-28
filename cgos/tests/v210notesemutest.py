@@ -35,8 +35,11 @@ for f in os.listdir(D):                                 # (physics alone, in the
     if f.startswith('CGN') and f != 'CGNPHYS.CGP': os.remove(D + '/' + f)
 P = D + '/CGNPHYS.CGP'
 b = bytearray(open(P, 'rb').read())
-b[-9] ^= 0x41
+body = int.from_bytes(b[128 + 16:128 + 20], 'big')        # (every block of the texts has a wrong byte: which one a topic is in depends on how long the notes are)
+for i in range(len(b) - 9, len(b) - body, -4096): b[i] ^= 0x41
 open(D + '/bad.cgp', 'wb').write(b)
+os.makedirs(D + '/bad', exist_ok=True)
+open(D + '/bad/CGNPHYS.CGP', 'wb').write(b)
 open(D + '/s.txt', 'w').write('CG100+ subjects 1\nmaths=aqa\nphysics\n')
 OPTS = {'full': 1, 'CASHOME': 1, 'STARTANIM': 0, 'MENUANIM': 0}
 SUBJ = ((D + '/s.txt', 'CGSUBJ.TXT'),)
@@ -55,9 +58,9 @@ def run(name, state, before, key, wait=2500, w=700):
     return t[0] if t else 0, None if 'FAULT' in o or not os.path.exists(p) else Image.open(p).convert('RGB'), o
 
 
-def sim(*k):
+def sim(*k, d=D):
     e = {n: v for n, v in os.environ.items() if not n.startswith('SIM_')}
-    r = subprocess.run([notes.SIM, *' '.join(k).split()], env=dict(e, SIM_APP='os', SIM_NOTES=D, SIM_SUBJ='maths=aqa,physics', SIM_FULL='1'), capture_output=True, timeout=120)
+    r = subprocess.run([notes.SIM, *' '.join(k).split()], env=dict(e, SIM_APP='os', SIM_NOTES=d, SIM_SUBJ='maths=aqa,physics', SIM_FULL='1'), capture_output=True, timeout=120)
     return Image.open(io.BytesIO(r.stdout)).convert('RGB')
 
 
@@ -82,7 +85,7 @@ check('... as in the simulator: fig, what stands still; the rest moves', same(R[
 check('a page on in 100 ms', 0 < R['next'][0] < 100 and 0 < R['fig'][0] < 100, '%.0f %.0f ms' % (R['next'][0], R['fig'][0]))
 check('a page of twelve formulas: as in the simulator', same(R['twelve'][1], sim('CATALOG', T('zebra formulas'), 'EXE PGDOWN')), '%s/twelve.png' % A.WORK)
 check('... in 100 ms', 0 < R['twelve'][0] < 100, '%.0f ms' % R['twelve'][0])
-check('a damaged file: a message, and it goes on', R['bad'][1] is not None and not same(R['bad'][1], R['open'][1]) and len(R['bad'][1].getcolors(99999)) > 1, 'bad.png')
+check('a damaged file: a message, as in the simulator', not same(R['bad'][1], R['open'][1]) and same(R['bad'][1], sim('CATALOG', T('simple harmonic'), 'DOWN EXE', d=D + '/bad')), '%s/bad.png' % A.WORK)
 check('Notes on HOME opens: as in the simulator', same(R['icon'][1], sim('LEFT EXE')) and 0 < R['icon'][0] < 250, '%.0f ms %s/icon.png' % (R['icon'][0], A.WORK))
 check('HOME is as fast', abs(R['home1'][0] - R['home0'][0]) < 5, '%.0f ms, without %.0f' % (R['home1'][0], R['home0'][0]))
 a, b = [[R['%s%d' % (n, i)][0] for i in range(len(W))] for n in ('there', 'none')]
