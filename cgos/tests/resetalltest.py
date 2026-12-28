@@ -5,6 +5,7 @@ language, the country, the tour seen, the brightness). Cancel changes nothing. W
     python3 tests/resetalltest.py [-v]"""
 import os
 import re
+import scratch
 import shutil
 import struct
 import subprocess
