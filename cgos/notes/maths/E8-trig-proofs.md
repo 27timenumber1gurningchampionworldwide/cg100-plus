@@ -22,7 +22,7 @@ $$=(1-sin^2(θ))/sin(θ)$$
 3. The identity:
 $$=cos^2(θ)/sin(θ)$$
 4. Split it:
-$$=cos(θ)×cos(θ)/sin(θ)=cos(θ)*cot(θ)$$
+**$$=cos(θ)×cos(θ)/sin(θ)=cos(θ)*cot(θ)$$**
 
 > $(1-cos(2θ))/sin(2θ)≡tan(θ)$
 1. Double angles:
@@ -30,7 +30,7 @@ $$=(1-(1-2sin^2(θ)))/(2sin(θ)*cos(θ))$$
 2. Tidy the top:
 $$=(2sin^2(θ))/(2sin(θ)*cos(θ))$$
 3. Cancel 2 sin θ:
-$$=sin(θ)/cos(θ)=tan(θ)$$
+**$$=sin(θ)/cos(θ)=tan(θ)$$**
 Pick the form of cos 2θ that makes the 1 cancel.
 
 ## Stuck?

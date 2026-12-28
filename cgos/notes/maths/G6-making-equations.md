@@ -35,7 +35,7 @@ $$dV/dt=30-4h$$
 2. V = 200h, so $dV/dh=200$
 3. The chain rule:
 $$dh/dt=dV/dt÷dV/dh$$
-$$=(30-4h)/200$$
+**$$=(30-4h)/200$$**
 
 ## Go on
 [Solve it: separate the variables](note:H7)

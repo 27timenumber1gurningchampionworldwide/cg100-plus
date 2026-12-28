@@ -6,9 +6,9 @@ find: given that theta is small show that, use small angle approximations, state
 # Small Angles
 
 For a small θ in **radians**:
-$$sin(θ)≈θ$$
-$$cos(θ)≈1-θ^2/2$$
-$$tan(θ)≈θ$$
+**$$sin(θ)≈θ$$**
+**$$cos(θ)≈1-θ^2/2$$**
+**$$tan(θ)≈θ$$**
 All three are given. The smaller θ, the closer: at 0.1 radians all three are within 0.4%.
 
 ```fig 112
@@ -33,7 +33,7 @@ find: show that approximately equal, simplify the fraction, neglect powers
 2. The sin: $sin(2θ)≈2θ$
 3. Put them in:
 $$≈(1-(1-8θ^2))/(θ×2θ)$$
-$$=(8θ^2)/(2θ^2)=4$$
+**$$=(8θ^2)/(2θ^2)=4$$**
 
 **A sum below:**
 > $(4+sin(3x)-2cos(2x))/(1+x)$

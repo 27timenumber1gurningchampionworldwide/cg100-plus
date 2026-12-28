@@ -6,7 +6,7 @@ find: show that is an outlier, determine whether there are any outliers, explain
 # Outliers, Cleaning Data
 
 **Use the rule in the question.** The two usual ones:
-- Below $Q_1-1.5×"IQR"$ or above $Q_3+1.5×"IQR"$
+- Below **$Q_1-1.5×"IQR"$** or above **$Q_3+1.5×"IQR"$**
 - More than **2 (or 3) standard deviations** from the mean
 
 ## Show it

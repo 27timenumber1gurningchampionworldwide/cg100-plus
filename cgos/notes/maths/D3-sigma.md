@@ -25,13 +25,13 @@ find: arithmetic or geometric, sum to infinity sigma notation, sum of 3 x 2^r
 Write the first three terms and look.
 > $∑_(r=1)^40 (3r+1)$
 4, 7, 10: arithmetic, a = 4, d = 3, n = 40.
-$$S=20(8+39×3)=2500$$
+**$$S=20(8+39×3)=2500$$**
 > $∑_(r=1)^8 5×2^r$
 10, 20, 40: geometric, a = 10, r = 2, n = 8.
-$$S=(10(2^8-1))/(2-1)=2550$$
+**$$S=(10(2^8-1))/(2-1)=2550$$**
 > $∑_(r=0)^∞ 6*(1/3)^r$
 a = 6, ratio $1/3$, for ever:
-$$S_∞=6/(1-1/3)=9$$
+**$$S_∞=6/(1-1/3)=9$$**
 ! r = 0 at the bottom: the first term is the one with r = 0.
 
 ## On the calculator

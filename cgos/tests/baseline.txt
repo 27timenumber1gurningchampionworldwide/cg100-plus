@@ -299,7 +299,7 @@ v210unitstest 686 686
 v210unitsemutest 23 23
 v210numpytest 797 797
 v210numpyemutest 24 24
-v210notestest 225 225
+v210notestest 253 253
 v210notesemutest 11 11
 v210landtest 22 22
 v210glidetest 131 131

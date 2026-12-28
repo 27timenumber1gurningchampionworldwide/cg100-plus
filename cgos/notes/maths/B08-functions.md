@@ -7,7 +7,7 @@ find: find the range of f, state the domain of the inverse, explain why f has no
 
 **Domain**: the x values that go in. **Range**: the y values that come out.
 **fg(x)** means f(g(x)): do **g first**, then f.
-$f^(-1)$ undoes f: swap x and y, then make y the subject.
+**$f^(-1)$** undoes f: swap x and y, then make y the subject.
 | | $f$ | $f^(-1)$ |
 |---|---|---|
 | domain | D | **range of f** |
@@ -60,7 +60,7 @@ $$x(y-3)=2y+1$$
 4. Divide:
 $$x=(2y+1)/(y-3)$$
 5. Swap the letters:
-$$f^(-1)(x)=(2x+1)/(x-3)$$
+**$$f^(-1)(x)=(2x+1)/(x-3)$$**
 with x ≠ 3.
 + Swap the letters at the end, and give the domain if it asks for the **function**.
 $f(f^(-1)(x))=x$. Self-inverse: ff(x) = x.

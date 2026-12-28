@@ -60,12 +60,12 @@ $$2S_n=n(2a+(n-1)d)$$
 4. Halve:
 $$S_n=n/2*(2a+(n-1)d)$$
 With a = 1 and d = 1:
-$$1+2+...+n=(n(n+1))/2$$
+**$$1+2+...+n=(n(n+1))/2$$**
 
 ## Letters as terms
 find: three consecutive terms of an arithmetic sequence, p, 2p+1, 5p are consecutive terms
 
-p, q, r are in an arithmetic sequence: $q-p=r-q$. Write that equation and solve.
+p, q, r are in an arithmetic sequence: **$q-p=r-q$**. Write that equation and solve.
 
 ## Go on
 [Arithmetic Sequence](search:arithmetic sequence)

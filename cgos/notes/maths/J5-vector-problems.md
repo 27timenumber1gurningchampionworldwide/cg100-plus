@@ -13,7 +13,7 @@ find: find the position vector of D such that ABCD is a parallelogram, find angl
 | isosceles, rhombus | compare lengths |
 | scalene | three different lengths |
 | angle BAC | cosine rule with the 3 lengths |
-In the parallelogram, $vec(AB)=vec(DC)$.
+In the parallelogram, **$vec(AB)=vec(DC)$**.
 
 ## Worked example
 find: triangle in 3D, right angled isosceles, area
@@ -25,7 +25,7 @@ find: triangle in 3D, right angled isosceles, area
 4. Pythagoras:
 $$3^2+3^2=18=BC^2$$
 so there is a **right angle at A**, and AB = AC: isosceles
-5. Area: $1/2×3×3=4.5$
+5. Area: **$1/2×3×3=4.5$**
 6. **D for a parallelogram ABCD:**
 $$vec(d)=vec(a)+vec(c)-vec(b)=col(0,-2,4)$$
 ! Go round the letters in order: in ABCD, D is next to A and C.

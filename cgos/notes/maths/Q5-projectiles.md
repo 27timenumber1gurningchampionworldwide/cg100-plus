@@ -11,7 +11,7 @@ find: find the horizontal distance, find the speed and direction when it hits th
 | speed **u cos θ**, constant | starts with **u sin θ** |
 | a = 0 | a = **−g** |
 | $x=u*cos(θ)*t$ | $y=u*sin(θ)*t-1/2*g*t^2$ |
-As a vector the acceleration is $-g*vec(j)$.
+As a vector the acceleration is **$-g*vec(j)$**.
 
 ```fig 138
 clock Z 5
@@ -42,7 +42,7 @@ h = **5.10 m**
 4. **Time of flight:** y = 0:
 $$10t-4.9t^2=0$$
 t = **2.04 s**
-5. **Range:** $17.32×2.04=35.3$ m
+5. **Range:** **$17.32×2.04=35.3$** m
 @ aqa
 With g = 9.8 the last answers are 2 s.f.: 5.1 m, 2.0 s, 35 m.
 @ all
@@ -64,7 +64,7 @@ To 2 s.f.: 18 m s⁻¹, 15°.
 ## From a height
 find: thrown from a cliff, horizontally, starts above the ground, y negative
 
-Start 30 m up: it lands at $y=-30$. Thrown horizontally: $u*sin(θ)=0$.
+Start 30 m up: it lands at **$y=-30$**. Thrown horizontally: $u*sin(θ)=0$.
 **"How long is it higher than 3 m?"** Solve y = 3: two times. The answer is the difference.
 
 ## The path
@@ -72,7 +72,7 @@ find: equation of the trajectory, y = x tan theta - g x^2 / (2 u^2 cos^2), elimi
 
 1. From x: $t=x/(u*cos(θ))$
 2. Put it into $y=u*sin(θ)*t-1/2*g*t^2$:
-$$y=x*tan(θ)-(g*x^2)/(2u^2*cos^2(θ))$$
+**$$y=x*tan(θ)-(g*x^2)/(2u^2*cos^2(θ))$$**
 Use $sec^2(θ)=1+tan^2(θ)$ to find θ: a quadratic in tan θ, often with two angles.
 
 ## General formulas
@@ -87,7 +87,7 @@ $$0=(u*sin(θ))^2-2g*h$$
 $$h=(u^2*sin^2(θ))/(2g)$$
 3. **Range:** across × time:
 $$u*cos(θ)*t=(2u^2*sin(θ)*cos(θ))/g$$
-$$"range"=(u^2*sin(2θ))/g$$
+**$$"range"=(u^2*sin(2θ))/g$$**
 Greatest at θ = 45°.
 
 ## Assumptions

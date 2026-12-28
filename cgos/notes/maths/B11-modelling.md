@@ -18,7 +18,7 @@ find: interpret the constant, what does the value represent, initial value, long
 - A **maximum or minimum**: complete the square, or $dy/dt=0$.
 - Give the **units**.
 
-$$H=20+60e^(-0.1t)$$
+**$$H=20+60e^(-0.1t)$$**
 H is a temperature in °C, t is in minutes: it starts at 80 °C, falls towards 20 °C, which is the temperature of the room.
 
 ## Limitations to look for

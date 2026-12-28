@@ -67,7 +67,7 @@ One radian is the angle at the centre when the arc is as long as the radius.
 ## Arc, sector, segment
 find: s = r theta, half r squared theta, arc length, perimeter of a sector, area of a segment, minor major
 
-```fig 146
+```fig 166
 shape 141.4 74.0 137.1 64.3 131.5 55.3 124.7 47.2 116.8 40.1 108.0 34.2 98.5 29.5 88.4 26.3 77.9 24.4 67.3 24.0 56.8 25.2 fill:teal
 arc 70 100 76 20 100 blue thick
 line 70 100 141.4 74.0 blue thick
@@ -79,12 +79,12 @@ text 104 98 "r"
 text 50 62 "r"
 text 128 36 "s"
 text 176 14 "Arc: s = rθ" bold
-text 176 40 "Sector:" bold
-math 232 24 "1/2*r^2*θ"
-text 176 82 "Triangle:" bold
-math 240 66 "1/2*r^2*sin(θ)"
-text 176 116 "Segment = sector"
-text 176 134 "− triangle"
+text 176 50 "Sector:" bold
+math 236 34 "1/2*r^2*θ"
+text 176 103 "Triangle:" bold
+math 240 87 "1/2*r^2*sin(θ)"
+text 176 139 "Segment = sector"
+text 176 157 "− triangle"
 ```
 $$s=r*θ$$ learn
 $$A=1/2*r^2*θ$$ learn

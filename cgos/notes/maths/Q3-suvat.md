@@ -51,8 +51,8 @@ A constant acceleration would make the speed grow **for ever**. A real car reach
 find: r = ut + half at squared, vector suvat, velocity vector, position vector after t seconds
 
 Each part on its own:
-$$vec(v)=vec(u)+vec(a)*t$$
-$$vec(r)=vec(r_0)+vec(u)*t+1/2*vec(a)*t^2$$
+**$$vec(v)=vec(u)+vec(a)*t$$**
+**$$vec(r)=vec(r_0)+vec(u)*t+1/2*vec(a)*t^2$$**
 There is no vector $v^2=u^2+2a*s$.
 @ aqa
 The booklet has the vector ones too.
@@ -61,10 +61,10 @@ The booklet has the five **without** vectors only.
 @ all
 > $vec(u)=3vec(i)+4vec(j)$ and $vec(a)=2vec(i)-vec(j)$, t = 2
 1. Velocity:
-$$vec(v)=(3+4)vec(i)+(4-2)vec(j)=7vec(i)+2vec(j)$$
+**$$vec(v)=(3+4)vec(i)+(4-2)vec(j)=7vec(i)+2vec(j)$$**
 2. Speed: $sqrt(7^2+2^2)=√53=7.28$ m s⁻¹
 3. Displacement:
-$$6vec(i)+8vec(j)+1/2*(2vec(i)-vec(j))×4=10vec(i)+6vec(j)$$
+**$$6vec(i)+8vec(j)+1/2*(2vec(i)-vec(j))×4=10vec(i)+6vec(j)$$**
 "Moving parallel to i": the j part of **v** is 0.
 
 ## Derive them

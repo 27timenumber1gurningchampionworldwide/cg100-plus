@@ -47,7 +47,7 @@ find: linear inside, integrate (ax+b)^n, integrate 1/(ax+b), reverse chain rule
 ## f'(x)/f(x) and friends
 find: top is the derivative of the bottom, ln of the bottom, integrate by recognition, x/(x^2+1)
 
-$$∫f'(x)/f(x)*dx=ln|f(x)|+c$$
+**$$∫f'(x)/f(x)*dx=ln|f(x)|+c$$**
 @ aqa
 This one is in the booklet.
 @ edexcel

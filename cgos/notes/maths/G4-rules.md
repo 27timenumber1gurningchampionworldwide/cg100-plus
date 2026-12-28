@@ -32,7 +32,7 @@ find: derivative of the outside times derivative of the inside, bracket to a pow
 | $ln(x^2+1)$ | $(2x)/(x^2+1)$ |
 | $sin^2(x)$ | $2sin(x)*cos(x)$ |
 | $√(4-x^2)$ | $-x/√(4-x^2)$ |
-**ln f(x)** always gives $f'(x)/f(x)$.
+**ln f(x)** always gives **$f'(x)/f(x)$**.
 ! $sin^2(x)$ is $(sin(x))^2$: the outside is the square. $sin(x^2)$ has the sin outside: $2x*cos(x^2)$.
 
 ## Product and quotient
@@ -43,14 +43,14 @@ find: worked examples, factorise the answer, stationary point of x e^x
 2. Into the product rule:
 $$dy/dx=x^2×3e^(3x)+2x×e^(3x)$$
 3. Take out the common factor:
-$$=x*e^(3x)*(3x+2)$$
+**$$=x*e^(3x)*(3x+2)$$**
 
 > $y=x/(x^2+1)$
 1. $u=x$ and $v=x^2+1$
 2. Into the quotient rule:
 $$dy/dx=(1(x^2+1)-x×2x)/(x^2+1)^2$$
 3. Tidy the top:
-$$=(1-x^2)/(x^2+1)^2$$
+**$$=(1-x^2)/(x^2+1)^2$$**
 ! The order at the top of the quotient rule matters: $v×du/dx$ comes first.
 + Take out the common factor when you then need $dy/dx=0$. $e^x$ is never 0.
 

@@ -39,7 +39,7 @@ find: split the integral at the root, total area, integral is zero but the area 
 $$[x^3/3-x^2]_0^2=8/3-4=-4/3$$
 3. From 2 to 3:
 $$[x^3/3-x^2]_2^3=(9-9)-(8/3-4)=4/3$$
-4. Add the sizes: $4/3+4/3=8/3$
+4. Add the sizes: **$4/3+4/3=8/3$**
 ! The integral from 0 to 3 in one go gives 0. That is not the area.
 
 ## Between a line and a curve
@@ -54,7 +54,7 @@ $$∫_(-1)^2 (x+2-x^2)*dx$$
 $$=[x^2/2+2x-x^3/3]_(-1)^2$$
 5. Put the ends in:
 $$=(2+4-8/3)-(1/2-2+1/3)$$
-$$=9/2$$
+**$$=9/2$$**
 The part under the axis needs no extra care here: top − bottom is always ≥ 0.
 A line with the axes makes a **triangle** or trapezium: often quicker than an integral.
 
@@ -68,7 +68,7 @@ $$∫y*dx/dt*dt$$ learn
 3. Put them in:
 $$∫_0^3 2t×2t*dt=∫_0^3 4t^2*dt$$
 4. Integrate:
-$$=[(4t^3)/3]_0^3=36$$
+**$$=[(4t^3)/3]_0^3=36$$**
 ! The limits must be values of **t**. The start is the t for the left end.
 
 ## Go on

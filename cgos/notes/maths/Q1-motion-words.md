@@ -12,8 +12,8 @@ velocity :: how fast the displacement changes, with a direction: a vector
 speed :: the size of the velocity: a scalar
 acceleration :: how fast the velocity changes: a vector
 
-$$"average speed"="whole distance"/"whole time"$$
-$$"average velocity"="displacement"/"whole time"$$
+**$$"average speed"="whole distance"/"whole time"$$**
+**$$"average velocity"="displacement"/"whole time"$$**
 
 ## Example
 find: there and back

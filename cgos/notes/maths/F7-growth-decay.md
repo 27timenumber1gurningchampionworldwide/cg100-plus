@@ -5,7 +5,7 @@ find: find the initial value, find the value of k, how long until, rate of chang
 
 # Growth and Decay
 
-$y=A*e^(kt)$: A is the amount at the start (t = 0). k > 0 grows, k < 0 decays.
+**$y=A*e^(kt)$**: A is the amount at the start (t = 0). k > 0 grows, k < 0 decays.
 | Asked for | Do |
 |---|---|
 | initial value | put t = 0 |
@@ -35,13 +35,13 @@ find: mass of a radioactive substance, half-life, how long until 10 grams
 $$50=80e^(-6k)$$
 $$e^(-6k)=0.625$$
 2. Take ln:
-$$k=-ln(0.625)/6=0.0783$$
+**$$k=-ln(0.625)/6=0.0783$$**
 3. **Half-life:** half is left
 $$0.5=e^(-kt)$$
-$$t=ln(2)/k=8.85$$
-so 8.85 days.
+**$$t=ln(2)/k=8.85$$**
+so **8.85 days**.
 4. **Rate at t = 6:**
-$$dm/dt=-km=-0.0783×50=-3.92$$
+**$$dm/dt=-km=-0.0783×50=-3.92$$**
 in g per day.
 + Keep k in the calculator with all its digits.
 + Units and a sentence: "the mass is falling at 3.92 g per day".

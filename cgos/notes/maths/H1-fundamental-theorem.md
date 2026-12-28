@@ -21,7 +21,7 @@ $$=[x^3-2x]_1^3$$
 2. Top end less bottom end:
 $$=(27-6)-(1-2)$$
 3. Work it out:
-$$=21-(-1)=22$$
+**$$=21-(-1)=22$$**
 + Write the square bracket and the line with both numbers in. "Hence" or "show that" with only the calculator's answer loses marks.
 ! Put the second bracket in brackets: − (−1) is + 1.
 
@@ -33,7 +33,7 @@ find: gradient function, passes through the point, find c
 $$f(x)=2x^3-2x^2+c$$
 2. Put the point in: 5 = 2 − 2 + c, so c = 5
 3. Write it all:
-$$f(x)=2x^3-2x^2+5$$
+**$$f(x)=2x^3-2x^2+5$$**
 From $f''(x)$: integrate twice. Each time needs its own constant and its own fact.
 
 ## Rules for limits
@@ -43,7 +43,7 @@ find: swap the limits, split the integral, given integral of f is 7 find integra
 - Split: from a to b plus from b to c is from a to c.
 - Take it apart. When $∫_1^4 f(x)*dx=7$:
 $$∫_1^4 (2f(x)+3)*dx$$
-$$=2×7+3×(4-1)=23$$
+**$$=2×7+3×(4-1)=23$$**
 
 ## Go on
 [Integral from Given Integrals](solve:Integral from Given Integrals)

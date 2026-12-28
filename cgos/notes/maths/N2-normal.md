@@ -5,7 +5,7 @@ find: X ~ N(mu, sigma^2), find the probability that, find the value of k such th
 
 # Normal Distribution
 
-$X"~"N(μ,σ^2)$: the second number is the **variance**. $N(50,16)$ has σ = 4.
+**$X"~"N(μ,σ^2)$**: the second number is the **variance**. $N(50,16)$ has σ = 4.
 ```fig 128
 slider A -1 -3 3 0.25 "from, in σ"
 slider B 1 -3 3 0.25 "to, in σ"
@@ -32,9 +32,9 @@ text 236 70 "red: inflections" red
 find: normal cd, lower upper, calculator, P(X<55), between
 
 > $X"~"N(50,4^2)$
-- $P(X<55)=0.894$
-- $P(45<X<55)=0.789$
-- $P(X>55)=1-0.894=0.106$
+- **$P(X<55)=0.894$**
+- **$P(45<X<55)=0.789$**
+- **$P(X>55)=1-0.894=0.106$**
 Calculator: Distribution, Normal CD. No lower end: a very small number, such as $-10^99$.
 + Draw the curve, shade, and see if your answer fits: over or under 0.5?
 
@@ -61,8 +61,8 @@ find: unknown mean, unknown standard deviation, simultaneous equations, two prob
 3. x = μ + zσ, twice:
 $$20=μ-1.2816σ$$
 $$35=μ+0.8416σ$$
-4. Take away: $15=2.1232σ$, so $σ=7.06$
-5. Put it in: $μ=20+1.2816×7.065=29.1$
+4. Take away: $15=2.1232σ$, so **$σ=7.06$**
+5. Put it in: **$μ=20+1.2816×7.065=29.1$**
 ! A value below the mean has a **negative** z.
 ! "0.2 above" is 0.8 to the left.
 
@@ -85,7 +85,7 @@ $$Y"~"N(n*p,n*p*(1-p))$$
 | $P(X≥50)$ | $P(Y>49.5)$ |
 | $P(X=50)$ | $P(49.5<Y<50.5)$ |
 **B(100, 0.45):** the mean is $100×0.45=45$, the variance $45×0.55=24.75$.
-$$P(X≤50)≈P(Y<50.5)=0.866$$
+**$$P(X≤50)≈P(Y<50.5)=0.866$$**
 ! The second number is the variance, 24.75. $σ=√24.75=4.97$.
 @ all
 ## Go on

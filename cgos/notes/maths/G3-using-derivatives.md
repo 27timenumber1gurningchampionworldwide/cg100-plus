@@ -6,7 +6,7 @@ find: find the equation of the tangent to the curve at the point, find the equat
 # Tangents, Turning Points, Largest
 
 - **Tangent** at x = a: gradient f'(a), through (a, f(a)).
-- **Normal:** gradient $-1/f'(a)$, through the same point.
+- **Normal:** gradient **$-1/f'(a)$**, through the same point.
 - **Stationary point:** f'(x) = 0. Solve, then find y.
 - **Turning point:** a maximum or a minimum. Every turning point is stationary, but not the other way round.
 - **Its nature:** f'' > 0 is a **minimum**, f'' < 0 a **maximum**.
@@ -103,7 +103,7 @@ $$2(x-3)+4x^3=0$$
 $$2x^3+x-3=0$$
 so x = 1.
 3. P is (1, 1):
-$$D=√(4+1)=√5$$
+**$$D=√(4+1)=√5$$**
 Or: the **normal** at P goes through the other point.
 
 ## Go on

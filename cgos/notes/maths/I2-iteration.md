@@ -16,7 +16,7 @@ find: show that x^3 + 2x - 5 = 0 can be written as x =, make x the subject
 > $x^3+2x-5=0$
 1. x³ alone: $x^3=5-2x$
 2. Take the cube root:
-$$x=root(3,5-2x)$$
+**$$x=root(3,5-2x)$$**
 3. With x₁ = 1.3:
 $$x_2=root(3,5-2×1.3)=1.3389$$
 Then x₃ = 1.3243 and x₄ = 1.3298. It goes to 1.328.
@@ -77,7 +77,7 @@ cap Start on the x-axis at x₁. Always go to the curve first.
 step 2-
 cap The web closes in on the crossing: it converges.
 ```
-It **converges** when the curve is less steep than y = x there: $|g'(x)|<1$ near the root. Else each step goes further from the crossing: it **diverges**.
+It **converges** when the curve is less steep than y = x there: **$|g'(x)|<1$** near the root. Else each step goes further from the crossing: it **diverges**.
 + In your drawing, mark x₁, x₂, x₃ on the x-axis.
 
 ## Newton-Raphson
@@ -87,7 +87,7 @@ find: worked example, tangent, second approximation
 1. Differentiate:
 $$f'(x)=3x^2+2$$
 2. Into the formula:
-$$x_2=1.3-(-0.203)/7.07=1.3287$$
+**$$x_2=1.3-(-0.203)/7.07=1.3287$$**
 3. Again, with x₂: x₃ = **1.3283**
 + Write f'(x) and one line with the numbers in.
 
@@ -111,7 +111,7 @@ text 212 82 "x₃ = 1.46, root 1.41"
 ## When Newton-Raphson fails
 find: explain why x1 = cannot be used, stationary point, horizontal tangent, divide by zero
 
-- $f'(x_1)=0$, a stationary point: the tangent is **horizontal** and never meets the axis (dividing by 0).
+- **$f'(x_1)=0$**, a stationary point: the tangent is **horizontal** and never meets the axis (dividing by 0).
 - **x₁ close to a turning point:** the tangent goes far away, perhaps to another root.
 - The next x lies outside the domain, such as ln of a negative number.
 

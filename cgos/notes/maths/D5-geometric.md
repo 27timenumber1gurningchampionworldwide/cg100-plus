@@ -29,8 +29,8 @@ dot 5 7.75
 dot 6 7.875
 dot 7 7.94
 view
-text 78 56 "a = 4"
-math 70 66 "r=1/2"
+text 140 72 "a = 4"
+math 60 60 "r=1/2"
 text 178 22 "limit 8" l
 view 235 8 350 100 0 8 0 34
 axes "n" "S"
@@ -46,7 +46,7 @@ text 250 48 "no limit" l
 "Convergent" or "S∞ exists" means **−1 < r < 1**, which is |r| < 1. Say this and show your r fits.
 > $1+3x+9x^2+...$
 r = 3x, so it converges for |3x| < 1:
-$$-1/3<x<1/3$$
+**$$-1/3<x<1/3$$**
 
 ## Find a and r
 find: divide the equations, 2nd term is 12 and 5th term is, two values of r
@@ -58,7 +58,7 @@ $$ar^4=40.5$$
 2. Divide:
 $$r^3=3.375$$
 so **r = 1.5**.
-3. $a=12/1.5=8$
+3. **$a=12/1.5=8$**
 ! An even power, such as r² = 9, gives **r = 3 or r = −3**.
 > The 2nd term is 6 and S∞ = 25.
 1. From S∞:
@@ -86,7 +86,7 @@ find: three consecutive terms of a geometric sequence, k, k+6, consecutive terms
 
 p, q, r in a geometric sequence:
 $$q/p=r/q$$
-$$q^2=pr$$
+**$$q^2=pr$$**
 
 ## Prove the sum formula
 find: proof of the sum of a geometric series, prove Sn = a(1-r^n)/(1-r)

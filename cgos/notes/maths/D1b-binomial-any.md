@@ -5,7 +5,7 @@ find: state the range of values of x for which the expansion is valid, find an a
 
 # Binomial: Any Power
 
-$(1+x)^n$ is
+**$(1+x)^n$** is
 $$1+n*x+(n(n-1))/2*x^2+...$$ given
 For n negative or a fraction. It never ends, and works only for **|x| < 1**.
 ! It must start with **1**. For $(a+bx)^n$ take a out first:
@@ -24,8 +24,8 @@ $$=2(1+1/2*(-(3x)/4)+(1/2*(-1/2))/2*(-(3x)/4)^2)$$
 3. Work out each term:
 $$=2(1-(3x)/8-(9x^2)/128)$$
 4. Times 2:
-$$=2-(3x)/4-(9x^2)/64$$
-5. Valid for $abs((3x)/4)<1$, so $|x|<4/3$
+**$$=2-(3x)/4-(9x^2)/64$$**
+5. Valid for $abs((3x)/4)<1$, so **$|x|<4/3$**
 + Write step 2 with the brackets. That is where the method mark is.
 ! 4 comes out as $4^(1/2)=2$, not as 4.
 

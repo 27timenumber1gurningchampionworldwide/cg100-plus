@@ -79,7 +79,7 @@ find: prove by contradiction, assume the opposite, suppose, contradicts
 | To prove | Assume |
 |---|---|
 | there is no largest ... | there **is** a largest one, N |
-| x is irrational | $x=a/b*"in lowest terms"$ |
+| x is irrational | $x=a/b*" in lowest terms"$ |
 | if P then Q | P is true and Q is **false** |
 | all n have it | **some** n does not have it |
 
@@ -88,17 +88,17 @@ find: prove root 2 is irrational, root two root three, square root of two, irrat
 
 ```fig 136
 step 1-
-text 8 20 "Assume"
-math 62 4 "√2=a/b"
-text 138 20 "with no common factor."
+text 8 30 "Assume"
+math 62 14 "√2=a/b"
+text 158 30 "with no common factor."
 step 2-
-text 8 54 "a² = 2b², so a² is even, so a is even." blue
+text 8 66 "a² = 2b², so a² is even, so a is even." blue
 step 3-
-text 8 76 "Let a = 2c: 4c² = 2b², so b² = 2c²." blue
+text 8 84 "Let a = 2c: 4c² = 2b², so b² = 2c²." blue
 step 4-
-text 8 98 "b² is even, so b is even." blue
+text 8 102 "b² is even, so b is even." blue
 step 5-
-text 8 120 "a and b are both even: common factor 2." red bold
+text 8 121 "a and b are both even: common factor 2." red bold
 step 1
 cap Step 1: the opposite. "No common factor" is what will break.
 step 2
@@ -130,7 +130,7 @@ find: sum of rational and irrational number is irrational, prove that a+b is irr
 
 > r is rational and x is irrational. Prove that r + x is irrational.
 1. Assume r + x is rational. With integers a, b, c, d:
-$$r+x=a/b*"and"*r=c/d$$
+$$r+x=a/b*" and "*r=c/d$$
 2. Take r away:
 $$x=a/b-c/d=(ad-bc)/(bd)$$
 3. That is a fraction of integers, so x is rational: a contradiction. So r + x is irrational.

@@ -5,9 +5,9 @@ find: find the magnitude and direction of the resultant, the particle is in equi
 
 # Resultants, Equilibrium
 
-A force P at angle θ: $P*cos(θ)$ beside the angle, $P*sin(θ)$ opposite it.
+A force P at angle θ: **$P*cos(θ)$** beside the angle, **$P*sin(θ)$** opposite it.
 **Resultant:** add all across = X, add all up = Y.
-$$"size"=sqrt(X^2+Y^2)$$
+**$$"size"=sqrt(X^2+Y^2)$$**
 $$tan(θ)=Y/X$$
 **Equilibrium:** **X = 0 and Y = 0**.
 
@@ -32,15 +32,15 @@ find: resultant of two forces, worked example
 > 6 N to the right and 10 N at 30° above it
 1. Across: $X=6+10cos(30°)=14.66$
 2. Up: $Y=10sin(30°)=5$
-3. Size: $sqrt(14.66^2+5^2)=15.5$ N
-4. Angle: $tan^(-1)(5/14.66)=18.8°$ above the 6 N
+3. Size: **$sqrt(14.66^2+5^2)=15.5$** N
+4. Angle: **$tan^(-1)(5/14.66)=18.8°$** above the 6 N
 **In i and j:** add the parts. "In equilibrium with a third force" means the third is **minus** the sum of the others.
 
 ## Bearings
 find: bearing of the resultant, acts due east, force on a bearing of 310
 
 i is east, j is north. A bearing goes **clockwise from north**. A force P on the bearing β is
-$$P*sin(β)*vec(i)+P*cos(β)*vec(j)$$
+**$$P*sin(β)*vec(i)+P*cos(β)*vec(j)$$**
 > 8 N on 300°
 1. East: $8sin(300°)=-6.93$
 2. North: $8cos(300°)=4$
@@ -63,7 +63,7 @@ To 2 s.f., because of g = 9.8: 9.8 N and 17 N.
 ## A force that changes
 find: variable force, F depends on t, dv/dt, integrate acceleration, resistance proportional to speed, resistance depends on the velocity v
 
-$$F=m*dv/dt$$
+**$$F=m*dv/dt$$**
 > 2 kg with F = 6t N, from rest
 1. Divide by 2: $dv/dt=3t$
 2. Integrate: $v=1.5t^2$

@@ -23,7 +23,7 @@ $$m=(-1-5)/(3-(-1))=-6/4=-3/2$$
 $$y-5=-3/2*(x+1)$$
 3. Times 2, all on one side:
 $$2y-10=-3x-3$$
-$$3x+2y-7=0$$
+**$$3x+2y-7=0$$**
 Check with B: 9 − 2 − 7 = 0.
 **The gradient of ax + by + c = 0** is $-a/b$: make y the subject to see it.
 Vertical line: x = a, no gradient. Horizontal line: y = b, gradient 0.
@@ -32,7 +32,7 @@ Vertical line: x = a, no gradient. Horizontal line: y = b, gradient 0.
 ## Perpendicular bisector
 find: perpendicular bisector of AB, equidistant from two points
 
-```fig 134
+```fig 166
 view 50 10 132.25 104 -2 5 -2 6
 axes "x" "y"
 line -1 5 3 -1 blue thick
@@ -45,11 +45,11 @@ text 3.5 -1 "B"
 text 1.2 1.2 "M"
 view
 text 190 8 "Midpoint of AB: M(1, 2)"
-text 190 36 "Gradient of AB:" blue
-math 292 21 "-3/2" blue
-text 190 75 "So its gradient:" red
-math 292 60 "2/3" red
-math 190 98 "y-2=2/3*(x-1)" red
+text 190 45 "Gradient of AB:" blue
+math 296 30 "-3/2" blue
+text 190 93 "So its gradient:" red
+math 296 78 "2/3" red
+math 190 126 "y-2=2/3*(x-1)" red
 ```
 Through the **midpoint**, at **right angles**. Every point on it is the same distance from A and B.
 

@@ -109,6 +109,16 @@ check('3. steps: three = signs in one column', len(xs) == 3 and len(set(xs)) == 
 _, shot_at, _ = page(STEPS.replace('1. Words', '## Words'))
 xs = [x for _, x in equals(shot_at(0))]
 check('3. steps: a heading ends the column', len(xs) == 3 and xs[0] == xs[1] != xs[2], xs)
+#    V210TMATHS: a formula between ** looks as it does without them, and "Cover the Answers" covers it: grey, with nothing of the formula left
+STARS = 'So **$x=1/2$**, then\n**$$=x^2+1/y$$**\nand\n**$$a=b/c$$** learn\n$$z=3$$\n'
+_, with_stars, _ = page(STARS)
+_, plain, _ = page(STARS.replace('*', ''))
+check('3. a formula between ** looks the same', with_stars(0).tobytes() == plain(0).tobytes())
+hid = with_stars(0, SIM_NOTECOVER='1')
+ink = lambda im, y0, y1: sum(im.getpixel((x, y)) < 60 for x in range(30, 330) for y in range(y0, y1))
+grey_at = lambda im: [y for y in range(24, 220) if sum(110 < im.getpixel((x, y)) < 215 for x in range(30, 330)) > 40]
+rows = grey_at(hid)
+check('3. and is covered', plain(0, SIM_NOTECOVER='1').tobytes() == plain(0).tobytes() and len([y for y in rows if y - 1 not in rows]) == 3 and 0 < ink(hid, 24, 220) < ink(plain(0), 24, 220) / 2, (rows, ink(hid, 24, 220), ink(plain(0), 24, 220)))
 LONG = '$$∫e^x*sin(x)*dx=e^x*sin(x)-∫e^x*cos(x)*dx=e^x*sin(x)-e^x*cos(x)-∫e^x*sin(x)*dx$$'
 check('3. a step too wide goes on in the next row', not wrong(LONG), wrong(LONG))
 check('3. one that has no = or + is reported', 'wider than the page' in wrong('$$' + 'abcdefgh' * 8 + '$$'))

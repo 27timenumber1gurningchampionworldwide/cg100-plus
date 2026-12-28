@@ -53,12 +53,12 @@ find: prove derivative of a^x, show that d/dx of 2^x is 2^x ln 2
 1. Write it with e:
 $$a^x=e^(x*ln(a))$$
 2. Differentiate, ln a is only a number:
-$$ln(a)×e^(x*ln(a))=a^x*ln(a)$$
+**$$ln(a)×e^(x*ln(a))=a^x*ln(a)$$**
 
 ## ln with a number in it
 find: differentiate ln(3x), ln x^2
 
-$ln(3x)=ln(3)+ln(x)$, so its derivative is $1/x$, not $1/(3x)$.
+$ln(3x)=ln(3)+ln(x)$, so its derivative is **$1/x$**, not $1/(3x)$.
 $ln(x^2)=2ln(x)$, so its derivative is $2/x$.
 
 ## Go on

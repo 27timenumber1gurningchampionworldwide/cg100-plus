@@ -5,7 +5,7 @@ find: find the reaction at each support, the beam is on the point of tilting, fi
 
 # Moments
 
-$$"moment"="force"×"distance"$$ learn
+**$$"moment"="force"×"distance"$$** learn
 The **perpendicular** distance from the point. In N m.
 **In equilibrium:**
 - moments **clockwise = anticlockwise** about any point
@@ -72,7 +72,7 @@ The weight acts at an unknown distance x from one end. Use two facts (two reacti
 ## Force at an angle
 find: inclined force, perpendicular distance, component, resolve
 
-$$"moment"=F×d×sin(θ)$$
+**$$"moment"=F×d×sin(θ)$$**
 θ is the angle between the force and the rod: the part across the rod × the distance.
 
 ## Ladder on a wall

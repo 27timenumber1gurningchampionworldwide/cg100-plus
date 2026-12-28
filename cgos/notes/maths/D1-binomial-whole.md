@@ -5,9 +5,9 @@ find: find the first three terms, find the coefficient of x^3, find the value of
 
 # Binomial: Whole Number Power
 
-$$(a+b)^n=a^n+col(n,1)*a^(n-1)*b+col(n,2)*a^(n-2)*b^2+...+b^n$$
+**$$(a+b)^n=a^n+col(n,1)*a^(n-1)*b+col(n,2)*a^(n-2)*b^2+...+b^n$$**
 Each term is a number, the first to a power, the second to a power:
-$$col(n,r)*a^(n-r)*b^r$$
+**$$col(n,r)*a^(n-r)*b^r$$**
 The two powers always add to n.
 $$nCr=n!/(r!*(n-r)!)$$ given
 $n!=n×(n-1)×...×1$, and 0! = 1. $col(n,r)$, ⁿCᵣ and nCr all mean the same.
@@ -21,7 +21,7 @@ find: find in ascending powers of x up to and including the term in x^2, first f
 | 1st | $2^5$ | $32$ |
 | 2nd | $5×2^4×(-3x)$ | $-240x$ |
 | 3rd | $10×2^3×(-3x)^2$ | $720x^2$ |
-$$32-240x+720x^2$$
+**$$32-240x+720x^2$$**
 ! Put the whole second part in brackets: $(-3x)^2$ is $9x^2$, not $-3x^2$.
 The numbers 1, 5, 10 are ⁵C₀, ⁵C₁, ⁵C₂. Pascal's triangle gives them too.
 
@@ -29,12 +29,12 @@ The numbers 1, 5, 10 are ⁵C₀, ⁵C₁, ⁵C₂. Pascal's triangle gives them
 find: coefficient of x^4, only one term needed, constant term, term independent of x
 
 **The coefficient of x³ in** $(1+2x)^8$:
-$$"⁸C₃"×2^3=56×8=448$$
+**$$"⁸C₃"×2^3=56×8=448$$**
 **The constant term in** $(x+2/x)^6$: the powers of x must cancel.
 1. Any term:
 $$col(6,r)*x^(6-r)*(2/x)^r$$
 2. x has the power 6 − 2r. That is 0 for r = 3.
-$$"⁶C₃"×2^3=20×8=160$$
+**$$"⁶C₃"×2^3=20×8=160$$**
 ! "Coefficient" is the number only. "Term" has the x.
 
 ## Two brackets

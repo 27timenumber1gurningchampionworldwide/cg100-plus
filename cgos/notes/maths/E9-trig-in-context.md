@@ -5,7 +5,7 @@ find: find the maximum height, the first time when, how long is the depth more t
 
 # Trig in Real Situations
 
-$$h=a+b*cos(ct-d)$$
+**$$h=a+b*cos(ct-d)$$**
 | Asked for | Answer |
 |---|---|
 | greatest, least | a + b, a − b |
@@ -37,7 +37,7 @@ $$a=(14+2)/2=8$$
 - size:
 $$b=(14-2)/2=6$$
 - one cycle: $360/20=18$
-- lowest at the start: $h=8-6cos(18t)°$
+- lowest at the start: **$h=8-6cos(18t)°$**
 
 ## Trig in mechanics and vectors
 - **Parts of a force or velocity:** beside the angle: cos. Opposite: sin.

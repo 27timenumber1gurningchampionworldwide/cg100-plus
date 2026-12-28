@@ -50,7 +50,7 @@ $$=2(x^2-6x)+7$$
 2. Half of −6 is −3:
 $$=2((x-3)^2-9)+7$$
 3. Multiply out:
-$$=2(x-3)^2-11$$
+**$$=2(x-3)^2-11$$**
 4. So the vertex is (3, −11), the least value is −11, the line of symmetry is x = 3.
 ! The x of the vertex has the **opposite sign** to the one in the bracket.
 + "Explain why there are no real roots": the least value is above 0, so the curve never meets the x-axis.
@@ -83,10 +83,10 @@ One part is the square of another. Call the smaller one u.
 > $e^(2x)-5e^x+6=0$
 1. Let $u=e^x$:
 $$u^2-5u+6=0$$
-$$u=2 "or" u=3$$
+$$u=2 " or " u=3$$
 2. Back to x:
-$$e^x=2 "or" e^x=3$$
-$$x=ln(2) "or" x=ln(3)$$
+$$e^x=2 " or " e^x=3$$
+**$$x=ln(2) " or " x=ln(3)$$**
 ! Go back to x. And throw out what can't be: $e^x$ is always above 0, sin x is between −1 and 1. Say so.
 
 ## Go on

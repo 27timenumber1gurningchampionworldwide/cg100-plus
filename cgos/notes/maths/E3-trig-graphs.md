@@ -74,9 +74,9 @@ $$sin(210°)=-sin(30°)=-1/2$$
 ## Symmetry
 find: sin(180-x), cos(360-x), sin(-x), related angles, odd even
 
-- $sin(180°-x)=sin(x)$ and $sin(-x)=-sin(x)$
-- $cos(360°-x)=cos(x)$ and $cos(-x)=cos(x)$
-- $tan(180°+x)=tan(x)$ and $tan(-x)=-tan(x)$
+- **$sin(180°-x)=sin(x)$** and $sin(-x)=-sin(x)$
+- **$cos(360°-x)=cos(x)$** and $cos(-x)=cos(x)$
+- **$tan(180°+x)=tan(x)$** and $tan(-x)=-tan(x)$
 - $cos(x)=sin(90°-x)$
 
 ## Change the graph

@@ -5,7 +5,7 @@ find: find dy/dx in terms of x and y, find the coordinates where the tangent is 
 
 # Implicit and Parametric
 
-**Implicit** (x and y mixed): differentiate each term by x. A term with y gets $×dy/dx$.
+**Implicit** (x and y mixed): differentiate each term by x. A term with y gets **$×dy/dx$**.
 | Term | Becomes |
 |---|---|
 | $y^2$ | $2y*dy/dx$ |
@@ -24,7 +24,7 @@ $$2x+(x*dy/dx+y)+2y*dy/dx=0$$
 2. The terms with the derivative alone:
 $$(x+2y)*dy/dx=-2x-y$$
 3. Divide:
-$$dy/dx=-(2x+y)/(x+2y)$$
+**$$dy/dx=-(2x+y)/(x+2y)$$**
 At (2, 2): $-6/6=-1$, so the tangent is y = −x + 4.
 ! The number on the right side becomes **0**.
 
@@ -47,7 +47,7 @@ $$dy/dx=2/(2t)=1/t$$
 At t = 2 that is $1/2$.
 3. The point: (4, 4)
 4. The line: $y-4=1/2*(x-4)$
-$$y=1/2*x+2$$
+**$$y=1/2*x+2$$**
 **Meets the curve again?** Put x and y in t into the line and solve for t.
 **Stationary:** $dy/dt=0$ (and $dx/dt≠0$). **Vertical:** $dx/dt=0$.
 ! $dy/dx$ is not $dx/dt÷dy/dt$. y is on top.

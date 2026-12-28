@@ -35,7 +35,7 @@ find: area of a trapezium, distance from the graph
 > The graph above
 1. A trapezium, parallel sides 13 and 6, height 12
 2. Its area is the distance:
-$$1/2*(13+6)×12=114$$
+**$$1/2*(13+6)×12=114$$**
 3. Average speed: $114/13=8.77$ m s⁻¹
 **Unknown time T?** Write the area with T in it, = the distance, solve.
 

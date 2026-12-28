@@ -5,7 +5,7 @@ find: find the acceleration, find the resistance force, find the normal reaction
 
 # F = ma
 
-$$"resultant force"="mass"×"acceleration"$$ learn
+**$$"resultant force"="mass"×"acceleration"$$** learn
 along the motion.
 1. Draw the forces.
 2. Choose the direction of the motion as positive.
@@ -40,8 +40,8 @@ text 200 104 "pushes on the slope)"
 ```
 > 5 kg on a smooth slope of 30°, g = 9.8
 1. Along: $5g*sin(30°)=5a$
-2. 5 cancels: $a=9.8sin(30°)=4.9$ m s⁻²
-3. Across: $R=5g*cos(30°)=42.4$ N
+2. 5 cancels: **$a=9.8sin(30°)=4.9$** m s⁻²
+3. Across: **$R=5g*cos(30°)=42.4$** N
 @ aqa
 - With g = 9.8 write 2 s.f.: 42 N.
 @ all
@@ -53,11 +53,11 @@ find: resultant of forces in i j, F = ma vector
 
 > $vec(F_1)=3vec(i)+4vec(j)$ and $vec(F_2)=vec(i)-7vec(j)$ on 2 kg
 1. Add: $4vec(i)-3vec(j)$
-2. Divide by 2: $vec(a)=2vec(i)-1.5vec(j)$
+2. Divide by 2: **$vec(a)=2vec(i)-1.5vec(j)$**
 3. Size: $sqrt(2^2+1.5^2)=2.5$ m s⁻²
 
 ## Then what?
-A constant force means a constant a: use **suvat** next. A force that changes with t: $F=m*dv/dt$, integrate.
+A constant force means a constant a: use **suvat** next. A force that changes with t: **$F=m*dv/dt$**, integrate.
 
 ## Go on
 [Forces on a Slope, or Flat](solve:Forces on a Slope, or Flat)

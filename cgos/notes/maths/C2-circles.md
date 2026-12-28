@@ -7,7 +7,7 @@ find: find the centre and radius, find the equation of the tangent to the circle
 
 $$(x-a)^2+(y-b)^2=r^2$$ learn
 Centre (a, b), radius r.
-$$(x-3)^2+(y+2)^2=25$$
+**$$(x-3)^2+(y+2)^2=25$$**
 has the centre (3, −2) and the radius 5.
 ! Signs turn round, and the right side is r **squared**: 25 means r = 5.
 
@@ -65,7 +65,7 @@ find: equation of the tangent to the circle at the point, normal to a circle, gr
 $$(2-(-2))/(6-3)=4/3$$
 2. The tangent is perpendicular to it: $-3/4$
 3. Through P:
-$$y-2=-3/4*(x-6)$$
+**$$y-2=-3/4*(x-6)$$**
 or 3x + 4y − 26 = 0.
 The **normal** at P is the radius made longer: it goes through the centre.
 Length of a tangent from a point T: Pythagoras, $√(CT^2-r^2)$.

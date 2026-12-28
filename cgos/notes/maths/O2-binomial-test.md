@@ -45,7 +45,7 @@ find: has the proportion increased, 10 out of 20, one tailed test
 > 30% liked the old recipe. Of 20 people, 10 like the new one. Has it increased? 5% level.
 1. p is the proportion that like it. H₀: $p=0.3$, H₁: $p>0.3$
 2. X ~ B(20, 0.3)
-3. $P(X≥10)=1-P(X≤9)=0.0480$
+3. **$P(X≥10)=1-P(X≤9)=0.0480$**
 4. 0.0480 < 0.05: **reject H₀**
 5. There is sufficient evidence to suggest that more than 30% like the new recipe.
 ! Not $P(X=10)$. It is "10 **or more**".

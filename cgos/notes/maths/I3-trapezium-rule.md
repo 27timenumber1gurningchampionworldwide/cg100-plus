@@ -6,7 +6,7 @@ find: use the trapezium rule with 4 strips, explain whether your answer is an ov
 # Trapezium Rule
 
 The area is about
-$$1/2*h(y_0+y_n+2(y_1+y_2+...+y_(n-1)))$$ given
+**$$1/2*h(y_0+y_n+2(y_1+y_2+...+y_(n-1)))$$** given
 $$h=(b-a)/n$$ given
 n **strips** need **n + 1** values of y (ordinates). First + last + 2 × the rest.
 

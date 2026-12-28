@@ -298,7 +298,7 @@ v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
 v210notesemutest 0 0 0 image
-v210notestest 222 3 9
+v210notestest 249 4 18
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52
@@ -311,7 +311,6 @@ v210usbscreenstest 49 5 1 image
 v210whytest 979 47 7
 v210workingtest 47 0 1
 v210worksweep 675 0 13
-v210notestest 120 0 14
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

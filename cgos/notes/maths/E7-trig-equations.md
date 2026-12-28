@@ -81,8 +81,8 @@ find: which identity to use, different angles, sin and cos in one equation, neve
 | You see | Use |
 |---|---|
 | $a*sin(x)=b*cos(x)$ | $tan(x)=b/a$ |
-| $sin^2(x) "and" cos(x)$ | $sin^2(x)=1-cos^2(x)$ |
-| $sec^2(x) "and" tan(x)$ | $sec^2(x)=1+tan^2(x)$ |
+| sin²x and cos x | $sin^2(x)=1-cos^2(x)$ |
+| sec²x and tan x | $sec^2(x)=1+tan^2(x)$ |
 | sin 2x and cos x | $sin(2x)=2sin(x)*cos(x)$ |
 | cos 2x and sin x | $cos(2x)=1-2sin^2(x)$ |
 | cos 2x and cos x | $cos(2x)=2cos^2(x)-1$ |

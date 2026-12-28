@@ -5,14 +5,14 @@ find: express in the form R cos(x - a), find the maximum value and the smallest 
 
 # Compound and Double Angles
 
-$$sin(A±B)=sin(A)*cos(B)±cos(A)*sin(B)$$
-$$cos(A±B)=cos(A)*cos(B)∓sin(A)*sin(B)$$
+**$$sin(A±B)=sin(A)*cos(B)±cos(A)*sin(B)$$**
+**$$cos(A±B)=cos(A)*cos(B)∓sin(A)*sin(B)$$**
 $$tan(A±B)=(tan(A)±tan(B))/(1∓tan(A)*tan(B))$$ given
 All three are given. **Double angles** (B = A) are not:
-$$sin(2A)=2sin(A)*cos(A)$$ learn
-$$cos(2A)=cos^2(A)-sin^2(A)$$ learn
-$$=2cos^2(A)-1$$
-$$=1-2sin^2(A)$$
+**$$sin(2A)=2sin(A)*cos(A)$$** learn
+**$$cos(2A)=cos^2(A)-sin^2(A)$$** learn
+**$$=2cos^2(A)-1$$**
+**$$=1-2sin^2(A)$$**
 $$tan(2A)=(2tan(A))/(1-tan^2(A))$$ learn
 ! In cos(A + B) the sign turns round: it has a **minus**.
 
@@ -22,7 +22,7 @@ find: exact value of cos 15, sin 75, power reducing, half angles, sin squared in
 > sin 75° exactly
 $$sin(45°+30°)=sin(45°)*cos(30°)+cos(45°)*sin(30°)$$
 $$=sqrt(2)/2×sqrt(3)/2+sqrt(2)/2×1/2$$
-$$=(sqrt(6)+sqrt(2))/4$$
+**$$=(sqrt(6)+sqrt(2))/4$$**
 
 **To get rid of a square** (for integrals):
 $$sin^2(A)=1/2*(1-cos(2A))$$
@@ -33,7 +33,7 @@ $$cos(x)=2cos^2(x/2)-1$$
 
 > $sin(3x)$, as $sin(2x+x)$
 $$=2sin(x)*cos^2(x)+(1-2sin^2(x))*sin(x)$$
-$$=3sin(x)-4sin^3(x)$$
+**$$=3sin(x)-4sin^3(x)$$**
 
 ## R sin(x + α)
 find: harmonic form, a sin x + b cos x, find R and alpha, wave form, combine
@@ -43,11 +43,11 @@ find: harmonic form, a sin x + b cos x, find R and alpha, wave form, combine
 $$R*sin(x+α)=R*cos(α)*sin(x)+R*sin(α)*cos(x)$$
 2. Match with the question: $R*cos(α)=3$ and $R*sin(α)=4$
 3. Pythagoras:
-$$R=sqrt(3^2+4^2)=5$$
+**$$R=sqrt(3^2+4^2)=5$$**
 4. Divide:
 $$tan(α)=4/3$$
 so **α = 53.1°**.
-5. $5sin(x+53.1°)$
+5. **$5sin(x+53.1°)$**
 + Write line 2. It shows where tan α comes from.
 ! Match it yourself each time: in $R*cos(x-α)$ for the same sum, $tan(α)=3/4$.
 
@@ -95,7 +95,7 @@ step 3
 cap The same angle A is at the top. That gives the green height.
 ```
 The top is **sin(A + B)** above the ground, and that is green + red:
-$$sin(A+B)=sin(A)*cos(B)+cos(A)*sin(B)$$
+**$$sin(A+B)=sin(A)*cos(B)+cos(A)*sin(B)$$**
 For cos(A + B) do the same with the distances across:
 $$cos(A+B)=cos(A)*cos(B)-sin(A)*sin(B)$$
 For minus, put −B for B.

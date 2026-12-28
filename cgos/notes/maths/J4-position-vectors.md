@@ -6,7 +6,7 @@ find: find the vector AB, find the distance AB, given that OA = and OB = , find 
 # Position Vectors
 
 The **position vector** of A goes from the origin O to A: $vec(OA)=vec(a)$.
-$$vec(AB)=vec(b)-vec(a)$$
+**$$vec(AB)=vec(b)-vec(a)$$**
 That is end − start.
 
 ```fig 104
@@ -33,7 +33,7 @@ find: distance between two points in 3D, length of AB, middle
 - From A to B:
 $$vec(AB)=2vec(i)+2vec(j)+vec(k)$$
 - **Distance:**
-$$|vec(AB)|=√(4+4+1)=3$$
+**$$|vec(AB)|=√(4+4+1)=3$$**
 - **Midpoint:** $1/2*(vec(a)+vec(b))$ is (2, 3, 3.5)
 ! AB is b − a, not a − b. Both have the same length, but the opposite direction.
 

@@ -55,8 +55,8 @@ find: describe how, 3 marks, random number generator, ignore repeats
 find: how many from each year, proportional, calculate the number in each stratum
 
 > 180 in Year 12, 120 in Year 13, sample of 50
-- Year 12: $180/300×50=30$
-- Year 13: $120/300×50=20$
+- Year 12: **$180/300×50=30$**
+- Year 13: **$120/300×50=20$**
 
 ## Is it biased?
 find: explain why the sample may not be representative, improve the sample

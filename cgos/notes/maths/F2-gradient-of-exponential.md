@@ -7,7 +7,7 @@ find: explain why an exponential model is suitable, show that the rate is propor
 
 $$y=e^(k*x)$$
 $$dy/dx=k*e^(k*x)$$ learn
-So $dy/dx=ky$: the rate of change is **proportional to the amount** there is.
+So **$dy/dx=ky$**: the rate of change is **proportional to the amount** there is.
 | y | $dy/dx$ |
 |---|---|
 | $5e^(3x)$ | $15e^(3x)$ |

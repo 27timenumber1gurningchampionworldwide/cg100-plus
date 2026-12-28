@@ -5,9 +5,9 @@ find: find the coefficient of friction, show that the block does not move, find 
 
 # Friction
 
-$$F≤μR$$ learn
+**$$F≤μR$$** learn
 R is the normal reaction, μ the coefficient of friction.
-- **Moving, or about to move** (limiting): $F=μR$
+- **Moving, or about to move** (limiting): **$F=μR$**
 - **At rest:** F is only as large as it must be, up to $μR$. So μ is **at least** $F/R$.
 - It acts **against** the sliding, or against the way it would slide.
 ! R is not always mg. Resolve at right angles to the surface first.
@@ -42,9 +42,9 @@ $$a=g(sin(θ)-μ*cos(θ))$$
 **Goes up** (thrown): both pull it back.
 $$-m*g*sin(θ)-μ*m*g*cos(θ)=m*a$$
 **Just about to slip** under its own weight:
-$$μ=tan(θ)$$
+**$$μ=tan(θ)$$**
 > Slides down, θ = 25°, μ = 0.3
-$$9.8(sin(25°)-0.3cos(25°))=1.48$$
+**$$9.8(sin(25°)-0.3cos(25°))=1.48$$**
 a = **1.48 m s⁻²**
 @ aqa
 To 2 s.f.: 1.5 m s⁻².
@@ -57,7 +57,7 @@ find: rope inclined at an angle to the slope, sledge pulled up a hill, tension
 Slope α, rope at β to the slope:
 1. **Along:** $T*cos(β)-m*g*sin(α)-F=m*a$
 2. **Across:** $R+T*sin(β)=m*g*cos(α)$, so
-$$R=m*g*cos(α)-T*sin(β)$$
+**$$R=m*g*cos(α)-T*sin(β)$$**
 3. $F=μR$ with **this** R. Constant speed: a = 0.
 
 ## Least and greatest push

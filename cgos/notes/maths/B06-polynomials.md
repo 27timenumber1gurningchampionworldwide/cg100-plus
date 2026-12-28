@@ -24,9 +24,9 @@ $$f(x)=(x-3)(2x^2+bx+2)$$
 4. Factorise the quadratic:
 $$2x^2+5x+2=(2x+1)(x+2)$$
 5. All together:
-$$f(x)=(x-3)(2x+1)(x+2)$$
+**$$f(x)=(x-3)(2x+1)(x+2)$$**
 Check the x terms: $2-3b=2-15=-13$. Right.
-! "Factorise" ends with brackets. "Solve" ends with $x=3 "or" x=-1/2*"or"*x=-2$.
+! "Factorise" ends with brackets. "Solve" ends with $x=3 " or " x=-1/2*" or "*x=-2$.
 
 ## Only one real root
 find: show that there is only one real solution, quadratic factor has no real roots, discriminant negative
@@ -77,7 +77,7 @@ find: simplify rational expression, cancel common factors, write as a single fra
 **Factorise first, then cancel whole brackets.**
 $$(x^2-9)/(x^2+5x+6)=((x-3)(x+3))/((x+2)(x+3))$$
 (x + 3) cancels:
-$$=(x-3)/(x+2)$$
+**$$=(x-3)/(x+2)$$**
 ! You can't cancel the x² at the start. Only factors cancel, never terms.
 **To add:** common denominator, then add the tops.
 > $3/(x-1)-2/(x+4)$

@@ -24,7 +24,7 @@ $$7x-1≡A(x-3)+B(x+1)$$
 3. x = 3 makes A's bracket 0: 20 = 4B, so B = 5
 4. x = −1: −8 = −4A, so A = 2
 5. Put them in:
-$$2/(x+1)+5/(x-3)$$
+**$$2/(x+1)+5/(x-3)$$**
 + Show the line without fractions (step 2): it carries a mark.
 Check with x = 0. Left: $(-1)/(-3)=1/3$. Right: $2-5/3=1/3$.
 
@@ -40,7 +40,7 @@ $$5x+1≡A(x-1)(x+2)+B(x+2)+C(x-1)^2$$
 4. x = −2: −9 = 9C, so C = −1
 5. The x² terms: 0 = A + C, so A = 1
 6. Put them in:
-$$1/(x-1)+2/(x-1)^2-1/(x+2)$$
+**$$1/(x-1)+2/(x-1)^2-1/(x+2)$$**
 
 ## Top-heavy fractions
 find: improper algebraic fraction, degree of the numerator, divide first

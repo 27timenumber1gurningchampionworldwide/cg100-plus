@@ -5,9 +5,9 @@ find: sketch y = sec x, state the domain and range, exact value of arcsin, graph
 
 # Sec, Cosec, Cot, Arcsin...
 
-$$sec(x)=1/cos(x)$$ learn
-$$cosec(x)=1/sin(x)$$ learn
-$$cot(x)=1/tan(x)=cos(x)/sin(x)$$ learn
+**$$sec(x)=1/cos(x)$$** learn
+**$$cosec(x)=1/sin(x)$$** learn
+**$$cot(x)=1/tan(x)=cos(x)/sin(x)$$** learn
 Remember: the **third** letter. seC: Cos. coSec: Sin. coT: Tan.
 ! $sin^(-1)(x)$ is **arcsin**, not $1/sin(x)$.
 On the calculator type 1 ÷ cos(x).

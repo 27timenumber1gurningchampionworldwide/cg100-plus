@@ -5,13 +5,13 @@ find: find the magnitude, find the angle the vector makes with i, find a unit ve
 
 # Length and Direction
 
-$$|x*vec(i)+y*vec(j)+z*vec(k)|=√(x^2+y^2+z^2)$$
+**$$|x*vec(i)+y*vec(j)+z*vec(k)|=√(x^2+y^2+z^2)$$**
 > The length of $3vec(i)-4vec(j)+12vec(k)$
-$$=√(9+16+144)=13$$
+**$$=√(9+16+144)=13$$**
 **Unit vector** (length 1) in the direction of **a**:
 $$vec(a)/abs(vec(a))$$ learn
 Here:
-$$1/13*(3vec(i)-4vec(j)+12vec(k))$$
+**$$1/13*(3vec(i)-4vec(j)+12vec(k))$$**
 For a length of 26 in that direction: times 26.
 
 ## Direction in 2D
@@ -44,7 +44,7 @@ text 200 102 "180° − 53.1° = 126.9°" red
 find: resolve into components, convert to component form, r cos theta r sin theta
 
 Length r at angle θ from i:
-$$r*cos(θ)*vec(i)+r*sin(θ)*vec(j)$$
+**$$r*cos(θ)*vec(i)+r*sin(θ)*vec(j)$$**
 Length 8 at 30°: $6.93vec(i)+4vec(j)$
 
 ## In 3D

@@ -30,9 +30,9 @@ find: given sin theta = 3/5 and theta is obtuse find cos theta tan theta, exact 
 1. Use $sin^2(θ)+cos^2(θ)=1$:
 $$cos^2(θ)=1-25/169=144/169$$
 2. $cos(θ)=±12/13$. Obtuse: cos is negative.
-$$cos(θ)=-12/13$$
+**$$cos(θ)=-12/13$$**
 3. Divide sin by cos:
-$$tan(θ)=(5/13)/(-12/13)=-5/12$$
+**$$tan(θ)=(5/13)/(-12/13)=-5/12$$**
 Or draw a right-angled triangle 5, 12, 13 and put the sign in at the end.
 ! Without a word about the angle, both signs are possible.
 

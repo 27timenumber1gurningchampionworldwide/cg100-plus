@@ -13,7 +13,7 @@ find: describe fully the single transformation, describe a sequence of transform
 | f(ax) | stretch in x, **x divided by a** |
 | −f(x) | reflection in the x-axis |
 | f(−x) | reflection in the y-axis |
-For f(ax) the scale factor is $1/a$.
+For f(ax) the scale factor is **$1/a$**.
 **Outside** the bracket: y changes, as you expect. **Inside**: x changes, the **opposite** of what you expect.
 
 ## Try it
@@ -38,7 +38,7 @@ find: describe the transformation that maps, words examiners accept
 - **Stretch**, **scale factor** $1/2$, **parallel to the x-axis** (in the x-direction).
 - **Reflection** in the **x-axis**.
 + A stretch needs three things: the word, the scale factor, the direction.
-! A "stretch by 2 along x" is $f(x/2)$. f(2x) squashes it: scale factor $1/2$.
+! A "stretch by 2 along x" is $f(x/2)$. f(2x) squashes it: scale factor **$1/2$**.
 
 ## Move a point
 find: the point (4, -2) on y = f(x) find the coordinates on, minimum point after transformation

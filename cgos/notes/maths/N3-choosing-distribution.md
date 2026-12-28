@@ -19,7 +19,7 @@ find: probability from normal used as p in binomial, 5 are chosen at random, exa
 > Apples: $X"~"N(120,15^2)$ g. Of 8, exactly 2 are over 140 g?
 1. Normal: $P(X>140)=0.0912$
 2. Binomial: $Y"~"B(8,0.0912)$
-3. $P(Y=2)=0.131$
+3. **$P(Y=2)=0.131$**
 + Name both distributions.
 
 ## Why it doesn't fit

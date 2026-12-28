@@ -45,7 +45,7 @@ find: two masses hanging, 5 kg and 3 kg, released from rest
 > 5 kg and 3 kg, g = 9.8
 1. 5 kg goes down: $5g-T=5a$
 2. 3 kg goes up: $T-3g=3a$
-3. Add, T goes: $2g=8a$, so $a=2.45$ m s⁻²
+3. Add, T goes: $2g=8a$, so **$a=2.45$** m s⁻²
 4. $T=3g+3a=36.75$, so **36.8 N**
 5. **Force on the pulley:** $2T=73.5$ N down
 @ aqa
@@ -58,8 +58,8 @@ With g = 9.8 write 2 s.f.: 2.5 m s⁻², 37 N, 74 N.
 find: tow bar, rope, driving force, thrust when braking
 
 > Car 1000 kg, trailer 500 kg, driving force 2400 N, resistances 400 N and 200 N
-1. Both together: $2400-600=1500a$, so $a=1.2$ m s⁻²
-2. The trailer alone: $T-200=500×1.2$, so $T=800$ N
+1. Both together: $2400-600=1500a$, so **$a=1.2$** m s⁻²
+2. The trailer alone: $T-200=500×1.2$, so **$T=800$** N
 When braking T can come out negative: the bar **pushes** (thrust). A rope can't.
 
 ## In a lift

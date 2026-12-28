@@ -35,7 +35,7 @@ find: show that log y = , explain why linear, compare with y = mx + c
 1. Take logs, then split the product:
 $$log(y)=log(a)+log(x^n)$$
 2. The power comes down:
-$$log(y)=n*log(x)+log(a)$$
+**$$log(y)=n*log(x)+log(a)$$**
 3. This is $Y=m*X+c$ with $Y=log(y)$, $X=log(x)$, m = n and $c=log(a)$.
 
 ## Find the numbers
@@ -44,11 +44,11 @@ find: line passes through, find a and n, find k and b, undo the log
 > log₁₀ y against x: a line through (0, 0.7) and (5, 1.9)
 1. The gradient is log b:
 $$(1.9-0.7)/5=0.24$$
-$$b=10^0.24=1.74$$
+**$$b=10^0.24=1.74$$**
 2. The intercept is log k:
-$$k=10^0.7=5.01$$
+**$$k=10^0.7=5.01$$**
 3. Together:
-$$y=5.01×1.74^x$$
+**$$y=5.01×1.74^x$$**
 **From a table:** work out the logs, plot them, draw one straight line through the middle of the points. Gradient from two points **on the line**, far apart.
 ! The intercept is log k, **not** k. Undo it with $10^x$ (or $e^x$ if ln was used).
 ! Read the intercept only where the horizontal axis is 0. Else use a point.
@@ -61,7 +61,7 @@ find: linearise cooling model, ln(21 - T) against t, rearrange to obtain ln, sho
 $$A*e^(-kt)=25-T$$
 2. Take ln:
 $$ln(25-T)=ln(A)+ln(e^(-kt))$$
-$$=ln(A)-kt$$
+**$$=ln(A)-kt$$**
 3. Plot ln(25 − T) against t: the gradient is **−k**, the intercept **ln A**
 **The line through (0, 3) and (15, 0):**
 $$A=e^3=20.1$$

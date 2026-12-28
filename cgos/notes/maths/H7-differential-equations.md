@@ -20,7 +20,7 @@ $$∫1/y*dy=∫x*dx$$
 $$ln(y)=x^2/2+c$$
 3. Put the pair in: $ln(2)=0+c$, so $c=ln(2)$
 4. Undo the ln: $y=e^(x^2/2+ln(2))$
-$$y=2e^(x^2/2)$$
+**$$y=2e^(x^2/2)$$**
 + Line 1 with **both** integral signs and dy, dx is a mark.
 ! $e^(x^2/2+c)$ is $A*e^(x^2/2)$, not $e^(x^2/2)+c$.
 ! Put c in as soon as you integrate, not at the end.
@@ -33,7 +33,7 @@ find: cooling, dT/dt = -k(T - 20), find k from a second condition, newton's law 
 $$∫1/(T-20)*dT=∫-k*dt$$
 2. Integrate: $ln(T-20)=-kt+c$
 3. t = 0: c = ln 70
-4. Undo the ln: $T=20+70e^(-kt)$
+4. Undo the ln: **$T=20+70e^(-kt)$**
 A second pair of values gives k.
 
 ## Two factors with y

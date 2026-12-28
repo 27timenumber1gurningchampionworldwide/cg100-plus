@@ -44,7 +44,7 @@ find: frequency from histogram, part of a class, area under the bar, estimate th
 
 The histogram above: density 3 for 15 ≤ x < 25.
 - **Frequency:** $3×10=30$
-- **How many from 20 to 32?** $5×3+7×1=22$, an estimate: it takes the class as evenly spread.
+- **How many from 20 to 32?** **$5×3+7×1=22$**, an estimate: it takes the class as evenly spread.
 ! The height is **not** the frequency. Bars of different widths need the area.
 + "Why frequency density?" Because the classes have **different widths**.
 When the vertical scale is missing: find what one square stands for from a bar you know.

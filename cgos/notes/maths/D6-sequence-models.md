@@ -28,7 +28,7 @@ find: compare two models, savings plan, which is better after 10 years
 **A**, arithmetic:
 $$S=12(400+23×20)=10320$$
 **B**, geometric:
-$$S=(200(1.06^24-1))/0.06=10163$$
+**$$S=(200(1.06^24-1))/0.06=10163$$**
 A has the larger total by then: **£10 320** against £10 163, to the nearest pound. B grows faster later.
 
 ## Say why a model may be wrong

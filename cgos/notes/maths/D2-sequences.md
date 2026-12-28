@@ -10,8 +10,8 @@ find: find the first four terms, show that the sequence is periodic, find the li
 
 | Kind | Means |
 |---|---|
-| increasing | $u_(n+1)>u_n "for every" n$ |
-| decreasing | $u_(n+1)<u_n "for every" n$ |
+| increasing | $u_(n+1)>u_n " for every " n$ |
+| decreasing | $u_(n+1)<u_n " for every " n$ |
 | periodic | the terms repeat, **period** (order) k |
 | converges | gets closer and closer to a **limit** |
 Periodic: $u_(n+k)=u_n$

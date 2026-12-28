@@ -17,7 +17,7 @@ find: combine, simplify, express as a single logarithm
 > $2log(6)-log(4)+1$ (base 10)
 1. Each part as one log: $log(36)-log(4)+log(10)$
 2. Together:
-$$=log((36×10)/4)=log(90)$$
+**$$=log((36×10)/4)=log(90)$$**
 A plain number k becomes $log(10^k)$, or $log_a(a^k)$.
 
 ## Solve an equation with logs
@@ -35,7 +35,7 @@ find: given log a 2 = p and log a 3 = q find log a 12
 
 > $log_a(2)=p$ and $log_a(3)=q$. Write $log_a(12)$ with p and q.
 $$log_a(12)=log_a(2^2×3)$$
-$$=2log_a(2)+log_a(3)=2p+q$$
+**$$=2log_a(2)+log_a(3)=2p+q$$**
 
 ## Prove a law
 find: proof of the log laws, prove log xy = log x + log y

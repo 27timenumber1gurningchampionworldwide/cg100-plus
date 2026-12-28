@@ -35,7 +35,7 @@ $$=((5+√3)(2+√3))/((2-√3)(2+√3))$$
 2. Multiply out:
 $$=(10+5√3+2√3+3)/(2^2-3)$$
 3. The bottom is 1:
-$$=13+7√3$$
+**$$=13+7√3$$**
 + When it says "show" or "fully justify", write the line where you multiply by the conjugate. The calculator's answer alone earns little.
 
 ## Where surds turn up

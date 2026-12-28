@@ -7,7 +7,7 @@ find: differentiate from first principles, prove from first principles that the 
 
 The **derivative** $f'(x)$ is
 $$lim(h→0, (f(x+h)-f(x))/h)$$ given
-$dy/dx$ or $f'(x)$ is the **gradient of the tangent** at x, the rate at which y changes with x. The chord from x to x + h gets closer and closer to the tangent as h → 0.
+**$dy/dx$** or $f'(x)$ is the **gradient of the tangent** at x, the rate at which y changes with x. The chord from x to x + h gets closer and closer to the tangent as h → 0.
 
 ```fig 138
 slider H 2 0.1 3 0.1 "h"
@@ -36,7 +36,7 @@ $$=(x^3+3x^2*h+3x*h^2+h^3-x^3)/h$$
 3. x³ cancels, divide by h:
 $$=3x^2+3xh+h^2$$
 4. As h → 0, this → 3x²:
-$$f'(x)=3x^2$$
+**$$f'(x)=3x^2$$**
 ! Don't put h = 0 while h is at the bottom. Cancel h first.
 + The last mark needs the words **"as h → 0"** (a limit), with f'(x) = at the end.
 
@@ -53,7 +53,7 @@ $$=sin(x)×(cos(h)-1)/h+cos(x)×sin(h)/h$$
 4. As h → 0:
 $$(cos(h)-1)/h→0$$
 $$sin(h)/h→1$$
-5. So $f'(x)=cos(x)$
+5. So **$f'(x)=cos(x)$**
 
 For cos x the same way:
 $$cos(x)×(cos(h)-1)/h-sin(x)×sin(h)/h$$
@@ -62,7 +62,7 @@ which → **−sin x**.
 ## Second derivative, convex, concave
 find: f''(x), concave up concave down, point of inflection, change of concavity, rate of change of the gradient
 
-$f''(x)$ or $d^2*y/dx^2$ is the rate at which the gradient changes.
+**$f''(x)$** or $d^2*y/dx^2$ is the rate at which the gradient changes.
 ```fig 108
 view 14 8 150 90 -1.5 1.5 -0.2 2
 plot 0.8*x^2+0.1 -1.5 1.5 blue thick
