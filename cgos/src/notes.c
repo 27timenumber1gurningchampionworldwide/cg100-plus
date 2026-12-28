@@ -1,4 +1,4 @@
-/* CG100+ (V210NOTES): notes.h: a subject's file of notes: its topics, its search, its texts. A part, with nfig.c: CGNOTES.CGP.
+/* CG100+ (V210NOTES): notes.h: a subject's file of notes: its topics, its search, its texts. A part, with nfig.c and notepage.c: CGNOTES.CGP.
    tools/notes.py makes the files (docs/NOTES.md, "The files"): an index, read whole and kept while a list or a search is open, and the texts,
    24 KB of them at a time. Everything in them is checked against its sum before it is unpacked, and big-endian at any address */
 #include "notes.h"

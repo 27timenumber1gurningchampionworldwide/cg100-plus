@@ -85,8 +85,39 @@ An empty line is a small gap. Every line of the file is a line on the page, whic
 
 **Characters.** Write Greek, ², ₂, ⁻¹, ×, ÷, ±, √, ≤, →, ⇌, °, Δ as they are: H₂SO₄, m s⁻¹, 10⁻³. The check names one the calculator doesn't have.
 
-**Maths** between $ signs: use it for fractions, roots, integrals, sums, matrices and anything with a bar. In a line of words it is drawn small, on a line of
-its own ($$) large; a formula too wide for the page is drawn small too, and reported if that isn't enough. x² + 3x − 4 = 0 is fine as plain text.
+### Maths is drawn
+
+Maths looks as it does on paper. Typed out in a line of words it is very hard to follow, so:
+
+- **Drawn**, between $ signs: every fraction, root, integral, sum, matrix and column vector, every derivative dy/dx, every power that isn't one plain digit, and
+  every step that is worked out.
+- **Plain text**: single letters and numbers in a sentence, x = 3, units (m s⁻¹), H₂SO₄, 3 × 10⁸.
+- **One step a line.** The words say what was done, the line under them ($$) shows it. Not three steps with = between them in one row.
+- Steps that begin with = stand under each other, their = signs in one column, also with words between them. A heading, a drawing, a table, a link or a $$ line that
+  doesn't begin with = ends the column.
+
+Bad:
+
+    3. ∫ 2u/(1 + u) du = ∫ (2 − 2/(1 + u)) du
+    4. = [2u − 2 ln|1 + u|] from 0 to 2
+    5. = **4 − 2 ln 3**
+
+Good:
+
+    3. Divide:
+    $$∫_0^2 (2u)/(1+u)*du=∫_0^2 (2-2/(1+u))*du$$
+    4. Integrate:
+    $$=[2u-2ln(1+u)]_0^2$$
+    5. Put the ends in:
+    $$=4-2ln(3)$$
+
+![The same five lines, typed out and drawn](shots/v210typeset/bad-good.png)
+
+The check has a WARNING, with the line's number, for maths that is typed out: a / between letters or brackets, ∫ or √ outside $ signs, ½e²ˣ, more than one = in a line. It
+leaves units (m/s), and/or and dates alone. It is sometimes wrong: then leave the line as it is.
+
+In a line of words maths is small, on a line of its own ($$) large. Steps that are too wide are all drawn small, and one that still is goes on in the next row, before an = or a +.
+A formula in a line of words can't go on: the check reports it. A page turn never cuts a formula, a line or a table's row: what doesn't fit is on the next page.
 
 | Written between $ signs | Drawn |
 |---|---|
@@ -95,8 +126,16 @@ its own ($$) large; a formula too wide for the page is drawn small too, and repo
 | dy/dx, d^2*y/dx^2 | Each one fraction |
 | x^2, e^(-kt), u_n, u_(n+1) | Raised, lowered. z* with nothing behind it to multiply: the conjugate |
 | sqrt(x), √(x), root(3,x) | Roots |
-| int(f(x),a,b), sum(x_i,i,1,n) | An integral over x, a sum, with their ends. Any other integral with its sign: ∫y*dx/dt*dt |
+| ∫_0^2 u*du, ∑_(r=1)^n r^2, ∏_(k=1)^n k | The large sign with its ends. An end longer than one letter or number in brackets: ∫_0^(π/2). Without ends: ∫y*dx/dt*dt |
+| int(f,u,0,2), int(f,u), int(f,0,2) | The same: f by u from 0 to 2; without ends; by x |
+| sum(r^2,r,1,n) | The sum of r² for r = 1 to n |
+| [x^3/3]_0^2 | What is left after integrating: square brackets, the ends at their right |
 | lim(h→0, f(h)) | lim, with h→0 under it |
+| abs(a/b) | Bars as high as what is between them |
+| col(1,2,3), col([[1,2],[3,4]]) | A column vector, or a matrix, in round brackets |
+| cases([[x^2,x<0],[2x,x>=0]]) | One brace, a row for each case: the value, then when |
+| "if" | Words inside a formula |
+| ≠ ≈ ≤ ≥ ≡ ⇒ ⇔ → ± | As they are, or <> <= >= |
 | [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers. A fraction before it: 1/16*[[1,2],[3,4]], with the * |
 | det([[a,b],[c,d]]) | The same between bars. det(A-λI), of anything else: the word det |
 | bar(x), bar(A·B) | A line over it: a mean, NOT |

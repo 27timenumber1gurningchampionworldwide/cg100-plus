@@ -26,6 +26,10 @@ passed = total = 0
 ROUND = 13                      # menuanim.c's: the selector's corners change shape in these rows and columns
 SRC = HERE + '/../src/'
 THEMES = ['Light'] + [n for n in re.findall(r'^\s+PALX?\("([^"]+)"', open(SRC + 'theme.c').read(), re.M) if n != 'Light']
+def run(keys, style=1, theme='Light', *a, L_run=L.run, **k):
+    """(GREATSAGE: without the picture behind HOME: his eyes follow the tile. With it: greatsagetest.py)"""
+    return L_run(keys, style, theme, *a, **dict({'SIM_FBPLAIN': '1'} if str(theme).startswith('Great Sage') else {}, **k))
+L.run = run
 
 
 def par(f, jobs):
