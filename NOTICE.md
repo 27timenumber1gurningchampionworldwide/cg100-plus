@@ -12,8 +12,10 @@ Exceptions:
 - `cgos/mpy/` is MicroPython 1.9.4 (MIT, `cgos/mpy/LICENSE`) with changes (`cgos/mpy/CHANGES`), the interpreter of the Python app.
 - `cgos/mpy129/` is MicroPython 1.29.0 (MIT, `cgos/mpy129/LICENSE`) with changes (`cgos/mpy129/CHANGES`), the interpreter of the Python app
   with the + on; the port to CG100+ (its files, clock and `open()`) is by Kin1009.
-- `cgos/src/namefont.c` holds letters of Inter by Rasmus Andersson (SIL Open Font License 1.1, `docs/licences/Inter-OFL.txt`),
-  used by the power-off picture with the User Name.
+- `cgos/src/namefont.c` (the User Name when the calculator switches off) is made by `cgos/tools/mknamefont.py`: the outlines of the letters it needs
+  from Michroma, Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font), and the big first letter's from Orbitron,
+  Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name "Orbitron". Both SIL Open Font
+  License 1.1 (`docs/licences/Michroma-OFL.txt`, `docs/licences/Orbitron-OFL.txt`); the changed letters are under the same licence.
 - `cgos/src/readfont_small.h`, `readfont_normal.h` and `readfont_large.h` (Smooth Text, `CGFONT.CGP`) are made from Inter by `tools/mkreadfont.py`:
   three sizes, two weights, moved to whole pixels, with signs of our own added. Copyright 2020 The Inter Project Authors
   (https://github.com/rsms/inter), SIL Open Font License 1.1 (`docs/licences/Inter-OFL.txt`); the changed letters are under the same licence.
