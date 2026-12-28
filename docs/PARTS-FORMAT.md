@@ -4,7 +4,7 @@ For whoever writes an installer. State: 24 Dec 2026. FIXED: the structure, the h
 The sizes and the list still move: read them from parts.json, never from this page. Changes are noted at the bottom.
 
 ## In short
-- CGOS.g3a is the core: HOME, Calculate, graphs, search, settings. It starts on its own, with any Casio Unlocked loader
+- CGOS.g3a is the core: HOME, Calculate, search, settings. Casio's other apps are in CGCASIO.CGP, which is always sent with it. The core starts on its own, with any Casio Unlocked loader
   that starts 1.0.x (it is under the loader's 0x370000 bytes, so it is copied to RAM as before). No new mpm.bin, no OS write.
 - Each subject is a file of its own beside it, in the root of the storage: CG*.CGP (8.3 names). The loader's menu doesn't list them.
 - There is one build. People differ only in which .CGP files are on the calculator, and in the subjects and exam boards they take.
@@ -60,7 +60,7 @@ A text file in the root of the storage, beside the parts. At most 400 bytes, ASC
 By hand, without an installer: copy all the files. CG100+ asks at the first start, and everything works.
 
 ## The set id
-- In CGOS.g3a: the ASCII text "CGSET:" and 8 lower-case hex digits, once, anywhere in the file (search for it). Next to it
+- In CGOS.g3a: the ASCII text "CGSET:" and 8 lower-case hex digits (search for it, and take the first: since 2.1 the file is packed, and a second copy may follow). Next to it
   as before: "CGBUILD:" and the build's name. No "CGSET:" in the file = CG100+ 1.0.x or older, one file, no parts.
 - In a part file: at 0x10.
 - Same set id = they belong together. Different = never run together (CG100+ checks that itself, and each part's CRC too).
@@ -97,38 +97,39 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 - A part that is still being made ("listed": false in cgos/parts-info.json; now CGNOTES.CGP) is built beside the others and is not in this file: don't send it.
 - A file name, a subject or a board the installer doesn't know is not an error: show its title and about.
 
-## The list as it stands (2.1, built 27 Dec)
+## The list as it stands (2.1, built 28 Dec)
 | file | title | about KB | needs | subject | required | default |
 |---|---|---|---|---|---|---|
-| CGOS.g3a | CG100+ | 2038 (the build stops at 2097) | | | yes | |
-| CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 1006 | | maths | yes | yes |
-| CGFURTH.CGP | Further Maths | 472 | CGMATHS.CGP | further | no | yes |
-| CGDISC.CGP | Discrete (Further Maths' option) | 95 | CGCS.CGP | further | no | yes |
+| CGOS.g3a | CG100+ (packed; the build stops at 2097 unpacked) | 1204 | | | yes | |
+| CGCASIO.CGP | Casio's apps (all but Calculate, Memory and System) | 550 | | | yes | yes |
+| CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 990 | | maths | yes | yes |
+| CGFURTH.CGP | Further Maths | 410 | CGMATHS.CGP | further | no | yes |
+| CGDISC.CGP | Discrete (Further Maths' option) | 94 | CGCS.CGP | further | no | yes |
 | CGFORMS.CGP | Subject Forms (what draws and solves the forms of the next three and of GCSE Maths) | 42 | | | yes | yes |
 | CGBIO.CGP | Biology | 45 | CGFORMS.CGP | biology | no | yes |
-| CGCHEM.CGP | Chemistry | 66 | CGFORMS.CGP | chemistry | no | yes |
+| CGCHEM.CGP | Chemistry | 68 | CGFORMS.CGP | chemistry | no | yes |
 | CGPHYS.CGP | Physics | 74 | CGFORMS.CGP | physics | no | yes |
-| CGCS.CGP | Computer Science | 105 | | computing | no | yes |
+| CGCS.CGP | Computer Science | 103 | | computing | no | yes |
 | CGGCSE.CGP | GCSE Maths | 229 | CGMATHS.CGP, CGFORMS.CGP | gcse | no | yes |
-| CGPYTHON.CGP | Python | 215 | | | no | yes |
+| CGPYTHON.CGP | Python | 137 | | | no | yes |
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
 | CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
-| CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
-| CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
+| CGDOCS.CGP | Documents (experimental) | 49 | | | no | no |
+| CGCAS.CGP | CAS (experimental, off by default) | 98 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
 | CGUNITS.CGP | Units | 21 | | | no | yes |
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
 | CGSHOW.CGP | Show Me (lessons that press the keys; HOME's search) | 19 | | | no | yes |
 | CGPRACT.CGP | Practise (HOME's search; TOOLS of a form) | 30 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
-| CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
+| CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 501 to 514 each | | | no | the calculator's language only |
 
-All of it without giac and languages: 4.96 MB, and 4.81 MB of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, whatever else is on it included: **neither fits there**. So an installer ticks only what fits: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+All of it without giac and languages: 4,513,880 bytes, and 4,367,244 of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, the person's own files included: **both fit there**, but not with a language too (default and French: 4,880,732; without Further Maths 4,470,928). So an installer adds up what is ticked and compares it with what is free: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.8 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
-One file per language (FR, ES, PT, IT, NL), the header and one row as above with the mark `CGLANG_1` where a part has its set id: words have no
+One file per language (FR, ES, PT, IT, NL), the header and one row as above with the mark `CGLANG_2` (2.0.x: `CGLANG_1`, which 2.1 does not read) where a part has its set id: words have no
 addresses in them, so a file fits every build and nothing is deleted or refused because its mark is not "CGSET:"'s. What follows byte 128:
 `cgos/tools/langpack.py`. Send the one the person's calculator is set to (more do no harm). Without it CG100+'s own words are in English, Casio's
 are still in the language, and choosing it in System > Language says which file is missing.
@@ -140,7 +141,7 @@ are still in the language, and choosing it in System > Language says which file 
 - CG100P.CFG, CG100P.VAR, CG100P.LOG and everything else on the drive belong to the person: never delete them.
 
 ## The order of an update
-1. Work out the room first: the new files less the old ones of the same names (all of it is 5.0 MB, more than a normal calculator holds).
+1. Work out the room first: the new files less the old ones of the same names (all of it is 4.5 MB, nearly all that a normal calculator holds; a language is 0.5 more).
 2. The .CGP files, one after the other. 3. CGSUBJ.TXT, if there is one. 4. CGOS.g3a last.
 - Cable pulled during 2: the old core still starts; parts that are of the other build are not run, it says so.
 - Cable pulled during 4: CGOS.g3a is cut off, as with an update of 1.0.x today. The loader and the parts are fine: send CGOS.g3a again.
@@ -170,6 +171,10 @@ are still in the language, and choosing it in System > Language says which file 
 - v210de (for 2.1): CGDIFF.CGP, Slope Field, is new. The format is the same. It writes no file of its own.
 - v210units (for 2.1): CGUNITS.CGP, Units in Calculate, is new. The format did not change.
 
+- v210pack (for 2.1): **CGCASIO.CGP is new and required**: Casio's apps, which were in the core. An installer that sends only CGOS.g3a and what is ticked leaves a CG100+ whose Graph&Table says
+  "It isn't installed"; so: send every part with "required": true, as above. CGOS.g3a is packed: its size and SHA-256 are the file's as it is, the marks are readable as before, and it is
+  0.85 MB smaller. The languages' files are a fifth smaller and have the mark CGLANG_2: send the language with the update. A part file's format did not change.
+
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.
 - "mark": what the file has at 0x10 INSTEAD of the set id. So don't compare it with the core's CGSET. It is right when its 0x10 is the "mark" of the parts.json
@@ -182,7 +187,7 @@ are still in the language, and choosing it in System > Language says which file 
   they are of another version), as before.
 - Room: from the giac build it needs none more: 7.5 MB before and after.
 - 26 Dec 07:00 (v200font): CGFONT.CGP is new, no subject's, ticked by default. Without it those pages are in Casio's letters. The format did not change.
-- v210numpy (for 2.1): CGNUMPY.CGP is new. Its pack is only opened from inside CGPYTHON.CGP's; an installer sends it like any other. There can be 32 packs in all the parts together (26 now).
+- v210numpy (for 2.1): CGNUMPY.CGP is new. Its pack is only opened from inside CGPYTHON.CGP's; an installer sends it like any other. There can be 64 packs in all the parts together (V210PACK; it was 32).
 - v210check (for 2.1): CGMATHS.CGP has a pack more, Check My Working.
 - 27 Dec (v210sciengine): CGFORMS.CGP is new: the engine of the sciences' and GCSE Maths' forms, until now in the core. "required": true, so an installer that reads parts.json
   sends it to everyone and shows no tick; the four subjects have it in "needs". Without it they count as not installed. The format did not change; 27 packs now.

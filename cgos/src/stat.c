@@ -519,7 +519,7 @@ static void error_box(char const *title, void (*behind)(void))
     popup_message(title, NULL, behind);         /* V110AUDITMATHS: the OS's box (measured) */
 }
 
-bool eq_types_something(int k);         /* equation.c: a key that types */
+bool eq_types_something(int k);         /* popup.c: a key that types */
 static bool types_something(int k) { return eq_types_something(k); }
 
 #define FIRST_VARIABLE (-3)     /* enter_cell: the VARIABLE key on a cell */

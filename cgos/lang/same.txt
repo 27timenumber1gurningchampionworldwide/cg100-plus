@@ -46,6 +46,7 @@ $x^(2)+Kx+{@1*@1}=0$ has equal roots. Find both values of k
 %d mod 10 = %d; (10 - %d) mod 10 = %d
 %d mod 11 = %d; (11 - %d) mod 11 = %d%s
 %d of %d screens are as expected.\n
+%d of %d: shorter words, or a column less
 %dRatio %s
 %dd=⑥0
 %s = %sd
@@ -989,7 +990,6 @@ X is Poisson with mean %0. Find P(X = %6) to 3 significant figures
 X is binomial with n = %0 and p = %1. Find P(X = %2) to 3 significant figures
 X is binomial with n = %0 and p = %1. Find P(X≤%3) to 3 significant figures
 X.=#1;N=[300..600:50];L=[470..690:20];?'Highest order'
-%d of %d: shorter words, or a column less
 Xst
 X~Geo(%s): %s×P(X=x)
 Year 1=%s×[%s
@@ -1148,6 +1148,7 @@ github.com/PointOfPressure/khicas-cg100
 gold nuclear radius nucleus density nucleon number
 grad g
 gradient = ⑥0
+graph solid stat sheet data prob
 greater than, exceeds
 handshaking lemma complete graph kn km,n k6 bipartite tree degree sequence number of edges hamiltonian cycles
 hcNer
