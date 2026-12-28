@@ -996,7 +996,7 @@ static bool stop_word(char const *w)
     static char const *const stop[] = { "a", "an", "the", "of", "to", "and", "for", "in", "on", "by", "with", "find",
         "is", "that", "which", "value", "values", "exact", "exactly", "show", "fully", "justify", "smallest", "positive",
         "only", "first", "three", "given", "your", "answer", "hence" };
-    for(unsigned i = 0; i < sizeof stop / sizeof *stop; i++) if(!strcmp(w, stop[i])) return true;
+    for(unsigned i = 0; i < sizeof stop / sizeof *stop; i++) if(*w == *stop[i] && !strcmp(w, stop[i])) return true;
     if(lang_cur) {                  /* V200LANG: the little words of the language's own names */
         static char const *const little[] = { "le", "la", "les", "de", "du", "des", "un", "une", "et", "ou", "el", "los", "las", "del",
             "al", "os", "as", "do", "da", "dos", "das", "em", "il", "lo", "gli", "di", "della", "het", "een", "van", "en" };
@@ -4134,6 +4134,116 @@ static int others_apart(char const *q, uint16_t *found, int n)
     nother = 0;
     return k;
 }
+#define SCI_ROW(it) ((it) >= SCI0 && (it) < HROW0)
+static char const *row_named(int it, char const **keys);
+#define PAIR(a, b) (1u << (((a) * 3 + (b)) & 31))      /* V200FMOPTS: a word's first two letters in one of 32 bits */
+/* V210FINDGCSE: GCSE Maths' tools to somebody with A-level maths who types what one is called ("rearrange formula"), whether or not that subject is
+   ticked: every word is a whole one of its name or of its first key words, what it is most often called. A word further back in them stays
+   with the others' (TRIANGLE, CURVE), and so does a tool of whose name A-level maths has one of its own */
+enum { CALLED = 4, NAMED_MOST = 2, OWN_FIRST = 5 };     /* so many key words, the fillers not counted; the most rows; A-level's first rows, which stay */
+static struct { uint32_t pairs; uint8_t keys, words; } *gcse_called;   /* a tool's words by their first two letters (0: not read yet), how long those key words are (0: not known yet), and its name's words */
+static int called_name, called_keys;        /* how many of the words are in each */
+static sci_row_t const *gcse_row(int i) { return (sci_row_t const *)sci_forms_of(sci_subject_of(&sci_gcse))->text + i; }     /* (in the core: the names are known without the file) */
+static int gcse_called1(int i, char const *q)
+{
+    sci_row_t const *f = gcse_row(i);
+    bool const name = find_in(f->name, (int)strlen(f->name), q, true) >= 2, keys = find_in(f->keys, gcse_called[i].keys, q, true) >= 2;
+    called_name += name;
+    called_keys += keys;
+    return name || keys ? 0 : 255;
+}
+/* the words of its name and those key words, a bit each: most tools have none that starts as q's do, and nothing more of them is looked at */
+static uint32_t gcse_pairs(int i)
+{
+    if(gcse_called[i].pairs) return gcse_called[i].pairs;
+    sci_row_t const *f = gcse_row(i);
+    char w[72];
+    char const *p = f->keys;
+    for(int k = 0; k < CALLED && next_word(&p, w); ) k += !stop_word(w);
+    int const n[2] = { (int)(p - f->keys), (int)strlen(f->name) };          /* (four words: far under 255) */
+    gcse_called[i].keys = (uint8_t)n[0];
+    for(p = f->name; next_word(&p, w); ) gcse_called[i].words += !stop_word(w);
+    uint32_t m = 0;
+    for(int part = 0; part < 2; part++) {
+        char const *s = part ? f->name : f->keys;
+        for(int k = 0; k < n[part]; k++) if(word_char(s[k]) && (!k || !word_char(s[k - 1]))) m |= PAIR(s[k] & 31, s[k + 1] & 31);
+    }
+    return gcse_called[i].pairs = m;
+}
+static bool gcse_room(void)
+{
+    if(!gcse_called) gcse_called = calloc((size_t)(sci_count() - sci_first(&sci_gcse)), sizeof *gcse_called);
+    return gcse_called != NULL;
+}
+/* between two keys: a few of them read ahead; false: all are */
+static bool gcse_ready(void)
+{
+    static int at;
+    int const all = sci_count() - sci_first(&sci_gcse);
+    if(at == all || !subject_maths() || !gcse_room()) return false;
+    for(int k = 0; k < 8 && at < all; k++) gcse_pairs(at++);
+    return at < all;
+}
+/* 0: its whole name is typed, with or without some of those key words (CHANGE THE SUBJECT OF THE FORMULA); 1: all the words are in the name; 2: in the
+   key words. 255: it isn't called that (some in each: TWO FORCES isn't Two Pressures, Ratios) */
+static int gcse_called_so(int i, char const *q)
+{
+    called_name = called_keys = 0;
+    if(words_score(gcse_called1, i, q) >= MISS) return 255;
+    return called_name >= gcse_called[i].words ? 0 : called_name >= wq.n ? 1 : called_keys >= wq.n ? 2 : 255;
+}
+static int gcse_named(char const *q, uint16_t *found, int n, bool behind)
+{
+    if(!os_extras || scope || others_on || strlen(q) < 3 || !subject_maths()) return n;
+    if(!gcse_room()) return n;
+    int const g = sci_first(&sci_gcse), all = sci_count() - g;
+    uint32_t const hit = words_hit;
+    uint16_t pick[NAMED_MOST];
+    int at[NAMED_MOST], k = 0, whole = 0, own = 0, to = 0;
+    bool const there = sci_there(sci_subject_of(&sci_gcse));
+    uint32_t need = 0;
+    char w[72];
+    if(!lang_cur) for(char const *p = q; next_word(&p, w); ) if(!stop_word(w)) need |= PAIR(w[0] & 31, w[1] & 31);     /* (in a language each word may be another one) */
+    for(int i = 0; i < all; i++) {
+        if(need & ~gcse_pairs(i)) continue;
+        int s = gcse_called_so(i, q), j = k;
+        if(s == 255) continue;
+        s *= 2 * APART;
+        if(there) s += sci_order(g + i);
+        if(k < NAMED_MOST) k++;
+        else if(at[--j] <= s) continue;
+        for(; j > 0 && at[j - 1] > s; j--) { at[j] = at[j - 1]; pick[j] = pick[j - 1]; }
+        at[j] = s;
+        pick[j] = (uint16_t)(SCI0 + g + i);
+    }
+    words_hit = hit;
+    if(!k) return n;
+    for(int i = 0; i < n; i++) {
+        int const it = found[i];
+        char const *keys, *l = SCI_ROW(it) ? NULL : row_named(it, &keys);
+        if(!l) continue;
+        bool const thing = (it >= SETROW0 && it < SCREEN0) || (it >= HROW0 && it < HROW0 + hs_nrows && hs_rows[it - HROW0].kind == HS_APP);
+        if(!thing && in_name(l, q)) return n;
+        bool has = true;
+        for(int j = 0; j < wq.n && has; j++) has = find_in(l, (int)strlen(l), wq.w[j], false) >= 2 || (keys && find_in(keys, (int)strlen(keys), wq.w[j], true) >= 2);
+        whole += has;
+    }
+    bool const called = at[0] < 2 * APART && !whole;            /* its name, and nothing else has all of it: the first */
+    if(at[0] >= 2 * APART && whole >= OWN_FIRST) return n;      /* (an everyday word of A-level maths) */
+    if(!there) { pick[0] = SCI0 + SCISUB + SJ_GCSE; k = 1; }    /* (not installed: the row that leads to where it says so, and how it gets there) */
+    if(behind) to = n;
+    else if(called) for(to = edx_rows; to < n && named_so(found[to], q); ) to++;
+    else for(; to < n && own < OWN_FIRST; to++) own += !(SCI_ROW(found[to]) && sci_whose(sci_index(found[to])) == SJ_GCSE);
+    for(int i = 0; i < k; i++) {
+        int was = 0;
+        while(was < n && found[was] != pick[i]) was++;
+        if(was < to) continue;
+        if(was == n) n++;
+        memmove(found + to + 1, found + to, (size_t)(was - to) * sizeof *found);
+        found[to++] = pick[i];
+    }
+    return n;
+}
 static int others_row(uint16_t *found, int n)
 {
     if(nother) found[n++] = OTHERS;
@@ -4222,7 +4332,6 @@ static char const *row_named(int it, char const **keys)
     if(h >= 0) *keys = help_keys(h);
     return item_name(it) ? item_name(it) : item_label(it);
 }
-#define SCI_ROW(it) ((it) >= SCI0 && (it) < HROW0)
 static void rows_up(uint16_t *found, int to, int from, int n)      /* n rows at from go up to to */
 {
     for(; n--; to++, from++) {
@@ -4742,7 +4851,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); n = gcse_named(q, found, n, !home); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
             else nother = 0;
             if(home && nq > 1 && !others_on) {   /* V200SUBJSEARCH (two letters: LN, pH; the subjects' own pages from three) */
                 if(search_ahead()) { fresh = true; continue; }
@@ -4767,7 +4876,7 @@ again:
         int mod = home ? shift ? 1 : amode == 2 ? 2 : 0 : 0;
         if(mod != home_mod) { home_mod = mod; cat_under = true; }
         if(!fresh) draw_search(q, found, n, sel, top);
-        if(home && !sc && nq && !fresh && os_extras) while(!search_ahead() && ((nq > 1 && note_ready(note_sources())) || topics_ready())) {}     /* V200SUBJSEARCH (V210NOTES: the topics are looked for from two letters on, so read behind the first) */
+        if(home && !sc && nq && !fresh && os_extras) while(!search_ahead() && ((nq > 1 && note_ready(note_sources())) || topics_ready() || (nq > 1 && gcse_ready()))) {}     /* V200SUBJSEARCH (V210NOTES: the topics are looked for from two letters on, so read behind the first) */
         int k = key_wait(), l = letter_of(k);
         if(home) {
             if(os_type_again()) amode = amode_was;
@@ -5148,7 +5257,6 @@ static char const *const solve_keys[XS_N] = {
     [XS_WAVE] = "sine cosine model wave period periodic amplitude revolution wheel tide height oscillate maximum minimum repeats daylight",
 };
 /* the first letters of type t's words, of its name's and of Edexcel's words: worked out once, they stay as they are with one board */
-#define PAIR(a, b) (1u << (((a) * 3 + (b)) & 31))      /* V200FMOPTS: a word's first two letters in one of 32 bits */
 static uint32_t const *type_firsts(int t)
 {
     static uint32_t const any[4] = { ~0u, ~0u, ~0u, ~0u };         /* (no memory: every type is looked at) */
@@ -5275,7 +5383,7 @@ int catalog_solve_pick(void (*behind)(void), int last)
             n = solve_fill(q);
             if(fill_cut || search_ahead()) continue;
             if(*q) n = begin_rows(q, found, n, catalog_solve_home ? BG_HOME : BG_TYPES);
-            if(*q || subject_maths()) n = others_row(found, others_apart(q, found, n));    /* V200SUBJ (with no A-level maths taken the whole list is what was asked for) */
+            if(*q || subject_maths()) { n = others_apart(q, found, n); if(catalog_solve_home) n = gcse_named(q, found, n, true); n = others_row(found, n); }    /* V200SUBJ (with no A-level maths taken the whole list is what was asked for) */
             else nother = 0;
             search_log(q, n);
             for(int i = 0; !*q && i < n; i++) if(found[i] == SOLVE0 + last) { sel = i; if(i && i + POP_ROWS <= n && FURTHER(found[i]) && !FURTHER(found[i - 1])) top = i; }     /* CRITSUBJECTSFIX: Further Maths' first is the top row, not under Large Data Set */
