@@ -8,9 +8,10 @@ find: aqa D13 find the equations of the asymptotes, sketch the curve with equati
 
 **Vertical asymptotes:** the bottom is 0. **Horizontal:** what y tends to for large x. **Intercepts:** x = 0, and the top = 0.
 $$y=(ax+b)/(cx+d)$$
-Asymptotes **x = −d/c** and **y = a/c**.
+Asymptotes **$x=-d/c$** and **$y=a/c$**.
 
 ## Linear over linear
+$$y=(2x-3)/(x+1)$$
 ```fig 140
 view 40 4 320 136 -8 6 -5 9
 axes
@@ -20,7 +21,7 @@ line -1 -5 -1 9 red dash
 line -8 2 6 2 red dash
 dot 1.5 0 3
 dot 0 -3 3
-cap y = (2x − 3)/(x + 1): asymptotes x = −1 and y = 2, through (1.5, 0) and (0, −3)
+cap Asymptotes x = −1 and y = 2, through (1.5, 0) and (0, −3)
 ```
 
 ## Quadratics
@@ -32,15 +33,16 @@ find: quadratic over quadratic, horizontal asymptote
 | top < bottom | y → 0 |
 | top one more | an **oblique** asymptote |
 
-y = (x² − 4)/(x² − 1): x = 1, x = −1, y = 1. Through (±2, 0) and (0, 4).
+$y=(x^2-4)/(x^2-1)$ has x = 1, x = −1 and y = 1. Through (±2, 0) and (0, 4).
 + Bottom with no real roots: no vertical asymptote.
 + The curve **may cross** a horizontal or oblique asymptote. Put y = the asymptote and solve: no solution means it doesn't cross.
 
 ## Oblique asymptotes
 find: oblique asymptote, slant asymptote, divide out
 
-Divide. y = (x² + 1)/(x − 1) = x + 1 + 2/(x − 1).
-For large x the fraction → 0: the asymptote is **y = x + 1**.
+1. Divide:
+$$y=(x^2+1)/(x-1)=x+1+2/(x-1)$$
+2. For large x the fraction → 0: the asymptote is **y = x + 1**.
 ```fig 150
 view 60 4 300 146 -6 8 -8 12
 axes

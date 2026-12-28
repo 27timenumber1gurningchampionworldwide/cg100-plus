@@ -8,13 +8,13 @@ find: describe the transformation represented by the 3 by 3 matrix
 The three columns are where i, j and k go. You need only **reflections** in x = 0, y = 0, z = 0 and **rotations** about the axes.
 
 ## Reflections
-| Plane | What changes | Diagonal |
+| Plane | What changes | Matrix |
 |---|---|---|
-| x = 0 | x becomes −x | −1, 1, 1 |
-| y = 0 | y becomes −y | 1, −1, 1 |
-| z = 0 | z becomes −z | 1, 1, −1 |
+| x = 0 | x becomes −x | $[[-1,0,0],[0,1,0],[0,0,1]]$ |
+| y = 0 | y becomes −y | $[[1,0,0],[0,-1,0],[0,0,1]]$ |
+| z = 0 | z becomes −z | $[[1,0,0],[0,1,0],[0,0,-1]]$ |
 
-All other entries are 0. Learn these.
+Learn these.
 
 ## Rotations through θ
 find: rotation about the z axis matrix
@@ -40,7 +40,8 @@ find: which axis, find the angle of rotation
 
 1. A row and column of I? That is the axis (rotation) if det = 1.
 2. Read cos θ and sin θ from their places, sign included.
-Example: rows 0 0 1 / 0 1 0 / −1 0 0. The middle row is from I: the y-axis. cos θ = 0, sin θ = 1: **90° about the y-axis**.
+$$[[0,0,1],[0,1,0],[-1,0,0]]$$
+The middle row is from I: the y-axis. $cosθ=0$ and $sinθ=1$: **90° about the y-axis**.
 
 ## Go on
 [Find the matrix](solve:Further: Transformation to Matrix)

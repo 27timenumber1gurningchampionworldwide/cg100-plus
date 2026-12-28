@@ -42,14 +42,14 @@ find: identity matrix I, zero matrix 0, transpose of a matrix M^T
 | 0, zero | all 0s. A + 0 = A, A0 = 0 |
 | kA | every entry × k |
 @ aqa
-**Transpose** Mᵀ: the rows become the columns. (AB)ᵀ = BᵀAᵀ, the other way round.
+**Transpose** $M^T$: the rows become the columns. $(AB)^T=B^T*A^T$, the other way round.
 @ all
 
 ## Algebra of matrices
 find: (A+B)^2 expand matrices, associative, distributive
 
-(AB)C = A(BC) and A(B + C) = AB + AC. But
-+ (A + B)² = A² + **AB + BA** + B²
+$(AB)C=A(BC)$ and $A(B+C)=AB+AC$. But
+$$(A+B)^2=A^2+AB+BA+B^2$$
 ! Writing 2AB. That needs AB = BA.
 - AB = 0 does **not** mean A = 0 or B = 0.
 

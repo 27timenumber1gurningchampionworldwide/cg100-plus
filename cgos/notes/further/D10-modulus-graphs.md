@@ -30,10 +30,10 @@ cap y = **f(|x|)**: the same on both sides of the y-axis
 ## Equations and inequalities
 find: solve modulus inequality by cases, critical values, reject solutions
 
-Solve |x² − 4| > 3x.
+Solve $|x^2-4|>3x$
 1. Sketch both sides. See how many crossings there are.
-2. f(x) = 3x: x² − 3x − 4 = 0, x = 4 or −1
-3. −f(x) = 3x: x² + 3x − 4 = 0, x = 1 or −4
+2. f(x) = 3x: $x^2-3x-4=0$, x = 4 or −1
+3. −f(x) = 3x: $x^2+3x-4=0$, x = 1 or −4
 4. A modulus can't equal a negative number: 3x < 0 rules out −1 and −4
 5. Critical values 1 and 4. From the sketch: **x < 1 or x > 4**
 ! Keeping all four values. Put each one back in, or read the sketch.
@@ -41,7 +41,7 @@ Solve |x² − 4| > 3x.
 ## Two moduli
 find: |f(x)| = |g(x)|, square both sides
 
-For |f(x)| = |g(x)| solve f = g and f = −g. Or square both sides, which is allowed as both are ≥ 0.
+For $|f(x)|=|g(x)|$ solve f = g and f = −g. Or square both sides, which is allowed as both are ≥ 0.
 
 ## Go on
 [Work one out](solve:Further: Inequality, |f(x)|)

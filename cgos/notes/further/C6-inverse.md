@@ -8,7 +8,7 @@ find: find the inverse of the matrix, given that AB = C find B, reverse the tran
 
 # Inverse Matrices
 
-MM⁻¹ = M⁻¹M = I. M⁻¹ undoes the transformation. It exists only if **det M ≠ 0** (M is non-singular).
+$MM^(-1)=M^(-1)*M=I$. $M^(-1)$ undoes the transformation. It exists only if **det M ≠ 0** (M is non-singular).
 
 $$[[a,b],[c,d]]^(-1)=1/(ad-bc)*[[d,-b],[-c,a]]$$ learn
 Swap a and d, change the signs of b and c, divide by det.
@@ -24,14 +24,17 @@ $$[[10,4,2],[4,8,4],[1,2,5]]$$
 $$[[10,-4,2],[-4,8,-4],[1,-2,5]]$$
 4. **Transpose** (rows become columns) and divide by det:
 $$A^(-1)=1/16*[[10,-4,1],[-4,8,-2],[2,-4,5]]$$
-+ Check one row of A times one column of A⁻¹: 1 on the diagonal, 0 off it.
++ Check one row of A times one column of $A^(-1)$: 1 on the diagonal, 0 off it.
 ! Forgetting to transpose.
 
 ## Rules
 find: inverse of a product, prove (AB)^-1 = B^-1 A^-1
 
 $$(AB)^(-1)=B^(-1)A^(-1)$$ learn
-**Proof:** (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = AA⁻¹ = I.
+**Proof:** multiply the two:
+$$(AB)(B^(-1)A^(-1))=A(BB^(-1))A^(-1)$$
+$$=AIA^(-1)$$
+$$=AA^(-1)=I$$
 The order turns round, like taking off shoes, then socks.
 
 ## Matrix equations
@@ -39,17 +42,17 @@ find: solve AX = B for X, pre-multiply post-multiply
 
 | Equation | Multiply by A⁻¹ | X |
 |---|---|---|
-| AX = B | on the **left** | A⁻¹B |
-| XA = B | on the **right** | BA⁻¹ |
+| AX = B | on the **left** | $A^(-1)*B$ |
+| XA = B | on the **right** | $BA^(-1)$ |
 
 ## When AB = 0
 find: find a non-zero matrix B such that AB = 0
 
 If det A = 0 there are vectors v ≠ 0 with Av = 0. Make each column of B such a vector.
 $$A=[[2,-1],[-4,2]]$$
-2x − y = 0: v = (1, 2). So for example
+2x − y = 0, so $vec(v)=col(1,2)$. So for example
 $$B=[[1,3],[2,6]]$$
-If det A ≠ 0, only B = 0 works: multiply by A⁻¹.
+If det A ≠ 0, only B = 0 works: multiply by $A^(-1)$.
 
 ## Go on
 [Work one out](solve:Further: Matrices)

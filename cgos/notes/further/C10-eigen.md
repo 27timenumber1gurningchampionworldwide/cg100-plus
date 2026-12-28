@@ -12,24 +12,25 @@ If **Mv = λv** with v ≠ 0, v is an **eigenvector** and λ its **eigenvalue**.
 
 ## Method
 1. Solve the **characteristic equation** det(M − λI) = 0.
-2. For each λ solve (M − λI)v = 0.
+2. For each λ solve $(M-λI)*vec(v)=0$
 3. Give one vector. Any multiple is right too, except 0.
-> **det(M − λI) = 0** (learn)
-For 2 × 2: λ² − (a + d)λ + det M = 0.
+$$det(M-λI)=0$$ learn
+For 2 × 2: $λ^2-(a+d)*λ+det(M)=0$
 
 ## 2 × 2 example
 $$M=[[3,1],[2,2]]$$
-1. λ² − 5λ + 4 = 0, so λ = 1 or 4
-2. λ = 1: 2x + y = 0, v = (1, −2)
-3. λ = 4: −x + y = 0, v = (1, 1)
+1. $λ^2-5λ+4=0$, so λ = 1 or 4
+2. λ = 1: 2x + y = 0, so **$vec(v)=col(1,-2)$**
+3. λ = 4: −x + y = 0, so **$vec(v)=col(1,1)$**
 
 ## 3 × 3 example
 $$[[2,0,0],[1,2,1],[1,1,2]]$$
-1. Expand along the top: (2 − λ)((2 − λ)² − 1) = 0
+1. Expand along the top:
+$$(2-λ)((2-λ)^2-1)=0$$
 2. λ = 2, 1, 3
-3. λ = 2: x + z = 0 and x + y = 0, so v = (1, −1, −1)
-4. λ = 1: x = 0 and y + z = 0, so v = (0, 1, −1)
-5. λ = 3: x = 0 and −y + z = 0, so v = (0, 1, 1)
+3. λ = 2: x + z = 0 and x + y = 0, so **$vec(v)=col(1,-1,-1)$**
+4. λ = 1: x = 0 and y + z = 0, so **$vec(v)=col(0,1,-1)$**
+5. λ = 3: x = 0 and −y + z = 0, so **$vec(v)=col(0,1,1)$**
 + Quick check: the eigenvalues add up to the diagonal's sum, and multiply to det M. Here 6 and 6.
 
 ## What they mean
@@ -50,7 +51,10 @@ find: repeated eigenvalue, full set of eigenvectors, plane of eigenvectors
 
 It may have one eigenvector or two independent ones: see what (M − λI)v = 0 leaves free.
 $$[[2,1,1],[1,2,1],[1,1,2]]$$
-λ = 1, 1, 4. For λ = 1 all three rows say x + y + z = 0: two letters are free, so give **two** vectors, (1, −1, 0) and (1, 0, −1). For λ = 4: (1, 1, 1).
+1. λ = 1, 1, 4
+2. λ = 1: all three rows say x + y + z = 0. Two letters are free, so give **two** vectors: $col(1,-1,0)$ and $col(1,0,-1)$
+3. λ = 4: $col(1,1,1)$
+
 Meaning: every point of the **plane** x + y + z = 0 is invariant; along (1, 1, 1) lengths are × 4.
 @ edexcel
 

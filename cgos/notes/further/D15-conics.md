@@ -9,10 +9,10 @@ find: sketch the graph, state the equations of the asymptotes of the hyperbola
 
 | Curve | Equation | Crosses the axes |
 |---|---|---|
-| Parabola | y² = 4ax | (0, 0) |
-| Ellipse | x²/a² + y²/b² = 1 | (±a, 0), (0, ±b) |
-| Hyperbola | x²/a² − y²/b² = 1 | (±a, 0) only |
-| Rectangular hyperbola | xy = c² | nowhere |
+| Parabola | $y^2=4ax$ | (0, 0) |
+| Ellipse | $x^2/a^2+y^2/b^2=1$ | (±a, 0), (0, ±b) |
+| Hyperbola | $x^2/a^2-y^2/b^2=1$ | (±a, 0) only |
+| Rectangular hyperbola | $xy=c^2$ | nowhere |
 
 @ aqa
 The first three are given, with their parametric forms and the hyperbola's asymptotes. Learn xy = c².
@@ -51,23 +51,26 @@ cap Rectangular hyperbola xy = 1: the axes are its asymptotes
 ## Asymptotes
 find: asymptotes of a hyperbola
 
-**y = (b/a)x** and **y = −(b/a)x**.
-Swap 1 for 0 in x²/a² − y²/b² = 1 and solve: that gives them, if you forget.
-+ y²/b² − x²/a² = 1 opens up and down. Its asymptotes are the same two lines.
+**$$y=b/a*x$$**
+**$$y=-b/a*x$$**
+Swap 1 for 0 in $x^2/a^2-y^2/b^2=1$ and solve: that gives them, if you forget.
++ $y^2/b^2-x^2/a^2=1$ opens up and down. Its asymptotes are the same two lines.
 
 ## Parametric
 | Curve | Point |
 |---|---|
-| Parabola | (at², 2at) |
-| Ellipse | (a cos θ, b sin θ) |
-| Hyperbola | (a sec θ, b tan θ) or (±a cosh θ, b sinh θ) |
-| xy = c² | (ct, c/t) |
+| Parabola | $(at^2,2at)$ |
+| Ellipse | $(a*cosθ,b*sinθ)$ |
+| Hyperbola | $(a*secθ,b*tanθ)$ |
+| Hyperbola, another way | $(±a*coshθ,b*sinhθ)$ |
+| $xy=c^2$ | $(ct,c/t)$ |
 
 ## Where a line meets one
 find: tangent to a conic, line intersects the ellipse discriminant
 
-Put y = mx + c into the equation: a quadratic in x. b² − 4ac > 0 two points, = 0 a **tangent**, < 0 none.
-For the tangent at a known point, the gradient is dy/dx: differentiate the equation as it stands, or use (dy/dt) ÷ (dx/dt).
+Put y = mx + c into the equation: a quadratic in x. **b² − 4ac** > 0: two points, 0: a **tangent**, < 0: none.
+For the tangent at a known point, the gradient is $dy/dx$: differentiate the equation as it stands, or use
+$$dy/dx=dy/dt÷dx/dt$$
 
 ## Go on
 [Work one out](solve:Further: Conics, Asymptotes)

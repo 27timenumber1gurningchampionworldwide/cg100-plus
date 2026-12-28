@@ -10,16 +10,17 @@ Put y = k, make a **quadratic in x**, and ask for real roots: **b² − 4ac ≥ 
 
 ## Worked example
 $$y=(x^2+1)/(x-1)$$
-1. k(x − 1) = x² + 1
-2. x² − kx + (k + 1) = 0
-3. Real x: k² − 4(k + 1) ≥ 0
-4. k² − 4k − 4 ≥ 0, critical values k = 2 ± 2√2
-5. **y ≤ 2 − 2√2 or y ≥ 2 + 2√2**: the curve has no points between.
+1. Put y = k: $k(x-1)=x^2+1$
+2. All on one side: $x^2-kx+(k+1)=0$
+3. Real x: $k^2-4(k+1)≥0$, so $k^2-4k-4≥0$
+4. Critical values:
+$$k=(4±√(16+16))/2=2±2√2$$
+5. **$y≤2-2√2$** or **$y≥2+2√2$**: the curve has no points between.
 
 ## The stationary points
-1. At the ends the quadratic has **equal roots**, so x = −b/(2a) = k/2.
-2. k = 2 + 2√2: x = 1 + √2, so (1 + √2, 2 + 2√2), a minimum
-3. k = 2 − 2√2: x = 1 − √2, so (1 − √2, 2 − 2√2), a maximum
+1. At the ends the quadratic has **equal roots**, so $x=-b/(2a)=k/2$
+2. $k=2+2√2$ gives $x=1+√2$: a minimum at $(1+√2,2+2√2)$
+3. $k=2-2√2$ gives $x=1-√2$: a maximum at $(1-√2,2-2√2)$
 + Say why: "y = k touches the curve where the discriminant is 0".
 + Here the maximum is lower than the minimum. That is right: they are on different branches.
 - If k makes the x² term vanish, the equation is linear: look at that k on its own.

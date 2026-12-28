@@ -6,10 +6,10 @@ find: given the graph of y = f(x) sketch the graph of y = 1/f(x)
 
 # Graph of y = 1/f(x)
 
-Zeros of f become **vertical asymptotes**. Where f is ±1 the two graphs meet. A minimum of f becomes a maximum of 1/f, and the other way round. The sign stays the same.
+Zeros of f become **vertical asymptotes**. Where f is ±1 the two graphs meet. A minimum of f becomes a maximum of $1/f(x)$, and the other way round. The sign stays the same.
 
 ## See it
-f(x) = x² − 4x + 3, with 1/f(x) in red:
+$f(x)=x^2-4x+3$, with $1/f(x)$ in red:
 ```fig 150
 view 50 4 310 146 -2 6 -4 4
 axes
@@ -21,18 +21,18 @@ line 1 -4 1 4 grey dash
 line 3 -4 3 4 grey dash
 dot 2 -1 3
 ```
-The minimum (2, −1) of f is a maximum (2, −1) of 1/f.
+The minimum (2, −1) of f is a maximum (2, −1) of $1/f(x)$.
 
 ## What turns into what
-| f(x) | 1/f(x) |
+| $f(x)$ | $1/f(x)$ |
 |---|---|
 | = 0 at x = a | vertical asymptote x = a |
 | → ±∞ | → 0: the x-axis is an asymptote |
 | vertical asymptote | reaches 0 there (left out of the graph) |
-| → L as x → ±∞ | → 1/L |
-| minimum (p, q), q ≠ 0 | maximum (p, 1/q) |
+| → L as x → ±∞ | $→1/L$ |
+| minimum (p, q), q ≠ 0 | $"maximum "(p,1/q)$ |
 | increasing | decreasing |
-| crosses the y-axis at c | crosses at 1/c |
+| crosses the y-axis at c | $"crosses at "*1/c$ |
 
 ## Marks on a sketch
 + Asymptotes dashed, with their equations.

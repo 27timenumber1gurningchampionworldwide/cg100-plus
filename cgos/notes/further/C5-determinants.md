@@ -16,28 +16,28 @@ find: how to find the determinant of a 3x3 matrix by hand
 
 Go along the top row: entry × the 2 × 2 determinant left when its row and column are crossed out, with signs **+ − +**.
 $$det([[2,1,0],[1,3,1],[0,2,4]])$$
-1. 2 × (3 × 4 − 1 × 2) = 20
-2. −1 × (1 × 4 − 1 × 0) = −4
+1. $2×(3×4-1×2)=20$
+2. $-1×(1×4-1×0)=-4$
 3. +0
-4. det = 16
+4. Added: **det = 16**
 + Any row or column will do: choose one with zeros. The signs go + − + / − + − / + − +.
 
 ## Area and volume
 find: area of image triangle, volume of image, transformation of unit square
 
 New area = |det M| × old area.
-A triangle of area 6 goes through a matrix with det = −5/2: area 15, and its corners go round the other way.
+A triangle of area 6 goes through a matrix with $det=-5/2$. Its area is $5/2×6=15$, and its corners go round the other way.
 
 ## Rules
 find: det(AB), determinant of inverse, determinant of kA
 
 | | |
 |---|---|
-| det(AB) | det A × det B |
-| det(M⁻¹) | 1 ÷ det M |
-| det(kM), 2 × 2 | k² det M |
-| det(kM), 3 × 3 | k³ det M |
-| det(Mⁿ) | (det M)ⁿ |
+| $det(AB)$ | $det(A)×det(B)$ |
+| $det(M^(-1))$ | $1/det(M)$ |
+| $det(kM)", 2 × 2"$ | $k^2*det(M)$ |
+| $det(kM)", 3 × 3"$ | $k^3*det(M)$ |
+| $det(M^n)$ | $(det(M))^n$ |
 
 ! Area scale factor −3. An area is positive: say 3, and that the orientation is reversed.
 
