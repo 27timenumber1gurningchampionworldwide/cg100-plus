@@ -74,7 +74,7 @@ GCSE G18 Arcs and Sectors: ![G18](../shots/v210tsci-private/gcse-G18.png)
 
 - Every topic in the OLED theme, as small pictures (half to 0.6 of the size). In the light theme only the screens that changed, at a readable size. GCSE notes with the AQA board; the
   formulae sheet with Edexcel too.
-- In Biology from 3.4 on and in Computer Science only the lines with maths in them were read in the source, not all the prose.
+- In Biology from 3.2.1.3 on and in Computer Science only the lines with maths in them were read in the source, not all the prose.
 - No `find:` line, heading or reference was changed, so the search has the same words.
 - **Not run on a real calculator.** What to look at there is in DEVICE-TODO.md.
 
