@@ -24,8 +24,10 @@ Transport of 150 people in two towns:
 | | 50 | 50 | 50 | 150 |
 
 1. H₀: there is **no association** between town and transport. H₁: there is an association.
-2. E for A, bus: 60 × 50 ÷ 150 = 20
-3. χ² = 0 + 100/20 + 100/20 + 0 + 100/30 + 100/30 = **16.7**
+2. E for A, bus: $(60×50)/150=20$
+3. Town A: 0, $10^2/20$, $10^2/20$. Town B: 0, $10^2/30$, $10^2/30$
+$$χ^2=0+5+5+0+3.33+3.33$$
+**$$=16.7$$**
 4. ν = 1 × 2 = 2, critical value at 5%: 5.991
 5. 16.7 > 5.991: reject H₀. There is evidence of an association between town and transport.
 ! H₀ the wrong way round. H₀ is always **no** association.
@@ -55,21 +57,25 @@ If an **E** is small, cells are often joined. The question does it for you; coun
 ## 2 by 2: Yates
 find: Yates' correction 2x2 table one degree of freedom
 
-With ν = 1 make each difference smaller by ½:
+With ν = 1 make each difference smaller by 0.5:
 $$χ^2=∑((abs(O-E)-0.5)^2/E)$$
 | O (E) | Yes | No |
 |---|---|---|
 | A | 15 (10) | 5 (10) |
 | B | 10 (15) | 20 (15) |
 
-4.5² = 20.25: 2 × 20.25/10 + 2 × 20.25/15 = **6.75**, critical value at 5%: 3.841. Reject.
+1. Each difference: 5 − 0.5 = 4.5, and 4.5² = 20.25
+2. Two cells with E = 10, two with E = 15:
+$$χ^2=2×20.25/10+2×20.25/15$$
+**$$=6.75$$**
+3. Critical value at 5%: 3.841. Reject.
 ! Yates for a bigger table. Only for 2 by 2.
 @ all
 
 ## Where does it come from?
 find: identify the source of association, largest contribution
 
-Look for the **largest** (O − E)²/E. Here Town A, car and walk, 5 each: "in Town A **more** people drive and **fewer** walk **than expected** if there were no association".
+Look for the **largest** $(O-E)^2/E$. Here Town A, car and walk, 5 each: "in Town A **more** people drive and **fewer** walk **than expected** if there were no association".
 + Name the cell, more or less, and "than expected".
 
 ## Go on

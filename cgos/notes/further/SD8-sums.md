@@ -20,8 +20,10 @@ Given, in the form with aX and bY below.
 find: Var(aX + bY), variance of a difference
 
 > E(aX + bY) = aE(X) + bE(Y)
-> Var(aX + bY) = a²Var(X) + b²Var(Y)
-E(X) = 5, Var(X) = 4, E(Y) = 3, Var(Y) = 1, independent. For 2X − 3Y: mean 10 − 9 = **1**, variance 16 + 9 = **25**.
+> $Var(aX+bY)=a^2*Var(X)+b^2*Var(Y)$
+E(X) = 5, Var(X) = 4, E(Y) = 3, Var(Y) = 1, independent. For 2X − 3Y:
+1. Mean 2 × 5 − 3 × 3 = **1**
+2. Variance $2^2×4+3^2×1$ = **25**
 ! Taking variances away for X − Y. They always **add**.
 ! Adding standard deviations. Square them first.
 
@@ -39,8 +41,11 @@ find: difference between 2X and X1 + X2
 find: linear combination of independent normal variables
 
 If X and Y are normal and independent, so is aX + bY, with the mean and variance above.
-Bags N(5, 0.04), box N(1, 0.01): four bags and the box: mean 21, variance 4 × 0.04 + 0.01 = 0.17.
-P(total > 21.5) = P(Z > 0.5/√0.17) = P(Z > 1.213) = **0.113**
+Bags N(5, 0.04), box N(1, 0.01): four bags and the box:
+1. Mean 4 × 5 + 1 = 21
+2. Variance 4 × 0.04 + 0.01 = 0.17
+3. P(total > 21.5): $z=(21.5-21)/√0.17=1.213$
+4. P(Z > 1.213) = **0.113**
 + "X is more than Y" means X − Y > 0.
 
 ## Go on

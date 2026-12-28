@@ -8,20 +8,25 @@ find: find the cumulative distribution function of X, specify F(x) fully for all
 # Cumulative F(x)
 
 **F(x) = P(X ≤ x)**: the area up to x.
-> F(x) = ∫f(t) dt from the start to x
-> f(x) = dF/dx
+$$F(x)=∫f(t)*dt$$
+from the start to x, and back:
+$$f(x)=dF/dx$$
 F goes from 0 to 1 and never falls.
 
 ## Worked example, two pieces
-f(x) = x/4 for 0 ≤ x ≤ 2, ½ for 2 < x ≤ 3.
-1. 0 ≤ x ≤ 2: ∫t/4 dt = x²/8
-2. 2 < x ≤ 3: **F(2)** + ∫½ dt from 2 to x = ½ + ½(x − 2) = ½x − ½
+$f(x)=x/4$ for 0 ≤ x ≤ 2, $1/2$ for 2 < x ≤ 3.
+1. 0 ≤ x ≤ 2:
+$$∫_0^x t/4*dt=x^2/8$$
+2. 2 < x ≤ 3: start from **$F(2)=1/2$**
+$$1/2+∫_2^x 1/2*dt=1/2+1/2*(x-2)$$
+$$=1/2*x-1/2$$
 3. Check F(3) = 1
+
 | x | F(x) |
 |---|---|
 | x < 0 | 0 |
-| 0 ≤ x ≤ 2 | x²/8 |
-| 2 < x ≤ 3 | ½x − ½ |
+| 0 ≤ x ≤ 2 | $x^2/8$ |
+| 2 < x ≤ 3 | $1/2*x-1/2$ |
 | x > 3 | 1 |
 
 + Write **all** rows, also 0 and 1.
@@ -34,10 +39,10 @@ find: median from F(x), percentiles
 |---|---|
 | P(a < X ≤ b) | F(b) − F(a) |
 | P(X > a) | 1 − F(a) |
-| median | F(m) = ½ |
+| median | F(m) = 0.5 |
 | 90th percentile | F(p) = 0.9 |
 
-Upper quartile: ½x − ½ = ¾, x = 2.5.
+Upper quartile: $1/2*x-1/2=3/4$, x = 2.5.
 
 ## From F to f
 Differentiate each piece. "Verify that the median is between 1.5 and 1.6": F(1.5) < 0.5 < F(1.6).
@@ -47,9 +52,12 @@ Differentiate each piece. "Verify that the median is between 1.5 and 1.6": F(1.5
 find: distribution of Y = X^2, find the pdf of Y
 
 Go through F, never put it into f:
-X has f(x) = ⅜x² on 0 to 2, Y = X².
-1. G(y) = P(X² ≤ y) = P(X ≤ √y) = F(√y) = y^(3/2)/8
-2. g(y) = G′(y) = (3/16)√y for 0 ≤ y ≤ 4
+X has $f(x)=3/8*x^2$ on 0 to 2, so $F(x)=x^3/8$. Y = X².
+1. $G(y)=P(X^2≤y)=P(X≤√y)$
+2. $=F(√y)=(√y)^3/8=y^(3/2)/8$
+3. Differentiate:
+**$$g(y)=3/16*√y$$**
+for 0 ≤ y ≤ 4
 + Give the new range of y.
 @ all
 

@@ -8,8 +8,8 @@ find: prove that the variance of the rectangular distribution is (b-a)^2/12, sta
 
 The same density everywhere between a and b (also called **continuous uniform**):
 $$f(x)=1/(b-a)$$
-> E(X) = ½(a + b)
-> Var(X) = (b − a)²/12
+$$E(X)=1/2*(a+b)$$
+$$Var(X)=(b-a)^2/12$$
 @ aqa
 Learn all three.
 @ edexcel ocr
@@ -28,26 +28,33 @@ text 175 12 "mean" red c
 ```
 
 ## Probability
-Just **width × height**. X on 2 to 10: P(X > 7) = 3/8.
-F(x) = (x − a)/(b − a) between a and b.
+Just **width × height**. X on 2 to 10: $P(X>7)=3×1/8$ = **$3/8$**.
+Between a and b:
+$$F(x)=(x-a)/(b-a)$$
 
 ## When is it a model?
 find: rounding to the nearest, waiting time for a bus
 
 + Every value between a and b equally likely.
-- A length given to the nearest cm: the error lies between −0.5 and 0.5, SD = 1/√12 = 0.289 cm.
+- A length given to the nearest cm: the error lies between −0.5 and 0.5, $"SD"=1/√12=0.289$ cm.
 - A bus every 12 minutes, you come at a random moment: the wait is 0 to 12.
 
 ## Prove the mean
-1. ∫x/(b − a) dx = (b² − a²)/(2(b − a))
-2. = (b + a)/2, as b² − a² = (b − a)(b + a)
+1. Integrate:
+$$E(X)=∫_a^b x/(b-a)*dx=(b^2-a^2)/(2(b-a))$$
+2. $b^2-a^2=(b-a)(b+a)$, cancel b − a:
+**$$=1/2*(a+b)$$**
 
 ## Prove the variance
-1. E(X²) = (b³ − a³)/(3(b − a)) = ⅓(a² + ab + b²)
-2. Var(X) = ⅓(a² + ab + b²) − ¼(a + b)²
-3. = (1/12)(4a² + 4ab + 4b² − 3a² − 6ab − 3b²)
-4. = (1/12)(a² − 2ab + b²) = **(b − a)²/12**
-+ The standard deviation is its root: (b − a)/√12.
+1. The mean of X²:
+$$E(X^2)=(b^3-a^3)/(3(b-a))$$
+$$=1/3*(a^2+ab+b^2)$$
+2. Take the mean squared away:
+$$Var(X)=1/3*(a^2+ab+b^2)-1/4*(a+b)^2$$
+3. Over 12: $4a^2+4ab+4b^2-3a^2-6ab-3b^2$
+$$=1/12*(a^2-2ab+b^2)$$
+**$$=(b-a)^2/12$$**
++ The standard deviation is its root: $(b-a)/√12$.
 
 ## Go on
 [Work one out](solve:Further: Uniform Distribution)

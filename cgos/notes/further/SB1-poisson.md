@@ -10,7 +10,7 @@ find: state two conditions for a Poisson distribution to be a suitable model, fi
 
 X ~ Po(λ) counts how often something happens in a fixed time or space, λ on average.
 $$P(X=x)=(e^(-λ)*λ^x)/x!$$ given
-**Mean = λ, variance = λ**, so SD = √λ.
+**Mean = λ, variance = λ**, so $"SD"=√λ$.
 
 ## Conditions
 find: conditions for poisson model, assumptions in context
@@ -31,7 +31,7 @@ X ~ Po(2.5)
 | Want | Do | |
 |---|---|---|
 | P(X = 3) | formula | 0.214 |
-| P(X ≤ 1) | e⁻²·⁵(1 + 2.5) | 0.287 |
+| P(X ≤ 1) | $e^(-2.5)*(1+2.5)$ | 0.287 |
 | P(X ≥ 4) | 1 − P(X ≤ 3) | 0.242 |
 | P(2 ≤ X ≤ 5) | P(X ≤ 5) − P(X ≤ 1) | 0.671 |
 

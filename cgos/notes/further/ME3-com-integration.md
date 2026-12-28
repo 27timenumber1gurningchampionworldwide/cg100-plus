@@ -9,7 +9,7 @@ find: use integration to show that the centre of mass is, find the coordinates o
 
 | Uniform | From the y-axis | From the x-axis |
 |---|---|---|
-| area under a curve | $(∫x*y*dx)/(∫y*dx)$ | $(1/2*∫y^2*dx)/(∫y*dx)$ |
+| area under a curve | $(∫x×y*dx)/(∫y*dx)$ | $(1/2*∫y^2*dx)/(∫y*dx)$ |
 | solid, turned about the x-axis | $(∫x*y^2*dx)/(∫y^2*dx)$ | 0 |
 
 Learn them, or make them from strips. The π of the solid cancels.

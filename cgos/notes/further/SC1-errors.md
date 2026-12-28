@@ -9,7 +9,8 @@ find: state in context what is meant by a Type I error, find the probability of 
 
 Type I error :: rejecting H₀ when H₀ is **true**
 Type II error :: **not** rejecting H₀ when it is **false**
-**Power** = 1 − P(Type II) = P(rejecting H₀ when it is false).
+**Power** = 1 − P(Type II)
+It is P(rejecting H₀ when it is false).
 
 H₀ rejected: only a Type I error is possible. Not rejected: only a Type II.
 
@@ -34,16 +35,16 @@ find: calculate probability of type II error given the true mean
 You need the **true** value.
 1. Write the region where H₀ is **not** rejected: X ≤ 10
 2. Take the true value, say λ = 10
-3. P(Type II) = P(X ≤ 10 when λ = 10) = **0.583**
+3. P(Type II) = P(X ≤ 10) with λ = 10: **0.583**
 4. Power = 1 − 0.583 = **0.417**
 
 ## With a normal mean
 find: type II error normal distribution critical value sample mean
 
 σ = 10, n = 25, H₀: μ = 50, H₁: μ > 50, 5%. Really μ = 55.
-1. Critical value: 50 + 1.645 × 10/√25 = 53.29
-2. P(Type II) = P(mean < 53.29 when μ = 55)
-3. z = (53.29 − 55)/2 = −0.855: **0.196**
+1. Critical value: $50+1.645×10/√25=53.29$
+2. P(Type II) = P(mean < 53.29) with μ = 55
+3. $z=(53.29-55)/2=-0.855$: **0.196**
 4. Power **0.804**
 ```fig 112
 view 20 8 350 92 43 62 -0.02 0.47
@@ -66,9 +67,12 @@ text 300 104 "blue: Type I" blue c
 ## Power function
 find: size of a test, power function, compare two tests edexcel FS1 8.2
 
-**Size** = P(Type I). **Power function** = P(rejecting H₀) as a function of the true parameter.
+**Size** = P(Type I)
+**Power function** = P(rejecting H₀) as a function of the true parameter.
 H₀: p = 0.3, reject when X ≤ 1, X ~ B(10, p):
-1. Power = (1 − p)¹⁰ + 10p(1 − p)⁹ = **(1 − p)⁹(1 + 9p)**
+1. Power = P(X = 0) + P(X = 1):
+$$(1-p)^10+10p*(1-p)^9$$
+**$$=(1-p)^9*(1+9p)$$**
 2. Size: p = 0.3 gives **0.149**
 3. True p = 0.1: power **0.736**
 ```fig 100
