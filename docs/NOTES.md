@@ -120,11 +120,13 @@ Good:
 The check has a WARNING, with the line's number, for maths that is typed out: a / between letters or brackets, ∫ or √ outside $ signs, ½e²ˣ, more than one = in a line. It
 leaves units (m/s), and/or and dates alone. It is sometimes wrong: then leave the line as it is.
 
-Three formulas can be read but are drawn as something else, and the check has a WARNING for them too:
+Five formulas can be read but are drawn as something else, and the check has a WARNING for them too:
 
 - What stands straight after a fraction goes under its line: 2/3x is 2/(3x), and so are words, a/b "and" r. Write 2/3*x and a/b*" and "*r.
 - |a/b| comes apart at the line. Write abs(a/b).
 - 5*6 is drawn with nothing between the numbers. Write 5×6.
+- What stands straight before a fraction goes on top of it: "at "1/c and lim_(x→0) y/x. Write "at "*1/c and lim_(x→0) (y/x).
+- root(3-x,3) is the (3 − x)th root of 3: the index comes first. Write root(3,3-x).
 
 Words in a formula need their own spaces, inside the quotes: x=1" or "x=2.
 

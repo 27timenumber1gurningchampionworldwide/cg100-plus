@@ -152,9 +152,11 @@ for l in ('x = 3 and y = −2', 'm = 1 or m = −2', '12 m/s and 5 km/h', 'and/o
           'x = a, no gradient, and y = b', 's(0) = 0, s(1) = 4, s(3) = 0', 'y = f(x) and y = g(x) cross once'):
     check('3. not typed out: ' + l, not notes.typed_maths(l), notes.typed_maths(l))
 #    a formula that can be read, but as another one: what follows a fraction goes under its line, |a/b| comes apart, 5*6 has no sign
-for l in ('$a/b "and" r$', '$1/(a+b)^2 "for" x$', '$2/3x$', '$1/2(x+1)$', '$$|a/b|<1$$', '$1/2*6*5$', '| $2/3x$ | b |'):
+for l in ('$a/b "and" r$', '$1/(a+b)^2 "for" x$', '$2/3x$', '$1/2(x+1)$', '$$|a/b|<1$$', '$1/2*6*5$', '| $2/3x$ | b |',
+          '$"crosses at "1/c$', '$m=lim_(x→∞) y/x$', '$"so "(a+b)/2$', '$root(3-x,3)$'):
     check('3. drawn as another: ' + l, notes.drawn_oddly(l), l)
-for l in ('$a/b*"and"*r$', '$2/3*x$', '$1/2*(x+1)$', '$1/(2x)$', '$dy/dx$', '$abs(a/b)<1$', '$|x|<4/3$', '$|2x-3|=x$', '$ln|x|/2$', '$1/2×6×5$', '$P(A|B)=(P(A∩B))/(P(B))$', 'a/2b and 5*6', '| $ln\\|x\\|$ | $1/x$ |'):
+for l in ('$a/b*"and"*r$', '$2/3*x$', '$1/2*(x+1)$', '$1/(2x)$', '$dy/dx$', '$abs(a/b)<1$', '$|x|<4/3$', '$|2x-3|=x$', '$ln|x|/2$', '$1/2×6×5$', '$P(A|B)=(P(A∩B))/(P(B))$', 'a/2b and 5*6', '| $ln\\|x\\|$ | $1/x$ |',
+          '$"crosses at "*1/c$', '$lim_(x→∞) (y/x)$', '$"arctan"(t/3)$', '$"mean"/n$', '$root(3,3-x)$', '$root(n,r)$'):
     check('3. not drawn as another: ' + l, not notes.drawn_oddly(l), notes.drawn_oddly(l))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
 os.mkdir(p)

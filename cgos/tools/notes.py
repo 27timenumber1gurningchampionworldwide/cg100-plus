@@ -259,6 +259,11 @@ def drawn_oddly(line):
         m = re.search(r'[\d)]\*\d[\d.]*', f)
         if m:
             return '%s has no sign between the two numbers: write ×' % m[0]
+        m = re.search(r'("[^"]* "|\blim_\((?:[^()]|\([^()]*\))*\)) ?(?:[\w.∞]+|\w*\((?:[^()]|\([^()]*\))*\))(?:\^(?:\w+|\([^()]*\)))?/', f)
+        if m:
+            return '%s is all above the line: * after words, brackets round the fraction after lim' % m[0][:-1]
+        if re.search(r'root\([^,()]*[+\-−][^,()]*,\d+\)', f):
+            return 'the index of a root comes first: root(3,x)'
     return None
 
 

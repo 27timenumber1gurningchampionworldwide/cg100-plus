@@ -23,19 +23,15 @@ The minus on x² **under a root** is arcsin; a² + x² **without** a root is arc
 ## Examples
 find: complete the square, exact value as a logarithm
 
-1. A table line with a = 3:
-$$∫_0^4 1/√(x^2+9)*dx=["arsinh"(x/3)]_0^4$$
-$$="arsinh"(4/3)=ln(4/3+5/3)$$
-**$$=ln(3)$$**
+1. The first line of the table, a = 3:
+$∫_0^4 1/√(x^2+9)*dx=["arsinh"(x/3)]_0^4$
+$="arsinh"(4/3)=ln(4/3+5/3)$ = **ln 3**
 2. Complete the square: $x^2+4x+13=(x+2)^2+9$
-$$∫1/√(x^2+4x+13)*dx$$
-**$$="arsinh"((x+2)/3)+c$$**
+$∫1/√(x^2+4x+13)*dx$ = **$"arsinh"((x+2)/3)+c$**
 3. Take the 4 out: $√(4x^2-1)=2√(x^2-1/4)$
-$$∫1/√(4x^2-1)*dx=1/2*∫1/√(x^2-1/4)*dx$$
-**$$=1/2*"arcosh"(2x)+c$$**
+$∫1/√(4x^2-1)*dx$ = **$1/2*"arcosh"(2x)+c$**
 ! Forgetting the $1/2$ when there is a number in front of x².
-+ $(x+5)/√(x^2+9)$ splits into $x/√(x^2+9)$ and $5/√(x^2+9)$:
-$$√(x^2+9)+5*"arsinh"(x/3)+c$$
++ $(x+5)/√(x^2+9)$ splits in two: $√(x^2+9)+5*"arsinh"(x/3)+c$
 
 ## Substitutions
 find: which substitution hyperbolic, integrate sqrt(x^2+1)
@@ -47,12 +43,9 @@ find: which substitution hyperbolic, integrate sqrt(x^2+1)
 
 $$∫√(x^2+1)*dx$$
 1. x = sinh u, so $dx=cosh(u)*du$ and the root is cosh u:
-$$=∫cosh^2(u)*du$$
-2. Double angle:
-$$=1/2*∫(cosh(2u)+1)*du$$
-3. Integrate:
-$$=1/4*sinh(2u)+1/2*u+c$$
-$$=1/2*sinh(u)*cosh(u)+1/2*u+c$$
+$=∫cosh^2(u)*du=1/2*∫(cosh(2u)+1)*du$
+2. Integrate: $1/4*sinh(2u)+1/2*u+c$
+3. Double angle: $1/2*sinh(u)*cosh(u)+1/2*u+c$
 4. Back to x:
 **$$=1/2*x*√(x^2+1)+1/2*"arsinh"(x)+c$$**
 + Change the limits to u, or go back to x. Not both.

@@ -39,13 +39,12 @@ $$d/dx*("arcsin"(3x))=3/√(1-9x^2)$$
 find: integrate by completing the square, number in front of x^2
 
 **Number before x²:** take it out first.
-$$∫1/(4x^2+9)*dx=1/4*∫1/(x^2+9/4)*dx$$
-$$=1/4×2/3*"arctan"(2x/3)+c$$
-**$$=1/6*"arctan"(2x/3)+c$$**
+$∫1/(4x^2+9)*dx=1/4*∫1/(x^2+9/4)*dx$
+$=1/4×2/3*"arctan"(2x/3)+c$ = **$1/6*"arctan"(2x/3)+c$**
 **Complete the square:** $5-4x-x^2=9-(x+2)^2$, so
-$$∫1/√(5-4x-x^2)*dx="arcsin"((x+2)/3)+c$$
+$∫1/√(5-4x-x^2)*dx="arcsin"((x+2)/3)+c$
 **Split the top:**
-$$∫(2x+5)/(x^2+9)*dx=ln(x^2+9)+5/3*"arctan"(x/3)+c$$
+$∫(2x+5)/(x^2+9)*dx=ln(x^2+9)+5/3*"arctan"(x/3)+c$
 ! Dividing by a for arcsin. Only arctan has $1/a$.
 
 **By parts,** with 1 as the other factor:
@@ -70,10 +69,8 @@ find: which substitution, x = a sin theta, x = a tan theta
 
 $$∫_0^2 √(4-x^2)*dx$$
 1. $x=2sin(θ)$, $dx=2cos(θ)*dθ$, limits 0 to $π/2$
-2. Put them all in:
-$$=∫_0^(π/2) 4cos^2(θ)*dθ$$
-3. Double angle:
-$$=∫_0^(π/2) 2(1+cos(2θ))*dθ$$
+2. In: $∫_0^(π/2) 4cos^2(θ)*dθ=∫_0^(π/2) 2(1+cos(2θ))*dθ$
+3. Integrate:
 **$$=[2θ+sin(2θ)]_0^(π/2)=π$$**
 That is a quarter of a circle of radius 2.
 

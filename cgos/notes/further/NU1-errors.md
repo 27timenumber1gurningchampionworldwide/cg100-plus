@@ -34,7 +34,7 @@ find: error propagation sums differences products quotients
 | sum, difference | the largest **absolute** errors add up |
 | product, quotient | the **relative** errors add up (nearly) |
 | $x^n$ | n × the relative error |
-| f(x) | $f'(x)*" × the error in x"$ |
+| f(x) | $≈f'(x)*" × the error in x"$ |
 
 x = 2.1 ± 0.05: x³ has an error of about
 $$3x^2×0.05=3×2.1^2×0.05$$
