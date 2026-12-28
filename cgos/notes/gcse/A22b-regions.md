@@ -21,7 +21,7 @@ tick x 1 "1"
 tick x 3 "3"
 tick y 4 "4"
 view
-text 107 45 "R" c bold
+text 95 40 "R" c bold
 text 195 24 "x ≥ 1: solid, right" blue
 text 195 46 "y < 4: dashed, below" red
 text 195 68 "y ≥ x + 1: solid, above" purple

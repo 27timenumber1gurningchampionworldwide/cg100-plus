@@ -52,8 +52,8 @@ view 60 4 220 80 -5 6 -14 10
 axes "x" ""
 plot x^2-x-12 -4.4 5.4 blue thick
 plot x^2-x-12 -3 4 red thick
-dot -3 0 4 red
-dot 4 0 4 red
+circle -3 0 4 red
+circle 4 0 4 red
 view
 text 232 20 "> 0: outside" blue
 text 232 60 "< 0: between" red

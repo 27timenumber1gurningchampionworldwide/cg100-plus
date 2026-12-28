@@ -39,6 +39,8 @@ find: point P(2,5) lies on the graph of y = f(x), image of a point
 | −f(x) | (2, −5) |
 | f(−x) | (−2, 5) |
 
+Two changes in one: do both to the point. f(−x) + 2 sends (2, 5) to (−2, 7).
+
 ## The new equation
 find: translate the curve by the vector, equation after translation
 

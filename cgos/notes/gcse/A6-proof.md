@@ -26,7 +26,7 @@ find: difference between the squares of two consecutive odd numbers
 4. n is an integer, so 8n is a multiple of 8.
 
 ## The next square number
-find: x is a square number show that the next square number is
+find: x is a square number, show that the next square number is
 > x is a square, so its root is √x. The next one is (√x + 1)² = **x + 2√x + 1**.
 
 ## What to end with
@@ -36,8 +36,11 @@ find: x is a square number show that the next square number is
 | odd | 2(...) + 1 |
 | multiple of 5 | 5(...) |
 | always positive | (...)² + a positive number |
+| never positive | −(...)² |
+| never prime | two whole numbers above 1, multiplied |
 | a square number | (...)² |
 > x² + 6x + 11 = (x + 3)² + 2. A square is 0 or more, so it is always positive.
+> 3n² + 5n + 2 = (3n + 2)(n + 1). For n = 1, 2, 3 ... both are above 1, so no term is prime.
 
 ## Counter example
 find: give an example to show that it is not true, disprove, is he correct

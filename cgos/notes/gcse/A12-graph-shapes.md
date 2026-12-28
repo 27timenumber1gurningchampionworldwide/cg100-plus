@@ -44,7 +44,7 @@ find: highest power, equation of the graph
 | y = x³ ... | S shape: up, or down with −x³ |
 | y = k/x | two branches, never touch the axes |
 | y = kˣ, k > 1 | grows faster and faster |
-| y = kˣ, k < 1 | falls towards 0 |
+| y = kˣ, 0<k<1 | falls towards 0 |
 
 ## Exponential: y = kˣ
 find: exponential graph find a and b, y = ab^x passes through, never touches the x-axis
@@ -57,7 +57,7 @@ find: exponential graph find a and b, y = ab^x passes through, never touches the
 ! A graph of kˣ through (0, 0), or ending on the x-axis.
 
 ## Reciprocal: y = 1/x
-x can't be 0. For k > 0 the branches are top right and bottom left.
+x can't be 0. In y = k/x with k > 0 the branches are top right and bottom left; with k < 0, such as y = −1/x, top left and bottom right.
 
 ## Cubic
 Crosses the x-axis up to three times. (x − 1)(x + 2)(x − 3) crosses at 1, −2 and 3; y-axis at (−1)(2)(−3) = 6.

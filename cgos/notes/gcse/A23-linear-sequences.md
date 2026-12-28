@@ -28,6 +28,14 @@ find: is 200 in the sequence, explain why not a term
 ## First term over a value
 > First term over 500: 3n + 2 > 500, n > 166, so n = 167: 503.
 
+## Two terms that are not next to each other
+find: 2nd term is 6 and 5th term is 18, linear sequence given two terms
+
+> 2nd term 6, 5th term 18
+1. From the 2nd to the 5th is 3 steps: 12 ÷ 3 = 4 a step, so 4n
+2. n = 2: 4 × 2 = 8, ours is 6
+3. **4n − 2**
+
 ## Term to term
 find: term-to-term rule, multiply by 2 and subtract 1, u_n+1
 

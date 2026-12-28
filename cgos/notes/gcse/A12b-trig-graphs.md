@@ -1,7 +1,7 @@
 ref: A12b
 group: A: Algebra
 find: trig graphs sin cos tan graph sine curve cosine curve period 360 180 maximum minimum trigonometric
-find: sketch the graph of y = sin x for 0 to 360, write down the coordinates of the maximum point, find another angle with the same sine, solve sin x = 0.5 from the graph
+find: sketch the graph of y = sin x for 0 to 360, write down the coordinates of the maximum point, find another angle with the same sine, negative angle on the calculator, solve sin x = 0.5 from the graph
 
 # Graphs of sin, cos, tan
 
@@ -43,7 +43,7 @@ text 340 166 "360°" c
 - tan repeats every **180°**. It has no value at 90° and 270°.
 
 ## A second angle
-find: sin x = sin(180 - x), other solution between 0 and 360
+find: sin x = sin(180 - x), other solution between 0 and 360, calculator gives a negative angle
 
 | Same value | Second angle |
 |---|---|
@@ -52,6 +52,9 @@ find: sin x = sin(180 - x), other solution between 0 and 360
 | tan x | 180° + x |
 > sin x = 0.5, 0° to 360°: x = 30° and 180° − 30° = **150°**
 > cos x = −0.5: x = 120° and 360° − 120° = **240°**
+
+The calculator gives a **negative** angle? Add 360°.
+> sin x = −0.5: it says −30°. x = −30° + 360° = **330°** and 180° − (−30°) = **210°**
 
 ## Go on
 [Move a graph](note:A13)

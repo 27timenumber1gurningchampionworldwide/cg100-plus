@@ -8,7 +8,7 @@ find: estimate the gradient at, work out an estimate for the acceleration at t =
 | Asked | Do |
 |---|---|
 | rate **at** a moment | draw a **tangent**, find its gradient |
-| **average** rate between two | join the two points (a **chord**) |
+| **average** rate between two | draw the **chord**: join the two points |
 | distance, total | **area** underneath, in strips |
 
 ## Tangent and chord
@@ -19,7 +19,7 @@ view 40 8 210 122 0 6 0 13
 axes "t" "d"
 plot 0.33*x^2+0.5 0 6 blue thick
 step 1
-line 1.1 0 6 9.55 red thick
+line 1.25 0 6 9.41 red thick
 dot 3 3.47 4 red
 step 2
 line 1 0.83 5 8.75 green thick
