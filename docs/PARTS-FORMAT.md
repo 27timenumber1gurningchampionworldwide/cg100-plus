@@ -109,7 +109,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGPYTHON.CGP | Python | 215 | | | no | yes |
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
-| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
+| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes; the maths in notes) | 239 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
 | CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
@@ -184,3 +184,5 @@ are still in the language, and choosing it in System > Language says which file 
   sends it to everyone and shows no tick; the four subjects have it in "needs". Without it they count as not installed. The format did not change; 27 packs now.
 - 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into
   CGMATHS.CGP, which only its list draws. The format did not change.
+- v210tex (for 2.1): CGFONT.CGP is 112 KB larger: the maths of notes and My files in TeX's letters, three packs more (30 of 32 in all). The format did not change. Without the part
+  that maths is in Casio's letters.

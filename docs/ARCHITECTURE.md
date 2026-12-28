@@ -17,7 +17,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
-| `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
+| `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. And its maths, in TeX's letters (`tex.h`): `tex` has what sets it and the three smaller sets of letters, `texm` and `texl` the larger. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations, CAS pages and pages that check working: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
 | `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |
@@ -47,6 +47,18 @@ screen needs nothing done. A new app gets a check: `tests/v200selftest.py` count
 lesson's CG100+ has all its files in memory, so nothing of the student's can change. The next start opens what was open. The lessons are text files in
 `cgos/lessons/` (docs/LESSONS.md); every build plays all of them and stops if one doesn't get to its answer.
 `SIM_SHOW=number[,turn] cgos/sim/build/sim PLAY` plays one (`PLAY=3 EXE LEFT`: three keys, then the student's).
+
+## Maths that is read, and maths that is worked with
+
+One tree (`expr_t`, `math2d.h`), two ways to draw it:
+
+- `math2d.c`: as Casio's OS does, pixel for pixel: Calculate, every app, forms, lists, Show Working. It has a cursor, and is in the core.
+- `tex.c` (V210TEX): as TeX does, in Computer Modern: a note's page and drawings, My files. A page says so with `M2_TEX(rt_maths())` round its layout and round its drawing;
+  `m2_measure`, `m2_draw` and `m2_x_of` then ask `tex.c` first. What it can't do (no memory, a sign it doesn't know) is drawn by `math2d.c` as a whole. One pass makes a
+  list of letters and lines and how large it is: nothing is measured twice.
+
+The letters are made by `tools/mktexfont.py` from the AMS's fonts (it says where they are from): five sets, each letter moved to whole rows so that its foot and its
+middle are sharp. Bold Maths thickens them while drawing: a second set would be 93 KB. `tests/v210textest.py` looks at all of it. A new form of maths needs both files.
 
 ## Languages
 

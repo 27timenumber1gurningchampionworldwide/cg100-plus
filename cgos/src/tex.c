@@ -13,6 +13,9 @@
 #include <gint/display.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef M2_HOST
+#include <stdio.h>
+#endif
 
 //--- Sizes ------------------------------------------------------------------------------------------------------------------------------
 
@@ -37,12 +40,11 @@ static void ask(int set, int id, tx_glyph_t *g)
     default:  tx_28(id, g, NULL, 0, 0, 0, 0, 0, NULL, 0);
     }
 }
-bool tex_letters(int size)
+bool tex_letters(int size)                 /* (the three smaller sets are the engine's own pack: every page has them) */
 {
     unsigned want = 0;
     for(int k = 0; k < 6; k++) want |= 1u << sizes[size][k / 3][k % 3];
-    return (!(want >> E15 & 1) || PART_QUIET(tx15)) && (!(want >> E17 & 1) || PART_QUIET(tx17)) && (!(want >> E19 & 1) || PART_QUIET(tx19))
-        && (!(want >> E24 & 1) || PART_QUIET(tx24)) && (!(want >> E28 & 1) || PART_QUIET(tx28));
+    return (!(want >> E24 & 1) || PART_QUIET(texm)) && (!(want >> E28 & 1) || PART_QUIET(texl));
 }
 
 //--- The list -------------------------------------------------------------------------------------------------------------------------
@@ -677,6 +679,9 @@ bool tex_measure(expr_t const *e, int size, int *w, int *up_, int *down)
     box_t const b = all(e, size);
     int const base = e->small ? TEX_BASE_SMALL : TEX_BASE;
     *w = b.w; *up_ = b.h - base; *down = b.d + base;
+#ifdef M2_HOST
+    if(getenv("SIM_TEXLOG")) fprintf(stderr, "TEX %d %d %d %d\n", !bad, b.w, b.h, b.d);        /* (tests/v210textest.py) */
+#endif
     return !bad;
 }
 bool tex_x_of(expr_t const *e, int size, int i, int *x)

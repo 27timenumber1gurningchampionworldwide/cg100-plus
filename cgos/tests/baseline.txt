@@ -277,7 +277,7 @@ v200readingtest 1209 1209
 costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 398 398
+v200onbtest 400 400
 v210workingtest 47 47
 v210whytest 1026 1026
 v210matrixtest 90 90
@@ -299,8 +299,9 @@ v210unitstest 686 686
 v210unitsemutest 23 23
 v210numpytest 797 797
 v210numpyemutest 24 24
-v210notestest 225 225
-v210notesemutest 11 11
+v210notestest 226 226
+v210notesemutest 12 12
+v210textest 89 89
 v210landtest 22 22
 v210glidetest 131 131
 v210glideemutest 18 18

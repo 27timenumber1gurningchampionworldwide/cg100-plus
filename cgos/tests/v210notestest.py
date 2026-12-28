@@ -90,12 +90,12 @@ DRAWN = [('det(M-λI)=0', 'det(M-<e64a>I)=0'), ('det(kM)', 'det(kM)'), ('det([[a
          ('f(x)=cases([[x^2,x<0],[1,x>=0]])', 'f(x)=cases{grid{{x^{2}}{x<0}{1}{x<12>0}}}'), ('x"if"y', 'xify'), ('[x]_', '?'), ('∫_', '?'), ('cases(x)', '?'), ('col()', '?'), ('"open', '?')]
 for (f, want), got in zip(DRAWN, drawn([f for f, _ in DRAWN])):
     check('3. drawn as written: ' + f, got.split('\t')[0] == want, got)
-#    V210TYPESET: the page of a note. '=' is two bars 14 wide in the large letters: where they stand on the picture
+#    V210TYPESET: the page of a note. '=' is two bars, 17 wide in TeX's large letters (V210TEX), 14 in Casio's: where they stand on the picture
 def grey(p): return Image.open(io.BytesIO(p)).convert('L')
-def equals(im):
+def equals(im, wide=17):
     px, w, h = im.load(), im.width, im.height
     ink = lambda x, y: 0 <= x < w and y < h and px[x, y] < 128
-    bar = lambda x, y: all(ink(x + i, y) for i in range(14)) and not ink(x - 1, y) and not ink(x + 14, y)
+    bar = lambda x, y: all(ink(x + i, y) for i in range(wide)) and not ink(x - 1, y) and not ink(x + wide, y)
     return [(y, x) for y in range(26, h - 7) for x in range(w - 20) if bar(x, y) and not ink(x + 5, y - 1) and any(bar(x, y + d) for d in (4, 5, 6)) and not any(ink(x + 5, y + 3 + k) for k in (0,))]
 def page(body, scroll='0'):
     p = os.path.join(tempfile.mkdtemp(), 't.txt')
@@ -106,6 +106,8 @@ STEPS = '$$y+1=(x-1)^2+2$$\n$$=x^2-2x+3$$\n1. Words between two steps\n$$=3$$\n'
 _, shot_at, _ = page(STEPS)
 xs = [x for _, x in equals(shot_at(0))]
 check('3. steps: three = signs in one column', len(xs) == 3 and len(set(xs)) == 1, xs)
+xs = [x for _, x in equals(shot_at(0, SIM_SMOOTHTEXT='0'), 14)]
+check("3. steps: ... in Casio's letters too", len(xs) == 3 and len(set(xs)) == 1, xs)
 _, shot_at, _ = page(STEPS.replace('1. Words', '## Words'))
 xs = [x for _, x in equals(shot_at(0))]
 check('3. steps: a heading ends the column', len(xs) == 3 and xs[0] == xs[1] != xs[2], xs)
