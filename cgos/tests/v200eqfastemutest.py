@@ -85,7 +85,8 @@ def lit(path, full):
     if min(d) < 4: return None                              # (a track is all along it)
     top = max(d)
     if top > 100 and min(d) >= .49 * top: return 1000       # (no track: all lit, though a step of the fade may be half sent)
-    return 1000 * sum(v > .75 * top for v in d) // len(d) if top > 100 else 0
+    # (a picture taken while a row is being sent has the fade's next step in its left part: what is lit in the rest is .5 of that or more, the track .2 at most)
+    return 1000 * sum(v > .45 * top for v in d) // len(d) if top > 100 else 0
 
 
 def look(j, tag, steps=None):

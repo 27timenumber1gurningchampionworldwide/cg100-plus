@@ -29,7 +29,7 @@ Every subject also had to have tools: the table in `subject.c` had no way to say
 3. A row in the one table with nothing in the two fields for tools. Taken: a later subject of this kind is one row, and one that gets tools later fills in the fields.
 
 ## Size
-The core: 744 bytes more, 2,049,668 on main and 2,050,412 here, of 2,097,152 (both built on the same day from the same main). CGNOTES.CGP and CGMATHS.CGP are the same size to within 100 bytes. The notes' files, from the pull
+The core: 744 bytes more, 2,051,460 on main and 2,052,204 here, of 2,097,152 (both built on the same day from the same main). CGNOTES.CGP and CGMATHS.CGP are the same size to within 100 bytes. The notes' files, from the pull
 requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 bytes.
 
 ## How it was checked
@@ -43,6 +43,11 @@ requests as they are today: Biology 137,840, Chemistry 165,868, Physics 124,016 
 - The first `--touched` run, on an older main, had two suites with failures. `v210keysemutest` (95 of 96) was mended on main in the meantime.
   `partstest` said "better" (477 against a baseline of 468) and still had 9 failures of 486, all about a damaged or whole A-level Maths file. After merging main
   and building again it is 486 of 486, as is main itself. What made the 9 fail in that one run was not found.
+- `v200eqfastemutest` failed on this branch and not on main (118 of 119): "the loading bar only grows" read 174, then 166 thousandths. The bar was right: it had
+  gone from 66 to 109 pixels. The core is a little longer, so one picture was taken in the middle of a row being sent: its first 64 pixels at the fade-in's next step, the others
+  still at the one before, and those were too dark for the test to count as lit. The test now counts a pixel from 0.45 of the brightest on (it was 0.75; the track is
+  0.2). 119 checks, as before.
+- `v200fonttest` has one failure of 191, on main too: a lit row in the new theme Great Sage. Above its baseline.
 - `scitest` has one failure of 11,543, on main too: the search "ion" has Specific Charge fourth, behind the new Tests for Ions, not in the first three.
   It is above its baseline, so no run stops for it.
 - The last `--touched` run is on the commit this branch ends with.
