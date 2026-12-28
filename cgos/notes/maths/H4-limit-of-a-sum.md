@@ -22,12 +22,12 @@ poly ((7+N-abs(7-N))*2/N) 0 ((8+N-abs(8-N))*2/N) 0 ((8+N-abs(8-N))*2/N) 0.25*((7
 plot 0.25*x^2 0 4 red thick
 axes "" ""
 view
-math 200 -2 "y=x^2/4" red
+math 200 0 "y=x^2/4" red
 text 266 16 "from 0 to 4" red
-num 200 40 "Rectangles: " 8*(N-1)*(2*N-1)/(3*N*N) 3
-text 200 66 "Area:"
-math 238 50 "16/3=5.33"
-text 200 96 "More of them: closer."
+num 200 44 "Rectangles: " 8*(N-1)*(2*N-1)/(3*N*N) 3
+text 200 73 "Area:"
+math 238 58 "16/3=5.33"
+text 200 102 "More of them: closer."
 ```
 
 ## In a question

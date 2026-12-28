@@ -51,10 +51,10 @@ $$1/(P(10-P))=1/10*(1/P+1/(10-P))$$
 ## Separate it?
 | Equation | Left | Right |
 |---|---|---|
-| $dy/dx=x/y$ | $y*dy$ | $x*dx$ |
+| $dy/dx=x/y$ | y dy | x dx |
 | $dy/dx=e^(x-y)$ | $e^y*dy$ | $e^x*dx$ |
-| $dy/dx=xy+x$ | $1/(y+1)*dy$ | $x*dx$ |
-| $dy/dx=y^2$ | $1/y^2*dy$ | $dx$ |
+| $dy/dx=xy+x$ | $1/(y+1)*dy$ | x dx |
+| $dy/dx=y^2$ | $1/y^2*dy$ | dx |
 ! y and x must be **multiplied**. Factorise first when there is a sum.
 @ edexcel
 ## Family of solution curves

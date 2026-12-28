@@ -27,15 +27,21 @@ text 296 46 "a − b" green bold
 ## Parallel
 find: scalar multiple, find k so that the vectors are parallel
 
-6i − 9j = 3(2i − 3j): **parallel** to 2i − 3j.
-**Find p so that 4i + pj is parallel to 6i − 9j:** 4/6 = p/(−9), so **p = −6**.
+$$6vec(i)-9vec(j)=3(2vec(i)-3vec(j))$$
+so it is **parallel** to $2vec(i)-3vec(j)$.
+> Find p so that $4vec(i)+p*vec(j)$ is parallel to $6vec(i)-9vec(j)$.
+The parts have the same ratio:
+$$4/6=p/(-9)$$
+so **p = −6**.
 
 ## On one line
 find: collinear points, show that A, B and C lie on a straight line
 
 > A(1, 2), B(3, 5), C(7, 11)
-1. AB = 2i + 3j, BC = 4i + 6j
-2. BC = 2 AB, so they are **parallel**
+1. The two steps:
+$$vec(AB)=2vec(i)+3vec(j)$$
+$$vec(BC)=4vec(i)+6vec(j)$$
+2. $vec(BC)=2vec(AB)$, so they are **parallel**
 3. **B is on both**, so A, B and C are on one line.
 + Both reasons: "parallel" **and** "a common point".
 

@@ -10,9 +10,9 @@ $$∫u*dv/dx*dx=u*v-∫v*du/dx*dx$$ given
 |---|---|
 | f'(x) stands beside f(x) | reverse chain rule |
 | "use u = ..." or a root inside | **substitution** |
-| $x*e^x "," x*sin(x) "or" ln(x)$ | **parts** |
+| $x*e^x "or" x*sin(x) "or" ln(x)$ | **parts** |
 | a fraction with factors below | partial fractions |
-| $sin^2(x) "," cos^2(x) "or" tan^2(x)$ | an identity first |
+| $sin^2(x) "or" cos^2(x) "or" tan^2(x)$ | an identity first |
 
 ## Substitution
 find: worked example, u = root x, replace dx, change limits

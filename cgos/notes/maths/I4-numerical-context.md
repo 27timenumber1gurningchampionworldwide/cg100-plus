@@ -15,7 +15,7 @@ find: use a numerical method, detailed reasoning, show each stage
 2. Say which method and write its formula **with your f**.
 3. Show x₁, x₂, x₃ (or the table of values).
 4. Round once, at the end, and answer in words with units.
-+ Marks are for the method on the paper. The calculator's own equation solver or ∫ gives a number to **check** with, no method.
++ Marks are for the method on the paper. The calculator's own equation solver or integral gives a number to **check** with, no method.
 
 ## Sensible?
 - Which root fits the story? A length can't be negative.
