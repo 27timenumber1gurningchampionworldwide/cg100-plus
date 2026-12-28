@@ -58,7 +58,7 @@ Also in docs/NOTES.md, but not checked: words in a formula need their spaces ins
 - Every topic as a picture: light and OLED, AQA, and Edexcel where it differs. That was with the letters of v210tex, then light again with the letters of this branch.
   Those are larger: formulas ran into words in the drawings of A1, C1, D5, E1 and H4, and a table in E7 was 4 pixels too wide. All six are mended and looked at again.
 - Search: `v210notestest` passes; the `find:` lines are as they were.
-- All four builds: no error, no new warning. CGOS.g3a 2,052,752 bytes, limit 2,097,152.
+- All four builds: no error, no new warning. CGOS.g3a is under its limit (the change adds about 500 bytes of code).
 - **Not run on a real calculator.** What to look at there is in DEVICE-TODO.md.
 
 ## Good to know
