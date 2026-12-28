@@ -42,7 +42,8 @@ add-in, HOME's first picture against the unpacked file's (emulated calculator, 4
 | bytes, the parts' format (`lib/host/lzpack.c`) | the smallest of the two | 369 ms: too much |
 | **words (`lib/host/lzwords.c`)** | 13 % larger: 1,194,758 bytes for 1,056,021 | **14 ms** |
 
-And 0.5 s *sooner* where storage is as slow as was measured on a calculator, because there is 0.9 MB less to read.
+Where storage is as slow as was measured on a calculator the packed file is 0.1 s *sooner* than the same core unpacked, and 0.5 s sooner than the core as it was before (which had Casio's apps
+in it too): there is that much less to read.
 
 A token, from the top bit: 1 bit "far", 2 bits literals (3: a word with more follows), 3 bits match length (7: a word with more; 0: the end), 10 bits distance, all counted in
 words. The literals come next, then for a far match a word with the low 16 bits of its distance. A match may reach back over all the blocks before it.

@@ -93,34 +93,35 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 - A part that is still being made ("listed": false in cgos/parts-info.json; now CGNOTES.CGP) is built beside the others and is not in this file: don't send it.
 - A file name, a subject or a board the installer doesn't know is not an error: show its title and about.
 
-## The list as it stands (2.1, built 27 Dec)
+## The list as it stands (2.1, built 28 Dec)
 | file | title | about KB | needs | subject | required | default |
 |---|---|---|---|---|---|---|
-| CGOS.g3a | CG100+ | 2038 (the build stops at 2097) | | | yes | |
-| CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 1006 | | maths | yes | yes |
-| CGFURTH.CGP | Further Maths | 472 | CGMATHS.CGP | further | no | yes |
-| CGDISC.CGP | Discrete (Further Maths' option) | 95 | CGCS.CGP | further | no | yes |
+| CGOS.g3a | CG100+ (packed; the build stops at 2097 unpacked) | 1203 | | | yes | |
+| CGCASIO.CGP | Casio's apps (all but Calculate, Memory and System) | 550 | | | yes | yes |
+| CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 990 | | maths | yes | yes |
+| CGFURTH.CGP | Further Maths | 410 | CGMATHS.CGP | further | no | yes |
+| CGDISC.CGP | Discrete (Further Maths' option) | 94 | CGCS.CGP | further | no | yes |
 | CGFORMS.CGP | Subject Forms (what draws and solves the forms of the next three and of GCSE Maths) | 42 | | | yes | yes |
 | CGBIO.CGP | Biology | 45 | CGFORMS.CGP | biology | no | yes |
-| CGCHEM.CGP | Chemistry | 66 | CGFORMS.CGP | chemistry | no | yes |
+| CGCHEM.CGP | Chemistry | 68 | CGFORMS.CGP | chemistry | no | yes |
 | CGPHYS.CGP | Physics | 74 | CGFORMS.CGP | physics | no | yes |
-| CGCS.CGP | Computer Science | 105 | | computing | no | yes |
+| CGCS.CGP | Computer Science | 103 | | computing | no | yes |
 | CGGCSE.CGP | GCSE Maths | 229 | CGMATHS.CGP, CGFORMS.CGP | gcse | no | yes |
-| CGPYTHON.CGP | Python | 215 | | | no | yes |
+| CGPYTHON.CGP | Python | 137 | | | no | yes |
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
 | CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
-| CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
-| CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
+| CGDOCS.CGP | Documents (experimental) | 49 | | | no | no |
+| CGCAS.CGP | CAS (experimental, off by default) | 98 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
 | CGUNITS.CGP | Units | 21 | | | no | yes |
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
 | CGSHOW.CGP | Show Me (lessons that press the keys; HOME's search) | 19 | | | no | yes |
 | CGPRACT.CGP | Practise (HOME's search; TOOLS of a form) | 30 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
-| CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
+| CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 501 to 514 each | | | no | the calculator's language only |
 
-All of it without giac and languages: 4.96 MB, and 4.81 MB of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, whatever else is on it included: **neither fits there**. So an installer ticks only what fits: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
+All of it without giac and languages: 4,513,004 bytes, and 4,366,360 of what is "default": yes. A calculator without the 15 MB unlock holds 4,718,592, the person's own files included: **both fit there**, but not with a language too (default and French: 4,880,304; without Further Maths 4,470,484). So an installer adds up what is ticked and compares it with what is free: "default" says what to tick where there is room. CAS and Documents are never ticked by themselves. A-level Maths alone: 2.8 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
@@ -136,7 +137,7 @@ are still in the language, and choosing it in System > Language says which file 
 - CG100P.CFG, CG100P.VAR, CG100P.LOG and everything else on the drive belong to the person: never delete them.
 
 ## The order of an update
-1. Work out the room first: the new files less the old ones of the same names (all of it is 5.0 MB, more than a normal calculator holds).
+1. Work out the room first: the new files less the old ones of the same names (all of it is 4.5 MB, nearly all that a normal calculator holds; a language is 0.5 more).
 2. The .CGP files, one after the other. 3. CGSUBJ.TXT, if there is one. 4. CGOS.g3a last.
 - Cable pulled during 2: the old core still starts; parts that are of the other build are not run, it says so.
 - Cable pulled during 4: CGOS.g3a is cut off, as with an update of 1.0.x today. The loader and the parts are fine: send CGOS.g3a again.
