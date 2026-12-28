@@ -175,7 +175,8 @@ def main():
     check('its length is the file\'s', packcore.signed(g[:H], g[H:-4]) == g)
     for m in packcore.MARKS:
         a, b = re.findall(m, g), re.findall(m, raw)
-        check('%s: the add-in\'s, and no other' % m.decode().split(':')[0].split(' ')[0], len(set(a)) == 1 and set(a) == set(b), (a, b))
+        # (the first is what everybody reads; the packed bytes may have the beginning of the add-in's own once more, far behind it)
+        check('%s: the first is the add-in\'s' % m.decode().split(':')[0].split(' ')[0], a and len(set(b)) == 1 and a[0] == b[0], (a, b))
         check('... in its first 16 KB, where usblink.c looks', re.search(m, g).start() < H + 16384 - 64)
     check('the words of the cable\'s reload', all(w in g for w in (b'putstat', b'restart', b'putb', b'putc', b'pute')))
     check('it is a third smaller at least', len(g) < 0.9 * len(raw), (len(g), len(raw)))

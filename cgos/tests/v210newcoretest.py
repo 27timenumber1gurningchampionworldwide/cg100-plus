@@ -129,7 +129,8 @@ CSOTHER = variant('other_CGCS.CGP', bytes(b))                           # (its c
 
 S = E.installed(G3A, 'newcore', E.TOUR_START_OFF)
 ELF = '../build-cg/cgos'
-ID = usbemu.symbol(ELF, '_cg_build_id')
+# (_cg_build_id at its place in RAM: its page may not have been used yet, and is in no TLB then; the loader puts the file's code under the 64 KB before 8C7F0000)
+ID = '%x' % (((0x8C7F0000 - (len(raw) - 0x7000)) & ~0xFFFF) + int(usbemu.symbol(ELF, '_cg_build_id'), 16) - 0x300000)
 FILLER = '802A77EA'                                                    # (v200usbtest.py: Casio's pages, whose last box waits for a key)
 w = lambda keys, ms=700: ' '.join('%s wait=%d' % (k, ms) for k in keys.split()) + ' '
 SUM = w('OK', 1500) + w('1 PLUS 2 EXE') + w('HOME', 1500)
@@ -155,8 +156,7 @@ jobs = {
     'gone': session('gone', 'del=CGOS.g3a', CASIO) + w('EXE', 1500) + 'panel=%s ' % P('gone-9'),
     'parts': session('parts', put(CSOTHER, 'CGCS.CGP'), CASIO) + HOMEKEYS + cs('parts'),
     'own-same': session('own-same', '') + 'EXE wait=1500 panel=%s ' % P('own-same-9'),
-    # (at its place in RAM: its page may not have been used yet, and is in no TLB then; the loader puts the file's code under the 64 KB before 8C7F0000)
-    'own-new': session('own-new', '', 'poke=%x:58 ' % (((0x8C7F0000 - (len(raw) - 0x7000)) & ~0xFFFF) + int(ID, 16) - 0x300000)),              # (what runs is another build than the file: a letter of its name)
+    'own-new': session('own-new', '', 'poke=%s:58 ' % ID),              # (what runs is another build than the file: a letter of its name)
     'time': 'load=%s wait=500 ' % S + w(LINK) + 'cable=1 wait=700 EXE wait=5000 who=%s who=%s cable=0 wait=4000' % (usbemu.symbol(ELF, '_file_pages'), usbemu.symbol(ELF, '_os_status')),
     'casio': 'load=%s wait=500 os=%s' % (E.base(), P('casio')),
 }

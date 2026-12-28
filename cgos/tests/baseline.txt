@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 3754 3754
+latetest 3773 3773
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -215,7 +215,7 @@ partstest 508 508
 partsgiactest 336 336
 noparttest 188 188
 v200cstest 1933 1933
-latecalltest 29 29
+latecalltest 35 35
 partscachetest 53 53
 v201cachetest 8 8
 v200powertest 182 182
