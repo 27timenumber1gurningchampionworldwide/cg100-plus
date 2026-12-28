@@ -19,6 +19,7 @@
    Continuous pdf, Binomial / Geometric > TOOLS > Least n, r-th Success. */
 
 #include "gcse_on.h"
+#include "topbar.h"
 #include "os.h"
 #include "osfont.h"
 #include "math2d.h"
@@ -5558,10 +5559,12 @@ static void draw_result_(void)
     int const last = read_last(&pg);
     if(res_first > last) res_first = last;
     if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
-    int const y0 = read_y(&pg, res_first);
-    int top = y0, bottom = VALUE_Y + WINDOW;
+    int const y0 = read_y(&pg, res_first), from = read_line(&pg, res_first);
+    int top, title, bottom = VALUE_Y + WINDOW;
+    int const first = read_from(&pg, res_first, &top, &title);
+    if(res_first) read_title(title, lang_fit(form->title, OSF_MATH, 382));
     res_shown = 0;
-    for(int i = read_line(&pg, res_first); i < rl_n; i++) {
+    for(int i = first; i < rl_n; i++) {
         rline_t const *l = &rl[i];
         row_t const *r = &rows[l->row];
         /* V1SOLVE2, V200EDGES: a row that only partly fits is drawn cut at the bottom, as Calculate's history cuts a
@@ -5596,7 +5599,7 @@ static void draw_result_(void)
         }
         page_row_end();
         top += l->h;
-        res_shown += !cut;
+        res_shown += !cut && i >= from;
     }
     read_bar(&pg, res_first);
     tabs(true);

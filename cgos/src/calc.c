@@ -21,6 +21,7 @@
 
    Evaluation and the exact display rules: eval.c. */
 #include "board.h"
+#include "topbar.h"
 #include "os.h"
 #include "letters.h"
 #include "theme.h"
@@ -787,16 +788,17 @@ static void wv_page(void)
     os_clear();
     os_status(cas_on ? &img_calc_status : ev_angle == ANGLE_DEG ? &img_calc_status_deg
               : ev_angle == ANGLE_GRA ? &img_calc_status_gra : &img_calc_status);
-    if(!wv_v.top) {
-        os_text(FR_X + WV_LEFT, FR_Y + WV_TOP, OSF_MENU, 0x001f, wv_v.title);
-        for(int x = WV_LEFT; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + WV_BODY - 3) + FR_X + x] = OS_BLACK;
+    int y, title;
+    int const first = read_from(&wv_v.pg, wv_v.top, &y, &title), y0 = read_y(&wv_v.pg, wv_v.top);
+    if(title > -99) {
+        os_text(FR_X + WV_LEFT, FR_Y + title, OSF_MENU, 0x001f, wv_v.title);
+        int const line = title + WV_BODY - WV_TOP - 3;
+        for(int x = WV_LEFT; line >= 0 && x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + line) + FR_X + x] = OS_BLACK;
         int const hint = FR_W - 14 - os_text_width(OSF_MENU, WHY_HINT);
-        if(wv_why.any && WV_LEFT + os_text_width(OSF_MENU, wv_v.title) + 12 < hint) os_text(FR_X + hint, FR_Y + WV_TOP, OSF_MENU, 0x7bef, WHY_HINT);
+        if(wv_why.any && WV_LEFT + os_text_width(OSF_MENU, wv_v.title) + 12 < hint) os_text(FR_X + hint, FR_Y + title, OSF_MENU, 0x7bef, WHY_HINT);
     }
-    int const y0 = read_y(&wv_v.pg, wv_v.top);
-    int y = y0;
     m2_clip(y0 - 1, FR_H - 1);
-    for(int i = read_line(&wv_v.pg, wv_v.top); i < wv_v.pg.n; i++) {
+    for(int i = first; i < wv_v.pg.n; i++) {
         int h = wv_h(&wv_rows[i]);
         bool whole = y + h - 3 <= FR_H;
         bool const lit = wv_why.lit && wv_rows[i].e == wv_why.lit && whole;
@@ -811,8 +813,8 @@ static void wv_page(void)
         if(!whole) break;
         y += h;
     }
-    m2_clip(23, BOTTOM);
     read_bar(&wv_v.pg, wv_v.top);
+    m2_clip(23, BOTTOM);
     if(wv_read) rt_sign();
 }
 
@@ -957,15 +959,15 @@ static void list_marker(int x, int L, uint16_t const *bits, bool left, bool lit)
                 if((bits[r] >> (14 - (left ? 14 - c : c))) & 1) {
                     if(c < c0) c0 = c;
                     c1 = c;
-                    if(pass && yy >= 23 && yy <= BOTTOM) gint_vram[DWIDTH * (FR_Y + yy) + FR_X + x + c] = lit ? 0xffe0 : 0x001f;
+                    if(pass && yy >= PAGE_TOP && yy <= BOTTOM) gint_vram[DWIDTH * (FR_Y + yy) + FR_X + x + c] = lit ? 0xffe0 : 0x001f;
                 }
             if(pass || c1 < 0) continue;
             uint16_t halo = lit ? OS_BLACK : OS_WHITE;
-            if(yy >= 23 && yy <= BOTTOM)
+            if(yy >= PAGE_TOP && yy <= BOTTOM)
                 drect(FR_X + x + c0 - (left ? 2 : 1), FR_Y + yy, FR_X + (lit && x + c1 + 2 > LIST_END ? LIST_END : x + c1 + (left ? 1 : 2)), FR_Y + yy, halo);
             if(r == 0 || r == 14) {
                 yy += r ? 1 : -1;
-                if(yy >= 23 && yy <= BOTTOM) drect(FR_X + x + c0, FR_Y + yy, FR_X + x + c1, FR_Y + yy, halo);
+                if(yy >= PAGE_TOP && yy <= BOTTOM) drect(FR_X + x + c0, FR_Y + yy, FR_X + x + c1, FR_Y + yy, halo);
             }
         }
 }
@@ -984,7 +986,7 @@ static bool wide_row(expr_t const *e)
 static void list_row(entry_t *h, int y, int up, int down, int w, bool lit)
 {
     if(h->rscroll > list_scroll_max(w)) h->rscroll = list_scroll_max(w);
-    int s = h->rscroll, L = y + up, y0 = y < 23 ? 23 : y, y1 = y + up + down + 2 > BOTTOM ? BOTTOM : y + up + down + 2;
+    int s = h->rscroll, L = y + up, y0 = y < PAGE_TOP ? PAGE_TOP : y, y1 = y + up + down + 2 > BOTTOM ? BOTTOM : y + up + down + 2;
     if(lit && y0 <= y1) { drect(FR_X, FR_Y + y0, FR_X + LIST_END, FR_Y + y1, OS_BLACK);
                           theme_sel_rect(FR_X, FR_Y + y0, FR_X + LIST_END, FR_Y + y1); }
     m2_clip_x(0, LIST_CLIP);
@@ -1137,6 +1139,7 @@ static void draw_screen(void)
     if(cas_on) os_text_raw(FR_X + at_right(377) - os_text_raw_width(OSF_MENU, "CAS"), FR_Y + 3, OSF_MENU, OS_WHITE, "CAS");
     keypad_mod_icon(FR_X + 16, FR_Y);
 
+    bar_open(23, (uint32_t)scroll, sel < 0 || edit >= 0 ? BAR_INPUT : BAR_PAGE);     /* V220TOPBAR: the history goes on under the bar */
     m2_clip(23, BOTTOM);
     int y = TOP - scroll, w, up, down;
     for(int i = 0; i < nhist; i++) {
@@ -1147,7 +1150,7 @@ static void draw_screen(void)
                 int rows = long_rows;
                 int first = e->n % WRAP ? e->n % WRAP : WRAP;   /* the short row goes first */
                 for(int r = 0; r < rows; r++) {
-                    if(y + 21 + GAP <= 23 || y > BOTTOM) { y += 21 + GAP; continue; }      /* KINBIG: 135 rows, 7 of them shown */
+                    if(y + 21 + GAP <= PAGE_TOP || y > BOTTOM) { y += 21 + GAP; continue; }      /* KINBIG: 135 rows, 7 of them shown */
                     int a = r ? first + (r - 1) * WRAP : 0, b = r ? a + WRAP : first;
                     expr_t part = *e;
                     part.it = e->it + a;
@@ -1155,7 +1158,7 @@ static void draw_screen(void)
                     int pw, pu, pd;
                     m2_measure(&part, &pw, &pu, &pd);
                     if(sel == 2 * i + j) {
-                        int y0 = y < 23 ? 23 : y, y1 = y + 23 > BOTTOM ? BOTTOM : y + 23;      /* KINBIG: not over the status bar */
+                        int y0 = y < PAGE_TOP ? PAGE_TOP : y, y1 = y + 23 > BOTTOM ? BOTTOM : y + 23;      /* KINBIG: not over the status bar */
                         drect(FR_X + RIGHT - pw, FR_Y + y0, FR_X + RIGHT - 1, FR_Y + y1, OS_BLACK);
                         theme_sel_rect(FR_X + RIGHT - pw, FR_Y + y0, FR_X + RIGHT - 1, FR_Y + y1);
                     }
@@ -1177,7 +1180,7 @@ static void draw_screen(void)
                     pu = m2_ink_up(&part);
                     if(sel == 2 * i + j) {
                         int y0 = y, y1 = y + pu + pd + 2;
-                        if(y0 < 23) y0 = 23;
+                        if(y0 < PAGE_TOP) y0 = PAGE_TOP;
                         if(y1 > BOTTOM) y1 = BOTTOM;
                         if(y0 <= y1) { drect(FR_X + RIGHT - pw, FR_Y + y0, FR_X + RIGHT - 1, FR_Y + y1, OS_BLACK);
                                        theme_sel_rect(FR_X + RIGHT - pw, FR_Y + y0, FR_X + RIGHT - 1, FR_Y + y1); }
@@ -1203,7 +1206,7 @@ static void draw_screen(void)
             }
             if(sel == 2 * i + j) {
                 int y0 = y, y1 = y + up + down + 2;
-                if(y0 < 23) y0 = 23;
+                if(y0 < PAGE_TOP) y0 = PAGE_TOP;
                 if(y1 > BOTTOM) y1 = BOTTOM;
                 if(y0 <= y1) {
                     drect(FR_X + x, FR_Y + y0, FR_X + x + w - 1, FR_Y + y1, OS_BLACK);
@@ -1243,6 +1246,7 @@ static void draw_screen(void)
         m2_draw_color(line, 0, y + up, OS_WHITE);
     }
     else draw_typing(line, y + up, w, sel < 0 && edit < 0);
+    bar_close();
     m2_clip(0, FR_H - 1);
 
     scrollbar(H);

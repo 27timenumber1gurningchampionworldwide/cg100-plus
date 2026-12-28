@@ -21,6 +21,7 @@
 #include "boot.h"
 #include "owner.h"
 #include "theme.h"
+#include "topbar.h"
 #include "batt.h"
 #include "settings.h"
 #include "subject.h"
@@ -969,6 +970,7 @@ int os_key_filter(int k)
     activity();
     anim_key();                 /* V200ANIMALL */
     SLIDE(slide_key)();         /* V210GLIDE: a row on its way: as it was drawn */
+    BAR_DO(bar_key)(k);            /* V220TOPBAR: back at a key that doesn't scroll */
     keypad_mod_used(false);
     repeat_as_pressed(k);
     line_live = m2_line_live || (line_live && shift_on);
@@ -1357,6 +1359,10 @@ static void quiet_step(void)
    off, 0.5 s on, as on the OS; with no cursor drawn since the last key
    (a list, a popup, a result) there is no timer at all */
 #define BLINK_MS 500
+/* what moves by itself while a key is waited for: a long row (slide.c), the top bar (topbar.c) */
+static int small_next(void) { int const a = slide_next(), b = bar_next(); return a < 0 || (b >= 0 && b < a) ? b : a; }
+static void small_step(void) { slide_step(); bar_step(); }
+
 int os_key_wait(void)
 {
     if(st_on) return st_key(-1);        /* V200SELFTEST */
@@ -1373,6 +1379,7 @@ int os_key_wait(void)
         int next = os_idle_next(), t = next;
         int glide = caret_next();       /* V200CARET: a step of the cursor's way (caret.c); it blinks when it is there */
         if(glide >= 0) {
+            if(bar_next() == 0) bar_step();     /* (V220TOPBAR: both on their way) */
             int k = taken(key_wait_timeout(glide));
             if(k == -1) { caret_step(); bt = cg_ms(); }
             if(k < 0) continue;
@@ -1384,7 +1391,7 @@ int os_key_wait(void)
         if(left < 0) left = 0;
         if(blink && left < next) t = left;
         else blink = false;
-        int go = slide_next();          /* V210GLIDE: a step of a long row; the timers and the saves go on between two */
+        int go = small_next();          /* V210GLIDE: a step of a long row; the timers and the saves go on between two */
         if(go >= 0 && go < t) { t = go; blink = false; }
         else go = -1;
         if(!late_quiet && t > LATE_MS) t = LATE_MS;
@@ -1404,7 +1411,7 @@ int os_key_wait(void)
                 continue;
             }
         }
-        if(k == -1 && go >= 0 && !down) { slide_step(); if(os_idle_next() > 0) continue; }
+        if(k == -1 && go >= 0 && !down) { small_step(); if(os_idle_next() > 0) continue; }
         if(k == -1 && blink && !down) {
             if(soft) { caret_blink((int)(cg_ms() - bt)); continue; }
             m2_blink_set(!m2_blink.off);
@@ -1440,7 +1447,7 @@ int os_key_wait_timeout(int ms)
         int glide = caret_next(), t = still || next < left ? next : left, gone = (int)(cg_ms() - t0);
         bool demo = !still && glide < 0 && caret_demo && m2_blink_live() && m2_blink.text, soft = demo && caret_blink_style() != BLINK_CASIO;
         int look = glide >= 0 ? glide : soft ? caret_blink_left(gone) : demo ? BLINK_MS - gone % BLINK_MS : t;
-        int go = still ? -1 : slide_next();
+        int go = still ? -1 : small_next();
         if(go >= 0 && go < look && go < t) look = go; else go = -1;
         int soon = os_wait_live || parts_ahead_on ? quiet_left() : -1;      /* V210PACK: (HOME's waits with a time: a cable, a picture that moves) */
         if(soon >= 0 && soon < look) { look = soon; go = -1; }
@@ -1457,7 +1464,7 @@ int os_key_wait_timeout(int ms)
                 if(watch_take()) return wait_leave(K_SHIFT);
             }
         }
-        if(k == -1 && go >= 0) slide_step();
+        if(k == -1 && go >= 0) small_step();
         else if(k == -1 && glide >= 0) caret_step();
         else if(k == -1 && soft) caret_blink((int)(cg_ms() - t0));
         else if(k == -1 && demo && (gone = (int)(cg_ms() - t0) / BLINK_MS & 1) != m2_blink.off) m2_blink_set(gone);

@@ -3,6 +3,7 @@
    one transfer as Light's (theme_present). */
 #include "os.h"
 #include "theme.h"
+#include "topbar.h"
 #include "batt.h"
 #include "math2d.h"
 #include "osfont.h"
@@ -990,6 +991,7 @@ static int rawn;
 
 void theme_sel_rect(int x0, int y0, int x1, int y1)
 {
+    if(bar_open_to && !bar_lit(x0, &y0, x1, y1)) return;        /* V220TOPBAR: the part under the bar */
     anim_lit(x0, y0, x1, y1);
     if(!theme_cur || seln >= SEL_MAX) return;
     selr[seln][0] = x0 < 0 ? 0 : x0;
@@ -1075,6 +1077,7 @@ void theme_popup_rect(int x0, int y0, int x1, int y1)
 {
     anim_panel(x0, y0, x1, y1);         /* V110MYTHEME */
     theme_shadow_rect(x0, y0, x1, y1);
+    BAR_DO(bar_panel)(x0, y0, x1, y1);
     if(!theme_cur) return;
     if(x0 < 0) x0 = 0;
     if(y0 < 0) y0 = 0;
@@ -1168,6 +1171,7 @@ static void blk_row(uint16_t *r, uint16_t const *s, int x, int e)
 }
 void theme_black_page(int x0, int y0, int x1, int y1)
 {
+    if(y0 <= FR_Y + 24) BAR_DO(bar_black)();
     if(!theme_cur) return;
     if(x0 < 0) x0 = 0;
     if(y0 < 0) y0 = 0;
@@ -2367,7 +2371,23 @@ again:
     }
     if(p->extras == EX_SAGE) sage_over(dst, src, x0, y, s, ns);
     if(dim) behind_row(dst, src, x0, y);
+    if(y < FR_Y + TOP_ROWS && BAR_ON(bar_live)) {       /* V220TOPBAR */
+        bar_row(dst, src, x0, n, y);
+        if(bar_off()) return;
+    }
     if(p->extras) fb_row(dst, src, x0, y, a, b);
+}
+/* columns a to b of a row of the page, whatever row of the screen it is on (topbar.c) */
+void theme_page_row(uint16_t *dst, uint16_t const *src, int a, int b, bool lit)
+{
+    map_span(dst, src, a, b, 0, !(((uintptr_t)src | (uintptr_t)dst) & 3), lit);
+}
+/* n pixels of row y as the panel has them, in a theme or none */
+void theme_shown(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
+{
+    if(theme_cur) { theme_row(dst, src, x0, n, y); return; }
+    memcpy(dst, src, (size_t)n * 2);
+    if(BAR_ON(bar_live)) bar_row(dst, src, x0, n, y);
 }
 
 /* THEME2: what else than its pixels a row's mapping depends on this frame */
@@ -2376,6 +2396,7 @@ static uint32_t row_context(int y)
     uint32_t h = 2166136261u;
 #define MIXH(v) (h = (h ^ (uint32_t)(v)) * 16777619u)
     MIXH(FR_X); MIXH(FR_W); MIXH(theme_bar_row(y));
+    if(y >= FR_Y && y < FR_Y + TOP_ROWS && BAR_ON(bar_live)) MIXH(bar_context());
     /* V103THEME (each only when it is in play: a frame's cost is per row) */
     if(bar_rule || bar2_rule) MIXH(y == bar0_y1 || y == bar1_y0);
     bool blkrow = blk_on && y >= blkr[1] && y <= blkr[3];
@@ -2699,6 +2720,12 @@ static void send_frame(void)
 {
     if(!off_panel_take()) return;
     if(theme_cur) cg_panel_send(fbuf, 0, DHEIGHT, false);
+    else if(bar_in_still()) {       /* V220TOPBAR: the bar's rows first, the rest while the next frame is drawn, as ever */
+        cg_panel_wait(0, DHEIGHT - 1, 36000, 44000);
+        r61524_display(gint_vram, 0, 32, R61524_DMA_WAIT);
+        bar_out();
+        r61524_display(gint_vram, 32, DHEIGHT - 32, R61524_DMA);
+    }
     else __real_dupdate();
     off_panel_give();
 }
@@ -2740,7 +2767,15 @@ bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px)
 }
 
 /* V200CASIOLINK: Screen Receiver (lib/cable.c) hears of every new picture, from the three ways to the panel below */
-static void frame_out(void);
+static void frame_out_(void);
+/* V220TOPBAR: with no theme VRAM itself is sent: the see-through bar is in it that long */
+static void frame_out(void)
+{
+    bar_ready();
+    bool const in = bar_in();
+    frame_out_();
+    if(in && bar_in_still()) { dma_transfer_wait(0); bar_out(); }
+}
 static uint16_t *bar_frame;     /* V200EQFAST: the loading bar is in this frame until it is sent (busy.c) */
 void __wrap_dupdate(void)
 {
@@ -2751,7 +2786,7 @@ void __wrap_dupdate(void)
 }
 
 __attribute__((optimize("O2")))
-static void frame_out(void)
+static void frame_out_(void)
 {
     if(work_leaving) return;    /* V200STOP: on the way back from stopped work */
     caret_restore();
@@ -2822,6 +2857,7 @@ static void rows_out(int y0, int y1, int x0, int x1)
     if(show_on) { show_out(); return; }
     if((theme_cur && !get_fbuf()) || start_due || !anim_rows_ok() || caret_away() || slide_out()) { frame_out(); return; }
     slide_sent(x0, y0, x1, y1);
+    if(y0 < FR_Y + TOP_ROWS && bar_live()) { frame_out(); return; }
     uint16_t *f = theme_cur ? fbuf : gint_vram;
     if(theme_cur) { dma_transfer_wait(0); theme_present_in(fbuf, y0, y1, x0, x1); }
     caret_frame_part(f, y0, y1, x0, x1);        /* V200CARET: a search's line is typed in its rows */
@@ -2847,8 +2883,7 @@ void os_update_rows(int y0, int y1, int x0, int x1)
    a dark theme came out as Casio's light page */
 void cg_remote_row(uint16_t *dst, int y)
 {
-    if(theme_cur) theme_row(dst, gint_vram + DWIDTH * y, 0, DWIDTH, y);
-    else memcpy(dst, gint_vram + DWIDTH * y, DWIDTH * 2);
+    theme_shown(dst, gint_vram + DWIDTH * y, 0, DWIDTH, y);
 }
 
 extern bool m2_blinking;
@@ -2868,6 +2903,7 @@ static void rect_out(int x0, int y0, int x1, int y1)
     slide_sent(x0, y0, x1, y1);
     if(!theme_cur) {
         if(!off_panel_take()) return;
+        bool const in = y0 < FR_Y + TOP_ROWS && bar_in();       /* V220TOPBAR */
         __real_cg_update_rect(x0, y0, x1, y1);
         off_panel_give();
         if(anim_on() || step_block) {
@@ -2880,6 +2916,7 @@ static void rect_out(int x0, int y0, int x1, int y1)
                 anim_keep_box(x0, y, x1, y, gint_vram + DWIDTH * y + x0, 0);
             }
         }
+        if(in) bar_out();
         return;
     }
     if(x0 < 0) x0 = 0;
