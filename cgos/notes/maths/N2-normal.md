@@ -26,7 +26,7 @@ text 236 70 "red: inflections" red
 ```
 - Symmetrical about μ, **mean = median = mode**, total area 1.
 - **Points of inflection** at $μ-σ$ and $μ+σ$.
-- P(X = one exact value) = 0, so < and ≤ are the same.
+- The chance of one exact value is 0, so < and ≤ are the same.
 
 ## Find a probability
 find: normal cd, lower upper, calculator, P(X<55), between

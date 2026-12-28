@@ -136,10 +136,16 @@ cols = [x for x in range(4, 200) if any(im.getpixel((x, y)) < 128 for y in range
 gap = max(range(1, len(cols)), key=lambda i: cols[i] - cols[i - 1])
 check('3. on the words\' base line, a word\'s space before it', feet(4, cols[gap - 1] + 1) == feet(cols[gap], cols[-1] + 1) and 4 <= cols[gap] - cols[gap - 1] <= 9, (cols[gap - 1], cols[gap]))
 #    typed-out maths: a WARNING with the line's number
-for l in ('∫ 2u/(1 + u) du', 'so √x is', 'v = ½e²ˣ', '½mv²', 'F/m is a', 'dy/dx = 0', '(x + 1)/(x − 2)', '= 2x = 4y = 1', 'eˣ', 'x⁻¹', '| a | T/(4l²) |', '3. 2x = 4, so x = y = 2'):
+for l in ('∫ 2u/(1 + u) du', 'so √x is', 'v = ½e²ˣ', '½mv²', 'F/m is a', 'dy/dx = 0', '(x + 1)/(x − 2)', '= 2x = 4y = 1', 'eˣ', 'x⁻¹', '| a | T/(4l²) |', '3. 2x = 4, so x = y = 2', 'y = 3 − 5 = −2, not y = 3'):
     check('3. typed out: ' + l, notes.typed_maths(l), l)
-for l in ('x = 3 and y = −2', 'm = 1 or m = −2', '12 m/s and 5 km/h', 'and/or', '27/12/2026', 't / s', 'g/cm³', 'H₂SO₄, SO₄²⁻, Na⁺', '3.0 m s⁻¹', '10⁻³', 'x² + 3x − 4', '$a/b$ and $√x$', 'the m/z value', '2C + ½O₂', 'I/O', '[SHM](form:SHM)', 'find: dy/dx = √x'):
+for l in ('x = 3 and y = −2', 'm = 1 or m = −2', '12 m/s and 5 km/h', 'and/or', '27/12/2026', 't / s', 'g/cm³', 'H₂SO₄, SO₄²⁻, Na⁺', '3.0 m s⁻¹', '10⁻³', 'x² + 3x − 4', '$a/b$ and $√x$', 'the m/z value', '2C + ½O₂', 'I/O', '[SHM](form:SHM)', 'find: dy/dx = √x',
+          'x = a, no gradient, and y = b', 's(0) = 0, s(1) = 4, s(3) = 0', 'y = f(x) and y = g(x) cross once'):
     check('3. not typed out: ' + l, not notes.typed_maths(l), notes.typed_maths(l))
+#    a formula that can be read, but as another one: what follows a fraction goes under its line, |a/b| comes apart, 5*6 has no sign
+for l in ('$a/b "and" r$', '$1/(a+b)^2 "for" x$', '$2/3x$', '$1/2(x+1)$', '$$|a/b|<1$$', '$1/2*6*5$', '| $2/3x$ | b |'):
+    check('3. drawn as another: ' + l, notes.drawn_oddly(l), l)
+for l in ('$a/b*"and"*r$', '$2/3*x$', '$1/2*(x+1)$', '$1/(2x)$', '$dy/dx$', '$abs(a/b)<1$', '$|x|<4/3$', '$|2x-3|=x$', '$ln|x|/2$', '$1/2×6×5$', '$P(A|B)=(P(A∩B))/(P(B))$', 'a/2b and 5*6', '| $ln\\|x\\|$ | $1/x$ |'):
+    check('3. not drawn as another: ' + l, not notes.drawn_oddly(l), notes.drawn_oddly(l))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
 os.mkdir(p)
 open(p + '/t.md', 'w', encoding='utf-8').write(HEAD + 'All well.\nThen dy/dx is it.\n')

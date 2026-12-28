@@ -58,7 +58,7 @@ $$ln(a)×e^(x*ln(a))=a^x*ln(a)$$
 ## ln with a number in it
 find: differentiate ln(3x), ln x^2
 
-ln 3x = ln 3 + ln x, so its derivative is $1/x$, not $1/(3x)$.
+$ln(3x)=ln(3)+ln(x)$, so its derivative is $1/x$, not $1/(3x)$.
 $ln(x^2)=2ln(x)$, so its derivative is $2/x$.
 
 ## Go on

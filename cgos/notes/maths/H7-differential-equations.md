@@ -18,9 +18,8 @@ find: dy/dx = xy, exponential of both sides, A = e^c
 $$∫1/y*dy=∫x*dx$$
 2. Integrate:
 $$ln(y)=x^2/2+c$$
-3. Put the pair in: ln 2 = 0 + c, so c = ln 2
-4. Undo the ln:
-$$y=e^(x^2/2+ln(2))$$
+3. Put the pair in: $ln(2)=0+c$, so $c=ln(2)$
+4. Undo the ln: $y=e^(x^2/2+ln(2))$
 $$y=2e^(x^2/2)$$
 + Line 1 with **both** integral signs and dy, dx is a mark.
 ! $e^(x^2/2+c)$ is $A*e^(x^2/2)$, not $e^(x^2/2)+c$.
@@ -32,11 +31,9 @@ find: cooling, dT/dt = -k(T - 20), find k from a second condition, newton's law 
 > $dT/dt=-k(T-20)$ with T = 90 at t = 0
 1. Separate:
 $$∫1/(T-20)*dT=∫-k*dt$$
-2. Integrate:
-$$ln(T-20)=-kt+c$$
+2. Integrate: $ln(T-20)=-kt+c$
 3. t = 0: c = ln 70
-4. Undo the ln:
-$$T=20+70e^(-kt)$$
+4. Undo the ln: $T=20+70e^(-kt)$
 A second pair of values gives k.
 
 ## Two factors with y
@@ -51,10 +48,10 @@ $$1/(P(10-P))=1/10*(1/P+1/(10-P))$$
 ## Separate it?
 | Equation | Left | Right |
 |---|---|---|
-| $dy/dx=x/y$ | y dy | x dx |
+| $dy/dx=x/y$ | $y*dy$ | $x*dx$ |
 | $dy/dx=e^(x-y)$ | $e^y*dy$ | $e^x*dx$ |
-| $dy/dx=xy+x$ | $1/(y+1)*dy$ | x dx |
-| $dy/dx=y^2$ | $1/y^2*dy$ | dx |
+| $dy/dx=xy+x$ | $1/(y+1)*dy$ | $x*dx$ |
+| $dy/dx=y^2$ | $1/y^2*dy$ | $dx$ |
 ! y and x must be **multiplied**. Factorise first when there is a sum.
 @ edexcel
 ## Family of solution curves

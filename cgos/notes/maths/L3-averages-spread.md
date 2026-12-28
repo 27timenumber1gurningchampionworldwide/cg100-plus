@@ -38,7 +38,7 @@ find: estimate of the mean from a grouped frequency table, midpoints, modal clas
 |---|---|---|---|
 | f | 6 | 10 | 4 |
 | midpoint | 5 | 15 | 30 |
-Each midpoint times its f, add, divide by the total of f:
+Mean ≈ each midpoint times its f, added, ÷ the total of f:
 $$(6×5+10×15+4×30)/20=300/20=15$$
 + "Only an estimate, because the exact values are not known: every value is taken as its class's **midpoint**."
 

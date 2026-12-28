@@ -33,7 +33,7 @@ find: derivative of the outside times derivative of the inside, bracket to a pow
 | $sin^2(x)$ | $2sin(x)*cos(x)$ |
 | $√(4-x^2)$ | $-x/√(4-x^2)$ |
 **ln f(x)** always gives $f'(x)/f(x)$.
-! $sin^2(x)$ is (sin x)²: the outside is the square. $sin(x^2)$ has the sin outside: $2x*cos(x^2)$.
+! $sin^2(x)$ is $(sin(x))^2$: the outside is the square. $sin(x^2)$ has the sin outside: $2x*cos(x^2)$.
 
 ## Product and quotient
 find: worked examples, factorise the answer, stationary point of x e^x
@@ -46,7 +46,7 @@ $$dy/dx=x^2×3e^(3x)+2x×e^(3x)$$
 $$=x*e^(3x)*(3x+2)$$
 
 > $y=x/(x^2+1)$
-1. u = x and v = x² + 1
+1. $u=x$ and $v=x^2+1$
 2. Into the quotient rule:
 $$dy/dx=(1(x^2+1)-x×2x)/(x^2+1)^2$$
 3. Tidy the top:
@@ -63,8 +63,7 @@ find: rate of change of radius, area, volume with time, dV/dt, sphere, balloon, 
 $$V=4/3*πr^3$$
 $$dV/dr=4πr^2=100π$$
 3. The chain rule:
-$$dr/dt=dr/dV×dV/dt$$
-$$=1/(100π)×50$$
+$$dr/dt=dr/dV×dV/dt=1/(100π)×50$$
 4. = **0.159 cm/s**
 + Line 3 is the chain rule: write it with the letters first.
 ! "Decreasing at 3" means the rate is **−3**.
@@ -73,7 +72,7 @@ $$=1/(100π)×50$$
 find: dx/dy, derivative of inverse function, derivative of arcsin x, x given in terms of y
 
 $$dy/dx=1/(dx/dy)$$ learn
-> x = sin y
+> $x=sin(y)$
 $$dx/dy=cos(y)$$
 $$dy/dx=1/cos(y)=1/√(1-x^2)$$
 That is the derivative of arcsin x.

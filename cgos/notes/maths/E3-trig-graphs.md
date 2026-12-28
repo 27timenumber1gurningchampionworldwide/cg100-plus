@@ -74,10 +74,10 @@ $$sin(210°)=-sin(30°)=-1/2$$
 ## Symmetry
 find: sin(180-x), cos(360-x), sin(-x), related angles, odd even
 
-- **sin(180° − x) = sin x**, sin(−x) = −sin x
-- **cos(360° − x) = cos x**, cos(−x) = cos x
-- **tan(180° + x) = tan x**, tan(−x) = −tan x
-- cos x = sin(90° − x)
+- $sin(180°-x)=sin(x)$ and $sin(-x)=-sin(x)$
+- $cos(360°-x)=cos(x)$ and $cos(-x)=cos(x)$
+- $tan(180°+x)=tan(x)$ and $tan(-x)=-tan(x)$
+- $cos(x)=sin(90°-x)$
 
 ## Change the graph
 find: y = sin 2x, period of sin kx, amplitude, translate trig graph, y = 3 sin x + 1
@@ -96,7 +96,7 @@ tick x 360 "360°"
 view
 text 200 14 "y = a sin(bx)" blue bold
 ```
-y = a sin(bx + c) + d has **amplitude** a, **period** $360°/b$, and lies between d − a and d + a.
+$y=a*sin(bx+c)+d$ has **amplitude** a, **period** $360°/b$, and lies between d − a and d + a.
 tan(bx) has the period $180°/b$.
 
 ## Go on

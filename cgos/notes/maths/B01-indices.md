@@ -51,7 +51,7 @@ $$=1/2*x^(3/2)+3x^(-1/2)$$
 find: solve 8^x = 4, equation with powers, express as a power of 2, 2^x = 32, 9^x in terms of 3^x
 
 > Example: solve $8^x=4^(x+1)$.
-1. 8 = 2³ and 4 = 2², so:
+1. $8=2^3$ and $4=2^2$, so:
 $$2^(3x)=2^(2x+2)$$
 2. Same base, so the powers are equal:
 $$3x=2x+2$$

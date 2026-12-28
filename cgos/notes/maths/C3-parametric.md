@@ -26,7 +26,7 @@ $$x^2-y^2=4$$
 ## With trig
 find: x = 3cos t y = 2 sin t, circle in parametric form, double angle parametric, use an identity to
 
-> x = 2 + 5cos θ, y = −1 + 5sin θ
+> $x=2+5cos(θ)$ and $y=-1+5sin(θ)$
 1. cos and sin alone:
 $$cos(θ)=(x-2)/5$$
 $$sin(θ)=(y+1)/5$$
@@ -40,7 +40,7 @@ That is a circle.
 | a cos θ, b sin θ | ellipse |
 The ellipse: $(x/a)^2+(y/b)^2=1$
 
-> x = sin θ, y = cos 2θ
+> $x=sin(θ)$ and $y=cos(2θ)$
 $$cos(2θ)=1-2sin^2(θ)$$
 $$y=1-2x^2$$
 and only for −1 ≤ x ≤ 1.

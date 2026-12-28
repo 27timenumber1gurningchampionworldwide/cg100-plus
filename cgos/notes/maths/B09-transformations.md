@@ -29,7 +29,7 @@ axes "x" "y"
 plot sin(x) -6 6 grey dash
 plot A*sin(B*x+C)+D -6 6 blue thick
 ```
-Dashed: y = sin x. Blue: y = a sin(bx + c) + d. OK goes to the next number, LEFT and RIGHT change it.
+Dashed: $y=sin(x)$. Blue: $y=a*sin(bx+c)+d$. OK goes to the next number, LEFT and RIGHT change it.
 
 ## Say it for the marks
 find: describe the transformation that maps, words examiners accept

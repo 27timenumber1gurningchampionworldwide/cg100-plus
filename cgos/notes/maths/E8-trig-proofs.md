@@ -15,16 +15,14 @@ find: prove that, show that sin 2x / (1 + cos 2x) = tan x, cosec x - sin x, henc
 ## Two examples
 find: worked example, common denominator
 
-> cosec θ − sin θ ≡ cos θ cot θ
-1. cosec in sin:
-$$=1/sin(θ)-sin(θ)$$
+> $cosec(θ)-sin(θ)≡cos(θ)*cot(θ)$
+1. cosec in sin: $=1/sin(θ)-sin(θ)$
 2. One bottom:
 $$=(1-sin^2(θ))/sin(θ)$$
 3. The identity:
 $$=cos^2(θ)/sin(θ)$$
 4. Split it:
-$$=cos(θ)×cos(θ)/sin(θ)$$
-$$=cos(θ)*cot(θ)$$
+$$=cos(θ)×cos(θ)/sin(θ)=cos(θ)*cot(θ)$$
 
 > $(1-cos(2θ))/sin(2θ)≡tan(θ)$
 1. Double angles:
@@ -47,9 +45,7 @@ find: hints, which step next, difference of two squares, multiply top and bottom
 ## "Hence solve"
 find: hence solve the equation, use the identity you have proved
 
-Swap the long side for the short one, then solve. From above:
-$$(1-cos(2θ))/sin(2θ)=3$$
-is only tan θ = 3.
+Swap the long side for the short one, then solve. From above, $(1-cos(2θ))/sin(2θ)=3$ is only tan θ = 3.
 ! Leave out any answer where a bottom in the **first** equation is 0.
 
 ## Go on

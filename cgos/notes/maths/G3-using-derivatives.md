@@ -63,7 +63,7 @@ That is at least 2, so it is always > 0.
 ## Concave, convex, inflection
 find: find the point of inflection, where is the curve convex
 
-1. Solve f''(x) = 0: 6x − 12 = 0, x = 2, the point (2, 3)
+1. Solve $f''(x)=0$: $6x-12=0$, so x = 2, the point (2, 3)
 2. x < 2: f'' < 0, **concave**. x > 2: f'' > 0, **convex**
 3. f'' changes sign, so it **is** a point of inflection.
 

@@ -40,16 +40,13 @@ x = ±2, the points are **(2, −4) and (−2, 4)**.
 ## Parametric: worked example
 find: x = t^2, y = 2t, tangent at t = 2, cartesian equation of the tangent
 
-> x = t², y = 2t. The tangent at t = 2.
-1. Differentiate both:
-$$dx/dt=2t$$
-$$dy/dt=2$$
+> $x=t^2$ and $y=2t$. The tangent at t = 2.
+1. Differentiate both: $dx/dt=2t$ and $dy/dt=2$
 2. Divide:
 $$dy/dx=2/(2t)=1/t$$
 At t = 2 that is $1/2$.
 3. The point: (4, 4)
-4. The line:
-$$y-4=1/2*(x-4)$$
+4. The line: $y-4=1/2*(x-4)$
 $$y=1/2*x+2$$
 **Meets the curve again?** Put x and y in t into the line and solve for t.
 **Stationary:** $dy/dt=0$ (and $dx/dt≠0$). **Vertical:** $dx/dt=0$.

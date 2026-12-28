@@ -5,7 +5,7 @@ find: use the iterative formula to find x2 x3 x4, draw a cobweb diagram, explain
 
 # Iteration, Newton-Raphson
 
-$x_(n+1)=g(x_n)$: put x₁ in, put the answer in again, and so on. If it settles at a number α, then α = g(α), a root of x = g(x).
+$x_(n+1)=g(x_n)$: put x₁ in, put the answer in again, and so on. If it settles at a number α, then $α=g(α)$, a root of $x=g(x)$.
 $$x_(n+1)=x_n-(f(x_n))/(f'(x_n))$$ given
 That is **Newton-Raphson**, for f(x) = 0.
 **On the calculator:** x₁, EXE, then the formula with Ans for x, and EXE again and again.

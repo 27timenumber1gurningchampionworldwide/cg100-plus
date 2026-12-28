@@ -62,7 +62,7 @@ Every integer is even or odd, so every case is done.
 ## Counter example
 find: disprove, show that the statement is false, not true for all values
 
-> Show that "n² + n + 41 is prime for every positive integer n" is false.
+> Show that "$n^2+n+41$ is prime for every positive integer n" is false.
 Put in n = 40:
 $$40^2+40+41=1681=41×41$$
 It is not prime, so the statement is false.

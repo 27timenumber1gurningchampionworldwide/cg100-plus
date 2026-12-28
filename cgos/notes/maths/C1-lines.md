@@ -26,7 +26,7 @@ $$2y-10=-3x-3$$
 $$3x+2y-7=0$$
 Check with B: 9 − 2 − 7 = 0.
 **The gradient of ax + by + c = 0** is $-a/b$: make y the subject to see it.
-Vertical line: x = a (no gradient). Horizontal line: y = b (gradient 0).
+Vertical line: x = a, no gradient. Horizontal line: y = b, gradient 0.
 ! "a, b and c are integers": multiply the fractions out.
 
 ## Perpendicular bisector

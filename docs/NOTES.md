@@ -119,6 +119,12 @@ Good:
 The check has a WARNING, with the line's number, for maths that is typed out: a / between letters or brackets, ∫ or √ outside $ signs, ½e²ˣ, more than one = in a line. It
 leaves units (m/s), and/or and dates alone. It is sometimes wrong: then leave the line as it is.
 
+Three formulas can be read but are drawn as something else, and the check has a WARNING for them too:
+
+- What stands straight after a fraction goes under its line: 2/3x is 2/(3x), and so are words, a/b "and" r. Write 2/3*x and a/b*"and"*r.
+- |a/b| comes apart at the line. Write abs(a/b).
+- 5*6 is drawn with nothing between the numbers. Write 5×6.
+
 In a line of words maths is small, on a line of its own ($$) large. Steps that are too wide are all drawn small, and one that still is goes on in the next row, before an = or a +.
 A formula in a line of words can't go on: the check reports it. A page turn never cuts a formula, a line or a table's row: what doesn't fit is on the next page.
 

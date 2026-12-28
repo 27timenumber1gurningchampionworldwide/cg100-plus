@@ -11,7 +11,7 @@ $y=A*e^(kt)$: A is the amount at the start (t = 0). k > 0 grows, k < 0 decays.
 | initial value | put t = 0 |
 | k | put in a known pair, then take ln |
 | when | put in y, then take ln |
-| rate of change | $dy/dt=Ak*e^(kt)$ |
+| rate of change: differentiate | $dy/dt=Ak*e^(kt)$ |
 | in the long run | let t go to ∞ |
 For t going to ∞, $e^(-kt)$ goes to 0.
 

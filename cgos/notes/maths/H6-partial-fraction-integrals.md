@@ -22,8 +22,7 @@ $$=∫_2^4 (2/(x-1)+3/(x+2))*dx$$
 $$=[2ln|x-1|+3ln|x+2|]_2^4$$
 3. Put the ends in:
 $$=(2ln(3)+3ln(6))-(2ln(1)+3ln(4))$$
-4. Join the logs:
-$$=ln(9)+ln(216)-ln(64)$$
+4. Join the logs: $=ln(9)+ln(216)-ln(64)$
 $$=ln(243/8)$$
 ! ln 1 = 0: write it, don't lose it.
 ! $1/(1-x)$ integrates to $-ln|1-x|$. a is −1.

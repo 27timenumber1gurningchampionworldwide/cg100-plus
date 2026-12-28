@@ -46,7 +46,7 @@ find: first principles sin x, cos x, small angle, compound angle
 > $f(x)=sin(x)$
 1. Into the formula:
 $$(sin(x+h)-sin(x))/h$$
-2. Expand sin(x + h):
+2. Expand $sin(x+h)$:
 $$=(sin(x)*cos(h)+cos(x)*sin(h)-sin(x))/h$$
 3. Sort by sin x and cos x:
 $$=sin(x)×(cos(h)-1)/h+cos(x)×sin(h)/h$$

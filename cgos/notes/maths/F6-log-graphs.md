@@ -36,7 +36,7 @@ find: show that log y = , explain why linear, compare with y = mx + c
 $$log(y)=log(a)+log(x^n)$$
 2. The power comes down:
 $$log(y)=n*log(x)+log(a)$$
-3. This is Y = mX + c with Y = log y, X = log x, m = n, c = log a.
+3. This is $Y=m*X+c$ with $Y=log(y)$, $X=log(x)$, m = n and $c=log(a)$.
 
 ## Find the numbers
 find: line passes through, find a and n, find k and b, undo the log
@@ -66,7 +66,7 @@ $$=ln(A)-kt$$
 **The line through (0, 3) and (15, 0):**
 $$A=e^3=20.1$$
 $$k=3/15=0.2$$
-At t = 0: T = 25 − 20.1 = 4.9.
+At t = 0: $T=25-20.1=4.9$.
 
 ## What the numbers mean
 find: interpret the value of b, interpret k in context

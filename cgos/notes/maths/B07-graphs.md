@@ -102,7 +102,7 @@ find: directly proportional, inversely proportional, constant of proportionality
 | In words | Equation | Graph |
 |---|---|---|
 | y ∝ x | y = kx | line through (0, 0) |
-| y ∝ x² | $y=kx^2$ | parabola |
+| $y∝x^2$ | $y=kx^2$ | parabola |
 | $y ∝ 1/x$ | $y=k/x$ | reciprocal curve |
 Put in one pair of values to find **k** first.
 

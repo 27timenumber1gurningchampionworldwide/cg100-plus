@@ -18,8 +18,7 @@ $$∫u*dv/dx*dx=u*v-∫v*du/dx*dx$$ given
 find: worked example, u = root x, replace dx, change limits
 
 > $∫_0^4 1/(1+√x)*dx$ with $u=√x$
-1. x = u², so $dx/du=2u$:
-$$dx=2u*du$$
+1. x = u², so $dx/du=2u$ and $dx=2u*du$
 2. **Limits:** x = 0 is u = 0, x = 4 is u = 2
 3. Put it all in:
 $$=∫_0^2 (2u)/(1+u)*du$$
@@ -27,8 +26,7 @@ $$=∫_0^2 (2u)/(1+u)*du$$
 $$=∫_0^2 (2-2/(1+u))*du$$
 5. Integrate:
 $$=[2u-2ln|1+u|]_0^2$$
-6. Put the ends in:
-$$=4-2ln(3)$$
+6. Put the ends in: $4-2ln(3)$
 + Change **all three**: the x's, the dx and the limits.
 ! Without limits, go back to x at the end.
 No u given? Take what is under the root, in the bracket or in the power.

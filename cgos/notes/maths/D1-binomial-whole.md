@@ -10,7 +10,7 @@ Each term is a number, the first to a power, the second to a power:
 $$col(n,r)*a^(n-r)*b^r$$
 The two powers always add to n.
 $$nCr=n!/(r!*(n-r)!)$$ given
-n! = n × (n − 1) × ... × 1, and 0! = 1. $col(n,r)$, ⁿCᵣ and nCr all mean the same.
+$n!=n×(n-1)×...×1$, and 0! = 1. $col(n,r)$, ⁿCᵣ and nCr all mean the same.
 
 ## Expand a bracket
 find: find in ascending powers of x up to and including the term in x^2, first four terms
@@ -60,7 +60,7 @@ $$col(n,2)=(n(n-1))/2$$
 find: use your expansion to estimate 1.02^10, approximate value
 
 To get $2.03^5$ from $(2+3x)^5$: 3x = 0.03, so x = 0.01. Put that x into your terms.
-The link to probability: P(X = r) for B(n, p) is one term of $(q+p)^n$, with q = 1 − p.
+The link to probability: P(X = r) for B(n, p) is one term of $(q+p)^n$, with $q=1-p$.
 
 ## Go on
 [Binomial Expansion](solve:Binomial Expansion)

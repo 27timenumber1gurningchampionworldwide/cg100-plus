@@ -59,7 +59,7 @@ $$=2(x-3)^2-11$$
 find: find the possible values of k, set of values of k, for which the equation has real roots, does not intersect
 
 > $x^2+kx+(k+3)=0$ has two distinct real roots. Find the range of k.
-1. a = 1, b = k, c = k + 3
+1. a = 1, b = k, $c=k+3$
 2. Two distinct roots: $b^2-4ac>0$
 $$k^2-4(k+3)>0$$
 3. Multiply out and factorise:

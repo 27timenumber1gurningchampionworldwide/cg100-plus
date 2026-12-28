@@ -55,7 +55,7 @@ text 150 80 "as the graph. Use either."
 ## A changed angle: 2x, x + 30
 find: sin 2x = , cos(3x - 20), multiple angles, change the interval, multiply the range
 
-> sin(2x − 30°) = 0.5 for 0° ≤ x ≤ 360°
+> $sin(2x-30°)=0.5$ for 0° ≤ x ≤ 360°
 1. **Change the range first:** 2x − 30° goes from −30° to 690°
 2. 2x − 30° = 30°, 150°, 390°, 510°
 3. Add 30°: 60°, 180°, 420°, 540°
@@ -80,14 +80,14 @@ find: which identity to use, different angles, sin and cos in one equation, neve
 
 | You see | Use |
 |---|---|
-| a sin x = b cos x | $tan(x)=b/a$ |
+| $a*sin(x)=b*cos(x)$ | $tan(x)=b/a$ |
 | $sin^2(x) "and" cos(x)$ | $sin^2(x)=1-cos^2(x)$ |
 | $sec^2(x) "and" tan(x)$ | $sec^2(x)=1+tan^2(x)$ |
 | sin 2x and cos x | $sin(2x)=2sin(x)*cos(x)$ |
 | cos 2x and sin x | $cos(2x)=1-2sin^2(x)$ |
 | cos 2x and cos x | $cos(2x)=2cos^2(x)-1$ |
-| a sin x + b cos x = c | R sin(x + α) = c |
-! **Never divide by something that can be 0.** For sin 2x = cos x:
+| a sin x + b cos x = c | $R*sin(x+α)=c$ |
+! **Never divide by something that can be 0.** For $sin(2x)=cos(x)$:
 $$2sin(x)*cos(x)-cos(x)=0$$
 $$cos(x)*(2sin(x)-1)=0$$
 Dividing by cos x loses 90° and 270°.
@@ -96,8 +96,8 @@ Dividing by cos x loses 90° and 270°.
 ## With R sin(x + α)
 find: solve 3 sin x + 4 cos x = 2
 
-> 3 sin x + 4 cos x = 2, 0° ≤ x ≤ 360°
-1. As R sin(x + α), then divide by 5:
+> $3sin(x)+4cos(x)=2$, 0° ≤ x ≤ 360°
+1. As $R*sin(x+α)$, then divide by 5:
 $$5sin(x+53.13°)=2$$
 $$sin(x+53.13°)=0.4$$
 2. x + 53.13° goes from 53.13° to 413.13°

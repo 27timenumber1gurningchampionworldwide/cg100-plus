@@ -25,8 +25,7 @@ $$=2(1+1/2*(-(3x)/4)+(1/2*(-1/2))/2*(-(3x)/4)^2)$$
 $$=2(1-(3x)/8-(9x^2)/128)$$
 4. Times 2:
 $$=2-(3x)/4-(9x^2)/64$$
-5. Valid for $abs((3x)/4)<1$:
-$$|x|<4/3$$
+5. Valid for $abs((3x)/4)<1$, so $|x|<4/3$
 + Write step 2 with the brackets. That is where the method mark is.
 ! 4 comes out as $4^(1/2)=2$, not as 4.
 
@@ -48,8 +47,7 @@ Split the fraction, expand each part, add the terms.
 find: use a suitable value of x to find an approximation, explain why it is not valid when x =, percentage error
 
 > From above: $√3.97$ is $(4-3x)^(1/2)$ with x = 0.01.
-$$2-0.0075-0.0000140625$$
-$$=1.9924859$$
+$$2-0.0075-0.0000140625=1.9924859$$
 - Choose the x that makes the bracket the number you want, and check that it is in the valid range.
 + "Why can't x = 2 be used?" Because |2| is not less than $4/3$, so the expansion is **not valid** (it doesn't converge).
 - Closer: use more terms, or a smaller x.

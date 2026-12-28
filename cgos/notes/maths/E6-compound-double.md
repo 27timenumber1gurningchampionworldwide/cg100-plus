@@ -31,30 +31,30 @@ $$cos^2(A)=1/2*(1+cos(2A))$$
 $$sin(4x)=2sin(2x)*cos(2x)$$
 $$cos(x)=2cos^2(x/2)-1$$
 
-> sin 3x, as sin(2x + x)
+> $sin(3x)$, as $sin(2x+x)$
 $$=2sin(x)*cos^2(x)+(1-2sin^2(x))*sin(x)$$
 $$=3sin(x)-4sin^3(x)$$
 
 ## R sin(x + α)
 find: harmonic form, a sin x + b cos x, find R and alpha, wave form, combine
 
-> Write 3 sin x + 4 cos x as R sin(x + α), R > 0, 0° < α < 90°.
+> Write $3sin(x)+4cos(x)$ as $R*sin(x+α)$, R > 0, 0° < α < 90°.
 1. Expand:
 $$R*sin(x+α)=R*cos(α)*sin(x)+R*sin(α)*cos(x)$$
-2. Match with the question: R cos α = 3 and R sin α = 4
+2. Match with the question: $R*cos(α)=3$ and $R*sin(α)=4$
 3. Pythagoras:
 $$R=sqrt(3^2+4^2)=5$$
 4. Divide:
 $$tan(α)=4/3$$
 so **α = 53.1°**.
-5. **5 sin(x + 53.1°)**
+5. $5sin(x+53.1°)$
 + Write line 2. It shows where tan α comes from.
-! Match it yourself each time: in R cos(x − α) for the same sum, $tan(α)=3/4$.
+! Match it yourself each time: in $R*cos(x-α)$ for the same sum, $tan(α)=3/4$.
 
 ## Largest and smallest value
 find: maximum of 3 sin x + 4 cos x, minimum value of a fraction, value of x at which the maximum occurs
 
-R sin(x + α) lies between **−R and R**.
+$R*sin(x+α)$ lies between **−R and R**.
 - Maximum 5 when x + 53.1° = 90°, so x = 36.9°.
 - $1/(10+3sin(x)+4cos(x))$: the bottom is from 5 to 15, so the largest value is $1/5$.
 - Of $(3sin(x)+4cos(x))^2$: largest 25, smallest **0**.

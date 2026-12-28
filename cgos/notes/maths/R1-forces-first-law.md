@@ -49,7 +49,7 @@ text 210 106 "θ"
 ## Use it
 find: constant speed, driving force equals resistance
 
-**"Moves at a constant speed":** the forces balance. Driving force = resistance. Up = down, forwards = backwards.
+**"Moves at a constant speed":** the forces balance. Driving force = resistance, up = down.
 
 ## Go on
 [F = ma](note:R2)

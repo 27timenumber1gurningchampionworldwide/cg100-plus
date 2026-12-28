@@ -20,7 +20,7 @@ find: rearrange, swap sin squared for cos squared
 | $cos^2(θ)$ | $1-sin^2(θ)$ |
 | $tan^2(θ)$ | $sec^2(θ)-1$ |
 | $cot^2(θ)$ | $cosec^2(θ)-1$ |
-! $sin^2(θ)+cos^2(θ)=1$ doesn't mean sin θ + cos θ = 1.
+! $sin^2(θ)+cos^2(θ)=1$ doesn't mean $sin(θ)+cos(θ)=1$.
 $sin^2(θ)$ is (sin θ)². On the calculator type (sin θ)² with its bracket.
 
 ## One ratio from another

@@ -42,17 +42,15 @@ $$≈(4+3x-2(1-2x^2))/(1+x)$$
 $$=(2+3x+4x^2)/(1+x)$$
 2. Factorise if you can. Else $(1+x)^(-1)≈1-x$:
 $$≈(2+3x+4x^2)(1-x)$$
-3. Multiply out and **leave out x²**:
-$$≈2+x$$
+3. Multiply out and **leave out x²**: $2+x$
 ! Put the **whole angle** in: $(4θ)^2=16θ^2$, not $4θ^2$.
 ! In degrees all of this is wrong. 5° is 0.0873.
 
 ## Where it is used
 - **First principles** for sin x and cos x: $sin(h)/h→1$ and $(1-cos(h))/h→0$ as h → 0.
-- An equation for a small angle:
-$$3cos(θ)-2sin(θ)=2.9$$
+- An equation for a small angle: $3cos(θ)-2sin(θ)=2.9$
 $$3-(3θ^2)/2-2θ=2.9$$
-a quadratic. θ = 0.048.
+A quadratic: θ = 0.048.
 
 ## Go on
 [First principles](note:G1)
