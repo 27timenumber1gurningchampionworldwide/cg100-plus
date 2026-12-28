@@ -33,10 +33,10 @@ The unit tells you the formula: **g/cm³** is grams ÷ cm³.
 find: average speed whole journey, two parts, time in hours and minutes
 
 **total** distance ÷ **total** time
-> 60 km at 40 km/h, then 90 km at 60 km/h
-1. Times: 60 ÷ 40 = 1.5 h, 90 ÷ 60 = 1.5 h
-2. 150 ÷ 3 = **50 km/h**
-! The mean of the two speeds. It is only right for equal times.
+> 60 km at 40 km/h, then 60 km at 60 km/h
+1. Times: 60 ÷ 40 = 1.5 h, 60 ÷ 60 = 1 h
+2. 120 ÷ 2.5 = **48 km/h**
+! 50 km/h, the mean of the two speeds. That is only right for equal times.
 ! 1 h 20 min = 1.2 h. It is 1$1/3$ h.
 
 ## Mixtures

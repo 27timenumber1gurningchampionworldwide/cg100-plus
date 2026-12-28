@@ -14,6 +14,7 @@ find: work out the percentage increase, increase 80 by 15%, percentage profit, w
 | up 120% | 2.2 |
 > £80 up by 15%: 80 × 1.15 = **£92**
 ! 1.4 for 4%. That is 40%.
+! "Twice as many is 200% more." It is **100%** more: × 2 = 100% + 100%.
 
 ## Percentage change
 find: percentage increase formula, percentage profit

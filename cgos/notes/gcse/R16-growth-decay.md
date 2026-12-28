@@ -16,7 +16,7 @@ find: simple or compound interest graph
 
 ```fig 118
 slider R 10 1 20 1 "Rate per year / %"
-view 40 8 300 108 0 12 80 520
+view 40 8 300 108 0 12 80 640
 axes "years" "£"
 tick x 5 "5"
 tick x 10 "10"
@@ -24,7 +24,7 @@ tick y 100 "100"
 tick y 300 "300"
 tick y 500 "500"
 plot 100*(1+R*x/100) 0 10 grey dash thick
-plot 100*(1+R/100)^x 0 9 blue thick
+plot 100*(1+R/100)^x 0 10 blue thick
 ```
 Compound: blue. Simple: dashed. Both start with £100.
 
