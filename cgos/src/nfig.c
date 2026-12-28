@@ -8,6 +8,7 @@
 #include "theme.h"
 #include "lines.h"
 #include "math2d.h"
+#include "tex.h"
 #include "parts.h"
 #include <math.h>
 #include <stdio.h>
@@ -439,6 +440,7 @@ static bool draw_line(nfig_t *f, char const *p)
         expr_t *e = ntok > 3 ? cudb_math(tok[3], (int)strlen(tok[3])) : NULL;
         if(!e) return false;
         int mw, up, down;
+        M2_TEX(m2_tex_size >= 0 ? TEX_FIGURE : -1);             /* (one size for all: the drawing's places are fixed) */
         m2_measure(e, &mw, &up, &down);
         int const x = (int)nx(1) - (st.side == 'c' ? mw / 2 : st.side == 'r' ? mw : 0);
         if(x < ox - 2 || x + mw > ox + fw + 2) wrong("maths outside the drawing", tok[3]);
@@ -596,6 +598,8 @@ static char const *cell(char const *p, char const *e, int *n)       /* the cell 
 }
 /* its headings, and its first column if it has more than two */
 static bool bold_cell(nfig_t const *f, int r, int c) { return !r || (!c && f->ncol > 2); }
+/* (V210TEX: the formulas in its cells go with the words) */
+static void at_most(int s) { rt_at_most(s); if(m2_tex_size >= 0) m2_tex_size = rt_maths(); }
 /* how wide each column would be with nothing wrapped, and with a line for each word (hard: a formula, which stays whole); the sum of these */
 static int table_wants(nfig_t *f, int most[NCOL], int least[NCOL], int hard[NCOL])
 {
@@ -626,7 +630,7 @@ static void table_size(nfig_t *f)
     int most[NCOL], least[NCOL], hard[NCOL], all = 0, stiff = 0, low;
     /* longer words than the page has room for: smaller letters, and if those don't do, words that go on in the next line. No column is ever cut */
     f->size = (uint8_t)rt_size();
-    while((low = table_wants(f, most, least, hard)) > f->w && f->size > RT_SMALL && rt_smooth()) rt_at_most(--f->size);
+    while((low = table_wants(f, most, least, hard)) > f->w && f->size > RT_SMALL && rt_smooth()) at_most(--f->size);
     for(int c = 0; c < f->ncol; c++) { all += most[c]; stiff += hard[c]; }
 #ifdef M2_HOST
     f->over = (int16_t)(low > f->w ? low - f->w : 0);
@@ -659,7 +663,7 @@ static void table_size(nfig_t *f)
         f->h += f->rowh[r];
     }
     f->h += 6;
-    rt_at_most(RT_LARGE);
+    at_most(RT_LARGE);
 }
 
 nfig_t *nfig_open(int kind, char const *arg, int narg, char const *s, int n, int w)
@@ -764,7 +768,7 @@ static void draw_table(nfig_t *f, int x, int y)
 {
     uint16_t const line = ink(7), headc = tint(1, 6);
     int tw = -1;                            /* (its right edge is a line of the last column's) */
-    rt_at_most(f->size);
+    at_most(f->size);
     for(int c = 0; c < f->ncol; c++) tw += f->colw[c];
     for(int r = 0; r < f->n; r++) {
         int const h = f->rowh[r];
@@ -798,7 +802,7 @@ static void draw_table(nfig_t *f, int x, int y)
         y += h;
     }
     drect(x, y, x + tw, y, line);
-    rt_at_most(RT_LARGE);
+    at_most(RT_LARGE);
 }
 static void draw_code(nfig_t *f, int x, int y)
 {

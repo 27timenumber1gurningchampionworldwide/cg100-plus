@@ -90,7 +90,8 @@ An empty line is a small gap. Every line of the file is a line on the page, whic
 
 ### Maths is drawn
 
-Maths looks as it does on paper. Typed out in a line of words it is very hard to follow, so:
+Maths looks as it does in a printed book: letters slanted, numbers and names (sin, ln, lim) upright, + and = with room round them. All of that comes by itself; what is typed is in
+the table below. Names of more than one letter are upright too: v_(max), pH, E_(total). Typed out in a line of words it is very hard to follow, so:
 
 - **Drawn**, between $ signs: every fraction, root, integral, sum, matrix and column vector, every derivative dy/dx, every power that isn't one plain digit, and
   every step that is worked out.
@@ -137,12 +138,12 @@ A formula in a line of words can't go on: the check reports it. A page turn neve
 | abs(a/b) | Bars as high as what is between them |
 | col(1,2,3), col([[1,2],[3,4]]) | A column vector, or a matrix, in round brackets |
 | cases([[x^2,x<0],[2x,x>=0]]) | One brace, a row for each case: the value, then when |
-| "if" | Words inside a formula |
+| "if", "m s⁻¹" | Words and units inside a formula: upright, with a space round them |
 | ≠ ≈ ≤ ≥ ≡ ⇒ ⇔ → ± | As they are, or <> <= >= |
 | [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers. A fraction before it: 1/16*[[1,2],[3,4]], with the * |
 | det([[a,b],[c,d]]) | The same between bars. det(A-λI), of anything else: the word det |
 | bar(x), bar(A·B) | A line over it: a mean, NOT |
-| vec(a) | A line under it: a vector, as written by hand |
+| vec(a) | Bold and upright: a vector, as print has it (with Smooth Text off: a line under it, as written by hand) |
 | dot(x), ddot(x) | One dot, two dots over it |
 | abs(x), P(A\|B), f'(x), (a, b) | As they are written |
 | theta, pi, ω, λ, ·, ⊕, ∩, ≤, → | Greek by name or as it is, and signs |
@@ -313,7 +314,7 @@ subject is read once, in a moment without keys after the search is opened; a blo
 ## Keys
 
 UP and DOWN go through the page and choose a drawing or a link on the way; LEFT and RIGHT work the chosen drawing, else they turn the page. OK opens a link, starts and
-stops movement, goes to the next slider, and with the answers covered brings back the next one. TOOLS has Contents, Cover the Answers, Find and Text Size. BACK leaves.
+stops movement, goes to the next slider, and with the answers covered brings back the next one. TOOLS has Contents, Cover the Answers, Find, Text Size and Bold Maths. BACK leaves.
 
 ## What it was chosen over
 

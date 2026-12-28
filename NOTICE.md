@@ -17,6 +17,10 @@ Exceptions:
 - `cgos/src/readfont_small.h`, `readfont_normal.h` and `readfont_large.h` (Smooth Text, `CGFONT.CGP`) are made from Inter by `tools/mkreadfont.py`:
   three sizes, two weights, moved to whole pixels, with signs of our own added. Copyright 2020 The Inter Project Authors
   (https://github.com/rsms/inter), SIL Open Font License 1.1 (`docs/licences/Inter-OFL.txt`); the changed letters are under the same licence.
+- `cgos/src/texfont.h` and `texfont_15.h` to `texfont_28.h` (the maths of what is read, `CGFONT.CGP`) are made from the AMS's Computer Modern fonts (CMR, CMMI, CMBX,
+  CMSY, CMEX, MSAM, MSBM) by `tools/mktexfont.py`: five sizes, moved to whole pixels, some signs drawn anew. Copyright (c) 1997, 2009 American Mathematical
+  Society (http://www.ams.org), SIL Open Font License 1.1 (`docs/licences/AMSFonts-OFL.txt`); the changed letters are under the same licence and don't bear the fonts'
+  reserved names.
 - `cgos/assets/` holds reproductions of CASIO's OS artwork (HOME icons, tabs, status bar pieces), and many files under
   `cgos/tests/` and `docs/shots/` are screenshots of CASIO's OS taken for pixel comparison. They are © CASIO COMPUTER CO., LTD. and are
   **not** covered by the licences above. They're here so CG100+ can match the real calculator.
