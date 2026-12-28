@@ -3,7 +3,7 @@
     packcore.py pack IN.g3a OUT.g3a       the add-in as linked -> what is copied to the calculator (build.sh)
     packcore.py unpack IN.g3a OUT.g3a     and back, byte for byte (an add-in that isn't packed is copied as it is)
 From Python: image(g3a) is what runs at 0x00300000, for whoever looks for something in it."""
-import os, re, struct, subprocess, sys, tempfile
+import os, re, shutil, struct, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUB, HOST = os.path.join(HERE, '..', 'stub'), os.path.join(HERE, '..', '..', 'lib', 'host')
 sys.path.insert(0, HOST)
@@ -115,12 +115,25 @@ def marks_of(raw):
     return b''.join(m + b'\0' for m in (*(f[0] for f in found), b'putstat restart putb putc pute'))
 
 
-def pack(g3a, price=PRICE):
+def symbol(elf, name):
+    """a name's address in an ELF's bytes, without nm: packcoretest.py runs where there is no compiler for the calculator too"""
+    at, n = struct.unpack('>I', elf[32:36])[0], struct.unpack('>H', elf[48:50])[0]
+    sec = [struct.unpack('>10I', elf[at + 40 * i:at + 40 * i + 40]) for i in range(n)]
+    for s in (s for s in sec if s[1] == 2):
+        text = elf[sec[s[6]][4]:sec[s[6]][4] + sec[s[6]][5]]
+        for o in range(s[4], s[4] + s[5], 16):
+            i, v = struct.unpack('>II', elf[o:o + 8])
+            if text[i:text.index(b'\0', i)] == name.encode(): return v
+
+
+def pack(g3a, price=PRICE, elf=None):
+    """elf: where the stub's own ELF goes"""
     raw = g3a[HEADER:-4]
     if head_of(g3a): sys.exit('packcore: this one is packed already')
     if signed(g3a[:HEADER], raw) != g3a: sys.exit("packcore: this add-in's header isn't what fxgxa writes")
     with tempfile.TemporaryDirectory() as d:
         code = stub_code(d, BLOCK)
+        if elf: shutil.copyfile(d + '/stub.elf', elf)
         subprocess.check_call(['gcc', '-O2', '-w', '-o', d + '/lzwords', HOST + '/lzwords.c'])
         open(d + '/in', 'wb').write(raw)
         sizes = [int(x) for x in subprocess.check_output([d + '/lzwords', d + '/in', d + '/out', str(BLOCK), str(price)]).split()]
@@ -154,5 +167,6 @@ def pack(g3a, price=PRICE):
 
 if __name__ == '__main__':
     if len(sys.argv) != 4 or sys.argv[1] not in ('pack', 'unpack'): sys.exit(__doc__)
-    b = globals()[sys.argv[1]](open(sys.argv[2], 'rb').read())
+    b = open(sys.argv[2], 'rb').read()
+    b = unpack(b) if sys.argv[1] == 'unpack' else pack(b, elf=os.path.join(os.path.dirname(sys.argv[2]), 'stub.elf'))
     with open(sys.argv[3], 'wb') as f: f.write(b)

@@ -3,7 +3,7 @@
 instruction, on every kind of token its format has, with each count around where one more word says it, and on every block of this build; what
 cgos/tools/packcore.py keeps of the add-in (its name, its icons, the marks that the installer, the rig and the suites look for); that a damaged one
 is seen; the message's size. On the emulated calculator: packcoreemutest.py. Prints 'passed N of M'."""
-import os, random, re, struct, subprocess, sys, tempfile
+import os, random, re, struct, sys
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'tools'), os.path.join(HERE, '..', '..', 'lib', 'host')]
@@ -124,10 +124,9 @@ def main():
     made, linked = CG + '/CGOS.g3a', CG + '/build-cg/CGOS.g3a'
     if not os.path.exists(made) or not os.path.exists(linked): sys.exit('packcoretest: no build: ./build.sh cgos')
     g, raw = open(made, 'rb').read(), open(linked, 'rb').read()
-    with tempfile.TemporaryDirectory() as d:
-        code = packcore.stub_code(d, packcore.BLOCK)
-        names = subprocess.check_output([packcore.tool('nm'), d + '/stub.elf'], text=True)
-    entry = int(re.search(r'^(\w+) \w _unlzw$', names, re.M)[1], 16)
+    if not os.path.exists(CG + '/build-cg/stub.elf'): sys.exit('packcoretest: no build with the packed core: ./build.sh cgos')
+    code, entry = g[packcore.HEADER:], packcore.symbol(open(CG + '/build-cg/stub.elf', 'rb').read(), '_unlzw')
+    code = code[:struct.unpack('>I', code[packcore.head_of(g)[2] - 4:packcore.head_of(g)[2]])[0]] if packcore.head_of(g) else b''         # (up to its table)
 
     # every kind of token: near and far, 0 to 3 and more literals, each length around where a word more says it
     rnd = random.Random(210)
@@ -155,7 +154,7 @@ def main():
     B = packcore.BLOCK
     jobs = [(code, entry, was[:i * B], body[at:at + n], was[i * B:(i + 1) * B]) for i, (at, n, s) in enumerate(table)]
     with ProcessPoolExecutor(8) as ex: res = list(ex.map(block, jobs))
-    for i, (why, steps) in enumerate(res): check('block %d by the calculator\'s code' % i, not why, why)
+    check('every block by the calculator\'s code', not any(why for why, _ in res), [(i, why) for i, (why, _) in enumerate(res) if why][:3])
     each = sum(s for _, s in res) / max(1, len(was))
     check('... in no more than 2.2 instructions a byte', 0 < each <= 2.2, '%.2f' % each)
     bad = 0

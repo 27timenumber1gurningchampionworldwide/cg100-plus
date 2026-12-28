@@ -29,6 +29,8 @@
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.
 - sizetest.py: what takes the space, by app; fails when the build is over 1 % larger than sizes.txt. Growth that is meant: `sizetest.py --update`.
 - unlztest.py: the parts' unpacker (src/unlz.S) as built, run instruction by instruction on everything its format has.
+- packcoretest.py (V210PACK): the packed CGOS.g3a (cgos/stub): its unpacker the same way, the file against the add-in as it was linked, what a changed bit
+  does, the marks and lengths that other programs read. Ten seconds.
 
 ## Which suites run when (V200BATCH)
 
@@ -157,6 +159,8 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
+- packcoreemutest.py (V210PACK): the packed CGOS.g3a in the emulator with Casio's OS: six loaders start it and HOME is the unpacked one's to the pixel; ten damaged or cut
+  off files, each with its message, AC, and the good one after it; how much later HOME comes; Casio's apps opened while HOME waits, and keys in the middle of that
 - v210newcoretest.py (V210NEWCORE): CGOS.g3a replaced while CG100+ runs, in a USB Flash session on Casio's OS: a new build starts by itself, the same one says nothing, a cut off,
   damaged or missing one is said and not started, a part of another build alone; the words in all six languages (the simulator)
 - v210landtest.py (V210LAND): in a theme, the tab bars and the lit rows of the five languages, on the screens of crashhunt's routes: Casio's own colours say what is
