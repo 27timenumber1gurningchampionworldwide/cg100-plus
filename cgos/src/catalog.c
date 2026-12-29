@@ -2095,8 +2095,8 @@ static struct { char const *words, *not, *label; int16_t type; } const means[] =
     { "disable animation", "power", "Opening Animations", AT_HOME },
     { "screen dark", "theme mode", "Backlight", AT_HOME },
     { "screen dim", "theme mode", "Backlight", AT_HOME },
-    { "rearrang", "", "@Change the Subject", AT_HOME },
-    { "rearrang", "", "solve()", 0 },
+    { "rearrang", "root", "@Change the Subject", AT_HOME },
+    { "rearrang equation", "", "solve()", AT_HOME },
     { "nth term", "arithmetic geometric", "@nth Term of a Sequence", AT_HOME },
     { "number root", "complex unity", 0, XS_DISC },
     { "line meet curve", "tangent", "Simultaneous (Any)", 0 },
@@ -3999,8 +3999,8 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
         if(!n) {
             put_text(TEXT_X, ITEM0, OS_BLACK, "No Match");
             if(os_extras && !solve_pick && !catalog_fields) {      /* V210FINDIT */
-                put_text(TEXT_X, ITEM0 + PITCH, OS_BLACK, "Try one word of the question:");
-                put_text(TEXT_X, ITEM0 + 2 * PITCH, OS_BLACK, "tangent, roots, friction, mean");
+                put_text(TEXT_X + 12, ITEM0 + PITCH, OS_BLACK, "Try one word of the question:");
+                put_text(TEXT_X + 12, ITEM0 + 2 * PITCH, OS_BLACK, "tangent, roots, friction, mean");
             }
         }
     }
@@ -4736,7 +4736,13 @@ static int start_rows(int n)
     for(int s = 0; s < NSJ; s++) if(subject_taken(s)) a[k++] = (uint16_t)(SCI0 + SCISUB + s);
     if(PART_THERE(show)) a[k++] = SHOW0 + SHOW_ALL;
     if(PART_THERE(pract)) a[k++] = PRACTISE;
-    for(int i = 0; i < 3; i++) for(int r = 0; r < settings_search_count() && r < NSETROWS; r++) if(!strcmp(settings_search_label(r), set[i])) { a[k++] = (uint16_t)(SETROW0 + r); break; }
+    int const rows = settings_search_count();       /* (counts them all: once) */
+    int at[3] = { -1, -1, -1 };
+    for(int r = 0; r < rows && r < NSETROWS; r++) {
+        char const *l = settings_search_label(r);
+        for(int i = 0; i < 3; i++) if(at[i] < 0 && *l == *set[i] && !strcmp(l, set[i])) at[i] = r;
+    }
+    for(int i = 0; i < 3; i++) if(at[i] >= 0) a[k++] = (uint16_t)(SETROW0 + at[i]);
     memmove(found + k, found, (size_t)n * sizeof *found);
     memcpy(found, a, (size_t)k * sizeof *found);
     symbol_at = k;
@@ -4997,7 +5003,7 @@ static int scope_fill(char const *q, char const *qs, uint16_t *found)
     if(!n) found[n++] = EVERYWHERE;
     return n;
 }
-static bool catalog_left_home;              /* the last one was left with HOME */
+static bool catalog_left_home, catalog_left_ac;     /* the last one was left with HOME, with AC */
 static find_t const *catalog_scope;         /* set for one search (find_in_subject) */
 bool catalog_solve_home;                    /* V110MATHS1: Solve a Question is open over HOME: its search lists HOME's rows too */
 static bool pre_typed;                      /* V210NOTES: pre_q is typed there, and nothing picked (catalog_open_link) */
@@ -5126,11 +5132,8 @@ again:
                 found[n++] = INSIDE;
             }
             n = others_row(found, n);
-            if(!home && os_extras && !catalog_fields && *q && catalog_home_calc_here && !others_on) {   /* V210FINDIT: HOME's search has more: the last of the five in view */
-                int const at = n < POP_ROWS - 1 ? n : POP_ROWS - 1;
-                memmove(found + at + 1, found + at, (size_t)(n - at) * sizeof *found);
-                found[at] = EVERYWHERE;
-                n++;
+            if(!home && os_extras && !catalog_fields && *q && catalog_home_calc_here && !others_on) {   /* V210FINDIT: HOME's search has more. The last row (UP from the first): nothing found moves for it */
+                found[n++] = EVERYWHERE;
             }
             search_log(q, n);
             win_new = true;
@@ -5189,7 +5192,7 @@ again:
     if(!home && picked == EVERYWHERE) {     /* V210FINDIT */
         bool typed;
         bool const left_home = find_everywhere(q, c, &typed);
-        if(typed || left_home) { scope = scope_was; catalog_behind = NULL; catalog_go_home = left_home; return typed; }
+        if(typed || left_home || catalog_left_ac) { scope = scope_was; catalog_behind = NULL; catalog_go_home = left_home; return typed; }
         cat_under = true;
         keep = sel; keep_top = top;
         fresh = true;
@@ -5197,7 +5200,7 @@ again:
     }
     if(home && picked >= 0) {
         used_note(picked);
-        if(!subject && !only && set_v[SI_SEARCHES] < 3 && os_extras) { set_v[SI_SEARCHES]++; calc_save_settings(); }     /* (home.c: its hint goes) */
+        if(!subject && !only && search_new()) { set_v[SI_SEARCHES]++; calc_save_settings(); }     /* (home.c: its hint goes) */
     }
     catalog_area_pick = picked >= 0 && nq >= 3 && !strncmp(q, "area", nq < 4 ? (size_t)nq : 4);
     if(home) {
@@ -5222,6 +5225,7 @@ again:
         if(r == HS_QUIT) catalog_home_exit = HOME_EXIT;
         catalog_go_home = (picked >= 0 && r != HS_BACK) || (subject && left == K_HOME);
         catalog_left_home = left == K_HOME;
+        catalog_left_ac = left == K_AC;
         scope = scope_was;
         catalog_behind = NULL;
         return calc && r == HS_HOME;        /* (HOME lights Calculate, as after it) */

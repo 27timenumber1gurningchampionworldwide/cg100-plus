@@ -179,7 +179,7 @@ for (q, first, want, never, only), log in zip(SEARCH, res_q):
     r = rows(log)
     names = [n for n, w in r]
     ok = (first is None or (names and names[0] == first)) and all(w in names for w in want) \
-         and not any(n.startswith(b) for n in names for b in never) and (only is None or names == only)
+         and not any(n.startswith(b) for n in names for b in never) and (only is None or names == only + ['Search everywhere'])     # (V210FINDIT: always the last row)
     check('search "%s"' % q, ok, '-> %s' % names)
     check('search "%s": each row in full' % q, all(w <= 344 for n, w in r), str([(n, w) for n, w in r if w > 344]))
 

@@ -171,7 +171,6 @@ void os_capture(void);
 int os_home_forced(void);
 void os_home_clear(void);
 void os_home_nest(bool on);
-void os_home_ask(void);         /* V210FINDIT: as if HOME had been pressed: the app gets it at its next key */
 /* V210KEYS: SHIFT HOME or ALPHA HOME, as chosen (SI_OUTKEY): HOME, and from CG100+'s HOME on to Casio's. take: was it pressed (asked once,
    by HOME); drop: the person stays after all (a question on the way out was answered so) */
 bool os_leave_take(void);

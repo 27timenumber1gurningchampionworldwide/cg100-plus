@@ -211,6 +211,16 @@ void settings_reset_setup(void);
 /* RESETALL: the same with CG100+ on: every setting as a new CG100+ has it (the subjects, the language and the country stay) */
 void settings_reset_all(void);
 static inline int set_get(int item) { return set_v[item]; }
+/* V210FINDIT: fewer than three things opened from HOME's search: HOME says which key it is (here, as catalog.c is not unpacked yet when HOME is drawn
+   the first time) */
+static inline bool search_new(void)
+{
+#ifdef M2_HOST
+    extern char *getenv(char const *);
+    if(!getenv("SIM_SEARCHES")) return false;
+#endif
+    return os_extras && set_v[SI_SEARCHES] < 3;
+}
 
 /* Getters for the apps (graph apps: Grid 0 On 1 Off 2 Line; Axes 0 On 1 Off 2 Scale) */
 #define set_grid()      set_v[SI_GRID]

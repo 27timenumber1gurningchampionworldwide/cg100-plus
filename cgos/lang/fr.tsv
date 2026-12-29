@@ -22946,7 +22946,7 @@ Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(moyenne de %s
 Try one word of the question:	Essayez un mot de la question :
 tangent, roots, friction, mean	tangent, roots, friction, mean
 Maths	Maths
-[CATALOG]\tSearch every tool: {try it now}	[CATALOG]\tChercher un outil : {essayez}
+[CATALOG]\tSearch: {try it now}	[CATALOG]\tChercher : {essayez}
 Prove, show that, disprove	Démontrer, montrer que, réfuter
 Prove it, or find a counter example	Démontrer, ou trouver un contre-exemple
 Sums of terms, no solutions, contradiction	Sommes, pas de solution, par l'absurde
@@ -22979,7 +22979,7 @@ Terms with k in them: find k	Des termes avec k : trouver k
 u(n+1) with k in it: find k, add the terms	u(n+1) avec k : trouver k, la somme
 Trigonometry	Trigonométrie
 Triangles, sectors, trig equations	Triangles, secteurs, équations trig.
-Every angle in the range, degrees or radians	Tous les angles de l'intervalle
+Every angle in the range, in any unit	Tous les angles de l'intervalle
 a sin x + b cos x as one sine or cosine	a sin x + b cos x en un seul sinus
 Missing sides, angles and the area	Côtés, angles et aire manquants
 Arc length, area of a sector or segment	Longueur d'arc, aire d'un secteur
@@ -22993,7 +22993,7 @@ Put values in, solve for the one missing	Remplacer, trouver celle qui manque
 Differentiation	Dérivation
 Gradients, tangents, turning points, rates	Pentes, tangentes, extremums, taux
 Turning points, maximum or minimum	Extremums, maximum ou minimum
-The line that touches, or meets at a right angle	La droite qui touche, ou à angle droit
+The line that touches, or is perpendicular	La droite qui touche, ou à angle droit
 Differentiate from first principles	Dériver par la définition
 The largest area or volume, the least cost	La plus grande aire, le moindre coût
 dV/dt from dr/dt: the chain rule	dV/dt par dr/dt : dérivée composée

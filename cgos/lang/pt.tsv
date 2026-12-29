@@ -23172,7 +23172,7 @@ Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(média de %s)
 Try one word of the question:	Experimente uma palavra da pergunta:
 tangent, roots, friction, mean	tangent, roots, friction, mean
 Maths	Matemática
-[CATALOG]\tSearch every tool: {try it now}	[CATALOG]\tProcurar ferramentas: {experimente}
+[CATALOG]\tSearch: {try it now}	[CATALOG]\tProcurar: {experimente}
 Prove, show that, disprove	Demonstrar, mostrar que, refutar
 Prove it, or find a counter example	Demonstrar ou achar um contraexemplo
 Sums of terms, no solutions, contradiction	Somas, sem solução, por absurdo
@@ -23205,7 +23205,7 @@ Terms with k in them: find k	Termos com k: achar k
 u(n+1) with k in it: find k, add the terms	u(n+1) com k: achar k, somar
 Trigonometry	Trigonometria
 Triangles, sectors, trig equations	Triângulos, setores, equações
-Every angle in the range, degrees or radians	Todos os ângulos do intervalo
+Every angle in the range, in any unit	Todos os ângulos do intervalo
 a sin x + b cos x as one sine or cosine	a sin x + b cos x num só seno
 Missing sides, angles and the area	Lados, ângulos e área
 Arc length, area of a sector or segment	Comprimento de arco, área de um setor
@@ -23219,7 +23219,7 @@ Put values in, solve for the one missing	Substituir, achar a que falta
 Differentiation	Derivação
 Gradients, tangents, turning points, rates	Declives, tangentes, extremos, taxas
 Turning points, maximum or minimum	Extremos, máximo ou mínimo
-The line that touches, or meets at a right angle	A reta que toca, ou em ângulo reto
+The line that touches, or is perpendicular	A reta que toca, ou em ângulo reto
 Differentiate from first principles	Derivar pela definição
 The largest area or volume, the least cost	A maior área, o menor custo
 dV/dt from dr/dt: the chain rule	dV/dt com dr/dt: regra da cadeia

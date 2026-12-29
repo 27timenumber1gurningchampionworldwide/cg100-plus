@@ -30,16 +30,16 @@ typed inverse Q12b ed5c41e9864891ea
 typed inverse Q12b working 9365303899f9e468
 typed fnrange all real x Q12a 482e0a2e742ebac0
 typed compose Q12d 9ad860c9ff339dfb
-search COMPOS 55a602c9c5b59a62
-search COMPOSITE 91853e98f2e03591
-search GF 5ac6f5d139fcf347
-search FG 80be00d42ca1862a
-search INVERSE 1e7f467de80bb49c
-search RANGE 52887a775a09cfc3
-search DOMAIN 7c4a582064f2becc
-search ONETOONE c4e16ecb6913a692
-search ONE e64c83ef4439232a
-search MANY d021164598995d22
+search COMPOS 512f8a6a261616b9
+search COMPOSITE cbc9885f078d3012
+search GF 5b5a890285cbd57c
+search FG fdade62d1022c03b
+search INVERSE 893f8068a701b1d6
+search RANGE 0a2519eda75ccb56
+search DOMAIN df36d3a217201bd0
+search ONETOONE 1cfbca3d10a87044
+search ONE a93db20f77b0b55f
+search MANY 933f5c107177032e
 + off: no Inverse, Composite in TOOLS 5d9d40a3443f96a1
 + off: Graph Solve has no Range 9fa5ba07530f4f3d
 Casio's Sketch > Inverse kept 95cd8145383318db

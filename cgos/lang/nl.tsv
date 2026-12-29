@@ -22983,7 +22983,7 @@ Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(gemiddelde va
 Try one word of the question:	Probeer één woord uit de vraag:
 tangent, roots, friction, mean	tangent, roots, friction, mean
 Maths	Wiskunde
-[CATALOG]\tSearch every tool: {try it now}	[CATALOG]\tZoek elk hulpmiddel: {probeer het}
+[CATALOG]\tSearch: {try it now}	[CATALOG]\tZoeken: {probeer het}
 Prove, show that, disprove	Bewijzen, aantonen, weerleggen
 Prove it, or find a counter example	Bewijzen, of een tegenvoorbeeld vinden
 Sums of terms, no solutions, contradiction	Sommen, geen oplossing, tegenspraak
@@ -23016,7 +23016,7 @@ Terms with k in them: find k	Termen met k: vind k
 u(n+1) with k in it: find k, add the terms	u(n+1) met k: vind k, tel op
 Trigonometry	Goniometrie
 Triangles, sectors, trig equations	Driehoeken, sectoren, vergelijkingen
-Every angle in the range, degrees or radians	Elke hoek in het interval
+Every angle in the range, in any unit	Elke hoek in het interval
 a sin x + b cos x as one sine or cosine	a sin x + b cos x als één sinus
 Missing sides, angles and the area	Zijden, hoeken en de oppervlakte
 Arc length, area of a sector or segment	Booglengte, oppervlakte van een sector
@@ -23030,7 +23030,7 @@ Put values in, solve for the one missing	Invullen, de ontbrekende oplossen
 Differentiation	Differentiëren
 Gradients, tangents, turning points, rates	Hellingen, raaklijnen, toppen, snelheden
 Turning points, maximum or minimum	Toppen, maximum of minimum
-The line that touches, or meets at a right angle	De lijn die raakt, of loodrecht staat
+The line that touches, or is perpendicular	De lijn die raakt, of loodrecht staat
 Differentiate from first principles	Differentiëren met de definitie
 The largest area or volume, the least cost	De grootste oppervlakte, laagste kosten
 dV/dt from dr/dt: the chain rule	dV/dt uit dr/dt: de kettingregel

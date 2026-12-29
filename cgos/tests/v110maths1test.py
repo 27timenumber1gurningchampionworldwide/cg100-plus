@@ -255,7 +255,7 @@ for q, r in WORDS:
     jobs['HOME ' + q] = ('SHIFT CATALOG ' + WORD(q), False)
     jobs['Question ' + q] = ('0 ' + WORD(q), False)
 jobs['symbols'] = ('SHIFT CATALOG', False)
-jobs['symbols DOWN'] = ('SHIFT CATALOG DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN', False)
+jobs['symbols DOWN'] = ('SHIFT CATALOG' + ' DOWN' * 24, False)      # (V210FINDIT: the signs are below what is searched for most)
 jobs['vanilla'] = ('SHIFT CATALOG', True)
 with ThreadPoolExecutor(os.cpu_count() or 4) as ex: R = dict(zip(jobs, ex.map(lambda j: run(*j), jobs.values())))
 
@@ -268,7 +268,7 @@ for q, r in WORDS:
     for at in ('HOME ', 'Question '):
         got = [full(t) for t in rows(R[at + q][1][-1])]
         check(at + 'search: ' + q, got and got[0].startswith(r), got[:2])
-sym = ' '.join(rows(R['symbols'][1][-1]) + rows(R['symbols DOWN'][1][-1]))
+sym = ' '.join(t for s in R['symbols DOWN'][1][1:] for t in rows(s))
 for s in ('sum', 'modulus', '>', '<', '≥', '≤', 'inverse function', 'integral', 'derivative'): check('an empty search lists ' + s, s in sym, sym)
 check('+ off: no search on HOME', not any('Search' in t or 'sum' in t for x, y, t in R['vanilla'][1][-1]))
 print('passed %d of %d' % (passed, total))

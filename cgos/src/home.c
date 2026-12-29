@@ -400,7 +400,7 @@ static void draw_screen(void)
         dsubimage(FR_X + at_mid_x(130), FR_Y, &img_statusbar_home, 130, 0, 124, 23, DIMAGE_NONE);
 
     /* V210FINDIT: until something has been opened from the search three times: which key it is, where the subjects' pages say it */
-    if(os_extras && set_v[SI_SEARCHES] < 3) {
+    if(search_new()) {
         char const *h = "[CATALOG]: Search";
         os_text(FR_X + at_right(376) - os_text_width(OSF_MENU, h), FR_Y + 3, OSF_MENU, OS_WHITE, h);
     }
@@ -515,6 +515,8 @@ static void subject_open(int s)
         db_resume = false;
         os_home_nest(false);
         ELOG(elog_app, NULL);
+        vars_app_leave();
+        vars_save_if_dirty();               /* (HOME is no app: nothing else writes what was typed and which tool it was) */
         hs_files_forget();
         return;
     }
@@ -792,6 +794,7 @@ static int home_pick(void)
             search_lit = -1;
             os_home_nest(true);         /* V110DAILY: HOME from any of its screens (V110MERGE: and from what it opened) */
             calc_search(draw_screen);
+            vars_save_if_dirty();
             os_home_nest(false);
         searched:
             /* System's exit picked there, or an add-in */

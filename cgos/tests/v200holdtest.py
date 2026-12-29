@@ -161,7 +161,9 @@ for name, app, pre in [('question', 'os', QUEST + ' EXE'), ('home-search', 'os',
         n, walk_, lang = len(pre.split()) + 1, ' DOWN DOWN DOWN DOWN DOWN DOWN DOWN PGDOWN PGDOWN PGUP PGUP', 'SIM_LANG' in env
         c = [int(l.split()[2]) for l in run(app, pre + walk_ * (1 + lang) + ' HOME', dict(env, SIM_COST='1'))[1] if l.startswith('COST ')][n:n + 11 * (1 + lang)]
         most = SCROLL + (NEW if lang else 0)
-        check('cost-%s-%s' % (name, look), len(c) == 11 * (1 + lang) and 0 < max(c[:4]) <= STEP and max(c[4:11]) <= most and (not lang or max(c[11:]) <= SCROLL + 10000),
+        # (V210FINDIT: HOME's search begins with rows of words, long in French and Spanish, where Casio's signs were: still under what the first pass may cost)
+        again = SCROLL + (45000 if name == 'home-search' else 10000)
+        check('cost-%s-%s' % (name, look), len(c) == 11 * (1 + lang) and 0 < max(c[:4]) <= STEP and max(c[4:11]) <= most and (not lang or max(c[11:]) <= again),
               'inside the window %d (at most %d), scrolling %d (at most %d), again %d' % (max(c[:4] or [0]), STEP, max(c[4:11] or [0]), most, max(c[11:] or [0])))
 
 # ... and what a theme's own colours cost on top (SIM_COST leaves them out): 1,400,000 and 1,900,000 before
