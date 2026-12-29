@@ -123,7 +123,7 @@ def with_(name, which, more=()):
     """the driver's steps to CG100+'s HOME with every part installed, but which's file as name says (more: and these files)"""
     if name == 'there' and not more: return ['load=' + state()]
     put = [] if name == 'there' else [(variant(name, FILE[which]), FILE[which])] if name != 'missing' else [(variant('there', f), f) for w, f in FILE.items() if w != which]
-    return ['load=' + state(name != 'missing', False)] + ['put=%s:%s' % p for p in put + list(more)] + START
+    return ['load=' + state(name != 'missing', False), 'wait=1000'] + ['put=%s:%s' % p for p in put + list(more)] + START
 
 def run_python(name, plus, script='right'):
     shot = os.path.join(A.WORK, 's_%s_%d_%s.png' % (name, plus, script))
@@ -212,7 +212,7 @@ check('a file that comes while CG100+ runs is found', len(v) == 2 * n + 1 and 'c
 if not GIAC:
     o = A.drv('load=' + state(), 'call=%x@%x:CGOS.g3a' % (sym('file_delete'), sym('key_wait_timeout')), 'ls', *OPEN['sciences'], *DONE)
     check("the core's file is gone while it runs: parts open", 'call ok 0' in o and 'chem' in opened(peeks(o)) and 'FAULT' not in o, o[-300:])
-    o = A.drv('load=' + state(True, False), 'put=%s:PLUS.g3a' % G3A, 'launch=PLUS.g3a', 'wait=2500', *OPEN['sciences'], *DONE)
+    o = A.drv('load=' + state(True, False), 'wait=1000', 'put=%s:PLUS.g3a' % G3A, 'launch=PLUS.g3a', 'wait=2500', *OPEN['sciences'], *DONE)
     check('the core under another name: parts open', 'launch PLUS.g3a settled true' in o and 'chem' in opened(peeks(o)) and 'FAULT' not in o, o[-300:])
 
 #--- several at once, one after the other from HOME; storage is written in between (the settings, the script), what is open still runs
@@ -277,7 +277,7 @@ def with_block(how, ask, again=True):
     before, act = ASK[ask]
     shot = os.path.join(A.WORK, 's_cas_%s_%s' % (how.replace(' ', '_'), re.sub(r'\W', '', ask)))
     ok = press('OK') + ['wait=1500']
-    return A.drv('load=' + state(True, False), 'put=%s:CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
+    return A.drv('load=' + state(True, False), 'wait=1000', 'put=%s:CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
                  'peek=8C7FE00C:3000', *ok, 'panel=%s_2.png' % shot, *(act if again else []), 'wait=500', 'panel=%s_3.png' % shot)
 jobs = [(h, a) for h in cut for a in ASK]
 n = len(packs)
@@ -343,7 +343,7 @@ ANS = os.path.join(A.WORK, 'CGSUBJ.TXT')
 open(ANS, 'w', newline='').write('CG100+ subjects 1\r\nmaths=edexcel\r\nphysics\r\nastronomy=aqa\r\n')
 SHOT = '%s/s_subj_%%d.png' % A.WORK
 taken = 'peek=%x:7' % (sym('set_v') + setting('SI_SUBJ'))
-o = A.drv('load=' + state(True, False), 'put=%s:CGSUBJ.TXT' % ANS, *START, 'panel=' + SHOT % 1, taken, 'wait=9000', 'panel=' + SHOT % 2,
+o = A.drv('load=' + state(True, False), 'wait=1000', 'put=%s:CGSUBJ.TXT' % ANS, *START, 'panel=' + SHOT % 1, taken, 'wait=9000', 'panel=' + SHOT % 2,
           'press=HOME', 'wait=300', 'press=TOOLS', 'wait=500', 'press=OK', 'wait=3000', 'press=EXE', 'wait=3000', taken,       # (left, and started again from the loader's list)
           'call=%x@%x:CGSUBJ.TXT' % (sym('file_size'), sym('key_wait_timeout')), 'press=DOWN', 'wait=600')
 v = peeks(o)
