@@ -1116,6 +1116,8 @@ cx cas_snap_root(cx f, int s, double x)
 bool cas_sure_root(cx f, int s, double *x, double *lo, double *hi)
 {
     enum { DEEP = 7 };
+    /* 0 itself, not 2E-16 beside it: tan^2(3x) is 4E-31 there, and all of that is more than rounding */
+    if(*x && fabs(*x) < 1e-9 && !cas_sign_at(f, s, 0)) *x = 0;
     double const u = 1 + fabs(*x), x0 = *x;
     int l = 0, r = 0;
     double d = 1e-10 * u;
@@ -1146,6 +1148,7 @@ bool cas_sure_root(cx f, int s, double *x, double *lo, double *hi)
             if((v < 0) == (ga < 0)) a = m; else b = m;
         }
         double c = (a + b) / 2;
+        if(fabs(c) < 1e-9 && *lo < 0 && *hi > 0 && !cas_sign_at(f, s, 0)) c = 0;
         cx next = cas_diff(g[k], s);
         if(cas_error || !next) break;
         if(!cas_sign_at(next, s, c)) continue;  /* flat as well: a later one says where */

@@ -318,10 +318,10 @@ v210keysemutest 96 96
 chemteststest 38 38
 v210findgcsetest 1283 1283
 v210ghfasttest 44 44
-nightlytest 218 218
+nightlytest 221 221
 v210codespacetest 42 42
 resetalltest 239 239
 v210ocrmathstest 161 161
 v210memtest 273 273
 v210perftest 147 147
-v210wrongtest 156 156
+v210wrongtest 192 192

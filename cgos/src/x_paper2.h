@@ -377,6 +377,21 @@ static cx con_mask(con_t const *C, int nc)
     }
     return s;
 }
+/* V210WRONG: the conditions of f as typed: x^2/x's too, which the tree has no longer (cas_typed_gaps) */
+typedef struct { cx e[CAS_GAPS]; int n; } gone_t;
+static void gone_from(char const *t, cx f, gone_t *o)
+{
+    cas_typed_gaps(t, f);
+    o->n = cas_gaps_n;
+    for(int i = 0; i < o->n; i++) o->e[i] = cas_subst(cas_subst(cas_gaps[i], S_THETA, c_sym(S_X)), 23, c_sym(S_X));
+    cas_gaps_n = 0;
+}
+static int typed_cons(cx f, gone_t const *g, con_t *C, int nc, int max)
+{
+    nc = fn_cons(f, C, nc, max);
+    for(int i = 0; i < g->n; i++) nc = fn_cons(g->e[i], C, nc, max);
+    return nc;
+}
 static int count_x(cx e)
 {
     if(c_type(e) == C_SYM) return c_kind(e) == S_X;
@@ -432,6 +447,9 @@ static bool t_func(A, uint8_t const *ch)
     cx f = parse(a[FF], FF, &ok), g = a[GF][0] ? parse(a[GF], GF, &ok) : 0;
     double L = -INFINITY, H = INFINITY;
     if(!ok) return false;
+    gone_t of, og = { .n = 0 };
+    gone_from(a[FF], f, &of);
+    if(g) gone_from(a[GF], g, &og);
     f = cas_subst(f, S_THETA, c_sym(S_X)); f = cas_subst(f, 23, c_sym(S_X));
     if(g) { g = cas_subst(g, S_THETA, c_sym(S_X)); g = cas_subst(g, 23, c_sym(S_X)); }
     if(c_free_of(f, S_X)) return fail("Math ERROR", "f(x): with x in it", FF);
@@ -453,23 +471,23 @@ static bool t_func(A, uint8_t const *ch)
         next_part();
         if(ch[WHICH] == 1) {
             h = gf; nm = "gf";
-            nc = fn_cons(f, C, nc, 12);
+            nc = typed_cons(f, &of, C, nc, 12);
             int n0 = nc;
-            nc = fn_cons(g, C, nc, 12);
+            nc = typed_cons(g, &og, C, nc, 12);
             for(int i = n0; i < nc; i++) C[i].e = cas_subst(C[i].e, S_X, f);
         }
         else if(ch[WHICH] == 2) {
             h = fg; nm = "fg";
-            nc = fn_cons(g, C, nc, 12);
+            nc = typed_cons(g, &og, C, nc, 12);
             int n0 = nc;
-            nc = fn_cons(f, C, nc, 12);
+            nc = typed_cons(f, &of, C, nc, 12);
             for(int i = n0; i < nc; i++) C[i].e = cas_subst(C[i].e, S_X, g);
             if(isfinite(L) && nc < 12) { C[nc].e = c_sub(g, nicen(L)); C[nc++].k = '+'; L = -INFINITY; }
             if(isfinite(H) && nc < 12) { C[nc].e = c_sub(nicen(H), g); C[nc++].k = '+'; H = INFINITY; }
         }
-        else nc = fn_cons(f, C, nc, 12);
+        else nc = typed_cons(f, &of, C, nc, 12);
     }
-    else nc = fn_cons(f, C, nc, 12);
+    else nc = typed_cons(f, &of, C, nc, 12);
     int let = -1;
     for(int s = 0; s < 26 && let < 0; s++) if(!c_free_of(h, s)) let = s;
     if(cas_error) return fail("Math ERROR", NULL, FF);

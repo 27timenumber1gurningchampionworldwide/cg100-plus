@@ -237,7 +237,9 @@ static bool undefined_at(cx f, int s, cx x, cx k)
     cx why = 0;
     int r = undef_walk(f, s, x, k, &why);
     if(!r) return false;
-    cas_work("Rejected (undefined):", c_rel(R_EQ, c_sym(s), x));
+    cx const is = c_rel(R_EQ, c_sym(s), x);
+    for(int i = 0; i < cas_work_n(); i++) if(!strcmp(cas_work_label(i), "Rejected (undefined):") && cas_work_expr(i) && !c_cmp(cas_work_expr(i), is)) return true;      /* (said once) */
+    cas_work("Rejected (undefined):", is);
     cas_work(undef_what[r], why);
     return true;
 }
@@ -245,7 +247,44 @@ static bool undefined_at(cx f, int s, cx x, cx k)
 bool cas_undefined_at(cx f, int s, cx x)
 {
     if(c_type(f) == C_REL) f = c_sub(c_arg(f, 0), c_arg(f, 1));
-    return undefined_at(f, s, x, cas_angle_unit ? c_div(c_sym(S_PI), cas_trig_half()) : 0);
+    cx const k = cas_angle_unit ? c_div(c_sym(S_PI), cas_trig_half()) : 0;
+    for(int i = 0; i < cas_gaps_n; i++) if(undefined_at(cas_gaps[i], s, x, k)) return true;       /* V210WRONG: (x^2-4)/(x-2) as typed */
+    return undefined_at(f, s, x, k);
+}
+/* where between lo and hi a bottom in a is 0, or 0 (each by itself: in 6/(9-x)+6/(x-9) the two poles are gone together) */
+static cx gap_near(cx a, int s, double lo, double hi)
+{
+    if(c_free_of(a, s)) return 0;
+    int64_t p, q;
+    if(c_type(a) == C_POW && c_rational(c_arg(a, 1), &p, &q) && p < 0 && cas_undefined_in(cas_trig_radians(c_pow(c_arg(a, 0), c_int(-1))), s, lo, hi) && cas_int_at) return cas_int_at;
+    for(int i = 0; i < c_n(a); i++) { cx r = gap_near(c_arg(a, i), s, lo, hi); if(r) return r; }
+    return 0;
+}
+/* V210WRONG: the roots r of eq that both sides have a value at, as typed: x=0 is no root of x^2/x = 0. Of a root found as a decimal also: is a place
+   without a value beside it, that f runs into 0 at? 6/(9-x)+6/(x-9) = 9-x gave 9.000000017. Each one left out is said with its reason */
+cx cas_typed_roots(cx r, cx eq, int s)
+{
+    if(!r || cas_error || c_type(r) != C_LIST || !c_n(r) || c_n(r) > 64 || c_type(eq) != C_REL) return r;
+    cx const f = c_sub(c_arg(eq, 0), c_arg(eq, 1)), g = cas_trig_radians(f);
+    cx keep[64];
+    int k = 0, e0 = cas_error;
+    for(int i = 0; i < c_n(r); i++) {
+        cx x = c_arg(r, i);
+        double const v = c_type(x) == C_REL ? NAN : cas_eval(x, NULL);
+        if(!isfinite(v) || !c_free_of(x, S_I)) { keep[k++] = x; continue; }
+        if(c_type(x) == C_FLT) {
+            double const d = 1e-6 * (1 + fabs(v)), h = 1e-4 * (1 + fabs(v));
+            cx near = 0;
+            for(int j = -1; j < cas_gaps_n && !near; j++) near = gap_near(j < 0 ? f : cas_gaps[j], s, v - d, v + d);
+            cas_error = e0;
+            /* (1/(x-2) = 10^8 is near one too: there f is far from 0 on both sides) */
+            if(near && !(fabs(F(g, s, v - h)) < 1) && !(fabs(F(g, s, v + h)) < 1)) near = 0;
+            if(near) x = near;
+        }
+        if(!cas_undefined_at(f, s, x)) keep[k++] = c_arg(r, i);
+        cas_error = e0;
+    }
+    return k == c_n(r) ? r : c_list(keep, k);
 }
 
 /* UX4: the equation in one function of one angle: as it is, else after the double angle formulae

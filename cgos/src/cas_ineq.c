@@ -12,6 +12,25 @@
 
 #define MAXC 24
 
+/* V210WRONG: a part of the line as typed that the tree has lost (cas_gaps) has no value at t */
+static bool gap_at(int s, double t)
+{
+    double sv[S_COUNT];
+    if(!cas_gaps_n) return false;
+    for(int i = 0; i < S_COUNT; i++) sv[i] = NAN;
+    sv[s] = t;
+    for(int i = 0; i < cas_gaps_n; i++) if(!isfinite(cas_eval(cas_trig_radians(cas_gaps[i]), sv))) return true;
+    return false;
+}
+/* ... at a critical value: exactly */
+static bool gap_on(int s, cx x)
+{
+    int const nw = cas_work_n(), e0 = cas_error;
+    bool const no = cas_gaps_n && cas_undefined_at(c_int(0), s, x);
+    cas_work_trim(nw);
+    cas_error = e0;
+    return no;
+}
 static double val(cx f, int s, double t)
 {
     double sv[S_COUNT];
@@ -372,6 +391,26 @@ static cx periodic(cx rel, cx f, int s, int kind, cx per, bool *all)
     if(!(P > 0) || !isfinite(P)) return 0;
     stops_t st;
     if(!stops(f, s, hi, &st)) { cas_error = CAS_MATH; return 0; }       /* (more than fit: not the first few as if they were all) */
+    /* and where a part that cancelled as it was read has none: sin^2/sin at 0, 1, 2 */
+    bool hole[MAXC + 2] = { false };
+    for(int g = 0; g < cas_gaps_n; g++) {
+        stops_t sg;
+        cx const q = cas_trig_radians(cas_gaps[g]);
+        if(!stops(q, s, hi, &sg)) { cas_error = CAS_MATH; return 0; }
+        for(int i = 0; i < sg.n; i++) {
+            double const d = 1e-6 * hi, w = val(q, s, sg.x[i]);
+            if(isfinite(w) && fabs(w) < 1e6 && isfinite(val(q, s, sg.x[i] - d)) && isfinite(val(q, s, sg.x[i] + d))) continue;     /* (only 0 there: ln 1) */
+            int j = 0;
+            while(j < st.n && st.x[j] < sg.x[i] - 1e-6 * hi) j++;
+            if(j == st.n || st.x[j] > sg.x[i] + 1e-6 * hi) {
+                if(st.n > MAXC) { cas_error = CAS_MATH; return 0; }
+                for(int k = st.n++; k > j; k--) { st.x[k] = st.x[k - 1]; st.zero[k] = st.zero[k - 1]; hole[k] = hole[k - 1]; }
+                st.x[j] = sg.x[i]; st.zero[j] = false;
+            }
+            hole[j] = true;
+        }
+    }
+    if(st.n && hole[0] && st.x[0] < 1e-9 * hi && st.x[st.n - 1] > hi * (1 - 1e-9)) hole[st.n - 1] = true;       /* (it repeats) */
     /* c[0] = 0 and c[n + 1] = hi, the stops between them */
     cx c[MAXC + 4], shown[MAXC + 4], roots[MAXC + 2];
     double x[MAXC + 4];
@@ -381,23 +420,23 @@ static cx periodic(cx rel, cx f, int s, int kind, cx per, bool *all)
     x[0] = 0; c[0] = shown[0] = c_int(0); at[0] = isfinite(val(f, s, 0)) && holds(kind, val(f, s, 0));
     for(int i = 0; i < st.n; i++) {
         double const v = st.x[i];
-        if(st.zero[i]) roots[nr++] = c_flt(v);
-        if(v < 1e-9 * hi) { at[0] = st.zero[i] ? eq : at[0]; continue; }
+        if(st.zero[i] && !hole[i]) roots[nr++] = c_flt(v);
+        if(v < 1e-9 * hi) { at[0] = hole[i] ? false : st.zero[i] ? eq : at[0]; continue; }
         if(v > hi * (1 - 1e-9)) continue;
         x[++n] = v;
         c[n] = c_flt(v);
         shown[n] = c_flt(c_sf(v, 5));               /* the answer's ends to 5 s.f.: a whole piece fits a row */
-        at[n] = st.zero[i] ? eq : isfinite(val(f, s, v)) && fabs(val(f, s, v)) < 1e12 && holds(kind, val(f, s, v));
+        at[n] = hole[i] ? false : st.zero[i] ? eq : isfinite(val(f, s, v)) && fabs(val(f, s, v)) < 1e12 && holds(kind, val(f, s, v));
     }
     x[n + 1] = hi; c[n + 1] = shown[n + 1] = cas_simplify(c_mul(c_int(2), per)); at[n + 1] = at[0];        /* (it repeats) */
     cas_work("Equation:", dec_typed(c_rel(R_EQ, c_arg(rel, 0), c_arg(rel, 1))));
     cas_work("Repeats every", per);
-    cas_work(nr == 1 ? "Root:" : "Roots:", c_list(roots, nr));
+    if(nr) cas_work(nr == 1 ? "Root:" : "Roots:", c_list(roots, nr));
     for(int k = 0; k <= n; k++) {                   /* piece k: x[k] to x[k + 1] */
         int g = cas_sign_between(f, s, x[k], x[k + 1]);
         double const m = val(f, s, (x[k] + x[k + 1]) / 2);
         if(g == 2 && isfinite(m)) { cas_error = CAS_MATH; return 0; }   /* two signs: a stop was missed, so nothing is sure */
-        in[k] = g != 2 && holds(kind, g);
+        in[k] = g != 2 && holds(kind, g) && !gap_at(s, (x[k] + x[k + 1]) / 2);
         bool const l = !k && at[0] == in[k], r = k == n && at[n + 1] == in[k];
         cas_work(in[k] ? "Holds:" : "Fails:", c_rel(r ? R_LE : R_LT, c_rel(l ? R_LE : R_LT, c[k], c_sym(s)), c[k + 1]));
     }
@@ -502,6 +541,31 @@ cx cas_solve_scaled(cx rel, int s, bool *all)
 }
 
 static int flat_only;                       /* (cas_solve_flat) */
+/* the lines of an equation with several |..|: where the insides are 0, and in each part between the equation without them and its roots */
+static void flat_lines(flat_t const *o, int s, cx const *crit, bool const *top, int n)
+{
+    int const e0 = cas_error;
+    cas_work("The insides are 0 at:", c_list(o->x, o->n));
+    for(int k = 0; k <= o->n; k++) {
+        if(!o->f[k]) continue;
+        cx X = c_sym(s), z = cas_simplify(cas_expand(o->f[k]));
+        if(cas_error || !z) break;
+        if(o->n) {
+            cx part = !k ? c_rel(R_LE, X, o->x[0]) : k == o->n ? c_rel(R_GE, X, o->x[k - 1]) : c_rel(R_LE, c_rel(R_LE, o->x[k - 1], X), o->x[k]);
+            cas_work_text("", "For \x06" "0: \x06" "1", (cx[]){ part, c_rel(c_free_of(z, s) && !c_is(z, 0) ? R_NE : R_EQ, z, c_int(0)) }, 2);       /* (never "-1=0") */
+        }
+        int m = 0;
+        for(int i = 0; i < n; i++) {
+            double v = cas_eval(crit[i], NULL), e = 1e-9 * (1 + fabs(v));
+            if(!top[i] || (k && v < o->v[k - 1] - e) || (k < o->n && v > o->v[k] + e)) continue;
+            cas_work("", c_rel(R_EQ, X, crit[i]));
+            m++;
+        }
+        if(!m) cas_work("No root in this part", 0);
+    }
+    cas_error = e0;
+}
+
 cx cas_solve_flat(cx eq, int s, bool *all, bool pieces)
 {
     if(c_type(eq) != C_REL) eq = c_rel(R_EQ, eq, c_int(0));
@@ -544,7 +608,9 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
     if(flat_only && !flat) return 0;
     int n = -1;
     /* (each piece's own roots: |2x|-x as a whole only touches 0, and is no polynomial) */
+    bool said = false;
     if(flat) n = flat_crit(flat, s, turn ? cas_eval(c_mul(c_int(2), cas_trig_half()), NULL) : 0, crit, top, edge);
+    if(n >= 0 && flat && flat_only == 2 && !flat->any && !turn) { flat_lines(flat, s, crit, top, n); said = true; }
     if(n < 0 && !flat_only && !(flat && flat->any)) {
         free(flat); flat = NULL;
         memset(edge, 0, sizeof edge);
@@ -553,6 +619,7 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
     }
     edge_pass = true;
     if(n >= 0) n = edges(f, s, crit, n, top, edge);
+    for(int i = 0; i < cas_gaps_n && n >= 0; i++) n = edges(cas_gaps[i], s, crit, n, top, edge);
     if(n >= 0 && turn) {
         n = tan_jumps(f, s, crit, n, top);
         cx end[2] = { c_int(0), c_mul(c_int(2), cas_trig_half()) };
@@ -590,7 +657,7 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
         int yes = 0, no = 0, undef = 0, zero = 0, lost = 0;
         for(int i = 0; i < 7 && !zero_in[k]; i++) {
             double t = (k == 0 && n) ? hi - (hi - lo) * fr[i] * fr[i] : lo + (hi - lo) * (k == n && n ? fr[i] * fr[i] : fr[i]);
-            double v = val(f, s, t);
+            double v = gap_at(s, t) ? NAN : val(f, s, t);
             if(v == 0) { zero++; continue; }      /* UX3: no root inside the piece: e^-1000 underflowed */
             if(v != v) { undef++; continue; }     /* UX3: not real there, or inf - inf (e^1000 overflowed) */
             if(kind == R_EQ) { no++; continue; }
@@ -606,11 +673,11 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
     }
     if(turn) cas_work("One turn:", c_rel(R_LE, c_rel(R_LE, c_int(0), c_sym(s)), c_mul(c_int(2), cas_trig_half())));
     if(scale) for(int i = 0; i < n; i++) crit[i] = cas_simplify(c_mul(scale, crit[i]));
-    cas_work("Critical values:", c_list(crit, n));
-    if(!turn && !scale) abs_line(f, s, crit, top, n);       /* NOV4FIX2 */
+    if(!said) cas_work("Critical values:", c_list(crit, n));
+    if(!turn && !scale && !said) abs_line(f, s, crit, top, n);       /* NOV4FIX2 */
     for(int k = 0; k <= n; k++) {
         if(turn && (k == 0 || k == n)) continue;
-        if(outside[k]) continue;
+        if(outside[k] || said) continue;
         cx piece = (k == 0 && n) ? c_rel(R_LT, c_sym(s), crit[0]) : (k == n && n) ? c_rel(R_GT, c_sym(s), crit[n - 1])
                  : n ? c_rel(R_LT, c_rel(R_LT, crit[k - 1], c_sym(s)), crit[k]) : c_sym(s);
         cas_work(in[k] ? "Holds:" : "Fails:", piece);
@@ -620,6 +687,11 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
         if(edge[i] && !top[i]) at[i] = isfinite(val(f, s, x[i])) && holds(kind, val(f, s, x[i]));    /* a domain edge: as it is there */
     }
     if(kind == R_NE) for(int i = 0; i < n; i++) at[i] = false;
+    if(cas_gaps_n) for(int i = 0; i < n; i++) if(at[i] && gap_on(s, crit[i])) at[i] = false;
+    /* (1/x <= 1/x: every x that has a value, said as it is without the 0) */
+    bool every = cas_gaps_n > 0;
+    for(int k = 0; k <= n && every; k++) every = in[k] && (k == n || at[k] || gap_on(s, crit[k]));
+    if(every) { *all = true; return c_list(crit, 0); }
     /* pieces: runs of intervals joined through included critical values */
     cx out[MAXC + 1];
     int no = 0;

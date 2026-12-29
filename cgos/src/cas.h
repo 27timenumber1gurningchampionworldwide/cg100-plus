@@ -41,6 +41,9 @@ void cas_reset(void);
 typedef struct { int n, k, q; } cas_mark_t;             /* V110FMMECH: forget what was built since the mark, but v[0..n-1] */
 cas_mark_t cas_mark(void);
 void cas_keep(cas_mark_t m, cx *v, int n);
+cas_mark_t cas_show_begin(void);                /* V210WRONG: room of its own for writing an expression (cas_show) ... */
+void cas_show_end(cas_mark_t m);                /* ... given back whole: nothing made since is kept */
+extern bool cas_lost;                           /* something was written after the store had filled up (xs_solve looks) */
 extern int cas_mem_hit;
 extern int cas_gen;                   /* PERF2: cas_reset() count */               /* PERF2: CAS_MEMORY happened since the caller cleared it */
 
@@ -90,6 +93,11 @@ bool c_has_float(cx a);
 /* Text: parse the calculator's ASCII line form (m2_to_ascii); write a tree
    as plain text in Python/SymPy syntax (tests, and the base for display) */
 cx cas_parse(char const *ascii);
+/* V210WRONG: the parts of the line s (read as f) that can lack a value and are gone from f: x^2/x's 1/x. Till the next cas_reset() */
+#define CAS_GAPS 12
+extern cx cas_gaps[CAS_GAPS];
+extern int cas_gaps_n;
+void cas_typed_gaps(char const *s, cx f);
 cx cas_parse_arg(char const **s);     /* one argument: stops at its ',' or ')' */
 int cas_text(cx a, char *out, int size);
 
@@ -156,6 +164,7 @@ cx cas_solve_flat(cx eq, int sym, bool *all, bool pieces);       /* an equation 
 cx cas_trig_nonlinear(cx a, int sym);
 bool cas_inner_rel(cx a, bool top);
 bool cas_undefined_at(cx f, int sym, cx x);
+cx cas_typed_roots(cx r, cx eq, int sym);        /* V210WRONG: those of the roots r that both sides, as typed, have a value at */
 cx cas_csolve(cx eq, int sym, bool any);
 int cas_complex_count(cx eq, int sym);                  /* UX3: non-real roots of a real polynomial (degree 2-12), -1: not one */
 extern char cas_note[48];                               /* UX3: set by cas_line: one line under the result ("+2 complex roots ..."), or "" */                          /* UX3: complex roots: z^n = w (de Moivre), complex polynomials up to degree 4 */

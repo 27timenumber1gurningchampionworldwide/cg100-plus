@@ -907,9 +907,11 @@ void cas_show(cx a, expr_t *out)
     cursor_t c = { out, 0 };
     m2_clear(out);
     C = &c;
+    cas_mark_t m = cas_show_begin();
     if(cas_show_recip) a = recip_tidy(a);       /* V1TRIG */
     bool ix = cas_show_index;
     if(cas_index_on && cas_index_on()) cas_show_index = true;     /* V101INDEX: the setting (with + on) */
     show(a);
     cas_show_index = ix;
+    cas_show_end(m);
 }

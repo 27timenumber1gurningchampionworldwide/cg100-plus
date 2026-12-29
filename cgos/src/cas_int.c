@@ -1230,9 +1230,21 @@ __attribute__((weak)) char const *cas_undefined_text(cx f, int s, bool diverges,
     (void)f; (void)s; (void)diverges; (void)lead;
     return "Curve undefined between From, To";
 }
+/* can f have no value somewhere? A polynomial, e^x, sin, |x| can't: not looked for, 400 values are slow on the calculator */
+static bool can_break(cx e, int s)
+{
+    if(c_type(e) == C_NUM || c_type(e) == C_FLT || c_type(e) == C_SYM || c_free_of(e, s)) return false;
+    int64_t n;
+    if(c_type(e) == C_POW && !(c_integer(c_arg(e, 1), &n) && n >= 0) && !(c_free_of(c_arg(e, 0), s) && cas_eval(c_arg(e, 0), NULL) > 0)) return true;
+    if(c_type(e) == C_FN) switch(c_kind(e)) { case F_SIN: case F_COS: case F_SINH: case F_COSH: case F_TANH: case F_ATAN: case F_ASINH: case F_ABS: break; default: return true; }
+    if(c_type(e) != C_ADD && c_type(e) != C_MUL && c_type(e) != C_POW && c_type(e) != C_FN) return true;
+    for(int i = 0; i < c_n(e); i++) if(can_break(c_arg(e, i), s)) return true;
+    return false;
+}
 int cas_undefined_in(cx f, int s, double a, double b)
 {
     cas_int_at = 0;
+    if(!can_break(f, s)) return 0;
     if(a > b) { double t = a; a = b; b = t; }
     double w = (b - a) / 400, alone = NAN, at;
     for(int i = 0; i <= 400; i++) {

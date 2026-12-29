@@ -9,6 +9,8 @@ the same reasons. Each class by itself:
 4. pole      an integral over a place where the function goes to infinity: "Diverges" and where, in the six languages; one that has a value has it
 5. repeat    3+2sin(pi x/6) >= 5 is x = 3, 15
 6. sets      Functions (form): the domain and range from everywhere, not only from between -60 and 60
+6b. gone     x^2/x = 0 has no root: what cancels as it is read still has no value there
+7. full      the CAS's store full: no number written as another
 What is right was worked by hand (and by SymPy where it says so), not taken from CG100+.
     v210wrongtest.py [-v]        (SIM=... another build)"""
 import os, re, subprocess, sys
@@ -37,8 +39,8 @@ def cas(line, deg=False, lang=None):
     t = tidy(r)
     m = re.search(r'^    = (.*)$', t, re.M)
     return re.sub(r'(?<![a-z])\((-?[\d.]+)\)', r'\1', m[1]) if m else t.split('\n')[0], t
-def form(f, *rest, deg=False):
-    r = subprocess.run([SIM, '--solve', '38', '0' * 10, f, *(list(rest) + [''] * 5)[:5]], env=env(**{'SIM_DEG' if deg else 'SIM_RAD': '1'}), capture_output=True, timeout=300).stderr
+def form(f, *rest, deg=False, n=38):
+    r = subprocess.run([SIM, '--solve', str(n), '0' * 10, f, *(list(rest) + [''] * 5)[:5]], env=env(**{'SIM_DEG' if deg else 'SIM_RAD': '1'}), capture_output=True, timeout=300).stderr
     return tidy(r)
 
 J = []
@@ -57,6 +59,8 @@ for lo, hi, want in (('0', '360', '[180]'), ('180', '540', '[180,540]'), ('90', 
 C('cos x = -1', 'trigsolve(cos(x)=-1,x,0,2pi)', '[pi]')
 C('sin^2 x = 1', 'trigsolve(sin(x)^2=1,x,90,450)', '[90,270,450]', deg=True)
 C('sin^2 x = 1', 'trigsolve(sin(x)^2=1,x,0,2pi)', '[((1/2)*pi),((3/2)*pi)]')
+C('tan^2 3x = 0', 'trigsolve(tan(3x)^2=0,x,-pi,pi)', '[(-1*pi),((-2/3)*pi),((-1/3)*pi),0,((1/3)*pi),((2/3)*pi),pi]')
+C('sin^2 x = 0', 'trigsolve(1-cos(2x)=0,x,-pi,pi)', '[(-1*pi),0,pi]')
 C('tan^2 2x = 0', 'trigsolve(tan(2x)^2=0,x,0,180)', '[0,90,180]', deg=True)
 C('1+cos 2x = 0', 'trigsolve(1+cos(2x)=0,x,0,2pi)', '[((1/2)*pi),((3/2)*pi)]')
 C('no crossing at a touch', 'integrate((x-1)^2,x,0,3)', '3', no=('rosses',))
@@ -70,6 +74,10 @@ C('a touch in an inequality', 'solve(sin(x)>=1,x)', '[x==90]', deg=True)
 for line, want in (('solve(abs(x-2)=2-x)', '[x<=2]'), ('solve(abs(x^2-4)=4-x^2)', '[-2<=x<=2]'), ('solve(abs(x)+x=0)', '[x<=0]'), ('solve(abs(x)=x+1)', '[(-1/2)]'), ('solve(abs(2x)>x)', '[x<0,x>0]'),
                    ('solve(abs((x+1)^2)<=-(x+1)^2)', '[x==-1]'), ('solve(abs(x-1)<=1-x)', '[x<=1]'), ('solve(abs(x-1)>=x-1)', 'All Real Numbers'), ('solve(abs(x-1)>x-1)', '[x<1]'),
                    ('solve(abs(x)+abs(x-1)<=1)', '[0<=x<=1]'), ('solve(abs(x)<x)', 'No Solution')): C('|f|', line, want)
+# roots where several |..| meet: each part between the places where an inside is 0, by its own line
+for line, want, has in (('solve(abs(-3x+1)-abs(x+4)-abs(3x)=-3x-3)', '[0,1]', ()), ('solve(abs(-x^2-4x-4)-abs(-x-2)=0)', '[-3,-2,-1]', ()), ('solve(abs(x^2-3x)+abs(x-5)+4=9)', '[0,2,4]', ()), ('solve(abs(-2x^2+2x)-(3x-2)+abs(2x+6)=8)', '[0,(1/2),(3/2)]', ()),
+                        ('solve(abs(x)-abs(1-x)=x-1)', '[0,2]', ('The insides are 0 at: {0,1}', 'For 0<=x<=1: x=0', 'For x>=1: ~x+2=0')),
+                        ('solve(abs(x^2-4x+3)+abs(-x)-abs(-3x+6)=0)', None, ('{-1,4-', ',3}')), ('solve(abs(x+4)-abs(3x+4)=3)', 'No Solution', ('For x<=~4: 2x-3=0', 'No root in this part'))): C('several |..|', line, want, *has, no=('Critical values',))
 
 #--- 4. poles
 for f, lo, hi, t in (('1/x^2', '-1', '1', '1/x^2 is not defined at x=0'), ('1/(x-1)', '0', '3', '1/(x-1) is not defined at x=1'), ('1/(x-1)^2', '0', '1', 'is not defined at x=1'), ('tan(x)', '0', 'pi', 'tan(x) is not defined at x=pi/2'),
@@ -104,6 +112,27 @@ D('x^4-0.0002x^2', 'all real x', 'f(x)>=-1E-8')
 D('x^2-4x+7', 'all real x', 'f(x)>=3', 'It turns at (2, 3)')
 D('1/x', 'x<>0', 'f(x)<>0')
 J.append(lambda: (lambda t: ('Functions: 1/(1+sin x)', 'Range: f(x)>=0.5\n' in t, t[:400]))(form('1/(1+sin(x))')))
+#--- 6b. what cancels as soon as it is read, and has no value somewhere
+for line, want, has in (('solve(6/(9-x)+6/(x-9)=9-x)', 'No Solution', ('Reject x=9',)), ('solve((x^2-4)/(x-2)=4)', 'No Solution', ('Reject x=2',)), ('solve(x^2/x=0)', 'No Solution', ('Rejected (undefined): x=0',)),
+                        ('solve(1/(x-2)-1/(x-2)=x-2)', 'No Solution', ('A denominator is 0 there: x-2=0',)), ('solve(e^(ln(x))=-3)', 'No Solution', ('ln of 0 or a negative there: x<=0',)), ('solve(sqrt(x)^2=-3)', 'No Solution', ()),
+                        ('solve(ln(x)-ln(x)=x+3)', 'No Solution', ()), ('solve(x+1/x=1/x)', 'No Solution', ()), ('solve((x^2-x)/x=0)', '[1]', ('Exactly one solution: x=1',)), ('solve(1/(x-2)=100000000)', '[(200000001/100000000)]', ()),
+                        ('solve(x^2/x>=0)', '[x>0]', ()), ('solve(e^(ln(x))<=3)', '[0<x<=3]', ()), ('solve((x-1)^3/(x-1)<=0)', 'No Solution', ()), ('solve(1/x<=1/x)', 'All Real Numbers', ('Where both sides have a value',)),
+                        ('solve(sin(pi*x)^2/sin(pi*x)>=0)', '[0<x<1,2<x<3]', ()), ('solve(e^(ln(sin(pi*x)))<=1/2)', None, ('Holds: 0<x<0.1666666667', 'Holds: 0.8333333333<x<1', 'Fails: 1<x<2')),
+                        ('trigsolve(sin(x)^2/sin(x)=0,x,0,2pi)', 'No Solution', ()), ('trigsolve(sin(x)cos(x)/cos(x)=1/2,x,0,2pi)', '[((1/6)*pi),((5/6)*pi)]', ()), ('statpts(x^3/x)', 'No Stationary Points', ()),
+                        ('fnrange(x^2/x)', '[F0<0,F0>0]', ('Domain: x < 0 or x > 0',)), ('fnrange(e^(ln(x)))', 'F0>0', ('Domain: x > 0',))): C('cancelled', line, want, *has, no=('found numerically',))
+C('several |..|', 'solve(abs(x+1)+abs(x+4)=8)', '[(-13/2),(3/2)]', 'For ~4<=x<=~1: ~5<>0', no=('~5=0',))
+D('x^2/x', 'x<>0', 'f(x)<>0')
+D('e^(ln(x))', 'x>0', 'f(x)>0')
+D('sqrt(x)^2', 'x>=0', 'f(x)>=0')
+
+#--- 7. the CAS's store runs full: a number is never written as another one (e^4 was written as 1), and the tangent is there
+def T(f, at, *has):
+    def run():
+        t = form(f, at, n=1).replace('tan\xe5\xca', 'atan').replace('e\xe5\xc4', 'e^4')
+        return 'Tangent: %s at x=%s' % (f, at), all(h in t for h in has) and '*1' not in t and 'ERROR' not in t, t[-900:]
+    J.append(run)
+T('(e^(2x))/(atan(x))', '~2', 'Tangent: Y=-(x)/(5e^4atan(2)^2)-(2x)/(e^4atan(2))-(2)/(5e^4atan(2)^2)-(5)/(e^4atan(2))\n', 'Normal: Y=')
+T('(e^(5x))/(atan(x))', '~2', 'Tangent: Y=-(x)/(5e^(10)atan(2)^2)-(5x)/(e^(10)atan(2))-(2)/(5e^(10)atan(2)^2)-(11)/(e^(10)atan(2))\n', 'Normal: Y=')
 
 if __name__ == '__main__':
     with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
@@ -126,5 +155,5 @@ if __name__ == '__main__':
             m = l.split(' | ')
             if re_ is None: w = ((1 + 3j) / ((6 + 6j) * (-6 + 2j))) ** 5; re_, im = w.real, w.imag
             check('small: %s%s' % (q, ' (+ off)' if off else ''), len(m) == 3 and all(abs(float(g) - w) <= 1e-9 * abs(w) + (0 if w else 1e-17 * max(abs(re_), abs(im), 1)) for g, w in zip(m[1:], (re_, im))), l)
-    check('the night asks these kinds', all(k in KINDS for k in ('poles', 'modulus', 'waves', 'domains')))
+    check('the night asks these kinds', all(k in KINDS for k in ('poles', 'modulus', 'waves', 'domains', 'holes')))
     print('passed %d of %d' % (passed, total))

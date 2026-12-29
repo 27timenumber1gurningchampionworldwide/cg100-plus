@@ -7197,6 +7197,7 @@ For these x, the range is	Pour ces x, l'ensemble image est
 For two right-angled triangles with one side in common	Pour deux triangles rectangles ayant un côté commun
 For x and y together: Region of Inequalities	Pour x et y ensemble : Région d'inéquations
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Pour y=x④2②+bx+c. Si elle commence par un autre nombre, tapez aussi où elle coupe l'axe y
+For ⑥0: ⑥1	Pour ⑥0 : ⑥1
 Force (load)	Force (charge)
 Force (or velocity)	Force (ou vitesse)
 Force = impulse÷time	Force = impulsion÷durée
@@ -11104,6 +11105,7 @@ No regular polygon has this	Aucun polygone régulier n'a cela
 No repeats; the order matters	Pas de répétition ; l'ordre compte
 No resistance (else the amplitude dies away)	Pas de résistance (sinon l'amplitude diminue)
 No resistance: simple harmonic motion, d²x/dt² = -ω²x	Pas de résistance : mouvement harmonique simple, d²x/dt² = -ω²x
+No root in this part	Aucune racine dans cette partie
 No root: it never gets that high	Pas de racine : il ne monte jamais si haut
 No roots in the range: no stationary points there	Pas de racine dans l'intervalle : aucun point stationnaire
 No row and column are the same as the header: no identity, so not a group	Aucune ligne et colonne ne sont comme l'en-tête : pas de neutre, donc pas un groupe
@@ -15867,6 +15869,7 @@ The image is upside down: the scale factor is negative	L'image est à l'envers :
 The image of each corner: MN	L'image de chaque sommet : MN
 The index would be over 1	L'indice dépasserait 1
 The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	L'intérieur s'appelle u, donc l'extérieur est une fonction simple de u. On la dérive à part
+The insides are 0 at	Les intérieurs s'annulent en
 The integral	Intégrale
 The integral has no limit there	L'intégrale n'y a pas de limite
 The integral has no value	L'intégrale n'a pas de valeur

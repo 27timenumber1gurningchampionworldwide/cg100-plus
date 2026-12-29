@@ -7230,6 +7230,7 @@ For these x, the range is	Voor deze x is het bereik
 For two right-angled triangles with one side in common	Voor twee rechthoekige driehoeken met een gedeelde zijde
 For x and y together: Region of Inequalities	Voor x en y samen: Gebied van ongelijkheden
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Voor y=x④2②+bx+c. Begint die met een ander getal, typ dan ook het snijpunt met de y-as
+For ⑥0: ⑥1	Voor ⑥0: ⑥1
 Force	Kracht
 Force (load)	Kracht (last)
 Force (or velocity)	Kracht (of snelheid)
@@ -11141,6 +11142,7 @@ No regular polygon has this	Geen regelmatige veelhoek heeft dit
 No repeats; the order matters	Geen herhaling; de volgorde telt
 No resistance (else the amplitude dies away)	Geen weerstand (anders dooft de amplitude uit)
 No resistance: simple harmonic motion, d²x/dt² = -ω²x	Geen weerstand: harmonische beweging, d²x/dt² = -ω²x
+No root in this part	Geen wortel in dit deel
 No root: it never gets that high	Geen wortel: zo hoog komt het nooit
 No roots in the range: no stationary points there	Geen wortels in het interval: geen stationaire punten
 No row and column are the same as the header: no identity, so not a group	Geen rij en kolom zijn gelijk aan de kop: geen identiteit, dus geen groep
@@ -15910,6 +15912,7 @@ The image is upside down: the scale factor is negative	Het beeld staat ondersteb
 The image of each corner: MN	Het beeld van elk hoekpunt: MN
 The index would be over 1	De index zou boven 1 zijn
 The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	De binnenkant heet u, dus de buitenkant is een makkelijke functie van u. Die kan apart
+The insides are 0 at	De binnenkanten zijn 0 bij
 The integral	Integraal
 The integral has no limit there	De integraal heeft daar geen limiet
 The integral has no value	De integraal heeft geen waarde

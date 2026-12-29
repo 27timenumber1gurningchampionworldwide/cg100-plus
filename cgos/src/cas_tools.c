@@ -3479,11 +3479,23 @@ bool cas_many_to_one(cx f, int s, cx a, cx b)
     return !(a && b) && cas_has_trig(f, s) && fabs(f_at(f, s, 1e6)) < 1e4;
 }
 /* f's range for a <= x <= b (0: no end that way). 0 when there is none (cas_range_why says why) */
+/* V210WRONG: and what was typed and is gone from f (cas_gaps): x^2/x has no value at 0 */
+static cx typed_mask(cx also)
+{
+    cx v[CAS_GAPS + 1];
+    int n = 0;
+    if(also) v[n++] = also;
+    for(int i = 0; i < cas_gaps_n; i++) v[n++] = cas_gaps[i];
+    return n > 1 ? c_raw(C_ADD, v, n) : n ? v[0] : 0;
+}
 cx cas_fnrange(cx f, int s, cx a, cx b)
 {
     cas_range_why = NULL;
     cas_range_first = -1;
-    if(!rg_run(f, s, a, b)) return 0;
+    rg_mask = typed_mask(0);
+    bool const ok = rg_run(f, s, a, b);
+    rg_mask = 0;
+    if(!ok) return 0;
     /* the method: the ends, dy/dx, the stationary points */
     if(a && RG.def[0]) { cas_work("At x=", a); cas_work("f(x)=", RG.val[0]); }
     if(b && RG.def[RG.n - 1]) { cas_work("At x=", b); cas_work("f(x)=", RG.val[RG.n - 1]); }
@@ -3508,7 +3520,7 @@ bool cas_fn_sets(cx f, int s, cx a, cx b, cx also, cas_sets_t *o)
 {
     memset(o, 0, sizeof *o);
     cas_range_why = NULL;
-    rg_mask = also;
+    rg_mask = typed_mask(also);
     bool const ok = rg_run(f, s, a, b);
     rg_mask = 0;
     if(!ok) return false;

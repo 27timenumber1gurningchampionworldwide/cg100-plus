@@ -7294,6 +7294,7 @@ For these x, the range is	Para estes x, o contradomínio é
 For two right-angled triangles with one side in common	Para dois triângulos retângulos com um lado comum
 For x and y together: Region of Inequalities	Para x e y juntos: Região de inequações
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Para y=x④2②+bx+c. Se começa por outro número, escreva também onde corta o eixo y
+For ⑥0: ⑥1	Para ⑥0: ⑥1
 Force	Força
 Force (load)	Força (carga)
 Force (or velocity)	Força (ou velocidade)
@@ -11224,6 +11225,7 @@ No regular polygon has this	Nenhum polígono regular tem isto
 No repeats; the order matters	Sem repetições; a ordem conta
 No resistance (else the amplitude dies away)	Sem resistência (senão a amplitude diminui)
 No resistance: simple harmonic motion, d²x/dt² = -ω²x	Sem resistência: movimento harmónico simples, d²x/dt² = -ω²x
+No root in this part	Nenhuma raiz nesta parte
 No root: it never gets that high	Sem raiz: nunca chega tão alto
 No roots in the range: no stationary points there	Sem raízes no intervalo: não há pontos estacionários
 No row and column are the same as the header: no identity, so not a group	Nenhuma linha e coluna são iguais ao cabeçalho: sem identidade, logo não é um grupo
@@ -16025,6 +16027,7 @@ The image is upside down: the scale factor is negative	A imagem está ao contrá
 The image of each corner: MN	A imagem de cada vértice: MN
 The index would be over 1	O índice seria maior do que 1
 The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	O interior chama-se u, logo o exterior é uma função simples de u. Deriva-se à parte
+The insides are 0 at	Os interiores valem 0 em
 The integral	Integral
 The integral has no limit there	O integral não tem limite aí
 The integral has no value	O integral não tem valor

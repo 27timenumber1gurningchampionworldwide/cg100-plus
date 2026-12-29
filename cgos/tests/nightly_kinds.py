@@ -197,7 +197,12 @@ def roots_in(t, lo, hi, turn=1, n=6000):
 def is_root(t, r, q, turn=1):
     """0 there and not beside it: a difference of 1e-20 between two sides that are both 1e-20 is no root (nor sinh 80 = cosh 80, the same to
     30 digits: 120 of them; nor a place where it is 0 all round)"""
-    with mp.workdps(120): return is_root_(t, r, real_at(t, r, turn) if abs(q) < 1e-12 else q, turn)
+    with mp.workdps(120): return is_root_(t, r, beside(t, r, turn) if q is None or abs(q) < 1e-12 else q, turn)
+def beside(t, r, turn=1):
+    """its value at r; where it has none, a hair to the one side it has any: -7/3 in digits lies outside sqrt(3x+7), whose root it is
+    (values on both sides: a hole, as x^2/x has at 0, and no root)"""
+    q, l, u = (real_at(t, r + d * mp.mpf(10) ** -25 * (1 + abs(r)), turn) for d in (0, -1, 1))
+    return q if q is not None else None if l is not None and u is not None else u if l is None else l
 def is_root_(t, r, q, turn):
     s = [abs(v) for v in (real_at(t, r + d, turn) for d in (mp.mpf('0.01'), -mp.mpf('0.01'), mp.mpf('0.001'), -mp.mpf('0.001'))) if v is not None]
     return q is not None and abs(q) <= 1e-9 and bool(s) and max(s) > 0 and abs(q) <= 1e-6 * max(s)
@@ -215,6 +220,7 @@ def roots_judge(t, ours, want, lo=None, hi=None, turn=1, how='each root put into
         try: q = at(t, o, turn)
         except Branch: raise Unsure('an odd root of a negative')
         except Domain:
+            if is_root(t, o, None, turn): continue
             if any(real_at(t, o + d, turn) is not None for d in (1e-9, -1e-9)): raise Unsure('at the edge of where it has a value')
             raise Wrong('a root that is none', nice(want), 'put into the equation: it has no value there')
         step = max(mp.mpf(10) ** -9 * (1 + abs(o)), mp.mpf(10) ** -12)
@@ -832,14 +838,17 @@ class Domains:
         if 'not found' in rows.get('Range', 'not found'): raise Cant('no range')
         dom, ran = k.sets(rows['Domain'], 'x'), k.sets(rows['Range'], 'f(x)')
         seen = [(v, y) for v in (mp.mpf(-10) ** 9, mp.mpf(10) ** 9) for y in [real_at(t, v)] if y is not None]
-        for i in range(-1500, 1500):
-            v = mp.mpf(i) / 4 + mp.mpf(1) / 977 if i % 3 else mp.sign(i + 0.5) * mp.mpf(10) ** (abs(i) / mp.mpf(300))
+        ends = sorted({k.numb(c) for s in dom for l, op, r in s for c in (l, r) if c != 'x'})
+        # (between two ends close together too: 2/((-2x-3)(3x+4)) from -1.5 to -4/3)
+        for v in [mp.mpf(i) / 4 + mp.mpf(1) / 977 if i % 3 else mp.sign(i + 0.5) * mp.mpf(10) ** (abs(i) / mp.mpf(300)) for i in range(-1500, 1500)] \
+                + [a + (b - a) * j / 101 for a, b in zip(ends, ends[1:]) for j in range(1, 101)]:
             y = real_at(t, v); said, edge = k.inside(dom, v, 1e-4)
             if not edge and said != (y is not None): raise Wrong('a wrong domain', 'x = %s: %s' % (mp.nstr(v, 8), 'no value' if y is None else 'f = %s' % mp.nstr(y, 8)), 'f at 3000 places')
             if y is None: continue
             seen.append((v, y))
             said, edge = k.inside(ran, y, 1e-4)
             if not edge and not said: raise Wrong('a value outside the range', 'f(%s) = %s' % (mp.nstr(v, 8), mp.nstr(y, 8)), 'f at 3000 places')
+        if not seen: raise Unsure('no value at any place tried')
         e = sy(t)
         for c in [c for s in dom for l, op, r in s for c in (l, r) if c != 'x' and '.' not in c and 'E' not in c]:         # the ends of the domain, exactly
             w = e.subs(x, sp.sqrt(int(c[c.index('t') + 1:])) * (-1 if c[0] == '-' else 1) if 'sqrt' in c else sp.Rational(c))
@@ -847,7 +856,7 @@ class Domains:
             if k.inside(dom, k.numb(c), 0)[0] != has: raise Wrong('an end of the domain wrongly in or out', 'f(%s) = %s' % (c, w), 'SymPy')
         for v in [k.numb(c) for s in ran for l, op, r in s for c in (l, r) if c != 'x']:       # every end of the range: f comes near it
             far = lambda u: abs((lambda y: mp.inf if y is None else y)(real_at(t, u)) - v)
-            u, w = min(seen, key=lambda q: abs(q[1] - v)); lo, hi = u - 1, u + 1
+            u, w = min(seen, key=lambda q: abs(q[1] - v)); lo, hi = max([u - 1] + [d for d in ends if u - 1 < d < u]), min([u + 1] + [d for d in ends if u < d < u + 1])
             for _ in range(60):
                 m1, m2 = lo + (hi - lo) * mp.mpf('0.382'), lo + (hi - lo) * mp.mpf('0.618')
                 lo, hi = (lo, m2) if far(m1) < far(m2) else (m1, hi)
@@ -863,6 +872,68 @@ def abs_line(R, k):
     t = ('abs', R.choice([lin(nz(R, -3, 3), R.randint(-6, 6))] * 3 + [poly(nz(R, -2, 2), R.randint(-4, 4), R.randint(-6, 6))]))
     for _ in range(k): t = (R.choice('+-'), t, R.choice([('abs', lin(nz(R, -3, 3), R.randint(-6, 6))), lin(nz(R, -3, 3), R.randint(-6, 6)), R.randint(1, 6)]))
     return t
+def member(ours):
+    """is this number in the answer (SymPy's, exactly at its ends)? ours: its parts, x<=1, 0<x<2, a root by itself, True"""
+    env = dict(E=mp.e, pi=mp.pi, log=mp.log, Abs=abs, sqrt=mp.sqrt, __builtins__={})
+    def said(r):
+        v = mp.mpmathify(sp.N(r, 30))
+        for o in ours:
+            w = re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'mpf(\1)', o)
+            m = re.fullmatch(r'x(<=|>=|==|<|>)(.*)', o)
+            if not re.search('[<>=]', o): m = re.fullmatch('()(.*)', o)     # (a root by itself)
+            if m and abs(mp.mpmathify(eval(re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'mpf(\1)', m[2]), dict(env, mpf=mp.mpf))) - v) < 1e-9 * (1 + abs(v)):
+                if m[1] in ('', '<=', '>=', '=='): return True
+                continue
+            m = re.fullmatch(r'(.*?)(<=?)x(<=?)(.*)', o)
+            if m:
+                lo, hi = (mp.mpmathify(eval(re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'mpf(\1)', s), dict(env, mpf=mp.mpf))) for s in (m[1], m[4]))
+                if abs(lo - v) < 1e-9 * (1 + abs(v)): 
+                    if m[2] == '<=': return True
+                elif abs(hi - v) < 1e-9 * (1 + abs(v)):
+                    if m[3] == '<=': return True
+                elif lo < v < hi: return True
+                continue
+            if re.search('[<>=]', o) and eval(w, dict(env, x=v, mpf=mp.mpf)): return True
+            if o == 'True': return True
+        return False
+    return said
+@kind('holes', 'Equations and inequalities where part of what was typed cancels')
+class Holes:
+    """x^2/x, 1/(x-2)-1/(x-2)+.., e^(ln x), sqrt(x)^2: what is left is simple, but where the part that is gone has no value there is no answer either"""
+    @staticmethod
+    def make(R):
+        r = R.randint(-6, 6)
+        l = lin(R.choice([1, 1, 1, 2, -1, 3]), -r)
+        N = R.choice([l, lin(1, -r), lin(nz(R, -3, 3), R.randint(-6, 6)), ('*', lin(1, -r), lin(1, R.randint(-5, 5))), poly(1, R.randint(-5, 5), R.randint(-6, 6))])
+        return (R.choice(['over', 'over', 'both', 'both', 'explog', 'root', 'logs', 'power', 'twice']), N, l, R.choice([0, 0, nz(R, -5, 5)]), nz(R, -6, 6), R.choice(['=', '=', '=', '<', '>', '<=', '>=']))
+    @staticmethod
+    def tree(p):
+        w, N, l, c, k, op = p
+        return {'over': lambda: (('/', ('*', N, l), l), c), 'both': lambda: (('+', N, ('/', k, l)), ('/', k, l)), 'explog': lambda: (('exp', ('ln', l)), c), 'root': lambda: (('^', ('sqrt', l), 2), c),
+                'logs': lambda: (('+', ('ln', l), N), ('ln', l)), 'power': lambda: (('/', ('^', l, 3), l), c), 'twice': lambda: (('/', 1, ('/', 1, l)), c)}[w]()
+    @staticmethod
+    def ask(p):
+        if p[0] not in ('over', 'both', 'explog', 'root', 'logs', 'power', 'twice') or not has_x(p[1]) or not has_x(p[2]) or not isinstance(p[3], int) or not isinstance(p[4], int) or p[4] == 0: return None
+        a, b = Holes.tree(p)
+        return cas('solve(%s%s%s)' % (ty(a), p[5], ty(b))) if ok_tree(a, b) and p[5] in ('=', '<', '>', '<=', '>=') else None
+    @staticmethod
+    def judge(p, a):
+        w, N, l, c, k, op = p
+        N, l = sp.expand(sy(N)), sp.expand(sy(l))
+        g = sp.expand({'over': N - c, 'both': N, 'explog': l - c, 'root': l - c, 'logs': N, 'power': l ** 2 - c, 'twice': l - c}[w])
+        there = {'explog': lambda v: v > 0, 'logs': lambda v: v > 0, 'root': lambda v: v >= 0}.get(w, lambda v: v != 0)
+        holds = {'<': lambda v: v < 0, '>': lambda v: v > 0, '<=': lambda v: v <= 0, '>=': lambda v: v >= 0, '=': lambda v: v == 0}[op]
+        E_ = sorted(set(sp.real_roots(sp.Poly(l, x))) | (set(sp.real_roots(sp.Poly(g, x))) if g.has(x) else set()), key=lambda r: sp.N(r, 30))
+        every = a['shown'].startswith(('All Real', 'True for every'))            # ("where both sides have a value" is under it)
+        if every: ours = ['True']
+        elif a['shown'] in NONE: ours = []
+        else: q = text_of(a); ours = parts(q) if q[0] == '[' else [q]
+        said = member(ours)
+        for r in E_ + [E_[0] - 1] + [(u + v) / 2 for u, v in zip(E_, E_[1:])] + [E_[-1] + 1]:
+            has = bool(there(sp.simplify(l.subs(x, r)))); h = has and bool(holds(sp.simplify(g.subs(x, r))))
+            if every and not has: continue
+            if said(r) != h: raise Wrong('an answer where a side has no value' if not has else 'a value wrongly in or out', 'left - right is %s where %s has a value' % (g, w), 'x = %s put in: %s, the answer says %s' % (sp.N(r, 8), h, not h))
+
 @kind('modulus', 'Equations and inequalities with |..|')
 class Modulus:
     """the right side is often the inside itself, or minus it: true (or equal) for a whole stretch of x. Judged part by part: lines and
@@ -901,28 +972,7 @@ class Modulus:
         if a['shown'].startswith(('All Real', 'True for every')): ours = ['True']
         elif a['shown'] in NONE: ours = []
         else: q = text_of(a); ours = parts(q) if q[0] == '[' else [q]
-        env = dict(E=mp.e, pi=mp.pi, log=mp.log, Abs=abs, sqrt=mp.sqrt, __builtins__={})
-        def said(r):
-            v = mp.mpmathify(sp.N(r, 30))
-            for o in ours:
-                w = re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'mpf(\1)', o)
-                m = re.fullmatch(r'x(<=|>=|==|<|>)(.*)', o)
-                if not re.search('[<>=]', o): m = re.fullmatch('()(.*)', o)     # (a root by itself)
-                if m and abs(mp.mpmathify(eval(re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'mpf(\1)', m[2]), dict(env, mpf=mp.mpf))) - v) < 1e-9 * (1 + abs(v)):
-                    if m[1] in ('', '<=', '>=', '=='): return True
-                    continue
-                m = re.fullmatch(r'(.*?)(<=?)x(<=?)(.*)', o)
-                if m:
-                    lo, hi = (mp.mpmathify(eval(re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'mpf(\1)', s), dict(env, mpf=mp.mpf))) for s in (m[1], m[4]))
-                    if abs(lo - v) < 1e-9 * (1 + abs(v)): 
-                        if m[2] == '<=': return True
-                    elif abs(hi - v) < 1e-9 * (1 + abs(v)):
-                        if m[3] == '<=': return True
-                    elif lo < v < hi: return True
-                    continue
-                if re.search('[<>=]', o) and eval(w, dict(env, x=v, mpf=mp.mpf)): return True
-                if o == 'True': return True
-            return False
+        said = member(ours)
         right = 'left - right %s 0; it changes at: %s' % (op, ', '.join(map(str, E_)) or 'nowhere')
         for r in E_ + mids(E_):
             h = bool(holds(value(r)))

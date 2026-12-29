@@ -77,7 +77,7 @@ mattest 3205 60 11 image
 memfilestest 267 0 13
 menunumtest 608 0 61
 nb1test 57 0 2
-nightlytest 218 0 46
+nightlytest 221 0 45
 noexamtest 7 0 1
 noparttest 188 0 10
 normgttest 44 1 2 image
@@ -322,7 +322,7 @@ v210usbscreenstest 49 5 1 image
 v210whytest 979 47 7
 v210workingtest 47 0 1
 v210worksweep 675 0 13
-v210wrongtest 156 0 6
+v210wrongtest 192 0 6
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

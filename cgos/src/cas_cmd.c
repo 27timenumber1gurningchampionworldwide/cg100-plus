@@ -1139,6 +1139,22 @@ static bool said_always(expr_t *out, int *code, char const *line, int v, bool pr
     *code = EV_OK;
     return true;
 }
+/* V210WRONG: the roots of an equation with |..|, each piece between the places where an inside is 0 on its own: a list
+   (empty: there are none). 0: it can't, or it is true on a whole stretch */
+static cx piece_roots(cx a, int v)
+{
+    bool all = false;
+    int const nw = cas_work_n();
+    cx p = cas_solve_flat(a, v, &all, true), one[16];
+    int n = p && !all && c_type(p) == C_LIST && c_n(p) <= 16 ? c_n(p) : -1;
+    for(int i = 0; i < n; i++) {
+        cx e = c_arg(p, i);
+        if(c_type(e) != C_REL || c_kind(e) != R_EQ) { n = -1; break; }
+        one[i] = c_arg(e, 1);
+    }
+    if(n < 0) { cas_work_trim(nw); return 0; }
+    return c_list(one, n);
+}
 /* both sides the same whatever v is, or v gone from it: said, and done */
 static bool equal_sides(cx a, int v, char const *line, expr_t *out, int *code)
 {
@@ -1223,7 +1239,9 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
     cas_reset();
     cas_angle_unit = ev_angle == ANGLE_DEG ? 1 : ev_angle == ANGLE_GRA ? 2 : 0;
     cas_chain = op == OP_SOLVE;             /* GCSE: -4<2x+1<=9 */
+    char const *const s0 = s;
     cx a = cas_parse_arg(&s), r = 0;
+    if((op == OP_SOLVE || op == OP_TRIGSOLVE || op == OP_STATPTS || op == OP_FNRANGE) && gaps_in(s0)) cas_typed_gaps(s0, a);
     cas_chain = false;
     if(a && !cas_error && (ev_reason = rel_inside(a))) return true;         /* solve(x^(2=9)): *code is EV_SYNTAX */
     int pi_kind = a && op == OP_SOLVE && cas_angle_unit ? cas_pi_in_trig(a) : -1;
@@ -1416,6 +1434,8 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
                 if(!r && !cas_error) r = cas_solve_trig(a, v);       /* CQ1: the unknown inside sin/cos/tan: every root in one turn, as trigsolve( */
                 if(!r && !cas_error) { log_solve(a, v); r = cas_solve_more(a, v); }
                 if(!r && !cas_error) { cas_work_trim(nw); r = product_solve(a, v); }       /* V110MATHS3 */
+                /* V210WRONG: |x|-|1-x| = x-1 only touches 0 at x=0, in a corner: no search by signs sees that, each piece's own line does */
+                if(!r && !cas_error && !ev_complex && !cas_has_trig(a, v) && cas_has_abs(a, v) && unknowns(a) == 1) { cas_work_trim(nw); r = piece_roots(a, v); if(r && c_n(r) == 0) r = 0; else if(r) eqw = true; }
                 if(!r && !cas_error) {
                     /* CQ1: no exact method: every real root by sign changes */
                     cas_work_trim(nw);
@@ -1447,10 +1467,14 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
                     if(c_has_float(r) && !c_has_float(a)) { cas_work("No exact method: found numerically", 0); said_num = true; }
                     else if(by_giac) cas_work("Found exactly by computer algebra, each root checked", 0);
                 }
+                if(r && !cas_error && !ev_complex) r = cas_typed_roots(r, a, v);       /* V210WRONG */
                 if(r && !cas_error && c_n(r) == 0) {
                     /* UX3: never "No Solution" while a sign change search finds a root (x^x=4 said
                        No Solution: the exact route lost x=2) */
+                    int const nw2 = cas_work_n();
                     cx r2 = cas_solve_numeric(a, v);
+                    if(r2 && !cas_error) r2 = cas_typed_roots(r2, a, v);
+                    if(nw2 > nw) cas_work_trim(nw2);        /* (the exact way said why there are none) */
                     if(cas_error) cas_error = 0, r2 = 0;
                     if(r2 && c_n(r2) > 0) {
                         r = r2;
@@ -1465,21 +1489,11 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
                     return true;
                 }
             }
-            if(!r && !cas_error && !ev_complex && unknowns(a) == 1) {
-                /* V210WRONG: |x+4|-|3x+4|=3 has no root to find: each piece between the places where an inside is 0, on its own */
-                bool all = false;
-                cx p = cas_solve_flat(a, v, &all, true), one[16];
-                int n = p && !all && c_type(p) == C_LIST ? c_n(p) : -1;
-                if(n == 0) {
-                    cursor_t c = { out, 0 };
-                    m2_insert_string(&c, "No Solution");
-                    *code = EV_OK;
-                    return true;
-                }
-                for(int i = 0; i < n && i < 16; i++) one[i] = c_type(c_arg(p, i)) == C_REL && c_kind(c_arg(p, i)) == R_EQ ? c_arg(c_arg(p, i), 1) : 0;
-                bool ok = n > 0 && n <= 16;
-                for(int i = 0; i < n && ok; i++) if(!one[i]) ok = false;
-                if(ok) r = c_list(one, n);
+            if(!r && !cas_error && !ev_complex && unknowns(a) == 1 && (r = piece_roots(a, v)) != 0 && c_n(r) == 0) {
+                cursor_t c = { out, 0 };
+                m2_insert_string(&c, "No Solution");
+                *code = EV_OK;
+                return true;
             }
             if(!r && !cas_error) cas_error = CAS_MATH;
             if(r && !cas_error && !ev_complex) letter_roots(a, v);          /* EDXALG */
@@ -2360,6 +2374,7 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
             }
             if(equal_sides(a, v, ascii + 10, out, code)) return true;
             r = cas_trigsolve(a, v, lo, hi, half);
+            if(r && !cas_error) r = cas_typed_roots(r, a, v);       /* V210WRONG */
             if(!r && !cas_error && cas_trig_flat) { *code = EV_MATH; ev_reason = "True for a whole stretch of x,\nnot only for single values"; return true; }
             if(r && !cas_error && c_n(r) == 0) {
                 if(letter_stops(a, v, code)) return true;       /* (sin x = K has roots, for some K) */
