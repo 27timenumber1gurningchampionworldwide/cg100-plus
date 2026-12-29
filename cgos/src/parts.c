@@ -407,7 +407,7 @@ static int open_part(int i)
 {
     part_t const *q = &part_list[i];
     uint32_t size = ((uint32_t)q->len + PAGE - 1) & ~(uint32_t)(PAGE - 1);
-    uint32_t at = (uint32_t)(q->len + (q->zlen >> 8) + 64 - q->zlen + 3) & ~3u, all = at + (uint32_t)q->zlen;
+    uint32_t at = (uint32_t)(q->len + (q->zlen >> 8) + 64 - q->zlen + 3) & ~3u, all = at + (uint32_t)q->zlen + 1;       /* (unlz looks at the byte behind them) */
     /* (V200DIM took the variables of every part at the first opening of any, 246 KB, as one taken later lay in the way of a part in one block.
        V210PARTERR: it can be in several now, and nobody pays for what isn't opened) */
     uint32_t const most = all > size ? all : size;
