@@ -1,5 +1,5 @@
-ref: aqa D6, edexcel 4.6
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D6, edexcel 4.6, ocr 1.04k, mei Ms17
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: sequences in modelling savings interest salary pay rise compound interest depreciation model training distance loan percentage increase each year
 find: is the model arithmetic or geometric, total amount paid, in which year will it exceed, give a reason why the model may not be realistic
 

@@ -1,5 +1,5 @@
-ref: aqa R1, edexcel M8.1
-group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws
+ref: aqa R1, edexcel M8.1, ocr 3.03a, mei MF1
+group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws, ocr Forces and Newton's laws, mei Forces
 find: force diagram newtons first law newton 1 equilibrium weight normal reaction tension thrust compression friction resistance constant velocity at rest types of force
 find: draw a force diagram, show all the forces, explain why the forces are balanced, resultant force is zero
 

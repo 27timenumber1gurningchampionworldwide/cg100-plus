@@ -1,5 +1,5 @@
-ref: aqa L4, edexcel S2.4
-group: aqa L: Data presentation, edexcel S2 Data presentation
+ref: aqa L4, edexcel S2.4, ocr 2.02h, mei MD13
+group: aqa L: Data presentation, edexcel S2 Data presentation, ocr Data presentation, mei Data presentation
 find: outlier outliers anomaly cleaning data missing data errors 1.5 x iqr two standard deviations from the mean choose a diagram critique
 find: show that is an outlier, determine whether there are any outliers, explain whether the value should be removed, state the effect on the mean and standard deviation
 
@@ -17,7 +17,11 @@ find: worked example, boundaries, limits for outliers
 2. $1.5×13=19.5$
 3. Upper limit: $24+19.5=43.5$
 4. 45 > 43.5, so **yes**. (Lower limit: $11-19.5=-8.5$.)
+@ aqa edexcel ocr
 **Mean 5.4, SD 1.69, rule 2 SD:** $5.4±3.37$ is 2.03 to 8.77.
+@ mei
+**Mean 5.4, SD 1.78, rule 2 SD:** $5.4±3.56$ is 1.84 to 8.96.
+@ all
 + Work out the limit, **compare**, then say it.
 
 ## Leave it out?

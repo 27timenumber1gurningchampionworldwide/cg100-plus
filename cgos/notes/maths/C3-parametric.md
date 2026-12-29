@@ -1,5 +1,5 @@
-ref: aqa C3, edexcel 3.3
-group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry
+ref: aqa C3, edexcel 3.3, ocr 1.03g, mei Mg12
+group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry, ocr Coordinate geometry, mei Coordinate geometry
 find: parametric equations parameter cartesian equation eliminate t curve x and y in terms of t ellipse
 find: find the cartesian equation, show that the cartesian equation is, state the domain, convert between parametric and cartesian
 

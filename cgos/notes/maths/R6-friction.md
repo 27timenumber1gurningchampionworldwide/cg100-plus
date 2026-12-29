@@ -1,5 +1,5 @@
-ref: aqa R6, edexcel M8.6
-group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws
+ref: aqa R6, edexcel M8.6, ocr 3.03r, mei MF10
+group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws, ocr Forces and Newton's laws, mei Forces
 find: friction coefficient of friction mu limiting friction rough surface f = mu r on the point of moving slip static friction
 find: find the coefficient of friction, show that the block does not move, find the least value of P, the particle is about to slide, rough plane
 

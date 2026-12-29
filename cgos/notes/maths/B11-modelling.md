@@ -1,5 +1,5 @@
-ref: aqa B11, edexcel 2.11
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B11, edexcel 2.11, ocr 1.02z, mei Mf8
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Functions
 find: model modelling models limitation limitations refinement refine improve assumption evaluate the model valid suitable criticise
 find: give a reason why the model may not be suitable, suggest an improvement, comment on the validity, state a limitation of the model, explain what the constant represents
 

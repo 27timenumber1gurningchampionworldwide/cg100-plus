@@ -1,5 +1,5 @@
-ref: aqa E7, edexcel 5.7
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E7, edexcel 5.7, ocr 1.05o, mei Mt7
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: solve trig equations trigonometric equation solutions in the interval sin x = cos x = tan x = general quadratic in sin cast diagram multiple angles missing solutions
 find: solve for 0 < x < 360, 0 to 2 pi, find all the solutions, giving your answers to 1 decimal place, explain the error the student has made, hence solve
 

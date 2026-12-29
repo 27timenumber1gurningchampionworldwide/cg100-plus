@@ -1,5 +1,5 @@
-ref: aqa E8, edexcel 5.8
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E8, edexcel 5.8, ocr 1.05p, mei Mt20
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: prove trig identity show that identity proof left hand side right hand side trigonometric proofs
 find: prove that, show that sin 2x / (1 + cos 2x) = tan x, cosec x - sin x, hence solve the equation
 

@@ -1,5 +1,5 @@
-ref: aqa D1b, edexcel 4.1b
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D1b, edexcel 4.1b, ocr 1.04c, mei Ms3
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: binomial expansion negative power fractional power rational n validity valid for range of values of x approximation general binomial
 find: state the range of values of x for which the expansion is valid, find an approximation to root, up to and including the term in x^2
 

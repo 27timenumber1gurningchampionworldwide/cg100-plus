@@ -1,5 +1,5 @@
-ref: aqa D2, edexcel 4.2
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D2, edexcel 4.2, ocr 1.04e, mei Ms6
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: sequence sequences nth term recurrence relation term to term increasing decreasing periodic period order limit converges iteration u_n+1
 find: find the first four terms, show that the sequence is periodic, find the limit L, state the period, deduce the sum of the first 100 terms
 

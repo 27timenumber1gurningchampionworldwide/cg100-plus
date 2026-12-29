@@ -1,5 +1,5 @@
-ref: aqa G2, edexcel 7.2
-group: aqa G: Differentiation, edexcel 7 Differentiation
+ref: aqa G2, edexcel 7.2, ocr 1.07i, mei Mc5
+group: aqa G: Differentiation, edexcel 7 Differentiation, ocr Differentiation, mei Calculus
 find: derivatives table differentiate x^n e^x ln x sin cos tan a^x power rule sec cosec cot standard results
 find: find dy/dx, differentiate y = 3x^4, differentiate square root, differentiate 1/x^2, derivative of 2^x
 
@@ -17,6 +17,8 @@ find: find dy/dx, differentiate y = 3x^4, differentiate square root, differentia
 These are only true with x in **radians**.
 @ aqa
 The booklet has tan x. The k comes from the chain rule.
+@ ocr mei
+The booklet has tan kx.
 @ all
 
 ## The other given ones
@@ -29,7 +31,7 @@ find: derivative of sec x, cosec x, cot x
 | $cot(x)$ | $-cosec^2(x)$ |
 @ edexcel
 The booklet has them with kx: sec kx gives k sec kx tan kx, and so on.
-@ aqa
+@ aqa ocr mei
 With kx inside, multiply by k.
 @ all
 

@@ -1,5 +1,5 @@
-ref: aqa F5, edexcel 6.5
-group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
+ref: aqa F5, edexcel 6.5, ocr 1.06g, mei ME6
+group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms, ocr Exponentials and logarithms, mei Exponentials and logarithms
 find: solve a^x = b exponential equation take logs both sides hidden quadratic in e^x disguised quadratic change of base
 find: solve 3^(2x+1) = 5, solve e^2x - 5e^x + 6 = 0, 3 significant figures, exact answer in terms of ln
 

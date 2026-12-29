@@ -1,5 +1,5 @@
-ref: aqa B5, edexcel 2.5
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B5, edexcel 2.5, ocr 1.02g, mei Ma7
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Algebra
 find: inequality inequalities set notation interval region shade dashed solid line greater than less than union intersection solve inequalites
 find: find the values of x for which, set of values, give your answer in set notation, both inequalities, shade the region
 

@@ -1,5 +1,5 @@
-ref: aqa E9, edexcel 5.9
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E9, edexcel 5.9, ocr 1.05q, mei Mt21
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: trig model tide depth of water harbour ferris wheel temperature daylight sine wave modelling context vectors kinematics forces
 find: find the maximum height, the first time when, how long is the depth more than, explain why the model
 

@@ -1,5 +1,5 @@
-ref: aqa J1, edexcel 10.1
-group: aqa J: Vectors, edexcel 10 Vectors
+ref: aqa J1, edexcel 10.1, ocr 1.10a, mei Mv1
+group: aqa J: Vectors, edexcel 10 Vectors, ocr Vectors, mei Vectors
 find: vector vectors i j k column vector two dimensions three dimensions components scalar notation
 find: write as a column vector, in terms of i and j
 

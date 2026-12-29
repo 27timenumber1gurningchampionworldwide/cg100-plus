@@ -1,5 +1,5 @@
-ref: aqa B9, edexcel 2.9
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B9, edexcel 2.9, ocr 1.02w, mei MC7
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Graphs
 find: transformation transformations translation stretch reflection vector scale factor maps onto graph transform
 find: describe fully the single transformation, describe a sequence of transformations, sketch y = 2f(x), sketch y = f(x+3), sketch y = f(2x)
 

@@ -25,8 +25,8 @@
  tan θ
  tan θ−
  to both sides
- what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will
  what why how does do is but when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each also very more most only same other such any all both
+ what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will
 # Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
 #Big Data
 #Von Neumann, Harvard
@@ -447,6 +447,8 @@ For large x: y→0
 Forces of (%1, %2) N and (%3, %4) N act on a mass of %7 kg. Find the size of its acceleration, to 3 significant figures
 Formulae: Edexcel
 Formulae: GCSE
+Formulae: OCR
+Formulae: OCR MEI
 Frac
 Français
 Friction = μR = ⑥0
@@ -528,9 +530,9 @@ Intersection=Intsect
 Intg
 Inverse = (1/det)
 Italiano
+Its code: JetBrains Mono, (C) its authors, SIL OFL 1.1
 Its length = ⑥0
 Its maths: Computer Modern, (C) AMS, SIL OFL 1.1
-Its code: JetBrains Mono, (C) its authors, SIL OFL 1.1
 Its new duration: a number
 Its value: %s=0
 Iₙ = ∫⑥0 dx-∫⑥0sech² dx
@@ -947,7 +949,9 @@ Var(aX+b) = a²Var(X) = (⑥0)²×⑥1 = ⑥2
 Var(mean) = Var(X)÷⑥0 = ⑥1
 Variance = %s
 Variance = (1-p)÷p² = %1÷%2² = %3
+Variance = Sxx÷(n-1) = %s÷%s = %s
 Variance = np(1-p) = %1×%2×%3 = %4
+Variance = Σ(x-\xc2)²÷(n-1) = %s÷%s = %s
 Variance = Σ(x-\xc2)²÷n = %s÷%s = %s
 Variance = Σx²÷n-\xc2²
 Variance = σ² = %1² = %2
@@ -999,6 +1003,7 @@ Yst
 Z=[11,12,13,17,8,16];A=[&23,24,27,35,16,32];C=[&1,2,3,-1,-2,-2];?'Electrons'
 Zst
 [%s]\nAlready Exists\nOverwrite OK?
+\xc2 = Σx ÷ n,  s = √(Sxx ÷ (n-1))
 \xc2 = Σx ÷ n,  σ = √(Sxx ÷ n)
 `ang
 a and b: numbers

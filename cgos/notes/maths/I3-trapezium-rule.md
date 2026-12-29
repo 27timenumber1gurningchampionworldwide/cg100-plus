@@ -1,5 +1,5 @@
-ref: aqa I3, edexcel 9.4
-group: aqa I: Numerical methods, edexcel 9 Numerical methods
+ref: aqa I3, edexcel 9.4, ocr 1.09f, mei Mc34
+group: aqa I: Numerical methods, edexcel 9 Numerical methods, ocr Numerical methods, mei Numerical methods
 find: trapezium rule numerical integration strips ordinates over estimate under estimate approximate area trapezoidal trapezoid
 find: use the trapezium rule with 4 strips, explain whether your answer is an overestimate or an underestimate, how could the estimate be improved
 

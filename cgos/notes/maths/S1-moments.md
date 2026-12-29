@@ -1,5 +1,5 @@
-ref: aqa S1, edexcel M9.1
-group: aqa S: Moments, edexcel M9 Moments
+ref: aqa S1, edexcel M9.1, ocr 3.04a, mei MF13
+group: aqa S: Moments, edexcel M9 Moments, ocr Moments, mei Rigid bodies
 find: moment moments turning effect beam plank rod seesaw tilting pivot support uniform non uniform centre of mass ladder newton metres
 find: find the reaction at each support, the beam is on the point of tilting, find the distance, state how you have used that the rod is uniform, take moments about A
 
@@ -68,7 +68,7 @@ find: child walks towards the support, what happens to the reaction, tension in 
 find: centre of mass, non-uniform rod, find the position of the centre of mass
 
 The weight acts at an unknown distance x from one end. Use two facts (two reactions, or two cases) to find x.
-@ edexcel
+@ edexcel ocr
 ## Force at an angle
 find: inclined force, perpendicular distance, component, resolve
 

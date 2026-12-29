@@ -1,5 +1,5 @@
-ref: aqa M1, edexcel S3.1
-group: aqa M: Probability, edexcel S3 Probability
+ref: aqa M1, edexcel S3.1, ocr 2.03a, mei Mu1
+group: aqa M: Probability, edexcel S3 Probability, ocr Probability, mei Probability
 find: probability venn diagram mutually exclusive independent events union intersection complement set notation addition rule exhaustive
 find: show that A and B are independent, find P(A or B), find P(A' and B), are the events mutually exclusive
 

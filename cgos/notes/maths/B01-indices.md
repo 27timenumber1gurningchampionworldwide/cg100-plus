@@ -1,5 +1,5 @@
-ref: aqa B1, edexcel 2.1
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B1, edexcel 2.1, ocr 1.02a, mei Ma12
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Algebra
 find: indices index laws of indices power powers exponent exponents rational negative fractional simplify express in the form x^n indicies
 find: write as a power of x, write as a single power of 2, simplify fully, root as a power
 

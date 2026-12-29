@@ -1,5 +1,5 @@
-ref: aqa F2, edexcel 6.2
-group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
+ref: aqa F2, edexcel 6.2, ocr 1.06b, mei ME9
+group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms, ocr Exponentials and logarithms, mei Exponentials and logarithms
 find: gradient of e^kx derivative of e^kx exponential model suitable rate of change proportional
 find: explain why an exponential model is suitable, show that the rate is proportional to y
 

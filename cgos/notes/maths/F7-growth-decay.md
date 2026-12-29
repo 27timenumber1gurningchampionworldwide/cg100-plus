@@ -1,5 +1,5 @@
-ref: aqa F7, edexcel 6.7
-group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
+ref: aqa F7, edexcel 6.7, ocr 1.06i, mei ME11
+group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms, ocr Exponentials and logarithms, mei Exponentials and logarithms
 find: exponential growth and decay model half life radioactive drug concentration population compound interest cooling temperature limitation refinement initial rate
 find: find the initial value, find the value of k, how long until, rate of change when t =, long term value, explain a limitation of the model
 

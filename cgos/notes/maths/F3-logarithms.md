@@ -1,5 +1,5 @@
-ref: aqa F3, edexcel 6.3
-group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
+ref: aqa F3, edexcel 6.3, ocr 1.06c, mei ME2
+group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms, ocr Exponentials and logarithms, mei Exponentials and logarithms
 find: logarithm definition log base a natural log ln x graph of ln x inverse of e^x logs loga
 find: sketch y = ln x, write as a logarithm, solve ln x = 3, domain of ln(x-2)
 

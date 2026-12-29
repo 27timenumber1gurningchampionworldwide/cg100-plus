@@ -1,5 +1,5 @@
-ref: aqa H2, edexcel 8.2
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H2, edexcel 8.2, ocr 1.08b, mei Mc20
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: integrals table integrate x^n 1/x e^kx sin kx cos kx sec squared ln sin squared cos squared tan squared trig identities before integrating
 find: find the integral, integrate root x, integrate (2x+1)^5, integrate sin^2 x, integrate 1/(2x+3)
 
@@ -12,8 +12,13 @@ find: find the integral, integrate root x, integrate (2x+1)^5, integrate sin^2 x
 | $e^(kx)$ | $e^(kx)/k$ | learn |
 | $sin(kx)$ | $-cos(kx)/k$ | learn |
 | $cos(kx)$ | $sin(kx)/k$ | learn |
+@ aqa edexcel
 | $tan(x)$ | $ln\|sec(x)\|$ | given |
 | $cot(x)$ | $ln\|sin(x)\|$ | given |
+@ ocr mei
+| $tan(x)$ | $ln\|sec(x)\|$ | learn |
+| $cot(x)$ | $ln\|sin(x)\|$ | learn |
+@ all
 Each one **+ c**. The first is for n not −1.
 Divide by k, not times k. And **−cos** for sin.
 @ edexcel
@@ -48,7 +53,7 @@ find: linear inside, integrate (ax+b)^n, integrate 1/(ax+b), reverse chain rule
 find: top is the derivative of the bottom, ln of the bottom, integrate by recognition, x/(x^2+1)
 
 **$$∫f'(x)/f(x)*dx=ln|f(x)|+c$$**
-@ aqa
+@ aqa ocr mei
 This one is in the booklet.
 @ edexcel
 This one is **not** in the booklet: learn it.

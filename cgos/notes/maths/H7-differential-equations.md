@@ -1,5 +1,5 @@
-ref: aqa H7, edexcel 8.7
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H7, edexcel 8.7, ocr 1.08k, mei Mc32
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: differential equation separate the variables separable separation of variables general solution particular solution initial condition boundary dy/dx = xy
 find: solve the differential equation, given that y = 2 when x = 0, find y in terms of x, giving your answer in the form y = f(x)
 

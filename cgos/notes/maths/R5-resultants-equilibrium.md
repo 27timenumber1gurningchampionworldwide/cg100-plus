@@ -1,5 +1,5 @@
-ref: aqa R5, edexcel M8.5
-group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws
+ref: aqa R5, edexcel M8.5, ocr 3.03p, mei MF4
+group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws, ocr Forces and Newton's laws, mei Forces
 find: resolve forces components resultant equilibrium two strings triangle of forces magnitude and direction of the resultant three forces variable force f = m dv/dt
 find: find the magnitude and direction of the resultant, the particle is in equilibrium find P and theta, find the tension in each string
 

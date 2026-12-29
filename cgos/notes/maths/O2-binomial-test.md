@@ -1,5 +1,5 @@
-ref: aqa O2, edexcel S5.2
-group: aqa O: Hypothesis testing, edexcel S5 Hypothesis testing
+ref: aqa O2, edexcel S5.2, ocr 2.05b, mei MH5
+group: aqa O: Hypothesis testing, edexcel S5 Hypothesis testing, ocr Hypothesis testing, mei Hypothesis testing
 find: binomial hypothesis test proportion critical region actual significance level p-value test probability one tail two tail
 find: test at the 5% level whether the proportion has increased, find the critical region, state the actual significance level, carry out a hypothesis test
 
