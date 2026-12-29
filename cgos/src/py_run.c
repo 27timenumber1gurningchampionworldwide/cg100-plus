@@ -142,7 +142,8 @@ bool py_start(void)
     mpy_pystack = os_extras ? 8192 : 4096;      /* (CG100+: a recursion twice as deep) */
     plus = os_extras;
     /* (the stack after the room is made, not before: 48 KB were refused with 1.5 MB in parts that were only open) */
-    parts_make_room(1350 * 1024);
+    /* (V210PERF: the interpreter's part, 200 KB of it, is nearly always open by now: Solve a Question was closed for memory nobody took) */
+    parts_make_room((PART_IS_OPEN(pyplus) ? 1250 : 1350) * 1024);
     if(!stack_make()) return refused("Python: no memory for the script's stack, 48 KB");
     if(!start()) return refused(on_part ? "Python: no memory for the script, 64 KB or more" : "Python: its part would not open");
     return true;

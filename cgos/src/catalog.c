@@ -948,11 +948,12 @@ static bool same(char const *a, char const *b, int n)
    differentiate: differentiation, sign: Signs); at least 3 letters are kept */
 static int stem_len(char const *w, int n)
 {
-    static char const *const suf[] = { "ations", "ation", "ative", "ions", "ives", "ion", "ing", "ive", "ate",
-                                       "ed", "es", "al", "s", "e", "y" };
+    static struct { int8_t n; char s[7]; } const suf[] = { { 6, "ations" }, { 5, "ation" }, { 5, "ative" }, { 4, "ions" }, { 4, "ives" }, { 3, "ion" }, { 3, "ing" },
+        { 3, "ive" }, { 3, "ate" }, { 2, "ed" }, { 2, "es" }, { 2, "al" }, { 1, "s" }, { 1, "e" }, { 1, "y" } };
+    if(n < 4 || !(1u << (w[n - 1] & 31) & (1u << ('s' & 31) | 1u << ('n' & 31) | 1u << ('e' & 31) | 1u << ('g' & 31) | 1u << ('d' & 31) | 1u << ('l' & 31) | 1u << ('y' & 31)))) return n;     /* (no ending ends in another letter) */
     for(unsigned i = 0; i < sizeof suf / sizeof *suf; i++) {
-        int l = (int)strlen(suf[i]);
-        if(n - l >= 3 && same(w + n - l, suf[i], l)) return n - l;
+        int l = suf[i].n;
+        if(n - l >= 3 && same(w + n - l, suf[i].s, l)) return n - l;
     }
     return n;
 }
