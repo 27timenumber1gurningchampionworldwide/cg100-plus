@@ -149,6 +149,8 @@
   check has to find, the page's keys; the calculator's files, their lists, links and search, damaged files. When only cgos/notes/ changed, `run.sh --touched` runs this one, v210practicaltest.py and v210gcsenotestest.py, nothing else
 - v210practicaltest.py (V210PRACT): the 36 required practicals (cgos/notes/*/RP*.md): all there, listed together, found by number and by what they are about, what was wrong
   once in their science, and that no line of a note begins with a space or a comma
+- v210ocrmathstest.py (V210OCRMATHS): OCR and OCR MEI for A-level Maths: choosing them, their formulae pages against the printed ones, rounding, MEI's
+  standard deviation against Python's, no other board's words, the notes' numbers and headings
 - v210gcsenotestest.py (V210GCSENOTES): how the notes of the GCSE sciences are written: a cross is a mistake and no advice, no "!" and capitals for emphasis, tables as wide as
   their heads, no word wider than its box, practicals with their own specification's number, what is on the equation sheet; drawings that were wrong once; the search on HOME
 - v210textest.py (V210TEX): maths in TeX's letters on the pages that are read: every form of docs/NOTES.md and every formula of the notes, TeX's spaces, sizes and the base

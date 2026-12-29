@@ -1,26 +1,46 @@
-ref: aqa L3, edexcel S2.3
-group: aqa L: Data presentation, edexcel S2 Data presentation
+ref: aqa L3, edexcel S2.3, ocr 2.02f, mei MD10
+group: aqa L: Data presentation, edexcel S2 Data presentation, ocr Data presentation, mei Data presentation
 find: averages and spread median mode range interquartile range variance standard deviation quartiles sigma x sum of x squared averages measures of spread central tendency grouped data midpoints
 find: calculate an estimate of the mean, show that the standard deviation is, find the mean of the combined, why is it only an estimate
 
 # Mean, Standard Deviation
 
 $$bar(x)=(∑x)/n$$ learn
+@ aqa edexcel ocr
 $$σ=sqrt((∑x^2)/n-bar(x)^2)$$ given
 **Variance** is $σ^2$, the "mean of the squares − square of the mean".
+@ mei
+$$S_"xx"=∑x^2-n*bar(x)^2$$ given
+$$s=sqrt(S_"xx"/(n-1))$$ given
+**Variance** is $s^2$. Divide by **n − 1**, not by n.
+With frequencies: Σf for n, Σfx for Σx, Σfx² for Σx².
+On the calculator: Statistics, enter the list, 1-Variable: $bar(x)$, Σx, Σx² and **sₓ**.
+@ aqa edexcel ocr
 With frequencies: $(∑f*x)/(∑f)$ for the mean, $(∑f*x^2)/(∑f)$ for the mean of the squares.
 On the calculator: Statistics, enter the list, 1-Variable: $bar(x)$, Σx, Σx² and **σx**.
+@ all
 
 ## From totals
 find: summary statistics, given sum x and sum x^2, sum of (x - mean)^2
 
 > n = 10, Σx = 54, Σx² = 320
 1. Mean: **$54/10=5.4$**
+@ aqa edexcel ocr
 2. Variance: $320/10-5.4^2=2.84$
 3. The root: **$σ=√2.84=1.69$**
 **Given** $∑(x-bar(x))^2$**:** divide by n, then take the root.
+@ mei
+2. $S_"xx"=320-10×5.4^2=28.4$
+3. Variance: $28.4/9=3.16$
+4. The root: **$s=√3.16=1.78$**
+**Given** $∑(x-bar(x))^2$**:** that is Sₓₓ. Divide by n − 1, then take the root.
+@ all
 ! The root comes last. Variance and standard deviation are not the same.
+@ aqa edexcel ocr
 sₓ on the calculator divides by n − 1 and is a little larger. σ is the formula above: use it unless the question says otherwise.
+@ mei
+σₓ on the calculator divides by n and is a little smaller. MEI's papers mean s.
+@ all
 
 ## Quartiles
 find: median of a list, lower quartile upper quartile, position (n+1)/4, IQR
@@ -59,7 +79,7 @@ Go back to **totals**. The 10 values above and an 11th, 12:
 $$∑x=54+12=66$$
 $$"mean"=66/11=6$$
 Add the Σx² in the same way, never the σ's.
-@ edexcel
+@ edexcel mei
 ## Coding
 find: coded data, y = (x - a)/b, effect of coding on mean and standard deviation
 
@@ -68,6 +88,7 @@ $$"mean of x"=b×"mean of y"+a$$
 **$$"SD of x"=b×"SD of y"$$**
 Adding or taking away doesn't change the spread.
 
+@ edexcel
 ## Median from a grouped table
 find: linear interpolation, percentile, interpercentile range, estimate the median, Sxx
 

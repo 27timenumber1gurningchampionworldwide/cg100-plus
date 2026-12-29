@@ -1,5 +1,5 @@
-ref: aqa F6, edexcel 6.6
-group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
+ref: aqa F6, edexcel 6.6, ocr 1.06h, mei ME7
+group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms, ocr Exponentials and logarithms, mei Exponentials and logarithms
 find: logarithmic graphs straight line reduce to linear form y = ax^n y = kb^x estimate parameters log y against log x log y against x
 find: explain why the graph is a straight line, use the graph to find the values of a and n, gradient and intercept, plot log10 y
 

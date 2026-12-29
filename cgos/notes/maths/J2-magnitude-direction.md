@@ -1,5 +1,5 @@
-ref: aqa J2, edexcel 10.2
-group: aqa J: Vectors, edexcel 10 Vectors
+ref: aqa J2, edexcel 10.2, ocr 1.10c, mei Mv3
+group: aqa J: Vectors, edexcel 10 Vectors, ocr Vectors, mei Vectors
 find: magnitude of a vector modulus length direction angle unit vector bearing component form magnitude/direction form
 find: find the magnitude, find the angle the vector makes with i, find a unit vector in the direction of, find a vector of magnitude 10 parallel to
 

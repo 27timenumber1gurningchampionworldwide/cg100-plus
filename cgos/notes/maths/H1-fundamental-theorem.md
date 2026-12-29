@@ -1,5 +1,5 @@
-ref: aqa H1, edexcel 8.1
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H1, edexcel 8.1, ocr 1.08a, mei Mc19
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: fundamental theorem of calculus integration reverse of differentiation constant of integration definite integral limits evaluate intergration
 find: given f'(x) and a point on the curve find f(x), find the equation of the curve, find the value of the constant, evaluate the integral
 

@@ -23,7 +23,7 @@ NOTES = os.path.join(CGOS, 'notes')
 SIM = os.environ.get('CG_SIM') or os.path.join(CGOS, 'sim', 'build', 'sim')
 BOARDS = ['aqa', 'edexcel', 'ocr', 'mei']
 # a subject's folder (its key in src/subject.c) and the boards it has
-SUBJECTS = {'maths': ['aqa', 'edexcel'], 'further': ['aqa', 'edexcel', 'ocr', 'mei'], 'biology': ['aqa'], 'chemistry': ['aqa'],
+SUBJECTS = {'maths': ['aqa', 'edexcel', 'ocr', 'mei'], 'further': ['aqa', 'edexcel', 'ocr', 'mei'], 'biology': ['aqa'], 'chemistry': ['aqa'],
             'physics': ['aqa'], 'computing': ['aqa'], 'gcse': ['aqa', 'edexcel'],
             'gcsebio': ['aqa'], 'gcsechem': ['aqa'], 'gcsephys': ['aqa']}
 KINDS = ('note', 'form', 'solve', 'practise', 'show', 'search')
@@ -493,6 +493,18 @@ def ref_key(ref):
     return [(0, int(p), '') if p.isdigit() else (1, 0, p) for p in re.findall(r'\d+|[^\d.]+', ref)]
 
 
+# H640's topics as its specification has them: they are not in the order of their letters, and three letters begin twice
+MEI = 'Mp1 Ma1 Mf1 MC1 Mg1 Ms1 Mt1 ME1 Mc1 Me1 Mv1 Mp21 MD1 Mu1 MR1 MH1 Mp31 Mk1 My1 MF1 Mn1 MF13'.split()
+
+
+def board_key(ref, subject, board):
+    m = re.match(r'(M[A-Za-z])(\d+)', ref) if (subject, board) == ('maths', 'mei') else None
+    if not m:
+        return ref_key(ref)
+    at = max((i for i, x in enumerate(MEI) if x[:2] == m[1] and int(x[2:]) <= int(m[2])), default=len(MEI))
+    return [(2, at, '')] + ref_key(ref)
+
+
 class Compiled:
     """one note as the calculator has it"""
     def __init__(self, n, all_refs, raw):
@@ -610,7 +622,7 @@ def subject_file(subject, notes, all_refs, raw):
     # the texts, in the order of the first board: what lies together is alike
     def order(b):
         mine = [i for i, t in enumerate(topics) if b in t.n.boards]
-        return sorted(mine, key=lambda i: (ref_key(topics[i].n.ref.get(b, '')), i))
+        return sorted(mine, key=lambda i: (board_key(topics[i].n.ref.get(b, ''), subject, b), i))
     lie = order(has[0])
     lie += [i for i in range(len(topics)) if i not in lie]
     topics = [topics[i] for i in lie]

@@ -1,5 +1,5 @@
-ref: aqa D5, edexcel 4.5
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D5, edexcel 4.5, ocr 1.04i, mei Ms14
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: geometric sequence geometric series geometric progression GP common ratio nth term sum of n terms sum to infinity convergent converges divergent modulus of r
 find: show that the common ratio is, find the sum to infinity, explain why the sum to infinity exists, first term to exceed
 

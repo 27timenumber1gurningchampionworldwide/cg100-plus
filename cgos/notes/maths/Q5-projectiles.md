@@ -1,5 +1,5 @@
-ref: aqa Q5, edexcel M7.5
-group: aqa Q: Kinematics, edexcel M7 Kinematics
+ref: aqa Q5, edexcel M7.5, ocr 3.02h, mei My1
+group: aqa Q: Kinematics, edexcel M7 Kinematics, ocr Kinematics, mei Projectiles
 find: projectile projectiles range time of flight greatest height trajectory angle of projection horizontal vertical components parabola path thrown kicked
 find: find the horizontal distance, find the speed and direction when it hits the ground, show that the equation of the path is, state an assumption, for how long is it above
 

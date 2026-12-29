@@ -101,7 +101,8 @@ FILES = [
     ('... with only one value', cfg(1, more=1), want('Edexcel', 'All boards'), SCI),
     ('the list: Further OCR, Physics', cfg(0, more=SUBJ - 80 + 7, subj=[1, 4, 1, 1, 2, 1, 1]), want('', 'OCR'), ['Physics']),
     ('the list: nothing', cfg(0, more=SUBJ - 80 + 7, subj=[1] * 7), want(), []),
-    ('the list with boards nobody has', cfg(0, more=SUBJ - 80 + 7, subj=[4, 6, 5, 2, 2, 2, 6]), want('AQA', 'All boards', 'AQA'), SCI + ['GCSE Maths']),
+    ('the list: OCR, OCR MEI', cfg(0, more=SUBJ - 80 + 7, subj=[4, 5, 1, 1, 1, 1, 1]), want('OCR', 'OCR MEI'), []),
+    ('the list with boards nobody has', cfg(0, more=SUBJ - 80 + 7, subj=[6, 6, 5, 2, 2, 2, 6]), want('AQA', 'All boards', 'AQA'), SCI + ['GCSE Maths']),
 ]
 for (name, data, page, home), a, b in zip(FILES, pool.map(lambda f: with_file(f[1], PAGE), FILES), pool.map(lambda f: with_file(f[1], 'HOME UP'), FILES)):
     check(name + ': the page', boards(a) == page, (boards(a), page))
@@ -126,7 +127,7 @@ with tempfile.TemporaryDirectory() as d:
     run(PAGE + 'OK DOWN OK BACK', SIM_STORE=d, SIM_SUBJ='fresh')
     check('saved: Edexcel', saved(d) == ([3, 1, 1, 1, 1, 1, 1], 1), saved(d))
     check('... a restart later', boards(run(PAGE, SIM_STORE=d)) == want('Edexcel'))
-    run(PAGE + 'OK DOWN OK BACK', SIM_STORE=d)      # (the list opens on Edexcel)
+    run(PAGE + 'OK DOWN DOWN DOWN OK BACK', SIM_STORE=d)      # (the list opens on Edexcel)
     check('"Not taken" is under its boards', saved(d)[0][0] == 1, saved(d))
     r = run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK BACK HOME HOME UP', SIM_STORE=d)
     check('Physics ticked: on HOME at once', cells(r) == ['Physics'], r['t'])
@@ -143,7 +144,7 @@ check('... and BACK is Settings again', 'Exam Board' in run('HOME 1 SETTINGS ' +
 
 #--- 3. boards --------------------------------------------------------------------------------------------------------
 src = open('../src/subject.c').read()
-for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel'], ['AQA', 'Edexcel', 'OCR', 'OCR MEI', 'All boards'], None, None, None, None, ['AQA', 'Edexcel']])):
+for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel', 'OCR', 'OCR MEI'], ['AQA', 'Edexcel', 'OCR', 'OCR MEI', 'All boards'], None, None, None, None, ['AQA', 'Edexcel']])):
     r = run(PAGE + 'DOWN ' * i + 'OK', SIM_SUBJ='none')
     pop = [x for x in r['t'][r['t'].index(n + ':') + 1:]] if n + ':' in r['t'] else None
     check(n + ': the boards it offers', pop == w, (r['t'], w))
@@ -263,7 +264,9 @@ CASES = [
     ('capital letters and spaces', H + b' Maths = Edexcel\nBIOLOGY \n', want('Edexcel'), ['Biology']),
     ('not in it: not taken', H + b'chemistry\n', want(), ['Chemistry']),
     ('lines of a newer installer', H + b'maths=edexcel\nmusic=aqa\n# hello\n\nphysics=ocr\n', want('Edexcel'), ['Physics']),
-    ('a board it has not', H + b'maths=ocr\ncomputing\n', want('AQA'), ['Comp Science']),
+    ('OCR', H + b'maths=ocr\ncomputing\n', want('OCR'), ['Comp Science']),
+    ('OCR MEI', H + b'maths=mei\n', want('OCR MEI'), []),
+    ('a board it has not', H + b'maths=all\ngcse=ocr\n', want('AQA', '', 'AQA'), ['GCSE Maths']),
     ('nothing it knows: no change', H + b'music\n', want('AQA'), []),
     ('another file: no change', b'physics\nbiology\n', want('AQA'), []),
     ('the first line alone: none is taken', H, want(), []),

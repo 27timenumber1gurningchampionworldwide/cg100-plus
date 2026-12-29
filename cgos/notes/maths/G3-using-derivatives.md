@@ -1,5 +1,5 @@
-ref: aqa G3, edexcel 7.3
-group: aqa G: Differentiation, edexcel 7 Differentiation
+ref: aqa G3, edexcel 7.3, ocr 1.07m, mei Mc6
+group: aqa G: Differentiation, edexcel 7 Differentiation, ocr Differentiation, mei Calculus
 find: tangent normal stationary points turning points maximum minimum increasing decreasing function optimisation optimise nature inflection
 find: find the equation of the tangent to the curve at the point, find the equation of the normal, set of values of x for which f is increasing, find the coordinates of the stationary point, determine its nature, show that the function is increasing, find the maximum volume, minimum surface area
 

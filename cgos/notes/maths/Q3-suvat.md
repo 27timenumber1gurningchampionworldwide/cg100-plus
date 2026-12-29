@@ -1,5 +1,5 @@
-ref: aqa Q3, edexcel M7.3
-group: aqa Q: Kinematics, edexcel M7 Kinematics
+ref: aqa Q3, edexcel M7.3, ocr 3.02d, mei Mk7
+group: aqa Q: Kinematics, edexcel M7 Kinematics, ocr Kinematics, mei Kinematics
 find: suvat constant acceleration equations of motion v = u + at s = ut + 1/2 at^2 v^2 = u^2 + 2as free fall vertical motion under gravity derive
 find: stopping distance, find the time taken to reach the ground, find the greatest height, a ball is thrown vertically upwards, find the speed when it hits, derive the formula
 
@@ -54,7 +54,7 @@ Each part on its own:
 **$$vec(v)=vec(u)+vec(a)*t$$**
 **$$vec(r)=vec(r_0)+vec(u)*t+1/2*vec(a)*t^2$$**
 There is no vector $v^2=u^2+2a*s$.
-@ aqa
+@ aqa ocr mei
 The booklet has the vector ones too.
 @ edexcel
 The booklet has the five **without** vectors only.

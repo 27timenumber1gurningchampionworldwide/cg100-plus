@@ -237,7 +237,7 @@ v200notefindtest 48 48
 groupstest 105 105
 v200carettest 333 333
 v200caretemutest 14 14
-v200dimtest 2033 2033
+v200dimtest 2064 2064
 menunumtest 608 608
 v200geomboxtest 161 161
 v200kin173test 225 225
@@ -247,7 +247,7 @@ sizetest 4 4
 unlztest 132 132
 v200animalltest 68 68
 v200realtest 46 46
-v200subjtest 413 413
+v200subjtest 421 421
 giacparttest 53 53
 v210detest 137 137
 v210cg50test 70 70
@@ -259,7 +259,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 240 240
+crithomefixtest 242 242
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -277,7 +277,7 @@ v200readingtest 1209 1209
 costtest 598 598
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 402 402
+v200onbtest 404 404
 v210workingtest 47 47
 v210whytest 1026 1026
 v210matrixtest 90 90
@@ -320,4 +320,5 @@ v210findgcsetest 1283 1283
 v210ghfasttest 44 44
 nightlytest 206 206
 v210codespacetest 42 42
-resetalltest 235 235
+resetalltest 239 239
+v210ocrmathstest 161 161

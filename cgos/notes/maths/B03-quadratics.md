@@ -1,5 +1,5 @@
-ref: aqa B3, edexcel 2.3
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B3, edexcel 2.3, ocr 1.02d, mei Ma2
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Algebra
 find: quadratic quadratics parabola roots vertex turning point line of symmetry discriminant completing the square quadratic formula discriminent quadradic
 find: find the range of values of k, equal roots, no real roots, real roots, distinct, minimum value
 

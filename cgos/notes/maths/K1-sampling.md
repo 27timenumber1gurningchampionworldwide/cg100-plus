@@ -1,5 +1,5 @@
-ref: aqa K1, edexcel S1.1
-group: aqa K: Statistical sampling, edexcel S1 Statistical sampling
+ref: aqa K1, edexcel S1.1, ocr 2.01a, mei Mp21
+group: aqa K: Statistical sampling, edexcel S1 Statistical sampling, ocr Statistical sampling, mei Sampling
 find: sampling methods sample population census sampling frame simple random systematic stratified quota opportunity convenience cluster parameter statistic bias biased representative samplng
 find: name the sampling method, describe how to take a simple random sample, give one advantage and one disadvantage, explain why the sample may be biased
 
@@ -23,7 +23,7 @@ find: how to carry out, random numbers, every kth member, strata, interviewer
 | **Stratified** | a random sample from each group, in proportion to the group's size |
 | **Quota** | a set number from each group, not at random: whoever comes until it is full |
 | **Opportunity** | whoever is there and willing |
-@ aqa
+@ aqa ocr mei
 **Cluster:** split the population into clusters (schools, streets), choose some clusters at random, look at all, or a random part, of those.
 @ all
 
@@ -37,7 +37,7 @@ find: advantages and disadvantages, criticise the method, why use stratified, ch
 | Stratified | shows the groups in the right proportion | groups must be known and not overlap |
 | Quota | no list needed, quick | the interviewer chooses: bias |
 | Opportunity | easiest, cheap | probably not typical |
-@ aqa
+@ aqa ocr mei
 **Cluster**, for: cheap when people live far apart. Against: people in a cluster may be alike.
 @ all
 **Census**, for: complete. Against: slow, dear, and not possible when testing **destroys** the thing (how long a battery lasts).

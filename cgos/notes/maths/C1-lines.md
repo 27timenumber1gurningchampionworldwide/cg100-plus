@@ -1,5 +1,5 @@
-ref: aqa C1, edexcel 3.1
-group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry
+ref: aqa C1, edexcel 3.1, ocr 1.03a, mei Mg1
+group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry, ocr Coordinate geometry, mei Coordinate geometry
 find: straight line equation of a line gradient intercept parallel perpendicular midpoint distance perpendicular bisector linear model collinear paralell
 find: find the equation of the line through, in the form ax + by + c = 0, show that the triangle is right angled, show that ABCD is a parallelogram rhombus
 

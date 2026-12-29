@@ -1,5 +1,5 @@
-ref: aqa Q1, edexcel M7.1
-group: aqa Q: Kinematics, edexcel M7 Kinematics
+ref: aqa Q1, edexcel M7.1, ocr 3.02a, mei Mk1
+group: aqa Q: Kinematics, edexcel M7 Kinematics, ocr Kinematics, mei Kinematics
 find: kinematics language displacement distance velocity speed position acceleration average speed average velocity difference between
 find: find the average speed for the whole journey, state the difference between distance and displacement
 

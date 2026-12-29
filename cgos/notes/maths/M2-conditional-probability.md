@@ -1,5 +1,5 @@
-ref: aqa M2, edexcel S3.2
-group: aqa M: Probability, edexcel S3 Probability
+ref: aqa M2, edexcel S3.2, ocr 2.03c, mei Mu6
+group: aqa M: Probability, edexcel S3 Probability, ocr Probability, mei Probability
 find: conditional probability given that tree diagram two way table venn diagram P(A|B) without replacement false positive bayes
 find: given that it is late find the probability that, two are chosen at random, at least one, probability that both are the same colour
 

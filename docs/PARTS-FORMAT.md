@@ -16,7 +16,7 @@ The sizes and the list still move: read them from parts.json, never from this pa
 One list, with these names and in this order. It is the same list as in CG100+ (its welcome, and System > CG100+ > My Subjects).
 | subject (parts.json, CGSUBJ.TXT) | show it as | exam boards to choose from | its files |
 |---|---|---|---|
-| maths | A-level Maths | aqa, edexcel | CGMATHS.CGP (always sent), CGNMATHS.CGP |
+| maths | A-level Maths | aqa, edexcel, ocr, mei | CGMATHS.CGP (always sent), CGNMATHS.CGP |
 | further | Further Maths | aqa, edexcel, ocr, mei, all | CGFURTH.CGP, CGDISC.CGP, CGNFURTH.CGP |
 | biology | Biology | none: "Made for AQA" | CGBIO.CGP, CGNBIO.CGP |
 | chemistry | Chemistry | none: "Made for AQA" | CGCHEM.CGP, CGNCHEM.CGP |

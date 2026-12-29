@@ -4410,6 +4410,10 @@ static bool screen_open(cat_screen_t const *sc, cursor_t *c, bool *typed)
     case SC_LEARN: return sc->a ? learn_open(sc->a - 1) : learn_run();     /* V110LEARN */
     }
     popup_tip = true;
+    if(maths_board()->sample_sd && !strcmp(sc->label, "Mean, SD from sums")) {       /* (MEI's standard deviation) */
+        popup_message3(sc->label, "\xc2 = \xe5\x51x \xb9 n,  s = \x86(Sxx \xb9 (n-1))", sc->l3, catalog_behind);
+        return false;
+    }
     popup_message3(sc->label, sc->l2, board_gcse() && !strncmp(sc->l3, "Bigger SD", 9) ? "Bigger IQR or range: more spread" : sc->l3, catalog_behind);
     return false;
 }

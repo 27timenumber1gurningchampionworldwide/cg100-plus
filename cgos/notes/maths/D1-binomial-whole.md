@@ -1,5 +1,5 @@
-ref: aqa D1, edexcel 4.1
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D1, edexcel 4.1, ocr 1.04a, mei Ms1
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: binomial expansion expand ascending powers of x coefficient factorial nCr pascal's triangle positive integer power binomal
 find: find the first three terms, find the coefficient of x^3, find the value of k, term independent of x, constant term
 

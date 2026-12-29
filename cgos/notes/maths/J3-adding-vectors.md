@@ -1,5 +1,5 @@
-ref: aqa J3, edexcel 10.3
-group: aqa J: Vectors, edexcel 10 Vectors
+ref: aqa J3, edexcel 10.3, ocr 1.10d, mei Mv2
+group: aqa J: Vectors, edexcel 10 Vectors, ocr Vectors, mei Vectors
 find: add vectors subtract vectors multiply by a scalar parallel vectors collinear resultant triangle law parallelogram law
 find: show that the points are collinear, show that AB is parallel to CD, straight line, find the value of k such that the vectors are parallel
 

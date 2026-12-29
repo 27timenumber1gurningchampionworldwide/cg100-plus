@@ -1,5 +1,5 @@
-ref: aqa D3, edexcel 4.3
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D3, edexcel 4.3, ocr 1.04g, mei Ms9
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: sigma notation sum of a series summation sum from r = 1 to n evaluate the sum
 find: evaluate the sum, write in sigma notation, find the value of sum from r=5 to 20, split the sum
 

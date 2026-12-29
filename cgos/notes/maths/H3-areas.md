@@ -1,5 +1,5 @@
-ref: aqa H3, edexcel 8.3
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H3, edexcel 8.3, ocr 1.08d, mei Mc22
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: area under a curve area between two curves area below the x-axis negative area shaded region parametric area enclosed by curve and line
 find: find the area of the shaded region, find the area bounded by the curve and the x-axis, show that the area is, exact area
 
