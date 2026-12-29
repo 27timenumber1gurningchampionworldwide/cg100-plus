@@ -669,14 +669,16 @@ static uint32_t cache[2944];            /* (colour << 16) | mapped */
 #define PHASH(w) ((w) * 0x9e3779b1u >> 24)
 static uint32_t pairs[PAIRS][2];
 static uint8_t pairs_ok;                /* the surface they are on, and 1 */
+static uint32_t bar_pairs[PAIRS / 2][2], bar_pairs_of;  /* V210PERF: two pixels of what is under a see-through bar, and what they look like there (theme_bar_mix) */
 static void cache_clear(void)
 {
     pairs_ok = 0;
+    bar_pairs_of = 0;
     memset(cache, 0, sizeof cache);
     for(int k = 0; k < CACHES; k++) cache[cbase[k]] = 1u << 16;     /* (CHASH(0) is 0) */
     blend_again();
 }
-static void cache_put(uint16_t c, uint16_t v) { pairs_ok = 0; cache[CHASH(c) & cmask[0]] = (uint32_t)c << 16 | v; }
+static void cache_put(uint16_t c, uint16_t v) { pairs_ok = 0; bar_pairs_of = 0; cache[CHASH(c) & cmask[0]] = (uint32_t)c << 16 | v; }
 
 /* THEME2: the frame as last sent (theme_present): each row's VRAM sum and what
    else its mapping depended on, so only the rows that changed are mapped again */
@@ -2382,6 +2384,44 @@ void theme_page_row(uint16_t *dst, uint16_t const *src, int a, int b, bool lit)
 {
     map_span(dst, src, a, b, 0, !(((uintptr_t)src | (uintptr_t)dst) & 3), lit);
 }
+/* V210PERF: the same and the bar's colour over it, in one: from i on, as long as the bar is bare there (src black, dst its colour), two pixels at
+   once; where it stopped. plain: under has the panel's colours */
+__attribute__((optimize("O2"), noinline))
+int theme_bar_mix(uint16_t *dst, uint16_t const *src, uint16_t const *under, int i, int e, uint16_t bar, int amount, bool plain)
+{
+    uint32_t const of = (uint32_t)bar << 16 | (uint32_t)amount << 2 | (uint32_t)plain << 1 | 1, two = (uint32_t)bar << 16 | bar;
+    if(bar_pairs_of != of) {
+        memset(bar_pairs, 0, sizeof bar_pairs);         /* (as pairs: an empty one holds a pair that isn't its own) */
+        bar_pairs[0][0] = 1;
+        bar_pairs_of = of;
+    }
+    u32a const *s = (u32a const *)(src + i), *u = (u32a const *)(under + i);
+    u32a *d = (u32a *)(dst + i), *const end = (u32a *)(dst + (e & ~1));
+    uint32_t last = d < end ? ~*u : 0, val = 0;
+    for(; d < end && !*s && *d == two; s++, u++) {
+        uint32_t const w = *u;
+        if(w != last) {
+            uint32_t *q = bar_pairs[PHASH(w) >> 1];
+            if(q[0] != w) {
+                uint32_t was[2];
+                if(plain) was[1] = w;
+                else if(!pair_new(was, w, 0)) break;
+                q[1] = (uint32_t)theme_mix32(bar, was[1] >> 16, amount) << 16 | theme_mix32(bar, was[1] & 0xffff, amount);
+                q[0] = w;
+            }
+            last = w; val = q[1];
+        }
+        *d++ = val;
+    }
+    return (int)((uint16_t *)d - dst);
+}
+/* one colour of the page; false: a tag, whose looks are its row's */
+bool theme_page_px(uint16_t c, uint16_t *out)
+{
+    if(tag_colour(c, 0)) return false;
+    *out = lookup(c, 0);
+    return true;
+}
 /* n pixels of row y as the panel has them, in a theme or none */
 void theme_shown(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
 {
@@ -2396,7 +2436,7 @@ static uint32_t row_context(int y)
     uint32_t h = 2166136261u;
 #define MIXH(v) (h = (h ^ (uint32_t)(v)) * 16777619u)
     MIXH(FR_X); MIXH(FR_W); MIXH(theme_bar_row(y));
-    if(y >= FR_Y && y < FR_Y + TOP_ROWS && BAR_ON(bar_live)) MIXH(bar_context());
+    if(y >= FR_Y && y < FR_Y + TOP_ROWS && BAR_ON(bar_live)) MIXH(bar_context(y));
     /* V103THEME (each only when it is in play: a frame's cost is per row) */
     if(bar_rule || bar2_rule) MIXH(y == bar0_y1 || y == bar1_y0);
     bool blkrow = blk_on && y >= blkr[1] && y <= blkr[3];
