@@ -366,31 +366,32 @@ double gt_eval(expr_t const *e, int var, double v, bool *ok)
     char ascii[256];
     char const *a = ascii;
     /* speed: while one curve is drawn (y_curve) its formula's text is made once, not for every point */
-    rowform_t f;
+    rowform_t made, *f = &made;
     int n;
     bool eq;
     memo_t *o = memo_on && memos ? memo_of(e) : NULL;
-    if(o) { a = o->text; f = o->f; n = o->n; eq = o->eq; }
+    if(o) { a = o->text; f = &o->f; n = o->n; eq = o->eq; }
     else {
         m2_to_ascii(e, ascii, sizeof ascii);
         eq = has_top_eq(ascii);
-        n = row_form(ascii, sizeof ascii, gt_member, &f);
+        n = row_form(ascii, sizeof ascii, gt_member, f);
     }
     if(eq) { gt_syntax_hit = true; *ok = false; return 0; }
-    if(!n || gt_member >= n || (f.dom && !(v >= f.lo && v <= f.hi))) { *ok = false; return 0; }
+    if(!n || gt_member >= n || (f->dom && !(v >= f->lo && v <= f->hi))) { *ok = false; return 0; }
     eval_wrote |= 1u << var;
     ev_vars[var].d = v; ev_vars[var].exact = false; ev_vars[var].n = 0; ev_vars[var].im = 0;
     value_t keep;
-    if(f.var >= 0) {
-        keep = ev_vars[f.var];
-        ev_vars[f.var].d = f.val; ev_vars[f.var].exact = false; ev_vars[f.var].n = 0; ev_vars[f.var].im = 0;
+    int const own = f->var;
+    if(own >= 0) {
+        keep = ev_vars[own];
+        ev_vars[own].d = f->val; ev_vars[own].exact = false; ev_vars[own].n = 0; ev_vars[own].im = 0;
     }
     double r;
     if(o) o->busy++;
     *ok = ev_value(a, &r) && !isnan(r) && (gt_eval_nocap || fabs(r) < 1e9);
     if(ev_value_err == EV_SYNTAX) gt_syntax_hit = true;
     if(o) o->busy--;
-    if(f.var >= 0) ev_vars[f.var] = keep;
+    if(own >= 0) ev_vars[own] = keep;
     return r;
 }
 
