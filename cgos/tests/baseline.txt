@@ -260,7 +260,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 242 242
+crithomefixtest 244 244
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -323,7 +323,7 @@ v210findgcsetest 1283 1283
 v210ghfasttest 52 52
 nightlytest 206 206
 v210codespacetest 42 42
-resetalltest 241 241
+resetalltest 243 243
 v210ocrmathstest 161 161
 v210memtest 273 273
 v210perftest 147 147

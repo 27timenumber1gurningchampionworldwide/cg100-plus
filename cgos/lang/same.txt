@@ -1465,3 +1465,4 @@ zLow
 @Change the Subject
 @nth Term of a Sequence
 sinh, cosh, tanh
+Searches
