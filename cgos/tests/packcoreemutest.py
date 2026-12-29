@@ -108,7 +108,7 @@ check('with a slow storage it is sooner', None not in t.values() and t['packed',
 
 #--- 4. what HOME opens while it waits
 packs = [(n, f) for f, names in re.findall(r'(CG\w+\.CGP)=(\S+)', re.search(r'\n  PARTS (.*)', open(os.path.join(HERE, '../CMakeLists.txt')).read())[1]) for n in names.split(',')]
-AHEAD = [n for n, f in packs if f in ('CGCASIO.CGP', 'CGAPPS.CGP')]
+AHEAD = [n for n, f in packs if f in ('CGCASIO.CGP', 'CGAPPS.CGP', 'CGFORMS.CGP')]
 DONE = ['peek=%s:4' % sym('late_%s_done' % n) for n, _ in packs]
 def opened(o, i=0):
     v = [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)][i * len(packs):(i + 1) * len(packs)]
@@ -117,7 +117,7 @@ def begin(*more): return A.drv('load=' + states['1.0.0'], CFG, 'press=TOOLS', 'w
 # (HOME waits 0.37 s after EXE, the first block is opened 0.4 s later, the last one is open by 1.1 s)
 o = begin('wait=450', panel('a-before'), *DONE, 'wait=1300', *DONE, panel('a-after'), 'heap')
 check('ahead: none before HOME has waited', opened(o) == set(), opened(o))
-check("ahead: all of Casio's apps, and nothing else", opened(o, 1) == set(AHEAD) and 'FAULT' not in o, opened(o, 1))
+check("ahead: all of Casio's apps and the forms' engine, and nothing else", opened(o, 1) == set(AHEAD) and 'FAULT' not in o, opened(o, 1))
 check('ahead: HOME stays as it is', same('a-before', 'a-after'))
 WHEN = [700, 760, 800, 840, 880, 920, 960, 1000, 1500]
 def key(ms): return begin('wait=%d' % ms, 'down=1', 'wait=60', 'up=1', 'wait=2000', 'press=7', 'wait=600', panel('a-key-%d' % ms))
