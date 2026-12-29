@@ -10,6 +10,7 @@
    - The exact values table (0, 30, 45, 60, 90).
    The look is Database's own (dbconst.c): the title in blue, 24 px rows with chevrons. */
 #include "os.h"
+#include "topbar.h"
 #include "letters.h"
 #include "osfont.h"
 #include "theme.h"
@@ -204,7 +205,9 @@ static void page_draw(void)
     m2_clip(BODY - 1, FR_H - 1);
     int lang = lang_cur;
     lang_cur = LANG_EN;
-    for(int i = top; i < nln && (i < end || page_row(y, ln[i].h, LINE_Y, TO_PAGE)); page_row_end(), y += ln[i++].h) {
+    int first = top;
+    if(bar_open(LINE_Y, (uint32_t)top, BAR_PAGE)) while(first > 0 && y > 0) y -= ln[--first].h;       /* V220TOPBAR */
+    for(int i = first; i < nln && (i < end || page_row(y, ln[i].h, LINE_Y, TO_PAGE)); page_row_end(), y += ln[i++].h) {
         ln_t const *l = &ln[i];
         if(l->row < 0) { lang_cur = lang; os_text(FR_X, FR_Y + y, OSF_MATH, 0x001f, page_title); lang_cur = LANG_EN; continue; }
         if(l->kind == '#') {
@@ -226,6 +229,7 @@ static void page_draw(void)
         if(l->a.e) wv_draw_at(&l->a, 4, y + up - l->a.up, fg, BODY, FR_H);
         if(l->b.e) wv_draw_at(&l->b, COL, y + up - l->b.up, fg, BODY, FR_H);
     }
+    bar_close();
     m2_clip(c0, c1);
     m2_lower = lw;
     lang_cur = lang;

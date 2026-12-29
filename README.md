@@ -4,7 +4,7 @@ Casio's OS for the fx-CG100, drawn again as an add-in, with exact answers, writt
 
 <p><img src="docs/img/calculator.webp" width="1000" alt="Three fx-CG100 calculators running CG100+: the working of an integral, HOME, and a surface in 3D Graph"></p>
 
-**[Install it with Casio Unlocked](https://casio-unlocked.pages.dev)** · [Discord](https://discord.gg/RHapgDBtj7) · [Build](#build) · [Contribute](#contribute)
+**[Install it with Casio Unlocked](https://casio.sayer.dev)** · [Discord](https://discord.gg/RHapgDBtj7) · [Build](#build) · [Contribute](#contribute)
 
 For the Casio fx-CG100, also sold as Graph Math+, model 876. It runs on OS 02.20, which the installer writes for you.
 
@@ -99,7 +99,7 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 
 You need the calculator, its USB cable and a Windows or Linux computer.
 
-1. Get [Casio Unlocked](https://casio-unlocked.pages.dev), open it and plug the calculator in. The app says what to press at every step. The first time takes about 20 minutes, most of it waiting.
+1. Get [Casio Unlocked](https://casio.sayer.dev), open it and plug the calculator in. The app says what to press at every step. The first time takes about 20 minutes, most of it waiting.
 2. On the calculator press HOME, then TOOLS, and open CG100+.
 3. To update, or to change your subjects, plug the calculator in and open the same app.
 

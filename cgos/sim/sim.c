@@ -521,6 +521,7 @@ static void panel_frame(void)
 #include "menuanim.h"
 #include "caret.h"
 #include "slide.h"
+#include "topbar.h"
 extern int anim_frame(uint16_t const *f, int y0, int y1) __attribute__((weak));
 extern void anim_keep(uint16_t const *f) __attribute__((weak));
 extern void anim_keep_box(int x0, int y0, int x1, int y1, uint16_t const *px, int stride) __attribute__((weak));
@@ -681,7 +682,7 @@ static uint16_t show_pan[DWIDTH * DHEIGHT];
 void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
 static bool sim_showing(void) { return &show_on && show_on; }
 void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
-static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); if(anim_frame) sim_anim(); if(in) bar_out(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)
@@ -732,8 +733,7 @@ static void sim_anim_box(int x0, int y0, int x1, int y1)
     if(x1 < x0 || y1 < y0) return;
     for(int y = y0; y <= y1; y++) {
         uint16_t *d = px + DWIDTH * y + x0;
-        if(theme_cur) theme_row(d, gint_vram + DWIDTH * y + x0, x0, x1 - x0 + 1, y);
-        else memcpy(d, gint_vram + DWIDTH * y + x0, (x1 - x0 + 1) * 2);
+        theme_shown(d, gint_vram + DWIDTH * y + x0, x0, x1 - x0 + 1, y);
         memcpy(anim_pan + DWIDTH * y + x0, d, (x1 - x0 + 1) * 2);
     }
     if(anim_keep_box) anim_keep_box(x0, y0, x1, y1, px + DWIDTH * y0 + x0, DWIDTH);
@@ -1385,6 +1385,10 @@ static void dump(void)
         }
         else fb = shown;
     }
+    else if(bar_live && bar_live() && !getenv("SIM_BARVRAM")) {      /* V220TOPBAR: SIM_BARVRAM=1: VRAM, whose bar is solid */
+        for(int y = 0; y < DHEIGHT; y++) theme_shown(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        fb = shown;
+    }
     printf("P6\n%d %d\n255\n", w, h);
     for(int y = 0; y < h; y++)
         for(int x = 0; x < w; x++) {
@@ -1514,6 +1518,12 @@ static void sim_caret(void)
         caret_step();
     }
 }
+/* V220TOPBAR: the top bar's slide, to its end or a key */
+static void sim_bar(void)
+{
+    if(!bar_next) return;
+    for(int g; (g = bar_next()) >= 0 && !key_fresh_down(); bar_step()) { if(hold_code >= 0 && hold_repeats() && sim_now + 16 >= hold_next) return; sim_now += g ? g : 1; }
+}
 static bool sim_soft(void) { return caret_blink_style && m2_blink.text && caret_blink_style() != BLINK_CASIO; }
 /* ARR1: the key "BLINK" is the cursor's blink timer firing (its off phase) instead of a key */
 int key_wait_timeout(int ms)
@@ -1536,6 +1546,7 @@ int key_wait_timeout(int ms)
     }
     if(!pause_left && ki < nkeys && !strcmp(keys[ki], "BLINK")) { ki++; return -1; }
     sim_caret();
+    sim_bar();
     if(!pause_left && ki < nkeys && !strncmp(keys[ki], "PAUSE=", 6)) {
         if(textlog) fprintf(stderr, "KEY %s\n", keys[ki]);
         pause_start(atol(keys[ki++] + 6));
@@ -1634,6 +1645,7 @@ int key_wait(void)
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
+    sim_bar();
     int gone = 0;
     while(1) {
         /* V200CARET: ... or fades, as set */
@@ -1806,7 +1818,10 @@ void sim_frame_shown(char const *what)
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         sim_frame(what, shown);
     }
-    else sim_frame(what, gint_vram);
+    else {
+        for(int y = 0; y < DHEIGHT; y++) theme_shown(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        sim_frame(what, shown);
+    }
 }
 /* BOOT2: a key written "!KEY" next in the script: pressed while the power-off plays */
 /* V200SNAP: "!ON" next: pressed while SHIFT AC's off plays (taken here: the screen after does not get it) */
@@ -2255,6 +2270,8 @@ int main(int argc, char **argv)
     if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
     if(getenv("SIM_NOTESHOME")) set_v[SI_NOTESHOME] = atoi(getenv("SIM_NOTESHOME"));
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
+    if(getenv("SIM_TOPBAR")) set_v[SI_TOPBAR] = atoi(getenv("SIM_TOPBAR"));      /* V220TOPBAR: topbar.h TB_* */
+    if(getenv("SIM_BARHIDE")) set_v[SI_BARHIDE] = atoi(getenv("SIM_BARHIDE"));
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
     if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));

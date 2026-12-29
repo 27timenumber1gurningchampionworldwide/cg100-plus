@@ -5,6 +5,7 @@
    needs units, significant figures and a chain of steps written out. This one keeps each equation as a tree, turns it
    round for the one unknown in it and writes what a student writes: the formula, the numbers, the value. */
 #include "sci.h"
+#include "topbar.h"
 #include "notes.h"
 #include "board.h"
 #include "coldstr.h"
@@ -1561,10 +1562,12 @@ static void draw_rows(void)
 {
     read_page_t const pg = res_page();
     int const y1 = VALUE_Y + WINDOW, end = read_fits(&pg, rtop), y0 = read_y(&pg, rtop);
-    int y = y0;
+    int y, title;
+    int const first = read_from(&pg, rtop, &y, &title);
+    if(rtop) read_title(title, F->name);
     bool lw = m2_lower;
     m2_lower = false;
-    for(int i = read_line(&pg, rtop); i < nrr && (i < end || page_row(y, rr[i].h, y0, TO_TABS)); page_row_end(), y += rr[i++].h) {
+    for(int i = first; i < nrr && (i < end || page_row(y, rr[i].h, y0, TO_TABS)); page_row_end(), y += rr[i++].h) {
         rrow_t const *r = &rr[i];
         if(r->a == -2) { eq_put(4, y + 1, OSF_MENU, EQ_BLUE, "Working"); eq_bar(4 + os_text_width(OSF_MENU, "Working") + 8, y + 10, list_end(true) - 4, y + 10, GREY); continue; }
         if(r->a < 0) { wv_draw_at(&r->w, 4, y, OS_BLACK, y0, i < end ? y1 : TABS_END); continue; }
@@ -1658,8 +1661,9 @@ static void page_draw(void)
     os_clear();
     if(pg_top) os_status(&img_sys_status); else db_title(pg_title);
     read_page_t const pg = page_now();
-    int const y0 = read_y(&pg, pg_top), high = line_high(0);
-    for(int r = read_line(&pg, pg_top), y = y0; r < pg_n && page_row(y, high, y0, TO_PAGE); r++, y += high, page_row_end()) {
+    int y, title;
+    int const y0 = read_y(&pg, pg_top), high = line_high(0), first = read_from(&pg, pg_top, &y, &title);
+    for(int r = first; r < pg_n && page_row(y, high, y0, TO_PAGE); r++, y += high, page_row_end()) {
         char const *s = pg_rows ? pg_rows[r] : lines[r];
         if(!pg_rows) { if(s[0] == '-') eq_bar(6, y + rt_base() - 6, 8, y + rt_base() - 4, EQ_BLUE); page_put(14, y, OS_BLACK, s + 1, false); continue; }
         s = TR(s);
