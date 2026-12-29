@@ -327,12 +327,15 @@ static int open_part(int i)
        V210PARTERR: it can be in several now, and nobody pays for what isn't opened) */
     uint32_t const most = all > size ? all : size;
     uint8_t *raw = NULL, *io = NULL;
+    int io_size = IO;
     if(vars(i)) while(1) {
         mem_area_t a;
         bool big = mem_big(&a);
         if((!big || a.largest >= most + CG_PLACE - 1) && (raw = kmalloc(most + CG_PLACE - 1, "_ld1"))) break;
         /* (the file is read by way of a block of its own: the OS writes only to the heap's addresses) */
-        if(big && a.free >= (pages_of(q) + 2) * PAGE + IO && all <= pages_of(q) * PAGE && a.largest >= IO && (io = kmalloc(IO, "_ld1"))) {
+        /* (V210PERF: as large as the reads of one that is in one block, if there is that much: each asks the OS, 5 ms) */
+        io_size = big && a.free >= (pages_of(q) + 2) * PAGE + READ_PIECE && a.largest >= READ_PIECE ? READ_PIECE : IO;
+        if(big && a.free >= (pages_of(q) + 2) * PAGE + (uint32_t)io_size && all <= pages_of(q) * PAGE && a.largest >= (uint32_t)io_size && (io = kmalloc((size_t)io_size, "_ld1"))) {
             if(scatter(i)) { raw = open_[i].more[0]; break; }
             kfree(io);
             io = NULL;
@@ -341,7 +344,7 @@ static int open_part(int i)
     }
     if(!raw) { ELOG(elog_part, q->file, q->name, PART_MEMORY, 0, (int)most, 0, 0); return PART_MEMORY; }
     uint8_t *mem = io ? q->pack->ram : cg_codemap_place(q->pack->ram, raw), *z = mem + at;
-    int const step = io ? IO : READ_PIECE;
+    int const step = io ? io_size : READ_PIECE;
     /* the sum the add-in was linked with says whether it will do; what the file says it is, only why it won't */
     /* V200CATBACK: in pieces: no key is seen while the OS reads, and one tapped in the middle of a long read would be lost */
     int why = PART_OK, n = 0;
@@ -450,26 +453,35 @@ bool part_quiet_(late_t const *p, char const *name)
 
 /* V210PARTERR: an app or a search opens, and nothing runs in any part yet. A form of Further Maths needs three at once, and the symbolic maths' own
    memory. While a form runs, the parts it could call can't be closed, a subject's that was only looked at before it neither; so when
-   there would not be that much, they go now, the one used least recently first */
+   there would not be that much, they go now, the one used least recently first.
+   V210PERF: only those: one that no form calls (3D Graph, Geometry ...) is closed when its memory is wanted, also while a form runs. It
+   counts as free here, but for the largest, which may be the app the form is opened from. Closing whichever was the oldest cost Casio's apps
+   60 ms each in a dark theme, as often the one that was being opened */
 static void trim(void)
 {
     #define FORMS_(i) (!strcmp(part_list[i].name, "solve") || !strcmp(part_list[i].name, "furth") || !strcmp(part_list[i].name, "cas"))
-    uint32_t need = 400 * 1024;         /* (256 KB of work, what lies between the blocks, and some for the screens) */
+    uint32_t need = 400 * 1024, forms[2] = { 0, 0 };    /* (256 KB of work, what lies between the blocks, and some for the screens) */
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
         if(open_[i].raw && busy(&part_list[i])) return;
-        if(FORMS_(i)) need += (uint32_t)part_list[i].len + (open_[i].vars ? 0 : (uint32_t)(part_list[i].vars_end - part_list[i].vars) + 2 * PAGE);
+        if(!FORMS_(i)) continue;
+        need += (uint32_t)part_list[i].len + (open_[i].vars ? 0 : (uint32_t)(part_list[i].vars_end - part_list[i].vars) + 2 * PAGE);
+        forms[i >> 5] |= 1u << (i & 31);
     }
     while(1) {
         mem_area_t a;
         if(!mem_big(&a)) return;
-        uint32_t have = a.free + (uint32_t)(theme_held() + anim_held()) + py_held();
+        uint32_t have = a.free + (uint32_t)(theme_held() + anim_held()) + py_held(), most = 0;
         int best = -1;
         for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
             if(!open_[i].raw) continue;
-            if(FORMS_(i)) have += (uint32_t)part_list[i].len;
+            part_t const *q = &part_list[i];
+            bool const any_time = !FORMS_(i) && !(q->users[0] & forms[0]) && !(q->users[1] & forms[1]);
+            if(FORMS_(i) || any_time) have += (uint32_t)q->len;
+            if(any_time) { if((uint32_t)q->len > most) most = (uint32_t)q->len; }
+            else if(FORMS_(i)) continue;
             else if(best < 0 || open_[i].used < open_[best].used) best = i;
         }
-        if(best < 0 || have >= need) return;
+        if(best < 0 || have >= need + most) return;
         shut(best);
     }
     #undef FORMS_
