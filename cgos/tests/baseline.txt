@@ -133,7 +133,7 @@ v103powertest 43 43
 v110searchtest 368 368
 v110dailytest 81 81
 v110mergetest 36 36
-v110filestest 42 42
+v110filestest 43 43
 v110merge2test 56 56
 v101geomtest 735 789
 v110geomtest 100 100
@@ -317,7 +317,7 @@ v210keystest 342 342
 v210keysemutest 96 96
 chemteststest 38 38
 v210findgcsetest 1283 1283
-v210ghfasttest 44 44
+v210ghfasttest 52 52
 nightlytest 206 206
 v210codespacetest 42 42
 resetalltest 239 239
