@@ -105,6 +105,8 @@ void theme_frame(void);
 /* V220TOPBAR: the same with no theme too: the row as the panel has it (the see-through bar); a page's row, wherever it is shown */
 void theme_shown(uint16_t *dst, uint16_t const *src, int x0, int n, int y);
 void theme_page_row(uint16_t *dst, uint16_t const *src, int a, int b, bool lit);
+int theme_bar_mix(uint16_t *dst, uint16_t const *src, uint16_t const *under, int i, int e, uint16_t bar, int amount, bool plain);
+bool theme_page_px(uint16_t c, uint16_t *out);
 /* ... and whether VRAM row y was found to be a bar's (tests) */
 bool theme_bar_row(int y);
 /* THEME2: ... and whether (x, y) is on the active tab (tests) */
