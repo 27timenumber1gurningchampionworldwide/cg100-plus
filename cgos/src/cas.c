@@ -787,10 +787,92 @@ double cas_eval(cx a, double const *sv)
         int64_t p, q;
         /* an odd root of a negative number is real: (-8)^(1/3) = -2 */
         if(b < 0 && c_rational(CH(a, 1), &p, &q) && q % 2 == 1) return ((p % 2) ? -1 : 1) * pow(-b, e);
+        if(T(CH(a, 0)) == C_SYM && N[CH(a, 0)].sub == S_E) return exp(e);     /* V210WRONG: e's own rounding, e times over: e^45 was 10 last figures off */
         return pow(b, e); }
     case C_FN: return STOPPED() ? NAN : fn_eval(N[a].sub, cas_eval(CH(a, 0), sv));
     }
     return NAN;
+}
+
+/* V210WRONG: the value and, in *err, how far rounding can have moved it. A search for sign changes reads sinh x + cosh x at -19
+   as 1e8 - 1e8, some last figures of either sign: only a value that is larger than *err has a sign */
+#define ULP 1.2e-16
+double cas_eval_err(cx a, double const *sv, double *err)
+{
+    double v = 0, e = 0, u, eu;
+    switch(T(a)) {
+    case C_NUM: case C_FLT:
+        v = c_float(a);
+        *err = v == floor(v) ? 0 : fabs(v) * ULP;
+        return v;
+    case C_SYM:
+        v = cas_eval(a, sv);
+        *err = fabs(v) * ULP;
+        return v;
+    case C_ADD:
+        for(int i = 0; i < NC(a); i++) { v += cas_eval_err(CH(a, i), sv, &eu); e += eu + fabs(v) * ULP; }
+        *err = e;
+        return v;
+    case C_MUL:
+        v = 1;
+        for(int i = 0; i < NC(a); i++) {
+            u = cas_eval_err(CH(a, i), sv, &eu);
+            e = fabs(u) * e + fabs(v) * eu + e * eu;
+            v *= u;
+            e += fabs(v) * ULP;
+        }
+        *err = e;
+        return v;
+    case C_POW: {
+        double ep, p = cas_eval_err(CH(a, 1), sv, &ep), b = cas_eval_err(CH(a, 0), sv, &eu);
+        bool is_e = T(CH(a, 0)) == C_SYM && N[CH(a, 0)].sub == S_E;
+        v = cas_eval(a, sv);
+        if(is_e) e = 0;
+        else if(eu == 0) e = 0;
+        else if(fabs(b) > 2 * eu) e = fabs(v) * fabs(p) * eu / fabs(b) * 2;
+        else e = p > 0 ? pow(fabs(b) + eu, p) : INFINITY;
+        if(ep > 0) e += fabs(v) * ep * (is_e ? 1 : b ? fabs(log(fabs(b))) : 0);
+        *err = e + fabs(v) * 2 * ULP;
+        return v; }
+    case C_FN: {
+        double k = 1;                       /* how fast it changes there */
+        u = cas_eval_err(CH(a, 0), sv, &eu);
+        v = cas_eval(a, sv);
+        switch(N[a].sub) {
+        case F_TAN: k = 1 + v * v; break;
+        case F_ASIN: case F_ACOS: case F_ATANH: k = 1 / fmax(1 - u * u, sqrt(eu)); break;
+        case F_ACOSH: k = 1 / sqrt(fmax(u * u - 1, eu)); break;
+        case F_SINH: case F_COSH: k = cosh(u); break;
+        case F_LN: k = 1 / fabs(u); break;
+        case F_FACT: k = fabs(v) * 10; break;
+        }
+        *err = (eu ? k * eu : 0) + (N[a].sub == F_ABS ? 0 : fabs(v) * 2 * ULP);
+        return v; }
+    }
+    *err = 0;
+    return NAN;
+}
+int cas_sign_at(cx f, int s, double x)
+{
+    double sv[S_COUNT], e;
+    for(int i = 0; i < S_COUNT; i++) sv[i] = NAN;
+    sv[s] = x;
+    double v = cas_eval_err(f, sv, &e);
+    if(isnan(v)) return 2;
+    return isinf(v) || fabs(v) > 4 * e ? v > 0 ? 1 : -1 : 0;
+}
+/* the sign f has from a to b (not at the ends), read at several places: one place can be where it touches 0. 0: 0 all the way,
+   2: both signs, or no value somewhere */
+int cas_sign_between(cx f, int s, double a, double b)
+{
+    static double const part[] = { 0.5, 0.307, 0.711, 0.093, 0.887, 0.013, 0.989, 0.601 };
+    int r = 0;
+    for(int i = 0; i < (int)(sizeof part / sizeof *part); i++) {
+        int g = cas_sign_at(f, s, a + (b - a) * part[i]);
+        if(g == 2 || (g && r && g != r)) return 2;
+        if(g) r = g;
+    }
+    return r;
 }
 
 //--- Text out (Python / SymPy syntax) ------------------------------------------------------

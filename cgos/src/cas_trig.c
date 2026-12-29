@@ -820,8 +820,10 @@ static bool r_method(cx f, int s, cx half, cx *K, cx *val)
     return true;
 }
 
+bool cas_trig_flat;
 cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
 {
+    cas_trig_flat = false;
     cx f = eq;
     if(c_type(eq) == C_REL) {
         if(c_kind(eq) != R_EQ) return 0;
@@ -840,7 +842,12 @@ cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
     /* PERF2: the scan below visits the same points as the scale loop: their values are kept
        (the same numbers, so the same roots; computed again if there is no room) */
     double *seen = malloc((STEPS + 1) * sizeof *seen);
-    #define ADD(x) do { double x_ = (x); bool d_ = false; for(int i_ = 0; i_ < nr; i_++) if(fabs(roots[i_] - x_) < h) d_ = true; \
+    /* V210WRONG: only what is a root (cas_sure_root): near one that only touches 0, every place looks like it */
+    double zl = NAN, zh = NAN, out_ = 1e-9 * (1 + fabs(a) + fabs(b));
+    #define ADD(x) do { double x_ = (x); bool d_ = x_ > zl && x_ < zh; \
+                        if(!d_ && !cas_sure_root(f, s, &x_, &zl, &zh)) d_ = true; \
+                        if(x_ < a - out_ || x_ > b + out_) d_ = true; \
+                        for(int i_ = 0; i_ < nr; i_++) if(fabs(roots[i_] - x_) < h) d_ = true; \
                         if(!d_ && nr < MAXR) roots[nr++] = x_; } while(0)
     double scale_f = 0;
     for(int i = 0; i <= STEPS && (i & 15 || !cas_stopped()); i++) { double v = F(f, s, a + i * h); if(seen) seen[i] = v; if(isfinite(v)) scale_f += fmin(fabs(v), 100); }
@@ -848,8 +855,15 @@ cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
     double tiny = 1e-9 * (1 + scale_f);
     if(isfinite(pv) && fabs(pv) < tiny) ADD(a);
     double ppv = NAN;
+    int flat = 0;
     for(int i = 1; i <= STEPS && (i & 15 || !cas_stopped()); i++) {
         double x = (i == STEPS) ? b : a + i * h, v = seen && i < STEPS ? seen[i] : F(f, s, x);
+        if(fabs(v) < 1e-12 * (1 + scale_f) && cas_sign_at(f, s, x) == 0) flat++; else flat = 0;
+        if(flat == 20 && cas_has_abs(f, s)) {       /* |sin x| = sin x: true all the way from 0 to 180 */
+            free(seen);
+            cas_trig_flat = true;
+            return 0;
+        }
         if(isfinite(v) && isfinite(pv) && ((pv < 0 && v > 0) || (pv > 0 && v < 0))) {
             double l = px, r = x, lv = pv;
             for(int k = 0; k < 80; k++) {

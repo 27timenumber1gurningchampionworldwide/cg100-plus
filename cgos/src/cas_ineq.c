@@ -53,6 +53,127 @@ static int roots(cx f, int s, cx *out, int n, bool *top, bool is_top)
     return n;
 }
 
+static int edges(cx a, int s, cx *out, int n, bool *top, int *kind_edge);
+/* V210WRONG: |u| against its own u or -u. |2x+5| - (2x+5) is 0 for every x from -5/2 on: no change of sign, no root to find, and
+   half the line is 0 (|2x+5| > 2x+5 said All Real Numbers, |2x+5| <= 2x+5 No Solution). So where an inside changes its sign is
+   looked at first: between two such places every |..| is u or -u, and f without them is 0 or isn't */
+#define MAXK 12
+typedef struct { cx x[MAXK]; double v[MAXK]; int n; cx f[MAXK + 1]; bool zero[MAXK + 1], any; } flat_t;     /* f 0: no value there */
+bool cas_has_abs(cx a, int s)
+{
+    if(c_free_of(a, s)) return false;
+    if(c_type(a) == C_FN && c_kind(a) == F_ABS) return true;
+    for(int i = 0; i < c_n(a); i++) if(cas_has_abs(c_arg(a, i), s)) return true;
+    return false;
+}
+static int insides(cx a, int s, cx *out, int n, int max)
+{
+    if(c_free_of(a, s)) return n;
+    if(c_type(a) == C_FN && c_kind(a) == F_ABS) {
+        bool dup = false;
+        for(int i = 0; i < n; i++) if(!c_cmp(out[i], c_arg(a, 0))) dup = true;
+        if(!dup) { if(n == max) return max + 1; out[n++] = c_arg(a, 0); }
+    }
+    for(int i = 0; i < c_n(a) && n <= max; i++) n = insides(c_arg(a, i), s, out, n, max);
+    return n;
+}
+/* a with each |u| as u or -u, whichever it is from lo to hi; *ok false: that can't be told */
+static cx opened(cx a, int s, double lo, double hi, bool *ok)
+{
+    int n = c_n(a);
+    if(c_free_of(a, s) || !n || n > 24) { if(n > 24) *ok = false; return a; }
+    if(c_type(a) == C_FN && c_kind(a) == F_ABS) {
+        int g = cas_sign_between(cas_trig_radians(c_arg(a, 0)), s, lo, hi);
+        if(g == 2) { *ok = false; return a; }
+        cx u = opened(c_arg(a, 0), s, lo, hi, ok);
+        return g < 0 ? c_neg(u) : u;
+    }
+    cx v[24];
+    for(int i = 0; i < n; i++) v[i] = opened(c_arg(a, i), s, lo, hi, ok);
+    switch(c_type(a)) {
+    case C_ADD: return c_sum(v, n);
+    case C_MUL: return c_prod(v, n);
+    case C_POW: return c_pow(v[0], v[1]);
+    case C_FN: return c_fn(c_kind(a), v[0]);
+    }
+    *ok = false;
+    return a;
+}
+/* the places where an inside is 0 (from 0 to turn's end when it is above 0), f between them; false: not to be told, or no |..| */
+static bool flat_parts(cx f, int s, double turn, flat_t *o)
+{
+    cx in[6];
+    bool top[MAXC];
+    int const e0 = cas_error, nw = cas_work_n(), ni = insides(f, s, in, 0, 6);
+    cx const fr = cas_trig_radians(f);
+    bool bad = false;
+    o->n = 0; o->any = false;
+    if(!ni || ni > 6) return false;
+    for(int i = 0; i <= ni; i++) {              /* (the last time round: where f stops having values) */
+        cx r[MAXC];
+        int ke[MAXC], m = i < ni ? roots(in[i], s, r, 0, top, true) : edges(f, s, r, 0, top, ke);
+        cas_work_trim(nw);
+        if(m < 0) return false;
+        for(int k = 0; k < m; k++) {
+            double v = cas_eval(r[k], NULL);
+            int j = 0;
+            if(turn > 0 && (v < 1e-9 || v > turn - 1e-9)) continue;
+            while(j < o->n && o->v[j] < v - 1e-9 * (1 + fabs(v))) j++;
+            if(j < o->n && o->v[j] < v + 1e-9 * (1 + fabs(v))) continue;
+            if(o->n == MAXK) return false;
+            for(int q = o->n++; q > j; q--) { o->x[q] = o->x[q - 1]; o->v[q] = o->v[q - 1]; }
+            o->x[j] = r[k]; o->v[j] = v;
+        }
+    }
+    for(int k = 0; k <= o->n; k++) {
+        double lo = k ? o->v[k - 1] : turn > 0 ? 0 : (o->n ? o->v[0] : 0) - 50, hi = k < o->n ? o->v[k] : turn > 0 ? turn : (o->n ? o->v[o->n - 1] : 0) + 50;
+        bool ok = true, none = true;
+        for(int i = 1; i < 8 && none; i++) none = cas_sign_at(fr, s, lo + (hi - lo) * i / 8) == 2;
+        o->f[k] = none ? 0 : opened(f, s, lo, hi, &ok);
+        o->zero[k] = false;
+        if(none) continue;
+        if(!ok || cas_error) { cas_error = e0; bad = true; continue; }
+        cx z = cas_simplify(cas_expand(o->f[k]));
+        if(cas_error || !z) { cas_error = e0; continue; }
+        o->zero[k] = c_is(z, 0);
+        if(o->zero[k]) o->any = true;
+    }
+    return !bad;
+}
+/* its critical values, in order: the ends of the pieces that are 0 (edge 2), and in the others the roots */
+static int flat_crit(flat_t const *o, int s, double turn, cx *crit, bool *top, int *edge)
+{
+    int n = 0;
+    for(int k = 0; k <= o->n; k++) {
+        double lo = k ? o->v[k - 1] : turn > 0 ? 0 : -INFINITY, hi = k < o->n ? o->v[k] : turn > 0 ? turn : INFINITY;
+        if(!o->zero[k] && o->f[k]) {
+            cx r[MAXC], nu, de;
+            bool rt[MAXC];
+            split(cas_together(o->f[k]), &nu, &de);
+            int m = roots(nu, s, r, 0, rt, true);
+            if(m >= 0) m = roots(de, s, r, m, rt, false);
+            if(m < 0) return -1;
+            for(int i = 1; i < m; i++) for(int j = i; j > 0 && cas_eval(r[j], NULL) < cas_eval(r[j - 1], NULL); j--) {
+                cx t = r[j]; r[j] = r[j - 1]; r[j - 1] = t;
+                bool b = rt[j]; rt[j] = rt[j - 1]; rt[j - 1] = b;
+            }
+            for(int i = 0; i < m; i++) {
+                double v = cas_eval(r[i], NULL), e = 1e-9 * (1 + fabs(v));
+                if(v < lo - e || v > hi + e) continue;
+                if(n && fabs(cas_eval(crit[n - 1], NULL) - v) < e) { if(!rt[i] && !edge[n - 1]) top[n - 1] = false; continue; }
+                if(n == MAXC) return -1;
+                crit[n] = r[i]; top[n] = rt[i]; edge[n++] = 0;
+            }
+        }
+        if(k < o->n && o->zero[k] != o->zero[k + 1]) {
+            if(n && fabs(cas_eval(crit[n - 1], NULL) - hi) < 1e-9 * (1 + fabs(hi))) n--;
+            if(n == MAXC) return -1;
+            crit[n] = o->x[k]; top[n] = true; edge[n++] = 2;
+        }
+    }
+    return n;
+}
+
 static bool holds(int kind, double v)
 {
     if(v != v) return false;
@@ -63,6 +184,7 @@ static bool holds(int kind, double v)
     case R_LE: return v <= 0;
     case R_GE: return v >= 0;
     case R_NE: return v != 0;
+    case R_EQ: return v == 0;
     }
     return false;
 }
@@ -296,6 +418,19 @@ cx cas_solve_scaled(cx rel, int s, bool *all)
     return r;
 }
 
+static bool flat_only;                      /* (cas_solve_flat) */
+cx cas_solve_flat(cx eq, int s, bool *all)
+{
+    if(c_type(eq) != C_REL) eq = c_rel(R_EQ, eq, c_int(0));
+    if(c_kind(eq) != R_EQ || !cas_has_abs(eq, s)) return 0;
+    int const e0 = cas_error, nw = cas_work_n();
+    flat_only = true;
+    cx r = cas_solve_ineq(eq, s, all);
+    flat_only = false;
+    if(!r || cas_error) { cas_error = e0; cas_work_trim(nw); return 0; }
+    return r;
+}
+
 cx cas_solve_ineq(cx rel, int s, bool *all)
 {
     cas_ineq_note[0] = 0;
@@ -321,8 +456,15 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
     int e1 = cas_error;
     cx nz = cas_drop_never0(nu, s);                /* UX3: e^x(x-1): only x-1 gives critical values */
     if(cas_error || !nz) { cas_error = e1; nz = nu; }
-    int n = roots(nz, s, crit, 0, top, true);
-    if(n >= 0) n = roots(de, s, crit, n, top, false);
+    flat_t *flat = cas_has_abs(f, s) ? malloc(sizeof *flat) : NULL;       /* (too big for the stack) */
+    if(flat && (!flat_parts(f, s, turn ? cas_eval(c_mul(c_int(2), cas_trig_half()), NULL) : 0, flat) || !flat->any)) { free(flat); flat = NULL; }
+    if(flat_only && !flat) return 0;
+    int n;
+    if(flat) n = flat_crit(flat, s, turn ? cas_eval(c_mul(c_int(2), cas_trig_half()), NULL) : 0, crit, top, edge);
+    else {
+        n = roots(nz, s, crit, 0, top, true);
+        if(n >= 0) n = roots(de, s, crit, n, top, false);
+    }
     edge_pass = true;
     if(n >= 0) n = edges(f, s, crit, n, top, edge);
     if(n >= 0 && turn) {
@@ -337,7 +479,8 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
         f = cas_trig_radians(f);                 /* values: the functions take radians */
     }
     edge_pass = false;
-    if(n < 0) return 0;
+    bool zero_in[MAXC + 1] = { false };         /* f is 0 all the way between two critical values */
+    if(n < 0) { free(flat); return 0; }
     double x[MAXC];
     for(int i = 0; i < n; i++) x[i] = cas_eval(crit[i], NULL);
     for(int i = 1; i < n; i++) {                   /* sort */
@@ -345,20 +488,30 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
         while(j > 0 && x[j - 1] > v) { crit[j] = crit[j - 1]; x[j] = x[j - 1]; top[j] = top[j - 1]; edge[j] = edge[j - 1]; j--; }
         crit[j] = c; x[j] = v; top[j] = t; edge[j] = ed;
     }
+    for(int k = 0; flat && k <= n; k++) {
+        double m = !n ? 0 : k == 0 ? x[0] - 1 : k == n ? x[n - 1] + 1 : (x[k - 1] + x[k]) / 2;
+        int j = 0;
+        while(j < flat->n && flat->v[j] < m) j++;
+        zero_in[k] = flat->zero[j];
+    }
+    free(flat);
     /* interval k = (x[k-1], x[k]), k = 0..n (open ends at infinity) */
     bool in[MAXC + 1], at[MAXC], outside[MAXC + 1];
     for(int k = 0; k <= n; k++) {
         outside[k] = false;
         double lo = k ? x[k - 1] : (n ? x[0] - 1000 : -1000), hi = k < n ? x[k] : (n ? x[n - 1] + 1000 : 1000);
         static double const fr[] = { 0.5, 0.0001, 0.9999, 0.25, 0.75, 0.01, 0.99 };
-        int yes = 0, no = 0, undef = 0, zero = 0;
-        for(int i = 0; i < 7; i++) {
+        int yes = 0, no = 0, undef = 0, zero = 0, lost = 0;
+        for(int i = 0; i < 7 && !zero_in[k]; i++) {
             double t = (k == 0 && n) ? hi - (hi - lo) * fr[i] * fr[i] : lo + (hi - lo) * (k == n && n ? fr[i] * fr[i] : fr[i]);
             double v = val(f, s, t);
             if(v == 0) { zero++; continue; }      /* UX3: no root inside the piece: e^-1000 underflowed */
             if(v != v) { undef++; continue; }     /* UX3: not real there, or inf - inf (e^1000 overflowed) */
+            if(kind == R_EQ) { no++; continue; }
+            if(isfinite(v) && !cas_sign_at(f, s, t)) { lost++; continue; }       /* V210WRONG: rounding's sign, not f's */
             if(holds(kind, v)) yes++; else no++;
         }
+        if(!yes && !no && lost) { cas_error = CAS_MATH; return 0; }
         if(!yes && !no) { if(!undef && holds(kind, 0)) yes++; else no++; }
         outside[k] = undef && undef == 7 - zero;                   /* UX3: not in the domain (x<0 for ln x): left out of the table */
         if(turn && (k == 0 || k == n)) { in[k] = false; continue; }     /* outside the turn */
@@ -377,7 +530,7 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
         cas_work(in[k] ? "Holds:" : "Fails:", piece);
     }
     for(int i = 0; i < n; i++) {
-        at[i] = top[i] && (kind == R_LE || kind == R_GE);
+        at[i] = top[i] && (kind == R_LE || kind == R_GE || kind == R_EQ);
         if(edge[i] && !top[i]) at[i] = isfinite(val(f, s, x[i])) && holds(kind, val(f, s, x[i]));    /* a domain edge: as it is there */
     }
     if(kind == R_NE) for(int i = 0; i < n; i++) at[i] = false;
