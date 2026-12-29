@@ -31,9 +31,15 @@ static bool quiet_place(void)
     return !(sr & 0x100000F0u);
 }
 
-/* gint's own, for parts.c: nothing is closed for it, and nothing noted when there is none */
-static void *big_data;
-void *mem_plain(size_t size) { return heap_malloc && size ? heap_malloc(size, big_data) : NULL; }
+/* gint's own, for parts.c: nothing is closed for it, and nothing noted when there is none. (Counted as kmalloc counts, for kfree takes one off) */
+static kmalloc_arena_t *big_, *first_;
+static void *from(kmalloc_arena_t *a, size_t size)
+{
+    void *p = a && size ? heap_malloc(size, a->data) : NULL;
+    if(p) a->stats.live_blocks++;
+    return p;
+}
+void *mem_plain(size_t size) { return from(big_, size); }
 
 static void *elsewhere(size_t size)
 {
@@ -71,11 +77,10 @@ static void *room_malloc(size_t size, void *data)
    Now the start leaves SMALLS of it free, and later on only what is small gets them */
 enum { SMALLS = 128 * 1024, SMALL = 12 * 1024 };
 static bool running;
-static void *first_data;
 /* ... and what is larger but never goes, an app's picture unpacked at its first use: asked for by this name */
 void *mem_keep(size_t size)
 {
-    void *p = running && first_data ? heap_malloc(size, first_data) : NULL;
+    void *p = running ? from(first_, size) : NULL;
     return p ? p : malloc(size);
 }
 void mem_running(void) { running = true; }
@@ -108,10 +113,10 @@ void mem_start(void)
     heap_malloc = big->malloc;
     heap_realloc = big->realloc;
     heap_free = big->free;
-    big_data = big->data;
+    big_ = big;
     big->malloc = room_malloc;
     kmalloc_arena_t *first = kmalloc_get_arena("_uram");
-    if(first && first->malloc == heap_malloc) { first->malloc = first_malloc; first_data = first->data; }
+    if(first && first->malloc == heap_malloc) { first->malloc = first_malloc; first_ = first; }
     for(int i = 0; i < 5; i++) {
         kmalloc_arena_t *a = kmalloc_get_arena(names[i]);
         if(a && a->realloc == heap_realloc) a->realloc = room_realloc;
