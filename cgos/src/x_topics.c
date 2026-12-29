@@ -11,6 +11,7 @@
 #include "parts.h"
 #include "x_eqx.h"
 #include "x_solve.h"
+#include "qpics_draw.h"
 #include "subject.h"
 #include "catalog.h"
 #include "notes.h"
@@ -30,8 +31,8 @@ static topic_t const maths[] = {
         T(XS_EPROOF, "Sums of terms, no solutions, contradiction"),
         R("Show That", XS_PROOF, "Every line from one side to the other")),
     TOPIC("Algebra", "Roots, factors, functions, graphs moved",
-        R("Simultaneous (Any)", XS_CROSS, "Where a line and a curve, or two curves, meet"),
-        R("Polynomial", XS_FACTOR, "Every root of a quadratic, cubic or quartic"),
+        R("Simultaneous (Any)", XS_CROSS, "Where a line and a curve meet"),
+        R("Polynomial", XS_FACTOR, "Roots of a quadratic, cubic or quartic"),
         T(XS_DISC, "How many roots, or k for equal roots"),
         T(XS_CROSS, "The values of k for which they meet or not"),
         T(XS_FACTOR, "Show a factor, find k, factorise fully"),
@@ -42,13 +43,13 @@ static topic_t const maths[] = {
         T(XS_IMAGE, "Where a point goes when the graph moves"),
         T(XS_FIT, "Find a, b, c from points and conditions")),
     TOPIC("Coordinates", "Lines, circles, parametric curves",
-        R("Lines and Points", XS_SHAPE, "Midpoint, length, gradient, equation of a line"),
+        R("Lines and Points", XS_SHAPE, "Midpoint, length, gradient, line equation"),
         T(XS_CIRCLE, "Centre, radius, equation, tangent"),
         T(XS_PARAM, "dy/dx, tangent, area, Cartesian equation"),
         T(XS_SHAPE, "Parallel, perpendicular, which shape it is")),
     TOPIC("Sequences", "Series, sums, binomial expansion",
-        T(XS_BINOM, "(a+bx)^n in rising powers, where it is valid"),
-        T(XS_COEF, "One coefficient, or the unknown in the bracket"),
+        T(XS_BINOM, "(a+bx)^n in rising powers, where valid"),
+        T(XS_COEF, "One term, or the unknown in the bracket"),
         R("Arithmetic Series", XS_SEQ, "nth term and sum, with a and d"),
         R("Geometric Series", XS_SEQ, "nth term, sum, sum to infinity, with a and r"),
         T(XS_SEQ, "u(n+1)=pu(n)+q: find p and q, the limit"),
@@ -63,11 +64,11 @@ static topic_t const maths[] = {
     TOPIC("Exponentials, Logs", "Growth, decay, equations with logs",
         T(XS_LOGS, "Solve it with the laws of logs"),
         T(XS_ELOGS, "Write a log with the letters given"),
-        T(XS_MODEL, "Growth and decay: constants, values, times"),
-        T(XS_P3MODEL, "A formula is given: put in values, solve for one")),
+        T(XS_MODEL, "Growth, decay: constants, values, times"),
+        T(XS_P3MODEL, "Put values in, solve for the one missing")),
     TOPIC("Differentiation", "Gradients, tangents, turning points, rates",
-        T(XS_STAT, "Turning points: maximum, minimum, inflection"),
-        T(XS_TANGENT, "Equation of the tangent or normal at a point"),
+        T(XS_STAT, "Turning points, maximum or minimum"),
+        T(XS_TANGENT, "The line that touches, or meets at a right angle"),
         T(XS_CHORD, "Differentiate from first principles"),
         T(XS_IMPLICIT, "dy/dx when x and y are mixed"),
         T(XS_OPT, "The largest area or volume, the least cost"),
@@ -79,16 +80,16 @@ static topic_t const maths[] = {
         T(XS_INTGIVEN, "A new integral from the values given"),
         T(XS_DE, "Separate the variables, find the constant")),
     TOPIC("Numerical Methods", "Roots by iteration, the trapezium rule",
-        T(XS_ROOT, "Show a root lies between, then x(n+1)=g(x(n))"),
+        T(XS_ROOT, "Show a root lies between, then iterate"),
         R("Newton-Raphson", XS_ROOT, "Closer to a root, one step at a time"),
         R("Trapezium Rule", XS_AREA, "Estimate an area from strips"),
-        T(XS_PERR, "How far an estimate is from the exact value")),
+        T(XS_PERR, "How far an estimate is from the true value")),
     TOPIC("Vectors", "Position vectors, lengths, shapes",
         T(XS_VECT, "AB, its length, the angle, a unit vector"),
         T(XS_VLINE, "A point that divides a line in a ratio")),
     TOPIC("Data", "Averages, spread, outliers, correlation",
-        T(XS_P3DATA, "Mean, standard deviation, outliers, compare"),
-        T(XS_HIST, "Heights, widths and frequencies of the bars"),
+        T(XS_P3DATA, "Averages, spread, outliers, comparing"),
+        T(XS_HIST, "Heights and widths of bars, frequencies"),
         T(XS_HCURVE, "A curve over a histogram"),
         T(XS_P3LDS, "What AQA's data on cars says"),
         R("Regression", XS_CORR, "The line of best fit, y = a + bx")),
@@ -99,8 +100,8 @@ static topic_t const maths[] = {
         T(XS_P3VENN, "Three sets: fill the diagram, read it"),
         T(XS_VENN, "Fill the diagram, find the missing values"),
         T(XS_P3PICK, "Two or more picked, without replacement"),
-        T(XS_BOTH, "Both, neither, exactly one of two things"),
-        T(XS_JOINT, "Two variables: the table of both"),
+        T(XS_BOTH, "Two things, each normal: both happen"),
+        T(XS_JOINT, "The chance doesn't change with x"),
         T(XS_PROFIT, "What is expected to be won or lost"),
         T(XS_FDRV, "A table of x and P(X=x): E(X), Var(X)")),
     TOPIC("Distributions", "Binomial and normal",
@@ -108,22 +109,22 @@ static topic_t const maths[] = {
         T(XS_NORMAL, "P(a<X<b), or find x, the mean or the SD"),
         T(XS_NAPPROX, "A binomial worked out with the normal")),
     TOPIC("Hypothesis Tests", "H0, H1, critical region, conclusion",
-        T(XS_BTEST, "Has the proportion changed? With the conclusion"),
-        T(XS_NTEST, "Has the mean changed? With the conclusion"),
-        T(XS_CORR, "Is there correlation? With the conclusion")),
+        T(XS_BTEST, "Has the proportion changed? And why"),
+        T(XS_NTEST, "Has the mean changed? And why"),
+        T(XS_CORR, "Is there correlation? And why")),
     TOPIC("Motion", "suvat, graphs, projectiles, calculus",
         T(XS_SUVAT, "s, u, v, a, t: any three give the others"),
         T(XS_VTGRAPH, "Distance and acceleration from the graph"),
-        T(XS_STAGES, "Speeds up, steady, slows down: times, distance"),
-        T(XS_VARACC, "s, v, a as formulae in t: differentiate, integrate"),
+        T(XS_STAGES, "Speeds up, steady, slows down"),
+        T(XS_VARACC, "s, v, a as formulae in t: from one to another"),
         T(XS_VMOVE, "Position, velocity, force with i and j"),
         T(XS_PROJ, "Range, height, time and speed of a throw")),
     TOPIC("Forces", "F=ma, friction, pulleys, moments",
         T(XS_FMA, "Add the forces, then F=ma"),
         T(XS_SLOPE, "Weight, reaction, friction, acceleration"),
-        T(XS_CONNECT, "Tension and acceleration of two things joined"),
+        T(XS_CONNECT, "Tension, acceleration of two things joined"),
         T(XS_STRINGS, "The tension in each string"),
-        T(XS_MOMENTS, "A beam on supports: the reactions, a distance"),
+        T(XS_MOMENTS, "A beam on supports: reactions, distances"),
         T(XS_LADDER, "A ladder on a wall: friction and reactions"),
         T(XS_ASSUME, "What to write for: state an assumption")),
 };
@@ -131,19 +132,19 @@ static topic_t const maths[] = {
 static topic_t const further[] = {
     TOPIC("Complex Numbers", "a+bi, Argand diagrams, roots",
         T(XS_FZ, "Add, multiply, divide, modulus, argument"),
-        T(XS_FZEQ, "Solve z^n = w, or a polynomial, with every root"),
+        T(XS_FZEQ, "Solve z^n = w, or a polynomial"),
         T(XS_FPGON, "The roots as corners of a polygon"),
         T(XS_FLOCI, "Draw a locus, greatest and least |z| and arg"),
-        T(XS_FDM, "cos 5x in powers, powers in multiple angles"),
+        T(XS_FDM, "cos 5x in powers of cos x, and back"),
         T(XS_FCIS, "Sum a series of sines or cosines"),
-        T(XS_FWPL, "What a transformation does to a line or circle")),
+        T(XS_FWPL, "What w = f(z) does to a line or circle")),
     TOPIC("Matrices", "Inverse, transformations, eigenvalues",
         T(XS_FMAT, "Multiply, determinant, inverse, solve"),
-        T(XS_FTRM, "The matrix of a rotation, reflection, stretch"),
+        T(XS_FTRM, "Matrix of a rotation, reflection, stretch"),
         T(XS_FPLANES, "Three equations: one point, a line, or none"),
-        T(XS_FDET, "Factorise it with row and column operations"),
-        T(XS_FEIG, "Eigenvalues, eigenvectors, powers of a matrix"),
-        T(XS_FCH, "A matrix in its own characteristic equation")),
+        T(XS_FDET, "Factorise it by rows and columns"),
+        T(XS_FEIG, "Eigenvectors, powers of a matrix"),
+        T(XS_FCH, "A matrix fits its own equation")),
     TOPIC("3D Vectors", "Lines, planes, distances, angles",
         T(XS_FVEC, "Where they meet, the angle, the distance"),
         T(XS_FCROSS, "Normal to two vectors, area, volume"),
@@ -164,11 +165,11 @@ static topic_t const further[] = {
         T(XS_FLBN, "The nth derivative of a product")),
     TOPIC("Curves", "Asymptotes, conics, polar curves",
         T(XS_FRAT, "Asymptotes, turning points, the range"),
-        T(XS_FCON, "Ellipse, hyperbola, parabola: move and draw"),
+        T(XS_FCON, "Ellipse, hyperbola, parabola: draw, move"),
         T(XS_FCNB, "Its equation from focus and directrix"),
-        T(XS_FPOLAR, "Draw r=f(x), area, tangents, Cartesian form")),
+        T(XS_FPOLAR, "Draw it, area, tangents, Cartesian form")),
     TOPIC("Calculus", "Improper integrals, volumes, arc length",
-        T(XS_FINT, "To infinity, mean value, volume of revolution"),
+        T(XS_FINT, "To infinity, mean value, volume turned"),
         T(XS_FARC, "Length of a curve, area of its surface"),
         T(XS_FRED, "Find and use a formula for I(n)"),
         T(XS_FTAN, "Integrate or solve with t=tan(x/2)"),
@@ -189,7 +190,7 @@ static topic_t const further[] = {
         T(XS_NSEQ, "How fast it converges, a better value"),
         T(XS_NQUA, "Midpoint, trapezium, Simpson together"),
         T(XS_NDIF, "Forward and central difference"),
-        T(XS_NPOL, "A polynomial through the points: Newton, Lagrange"),
+        T(XS_NPOL, "Newton's and Lagrange's polynomial"),
         T(XS_NERR, "Absolute and relative error, rounding")),
     TOPIC("Random Variables", "Poisson, uniform, exponential, pdf",
         T(XS_FDRV, "E(X), Var(X), and of aX+b"),
@@ -256,7 +257,7 @@ static topic_t const further[] = {
         T(XS_FPOW, "The remainder or last digit of a power"),
         T(XS_FDIV, "Tests for 3, 9, 11, missing digits"),
         T(XS_FBASE, "Change a number to another base"),
-        T(XS_FCNT, "Arrangements, choices, inclusion-exclusion"),
+        T(XS_FCNT, "Arrangements, choices, codes"),
         T(XS_FREC, "The formula for u(n) from u(n+1)")),
 };
 
@@ -269,7 +270,7 @@ static struct { topic_t const *of; int8_t s, topic[TOPICS], n, tool[TOOLS], nt; 
 static bool shown(int s, tool_t const *t)
 {
     if(t->label) return catalog_row_there(t->label);
-    return !xs_hidden(t->type) && xs_taken(t->type) && xs_subject(t->type) == s;
+    return t->type < xs_shown() && !xs_hidden(t->type) && xs_taken(t->type) && xs_subject(t->type) == s;
 }
 static void topics_make(int s)
 {
@@ -308,6 +309,22 @@ static char const *tool_say(int i) { return tool(i)->say; }
 static bool tool_pic(int i, int x, int y, bool lit) { return qpic_draw(tool(i)->type, x, y, lit); }
 static bool find_all(void) { qpic_free(); return find_in_subject(NULL); }
 
+#ifdef M2_HOST
+/* (tests/v210findittest.py: every topic and tool, "TOPIC subject|name|type or label|name|what it does|shown") */
+void xq_topics_dump(void)
+{
+    for(int s = SJ_MATHS; s <= SJ_FURTHER; s++) {
+        topic_t const *of = s == SJ_FURTHER ? further : maths;
+        for(int g = 0; g < (int)(s == SJ_FURTHER ? sizeof further / sizeof *further : sizeof maths / sizeof *maths); g++)
+            for(int i = 0; i < of[g].n; i++) {
+                tool_t const *t = &of[g].t[i];
+                fprintf(stderr, "TOPIC %d|%s|%d|%s|%s|%d|%d\n", s, of[g].name, t->label ? -1 : t->type, t->label ? t->label : xq_solve_name(t->type), t->say, shown(s, t), os_text_width(OSF_MENU, TR(t->say)));
+            }
+    }
+    for(int t = 0; t < XS_N; t++) fprintf(stderr, "TYPE %d|%d|%d|%s\n", t, xs_subject(t), t < xs_shown() && !xs_hidden(t) && xs_taken(t), xq_solve_name(t));
+}
+#endif
+
 /* true: HOME was pressed. HOME's icon opens it where HOME left it (db_resume, as the sciences) */
 bool xq_topics(int s)
 {
@@ -315,6 +332,10 @@ bool xq_topics(int s)
     static int8_t g, at, was = -1;          /* the rows lit; whose they are */
     static int gt, top;
     static bool deep;
+#ifdef M2_HOST
+    extern char *getenv(char const *);
+    if(getenv("SIM_TOPICDUMP")) xq_topics_dump();
+#endif
     bool in = db_resume && was == s && deep;
     if(!db_resume || was != s) g = at = 0, gt = top = 0;
     db_resume = false;
@@ -351,25 +372,9 @@ bool xq_topics(int s)
             if(p < 0) break;
             tools_make(mine - P.notes);
             tool_t const *t = tool(i);
-            bool const home = t->label ? catalog_open_row(t->label) : xq_solve_only(t->type);
+            bool const home = t->label ? catalog_open_row(t->label) : (catalog_used(t->type), xq_solve_only(t->type));
             was = (int8_t)s; g = (int8_t)mine; at = (int8_t)i; deep = true;
             if(home) return true;
         }
     }
 }
-
-#ifdef M2_HOST
-/* (tests/v210findittest.py: every topic and tool, "TOPIC subject|name|type or label|name|what it does|shown") */
-void xq_topics_dump(void)
-{
-    for(int s = SJ_MATHS; s <= SJ_FURTHER; s++) {
-        topic_t const *of = s == SJ_FURTHER ? further : maths;
-        for(int g = 0; g < (int)(s == SJ_FURTHER ? sizeof further / sizeof *further : sizeof maths / sizeof *maths); g++)
-            for(int i = 0; i < of[g].n; i++) {
-                tool_t const *t = &of[g].t[i];
-                fprintf(stderr, "TOPIC %d|%s|%d|%s|%s|%d\n", s, of[g].name, t->label ? -1 : t->type, t->label ? t->label : xq_solve_name(t->type), t->say, shown(s, t));
-            }
-    }
-    for(int t = 0; t < XS_N; t++) fprintf(stderr, "TYPE %d|%d|%d|%s\n", t, xs_subject(t), !xs_hidden(t) && xs_taken(t), xq_solve_name(t));
-}
-#endif

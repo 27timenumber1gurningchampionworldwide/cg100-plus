@@ -863,6 +863,9 @@ bool (*menu_find)(void);
 /* V210NOTES: a list of long names (a subject's topics): the letters of the pop-up lists, rows of 20 (24 with the circled numbers, as every
    list); what is before a tab (a topic's number) in a column of its own. No name is too long for it */
 bool menu_small;
+/* V210FINDIT: the same: a picture before each name (34 x 22, its corner at x, y of the OS's screen), and a line under the list about the lit row */
+bool (*menu_pic)(int i, int x, int y, bool lit);
+char const *(*menu_say)(int i);
 static int small_col(menu_name_t name, int n)
 {
     int w = 0;
@@ -928,12 +931,16 @@ bool eq_types_something(int k)
 
 int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
 {
-    bool const small = menu_small;
-    int const Y = 48, H = small && !menu_nums() ? 20 : 24;
+    bool (*const pic)(int, int, int, bool) = menu_pic;
+    char const *(*const say)(int) = menu_say;
+    bool const small = menu_small || pic;
+    int const Y = 48, H = small && !pic && !menu_nums() ? 20 : 24;
     menu_small = false;
+    menu_pic = NULL;
+    menu_say = NULL;
     bool (*const find)(void) = os_extras ? menu_find : NULL;
     menu_find = NULL;
-    int const vis = (FR_H - Y) / H, col = small ? small_col(name, n) : 0;
+    int const vis = (FR_H - Y - (say ? 20 : 0)) / H, col = pic ? 40 : small ? small_col(name, n) : 0;
     key_wait_release();
     while(1) {
         if(*at < *top) *top = *at;
@@ -942,19 +949,21 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
         os_clear();
         db_title(title);
         if(find) find_hint(title);
-        for(int r = *top, y = Y; r < n && page_row(y, H, Y, TO_PAGE); r++, y += H, page_row_end()) {
+        for(int r = *top, y = Y; r < n && page_row(y, H, Y, say ? Y + H * vis - 1 : TO_PAGE); r++, y += H, page_row_end()) {
             bool lit = r == *at;
             if(lit) {
                 drect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + H - 1, OS_BLACK);
                 theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + H - 1);
             }
             menu_number(y, H, r, lit);
+            if(pic) pic(r, FR_X + (menu_nums() ? MENU_X : 8) - OS_X, FR_Y + y + 1 - OS_Y, lit);
             if(small) { small_words(FR_Y + y + (H - 18) / 2, lit, name(r, false), col, sb); continue; }
             menu_words(y, lit, name(r, false), name(r, true));
             db_chevron(y, lit ? OS_WHITE : OS_BLACK);
         }
+        if(say) row_fit(FR_X + 8, FR_Y + at_bottom(196), OSF_MENU, EQ_BLUE, say(*at), FR_W - 16, ROW_UNDER);
         if(sb) {
-            int track = FR_H - Y - 2, t0 = Y + track * *top / n, t1 = Y + track * (*top + vis) / n - 1, x = FR_X + LIST_SB_X;
+            int track = say ? H * vis : FR_H - Y - 2, t0 = Y + track * *top / n, t1 = Y + track * (*top + vis) / n - 1, x = FR_X + LIST_SB_X;
             drect(x, FR_Y + t0, x, FR_Y + t1, OS_BLACK);
             drect(x - 1, FR_Y + t0 + 1, x + 1, FR_Y + t1 - 1, OS_BLACK);
         }

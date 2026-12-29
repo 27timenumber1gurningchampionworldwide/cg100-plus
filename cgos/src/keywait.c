@@ -893,6 +893,7 @@ int os_home_forced(void)
 void os_home_clear(void) { home_due = 0; work_left(); }
 /* a screen HOME opens over itself (Solve a Question, the search): HOME there comes back to HOME too */
 void os_home_nest(bool on) { home_nest = on; home_due = 0; }
+void os_home_ask(void) { if(os_cur_app >= 0 || home_nest) home_due = 1; }
 
 /* V110KEYS (measured in every app, popups and HOME): SHIFT and a key without a SHIFT legend does nothing (an arrow is
    the arrow); ALPHA and a key without a letter is the plain key. No digit picks a row of a popup, or an app of HOME,

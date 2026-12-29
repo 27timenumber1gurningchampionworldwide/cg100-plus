@@ -30,7 +30,7 @@ G|rearrange|Change the Subject
 G|rearrange formula|Change the Subject
 G|change the subject|Change the Subject
 G|make y the subject|Change the Subject
-F|rearranging equations|Change the Subject;GCSE Maths
+F|rearranging equations|Change the Subject;GCSE Maths;solve()
 F|proof|Proof
 F|prove|Proof;Show That
 F|show that|Show That
@@ -57,7 +57,7 @@ F|real roots|Discriminant
 F|line meets curve|Discriminant;Simultaneous;Range of k
 F|does not intersect|Discriminant;Range of k
 F|improper integral|Further: Integral
-F|r alpha|R Form;rform
+F|r alpha|R Form;rform;R sin
 F|harmonic form|R Form;rform
 F|implicit|Implicit Curve;implicit()
 F|list of features|A-level Maths;CG100+ Help;Welcome Tour
@@ -66,21 +66,21 @@ F|all tools|A-level Maths;CG100+ Help;Welcome Tour
 F|help|CG100+ Help;Welcome Tour
 F|how to use|Welcome Tour;CG100+ Help
 F|pdf|My files;PDF
-F|notes|Notes;My files
+F|notes|Notes;My files;Notes
 F|pictures|My files
 F|clear memory|Memory
 F|free memory|Memory
 F|solve a question|Solve a Question
-F|working out|Show Working
-F|show working|Show Working
+F|working out|Show Working;Working  ;Check My Working
+F|show working|Show Working;Working  
 F|exit|Exit CG100+
 # 2: the words of the specifications and papers, A-level
 M|proof by contradiction|Proof
 M|proof by exhaustion|Proof
-M|algebraic fractions|Partial Fractions;simplify()
+M|algebraic fractions|Partial Fractions;simplify();Algebraic Fractions
 M|completing the square|compsq()
 M|discriminant|Discriminant
-M|simultaneous equations|Simultaneous
+M|simultaneous equations|Simultaneous;simult()
 M|inequality|solve();Num Ineq;Inequal
 M|factor theorem|Factor Theorem
 M|modulus equation|solve()
@@ -90,7 +90,7 @@ M|composite function|Function: Domain;composite
 M|midpoint|Lines and Points
 M|gradient|gradpt();diff();Tangent;Lines and Points
 M|perpendicular bisector|Lines and Points;Circle
-M|parametric|Parametric Curve
+M|parametric|Parametric Curve;paramdiff()
 M|sigma notation|Sum;Arithmetic Series;Sequence;ζQ
 M|arithmetic sequence|Arithmetic Series
 M|geometric series|Geometric Series
@@ -103,7 +103,7 @@ M|sector|Arc and Sector
 M|small angle|Small Angles
 M|trig equation|Trig Equation
 M|trig identity|Show That;Proof
-M|double angle|Show That;expandtrig;trig
+M|double angle|Show That;expandtrig;trig;texpand()
 M|laws of logarithms|Equation with Logs;logexpand;logco
 M|exponential growth|Exponential Model
 M|first principles|Gradient from First Principles
@@ -162,9 +162,9 @@ F|polar coordinates|Further: Polar
 F|hyperbolic functions|Further: sinh;Further: Hyperbolic
 F|volume of revolution|Further: Integral
 F|vector product|Further: Vector Product
-F|planes|Further: 3D Lines;Further: Three Planes
+F|planes|Further: 3D Lines;Further: Three Planes;vplane()
 F|poisson|Further: Poisson;Poisson
-F|chi squared|Further: Chi
+F|chi squared|Further: Chi;Further: Association
 F|elastic strings|Further: Springs
 F|circular motion|Further: Horizontal;Further: Vertical;Circular
 F|momentum|Further: Impulse;Further: Collision;Momentum
@@ -174,19 +174,19 @@ F|critical path|Discrete;Critical Path;Activity
 G|percentage change|Percentage Change
 G|percentage increase|Percentage Change;Percentage of Amount
 G|compound interest|Repeated;Compound
-G|ratio|Share in a Ratio;Simplify a Ratio;Fractions, then
+G|ratio|Share in a Ratio;Simplify a Ratio;Fractions, then;Ratio after a Change;Ratio, Price, Total
 G|nth term|nth Term
 G|pythagoras|Right-Angled Triangle
 G|standard form|Standard Form
 G|factorise|Factorise
-G|expand|Expand Brackets
-G|simultaneous equations|Simultaneous
+G|expand|Expand Brackets;expand()
+G|simultaneous equations|Simultaneous;simult();Two Equations
 G|bearings|Bearings
 G|circle theorems|Circle Theorem
 G|cumulative frequency|Cumulative Frequency
 G|bounds|Bounds;Error Interval
 G|tree diagram|Tree Diagram
-G|surds|Surds;Surd
+G|surds|Surds;Surd;rationalise()
 G|vectors|Vectors;Column Vectors
 G|similar shapes|Similar Shapes
 G|volume of a cone|Cone

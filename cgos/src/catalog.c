@@ -19,6 +19,7 @@
 #include "advanced.h"
 #include "giac_fb.h"
 #include "settings.h"
+#include "vars.h"
 #include "caret.h"
 #include "menuanim.h"
 #include "board.h"
@@ -727,8 +728,11 @@ static int put_text(int x, int y, uint16_t color, char const *s)
 }
 
 /* "Catalog > A > B", centred, the front replaced by dots if it is too wide */
+static bool title_hint;                     /* V210FINDIT: which key searches, after "Catalog", as HOME and the subjects' pages say it */
 static void title(char const **part, int n)
 {
+    char const *const h = "[CATALOG]: Search";
+    int const hw = title_hint ? os_text_width(OSF_MENU, h) + 16 : 0;
     int from = 0, w;
     while(1) {
         w = from ? os_text_width(OSF_MENU, DOTS) + 20 : 0;
@@ -736,7 +740,8 @@ static void title(char const **part, int n)
         if(w <= TITLE_MAX || from >= n - 1) break;
         from++;
     }
-    int x = 191 - w / 2;
+    int x = 191 - (w + hw) / 2;
+    if(hw) os_text(OS_X + x + w + 16, OS_Y + 45, OSF_MENU, 0x8410, h);
     for(int i = from ? from - 1 : 0; i < n; i++) {
         x = put_text(x, 45, OS_BLACK, i < from ? DOTS : part[i]);
         if(i < n - 1) bits16(x + 7, 49, chevron, 10, OS_BLACK);
@@ -848,7 +853,10 @@ static void draw_list(list_t const *l, level_t const *v, char const **part, int 
     }
     }
     lang_page = nparts > 1 && !strcmp(part[1], "Variable Data") ? LANG_CATALOG_DATA : LANG_CATALOG;      /* V200LANG */
-    if(win_all) title(part, nparts);
+    if(win_all) {
+        title_hint = os_extras && nparts == 1 && root_menu != CM_BASEN;     /* V210FINDIT */
+        title(part, nparts);
+    }
     popup_scrolls = l->n > POP_ROWS;    /* V101FIX: the bar stops by the scrollbar */
     int todo = win_rows(l->n);
     for(int k = 0; k < POP_ROWS && v->top + k < l->n; k++) {
@@ -2076,6 +2084,28 @@ static __attribute__((noinline)) int home_tail(char const *home_q, uint16_t *fou
 #define NO_FURTHER 0x200                    /* not while Further Maths is among My Subjects: its own types answer these words */
 #define AT_HOME 0x100                       /* only HOME's search and Solve a Question's, not Calculate's */
 static struct { char const *words, *not, *label; int16_t type; } const means[] = {
+    /* V210FINDIT: what people asked for (tests/v210findit_words.txt). "@": one of a subject's own tools, for who takes that */
+    { "change theme", "", "Theme", AT_HOME },
+    { "colour scheme", "", "Theme", AT_HOME },
+    { "color scheme", "", "Theme", AT_HOME },
+    { "setting", "battery angle complex display cursor window win calculate shortcut csv screen key keys", "System", AT_HOME },
+    { "setting", "battery angle complex display cursor window win calculate shortcut csv screen key keys", "CG100+", AT_HOME },
+    { "power off animation", "", "Power-off", AT_HOME },
+    { "turn off animation", "power", "Opening Animations", AT_HOME },
+    { "disable animation", "power", "Opening Animations", AT_HOME },
+    { "screen dark", "theme mode", "Backlight", AT_HOME },
+    { "screen dim", "theme mode", "Backlight", AT_HOME },
+    { "rearrang", "", "@Change the Subject", AT_HOME },
+    { "rearrang", "", "solve()", 0 },
+    { "nth term", "arithmetic geometric", "@nth Term of a Sequence", AT_HOME },
+    { "number root", "complex unity", 0, XS_DISC },
+    { "line meet curve", "tangent", "Simultaneous (Any)", 0 },
+    { "line intersect curve", "tangent", "Simultaneous (Any)", 0 },
+    { "not intersect", "plane planes vector", 0, XS_DISC },
+    { "how use", "integrat substitut", "Welcome Tour", AT_HOME },
+    { "instructions", "", "Welcome Tour", AT_HOME },
+    { "show working", "", "Working  ", 0 },
+    { "working out", "", "Working  ", 0 },
     /* Edexcel's own, before the rows both boards have */
     { "consecutive term", "", 0, XS_TERMS },
     { "image point", "", 0, XS_IMAGE },
@@ -3267,6 +3297,23 @@ static void own_first(char const *q, uint16_t *found, int n)
         found[b] = (uint16_t)(SOLVE0 + own[k][0]);
     }
 }
+static int own_tool(char const *name)       /* a subject's tool by its name, if that subject is taken */
+{
+    for(int i = 0; i < sci_count(); i++) {
+        char const *k, *l = sci_name(i, &k);
+        if(!strcmp(l, name)) return subject_taken(sci_whose(i)) ? SCI0 + i : -1;
+    }
+    return -1;
+}
+static int own_first_row(char const *q, uint16_t *found, int n)        /* means[]'s "@" rows (after home_sci, which lists them) */
+{
+    for(int m = (int)(sizeof means / sizeof *means) - 1; m >= 0; m--) {
+        if(!means[m].label || *means[m].label != '@' || !has_words(q, means[m].words, means[m].not)) continue;
+        int const it = own_tool(means[m].label + 1);
+        if(it >= 0) n = put_first(it, found, n);
+    }
+    return n;
+}
 static int means_first(char const *q, uint16_t *found, int n, bool home)
 {
     own_first(q, found, n);
@@ -3279,8 +3326,8 @@ static int means_first(char const *q, uint16_t *found, int n, bool home)
         if((means[m].type & NO_FURTHER) && subject_on(SJ_FURTHER)) continue;
         if(!means[m].label && !may_lead(means[m].type & ~(AT_HOME | NO_FURTHER))) continue;
         bool dx = !strcmp(means[m].words, "dx") && !strchr(q, ' ');      /* (dx alone: dy/dx first, the integral second) */
-        int it = ((means[m].type & AT_HOME) && !home) || !has_words(q, means[m].words, means[m].not) ? -1 : means[m].label ? row_by_label(means[m].label) : SOLVE0 + xs_kept(means[m].type & ~(AT_HOME | NO_FURTHER));
-        if(it < 0 || (!home && it >= HROW0 && it < SETROW0)) continue;       /* (Calculate's search has no rows of HOME's) */
+        int it = ((means[m].type & AT_HOME) && !home) || !has_words(q, means[m].words, means[m].not) ? -1 : means[m].label ? *means[m].label == '@' ? -1 : row_by_label(means[m].label) : SOLVE0 + xs_kept(means[m].type & ~(AT_HOME | NO_FURTHER));
+        if(it < 0 || (!home && it >= SCI0 && it < SETROW0)) continue;       /* (Calculate's search has no rows of HOME's) */
         dx = dx && n > 1 && found[0] != it && found[1] != it;
         n = put_first(it, found + dx, n - dx) + dx;
     }
@@ -3614,7 +3661,7 @@ static void home_label(int item, char *t, int size, int room)
 }
 static int home_mod;                        /* V110SEARCH: the indicator in HOME's status bar: 0 none, 1 SHIFT, 2 ALPHA */
 static bool draw_home;                      /* V110SEARCH: the list drawn is HOME's */
-static int symbol_list;
+static int symbol_list, symbol_at;
 static char const *symbol_text[];
 static int learn_item(int k) { return screens[k].kind != SC_LEARN ? -1 : screens[k].a ? screens[k].a - 1 : 0; }      /* the row of Formulae an entry of screens[] is */
 static char const *learn_row_name(int k) { char const *l = learn_name(learn_item(k)); return l ? l : ""; }
@@ -3664,7 +3711,7 @@ static char const *search_text(int i, int item, int n)
     if(srow[i % POP_ROWS].i == i) return srow[i % POP_ROWS].t;
     char t[96];
     int open;
-        if(i < symbol_list && !solve_pick) snprintf(t, sizeof t, "%s", symbol_text[i]);
+        if(i >= symbol_at && i < symbol_at + symbol_list && !solve_pick) snprintf(t, sizeof t, "%s", symbol_text[i - symbol_at]);
         else if(item >= SCREEN0) snprintf(t, sizeof t, "%s", scope ? learn_row_name(item - SCREEN0) : screens[item - SCREEN0].label);     /* PFIX4 */
         else if(solve_pick && item >= SOLVE0 && item < SOLVE0 + XS_N) snprintf(t, sizeof t, "%s", xq_solve_name(item - SOLVE0));    /* V1SOLVE */
         else if(item >= SOLVE0 && item < SOLVE0 + XS_N) {
@@ -3949,7 +3996,13 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
             win_end(false, 0, 0);
             return;
         }
-        if(!n) put_text(TEXT_X, ITEM0, OS_BLACK, "No Match");
+        if(!n) {
+            put_text(TEXT_X, ITEM0, OS_BLACK, "No Match");
+            if(os_extras && !solve_pick && !catalog_fields) {      /* V210FINDIT */
+                put_text(TEXT_X, ITEM0 + PITCH, OS_BLACK, "Try one word of the question:");
+                put_text(TEXT_X, ITEM0 + 2 * PITCH, OS_BLACK, "tangent, roots, friction, mean");
+            }
+        }
     }
     popup_scrolls = n > POP_ROWS;           /* V101FIX */
     int todo = win_rows(n);
@@ -4216,6 +4269,10 @@ static bool subject_named(int s, char const *q)
 static int subject_first(char const *q, uint16_t *found, int n)
 {
     int put = 0;
+    if(!strncmp(q, "feature", 7) || strstr(q, "features") || strstr(q, "all tools") || !strcmp(q, "tools") || !strcmp(q, "topics")) {       /* V210FINDIT: their pages are the lists of what there is */
+        for(int s = NSJ - 1; s >= 0; s--) if(subject_taken(s) && subject_listed(s)) n = put_first(SCI0 + SCISUB + s, found, n), put++;
+        return put ? n : put_first(row_by_label("My Subjects"), found, n);
+    }
     if(!strcasecmp(q, "subjects")) return put_first(row_by_label("My Subjects"), found, n);      /* (the list itself, not "Change the Subject") */
     for(int other = 0; other < 2 && !put; other++)
         for(int s = NSJ - 1; s >= 0; s--)
@@ -4587,7 +4644,7 @@ static int home_pick(int picked, cursor_t *c)
     return home ? HS_HOME : typed ? HOME_TYPED : HS_BACK;
 }
 
-static uint16_t found[CAT_ITEMS + SCREENS_ALL + NSETROWS + HOME_FOUND + XS_N + 2 * NSCI + BEGIN_SCI + NSJ + 4 + 16];     /* (HOME's search and Solve a Question's list share it) */
+static uint16_t found[CAT_ITEMS + SCREENS_ALL + NSETROWS + HOME_FOUND + XS_N + 2 * NSCI + BEGIN_SCI + 2 * NSJ + 4 + 16 + 9];     /* (HOME's search and Solve a Question's list share it) */
 /* V110MATHS1: nothing typed: the symbols questions print, each as printed with its name (a sum sign, |x|, > say
    nothing a search could be typed for); picked, the row's item is put in as from the Catalog */
 static struct { char const *item, *text; } const symbols[] = {
@@ -4595,7 +4652,8 @@ static struct { char const *item, *text; } const symbols[] = {
     { "\x12", "\x12  greater than or equal" }, { "\x10", "\x10  less than or equal" },
     { "inverse(", "f\xe5\xca(\x90)  inverse function" }, { "\xe6\xbb(", "\xe6\xbb  integral" }, { "diff(", "dy/dx  derivative" },
 };
-static int symbol_list;                     /* how many of them lead the list drawn (found[] in their order) */
+static int symbol_list;                     /* how many of them are in the list drawn (found[] in their order) */
+static int symbol_at;                       /* ... from this place on (V210FINDIT: HOME's has rows before them) */
 static char const *symbol_text[sizeof symbols / sizeof *symbols];
 static int symbols_fill(int all)              /* before the all rows that were there: every command, to look through */
 {
@@ -4614,7 +4672,75 @@ static int symbols_fill(int all)              /* before the all rows that were t
     }
     memmove(found + n, found + max, (size_t)all * sizeof *found);
     symbol_list = n;
+    symbol_at = 0;
     return n + all;
+}
+/* V210FINDIT: the tools opened last (HOME's search, the topic pages): their row numbers, and a check of each one's name: another build
+   numbers its rows another way */
+#define USED 3
+static uint16_t used[USED];
+static int nused = -1;                      /* -1: not read yet */
+static uint8_t used_check(int it)
+{
+    char const *k = NULL, *l = row_named(it, &k);
+    unsigned h = 5381;
+    for(char const *p = l ? l : ""; *p; p++) h = h * 33 + (uint8_t)*p;
+    return l && *l ? (uint8_t)(h % 255 + 1) : 0;
+}
+static bool used_kind(int it)               /* tools: not commands (History has them), settings, files, notes or apps with an icon */
+{
+    return (it >= SOLVE0 && it < SOLVE0 + XS_N) || (it >= SCREEN0 && it < SCREEN0 + NSCREENS && screens[it - SCREEN0].kind != SC_SAY && screens[it - SCREEN0].kind != SC_APP) ||
+        (it >= SCI0 && it < HROW0 && !(it >= SCI0 + SCISUB && it < SCI0 + SCISUB + NSJ)) || (it >= HROW0 && it < HROW0 + hs_nrows && hs_rows[it - HROW0].kind != HS_APP && hs_rows[it - HROW0].kind != HS_EXIT && hs_rows[it - HROW0].kind != HS_HELP);
+}
+static void used_load(void)
+{
+    uint32_t len = 0;
+    uint8_t const *d = vars_app(VA_APP_FOUND, &len);
+    nused = 0;
+    for(uint32_t i = 0; d && i + 3 <= len && nused < USED; i += 3) {
+        int const it = d[i] << 8 | d[i + 1];
+        if(used_kind(it) && used_check(it) == d[i + 2]) used[nused++] = (uint16_t)it;
+    }
+}
+static void used_note(int it)
+{
+    if(!os_extras || !used_kind(it) || !used_check(it)) return;
+    if(nused < 0) used_load();
+    if(nused && used[0] == it) return;
+    int at = 0;
+    while(at < nused && used[at] != it) at++;
+    if(at == nused && nused < USED) nused++;
+    if(at == USED) at--;
+    memmove(used + 1, used, (size_t)at * sizeof *used);
+    used[0] = (uint16_t)it;
+    uint8_t d[3 * USED];
+    for(int i = 0; i < nused; i++) { d[3 * i] = (uint8_t)(used[i] >> 8); d[3 * i + 1] = (uint8_t)used[i]; d[3 * i + 2] = used_check(used[i]); }
+    vars_set_app(VA_APP_FOUND, d, (uint32_t)(3 * nused));
+}
+void catalog_used(int type) { LATE(catalog); used_note(SOLVE0 + type); }
+/* ... and HOME's search with nothing typed starts with where to go: those, the subjects taken, Show Me, Practise, and the three settings
+   asked for most; the signs and every command under them */
+static int start_rows(int n)
+{
+    static char const *const set[] = { "My Subjects", "Theme", "CG100+" };
+    uint16_t a[USED + NSJ + 2 + 3];
+    int k = 0;
+    if(nused < 0) used_load();
+    for(int i = 0; i < nused; i++) {
+        int const it = used[i];
+        if(it >= SOLVE0 && it < SOLVE0 + XS_N && (it - SOLVE0 >= xs_shown() || xs_hidden(it - SOLVE0) || !xs_taken(it - SOLVE0))) continue;
+        if(it >= SCI0 && it < HROW0 && !subject_taken(sci_whose(sci_index(it)))) continue;
+        a[k] = (uint16_t)it;
+        k += installed(a + k, 1);
+    }
+    for(int s = 0; s < NSJ; s++) if(subject_taken(s)) a[k++] = (uint16_t)(SCI0 + SCISUB + s);
+    if(PART_THERE(show)) a[k++] = SHOW0 + SHOW_ALL;
+    if(PART_THERE(pract)) a[k++] = PRACTISE;
+    for(int i = 0; i < 3; i++) for(int r = 0; r < settings_search_count() && r < NSETROWS; r++) if(!strcmp(settings_search_label(r), set[i])) { a[k++] = (uint16_t)(SETROW0 + r); break; }
+    memmove(found + k, found, (size_t)n * sizeof *found);
+    memcpy(found, a, (size_t)k * sizeof *found);
+    symbol_at = k;
+    return n + k;
 }
 /* V200UX, the simulator: SIM_ROWLOG=1: the list as it is shown ("FOUND words|ids", "OTHERS ids": those behind "Other subjects"), and once
    every row there is with its words ("ROW id|name|words"): tests/v200uxsearchtest.py types every beginning of each */
@@ -4877,6 +5003,11 @@ bool catalog_solve_home;                    /* V110MATHS1: Solve a Question is o
 static bool pre_typed;                      /* V210NOTES: pre_q is typed there, and nothing picked (catalog_open_link) */
 static char pre_q[72];                      /* one of them picked there: HOME's search opens it, its words typed */
 static int pre_item = -1;
+static bool pre_only;                       /* V210FINDIT: BACK from it is out of the search too (catalog_open_row) */
+bool catalog_home_calc_here;                /* V210FINDIT: set by Calculate for its own search: "Search everywhere" is among its rows */
+bool home_defer;                            /* an app picked there isn't opened inside Calculate: HOME opens it (home.c) */
+int home_next = -1;
+static bool find_everywhere(char const *q, cursor_t *c, bool *typed);
 bool catalog_search(cursor_t *c)
 {
     LATE(catalog);
@@ -4905,6 +5036,8 @@ again:
     draw_home = home;
     picked = -1;
     if(home && pre_typed) { pre_typed = false; strcpy(q, pre_q); nq = (int)strlen(q); }
+    bool const only = pre_only;
+    pre_only = false;
     if(home && !sc && pre_item >= 0) {
         strcpy(q, pre_q);
         nq = (int)strlen(q);
@@ -4932,7 +5065,7 @@ again:
             catalog_home = home;
             symbol_list = 0;
             n = installed(found, search_fill(qs, found));
-            if(os_extras && !*qs) n = symbols_fill(n);
+            if(os_extras && !*qs) { n = symbols_fill(n); if(home) n = start_rows(n); }
             sel = top = 0;
             catalog_home = false;
             if(fill_cut || search_ahead()) { fresh = true; continue; }
@@ -4980,7 +5113,7 @@ again:
             }
             if(search_ahead()) { fresh = true; continue; }
             if(*q) n = begin_rows(q, found, n, home ? BG_HOME : BG_CALC);
-            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home) n = gcse_named(q, found, n, false); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
+            if(os_extras && *q && !catalog_fields) { n = others_apart(q, found, n); if(!others_on) n = named_first(q, found, opens_first(qs, found, subject_first(q, found, n)), home); if(!others_on) n = pride_rows(q, found, n); if(home) tools_first(q, qs, found, n); if(home) n = own_first_row(qs, found, gcse_named(q, found, n, false)); if(home && !others_on && !scope) { n = show_rows(q, found, n); n = practise_row(q, found, n); } }
             else nother = 0;
             if(home && nq > 1 && !others_on) {   /* V200SUBJSEARCH (two letters: LN, pH; the subjects' own pages from three) */
                 if(search_ahead()) { fresh = true; continue; }
@@ -4993,6 +5126,12 @@ again:
                 found[n++] = INSIDE;
             }
             n = others_row(found, n);
+            if(!home && os_extras && !catalog_fields && *q && catalog_home_calc_here && !others_on) {   /* V210FINDIT: HOME's search has more: the last of the five in view */
+                int const at = n < POP_ROWS - 1 ? n : POP_ROWS - 1;
+                memmove(found + at + 1, found + at, (size_t)(n - at) * sizeof *found);
+                found[at] = EVERYWHERE;
+                n++;
+            }
             search_log(q, n);
             win_new = true;
             if(keep >= 0) { sel = keep < n ? keep : n ? n - 1 : 0; top = keep_top; keep = -1; }    /* V110SEARCH: BACK to HOME's list */
@@ -5037,7 +5176,7 @@ again:
         else if(k == K_PGDOWN) { sel += POP_ROWS; if(sel >= n) sel = n ? n - 1 : 0; page_on(k, sel, n); }
         else if(k == K_PGUP) { sel -= POP_ROWS; if(sel < 0) sel = 0; page_on(k, sel, n); }
         else if(k == K_OK || k == K_EXE) { if(n && found[sel] == OTHERS) { others_list(q, true); fresh = true; }
-            else if(n && found[sel] == EVERYWHERE) { scope = sc = NULL; fresh = true; } else if(n) picked = found[sel]; }
+            else if(n && found[sel] == EVERYWHERE && home) { scope = sc = NULL; fresh = true; } else if(n) picked = found[sel]; }
         else if(l >= 0 && nq < 64) { q[nq++] = (char)('a' + l); q[nq] = 0; fresh = true; os_typed(); }
         else if(l >= 0 && !capped) { capped = true; fresh = true; }
         else if(k == K_DOT && nq && nq < 64 && q[nq - 1] != ' ') { q[nq++] = ' '; q[nq] = 0; fresh = true; }   /* NOV0FIX2: a space */
@@ -5047,6 +5186,19 @@ again:
     if(topic_subjects()) notes_close();
     draw_home = draw_was;
     catalog_go_home = false;
+    if(!home && picked == EVERYWHERE) {     /* V210FINDIT */
+        bool typed;
+        bool const left_home = find_everywhere(q, c, &typed);
+        if(typed || left_home) { scope = scope_was; catalog_behind = NULL; catalog_go_home = left_home; return typed; }
+        cat_under = true;
+        keep = sel; keep_top = top;
+        fresh = true;
+        goto again;
+    }
+    if(home && picked >= 0) {
+        used_note(picked);
+        if(!subject && !only && set_v[SI_SEARCHES] < 3 && os_extras) { set_v[SI_SEARCHES]++; calc_save_settings(); }     /* (home.c: its hint goes) */
+    }
     catalog_area_pick = picked >= 0 && nq >= 3 && !strncmp(q, "area", nq < 4 ? (size_t)nq : 4);
     if(home) {
         /* V110SEARCH: what was picked opens over HOME; BACK comes back to this list as it was, HOME goes HOME */
@@ -5055,7 +5207,7 @@ again:
         int r = picked < 0 ? HS_HOME : home_pick(picked, c);
         bool calc = r == HOME_TYPED;        /* a command typed in Calculate's line: Calculate opens here too */
         if(calc) r = catalog_home_calc ? catalog_home_calc() : HS_HOME;
-        if(r == HS_BACK && picked >= 0) {
+        if(r == HS_BACK && picked >= 0 && !only) {
             cat_under = true;
             os_mod_own = true;
             key_wait_release();
@@ -5068,7 +5220,7 @@ again:
         os_mod_own = own;
         home_mod = 0;
         if(r == HS_QUIT) catalog_home_exit = HOME_EXIT;
-        catalog_go_home = picked >= 0 || (subject && left == K_HOME);
+        catalog_go_home = (picked >= 0 && r != HS_BACK) || (subject && left == K_HOME);
         catalog_left_home = left == K_HOME;
         scope = scope_was;
         catalog_behind = NULL;
@@ -5115,6 +5267,9 @@ void find_topic(find_t *f, char const *name, int rows)
 }
 static struct { uint16_t *z; int n; } shot; /* the screen it was opened on, packed: what drew that may have gone by the time it is behind the list again */
 static void find_behind(void) { if(!shot.n || !keep_unpack(shot.z, shot.n, gint_vram, DWIDTH, DHEIGHT)) os_clear(); }
+static cursor_t *over_line;                 /* V210FINDIT: the search is over Calculate's line: a command goes there (find_everywhere) */
+static bool over_typed;
+static int over_calc(void) { over_typed = true; return HS_HOME; }
 bool find_in_subject(find_t const *f)
 {
     LATE(catalog);
@@ -5134,7 +5289,18 @@ bool find_in_subject(find_t const *f)
     }
     deep++;
     catalog_scope = f;
-    calc_search(find_behind);
+    if(over_line) {
+        cursor_t *const c = over_line;
+        int (*const calc)(void) = catalog_home_calc;
+        over_line = NULL;
+        catalog_behind = find_behind;
+        catalog_home = true;
+        catalog_home_calc = over_calc;
+        catalog_search(c);
+        catalog_home_calc = calc;
+        catalog_home = false;
+    }
+    else calc_search(find_behind);
     deep--;
     free(shot.z);
     shot = was;
@@ -5144,6 +5310,48 @@ bool find_in_subject(find_t const *f)
     os_cur_app = app;                       /* (another app may have been opened over it) */
     os_cur_subject = sj;
     key_wait_release();
+    return home;
+}
+
+/* V210FINDIT: Calculate's "Search everywhere": HOME's search over it, with what was typed. A command goes in Calculate's line (typed); a tool
+   opens over it, BACK is that list again and then Calculate's; an app waits for HOME. true: HOME */
+static bool find_everywhere(char const *q, cursor_t *c, bool *typed)
+{
+    bool const defer = home_defer;
+    snprintf(pre_q, sizeof pre_q, "%s", q);
+    pre_typed = true;
+    over_typed = false;
+    over_line = c;
+    home_defer = true;
+    home_next = -1;
+    bool const home = find_in_subject(NULL);
+    home_defer = defer;
+    over_line = NULL;
+    pre_typed = false;
+    *typed = over_typed;
+    over_typed = false;
+    return home && !*typed;
+}
+
+/* V210FINDIT: a row of HOME's search by its label (its start), for the topic pages (x_topics.c): is it there, and open it. true: HOME */
+bool catalog_row_there(char const *label)
+{
+    LATE(catalog);
+    int const it = row_by_label(label);
+    uint16_t one = (uint16_t)it;
+    if(it < 0 || (it >= HROW0 && it < SOLVE0 && hs_gone(it - HROW0))) return false;
+    return installed(&one, 1) == 1;
+}
+bool catalog_open_row(char const *label)
+{
+    LATE(catalog);
+    pre_q[0] = 0;
+    pre_item = row_by_label(label);
+    if(pre_item < 0) return false;
+    pre_only = true;
+    bool const home = find_in_subject(NULL);
+    pre_item = -1;
+    pre_only = false;
     return home;
 }
 
@@ -5592,7 +5800,8 @@ bool catalog_run(cursor_t *c, int app)
     static level_t stack[DEPTH];
     static list_t l;
     int depth = 0;
-    bool alpha = false;
+    bool alpha = false, again = false;
+    void (*const behind)(void) = catalog_behind;
     stack[0] = (level_t){ L_MENU, (uint16_t)root_menu, 0, 0 };
     cat_under = true;
     key_wait_release();
@@ -5620,7 +5829,7 @@ bool catalog_run(cursor_t *c, int app)
         bool enter = false;
         if(k == K_ALPHA) { alpha = !alpha; continue; }
         if(k != K_UP && k != K_DOWN && k != K_PGUP && k != K_PGDOWN) win_new = true;      /* V200HOLD: another level, a row pinned */
-        if(k == K_AC || k == K_CATALOG) break;
+        if(k == K_AC || k == K_CATALOG) { again = k == K_CATALOG && os_extras && app != 13; break; }
         if(k == K_BACK || k == K_LEFT) {
             if(!depth) break;
             depth--;
@@ -5669,6 +5878,13 @@ bool catalog_run(cursor_t *c, int app)
     }
     key_wait_release();
     catalog_behind = NULL;          /* set it anew for each call */
+    if(again) {                     /* V210FINDIT: CATALOG is Search in CG100+ (HOME, the subjects): here too, pressed again */
+        catalog_behind = behind;
+        catalog_fields = !catalog_home_calc_here;
+        bool const r = catalog_search(c);
+        catalog_fields = false;
+        return r;
+    }
     if(picked < 0) return false;
     hist_use(picked);
     insert_item(c, picked);

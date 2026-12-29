@@ -183,6 +183,9 @@ enum {
     /* V210HINT: System > CG100+ > TOOLS Hints: the grey "TOOLS: Working" under an answer (0 Until Used, the default: gone for good, Off, once Working
        was opened from TOOLS; 1 On; 2 Off). + on only. Appended: older files load as Until Used */
     SI_TOOLHINT,
+    /* V210FINDIT: how often something was opened from HOME's search, to 3: until then HOME says that CATALOG searches (home.c). Not a row. + on only.
+       Appended: older files load as 0 */
+    SI_SEARCHES,
     SI_COUNT
 };
 

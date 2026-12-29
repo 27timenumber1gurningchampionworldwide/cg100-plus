@@ -171,6 +171,7 @@ void os_capture(void);
 int os_home_forced(void);
 void os_home_clear(void);
 void os_home_nest(bool on);
+void os_home_ask(void);         /* V210FINDIT: as if HOME had been pressed: the app gets it at its next key */
 /* V210KEYS: SHIFT HOME or ALPHA HOME, as chosen (SI_OUTKEY): HOME, and from CG100+'s HOME on to Casio's. take: was it pressed (asked once,
    by HOME); drop: the person stays after all (a question on the way out was answered so) */
 bool os_leave_take(void);
@@ -416,6 +417,8 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top);
 void menu_name_fit(char const *full, char const *list);     /* (the simulator's) */
 /* V200SUBJSEARCH: set before menu_list, for that one list: what CATALOG opens there (catalog.h, find_in_subject); true: HOME */
 extern bool (*menu_find)(void);
+extern bool (*menu_pic)(int i, int x, int y, bool lit);      /* V210FINDIT: the same: a picture before each name, 34 x 22, at x, y of the OS's screen */
+extern char const *(*menu_say)(int i);                       /* ... a line under the list: what the lit row is for */
 extern bool menu_small;             /* V210NOTES: the same: smaller letters, for long names; "4.2.1<tab>Trees" has its number in a column */
 int popup_pick(int k, int n, bool alpha);       /* the row of n a list's number or letter key picks (alpha: after ALPHA), or -1 */
 int popup_value_key(int k);        /* 1: k starts a number, -1: SHIFT or ALPHA, kept, 0: neither */
