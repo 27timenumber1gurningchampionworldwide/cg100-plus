@@ -81,6 +81,7 @@ int py_app_call(int (*f)(void));
 extern bool py_files_changed;
 #define FX_PATH 92                      /* the longest path of a script's file: folders three deep */
 bool py_ac(void);                       /* AC stops the script: asked for inside a long call of its (py_run.c) */
+void py_fs_forget(void);                            /* the list of the folder looked in last */
 bool py_fs_path(char const *path, char *out);       /* out: FX_PATH + 1 */
 
 //--- python.c, for py_run.c -----------------------------------------------------------------

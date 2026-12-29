@@ -118,6 +118,7 @@ bool py_give(void)
     free(mpy129_pystack);
     mpy129_heap = NULL;
     mpy129_pystack = NULL;
+    py_fs_forget();
     on = false;
 #ifndef M2_HOST
     if(stack) kfree(stack);
@@ -164,6 +165,7 @@ void py_stop(void)
     PART_FORGET(numpy);
     free(canvas);
     py_nw_free();
+    py_fs_forget();
     canvas = NULL;
     py_waiting = py_drawn = false;
 }
