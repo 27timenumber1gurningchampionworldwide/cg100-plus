@@ -21,7 +21,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 240 0 10
+crithomefixtest 242 0 12
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 3
@@ -120,7 +120,7 @@ py129libtest 93 0 3
 py129safetest 69 0 4
 py129test 123 27 24 image
 pycmptest 797 0 3
-qwertytest 85 0 1
+qwertytest 92 0 6
 recurtest 2413 49 157 image
 resetalltest 233 0 0
 rigtest 31 0 22

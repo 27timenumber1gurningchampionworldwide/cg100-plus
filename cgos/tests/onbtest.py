@@ -371,7 +371,7 @@ _, err, _, _ = fresh(TO[1], extra={'SIM_HELP': '1'})
 check('reopen: ... but with Help on', any('Help' in s for s in words(err)), words(err))
 for q in ('welcome', 'tour', 'getting started', 'getting', 'introduction', 'tutorial', 'guide'):
     _, err = sim('CATALOG ' + word(q))
-    rows = [s for x, y, s in texts(err) if y >= 68]  # below the query and TOOLS hint
+    rows = [s for x, y, s in texts(err) if y > 40 and not s.startswith('Search:')]
     check('reopen: search "%s" lists Welcome Tour first' % q, rows[:1] == ['Welcome Tour  System > CG100+'], rows[:4])
     _, err = sim('CATALOG ' + word(q) + ' OK')
     check('reopen: ... OK opens the tour', title_of(err) == TITLES[0], title_of(err))

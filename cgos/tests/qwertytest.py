@@ -9,17 +9,17 @@ env = {k: v for k, v in os.environ.items() if not k.startswith("SIM_")}
 env.update(SIM_APP="os", SIM_SEARCHLOG="1", SIM_TEXTLOG="1")
 
 
+KEYS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ ", ("XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 "
+                                                "MUL DIV 1 2 3 PLUS MINUS 0 DOT").split()))
+def typed_as(words):
+    return " ".join(KEYS[c] for c in words)
+
+
 def run(keys):
     p = subprocess.run([sim, *keys.split()], env=env, capture_output=True,
                        timeout=30, check=True)
     rows = [line for line in p.stderr.splitlines() if line.startswith(b"SEARCH ")]
     return rows[-1], p.stdout
-
-
-# Browse mode hides the typing caret. Compare the result list and frame below it.
-def results(pair):
-    log, ppm = pair
-    return log, ppm.split(b"\n", 3)[3][68*384*3:]
 
 
 sin = "DOWN RIGHT OK UP LEFT LEFT LEFT LEFT OK DOWN DOWN LEFT OK"
@@ -38,7 +38,7 @@ for start in ("HOME CATALOG ", "HOME OK SHIFT CATALOG "):
     ):
         expected = run(start + direct)
         actual = run(start + "TOOLS " + keyboard)
-        assert results(expected) == results(actual), (start, keyboard, expected[0][:32], actual[0][:32])
+        assert expected == actual, (start, keyboard, expected[0][:32], actual[0][:32])
         count += 1
     # The top two matches stay visible as focus moves across the letters.
     def preview(keys):
@@ -77,8 +77,8 @@ count += 2
 
 # Compare the partial panel updates to a full redraw. Include horizontal
 # wrap, a clipped column, navigation after typing, and returning from results.
-def render(path, **settings):
-    return subprocess.run([sim, "HOME", "CATALOG", "TOOLS", *path.split()],
+def render(path, first="HOME CATALOG TOOLS", **settings):
+    return subprocess.run([sim, *first.split(), *path.split()],
                           env={**env, **settings}, capture_output=True,
                           timeout=30, check=True)
 
@@ -101,21 +101,38 @@ assert b"ROWS MISSED" not in report
 last = [l for l in report.splitlines() if l.startswith(b"COST RIGHT ")][-1]
 assert int(last.split()[5]) == 2, last  # only the old and new letters
 count += 1
-# Keep the hint fixed and the query centred until it needs the extra room.
-labels = render("MUL MUL MUL DEL DEL").stderr.splitlines()
-titles = [l.split(maxsplit=3) for l in labels if l.startswith(b"TEXT ") and b" 45 " in l]
-hints = [x for _, x, y, label in titles if y == b"45" and label == b"TOOLS"]
-queries = [int(x) for _, x, y, label in titles if y == b"45" and label.startswith(b"Search: S")]
-assert len(hints) >= 5 and len(set(hints)) == 1, hints
-assert len(queries) == 5 and queries == queries[::-1] and queries[0] > queries[2], queries
+SEARCH = "HOME CATALOG"
+# Open or closed, the top line has the whole width, as it always had: the same words at the same place.
+def top(path):
+    last = render(path, SEARCH).stderr.split(b"KEY ")[-1]
+    return [l for l in last.splitlines() if l.startswith(b"TEXT ") and l.split(maxsplit=3)[2] == b"45"]
+
+
+long = typed_as("STATIONARY POINTS OF A CURVE")
+for typed in ("", "MUL", long):
+    closed, opened = top(typed), top(typed + " TOOLS")
+    assert len(closed) == 1 and closed == opened, (closed, opened)
+    count += 1
+assert b"A CURVE" in top(long)[0] and b"POINTS" in top(long)[0], top(long)
+count += 1
+# TOOLS twice, and TOOLS then BACK, leave the search exactly as it was (the first key's caret too).
+for typed in ("", "MUL", "MUL DIV XTT DOWN"):
+    assert render(typed, SEARCH).stdout == render(typed + " TOOLS TOOLS", SEARCH).stdout == render(typed + " TOOLS BACK", SEARCH).stdout, typed
+    count += 1
+# The question picker has it too, and the plain Casio HOME has nothing.
+picker = "HOME CATALOG " + typed_as("QUESTION") + " OK "
+assert run(picker + typed_as("AREA")) == run(picker + "TOOLS DOWN OK UP RIGHT RIGHT RIGHT OK LEFT OK DOWN LEFT LEFT OK BACK")
+assert render("", SIM_VANILLA="1").stdout == subprocess.run([sim, "HOME", "TOOLS"], env={**env, "SIM_VANILLA": "1"}, capture_output=True).stdout
 count += 2
+# Its own words find it.
+for word in ("QWERTY", "KEYBOARD"):
+    said = render(typed_as(word), SEARCH).stderr.split(b"KEY ")[-1]
+    assert b"QWERTY Keyboard" in said, (word, said)
+    count += 1
 # SHIFT+OK alone is the system Redo shortcut. Move before picking a letter.
 assert run("HOME CATALOG TOOLS SHIFT RIGHT OK") == run("HOME CATALOG TOOLS RIGHT OK")
 count += 1
-# The header names the next action, including when no matches are left.
-for path, action in [("", b"Hide"), ("OK OK OK OK", b"Hide"), ("TOOLS", b"Show")]:
-    frame = render(path).stderr.split(b"KEY ")[-1]
-    assert b" 45 TOOLS" in frame and b" 45 " + action in frame
-    assert b" 45 EXE" not in frame
-    count += 1
+# SHIFT is for one key: an arrow uses it up.
+assert run("HOME CATALOG TOOLS SHIFT RIGHT BACK") == run("HOME CATALOG TOOLS RIGHT BACK")
+count += 1
 print(f"passed {count} of {count}")

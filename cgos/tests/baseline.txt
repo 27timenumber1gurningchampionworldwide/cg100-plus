@@ -71,7 +71,7 @@ leveltest 56 56
 tailtest 25 25
 searchtest 692 692
 homesearchtest 48 48
-qwertytest 85 85
+qwertytest 92 92
 ez1test 53 53
 ez2test 29 29
 themetest 1190 1190
@@ -260,7 +260,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 240 240
+crithomefixtest 242 242
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33

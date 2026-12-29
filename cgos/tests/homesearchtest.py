@@ -64,7 +64,7 @@ popup = lambda d: [t for k, x, y, t in sorted(d, key=lambda r: r[2])            
                    if k == 'TEXT' and ((y == 45 and t.startswith('Search:')) or (x in (44, 67) and y >= 72))]
 said = lambda d: [t for k, x, y, t in d]
 maths = lambda d: [t for k, x, y, t in d if k == 'MATH']
-SEARCH_TITLES = {'Search: type a name or a word', 'Search: type a word'}
+SEARCH_TITLE = 'Search: type a name or a word'
 
 # the exam words of Paper 3 (and two of Paper 1): from HOME the same rows as from Calculate
 WORDS = ['NORMAL', 'SIGNIFICANCE', 'HYPOTHESIS', 'BINOMIAL', 'MEAN', 'PROBABILITY', 'DISTRIBUTION', 'QUARTILE',
@@ -121,7 +121,7 @@ F = lambda n: got[n][0]
 D = lambda n: got[n][1]
 # 1. it opens from HOME, over HOME
 for n in ('open', 'open shift', 'open moved'):
-    check('HOME %s: the search' % JOBS[n][5:], bool(SEARCH_TITLES.intersection(said(D(n)))), '-> %r' % said(D(n))[:3])
+    check('HOME %s: the search' % JOBS[n][5:], SEARCH_TITLE in said(D(n)), '-> %r' % said(D(n))[:3])
 check('CATALOG and SHIFT CATALOG on HOME: the same screen', F('open') == F('open shift'))
 for w, (h, c, v, s) in zip(WORDS, lists):
     check('search %s: every row Calculate lists, in its order, from HOME (and SHIFT CATALOG the same)' % w[:10],
@@ -172,7 +172,7 @@ check('BACK, then 3: Distribution', F('back then 3') == F('home 3'))
 check('TOOLS on HOME: Exit CG100+ first, then Search, the tour (V200UX); Help is off (V200ONB)', said(D('tools'))[-4:] == ['Tools', 'Exit CG100+', 'Search', 'Welcome Tour'], said(D('tools'))[-6:])
 # 4. + off: nothing on CATALOG, as the OS
 V = lambda n: van[n][0]
-check('+ off: CATALOG on HOME does nothing', V('v catalog') == V('v home') and SEARCH_TITLES.isdisjoint(said(van['v catalog'][1])))
+check('+ off: CATALOG on HOME does nothing', V('v catalog') == V('v home') and SEARCH_TITLE not in said(van['v catalog'][1]))
 check('+ off: SHIFT CATALOG on HOME does nothing', V('v shift catalog') == V('v home'))
 check('+ off: CATALOG after a move does nothing', V('v catalog moved') == V('v home right'))
 check('+ off: SHIFT CATALOG then N: the 8 badge key (Conic Graphs)', V('v shift catalog n') == V('v 8')

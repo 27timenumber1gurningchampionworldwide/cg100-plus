@@ -730,7 +730,7 @@ with ThreadPoolExecutor(16) as ex:
     # options' words STRONG and MODERATE. Then a cross-check from HOME: the crosses typed in Statistics (List 1 x, List 2 y),
     # Setup tab's calculation 2-Variable, Results tab, TOOLS > Comment > Correlation
     q10_rows = rows(run('HOME CATALOG ' + ' '.join(LETTER[c] for c in 'CORRELATIO')))
-    q10_opt = {w: [t for _, y, t in run('HOME CATALOG ' + ' '.join(LETTER[c] for c in w)) if y >= 68] for w in ('STRONG', 'MODERATE')}
+    q10_opt = {w: said(run('HOME CATALOG ' + ' '.join(LETTER[c] for c in w))) for w in ('STRONG', 'MODERATE')}
     off21 = said(run(SEARCH('CORRELATION') + ' EXE', True))
     Q10X = [(284, 421), (387, 465), (448, 476), (500, 506), (552, 540), (595, 547), (622, 556)]   # page 12, axes x=197, y=681
     q10_pts = [(x - 197, 681 - y) for x, y in Q10X]
@@ -1898,7 +1898,7 @@ check('Jun19 Q10 the novice\'s keys: HOME CATALOG CORRELATIO lists %s first, EXE
       '-> %r %r' % (q10_rows, co_home))
 check('Jun19 Q10: the options\' words, HOME CATALOG STRONG and MODERATE, find nothing of maths (STRONG: Chemistry\'s strong acids, and a strong server in Computer Science\'s notes): the question\'s "correlation" is'
       ' the way in', 'No Match' in q10_opt['MODERATE'] and all(PMCC not in v for v in q10_opt.values())
-      and len(q10_opt['STRONG']) > 0 and all(r.endswith('  Chemistry') or r == 'Networks, Internet' for r in q10_opt['STRONG']), '-> %r' % q10_opt)
+      and len(q10_opt['STRONG']) > 1 and all(r.endswith('  Chemistry') or r == 'Networks, Internet' for r in q10_opt['STRONG'][1:]), '-> %r' % q10_opt)
 q10_r = statistics.correlation([x for x, y in q10_pts], [y for x, y in q10_pts])
 q10_slope = statistics.linear_regression([x for x, y in q10_pts], [y for x, y in q10_pts]).slope
 q10_m2 = re.search(r'r>0: (\w+), r<0: (\w+)', ' '.join(co_home))
