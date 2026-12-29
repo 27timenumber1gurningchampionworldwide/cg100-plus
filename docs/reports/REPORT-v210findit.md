@@ -110,7 +110,7 @@ search. A command goes into the line that was open, a tool opens over it, BACK c
 - v210perftest: leaving a document may take 25 ms more than recorded. It is Casio's OS writing the file: 165 to 185 ms by where the storage's files lie (tried with seven sizes of a file beside it).
 - A copy of this branch without the icons, the last row and the new order gave the old screens in opt1test, v110polishtest, v110edexceltest, v200holdtest, v200kinfixtest, v201homekeystest and pfix1test, so nothing else changed there.
 
-New: `v210findittest.py` (232 checks).
+New: `v210findittest.py` (232 checks). The last step is `run.sh --touched` on the final commit, with `main` merged in; its result is in the job's closing message, as nothing is committed after it.
 
 ## For Criftal
 

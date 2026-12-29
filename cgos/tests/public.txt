@@ -68,7 +68,7 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 39 0 2
-latetest 3806 0 501
+latetest 3809 0 533
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -100,8 +100,8 @@ nov4fix3test 36 0 3
 numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
-onbtest 203 21 7 image emulator
-opt1test 179 229 27 image
+onbtest 203 21 8 image emulator
+opt1test 179 229 28 image
 packcoreemutest 0 0 0 image
 packcoretest 48 0 8
 packstest 3 45 0 image emulator
@@ -200,7 +200,7 @@ v110merge2test 48 8 22 image
 v110mergetest 35 1 4 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1879 43 164 image
+v110polishtest 1879 43 188 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
@@ -247,16 +247,16 @@ v200g3dboxtest 168 0 9 emulator
 v200g3dhwtest 80 0 6
 v200g3dtest 142 0 6 emulator
 v200geomboxtest 161 0 33
-v200holdtest 174 28 21 image counter
+v200holdtest 174 28 23 image counter
 v200hometiletest 127 0 160
 v200keyreptest 302 0 20
 v200kin173test 225 0 19
 v200kinbigtest 7248 0 4
-v200kinfixtest 132 0 5 image
+v200kinfixtest 132 0 6 image
 v200langtest 12 16 17 image
 v200langtexttest 43 118 80 image
 v200notefindtest 48 0 5
-v200onbtest 406 0 22
+v200onbtest 407 0 27
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 298 0 22
@@ -280,7 +280,7 @@ v200usbtest 0 163 0 emulator
 v200uxsearchtest 21 0 65
 v200uxtasktest 97 3 3 image
 v201cachetest 0 8 0 emulator loader
-v201homekeystest 25 0 1
+v201homekeystest 26 0 1
 v210casemutest 0 0 0 image
 v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
@@ -291,6 +291,7 @@ v210detest 137 0 25
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 6
 v210findgcsetest 1283 0 97
+v210findittest 232 0 31
 v210findtest 835 0 17
 v210formstest 7508 0 193
 v210gcsenotestest 57 0 13
@@ -306,7 +307,7 @@ v210memtest 273 0 2
 v210newcoretest 10 54 1 image
 v210notesbuildtest 43 0 5
 v210notesemutest 0 0 0 image
-v210notestest 270 1 86
+v210notestest 270 1 94
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210ocrmathstest 161 0 26
