@@ -1462,3 +1462,6 @@ zLow
 ⑥0tan²α-⑥1tan α+⑥2 = 0
 ⑥0×⑥1 cos α = ⑥2
 ⑥3×cos %s×⑥4
+@Change the Subject
+@nth Term of a Sequence
+sinh, cosh, tanh
