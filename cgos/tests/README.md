@@ -60,7 +60,9 @@
 - `public.txt`: for each suite how many checks pass that way, how many don't, its CPU seconds and what the rest needs (the OS image, the emulator, giac,
   the processor's instruction counter ...). Fewer passing or more failing is "worse". A suite with 0 passing isn't started.
 - `public.py` copies the checkout to a temporary folder and gives the suites an empty home, so nothing private on your PC helps a check to pass.
-  `run.sh --touched` ends with the same for the suites whose own files changed, and says if public.txt needs another number.
+  The suites get the same settings there as from run.sh (its `export SIM_` lines), so what fails only there fails for want of the image.
+- `run.sh --touched` ends with the same for the quick suites (up to 10 CPU seconds) and those whose own files changed. "GITHUB WILL BE RED for" one: mend it before you
+  push; it also says if public.txt needs another number. On the maintainer's PC a landing asks this too (`public.py touched --landing`, about a minute) and refuses what is worse than `main`.
 - On GitHub (`.github/workflows/build.yml`): one job builds, 14 run the suites, shared out by how long they took on `main` last time (`public.py plan`), one builds the
   simulator that checks its memory and runs the two suites that use it (`public.py` CHECKING), `result` writes the summary. What every suite said on each push to
   `main` is kept in GitHub's cache: a suite that is worse is compared with that, and what was no better there is not the change's fault. Only when nothing is kept of
