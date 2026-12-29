@@ -17,6 +17,9 @@ typedef struct {
 bool mem_area(int i, mem_area_t *out);
 bool mem_big(mem_area_t *out);              /* the area the parts lie in, "_ld1" */
 uint32_t mem_smallest(uint32_t least);      /* ... its smallest free block of at least so many bytes, 0: none */
+/* its blocks in the order they lie: where each one's bytes begin, and how many, | 1: in use. 0: it has more than most */
+typedef struct { uint32_t at, len; } mem_block_t;
+int mem_blocks(mem_block_t *b, int most);
 uint32_t mem_largest(void);                 /* of all the areas */
 uint32_t mem_refused(void);                 /* the last request that got nothing (its bytes; 0: none yet) */
 

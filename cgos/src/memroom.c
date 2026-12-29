@@ -52,7 +52,10 @@ static void *room_malloc(size_t size, void *data)
     void *p = heap_malloc(size, data);
     if(p) return p;
     p = elsewhere(size);
-    if(!p && can_help(size)) while(!p && parts_close_one()) p = heap_malloc(size, data);
+    if(!p && can_help(size)) {
+        if(size >= 32 * 1024 && parts_make_hole(size + 8)) p = heap_malloc(size, data);
+        while(!p && parts_close_one()) p = heap_malloc(size, data);
+    }
     if(!p) refused = size;
     return p;
 }
@@ -109,8 +112,22 @@ bool mem_area(int i, mem_area_t *out)
     }
     return false;
 }
+int mem_blocks(mem_block_t *b, int most)
+{
+    mem_area_t a;
+    int n = 0;
+    if(!mem_big(&a) || !a.whole) return 0;
+    for(uint32_t at = a.start + 24 * 4; n < most; n++) {
+        uint32_t v = *(uint32_t const *)(uintptr_t)at, len = v & 0xFFFFFFu;
+        b[n] = (mem_block_t){ at + 4, len | (v >> 25 & 1) };
+        if(v & 1u << 26) return n + 1;
+        at += 4 + len;
+    }
+    return 0;
+}
 #else
 static uint32_t least_, smallest;
+int mem_blocks(mem_block_t *b, int most) { (void)b; (void)most; return 0; }
 void mem_start(void) { }
 uint32_t mem_refused(void) { return 0; }
 bool mem_area(int i, mem_area_t *out) { (void)i; (void)out; return false; }

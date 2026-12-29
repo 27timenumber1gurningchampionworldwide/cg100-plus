@@ -264,13 +264,59 @@ static bool shut_one(int keep)
     return best >= 0 || theme_give() || anim_give() || py_give();
 }
 
+/* V210PERF: size bytes in one piece. One part after the other, the longest unused first, closed nearly all of them for Python's 1.35 MB, as the
+   free memory lay between them; and each takes 10 to 150 ms to open again. So the stretch of the heap is looked for that is free but for idle
+   parts and the notes' indexes, those not used for the longest time; of several, the one with the least to close. false: there is none */
+static bool make_hole(uint32_t size, int keep)
+{
+    enum { MOST = 160, FREE = -1, STAYS = -2, TEXTS = PARTS_MAX + NSJ };
+    mem_block_t b[MOST];
+    int8_t who[MOST];                       /* a part, PARTS_MAX + s: the index of subject s, TEXTS: the notes' page texts for the search */
+    int const n = mem_blocks(b, MOST);
+    for(int i = 0; i < n; i++) who[i] = b[i].len & 1 ? STAYS : FREE;
+    #define MINE_(p, id) do { for(int i_ = 0; i_ < n; i_++) if(b[i_].at == (uint32_t)(uintptr_t)(p)) who[i_] = (int8_t)(id); } while(0)
+    for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
+        if(i == keep || !open_[i].raw || busy(&part_list[i])) continue;
+        if(!open_[i].more) MINE_(open_[i].raw, i);
+        else for(int k = 0; k < PIECES; k++) if(open_[i].more[k]) MINE_(open_[i].more[k], i);
+    }
+    for(int s = 0; !notes_used && s < NSJ; s++) if(notes_ix[s].b) { MINE_(notes_ix[s].b, PARTS_MAX + s); MINE_(notes_ix[s].sums, PARTS_MAX + s); }
+    #undef MINE_
+    for(int i = 0; i < n; i++) if(who[i] == STAYS && note_texts_has((void const *)(uintptr_t)b[i].at)) who[i] = TEXTS;
+    uint32_t newest = ~0u, least = ~0u;
+    int from = -1, to = -1;
+    for(int i = 0; i < n; i++) {
+        uint32_t all = 0, close = 0, used = 0;
+        for(int j = i; j < n && who[j] != STAYS; j++) {
+            uint32_t const len = b[j].len & ~3u, u = who[j] == FREE ? 0 : who[j] < PARTS_MAX ? open_[who[j]].used : notes_turn;
+            all += len + (j > i ? 4 : 0);
+            if(who[j] != FREE) close += len;
+            if(u > used) used = u;
+            if(used > newest) break;
+            if(all < size) continue;
+            if(used < newest || close < least) { newest = used; least = close; from = i; to = j; }
+            break;
+        }
+    }
+    if(from < 0) return false;
+    for(int i = from; i <= to; i++) {
+        if(who[i] == FREE) continue;
+        if(who[i] == TEXTS) note_texts_give();       /* (all of them: they are looked into together) */
+        else if(who[i] >= PARTS_MAX) { if(notes_ix[who[i] - PARTS_MAX].b) notes_drop(who[i] - PARTS_MAX); }
+        else if(open_[who[i]].raw) shut(who[i]);
+    }
+    return true;
+}
+
 static void *room(uint32_t size, int keep)
 {
-    void *p;
-    while(!(p = kmalloc(size, "_ld1")) && shut_one(keep)) { }
+    void *p = kmalloc(size, "_ld1");
+    if(!p && make_hole(size + 8, keep)) p = kmalloc(size, "_ld1");
+    while(!p && shut_one(keep)) p = kmalloc(size, "_ld1");
     return p;
 }
 bool parts_close_one(void) { return shut_one(-1); }
+bool parts_make_hole(uint32_t size) { return make_hole(size, -1); }
 uint32_t parts_idle(void)
 {
     uint32_t n = 0;
@@ -310,7 +356,13 @@ static bool vars(int i)
     part_t const *q = &part_list[i];
     uint32_t size = ((uint32_t)(q->vars_end - q->vars) + PAGE - 1) & ~(uint32_t)(PAGE - 1);
     if(open_[i].vars || !size) return true;
-    uint8_t *raw = room(size + CG_PLACE - 1, i);
+    /* V210PERF: at the far end of the largest free block, as they never go: in the middle of it no 1.35 MB for Python was left between them.
+       (What lies before is taken for a moment, as malloc gives the first bytes of a block) */
+    mem_area_t a;
+    uint32_t const want = size + CG_PLACE - 1;
+    void *before = mem_big(&a) && a.largest > want + 1024 ? kmalloc(a.largest - want - 64, "_ld1") : NULL;
+    uint8_t *raw = room(want, i);
+    kfree(before);
     if(!raw) return false;
     uint8_t *mem = cg_codemap_place(q->vars, raw);
     krealloc(raw, (size_t)(mem - raw) + size);          /* (shorter: it stays where it is) */
@@ -585,6 +637,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 bool part_need(late_t const *p) { (void)p; return true; }
 void parts_make_room(uint32_t size) { (void)size; }
 bool parts_close_one(void) { return false; }
+bool parts_make_hole(uint32_t size) { (void)size; return false; }
 uint32_t parts_idle(void) { return 0; }
 bool parts_ahead(void) { return false; }
 int parts_open_names(char *t, int size) { (void)size; t[0] = 0; return 0; }
