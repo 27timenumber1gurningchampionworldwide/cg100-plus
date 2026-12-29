@@ -19,15 +19,8 @@ enum { AT = 128, HEAD = 24, MOST = 1 << 20 };       /* the head: a sum, the inde
 enum { P_TOPICS, P_SECTIONS, P_LISTS, P_LETTERS = P_LISTS + 5, P_WORDS, P_LINKS, P_BLOCKS, P_STRINGS, NPART };
 enum { TOPIC = 14, SECTION = 10, LISTED = 12, LINK = 8, BLOCKS = 12 };       /* bytes of one */
 
-typedef struct {
-    uint8_t *b;                             /* the index */
-    uint8_t const *p[NPART];
-    int len[NPART];
-    int nt, ns, nlink, nblk, boards;
-    int texts;                              /* where they lie in the file */
-    uint32_t *sums;                         /* of each block */
-} nindex_t;
-static nindex_t ix[NSJ];
+_Static_assert((int)NPART == (int)NOTES_PARTS, "notes.h");
+#define ix notes_ix
 _Static_assert(NSJ < 16, "NSJ");       /* (a bit for each: bad, and notes_seen in parts.c) */
 static uint16_t bad;                        /* a bit for a subject whose file can't be read: not tried again until notes_close */
 
@@ -58,7 +51,6 @@ static int piece(int s, int at, void *to, int n)            /* SIM_NOTES: the fo
 static int piece(int s, int at, void *to, int n) { return file_read_part(notes_file[s], at, to, n); }
 #endif
 
-static void drop(int s) { free(ix[s].b); free(ix[s].sums); memset(&ix[s], 0, sizeof ix[s]); }
 static bool load(int s)
 {
     nindex_t *x = &ix[s];
@@ -71,6 +63,7 @@ static bool load(int s)
     int const zr = (zn + 3) & ~3;           /* (as it lies in the file) */
     uint8_t *z = part_malloc((size_t)(4 * nb + zr)), *b = part_malloc((size_t)n + 4);
     x->b = b;
+    x->size = n + 4;
     if(!z || !b || piece(s, AT + HEAD, z, 4 * nb + zr) != 4 * nb + zr || sum(z + 4 * nb, zr) != be32(h + AT + 12)) goto no;
     if(!(x->sums = malloc((size_t)nb * 4))) goto no;
     for(int i = 0; i < nb; i++) x->sums[i] = be32(z + 4 * i);
@@ -89,18 +82,20 @@ static bool load(int s)
     return true;
 no:
     free(z);
-    drop(s);
+    notes_drop(s);
     return false;
 }
 bool notes_loaded(int s) { return ix[s].b || bad >> s & 1; }
 bool notes_load(int s)
 {
-    if(ix[s].b) return true;
+    notes_used = true;
+    if(ix[s].b && notes_there(s)) return true;
+    if(ix[s].b) notes_drop(s);                    /* (its file has gone) */
     if(bad >> s & 1 || !notes_there(s)) return false;
     if(!load(s)) bad |= (uint16_t)(1 << s);
     return ix[s].b != NULL;
 }
-void notes_close(void) { for(int s = 0; s < NSJ; s++) if(ix[s].b) drop(s); bad = 0; }
+void notes_close(void) { notes_used = false; notes_turn = parts_turn; bad = 0; }
 
 static char const *str(nindex_t const *x, uint8_t const *at) { uint32_t const o = be32(at); return o < (uint32_t)x->len[P_STRINGS] ? (char const *)x->p[P_STRINGS] + o : ""; }
 static uint8_t const *topic(nindex_t const *x, int i) { return x->p[P_TOPICS] + TOPIC * i; }

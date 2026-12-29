@@ -27,6 +27,7 @@ char const *part_why(int why)
 bool part_told;
 
 bool parts_ahead_on;
+uint32_t parts_turn;
 
 static __attribute__((unused)) void can_not(char const *title, int why, void (*behind)(void))
 {
@@ -145,7 +146,6 @@ enum { PARTS_MAX = 64, PAGE = 4096, HEAD = 96, ROW = 32 };        /* (a bit each
 enum { READ_PIECE = 64 * 1024 };      /* about 36 ms on the calculator */
 enum { PIECES = 16, LEAST = 5 * PAGE, IO = 32 * 1024 };
 static struct { void *raw, **more; uint32_t used; bool vars; } open_[PARTS_MAX];        /* more: the blocks of a part that is in pieces */
-uint32_t parts_turn;
 /* A part that would not open: its stubs say so at once, with no look at storage each time. part_open_ (its app is
    opened) looks again, and so does the next stub after parts_look_again */
 static uint8_t part_failed[PARTS_MAX];
@@ -254,8 +254,11 @@ static bool shut_one(int keep)
     int best = -1;
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++)
         if(i != keep && open_[i].raw && (best < 0 || open_[i].used < open_[best].used) && !busy(&part_list[i])) best = i;
-    uint32_t when;
-    if(giac_idle(&when) && (best < 0 || when < open_[best].used)) { giac_close(); return true; }
+    uint32_t when = 0;
+    bool const giac = giac_idle(&when) && (best < 0 || when < open_[best].used);
+    /* V210PERF: the subjects' notes' indexes, by when they were used last */
+    if(notes_held() && notes_turn < (giac ? when : best >= 0 ? open_[best].used : ~0u)) return notes_give();
+    if(giac) { giac_close(); return true; }
     if(best >= 0) shut(best);
     /* V210PARTERR: then the pictures the screen keeps, and what a script left */
     return best >= 0 || theme_give() || anim_give() || py_give();
@@ -274,7 +277,7 @@ uint32_t parts_idle(void)
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) if(open_[i].raw && !busy(&part_list[i])) n += (uint32_t)part_list[i].len;
     uint32_t when;
     if(giac_idle(&when)) n += giac_held();      /* (V200GIAC: shut_one closes it too) */
-    return n + (uint32_t)(theme_held() + anim_held()) + py_held();
+    return n + (uint32_t)(theme_held() + anim_held()) + py_held() + notes_held();
 }
 int parts_open_names(char *t, int size)
 {
@@ -470,7 +473,7 @@ static void trim(void)
     while(1) {
         mem_area_t a;
         if(!mem_big(&a)) return;
-        uint32_t have = a.free + (uint32_t)(theme_held() + anim_held()) + py_held(), most = 0;
+        uint32_t have = a.free + (uint32_t)(theme_held() + anim_held()) + py_held() + notes_held(), most = 0;
         int best = -1;
         for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
             if(!open_[i].raw) continue;
@@ -525,7 +528,7 @@ bool part_there_(late_t const *p, char const *name)
 }
 /* most have no giac: "not there" is kept when a search opens (parts_look_again), or each one would ask the OS, which also takes a computer
    off the cable. It is asked again after what can bring the file: a cable, and CG100+'s own file calls (giac_run.c, see) */
-void giac_file_again(void) { if(giac_seen == 2) giac_seen = 0; notes_seen = 0; }
+void giac_file_again(void) { if(giac_seen == 2) giac_seen = 0; notes_seen = 0; notes_give(); }
 bool giac_file_there(void)
 {
     if(!giac_seen) look();
