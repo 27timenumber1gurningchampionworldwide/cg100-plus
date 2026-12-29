@@ -1,5 +1,5 @@
-ref: aqa R4, edexcel M8.4
-group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws
+ref: aqa R4, edexcel M8.4, ocr 3.03n, mei Mn4
+group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws, ocr Forces and Newton's laws, mei Newton's laws
 find: newtons third law connected particles pulley string tension car and trailer towing lift tow bar light inextensible smooth particle modelling words force on the pulley
 find: find the tension in the string, find the acceleration of the system, state how you have used the fact that the string is inextensible, explain the effect of a rough pulley
 

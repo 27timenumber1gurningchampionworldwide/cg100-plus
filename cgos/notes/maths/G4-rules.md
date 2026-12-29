@@ -1,5 +1,5 @@
-ref: aqa G4, edexcel 7.4
-group: aqa G: Differentiation, edexcel 7 Differentiation
+ref: aqa G4, edexcel 7.4, ocr 1.07q, mei Mc12
+group: aqa G: Differentiation, edexcel 7 Differentiation, ocr Differentiation, mei Calculus
 find: product rule quotient rule chain rule function of a function connected rates of change dy/du inverse function derivative dx/dy
 find: differentiate x^2 sin x, differentiate (3x+1)^5, differentiate ln(x^2+1), the radius increases at a rate of, rate of change of volume
 

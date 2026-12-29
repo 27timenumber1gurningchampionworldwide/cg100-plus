@@ -1,5 +1,5 @@
-ref: aqa J5, edexcel 10.5
-group: aqa J: Vectors, edexcel 10 Vectors
+ref: aqa J5, edexcel 10.5, ocr 1.10g, mei Mv6
+group: aqa J: Vectors, edexcel 10 Vectors, ocr Vectors, mei Vectors
 find: vector geometry parallelogram fourth vertex ratio divides the line show triangle is right angled isosceles rhombus angle between vectors prove
 find: find the position vector of D such that ABCD is a parallelogram, find angle BAC, point P divides AB in the ratio, equate coefficients, find the area of the triangle
 

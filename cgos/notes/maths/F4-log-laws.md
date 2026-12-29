@@ -1,5 +1,5 @@
-ref: aqa F4, edexcel 6.4
-group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms
+ref: aqa F4, edexcel 6.4, ocr 1.06f, mei ME4
+group: aqa F: Exponentials and logarithms, edexcel 6 Exponentials and logarithms, ocr Exponentials and logarithms, mei Exponentials and logarithms
 find: laws of logarithms log rules log laws add logs subtract logs power rule combine logs single logarithm expand
 find: write as a single logarithm, solve log equation, express in terms of p and q, show that log
 

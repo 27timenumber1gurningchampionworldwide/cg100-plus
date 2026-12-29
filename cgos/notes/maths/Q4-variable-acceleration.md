@@ -1,5 +1,5 @@
-ref: aqa Q4, edexcel M7.4
-group: aqa Q: Kinematics, edexcel M7 Kinematics
+ref: aqa Q4, edexcel M7.4, ocr 3.02f, mei Mk5
+group: aqa Q: Kinematics, edexcel M7 Kinematics, ocr Kinematics, mei Kinematics
 find: variable acceleration calculus in kinematics differentiate displacement integrate velocity acceleration function of time v = ds/dt a = dv/dt vector r
 find: find when the particle is at rest, find the total distance travelled in the first 4 seconds, find the maximum speed, find the position vector at time t
 

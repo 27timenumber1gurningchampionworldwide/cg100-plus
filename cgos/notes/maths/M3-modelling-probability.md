@@ -1,5 +1,5 @@
-ref: aqa M3, edexcel S3.3
-group: aqa M: Probability, edexcel S3 Probability
+ref: aqa M3, edexcel S3.3, ocr 2.03e, mei MR13b
+group: aqa M: Probability, edexcel S3 Probability, ocr Probability, mei Probability distributions
 find: modelling with probability assumptions critique assumption fair coin equally likely more realistic
 find: state an assumption you have made, how would your answer change, is the assumption reasonable
 

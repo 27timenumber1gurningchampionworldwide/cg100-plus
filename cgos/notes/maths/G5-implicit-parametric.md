@@ -1,5 +1,5 @@
-ref: aqa G5, edexcel 7.5
-group: aqa G: Differentiation, edexcel 7 Differentiation
+ref: aqa G5, edexcel 7.5, ocr 1.07s, mei Mc16
+group: aqa G: Differentiation, edexcel 7 Differentiation, ocr Differentiation, mei Calculus
 find: implicit differentiation parametric differentiation dy/dx in terms of t curve given by x^2 + xy + y^2 gradient of circle
 find: find dy/dx in terms of x and y, find the coordinates where the tangent is parallel to the x-axis, equation of normal at the point where t = 2
 

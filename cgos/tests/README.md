@@ -29,6 +29,7 @@
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.
 - sizetest.py: what takes the space, by app; fails when the build is over 1 % larger than sizes.txt. Growth that is meant: `sizetest.py --update`.
 - unlztest.py: the parts' unpacker (src/unlz.S) as built, run instruction by instruction on everything its format has.
+- v210memtest.py: the same for CG100+'s own memcpy, memset and memcmp (src/mem.S): every length to 80 at every alignment, against Python's.
 - packcoretest.py (V210PACK): the packed CGOS.g3a (cgos/stub): its unpacker the same way, the file against the add-in as it was linked, what a changed bit
   does, the marks and lengths that other programs read. Ten seconds.
 
@@ -149,6 +150,8 @@
   check has to find, the page's keys; the calculator's files, their lists, links and search, damaged files. When only cgos/notes/ changed, `run.sh --touched` runs this one, v210practicaltest.py and v210gcsenotestest.py, nothing else
 - v210practicaltest.py (V210PRACT): the 36 required practicals (cgos/notes/*/RP*.md): all there, listed together, found by number and by what they are about, what was wrong
   once in their science, and that no line of a note begins with a space or a comma
+- v210ocrmathstest.py (V210OCRMATHS): OCR and OCR MEI for A-level Maths: choosing them, their formulae pages against the printed ones, rounding, MEI's
+  standard deviation against Python's, no other board's words, the notes' numbers and headings
 - v210gcsenotestest.py (V210GCSENOTES): how the notes of the GCSE sciences are written: a cross is a mistake and no advice, no "!" and capitals for emphasis, tables as wide as
   their heads, no word wider than its box, practicals with their own specification's number, what is on the equation sheet; drawings that were wrong once; the search on HOME
 - v210textest.py (V210TEX): maths in TeX's letters on the pages that are read: every form of docs/NOTES.md and every formula of the notes, TeX's spaces, sizes and the base
@@ -253,6 +256,11 @@ The calculator is slow and the simulator is not, so speed is measured as cost, n
   `--update` writes it), and that the quick ways of drawing icons, writing numbers and working out a graph's points give
   exactly what the plain ways give. `v103perfemu.py prof "Trace" 1` says where a key's time goes, `cmp` compares every
   picture with another build's.
+- v210perftest.py (V210PERF): the same for what 2.1 brings (notes, CAS, documents, units, Practise, Show Me, numpy), with every part and all subjects'
+  notes in the storage, and more than time: the least memory on each screen, ten openings that leave it as it was, a megabyte for a script after
+  everything was open, how often the processor wakes when nobody presses a key, how often Casio's OS is asked. `v210perfemu.py` prints the tables
+  (`prof`, `heap`, `opens`, `leak`).
+- `SIM_PANELSUM=<file>`: the simulator writes a number for each frame the panel gets, the top bar mixed in: two builds that drew the same say the same.
 - The counter: `SIM_COST=1 sim/build/sim KEYS > out.ppm` prints on stderr, per key,
   `COST key instructions pixels-through-gint changed-pixels glyphs measured evals images frames copied-pixels`.
   Instructions are this PC's (perf counter): not the calculator's, but a key that takes 20 times fewer here takes far fewer

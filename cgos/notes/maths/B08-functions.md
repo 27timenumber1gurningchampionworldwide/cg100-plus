@@ -1,5 +1,5 @@
-ref: aqa B8, edexcel 2.8
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B8, edexcel 2.8, ocr 1.02u, mei Mf3
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Functions
 find: function functions domain range composite inverse one-to-one many-to-one mapping fg gf f^-1 self inverse
 find: find the range of f, state the domain of the inverse, explain why f has no inverse, find fg(x), solve fg(x) = gf(x)
 

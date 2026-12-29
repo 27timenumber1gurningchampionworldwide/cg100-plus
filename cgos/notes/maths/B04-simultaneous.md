@@ -1,5 +1,5 @@
-ref: aqa B4, edexcel 2.4
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B4, edexcel 2.4, ocr 1.02c, mei Ma4
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Algebra
 find: simultaneous equations elimination substitution line and curve intersect intersection meet points of intersection touches simultanious
 find: find the coordinates of the points where the line meets the curve, solve algebraically, show that the line does not meet
 

@@ -1,5 +1,5 @@
-ref: aqa Q2, edexcel M7.2
-group: aqa Q: Kinematics, edexcel M7 Kinematics
+ref: aqa Q2, edexcel M7.2, ocr 3.02b, mei Mk4
+group: aqa Q: Kinematics, edexcel M7 Kinematics, ocr Kinematics, mei Kinematics
 find: velocity time graph displacement time graph speed time graph distance time gradient area under the graph trapezium travel graph v-t s-t
 find: find the total distance travelled, use the graph to find the acceleration, sketch a velocity-time graph, find the time T
 

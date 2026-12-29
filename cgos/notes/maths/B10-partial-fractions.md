@@ -1,5 +1,5 @@
-ref: aqa B10, edexcel 2.10
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B10, edexcel 2.10, ocr 1.02y, mei Ma15
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Algebra
 find: partial fractions partial fraction decompose split repeated factor denominators find A B and C
 find: express in partial fractions, express in the form A/(x-1) + B/(x+2), hence integrate, hence find the binomial expansion
 

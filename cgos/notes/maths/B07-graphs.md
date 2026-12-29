@@ -1,5 +1,5 @@
-ref: aqa B7, edexcel 2.7
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B7, edexcel 2.7, ocr 1.02m, mei MC1
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Graphs
 find: sketch the curve graphs of functions cubic reciprocal asymptote modulus absolute value proportional proportion intersect axes asymtote quartic
 find: sketch the graph of, state the equations of the asymptotes, show the coordinates where the curve meets the axes, number of solutions
 

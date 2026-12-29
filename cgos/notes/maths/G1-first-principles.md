@@ -1,5 +1,5 @@
-ref: aqa G1, edexcel 7.1
-group: aqa G: Differentiation, edexcel 7 Differentiation
+ref: aqa G1, edexcel 7.1, ocr 1.07a, mei Mc1
+group: aqa G: Differentiation, edexcel 7 Differentiation, ocr Differentiation, mei Calculus
 find: differentiation from first principles gradient of a curve derivative limit chord tangent second derivative rate of change concave convex point of inflection differenciation
 find: differentiate from first principles, prove from first principles that the derivative of x^3, sketch the gradient function, find the range where the curve is concave
 

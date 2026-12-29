@@ -1,5 +1,5 @@
-ref: aqa N2, edexcel S4.2
-group: aqa N: Statistical distributions, edexcel S4 Statistical distributions
+ref: aqa N2, edexcel S4.2, ocr 2.04e, mei MR8
+group: aqa N: Statistical distributions, edexcel S4 Statistical distributions, ocr Statistical distributions, mei Probability distributions
 find: normal distribution bell curve mean standard deviation z score inverse normal standardise points of inflection find mu and sigma unknown mean gaussian
 find: X ~ N(mu, sigma^2), find the probability that, find the value of k such that P(X>k) =, find the mean and the standard deviation
 
@@ -72,7 +72,7 @@ find: is a normal model suitable, histogram bell shape, explain why not normal
 - Yes: continuous, one peak, symmetrical, nearly everything within 3σ of the mean.
 - No: skewed, two peaks, or $μ-2σ$ or $μ-3σ$ would be **impossible**, such as a negative time.
 - From data: use the sample's mean and standard deviation for μ and σ.
-@ edexcel
+@ edexcel mei
 ## Instead of the binomial
 find: normal approximation to the binomial, continuity correction, n large p close to 0.5
 

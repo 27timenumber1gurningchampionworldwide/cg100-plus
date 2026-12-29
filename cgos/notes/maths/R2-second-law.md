@@ -1,5 +1,5 @@
-ref: aqa R2, edexcel M8.2
-group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws
+ref: aqa R2, edexcel M8.2, ocr 3.03c, mei Mn3
+group: aqa R: Forces and Newton's laws, edexcel M8 Forces and Newton's laws, ocr Forces and Newton's laws, mei Newton's laws
 find: newtons second law f = ma resultant force acceleration inclined plane slope resolve mg sin theta mg cos theta force as vector
 find: find the acceleration, find the resistance force, find the normal reaction, particle slides down a rough plane, forces act on a particle
 

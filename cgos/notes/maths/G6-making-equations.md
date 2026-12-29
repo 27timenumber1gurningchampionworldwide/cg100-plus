@@ -1,5 +1,5 @@
-ref: aqa G6, edexcel 7.6
-group: aqa G: Differentiation, edexcel 7 Differentiation
+ref: aqa G6, edexcel 7.6, ocr 1.07t, mei Mc31
+group: aqa G: Differentiation, edexcel 7 Differentiation, ocr Differentiation, mei Calculus
 find: construct differential equation form a differential equation rate proportional to words into symbols modelling dP/dt inversely proportional
 find: write down a differential equation, show that dV/dt = , rate of decrease is proportional to, rate proportional to the surface area, use the information to form
 

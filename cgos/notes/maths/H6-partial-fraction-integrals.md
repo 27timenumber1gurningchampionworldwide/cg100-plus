@@ -1,5 +1,5 @@
-ref: aqa H6, edexcel 8.6
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H6, edexcel 8.6, ocr 1.08j, mei Mc30
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: integrate using partial fractions integrate rational function ln fraction split into partial fractions hence integrate
 find: hence find the exact value of the integral, in the form ln k, a + ln b
 

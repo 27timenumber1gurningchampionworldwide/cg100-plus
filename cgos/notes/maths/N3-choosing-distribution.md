@@ -1,5 +1,5 @@
-ref: aqa N3, edexcel S4.3
-group: aqa N: Statistical distributions, edexcel S4 Statistical distributions
+ref: aqa N3, edexcel S4.3, ocr 2.04h, mei MR13
+group: aqa N: Statistical distributions, edexcel S4 Statistical distributions, ocr Statistical distributions, mei Probability distributions
 find: which distribution should be used binomial or normal choose a suitable model select appropriate discrete continuous when to use
 find: explain why the normal distribution may not be appropriate, state a suitable model
 

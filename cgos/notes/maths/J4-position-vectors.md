@@ -1,5 +1,5 @@
-ref: aqa J4, edexcel 10.4
-group: aqa J: Vectors, edexcel 10 Vectors
+ref: aqa J4, edexcel 10.4, ocr 1.10e, mei Mv4
+group: aqa J: Vectors, edexcel 10 Vectors, ocr Vectors, mei Vectors
 find: position vector origin displacement vector AB = b - a distance between two points midpoint
 find: find the vector AB, find the distance AB, given that OA = and OB = , find the position vector of the midpoint
 

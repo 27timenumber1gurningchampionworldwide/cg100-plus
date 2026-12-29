@@ -1,5 +1,5 @@
-ref: aqa D4, edexcel 4.4
-group: aqa D: Sequences and series, edexcel 4 Sequences and series
+ref: aqa D4, edexcel 4.4, ocr 1.04h, mei Ms12
+group: aqa D: Sequences and series, edexcel 4 Sequences and series, ocr Sequences and series, mei Sequences and series
 find: arithmetic sequence arithmetic series arithmetic progression AP common difference nth term sum of n terms sum of the first n natural numbers aritmetic
 find: find the first term and the common difference, show that a + 9d =, find the least value of n, 10th term
 

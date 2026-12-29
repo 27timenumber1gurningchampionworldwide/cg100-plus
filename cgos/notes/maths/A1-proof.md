@@ -1,5 +1,5 @@
-ref: aqa A1, edexcel 1.1
-group: aqa A: Proof, edexcel 1 Proof
+ref: aqa A1, edexcel 1.1, ocr 1.01a, mei Mp1
+group: aqa A: Proof, edexcel 1 Proof, ocr Proof, mei Proof
 find: prove proof show that disprove statement true false odd even integer multiple consecutive
 find: proof by deduction exhaustion contradiction counter example counterexample hence prove
 
