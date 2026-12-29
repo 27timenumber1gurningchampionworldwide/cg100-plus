@@ -973,13 +973,15 @@ static bool in_pop(int x, int y);
 static bool dim_black(int y0, int y1)
 {
     int black = 0, all = 0;
-    for(int y = y0; y <= y1; y += 2)
+    for(int y = y0; y <= y1; y += 2) {
+        uint16_t const *row = gint_vram + DWIDTH * y;
         for(int x = FR_X; x < FR_X + FR_W; x += 4) {
-            uint16_t c = gint_vram[DWIDTH * y + x];
-            if(behind_px(c) || in_pop(x, y)) continue;
+            uint16_t c = row[x];
+            if(behind_px(c) || (popn && in_pop(x, y))) continue;      /* (V210PERF: with a tab bar and no popup it was asked 1100 times a frame) */
             all++;
             black += c == 0x0000;
         }
+    }
     return all && 3 * black >= all;
 }
 
@@ -1239,6 +1241,11 @@ static bool box_row(int y, int x0, int x1, bool *half)
     if(!dark_px(r[x0]) || !dark_px(r[x1])) return false;
     int d = 0, x = x0;
     if((uintptr_t)(r + x) & 3) d += dark_px(r[x++]);
+    for(; x + 2 < x1; x += 4) {         /* (V210PERF: four pixels at once: most of a lit row is plain) */
+        uint32_t w = *(u32a const *)(r + x), v = *(u32a const *)(r + x + 2);
+        if(w == v && (w == SEL2 || w == 0)) d += 4;
+        else d += dark_px(r[x]) + dark_px(r[x + 1]) + dark_px(r[x + 2]) + dark_px(r[x + 3]);
+    }
     for(; x < x1; x += 2) {
         uint32_t w = *(u32a const *)(r + x);
         d += w == 0 || w == SEL2 ? 2 : dark_px(r[x]) + dark_px(r[x + 1]);
@@ -1256,13 +1263,26 @@ static inline __attribute__((always_inline)) bool tag_px(uint16_t *p)
     *p = *p ? TH_T_SEL_INK : TH_T_SEL;
     return true;
 }
+/* V210PERF: the part of each row that has been tagged since the frame was begun (frame_bars): a lit row a screen has named is found again as a
+   black box, and one over 52 rows tall two or three times: 10 ms of a page of formulas in a dark theme */
+static int16_t run_a[DHEIGHT], run_b[DHEIGHT];
+static void runs_forget(void) { for(int y = 0; y < DHEIGHT; y++) run_a[y] = 0, run_b[y] = -1; }
 __attribute__((optimize("O2")))
 static bool tag_run(int y, int x0, int x1)
 {
+    if(x0 >= run_a[y] && x1 <= run_b[y]) return false;      /* (nothing in it to tag: lit_on is set) */
+    if(x1 - x0 > run_b[y] - run_a[y]) { run_a[y] = (int16_t)x0; run_b[y] = (int16_t)x1; }
     uint16_t *r = gint_vram + DWIDTH * y;
     bool any = false;
     int x = x0;
     if(x <= x1 && ((uintptr_t)(r + x) & 3)) any |= tag_px(r + x++);
+    while(x + 2 < x1) {         /* (V210PERF: four) */
+        u32a *p = (u32a *)(r + x);
+        uint32_t w = p[0], v = p[1];
+        if(w != v || (w && w != SEL2)) any |= tag_px(r + x) | tag_px(r + x + 1) | tag_px(r + x + 2) | tag_px(r + x + 3);
+        else if(w == 0) { p[0] = p[1] = SEL2; any = true; }
+        x += 4;
+    }
     while(x < x1) {             /* (V200HOLD: two pixels at once: most of a lit row is black, or tagged already) */
         uint32_t w = *(u32a const *)(r + x);
         if(w == 0) { *(u32a *)(r + x) = SEL2; any = true; x += 2; }
@@ -1308,6 +1328,20 @@ static void lit_grow(int x0, int y0, int x1, int y1, uint8_t *tagged)
             if(tag_run(y, a, b) && tagged) tagged[y] = 1;
         }
 }
+/* V210PERF: the same for the box looked at last, each row once (tagging it changes none of what is asked). find_lit begins afresh */
+static uint8_t box_was[DHEIGHT];
+static int box_x0, box_x1;
+static bool box_again(int y, int x0, int x1, bool *half)
+{
+    if(x0 != box_x0 || x1 != box_x1) { memset(box_was, 0, sizeof box_was); box_x0 = x0; box_x1 = x1; }
+    if(!box_was[y]) {
+        bool h = false;
+        bool const is = box_row(y, x0, x1, &h);
+        box_was[y] = (uint8_t)(1 | is << 1 | h << 2);
+    }
+    *half = box_was[y] >> 2 & 1;
+    return box_was[y] >> 1 & 1;
+}
 /* V200G3D: a row that is a picture in the theme's own colours from side to side has no lit box to look for: on a black page the
    whole of 3D Graph's plot was taken for one in every picture, tagged and untagged again (a quarter of a second) */
 static bool raw_row(int y)
@@ -1340,6 +1374,7 @@ static void lit_widen(int *x0, int *x1, int top, int h)
 static void find_lit(uint8_t const *dirty, uint8_t *tagged)
 {
     int y0 = bar0_y1 >= 0 ? bar0_y1 + 1 : FR_Y, y1 = (bar1_y1 >= 0 ? bar1_y0 : FR_Y + FR_H) - 1;
+    box_x0 = -1;
     for(int y = y0; y <= y1; ) {
         if(dirty && !dirty[y]) { y++; continue; }
         if(raw_row(y)) { y++; continue; }
@@ -1361,9 +1396,9 @@ static void find_lit(uint8_t const *dirty, uint8_t *tagged)
         if(bx1 - bx0 + 1 < 48 || (canvas && !(in_pop(bx0, y) && in_pop(bx1, y)))) { y++; continue; }
         int top = y, h = 1, halves = 1;
         bool half;
-        while(dirty && top > y0 && y - top < 52 && box_row(top - 1, bx0, bx1, &half)) { top--; halves += half; }
+        while(dirty && top > y0 && y - top < 52 && box_again(top - 1, bx0, bx1, &half)) { top--; halves += half; }
         h += y - top;
-        while(top + h <= y1 && h < 52 && box_row(top + h, bx0, bx1, &half)) { h++; halves += half; }
+        while(top + h <= y1 && h < 52 && box_again(top + h, bx0, bx1, &half)) { h++; halves += half; }
         if(h < 12 || 2 * halves < h) { y++; continue; }
         lit_widen(&bx0, &bx1, top, h);
         for(int yy = top; yy < top + h; yy++) if(tag_run(yy, bx0, bx1) && tagged) tagged[yy] = 1;
@@ -1384,6 +1419,7 @@ void theme_frame(void)
 /* theme_frame without the lit boxes no screen told about, nor Femboy's extras */
 static void frame_bars(int *nselp)
 {
+    runs_forget();
     if(shn) shadows();
     for(int i = 0; i < seln; i++)
         for(int y = selr[i][1]; y <= selr[i][3]; y++) {
