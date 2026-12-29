@@ -987,7 +987,7 @@ static srow_t const sys_rows[] = {
     { "Behind Menus", "Display Settings", "dim dimmed darken dark darker shadow background grid dots menu popup", W_CG, SP_DISPLAY, SI_BEHIND },    /* V200DIM */
     { "Top Bar", "Display Settings", "status bar see through transparent translucent tint glass solid top", W_CG, SP_DISPLAY, SI_TOPBAR },    /* V220TOPBAR */
     { "Hide on Scroll", "Display Settings", "status bar top bar autohide auto hide scrolling full", W_CG, SP_DISPLAY, SI_BARHIDE },
-    { "Exam Board", "System > CG100+", "exam board aqa edexcel pearson specification gcse 8300 1ma1", W_CG, SP_CG, SI_SUBJ },   /* V110EDEXCEL; V200UX: My Subjects at once, where each subject has its own */
+    { "Exam Board", "System > CG100+", "exam board aqa edexcel pearson ocr mei specification gcse 8300 1ma1", W_CG, SP_CG, SI_SUBJ },   /* V110EDEXCEL; V200UX: My Subjects at once, where each subject has its own */
     { "Old Calculations", "Calculate Settings", "copy history redo repeat rerun again work out", W_CG, SP_CALC, SI_OLDEXE },   /* V200STOP */
     { "My Subjects", "System > CG100+", "subject study studying take ocr mei", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
