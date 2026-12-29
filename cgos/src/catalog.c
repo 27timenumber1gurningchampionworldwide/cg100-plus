@@ -965,6 +965,7 @@ static int stem_len(char const *w, int n)
    asked for every item and screen, and split the query twice each time). V110FMMECH: and each one's length and stem */
 /* V200LANGTEXT: after the n words, up to na: the English ones CG100+ looks for where a word of another language was typed (of: which) */
 static struct { char q[80]; int n, na; char w[44][32]; int8_t len[44], stem[44], of[4]; uint8_t lang; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
+#define ALL 0x7fffffff                      /* V210PERF: for n: to the text's end (counting it first cost 9 ms a letter in HOME's search) */
 __attribute__((optimize("O2")))
 static int find_in(char const *s, int n, char const *q, bool kw)
 {
@@ -973,7 +974,7 @@ static int find_in(char const *s, int n, char const *q, bool kw)
     int ql = own ? wq.len[at] : (int)strlen(q), qs = own ? wq.stem[at] : stem_len(q, ql), best = 0;
     int q0 = ql && qs ? q[0] | 32 : -1;     /* V110FMMECH: most words fail at their first letter: nothing more of them is looked at */
     for(int i = 0; i < n && best < 2; ) {      /* (3 is only for the first word, so nothing after a 2 is better) */
-        if(!word_char(s[i])) { i++; continue; }
+        if(!word_char(s[i])) { if(!s[i]) break; i++; continue; }
         int j = i;
         while(j < n && word_char(s[j])) j++;
         int wl = j - i;
@@ -1428,8 +1429,8 @@ static int plain_in(char const *s, char const *q)
 static int topic_score(int s, char const *q)
 {
     char const *l = screens[s].label, *keys = screens[s].keys;
-    int ql = (int)strlen(q), w = plain_in(l, q), v = find_in(keys, (int)strlen(keys), q, true);
-    if(ql <= 2 && w < 3 && !find_in(l, (int)strlen(l), q, true)) w = 0;     /* two letters (TA, PR): the label's start or a whole word (SD) */
+    int ql = (int)strlen(q), w = plain_in(l, q), v = find_in(keys, ALL, q, true);
+    if(ql <= 2 && w < 3 && !find_in(l, ALL, q, true)) w = 0;     /* two letters (TA, PR): the label's start or a whole word (SD) */
     if(w == 1 && ql < 4) w = 0;
     if(v >= 2 || w == 3) return 0;     /* a key word: ahead of a typed command named by it (MEDIAN: 1-Variable, then Median()) */
     bool in = false;                   /* run together: 4 letters at its start are a key word (PROB; PRO keeps its page), inside it low (EVENT) */
@@ -1445,13 +1446,13 @@ static int topic_score(int s, char const *q)
 static int screen_score1(int s, char const *q)
 {
     if(screens[s].kind == SC_TOPIC) return topic_score(s, q);
-    if(screens[s].kind == SC_LEARN) return find_in(screens[s].keys, (int)strlen(screens[s].keys), q, true) >= 2 ? 0 : 255;   /* V110LEARN */
-    if(screens[s].kind == SC_SOLVE || screens[s].kind == SC_TOUR) { int v = find_in(screens[s].keys, (int)strlen(screens[s].keys), q, true); return v >= 2 ? 0 : 255; }   /* V1SOLVE: its keys only (SOLVE is solve()'s) */
+    if(screens[s].kind == SC_LEARN) return find_in(screens[s].keys, ALL, q, true) >= 2 ? 0 : 255;   /* V110LEARN */
+    if(screens[s].kind == SC_SOLVE || screens[s].kind == SC_TOUR) { int v = find_in(screens[s].keys, ALL, q, true); return v >= 2 ? 0 : 255; }   /* V1SOLVE: its keys only (SOLVE is solve()'s) */
     /* NOV3FIX3: the name only, never the category after it ("Formula Solver", "Equation") */
     char const *l = screens[s].label;
     if(screens[s].kind == SC_ASK && screens[s].a == XS_TRIG) l = "Trig Solve";       /* (V210FIND: "equation" alone, "equation of the tangent" are not this row's) */
     char const *cat = strstr(l, "  ");
-    int v = find_in(screens[s].keys, (int)strlen(screens[s].keys), q, true), w = find_in(l, cat ? (int)(cat - l) : (int)strlen(l), q, false);
+    int v = find_in(screens[s].keys, ALL, q, true), w = find_in(l, cat ? (int)(cat - l) : ALL, q, false);
     return w == 3 ? 0 : v >= 2 || w >= 2 ? 1 : v || w ? 5 : 255;   /* 0: the label starts with q, as a command's name would */
 }
 
@@ -1464,8 +1465,8 @@ static int search_score1(int i, char const *q)
     int open, v = find_in(item_label(i), typed_len(i, &open), q, false), h = help_of(i);
     if(v) return 3 - v;
     char const *name = item_name(i);
-    int w = name ? find_in(name, (int)strlen(name), q, false) : 0;
-    int k = h >= 0 ? find_in(help_keys(h), (int)strlen(help_keys(h)), q, true) : 0;
+    int w = name ? find_in(name, ALL, q, false) : 0;
+    int k = h >= 0 ? find_in(help_keys(h), ALL, q, true) : 0;
     return w >= 2 ? 3 : k >= 2 ? 4 : w ? 5 : k ? 6 : 255;
 }
 static bool query_has(char const *q, char const *words);
@@ -1538,13 +1539,13 @@ static int set_score1(int i, char const *q)
         any_hit = find_in(any, (int)sizeof any - 1, q, true) >= 2;
     }
     char const *l = settings_search_label(i), *k = settings_search_keys(i);
-    if(i >= set_geo0) return find_in(k, (int)strlen(k), q, true) >= 2 ? 2 : 255;     /* V110GEOM: Geometry's: by its words */
+    if(i >= set_geo0) return find_in(k, ALL, q, true) >= 2 ? 2 : 255;     /* V110GEOM: Geometry's: by its words */
     /* V110EDEXCEL: Exam Board by a whole word of its own or most of one: not under every B, EX or AR */
     if(strlen(q) < 4 && strcmp(q, "aqa") && !strcmp(l, "Exam Board")) return 255;
-    int w = find_in(l, (int)strlen(l), q, false);
+    int w = find_in(l, ALL, q, false);
     if(w >= 2) return 3 - w;
     if(w && !strcmp(l, "Shortcut Keys")) w = 0;       /* V210KEYS: CUT is a circle's or a network's */
-    if(*k && find_in(k, (int)strlen(k), q, true) >= 2) return 2;
+    if(*k && find_in(k, ALL, q, true) >= 2) return 2;
     if(any_hit) return 3;
     return w ? 4 : 255;
 }
@@ -1557,7 +1558,7 @@ static struct { char const *label, *words; } const leads[] = {
 };
 static int lead_one(int l, char const *q)
 {
-    return strlen(q) >= 2 && find_in(leads[l].words, (int)strlen(leads[l].words), q, false) >= 2 ? 0 : 255;
+    return strlen(q) >= 2 && find_in(leads[l].words, ALL, q, false) >= 2 ? 0 : 255;
 }
 static bool searchable(int i)
 {
@@ -1614,7 +1615,7 @@ static bool query_has(char const *q, char const *words)
         if(n > 31) n = 31;
         memcpy(w, p, n); w[n] = 0;
         p += n;
-        if(!stop_word(w) && find_in(words, (int)strlen(words), w, true) >= 2) return true;
+        if(!stop_word(w) && find_in(words, ALL, w, true) >= 2) return true;
     }
     return false;
 }
@@ -1661,7 +1662,7 @@ static bool topic_word(char const *q, char const *t)
    a key word is q, 5 inside them (inside: that counts); 255 no */
 static int name_score(char const *l, int ln, char const *k, char const *q, bool inside)
 {
-    int v = k ? find_in(k, (int)strlen(k), q, true) : 0, w = find_in(l, ln, q, false);
+    int v = k ? find_in(k, ALL, q, true) : 0, w = find_in(l, ln, q, false);
     return w == 3 ? 0 : w >= 2 ? 1 : v >= 2 ? KEY4 : inside && (v || w) ? 5 : 255;
 }
 /* V110FMMECH: a bit for each letter a word of s starts with. A row none of whose words starts as q does needs no
@@ -1687,7 +1688,7 @@ static int hrow_score1(int r, char const *q)
     static kept_t m;
     uint8_t *s = kept_score(&m, r, q);
     char const *l = hs_rows[r].label;
-    if(!*s) { char const *cat = strstr(l, "  "); *s = keep(name_score(l, cat ? (int)(cat - l) : (int)strlen(l), hs_rows[r].keys, q, true)); }
+    if(!*s) { char const *cat = strstr(l, "  "); *s = keep(name_score(l, cat ? (int)(cat - l) : ALL, hs_rows[r].keys, q, true)); }
     int const v = kept(*s);
     return v < 255 && hs_gone(r) ? 255 : v;
 }
@@ -1703,7 +1704,7 @@ static int elem_score1(int n, char const *q)
     if(ql < 3) return 255;
     static kept_t m;
     uint8_t *s = kept_score(&m, n, q);
-    if(!*s) *s = keep(name_score(name, (int)strlen(name), NULL, q, false));
+    if(!*s) *s = keep(name_score(name, ALL, NULL, q, false));
     return kept(*s);
 }
 static int const_score1(int i, char const *q)
@@ -1718,9 +1719,9 @@ static int const_score1(int i, char const *q)
 static int file_score1(int i, char const *q)
 {
     char const *t = hs_file_title(i);
-    int v = name_score(t, (int)strlen(t), NULL, q, true), w = 255;
+    int v = name_score(t, ALL, NULL, q, true), w = 255;
     char f[256];                            /* V200CHARS: and with plain letters: "eleve", "O2" */
-    for(char const *s = t; *s; s++) if((uint8_t)*s >= 0x80) { cudb_plain(t, f, sizeof f); w = name_score(f, (int)strlen(f), NULL, q, true); break; }
+    for(char const *s = t; *s; s++) if((uint8_t)*s >= 0x80) { cudb_plain(t, f, sizeof f); w = name_score(f, ALL, NULL, q, true); break; }
     return w < v ? w : v;
 }
 int home_addins(void) __attribute__((weak));
@@ -1728,7 +1729,7 @@ char const *home_addin_name(int i) __attribute__((weak));
 static int addin_score1(int i, char const *q)
 {
     char const *t = home_addin_name(i);
-    return name_score(t, (int)strlen(t), NULL, q, true);
+    return name_score(t, ALL, NULL, q, true);
 }
 static int solve_score1(int t, char const *q);
 static char const *const solve_keys[XS_N];
@@ -1766,7 +1767,7 @@ static int lang_score(int (*one)(int, char const *), int i, char const *q)
     else if(one == solve_score1 || one == solve_exact1) l = xq_solve_name(i);
     else return 255;                        /* (files and add-ins have the names they were given) */
     l = lang_name(l, page);
-    int v = *l ? find_in(l, (int)strlen(l), q, false) : 0;
+    int v = *l ? find_in(l, ALL, q, false) : 0;
     return v == 3 ? (later == 3 ? 3 : 0) : v == 2 ? later : v ? inside : 255;
 }
 /* V110SEARCH: typo tolerance (HOME only). A word of 4 letters or more that starts no word anywhere in the
@@ -3045,7 +3046,7 @@ static int sci_score1(int i, char const *q)
     }
     #undef NOT_IN
     uint8_t none = 0, *s = has && i < SCI_MOST ? kept_score(&has->m[i >> 8], i & 255, q) : &none;
-    if(!*s) { l = sci_name(i, &k); *s = keep(name_score(l, (int)strlen(l), k, q, false)); }
+    if(!*s) { l = sci_name(i, &k); *s = keep(name_score(l, ALL, k, q, false)); }
     return kept(*s);
 }
 /* V200SUBJSEARCH: the search is one subject's (catalog.h, find_t); NULL: HOME's, Calculate's */
@@ -3126,7 +3127,7 @@ static int sci_order(int i)
     if(side < APART) return side;
     for(int j = 0; j < wq.n; j++) {
         int at = 0;
-        if(find_in(l, (int)strlen(l), wq.w[j], false) >= 2) continue;
+        if(find_in(l, ALL, wq.w[j], false) >= 2) continue;
         while(k[at]) {
             int e = word_end(k, at, wq.w[j], &may);
             if(may && find_in(k + at, e - at, wq.w[j], true) >= 2) break;
@@ -4151,7 +4152,7 @@ static sci_row_t const *gcse_row(int i) { return (sci_row_t const *)sci_forms_of
 static int gcse_called1(int i, char const *q)
 {
     sci_row_t const *f = gcse_row(i);
-    bool const name = find_in(f->name, (int)strlen(f->name), q, true) >= 2, keys = find_in(f->keys, gcse_called[i].keys, q, true) >= 2;
+    bool const name = find_in(f->name, ALL, q, true) >= 2, keys = find_in(f->keys, gcse_called[i].keys, q, true) >= 2;
     called_name += name;
     called_keys += keys;
     return name || keys ? 0 : 255;
@@ -4229,7 +4230,7 @@ static int gcse_named(char const *q, uint16_t *found, int n, bool behind)
         bool const thing = (it >= SETROW0 && it < SCREEN0) || (it >= HROW0 && it < HROW0 + hs_nrows && hs_rows[it - HROW0].kind == HS_APP);
         if(!thing && in_name(l, q)) return n;
         bool has = true;
-        for(int j = 0; j < wq.n && has; j++) has = find_in(l, (int)strlen(l), wq.w[j], false) >= 2 || (keys && find_in(keys, (int)strlen(keys), wq.w[j], true) >= 2);
+        for(int j = 0; j < wq.n && has; j++) has = find_in(l, ALL, wq.w[j], false) >= 2 || (keys && find_in(keys, ALL, wq.w[j], true) >= 2);
         whole += has;
     }
     bool const called = at[0] < 2 * APART && !whole;            /* its name, and nothing else has all of it: the first */
@@ -4320,7 +4321,7 @@ static bool like_only(int it, char const *q, int ql, char const *qs)
     char w[72];
     char const *k, *l = row_named(it, &k), *x = it >= SOLVE0 && it < SOLVE0 + XS_N ? edx_keys(it - SOLVE0) : "";
     if(!l || in_name(l, q) || word_whole(k, q, ql) || word_whole(x, q, ql)) return false;
-    for(char const *p = qs; next_word(&p, w); ) if(find_in(x, (int)strlen(x), w, true) || find_in(l, (int)strlen(l), w, false) || (k && find_in(k, (int)strlen(k), w, true))) return true;
+    for(char const *p = qs; next_word(&p, w); ) if(find_in(x, ALL, w, true) || find_in(l, ALL, w, false) || (k && find_in(k, ALL, w, true))) return true;
     return false;
 }
 static char const *row_named(int it, char const **keys)
@@ -5282,9 +5283,9 @@ static int solve_score1(int t, char const *q)
     uint32_t const *first = type_firsts(t);
     char const *l = xq_solve_name(t), *k = solve_keys[t];
     uint32_t b = 1u << (*q & 31);
-    int v = first[0] & b && (!q[1] || first[3] & PAIR(q[0], q[1])) ? find_in(k, (int)strlen(k), q, true) : 0;
-    if(v < 2 && (first[2] & b)) { char const *x = edx_keys(t); int u = find_in(x, (int)strlen(x), q, true); if(u > v) v = u; }
-    int w = (first[1] & b) || !q[1] || !q[2] || !q[3] ? find_in(l, (int)strlen(l), q, false) : 0;
+    int v = first[0] & b && (!q[1] || first[3] & PAIR(q[0], q[1])) ? find_in(k, ALL, q, true) : 0;
+    if(v < 2 && (first[2] & b)) { char const *x = edx_keys(t); int u = find_in(x, ALL, q, true); if(u > v) v = u; }
+    int w = (first[1] & b) || !q[1] || !q[2] || !q[3] ? find_in(l, ALL, q, false) : 0;
     *s = keep(w == 3 ? 0 : v >= 2 || w >= 2 ? 1 : v || w ? 5 : 255);
     return kept(*s);
 }
