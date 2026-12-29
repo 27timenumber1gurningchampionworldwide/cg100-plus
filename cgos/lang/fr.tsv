@@ -5302,6 +5302,7 @@ DOWN: conclusion	DOWN : conclusion
 D^(⑥0): each λ to that power	D^(⑥0) : chaque λ à cette puissance
 Damped Oscillation	Oscillation amortie
 Dark	Sombre
+Dark Tint	Teinte foncée
 Dark again at	De nouveau noir à
 Darken	Assombrir
 Darken More	Assombrir plus
@@ -8159,6 +8160,7 @@ Hess: Same Products	Hess : mêmes produits
 Hex, 4 bits a digit: %s	Hexa, 4 bits par chiffre : %s
 Hex: %s	Hexa : %s
 Hexadecimal	Hexadécimal
+Hide on Scroll	Cacher la barre
 High (ours)	Haut
 High Contrast	Contraste élevé
 High Contrast Dark	Contraste élevé sombre
@@ -22764,6 +22766,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ a pour reste ⑥2 dans la division par ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, donc il glisse d'abord, sans basculer
 Show Me	Montre-moi
+Solid (Casio)	Opaque (Casio)
 Your Turn	À vous
 Pause	Pause
 Too much is typed in this form	Trop de saisies dans ce formulaire
@@ -22858,7 +22861,9 @@ Due Today (%d)	À revoir (%d)
 It comes back tomorrow	Elle revient demain
 It comes back in %d days	Elle revient dans %d jours
 Learnt: it was right three times	Acquis : juste trois fois
+Light Tint	Teinte claire
 That was all for today	C'est tout pour aujourd'hui
+Top Bar	Barre du haut
 Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked	Quittez CG100+ et rouvrez-le. Si cela revient, réparez-le avec Casio Unlocked
 CG100+ was updated.	CG100+ a été mis à jour.
 It starts again now.	Il redémarre maintenant.

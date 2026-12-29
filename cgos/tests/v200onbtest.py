@@ -67,7 +67,7 @@ def patch(store, **new):
         i = SI.index(n)
         b[12 + i if i < 80 else 96 + i - 80] = x
     b[92:96] = cfg_sum(b[:92])
-    if len(b) > 96: b[-4:] = cfg_sum(b[96:-4])
+    if len(b) > 96: b[124:128] = cfg_sum(b[96:124])
     open(f, 'wb').write(b)
 
 SRC = open('../src/sysapp.c').read()
@@ -90,13 +90,14 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_LEVEL': 'only there once it does something', 'SI_BATTWARN': 'a warning nobody should switch off on the first day; in Battery Settings',
        'SI_BOARD': 'My Subjects has it, on its own page of the tour', 'SI_OFFFX': 'on the page that the Power-off row opens',
        'SI_BOLDMATHS': 'for who finds the formulas in notes thin: in a note\'s TOOLS, where they are seen, and under Smooth Text',
+       'SI_TOPBAR': "Look has its five rows; the bar as Casio's is what the first day needs", 'SI_BARHIDE': 'as Top Bar',
        'SI_TEXTSIZE': 'not a row: [+] and [-] on Smooth Text, as on the pages it is for',
        'SI_CASHOME': 'a choice for those who have the part CAS; its app is found by search, and System > CG100+ has the row',
        'SI_WELCOME': 'no setting: which tour was seen', 'SI_SUBJASKED': 'no setting: the subjects were asked', 'SI_CASIOTIMES': "no setting: Casio's own values, kept",
        'SI_OSSAVE': 'no setting: what is still to be saved',
        'SI_TOOLSOPEN': KEYS, 'SI_INKEY': KEYS, 'SI_OUTKEY': KEYS}
 NOT.update({n: "My Subjects, the tour's own page" for n in SI if re.fullmatch(r'SI_SUBJ\d*', n)})
-NOT_ROWS = {'Bold Maths': 'as SI_BOLDMATHS', 'Shortcut Keys': KEYS, 'TOOLS Key': KEYS, 'Extra Key': KEYS, 'Exit Key': KEYS, 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
+NOT_ROWS = {'Bold Maths': 'as SI_BOLDMATHS', 'Top Bar': 'as SI_TOPBAR', 'Hide on Scroll': 'as SI_TOPBAR', 'Shortcut Keys': KEYS, 'TOOLS Key': KEYS, 'Extra Key': KEYS, 'Exit Key': KEYS, 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
             'Open Help': 'a page, there once CG100+ Help is on', 'Level': 'only there once it does something', 'Style': 'on the page the Power-off row opens', 'Effect': 'on the page the Power-off row opens'}
 
 if 'table' in PARTS:

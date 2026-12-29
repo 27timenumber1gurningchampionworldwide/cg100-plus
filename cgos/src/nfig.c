@@ -331,7 +331,10 @@ static bool draw_line(nfig_t *f, char const *p)
         pt(x, y); pt(x + bw, y); pt(x + bw, y + bh); pt(x, y + bh); pt(x, y);
         if(st.fill >= 0) to_fill(fill_colour());
         to_ink();
-        for(int i = 5; i < ntok; i++) text_px(x + bw / 2, y + bh / 2 + (i - 5 - (ntok - 6) / 2.) * 15, tok[i], 'c', st.fill >= 0 && st.full ? OS_WHITE : ink(0), st.bold);
+        for(int i = 5; i < ntok; i++) {
+            int const w = text_px(x + bw / 2, y + bh / 2 + (i - 5 - (ntok - 6) / 2.) * 15, tok[i], 'c', st.fill >= 0 && st.full ? OS_WHITE : ink(0), st.bold);
+            if(w > bw) wrong("words wider than their box", tok[i]);
+        }
         return true;
     }
     if(IS("text")) { text_px(nx(1), ny(2), ntok > 3 ? tok[3] : "", st.side ? st.side : 'l', st.c, st.bold); return true; }
@@ -544,7 +547,16 @@ static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold
                 if(k > i) e = j = k;
             }
             if(ww > wrap_word) wrap_word = ww;
-            if(at && at + ww > w) { lines++; at = 0; }
+            int glued = 0;                  /* a comma behind a bold word: the two stay together */
+            if(at && e == j && j + 2 < n && s[j] == '*' && s[j + 1] == '*') {
+                int k = j + 2;
+                while(k < n && s[k] != ' ' && s[k] != '*') k++;
+                char g[100];
+                cell_text(s + j + 2, k - j - 2, g, sizeof g);
+                glued = rt_width(g, !bold);
+                if(ww + glued > w) glued = 0;
+            }
+            if(at && at + ww + glued > w) { lines++; at = 0; }
             if(draw) rt_text(x + at, y + (lines - 1) * rt_high(), c, t, bold);
             at += ww;
         }

@@ -90,7 +90,7 @@ opt1test 408 408
 batlogtest 105 105
 giac1test 131 131
 nb1test 57 57
-v1imptest 94 94
+v1imptest 102 102
 v1giactest 52 52
 v1smalltest 47 47
 v1pwrtest 46 46
@@ -211,8 +211,8 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 536 536
-partsgiactest 392 392
+partstest 545 545
+partsgiactest 401 401
 noparttest 188 188
 v200cstest 1933 1933
 latecalltest 39 39
@@ -237,7 +237,7 @@ v200notefindtest 48 48
 groupstest 105 105
 v200carettest 333 333
 v200caretemutest 14 14
-v200dimtest 1551 1551
+v200dimtest 2033 2033
 menunumtest 608 608
 v200geomboxtest 161 161
 v200kin173test 225 225
@@ -259,7 +259,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 238 238
+crithomefixtest 240 240
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -277,7 +277,7 @@ v200readingtest 1209 1209
 costtest 598 598
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 400 400
+v200onbtest 402 402
 v210workingtest 47 47
 v210whytest 1026 1026
 v210matrixtest 90 90
@@ -299,10 +299,11 @@ v210unitstest 686 686
 v210unitsemutest 23 23
 v210numpytest 797 797
 v210numpyemutest 24 24
-v210notestest 268 268
-v210notesbuildtest 31 31
+v210notestest 271 271
+v210notesbuildtest 43 43
 v210notesemutest 12 12
 v210practicaltest 188 188
+v210gcsenotestest 57 57
 v210textest 121 121
 v210signstest 172 172
 v210landtest 22 22

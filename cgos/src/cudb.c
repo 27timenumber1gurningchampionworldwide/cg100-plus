@@ -20,6 +20,7 @@
    Nothing here trusts a file: the readers check every length (cudb_parse.c) and
    whatever cannot be shown says what is wrong in a message. */
 #include "os.h"
+#include "topbar.h"
 #include "osfont.h"
 #include "slide.h"
 #include "math2d.h"
@@ -1121,6 +1122,7 @@ void draw_note(int scroll, bool cut)
     /* the first row on screen */
     int lo = 0, hi = nvrows - 1;
     while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].y <= scroll) lo = m; else hi = m - 1; }
+    if(bar_open(TOP, (uint32_t)(scroll > 0 ? scroll : 0), BAR_PAGE)) while(lo > 0 && vrows[lo].y > scroll - TOP) lo--;     /* V220TOPBAR */
     m2_clip(pxy(TOP), pxy(FR_H - 1));
     int const end = nt.on ? TOP + page_end(scroll) - scroll : FR_H;
     bool over = false;                      /* a table goes on below the page's end */
@@ -1131,13 +1133,13 @@ void draw_note(int scroll, bool cut)
         over = y + v->h > end + 1;
         if(!page_row(y, v->h, TOP, TO_PAGE)) continue;
         int x = indent_of(v->kind) + (nt.on && v->kind == ML_NUMBER && !v->first) * NUMBER_IN;
-        if(v->kind == ML_RULE) { if(y + 5 >= TOP) fill(4, y + 5, width, y + 5, GREY); continue; }
+        if(v->kind == ML_RULE) { if(y + 5 >= PAGE_TOP) fill(4, y + 5, width, y + 5, GREY); continue; }
         if(v->kind == ML_BLOCK) { nfig_draw(blocks[v->blk], pxx(12), pxy(y + 2), nt.on && r == nt.lit); continue; }
         if(v->kind == ML_LINK) link_row(y, v->h, r == nt.lit);
         if((v->kind == ML_TICK || v->kind == ML_CROSS) && v->first) tick_mark(4, y + v->base - 11, v->kind == ML_TICK);
         if(v->blk == BK_GIVEN || v->blk == BK_LEARN) given_mark(atoms[v->a0].w > VIEW_W - 12 - GIVEN_W ? y + v->h - 10 : y + v->h / 2, v->blk == BK_GIVEN);
-        if(v->kind == ML_QUOTE) fill(4, y < TOP ? TOP : y, 5, y + v->h - 1, LIGHT);
-        if(v->kind == ML_BULLET && v->first && y + v->base - 7 >= TOP) fill(8, y + v->base - 7, 11, y + v->base - 4, OS_BLACK);
+        if(v->kind == ML_QUOTE) fill(4, y < PAGE_TOP ? PAGE_TOP : y, 5, y + v->h - 1, LIGHT);
+        if(v->kind == ML_BULLET && v->first && y + v->base - 7 >= PAGE_TOP) fill(8, y + v->base - 7, 11, y + v->base - 4, OS_BLACK);
         if(v->kind == ML_MATH && v->na == 1) {
             atom_t const *a = &atoms[v->a0];
             int w, up, down;
@@ -1174,6 +1176,7 @@ void draw_note(int scroll, bool cut)
         }
     }
     if(over && end < FR_H - 1) fill(0, end + 1, VIEW_W - 1, FR_H - 1, OS_WHITE);
+    bar_close();
     if(cut && nvrows) {
         int y = TOP + vrows[nvrows - 1].y - scroll;
         if(y >= TOP && y < FR_H) os_text(pxx(4), pxy(y + 1), OSF_MENU, GREY, "(cut: over 64 KB)");

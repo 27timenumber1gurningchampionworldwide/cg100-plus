@@ -26,6 +26,7 @@ out = tempfile.mkdtemp()
 with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [notes.NOTES], False)
 read = lambda p: open(p, 'rb').read() if os.path.exists(p) else b''
 topics = {s: [f for f in os.listdir(os.path.join(notes.NOTES, s)) if f.endswith('.md')] if os.path.isdir(os.path.join(notes.NOTES, s)) else [] for s in notes.SUBJECTS}
+UNTICKED = {'gcsebio', 'gcsechem', 'gcsephys'}          # notes and no tools: only for whoever ticks the subject (V210GCSENOTES)
 for s, f in notes.FILES.items():
     built, p = read(CG + '/' + f), listed.get(f)
     if not topics[s]:
@@ -35,14 +36,16 @@ for s, f in notes.FILES.items():
     check('1. %s: %s is of these notes' % (s, f), built and built == read(out + '/' + f), 'not of the notes as they are now: ./build.sh cgos' if built else 'no file')
     if not p: check('2. %s: in parts.json' % s, False, sorted(listed)); continue
     check('2. %s: its mark, size and sum' % s, p['mark'] == 'CGNOTE_1' == built[16:24].decode('latin-1') and p['size'] == len(built) and p['sha256'] == hashlib.sha256(built).hexdigest(), p)
-    check('2. %s: ticked with its subject' % s, p['subject'] == s and p['default'] and not p['required'] and p['needs'] == ['CGNOTES.CGP'], p)
+    check('2. %s: ticked with its subject' % s, p['subject'] == s and p['default'] is (s not in UNTICKED) and not p['required'] and p['needs'] == ['CGNOTES.CGP'], p)
     tools = [q for q in j['parts'] if q.get('subject') == s and q['file'] != f]
     # (the installer takes a subject's name, level and boards from the first of its files: that has to be the tools')
-    check('2. %s: level and boards as its tools, which come first' % s, tools and all((q['level'], q['boards']) == (p['level'], p['boards']) for q in tools) and j['parts'].index(tools[0]) < j['parts'].index(p), (tools, p))
+    if s in UNTICKED: check('2. %s: its only file, GCSE, for AQA' % s, not tools and (p['level'], p['boards']) == ('GCSE', ['aqa']), (tools, p))
+    else: check('2. %s: level and boards as its tools, which come first' % s, tools and all((q['level'], q['boards']) == (p['level'], p['boards']) for q in tools) and j['parts'].index(tools[0]) < j['parts'].index(p), (tools, p))
 check('2. what draws them always goes', listed.get('CGNOTES.CGP', {}).get('required') is True, listed.get('CGNOTES.CGP'))
 info = json.load(open(CG + '/parts-info.json'))
 every = {f: i for f, i in info['in_place'].items() if i['needs'] == ['CGNOTES.CGP']}
-check('2. no file of notes is kept back or left unticked', len(every) >= len(notes.FILES) and all(i['default'] and i.get('listed', True) for i in every.values()), every)
+check('2. no file of notes is kept back, and only the GCSE sciences are left unticked', len(every) >= len(notes.FILES) and all(i.get('listed', True) for i in every.values())
+      and {i['subject'] for i in every.values() if not i['default']} == UNTICKED, every)
 
 d = tempfile.mkdtemp()
 r = subprocess.run([sys.executable, CG + '/tools/notes.py', 'build', d], env=dict(os.environ, CG_SIM='/bin/true'), capture_output=True, text=True)

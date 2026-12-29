@@ -32,8 +32,8 @@ TMP = tempfile.mkdtemp()
 def env(**e): return dict({k: v for k, v in os.environ.items() if not k.startswith('SIM_')}, **{k: str(v) for k, v in e.items()})
 def page(text, scroll=0, **e):
     """a note's page: the picture, what tex.c set: [(ok, wide, above the base line, below)]"""
-    p = tempfile.mkstemp('.txt', dir=TMP)[1]
-    open(p, 'w', encoding='utf-8').write(text)
+    fd, p = tempfile.mkstemp('.txt', dir=TMP)
+    with open(fd, 'w', encoding='utf-8') as f: f.write(text)            # (closed: one a page left open was past 1024 with every subject's notes)
     r = subprocess.run([SIM], env=env(SIM_APP='note', SIM_NOTE=p, SIM_NOTETITLE='t', SIM_NOTESHOT=scroll, SIM_FULL=1, SIM_TEXLOG=1, **e), capture_output=True, timeout=120)
     a = np.array(Image.open(io.BytesIO(r.stdout)).convert('RGB')).astype(int) if r.stdout[:2] == b'P6' else np.zeros((224, 396, 3), int)
     return a, [tuple(map(int, m)) for m in re.findall(rb'^TEX (\d) (-?\d+) (-?\d+) (-?\d+)$', r.stderr, re.M)]

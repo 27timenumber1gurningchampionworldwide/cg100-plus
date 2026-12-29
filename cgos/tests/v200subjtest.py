@@ -369,7 +369,7 @@ def shown(r): return list(boards(r))
 info = json.load(open('../parts-info.json'))
 for k, n in zip(NKEYS, NOTED):
     i = [(f, p) for f, p in info['in_place'].items() if p.get('subject') == k]
-    check(n + ': the installer\'s entry', len(i) == 1 and i[0][0] == notes.FILES[k] and i[0][1]['title'] == n and i[0][1]['level'] == 'GCSE' and i[0][1]['boards'] == ['aqa'] and i[0][1]['default'] and i[0][1].get('listed', True) and i[0][1]['needs'] == ['CGNOTES.CGP'], i)
+    check(n + ': the installer\'s entry', len(i) == 1 and i[0][0] == notes.FILES[k] and i[0][1]['title'] == n and i[0][1]['level'] == 'GCSE' and i[0][1]['boards'] == ['aqa'] and i[0][1]['default'] is False and i[0][1].get('listed', True) and i[0][1]['needs'] == ['CGNOTES.CGP'], i)
 without = run(PAGE, SIM_SUBJ=G3)
 check('no file: no row, the page as it was', shown(without) == NAMES and without['img'] == run(PAGE, SIM_SUBJ='gcse')['img'], without['t'])
 check('... no row in the tour', run('OK OK OK OK OK', SIM_SUBJ='fresh', SIM_ONBOARD='1')['img'] == run('OK OK OK OK OK', SIM_SUBJ='fresh', SIM_ONBOARD='1', SIM_NOTES='/nowhere')['img'])
