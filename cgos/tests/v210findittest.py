@@ -100,6 +100,9 @@ if want('hint'):
     pick = 'CATALOG %s OK HOME ' % T('friction')
     check('... until something was opened from there three times', Run(pick * 2 + 'LEFT', SIM_SEARCHES='0').img != Run(pick * 2 + 'LEFT', SIM_SEARCHES='3').img and
           Run(pick * 3 + 'LEFT', SIM_SEARCHES='0').img == Run(pick * 3 + 'LEFT', SIM_SEARCHES='3').img)
+    d = tempfile.mkdtemp()
+    Run(pick * 3, SIM_SEARCHES='0', SIM_STORE=d)
+    check('... and it stays away after a start', Run('RIGHT', SIM_SEARCHES='-', SIM_STORE=d).img == off.img != on.img and Run('RIGHT', SIM_SEARCHES='-', SIM_STORE=tempfile.mkdtemp()).img == on.img)
     check('looking and leaving does not count', Run('CATALOG BACK ' * 4 + 'RIGHT', SIM_SEARCHES='0').img == on.img)
     check('a tool from its topic does not count', Run('ALPHA 7 DOWN OK OK HOME ' * 3, SIM_SEARCHES='0').img != Run('ALPHA 7 DOWN OK OK HOME ' * 3, SIM_SEARCHES='3').img)
 
