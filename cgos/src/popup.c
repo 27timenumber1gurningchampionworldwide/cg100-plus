@@ -219,11 +219,28 @@ void os_panel(uint8_t const *bits, int w, int r0, int r1, int x, int y, panel_in
 int popup_bar_end;
 bool popup_scrolls;             /* V101FIX: os.h POP_BAR_END (the bar to x 351, 347 by a scrollbar; was 346) */
 bool popup_bar_short;           /* V110GEOM: the bar to 347 with no scrollbar (Geometry's View Window, cgemu) */
-static void lit_row(int y)
+/* Welcome Tour and Search use the same physical-key outline. */
+void popup_key_outline(int x0, int y0, int x1, int y1)
 {
-    theme_sel_rect(OS_X + 31, OS_Y + y - 3, OS_X + POP_BAR_END, OS_Y + y + 20);
-    theme_sel_rect(OS_X + 32, OS_Y + y - 4, OS_X + POP_BAR_END - 1, OS_Y + y - 4);
-    theme_sel_rect(OS_X + 32, OS_Y + y + 21, OS_X + POP_BAR_END - 1, OS_Y + y + 21);
+    drect(x0 + 2, y0, x1 - 2, y0, OS_BLACK);
+    drect(x0 + 2, y1, x1 - 2, y1, OS_BLACK);
+    drect(x0, y0 + 2, x0, y1 - 2, OS_BLACK);
+    drect(x1, y0 + 2, x1, y1 - 2, OS_BLACK);
+    gint_vram[DWIDTH * (y0 + 1) + x0 + 1] = OS_BLACK;
+    gint_vram[DWIDTH * (y0 + 1) + x1 - 1] = OS_BLACK;
+    gint_vram[DWIDTH * (y1 - 1) + x0 + 1] = OS_BLACK;
+    gint_vram[DWIDTH * (y1 - 1) + x1 - 1] = OS_BLACK;
+}
+
+/* The one-pixel corner cut belongs to the selector, not the text it covers. */
+void popup_selection(int x0, int y0, int x1, int y1)
+{
+    os_fill(x0+1, y0, x1-1, y0, OS_BLACK);
+    os_fill(x0, y0+1, x1, y1-1, OS_BLACK);
+    os_fill(x0+1, y1, x1-1, y1, OS_BLACK);
+    theme_sel_rect(x0, y0+1, x1, y1-1);
+    theme_sel_rect(x0+1, y0, x1-1, y0);
+    theme_sel_rect(x0+1, y1, x1-1, y1);
 }
 
 static void bits1(int x, int y, uint32_t const *rows, int h, int w, uint16_t c);
@@ -1519,12 +1536,7 @@ void popup_frame(int y, int h)
 
 void popup_row(int y, bool sel, bool dotted, bool checked)
 {
-    if(sel) {
-        os_fill(OS_X + 32, OS_Y + y - 4, OS_X + POP_BAR_END - 1, OS_Y + y - 4, OS_BLACK);      /* (V200HOLD: no check per pixel) */
-        os_fill(OS_X + 31, OS_Y + y - 3, OS_X + POP_BAR_END, OS_Y + y + 20, OS_BLACK);
-        os_fill(OS_X + 32, OS_Y + y + 21, OS_X + POP_BAR_END - 1, OS_Y + y + 21, OS_BLACK);
-        lit_row(y);
-    }
+    if(sel) popup_selection(OS_X + 31, OS_Y + y - 4, OS_X + POP_BAR_END, OS_Y + y + 21);
     else if(dotted)
         for(int x = 32; x <= 344; x += 2) px(x, y + 21, OS_BLACK);
     if(checked)
