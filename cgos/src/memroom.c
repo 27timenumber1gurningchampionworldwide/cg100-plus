@@ -49,7 +49,7 @@ static void *elsewhere(size_t size)
 static bool can_help(size_t size)
 {
     mem_area_t a;
-    return quiet_place() && mem_big(&a) && a.free + parts_idle() >= size;
+    return quiet_place() && mem_big(&a) && (a.free >= size || a.free + parts_idle(size - a.free) >= size);
 }
 
 static void *room_malloc(size_t size, void *data)

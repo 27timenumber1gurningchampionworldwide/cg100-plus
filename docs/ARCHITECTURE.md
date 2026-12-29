@@ -167,7 +167,8 @@ be open at once and call each other, for no part ever lies where another one is 
    **What lies where** (V210PERF): the largest parts and all variables of parts from the heap's end down, the rest from its beginning up, so that what is
    free stays together. What is small (12 KB and less), and a picture unpacked for good (`mem_keep`), lies in gint's first area, of which the start leaves 128 KB (`memroom.c`): spread between the
    parts, 24 KB of it had left Python 736 KB of its megabyte with two free. If there is still no room in one piece, the variables of parts that lie in the way
-   are moved up (`tidy`): code reads them at their own addresses only, so it is a copy and a new entry in the page table.
+   are moved up (`tidy`): code reads them at their own addresses only, so it is a copy and a new entry in the page table. The text of the script in the
+  Editor moves with them (`parts_room_`): it is taken before the megabyte, and lay in the middle of the only room for one.
 4. A part that can't be opened is remembered: its stubs answer 0 (no rows, not found, false) without a look at storage, until its app is opened again.
    The part's message is the only one: `part_told` keeps back what a caller makes of that 0 until the next key wait. CG100P.LOG says which file and
    block it was, and why.

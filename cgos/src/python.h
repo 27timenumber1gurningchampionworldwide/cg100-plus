@@ -54,7 +54,7 @@ char const *py_np_pre(char const *pre, char const *text, int cur);      /* what 
 //--- py_run.c -------------------------------------------------------------------------------
 bool py_part(void (*behind)(void));      /* V200CORE: the interpreter is open; false: a message said why not (parts.h) */
 enum { PY_DONE, PY_INPUT };
-bool py_start(void);                    /* a fresh interpreter; false: no memory */
+bool py_start(char **text, unsigned n);  /* a fresh interpreter; false: no memory. text: the caller's own block of n bytes, which may move for it */
 void py_stop(void);
 bool py_live(void);
 bool py_give(void);                     /* parts.c, shut_one: memory is short and another app or form needs it: the scripts' megabyte given back */

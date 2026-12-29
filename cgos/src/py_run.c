@@ -141,7 +141,7 @@ static bool refused(char const *what)
     return false;
 }
 
-bool py_start(void)
+bool py_start(char **text, unsigned n)
 {
     py_stop();
     mpy_pystack = os_extras ? 8192 : 4096;      /* (CG100+: a recursion twice as deep) */
@@ -149,7 +149,7 @@ bool py_start(void)
     /* (the stack after the room is made, not before: 48 KB were refused with 1.5 MB in parts that were only open) */
     /* (the megabyte itself, taken now and handed on. Room was only made for it and for what else is needed, with luck in one piece: with a part in the way,
        opened again in the middle of that room, 736 KB were left. Beside its part: Solve a Question was closed for memory nobody took) */
-    if(plus) mpy129_given = PART_ROOM(pyplus, PY_HEAP);
+    if(plus) mpy129_given = PART_ROOM(pyplus, PY_HEAP, text, n);
     else parts_make_room(1350 * 1024);
     if(!stack_make()) return refused("Python: no memory for the script's stack, 48 KB");
     if(!start()) return refused(on_part ? "Python: no memory for the script, 64 KB or more" : "Python: its part would not open");

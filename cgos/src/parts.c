@@ -429,13 +429,14 @@ static void *room(uint32_t size, int keep)
 bool parts_close_one(void) { return shut_one(-1); }
 bool parts_make_hole(uint32_t size) { return make_hole(size, -1, 0); }
 __attribute__((noinline))               /* (tests/v210perfemu.py calls it) */
-uint32_t parts_idle(void)
+uint32_t parts_idle(uint32_t enough)
 {
     uint32_t n = 0;
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) if(open_[i].raw && !busy(&part_list[i])) n += (uint32_t)part_list[i].len;
     uint32_t when;
     if(giac_idle(&when)) n += giac_held();      /* (V200GIAC: shut_one closes it too) */
-    return n + (uint32_t)(theme_held() + anim_held()) + py_held() + notes_held();
+    n += (uint32_t)anim_held() + py_held() + notes_held();
+    return n >= enough ? n : n + (uint32_t)theme_held();        /* (which looks at every pixel in a dark theme, 20 ms) */
 }
 int parts_open_names(char *t, int size)
 {
@@ -461,14 +462,22 @@ void parts_make_room(uint32_t size)
     void *p = room(size, -1);
     if(p) kfree(p);
 }
-/* ... for a part's work, given to it: beside the part while that is open. Where it lies in the way it is opened again, somewhere else. NULL: none */
-void *parts_room_(late_t const *with, uint32_t size)
+/* ... for a part's work, given to it: beside the part while that is open. Where it lies in the way it is opened again, somewhere else. NULL: none.
+   A script's own text was taken before its megabyte, in the middle of the only room for one as often as not: it goes up to the variables then */
+void *parts_room_(late_t const *with, uint32_t size, char **mine, uint32_t n)
 {
     int i = 0;
     while(i < PARTS_MAX && part_list[i].pack && part_list[i].pack != with) i++;
     bool const there = i < PARTS_MAX && part_list[i].pack && open_[i].raw;
     void *p = there ? mem_plain(size) : NULL;
     if(!p && there && make_hole(size + 8, i, 0)) p = mem_plain(size);
+    void *up = !p && *mine ? far_up(n, there ? i : -1, (uint32_t)(uintptr_t)*mine) : NULL;
+    if(up) {
+        memcpy(up, *mine, n);
+        kfree(*mine);
+        *mine = up;
+        if(there && make_hole(size + 8, i, 0)) p = mem_plain(size);
+    }
     return p ? p : room(size, -1);
 }
 
@@ -622,7 +631,7 @@ bool part_quiet_(late_t const *p, char const *name)
 static void trim(void)
 {
     #define FORMS_(i) (!strcmp(part_list[i].name, "solve") || !strcmp(part_list[i].name, "furth") || !strcmp(part_list[i].name, "cas"))
-    uint32_t need = 400 * 1024, forms[2] = { 0, 0 };    /* (256 KB of work, what lies between the blocks, and some for the screens) */
+    uint32_t need = 336 * 1024, forms[2] = { 0, 0 };    /* (256 KB of work, what lies between the blocks, and some for the screens; their small things have memroom.c's 128 KB) */
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
         if(open_[i].raw && busy(&part_list[i])) return;
         if(!FORMS_(i)) continue;
@@ -632,7 +641,7 @@ static void trim(void)
     while(1) {
         mem_area_t a;
         if(!mem_big(&a)) return;
-        uint32_t have = a.free + (uint32_t)(theme_held() + anim_held()) + py_held() + notes_held(), most = 0;
+        uint32_t have = a.free + (uint32_t)anim_held() + py_held() + notes_held(), most = 0;
         int best = -1;
         for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
             if(!open_[i].raw) continue;
@@ -643,7 +652,7 @@ static void trim(void)
             else if(FORMS_(i)) continue;
             else if(best < 0 || open_[i].used < open_[best].used) best = i;
         }
-        if(best < 0 || have >= need + most) return;
+        if(best < 0 || have >= need + most || have + (uint32_t)theme_held() >= need + most) return;     /* (theme_held: slow) */
         shut(best);
     }
     #undef FORMS_
@@ -743,10 +752,10 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 }
 bool part_need(late_t const *p) { (void)p; return true; }
 void parts_make_room(uint32_t size) { (void)size; }
-void *parts_room_(late_t const *with, uint32_t size) { (void)with; (void)size; return NULL; }
+void *parts_room_(late_t const *with, uint32_t size, char **mine, uint32_t n) { (void)with; (void)size; (void)mine; (void)n; return NULL; }
 bool parts_close_one(void) { return false; }
 bool parts_make_hole(uint32_t size) { (void)size; return false; }
-uint32_t parts_idle(void) { return 0; }
+uint32_t parts_idle(uint32_t enough) { (void)enough; return 0; }
 bool parts_ahead(void) { return false; }
 int parts_open_names(char *t, int size) { (void)size; t[0] = 0; return 0; }
 #ifdef CG_LATE_TEST

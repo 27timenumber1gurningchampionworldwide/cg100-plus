@@ -147,7 +147,7 @@ def heap_at(s):
 
 def look(s):
     """driver steps: what is free, what parts and notes would give back, the last request that got nothing"""
-    return ['heap=%x' % heap_at(s), 'call=%x@%x' % (sym('parts_idle'), sym('key_wait_timeout')), 'peek=%x:4' % sym('refused')]
+    return ['heap=%x' % heap_at(s), 'call=%x@%x:#0xffffffff' % (sym('parts_idle'), sym('key_wait_timeout')), 'peek=%x:4' % sym('refused')]
 
 
 def looked(o):
