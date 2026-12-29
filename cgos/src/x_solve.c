@@ -4741,7 +4741,8 @@ static void va_motion(cx s, cx v, cx ac, int T, double t0, double t1)
             for(int i = 0; i <= k; i++) {
                 double d = i < k ? cas_eval(y[i], NULL) : INFINITY;
                 if(!(d > from + 1e-9)) continue;
-                double sv = ev_at(s, T, isfinite(d) ? (from + d) / 2 : from + 1, -1, 0);
+                double sv = 0;                  /* (V210WRONG: at several times: one can be where s only touches 0) */
+                for(int j = 1; j < 6; j++) { double w = ev_at(s, T, isfinite(d) ? from + (d - from) * j / 6.1 : from + j / 1.7, -1, 0); if(!isfinite(w) || fabs(w) > fabs(sv)) sv = w; }
                 char t[80], q[24], w[24];
                 num(from, 8, q, sizeof q);
                 if(isfinite(d)) { num(d, 8, w, sizeof w); snprintf(t, sizeof t, "s %s 0 for %s<t<%s", sv > 0 ? ">" : "<", q, w); }

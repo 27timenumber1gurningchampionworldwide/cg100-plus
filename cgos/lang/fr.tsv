@@ -593,6 +593,7 @@
 %s is not a whole number: as a count from %s trials it is impossible	%s n'est pas entier : comme nombre sur %s essais c'est impossible
 %s is not at least %s, so the statement is false	%s n'est pas au moins %s, donc l'énoncé est faux
 %s is not at most %s, so the statement is false	%s n'est pas au plus %s, donc l'énoncé est faux
+%s is not defined at %s	%s n'est pas définie en %s
 %s is not enough people for that time, so round up: %s	%s personnes ne suffisent pas pour ce temps, donc arrondir au-dessus : %s
 %s is not enough, so %s whole ones are needed	%s ne suffit pas, donc il en faut %s entières
 %s is not equal to %s, so there is no stable solution	%s n'égale pas %s, donc pas de solution stable
@@ -5612,6 +5613,8 @@ Distribution Settings	Configuration Probabilités
 Distributive law: X+Y④Z = (X+Y)④(X+Z)	Distributivité : X+Y④Z = (X+Y)④(X+Z)
 Divergent	Divergente
 Diverges	Diverge
+Diverges: %s is not defined at %s	Diverge : %s n'est pas définie en %s
+Diverges: not defined at %s	Diverge : non définie en %s
 Divide	Diviser
 Divide AB in m:n	Diviser AB en m:n
 Divide By	Diviser par
@@ -6465,6 +6468,7 @@ F(N-1): F needs a bracket	F(N-1) : F a besoin de parenthèses
 F(r+1)-F(r) = ⑥0, the term	F(r+1)-F(r) = ⑥0, le terme
 F(x) has no finite limit as x∞\x7f\x53	F(x) n'a pas de limite finie quand x∞\x7f\x53
 F(x) has no finite limit as x∞−\x7f\x53	F(x) n'a pas de limite finie quand x∞−\x7f\x53
+F(x) has no finite limit as x∞⑥0	F(x) n'a pas de limite finie quand x∞⑥0
 F(x), the cdf	F(x), la répartition
 F(x): the cdf, e.g. x/A	F(x) : la fonction de répartition, x/A
 F(x): the cumulative function,\nx/A when X is uniform, 0 to A	F(x) : la fonction de répartition,\nx/A quand X est uniforme, de 0 à A
@@ -11241,6 +11245,7 @@ No working for this answer	Pas d'étapes pour cette réponse
 No working found for that value	Pas d'étapes trouvées pour cette valeur
 No working found for that\nconstant	Pas d'étapes trouvées pour\ncette constante
 No working found for those\nconstants	Pas d'étapes trouvées pour ces\nconstantes
+No x found that works	Aucun x trouvé qui convienne
 No x works	Aucun x ne convient
 No y= form to put it in	Pas de forme y= où remplacer
 No yield was given: 100 % is taken	Aucun rendement donné : 100 % est pris
@@ -11410,6 +11415,7 @@ Not commutative	Pas commutatif
 Not connected	Pas connexe
 Not connected: %s can't be reached from %s	Pas connexe : %s ne peut être atteint depuis %s
 Not cyclic	Pas cyclique
+Not defined at %s	Non définie en %s
 Not defined: the tangent is straight up	Non définie : la tangente est verticale
 Not dimensionally consistent	Non homogène
 Not divisible: rem. %s	Pas divisible : reste %s
@@ -13347,6 +13353,7 @@ Range: across, no force: R=U cos θ×t	Portée : horizontalement, aucune force :
 Range: across, to where it lands	Portée : à l'horizontale, jusqu'au\npoint de chute
 Range: across×t	Portée : horizontal×t
 Range: along the slope (the\ngreatest one: Angle empty)	Portée : le long de la pente (la plus\ngrande : Angle vide)
+Range: not found	Image : introuvable
 Range: the values it takes	Ensemble image : les valeurs prises
 Rank all the values together	Classer toutes les valeurs ensemble
 Rank each variable, the smallest 1%s:	Classer chaque variable, la plus petite 1%s :
@@ -15703,6 +15710,7 @@ The distances from a point on it to the foci add up to 2a	La somme des distances
 The distances from a point on it to the foci differ by 2a	La différence des distances d'un de ses points aux foyers est 2a
 The distribution	La loi
 The distribution of the largest	La loi du plus grand
+The domain can't be found	Le domaine est introuvable
 The domain of f\xe5\xca is the range of f	Le domaine de f\xe5\xca est l'ensemble image de f
 The domain's ends: numbers	Les bornes du domaine : des nombres
 The domain: like x>2 or 0<x<4	Le domaine : comme x>2 ou 0<x<4
@@ -16274,6 +16282,7 @@ The radius is upright: the tangent is level	Le rayon est vertical : la tangente 
 The radius, and heights or the total volume	Le rayon, et les hauteurs ou le volume total
 The radius, then the angle	Le rayon, puis l'angle
 The radius: the letter on its own	Le rayon : la lettre toute seule
+The range can't be found	L'image est introuvable
 The range holds no numbers	La plage ne contient aucun nombre
 The range is for	L'ensemble image est pour
 The range is for %s < x < %s	Valable pour %s < x < %s
@@ -17518,6 +17527,7 @@ Trig Window	Fenêtre trigo
 Trig identities	Identités trigonométriques
 True	Vrai
 True for a range of x, not for\nevery x: draw both sides	Vrai sur un intervalle de x, pas\npour tout x : tracez les deux
+True for a whole stretch of x,\nnot only for single values	Vrai sur tout un intervalle de x,\npas seulement pour des valeurs
 True for every %s	Vrai pour tout %s
 True for every %s, not only this one	Vrai pour tout %s, pas seulement celui-ci
 True for every number tried. No proof found	Vrai pour chaque nombre essayé. Aucune preuve trouvée
@@ -22736,6 +22746,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥0 is in it already: times n	⑥0 y est déjà : fois n
 ⑥0 is never 0, so no solution	⑥0 n'est jamais nul, donc pas de solution
 ⑥0 is not 0	⑥0 n'est pas 0
+⑥0 is not defined at ⑥1	⑥0 n'est pas définie en ⑥1
 ⑥0 is not enough: it slips	⑥0 ne suffit pas : elle glisse
 ⑥0 is not whole: ⑥1 values	⑥0 n'est pas entier : ⑥1 valeurs
 ⑥0 is prime	⑥0 est premier

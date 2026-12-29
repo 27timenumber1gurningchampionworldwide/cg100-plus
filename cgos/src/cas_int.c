@@ -1158,7 +1158,7 @@ static bool pole_of(cx g, cx f, int s, double a, double b, double *at)
 {
     double w = (b - a) / 400, y0 = NAN, y1 = ival(g, s, a);
     for(int i = 0; i <= 400; i++) {
-        double x = a + w * i, y2 = i < 400 ? ival(g, s, x + w) : NAN, c = NAN;
+        double x = i < 400 ? a + w * i : b, y2 = i < 400 ? ival(g, s, i < 399 ? x + w : b) : NAN, c = NAN;
         if(y1 == 0) c = x;
         else if(y1 * y2 < 0) {
             double l = x, h = x + w;
@@ -1172,13 +1172,14 @@ static bool pole_of(cx g, cx f, int s, double a, double b, double *at)
         }
         y0 = y1; y1 = y2;
         if(isnan(c)) continue;
+        bool grows = false;
         for(int sd = -1; sd < 2; sd += 2) {         /* (inside the limits) */
             double h = sd * w / 100;
             if(c + h < a || c + h > b) continue;
             /* (V210WRONG: nearer too: 1/(x-1)+10^6 looks flat until very near) */
-            bool far = pole_grows(f, s, c, h), near = pole_grows(f, s, c, h / 1000);
-            if(far || near) { *at = c; pole_g = g; return true; }
+            for(int k = 0; k < 3; k++, h /= 1000) if(pole_grows(f, s, c, h)) grows = true;
         }
+        if(grows) { *at = c; pole_g = g; return true; }
     }
     return false;
 }
@@ -1223,13 +1224,19 @@ static cx exact_zero(cx g, cx f, int s, double x)       /* the zero of g that wa
     cas_work_trim(nw);
     return got ? got : c_flt(x);
 }
+/* (cas_cmd.c has the real one; the small host programs link without it) */
+__attribute__((weak)) char const *cas_undefined_text(cx f, int s, bool diverges, bool lead)
+{
+    (void)f; (void)s; (void)diverges; (void)lead;
+    return "Curve undefined between From, To";
+}
 int cas_undefined_in(cx f, int s, double a, double b)
 {
     cas_int_at = 0;
     if(a > b) { double t = a; a = b; b = t; }
     double w = (b - a) / 400, alone = NAN, at;
     for(int i = 0; i <= 400; i++) {
-        double x = a + w * (i + 0.5 * (i == 0) - 0.5 * (i == 400)), d = w / 1000;
+        double x = a + w * (i + 0.5 * (i == 0) - 0.5 * (i == 400)), d = w * 0.37;
         if(isfinite(ival(f, s, x))) continue;
         if(!isfinite(ival(f, s, x - d)) || !isfinite(ival(f, s, x + d))) return 3;
         if(isnan(alone)) alone = x;
@@ -1620,6 +1627,7 @@ cx cas_defint(cx f, int s, cx lo, cx hi, int *status)
         cas_work("Split where the inside of |..| is 0: x=", nb == 3 ? mid[0] : c_list(mid, nb - 2));
     }
     cx total = ZERO, lastF = 0;
+    bool by_limit = false;
     for(int j = 0; j + 1 < nb; j++) {
         double ml = isinf(bx[j]) ? fmin(bx[j + 1], 0) - 60 : bx[j], mh = isinf(bx[j + 1]) ? fmax(bx[j], 0) + 60 : bx[j + 1];
         cx g = f;
@@ -1658,10 +1666,22 @@ cx cas_defint(cx f, int s, cx lo, cx hi, int *status)
                 if(st) { *status = st; return 0; }
                 cas_work(bx[j + k] > 0 ? "As x\xe6\x9e\x7f\x53, F(x)\xe6\x9e" : "As x\xe6\x9e\x87\x7f\x53, F(x)\xe6\x9e", end[k]);
             }
-            else end[k] = cas_subst(F, s, at);
+            else {
+                int const e0 = cas_error;
+                cx v = cas_subst(F, s, at);
+                if(!nl && !e0 && (cas_error == CAS_MATH || !isfinite(cas_eval(v, NULL)))) {
+                    /* V210WRONG: x ln x - x at 0: no value there, but a limit (the sum below has to agree) */
+                    cas_error = 0;
+                    v = cas_limit_num(F, s, at);
+                    if(!v || cas_error) { cas_error = 0; *status = 2; return 0; }
+                    cas_work_text("", "As x\xe6\x9e\x06" "0, F(x)\xe6\x9e\x06" "1", (cx[]){ at, v }, 2);
+                    by_limit = true;
+                }
+                end[k] = v;
+            }
         }
         if(pt && !isinf(bx[j]) && !isinf(bx[j + 1])) parts_limits(F, s, bp[j], bp[j + 1]);
-        else if(!isinf(bx[j]) && !isinf(bx[j + 1]) && !(na && nb > 2)) cas_work_limits(F, s, bp[j], bp[j + 1]);    /* NOV0FIX3 */
+        else if(!by_limit && !isinf(bx[j]) && !isinf(bx[j + 1]) && !(na && nb > 2)) cas_work_limits(F, s, bp[j], bp[j + 1]);    /* NOV0FIX3 */
         cx piece = cas_simplify(c_sub(end[1], end[0]));
         if(piece && !cas_error) piece = cas_simplify(cas_tidy(piece));
         if(cas_error || !piece) return 0;
@@ -1684,6 +1704,7 @@ cx cas_defint(cx f, int s, cx lo, cx hi, int *status)
         double fine = (ends + 4 * odd + 2 * (even + quarter)) * h / 3, coarse = (ends + 4 * quarter + 2 * even) * 2 * h / 3;
         if(isfinite(fine) && isfinite(coarse) && isfinite(tv) && fabs(fine - coarse) < 1e-5 * (1 + fabs(fine))
            && fabs(fine - tv) > 1e-3 * (1 + fabs(fine))) { *status = 2; return 0; }
+        if(by_limit && !(fabs(fine - tv) < 2e-2 * (1 + fabs(fine)))) { *status = 2; return 0; }
     }
     cas_work(na && nb > 2 ? "Total=" : "F(b)-F(a)=", total);
     if(!ia && !ib) cas_area_check(f, s, na ? 0 : lastF, lo, hi);    /* PFIX3: the area when f crosses the x-axis */

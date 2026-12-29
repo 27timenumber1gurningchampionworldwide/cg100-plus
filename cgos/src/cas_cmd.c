@@ -1350,7 +1350,7 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
             {   /* V210WRONG: |2x+5| = 2x+5 is true for every x from -5/2 on */
                 bool all = false;
                 int const nw = cas_work_n();
-                if(v >= 0 && !cas_error && unknowns(a) == 1 && (r = cas_solve_flat(a, v, &all)) != 0 && !all) { set_note(r, v); break; }
+                if(v >= 0 && !cas_error && unknowns(a) == 1 && (r = cas_solve_flat(a, v, &all, false)) != 0 && !all) { set_note(r, v); break; }
                 if(r) cas_work_trim(nw);
                 r = 0;
                 if(v >= 0 && !cas_error && equal_sides(a, v, ascii + 6, out, code)) return true;
@@ -1464,6 +1464,22 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
                     *code = EV_OK;
                     return true;
                 }
+            }
+            if(!r && !cas_error && !ev_complex && unknowns(a) == 1) {
+                /* V210WRONG: |x+4|-|3x+4|=3 has no root to find: each piece between the places where an inside is 0, on its own */
+                bool all = false;
+                cx p = cas_solve_flat(a, v, &all, true), one[16];
+                int n = p && !all && c_type(p) == C_LIST ? c_n(p) : -1;
+                if(n == 0) {
+                    cursor_t c = { out, 0 };
+                    m2_insert_string(&c, "No Solution");
+                    *code = EV_OK;
+                    return true;
+                }
+                for(int i = 0; i < n && i < 16; i++) one[i] = c_type(c_arg(p, i)) == C_REL && c_kind(c_arg(p, i)) == R_EQ ? c_arg(c_arg(p, i), 1) : 0;
+                bool ok = n > 0 && n <= 16;
+                for(int i = 0; i < n && ok; i++) if(!one[i]) ok = false;
+                if(ok) r = c_list(one, n);
             }
             if(!r && !cas_error) cas_error = CAS_MATH;
             if(r && !cas_error && !ev_complex) letter_roots(a, v);          /* EDXALG */
@@ -2777,13 +2793,25 @@ char const *cas_undefined_text(cx f, int s, bool diverges, bool lead)
             memmove(p + k, p + k + 1, strlen(p + k));
             memmove(p, p + 1, strlen(p));
         }
+        for(char *p = strstr(t[i], "/(("); p; p = strstr(p + 1, "/((")) {       /* 1/((3x+1)²): 1/(3x+1)² */
+            char *q = p + 2;
+            for(int d = 0; *q && (*q != ')' || --d); q++) if(*q == '(') d++;
+            if(*q) q++;
+            if((unsigned char)*q == 0xE5) q += 2;
+            if(*q != ')') continue;
+            memmove(q, q + 1, strlen(q));
+            memmove(p + 1, p + 2, strlen(p + 1));
+        }
     }
     bool fits = strlen(t[0]) <= 14;
     if(strlen(t[2]) > 14) snprintf(t[2], sizeof t[2], "%.6g", cas_eval(cas_int_at, NULL));
     char at[24];
     snprintf(at, sizeof at, "%s=%s", t[1], t[2]);
-    if(fits) snprintf(why, sizeof why, "%s%s is not defined at %s", lead && diverges ? "Diverges:\n" : "", t[0], at);
-    else snprintf(why, sizeof why, "%sNot defined at %s", lead && diverges ? "Diverges:\n" : "", at);
+    lead = lead && diverges;            /* (whole sentences: they are translated as such) */
+    if(fits && lead) snprintf(why, sizeof why, "Diverges: %s is not defined at %s", t[0], at);
+    else if(fits) snprintf(why, sizeof why, "%s is not defined at %s", t[0], at);
+    else if(lead) snprintf(why, sizeof why, "Diverges: not defined at %s", at);
+    else snprintf(why, sizeof why, "Not defined at %s", at);
     return why;
 }
 

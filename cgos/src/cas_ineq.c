@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stddef.h>
+#include <string.h>
 
 #define MAXC 24
 
@@ -293,51 +294,133 @@ static void abs_line(cx f, int s, cx const *crit, bool const *top, int n)
     else if(k == 1) cas_work_text("", "\x06" "0 = \x06" "1: \x06" "2 = \x06" "3", (cx[]){ A, c, c_sym(s), r[0] }, 4);
 }
 
-static cx periodic(cx rel, cx f, int s, int kind, cx per, bool *all)
+/* V210WRONG: where periodic() has to stop, and what f is there: 0, or as f itself says (a pole, an end of where it has values) */
+typedef struct { double x[MAXC + 2]; bool zero[MAXC + 2]; int n; } stops_t;
+static void stop_at(stops_t *o, double x, bool zero, double hi)
+{
+    if(o->n && fabs(o->x[o->n - 1] - x) < 1e-6 * hi) {      /* (both ends of where 1+cos x rounds to 0: the pole is in their middle) */
+        double *was = &o->x[o->n - 1];
+        if(!zero && !o->zero[o->n - 1] && *was) *was = x > hi * (1 - 1e-12) ? x : (*was + x) / 2;
+        o->zero[o->n - 1] |= zero;
+        return;
+    }
+    if(o->n > MAXC) return;
+    o->x[o->n] = x; o->zero[o->n++] = zero;
+}
+/* f is finite and of two signs at l and r: where between them it changes, through 0 or over a pole */
+static void stop_cross(stops_t *o, cx f, int s, double l, double r, double hi)
+{
+    double const fl = val(f, s, l), fr = val(f, s, r);
+    double a = l, b = r, fa = fl, fb = fr;
+    for(int k = 0; k < 80; k++) {
+        double m = (a + b) / 2, fm = val(f, s, m);
+        if(m <= a || m >= b) break;
+        if((fm < 0) == (fl < 0)) a = m, fa = fm; else b = m, fb = fm;
+    }
+    stop_at(o, (a + b) / 2, fabs(fa) <= fabs(fl) && fabs(fb) <= fabs(fr), hi);
+}
+/* its roots, poles and ends in 0..hi, in order. A root where it only touches 0 has no change of sign: 3+2sin(pi x/6)>=5 is x=3 */
+static bool stops(cx f, int s, double hi, stops_t *o)
 {
     enum { STEPS = 4000 };
-    double P = cas_eval(per, NULL), hi = 2 * P, h = hi / STEPS, x[MAXC + 2];
-    if(!(P > 0) || !isfinite(P)) return 0;
-    int n = 0;
-    double a = 0, fa = val(f, s, 0);
-    for(int i = 1; i <= STEPS && n < MAXC; i++) {
+    double const h = hi / STEPS;
+    double z = NAN, a = 0, fz = NAN, fa = val(f, s, 0);
+    o->n = 0;
+    if(!cas_sign_at(f, s, 0)) stop_at(o, 0, true, hi);
+    for(int i = 1; i <= STEPS && o->n <= MAXC; i++) {
         double b = i == STEPS ? hi : h * i, fb = val(f, s, b);
-        if(fa == 0 && i > 1) x[n++] = a;
-        else if(fa * fb < 0) {
-            double l = a, r = b, fl = fa;
-            for(int k = 0; k < 80; k++) {
-                double m = (l + r) / 2, fm = val(f, s, m);
-                if((fm < 0) == (fl < 0)) l = m, fl = fm; else r = m;
+        if(isfinite(fz) && isfinite(fa) && isfinite(fb) && (fz < 0) == (fa < 0) && (fa < 0) == (fb < 0) && fabs(fa) <= fabs(fz) && fabs(fa) <= fabs(fb)) {
+            double l = z, r = b, lo, up;            /* nearest to 0 here: does it get there? */
+            for(int k = 0; k < 60; k++) {
+                double p = l + (r - l) * 0.382, q = l + (r - l) * 0.618;
+                if(fabs(val(f, s, p)) < fabs(val(f, s, q))) r = q; else l = p;
             }
-            x[n++] = (l + r) / 2;
+            double m = (l + r) / 2, fm = val(f, s, m);
+            int g = cas_sign_at(f, s, m);
+            if(g && g != 2 && (fm < 0) != (fa < 0)) { stop_cross(o, f, s, z, m, hi); stop_cross(o, f, s, m, b, hi); }
+            else if(!g && cas_sure_root(f, s, &m, &lo, &up)) stop_at(o, m, true, hi);
         }
-        a = b; fa = fb;
+        else if(isfinite(fz) && isfinite(fa) && isfinite(fb) && (fz < 0) == (fa < 0) && (fa < 0) == (fb < 0) && fabs(fa) >= fabs(fz) && fabs(fa) >= fabs(fb)) {
+            double l = z, r = b;                    /* furthest from 0: or a pole, 1/sin^2? */
+            for(int k = 0; k < 60 && isfinite(fa); k++) {
+                double p = l + (r - l) * 0.382, q = l + (r - l) * 0.618;
+                if(fabs(val(f, s, p)) > fabs(val(f, s, q))) r = q; else l = p;
+            }
+            double m = (l + r) / 2, fm = val(f, s, m);
+            if(!isfinite(fm) || fabs(fm) > 1e6 * (1 + fabs(fz))) stop_at(o, fabs(fa) > 1e12 ? a : m, false, hi);
+        }
+        if(isfinite(fa) != isfinite(fb)) {          /* it begins or ends to have values */
+            double l = a, r = b;
+            for(int k = 0; k < 80; k++) {
+                double m = (l + r) / 2;
+                if(isfinite(val(f, s, m)) == isfinite(fa)) l = m; else r = m;
+            }
+            double const e = isfinite(fa) ? l : r;      /* the last place with a value: 0 there, as sqrt(sin x)? */
+            stop_at(o, e, !cas_sign_at(f, s, e) && fabs(val(f, s, e)) <= fabs(isfinite(fa) ? fa : fb), hi);
+        }
+        else if(isfinite(fa) && fa && fb && (fa < 0) != (fb < 0)) stop_cross(o, f, s, a, b, hi);
+        else if(!fb && i < STEPS) stop_at(o, b, true, hi);
+        z = a; fz = fa; a = b; fa = fb;
     }
-    cx crit[MAXC], shown[MAXC];
-    for(int i = 0; i < n; i++) {
-        crit[i] = c_flt(x[i]);
-        shown[i] = c_flt(c_sf(x[i], 5));              /* the answer's ends to 5 s.f.: a whole piece fits a row */
+    if(!cas_sign_at(f, s, hi)) stop_at(o, hi, true, hi);
+    return o->n <= MAXC;
+}
+
+static cx periodic(cx rel, cx f, int s, int kind, cx per, bool *all)
+{
+    double P = cas_eval(per, NULL), hi = 2 * P;
+    if(!(P > 0) || !isfinite(P)) return 0;
+    stops_t st;
+    if(!stops(f, s, hi, &st)) { cas_error = CAS_MATH; return 0; }       /* (more than fit: not the first few as if they were all) */
+    /* c[0] = 0 and c[n + 1] = hi, the stops between them */
+    cx c[MAXC + 4], shown[MAXC + 4], roots[MAXC + 2];
+    double x[MAXC + 4];
+    bool at[MAXC + 4], in[MAXC + 4];
+    int n = 0, nr = 0;
+    bool const eq = kind == R_LE || kind == R_GE;
+    x[0] = 0; c[0] = shown[0] = c_int(0); at[0] = isfinite(val(f, s, 0)) && holds(kind, val(f, s, 0));
+    for(int i = 0; i < st.n; i++) {
+        double const v = st.x[i];
+        if(st.zero[i]) roots[nr++] = c_flt(v);
+        if(v < 1e-9 * hi) { at[0] = st.zero[i] ? eq : at[0]; continue; }
+        if(v > hi * (1 - 1e-9)) continue;
+        x[++n] = v;
+        c[n] = c_flt(v);
+        shown[n] = c_flt(c_sf(v, 5));               /* the answer's ends to 5 s.f.: a whole piece fits a row */
+        at[n] = st.zero[i] ? eq : isfinite(val(f, s, v)) && fabs(val(f, s, v)) < 1e12 && holds(kind, val(f, s, v));
     }
+    x[n + 1] = hi; c[n + 1] = shown[n + 1] = cas_simplify(c_mul(c_int(2), per)); at[n + 1] = at[0];        /* (it repeats) */
     cas_work("Equation:", dec_typed(c_rel(R_EQ, c_arg(rel, 0), c_arg(rel, 1))));
     cas_work("Repeats every", per);
-    cas_work(n == 1 ? "Root:" : "Roots:", c_list(crit, n));
-    cx out[MAXC + 1], ends[MAXC + 2];
-    int no = 0, nl = 0;
-    for(int k = 0; k <= n; k++) {
-        double lo = k ? x[k - 1] : 0, up = k < n ? x[k] : hi;
-        bool in = holds(kind, val(f, s, (lo + up) / 2));
-        cx L = k ? crit[k - 1] : c_int(0), U = k < n ? crit[k] : cas_simplify(c_mul(c_int(2), per));
-        cx piece = c_rel(k < n ? R_LT : R_LE, c_rel(k ? R_LT : R_LE, L, c_sym(s)), U);
-        cas_work(in ? "Holds:" : "Fails:", piece);
-        if(in) out[no++] = c_rel(k < n ? R_LT : R_LE, c_rel(k ? R_LT : R_LE, k ? shown[k - 1] : L, c_sym(s)), k < n ? shown[k] : U);
-        if(in && k && k < n && !nl) { ends[0] = U; ends[1] = L; nl = 1; }
+    cas_work(nr == 1 ? "Root:" : "Roots:", c_list(roots, nr));
+    for(int k = 0; k <= n; k++) {                   /* piece k: x[k] to x[k + 1] */
+        int g = cas_sign_between(f, s, x[k], x[k + 1]);
+        double const m = val(f, s, (x[k] + x[k + 1]) / 2);
+        if(g == 2 && isfinite(m)) { cas_error = CAS_MATH; return 0; }   /* two signs: a stop was missed, so nothing is sure */
+        in[k] = g != 2 && holds(kind, g);
+        bool const l = !k && at[0] == in[k], r = k == n && at[n + 1] == in[k];
+        cas_work(in[k] ? "Holds:" : "Fails:", c_rel(r ? R_LE : R_LT, c_rel(l ? R_LE : R_LT, c[k], c_sym(s)), c[k + 1]));
     }
-    if(nl) {
-        double len = cas_eval(ends[0], NULL) - cas_eval(ends[1], NULL);
+    cx out[2 * MAXC + 4], len[2] = { 0, 0 };
+    int no = 0;
+    for(int k = 0; k <= n; k++) {
+        if(!in[k]) {                                /* a point by itself */
+            if(!k && at[0]) out[no++] = c_rel(R_EQ, c_sym(s), shown[0]);
+            if(at[k + 1] && !(k < n && in[k + 1])) out[no++] = c_rel(R_EQ, c_sym(s), shown[k + 1]);
+            continue;
+        }
+        int j = k;
+        while(j < n && at[j + 1] && in[j + 1]) j++;
+        out[no++] = c_rel(at[j + 1] ? R_LE : R_LT, c_rel(at[k] ? R_LE : R_LT, shown[k], c_sym(s)), shown[j + 1]);
+        if(k && j < n && !len[0]) { len[0] = c[j + 1]; len[1] = c[k]; }
+        k = j;
+    }
+    if(len[0]) {
+        double d = cas_eval(len[0], NULL) - cas_eval(len[1], NULL);
         char t[24];
-        cx lc = c_flt(len);
-        cas_work_text("", "Lasts \x06" "0 - \x06" "1 = \x06" "2", (cx[]){ ends[0], ends[1], lc }, 3);
-        snprintf(t, sizeof t, "%.10g", len);
+        cx lc = c_flt(d);
+        cas_work_text("", "Lasts \x06" "0 - \x06" "1 = \x06" "2", (cx[]){ len[0], len[1], lc }, 3);
+        snprintf(t, sizeof t, "%.10g", d);
         snprintf(cas_ineq_note, sizeof cas_ineq_note, "Each lasts %s", t);
     }
     *all = false;
@@ -418,15 +501,15 @@ cx cas_solve_scaled(cx rel, int s, bool *all)
     return r;
 }
 
-static bool flat_only;                      /* (cas_solve_flat) */
-cx cas_solve_flat(cx eq, int s, bool *all)
+static int flat_only;                       /* (cas_solve_flat) */
+cx cas_solve_flat(cx eq, int s, bool *all, bool pieces)
 {
     if(c_type(eq) != C_REL) eq = c_rel(R_EQ, eq, c_int(0));
     if(c_kind(eq) != R_EQ || !cas_has_abs(eq, s)) return 0;
     int const e0 = cas_error, nw = cas_work_n();
-    flat_only = true;
+    flat_only = pieces ? 2 : 1;
     cx r = cas_solve_ineq(eq, s, all);
-    flat_only = false;
+    flat_only = 0;
     if(!r || cas_error) { cas_error = e0; cas_work_trim(nw); return 0; }
     return r;
 }
@@ -457,11 +540,14 @@ cx cas_solve_ineq(cx rel, int s, bool *all)
     cx nz = cas_drop_never0(nu, s);                /* UX3: e^x(x-1): only x-1 gives critical values */
     if(cas_error || !nz) { cas_error = e1; nz = nu; }
     flat_t *flat = cas_has_abs(f, s) ? malloc(sizeof *flat) : NULL;       /* (too big for the stack) */
-    if(flat && (!flat_parts(f, s, turn ? cas_eval(c_mul(c_int(2), cas_trig_half()), NULL) : 0, flat) || !flat->any)) { free(flat); flat = NULL; }
+    if(flat && (!flat_parts(f, s, turn ? cas_eval(c_mul(c_int(2), cas_trig_half()), NULL) : 0, flat) || (flat_only == 1 && !flat->any))) { free(flat); flat = NULL; }
     if(flat_only && !flat) return 0;
-    int n;
+    int n = -1;
+    /* (each piece's own roots: |2x|-x as a whole only touches 0, and is no polynomial) */
     if(flat) n = flat_crit(flat, s, turn ? cas_eval(c_mul(c_int(2), cas_trig_half()), NULL) : 0, crit, top, edge);
-    else {
+    if(n < 0 && !flat_only && !(flat && flat->any)) {
+        free(flat); flat = NULL;
+        memset(edge, 0, sizeof edge);
         n = roots(nz, s, crit, 0, top, true);
         if(n >= 0) n = roots(de, s, crit, n, top, false);
     }

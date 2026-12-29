@@ -127,7 +127,7 @@ cx cas_defint(cx f, int sym, cx lo, cx hi, int *status);
 /* f is infinite somewhere from a to b, at a bottom's 0 or a tan's: its integral there has no value (1/sqrt(x) from 0 has) */
 bool cas_pole(cx f, int s, double a, double b, double *at);
 /* V210WRONG: 0, 3 f has no value somewhere from a to b, 5 and the integral diverges there; cas_int_at: where (0: a whole stretch).
-   cas_undefined_text: "1/x² is not defined at x=0" for it, after "Diverges:" on a line of its own when lead */
+   cas_undefined_text: "1/x² is not defined at x=0" for it, after "Diverges: " when lead */
 int cas_undefined_in(cx f, int s, double a, double b);
 extern cx cas_int_at;
 char const *cas_undefined_text(cx f, int s, bool diverges, bool lead);
@@ -151,7 +151,7 @@ cx cas_limit_num(cx e, int sym, cx a);                    /* a two-sided limit b
 cx cas_trigsolve(cx eq, int sym, cx lo, cx hi, cx half);
 extern bool cas_trig_flat;              /* V210WRONG: 0 because it is true for a whole stretch of x (|sin x| = sin x) */
 bool cas_has_abs(cx a, int sym);        /* (cas_ineq.c) |..| with sym in it */
-cx cas_solve_flat(cx eq, int sym, bool *all);       /* an equation with |..| that is true for whole stretches of x: the pieces; 0: it isn't */
+cx cas_solve_flat(cx eq, int sym, bool *all, bool pieces);       /* an equation with |..| that is true for whole stretches of x: the pieces; 0: it isn't */
 /* NOV0FIX1: sin, cos or tan of something not linear in sym (sin x²), else 0; a relation below the top */
 cx cas_trig_nonlinear(cx a, int sym);
 bool cas_inner_rel(cx a, bool top);
@@ -283,6 +283,10 @@ cx cas_crossings(cx g, int sym, cx a, cx b, int how, int K);
 cx cas_subst_expr(cx a, cx from, cx to);
 extern bool cas_chain;                                  /* the parser takes 0<=x<4 (a domain field) */
 extern int cas_range_open;
+/* V210WRONG: a function's domain, range and turning points as numbers (c: 1 the low end is in, 2 the high one) */
+typedef struct { double lo, hi; int c; } cas_itv_t;
+typedef struct { cas_itv_t dom[32], range[32]; int ndom, nrange, nturn; double turn[16], at[16]; bool many; } cas_sets_t;
+bool cas_fn_sets(cx f, int sym, cx a, cx b, cx also, cas_sets_t *o);
 extern bool (*cas_gcse)(void);                          /* ... GCSE */
 extern bool (*cas_edx)(void);                           /* settings.c: the board is Edexcel (NULL: AQA) */
 int cas_transf(cx f, cx g, int sym);                    /* names the transformation f -> g (Working has the details) */

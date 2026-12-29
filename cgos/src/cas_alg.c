@@ -1128,7 +1128,7 @@ bool cas_sure_root(cx f, int s, double *x, double *lo, double *hi)
     if(l == 2 || r == 2) return cas_sign_at(f, s, x0) == 0;     /* an end of where it has values */
     if(!l || !r) return false;
     if(l != r && *hi - *lo < 1e-7 * u) return true;             /* it goes straight through */
-    if(l == r && *hi - *lo < 1e-9 * u && cas_sign_at(f, s, x0)) return false;       /* it has a value there, and it isn't 0 */
+    if(l == r) { *lo = fmin(*lo, x0 - 1e-6 * u); *hi = fmax(*hi, x0 + 1e-6 * u); }   /* (the search found where it touches to half its figures) */
     cx g[DEEP];
     cas_mark_t m0 = cas_mark();
     int e0 = cas_error, nw = cas_work_n();
