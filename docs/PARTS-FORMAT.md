@@ -23,7 +23,7 @@ One list, with these names and in this order. It is the same list as in CG100+ (
 | physics | Physics | none: "Made for AQA" | CGPHYS.CGP, CGNPHYS.CGP |
 | computing | Computer Science | none: "Made for AQA" | CGCS.CGP, CGNCS.CGP |
 | gcse | GCSE Maths | aqa, edexcel | CGGCSE.CGP, CGNGCSE.CGP |
-| gcsebio | GCSE Biology | none: "Made for AQA" | CGNGBIO.CGP (notes only; in parts.json when its notes are written) |
+| gcsebio | GCSE Biology | none: "Made for AQA" | CGNGBIO.CGP (notes only, "default": false) |
 | gcsechem | GCSE Chemistry | none: "Made for AQA" | CGNGCHEM.CGP (the same) |
 | gcsephys | GCSE Physics | none: "Made for AQA" | CGNGPHYS.CGP (the same) |
 Boards are shown as AQA, Edexcel, OCR, OCR MEI, All boards.
@@ -130,6 +130,9 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGNPHYS.CGP | Physics: notes, 173 topics | 280 | CGNOTES.CGP | physics | no | yes |
 | CGNCS.CGP | Computer Science: notes, 97 topics | 150 | CGNOTES.CGP | computing | no | yes |
 | CGNGCSE.CGP | GCSE Maths: notes, 95 topics | 101 | CGNOTES.CGP | gcse | no | yes |
+| CGNGBIO.CGP | GCSE Biology: notes, 100 topics | 111 | CGNOTES.CGP | gcsebio | no | no: with its subject |
+| CGNGCHEM.CGP | GCSE Chemistry: notes, 127 topics | 113 | CGNOTES.CGP | gcsechem | no | no: with its subject |
+| CGNGPHYS.CGP | GCSE Physics: notes, 94 topics | 90 | CGNOTES.CGP | gcsephys | no | no: with its subject |
 | CGGIAC.CGP | giac (see its own section) | 3135 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 501 to 514 each | | | no | the calculator's language only |
 
@@ -227,3 +230,5 @@ notes come with its tick and are no choice of their own. Send it when its size o
   that maths is in Casio's letters.
 - 28 Dec (v210notesland, for 2.1): the subjects' notes are there: seven files CGN*.CGP, 1,265,656 bytes together, "default": true, each with its subject; and CGNOTES.CGP, "required": true.
   The GCSE sciences' entries are no longer held back: they come into parts.json with their files. The format did not change. **With everything ticked a calculator without the 15 MB unlock is too small now.**
+- 29 Dec (v210gcsenotes, for 2.1): the notes of the GCSE sciences are written: CGNGBIO.CGP, CGNGCHEM.CGP and CGNGPHYS.CGP, 314 KB together, are in parts.json with "default": false: nobody gets
+  them who hasn't ticked GCSE Biology, GCSE Chemistry or GCSE Physics; whoever ticks one gets its file, as with every subject. The format did not change.

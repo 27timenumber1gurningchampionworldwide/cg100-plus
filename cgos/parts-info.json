@@ -361,7 +361,7 @@
    "version": "1",
    "title": "GCSE Biology",
    "about": "Notes for AQA GCSE Biology (8461) and Combined Science, Higher",
-   "default": true,
+   "default": false,
    "required": false,
    "needs": [
     "CGNOTES.CGP"
@@ -376,7 +376,7 @@
    "version": "1",
    "title": "GCSE Chemistry",
    "about": "Notes for AQA GCSE Chemistry (8462) and Combined Science, Higher",
-   "default": true,
+   "default": false,
    "required": false,
    "needs": [
     "CGNOTES.CGP"
@@ -391,7 +391,7 @@
    "version": "1",
    "title": "GCSE Physics",
    "about": "Notes for AQA GCSE Physics (8463) and Combined Science, Higher",
-   "default": true,
+   "default": false,
    "required": false,
    "needs": [
     "CGNOTES.CGP"

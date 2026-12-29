@@ -77,7 +77,7 @@ Numbers that start with 0 are for what goes with no topic, and stand first in th
 | - text | A point |
 | 1. text | A numbered step |
 | + text | A green tick: this earns a mark |
-| ! text | A red cross: a usual mistake |
+| ! text | A red cross: a usual mistake, written as the mistake (`! "Mass is a force."`). Advice is a + line |
 | > text | A line at its left: a statement to know as it stands |
 | **words** | Bold: the key words. "Cover the Answers" covers them |
 | **$x=2$**, **$$x=2$$** | A formula that is covered too: the result of an example. Without "Cover the Answers" it looks as it does without the stars |
@@ -237,7 +237,7 @@ is centred or ends at its place). Only these colours: they are right in every th
 | ell x y rx ry turn | An ellipse, turned by so many degrees (may be left out) |
 | arc x y r from to | Degrees, 0 is to the right, anticlockwise: an angle's mark |
 | dot x y r | A full dot (r may be left out) |
-| box x y wide high "words" "second line" | A box with words in its middle |
+| box x y wide high "words" "second line" | A box with words in its middle. Words wider than the box are WRONG: widen it |
 | curly x y x y bend | A curly arrow from the first point to the second, bent by so many pixels to its left; minus: to its right |
 | spring x y x y turns halfwidth | A spring between two points |
 
