@@ -28,7 +28,7 @@ On HOME, press CATALOG and type what the question asks for, like stationary poin
 
 A-level Maths, Further Maths, Biology, Chemistry, Physics, Computer Science and GCSE Maths. Only the ones you tick are shown.
 
-A-level Maths has board selections for AQA, Edexcel, OCR Mathematics A (H240) and OCR Mathematics B (MEI, H640). Further Maths also supports AQA, Edexcel, OCR and OCR MEI. The OCR Maths selections currently provide board selection and separation from AQA-only reference material; they do not yet represent complete, independently validated H240/H640 specification coverage. See [the OCR Maths coverage note](docs/exam-boards/OCR-MATHS.md) and [the implementation report](docs/reports/ocr-maths-board-support.md). The sciences and Computer Science are made for AQA.
+A-level Maths and Further Maths have AQA, Edexcel, OCR and OCR MEI: each with its own formulae, its rounding and its order of topics. [OCR's page](docs/exam-boards/OCR-MATHS.md) says what is different there, what was checked and what is not there yet. The sciences and Computer Science are made for AQA.
 
 <p><img src="docs/img/subjects.png" width="792" alt="My Subjects, with a tick and an exam board for each subject"></p>
 

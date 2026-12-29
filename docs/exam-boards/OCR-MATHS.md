@@ -1,45 +1,39 @@
-# OCR A and OCR B (MEI) A-level Mathematics support
+# OCR A (H240) and OCR MEI (H640) in A-level Maths
 
-CG100+ exposes two distinct A-level Mathematics board choices:
+Pick one in My Subjects (System > CG100+), in the tour, or in the installer. The two are different exams with the same core of maths.
 
-- **OCR Mathematics A (H240)** — specification A.
-- **OCR Mathematics B (MEI) (H640)** — specification B, developed with Mathematics in Education and Industry.
+## The papers
 
-They share the national A-level mathematical core, but they are not interchangeable. In particular, their applied-paper structure and the way applied material is integrated with pure mathematics differ.
-
-## Assessment structure
-
-| Board | Paper | Assessed content | Format |
+| Board | Paper | What | Time and marks |
 |---|---|---|---|
-| OCR A H240 | 01 | Pure mathematics | 2 hours; 100 marks |
-| OCR A H240 | 02 | Pure mathematics and statistics | 2 hours; 100 marks; includes pre-release data-set questions |
-| OCR A H240 | 03 | Pure mathematics and mechanics | 2 hours; 100 marks |
-| OCR B (MEI) H640 | 01 | Pure mathematics and mechanics | 2 hours; 100 marks; pure/applied questions are integrated |
-| OCR B (MEI) H640 | 02 | Pure mathematics and statistics | 2 hours; 100 marks; includes pre-release data-set questions |
-| OCR B (MEI) H640 | 03 | Pure mathematics and comprehension | 2 hours; 75 marks; comprehension is based on pure mathematics |
+| OCR (H240) | 1 | Pure | 2 hours, 100 |
+| OCR (H240) | 2 | Pure and statistics | 2 hours, 100 |
+| OCR (H240) | 3 | Pure and mechanics | 2 hours, 100 |
+| OCR MEI (H640) | 1 | Pure and mechanics | 2 hours, 100 |
+| OCR MEI (H640) | 2 | Pure and statistics | 2 hours, 100 |
+| OCR MEI (H640) | 3 | Pure and comprehension | 2 hours, 75 |
 
-## Specification topic map
+## What changes on the calculator
 
-### OCR A H240
+| | OCR | OCR MEI |
+|---|---|---|
+| Database > Formulae | the formulae printed on pages 2 and 3 of its papers | the same, MEI's |
+| Rounding to start with | 3 significant figures: its papers ask for that | 3 significant figures: its papers ask for "a degree of accuracy that is appropriate to the context" |
+| Standard deviation in "Mean, SD, Outliers" | divided by n | divided by n-1, as H640 defines it |
+| Large data set | the notes say what is in its census data; AQA's cars are hidden | its data set changes with the year: the notes say how to work with it; AQA's cars are hidden |
+| Notes | numbered and ordered as in H240 | numbered and ordered as in H640 |
 
-- **Pure:** proof; algebra and functions; coordinate geometry; sequences and series; trigonometry; exponentials and logarithms; differentiation; integration; numerical methods; vectors.
-- **Statistics:** sampling; data presentation and interpretation; probability; statistical distributions; hypothesis testing.
-- **Mechanics:** quantities and units; kinematics; forces and Newton's laws; moments.
+An exact answer stays exact, and Accuracy in each form changes the rounding. What must be known by heart and the GCSE sheet are the same for all boards.
 
-### OCR B (MEI) H640
+## What is not there
 
-- **Pure:** proof; algebra; functions; graphs; coordinate geometry; sequences and series; trigonometry; exponentials and logarithms; calculus; numerical methods; vectors.
-- **Mechanics:** models and quantities; one- and two-dimensional kinematics; projectiles; forces; Newton's laws; rigid bodies.
-- **Statistics:** sampling; data presentation and interpretation; probability; probability distributions; hypothesis testing.
+- The question types were made from AQA's and Edexcel's papers. They cover the core both OCR exams share with those, but OCR's papers have not been worked through one by one.
+- The data sets themselves, and practice for MEI's comprehension paper.
+- The Statistics app is Casio's: it shows both standard deviations. σx divides by n, sx by n-1 (MEI's).
 
-## What CG100+ currently provides
+## Where it comes from
 
-The OCR and OCR MEI entries select separate board identities and keep AQA-only formula-booklet and cars-data-set material from being presented as OCR material. The existing Maths solver supplies a substantial shared A-level core, and the Further Maths solver already contains OCR/MEI-specific option content. This is board-selection and board-separation support, not a claim that every H240 or H640 topic has dedicated solver coverage.
+OCR's specifications H240 and H640, version 3.1, and the question papers of June 2023, 2024 and 2025. `cgos/tests/v210ocrmathstest.py` checks all of the table above in the simulator.
 
-**Important coverage limitation:** board selection does not mean every H240 or H640 specification point has been independently implemented or validated. The shared Maths solver was originally developed around AQA and Edexcel. In particular, do not treat its generic methods as proof of complete OCR-specific coverage, and do not treat the AQA cars data set as either OCR data set. H640's pre-release data set changes and should be maintained separately from H240's data-set resource. H640's comprehension paper also needs practice material and workflows that are not represented by a normal calculation tool.
-
-## Official references
-
-- [OCR Mathematics A H240 — specification at a glance](https://www.ocr.org.uk/qualifications/as-and-a-level-gce/mathematics-a-h230-h240-from-2017/specification-at-a-glance/)
-- [OCR Mathematics B (MEI) H640 — specification at a glance](https://www.ocr.org.uk/qualifications/as-and-a-level-gce/mathematics-b-mei-h630-h640-from-2017/specification-at-a-glance/)
-- [OCR explanation of the differences between specifications A and B](https://support.ocr.org.uk/hc/en-gb/articles/360035947572-AS-and-A-Level-Mathematics-Why-does-OCR-offer-two-specifications-and-what-is-the-difference-between-the-OCR-A-and-OCR-B-MEI-specifications)
+- [OCR Mathematics A H240](https://www.ocr.org.uk/qualifications/as-and-a-level-gce/mathematics-a-h230-h240-from-2017/)
+- [OCR Mathematics B (MEI) H640](https://www.ocr.org.uk/qualifications/as-and-a-level-gce/mathematics-b-mei-h630-h640-from-2017/)
