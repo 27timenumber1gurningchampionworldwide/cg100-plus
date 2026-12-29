@@ -14,6 +14,7 @@
 #include "equation.h"
 #include "catalog.h"
 #include "eqapp.h"
+#include "theme.h"
 #include "gt.h"
 #include "cas.h"
 
