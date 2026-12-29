@@ -74,7 +74,7 @@ leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 11 0 0
 mattest 3205 60 11 image
-memfilestest 267 0 13
+memfilestest 272 0 17
 menunumtest 608 0 61
 nb1test 57 0 2
 nightlytest 206 0 40
@@ -103,7 +103,7 @@ oct21stattest 109 0 8
 onbtest 203 21 7 image emulator
 opt1test 179 229 27 image
 packcoreemutest 0 0 0 image
-packcoretest 45 0 7
+packcoretest 48 0 8
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
