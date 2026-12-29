@@ -300,6 +300,7 @@ v210keysemutest 0 96 0 image
 v210keystest 337 5 40 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
+v210memtest 273 0 2
 v210newcoretest 10 54 1 image
 v210notesbuildtest 43 0 5
 v210notesemutest 0 0 0 image

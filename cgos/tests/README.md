@@ -29,6 +29,7 @@
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.
 - sizetest.py: what takes the space, by app; fails when the build is over 1 % larger than sizes.txt. Growth that is meant: `sizetest.py --update`.
 - unlztest.py: the parts' unpacker (src/unlz.S) as built, run instruction by instruction on everything its format has.
+- v210memtest.py: the same for CG100+'s own memcpy, memset and memcmp (src/mem.S): every length to 80 at every alignment, against Python's.
 - packcoretest.py (V210PACK): the packed CGOS.g3a (cgos/stub): its unpacker the same way, the file against the add-in as it was linked, what a changed bit
   does, the marks and lengths that other programs read. Ten seconds.
 
