@@ -7,6 +7,8 @@
 
 void mem_start(void);       /* at the start: from then on a malloc that would fail closes idle parts */
 
+void *mem_plain(size_t size);       /* a block of "_ld1" with nothing closed for it */
+void *mem_keep(size_t size);        /* for what never goes again: apart from the parts, if there is room */
 void mem_running(void);     /* ... and the start has all it keeps: what is small lies apart from now on */
 
 /* One area of the heap as it is now, counted block by block. false: there is no area i (0 on), or no more */

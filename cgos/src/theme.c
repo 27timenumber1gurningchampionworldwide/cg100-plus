@@ -510,7 +510,7 @@ uint16_t theme_blend(uint16_t c, uint16_t back, int k)
     if(!k || c == back) return back;
     if(k >= 32) return c;
     if(!bl) {
-        if(!(bl = part_malloc(sizeof *bl))) return k >= 16 ? c : back;
+        if(!(bl = mem_keep(sizeof *bl))) return k >= 16 ? c : back;
         memset(bl->code, 0xff, sizeof bl->code);
         memset(bl->pair, 0xff, sizeof bl->pair);
         bl_n = 0;

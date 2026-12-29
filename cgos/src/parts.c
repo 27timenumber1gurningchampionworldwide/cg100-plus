@@ -347,7 +347,7 @@ static void *at_end(uint32_t size)
 {
     mem_area_t a;
     if(!mem_big(&a) || a.largest < size + 1024) return NULL;
-    void *before = kmalloc(a.largest - size - 64, "_ld1"), *p = before ? kmalloc(size, "_ld1") : NULL;
+    void *before = mem_plain(a.largest - size - 64), *p = before ? mem_plain(size) : NULL;
     kfree(before);
     return p;
 }
@@ -371,7 +371,7 @@ static void *far_up(uint32_t size, int keep, uint32_t above)
     void *held[16], *p = NULL;
     int n = 0;
     mem_area_t a;
-    while(n < 16 && mem_big(&a) && a.largest >= size + 1024 && (held[n] = kmalloc(a.largest, "_ld1"))) {
+    while(n < 16 && mem_big(&a) && a.largest >= size + 1024 && (held[n] = mem_plain(a.largest))) {
         uint32_t const h = (uint32_t)(uintptr_t)held[n];
         if(h < end && h + a.largest > at) { kfree(held[n]); p = at_end(size); break; }
         n++;
@@ -420,10 +420,11 @@ static bool tidy(int keep)
 }
 static void *room(uint32_t size, int keep)
 {
-    void *p = kmalloc(size, "_ld1");
-    if(!p && (make_hole(size + 8, keep, 0) || (tidy(keep) && make_hole(size + 8, keep, 0)))) p = kmalloc(size, "_ld1");
-    while(!p && shut_one(keep)) p = kmalloc(size, "_ld1");
-    return p;
+    void *p = mem_plain(size);
+    if(!p && (make_hole(size + 8, keep, 0) || (tidy(keep) && make_hole(size + 8, keep, 0)))) p = mem_plain(size);
+    while(!p && shut_one(keep)) p = mem_plain(size);
+    if(!p && tidy(keep)) p = mem_plain(size);   /* (there is room for them to move to now) */
+    return p ? p : kmalloc(size, "_ld1");       /* (which notes that there is none) */
 }
 bool parts_close_one(void) { return shut_one(-1); }
 bool parts_make_hole(uint32_t size) { return make_hole(size, -1, 0); }
@@ -460,18 +461,15 @@ void parts_make_room(uint32_t size)
     void *p = room(size, -1);
     if(p) kfree(p);
 }
-/* ... for a part's work: beside it while it is open. Where it lies in the way: for both, as it is opened again */
-void parts_make_room_(late_t const *with, uint32_t size)
+/* ... for a part's work, given to it: beside the part while that is open. Where it lies in the way it is opened again, somewhere else. NULL: none */
+void *parts_room_(late_t const *with, uint32_t size)
 {
-    for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
-        if(part_list[i].pack != with) continue;
-        void *p = open_[i].raw ? kmalloc(size, "_ld1") : NULL;
-        if(!p && open_[i].raw && make_hole(size + 8, i, 0)) p = kmalloc(size, "_ld1");
-        if(p) { kfree(p); return; }
-        size += (uint32_t)part_list[i].len + CG_PLACE + 2 * PAGE;
-        break;
-    }
-    parts_make_room(size);
+    int i = 0;
+    while(i < PARTS_MAX && part_list[i].pack && part_list[i].pack != with) i++;
+    bool const there = i < PARTS_MAX && part_list[i].pack && open_[i].raw;
+    void *p = there ? mem_plain(size) : NULL;
+    if(!p && there && make_hole(size + 8, i, 0)) p = mem_plain(size);
+    return p ? p : room(size, -1);
 }
 
 /* The memory of a part's variables: zeros from its first opening on, and never given back, for they keep their values while it is closed */
@@ -745,7 +743,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 }
 bool part_need(late_t const *p) { (void)p; return true; }
 void parts_make_room(uint32_t size) { (void)size; }
-void parts_make_room_(late_t const *with, uint32_t size) { (void)with; (void)size; }
+void *parts_room_(late_t const *with, uint32_t size) { (void)with; (void)size; return NULL; }
 bool parts_close_one(void) { return false; }
 bool parts_make_hole(uint32_t size) { (void)size; return false; }
 uint32_t parts_idle(void) { return 0; }

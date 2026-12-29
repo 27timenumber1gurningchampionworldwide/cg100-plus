@@ -244,10 +244,14 @@ check('the heap that parts use', len(ld1) == 1, (ptrs, [const(a[4], 5) for a in 
 if ld1:
     was = arenas[ptrs.index(ld1[0])][0]
     none = struct.unpack('>I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', A.drv('load=' + state(), 'peek=%x:4' % sym('kmalloc_arena_osheap')), re.M).group(1).replace(' ', '')))[0]
-    full, free = 'poke=%x:%08x' % (ld1[0], none), 'poke=%x:%08x' % (ld1[0], was)
+    # (V210PERF: parts.c asks gint's own function too, past the area's: mem_plain, memroom.c. Both say no, then both are as they were)
+    gint = struct.unpack('>I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', A.drv('load=' + state(), 'peek=%x:4' % sym('heap_malloc')), re.M).group(1).replace(' ', '')))[0]
+    check('no memory: the function that is replaced is the one in use', gint not in (0, none, was), (gint, none, was))
+    full = ['poke=%x:%08x' % (ld1[0], none), 'poke=%x:%08x' % (sym('heap_malloc'), none)]
+    free = ['poke=%x:%08x' % (ld1[0], was), 'poke=%x:%08x' % (sym('heap_malloc'), gint)]
     home = ['press=HOME', 'wait=1500']
-    o = A.drv('load=' + state(), *OPEN['sciences'], *DONE, *home, full, 'bpt=%x:9' % sym('can_not'), *OPEN['maths'], *DONE, 'shot=%s/s_full.png' % A.WORK,
-              free, 'press=BACK', 'wait=900', *home, *OPEN['maths'], *DONE, 'shot=%s/s_free.png' % A.WORK, *home, *OPEN['sciences'], *DONE, 'shot=%s/s_again.png' % A.WORK)
+    o = A.drv('load=' + state(), *OPEN['sciences'], *DONE, *home, *full, 'bpt=%x:9' % sym('can_not'), *OPEN['maths'], *DONE, 'shot=%s/s_full.png' % A.WORK,
+              *free, 'press=BACK', 'wait=900', *home, *OPEN['maths'], *DONE, 'shot=%s/s_free.png' % A.WORK, *home, *OPEN['sciences'], *DONE, 'shot=%s/s_again.png' % A.WORK)
     v = peeks(o)
     check('no memory: no crash', 'FAULT' not in o and len(v) == 4 * n, (v, o[-300:]))
     if len(v) == 4 * n:

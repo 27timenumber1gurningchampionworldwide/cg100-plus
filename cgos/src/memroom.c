@@ -12,6 +12,7 @@
    closed (parts.c, busy). */
 #include "memroom.h"
 #include "parts.h"
+#include <stdlib.h>
 #include <string.h>
 
 #ifndef M2_HOST
@@ -29,6 +30,10 @@ static bool quiet_place(void)
     __asm__("stc sr, %0" : "=r"(sr));
     return !(sr & 0x100000F0u);
 }
+
+/* gint's own, for parts.c: nothing is closed for it, and nothing noted when there is none */
+static void *big_data;
+void *mem_plain(size_t size) { return heap_malloc && size ? heap_malloc(size, big_data) : NULL; }
 
 static void *elsewhere(size_t size)
 {
@@ -64,8 +69,15 @@ static void *room_malloc(size_t size, void *data)
 /* V210PERF: malloc looks in "_uram" first, 320 KB, and the start filled it with what never goes again. So the little things an app keeps came to
    lie between the parts, wherever there was a gap, and after most of 2.1 had been opened once no megabyte in one piece was left for Python.
    Now the start leaves SMALLS of it free, and later on only what is small gets them */
-enum { SMALLS = 64 * 1024, SMALL = 12 * 1024 };
+enum { SMALLS = 128 * 1024, SMALL = 12 * 1024 };
 static bool running;
+static void *first_data;
+/* ... and what is larger but never goes, an app's picture unpacked at its first use: asked for by this name */
+void *mem_keep(size_t size)
+{
+    void *p = running && first_data ? heap_malloc(size, first_data) : NULL;
+    return p ? p : malloc(size);
+}
 void mem_running(void) { running = true; }
 static void *first_malloc(size_t size, void *data)
 {
@@ -96,9 +108,10 @@ void mem_start(void)
     heap_malloc = big->malloc;
     heap_realloc = big->realloc;
     heap_free = big->free;
+    big_data = big->data;
     big->malloc = room_malloc;
     kmalloc_arena_t *first = kmalloc_get_arena("_uram");
-    if(first && first->malloc == heap_malloc) first->malloc = first_malloc;
+    if(first && first->malloc == heap_malloc) { first->malloc = first_malloc; first_data = first->data; }
     for(int i = 0; i < 5; i++) {
         kmalloc_arena_t *a = kmalloc_get_arena(names[i]);
         if(a && a->realloc == heap_realloc) a->realloc = room_realloc;
@@ -149,6 +162,8 @@ static uint32_t least_, smallest;
 int mem_blocks(mem_block_t *b, int most) { (void)b; (void)most; return 0; }
 void mem_start(void) { }
 void mem_running(void) { }
+void *mem_plain(size_t size) { return malloc(size); }
+void *mem_keep(size_t size) { return malloc(size); }
 uint32_t mem_refused(void) { return 0; }
 bool mem_area(int i, mem_area_t *out) { (void)i; (void)out; return false; }
 #endif

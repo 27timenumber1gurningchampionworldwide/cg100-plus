@@ -60,7 +60,7 @@ typedef struct { int32_t n; char const *const *text; void const *raw; } part_kep
 
 /* Memory wanted for something else: parts that nothing is running in are closed until size bytes are free (or none is left) */
 void parts_make_room(uint32_t size);
-void parts_make_room_(late_t const *with, uint32_t size);      /* ... beside that part, or for both */
+void *parts_room_(late_t const *with, uint32_t size);          /* ... in one block, beside that part */
 void *parts_alloc(uint32_t size);                       /* the same, and the block (kfree it); NULL: there is no more */
 extern uint32_t parts_turn;                             /* counts openings: who was used last */
 void giac_file_again(void);                             /* it may have come: look the next time */
@@ -85,7 +85,7 @@ static inline void *part_malloc(size_t size)
 #if defined CG_COLD || defined CG_LATE_TEST
 #define PART_OPEN(name) ({ extern late_t const late_##name; part_open_(&late_##name, #name); })
 #define PART_IS_OPEN(name) ({ extern late_t const late_##name; part_is_open_(&late_##name); })
-#define PART_ROOM(name, size) ({ extern late_t const late_##name; parts_make_room_(&late_##name, size); })
+#define PART_ROOM(name, size) ({ extern late_t const late_##name; parts_room_(&late_##name, size); })
 #define PART_HOLD(name) ({ extern late_t const late_##name; part_uses(&late_##name, 1); })      /* (open: it stays, until PART_FORGET) */
 #define PART_FORGET(name) ({ extern late_t const late_##name; part_forget_(&late_##name); })
 #define PART_READY(name, behind) ({ extern late_t const late_##name; part_ready_(&late_##name, #name, behind); })
@@ -96,7 +96,7 @@ static inline void *part_malloc(size_t size)
 #else
 #define PART_OPEN(name) part_open_(NULL, #name)
 #define PART_IS_OPEN(name) (part_open_(NULL, #name) == PART_OK)
-#define PART_ROOM(name, size) ((void)0)
+#define PART_ROOM(name, size) ((void *)NULL)
 #define PART_HOLD(name) ((void)0)
 #define PART_FORGET(name) part_forget_(NULL)
 #define PART_READY(name, behind) part_ready_(NULL, #name, behind)
