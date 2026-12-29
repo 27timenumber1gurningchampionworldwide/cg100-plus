@@ -906,7 +906,9 @@ cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
         if(isfinite(v) && isfinite(pv) && ((pv < 0 && v > 0) || (pv > 0 && v < 0))) {
             double l = px, r = x, lv = pv;
             for(int k = 0; k < 80; k++) {
-                double m = 0.5 * (l + r), mv = F(f, s, m);
+                double m = 0.5 * (l + r);
+                if(m == l || m == r) break;     /* (no number between them: nothing would change any more) */
+                double mv = F(f, s, m);
                 if(!isfinite(mv)) break;
                 if((lv < 0) == (mv < 0)) { l = m; lv = mv; } else r = m;
             }

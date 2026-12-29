@@ -128,6 +128,7 @@ emulator give the same answers now (7 of them did not before).
 - The night has five new kinds of question: `poles`, `modulus`, `waves` (inequalities that repeat), `domains` (domain and range) and `holes` (part of what was typed cancels). Of 120 questions of `holes`, 2.0.2 gets 71 wrong.
 - Expected files changed because the answer got better, each line read: cqtest (3 answers and a last digit), v101worktest (sin 2x = 1 is exact in both roots, it was "Found numerically: x = 225"), wronganstest (15 lines wanted "undefined", it says
   "Diverges" now).
+- Trig Solve, sin 2x = cos x, in the emulator: 1,346 ms, 1,351 before this job. The new check of each root cost 25 ms; the search for a root went on halving after no number was left between its ends, and stops there now (16,000 questions: the same answers).
 - costtest: 598 keys, none slower. An ∫ with a bottom, a root or a ln in it takes about half again as much work as before in the simulator's count, for the search for poles; x², e^x, sin x aren't searched.
 - The calculator build has no errors, the core is 1.22 MB.
 
