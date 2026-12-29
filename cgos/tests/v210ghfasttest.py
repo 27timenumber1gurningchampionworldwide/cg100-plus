@@ -122,7 +122,7 @@ def seen(tests):
     P.subprocess.Popen, P.subprocess.run = popen, lambda *a, **k: subprocess.CompletedProcess(a, 0, '', '')
     os.environ['SIM_SMOOTHTEXT'] = '9'
     put('q/zz.py', '')
-    try: P.suites_in(tests, ['zz' if tests.endswith('/q') else 'v210ghfasttest'], T + '/tmp')
+    try: P.suites_in(tests, ['zz' if tests.endswith('/q') else 'v210ghfasttest'], T + '/own')
     except Stop: pass
     finally: P.subprocess.Popen, P.subprocess.run = keep; del os.environ['SIM_SMOOTHTEXT']
     return {k: v for k, v in got.items() if k.startswith('SIM_')}
