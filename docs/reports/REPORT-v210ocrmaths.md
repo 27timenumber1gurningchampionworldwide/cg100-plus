@@ -25,6 +25,7 @@ karanvir1727's pull request #201, merged with its commit and name, then put righ
 | The percentage points opened the hypothesis test | they open Normal Distribution | every row opened, one by one |
 | The new words had no translations | French, Spanish, Italian, Dutch, Portuguese | langpack.py --check: none missing |
 | The notes knew two boards | numbers, groups and order of H240 and H640; the parts that differ (rounding, data set, standard deviation, formulae) written for each | notes.py check; the texts for AQA and Edexcel are the same as before |
+| The notes' own file, CGNMATHS.CGP, was still listed for AQA and Edexcel only in parts-info.json | OCR and OCR MEI added, and its line of text | v210notesbuildtest, which found it |
 | README and two documents said things that were not true or are out of date | README's line and docs/exam-boards/OCR-MATHS.md written again; the pull request's own report is replaced by this one | |
 
 ![OCR's page](../shots/v210ocrmaths/booklet-ocr.png) ![OCR's percentage points](../shots/v210ocrmaths/points-ocr.png) ![MEI's sample variance](../shots/v210ocrmaths/variance-mei.png)
@@ -58,6 +59,8 @@ parts-info.json has the four boards, so parts.json gets them. The installer's ow
 - Four builds without errors: the calculator's, giac, the codemap test, the big one. The core is 1,212,132 bytes. The warnings are on lines this job did not change.
 - New: v210ocrmathstest, 161 checks.
 - v200subjtest: 413 to 421. Three of its cases said OCR is a board A-level Maths has not; they now say it has.
+- gcseboardtest expected two boards in the list, roundhalftest's stand-in for a board had no field for 3 s.f.: both brought up to date.
+- Higher baselines, because of what the run counted: crithomefixtest 242, v200onbtest 404, v200dimtest 2064, resetalltest 239.
 - v110edexceltest: one recorded picture, the list of boards, taken again because it has two rows more.
 
 No notes came to the inbox. No branches in other repositories.

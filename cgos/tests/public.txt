@@ -21,7 +21,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 240 0 10
+crithomefixtest 242 0 12
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 3
@@ -121,7 +121,7 @@ py129safetest 69 0 4
 py129test 123 27 24 image
 pycmptest 797 0 3
 recurtest 2413 49 157 image
-resetalltest 233 0 0
+resetalltest 239 0 0
 rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1810 0 138
@@ -235,7 +235,7 @@ v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
 v200crashtest 71 0 9
 v200cstest 1933 0 4
-v200dimtest 2009 24 77 image
+v200dimtest 2040 24 105 image
 v200disctest 1550 0 12
 v200edgestest 681 83 220 image
 v200eqfastemutest 0 1 0 image
@@ -255,7 +255,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 17 image
 v200langtexttest 43 118 80 image
 v200notefindtest 48 0 5
-v200onbtest 402 0 25
+v200onbtest 404 0 31
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 298 0 22

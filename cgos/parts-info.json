@@ -251,7 +251,7 @@
   "CGNMATHS.CGP": {
    "version": "1",
    "title": "A-level Maths: notes",
-   "about": "Notes for A-level Maths: AQA (7357) and Edexcel (9MA0)",
+   "about": "Notes for A-level Maths: AQA, Edexcel, OCR and OCR MEI",
    "default": true,
    "required": false,
    "needs": [
@@ -261,7 +261,9 @@
    "level": "A-level",
    "boards": [
     "aqa",
-    "edexcel"
+    "edexcel",
+    "ocr",
+    "mei"
    ]
   },
   "CGNFURTH.CGP": {
