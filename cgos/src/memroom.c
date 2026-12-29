@@ -18,7 +18,8 @@
 #include <gint/kmalloc.h>
 
 static uint32_t refused;
-static void *(*heap_malloc)(size_t, void *), *(*heap_realloc)(void *, size_t, void *);     /* gint's (the same two for every area) */
+static void *(*heap_malloc)(size_t, void *), *(*heap_realloc)(void *, size_t, void *);     /* gint's (the same for every area) */
+static void (*heap_free)(void *, void *);
 /* Tests only: 1 closes every idle part at each request, so that whoever keeps an address in one is found out */
 uint8_t volatile mem_stress;
 
@@ -60,6 +61,21 @@ static void *room_malloc(size_t size, void *data)
     return p;
 }
 
+/* V210PERF: malloc looks in "_uram" first, 320 KB, and the start filled it with what never goes again. So the little things an app keeps came to
+   lie between the parts, wherever there was a gap, and after most of 2.1 had been opened once no megabyte in one piece was left for Python.
+   Now the start leaves SMALLS of it free, and later on only what is small gets them */
+enum { SMALLS = 64 * 1024, SMALL = 12 * 1024 };
+static bool running;
+void mem_running(void) { running = true; }
+static void *first_malloc(size_t size, void *data)
+{
+    void *p = heap_malloc(size, data);
+    if(!p || (running && size <= SMALL)) return p;
+    void *rest = heap_malloc(SMALLS, data);
+    heap_free(rest ? rest : p, data);
+    return rest ? p : NULL;
+}
+
 /* A block that can't grow in its own area: gint's krealloc() then takes a new one anywhere and copies, but never frees the old one,
    which is lost until CG100+ ends (and it reads past the old one's end). So it is done here, for every area */
 static void *room_realloc(void *was, size_t size, void *data)
@@ -79,7 +95,10 @@ void mem_start(void)
     if(!big || heap_malloc) return;
     heap_malloc = big->malloc;
     heap_realloc = big->realloc;
+    heap_free = big->free;
     big->malloc = room_malloc;
+    kmalloc_arena_t *first = kmalloc_get_arena("_uram");
+    if(first && first->malloc == heap_malloc) first->malloc = first_malloc;
     for(int i = 0; i < 5; i++) {
         kmalloc_arena_t *a = kmalloc_get_arena(names[i]);
         if(a && a->realloc == heap_realloc) a->realloc = room_realloc;
@@ -129,6 +148,7 @@ int mem_blocks(mem_block_t *b, int most)
 static uint32_t least_, smallest;
 int mem_blocks(mem_block_t *b, int most) { (void)b; (void)most; return 0; }
 void mem_start(void) { }
+void mem_running(void) { }
 uint32_t mem_refused(void) { return 0; }
 bool mem_area(int i, mem_area_t *out) { (void)i; (void)out; return false; }
 #endif

@@ -178,10 +178,13 @@ int assets_unpack(void) { return unpack_range(0, NPACKED - NLAZY - NONE - NREST)
 /* V110CONIC: ... and the apps' zlib ones, once HOME is on the screen (or before an app that opens without it) */
 int cold_unpack(void);      /* coldstr.c (V110FIN) */
 void rawpack_init(void);    /* rawpack.c */
+void mem_running(void);     /* memroom.c */
 int assets_unpack_rest(void)
 {
     rawpack_init();         /* V110FMMECH: the popups' panels and System's icons (once): HOME's first frame has none */
-    return cold_unpack() & unpack_range(NPACKED - NLAZY - NONE - NREST, NPACKED - NLAZY - NONE);
+    int const ok = cold_unpack() & unpack_range(NPACKED - NLAZY - NONE - NREST, NPACKED - NLAZY - NONE);
+    mem_running();          /* V210PERF: what the start keeps is there (memroom.c) */
+    return ok;
 }
 /* V101GEOM2: one of the ONE ones, when it is first drawn (nothing for the others) */
 int assets_unpack_img(bopti_image_t const *img)

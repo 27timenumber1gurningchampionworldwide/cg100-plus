@@ -7,6 +7,8 @@
 
 void mem_start(void);       /* at the start: from then on a malloc that would fail closes idle parts */
 
+void mem_running(void);     /* ... and the start has all it keeps: what is small lies apart from now on */
+
 /* One area of the heap as it is now, counted block by block. false: there is no area i (0 on), or no more */
 typedef struct {
     char const *name;
