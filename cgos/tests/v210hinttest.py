@@ -7,6 +7,7 @@ On: always; Off: never. In Calculate, Equation, Solver and the subjects' forms a
 import os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
+import scratch
 from onbcfg import settings
 SIM = os.environ.get('SIM', '../sim/build/sim')
 V = '-v' in sys.argv
