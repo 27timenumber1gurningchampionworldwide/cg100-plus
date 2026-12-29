@@ -112,8 +112,16 @@ typedef struct {
    (TOOLS opens on Show Working; EXE on the empty line stays Casio's repeat, INP2 measured) */
 #define WORK_HINT "TOOLS: Working"
 #define WORK_HINT_FG 0x7bef
-#define work_hint(h) (os_extras && !cas_on && (h) == &hist[nhist - 1] && (h)->nwork > 0)
+#define work_hint(h) (os_extras && !cas_on && tool_hints() && (h) == &hist[nhist - 1] && (h)->nwork > 0)
 #define note_h(h) (((h)->note[0] ? NOTE_H : 0) + ((h)->area[0] ? NOTE_H : 0) + (work_hint(h) ? NOTE_H : 0))
+
+bool tool_hints(void) { return set_v[SI_TOOLHINT] != 2; }
+void tool_hint_used(void)
+{
+    if(!os_extras || set_v[SI_TOOLHINT]) return;
+    set_v[SI_TOOLHINT] = 2;
+    calc_save_settings();
+}
 
 static entry_t hist[MAXHIST];
 static int nhist = 0;
@@ -3985,7 +3993,7 @@ static void fit_execute(expr_t *nl, bool typed)
 static bool fit_run(int fit, fits_t const *f, expr_t const *e, entry_t *h)
 {
     bool const typed = e == line;
-    if(fit == FIT_WORK) { show_working(h); return false; }
+    if(fit == FIT_WORK) { tool_hint_used(); show_working(h); return false; }
     if(fit == FIT_PRIME || fit == FIT_DECIMAL || fit == FIT_EXACT || fit == FIT_MIXED || fit == FIT_STANDARD) {
         if(!h) {                            /* a number typed: its answer first */
             int const n = nhist;
@@ -4251,6 +4259,7 @@ os_next_t calc_run(void)
             if(c == 0) { sel = -1; mat_ui_template(&cur, draw_behind); continue; }    /* m x n */
             if(c == 4 && nhist > 0) {                   /* CG100+: the method lines of a symbolic answer */
                 entry_t *h = &hist[menu_entry()];
+                if(h->nwork) tool_hint_used();
                 if(cas_on) cas_show_working(h);
                 else if(h->nwork) show_working(h);
                 else {                                  /* V200UX: (nothing happened) */

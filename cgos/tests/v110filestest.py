@@ -35,8 +35,8 @@ def check(name, ok, what=''):
 
 def run(keys, app='os', env=None, vanilla=False):
     e = dict(os.environ, SIM_APP=app, SIM_TEXTLOG='1')
-    for k in ('SIM_VANILLA', 'SIM_LOWER', 'SIM_THEME', 'SIM_FULL', 'SIM_STORE', 'SIM_GRAPHCOL', 'SIM_LARGE', 'SIM_SLOW'):
-        e.pop(k, None)      # run.sh sets SIM_VANILLA=1 and SIM_LOWER=0: this suite checks CG100+ as it starts
+    for k in ('SIM_VANILLA', 'SIM_LOWER', 'SIM_THEME', 'SIM_FULL', 'SIM_STORE', 'SIM_GRAPHCOL', 'SIM_LARGE', 'SIM_SLOW', 'SIM_SMOOTHTEXT'):
+        e.pop(k, None)      # run.sh sets SIM_VANILLA=1, SIM_LOWER=0 and SIM_SMOOTHTEXT=0: this suite checks CG100+ as it starts
     if vanilla: e['SIM_VANILLA'] = '1'
     if env: e.update({k: str(v) for k, v in env.items()})
     p = subprocess.run([SIM] + keys.split(), env=e, capture_output=True)
@@ -204,13 +204,16 @@ _, b = run('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN OK OK', env={'SIM_LARGE': 
 check('Large Text: a choice popup too (Power-off Style: Your Own File 3 px higher)',
       at(a, 'Your Own File') and at(b, 'Your Own File') and at(b, 'Your Own File')[0][1] == at(a, 'Your Own File')[0][1] - 3, (at(a, 'Your Own File'), at(b, 'Your Own File')))
 
-PAGE = 'TAN DOWN DOWN DOWN DOWN OK DOWN'          # V110FIXES: System > Display Settings, Theme lit; then Large Text, Smooth Text (V200FONT), Colour-blind Safe
-_, log = run(PAGE + ' DOWN DOWN DOWN DOWN DOWN DOWN')
+PAGE = 'TAN DOWN DOWN DOWN DOWN OK DOWN'          # V110FIXES: System > Display Settings, Theme lit; then Large Text, Smooth Text (V200FONT), Bold Maths (V210TEX), Colour-blind Safe
+_, log = run(PAGE + ' DOWN' * 7)
 t = texts(log)
 check('Display Settings: Large Text and Colour-blind Safe together, after Power-off and Start-up',
-      t[t.index('Start-up') + 2:][:3] == ['Large Text', 'Smooth Text', 'Colour-blind Safe'], t)
+      t[t.index('Start-up') + 2:][:4] == ['Large Text', 'Smooth Text', 'Bold Maths', 'Colour-blind Safe'], t)
+# (V210GHRED: Bold Maths is only there with Smooth Text on. Both ways, whatever the suites are run with)
+t = texts(run(PAGE + ' DOWN' * 6, env={'SIM_SMOOTHTEXT': 0})[1])
+check('... with Smooth Text off there is no Bold Maths between them', t[t.index('Start-up') + 2:][:3] == ['Large Text', 'Smooth Text', 'Colour-blind Safe'], t)
 d = store()
-run(PAGE + ' DOWN DOWN DOWN DOWN DOWN DOWN OK', env={'SIM_STORE': d})
+run(PAGE + ' DOWN' * 7 + ' OK', env={'SIM_STORE': d})
 g = graph({'SIM_STORE': d})
 check('Colour-blind Safe: OK turns it on, kept in CG100P.CFG (the next start draws Light\'s set)',
       sum(c == to565(cb[0][0]) for c in g) > 100 and not any(c in casio for c in g))

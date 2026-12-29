@@ -180,6 +180,9 @@ enum {
     /* V220TOPBAR: System > Display Settings > Top Bar (topbar.h TB_*: 0 Solid, the default, Casio's; 1 Light Tint; 2 Dark Tint) and Hide on
        Scroll (0 Off, the default; 1 On). + on only. Appended: older files load as Solid and Off */
     SI_TOPBAR, SI_BARHIDE,
+    /* V210HINT: System > CG100+ > TOOLS Hints: the grey "TOOLS: Working" under an answer (0 Until Used, the default: gone for good, Off, once Working
+       was opened from TOOLS; 1 On; 2 Off). + on only. Appended: older files load as Until Used */
+    SI_TOOLHINT,
     SI_COUNT
 };
 

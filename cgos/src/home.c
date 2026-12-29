@@ -21,7 +21,6 @@
    hands it to the loader (exit code 0x40 + its place in the loader's list), which starts
    it and comes back to CG100+ when it ends. */
 #include "cas.h"
-#include "topbar.h"
 #include "os.h"
 #include "catalog.h"
 #include "theme.h"
@@ -400,8 +399,8 @@ static void draw_screen(void)
     if(os_full_screen)
         dsubimage(FR_X + at_mid_x(130), FR_Y, &img_statusbar_home, 130, 0, 124, 23, DIMAGE_NONE);
 
-    int const up = bar_open(24, (uint32_t)scroll, BAR_PAGE);     /* V220TOPBAR: the names of the row above */
-    for(int i = (scroll - up) * COLS; i < CELLS && i < (scroll + ROWS) * COLS; i++) {
+    /* (V220TOPBAR: nothing under the bar here: the page goes a whole row at a time, so what lay under it only jumped. Sayer, 29 Dec) */
+    for(int i = scroll * COLS; i < CELLS && i < (scroll + ROWS) * COLS; i++) {
         /* Full Screen: the cells keep their size; the room between the
            columns and the rows grows, so the outer ones keep their indent */
         int col = i % COLS, row = i / COLS - scroll;
@@ -409,7 +408,6 @@ static void draw_screen(void)
         int y = FR_Y + 24 + CELL_H * row + FR_DB * row / (ROWS - 1);
         draw_item(i, x, y);
     }
-    bar_close();
 
     /* Track 190 rows from y = 24; the thumb covers the visible share. */
     /* V101FIX: the lists' 3 px thumb, flush on the right edge (os.h list_end; it was

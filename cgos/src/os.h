@@ -139,6 +139,8 @@ static inline void page_on(int k, int at, int n)
 /* ... and only the panel's rows y0 to y1 (of the 224) sent, when nothing has changed since the last frame but in them, and in
    them only in the columns x0 to x1 (inside a popup's panel: a theme maps no more than those) */
 void os_update_rows(int y0, int y1, int x0, int x1);
+bool tool_hints(void);           /* V210HINT (calc.c): the grey rows "TOOLS: Working" are shown (System > CG100+ > TOOLS Hints) */
+void tool_hint_used(void);       /* Working was opened from TOOLS: who knows the way needs no hint again */
 void os_fill(int x0, int y0, int x1, int y1, uint16_t c);      /* (popup.c) */
 
 /* INP1 (keywait.c): SHIFT then AC = OFF from any screen. os_key_filter() takes
@@ -376,7 +378,7 @@ extern bool os_extras;
 /* V210KEYS: the exit code for it: the loader goes to Casio's HOME however CG100+ was opened (cu-loader src/loader.h; an older one: to its add-in
    menu if it was opened there, as before) */
 #define HOME_OUT       (-0x48)
-#define HOME_ADDIN     1000    /* + n: start add-in n of MPM's list */
+#define HOME_ADDIN     1000    /* + n: start add-in n of the add-in menu's list */
 
 /* HOME screen. Returns the index of the app to open. */
 int home_run(void);
@@ -520,6 +522,9 @@ void popup_frame(int y, int h);
 /* CRITDATAFIX: Input Descriptions' panel: five of the n lines (line(i); a tab first: indented) from top on, over an OK row;
    UP, DOWN and the page keys move. behind draws the screen under it. The key that closed it */
 int popup_lines(char const *(*line)(int i), int n, int top, void (*behind)(void));
+/* VRAM coordinates, inclusive. */
+void popup_key_outline(int x0, int y0, int x1, int y1);
+void popup_selection(int x0, int y0, int x1, int y1);
 void popup_row(int y, bool sel, bool dotted, bool checked);
 void popup_badge(int x, int y, int k, bool sel);
 int popup_num_dx(void);         /* V110KEYS (measured): 0; -24 with Show Option Numbers off: the text after a badge moves left */
