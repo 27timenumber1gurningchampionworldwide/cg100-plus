@@ -107,6 +107,14 @@ void anim_shake(void) { shake = true; }
 void anim_settle(int y0, int y1) { settle = in_frame(0, FR_Y + y0, W - 1, FR_Y + y1); }
 void anim_tick(void) { tick = true; }
 void anim_back(void) { going_back = true; }
+
+static box_t keyboard;
+static bool keyboard_back;
+void anim_keyboard(int top, int bottom, bool opening)
+{
+    keyboard = (box_t){ OS_X + 30, top, OS_X + 352, bottom };
+    keyboard_back = !opening;
+}
 void anim_turn(void) { turned = true; }
 void anim_none(void) { none = true; }
 void anim_forget(void) { was_ok = false; owed = NULL; }
@@ -1125,10 +1133,11 @@ static int push(uint16_t const *f, go_t const *g, int ms, int all)
     box_t const *r = &g->r;
     int w = r->x1 - r->x0 + 1;
     if(g->popup) {
-        int far = PY1 + 1 - r->y0, d = g->back ? far * ms / all * ms / all : ease(far, ms, all);
+        int bottom = g->popup && keyboard.x1 ? r->y1 : PY1;
+        int far = bottom + 1 - r->y0, d = g->back ? far * ms / all * ms / all : ease(far, ms, all);
         uint16_t const *p = g->back ? was : f, *u = g->back ? f : was;
-        anim_begin(r->x0, r->y0, r->x1, PY1);
-        for(int y = r->y0; y <= PY1; y++) {
+        anim_begin(r->x0, r->y0, r->x1, bottom);
+        for(int y = r->y0; y <= bottom; y++) {
             int s = y - d;
             anim_put((s >= r->y0 && s <= r->y1 ? anim_row(p, s) : anim_row(u, y)) + r->x0, w);
         }
@@ -1424,6 +1433,17 @@ static bool frame(uint16_t const *f, int r, box_t from, box_t was_lit)
     }
     box_t d = { 0, 0, 0, 0 };
     tabgl.on = false;
+    /* Search stays put. Slide only the three key rows over the results. */
+    if(keyboard.x1) {
+        if(opens && kept) {
+            g.r = keyboard;
+            g.popup = true;
+            g.back = keyboard_back;
+            send_outside(f, &g.r);
+            go(f, &g, ANIM_PUSH);
+        }
+        return false;
+    }
     if(r && !opens) return r == AN_TAB && kept && glides && tabs ? tab_glide(f) : false;
     if(!r) {
         /* V200ANIMALL: what a key did that is no typing. (HOME's shortcut: the app comes at once, not its tile first) */
@@ -1566,6 +1586,7 @@ int anim_frame(uint16_t const *f, int y0, int y1)
     if((r || rows_new > 60) && os_key_last != K_HOME) fresh = false;       /* (a key's first new screen: what comes by itself after it is not its) */
     line_was = line_here;
     view = line_here = at_home = false;
+    keyboard.x1 = 0;
     none = cleared = shake = tick = going_back = turned = false;
     settle.x1 = lit_box.x1 = tog.x1 = 0;        /* (a popup draws its list again without dimming what is behind it again) */
     if(!cut && !all_sent && held && anim_on() && !y0 && y1 == H - 1) {

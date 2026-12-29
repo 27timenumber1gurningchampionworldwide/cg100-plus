@@ -22,7 +22,7 @@ Integrals, derivatives, equations and series give exact answers. Press TOOLS and
 
 On HOME, press CATALOG and type what the question asks for, like stationary points. Fill in what you are given. The answer comes with its method.
 
-The letters printed on the keys type straight away. If you would rather have them in QWERTY order, press **TOOLS** in Search: the arrows and **OK** type on the screen, **EXE** goes to the list, and **TOOLS** again puts the keyboard away.
+The letters printed on the keys type straight away. If you would rather have them in QWERTY order, press **TOOLS** in Search: the arrows and **OK** type on the screen, **Page Up** and **Page Down** move one match at a time, **EXE** opens the highlighted match, and **TOOLS** again puts the keyboard away.
 
 <p><img src="docs/img/solve.gif" width="792" alt="Typing stationary points on HOME, filling in a cubic, and reading its turning points and the method"></p>
 

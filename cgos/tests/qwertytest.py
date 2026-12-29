@@ -26,15 +26,15 @@ sin = "DOWN RIGHT OK UP LEFT LEFT LEFT LEFT OK DOWN DOWN LEFT OK"
 count = 0
 for start in ("HOME CATALOG ", "HOME OK SHIFT CATALOG "):
     for direct, keyboard in (
-        ("MUL COS 8", sin + " EXE"),
+        ("MUL COS 8 DOWN EXE", sin + " PGDOWN EXE"),
         ("MUL COS 8", sin + " BACK"),
         ("MUL COS 8", sin + " TOOLS"),
-        ("MUL COS 8 EXE", sin + " EXE EXE"),
-        ("3", "OK DEL RIGHT OK EXE"),  # Q, DEL, W
+        ("MUL COS 8 EXE", sin + " EXE"),
+        ("3", "OK DEL RIGHT OK BACK"),  # Q, DEL, W
         ("XTT", "DOWN OK RIGHT OK DEL BACK"),
-        ("XTT DOT XTT", "DOWN OK DOT DOT XTT EXE"),
-        ("4", "LEFT OK EXE"),
-        ("MUL COS 8 DOWN", sin + " EXE DOWN"),
+        ("XTT DOT XTT", "DOWN OK DOT DOT XTT BACK"),
+        ("4", "LEFT OK BACK"),
+        ("MUL COS 8 DOWN", sin + " PGDOWN BACK"),
     ):
         expected = run(start + direct)
         actual = run(start + "TOOLS " + keyboard)
@@ -52,6 +52,10 @@ for start in ("HOME CATALOG ", "HOME OK SHIFT CATALOG "):
     assert first != preview("TOOLS " + sin)
     assert first == preview("MUL TOOLS")
     count += 3
+    assert first != preview("TOOLS DOWN RIGHT OK PGDOWN")
+    assert first == preview("TOOLS DOWN RIGHT OK PGDOWN PGUP")
+    assert run(start + "MUL " + "DOWN " * 7 + "EXE") == run(start + "TOOLS DOWN RIGHT OK " + "PGDOWN " * 7 + "EXE")
+    count += 3
     # Walk the keyboard vertically at every column, including the clipped edges.
     for col, letter in enumerate("qwertyuiop"):
         middle = "asdfghjkl"[min(col, 8)]
@@ -63,8 +67,8 @@ for start in ("HOME CATALOG ", "HOME OK SHIFT CATALOG "):
         count += 1
 
     # Returning to the keyboard and back must preserve a scrolled selection.
-    scrolled = start + "TOOLS DOWN RIGHT OK EXE " + "DOWN " * 7
-    assert run(scrolled) == run(scrolled + "TOOLS EXE")
+    scrolled = start + "TOOLS DOWN RIGHT OK BACK " + "DOWN " * 7
+    assert run(scrolled) == run(scrolled + "TOOLS BACK")
     count += 1
 # With one match, EXE opens it without another confirmation. With no match
 # the keyboard stays open, so a typo can be corrected immediately.
@@ -88,7 +92,7 @@ for theme in ("Light", "Dark", "Ocean", "Mint", "Lavender"):
     for motion in ("0", "1"):
         opts = dict(SIM_THEME=theme, SIM_MENUANIM=motion, SIM_SELANIM=motion,
                     SIM_CARET="2" if motion == "1" else "0", SIM_ANIMLOG="1")
-        for path in (moves, moves + " OK", moves + " EXE DOWN TOOLS UP LEFT"):
+        for path in (moves, moves + " OK", moves + " PGDOWN PGUP BACK DOWN TOOLS UP LEFT"):
             fast = render(path, **opts)
             slow = render(path, SIM_SLOW="1", **opts)
             assert fast.stdout == slow.stdout, (theme, motion, path)
@@ -134,5 +138,15 @@ assert run("HOME CATALOG TOOLS SHIFT RIGHT OK") == run("HOME CATALOG TOOLS RIGHT
 count += 1
 # SHIFT is for one key: an arrow uses it up.
 assert run("HOME CATALOG TOOLS SHIFT RIGHT BACK") == run("HOME CATALOG TOOLS RIGHT BACK")
+count += 1
+# Only the keyboard moves. Its downward offset shrinks on entry and grows on exit.
+for close in ("TOOLS", "BACK"):
+    log = render(close, SIM_MENUANIM="1", SIM_ANIMLOG="1").stderr
+    for frame, direction in zip(log.split(b"FRAME ")[-3:-1], (-1, 1)):
+        steps = [line.split() for line in frame.splitlines() if line.startswith(b"ANIM ")]
+        assert len(steps) >= 2 and all(step[1:3] == [b"push", b"0"] for step in steps), steps
+        assert direction * (int(steps[-1][3]) - int(steps[0][3])) > 0, steps
+    count += 1
+assert b"ANIM push" not in render("BACK", SIM_MENUANIM="0", SIM_ANIMLOG="1").stderr
 count += 1
 print(f"passed {count} of {count}")
