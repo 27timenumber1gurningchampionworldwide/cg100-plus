@@ -104,7 +104,6 @@ onbtest 203 21 7 image emulator
 opt1test 179 229 27 image
 packcoreemutest 0 0 0 image
 packcoretest 45 0 7
-opt1test 178 229 27 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -215,7 +214,6 @@ v1giactest 6 27 0 image giac emulator
 v1graphtest 27 34 3 image
 v1hookstest 35 12 1 image loader
 v1hwtest 3 34 0 image emulator loader
-v1imptest 102 0 2
 v1imptest 110 0 2
 v1insttest 0 1 0 image installer
 v1mergetest 11 3 1 image history
@@ -237,7 +235,6 @@ v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
 v200crashtest 71 0 9
 v200cstest 1933 0 4
-v200dimtest 1527 24 70 image
 v200dimtest 2009 24 77 image
 v200disctest 1550 0 12
 v200edgestest 681 83 220 image
@@ -258,7 +255,6 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 17 image
 v200langtexttest 43 118 80 image
 v200notefindtest 48 0 5
-v200onbtest 400 0 26
 v200onbtest 402 0 25
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
@@ -296,6 +292,7 @@ v210doctest 87 0 6
 v210findgcsetest 1283 0 97
 v210findtest 835 0 17
 v210formstest 7508 0 193
+v210gcsenotestest 57 0 13
 v210ghfasttest 44 0 1
 v210glideemutest 0 0 0 image
 v210glidetest 131 2 77 image
@@ -304,9 +301,9 @@ v210keystest 337 5 40 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
 v210newcoretest 10 54 1 image
-v210notesbuildtest 31 0 6
+v210notesbuildtest 43 0 5
 v210notesemutest 0 0 0 image
-v210notestest 267 1 64
+v210notestest 270 1 86
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52

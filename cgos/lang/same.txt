@@ -1371,6 +1371,7 @@ u=[2..9];v=[20..60:5];t=[4..12];?'Average acceleration'
 v - %sd + %sd = 2
 vnwmsMcugAOh
 vplane(P, Q, R)
+words wider than their box
 x = %s + %sk: %s + %sk \xe6\xb2 %s (mod %s)
 x = %sd
 x = A cos ωt = ⑥0cos(⑥1t)
