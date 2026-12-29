@@ -1040,11 +1040,25 @@ cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
     int w0 = cas_work_n();
     for(int i = 0; i < nr; i++) {
         hit_k = -1;
+        cas_mark_t const mi = cas_mark();
+        int const nl = nlogged;
         cx x = exact_root(fx, s, roots[i], ks, nk, radians, tiny);
         if(!x && fx != f) { hit_k = -1; x = exact_root(f, s, roots[i], ks, nk, radians, tiny); }
         if(x && !radians && c_type(x) != C_NUM) x = 0;     /* degrees: exact only when rational */
         cx r = x ? x : c_flt(roots[i]);
-        if(undefined_at(f0, s, r, k0)) { cas_work_trim(w0); rej[nrej++] = r; continue; }   /* UX3: sin 360 = 0 exactly: cosec undefined */
+        bool const un = undefined_at(f0, s, r, k0);
+        if(un) cas_work_trim(w0);
+        {   /* V210WRONG: only the root stays of what finding it took: twelve of them filled the store (tan(3x)^2 = 2) */
+            cx kv[4] = { r };
+            int n = 1;
+            if(nlogged > nl) { kv[1] = logged[nl][0]; kv[2] = logged[nl][1]; kv[3] = logged_base[nl]; n = 4; }
+            if(nlogged <= nl + 1) {
+                cas_keep(mi, kv, n);
+                r = kv[0];
+                if(n == 4) { logged[nl][0] = kv[1]; logged[nl][1] = kv[2]; logged_base[nl] = kv[3]; }
+            }
+        }
+        if(un) { rej[nrej++] = r; continue; }       /* UX3: sin 360 = 0 exactly: cosec undefined */
         from[no] = hit_k;
         out[no++] = r;
     }
@@ -1095,12 +1109,15 @@ cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
                     if(m && !c_has_float(m) && c_type(m) != C_NUM) {
                         /* V101WORK: from the principal value exactly, when that is shorter (\xe6\x4f/4, not acos(1/(2+\x86 2)+..)) */
                         int e1 = cas_error;
+                        cas_mark_t const mx = cas_mark();
                         cx Hc = radians ? c_sym(S_PI) : half, perc = c_mul(c_int(fk == F_TAN ? 1 : 2), Hc);
                         cx cc = c == 0 ? bu : fk == F_SIN ? c_sub(Hc, bu) : c_neg(bu);
                         cx xe = cas_simplify(c_div(c_sub(c_add(cc, c_mul(c_int((int64_t)n), perc)), b), a));
                         if(xe && !cas_error && (radians || c_type(xe) == C_NUM) && fabs(cas_eval(xe, NULL) - x) < 1e-9 * (1 + fabs(x))
                            && tlen_v101(xe) < tlen_v101(m)) out[mo] = m = xe;
                         cas_error = e1;
+                        cas_keep(mx, &m, 1);                /* (as above) */
+                        out[mo] = m;
                     }
                     if(m) {
                         bool dup = false;

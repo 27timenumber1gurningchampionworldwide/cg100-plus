@@ -694,6 +694,9 @@ def said_exact(ours, r):
     """whether the fraction r is in the answer"""
     env = dict(E=sp.E, pi=sp.pi, log=sp.log, Abs=sp.Abs, x=r, R=sp.Rational, __builtins__={})
     return any(bool(eval(re.sub(r'(?<![\w.])(\d+)(?![\w.])', r'R(\1)', o), dict(env))) for o in ours)
+def no_bottom(t, r):
+    """whether a fraction in it, as typed, has the bottom 0 at r (SymPy has cancelled (4-x)/(4-x) before it is asked)"""
+    return isinstance(t, tuple) and (t[0] == '/' and sy(t[2]).subs(x, r) == 0 or any(no_bottom(k, r) for k in t[1:]))
 @kind('inequality', 'Inequalities')
 class Ineq:
     @staticmethod
@@ -732,8 +735,8 @@ class Ineq:
         for e in edge:
             r = sp.nsimplify(sp.Float(str(e), 25), rational=True, tolerance=1e-15)
             if r.q > 400: continue                                       # (an end that is no fraction: < or <= can't be told in decimals)
-            q = sy(t).subs(x, r)                                           # (exactly: 1/(1/9) is not a hair under 9)
-            if not q.is_finite or not q.is_rational: q = None
+            q = None if no_bottom(t, r) else sy(t).subs(x, r)              # (exactly: 1/(1/9) is not a hair under 9)
+            if q is not None and (not q.is_finite or not q.is_rational): q = None
             if said_exact(ours, r) != (q is not None and bool(holds(q))): raise Wrong('an end wrongly in or out', right, 'x = %s put in: %s' % (r, 'no value' if q is None else 'the inequality is %s' % bool(holds(q))))
 
 @kind('waves', 'Inequalities that repeat: 3+2sin(pi x/6)>=5')
