@@ -211,8 +211,8 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 536 536
-partsgiactest 392 392
+partstest 545 545
+partsgiactest 401 401
 noparttest 188 188
 v200cstest 1933 1933
 latecalltest 39 39
@@ -300,7 +300,7 @@ v210unitsemutest 23 23
 v210numpytest 797 797
 v210numpyemutest 24 24
 v210notestest 271 271
-v210notesbuildtest 31 31
+v210notesbuildtest 43 43
 v210notesemutest 12 12
 v210practicaltest 188 188
 v210gcsenotestest 57 57

@@ -84,6 +84,7 @@ This is one reader's check, not an examiner's.
 
 - New suite `v210gcsenotestest`, 57 checks: each rule finds a bad line and leaves a good one alone; all 321 notes keep the rules; the pyramid's bars against the numbers beside them, the DNA pairs;
   17 searches on HOME find their topic among the first three, OK opens it, and it is not found by somebody who hasn't ticked the subject. On the notes as they came in 17 of its checks failed.
+- Two suites said that every subject's notes have to be ticked (`v200subjtest`, `v210notesbuildtest`). They now ask for exactly these three to be unticked, and for all others to be ticked as before.
 - `tools/notes.py check`: nothing WRONG in the three folders. A few WARNINGs are left on purpose ("more than one = in a line").
 - After merging main, on the last commit: all four builds, and `cgos/tests/run.sh --touched`. Its result is in the job's last message, as nothing is committed after it.
 - For the real calculator: one line in the maintainer's list (the drawings at the three text sizes).
