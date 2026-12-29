@@ -308,6 +308,7 @@ v210notestest 270 1 86
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210ocrmathstest 161 0 26
+v210perftest 2 0 0
 v210practest 1923 0 52
 v210practicaltest 188 0 19
 v210showemu 0 1 0 image

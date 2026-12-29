@@ -211,7 +211,7 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 545 545
+partstest 546 546
 partsgiactest 401 401
 noparttest 188 188
 v200cstest 1933 1933
@@ -323,3 +323,4 @@ v210codespacetest 42 42
 resetalltest 239 239
 v210ocrmathstest 161 161
 v210memtest 273 273
+v210perftest 147 147

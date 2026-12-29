@@ -256,6 +256,11 @@ The calculator is slow and the simulator is not, so speed is measured as cost, n
   `--update` writes it), and that the quick ways of drawing icons, writing numbers and working out a graph's points give
   exactly what the plain ways give. `v103perfemu.py prof "Trace" 1` says where a key's time goes, `cmp` compares every
   picture with another build's.
+- v210perftest.py (V210PERF): the same for what 2.1 brings (notes, CAS, documents, units, Practise, Show Me, numpy), with every part and all subjects'
+  notes in the storage, and more than time: the least memory on each screen, ten openings that leave it as it was, a megabyte for a script after
+  everything was open, how often the processor wakes when nobody presses a key, how often Casio's OS is asked. `v210perfemu.py` prints the tables
+  (`prof`, `heap`, `opens`, `leak`).
+- `SIM_PANELSUM=<file>`: the simulator writes a number for each frame the panel gets, the top bar mixed in: two builds that drew the same say the same.
 - The counter: `SIM_COST=1 sim/build/sim KEYS > out.ppm` prints on stderr, per key,
   `COST key instructions pixels-through-gint changed-pixels glyphs measured evals images frames copied-pixels`.
   Instructions are this PC's (perf counter): not the calculator's, but a key that takes 20 times fewer here takes far fewer
