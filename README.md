@@ -116,6 +116,10 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 - To leave: HOME, TOOLS, OK, then HOME.
 - To come back: TOOLS on Casio's HOME, then EXE on CG100+.
 
+## Exams
+
+CG100+ is not for exams. Before one, put Casio's own OS back: open Casio Unlocked, then Games and more, then Restore stock OS.
+
 ## The files on the calculator
 
 `CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
