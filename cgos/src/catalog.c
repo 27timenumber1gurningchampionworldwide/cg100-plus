@@ -998,7 +998,10 @@ static bool stop_word(char const *w)
     static char const *const stop[] = { "a", "an", "the", "of", "to", "and", "for", "in", "on", "by", "with", "find",
         "is", "that", "which", "value", "values", "exact", "exactly", "show", "fully", "justify", "smallest", "positive",
         "only", "first", "three", "given", "your", "answer", "hence" };
-    for(unsigned i = 0; i < sizeof stop / sizeof *stop; i++) if(*w == *stop[i] && !strcmp(w, stop[i])) return true;
+    /* (V210PERF: most words begin with a letter none of these has: c d k l m n q r u x z) */
+    static uint32_t first;
+    if(!first) for(unsigned i = 0; i < sizeof stop / sizeof *stop; i++) first |= 1u << (*stop[i] & 31);
+    if(first >> (*w & 31) & 1) for(unsigned i = 0; i < sizeof stop / sizeof *stop; i++) if(*w == *stop[i] && !strcmp(w, stop[i])) return true;
     if(lang_cur) {                  /* V200LANG: the little words of the language's own names */
         static char const *const little[] = { "le", "la", "les", "de", "du", "des", "un", "une", "et", "ou", "el", "los", "las", "del",
             "al", "os", "as", "do", "da", "dos", "das", "em", "il", "lo", "gli", "di", "della", "het", "een", "van", "en" };
