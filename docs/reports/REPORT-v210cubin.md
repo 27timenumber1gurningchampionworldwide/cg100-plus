@@ -60,6 +60,7 @@ The app can't see which OS image is on a calculator in USB Flash. With `cu.bin` 
 
 - Not run: `drive-test.py`, the test with a virtual USB drive. It needs administrator rights.
 - The error pages failed once: on the busy PC three windows of nine weren't drawn. The run in the table is a whole new one.
+- One of CG100+'s suites (`v200catbacktest`) counted one key as two: its clock has whole milliseconds, and one began in between. The screen has the key once. The test is mended, not CG100+.
 - The README in these trial downloads still says 2.0.4. The text says 2.1.0 now, for the next build.
 
 **Mended on the way:** ticks that come by themselves didn't count the room for the add-in menu, so a nearly full calculator could have been asked for more than it has.
