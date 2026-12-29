@@ -9,12 +9,12 @@ The inbox note of 28 December (the see-through top bar) was acted on: main with 
 
 | milliseconds, all keys added up | 2.0.2 | main | after |
 |---|---|---|---|
-| Light, 361 keys of 2.0.2's screens | 10,913 | 11,065 | **10,005** |
-| Femboy Dark | 19,352 | 20,102 | **18,331** |
-| OLED | 18,741 | 19,434 | **17,664** |
-| Light, 155 keys of 2.1's screens | – | 8,909 | **7,728** |
-| Femboy Dark | – | 17,096 | **11,583** |
-| OLED | – | 16,892 | **11,380** |
+| Light, 361 keys of 2.0.2's screens | 10,913 | 11,065 | **9,790** |
+| Femboy Dark | 19,352 | 20,102 | **18,159** |
+| OLED | 18,741 | 19,434 | **17,493** |
+| Light, 155 keys of 2.1's screens | – | 8,909 | **7,724** |
+| Femboy Dark | – | 17,096 | **11,570** |
+| OLED | – | 16,892 | **11,375** |
 
 Every key by itself: [REPORT-v210perf-keys.md](REPORT-v210perf-keys.md). From the key to the last change of the screen, a blinking cursor not counted.
 
@@ -37,6 +37,8 @@ Every key by itself: [REPORT-v210perf-keys.md](REPORT-v210perf-keys.md). From th
 | Memory > Storage | 128 ms (2.0.2: 88) | 51 | the folder is read once, not four times |
 | Dark themes, opening Casio's apps | 60 ms more each | as in 2.0.2 | one was closed at every opening for memory nobody needed |
 | Dark themes, a request when memory is short | 20 ms | 0 | every pixel was looked at to count what could be given back |
+| Graph Solve, a root / an intersection | 305 / 287 ms | 162 / 74 | a formula's text is made once, not for every one of 400 to 1,000 values. Turning points and ∫dx have it too |
+| ... a root of sin(cos(sin(...))) | 1.4 s | 0.48 | the same |
 | HOME's search with all notes | slower than 2.0.2 | the list comes as quickly | words are compared by the letters they share |
 | Every key | – | 1 to 2 % less | copies and compares go by words of memory (`mem.S`); a dark theme's frame is 1 ms shorter |
 
@@ -79,22 +81,22 @@ From the start of CG100+ to HOME: 735, 704, 703 ms. Turning off takes 792 ms (ma
 | My files, next picture | 740 | 741 | 682 |
 | Notes, first page with a moving drawing | – | 420 | 320 |
 | Further Maths, first form | – | 416 | 317 |
-| Graph, Trace on | 293 | 311 | 254 |
-| Graph Solve, start | 291 | 305 | 220 |
+| Graph, Trace on | 293 | 311 | 255 |
 | numpy, a script | – | 487 | 218 |
-| Question list, open | 315 | 277 | 213 |
+| Question list, open | 315 | 277 | 212 |
 | Notes, first page of twelve formulas | – | 276 | 212 |
 | Periodic Table, PLUS | 209 | 209 | 207 |
 | My files, picture larger | 232 | 233 | 206 |
 | My files, a text | 202 | 207 | 202 |
 | CAS, a sum | – | 370 | 194 |
 | Physics, BACK to the search | – | 96* | 191 |
-| Graph Solve, second | 286 | 287 | 191 |
 | Question solver, next tab | 231 | 250 | 190 |
 | My files, text larger | 187 | 194 | 189 |
-| Trig Solve, TOOLS | 229 | 229 | 182 |
+| Trig Solve, TOOLS | 229 | 229 | 181 |
 | Slope Field, open | – | 241 | 181 |
 | Practise, open | – | 243 | 178 |
+| Documents, open one | – | 201 | 175 |
+| Slope Field, EXE | – | 225 | 175 |
 
 \* main shows an empty search after 96 ms and the list half a second later. Now all of it is there after 191.
 
@@ -115,8 +117,8 @@ In Midnight with a tint: a graph 84 to 77, a text 61 to 57, Formulae 64 to 62. I
 
 ### Checked
 
-- Pixels: 33,000 random walks through the apps in all themes, with every top bar, on main and this branch: over 980,000 frames, none different (6,000 of the walks on the final build). About a tenth of the walks start in the two apps that draw nothing in the simulator.
-  1,500 searches: the same rows.
+- Pixels: 41,000 random walks through the apps in all themes, with every top bar, on main and this branch: over 1.2 million frames, none different (3,000 of the walks on the final code). About a tenth of the walks start in the two apps that draw nothing in the simulator.
+  1,500 searches: the same rows. 14,000 walks through Graph Solve on random formulas: the same screen at the end of each.
 - 540 pictures of the emulated calculator's panel: the same as main's.
 - costtest: 579 keys take 3 % less work than in 2.0.2. Its baseline is lowered where it went down.
 
@@ -145,18 +147,22 @@ The battery is read every 15 s, every 60 s when dimmed. No pixel is sent in that
 
 ## 4. Size
 
-The core is 1,217,588 bytes, 5.5 KB more than main: the unpacker's table and the memory's order. It stays far under 2 MiB. The parts are the same to within 150 bytes, the notes' part is 0.5 KB larger.
+The core is 1,217,644 bytes, 5.5 KB more than main: the unpacker's table and the memory's order. It stays far under 2 MiB. The parts are the same to within 150 bytes, the notes' part is 0.5 KB larger.
 
 ## Tests
 
 - **v210perftest** (new, 147 checks, 90 s): times, memory, leaks, wakes and calls into the OS for 2.1's screens. **v210memtest** (new): `mem.S` against the C library's.
 - Emulator suites sometimes tested the welcome tour instead of their screen: a file put in too early was not written. They wait a second now.
 - v103perftest took a graph drawn once instead of rough first and fine later for slower. It counts the finished picture now.
-- The crash tour: 32,770 runs on the memory-checked simulator (every app, random keys, damaged save files, maths commands), 0 findings.
+- The crash tour on the memory-checked simulator (every app, random keys, damaged save files, maths commands): 32,770 runs without a finding, then 13,631 with other keys and one: **Spreadsheet, CellMin( of two numbers instead of a range**, one of them huge, counted past what an
+  integer holds. It was there before. It says Syntax ERROR now (v200crashtest has it). After that 12,447 more with the same keys to start from, on the final code: 0 findings.
+- **The first full run of the suites found three faults of this branch**, all mended: Graph Solve had become so quick at the start that the loading bar thought it was nearly over and never came; the count of memory blocks fell by one at each visit to 3D Graph (nothing was lost); and
+  HwBig's test pictures show the 16 bytes of the new counters, so they are recorded again.
 
 ## Left as it is
 
 - Every call into CASIO's OS costs 3 ms in gint's USB driver. So the calls became fewer; the driver is not touched.
+- The loading bar of Graph Solve now counts the places it still has to look at closely. Its steps are a little different from main's, its look is not.
 - gint's allocator, and strlen and strcmp in assembler: under 1 % for a real risk.
 - Dark themes: about 200 KB more stays in open parts than with the stricter rule tried on the way. That rule made six keys 20 to 45 ms slower.
 

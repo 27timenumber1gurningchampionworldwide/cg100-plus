@@ -83,19 +83,19 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Graph | 7 TOOLS | 13 | 13 | 13 | 70 | 70 | 68 |
 | Graph | 8 DOWN | 3 | 3 | 3 | 22 | 22 | 20 |
 | Graph | 9 BACK | 5 | 5 | 5 | 32 | 32 | 32 |
-| Trace | 1 3 | 293 | 311 | 254 | 377 | 395 | 338 |
+| Trace | 1 3 | 293 | 311 | 255 | 377 | 395 | 339 |
 | Trace | 2 RIGHT | 9 | 9 | 9 | 22 | 23 | 22 |
 | Trace | 3 RIGHT | 9 | 9 | 9 | 19 | 19 | 19 |
 | Trace | 4 RIGHT | 9 | 9 | 9 | 18 | 19 | 18 |
 | Trace | 5 LEFT | 9 | 9 | 9 | 18 | 19 | 18 |
-| Trace | 6 DOWN | 126 | 130 | 120 | 141 | 146 | 135 |
+| Trace | 6 DOWN | 126 | 130 | 122 | 141 | 146 | 137 |
 | Trace | 7 RIGHT | 18 | 18 | 18 | 32 | 33 | 32 |
 | Trace | 8 RIGHT | 18 | 18 | 18 | 29 | 30 | 29 |
-| Trace | 9 UP | 121 | 126 | 115 | 135 | 140 | 129 |
-| Trace | 10 DOWN | 126 | 131 | 120 | 143 | 148 | 137 |
+| Trace | 9 UP | 121 | 126 | 117 | 135 | 140 | 131 |
+| Trace | 10 DOWN | 126 | 131 | 122 | 143 | 148 | 139 |
 | Trace | 11 OK | 28 | 28 | 28 | 36 | 37 | 37 |
 | Trace | 12 BACK | 15 | 15 | 15 | 25 | 26 | 26 |
-| Trace, family | 1 3 | 206 | 221 | 171 | 298 | 314 | 260 |
+| Trace, family | 1 3 | 206 | 221 | 171 | 298 | 314 | 261 |
 | Trace, family | 2 RIGHT | 16 | 16 | 16 | 26 | 27 | 26 |
 | Trace, family | 3 RIGHT | 16 | 16 | 16 | 25 | 25 | 25 |
 | Trace, family | 4 DOWN | 17 | 17 | 17 | 25 | 25 | 24 |
@@ -104,14 +104,14 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Trace, family | 7 LEFT | 16 | 17 | 16 | 26 | 26 | 25 |
 | Trace, family | 8 UP | 16 | 17 | 16 | 23 | 24 | 23 |
 | Graph Solve | 1 1 | 21 | 21 | 21 | 99 | 99 | 98 |
-| Graph Solve | 2 OK | 291 | 305 | 220 | 314 | 328 | 243 |
+| Graph Solve | 2 OK | 291 | 305 | 162 | 314 | 328 | 184 |
 | Graph Solve | 3 RIGHT | 10 | 10 | 10 | 19 | 20 | 19 |
 | Graph Solve | 4 BACK | 5 | 5 | 5 | 18 | 18 | 18 |
 | Graph Solve | 5 TOOLS | 13 | 13 | 13 | 70 | 70 | 68 |
 | Graph Solve | 6 2 | 13 | 14 | 13 | 75 | 77 | 74 |
 | Graph Solve | 7 4 | 23 | 23 | 22 | 50 | 50 | 50 |
 | Graph Solve | 8 OK | 39 | 39 | 39 | 67 | 68 | 67 |
-| Graph Solve | 9 OK | 286 | 287 | 191 | 316 | 317 | 221 |
+| Graph Solve | 9 OK | 286 | 287 | 74 | 316 | 317 | 103 |
 | Graph Solve | 10 RIGHT | 13 | 13 | 12 | 24 | 24 | 23 |
 | Graph Solve | 11 BACK | 5 | 5 | 5 | 19 | 20 | 19 |
 | View Window | 1 OK | 21 | 21 | 21 | 84 | 85 | 82 |
@@ -123,7 +123,7 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | View Window | 7 EXE | 26 | 27 | 27 | 91 | 92 | 90 |
 | View Window | 8 BACK | 13 | 13 | 13 | 37 | 38 | 37 |
 | Table | 1 DOWN | 10 | 10 | 9 | 22 | 23 | 22 |
-| Table | 2 DOWN | 10 | 10 | 9 | 22 | 23 | 22 |
+| Table | 2 DOWN | 10 | 10 | 9 | 22 | 23 | 21 |
 | Table | 3 DOWN | 10 | 10 | 9 | 22 | 23 | 22 |
 | Table | 4 DOWN | 10 | 11 | 10 | 24 | 25 | 23 |
 | Table | 5 RIGHT | 11 | 11 | 10 | 21 | 22 | 21 |
@@ -148,7 +148,7 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Equation | 15 EXE | 8 | 8 | 8 | 25 | 26 | 25 |
 | Equation | 16 BACK | 6 | 6 | 6 | 21 | 22 | 21 |
 | Trig Solve | 1 NEXTTAB | 155 | 170 | 125 | 151 | 167 | 121 |
-| Trig Solve | 2 TOOLS | 229 | 229 | 182 | 306 | 310 | 260 |
+| Trig Solve | 2 TOOLS | 229 | 229 | 181 | 306 | 310 | 259 |
 | Trig Solve | 3 BACK | 29 | 21 | 21 | 52 | 45 | 44 |
 | Trig Solve | 4 PREVTAB | 11 | 12 | 12 | 32 | 36 | 36 |
 | Distribution | 1 DOWN | 9 | 9 | 9 | 32 | 33 | 30 |
@@ -239,11 +239,11 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Sliders | 7 2 | 40 | 40 | 39 | 87 | 88 | 86 |
 | Sliders | 8 EXE | 39 | 40 | 38 | 64 | 65 | 63 |
 | Sliders | 9 BACK | 26 | 26 | 25 | 46 | 46 | 45 |
-| Circle | 1 OK | 117 | 118 | 116 | 152 | 153 | 151 |
+| Circle | 1 OK | 117 | 118 | 116 | 152 | 153 | 152 |
 | Circle | 2 RIGHT | 145 | 145 | 143 | 185 | 186 | 184 |
 | Circle | 3 UP | 121 | 122 | 120 | 177 | 177 | 175 |
-| Circle | 4 PLUS | 114 | 115 | 113 | 175 | 175 | 174 |
-| Question list | 1 0 | 315 | 277 | 212 | 9 | 9 | 9 |
+| Circle | 4 PLUS | 114 | 115 | 67 | 175 | 175 | 174 |
+| Question list | 1 0 | 315 | 277 | 213 | 9 | 9 | 9 |
 | Question list | 2 DOWN | 2 | 2 | 2 | 28 | 29 | 28 |
 | Question list | 3 DOWN | 2 | 2 | 2 | 30 | 30 | 29 |
 | Question list | 4 PGDOWN | 4 | 4 | 4 | 21 | 22 | 20 |
@@ -268,7 +268,7 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Question solver | 13 PGDOWN | 12 | 12 | 12 | 29 | 30 | 29 |
 | Question solver | 14 PREVTAB | 11 | 11 | 11 | 34 | 35 | 35 |
 | Question solver, stats | 1 EXE | 214 | 225 | 164 | 234 | 245 | 184 |
-| Question solver, stats | 2 DOWN | 9 | 9 | 9 | 20 | 21 | 21 |
+| Question solver, stats | 2 DOWN | 9 | 9 | 9 | 20 | 21 | 20 |
 | Question solver, stats | 3 DOWN | 9 | 9 | 9 | 21 | 21 | 21 |
 | Question solver, stats | 4 DOWN | 9 | 9 | 9 | 21 | 22 | 22 |
 | Question solver, stats | 5 UP | 9 | 9 | 9 | 21 | 22 | 21 |
@@ -295,7 +295,7 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | My files, table | 5 PGDOWN | 14 | 14 | 14 | 35 | 35 | 35 |
 | My files, table | 6 BACK | 5 | 5 | 5 | 24 | 24 | 23 |
 | My files, text | 1 OK | 202 | 207 | 203 | 226 | 231 | 227 |
-| My files, text | 2 DOWN | 20 | 20 | 20 | 46 | 46 | 46 |
+| My files, text | 2 DOWN | 20 | 20 | 21 | 46 | 46 | 46 |
 | My files, text | 3 DOWN | 20 | 20 | 20 | 47 | 47 | 47 |
 | My files, text | 4 PGDOWN | 20 | 21 | 21 | 47 | 47 | 47 |
 | My files, text | 5 PLUS | 187 | 194 | 189 | 213 | 220 | 213 |
@@ -438,17 +438,17 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | CAS | 16 CATALOG | – | 20 | 19 | – | 66 | 64 |
 | CAS | 17 DOWN | – | 3 | 3 | – | 20 | 18 |
 | CAS | 18 BACK | – | 8 | 8 | – | 22 | 22 |
-| Documents | 1 OK | – | 201 | 174 | – | 210 | 187 |
+| Documents | 1 OK | – | 201 | 175 | – | 210 | 187 |
 | Documents | 2 DOWN | – | 11 | 11 | – | 19 | 19 |
 | Documents | 3 DOWN | – | 11 | 11 | – | 19 | 19 |
 | Documents | 4 PGDOWN | – | 12 | 12 | – | 29 | 29 |
 | Documents | 5 PGUP | – | 11 | 11 | – | 27 | 27 |
 | Documents | 6 OK | – | 13 | 13 | – | 19 | 19 |
 | Documents | 7 5 | – | 14 | 14 | – | 20 | 20 |
-| Documents | 8 EXE | – | 78 | 68 | – | 93 | 80 |
+| Documents | 8 EXE | – | 78 | 69 | – | 93 | 80 |
 | Documents | 9 TOOLS | – | 20 | 20 | – | 74 | 72 |
 | Documents | 10 BACK | – | 12 | 12 | – | 29 | 29 |
-| Documents | 11 BACK | – | 190 | 165 | – | 209 | 183 |
+| Documents | 11 BACK | – | 190 | 162 | – | 209 | 180 |
 | Units | 1 CATALOG | – | 26 | 26 | – | 76 | 73 |
 | Units | 2 BACK | – | 6 | 6 | – | 24 | 23 |
 | Units | 3 TOOLS | – | 17 | 17 | – | 65 | 63 |
@@ -465,11 +465,11 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Practise | 3 DOWN | – | 9 | 10 | – | 22 | 20 |
 | Practise | 4 EXE | – | 64 | 62 | – | 87 | 85 |
 | Practise | 5 DOWN | – | 12 | 12 | – | 27 | 25 |
-| Practise | 6 EXE | – | 92 | 62 | – | 107 | 84 |
+| Practise | 6 EXE | – | 92 | 61 | – | 107 | 84 |
 | Practise | 7 1 | – | 9 | 9 | – | 15 | 15 |
-| Practise | 8 EXE | – | 13 | 13 | – | 32 | 32 |
+| Practise | 8 EXE | – | 13 | 14 | – | 32 | 32 |
 | Practise | 9 DOWN | – | 8 | 8 | – | 19 | 19 |
-| Practise | 10 EXE | – | 32 | 33 | – | 50 | 53 |
+| Practise | 10 EXE | – | 32 | 31 | – | 50 | 50 |
 | Show Me | 1 EXE | – | 32 | 29 | – | 84 | 80 |
 | Show Me | 2 DOWN | – | 3 | 4 | – | 24 | 22 |
 | Show Me | 3 DOWN | – | 4 | 4 | – | 24 | 22 |
@@ -526,5 +526,5 @@ After BACK from a page to HOME's search, main has the page gone sooner but the l
 | Further Maths | 4 EXE | – | 12 | 12 | – | 27 | 28 |
 | Further Maths | 5 BACK | – | 46 | 103 | – | 594 | 218 |
 | numpy | 1 NEXTTAB | – | 487 | 218 | – | 526 | 254 |
-| Off and on | 1 AC | – | 790 | 792 | – | 797 | 790 |
+| Off and on | 1 AC | – | 790 | 792 | – | 797 | 789 |
 | Off and on | 2 ON | – | 42 | 42 | – | 49 | 49 |
