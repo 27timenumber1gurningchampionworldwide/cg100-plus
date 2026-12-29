@@ -55,7 +55,7 @@ parts-info.json has the four boards, so parts.json gets them. The installer's ow
 
 ## Tests
 
-- Four builds without errors: the calculator's, giac, the codemap test, the big one. The core is 1,212,132 bytes. None of the warnings is in a file this job changed.
+- Four builds without errors: the calculator's, giac, the codemap test, the big one. The core is 1,212,132 bytes. The warnings are on lines this job did not change.
 - New: v210ocrmathstest, 161 checks.
 - v200subjtest: 413 to 421. Three of its cases said OCR is a board A-level Maths has not; they now say it has.
 - v110edexceltest: one recorded picture, the list of boards, taken again because it has two rows more.
