@@ -2559,7 +2559,7 @@ static void draw_form(void) { draw_form_with(NULL, NULL); }
 static bool can_work(void);
 static void work_hint(int y)
 {
-    if(!can_work()) return;
+    if(!can_work() || !tool_hints()) return;
     int w = os_text_width(OSF_MENU, "TOOLS: Working");
     if(y + 19 > VALUE_Y + WINDOW && res_first) return;      /* (the title's row is the text's now; at the top it is said) */
     int hy = y + 19 <= VALUE_Y + WINDOW ? y : 24;
@@ -3247,7 +3247,7 @@ static bool tools_menu(bool result)
     if(r < 0) return false;
     if(act[r] == 0) input_descriptions();
     if(act[r] == 1) show_notes();
-    if(act[r] == 2) show_work();
+    if(act[r] == 2) { tool_hint_used(); show_work(); }
     if(act[r] == 3) diagram();
     return true;
 }

@@ -122,7 +122,7 @@ py129test 123 27 24 image
 pycmptest 797 0 3
 qwertytest 92 0 6
 recurtest 2413 49 157 image
-resetalltest 239 0 0
+resetalltest 241 0 0
 rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1810 0 138
@@ -256,7 +256,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 17 image
 v200langtexttest 43 118 80 image
 v200notefindtest 48 0 5
-v200onbtest 404 0 31
+v200onbtest 406 0 22
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 298 0 22
@@ -297,6 +297,7 @@ v210gcsenotestest 57 0 13
 v210ghfasttest 44 0 1
 v210glideemutest 0 0 0 image
 v210glidetest 131 2 77 image
+v210hinttest 37 0 1
 v210keysemutest 0 96 0 image
 v210keystest 337 5 40 image
 v210landtest 22 0 201

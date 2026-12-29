@@ -447,6 +447,7 @@ static void draw_extras(int y)
             m2_free(s);
         }
     }
+    if(!tool_hints()) return;
     int w = os_text_width(OSF_MENU, "TOOLS: Working");
     int hy = y + 19 <= B ? y : 24;
     os_text(FR_X + at_right(377) - w, FR_Y + hy, OSF_MENU, 0x7bef, "TOOLS: Working");
@@ -844,6 +845,7 @@ int solver_key(int k)
             int r = popup_list("Tools", it, 1, 0, solver_draw_result);
             popup_whole_frame = false;
             if(r == 0) {
+                tool_hint_used();
                 snprintf(working_title, sizeof working_title, "Working: Solver");
                 working_view(eqn, sv_work, sv_nwork);
             }

@@ -139,6 +139,8 @@ static inline void page_on(int k, int at, int n)
 /* ... and only the panel's rows y0 to y1 (of the 224) sent, when nothing has changed since the last frame but in them, and in
    them only in the columns x0 to x1 (inside a popup's panel: a theme maps no more than those) */
 void os_update_rows(int y0, int y1, int x0, int x1);
+bool tool_hints(void);           /* V210HINT (calc.c): the grey rows "TOOLS: Working" are shown (System > CG100+ > TOOLS Hints) */
+void tool_hint_used(void);       /* Working was opened from TOOLS: who knows the way needs no hint again */
 void os_fill(int x0, int y0, int x1, int y1, uint16_t c);      /* (popup.c) */
 
 /* INP1 (keywait.c): SHIFT then AC = OFF from any screen. os_key_filter() takes
