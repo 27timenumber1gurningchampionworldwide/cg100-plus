@@ -1,5 +1,5 @@
-ref: aqa E5, edexcel 5.5
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E5, edexcel 5.5, ocr 1.05j, mei Mt5
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: trig identities pythagorean identity sin squared plus cos squared tan = sin/cos sec squared cosec squared identity trigonometric
 find: sin^2 + cos^2 = 1, 1 + tan^2 = sec^2, 1 + cot^2 = cosec^2, given that sin x = find cos x, exact value
 

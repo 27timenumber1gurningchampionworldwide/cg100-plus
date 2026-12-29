@@ -1,5 +1,5 @@
-ref: aqa B6, edexcel 2.6
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B6, edexcel 2.6, ocr 1.02j, mei Mf1
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Functions
 find: polynomial cubic factor theorem algebraic division long division factorise expand remainder rational expression algebraic fraction simplify polynomials factorize
 find: show that (x - 2) is a factor, hence factorise fully, show that the equation has only one real root, given that is a factor find a
 

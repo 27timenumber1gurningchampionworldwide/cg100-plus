@@ -21,6 +21,9 @@ typedef struct board {
     bool gcse;
     bool edx;                       /* answers as Pearson's mark schemes want them, and the types only it asks (x_solve.c) */
     char const *help;               /* Help's line about Formulae */
+    bool sf3;                       /* inexact Statistics and Mechanics answers start at 3 s.f. */
+    bool other_data;                /* its large data set isn't AQA's cars */
+    bool sample_sd;                 /* a standard deviation divides by n-1 */
 } board_t;
 
 extern board_t const boards[NBOARDS];

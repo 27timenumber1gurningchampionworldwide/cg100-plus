@@ -1,5 +1,5 @@
-ref: aqa H8, edexcel 8.8
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H8, edexcel 8.8, ocr 1.08l, mei Mc33
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: interpret the solution of a differential equation in context limitations of the solution long term behaviour kinematics
 find: explain what happens to the population in the long term, comment on the validity, limiting value, why the model is only valid for
 

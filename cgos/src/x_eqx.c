@@ -6313,8 +6313,6 @@ int xq_solve_options(int t, int i)
     return n;
 }
 #endif
-/* Edexcel and both OCR A-level Maths specifications require non-exact Statistics and Mechanics answers to 3 s.f. */
-static bool three_figures(void) { return board()->edx || board() == &boards[BOARD_OCR] || board() == &boards[BOARD_MEI]; }
 static bool solve_form(int t)
 {
     if(t == XS_DISCR) return dm_run();
@@ -6324,7 +6322,7 @@ static bool solve_form(int t)
         memset(carried, 0, sizeof carried);
         solve_t = t;
         /* V110EDEXCEL: these boards' papers want inexact Statistics and Mechanics answers to 3 s.f. */
-        for(int k = 0; three_figures() && t >= XS_BTEST && k < sform(t)->nf; k++)
+        for(int k = 0; board()->sf3 && t >= XS_BTEST && k < sform(t)->nf; k++)
             if(!strcmp(sform(t)->f[k].name, "Accuracy:")) ch[X_SOLVE][k] = 1;
         /* V1SOLVE2: a part that is another type: what the last solution gave, in the fields that are the same
            thing (shown in blue until changed) */

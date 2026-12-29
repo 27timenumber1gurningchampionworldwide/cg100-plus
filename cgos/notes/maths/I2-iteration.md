@@ -1,5 +1,5 @@
-ref: aqa I2, edexcel 9.2
-group: aqa I: Numerical methods, edexcel 9 Numerical methods
+ref: aqa I2, edexcel 9.2, ocr 1.09c, mei Me3
+group: aqa I: Numerical methods, edexcel 9 Numerical methods, ocr Numerical methods, mei Numerical methods
 find: 9.3 iteration iterative formula x_n+1 = g(x_n) newton raphson newton-raphson cobweb staircase diagram converge diverge fixed point iterate
 find: use the iterative formula to find x2 x3 x4, draw a cobweb diagram, explain why newton raphson fails, show that the equation can be rearranged
 

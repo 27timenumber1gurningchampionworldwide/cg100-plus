@@ -1,5 +1,5 @@
-ref: aqa L1, edexcel S2.1
-group: aqa L: Data presentation, edexcel S2 Data presentation
+ref: aqa L1, edexcel S2.1, ocr 2.02a, mei MD1
+group: aqa L: Data presentation, edexcel S2 Data presentation, ocr Data presentation, mei Data presentation
 find: box plot boxplot box and whisker histogram frequency density cumulative frequency skew skewness distribution shape compare interpret diagrams
 find: estimate the number of, use the histogram, compare the two distributions, find the interquartile range from the diagram, describe the skew
 

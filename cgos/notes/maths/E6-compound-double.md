@@ -1,5 +1,5 @@
-ref: aqa E6, edexcel 5.6
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E6, edexcel 5.6, ocr 1.05l, mei Mt16
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: compound angle formulae addition formulae double angle sin(A+B) cos(A-B) tan 2A sin 2x cos 2x harmonic form R sin(x + alpha) R cos(x - alpha) half angle
 find: express in the form R cos(x - a), find the maximum value and the smallest x at which it occurs, exact value of sin 75, show that sin 3x =
 

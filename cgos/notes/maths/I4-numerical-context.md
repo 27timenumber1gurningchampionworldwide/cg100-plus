@@ -1,5 +1,5 @@
-ref: aqa I4, edexcel 9.5
-group: aqa I: Numerical methods, edexcel 9 Numerical methods
+ref: aqa I4, edexcel 9.5, ocr 1.09g, mei Me6
+group: aqa I: Numerical methods, edexcel 9 Numerical methods, ocr Numerical methods, mei Numerical methods
 find: use numerical methods to solve problems in context choose a method show working calculator answer only
 find: use a numerical method, detailed reasoning, show each stage
 

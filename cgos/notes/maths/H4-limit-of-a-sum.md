@@ -1,5 +1,5 @@
-ref: aqa H4, edexcel 8.4
-group: aqa H: Integration, edexcel 8 Integration
+ref: aqa H4, edexcel 8.4, ocr 1.08g, mei Mc25
+group: aqa H: Integration, edexcel 8 Integration, ocr Integration, mei Calculus
 find: integration as the limit of a sum rectangles delta x sigma strips riemann
 find: express the limit as an integral, evaluate the limit of the sum as delta x tends to 0
 

@@ -1,5 +1,5 @@
-ref: aqa E4, edexcel 5.4
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E4, edexcel 5.4, ocr 1.05h, mei Mt13
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: sec cosec cot secant cosecant cotangent reciprocal trig functions arcsin arccos arctan inverse trig sin^-1 domain range principal value
 find: sketch y = sec x, state the domain and range, exact value of arcsin, graph of arccos
 

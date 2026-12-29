@@ -27,7 +27,7 @@ covered), --theme OLED, --theme Amber, --letters small, --letters large, --board
 
 | Folder | Subject | Boards |
 |---|---|---|
-| cgos/notes/maths | A-level Maths | aqa, edexcel |
+| cgos/notes/maths | A-level Maths | aqa, edexcel, ocr, mei |
 | cgos/notes/further | Further Maths | aqa, edexcel, ocr, mei |
 | cgos/notes/biology | Biology | aqa |
 | cgos/notes/chemistry | Chemistry | aqa |

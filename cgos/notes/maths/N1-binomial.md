@@ -1,5 +1,5 @@
-ref: aqa N1, edexcel S4.1
-group: aqa N: Statistical distributions, edexcel S4 Statistical distributions
+ref: aqa N1, edexcel S4.1, ocr 2.04b, mei MR1
+group: aqa N: Statistical distributions, edexcel S4 Statistical distributions, ocr Statistical distributions, mei Probability distributions
 find: binomial distribution discrete random variable probability distribution table uniform distribution conditions for binomial cumulative at least at most mean variance np expected value expected number binomal
 find: X ~ B(n,p), find P(X >= 8), state two assumptions, find the value of k, more than, fewer than, probability that at least
 

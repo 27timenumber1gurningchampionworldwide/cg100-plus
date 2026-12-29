@@ -1,5 +1,5 @@
-ref: aqa P1, edexcel M6.1
-group: aqa P: Quantities and units, edexcel M6 Quantities and units
+ref: aqa P1, edexcel M6.1, ocr 3.01a, mei Mp33
+group: aqa P: Quantities and units, edexcel M6 Quantities and units, ocr Quantities and units, mei Models and quantities
 find: units si units mechanics convert km/h to m/s kilometres per hour newton newton metre dimensions quantities metres seconds kilograms acceleration speed
 find: convert 72 km/h into m/s, state the units
 
@@ -29,8 +29,10 @@ find: accuracy, significant figures, value of g, 2 or 3 significant figures
 
 @ aqa
 Round to as many figures as g has in the question: **9.8** gives **2** s.f., **9.81** gives **3** s.f., **10** gives **1** s.f.
-@ edexcel
+@ edexcel mei
 With g = 9.8 give **2 or 3** significant figures.
+@ ocr
+Round to **3** significant figures, also with g = 9.8.
 @ all
 ! Don't round on the way.
 [Convert units](search:convert)

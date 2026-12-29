@@ -1,5 +1,5 @@
-ref: aqa O1, edexcel S5.1
-group: aqa O: Hypothesis testing, edexcel S5 Hypothesis testing
+ref: aqa O1, edexcel S5.1, ocr 2.05a, mei MH1
+group: aqa O: Hypothesis testing, edexcel S5 Hypothesis testing, ocr Hypothesis testing, mei Hypothesis testing
 find: hypothesis test null hypothesis alternative hypothesis significance level test statistic one tailed two tailed critical value critical region acceptance region p-value correlation coefficient test rho
 find: state the hypotheses, explain what is meant by significance level, test whether there is positive correlation, actual significance level, what is a critical region
 

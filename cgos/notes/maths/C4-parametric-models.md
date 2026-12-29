@@ -1,5 +1,5 @@
-ref: aqa C4, edexcel 3.4
-group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry
+ref: aqa C4, edexcel 3.4, ocr 1.03h, mei Mg16
+group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry, ocr Coordinate geometry, mei Coordinate geometry
 find: parametric model modelling motion position of particle at time t path of a particle parametric equations in context
 find: find the greatest height, when does it hit the ground, how far does it travel horizontally, find the cartesian equation of the path
 

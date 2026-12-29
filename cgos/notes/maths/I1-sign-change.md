@@ -1,5 +1,5 @@
-ref: aqa I1, edexcel 9.1
-group: aqa I: Numerical methods, edexcel 9 Numerical methods
+ref: aqa I1, edexcel 9.1, ocr 1.09a, mei Me1
+group: aqa I: Numerical methods, edexcel 9 Numerical methods, ocr Numerical methods, mei Numerical methods
 find: change of sign locate a root show that a root lies between numerical methods interval continuous fails discontinuity asymptote
 find: show that the equation has a root between 1.3 and 1.4, explain why the change of sign method fails, show that the root is 1.328 correct to 3 decimal places
 

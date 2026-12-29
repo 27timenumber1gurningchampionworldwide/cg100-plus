@@ -1,5 +1,5 @@
-ref: aqa E2, edexcel 5.2
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E2, edexcel 5.2, ocr 1.05e, mei Mt12
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: small angle approximation approximations sin theta is approximately theta radians when theta is small
 find: given that theta is small show that, use small angle approximations, state the value as theta tends to 0
 

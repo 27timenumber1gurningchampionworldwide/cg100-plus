@@ -1,5 +1,5 @@
-ref: aqa C2, edexcel 3.2
-group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry
+ref: aqa C2, edexcel 3.2, ocr 1.03d, mei Mg10
+group: aqa C: Coordinate geometry, edexcel 3 Coordinate geometry, ocr Coordinate geometry, mei Coordinate geometry
 find: circle centre radius diameter tangent normal chord semicircle right angle equation of a circle completing the square circumcircle cirlce
 find: find the centre and radius, find the equation of the tangent to the circle at, show that the line is a tangent, show that the point lies outside the circle
 

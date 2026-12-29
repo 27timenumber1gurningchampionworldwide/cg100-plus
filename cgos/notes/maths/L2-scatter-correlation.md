@@ -1,5 +1,5 @@
-ref: aqa L2, edexcel S2.2
-group: aqa L: Data presentation, edexcel S2 Data presentation
+ref: aqa L2, edexcel S2.2, ocr 2.02c, mei MD6
+group: aqa L: Data presentation, edexcel S2 Data presentation, ocr Data presentation, mei Data presentation
 find: scatter diagram correlation regression line of best fit bivariate causation interpolation extrapolation product moment correlation coefficient pmcc r gradient intercept
 find: describe the correlation, interpret the gradient, explain why the estimate is unreliable, does this show that causes, interpret the value of r
 

@@ -499,7 +499,7 @@ char const sheet_gcse_know[] =   /* GCSE Higher, not on the sheet: AQA 8300 spec
     "iP(A" CAP "B)=P(A)P(B|A)=P(B)P(A|B)\0" \
     "iP(A|B)=" F "P(A" CAP "B)" N "P(B)" N "\0"
 #define OCR_MEAN_TEST \
-    "#Hypothesis test for the mean of a Normal distribution\0" \
+    "#Test for the mean of a Normal\0" \
     "kIf X~N(" MU ", " SG SQ ") then " XB "~N(" MU ", " F SG SQ N "n" N ")\0" \
     "k" F XB M MU N F SG N R "n" N N N " ~ N(0, 1)\0"
 #define OCR_KINEMATICS \
@@ -526,18 +526,18 @@ char const sheet_ocr_book[] =      /* OCR A Level Mathematics A (H240) */
     "jP(X=x)=nCx p" P "x" N "(1" M "p)" P "n" M "x" N "\0"
     "jMean np, variance np(1" M "p)\0"
     OCR_MEAN_TEST
-    "#Percentage points of the Normal distribution\0"
+    "#Normal percentage points\0"
     "=Z~N(0, 1): the z with P(Z" LE "z)=p\0"
     "=p\tz\0"
-    "k0.75\t0.674\0"
-    "k0.90\t1.282\0"
-    "k0.95\t1.645\0"
-    "k0.975\t1.960\0"
-    "k0.99\t2.326\0"
-    "k0.995\t2.576\0"
-    "k0.9975\t2.807\0"
-    "k0.999\t3.090\0"
-    "k0.9995\t3.291\0"
+    "t0.75\t0.674\0"
+    "t0.90\t1.282\0"
+    "t0.95\t1.645\0"
+    "t0.975\t1.960\0"
+    "t0.99\t2.326\0"
+    "t0.995\t2.576\0"
+    "t0.9975\t2.807\0"
+    "t0.999\t3.090\0"
+    "t0.9995\t3.291\0"
     OCR_KINEMATICS;
 
 char const sheet_mei_book[] =      /* OCR A Level Mathematics B (MEI) (H640) */
@@ -551,13 +551,13 @@ char const sheet_mei_book[] =      /* OCR A Level Mathematics B (MEI) (H640) */
     "jP(X=r)=nCr p" P "r" N "q" P "n" M "r" N ", where q=1" M "p\0"
     "jMean of X is np\0"
     OCR_MEAN_TEST
-    "#Percentage points of the Normal distribution\0"
+    "#Normal percentage points\0"
     "=Two tails together p%, each " HALF "p%: P(" AB "Z" N ">z)=p%\0"
     "=p\tz\0"
-    "k10\t1.645\0"
-    "k5\t1.960\0"
-    "k2\t2.326\0"
-    "k1\t2.576\0"
+    "t10\t1.645\0"
+    "t5\t1.960\0"
+    "t2\t2.326\0"
+    "t1\t2.576\0"
     OCR_KINEMATICS;
 
 /* the order board.h's SH_* number them in (each ends with an empty row: the literal's own 0) */

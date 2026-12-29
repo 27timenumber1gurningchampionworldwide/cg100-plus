@@ -1,5 +1,5 @@
-ref: aqa B2, edexcel 2.2
-group: aqa B: Algebra and functions, edexcel 2 Algebra and functions
+ref: aqa B2, edexcel 2.2, ocr 1.02b, mei Ma10
+group: aqa B: Algebra and functions, edexcel 2 Algebra and functions, ocr Algebra and functions, mei Algebra
 find: surd surds root roots rationalise rationalising the denominator conjugate exact simplify a root b rationalize
 find: show that, give your answer in the form a + b root 3, fully justify your answer, without a calculator
 

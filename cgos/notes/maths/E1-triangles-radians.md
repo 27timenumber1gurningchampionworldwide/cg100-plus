@@ -1,5 +1,5 @@
-ref: aqa E1, edexcel 5.1
-group: aqa E: Trigonometry, edexcel 5 Trigonometry
+ref: aqa E1, edexcel 5.1, ocr 1.05a, mei Mt3
+group: aqa E: Trigonometry, edexcel 5 Trigonometry, ocr Trigonometry, mei Trigonometry
 find: sine rule cosine rule area of a triangle radians arc length sector segment ambiguous case obtuse angle unit circle convert degrees to radians radian triangel cosin
 find: find the size of angle, find the perimeter of the sector, find the area of the shaded region, find the two possible values of angle, non right angled triangle
 
