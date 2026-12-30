@@ -792,7 +792,7 @@ static int win_rows(int n)
 {
     int now = win_sel - win_top, end = POP_BAR_END, left = POP_L, last = POP_END, show = pop_p->rows, todo = 0;
     if(win_all) todo = (1 << show) - 1;
-    else if(!win_by) todo = 1 << win_was | 1 << now;
+    else if(!win_by) { todo = 1 << win_was | 1 << now; todo |= todo << 1 & (int)win_two; }        /* (with the second line of a row two places high) */
     else for(int j = 0; j < show; j++) {
         /* (in the order in which no row is written before it has been moved) */
         int k = win_by > 0 ? j : show - 1 - j, from = k + win_by;
@@ -803,9 +803,11 @@ static int win_rows(int n)
     if(!win_all) for(int k = 0; k < show; k++)
         if((todo >> k & 1) && k != now) box(left, ITEM0 - 3 + PITCH * k, end, ITEM0 + 20 + PITCH * k, OS_WHITE);
     /* the dotted lines between the rows, and one above the first; a lit row's bar covers the two next to it */
+    int beside = win_by || win_all ? 1 << now | 1 << win_was : todo;
+    beside |= beside << 1;
     for(int k = 0; k <= show; k++) {
         int y = ITEM0 - 4 + PITCH * k;
-        if(!win_all && k != now && k != now + 1 && k != win_was && k != win_was + 1) continue;     /* (it is there: a list that scrolls has them in the same places) */
+        if(!win_all && !(beside >> k & 1)) continue;     /* (it is there: a list that scrolls has them in the same places) */
         if(!win_whole) box(left, y, end, y, OS_WHITE);
         if(k == now || k == now + 1 || win_two >> k & 1 || (k == now + 2 && win_two >> (now + 1) & 1) || (k ? k == show || win_top + k > n : !n)) continue;
         uint16_t *p = gint_vram + DWIDTH * (OS_Y + y) + OS_X;
@@ -827,6 +829,7 @@ static void win_end(bool thumb, int y0, int y1)
         box(x + 1, y0 + 1, x + 1, y1 - 1, OS_BLACK);
     }
     int now = win_sel - win_top, a = win_was < now ? win_was : now, b = win_was < now ? now : win_was;
+    b += win_two >> (b + 1) & 1;
     int const x0 = OS_X + POP_L - 1, x1 = OS_X + POP_R + 2;
     if(win_whole) dupdate();
     else if(win_all) os_update_rows(OS_Y + POP_TITLE - 3, OS_Y + WIN_LAST, x0, x1);
@@ -3993,12 +3996,12 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
     pop_size_t const *const size = SEARCH_SIZE;
     int const show = size->rows;
     pop_p = size;
-    /* (rows two places high: the inside is drawn again at each step) */
+    /* (rows two places high: the inside is drawn again when the list scrolls) */
     found_ = found;
     win_two = 0;
     for(int k = 0; k < show && top + k < n; k++) if(found[top + k] == NOTE_LINE) win_two |= 1u << k;
     static bool had_two;
-    if((win_two || had_two) && (sel != win_sel || top != win_top)) win_new = true;
+    if((win_two || had_two) && top != win_top) win_new = true;
     had_two = win_two;
     bool moved = kb->moved;
     kb->moved = false;
@@ -4053,13 +4056,13 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
     for(int k = 0; k < show && top + k < n; k++)
         if(todo >> k & 1) search_row(top + k, k, found[top + k], n, top + k == sel || (top + k == sel + 1 && win_two >> k & 1));
     popup_scrolls = false;
-    win_two = 0;
     int const t0 = ITEM0 - 4, track = POP_TRACK + 1;
     int y0 = n ? t0 + track * top / n : 0, y1 = n ? t0 + track * (top + show) / n - 1 : 0;
     /* Casio's longest list (47 rows, the Catalog's) has a thumb of 13 rows; hundreds of rows found made it a dot */
     if(track * show < 13 * n) { y0 = t0 + (track - 13) * top / (n - show); y1 = y0 + 12; }
     if(y1 > t0 + track + 1) { y0 -= y1 - t0 - track - 1; y1 = t0 + track + 1; }        /* V200SUBJSEARCH: (a list that ends in a row two places high can be a place past its end) */
     win_end(n > show, y0, y1);
+    win_two = 0;
     pop_p = &pop_small;
 }
 

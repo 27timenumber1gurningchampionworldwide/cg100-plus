@@ -78,7 +78,7 @@ def crop(im, w, n):
     im = im.point(lambda q: q >> 3)
     if 'Chemistry' in w or 'form' in w: im.paste((0, 0, 0), (180, 24, 200, 184))
     if 'on: HOME' in w: im.paste((0, 0, 0), (0, 26, 384, 212)) if n else None
-    return im.crop((33, 38, 350, 196) if 'search' in w else (0, 0, 384, 66 if '1+2' in w else 212))
+    return im.crop((11, 29, 371, 206) if 'search' in w else (0, 0, 384, 66 if '1+2' in w else 212))
 if E.missing() or not os.path.exists(E.NORMAL):
     for n in RUNS:
         for w, _ in RUNS[n]: check('normal: %s: %s' % (n, w), False, 'not here: %s' % (E.missing() or E.NORMAL))
@@ -96,7 +96,7 @@ else:
             s = ppm(keys) if keys else ppm(['HOME'])      # (the driver's picture starts 4 rows above the simulator's)
             box = ImageChops.difference(crop(a.crop((0, 4, 384, 216)), w, n), crop(s.crop((0, 0, 384, 212)), w, n)).getbbox() if a and a.size == s.size == (384, 216) else 'no frame'
             # (V200CARET: the search's cursor blinks too, a column of 2 in its top line)
-            if box and 'search' in w and box[2] - box[0] <= 2 and box[1] >= 7 and box[3] <= 25: box = None
+            if box and 'search' in w and box[2] - box[0] <= 2 and box[1] >= 2 and box[3] <= 24: box = None
             check('normal: %s: %s' % (n, w), box is None, box)
 
 # --- 3. giac: the same keys with giac's file in storage and without

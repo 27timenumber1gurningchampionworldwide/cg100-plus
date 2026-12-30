@@ -57,6 +57,8 @@ The subjects' tools are pages, not pop-ups, so they stay as they are.
 | Moving on it | 10,900 | 11,500 (+5.5 %) |
 | Typing a letter | | +0.8 to +1.7 % |
 
+A search that shows a line from the notes under a name redrew its whole list at every arrow. With six rows such a line is in view sooner, so now only the rows that change are drawn there too.
+
 **Over 2 %:** a whole page and the keyboard's opening, because they draw one row more, and a move among the letters, because they are further apart. No picture or buffer was added; the core is
 1,229,412 bytes with `main` merged in, 2.7 KB of it from this job.
 
@@ -70,7 +72,9 @@ The subjects' tools are pages, not pop-ups, so they stay as they are.
 
 **4. The scroll bar's thumb** is at least 13 rows, as in CASIO's longest list.
 
-**5. All looks.** *Checked:* the outline in all 42 themes, six languages, Large Text, Full Screen, sciences only, GCSE only, nothing ticked; no word past the end of its row. Looked at by eye: the search in every theme, Question's
+**5. A step through lines found in the notes.** *Checked:* 450 random steps in Light, Dark and French, every frame the same as drawing all of it.
+
+**6. All looks.** *Checked:* the outline in all 42 themes, six languages, Large Text, Full Screen, sciences only, GCSE only, nothing ticked; no word past the end of its row. Looked at by eye: the search in every theme, Question's
 list in six languages, the five opening animations, and fifteen of the other long lists.
 
 ## Suites whose expectations changed
@@ -80,9 +84,9 @@ A copy of this branch with the large panel given the small one's size passed pfi
 - Where the list is on the screen is in one file now, `cgos/tests/searchlist.py`; the suites that read the search take it from there.
 - Six rows instead of five, names in full: searchtest, edxsearchtest (its AQA lists: the same rows in the same order, a sixth added), v1solvetest, v1solve2test, v101indextest, v110learntest, v110searchtest, v110filestest, critdatafixtest, crithomefixtest, v200qpicstest, v200pridetest, v200subjtest.
 - v200holdtest: a page of the large panel may cost a quarter more (six rows, each an eighth wider). The limit for a single arrow is the old one.
-- v200dimtest knows both boxes. v210glidetest makes its own name that is three pixels too long: none of ours is any more. nov0fix2test types a longer question, because the old one fits now.
+- v200dimtest knows both boxes. v210glidetest makes its own name that is three pixels too long: none of ours is any more. nov0fix2test types a longer question, because the old one fits now. v200animtest's list of Power-off styles shows its sixth row; packstest compares the large panel's inside; onbtest's picture of the search is recorded again.
 
-New: `v210bigsearchtest.py` (90 checks). The last step is `run.sh --touched` on the final commit; its result is in the job's closing message, as nothing is committed after it.
+New: `v210bigsearchtest.py` (100 checks). The last step is `run.sh --touched` on the final commit; its result is in the job's closing message, as nothing is committed after it.
 
 ## For Criftal
 

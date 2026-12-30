@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """V210BIGSEARCH: the large panel (src/popup_panel.h pop_large), docs/reports/REPORT-v210bigsearch.md.
 
-    tests/v210bigsearchtest.py [-v] [part ...]     size used steady fits cut cost
+    tests/v210bigsearchtest.py [-v] [part ...]     size used steady fits two cut cost
 
 size    the size is in one place: nothing else in src/ has numbers of its own for it, searchlist.py has it as it is
 used    large: the search from HOME and from Calculate, Question's list, CG100+'s own lists of more than five; Casio's: its own menus,
         its Catalog, its Settings, our short lists; with the + off nothing is large
 steady  the same panel after every key of a search, with one row, fifty or none, with the letters, SHIFT and ALPHA too
 fits    in every theme, six languages, Large Text, Full Screen, one subject only: no text outside the panel, and the panel whole
+two     rows two places high in the notes: a step draws only what changes, and every frame is what drawing all of it gives
 cut     how many names are cut in each language: no more than when it was made
 cost    an arrow, a list that scrolls, the search opening: no more than before the large panel (and what a row more takes)
 The panel's box is read from Light's picture (its two long black lines). Prints 'passed N of M'."""
@@ -127,6 +128,30 @@ if want('fits'):
         bad = 'none: %s' % name(box(r)) if box(r) != LARGE else outside(r)
         if r.rc or bad: got.setdefault(n, []).append((k[:40], bad))
     for n, e in LOOK: check('fits: %s: the large panel, no word past its row' % n, n not in got, got.get(n))
+
+if want('two'):
+    # rows two places high (a word found in the notes, its line under the name): a step draws only what changes, and it is what drawing all of it gives
+    import contextlib, random, shutil, tempfile
+    sys.path.insert(0, '../tools')
+    import notes
+    src, out = tempfile.mkdtemp(), tempfile.mkdtemp()
+    os.mkdir(src + '/physics')
+    for i in range(9): open('%s/physics/%02d.md' % (src, i), 'w').write('ref: 3.1.%d\ngroup: All\nfind: q%d\n\n# Topic number %d\n\nIt is greatest when the natural frequency of part %d equals the driving one.\n' % (i + 1, i, i, i))
+    with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
+    def walk(j):
+        seed, look = j
+        rnd = random.Random(seed)
+        keys = 'CATALOG ' + T('natural') + ' ' + ' '.join(rnd.choice(['DOWN'] * 5 + ['UP'] * 4 + ['PGDOWN', 'PGUP']) for _ in range(50))
+        e = dict(look, SIM_NOTES=out, SIM_SUBJ='maths=aqa,physics', SIM_COST='1')
+        a, b = run(keys, **e), run(keys, SIM_SLOW='1', **e)
+        h = lambda r: [l.split()[1::11] for l in r.err.split('\n') if l.startswith('COST ')]
+        t = max(sum(x == SL.X and 'greatest' in s for x, y, s in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', k, re.M) for x in [int(x)]) for k in b.err.split('\nKEY '))
+        return j, a.rc == b.rc == 0 and h(a) == h(b) and len(h(a)) > 50 and (a.im == b.im).all(), (next((i for i, (p, q) in enumerate(zip(h(a), h(b))) if p != q), None), len(h(a)), keys), t, a, b
+    for (s, e), ok, why, t, a, b in pool.map(walk, [(s, e) for s in (1, 2, 3) for e in ({}, {'SIM_THEME': 'Dark'}, {'SIM_LANG': 'fr'})]):
+        check('two: %d, %s: 50 steps through rows of two lines, each frame as drawn whole' % (s, e), ok, why)
+        if s == 1 and not e:
+            check('two: rows of two lines were there', t >= 1 and any('natural' in x[2] for x in b.texts), (t, b.texts[:6]))
+    shutil.rmtree(src); shutil.rmtree(out)
 
 if want('cut'):
     for lang, most in (('', (81, 0)), ('fr', (137, 0)), ('es', (210, 0)), ('pt', (194, 0)), ('it', (210, 0)), ('nl', (120, 0))):
