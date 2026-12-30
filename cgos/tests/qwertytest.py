@@ -150,4 +150,18 @@ for close in ("TOOLS", "BACK"):
     count += 1
 assert b"ANIM push" not in render("BACK", SIM_MENUANIM="0", SIM_ANIMLOG="1").stderr
 count += 1
+# PG keys scroll results with the selector setting, independently of opening animations.
+for theme in ("Light", "Dark"):
+    for motion in ("0", "1"):
+        args = dict(SIM_THEME=theme, SIM_SELANIM=motion, SIM_MENUANIM="0", SIM_ANIMLOG="1")
+        pair = render("PGDOWN PGUP", **args)
+        assert pair.stdout == render("", **args).stdout
+        for frame, direction in zip(pair.stderr.split(b"FRAME ")[-3:-1], (1, -1)):
+            steps = [line.split() for line in frame.splitlines() if line.startswith(b"ANIM ")]
+            if motion == "1":
+                assert len(steps) >= 2 and all(step[1:3] == [b"scroll", b"0"] for step in steps), steps
+                assert direction * int(steps[0][3]) > direction * int(steps[-1][3]) > 0, steps
+            else:
+                assert not steps, steps
+        count += 1
 print(f"passed {count} of {count}")

@@ -3924,6 +3924,7 @@ static void search_row(int i, int k, int item, int n, bool lit, bool exe)
    search loops keep their own length, spacing and deletion rules. */
 typedef struct {
     bool open, moved, toggle;
+    int page;
     int row, col, anchor;
     int old_row, old_col;
 } search_keyboard;
@@ -3963,7 +3964,8 @@ static int keyboard_key(search_keyboard *kb, int k, int n)
     else if(k == K_PGUP || k == K_PGDOWN) {
         /* Reuse normal selection, including two-line notes, without moving the letter. */
         win_new = true;
-        return k == K_PGUP ? K_UP : K_DOWN;
+        kb->page = k == K_PGUP ? -1 : 1;
+        return kb->page < 0 ? K_UP : K_DOWN;
     }
     else return k;
     if(!kb->moved) { kb->old_row = r; kb->old_col = c; }
@@ -4021,6 +4023,13 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
     static bool had_two;
     if((win_two || had_two) && top != win_top) win_new = true;
     had_two = win_two;
+    if(kb->page) {
+        if(sel != win_sel && n && (sel+1 >= n || found[sel+1] != NOTE_LINE) &&
+           (win_sel+1 >= n || found[win_sel+1] != NOTE_LINE))
+            anim_search_rows(OS_X + POP_L, OS_Y + ITEM0 - 4, OS_X + POP_R, OS_Y + KEY_ROW(0) - 5,
+                             PITCH, OS_X + POP_END - os_text_raw_width(OSF_SMALL, "EXE") - 12, kb->page);
+        kb->page = 0;
+    }
     if(kb->toggle) {
         anim_keyboard(OS_X + POP_L, OS_Y + KEY_ROW(0) - 4, OS_X + POP_R, OS_Y + KEY_ROW(2) + PITCH - 3, kb->open);
         kb->toggle = false;
