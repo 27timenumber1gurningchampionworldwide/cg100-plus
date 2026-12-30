@@ -12,6 +12,7 @@
 - DOWN costs 1 to 6 ms more than before in the emulator (8-12 ms became 11-16 ms), because the letters are finer. You asked for "no slower": on paper it is slower, though it stays inside one refresh of 16 ms. Opening went from 9-22 ms to 60-90 ms, since the letters are loaded; the limit was 300 ms.
 - Result tabs (Solve a Question, sciences) are still Casio's forms with the maths in the new letters. A line can be cut at their foot, as in every form.
 - Some lines are right but not how a teacher would put it: tan(3x) in an answer is not simplified further, 1/(x²√…) is a "Standard result", an area writes "F(b)-F(a)=", and Simultaneous says "Line 1 = 5x+3y=15".
+- You asked for x² sin x by parts in about two screens. It takes three (four with limits): two rounds by parts, each with its table, don't fit in less at this letter size.
 - A list of seven fractions, and in large letters a long bracket with limits, are wider than the screen: LEFT and RIGHT slide them, with an arrow at the side.
 
 ![methods, before and after](../shots/v210working/method-1-integrals-1.png)
@@ -32,7 +33,7 @@ The CAS writes the kinds itself (`cas_step`, `cas_let`, `cas_work`). A row from 
 |---|---|---|---|
 | 1 typeset maths | Casio's letters in one line | the notes' letters; units, names and formulas upright (CO₂, kJ mol⁻¹); with Smooth Text off Casio's letters in the same layout | looked at: dark, OLED, three text sizes, Lowercase Letters on and off, six languages |
 | 2 the question | integrate(x²sin(x),x,0,π) | Integrate, Differentiate, Solve, ... and the maths | no command name in any row, v210workviewtest |
-| 3 numbered steps | a list of lines | a name on its own line, its lines under it; x² sin x by parts between 0 and π is about three screens, without limits about two | pictures |
+| 3 numbered steps | a list of lines | a name on its own line, its lines under it; x² sin x by parts is three screens, between 0 and π four | pictures |
 | 4 table | four lines | two columns, first row shaded | v210workingtest |
 | 5 tidy lines | "-∫(-2xcos(x))dx" | signs taken out, a whole number inside the integral, x⁻³ without brackets, ln\|x\| without brackets | v210workinglines |
 | 6 reach the answer | often stopped before it | a last step Simplify, Factorise or + c when the form differs; four roots are said once | v210workinglines |
