@@ -16,6 +16,8 @@
 #include "lang.h"
 #include "topbar.h"
 #include "catalog.h"
+#include "database.h"
+#include "menuanim.h"
 #include <gint/display.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -947,18 +949,32 @@ static expr_t *rule_of(int r)
 }
 static void box(int x0, int y0, int x1, int y1, uint16_t c, int k, int c0, int c1)      /* k of 32 of c over what is there */
 {
-    for(int y = y0 < c0 ? c0 : y0; y <= y1 && y <= c1; y++)
-        for(int x = x0 < 0 ? 0 : x0; x <= x1 && x < FR_W; x++) {
-            uint16_t *const p = gint_vram + DWIDTH * (FR_Y + y) + FR_X + x;
-            *p = k == 32 ? c : theme_blend(c, *p, k);
+    if(y0 < c0) y0 = c0;
+    if(y1 > c1) y1 = c1;
+    if(x0 < 0) x0 = 0;
+    if(x1 >= FR_W) x1 = FR_W - 1;
+    if(y0 > y1 || x0 > x1) return;
+    if(k == 32) { drect(FR_X + x0, FR_Y + y0, FR_X + x1, FR_Y + y1, c); return; }
+    uint16_t was = *(gint_vram + DWIDTH * (FR_Y + y0) + FR_X + x0), is = theme_blend(c, was, k);        /* (the page is nearly always one colour) */
+    /* what is written above can only hang into its first line: with that one clean it is one filling, a tenth of the time */
+    uint16_t const *t = gint_vram + DWIDTH * (FR_Y + y0) + FR_X + x0, *const te = t + x1 - x0;
+    while(t <= te && *t == was) t++;
+    if(t > te) { drect(FR_X + x0, FR_Y + y0, FR_X + x1, FR_Y + y1, is); return; }
+    for(int y = y0; y <= y1; y++) {
+        uint16_t *p = gint_vram + DWIDTH * (FR_Y + y) + FR_X + x0, *const end = p + x1 - x0;
+        for(; p <= end; p++) {
+            if(*p != was) { was = *p; is = theme_blend(c, was, k); }
+            *p = is;
         }
+    }
 }
 #ifdef M2_HOST
 __attribute__((weak)) void sim_raw_log(int x, int y, int font, char const *str);
+__attribute__((weak)) bool sim_log_on(void);
 extern bool rt_hush;
 static void say_line(wvline_t const *l, int x, int y)       /* the line whole, as os_text writes one for the tests */
 {
-    if(!sim_raw_log) return;
+    if(!sim_raw_log || !sim_log_on || !sim_log_on()) return;
     char t[400];
     for(int k = 0; k < (l->kind == LN_LET ? l->less : 1); k++) {
         expr_t one = l->kind == LN_LET ? *m2_grid_cell(&l->e->it[0], l->less == 2 ? l->i0 * 2 + k : l->i0) : *l->e;
@@ -980,6 +996,7 @@ static void say_out(char const *t)
 }
 static void say_row(expr_t *e)
 {
+    if(!sim_log_on || !sim_log_on()) return;
     if(!sim_raw_log || !getenv("SIM_TEXTLOG")) return;
     char t[900];
     int n = 0;
@@ -1759,9 +1776,13 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
         if(row[i]->n && row[i]->it[0].kind == IT_GRID) for(int k = 0; k < (row[i]->it[0].code >> 8) * (row[i]->it[0].code & 255); k++) m2_set_small(m2_grid_cell(&row[i]->it[0], k));
     }
     lay_out(row, nrow, 2);
+    bool same = false;                      /* a key that moved nothing: the page is there already */
     while(v.n) {
-        page();
-        dupdate();
+        if(!same) {
+            page();
+            dupdate();
+        }
+        same = false;
         if(cl) clip_offer_rows(ncl, ncl - 1, clip_row);
         int const k = key_wait();
         if(v.why && (k == K_OK || (lit >= 0 && (k == K_UP || k == K_DOWN || k == K_BACK)))) {
@@ -1787,6 +1808,9 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
             int moved = 0;
             if(k == K_DOWN) for(int i = from; i < read_line(&v.pg, v.top) || (moved < STEP_PX && v.top < last); i++) { if(i >= read_line(&v.pg, v.top)) v.top++; moved += high(i); }
             if(k == K_UP) for(int i = from - 1; i >= read_line(&v.pg, v.top) || (moved < STEP_PX && v.top > 0); i--) { if(i < read_line(&v.pg, v.top)) v.top--; if(i < 0) { v.top = 0; break; } moved += high(i); }
+#ifndef M2_HOST                             /* (the simulator says each page again: its tests read them) */
+            same = v.top == was;
+#endif
         }
         else if(k == K_LEFT) { v.hx -= 24; if(v.hx < 0) v.hx = 0; }
         else if(k == K_RIGHT) { v.hx += 24; if(v.hx > v.maxx) v.hx = v.maxx; }

@@ -171,6 +171,7 @@ static char const *plain_name(char const *s)
     for(*e = 0; *s && e < name + 88; s++) e += sprintf(e, (unsigned char)*s < 0x7f ? "%c" : "\\x%02x", (unsigned char)*s);
     return name;
 }
+bool sim_log_on(void) { return textlog || getenv("FORMIO_LOG"); }       /* V210WORKING: is there anybody to say it to: working a line out as text costs, which the calculator never does */
 void sim_raw_log(int x, int y, int font, char const *str)
 {
     if(&rt_hush && rt_hush) return;
