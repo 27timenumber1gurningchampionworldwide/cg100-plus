@@ -4,6 +4,7 @@
    expanded the same way, plus where it is valid (|s| < |a/b| when p is not a
    whole number >= 0; valid = 0 for every s). */
 #include "cas.h"
+#include "working.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -76,7 +77,13 @@ static cx series_(cx f, int s, int n, bool top)
     cx terms[MAXN + 1], d = f;
     int nt = 0;
     int64_t fact = 1;
-    static char const *const lab[] = { "f(0)=", "f'(0)=", "f''(0)=", "f'''(0)=" };
+    static char const *const lab[] = { "f(0)=", "f'(0)=", "f''(0)=", "f'''(0)=" }, *const fn[] = { "f(@)", "f'(@)", "f''(@)", "f'''(@)" }, *const f0[] = { "f(0)", "f'(0)", "f''(0)", "f'''(0)" };
+    char const *nm[8];                      /* V210WORKING: each derivative beside its value at 0 */
+    cx cell[8];
+    int nc = 0;
+    bool table = top;
+    if(top) cas_step("Differentiate, and put 0 in", 0);
+    int const w0 = cas_work_n();
     for(int k = 0; k <= n; k++) {
         if(k) { d = cas_simplify(cas_diff(d, s)); fact *= k; }
         if(cas_error) return 0;
@@ -88,9 +95,17 @@ static cx series_(cx f, int s, int n, bool top)
             for(int q = 0; q < 26; q++) if(!c_free_of(v, q)) letters = true;
             if(!letters) { cas_error = CAS_MATH; return 0; }
         }
-        if(k < 4 && top) cas_work(lab[k], v);
+        if(k < 4 && top) {
+            char t[100];
+            cas_work(lab[k], v);
+            nm[nc] = fn[k]; cell[nc++] = d;
+            nm[nc] = f0[k]; cell[nc++] = v;
+            table = table && cas_text(d, t, sizeof t) < 40;
+        }
         if(!c_is(v, 0)) terms[nt++] = c_mul(c_div(v, c_int(fact)), c_powi(c_sym(s), k));
     }
+    if(table && nc > 2 && !cas_error) { cas_work_trim(w0); cas_let(s, nc, nm, cell); }
+    if(top) cas_step("Put them in", WR_MACLAURIN);
     return nt ? c_sum(terms, nt) : c_int(0);
 }
 

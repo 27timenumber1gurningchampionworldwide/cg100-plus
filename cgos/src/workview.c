@@ -74,6 +74,15 @@ static bool mark_words(expr_t *e)
     for(int i = e->n - 2; i >= 0; i--) if(at(e, i) == ' ' && e->it[i + 1].up) e->it[i].up = 1;
     return true;
 }
+bool work_fact(char const *l)              /* a label that says what a value is, not what is done: no step of its own */
+{
+    static char const *const w[] = { "Holds", "Fails", "Domain", "Interval", "Set notation", "In set notation", "Discriminant", "Turning point:", "Coefficient", "Quotient", "Remainder", "Radius",
+        "Centre", "Top:", "Bottom:", "x:", "y:", "A:", "B:", "Solution", "Exactly one", "Value", "Point", "Median", "Rejected", "In decimals", "As a decimal", "In the ", "None", "Singular", "Term",
+        "Not ", "Modulus:", "Area", "Given", "Gives", "Found num", "Check n", "Neither", "Only ", "Claim", "Root:", "Roots:", "Root (", "Grows", "Exact", "No ", "n is", "The value", "The total",
+        "The target", "Less than", "Least", "Greatest", "Smallest", "Outside", "Independent", "Every ", "Printed", "Concentration", "This can" };
+    for(unsigned i = 0; i < sizeof w / sizeof *w; i++) if(!strncmp(l, w[i], strlen(w[i]))) return true;
+    return false;
+}
 /* the marks of a row that nobody gave any: a name before a ":", words, or maths alone */
 void work_kind(expr_t *e)
 {
@@ -86,9 +95,39 @@ void work_kind(expr_t *e)
         if(at(e, i) == ':' && e->it[i].up && (i + 1 == e->n || at(e, i + 1) == ' ')) colon = i;
         else letters += e->it[i].up && letter(at(e, i));
     }
-    if(words && colon > 0 && colon < 250 && letters > 2 && eq < 0) { e->step = WK_STEP; e->lab = (uint8_t)colon; }
+    char name[24];
+    int k = 0;
+    for(; k < e->n && k < 23 && at(e, k) < 0x80; k++) name[k] = (char)at(e, k);
+    name[k] = 0;
+    if(words && colon > 0 && colon < 250 && letters > 2 && eq < 0 && !work_fact(name)) { e->step = WK_STEP; e->lab = (uint8_t)colon; }
     else e->step = words || !e->n ? WK_NOTE : WK_LINE;
     e->step |= (uint8_t)end;
+}
+
+static int plain_kind(expr_t const *e)      /* what a row without marks will be, near enough: a sentence or a line */
+{
+    if(e->step & 0x3f) return e->step & 0x3f;
+    int run = 0;
+    for(int i = 0; i < e->n; i++) { run = at(e, i) >= 'a' && at(e, i) <= 'z' ? run + 1 : 0; if(run > 3) return WK_NOTE; }
+    return WK_LINE;
+}
+void work_names(expr_t *const *row, int n)
+{
+    for(int i = 0; i + 1 < n; i++) {
+        expr_t *e = row[i];
+        if(((e->step & 0x3f) && (e->step & 0x3f) != WK_NOTE) || e->step & (WK_END | WK_SET) || e->n < 5 || e->n > 44) continue;
+        if(!(at(e, 0) >= 'A' && at(e, 0) <= 'Z' && at(e, 1) >= 'a' && at(e, 2) >= 'a' && at(e, 2) < 0x100)) continue;
+        bool plain = true;
+        for(int k = 0; k < e->n && plain; k++) {
+            int const c = at(e, k);
+            plain = e->it[k].kind == IT_CHAR && c != ':' && c != '=' && c != '.' && c != '<' && c != '>' && c != 0x10 && c != 0x12 && c != '?';
+        }
+        int const next = row[i + 1]->n ? plain_kind(row[i + 1]) : WK_NOTE;
+        if(!plain || (next != WK_LINE && next != WK_LET && next != WK_ANS)) continue;
+        e->step = WK_STEP;
+        e->lab = (uint8_t)e->n;
+        if(e->n > 15 && at(e, 0) == 'Q' && !e->rule) e->rule = at(e, 10) == 'f' ? WR_QUAD : 0;       /* Quadratic formula */
+    }
 }
 
 //--- As it is read ----------------------------------------------------------------------------------------------------------
@@ -532,6 +571,10 @@ static char const *const rules[WR_COUNT] = {
     [WR_CHAIN] = "\x01" "dy\x02" "d\x90\x03=\x01" "dy\x02" "du\x03\xa9\x01" "du\x02" "d\x90\x03",
     [WR_PRODUCT] = "u\x01" "dv\x02" "d\x90\x03+v\x01" "du\x02" "d\x90\x03",
     [WR_QUOTIENT] = "\x01v\x01" "du\x02" "d\x90\x03-u\x01" "dv\x02" "d\x90\x03\x02v\x04" "2\x03\x03",
+    [WR_LOG_POWER] = "k ln a=ln a\x04k\x03",
+    [WR_LOG_ADD] = "ln a+ln b=ln ab",
+    [WR_LOG_LESS] = "ln a-ln b=ln\x01" "a\x02" "b\x03",
+    [WR_MACLAURIN] = "f(0)+f'(0)\x90+\x01" "f''(0)\x02" "2!\x03\x90\x04" "2\x03+...",
     [WR_QUAD] = "\x90=\x01-b\xe5\xbe\x05" "b\x04" "2\x03-4ac\x03\x02" "2a\x03",
 };
 static expr_t *rule_of(int r)
@@ -1018,6 +1061,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     }
     if(row[1] && !row[1]->n) { m2_free(row[1]); row[1] = NULL; }
     for(int i = 0; i < nwork; i++) { row_log(work[i], "WORK"); row[i + 2] = m2_copy(work[i], NULL, 0); }
+    if(!v.notes) work_names(row + 2, nwork);
     int lit = -1;
     v.why = os_extras && !v.notes && nwork > 0 && PART_QUIET(cas) && why_next(work, nwork, -1, 1) >= 0;
     if(os_extras && nwork > 0) clip_make(work, nwork);

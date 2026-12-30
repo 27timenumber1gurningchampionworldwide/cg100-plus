@@ -759,6 +759,20 @@ static void bd(cx a, int v)                 /* d/dx(a) */
 static bool bline(void) { bool const ok = bw(""); if(ok) cas_work_mark(WK_LINE, 0); return ok; }
 static void bstart(int v) { b0(); if(cas_steps_of) { bd(cas_steps_of, v); bs(" = "); } else bs("= "); }
 
+void cas_steps_conj(cx n, cx d, cx conj, cx nn, cx dd)
+{
+    cas_work("Multiply top and bottom by", conj);
+    cas_work_mark(WK_STEP, 0);
+    if(cas_error || !nn || !dd) return;
+    char t[60];
+    bool const one = c_is(n, 1), c1 = c_type(conj) == C_ADD, n1 = c_type(n) == C_ADD, d1 = c_type(d) == C_ADD;
+    snprintf(t, sizeof t, "= \x01%s%s\x02%s%s\x03", one ? "" : n1 ? "(\x06" "0)" : "\x06" "0", one ? "\x06" "1" : c1 ? "(\x06" "1)" : "\xa9\x06" "1", d1 ? "(\x06" "2)" : "\x06" "2", c1 ? "(\x06" "1)" : "\xa9\x06" "1");
+    cas_work_text("", t, (cx[]){ n, conj, d }, 3);
+    cas_work_mark(WK_LINE, 0);
+    if(c_is(dd, 1)) return;                 /* (the answer) */
+    cas_work_text("", "= \x01\x06" "0\x02\x06" "1\x03", (cx[]){ nn, dd }, 2);
+    cas_work_mark(WK_LINE, 0);
+}
 void cas_steps_line(cx a, int v) { bstart(v); bsigned(a); bline(); }
 void cas_steps_term(cx t, int v)
 {

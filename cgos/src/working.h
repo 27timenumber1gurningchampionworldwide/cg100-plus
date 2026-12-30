@@ -19,7 +19,7 @@ enum { WK_NONE,         /* no marks yet */
        WK_END = 0x80,   /* ... or this bit on any other kind: its maths is the answer */
        WK_SET = 0x40 }; /* ... and it is ready to be drawn (its words marked, its d/dx a fraction): only on the view's own copy */
 /* the general rules (workview.c has them) */
-enum { WR_NONE, WR_PARTS, WR_SUBST, WR_POWER_INT, WR_POWER_DIFF, WR_CHAIN, WR_PRODUCT, WR_QUOTIENT, WR_QUAD, WR_LIMITS, WR_COUNT };
+enum { WR_NONE, WR_PARTS, WR_SUBST, WR_POWER_INT, WR_POWER_DIFF, WR_CHAIN, WR_PRODUCT, WR_QUOTIENT, WR_QUAD, WR_LIMITS, WR_LOG_POWER, WR_LOG_ADD, WR_LOG_LESS, WR_MACLAURIN, WR_COUNT };
 
 /* one line on the screen: items i0..i1-1 of e (a table's row: its number in i0), from x, up/down around its text's top row */
 typedef struct { expr_t *e; int i0, i1, x, up, down; bool rule; uint8_t kind, less, big; int16_t num, w; } wvline_t;
@@ -33,6 +33,8 @@ int wv_line_w(wvline_t const *l);                       /* its width */
 void wv_draw_at(wvline_t const *l, int x, int y, uint16_t fg, int y0, int y1);
 extern bool wv_flat;                                    /* set round wv_wrap: every row as one run of words and maths: no names (dblearn.c's tables) */
 void work_kind(expr_t *row);                            /* the marks of a row that has none */
+bool work_fact(char const *label);                      /* a label that says what a value is ("Discriminant:"), not what is done */
+void work_names(expr_t *const *row, int n);             /* a short sentence that says what to do ("Quadratic formula") and has a line of maths after it is a step's name */
 
 extern bool working_notes;                              /* set before working_view: the page is one to read, not a Working */
 extern char working_title[48];                          /* set before working_view: what is being worked, "Trig Solve" */

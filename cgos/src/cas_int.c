@@ -1702,6 +1702,16 @@ void cas_work_limits(cx F, int s, cx lo, cx hi)
 }
 
 
+/* V210WORKING: the last lines of an integral between limits when F was found elsewhere: [F] from lo to hi, the limits put in, the value */
+void cas_work_boxed(cx F, int s, cx lo, cx hi, cx val)
+{
+    cas_work_text("", "= \x06" "E012", (cx[]){ F, lo, hi }, 3);
+    cas_work_mark(WK_LINE, 0);
+    cas_step("Put the limits in", 0);
+    cas_work_limits(F, s, lo, hi);
+    cas_work("=", val);
+    cas_work_mark(WK_ANS, 0);
+}
 /* NOV2FIX2: a sum written term by term as Working text (cas_show sorts sums): each term's ref from ref[*nr],
    "-" before a negative one; first: no "+" before the first */
 static void sum_text(cx A, char *t, int size, cx *ref, int *nr, bool first)
@@ -1967,6 +1977,8 @@ cx cas_defint(cx f, int s, cx lo, cx hi, int *status)
             cas_work_text("", t, ref, n);
         }
         else cas_work("F(x)=", F);
+        bool const to_inf = !na && !cas_area_wanted && (isinf(bx[j]) || isinf(bx[j + 1]));
+        if(to_inf) cas_step("Put the limits in", 0);
         cx end[2];
         for(int k = 0; k < 2; k++) {
             cx at = bp[j + k];
@@ -1997,6 +2009,12 @@ cx cas_defint(cx f, int s, cx lo, cx hi, int *status)
         if(piece && !cas_error) piece = cas_simplify(cas_tidy(piece));
         if(cas_error || !piece) return 0;
         if(na && nb > 2) cas_work("Integral of this part=", piece);
+        if(to_inf) {
+            bool const br = c_type(end[0]) == C_ADD || below0(end[0]);
+            cas_work_text("", br ? "= \x06" "0-(\x06" "1)" : "= \x06" "0-\x06" "1", (cx[]){ end[1], end[0] }, 2);
+            cas_work_mark(WK_LINE, 0);
+            box_on = true;
+        }
         total = c_add(total, piece);
     }
     total = cas_simplify(total);

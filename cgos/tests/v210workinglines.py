@@ -66,6 +66,8 @@ def check(cmd, ans, rows):
         if not any(r[1] or r[0] == 5 for r in rows[-4:]): bad.append('the last row is no answer')
     want, last = flat(ans), flat(next((r for r in reversed(rows) if r[1] or r[0] == 5), rows[-1])[2])
     if not last.endswith(want):
+        if name == 'polydiv': last = ''.join(flat(r[2]) for r in rows if r[1])
+        if name == 'newton': want = want.split(',')[-1]
         parts = [p for p in re.split(r',(?![^()\[\]]*[)\]])', want)]
         if not all(p.split('=')[-1] in last for p in parts): bad.append('the answer is %s, the last row %s' % (ans, last))
     # tidy

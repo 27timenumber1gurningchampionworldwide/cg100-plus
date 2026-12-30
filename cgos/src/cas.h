@@ -403,6 +403,8 @@ cx cas_de_back(cx r, int dep, int ind);                 /* its solution in the e
    \x05 a square root, \x06 k the value ref[k] (bracketed where it must be) */
 void cas_work_text(char const *label, char const *txt, cx const *ref, int nref);
 void cas_work_limits(cx F, int s, cx lo, cx hi);    /* NOV0FIX3: F(b)-F(a)=(F at b)-(F at a), the limits put in */
+bool cas_say_angle(cx a, int depth);        /* V210WORKING: the compound or double angle formula that a needs, as a step */
+void cas_work_boxed(cx F, int s, cx lo, cx hi, cx val);  /* V210WORKING: [F] from lo to hi, the limits put in, the value: the last lines */
 char const *cas_work_txt(int i);
 void cas_work_row_text(int i, char *out, int size);        /* the line as one row of Casio text (tests) */
 cx cas_work_ref(int i, int k);
