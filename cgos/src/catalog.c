@@ -867,7 +867,7 @@ static void draw_list(list_t const *l, level_t const *v, char const **part, int 
         if(!(todo >> k & 1)) continue;
         if(lit) popup_row(y, true, false, false);
         /* badges: 1-9, 0, A-Z; All's rows carry their own letters */
-        int b = v->kind == L_ALL ? (i < 26 ? 10 + i : -1) : (i < 36 ? i : -1);
+        int b = v->kind == L_ALL ? (i < 26 ? 10 + i : -1) : (i < (os_extras ? 39 : 36) ? i : -1);       /* (V210KEYS39) */
         if(b >= 0) badge(y - 2, b, lit);
         char one[2];
         char const *s;
@@ -5655,7 +5655,8 @@ bool catalog_run(cursor_t *c, int app)
         }
         else {
             int b = badge_of(k, alpha);
-            if(b >= 0 && b < n && b < 36) { sel = b; enter = true; }
+            if(b < 0 && os_extras) b = k == K_DOT ? 36 : k == K_EXP10 ? 37 : k == K_FORMAT ? 38 : -1;      /* V210KEYS39: past Z the keys with a space, " and Ans in red */
+            if(b >= 0 && b < n) { sel = b; enter = true; }
         }
         alpha = false;
         if(k == K_BACK || k == K_LEFT) continue;

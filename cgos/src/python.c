@@ -911,6 +911,7 @@ static int number_key(int k)
 {
     char const *s = typed(k, false);
     int i = s && !s[1] && *s >= '0' && *s <= '9' ? (*s + 9 - '0') % 10 : letter(k) >= 'a' && letter(k) <= 'z' ? letter(k) - 'a' + 10 : -1;
+    if(os_extras && (k == K_DOT || k == K_EXP10 || k == K_FORMAT)) i = k == K_DOT ? 36 : k == K_EXP10 ? 37 : 38;      /* V210KEYS39 */
     return i >= 0 && i < n_found ? i | POP_PICK : -1;
 }
 static char *long_name(char const *s)
