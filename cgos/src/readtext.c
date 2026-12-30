@@ -55,12 +55,22 @@ int rt_width(char const *s, bool bold)
     return smooth ? run(0, 0, 0, s, bold, 0) : os_text_raw_width(OSF_MENU, s) + bold;
 }
 
-int rt_maths(void)
+/* the maths' size, and its letters are open; -1: Casio's. line: no maths is on a line of its own at that size (45 KB less) */
+int rt_maths_of(bool line)
 {
     if(!smooth || !PART_QUIET(tex)) return -1;
     m2_tex_bold = set_v[SI_BOLDMATHS] == 1;
     int const s = rt_size();
-    return tex_letters(s) ? s : -1;
+    return (line ? tex_letters_line(s) : tex_letters(s)) ? s : -1;
+}
+int rt_maths(void) { return rt_maths_of(false); }
+/* In a form, whose own parts are open: are its letters open too, or is there room without closing what it works with? */
+bool rt_room(void)
+{
+    if(!os_extras || !set_v[SI_SMOOTHTEXT]) return true;
+    int const s = set_v[SI_TEXTSIZE];
+    if(PART_IS_OPEN(tex) && (s == RT_SMALL ? PART_IS_OPEN(rfs) : s == RT_LARGE ? PART_IS_OPEN(rfl) && PART_IS_OPEN(texm) : PART_IS_OPEN(rfn))) return true;
+    return parts_spare(RT_ROOM);
 }
 popitem_t rt_bold_item(void) { return (popitem_t){ "Bold Maths", set_v[SI_BOLDMATHS] == 1 ? "On" : "Off", 0 }; }
 void rt_bold_turn(void)
@@ -134,6 +144,7 @@ void rt_sign(void)
     }
 }
 
+bool rt_signed(void) { return sign == 2; }
 static char const *const names[RT_SIZES] = { "Small", LANG_ID(474, "Normal"), "Large" };
 popitem_t rt_item(void) { return (popitem_t){ "Text Size", names[rt_size()], 0 }; }
 bool rt_choose(void (*behind)(void))

@@ -232,6 +232,7 @@ static char const *item_name(int item);
 /* V210WORKING: what the Catalog calls a command ("fnrange(": "Range of a Function"), for the Working's question; NULL: it is none */
 char const *cat_command_name(char const *name)
 {
+    LATE(catalog);
     int const h = cat_help_by_name(name);
     return h < 0 ? NULL : item_name(cat_help_item[h]);
 }

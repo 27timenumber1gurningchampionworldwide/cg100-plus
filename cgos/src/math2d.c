@@ -124,6 +124,20 @@ uint16_t m2_shown_code(expr_t const *e, int i)
         return k;
     return k + 32;
 }
+/* (in the core: the symbolic maths and the Working ask for it too, and opened the graphs' part, 300 KB, for that) */
+void shown_letters(expr_t *e)
+{
+    if(!e) return;
+    uint16_t was = 0;                   /* (a letter is changed after the next one is read: AD is a and d, not a word's D) */
+    for(int i = 0; i < e->n; i++) {
+        item_t *t = &e->it[i];
+        uint16_t k = t->kind == IT_CHAR ? m2_shown_code(e, i) : 0;
+        if(was) t[-1].code = was;
+        was = k;
+        shown_letters(t->a); shown_letters(t->b); shown_letters(t->c); shown_letters(t->d);
+    }
+    if(was) e->it[e->n - 1].code = was;
+}
 
 static uint16_t ink = OS_BLACK;   /* colour of the text being drawn */
 static bool blue_brackets;        /* drawing the input line */

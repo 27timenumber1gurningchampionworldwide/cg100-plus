@@ -102,7 +102,7 @@ static bool mark_words(expr_t *e)
         if(n == 2 && t[1] >= 'A' && t[1] <= 'Z' && *t >= 'a') word = false;                                       /* dN, iS */
         if(n == 2 && t[1] == 'e' && *t < 'a' && k < e->n && e->it[k].kind == IT_POW) word = false;              /* Be²ˣ */
         if(word && n == 2 && !lang_cur && t[1] >= 'a') {            /* mu², 2gh, mj: two letters are a product, but for these */
-            static char const two[] = "is at in on of or to by so if an as up no it be do we us my nd rd st th ie eg Eq vs";
+            static char const two[] = "is at in on of or to by so if an as up no it be do we us my nd rd st th ie eg Eq vs de";
             char const a_[3] = { (char)(*t | 32), t[1], 0 }, *w = strstr(two, a_);
             word = *t == 'E' ? t[1] == 'q' : t[1] == 'r' && (*t == 'M' || *t == 'A') ? true : w && (w - two) % 3 == 0 && !(*t < 'a' && t[1] == 'd');
         }
@@ -796,11 +796,12 @@ static void ready(expr_t *e)
 
 typedef struct { int w, up, down; } size_;
 static bool page_on_;                       /* the lines are for the page of its own, not inside a form */
-static void letters_on(void)
+static bool no_room;                        /* a form without the memory for them: laid out and drawn in Casio's */
+static void letters_on(bool own)            /* own: a page of its own */
 {
-    if(wv_flat == 2) { rt_casio(); ts = -1; return; }
+    if(wv_flat == 2 || (!own && no_room)) { rt_casio(); ts = -1; return; }
     rt_page();
-    ts = rt_maths();
+    ts = rt_maths_of(!own);
 }
 
 static void hold(size_ *s, int up, int down) { if(up > s->up) s->up = up; if(down > s->down) s->down = down; }
@@ -1017,7 +1018,8 @@ int wv_wrap(expr_t *e, wvline_t *L, int n, int max, int width)
 }
 static int wrap(expr_t *e, wvline_t *L, int n, int max, int width)
 {
-    letters_on();
+    no_room = !rt_room();
+    letters_on(false);
     page_on_ = false;
     if(wv_flat) {
         if(!(e->step & WK_SET)) { mark_words(e); as_read(e); e->step = WK_NOTE | WK_SET; }
@@ -1147,6 +1149,7 @@ static void say_row(expr_t *e)
 }
 #endif
 static int clip_a, clip_b;
+static bool page_moved;
 static void draw_line(wvline_t const *l, int x, int y, uint16_t fg)
 {
     int const L = y + l->up;
@@ -1196,7 +1199,7 @@ static void draw_line(wvline_t const *l, int x, int y, uint16_t fg)
 }
 void wv_draw_at(wvline_t const *l, int x, int y, uint16_t fg, int y0, int y1)
 {
-    letters_on();
+    letters_on(false);
     page_on_ = false;
     lit_line = fg == OS_WHITE;
     if(y + l->up + l->down < y0 || y > y1) return;
@@ -1700,23 +1703,93 @@ static int page_last(int y, bool *cut, bool *more)
     }
     return i - 1;
 }
+/* What stays on the page when it scrolls is moved, not drawn again: drawing it is most of a DOWN. was_top, was_last: the page VRAM has, -1: it
+   can't be used. from..to: the lines there are to draw; false: all of it. (v210workviewtest: SIM_MOVECHECK compares the two) */
+static int was_top = -1, was_last;
+static bool was_cut;
+static bool has_rule(int i) { return v.L[i].kind == LN_NAME && v.L[i].e->rule; }
+static void wipe(int y0, int y1) { if(y0 < READ_TOP - 1) y0 = READ_TOP - 1; if(y0 < FR_H) drect(FR_X, FR_Y + y0, FR_X + FR_W - 1, FR_Y + (y1 < FR_H ? y1 : FR_H - 1), OS_WHITE); }
+static int tall(int a, int b) { int h = 0; while(a < b) h += high(a++); return h; }
+static bool by_moving(int last, bool cut, int *from, int *to, int *also)
+{
+    int const t = v.top, up = t > was_top, d = up ? tall(was_top, t) : tall(t, was_top), a = READ_TOP - 1, y = read_y(&v.pg, t);
+    if(was_top < 0 || t == was_top || v.lit || v.maxx || BAR_ON(bar_sees)) return false;
+    /* (a table's edge and the answer's shade reach into the line beside them) */
+    int const edge = up ? t : was_top;
+    if(d > 120 || v.L[edge].kind == LN_ANS || v.L[edge - 1].kind == LN_LET || v.L[edge - 1].kind == LN_ANS || has_rule(edge - 1)) return false;
+    uint16_t *const p = gint_vram + DWIDTH * FR_Y;
+    if(up) {
+        int k = was_last + 1;
+        if(y + tall(was_top, k) > FR_H - 6) k--;        /* (its last rows may have been cut off) */
+        while(k > t && (v.L[k - 1].kind == LN_LET || has_rule(k - 1))) k--;
+        if(k <= t) return false;
+        for(int r = a; r < FR_H - d; r++) memcpy(p + DWIDTH * r, p + DWIDTH * (r + d), DWIDTH * 2);
+        wipe(a, y - 2);                     /* (a line's ink may stand a row over it or under it) */
+        wipe(k > was_last && !was_cut ? FR_H - d : y + tall(t, k) - (k < v.n && v.L[k].kind == LN_ANS ? 2 : 0), FR_H - 1);
+        *from = k; *to = last + cut;
+    }
+    else {
+        if(last > was_last || cut || v.L[last].kind == LN_LET || has_rule(last) || (last && has_rule(last - 1))) return false;
+        for(int r = FR_H - 1; r >= a + d; r--) memcpy(p + DWIDTH * r, p + DWIDTH * (r - d), DWIDTH * 2);
+        wipe(a, y + d - 2);
+        *from = t; *to = was_top - 1;
+        if(last < was_top) return false;
+        wipe(y + tall(t, last) - (v.L[last].kind == LN_ANS ? 2 : 0), FR_H - 1);     /* (that line is drawn again: the ink of the next one stands in it) */
+        *also = last;
+    }
+    drect(FR_X + WIDTH + 1, FR_Y + a, FR_X + FR_W - 1, FR_Y + FR_H - 1, OS_WHITE);
+    return true;
+}
+static void page_(void);
 static void page(void)
 {
-    letters_on();
+#ifdef M2_HOST
+    if(getenv("SIM_MOVECHECK") && was_top >= 0) {
+        static uint16_t a[DWIDTH * DHEIGHT];
+        int const t = was_top;
+        page_();
+        memcpy(a, gint_vram, sizeof a);
+        bool const did = page_moved;
+        was_top = -1;
+        page_();
+        int x0 = DWIDTH, y0 = -1, x1 = -1, y1 = -1;
+        for(int i = 0; i < DWIDTH * DHEIGHT; i++) if(a[i] != gint_vram[i]) { int const x = i % DWIDTH; if(y0 < 0) y0 = i / DWIDTH; y1 = i / DWIDTH; if(x < x0) x0 = x; if(x > x1) x1 = x; }
+        if(did) fprintf(stderr, "MOVED %d %d %s %d,%d-%d,%d\n", t, v.top, y0 < 0 ? "same" : "WRONG", x0, y0, x1, y1);
+        return;
+    }
+    was_top = -1;                           /* (what a page says is said whole) */
+#endif
+    page_();
+}
+static void page_(void)
+{
+    letters_on(true);
     page_on_ = true;
-    os_clear();
-    db_status_more(v.title[0] ? TR(v.title) : TR("Working"), NULL);
-    if(v.why) os_text(FR_X + at_right(380) - os_text_width(OSF_MENU, WHY_HINT), FR_Y + 3, OSF_MENU, 0xad55, WHY_HINT);
     m2_clip(READ_TOP - 1, FR_H - 1);
     clip_a = READ_TOP - 1; clip_b = FR_H - 1;
-    int y = read_y(&v.pg, v.top);
+    int y = read_y(&v.pg, v.top), first = read_line(&v.pg, v.top), end, also = -1;
     bool cut, more;
     int const last = page_last(y, &cut, &more);
+    page_moved = by_moving(last, cut, &first, &end, &also);
+    if(page_moved) y += tall(v.top, first);
+    else {
+        end = last + cut;
+        os_clear();
+        db_status_more(v.title[0] ? TR(v.title) : TR("Working"), NULL);
+        if(v.why) os_text(FR_X + at_right(380) - os_text_width(OSF_MENU, WHY_HINT), FR_Y + 3, OSF_MENU, 0xad55, WHY_HINT);
+        if(v.top && BAR_CAN(bar_open)(y, (uint32_t)v.top, BAR_PAGE)) {      /* V220TOPBAR: what has gone off the top shows through it */
+            while(first > 0 && y > 0) y -= high(--first);
+            m2_clip(0, FR_H - 1);
+            clip_a = 0;
+        }
+    }
+    was_top = v.top; was_last = last; was_cut = cut;
 #ifdef M2_HOST
     /* the rows that aren't there whole: what a Working says doesn't depend on where the page ends */
     for(int i = 0; i < v.n; i++) if(!v.L[i].i0 && (v.L[i].kind == LN_LET || v.L[i].kind == LN_NAME || v.L[i].i1 < v.L[i].e->n || i < v.top || i > last)) say_row(v.L[i].e);
 #endif
-    for(int i = read_line(&v.pg, v.top); i <= last + cut; i++) {
+    for(int i = first; i <= end || also >= 0; i++) {
+        if(i > end) { y += tall(i, also); i = also; also = -1; }
         wvline_t const *l = &v.L[i];
         int const h = high(i);
         lit_line = v.lit && l->e == v.lit;
@@ -1737,9 +1810,10 @@ static void page(void)
     }
     lit_line = false;
     read_bar(&v.pg, v.top);
-    if(more) for(int k = 0; k < 5; k++) drect(FR_X + FR_W - 15 + k, FR_Y + FR_H - 7 + k, FR_X + FR_W - 7 - k, FR_Y + FR_H - 7 + k, BLUE);      /* there is more below */
+    if(more) for(int k = 0; k < 5; k++) drect(FR_X + FR_W - 13 + k, FR_Y + FR_H - 7 + k, FR_X + FR_W - 5 - k, FR_Y + FR_H - 7 + k, BLUE);      /* there is more below */
     m2_clip(23, FR_H - 1);
     rt_sign();
+    if(rt_signed()) was_top = -1;           /* (the next key takes it away again) */
 }
 /* the lines of e on the page, all of them if they fit */
 static void in_sight(expr_t const *e)
@@ -1823,7 +1897,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     int const nrow = nwork + 2;
     void *room = malloc(WORK_ROOM + (size_t)nrow * 512);
     if(!room) { popup_message("Not enough memory", NULL, NULL); return; }
-    letters_on();
+    letters_on(true);
     free(room);
     expr_t **row = calloc((size_t)nrow, sizeof *row);
     v.max = 6 * nrow + 40;
@@ -1905,7 +1979,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     int at_i = 0;
     key_wait_release();
     anim_settle(24, FR_H - 1);
-    letters_on();
+    letters_on(true);
     if(ts < 0) for(int i = 0; i < nrow; i++) if(row[i]) {        /* (Casio's letters: maths of the words' size) */
         m2_set_small(row[i]);
         if(row[i]->n && row[i]->it[0].kind == IT_GRID) for(int k = 0; k < (row[i]->it[0].code >> 8) * (row[i]->it[0].code & 255); k++) m2_set_small(m2_grid_cell(&row[i]->it[0], k));
@@ -1943,9 +2017,12 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
             int moved = 0;
             if(k == K_DOWN) for(int i = from; i < read_line(&v.pg, v.top) || (moved < STEP_PX && v.top < last); i++) { if(i >= read_line(&v.pg, v.top)) v.top++; moved += high(i); }
             if(k == K_UP) for(int i = from - 1; i >= read_line(&v.pg, v.top) || (moved < STEP_PX && v.top > 0); i--) { if(i < read_line(&v.pg, v.top)) v.top--; if(i < 0) { v.top = 0; break; } moved += high(i); }
-#ifndef M2_HOST                             /* (the simulator says each page again: its tests read them) */
+#ifdef M2_HOST                              /* (the simulator says each page again where a test reads them) */
+            same = v.top == was && !(sim_log_on && sim_log_on());
+#else
             same = v.top == was;
 #endif
+            continue;
         }
         else if(k == K_LEFT) { v.hx -= 24; if(v.hx < 0) v.hx = 0; }
         else if(k == K_RIGHT) { v.hx += 24; if(v.hx > v.maxx) v.hx = v.maxx; }
@@ -1953,7 +2030,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
             wvline_t const was = v.L[v.top];
             if(rt_tools(k, page)) {
                 at_e = v.top ? was.e : NULL; at_i = was.i0;
-                letters_on();
+                letters_on(true);
                 v.top = 0;
                 lay_out(row, nrow, 2);
                 for(int i = 0; at_e && i < v.n; i++) if(v.L[i].e == at_e && v.L[i].i0 <= at_i) v.top = i;
@@ -1962,7 +2039,9 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
             else if(k == K_TOOLS && !rt_smooth()) break;
         }
         else if(k != K_SHIFT && k != K_ALPHA) break;
+        was_top = -1;                       /* (the next page is drawn whole) */
     }
+    was_top = -1;
     why_rows = NULL;
     for(int i = 0; i < nrow; i++) if(row[i]) m2_free(row[i]);
     free(row);

@@ -5556,10 +5556,12 @@ static void draw_result(void)
 }
 static int rl_high(int i) { return rl[i].h; }
 static read_page_t res_page(void) { return (read_page_t){ rl_n, VALUE_Y, VALUE_Y + WINDOW + 2, rl_high, false }; }
+static bool res_kept;                   /* only its place has changed: the lines are there already (laying them out is a third of a DOWN) */
 static void draw_result_(void)
 {
     xblank();
-    result_layout();
+    if(!res_kept || !rl_n) result_layout();
+    res_kept = false;
     read_page_t const pg = res_page();
     int const last = read_last(&pg);
     if(res_first > last) res_first = last;
@@ -5880,12 +5882,14 @@ static bool result_screen(void)
             static popitem_t const it[2] = { { "Show Working", NULL, 0 }, { "Solve It", NULL, 0 } };
             static popitem_t const itd[2] = { { "Show Working", NULL, 0 }, { "Draw", NULL, 0 } };      /* PFIX2 */
             bool drw = (which == X_INVERSE || which == X_COMPOSE) && draw_x;
+            res_kept = true;                /* (behind the popup, and after it) */
             int r = popup_list("Tools", drw ? itd : it, drw || (is_formed() && f_ok) ? 2 : 1, 0, draw_result);
+            res_kept = r < 0;
             if(r == 0) show_work();
             if(r == 1 && drw) { make_draw(); return false; }
             if(r == 1) { want_solve = true; return false; }
         }
-        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); res_first = read_key(&pg, k, res_first); }
+        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); res_first = read_key(&pg, k, res_first); res_kept = true; }
         else if(k == K_LEFT && res_hx > 0) res_hx -= 24;           /* UX9: a headline wider than the screen */
         else if(k == K_RIGHT && res_hx < res_hmax) res_hx += 24;
     }

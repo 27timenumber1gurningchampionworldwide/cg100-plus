@@ -40,6 +40,7 @@ static void ask(int set, int id, tx_glyph_t *g)
     default:  tx_28(id, g, NULL, 0, 0, 0, 0, 0, NULL, 0);
     }
 }
+bool tex_letters_line(int size) { return size < 2 || PART_QUIET(texm); }       /* maths in lines of words, or a size smaller: never the largest of its size */
 bool tex_letters(int size)                 /* (the three smaller sets are the engine's own pack: every page has them) */
 {
     unsigned want = 0;
