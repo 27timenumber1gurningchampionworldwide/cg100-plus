@@ -38,4 +38,7 @@ Adding 256 KB was tried first and refused: Casio's apps were closed too, and ope
 
 One time, the Working in Practise in OLED (94 ms, 84 before), depends on what the keys before it left in memory: with them pressed at another pace `main` without this branch took 94.2 ms and with it 93.8.
 
+Not from this job: `v1apps2test` fails now and then on a busy PC (one run in six when tried), a Memory screen 42 to 48 pixels apart. It is the last figure of the free space, 13752 or 13756 KBytes: the simulator
+counts it from the disk blocks of the test's files, which the PC may not have written yet. `main` does the same (7 of 900 screens, 12 of 900 here). It wants the files' sizes instead.
+
 The last step is `run.sh --touched` on the final commit; its result is in the job's closing message, as nothing is committed after it. Inbox: no notes. For Criftal: nothing found.
