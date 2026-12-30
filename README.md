@@ -54,6 +54,8 @@ Graphs with their roots, turning points and where they meet, as exact values whe
 
 Dyna Graph, Conic Graphs, Geometry, Financial, Statistics, Distribution, Recursion and Spreadsheet are there too, as on Casio's OS.
 
+In **Recursion → TOOLS → Find Formula**, enter each term with **EXE**. Select **Execute** or press **EXE** on the blank row to solve. Switching to **Result** saves the term being entered and solves immediately. Use the arrows to select a term, then press **OK** to edit it, type to replace it or press **DEL** to remove it. **BACK** from the answer returns to the list. For example, 1, 4, 9, 16 gives u(n) = n² and predicts 25. The first term is u(1). A finite list can fit more than one rule.
+
 ### Python
 
 MicroPython 1.29, with files, statistics, fractions, json and more. Scripts written for Casio's Python still run. [What it can do](docs/PYTHON.md).

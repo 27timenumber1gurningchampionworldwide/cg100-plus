@@ -23,6 +23,9 @@
 #include "settings.h"
 #include "catalog.h"
 #include "x_eqx.h"
+#include "eqapp.h"
+
+extern bopti_image_t img_eq_execute;
 #include <gint/display.h>
 
 extern bopti_image_t img_recur_tabs, img_recur_execute;
@@ -736,11 +739,349 @@ static void delete_formula(int seq)
 }
 
 /* seq: the formula the cursor is on, or -1 */
+/* Find Formula. Index the first supplied term at 1, independently of table setup. */
+static char rule_lines[12][64];
+static int rule_count;
+
+
+static void rule_add(char const *s)
+{
+    while(*s && rule_count < 12) {
+        char *line = rule_lines[rule_count++];
+        int len = 0, split = 0;
+        while(s[len] && len < 63) {
+            line[len] = s[len];
+            line[len+1] = 0;
+            if(os_text_raw_width(OSF_MENU, line) > 288) break;
+            if(s[len] == ' ') split = len;
+            len++;
+        }
+        if(s[len] && split) len = split;
+        line[len] = 0;
+        s += len;
+        while(*s == ' ') s++;
+    }
+}
+
+static bool rule_equal(double a, double b)
+{
+    return isfinite(a) && isfinite(b) && fabs(a-b) <= 1e-10 * (fabs(a)+fabs(b));
+}
+
+static void rule_term(char *out, int size, double c, char const *var)
+{
+    if(!c) return;
+    char v[32] = "";
+    if(!*var || fabs(c) != 1) ev_num_text(fabs(c), 10, '-', v, sizeof v);
+    int len = strlen(out);
+    snprintf(out+len, size-len, "%s%s%s", len ? (c < 0 ? " - " : " + ") : c < 0 ? "-" : "", v, var);
+}
+
+static void rule_solve(double const *a, int n)
+{
+    char expr[176] = "", buf[208], v[32];
+    double first = a[0], d = a[1]-first, last = a[n-1], next = 0;
+    double r = first ? a[1]/first : 0;
+    double m = n >= 3 && d ? (a[2]-a[1])/d : 0, b = a[1]-m*first;
+    bool linear = true, geometric = first != 0, affine = n >= 4 && d, fib = n >= 4;
+    for(int i = 1; i < n; i++) {
+        /* Cancellation can leave a small residual when the sequence crosses zero. */
+        linear &= rule_equal(a[i], first+i*d) ||
+                  fabs(a[i]-(first+i*d)) <= 1e-14*(fabs(first)+fabs(i*d));
+        geometric &= rule_equal(a[i], r*a[i-1]);
+        affine &= rule_equal(a[i], m*a[i-1]+b);
+        if(i >= 2) fib &= rule_equal(a[i], a[i-1]+a[i-2]);
+    }
+    rule_count = 0;
+    char const *kind = NULL;
+    bool recursive = false;
+    if(linear) {
+        kind = d ? "Arithmetic" : "Constant";
+        rule_term(expr, sizeof expr, d, "n");
+        rule_term(expr, sizeof expr, first-d, "");
+        if(!*expr) strcpy(expr, "0");
+        next = last+d;
+    }
+    else if(geometric && !r) {
+        /* A recurrence avoids 0^0 at n=1. */
+        kind = "Geometric";
+        recursive = true;
+        strcpy(expr, "0u(n-1)");
+    }
+    else if(geometric) {
+        kind = "Geometric";
+        ev_num_text(first, 10, '-', v, sizeof v);
+        char ratio[32];
+        ev_num_text(r, 10, '-', ratio, sizeof ratio);
+        snprintf(expr, sizeof expr, "%s%s(%s)^(n-1)", first == 1 ? "" : v, first == 1 ? "" : " x ", ratio);
+        next = last*r;
+    }
+    else if(fib || affine) {
+        recursive = true;
+        kind = fib ? "Fibonacci type" : "Recurrence";
+        if(fib) {
+            strcpy(expr, "u(n-1) + u(n-2)");
+            next = last+a[n-2];
+        }
+        else {
+            rule_term(expr, sizeof expr, m, "u(n-1)");
+            rule_term(expr, sizeof expr, b, "");
+            if(!*expr) strcpy(expr, "0");
+            next = m*last+b;
+        }
+    }
+    else if(n >= 3) {
+        /* Expand forward differences into powers of n. Check every term. */
+        double q = (a[2]-a[1]-d)/2;
+        double c = n >= 4 ? (a[3]-a[2]-(a[2]-a[1])-2*q)/6 : 0;
+        if(rule_equal(a[2]-a[1], d)) q = 0;
+        if(n >= 4 && rule_equal(a[3]-a[2], d+4*q)) c = 0;
+        double p2 = q-6*c, p1 = d-3*q+11*c, p0 = first-d+2*q-6*c;
+        if(rule_equal(q, 6*c)) p2 = 0;
+        if(rule_equal(d, 3*q-11*c)) p1 = 0;
+        if(rule_equal(first, d-2*q+6*c)) p0 = 0;
+        bool fits = true;
+        for(int i = 1; i <= n+1; i++) {
+            next = ((c*i+p2)*i+p1)*i+p0;
+            if(i <= n && !rule_equal(a[i-1], next)) fits = false;
+        }
+        if(fits) {
+            kind = c ? "Cubic" : "Quadratic";
+            rule_term(expr, sizeof expr, c, "n^3");
+            rule_term(expr, sizeof expr, p2, "n^2");
+            rule_term(expr, sizeof expr, p1, "n");
+            rule_term(expr, sizeof expr, p0, "");
+        }
+    }
+    if(!kind || !isfinite(next)) {
+        rule_add("No simple rule found");
+        rule_add("Check the terms or try");
+        rule_add("a different sequence.");
+        return;
+    }
+    snprintf(buf, sizeof buf, "Possible rule: %s", kind);
+    rule_add(buf);
+    snprintf(buf, sizeof buf, "u(n) = %s", expr);
+    rule_add(buf);
+    for(int i = 0; recursive && i < (fib ? 2 : 1); i++) {
+        ev_num_text(a[i], 10, '-', v, sizeof v);
+        snprintf(buf, sizeof buf, "u(%d) = %s", i+1, v);
+        rule_add(buf);
+    }
+    ev_num_text(next, 10, '-', v, sizeof v);
+    snprintf(buf, sizeof buf, "Next: u(%d) = %s", n+1, v);
+    rule_add(buf);
+}
+
+/* The same 24-pixel rows as the question forms. Keep Execute in view. */
+static void finder_page(void)
+{
+    eq_blank();
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, "Find Formula");
+}
+
+static void finder_scroll(int top, int rows, int shown)
+{
+    if(rows <= shown) return;
+    int y0 = 48 + 144*top/rows, y1 = 48 + 144*(top+shown)/rows - 1;
+    if(y1 < y0+3) y1 = y0+3;
+    if(y1 > 191) { y0 = 188; y1 = 191; }
+    eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
+    eq_bar(LIST_SB_X-1, y0+1, LIST_SB_X+1, y1-1, OS_BLACK);
+}
+
+static void finder_draw(double const *terms, int n, int sel, int top, cursor_t *edit, expr_t *e)
+{
+    finder_page();
+    for(int i = top; i <= n+1 && i < top+6; i++) {
+        int y = 48 + 24*(i-top);
+        bool lit = i == sel && !edit;
+        if(i == n+1) {
+            dsubimage(FR_X+at_right(289), FR_Y+y, &img_eq_execute, 0, lit ? 24 : 0, 90, 24, DIMAGE_NONE);
+            continue;
+        }
+        uint16_t ink = lit ? OS_WHITE : OS_BLACK;
+        if(lit) eq_bar(0, y, list_end(n+2 > 6), y+23, OS_BLACK);
+        char label[32], value[32];
+        snprintf(label, sizeof label, "Term %d=", i+1);
+        int x = eq_put(18, y, OSF_MATH, ink, label) + 6;
+        if(i == sel && edit) field_line(e, edit, x, at_right(376), y, y, y+23);
+        else {
+            if(i < n) ev_num_text(terms[i], 10, (char)0x87, value, sizeof value);
+            else strcpy(value, n < 2 ? "?" : "");
+            eq_put(x, y, os_text_width(OSF_MATH, value) <= at_right(360)-x ? OSF_MATH : OSF_MENU, ink, value);
+        }
+        if(lit) eq_pencil(y);
+    }
+    finder_scroll(top, n+2, 6);
+    eq_tab_bar(TB_SETUP);
+}
+
+/* Only parse the notation generated by rule_solve. Use the maths editor's
+   subscript and power cells so the answer follows the current font. */
+static bool finder_math(char const *s, int y, uint16_t ink)
+{
+    expr_t *e = m2_new(NULL, 0, false);
+    if(!e) return false;
+    cursor_t c = { e, 0 };
+    bool next = !strncmp(s, "Next: ", 6);
+    int left = 18;
+    if(next) { s += 6; left += os_text_width(OSF_MENU, "Next:") + 8; }
+    while(*s) {
+        if(!strncmp(s, "u(", 2) && strchr(s+2, ')')) {
+            expr_t *sub = m2_new(NULL, 0, false);
+            if(!sub) { m2_free(e); return false; }
+            cursor_t sc = { sub, 0 };
+            m2_insert_char(&c, 'u');
+            s += 2;
+            while(*s != ')') m2_insert_char(&sc, *s++);
+            s++;
+            m2_insert_note(&c, ND_SUB, sub);
+            m2_free(sub);
+        }
+        else if(!strncmp(s, "^(n-1)", 6)) { m2_insert_pow(&c, "n-1"); s += 6; }
+        else if(*s == '^' && (s[1] == '2' || s[1] == '3')) {
+            char power[] = { s[1], 0 };
+            m2_insert_pow(&c, power);
+            s += 2;
+        }
+        else {
+            if(*s != ' ') m2_insert_char(&c, *s == 'x' ? 0xa9 : (unsigned char)*s);
+            s++;
+        }
+    }
+    int w, up, down;
+    m2_measure(e, &w, &up, &down);
+    if(w > FR_W-left-18 || up+down > 32) {
+        m2_set_small(e);
+        m2_measure(e, &w, &up, &down);
+    }
+    bool fits = w <= FR_W-left-18 && up+down <= 32;
+    if(fits) {
+        if(next) eq_put(18, y+5, OSF_MENU, OS_BLACK, "Next:");
+        m2_draw_color(e, left, y+(28-up-down)/2+up, ink);
+    }
+    m2_free(e);
+    return fits;
+}
+
+static bool finder_answer(double const *terms, int n)
+{
+    rule_solve(terms, n);
+    int top = 0;
+    while(1) {
+        finder_page();
+        for(int i = top; i < rule_count && i < top+5; i++) {
+            int y = 48 + 28*(i-top);
+            char const *line = rule_lines[i];
+            uint16_t ink = !strncmp(line, "u(n)", 4) ? EQ_BLUE : OS_BLACK;
+#ifdef M2_HOST
+            if(getenv("SIM_TEXTLOG")) fprintf(stderr, "RULE %s\n", line);
+#endif
+            if((!strstr(line, "u(") && !strchr(line, '^')) || !finder_math(line, y, ink))
+                os_text_raw(FR_X+18, FR_Y+y+5, OSF_MENU, ink, line);
+        }
+        finder_scroll(top, rule_count, 5);
+        eq_tab_bar(TB_SOLVED);
+        dupdate();
+        int k = key_wait();
+        if(k == K_DOWN && top+5 < rule_count) top++;
+        if(k == K_UP && top) top--;
+        if(k == K_HOME) return true;
+        if(k == K_PREVTAB || k == K_BACK || k == K_OK || k == K_EXE || k == K_AC) return false;
+    }
+}
+
+static void find_formula(void)
+{
+    int n = 0, cap = 0, sel = 0, top = 0;
+    double *terms = NULL;
+    expr_t *e = m2_new(NULL, 0, false);
+    if(!e) { popup_message("Memory ERROR", NULL, draw_sequences); return; }
+    cursor_t c = { e, 0 };
+    bool editing = false;
+    while(1) {
+        if(top > n-4) top = n > 4 ? n-4 : 0;
+        if(sel < top) top = sel;
+        if(sel == n+1) top = n > 4 ? n-4 : 0;
+        else if(sel >= top+5) top = sel-4;
+        finder_draw(terms, n, sel, top, editing ? &c : NULL, e);
+        dupdate();
+        int k = key_wait();
+        if(k == K_HOME) { xq_home = true; break; }
+        if(k == K_BACK || k == K_AC) {
+            if(!editing) break;
+            editing = false;
+            m2_clear(e);
+            c = (cursor_t){ e, 0 };
+            continue;
+        }
+        if(!editing) {
+            if(k == K_UP || k == K_DOWN) { sel = list_step(k, sel, n+2); continue; }
+            if(k == K_PGUP || k == K_PGDOWN) { sel = k == K_PGUP ? 0 : n+1; continue; }
+            if(k == K_DEL) {
+                if(sel < n) {
+                    memmove(terms+sel, terms+sel+1, (n-sel-1)*sizeof *terms);
+                    n--;
+                }
+                continue;
+            }
+            if(k == K_OK || k == K_EXE || k == K_NEXTTAB) {
+                if(k == K_NEXTTAB || sel == n+1 || (sel == n && k == K_EXE && n >= 2)) {
+                    if(n < 2) { popup_message("Enter at least two terms", NULL, NULL); sel = n; continue; }
+                    if(finder_answer(terms, n)) { xq_home = true; break; }
+                    continue;
+                }
+                if(sel < n) {
+                    char value[32];
+                    ev_num_text(terms[sel], 10, (char)0x87, value, sizeof value);
+                    m2_insert_string(&c, value);
+                }
+                editing = true;
+                continue;
+            }
+            if(sel > n) continue;
+        }
+        if(k != K_EXE && k != K_OK && k != K_NEXTTAB) {
+            keypad_type(&c, k);
+            editing = !m2_empty(e);
+            continue;
+        }
+        if(m2_empty(e)) { editing = false; continue; }
+        char ascii[512];
+        double x;
+        sh_ascii(e, ascii, sizeof ascii);
+        if(!ev_value(ascii, &x) || !isfinite(x)) {
+            popup_message("Enter a real number", NULL, NULL);
+            continue;
+        }
+        if(sel == n && n == cap) {
+            int more = cap ? 2*cap : 16;
+            double *p = realloc(terms, more*sizeof *terms);
+            if(!p) { popup_message("Memory ERROR", NULL, NULL); continue; }
+            terms = p;
+            cap = more;
+        }
+        terms[sel++] = x;
+        if(sel > n) n = sel;
+        editing = false;
+        m2_clear(e);
+        c = (cursor_t){ e, 0 };
+        if(k == K_NEXTTAB) {
+            if(n < 2) popup_message("Enter at least two terms", NULL, NULL);
+            else if(finder_answer(terms, n)) { xq_home = true; break; }
+        }
+    }
+    free(terms);
+    m2_free(e);
+}
+
+
 static void sequence_tools(int seq)
 {
     int sel = 0;
     while(1) {
-        popitem_t it[6];
+        popitem_t it[7];
         int n = 0, t;
         if(seq >= 0) {
             it[n++] = (popitem_t){ "Select", NULL, rc_seq[seq].on ? POP_TOGGLE_ON : POP_TOGGLE_OFF };
@@ -752,6 +1093,7 @@ static void sequence_tools(int seq)
         if(os_extras) {             /* HOMES4: CG100+'s setups (x_eqx.c) */
             it[n++] = (popitem_t){ "Series Sum", NULL, 0 };
             it[n++] = (popitem_t){ "Induction", NULL, 0 };
+            it[n++] = (popitem_t){ "Find Formula", NULL, 0 };
         }
         art_style = rc_seq[seq < 0 ? 0 : seq].style;
         art_colour = rc_seq[seq < 0 ? 0 : seq].colour;
@@ -759,6 +1101,7 @@ static void sequence_tools(int seq)
         t = sel = popup_list("Tools", it, n, sel, draw_sequences);
         popup_art = NULL;
         if(t < 0) return;
+        if(t == ndel+3) { find_formula(); return; }
         if(t > ndel) { xq_home = xq_recur(t - ndel - 1, draw_sequences); return; }
         if(seq < 0) t = 3;
         if(t == 0) { rc_seq[seq].on = !rc_seq[seq].on; have_table = false; rg_reset(); continue; }      /* (V110KEYS, measured: the popup stays) */
