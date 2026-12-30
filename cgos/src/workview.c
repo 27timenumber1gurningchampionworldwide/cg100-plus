@@ -345,6 +345,12 @@ static void no_brackets(expr_t *e)
             m2_delete_range(e, i + 1, i + 2); m2_delete_range(e, i - 1, i);
             i--;
         }
+        else if(it->kind == IT_ABS && i && at(e, i - 1) == TOK_LN && at(e, i + 1) == ')') {        /* ln(|x|): ln|x| */
+            m2_delete_range(e, i + 1, i + 2); m2_delete_range(e, i - 1, i);
+            cursor_t c = { e, i - 1 };
+            m2_insert_char(&c, 'l'); m2_insert_char(&c, 'n');
+            i++;
+        }
         it = &e->it[i];
         if(it->kind == IT_CHAR) continue;
         if(it->a) no_brackets(it->a);
@@ -573,6 +579,21 @@ static int closing(expr_t const *e, int i, int *commas)
         else if(c == ':' || c == '<' || c == '>' || c == 0x10 || c == 0x12 || c == '{') return -1;
     }
     return -1;
+}
+static void bars(expr_t *e)                  /* abs(2x-1): |2x-1| */
+{
+    for(int i = 0; i + 4 < e->n; i++) {
+        if(at(e, i) != 'a' || at(e, i + 1) != 'b' || at(e, i + 2) != 's' || at(e, i + 3) != '(' || (i && letter(at(e, i - 1)))) continue;
+        int to = i + 4, deep = 1;
+        for(; to < e->n && deep; to++) deep += m2_opens(at(e, to)) - (at(e, to) == ')');
+        expr_t *in = deep ? NULL : m2_copy_range(e, i + 4, to - 1);
+        if(!in) continue;
+        cursor_t c = { e, to };
+        m2_insert_template(&c, IT_ABS);
+        m2_insert_expr(&c, in);
+        m2_free(in);
+        m2_delete_range(e, i, to);
+    }
 }
 static void lists(expr_t *e)
 {
@@ -869,6 +890,12 @@ static int good_place(expr_t const *e, int i, int i0, bool text)       /* text: 
             bool same = i - 1 - l >= 0;
             for(int j = 0; j < l && same; j++) same = at(e, i - 1 - l + j) == f[k][j];
             if(same) return 0;
+        }
+        /* and so is kJ mol⁻¹ */
+        if(e->it[i].up && e->it[i - 1].up) {
+            int k = i;
+            while(k < e->n && letter(at(e, k)) && at(e, k) < 0x80) k++;
+            if(k > i && k < e->n && at(e, k) >= 0xE5C0 && at(e, k) <= 0xE5DF) return 0;
         }
         g = 1 + text;
     }
@@ -1351,11 +1378,11 @@ static expr_t *question(expr_t const *q, char const **verb)
                 break; }
             case 'u':
                 put_part(&c, q, p[0]);
-                if(np != 3 || p[2].b - p[2].a > 2) break;
+                if(np < 2 || np > 3 || p[np - 1].b - p[np - 1].a > 2) break;
                 m2_insert_string(&c, ", ");
                 m2_insert_string(&c, TR("Up to power"));
                 if(at(e, e->n - 1) != '^') m2_insert_char(&c, ' ');       /* (Dutch says "Tot en met x^") */
-                put_part(&c, q, p[2]);
+                put_part(&c, q, p[np - 1]);
                 rest = 3;
                 break;
             case 'N':
@@ -1635,7 +1662,7 @@ static void lay_out_(expr_t **row, int nrow, int first)
 static int page_last(int y, bool *cut, bool *more)
 {
     int i = read_line(&v.pg, v.top);
-    bool split = false;
+    bool split = false;                     /* a table is on the page in part */
     *cut = *more = false;
     for(; i < v.n; i++) {
         wvline_t const *l = &v.L[i];
@@ -1644,17 +1671,17 @@ static int page_last(int y, bool *cut, bool *more)
             /* (a small fraction is a dot deeper than it measures; the answer has its shade) */
             if(y + l->up + l->down + (ts < 0 ? 0 : l->kind == LN_ANS ? 3 : 2) > FR_H) {
                 *more = true;
-                *cut = y < FR_H && (l->kind == LN_NAME || l->kind == LN_TEXT);
-                for(int k = l->i0; k < l->i1; k++) if(l->e->it[k].kind != IT_CHAR) *cut = false;
+                *cut = y < FR_H && (l->kind == LN_NAME || l->kind == LN_TEXT || (l->kind == LN_ANS && l->e->it[l->i0].up));
+                for(int k = l->i0; k < l->i1; k++) if(l->e->it[k].kind != IT_CHAR && l->e->it[k].kind != IT_POW) *cut = false;      /* (a fraction is there whole or not at all) */
             }
             /* a name stands with what it is the name of, a table's first row with its last */
             if(l->kind == LN_NAME || (l->kind == LN_LET && !l->rule)) {
                 int k = i, room = h, one = 0;
                 while(k + 1 < v.n && (v.L[k].kind == LN_NAME ? k == i && v.L[k + 1].kind != LN_NAME : v.L[k].kind == LN_LET && !v.L[k].rule)) { k++; room += high(k); if(!one && v.L[k].kind == LN_LET) one = room; }
                 /* (large letters: half a page left empty is worse than a table's first row alone) */
-                if(one && FR_H - y > 70 && y + one + 2 < FR_H) split = true;
+                if(l->kind == LN_NAME) split = one && FR_H - y > 70 && y + one + 2 < FR_H && y + room - high(k) + v.L[k].up + v.L[k].down > FR_H;
                 if(split) k = i;
-                if(k > i && y + room - high(k) + v.L[k].up + v.L[k].down > FR_H) { *more = true; *cut = false; }
+                if(!*more && k > i && y + room - high(k) + v.L[k].up + v.L[k].down + (ts < 0 ? 0 : v.L[k].kind == LN_ANS ? 3 : 2) > FR_H) { *more = true; *cut = false; }
             }
             if(*more) break;
         }
@@ -1826,6 +1853,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
         while(eq < row[1]->n && at(row[1], eq) != '=') eq++;
         if(at(row[1], eq + 2) == '=' && (at(row[1], eq + 1) == 'Y' || at(row[1], eq + 1) == 'y' || at(row[1], eq + 1) == 0x90)) m2_delete_range(row[1], eq + 1, eq + 3);
         lists(row[1]);
+        bars(row[1]);
         work_kind(row[1]);
         if((row[1]->step & 0x3f) == WK_STEP) { row[1]->step = WK_NOTE; row[1]->lab = 0; }        /* ("Graph: y1=x²": what is given is no step) */
         /* "y = x²-2x" is the first line: not "x²-2x" over it too */

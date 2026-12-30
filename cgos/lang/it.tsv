@@ -2063,6 +2063,8 @@ Compare the numbers	Confrontare i numeri
 Compare the numbers: %s, so %s	Confrontare i numeri: %s, quindi %s
 Compound angle formula	Formula di addizione
 Differentiate from first principles	Derivare con la definizione
+Differentiate both sides	Derivare entrambi i membri
+ln(y) depends on y, so the chain rule gives 1/y times dy/dx. The other side is differentiated as usual	ln(y) dipende da y: la regola della catena dà 1/y per dy/dx. L'altro membro si deriva come al solito
 Differentiate implicitly	Derivare implicitamente
 Differentiate, and put 0 in	Derivare e mettere 0
 Divide by the number in front of I	Dividere per il numero davanti a I
@@ -2087,6 +2089,7 @@ One log: add is times, take away is divide	Un solo log: più diventa per, meno d
 Put %s = %s: %s, so %s	Porre %s = %s: %s, quindi %s
 Put in	Sostituire
 Put the limits in	Sostituire gli estremi
+Put u	Mettere u
 Put u back	Rimettere u
 Put w back	Rimettere w
 Put ⑥1 = ⑥0 in	Sostituire ⑥1 = ⑥0
@@ -18753,6 +18756,7 @@ What is heated	Cosa si scalda
 What is in it	Cosa contiene
 What is measured is Normal;\nor fill in P(below), P(above)	Ciò che si misura è normale; o inserire\nP(sotto), P(sopra)
 What is selected	Ciò che è selezionato
+What is true for every u is true for this one. It is chosen so that all but one letter disappear	Ciò che vale per ogni u vale per questo. È scelto in modo che resti una sola lettera
 What is true for every x is true for this one. It is chosen so that all but one letter disappear	Ciò che vale per ogni x vale per questo. È scelto in modo che resti una sola lettera
 What it assumes	Cosa presuppone
 What it is used for	A cosa serve

@@ -6,7 +6,7 @@ Q11 statpts Working page 3: into the curve, x^4 = 64, sqrt 8 5518a81f9e2be6b5
 Q11 statpts Working page 4: the nature 35fd6edf1616115d
 Q11a implicit Working: term by term cdb25ca7d523ae75
 Q11b Simultaneous (Any) result: Other form sqrt 8 1c830f8adf50efc9
-Q11b Simultaneous (Any) Working 321834dd5886571c
+Q11b Simultaneous (Any) Working 9eeac5adf6d82f50
 Q13b Param dy/dx At T=0: the point and Tangent c2dfc05bf47bbd79
 Q13b Param dy/dx At T=0: Normal 3f957316a817675b
 Q13b Sketch Tangent on the Param graph: on T, the equation f110e4020298bce6

@@ -360,6 +360,16 @@ static void log_diff_k(cx a, cx k, int v)
         return;
     }
     if(c_type(a) == C_SYM || (c_type(a) == C_POW && c_free_of(c_arg(a, 1), v))) { cas_steps_power(one ? a : c_mul(k, a), v); return; }
+    if(one && c_type(a) == C_POW && !c_free_of(c_arg(a, 0), v) && !c_free_of(c_arg(a, 1), v)) {      /* x^x: logs, then implicitly */
+        cx const lny = c_mul(c_arg(a, 1), c_fn(F_LN, c_arg(a, 0)));
+        cas_step("Take ln of both sides", 0);
+        cas_work_text("", "ln(y)=\x06" "0", &lny, 1);
+        cas_step("Differentiate both sides", 0);
+        cx const d = cas_simplify(cas_diff(lny, v));
+        cas_work_text("", "\x01" "1\x02y\x03 \x01" "dy\x02" "dx\x03=\x06" "0", &d, 1);
+        cas_step("Make it the subject", 0);
+        return;
+    }
     cas_step("Standard derivative", 0);
     if(!one) cas_steps_term(a, v);
 }
@@ -3104,6 +3114,7 @@ static void keep_big(expr_t *e, char const *lines)
     }
 }
 /* the roots {a, b} as they are written down: x = a or x = b; more than three: x = a, b, c, d. Any other list: its values, a comma between them */
+static int or_max = 3;              /* so many roots are "x = 1 or x = 2", more are "x = 1, 2, 3, 4" */
 static void put_answer(cursor_t *c, expr_t const *out)
 {
     int const n = out->n, c0 = n ? out->it[0].code : 0;
@@ -3152,8 +3163,8 @@ static void put_answer(cursor_t *c, expr_t const *out)
         int const t = out->it[i].kind == IT_CHAR ? out->it[i].code : 0;
         if(i < n - 1) deep += (m2_opens(t) || t == '{' || t == '[') - (t == ')' || t == '}' || t == ']');
         if(i < n - 1 && (t != ',' || deep)) continue;
-        if(k) m2_insert_string(c, parts <= 3 && (*nm || (ways && all && said)) ? " or " : ", ");
-        if(*nm && (!k || parts <= 3)) { m2_insert_string(c, nm); m2_insert_string(c, " = "); }
+        if(k) m2_insert_string(c, parts <= or_max && (*nm || (ways && all && said)) ? " or " : ", ");
+        if(*nm && (!k || parts <= or_max)) { m2_insert_string(c, nm); m2_insert_string(c, " = "); }
         bool const strip = ways && out->it[a].kind == IT_CHAR && out->it[a].code == '{';
         if(strip) a++;
         expr_t *one = m2_copy_range(out, a, i - strip);
@@ -3202,6 +3213,18 @@ static void answer_row(expr_t const *out)
     cursor_t c = { r, 0 };
     put_answer(&c, out);
     int const l2 = flat(r, b2, sizeof b2);
+    int l3 = 0;
+    static char b3[400];
+    if(answer_var >= 0 && strchr(b, ',')) {     /* four roots are "x = 1, 2, 3, 4": "Solutions: x=1 or x=2 or ..." has said them too */
+        int const v = answer_var;
+        expr_t *all = m2_new(NULL, 0, false);
+        cursor_t ac = { all, 0 };
+        or_max = 4;
+        if(all) { put_answer(&ac, out); l3 = flat(all, b3, sizeof b3); }
+        or_max = 3;
+        answer_var = v;
+        m2_free(all);
+    }
     expr_t *last = cas_work_rows[n - 1];
     {   /* Newton's 1, 1.5, 1.3478, ...: the last line has the last of them */
         char const *const p = strrchr(b, ',');
@@ -3210,7 +3233,7 @@ static void answer_row(expr_t const *out)
     for(int i = n - 1; i >= 0 && i > n - 5; i--) {
         expr_t *w = cas_work_rows[i];
         if(i < n - 2 && !(w->n && w->it[0].kind == IT_CHAR && w->it[0].code == '=')) continue;      /* (further up only a line of the sum itself) */
-        if(!ends_with(w, b, lb) && !ends_with(w, b2, l2)) continue;
+        if(!ends_with(w, b, lb) && !ends_with(w, b2, l2) && !ends_with(w, b3, l3)) continue;
         w->step |= WK_END;
         m2_free(r);
         if(i) {                         /* "x = 1", then "Exactly one solution: x = 1": once is enough */

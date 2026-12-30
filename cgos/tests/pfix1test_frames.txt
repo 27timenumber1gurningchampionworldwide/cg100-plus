@@ -17,5 +17,5 @@ show that Q9b(i) result 0e770b64301367e0
 show that Q9b(i) result, end 0e770b64301367e0
 show that Q9b(i) FORMAT: no 1r 0e770b64301367e0
 by substitution Q17a result d5f22784104cc9bb
-by substitution Q17a working 029c9fcdb95eaf68
+by substitution Q17a working dcdd5def1fe907f5
 + off: no Expansions in TOOLS 607f7b11c670ee38

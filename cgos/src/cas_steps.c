@@ -235,6 +235,7 @@ bool cas_steps_linear(cx a, int v, char const *src, cx ans)
 static void nm_of(int v, char *nm)
 {
     if(v >= 0 && v < 26) { nm[0] = cas_letter(v); nm[1] = 0; }
+    else if(v == S_F0 + 14 || v == S_F0 + 13) strcpy(nm, v == S_F0 + 14 ? "u" : "w");      /* cas_int.c's own letters */
     else strcpy(nm, v == S_THETA ? "\xe6\x47" : "x");
 }
 

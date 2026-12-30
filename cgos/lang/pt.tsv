@@ -2062,6 +2062,8 @@ Compare the numbers	Comparar os números
 Compare the numbers: %s, so %s	Comparar os números: %s, logo %s
 Compound angle formula	Fórmula da soma de ângulos
 Differentiate from first principles	Derivar pela definição
+Differentiate both sides	Derivar ambos os membros
+ln(y) depends on y, so the chain rule gives 1/y times dy/dx. The other side is differentiated as usual	ln(y) depende de y: a regra da cadeia dá 1/y vezes dy/dx. O outro membro deriva-se como de costume
 Differentiate implicitly	Derivar implicitamente
 Differentiate, and put 0 in	Derivar e pôr 0
 Divide by the number in front of I	Dividir pelo número à frente de I
@@ -2086,6 +2088,7 @@ One log: add is times, take away is divide	Um só log: somar é multiplicar, sub
 Put %s = %s: %s, so %s	Pôr %s = %s: %s, logo %s
 Put in	Substituir
 Put the limits in	Substituir os limites
+Put u	Pôr u
 Put u back	Repor u
 Put w back	Repor w
 Put ⑥1 = ⑥0 in	Substituir ⑥1 = ⑥0
@@ -18738,6 +18741,7 @@ What is heated	O que é aquecido
 What is in it	O que contém
 What is measured is Normal;\nor fill in P(below), P(above)	O que se mede é normal; ou preencha\nP(abaixo), P(acima)
 What is selected	O que está selecionado
+What is true for every u is true for this one. It is chosen so that all but one letter disappear	O que vale para todo o u vale para este. Escolhe-se para que só reste uma letra
 What is true for every x is true for this one. It is chosen so that all but one letter disappear	O que vale para todo o x vale para este. Escolhe-se para que só reste uma letra
 What it assumes	O que supõe
 What it is used for	Para que serve

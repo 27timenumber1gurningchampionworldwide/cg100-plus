@@ -2036,6 +2036,8 @@ Compare the numbers	Vergelijk de getallen
 Compare the numbers: %s, so %s	Vergelijk de getallen: %s, dus %s
 Compound angle formula	Somformule
 Differentiate from first principles	Differentieer met de definitie
+Differentiate both sides	Differentieer beide leden
+ln(y) depends on y, so the chain rule gives 1/y times dy/dx. The other side is differentiated as usual	ln(y) hangt van y af: de kettingregel geeft 1/y keer dy/dx. Het andere lid gaat zoals altijd
 Differentiate implicitly	Differentieer impliciet
 Differentiate, and put 0 in	Differentieer en vul 0 in
 Divide by the number in front of I	Deel door het getal voor I
@@ -2060,6 +2062,7 @@ One log: add is times, take away is divide	Eén log: plus wordt maal, min wordt 
 Put %s = %s: %s, so %s	Neem %s = %s: %s, dus %s
 Put in	Vul in
 Put the limits in	Vul de grenzen in
+Put u	Neem u
 Put u back	Zet u terug
 Put w back	Zet w terug
 Put ⑥1 = ⑥0 in	Vul ⑥1 = ⑥0 in
@@ -18616,6 +18619,7 @@ What is heated	Wat wordt verwarmd
 What is in it	Wat erin staat
 What is measured is Normal;\nor fill in P(below), P(above)	Wat gemeten wordt is normaal verdeeld; of\nvul P(eronder), P(erboven) in
 What is selected	Wat geselecteerd is
+What is true for every u is true for this one. It is chosen so that all but one letter disappear	Wat voor elke u geldt, geldt ook voor deze. Hij is zo gekozen dat er één letter overblijft
 What is true for every x is true for this one. It is chosen so that all but one letter disappear	Wat voor elke x geldt, geldt ook voor deze. Hij is zo gekozen dat er één letter overblijft
 What it assumes	Wat het aanneemt
 What it is used for	Waarvoor het dient

@@ -17,8 +17,8 @@ by parts definite ab932461ed848879
 by parts working d0d61754fcf27eb0
 match a form setup e402c1b6805c3784
 match a form descriptions 872731d1735f117f
-match a form exact f52c9ccd2c6a2cb3
-match a form K ln A 46c38c71d9d2d465
+match a form exact 8407e1f8d82aa0e5
+match a form K ln A fc9221e97e6332ad
 mean value setup 2a0e6c07f12196a8
 mean value descriptions e126bcb16ffe7db0
 mean value 85768c1d8720644c

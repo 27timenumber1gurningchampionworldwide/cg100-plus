@@ -115,6 +115,24 @@ def letters(app, name, keys, up, rows, never):
     ups = [l[3:] for l in err[err.rfind('\nKEY '):].split('\n') if l.startswith('UP ')]
     got = [t for _, _, _, t in body(pages(p)[-1])]
     return ['not upright: %r in %r' % (w, ups) for w in up if w not in ups] + ['no row: ' + w for w in rows if w not in got] + ['a row: ' + g for g in got for w in never if g.endswith(w) or g.startswith(w)]
+TYPED = [     # typed, rows that have to be there, what no row may have in it
+    ('diff(x^x,x)', ['ln(y)=', '(1)\\xb9(y)', 'Make it the subject'], ['Standard']),
+    ('diff(x^sin(x),x)', ['ln(y)=', '(1)\\xb9(y)', 'Make it the subject'], ['Standard']),
+    ('integrate(tan(x),x)', ['=ln(sec(x))+c'], ['ln((']),
+    ('binomial((1+3x)^(1/2),4)', ['Up to power 4'], [', 4', ',4']),
+    ('integrate(1/(1+e^x),x)', ['Put u=0', 'Put u=-1'], ['Put x=']),
+    ('solve(abs(2x-1)=5,x)', ['\n(2x-1)=5'], ['abs(', 'Abs(']),
+]
+def typed(sum_, rows, never):
+    """the sum typed as a command: its method, and none of the command's own way of writing"""
+    p = run('EXE TOOLS 5' + ' DOWN' * 12, SIM_TYPED=sum_)
+    t = '\n'.join(dict.fromkeys(x for q in pages(p)[-13:] for x in q[1] + [b[3] for b in body(q)])).replace('\\x90', 'x').replace('\\x87', '-').replace('\\x99', '-')
+    return ['no row: %s in %s' % (w, t) for w in rows if w not in t] + ['there: ' + w for w in never if w in t]
+NAMES = ('Put in', 'By parts', 'By parts again', 'Integrate', 'Put the limits in', 'Simplify', 'Factorise')
+def no_name_alone(sum_):
+    """the last line of a page isn't a step's name without anything under it"""
+    p = pages(run('EXE TOOLS 5' + ' DOWN' * 12, SIM_TYPED=sum_))
+    return ['alone at the foot: ' + q[-1][3] for q in map(body, p[-13:]) if q and q[-1][0] == 'TEXT' and q[-1][3] in NAMES and q[-1][2] < 206]
 def memory():
     d = 'out/v210workview'
     os.makedirs(d, exist_ok=True)
@@ -127,7 +145,7 @@ def memory():
 
 def main():
     jobs = [('pages: %s, %s' % (n, s), paged, (n, s)) for n in SUMS for s in SIZES] + [('words: %s, %s' % (w[0], w[1]), words, w) for w in WORDS] + \
-           [('letters: ' + w[1], letters, w) for w in LETTERS] + [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
+           [('letters: ' + w[1], letters, w) for w in LETTERS] + [('typed: ' + w[0], typed, w) for w in TYPED] + [('name alone: ' + w, no_name_alone, (w,)) for w in ('diff(x^2/(x+1),x)', 'diff(x^2*sin(x),x)', 'integrate(x^2*sin(x),x,0,pi)')] + [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
     jobs = [j for j in jobs if not ONLY or any(w in j[0] for w in ONLY)]
     good = 0
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda j: j[1](*j[2]), jobs))
