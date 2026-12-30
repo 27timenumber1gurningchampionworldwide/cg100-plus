@@ -309,7 +309,7 @@ v210textest 121 121
 v210hinttest 37 37
 v210solvewholetest 24 24
 v210signstest 172 172
-v210landtest 22 22
+v210landtest 23 23
 v210glidetest 133 133
 v210glideemutest 20 20
 greatsagetest 70 70
