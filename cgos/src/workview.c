@@ -275,12 +275,12 @@ void work_names(expr_t *const *row, int n)
 {
     for(int i = 0; i + 1 < n; i++) {
         expr_t *e = row[i];
-        if(((e->step & 0x3f) && (e->step & 0x3f) != WK_NOTE) || e->step & (WK_END | WK_SET) || e->n < 5 || e->n > 44) continue;
-        if(!(at(e, 0) >= 'A' && at(e, 0) <= 'Z' && at(e, 1) >= 'a' && at(e, 2) >= 'a' && at(e, 2) < 0x100)) continue;
+        if(((e->step & 0x3f) && (e->step & 0x3f) != WK_NOTE) || e->step & (WK_END | WK_SET) || e->n < 5 || e->n > (lang_cur ? 60 : 44)) continue;
+        if(!(((at(e, 0) >= 'A' && at(e, 0) <= 'Z') || (lang_cur && at(e, 0) >= 'a' && at(e, 0) <= 'z')) &&       /* (Dutch: abc-formule) */ at(e, 1) >= 'a' && at(e, 2) >= 'a' && at(e, 2) < 0x100)) continue;
         bool plain = true;
         for(int k = 0; k < e->n && plain; k++) {
             int const c = at(e, k);
-            plain = e->it[k].kind == IT_CHAR && c != ':' && c != '=' && c != '.' && c != '<' && c != '>' && c != 0x10 && c != 0x12 && c != '?';
+            plain = e->it[k].kind == IT_CHAR && c != ':' && c != '=' && c != '.' && c != '<' && c != '>' && c != 0x10 && c != 0x12 && c != '?' && c != 0xE69E;        /* ("Als x->0": no name) */
         }
         int const next = row[i + 1]->n ? plain_kind(row[i + 1]) : WK_NOTE;
         if(!plain || (next != WK_LINE && next != WK_LET && next != WK_ANS)) continue;
@@ -621,6 +621,11 @@ static void raised_fraction(expr_t *e)       /* 4/x typed, then ^3: (4/x)^3 */
         i += 2;
     }
 }
+void put_or(cursor_t *c)
+{
+    static char const or_[LANG_COUNT][6] = { " or ", " ou ", " o ", " ou ", " o ", " of " };
+    for(char const *o = or_[lang_cur]; *o; o++) m2_insert_char(c, (uint8_t)*o);        /* (m2_insert_string would make "van" of Dutch "of") */
+}
 static void lists(expr_t *e)
 {
     static char const *const many[] = { "alues", "oots", "ordinates", "olutions", "erms", "aths", "alue", "ata", "equence" };
@@ -629,8 +634,9 @@ static void lists(expr_t *e)
         item_t const *const it = &e->it[i];
         if(it->kind == IT_GRID || it->kind == IT_NOTE) continue;
         if(it->kind != IT_CHAR) { if(it->a) lists(it->a); if(it->b) lists(it->b); if(it->c) lists(it->c); if(it->d) lists(it->d); continue; }
-        int const to = at(e, i) == '{' ? closing(e, i, &commas) : -1;
-        if(to < 0) continue;
+        bool const round = at(e, i) == '(' && i && (at(e, i - 1) == ':' || at(e, i - 1) == '=' || at(e, i - 1) == ' ');        /* the same list as an app has the CAS write it: Roots m=(1, 2) */
+        int const to = at(e, i) == '{' || round ? closing(e, i, &commas) : -1;
+        if(to < 0 || (round && !commas)) continue;
         int b = i, colon;
         while(b && at(e, b - 1) == ' ') b--;
         colon = b && (at(e, b - 1) == ':' || at(e, b - 1) == '=') ? b - 1 : 0;
@@ -646,6 +652,7 @@ static void lists(expr_t *e)
         int const var = v_ >= 0 && at(e, b - 1) == '=' ? at(e, v_) : 0;
         bool const alone = (var == 0x90 || var == 0xE647 || var == 't' || var == 'y' || var == 'Y') && to == e->n - 1 && (!v_ || at(e, v_ - 1) == ' ');
         if(v_ > 5 && at(e, v_ - 1) == ' ' && at(e, v_ - 2) == 's' && at(e, v_ - 3) == 't' && at(e, v_ - 4) == 'o') named = true;        /* Roots m = 1, 2 */
+        if(round && !named && !(alone && (var == 0x90 || var == 0xE647))) continue;         /* (a point, a vector) */
         named |= at(e, i + 2) == '=';       /* {x=.., y=..} */
         named |= commas > 2;                /* (four numbers or more are no vector) */
         if(alone) {
@@ -659,7 +666,7 @@ static void lists(expr_t *e)
                 m2_delete_range(e, k, k + 1);
                 while(at(e, k) == ' ') m2_delete_range(e, k, k + 1);
                 cursor_t c_ = { e, k };
-                m2_insert_string(&c_, " or ");
+                put_or(&c_);
                 m2_insert_char(&c_, (uint16_t)var); m2_insert_char(&c_, '=');
                 k = c_.pos - 1;
             }
@@ -722,6 +729,7 @@ static void tidy(expr_t *e)
         if(!i && (c == '-' || c == 0x87 || c == 0x99) && d == '0' && (at(e, 2) == ' ' || at(e, 2) == '=')) m2_delete_range(e, 0, 1);         /* -0 */
         else if(c == '+' && (d == 0x87 || d == 0x99 || d == '-')) m2_delete_range(e, i, i + 1);
         else if((c == 0x99 || c == '-') && i && !it->up && (d == 0x87 || d == '-')) { it->code = '+'; m2_delete_range(e, i + 1, i + 2); }
+        else if(c == '(' && at(e, i + 2) == ')' && (at(e, i + 3) == 0xE5C2 || at(e, i + 3) == 0xE5C3) && (letter(d) || d == 0x90) && !(i && (letter(at(e, i - 1)) || at(e, i - 1) == 0x90 || at(e, i - 1) >= TOK_BASE))) { m2_delete_range(e, i + 2, i + 3); m2_delete_range(e, i, i + 1); }       /* (n)² */
         if(i >= e->n) break;
         it = &e->it[i];
         if(it->kind == IT_CHAR) continue;

@@ -3848,6 +3848,7 @@ cx cas_inverse(cx f, int s)
         tb(&b, "f(");  tbv(&b, x0); tb(&b, ") = f("); tbv(&b, x1); tb(&b, ") = "); tbv(&b, y0);
         tb_put("f is not one-to-one:", &b);
         cas_work_text("So f has no inverse for all real x", "", NULL, 0);
+        cas_work_mark(WK_NOTE, 0);          /* (a sentence, in every language) */
     }
     if(np == 1) {
         /* each side of the turning point: one branch, the domain of the inverse = the range of f there */
@@ -3862,6 +3863,7 @@ cx cas_inverse(cx f, int s)
                 tb(&b, side > 0 ? "On x \x12 " : "On x \x10 "); tbv(&b, c); tb(&b, ": f\xe5\xca(x) = "); tbv(&b, out[j]);
                 tb(&b, ", "); tb_ineq(&b, &RG.out[0], "x");
                 tb_put("", &b);
+                cas_work_mark(WK_NOTE, 0);
                 if(!keep) { keep = out[j]; keepdom = cas_subst(rg_relation(&RG.out[0]), S_F0, c_sym(s)); cas_draw_fn = keep; cas_draw_lo = RG.out[0].lo; cas_draw_hi = RG.out[0].hi; }
                 break;
             }

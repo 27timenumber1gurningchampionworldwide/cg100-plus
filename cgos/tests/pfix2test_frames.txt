@@ -2,7 +2,7 @@ q12a range setup: From, To empty e2ed5f4ae0f58cc1
 q12a range descriptions dc2341930138f7ea
 q12a range result: all real x d9afaa81091fb8e4
 q12a range result, down d0306debf608177c
-q12a range working 2e0509a13c6990d5
+q12a range working a1483b453b3ab661
 q09 range from 0 to 1 result 28e74fc3fdcd6817
 q09 range from 0 to 1 result, down b2bd62c0c1dbf6f4
 q09 range from 1 to 0: the true reason 72153e3493b080f1
@@ -15,7 +15,7 @@ function tools on y=: Inverse, Composite 3b9732cc69edee71
 q12b inverse setup b55a5bf317fbdb61
 q12b inverse descriptions 2146eaef54e29fff
 q12b inverse result 6827ecd9dc127e84
-q12b inverse working ac3f0feec8d678e6
+q12b inverse working f1f21b3b04dde00a
 q12b inverse tools: Draw fc1aee820eb60e92
 q12b inverse draw: graph 93ce0e62e2100ac3
 q12b inverse draw: the new row 25a3f7003d47a53f
@@ -27,7 +27,7 @@ q12d composite result 93133bcfc5551e93
 q12d composite result, down 41970ecba640ed6d
 q12d composite draw f24ae0307663c3bd
 typed inverse Q12b ed5c41e9864891ea
-typed inverse Q12b working 74b2698c86c92c9c
+typed inverse Q12b working 12624ac5bc9271fe
 typed fnrange all real x Q12a 482e0a2e742ebac0
 typed compose Q12d 9ad860c9ff339dfb
 search COMPOS 55a602c9c5b59a62

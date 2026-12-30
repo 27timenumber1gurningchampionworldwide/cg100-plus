@@ -9,10 +9,14 @@
 **What is still weak**
 
 - Nothing was run on a real calculator. Everything here is the simulator, the builds and the emulator.
-- DOWN costs 1 to 6 ms more than before in the emulator (8-12 ms became 11-16 ms), because the letters are finer. You asked for "no slower": on paper it is slower, though it stays inside one refresh of 16 ms. Opening went from 9-22 ms to 60-90 ms, since the letters are loaded; the limit was 300 ms.
+- Opening a Working takes 60 to 90 ms in the emulator, it was 9 to 22: the maths letters are unpacked first. The limit was 300 ms.
+- DOWN in a Working is about as quick as before (7 to 14 ms, it was 8 to 12), but not on every press: some are 2 to 3 ms slower. UP is 11 to 17 ms, it was 10 to 11.
+- The formula pages (Formulae, Must Know) and Distribution's notes are laid out by the same view, so they are slower too: they open in 75 to 120 ms (38 to 52 before) and DOWN there takes 13 to 15 ms (10 to 13 before).
+- **`costtest` is one short of its baseline: 597 of 598.** Opening Distribution > When to Use It costs 1.43 M instructions, the file allows 1.25 M. I didn't raise the entry, because cost there may only go down. It is yours to decide: accept it, or keep those notes in the old letters.
 - Result tabs (Solve a Question, sciences) are still Casio's forms with the maths in the new letters. A line can be cut at their foot, as in every form.
 - Some lines are right but not how a teacher would put it: tan(3x) in an answer is not simplified further, 1/(x²√…) is a "Standard result", an area writes "F(b)-F(a)=", and Simultaneous says "Line 1 = 5x+3y=15".
 - You asked for x² sin x by parts in about two screens. It takes three (four with limits): two rounds by parts, each with its table, don't fit in less at this letter size.
+- In Dutch the step's name "abc-formule" has a long dash, as a minus.
 - A list of seven fractions, and in large letters a long bracket with limits, are wider than the screen: LEFT and RIGHT slide them, with an arrow at the side.
 
 ![methods, before and after](../shots/v210working/method-1-integrals-1.png)
@@ -87,9 +91,9 @@ Pictures: [integrals](../shots/v210working/method-1-integrals-1.png), [more inte
 
 ## Checks
 
-- `v210workinglines`: 244 questions over every method. Each line is worked out as numbers and has to equal the one before, the last one the shown answer; none of item 5's untidy forms. A set of let pairs is checked by itself.
+- `v210workinglines`, 249 checks: 244 questions over every method. Each line is worked out as numbers and has to equal the one before, the last one the shown answer; none of item 5's untidy forms. The other five checks: in each of the other five languages every Working has the same rows as in English, a step is a step and the answer is there once. It found 49 that didn't (a quadratic in Dutch had no numbered step, "x=1 or x=4" stood under "x=1 of x=4"); all are mended.
 - `v210workingtest`: the 47 Workings written out by hand. Lines changed there were each read again; the file says which kinds and why.
-- `v210workviewtest`, new, 51: pages up and down at three text sizes and with Casio's letters, maths cut at the foot, a name left alone, one language on a line, units upright, a full heap.
+- `v210workviewtest`, new, 76: pages up and down at three text sizes and with Casio's letters, maths cut at the foot, a name left alone, one language on a line, units upright, two answers as "1, 2" or "x = a or x = b" instead of (a, b), a moved page the same as one drawn whole, a full heap.
 - The CAS's answers did not change. In `cqtest` only the Working's lines did.
 - With the + off every page is as before: the frames against the real OS were not touched.
 - Recorded pictures of other suites that show a Working were looked at, then recorded again.
@@ -100,13 +104,19 @@ Emulator, ms from the key to the finished screen, `main` then this branch:
 
 | | open | DOWN |
 |---|---|---|
-| x² sin x by parts, 0 to π | 18 → 81 | 8-11 → 11-13 |
-| an identity | 22 → 90 | 11-12 → 13-16 |
-| a quadratic | 9 → 60 | 6.4 → nothing is drawn when the page can't move |
+| x² sin x by parts, 0 to π | 18 → 83 | 8-11 → 9-14 |
+| an identity | 22 → 90 | 11-12 → 7-10 |
+| a quadratic | 9 → 63 | 6.4 → nothing is drawn when the page can't move |
 
-201 openings leave the memory as `main` does. One Working takes 25 to 30 KB while it is open (18 to 24 before). With no room for that it says "Not enough memory" and Calculate goes on.
+A page that scrolls is moved and only what comes in is drawn. SIM_MOVECHECK=1 compares each moved page with the same page drawn whole: 8,495 pages in five looks, none different.
 
-The core is 1,248,328 bytes (1,222,876 before; the limit is 2,097,152).
+Two causes of slowness outside the page were found on the way. Every solve opened the 300 KB graph part for one small function, which is in the core now. And a page of notes looked every word up in one long list of maths names; a sentence of nothing but words is now laid out in one look, checked against the long way for 296,230 screens.
+
+Raised in `v103perftest.txt` and `v210perftest.txt`, each with its reason in the file: Trig Solve's TOOLS (181 → 231), Question solver's NEXTTAB (190 → 241), Practise's Working, Slope Field's EXE, Formulae, Must Know, the statistics notes. Documents' BACK is there too (165 → 185): that is CASIO's OS writing the file.
+
+201 openings leave the memory as `main` does. One Working takes 25 to 30 KB while it is open (18 to 24 before). With no room for that it says "Not enough memory" and Calculate goes on. A form that is short of memory (under 256 KB) keeps Casio's letters.
+
+The core is 1,252,052 bytes (1,222,876 before; the limit is 2,097,152).
 
 ## Notes from the inbox
 

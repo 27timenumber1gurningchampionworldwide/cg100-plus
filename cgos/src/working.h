@@ -35,6 +35,7 @@ int wv_line_w(wvline_t const *l);                       /* its width */
 void wv_draw_at(wvline_t const *l, int x, int y, uint16_t fg, int y0, int y1);
 extern uint8_t wv_flat;                                 /* 1 round wv_wrap: every row as one run of words and maths: no names (dblearn.c's tables); 2 round the drawing too: in Casio's letters */
 void work_kind(expr_t *row);                            /* the marks of a row that has none */
+void put_or(cursor_t *c);                               /* " or " in the language */
 bool work_fact(char const *label);                      /* a label that says what a value is ("Discriminant:"), not what is done */
 void work_names(expr_t *const *row, int n);             /* a short sentence that says what to do ("Quadratic formula") and has a line of maths after it is a step's name */
 

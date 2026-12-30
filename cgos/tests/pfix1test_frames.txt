@@ -3,8 +3,8 @@ small angles setup 70ec03f3601c8a19
 small angles descriptions 5aca111881354e86
 small angles result Q8 e0dad184de5eff24
 small angles result Q8 rad 6a1a5eea1adf7644
-small angles working Q8 e41ca79e5127578e
-small angles working Q8, down b5654ae65bed29d8
+small angles working Q8 7e6221776688b78c
+small angles working Q8, down 5c67715e6f6b9e9d
 maclaurin Q8 working: a line per factor 241e758faf900af8
 maclaurin Q8 working, down 241e758faf900af8
 search SMALL 61c415c9cb6fa693

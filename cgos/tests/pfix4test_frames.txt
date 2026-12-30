@@ -1,12 +1,12 @@
 Q11 statpts typed: min and max (was No Stationary Points) 068e89ae9c7a8ff1
 Q11 statpts + off: search is + on only, typed the same 5ac3a485e39bc850
-Q11 statpts Working page 1: term by term e43d38167a12a746
-Q11 statpts Working page 2: dy/dx = 0, y = 4/x 0aeea7fe6aa0c1b4
-Q11 statpts Working page 3: into the curve, x^4 = 64, sqrt 8 5518a81f9e2be6b5
-Q11 statpts Working page 4: the nature 35fd6edf1616115d
-Q11a implicit Working: term by term cdb25ca7d523ae75
+Q11 statpts Working page 1: term by term 9fbd594872854e96
+Q11 statpts Working page 2: dy/dx = 0, y = 4/x 0a6803b59b474d6c
+Q11 statpts Working page 3: into the curve, x^4 = 64, sqrt 8 4b4a6d06ba4e215b
+Q11 statpts Working page 4: the nature 8f41da22e6f8e4b9
+Q11a implicit Working: term by term 6573983b450729fc
 Q11b Simultaneous (Any) result: Other form sqrt 8 1c830f8adf50efc9
-Q11b Simultaneous (Any) Working 9eeac5adf6d82f50
+Q11b Simultaneous (Any) Working c0ac78d1c0db99a5
 Q13b Param dy/dx At T=0: the point and Tangent c2dfc05bf47bbd79
 Q13b Param dy/dx At T=0: Normal 3f957316a817675b
 Q13b Sketch Tangent on the Param graph: on T, the equation f110e4020298bce6

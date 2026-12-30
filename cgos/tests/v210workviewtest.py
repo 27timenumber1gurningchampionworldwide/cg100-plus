@@ -117,6 +117,15 @@ def letters(app, name, keys, up, rows, never):
     ups = [l[3:] for l in err[err.rfind('\nKEY '):].split('\n') if l.startswith('UP ')]
     got = [t for _, _, _, t in body(pages(p)[-1])]
     return ['not upright: %r in %r' % (w, ups) for w in up if w not in ups] + ['no row: ' + w for w in rows if w not in got] + ['a row: ' + g for g in got for w in never if g.endswith(w) or g.startswith(w)]
+LISTS = [      # app, keys, the row, what the CAS writes for an app as (a, b): two answers, not a point
+    ('equation', 'UP EXE DOWN EXE 1 EXE MINUS 3 EXE 2 EXE XTT EXE 0 EXE 1 EXE NEXTTAB TOOLS EXE', '', 'Roots m=1, 2'),
+    ('gt', 'XTT SQUARE PLUS 5 EXE SQRT XTT RIGHT EXE UP UP TOOLS UP UP EXE NEXTTAB TOOLS EXE', '', '\\x90=\\x86(y-5) or \\x90=\\x87\\x86(y-5)'),
+    ('gt', 'XTT SQUARE PLUS 5 EXE SQRT XTT RIGHT EXE UP UP TOOLS UP UP EXE NEXTTAB TOOLS EXE', 'fr', '\\x90=\\x86(y-5) ou \\x90=\\x87\\x86(y-5)'),
+    ('gt', 'XTT SQUARE PLUS 5 EXE SQRT XTT RIGHT EXE UP UP TOOLS UP UP EXE NEXTTAB TOOLS EXE', 'nl', '\\x90=\\x86(y-5) of \\x90=\\x87\\x86(y-5)'),
+]
+def listed(app, keys, lang, row):
+    got = [re.sub(' (?=\\\\x90)|(?<=\\)) ', '', t) for _, _, _, t in body(pages(run(keys, SIM_APP=app, SIM_LANG=lang))[-1])]
+    return [] if re.sub(' (?=\\\\x90)|(?<=\\)) ', '', row) in got else ['no row %r in %r' % (row, got)]
 TYPED = [     # typed, rows that have to be there, what no row may have in it
     ('diff(x^x,x)', ['ln(y)=', '(1)\\xb9(y)', 'Make it the subject'], ['Standard']),
     ('diff(x^sin(x),x)', ['ln(y)=', '(1)\\xb9(y)', 'Make it the subject'], ['Standard']),
@@ -152,7 +161,7 @@ def memory():
 
 def main():
     jobs = [('pages: %s, %s' % (n, s), paged, (n, s)) for n in SUMS for s in SIZES] + [('moved: %s, %s' % (n, s), moved, (n, s)) for n in SUMS for s in LOOKS if n != 'a quadratic' or s == 'large'] + [('words: %s, %s' % (w[0], w[1]), words, w) for w in WORDS] + \
-           [('letters: ' + w[1], letters, w) for w in LETTERS] + [('typed: ' + w[0], typed, w) for w in TYPED] + [('name alone: ' + w, no_name_alone, (w,)) for w in ('diff(x^2/(x+1),x)', 'diff(x^2*sin(x),x)', 'integrate(x^2*sin(x),x,0,pi)')] + [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
+           [('letters: ' + w[1], letters, w) for w in LETTERS] + [('typed: ' + w[0], typed, w) for w in TYPED] + [('name alone: ' + w, no_name_alone, (w,)) for w in ('diff(x^2/(x+1),x)', 'diff(x^2*sin(x),x)', 'integrate(x^2*sin(x),x,0,pi)')] + [('list: ' + w[3] + w[2], listed, w) for w in LISTS] + [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
     jobs = [j for j in jobs if not ONLY or any(w in j[0] for w in ONLY)]
     good = 0
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda j: j[1](*j[2]), jobs))

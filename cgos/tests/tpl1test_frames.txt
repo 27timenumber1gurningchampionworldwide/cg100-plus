@@ -9,14 +9,14 @@ trig input descriptions 68b7af30b641a1ba
 trig input descriptions, down 3 1dc759a4848f9c7d
 trig result sin2x=cos x 37dbc0dd09614105
 trig result rejected 0 and 360 9780f0134fbfa0d3
-trig rejected 0 and 360, Working 4c4f470b7b926714
+trig rejected 0 and 360, Working 7d5e8e46fb7803f9
 trig result rejected, FORMAT 9780f0134fbfa0d3
 trig result Radian exact 57ccb683b1c7ef0a
 trig result Radian decimal 57ccb683b1c7ef0a
 trig result theta, -180 to 180 2ca1b05817ffdab4
 trig no solution 295197c2f0854e4b
 trig result tools 63c1aeb1e4a9fff0
-trig working b06fba46a2a1b677
+trig working 0cd85651716cc388
 trig missing equation 76ceb77357ada6aa
 trig syntax error 91b12880d44d7f77
 simultaneous setup a2dbf5f05619d26a
@@ -40,7 +40,7 @@ sign change none 0fa8ea62eb592169
 newton setup 38cc6450651e6e27
 newton descriptions 00d388aeffaaa8c7
 newton result c98771f4e676d9d9
-newton working b041d181d1e93eb5
+newton working 4ef11af7ee0a3a26
 newton steps out of range b691037a2ce24ba6
 fixed point result 0a10761577b5255a
 fixed point descriptions 0289b24c2132964c

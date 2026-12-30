@@ -4,6 +4,7 @@
   each     "d/dx(a) = b", "∫a dx = b": both sides agree;  an equation's line holds at a root of it (each root at one part of "or")
   last     the last row is the answer the line shows
   tidy     no "+-", "--", "1x", "x^1", "x1", "×1", "()", no command name, no empty name, no step without anything under it
+  language  every Working has the same rows in the other five languages: a step is a step, a sentence no step, the answer once
     tests/v210workinglines.py [-v] [-a: every row] [word ...]"""
 import math, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -16,8 +17,8 @@ ONLY = [a for a in sys.argv[1:] if not a.startswith('-')]
 COMMANDS = r'\b(integrate|diff|solve|trigsolve|simult|expand|factor|compsq|simplify|partfrac|rationalise|polydiv|logcombine|series|binomial|rform|firstp|statpts|inflect|implicit|dsolve|sumseries|mdet|minv|smallangle)\('
 XS = [0.37, 1.29, 2.31, 0.71]
 
-def ask(cmd):
-    out = run([cmd], SIM_RAD='1', SIM_LOWER='1', SIM_WORKANS='1', SIM_WORKKIND='1').split(b'\n')
+def ask(cmd, **lang):
+    out = run([cmd], SIM_RAD='1', SIM_LOWER='1', SIM_WORKANS='1', SIM_WORKKIND='1', **lang).split(b'\n')
     rows, kind = [], 0
     for l in out[1:]:
         if l.startswith(b'    # '): kind = [int(v) for v in l[6:].split()]
@@ -174,6 +175,13 @@ def main():
         for b in dict.fromkeys(bad): print('       ' + b)
         if ALL or (bad and VERB):
             for k, end, t in rows: print('     %s%s %s' % (' SLENA'[k], '*' if end else ' ', t))
-    print('passed %d of %d' % (good, len(sums)))
-    return good != len(sums)
+    marks, langs = lambda rows: [r[:2] for r in rows], ('fr', 'es', 'pt', 'it', 'nl')
+    for l in langs:
+        with ThreadPoolExecutor(8) as ex: other = list(ex.map(lambda s: ask(s, SIM_LANG=l), sums))
+        bad = [(s, a[1], b[1]) for s, a, b in zip(sums, got, other) if marks(a[1]) != marks(b[1])]
+        good += not bad
+        if bad or VERB: print(('FAIL ' if bad else 'ok   ') + 'language: ' + l)
+        for s, a, b in bad[:6]: print('       %s: %d rows, in English %d: %s' % (s, len(b), len(a), next((y[2] for x, y in zip(a, b) if x[:2] != y[:2]), '')))
+    print('passed %d of %d' % (good, len(sums) + len(langs)))
+    return good != len(sums) + len(langs)
 if __name__ == '__main__': sys.exit(main())

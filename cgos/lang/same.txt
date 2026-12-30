@@ -13,6 +13,7 @@
  cot θ
  cot θ=μ×
  cot θ≤μ×
+ from
  from both sides
  gra
  import *
@@ -750,6 +751,7 @@ Real length=%s×%s=%s %s
 Real roots: b²-4ac ≥ 0
 Real value: a number
 Rec
+Rectangles
 Rejected (does not fit
 Rejected (outside the domain
 Rejected: %s < 0
@@ -859,6 +861,7 @@ T cos %s = mg: cos %s = ⑥0
 Table Size: 1 to 50
 Take out
 Take out the common factor
+Taken
 Tangent: %s
 Tape: %s
 Teksten van CG100+ in Engels
@@ -893,6 +896,7 @@ Theoretical mass=%s×%s=%s g
 This can
 Thumbs.db
 Times it happened=%s×%s=%s
+To solve it
 Together: %s
 Together: %s=%s=%s
 Top = %s
@@ -1001,6 +1005,7 @@ Work done by it = Pd = ⑥0
 Work done by it = Pd cos α = ⑥0
 Working: %s
 Write $%0$ in partial fractions
+Write the top with
 X is Normal with mean %0 and standard deviation %1. X is below x with probability %5. Find x to 3 significant figures
 X is Normal with mean @1 and standard deviation @2. Find the probability that X is below {@1+@3}, to 3 significant figures
 X is Poisson with mean %0. Find P(X = %6) to 3 significant figures
@@ -1117,6 +1122,7 @@ cot(⑥0) = cos(⑥0)÷sin(⑥0) = ⑥1
 cot(⑥0) = ⑥1
 cot=1/tan
 coth()  1÷tanh x
+cot²(⑥0) = cosec²(⑥0) - 1
 cot²=cosec²-1
 counters sweets ages age years old money cost total altogether in total each twice as many more than less than mean form equation ratio 1:n 1:p work out value p number has
 ctual sig
@@ -1194,6 +1200,7 @@ kg mol⁻¹
 km s⁻¹ Mpc⁻¹
 kw ionic product water neutral ph temperature
 lbf/in²
+lndxdydtdudvdrdwdzdVdUdTdhdsdAdnabacbcadcduvxykxmxnxaxbxpqrspxqxnpnqMgfxfytitjarktmgmvmagtutatrkqyrxsypyReIm
 log
 log b=(log y2-log y1)/(x2-x1), b
 log b=log %s÷%s=%s
@@ -1304,6 +1311,7 @@ sin %s = tan %s cos %s = ⑥0
 sin %s=2×%s÷(%s×%s)=%s
 sin %s°
 sin 2A = 2 sin A cos A
+sin 2u = 2 sin u cos u = ⑥0
 sin 2θ = 2 sin θ cos θ
 sin 2θ=⑥0
 sin 2⑥0 = 2sin ⑥0 cos ⑥0
@@ -1325,6 +1333,8 @@ sin(A+B) = sin A cos B+cos A sin B
 sin(⑥0+⑥1) = sin ⑥0 cos ⑥1 + cos ⑥0 sin ⑥1
 sin(⑥1) = 2 sin(⑥0) cos(⑥0)
 sin\xe5\xca
+sincostanseccotlogexpdetlimmaxminPdxQdxydxudvvdunpqMghmghabcnCrnPrVarCovadjargmodlnxlna
+sinh 2u = 2 sinh u cosh u = ⑥0
 sinh 2x = 2 sinh x cosh x
 sinh x
 sinh x = ⑥0
@@ -1375,6 +1385,7 @@ tanh y
 tanh² = 1-sech²
 tan² = sec²-1
 tan²%s = sec²%s - 1
+tan²(⑥0) = sec²(⑥0) - 1
 tan²=sec²-1
 tan²α-⑥0 tan α+⑥1 = 0
 tan²θ
@@ -1484,12 +1495,3 @@ zLow
 ⑥0tan²α-⑥1tan α+⑥2 = 0
 ⑥0×⑥1 cos α = ⑥2
 ⑥3×cos %s×⑥4
-tan²(⑥0) = sec²(⑥0) - 1
-cot²(⑥0) = cosec²(⑥0) - 1
-sin 2u = 2 sin u cos u = ⑥0
-sinh 2u = 2 sinh u cosh u = ⑥0
-Write the top with
-Rectangles
- from
-Taken
-To solve it

@@ -20,9 +20,9 @@ Q15 Newton-Raphson setup: Start as row 97d8c2d4c025228d
 Q15 Newton-Raphson, Start as picked: x0 f11a503e1729eb42
 Q15c Newton-Raphson from x0: x3 = 1.709452022 0903064d5bf1fd44
 Newton-Raphson from x1 (picked): x4 = 1.709452022 b1be5ca1a56cff74
-Q15b Newton-Raphson working: the formula as one fraction 9f85849aaf54be14
+Q15b Newton-Raphson working: the formula as one fraction 01eb6c94cbae0214
 Q15b Newton-Raphson working: the numbers from x0 e6ddb90a891b018c
 Newton-Raphson descriptions fe18953723c6a967
-Fixed-Point from x0: rows and Working 2e3fae884faa178f
+Fixed-Point from x0: rows and Working d5b9dad7ed80de4a
 Fixed-Point from x1 (picked) 667d31bc8620531d
 Sign Change keeps its sentence c5a0f6ed896c5ee8

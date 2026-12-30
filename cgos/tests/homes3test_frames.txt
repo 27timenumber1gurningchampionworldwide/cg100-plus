@@ -10,8 +10,8 @@ first order separable, general 19d37bd87fe269c3
 first order linear, general d4576ff5a5081029
 first order linear, general, down 07a0fd6018fea721
 first order result tools c36cca923f1e0a51
-first order working fd1ca258ea3334cd
-first order linear working 17a0ef21724e0bd6
+first order working f6a49303c51af6a8
+first order linear working 54ae982fa8c05370
 first order missing a0306ac704d606ac
 first order x without y 07e51e4116171d82
 second order setup c331116066752db1
@@ -20,7 +20,7 @@ second order descriptions c8504e0a9cffc1bc
 second order general 7258449d56146bb6
 second order with conditions a3907f3a01d8c6d2
 second order with conditions, FORMAT 39c0e067e8d479dc
-second order working db2423716ba3fb5b
+second order working 812b7555df61217d
 second order complex roots 2c406647d651f039
 second order repeated root, sin x 817790fd11916702
 second order letter K d35e836e801eb9a3
@@ -29,7 +29,7 @@ two equations setup 062983fe8a15cc4c
 two equations descriptions f51c6698f5b48778
 two equations general eec49989f11483eb
 two equations from (1, 0) 12471571c8eea588
-two equations working 7393fb5c8c9ccbc7
+two equations working e0a6846cc1ea01d0
 two equations not linear 07c52c2b9a917864
 form a DE popup d93207ac404c52a4
 proportional setup c4bd32c635c9db9a
@@ -38,14 +38,14 @@ proportional rate choice a008e80eb2e16c99
 proportional filled 27f92d504eea5d4f
 proportional result 3a9e4406e78aaf0d
 proportional result tools 620b5e29d1f51a3e
-proportional working d89b6c3f1f38d70c
+proportional working 3b9701deb2f55dca
 proportional K kept 1496d88b2ff31fa3
 proportional not a letter bb397e0c59866020
 solve it: First Order filled in e7a9fb39a0632c69
 solve it: descriptions 6c3467b641805464
 solve it: general 3526493e4b6056a5
 solve it: from T=0, N=200 a478548c8e487e21
-solve it: working 09dd1fe9d9146ef1
+solve it: working e88e1d07306631a8
 solve it: K kept da7956ae24e4bac2
 tank setup f9338781cd8a391b
 tank descriptions 2479ab281a0bbbf9
@@ -83,7 +83,7 @@ continuous descriptions 02094bbbb3b81070
 continuous result fe2bf34f95f5828c
 continuous result, down 7b71bb5454c791e4
 continuous result, FORMAT 11cda50a4b318dad
-continuous working b12cf3e3b5a0eccf
+continuous working e4d283e35a378011
 binomial tools 21f1be011335c0d8
 binomial tools, the end e6c8796e69ecf759
 geometric tools 5d494fbbdbab4b92

@@ -3178,7 +3178,8 @@ static void put_answer(cursor_t *c, expr_t const *out)
         int const t = out->it[i].kind == IT_CHAR ? out->it[i].code : 0;
         if(i < n - 1) deep += (m2_opens(t) || t == '{' || t == '[') - (t == ')' || t == '}' || t == ']');
         if(i < n - 1 && (t != ',' || deep)) continue;
-        if(k) m2_insert_string(c, parts <= or_max && (*nm || (ways && all && said)) ? " or " : ", ");
+        if(k && parts <= or_max && (*nm || (ways && all && said))) put_or(c);
+        else if(k) m2_insert_string(c, ", ");
         if(*nm && (!k || parts <= or_max)) { m2_insert_string(c, nm); m2_insert_string(c, " = "); }
         bool const strip = ways && out->it[a].kind == IT_CHAR && out->it[a].code == '{';
         if(strip) a++;
