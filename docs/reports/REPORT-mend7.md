@@ -1,12 +1,23 @@
 # REPORT mend7: the larger search panel meets the typeset Working
 
-**v210bigsearch (with v210findit in it) is merged with `main`, which has v210working since. Both features are whole. One fault of the Working came to light and is mended.**
+**v210bigsearch (with v210findit in it) is merged with `main`, which has v210working since. Both features are whole. Two faults of the Working came to light and are mended.**
 Checked in the simulator and the emulator; nothing here has run on a real calculator.
 
-## The fault
+## The faults
 
-TOOLS > Show Working after `FMin(` or `FMax(` could say "Work out FMin(...)" where "Minimum, y = ..., 0 ≤ t ≤ 350" belongs. The command's name was compared without the 0 at its end, so
+**1. The heading.** TOOLS > Show Working after `FMin(` or `FMax(` could say "Work out FMin(...)" where "Minimum, y = ..., 0 ≤ t ≤ 350" belongs. The command's name was compared without the 0 at its end, so
 what lay behind it in memory decided. It is in `main` too, where it happened to go well. One line in `workview.c`; `opt1test` holds it (it failed before, passes now).
+
+**2. Old letters when memory is short.** A form's result keeps Casio's letters when less than 256 KB can be freed. In a dark theme with Menu Animations, with a Computer Science and a Discrete tool opened
+before, de Moivre's result fell to that: the answer was right, the page looked like 2.0. `main` was a few KB from it, and the two features together went over. Before a form opens, CG100+ closes parts of
+other subjects until there is room; that sum (`trim()` in `parts.c`) didn't know about the letters. It left 228 KB in the worst case. It now keeps 48 KB more:
+
+| de Moivre after two subjects, dark | `main` | merged | now |
+|---|---|---|---|
+| KB to spare at the result | 288 | 279 | 441 |
+
+Adding the whole 256 KB was tried first and refused: Casio's apps were closed too, and opening one again cost 50 ms. They have 107 KB in hand, so with 48 none is closed.
+`partstest` and `partsgiactest` found it and hold it.
 
 ## How the conflicts were settled
 
@@ -14,7 +25,7 @@ what lay behind it in memory decided. It is in `main` too, where it happened to 
 - **`x_eqx.c`**: the result's Tools list is one of ours (`popup_list_own`) and keeps the result behind it, as the Working needs.
 - **Nine suites**: both imports, `said` (what a Working says) and `searchlist` (where the search's list is).
 - **Recorded screens** (`opt1_screens.txt`, `pfix1test_frames.txt`): screen by screen, the side that changed it; the merged build then had to draw exactly that. Three did not:
-  one was the fault above, and two are the same keys choosing another row of the new search, so another form is open: v210bigsearch's picture, looked at.
+  one was the first fault above, and two are the same keys choosing another row of the new search, so another form is open: v210bigsearch's picture, looked at.
 - **Counts**: none lower. `latetest` 3,816 (3,813 and 3,814 before the merge).
 
 ## Five numbers of v210perftest are recorded again
