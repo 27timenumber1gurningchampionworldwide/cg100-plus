@@ -281,7 +281,8 @@ static void bits1(int x, int y, uint32_t const *rows, int h, int w, uint16_t c)
             if(b >> 31) px(x + i, y + r, c);
 }
 
-/* row r (0 to 21) of number k's badge (0 up: 1 to 9, 0, A to Z), 24 pixels, the top bit the left one: a disc with the number cut out */
+#define N_BADGES (os_extras ? BADGES : CASIO_BADGES)
+/* row r (0 to 21) of number k's badge (0 up: 1 to 9, 0, A to Z, and ours), 24 pixels, the top bit the left one: a disc with the number cut out */
 static uint32_t badge_ink(int k, int r)
 {
     static uint8_t const edge[22] = { 12, 12, 10, 8, 6, 5, 5, 4, 4, 3, 3, 3, 3, 4, 4, 5, 5, 6, 8, 10, 12, 12 };
@@ -291,7 +292,7 @@ static uint32_t badge_ink(int k, int r)
 
 static void badge(int x, int y, int k, bool sel)
 {
-    if(k < 0 || k >= BADGES || !set_v[SI_OPTNUM]) return;
+    if(k < 0 || k >= N_BADGES || !set_v[SI_OPTNUM]) return;
     for(int r = 0; r < 22; r++)
         for(int i = 0, b = badge_ink(k, r); i < 24 && (b || sel); i++, b = b << 1 & 0xffffff) {
             bool on = b >> 23;
@@ -383,7 +384,7 @@ static uint32_t const toggle_sel_bits[17] = { 0x07fffe00, 0x1c000380, 0x300000c0
    on the selected row the same picture inverted */
 static void badge_grey(int x, int y, int k, bool sel)
 {
-    if(k >= BADGES || !set_v[SI_OPTNUM]) return;
+    if(k >= N_BADGES || !set_v[SI_OPTNUM]) return;
     uint32_t on[24] = { 0 }, disc[24] = { 0 };
     for(int r = 0; r < 22; r++) {
         int first = -1, last = -1;
@@ -765,9 +766,10 @@ int popup_pick(int k, int n, bool alpha)
 {
     static uint8_t const keys[BADGES] = { K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, K_0,
         K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS, K_TAN, K_LPAR, K_RPAR,
-        K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0 };
-    int const end = alpha ? BADGES : 22;
+        K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0, K_DOT, K_EXP10, K_FORMAT };
+    int const end = alpha ? N_BADGES : 22;
     for(int i = alpha ? 10 : 0; i < n && i < end; i++) if(k == keys[i]) return i;
+    for(int i = CASIO_BADGES; i < n && i < N_BADGES; i++) if(k == keys[i]) return i;       /* (V210KEYS39: no digits: with ALPHA or without) */
     return -1;
 }
 
