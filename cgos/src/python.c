@@ -145,6 +145,7 @@ static void tabs(void)
     int y0 = FR_Y + at_bottom(193), x0 = FR_X, x1 = FR_X + FR_W - 1;
     bool e = tab == T_EDIT;
     drect(x0, y0, x1, y0 + 22, OS_WHITE);
+    if(!strip) theme_tabbar();          /* V210PYTABS: with Full Screen on, the Shell's bar is less than half black: it was coloured as the page */
     for(int r = 0; r < 23; r++) {
         int k = round[r], y = y0 + r, l = x0 + 25 + k, z = x1 - 25 - k;
         drect(x0, y, l, y, OS_BLACK);
