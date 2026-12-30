@@ -312,7 +312,7 @@ slow = lambda s: press(s, 1300)
 FIND = lambda w: 'HOME CATALOG ' + Q30.WORD(w) + ' EXE'
 def little(job):
     name, before = job
-    shot = os.path.join(A.WORK, 's_mem_%s_%d' % (name, bool(before)))
+    shot = os.path.join(A.WORK, 's_mem_%s_%d' % (name, JOBS.index(job)))      # (a job each: two wrote over each other's)
     o = A.drv('load=' + MEM[name], *slow(before), 'wait=4000', *press(FIND('de moivre') + ' ' + Q30.keys('s5x);')), 'bpt=%s:20' % SAID, 't0', *press('NEXTTAB'), 'wait=4000', 'panel=%s_1.png' % shot,
               *DONE, *WHYS, 'peek=8C7FE00C:3000', *press('PREVTAB'), 'wait=1500', 'press=CATALOG', 'wait=2500', 'panel=%s_2.png' % shot, *press('BACK'), 'wait=2000', 'panel=%s_3.png' % shot,
               *(slow('HOME POW 1 PLUS 1 EXE') if 'POW' in before else []), 'wait=2000', 'panel=%s_4.png' % shot)

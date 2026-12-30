@@ -317,6 +317,7 @@ v210showemu 0 1 0 image
 v210showtest 523 7 31 image
 v210signstest 172 0 4
 v210solvewholetest 24 0 1
+v210texintest 649 0 40
 v210textest 121 0 12
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2

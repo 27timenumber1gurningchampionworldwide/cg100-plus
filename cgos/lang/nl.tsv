@@ -23079,3 +23079,6 @@ MEI: Booklet	MEI: boekje
 One value has no standard\ndeviation: it divides by n-1	Eén waarde heeft geen standaard-\nafwijking: er wordt door n-1 gedeeld
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(gemiddelde van %s)² = %s-%s×%s² = %s
 When %s = ⑥0, u = ⑥1. When %s = ⑥2, u = ⑥3.	Als %s = ⑥0, u = ⑥1. Als %s = ⑥2, u = ⑥3.
+TeX Typing (Experimental)	TeX-invoer (experimenteel)
+Typed maths looks like print.	Formules zien er gedrukt uit.
+× is shown as a dot.	× wordt een punt.

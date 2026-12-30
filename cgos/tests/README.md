@@ -162,6 +162,9 @@
   their heads, no word wider than its box, practicals with their own specification's number, what is on the equation sheet; drawings that were wrong once; the search on HOME
 - v210textest.py (V210TEX): maths in TeX's letters on the pages that are read: every form of docs/NOTES.md and every formula of the notes, TeX's spaces, sizes and the base
   line, Bold Maths, contrast in every theme, off and without its part Casio's letters, the font's licence. `SIM_TEXLOG=1` prints what `tex.c` set and how large
+- v210texintest.py (V210TEXIN): TeX Typing, the line that is typed set by `tex.c`: 117 lines with the switch off and on (the same linear text, the same answers), the cursor
+  at every place of each, DEL back to the empty line, the dot for ×, the switch, the apps that have it and those that stay Casio's. `SIM_TEXTYPE=1` turns it on,
+  `SIM_PLACELOG=1` prints the cursor's box and its line's. v210texinemutest.py: the calculator build in the emulator: each key in 50 ms, the simulator's picture, memory
 - v210signstest.py (V210SIGNS): signs and code on the pages that are read: the letters were made from mkchars.py as it is now, every character of the notes, Help and the
   subjects has one, a sign's strokes are as thick as a letter's and on the middle of +, code is nine pixels a letter and as high as before, off, licence. It reads
   `cgos/src/readfont_*.h`; after a change in tools/mkchars.py run tools/mkreadfont.py twice (its first lines say how)

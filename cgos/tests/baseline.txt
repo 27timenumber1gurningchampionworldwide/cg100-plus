@@ -260,7 +260,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 244 244
+crithomefixtest 246 246
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -278,7 +278,7 @@ v200readingtest 1209 1209
 costtest 598 598
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 406 406
+v200onbtest 408 408
 v210workingtest 47 47
 v210whytest 1266 1266
 v210matrixtest 90 90
@@ -330,3 +330,5 @@ v210perftest 162 162
 v210wrongtest 194 194
 v210workviewtest 76 76
 v210workinglines 249 249
+v210texintest 649 649
+v210texinemutest 21 21

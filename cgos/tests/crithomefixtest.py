@@ -102,7 +102,7 @@ for r in LINK: jobs.append((ALIAS.get(r, r), 'Link', r))
 OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects', 'Shortcut Keys': 'Shortcut Keys'}     # these rows' own pages, at once
 def one(job):
     word, page, row = job
-    ks = typed(word.replace('-', ' '))
+    ks = typed({'TeX Typing (Experimental)': 'tex typing'}.get(word, word).replace('-', ' '))      # (V210TEXIN: nobody types the bracket; "experimental" brings texpand() up)
     a, b = run(ks)[1], run(ks + ' OK')
     return job, first(a), title(b[1]), lit(*b), b[1]
 for (word, page, row), f, t, l, log in pool.map(one, jobs):

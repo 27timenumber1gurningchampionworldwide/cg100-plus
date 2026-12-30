@@ -40,6 +40,9 @@ void rt_code(int x, int y, uint16_t color, char const *s);      /* s in Casio's 
 /* V210TEX: maths on such a page: which size m2_tex_size (math2d.h) is to have, -1: Casio's letters. After rt_page, and as it: opens the letters */
 int rt_maths(void);
 int rt_maths_of(bool line);              /* line: none on a line of its own at that size (a form's), 45 KB less */
+/* V210TEXIN: the lines that are typed (TeX Typing, System > CG100+): TEX_TYPED, or -1: Casio's letters: it is Off, the part isn't there, there is no room for it. For
+   M2_TEX() round a screen's layout and its drawing, as rt_maths() is for a page's. No page is asked for: Smooth Text has no say */
+int rt_typing(void);
 #define RT_ROOM (256 * 1024)
 bool rt_room(void);
 popitem_t rt_bold_item(void);           /* Bold Maths, for its TOOLS, if rt_maths() >= 0; chosen: rt_bold_turn(), then lay it out again as after another size */
