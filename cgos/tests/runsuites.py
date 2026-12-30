@@ -28,6 +28,8 @@ def patient():
     P.communicate, P.wait = wrap(P.communicate), wrap(P.wait)
 
 
+usual = {}          # seconds each suite took last time
+
 def one(n):
     t0, tmp, note = time.time(), os.path.join(TOP, n), '%s/%s.left' % (OUT, n)
     os.makedirs(tmp, exist_ok=True)
@@ -36,7 +38,7 @@ def one(n):
         p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--suite', n + '.py'], stdout=f, stderr=subprocess.STDOUT, start_new_session=True,
                              env={**{k: v for k, v in os.environ.items() if k != 'SCORE_OUT'}, 'TMPDIR': tmp})
         with lock: going.add(p.pid)
-        late = threading.Timer(LIMIT, lambda: os.killpg(p.pid, signal.SIGTERM))
+        late = threading.Timer(min(LIMIT, max(900, 8 * usual[n])) if n in usual else LIMIT, lambda: os.killpg(p.pid, signal.SIGTERM))
         late.start()
         _, st, ru = os.wait4(p.pid, 0)
         late.cancel()
@@ -72,6 +74,7 @@ def main(a):
     seen = (os.environ.get('CG_TESTED_DIR') or OUT) + '/suites.json'
     try: last = json.load(open(seen))
     except (OSError, ValueError): last = {}
+    usual.update(last)                                            # (one that hangs is stopped at 8 times its usual, not after 90 minutes)
     slow = set(a[k + 1:])
     todo = sorted(a[:k] + a[k + 1:], key=lambda n: -last.get(n, 1e9))        # (one that never ran: first)
     free, busy = threading.Condition(), [0]

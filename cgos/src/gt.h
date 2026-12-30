@@ -267,6 +267,8 @@ void gt_eq_symbol(expr_t *e, int rel);   /* gt_func.c (CG100+): an Equation row'
 /* gt_exact.c (CG100+): a Graph Solve point's exact coordinates as text ("" where there is none) */
 void gt_exact_point(int kind, int fi, int fb, double x, double y, char *xs, char *ys, int size);
 extern void (*gt_exact_slow)(void);   /* PERF2: called (once) just before gt_exact_one starts a slow solve */
+expr_t const *gt_exact_shape(char const *t);        /* V210GRAPHROOTS: that exact value (its text) as it is written: small, two-dimensional; NULL: the text says it all */
+void gt_exact_shapes_free(void);
 void gt_exact_begin(void);     /* PERF2: gt_exact_one for each result of one Graph Solve: the CAS session is kept between them */
 void gt_exact_one(int kind, int fi, int fb, double x, double y, char *xs, char *ys, int size);
 /* EZ2 (gt_graph.c): a held arrow's quick frame is shown (the exact one follows when it is let
