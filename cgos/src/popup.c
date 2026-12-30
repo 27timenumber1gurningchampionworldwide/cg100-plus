@@ -287,7 +287,7 @@ static uint32_t badge_ink(int k, int r)
 {
     static uint8_t const edge[22] = { 12, 12, 10, 8, 6, 5, 5, 4, 4, 3, 3, 3, 3, 4, 4, 5, 5, 6, 8, 10, 12, 12 };
     uint32_t disc = 0xffffff >> 2 * edge[r] << edge[r];
-    return r >= 4 && r <= 16 ? disc & ~((uint32_t)badge_marks[k][r - 4] << 7) : disc;
+    return r >= 4 && r <= 16 ? disc & ~((uint32_t)badge_marks[k][r - 4] << (k == BADGES - 1 ? 6 : 7)) : disc;
 }
 
 static void badge(int x, int y, int k, bool sel)
