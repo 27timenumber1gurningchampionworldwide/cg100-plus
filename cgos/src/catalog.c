@@ -790,7 +790,7 @@ static bool win_begin(int sel, int top)
 /* The window ready for its rows (popup_scrolls is set): a bit for each that is to be drawn, its place white */
 static int win_rows(int n)
 {
-    int now = win_sel - win_top, end = POP_BAR_END, left = POP_L, show = pop_p->rows, todo = 0;
+    int now = win_sel - win_top, end = POP_BAR_END, left = POP_L, last = POP_END, show = pop_p->rows, todo = 0;
     if(win_all) todo = (1 << show) - 1;
     else if(!win_by) todo = 1 << win_was | 1 << now;
     else for(int j = 0; j < show; j++) {
@@ -805,10 +805,11 @@ static int win_rows(int n)
     /* the dotted lines between the rows, and one above the first; a lit row's bar covers the two next to it */
     for(int k = 0; k <= show; k++) {
         int y = ITEM0 - 4 + PITCH * k;
+        if(!win_all && k != now && k != now + 1 && k != win_was && k != win_was + 1) continue;     /* (it is there: a list that scrolls has them in the same places) */
         if(!win_whole) box(left, y, end, y, OS_WHITE);
         if(k == now || k == now + 1 || win_two >> k & 1 || (k == now + 2 && win_two >> (now + 1) & 1) || (k ? k == show || win_top + k > n : !n)) continue;
         uint16_t *p = gint_vram + DWIDTH * (OS_Y + y) + OS_X;
-        for(int x = left + 1; x <= POP_END; x += 2) p[x] = OS_BLACK;
+        for(int x = left + 1; x <= last; x += 2) p[x] = OS_BLACK;
     }
     return todo;
 }

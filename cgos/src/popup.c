@@ -1574,7 +1574,7 @@ void popup_row(int y, bool sel, bool dotted, bool checked)
 {
     if(sel) popup_selection(OS_X + POP_L, OS_Y + y - 4, OS_X + POP_BAR_END, OS_Y + y + 21);
     else if(dotted)
-        for(int x = POP_L + 1; x <= POP_END; x += 2) px(x, y + 21, OS_BLACK);
+        for(int x = POP_L + 1, end = POP_END; x <= end; x += 2) px(x, y + 21, OS_BLACK);
     if(checked)
         for(int r = 0; r < 7; r++)
             for(int b = 0; b < 10; b++)
