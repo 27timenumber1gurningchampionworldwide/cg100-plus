@@ -38,23 +38,35 @@ static bool lit_line;                     /* the line being drawn is the lit one
 
 //--- What a row is -------------------------------------------------------------------------------------------------------
 
-static int at(expr_t const *e, int i) { return i >= 0 && i < e->n && e->it[i].kind == IT_CHAR ? e->it[i].code : 0; }
-static bool letter(int c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c > 0xE600 && c < 0xE640) || c == '\''; }
+static inline int at(expr_t const *e, int i) { return i >= 0 && i < e->n && e->it[i].kind == IT_CHAR ? e->it[i].code : 0; }
+static inline bool letter(int c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c > 0xE600 && c < 0xE640) || c == '\''; }
 /* letters that stand for maths though there are several: names of functions, products, sides, rates */
 static bool maths_letters(char const *t, int n)
 {
-    static char const some[] = "sin\0cos\0tan\0sec\0cot\0cosec\0sinh\0cosh\0tanh\0coth\0arcsin\0arccos\0arctan\0arsinh\0arcosh\0artanh\0ln\0log\0exp\0det\0lim\0max\0min\0"
-        "dx\0Pdx\0Qdx\0ydx\0udv\0vdu\0dy\0dt\0du\0dv\0dr\0dw\0dz\0dV\0dU\0dT\0dh\0ds\0dA\0dn\0ab\0ac\0bc\0ad\0cd\0uv\0xy\0kx\0mx\0nx\0ax\0bx\0pq\0rs\0px\0qx\0np\0nq\0npq\0Mg\0Mgh\0mgh\0fx\0fy\0ti\0tj\0ab\0abc\0ar\0kt\0mg\0mv\0ma\0gt\0"
-        "ut\0at\0rk\0qy\0rx\0sy\0py\0nCr\0nPr\0Var\0Cov\0Re\0Im\0adj\0arg\0mod\0isin\0sinx\0cosx\0tanx\0lnx\0sinu\0cosu\0lna\0";
+    /* (by length: a page of notes asks this of every word of its sentences) */
+    static char const two[] = "lndxdydtdudvdrdwdzdVdUdTdhdsdAdnabacbcadcduvxykxmxnxaxbxpqrspxqxnpnqMgfxfytitjarktmgmvmagtutatrkqyrxsypyReIm";
+    static char const three[] = "sincostanseccotlogexpdetlimmaxminPdxQdxydxudvvdunpqMghmghabcnCrnPrVarCovadjargmodlnxlna";
+    static char const more[] = "cosec\0sinh\0cosh\0tanh\0coth\0arcsin\0arccos\0arctan\0arsinh\0arcosh\0artanh\0isin\0sinx\0cosx\0tanx\0sinu\0cosu\0";
     bool up = n < 5;
     for(int i = 0; i < n; i++) up &= t[i] >= 'A' && t[i] <= 'Z';
     if(up) return true;
     if(n > 6 || (n == 2 && !memcmp(t, "at", 2))) return false;       /* (6: arcsin, the longest) */
-    for(char const *s = some; *s; s++) {
-        if(*s == *t && !strncmp(s, t, (size_t)n) && !s[n]) return true;
-        while(*s) s++;
+    if(n < 4) {
+        char const *s = n == 3 ? three : two;
+        if(n < 2) return false;
+        for(; *s; s += n) if(*s == *t && s[1] == t[1] && (n == 2 || s[2] == t[2])) return true;
+        return false;
     }
+    if(!strchr("sctai", *t)) return false;
+    for(char const *s = more; *s; s += strlen(s) + 1) if(*s == *t && !strncmp(s, t, (size_t)n) && !s[n]) return true;
     return false;
+}
+/* two letters are a product (mu, gh), but for these words */
+static bool two_letters(char const *t)
+{
+    static char const two[] = "is at in on of or to by so if an as up no it be do we us my nd rd st th ie eg Eq vs de";
+    char const a_[3] = { (char)(*t | 32), t[1], 0 }, *w = strstr(two, a_);
+    return *t == 'E' ? t[1] == 'q' : t[1] == 'r' && (*t == 'M' || *t == 'A') ? true : w && (w - two) % 3 == 0 && !(*t < 'a' && t[1] == 'd');
 }
 static int low_digit(int c) { return c >= 0xE5D0 && c <= 0xE5D9 ? c - 0xE5D0 : -1; }
 /* CO₂, C₆H₁₂O₆: a formula of chemistry is upright; P₁V₁ and Q₃ are maths */
@@ -102,9 +114,7 @@ static bool mark_words(expr_t *e)
         if(n == 2 && t[1] >= 'A' && t[1] <= 'Z' && *t >= 'a') word = false;                                       /* dN, iS */
         if(n == 2 && t[1] == 'e' && *t < 'a' && k < e->n && e->it[k].kind == IT_POW) word = false;              /* Be²ˣ */
         if(word && n == 2 && !lang_cur && t[1] >= 'a') {            /* mu², 2gh, mj: two letters are a product, but for these */
-            static char const two[] = "is at in on of or to by so if an as up no it be do we us my nd rd st th ie eg Eq vs de";
-            char const a_[3] = { (char)(*t | 32), t[1], 0 }, *w = strstr(two, a_);
-            word = *t == 'E' ? t[1] == 'q' : t[1] == 'r' && (*t == 'M' || *t == 'A') ? true : w && (w - two) % 3 == 0 && !(*t < 'a' && t[1] == 'd');
+            word = two_letters(t);
         }
         if(n == 1 && (*t == 'a' || *t == 'A') && at(e, k) == ' ' && letter(at(e, k + 1)) && letter(at(e, k + 2)) && (!i || (*t == 'a' && at(e, i - 1) == ' ')) && at(e, k + 1) >= 'a') word = true;      /* a number */
         if(n == 1 && *t == 'a' && i > 1 && at(e, i - 1) == ' ' && (at(e, i - 2) == ':' || (e->it[i - 2].up && letter(at(e, i - 2)))) && at(e, k) == ' ' && at(e, k + 1) >= '0' && at(e, k + 1) <= '9') word = true;      /* a 10% chance */
@@ -131,7 +141,7 @@ static bool mark_words(expr_t *e)
         if(c == '-' && i && i + 1 < e->n && e->it[i + 1].up && strchr("tsdVSP", at(e, i + 1)) && at(e, i - 1) >= '1' && at(e, i - 1) <= '3' && (i == 1 || at(e, i - 2) == ' ' || at(e, i - 2) == '(')) e->it[i].up = e->it[i - 1].up = 1;       /* 2-tailed */
         if(c == '-' && i && i + 1 < e->n && e->it[i + 1].up && at(e, i + 1) >= 'a' && at(e, i + 1) <= 'z' && (letter(at(e, i - 1)) || at(e, i - 1) == 0x90) && (i == 1 || at(e, i - 2) == ' ')) e->it[i].up = 1;      /* y-axis */
         if(c >= '1' && c <= '9' && i + 1 < e->n && e->it[i + 1].up && letter(at(e, i + 1)) && !(i && at(e, i - 1) != ' ')) e->it[i].up = 1;             /* 2nd */
-        if(i < 2 && c == '.' && i && at(e, 0) >= '1' && at(e, 0) <= '9' && at(e, 2) == ' ') e->it[0].up = e->it[1].up = e->it[2].up = 1;       /* 1. Number the ... */
+        if((i == 1 || (i == 2 && (e->step & 0x3f) == WK_NOTE)) && c == '.' && at(e, 0) >= '1' && at(e, 0) <= '9' && at(e, i - 1) >= '0' && at(e, i - 1) <= '9' && at(e, i + 1) == ' ') for(int j = 0; j <= i + 1; j++) e->it[j].up = 1;       /* 1. Number the ..., 10. */
         if((c == '-' || c == '/') && i && e->it[i - 1].up && i + 1 < e->n && e->it[i + 1].up && at(e, i - 1) != ' ') e->it[i].up = 1;
         if(c == ' ' && i && e->it[i - 1].up) e->it[i].up = 1;
     }
@@ -748,9 +758,8 @@ static void once(expr_t *e)
     for(int i = 0; i < k; i++) if(at(e, i) != at(e, k + 2 + i)) return;
     if(at(e, 2 * k + 2) == ' ' || at(e, 2 * k + 2) == '=') m2_delete_range(e, 0, k + 2);
 }
-static void ready(expr_t *e)
+static void ready_(expr_t *e)
 {
-    if(e->step & WK_SET) return;
     if(!e->lab) { once(e); bracket_ends(e); }
     if(!e->lab) no_brackets(e);
     work_kind(e);
@@ -796,6 +805,55 @@ static void ready(expr_t *e)
     /* "1/cos² = 1+tan²:" is a line by itself */
     while(kind == WK_LINE && e->n > 1 && (at(e, e->n - 1) == ':' || at(e, e->n - 1) == ' ')) m2_delete_range(e, e->n - 1, e->n);
     e->step |= WK_SET;
+}
+/* a sentence of nothing but words ("Every member has the same chance."), as most rows of a page of notes are: seen in one look, all of it upright.
+   false: anything else, which goes the long way */
+static bool plain_words(expr_t *e)
+{
+    if(lang_cur || e->lab || !e->n || ((e->step & 0x3f) && (e->step & 0x3f) != WK_NOTE)) return false;
+    int i = 0;
+    while(at(e, i) >= '0' && at(e, i) <= '9') i++;
+    if(i && (i > 2 || at(e, i) != '.' || at(e, i + 1) != ' ' || at(e, 0) == '0')) return false;       /* 10. No indication ... */
+    if(i) i += 2;
+    bool const note = i || (e->step & 0x3f) == WK_NOTE;                              /* (else a colon is behind a step's name) */
+    #define STOP(c) ((c) == ',' || (c) == '.' || (note && ((c) == ':' || (c) == ';')))
+    for(int const i0 = i; i < e->n; ) {
+        int c = at(e, i);
+        if(e->it[i].up) return false;
+        if(c == ' ' || STOP(c)) {
+            int const p = i > i0 ? at(e, i - 1) : 0;
+            if(!(letter(p) || p == '_') && !(c == ' ' && p && p != ' ')) return false;
+            if(i + 1 == e->n ? c == ' ' : c != ' ' && at(e, i + 1) != ' ') return false;
+            i++;
+            continue;
+        }
+        if(c == '_' && at(e, i + 1) == '_' && (i == i0 || at(e, i - 1) == ' ')) {       /* a blank to fill in */
+            while(at(e, i) == '_') i++;
+            if(i < e->n && at(e, i) != ' ' && !STOP(at(e, i))) return false;
+            continue;
+        }
+        char t[8];
+        int n = 0, low = 0;
+        for(; (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); c = at(e, i + n)) { if(n < 7) t[n] = (char)c; low += c >= 'a'; n++; }
+        if(!n || (c && c != ' ' && !STOP(c)) || (!c && i + n < e->n)) return false;
+        if(n == 1) { if(*t != 'a' || !i || at(e, i - 1) != ' ' || c != ' ' || at(e, i + 2) < 'a' || at(e, i + 2) > 'z' || at(e, i + 3) < 'a' || at(e, i + 3) > 'z') return false; }
+        else if(n == 2) { if(!low || t[1] < 'a' || !two_letters(t)) return false; }
+        else if(low < n - 1 || (n < 7 && maths_letters(t, n))) return false;
+        i += n;
+    }
+    #undef STOP
+    for(i = 0; i < e->n; i++) e->it[i].up = 1;
+    e->step = (uint8_t)((e->step & ~0x3f) | WK_NOTE | WK_SET);
+    return true;
+}
+static void ready(expr_t *e)
+{
+    if(e->step & WK_SET) return;
+#ifdef PLAIN_CHECK
+    { expr_t *q = m2_copy(e, NULL, 0); q->step = e->step; q->lab = e->lab; if(plain_words(q)) { ready_(e); bool same = q->n == e->n && q->step == e->step && q->lab == e->lab; for(int i = 0; i < q->n && same; i++) same = q->it[i].code == e->it[i].code && q->it[i].kind == e->it[i].kind && !q->it[i].up == !e->it[i].up;
+      fprintf(stderr, "PLAIN %s ", same ? "same" : "OTHER"); for(int i = 0; i < q->n; i++) fputc(at(q, i), stderr); fputc('\n', stderr); } else ready_(e); m2_free(q); return; }
+#endif
+    if(!plain_words(e)) ready_(e);
 }
 
 //--- A run of words and maths -----------------------------------------------------------------------------------------------
@@ -872,7 +930,16 @@ static void places(expr_t const *e, int i0, int *x, bool bold, bool big, int les
 {
     int w = 0;
     for(int i = i0; i < e->n; ) {
-        if(ts < 0 || (e->it[i].kind == IT_CHAR && e->it[i].up)) { x[i - i0] = w; w += run(e, i, i + 1, 0, 0, 0, bold, big, less, false).w; i++; continue; }
+        if(ts >= 0 && e->it[i].kind == IT_CHAR && e->it[i].up) {           /* a word in one piece: no line ends inside it (good_place) */
+            int k = i + 1;
+            while(k < e->n && e->it[k].kind == IT_CHAR && e->it[k].up && at(e, k - 1) != ' ' && at(e, k - 1) != ',') k++;
+            x[i - i0] = w;
+            for(int j = i + 1; j < k; j++) x[j - i0] = -1;
+            w += run(e, i, k, 0, 0, 0, bold, big, less, false).w;
+            i = k;
+            continue;
+        }
+        if(ts < 0) { x[i - i0] = w; w += run(e, i, i + 1, 0, 0, 0, bold, big, less, false).w; i++; continue; }
         int k = i;
         while(k < e->n && !(e->it[k].kind == IT_CHAR && e->it[k].up)) k++;
         expr_t one = *e;
@@ -893,6 +960,7 @@ static int good_place(expr_t const *e, int i, int i0, bool text)       /* text: 
 {
     int const c = at(e, i), p = at(e, i - 1);
     if(i <= i0 || c == ' ') return 0;
+    if(p != ' ' && p != ',' && e->it[i].up) return 0;          /* (inside a word) */
     int in = 0, g = 0, eq = 0;              /* eq: "median = 4, lower quartile = 3": the clause's first = stays with its name. in: brackets that are open here: "(mean of x)²" stays in one piece if anything else will do */
     for(int k = i0; k < i; k++) { in += at(e, k) == '(' ? 1 : at(e, k) == ')' && in ? -1 : 0; eq = at(e, k) == ',' || at(e, k) == ':' ? 0 : eq | (at(e, k) == '='); }
     if(p == ',' || (p == ' ' && at(e, i - 2) == ',')) {
@@ -926,10 +994,11 @@ static int good_place(expr_t const *e, int i, int i0, bool text)       /* text: 
 
 //--- A row's lines -----------------------------------------------------------------------------------------------------------
 
-static wvline_t *put_line(wvline_t *L, int *n, int max, expr_t *e, int i0, int i1, int x, int kind, bool big, int less)
+/* w: how wide it is if it is known (a line of nothing but words: every one is as high), or -1. is: its size, if it was measured already */
+static wvline_t *put_line(wvline_t *L, int *n, int max, expr_t *e, int i0, int i1, int x, int kind, bool big, int less, int w, size_ const *is)
 {
     if(*n >= max) return NULL;
-    size_ const s = run(e, i0, i1, 0, 0, 0, kind == LN_NAME, big, less, false);
+    size_ const s = is ? *is : w >= 0 ? (size_){ w, 0, rt_smooth() ? rt_high() - 3 : 17 } : run(e, i0, i1, 0, 0, 0, kind == LN_NAME, big, less, false);
     L[*n] = (wvline_t){ .e = e, .i0 = i0, .i1 = i1, .x = x, .up = s.up, .down = s.down, .kind = (uint8_t)kind, .less = (uint8_t)less, .big = big, .w = (int16_t)s.w };
     return &L[(*n)++];
 }
@@ -938,12 +1007,19 @@ static int broken(expr_t *e, int i0, wvline_t *L, int n, int max, int x0, int wi
 {
     int less = !page_on_ && big ? 1 : 0;
     if(i0 >= e->n) return n;
-    size_ s = run(e, i0, e->n, 0, 0, 0, kind == LN_NAME, big, less, false);
-    if(s.w > width && big && ts > RT_SMALL + less) s = run(e, i0, e->n, 0, 0, 0, false, big, ++less, false);
-    if(s.w <= width) { put_line(L, &n, max, e, i0, e->n, x0, kind, big, less); return n; }
-    int *x = malloc((size_t)(e->n - i0 + 1) * sizeof *x);
-    if(!x) { put_line(L, &n, max, e, i0, e->n, x0, kind, big, less); return n; }
-    places(e, i0, x, kind == LN_NAME, big, less);
+    int *x = NULL, all = i0;
+    while(all < e->n && e->it[all].kind == IT_CHAR && e->it[all].up) all++;
+    bool const words = ts >= 0 && all == e->n;         /* nothing but words: the places of the words say it all */
+    if(words && (x = malloc((size_t)(e->n - i0 + 1) * sizeof *x))) places(e, i0, x, kind == LN_NAME, big, less);
+    size_ s = x ? (size_){ x[e->n - i0], 0, 0 } : run(e, i0, e->n, 0, 0, 0, kind == LN_NAME, big, less, false);
+    if(!x && s.w > width && big && ts > RT_SMALL + less) s = run(e, i0, e->n, 0, 0, 0, false, big, ++less, false);
+    if(s.w <= width) { put_line(L, &n, max, e, i0, e->n, x0, kind, big, less, x ? s.w : -1, x ? NULL : &s); free(x); return n; }
+    if(!x) {
+        x = malloc((size_t)(e->n - i0 + 1) * sizeof *x);
+        if(!x) { put_line(L, &n, max, e, i0, e->n, x0, kind, big, less, -1, &s); return n; }
+        places(e, i0, x, kind == LN_NAME, big, less);
+    }
+    int const space = words ? run(&(expr_t){ .it = &(item_t){ .kind = IT_CHAR, .code = ' ', .up = 1 }, .n = 1, .cap = 1 }, 0, 1, 0, 0, 0, kind == LN_NAME, big, less, false).w : 0;
     for(int a = i0; a < e->n && n < max; ) {
         int const room = width - (a > i0 ? INDENT : 0), from = x[a - i0];
         int best = e->n, q = 0;             /* (q: how far along, and a quarter of a line more for each step of good_place) */
@@ -959,7 +1035,7 @@ static int broken(expr_t *e, int i0, wvline_t *L, int n, int max, int x0, int wi
         }
         int b = best;
         while(b > a + 1 && at(e, b - 1) == ' ') b--;
-        put_line(L, &n, max, e, a, b, x0 + (a > i0 ? INDENT : 0), kind == LN_MATH || kind == LN_ANS ? kind : kind, big, less);
+        put_line(L, &n, max, e, a, b, x0 + (a > i0 ? INDENT : 0), kind, big, less, words && best - b < 2 && x[best - i0] >= 0 ? x[best - i0] - from - (b < best ? space : 0) : -1, NULL);
         a = best;
         while(a < e->n && at(e, a) == ' ') a++;
     }
@@ -1036,7 +1112,7 @@ static int wrap(expr_t *e, wvline_t *L, int n, int max, int width)
         if(!(e->step & WK_SET)) { mark_words(e); as_read(e); e->step = WK_NOTE | WK_SET; }
         return broken(e, 0, L, n, max, 0, width, LN_TEXT, false);
     }
-    if(!e->n) { put_line(L, &n, max, e, 0, 0, 0, LN_TEXT, false, 0); return n; }
+    if(!e->n) { put_line(L, &n, max, e, 0, 0, 0, LN_TEXT, false, 0, -1, NULL); return n; }
     return row_lines(e, L, n, max, width, 0);
 }
 bool wv_words(wvline_t const *l) { return l->kind == LN_TEXT || l->kind == LN_NAME; }
