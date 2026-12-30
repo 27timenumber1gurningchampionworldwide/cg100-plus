@@ -5,6 +5,7 @@ calculator's own.
 
     python3 tests/wronganstest.py [-v]          (SIM=... another build)"""
 import os, re, subprocess, sys
+from said import Said
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 V = '-v' in sys.argv
@@ -127,14 +128,15 @@ F('ABCD in order', *X, ',0,0,,4,0,,4,3,,1,3,'.split(','), ['ABCD: a trapezium'],
 F('ABCD on one line', *P, ['(0,0)', '(1,1)', '(2,2)', '(5,5)'], ['one line'], ['trapezium'], boards=(0,))
 #--- 4. an integral across an asymptote has no value; a removable or an integrable end has
 A = 'Area Between', 'area between'
-for f, a, b in (('frac{1}{x-1}', '0', '3'), ('frac{1}{x^2}', '-1', '2'), ('frac{x}{x^2-4}', '0', '3'), ('frac{1}{cos(x)^2}', '0', 'pi'), ('tan(x)', '0', 'pi'), ('frac{1}{xln(x)}', '0.5', '2')):
-    K('integral of %s from %s to %s' % (f, a, b), 'integrate', '%s,x,%s,%s' % (f, a, b), ['The function is undefined'], ['F(b)'])
+# (V210WRONG: it says so, and where)
+for f, a, b, at in (('frac{1}{x-1}', '0', '3', 'x=1'), ('frac{1}{x^2}', '-1', '2', 'x=0'), ('frac{x}{x^2-4}', '0', '3', 'x=2'), ('frac{1}{cos(x)^2}', '0', 'pi', 'x='), ('tan(x)', '0', 'pi', 'x='), ('frac{1}{xln(x)}', '0.5', '2', 'x=1')):
+    K('integral of %s from %s to %s' % (f, a, b), 'integrate', '%s,x,%s,%s' % (f, a, b), ['Diverges', 'not defined at ' + at], ['F(b)'])
 K('integral that has a value: 1/(x-1)^2 from 2 to 3', 'integrate', 'frac{1}{(x-1)^2},x,2,3', ['| (1)/(2) |'], ['undefined'])
 K('integral that has a value: 1/sqrt x from 0 to 4', 'integrate', 'frac{1}{sqrt{x}},x,0,4', ['| 4 |'], ['undefined'])
 K('integral that has a value: tan x to pi/4', 'integrate', 'tan(x),x,0,frac{pi}{4}', ['(ln(2))/(2)'], ['undefined'])
-F('area across an asymptote', *A, ['frac{1}{x^2}', '', '', '', '-1', '2'], ['Curve undefined'], ['Area='], boards=(1,))
-F('area across an asymptote', *A, ['frac{1}{x^2}', '', '', '-1', '2'], ['Curve undefined'], ['Area='], boards=(0,))
-F('area to a line across an asymptote', *A, ['frac{1}{x-1}', 1, 'x', '0', '3'], ['Curve undefined'], ['Area='], boards=(0,))
+F('area across an asymptote', *A, ['frac{1}{x^2}', '', '', '', '-1', '2'], ['Diverges', 'at x=0'], ['Area='], boards=(1,))
+F('area across an asymptote', *A, ['frac{1}{x^2}', '', '', '-1', '2'], ['Diverges', 'at x=0'], ['Area='], boards=(0,))
+F('area to a line across an asymptote', *A, ['frac{1}{x-1}', 1, 'x', '0', '3'], ['Diverges', 'at x=1'], ['Area='], boards=(0,))
 F('area short of the asymptote: ln 2', *A, ['frac{1}{x-1}', '', '', '2', '3'], ['ln(2)'], ['undefined'], boards=(0,))
 #--- 5-7. a differential equation: the root of the start's sign, and where the solution stops
 E = 'Differential Equation', 'differential eq'
@@ -152,7 +154,7 @@ DE('... still 9 at 20', '-0.2sqrt{y}', '0', '25', '20', want=['y=9'], no=['stops
 DE('y=1/(1-x) stops at 1', 'y^2', '0', '1', '3', want=['No value: it stops at x=1'], no=['Limit'])
 DE('... y=2 at 1/2', 'y^2', '0', '1', '0.5', want=['y=2'], no=['stops'])
 DE('... y=-0.5 never', 'y^2', '0', '1', when='-0.5', want=['never'])
-F('DE: k from a second point, empty from 40', *E, ['', '', '-ksqrt{y}', '0', '16', '', '10', '9', '', '50'], ['(1)/(5)', 'y=0 (from x=40)'], ['y=1'], boards=(1,))
+F('DE: k from a second point, empty from 40', *E, ['', '', '-ksqrt{y}', '0', '16', '', '10', '9', '', '50'], ['(1)/(5)', 'y=0 (from x=40)'], ['y=1 ', 'y = 1 '], boards=(1,))
 F('DE: no limit past an asymptote', *E, ['', '', 'y(1-y)', '0', '-1', '', '', '', '', '2'], ['stops at x=0.6931472'], ['Limit'], boards=(1,))
 F('DE: a limit when it goes on', *E, ['', '', 'y(1-y)', '0', '0.5', '', '', '', '', '2'], ['0.880797', 'Limit of y= | 1'], ['stops'], boards=(1,))
 # e^(x-y) is e^x e^-y (ln((3-e^0.4)/2) = -0.2822467); sqrt(xy) from (1,1): sqrt y = (x^1.5+2)/3
@@ -190,7 +192,7 @@ if __name__ == '__main__':
     passed = 0
     with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex: got = list(ex.map(lambda c: c[1](), C))
     for (name, _, want, no), g in zip(C, got):
-        miss = [w for w in want if w not in g] + ['NOT ' + w for w in no if w in g] + ['EXIT'] * ('EXIT' in g)
+        miss = [w for w in want if w not in Said(g)] + ['NOT ' + w for w in no if w in g] + ['EXIT'] * ('EXIT' in g)
         passed += not miss
         if V or miss: print('ok  ' if not miss else 'FAIL', name, miss, g[:1500] if miss else '')
     print('passed %d of %d' % (passed, len(C)))

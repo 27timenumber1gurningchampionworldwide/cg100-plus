@@ -41,6 +41,9 @@ void cas_reset(void);
 typedef struct { int n, k, q; } cas_mark_t;             /* V110FMMECH: forget what was built since the mark, but v[0..n-1] */
 cas_mark_t cas_mark(void);
 void cas_keep(cas_mark_t m, cx *v, int n);
+cas_mark_t cas_show_begin(void);                /* V210WRONG: room of its own for writing an expression (cas_show) ... */
+void cas_show_end(cas_mark_t m);                /* ... given back whole: nothing made since is kept */
+extern bool cas_lost;                           /* something was written after the store had filled up (xs_solve looks) */
 extern int cas_mem_hit;
 extern int cas_gen;                   /* PERF2: cas_reset() count */               /* PERF2: CAS_MEMORY happened since the caller cleared it */
 
@@ -90,11 +93,19 @@ bool c_has_float(cx a);
 /* Text: parse the calculator's ASCII line form (m2_to_ascii); write a tree
    as plain text in Python/SymPy syntax (tests, and the base for display) */
 cx cas_parse(char const *ascii);
+/* V210WRONG: the parts of the line s (read as f) that can lack a value and are gone from f: x^2/x's 1/x. Till the next cas_reset() */
+#define CAS_GAPS 12
+extern cx cas_gaps[CAS_GAPS];
+extern int cas_gaps_n;
+void cas_typed_gaps(char const *s, cx f);
 cx cas_parse_arg(char const **s);     /* one argument: stops at its ',' or ')' */
 int cas_text(cx a, char *out, int size);
 
 /* Numbers */
 double cas_eval(cx a, double const *sym_values);    /* NAN where not real */
+double cas_eval_err(cx a, double const *sym_values, double *err);  /* the same, and how far rounding can have moved it */
+int cas_sign_at(cx f, int sym, double x);           /* 1, -1; 0: rounding can't tell it from 0; 2: no value there */
+int cas_sign_between(cx f, int sym, double a, double b);    /* f's one sign from a to b (it may touch 0); 0: 0 all the way; 2: both, or no value */
 
 /* Algebra */
 cx cas_expand(cx a);
@@ -116,15 +127,22 @@ bool cas_solve_approx(void);          /* the last solve gave decimals found nume
 
 /* Part 3 (cas_int.c) */
 void cas_square_rows(cx b, cx p, cx X, cx K, bool root);    /* V110FMPURE: b = pX^2+K, its lines in the Working */
+extern cx cas_int_lo, cas_int_hi;      /* ... and its limits, when the rows can carry them; 0 */
+extern bool cas_int_between;           /* set round it for an integral between limits: its rows are F(x) = ..., the last one [F(x)] is the caller's */
 cx cas_integrate(cx f, int sym);      /* an antiderivative (no +C), checked by differentiating; 0 if none found */
 char const *cas_int_method(void);     /* the first method it used, or NULL */
 cx cas_partfrac(cx f, int sym);       /* partial fractions (checked), or 0 */
-/* CQ1: f from lo to hi (S_INF for an infinite end; |..| split at its zeros). *status 0 value, 1 diverges, 2 none found, 3 undefined between */
+/* CQ1: f from lo to hi (S_INF for an infinite end; |..| split at its zeros). *status 0 value, 1 diverges, 2 none found, 3 undefined between, 5 diverges at cas_int_at */
 cx cas_defint(cx f, int sym, cx lo, cx hi, int *status);
 /* f is infinite somewhere from a to b, at a bottom's 0 or a tan's: its integral there has no value (1/sqrt(x) from 0 has) */
 bool cas_pole(cx f, int s, double a, double b, double *at);
+/* V210WRONG: 0, 3 f has no value somewhere from a to b, 5 and the integral diverges there; cas_int_at: where (0: a whole stretch).
+   cas_undefined_text: "1/x² is not defined at x=0" for it, after "Diverges: " when lead */
+int cas_undefined_in(cx f, int s, double a, double b);
+extern cx cas_int_at;
+char const *cas_undefined_text(cx f, int s, bool diverges, bool lead);
 /* PFIX3: the area between y = f and the x-axis from lo to hi when f crosses it (Working lines; F: f's integral
-   or 0). cas_area_n: the crossings (0: none), at cas_area_x[]; cas_area_val: the area. Reset by cas_line. */
+   or 0). cas_area_n: the crossings (0: none, -1: there are, but the area isn't known), at cas_area_x[]; cas_area_val: the area. Reset by cas_line. */
 #define CAS_AREA_MAX 8
 void cas_area_check(cx f, int sym, cx F, cx lo, cx hi);
 extern int cas_area_n;
@@ -141,10 +159,14 @@ cx cas_limit_num(cx e, int sym, cx a);                    /* a two-sided limit b
 /* Part 4 (cas_trig.c): every root of a trig equation in lo..hi (half = the
    angle unit's half turn: pi, 180 or 200), exact where it can be; a list */
 cx cas_trigsolve(cx eq, int sym, cx lo, cx hi, cx half);
+extern bool cas_trig_flat;              /* V210WRONG: 0 because it is true for a whole stretch of x (|sin x| = sin x) */
+bool cas_has_abs(cx a, int sym);        /* (cas_ineq.c) |..| with sym in it */
+cx cas_solve_flat(cx eq, int sym, bool *all, bool pieces);       /* an equation with |..| that is true for whole stretches of x: the pieces; 0: it isn't */
 /* NOV0FIX1: sin, cos or tan of something not linear in sym (sin x²), else 0; a relation below the top */
 cx cas_trig_nonlinear(cx a, int sym);
 bool cas_inner_rel(cx a, bool top);
 bool cas_undefined_at(cx f, int sym, cx x);
+cx cas_typed_roots(cx r, cx eq, int sym);        /* V210WRONG: those of the roots r that both sides, as typed, have a value at */
 cx cas_csolve(cx eq, int sym, bool any);
 int cas_complex_count(cx eq, int sym);                  /* UX3: non-real roots of a real polynomial (degree 2-12), -1: not one */
 extern char cas_note[48];                               /* UX3: set by cas_line: one line under the result ("+2 complex roots ..."), or "" */                          /* UX3: complex roots: z^n = w (de Moivre), complex polynomials up to degree 4 */
@@ -173,6 +195,7 @@ extern cx cas_turn_hi;                 /* WA1: one turn of x for cas_solve_trig 
 cx cas_solve_trig(cx eq, int sym);
 cx cas_solve_turn(cx eq, int sym);      /* cas_solve; a trig equation: every root in one turn */
 cx cas_solve_between(cx eq, int sym, double lo, double hi);      /* the same, for lo to hi only */
+bool cas_sure_root(cx f, int sym, double *x, double *lo, double *hi);    /* V210WRONG: x, found by a search, is a root and no rounding (cas_alg.c) */
 cx cas_solve_numeric(cx eq, int sym);   /* every real root by sign changes, exact where p/q or a root fits; 0: another letter */
 cx cas_tidy(cx a);                      /* |number|, ln of roots and fractions, sqrt(u^2) = |u| */
 cx cas_simplify_more(cx a);             /* simplify( as typed: + rational bottoms, trig identities when shorter */
@@ -271,6 +294,10 @@ cx cas_crossings(cx g, int sym, cx a, cx b, int how, int K);
 cx cas_subst_expr(cx a, cx from, cx to);
 extern bool cas_chain;                                  /* the parser takes 0<=x<4 (a domain field) */
 extern int cas_range_open;
+/* V210WRONG: a function's domain, range and turning points as numbers (c: 1 the low end is in, 2 the high one) */
+typedef struct { double lo, hi; int c; } cas_itv_t;
+typedef struct { cas_itv_t dom[32], range[32]; int ndom, nrange, nturn; double turn[16], at[16]; bool many; } cas_sets_t;
+bool cas_fn_sets(cx f, int sym, cx a, cx b, cx also, cas_sets_t *o);
 extern bool (*cas_gcse)(void);                          /* ... GCSE */
 extern bool (*cas_edx)(void);                           /* settings.c: the board is Edexcel (NULL: AQA) */
 int cas_transf(cx f, cx g, int sym);                    /* names the transformation f -> g (Working has the details) */
@@ -376,6 +403,8 @@ cx cas_de_back(cx r, int dep, int ind);                 /* its solution in the e
    \x05 a square root, \x06 k the value ref[k] (bracketed where it must be) */
 void cas_work_text(char const *label, char const *txt, cx const *ref, int nref);
 void cas_work_limits(cx F, int s, cx lo, cx hi);    /* NOV0FIX3: F(b)-F(a)=(F at b)-(F at a), the limits put in */
+bool cas_say_angle(cx a, int depth);        /* V210WORKING: the compound or double angle formula that a needs, as a step */
+void cas_work_boxed(cx F, int s, cx lo, cx hi, cx val);  /* V210WORKING: [F] from lo to hi, the limits put in, the value: the last lines */
 char const *cas_work_txt(int i);
 void cas_work_row_text(int i, char *out, int size);        /* the line as one row of Casio text (tests) */
 cx cas_work_ref(int i, int k);
@@ -384,11 +413,19 @@ static inline void cas_work_reset(void) { cas_nwork = 0; }
 void cas_work(char const *label, cx a);
 int cas_work_n(void);
 void cas_work_trim(int n);              /* forget the lines after the first n */
+/* V210WORKING: what kind of row it is, said by who writes it (WK_, WR_: working.h). A row written with cas_work() or cas_work_text() alone gets its kind when
+   the rows are made: its label is a step's name if it is words */
+void cas_step(char const *name, int rule);      /* a step: "By parts", WR_PARTS */
+void cas_let(int v, int n, char const *const *name, cx const *a);      /* what is called what, two beside each other: "u", "dv/d@", ... (@: the letter v) */
+void cas_work_mark(int kind, int rule);         /* the last row is of that kind */
+int cas_work_kind(int i);
+int cas_work_rule(int i);
 void cas_work_drop(int at, int n);
 int cas_ratio_tan(cx a, cx *u, double *bad, int max);      /* EDXFIX2: (1-cos 2u+sin 2u)/(1+cos 2u+sin 2u) is tan u */
 cx cas_root_cancel(cx r, int s);               /* EDXFIX2: a bracket in root x cancelled top and bottom */
 char const *cas_work_label(int i);
 cx cas_work_expr(int i);
+extern bool cas_work_answer;           /* set round cas_line: the rows end with the answer itself (a page of the Working: not a form that shows it beside them) */
 extern struct expr **cas_work_rows;    /* set by cas_line on success: the rows (caller frees) */
 extern int cas_work_nrows;
 void cas_render_work(void);           /* the logged lines into cas_work_rows (cas_cmd.c) */
@@ -412,6 +449,7 @@ bool cas_here(void);
    cas_show_index forces it for one call, cas_index_on (set by settings.c) says whether the setting is on */
 extern bool cas_show_index;
 extern bool (*cas_index_on)(void);
+extern int cas_work_recip;                   /* (cas_int.c) the Working's rows so: 1 every row, 2 cas_line's choice */
 extern bool cas_show_recip;                  /* V1TRIG: sin, cos powers shown as sec, cosec, tan, cot (1/cos²x is sec(x)²) */
 extern bool cas_show_kfirst;                 /* NOV1FIX3: the next sum shown has its constant first */
 bool cas_expr_decimal(struct expr const *in, struct expr *out);   /* UX4: FORMAT: any symbolic answer's numbers as decimals */

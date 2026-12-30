@@ -93,7 +93,7 @@ void fx_shown(char const *name, char *out, int size)
 bool fx_protected(char const *path)
 {
     /* the add-in, what starts it, the loader's program, an update by cable under way (all in the root) */
-    static char const *const own[] = { "CGOS.g3a", "CUSTART.BIN", "CUHOOKS.BIN", "CUKEYS.BIN", "mpm.bin", "PUTPART.BIN", "PUTROOM.BIN" };
+    static char const *const own[] = { "CGOS.g3a", "CUSTART.BIN", "CUHOOKS.BIN", "CUKEYS.BIN", "cu.bin", "mpm.bin", "PUTPART.BIN", "PUTROOM.BIN" };
     if(strchr(path, '\\')) return false;
     for(unsigned i = 0; i < sizeof own / sizeof *own; i++) if(!ci_cmp(path, own[i])) return true;
     if(ext_is(path, ".CGP")) return true;   /* V200CORE: its parts */
@@ -611,7 +611,7 @@ static void tools(void)
     }
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
-    int r = popup_list("Tools", it, n, 0, draw);
+    int r = popup_list_own("Tools", it, n, 0, draw);
     popup_whole_frame = whole;
     if(r < 0) return;
     switch(id[r]) {

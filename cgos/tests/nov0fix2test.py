@@ -10,6 +10,8 @@
    (NOV0_SIM=path --update records them from another build).
     python3 tests/nov0fix2test.py [-v] [--update]"""
 import hashlib, os, subprocess, sys
+from said import Said
+import searchlist as SL
 import mathsonly                 # (only the maths parts: its searches are about maths)
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +55,7 @@ def rows(err):
     for l in err[at + 1:]:
         p = l.split(' ', 3)
         if len(p) == 4 and p[0] == 'TEXT':
-            if p[1] == '44': r.append(tidy(p[3]))
+            if p[1] == str(SL.X): r.append(tidy(p[3]))
             elif p[3].startswith('Search:'): title = tidy(p[3])
     return title, r
 
@@ -67,7 +69,7 @@ SIGN = '1 SHIFT CATALOG MUL COS COMMA 8 EXE'
 PATHS = [
  # name, keys, pieces the last screen must show (tidied), pieces it must not
  ('Q6 dy/dx: diff from "dy", answer', DIFF, ['7(3x²+5)(x³+5x)⁶'], ['ERROR']),
- ('Q6 dy/dx: the Working has the chain rule', DIFF + ' TOOLS 5', ['Chain rule: u=', 'du/dx=3x', 'dy/dx = dy/du × du/dx'.replace('×', '\\xa9')], []),
+ ('Q6 dy/dx: the Working has the chain rule', DIFF + ' TOOLS 5', ['Chain rule: u=', 'du/dx=3x', 'Multiply, and put u back'], []),
  ('Q6 "chain" lists diff first', S('chain'), ['diff()  dy/dx: Differentiate'], ['derates']),
  ('Q14a "sign" EXE: the Sign Change screen', SIGN, ['Sign Change', 'f(x)=', 'a=', 'b='], ['signchange(']),
  ('Q14a Sign Change: f(0), f(4), the conclusion', SIGN + ' XTT POW 3 RIGHT MINUS EXP 6 MINUS 2 XTT RIGHT EXE 0 EXE 4 EXE EXE',
@@ -137,7 +139,7 @@ def check(name, ok, info=''):
 def path(c):
     name, keys, want, bad = c
     t = ' | '.join(tidy(s) for s in last(sim(keys)))
-    return name, [w for w in want if w not in t], [b for b in bad if b in t], t
+    return name, [w for w in want if w not in Said(t)], [b for b in bad if b in t], t
 def word(c):
     w, first, more, bad = c
     title, r = rows(sim(S(w)))
@@ -151,7 +153,7 @@ with ThreadPoolExecutor(16) as ex:
     res_w = list(ex.map(word, WORDS))
     res_x = list(ex.map(widths, WIDTH_WORDS))
     allrows = sim('1 SHIFT CATALOG ' + ' '.join(['PGDOWN'] * 150))
-    whole = ex.submit(lambda: sim(S('differentiation of a function')))
+    whole = ex.submit(lambda: sim(S('the differentiation of a function of time')))
     van = list(ex.map(lambda k: sim(k, {'SIM_APP': 'calc', 'SIM_VANILLA': '1'}, frame=True), VANILLA))
     van_plain = sim('AC 1 2', {'SIM_APP': 'calc', 'SIM_VANILLA': '1'}, frame=True)
 
@@ -164,15 +166,15 @@ for (w, first, more, bad), title, r in res_w:
     check('"%s": the first screen holds %s' % (w, more), all(m in top for m in more), '-> %s' % top)
     gone = [x for x in REMOVED + bad if any(hit(x, row) for row in top)]
     check('"%s": none of the removed entries' % w, not gone, '%s in %s' % (gone, top))
-cut = [l for l in allrows if l.startswith('TEXT 44 ') and '\\xe5\\x94' in l]
-n_all = len({l for l in allrows if l.startswith('TEXT 44 ')})
+cut = [l for l in allrows if l.startswith('TEXT %d ' % SL.X) and '\\xe5\\x94' in l]
+n_all = len({l for l in allrows if l.startswith('TEXT %d ' % SL.X)})
 check('no row of the whole list is cut off (%d rows)' % n_all, n_all > 250 and not cut, cut[:5])
-gone = sorted({x for x in REMOVED for l in allrows if l.startswith('TEXT 44 ') and hit(x, tidy(l).split(' ', 3)[3])})
+gone = sorted({x for x in REMOVED for l in allrows if l.startswith('TEXT %d ' % SL.X) and hit(x, tidy(l).split(' ', 3)[3])})
 check('the whole list holds none of the removed entries', not gone, gone)
 for w, c in res_x:
     check('"%s": no row cut off' % w, not c, c)
 t, _ = rows(whole.result())
-check('a long query scrolls: its end in view', t.startswith('Search: …') and t.endswith('A FUNCTION'), t)
+check('a long query scrolls: its end in view', t.startswith('Search: …') and t.endswith('OF TIME'), t)
 check('+ off: SHIFT CATALOG does nothing', van[-2] == van_plain, '')
 if UPDATE:
     open(FRAMES, 'w').write(''.join('%s\t%s\n' % (h, k) for k, h in zip(VANILLA, van)))

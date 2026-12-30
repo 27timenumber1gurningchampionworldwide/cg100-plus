@@ -84,7 +84,7 @@ ROOTS = [('x^3-2', 'XTT POW 3 RIGHT MINUS 2', 2 ** (1 / 3)), ('x^3+2', 'XTT POW 
          ('x^5-7', 'XTT POW 5 RIGHT MINUS 7', 7 ** .2)]
 got = runs([('5 ' + k + G + ' TOOLS 2 1',) for n, k, r in ROOTS] + [('5 ' + k + G + ' TOOLS 2 0',) for n, k, r in ROOTS])
 for (n, k, r), a, b in zip(ROOTS, got, got[5:]):
-    xs = [t[2:] for t in words(a) if t.startswith('X=')]
+    xs = [t[2:] for t in words(a) if t.startswith('X=') and t != 'X=']      # (X= alone: a value drawn in two dimensions follows)
     ex = [value(t) for t in xs if not re.fullmatch(r'\x87?[\d.]+', t)]
     dec = [float(t.replace('\x87', '-')) for t in xs if re.fullmatch(r'\x87?[\d.]+', t)]
     check('1 %s: Graph Solve, exact' % n, ex and all(v is not None and abs(v - r) < 1e-9 for v in ex) and dec and abs(dec[-1] - r) < 1e-8, xs)

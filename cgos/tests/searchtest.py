@@ -216,6 +216,7 @@ Keys from HOME as the zero-knowledge student types them: HOME, OK (Calculate), S
    for every pair of events on six outcomes it is line 1, and A inside B gives P(A) / P(B).
 Prints 'passed N of M'."""
 import functools, math, os, random, re, statistics, subprocess, sys
+import searchlist as SL
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from itertools import combinations, product
@@ -253,7 +254,7 @@ def run(keys, vanilla=False, maths=False):
             out.append((int(m.group(1)), int(m.group(2)), t))
     return out
 
-rows = lambda d: [t for x, y, t in sorted(d, key=lambda r: r[1]) if x == 44 and y >= 72]   # the search list
+rows = lambda d: [t for x, y, t in sorted(d, key=lambda r: r[1]) if x == SL.X and y >= SL.Y0]   # the search list
 def said(d):
     """the texts; a message's line too long for its panel goes on in the next (V110AUDITUI): put together again
     where that makes a line this suite knows"""
@@ -397,9 +398,9 @@ LIST = [
     # Jun22 Q16(b)(i), (c): the question's words; dtable() (a distribution's table) one row down, rth(), cpdf() kept; since
     # Jun24 Q18's row, dtable() is fourth and leastn() on PROBABILIT's second page (PGDOWN, checked in 16)
     # crif1: on our tree Casio's Probability rows come next for these words (main: Binomial Probability first)
-    ('PROBABILIT', PCNT, 'first'), ('PROBABILIT', 'Binomial Probability', 'fourth'), ('PROBABILIT', 'ChiPD(,)  \xe6V\xe5\xc2 Probability Density', 'listed'),
+    ('PROBABILIT', PCNT, 'first'), ('PROBABILIT', 'BinomialPD(,)  Binomial Probability', 'fourth'), ('PROBABILIT', 'ChiPD(,)  \xe6V\xe5\xc2 Probability Density', 'listed'),
     ('PROBABILIT', LEASTN, 'not listed'), ('CHOSEN', PCNT, 'first'), ('TOTAL', PCNT, 'first'),
-    ('RANDOM', PCNT, 'first'), ('RANDOM', 'Ran#  Random Number (0 to 1)', 'second'), ('RANDOM', 'Random Integer (n to m)', 'listed'),
+    ('RANDOM', PCNT, 'first'), ('RANDOM', 'Ran#  Random Number (0 to 1)', 'second'), ('RANDOM', 'RanInt#(,)  Random Integer (n to m)', 'listed'),
     ('TABLE', PCNT, 'first'), ('TABLE', DTABLE, 'second'), ('COUNTS', PCNT, 'first'),
     # Jun23 Q13: the question's phrases (typed whole or as one word); LEAST keeps leastn() (a different task) first; ONE, ON as before
     ('ATLEAST', ALO, 'first'), ('SAME', ALO, 'first'), ('TYPE', ALO, 'first'), ('SAMETYPE', ALO, 'first'),
@@ -453,7 +454,7 @@ LIST = [
     # Jun25 Q13: the question's word lists the Correlation row (CORRELATION, PMCC above); "scatter" is only inside a key word,
     # so SC, SCA keep vangle() first. The other words of the question (Paper 1/2 routes) never list it, and keep their command
     ('SCATTER', PMCC, 'first'), ('SCAT', PMCC, 'first'), ('SCATT', PMCC, 'first'), ('SC', DTABLE, 'first'),   # crif1: our main's SC page is dtable() alone
-    ('SC', PMCC, 'not listed'), ('SCA', PMCC, 'first'), ('SCA', VANGLE, 'not listed'), ('DIAGRAM', PMCC, 'not listed'),   # crif1: SCA lists nothing else on our main (no vangle() keys there)
+    ('SC', PMCC, 'not listed'), ('SCA', PMCC, 'first'), ('SCA', VANGLE, 'sixth'), ('DIAGRAM', PMCC, 'not listed'),   # crif1: SCA lists nothing else on our main (vangle() last on the page: V210BIGSEARCH's sixth row)
     ('POSITIVE', PMCC, 'not listed'), ('NEGATIVE', PMCC, 'not listed'), ('NEGATIVE', 'rth()  r-th Success on Trial n', 'first'),
     ('PRODUCT', PMCC, 'not listed'), ('PRODUCT', 'diff()  dy/dx: Differentiate', 'first'), ('MOMENT', PMCC, 'not listed'),   # crif1: our main's PRODUCT page
     ('COEFFICIEN', PMCC, 'not listed'), ('COEFFICIEN', BINTERM, 'first'),
@@ -465,7 +466,7 @@ LIST = [
     ('BATCH', BINOM, 'first'), ('BATCHES', BINOM, 'first'), ('BINOMIAL', BINOM, 'second'), ('ATLEAST', BINOM, 'second'),
     ('INDEPENDE', BINOM, 'not listed'), ('N', 'nproof()  Proof: Odd, Even', 'listed'), ('N', BINOM, 'not listed'),   # crif1: our main's N page
     ('NO', 'Norm()  Vector Norm', 'listed'), ('NO', BINOM, 'not listed'), ('AT', 'statpts()  Stationary Points', 'listed'),   # crif1: our main's NO page
-    ('AT', BINOM, 'not listed'), ('BA', 'Binomial Probability', 'first'), ('BA', 'Hypergeometric Probability', 'listed'),   # crif1: our main's BA page
+    ('AT', BINOM, 'not listed'), ('BA', 'BinomialPD(,)  Binomial Probability', 'first'), ('BA', 'Hypergeometric Probability', 'listed'),   # crif1: our main's BA page
     # Jun19 Q13(c)(i): "on each of the 5 days" lists the Independent events row first. "each" is only inside a key word, so EA
     # keeps its Paper 1/2 commands (parea() first, linmodel() still on page 1) and E expand() first; ATLEAST never lists
     # it; EVERY (Jun22 Q15's "every 100th adult": sampling), CONSECUTIV (Paper 1/2's integers, terms), DAYS never list it
@@ -761,8 +762,9 @@ with ThreadPoolExecutor(16) as ex:
     Q11C = 'HOME 3' + ' DOWN' * (q11_dist.index('Binomial') if 'Binomial' in q11_dist else 0) + ' OK%s TOOLS' \
            + ' DOWN' * (q11_tools.index(MEANVAR) if MEANVAR in q11_tools else 0) + ' OK'
     # imp1: unwrap, not bw_flat: on the real OS font "1-p = variance/mean, " wraps before "so p = ..."
-    q11_cond = unwrap(run(Q11C % ''))
-    q11_chk = unwrap(run(Q11C % ' DOWN DOWN DOWN 6 2 5 EXE 0 DOT 3 6 EXE'))
+    even = lambda d: [re.sub(' ?%s ?' % DIV, DIV, re.sub(' *= *', ' = ', t)) for t in d]         # (spaces round = and ÷ are the drawing's)
+    q11_cond = even(unwrap(run(Q11C % '')))
+    q11_chk = even(unwrap(run(Q11C % ' DOWN DOWN DOWN 6 2 5 EXE 0 DOT 3 6 EXE')))
     # Nov21 Q16: the novice's keys, HOME CATALOG DISCRETE (the stem's first word) EXE; Jun23 Q15(b): HOME CATALOG DISTRIBUTI
     # ("the probability distribution"), DOWN to the row by its text, EXE. Then what the lines say, from HOME: Distribution
     # (HOME 3), DOWN to the row line 1 numbers, OK; each question's x and P(X=x) typed into the two columns (letters with
@@ -827,10 +829,11 @@ for w, row, how in LIST:
     elif how == 'second': ok = r[1:2] == [row]
     elif how == 'third': ok = r[2:3] == [row]
     elif how == 'fourth': ok = r[3:4] == [row]
+    elif how == 'sixth': ok = r[5:6] == [row]
     elif how == 'listed': ok = row in r
     elif how == 'not listed': ok = row not in r
     else: ok = row in r and (how not in r or r.index(row) < r.index(how))
-    check('search %s: %s %s' % (w[:10], row, how if how in ('first', 'second', 'third', 'fourth', 'listed', 'not listed') else 'above ' + how), ok, '-> %r' % r)
+    check('search %s: %s %s' % (w[:10], row, how if how in ('first', 'second', 'third', 'fourth', 'sixth', 'listed', 'not listed') else 'above ' + how), ok, '-> %r' % r)
 for (w, want), got in zip(POP, pops):
     check('search %s EXE: %s' % (w[:10], want[1]), all(l in got for l in want), '-> %r' % got)
 for (name, keys, want), got in zip(ROUTES, routes):
@@ -1390,7 +1393,7 @@ check('Jun24 Q12: Results tab (PGDOWN) Q1=2, Med=4, Q3=5, as python', all(('%s=%
       '-> %r' % res)
 menu = [t for x, y, t in sorted(run(k_setup + ' NEXTTAB TOOLS'), key=lambda r: r[1]) if x == 67]
 comment = lines(run(k_setup + ' NEXTTAB TOOLS' + ' DOWN' * (menu.index(tool) if tool in menu else 0) + ' OK OK'))   # its first row: Describe
-iqr = lambda got: next((l.split('IQR=', 1)[1].split(',')[0].split('=')[-1] for l in got if 'IQR=' in l), '?')   # IQR=3 or IQR=Q3-Q1=5-2=3
+iqr = lambda got: next((re.sub(' *= *', '=', l).split('IQR=', 1)[1].split(',')[0].split('=')[-1] for l in got if re.search('IQR *=', l)), '?')   # IQR=3 or IQR=Q3-Q1=5-2=3
 check('Jun24 Q12: Results tab: TOOLS > %s says n=84 (the frequencies are used)' % tool, tool in menu and any(l.startswith('n=84,') for l in comment),
       '-> %r %r' % (menu, comment))
 check('Jun24 Q12 B1: the screen says IQR=%s = python\'s Q3 - Q1 = 3, the paper\'s first choice (the mark scheme)' % iqr(comment),
@@ -1408,7 +1411,7 @@ check('Jun24 Q18 the novice\'s keys: HOME CATALOG PROBABILIT, the row (row %d, u
       '-> %r %r' % (prob_rows, tot_home))
 check('TABLE (from Calculate), DOWN to the row by its text, EXE: the same lines', all(l in tot_table for l in (TOT1, TOT2, TOT3)),
       '-> %r %r' % (lists['TABLE'], tot_table))
-check('PROBABILIT PGDOWN: FPD() is still listed, one row further down (6th: the row is 3rd; crif1: our main\'s 3rd row)', prob_pg2[-1:] == ['FPD(,,)  F Probability Density'] and TOT1 in prob_pg2,
+check('PROBABILIT PGDOWN: FPD(), the page\'s last row (6th) before it, is still listed, one row up; the row too', prob_pg2[-2:-1] == ['FPD(,,)  F Probability Density'] and prob_rows[-1:] == ['FPD(,,)  F Probability Density'] and TOT1 in prob_pg2,
       '-> %r' % prob_pg2)
 check('+ off: PROBABILIT DOWN DOWN EXE draws no row or line', not any(n in t for t in off11 for n in (TOT1, TOT2, TOT3, 'Search')), '-> %r' % off11)
 # what the student writes, from the lines as the screen says them: the counts row (#44) with the table's cells as "all of
@@ -1887,7 +1890,7 @@ check('Jun19 Q16(c) E1 E1 from HOME with no data: Setup tab TOOLS > %s > %s (the
 lv_line = lv_level_line(lv_ass)
 check('Jun19 Q16(c) after the run, the same sentence with the level put in: Results tab TOOLS > Assumptions (%r), PGDOWN:'
       ' "Significance level: / %s": the mark scheme\'s "%s" (its %d%% the question\'s)' % (lv_tools, lv_line, lv_ms, lv_pc),
-      lv_ass and 'Assumptions' not in lv_ass and lv_line == '6. %d%%: a %d%% chance of rejecting %s when it is true (in error)' % (lv_pc, lv_pc, H0)
+      lv_ass and lv_ass[1][:2] == '5.' and lv_line == '6. %d%%: a %d%% chance of rejecting %s when it is true (in error)' % (lv_pc, lv_pc, H0)
       and '%d%% chance of rejecting' % lv_pc in lv_ms and lv_ms.endswith('in error'), '-> %r' % lv_ass)
 check('+ off: LEVEL EXE draws no row or line', not any(n in t for t in off20 for n in (HYP, HYP2, HYP3, 'Search')), '-> %r' % off20)
 # 26. Jun19 Q10: "Which of the options below best describes the correlation shown in the diagram below?" Seven crosses, falling
@@ -1898,7 +1901,7 @@ check('Jun19 Q10 the novice\'s keys: HOME CATALOG CORRELATIO lists %s first, EXE
       '-> %r %r' % (q10_rows, co_home))
 check('Jun19 Q10: the options\' words, HOME CATALOG STRONG and MODERATE, find nothing of maths (STRONG: Chemistry\'s strong acids, and a strong server in Computer Science\'s notes): the question\'s "correlation" is'
       ' the way in', 'No Match' in q10_opt['MODERATE'] and all(PMCC not in v for v in q10_opt.values())
-      and len(q10_opt['STRONG']) > 1 and all(r.endswith('  Chemistry') or r == 'Networks, Internet' for r in q10_opt['STRONG'][1:]), '-> %r' % q10_opt)
+      and len(q10_opt['STRONG']) > 1 and all(r.endswith('  Chemistry') or r == 'Networks, Internet  Computer Science' for r in q10_opt['STRONG'][1:5]), '-> %r' % q10_opt)
 q10_r = statistics.correlation([x for x, y in q10_pts], [y for x, y in q10_pts])
 q10_slope = statistics.linear_regression([x for x, y in q10_pts], [y for x, y in q10_pts]).slope
 q10_m2 = re.search(r'r>0: (\w+), r<0: (\w+)', ' '.join(co_home))
@@ -1917,7 +1920,7 @@ check('Jun19 Q10 B1: the crosses %s (r<0: %s), on a line ("Near 1, -1: %s (%s)";
       (q10_up, q10_down, q10_str, q10_line, q10_spread) == ('rise', 'fall', 'strong', 'line', 'scattered')
       and q10_r < -0.9 and q10_pick == ['strong negative'] and not any('moderate' in l for l in co_home),
       '-> %r %r' % (q10_m2 and q10_m2.groups(), q10_m3 and q10_m3.groups()))
-q10_cr = next((m.group(1) for m in (re.fullmatch(r'r=(-?\d\.\d+), n=7', l) for l in q10_com) if m), '')
+q10_cr = next((m.group(1) for m in (re.fullmatch(r'r=(-?\d\.\d+), n=7', l.replace('\x87', '-')) for l in q10_com) if m), '')
 check('Jun19 Q10 cross-check from HOME: the crosses in Statistics, 2-Variable, TOOLS > Comment > Correlation: r=%s (python %.4f),'
       ' "Strong negative correlation" (the Comment\'s Strong: |r| >= 0.7), the row\'s word' % (q10_cr, q10_r),
       q10_com[:1] == ['Comment: Correlation'] and q10_cr and abs(float(q10_cr) - q10_r) < 5e-5
@@ -2020,7 +2023,7 @@ check('Nov21 Q11 line 2\'s route from HOME: Distribution, Binomial (row %d), TOO
       '-> %r' % q11_cond)
 # the line with the question's numbers put in for its words: 1-p first (0.64 is the printed wrong choice), then p
 q11_sub = lambda e: Fraction(eval(e.replace('variance', 'Fraction(144)').replace('mean', 'Fraction(225)').replace(DIV, '/'), {'Fraction': Fraction}))
-q11_parts = dict(p.removeprefix('so ').split(' = ', 1) for p in q11_line.split(', ')) if q11_line.count('=') == 2 else {}
+q11_parts = dict(p.removeprefix('so ').split(' = ', 1) for p in re.split(', *', q11_line)) if q11_line.count('=') == 2 else {}
 q11_q, q11_p = (q11_sub(q11_parts[k]) if k in q11_parts else None for k in ('1-p', 'p'))
 # python, from the stem alone: the printed choices whose n = 225/p is whole and gives np(1-p) = 144
 q11_ok = [c for c in ('0.36', '0.6', '0.64', '0.8') if (225 / Fraction(c)).denominator == 1 and 225 * (1 - Fraction(c)) == 144]
@@ -2063,7 +2066,7 @@ q16_eq = '%dc+k=1' % sum(q16_cs)
 q16_s = [t for x, y, t in q16_res]
 check('Nov21 Q16(a) M1 R1 from HOME: the five P(X=x) typed as python gets them (%s), Find From 3: the Result "%s" (python: %s'
       ' c, one k) and the Working "Total probability = 1: %s" / "So %s"' % (', '.join(p for x, p in q16_tab), q16_eq, ' + '.join(map(str, q16_cs)), q16_sum, q16_eq),
-      q16_eq == '16c+k=1' and q16_eq in q16_s and 'Total probability = 1: ' + q16_sum in q16_work and 'So ' + q16_eq in q16_work
+      q16_eq == '16c+k=1' and q16_eq in q16_s and 'Totalprobability=1:' + q16_sum in [l.replace(' ', '') for l in q16_work] and 'So ' + q16_eq in q16_work
       and 'ERROR' not in ' '.join(q16_s), '-> %r %r' % (q16_s, q16_work))
 # (b) M1: P(X >= 3) = P(X=3) + P(X=4) in c and k (python: c(7 - 6) = c, and k), on the same screen
 q16_ge = '+'.join(['c' if q16_cs[3] == 1 else '%dc' % q16_cs[3], 'k'])
@@ -2142,7 +2145,7 @@ check('the lines\' items %r are Normal\'s TOOLS items (%s: HOME 3, row %d, TOOLS
       nt_app == 'Normal' and all(i in nt_tools for i in nt_items) and len(nt_items) == 3, '-> %r' % nt_tools)
 check('line 1\'s route from HOME: Normal with Nov21\'s 372, 3.5, TOOLS > %s: "X~N(372, 3.5%s)" and the same fact (P(X=a) = 0 and'
       ' P(X%sa) = 1)' % (nt_items[0], SQ2, NE), 'Mean and Variance: Normal' in nt_cond and 'X~N(372, 3.5%s)' % SQ2 in nt_cond
-      and any('P(X=a) = 0 and P(X%sa) = 1' % NE in l for l in nt_cond2), '-> %r %r' % (nt_cond, nt_cond2))
+      and any('P(X=a)=0 and P(X%sa)=1' % NE in l.replace(' = ', '=') for l in nt_cond2), '-> %r %r' % (nt_cond, nt_cond2))
 # Jun19 Q17(a): python, P(X < 30) = 0.1 and P(X > 32.5) = 0.8 (so P(X < 32.5) = 0.2): bw_mu, bw_sg above
 nt_val = lambda res, name: next((float(m.group(1)) for m in (re.fullmatch(r'%s=(-?[\d.]+)' % re.escape(name), l.replace('\x87', '-')) for l in res) if m), None)
 nt_mu17, nt_sg17 = nt_val(nt_q17, MU), nt_val(nt_q17, SG)

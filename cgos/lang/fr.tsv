@@ -593,6 +593,7 @@
 %s is not a whole number: as a count from %s trials it is impossible	%s n'est pas entier : comme nombre sur %s essais c'est impossible
 %s is not at least %s, so the statement is false	%s n'est pas au moins %s, donc l'énoncé est faux
 %s is not at most %s, so the statement is false	%s n'est pas au plus %s, donc l'énoncé est faux
+%s is not defined at %s	%s n'est pas définie en %s
 %s is not enough people for that time, so round up: %s	%s personnes ne suffisent pas pour ce temps, donc arrondir au-dessus : %s
 %s is not enough, so %s whole ones are needed	%s ne suffit pas, donc il en faut %s entières
 %s is not equal to %s, so there is no stable solution	%s n'égale pas %s, donc pas de solution stable
@@ -1875,6 +1876,7 @@
 3. Pairings	3. Appariements
 3. Sent with the message, all encrypted with B's public key	3. Envoyée avec le message, le tout chiffré avec la clé publique de B
 34 sarcomeres that each get 20 % shorter: -20 in Each changes by	34 sarcomères qui raccourcissent chacun de 20 % : -20 dans Chacun varie de
+3A is 2A+A, so the formula for a sum works. The double angle that is left is split the same way	3A est 2A+A, donc la formule d'addition s'applique. L'angle double restant se sépare de même
 3D Cone	Cône 3D
 3D Cone  3D Graph	Cône 3D  Graphe 3D
 3D Cylinder	Cylindre 3D
@@ -2009,6 +2011,7 @@
 = the surd times	= le radical fois
 = total × bar squares a to b ÷ all	= total × carreaux de a à b ÷ tous
 = π×⑥0 (from ⑥1 to ⑥2) = π×⑥3	= π×⑥0 (de ⑥1 à ⑥2) = π×⑥3
+= ①0②0③, which has no value yet	= ①0②0③, encore sans valeur
 = ⑥0   (in terms of g)	= ⑥0   (en fonction de g)
 = ⑥0  in the direction of %s	= ⑥0  dans la direction de %s
 = ⑥0 (from ⑥1 to ⑥2) = ⑥3	= ⑥0 (de ⑥1 à ⑥2) = ⑥3
@@ -2029,8 +2032,86 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x| : SHIFT CATALOG, puis la liste
 >1, not possible	>1, impossible
 ? Find this	? À trouver
+A number in front stays there when you differentiate. It multiplies the result	Un nombre devant y reste quand on dérive. Il multiplie le résultat
+A sum over one bottom is the sum of its terms, each over that bottom	Une somme sur un dénominateur est la somme de ses termes, chacun sur ce dénominateur
 A-level Maths is damaged:\n%s	A-level Maths : fichier endommagé\n%s
+Add them up	Les additionner
+Both forms have the same value for every x. The new one can be integrated term by term	Les deux formes ont la même valeur pour tout x. La nouvelle s'intègre terme à terme
+Both sides are divided by the same number (not 0), so each value of the angle is divided by it too	On divise les deux membres par le même nombre (non nul), donc chaque valeur de l'angle aussi
+By parts	Par parties
+By parts again	Encore par parties
+By parts twice gives the same integral again. Called I, it is found like the unknown in an equation	Deux fois par parties redonne la même intégrale. Appelée I, on la trouve comme une inconnue
+Close to the value, but not at it, the common factor is not 0. So it can be cancelled there	Près de la valeur, mais pas en elle, le facteur commun n'est pas 0. On peut donc simplifier
+Compare the %s terms: %s, so %s	Comparer les termes en %s : %s, donc %s
+Compare the numbers	Comparer les nombres
+Compare the numbers: %s, so %s	Comparer les nombres : %s, donc %s
+Compound angle formula	Formule d'addition
+Differentiate from first principles	Dériver par la définition
+Differentiate both sides	Dériver les deux membres
+ln(y) depends on y, so the chain rule gives 1/y times dy/dx. The other side is differentiated as usual	ln(y) dépend de y : la dérivation en chaîne donne 1/y fois dy/dx. L'autre membre se dérive comme d'habitude
+Differentiate implicitly	Dériver implicitement
+Differentiate, and put 0 in	Dériver, et remplacer par 0
+Divide by the number in front of I	Diviser par le nombre devant I
+Divide by ⑥%d	Diviser par ⑥%d
+Divide first	Diviser d'abord
+Divide, the highest power first	Diviser, la plus haute puissance d'abord
+Double angle formula	Formule de duplication
+Factorise, then cancel	Factoriser, puis simplifier
+I is a number times itself on the left now. Dividing by that number leaves the integral alone	À gauche, I est multiplié par un nombre. En divisant par ce nombre, l'intégrale reste seule
+Integrate each term	Intégrer chaque terme
+Inverse matrix	Matrice inverse
+It is in the formula booklet and holds for every A and B. A sum in the bracket can't be split term by term	Elle est vraie pour tous A et B. On ne peut pas séparer une somme entre parenthèses terme à terme
+It is one of the derivatives you learn by heart or find in the formula booklet	C'est une des dérivées à savoir par cœur, ou à trouver dans le formulaire
+It is the compound angle formula with A and B equal, so it is true for every angle	C'est la formule d'addition avec A et B égaux, donc vraie pour tout angle
+Laws of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply	Règle des logs : log(a)+log(b) est log(ab), car les puissances de la base s'ajoutent en multipliant
+Maclaurin series	Série de Maclaurin
+Multiply by ⑥%d	Multiplier par ⑥%d
+Multiply, and put u back	Multiplier, et remettre u
+One hard integral becomes several easier ones with the same total	Une intégrale difficile devient plusieurs plus faciles, de même total
+One log: add is times	Un seul log : plus devient fois
+One log: add is times, take away is divide	Un seul log : plus devient fois, moins devient divisé
+Put %s = %s: %s, so %s	Prendre %s = %s : %s, donc %s
+Put in	Remplacer
+Put the limits in	Remplacer les bornes
+Put u	Prendre u
+Put u back	Remettre u
+Put w back	Remettre w
+Put ⑥1 = ⑥0 in	Remplacer ⑥1 = ⑥0
 Repair it with Casio Unlocked	Réparez-le avec Casio Unlocked
+So	Donc
+Solve (complex)	Résoudre (complexes)
+Split it up	Séparer
+Split the angle	Séparer l'angle
+Split the angle, then the compound angle formula	Séparer l'angle, puis la formule d'addition
+Split the fraction	Séparer la fraction
+Standard derivative	Dérivée usuelle
+Sum of the series	Somme de la série
+The chain rule read backwards. The inside becomes u, and dx is replaced by du over the derivative of u	La dérivée composée lue à l'envers. L'intérieur devient u, et dx devient du sur la dérivée de u
+The first term of what is left is divided by the first term of the divisor. That times the divisor is taken away	On divise le premier terme du reste par celui du diviseur. On retire ce résultat fois le diviseur
+The integral is back	L'intégrale revient
+The integral is back: collect I	L'intégrale revient : regrouper I
+The integral or gradient of a sum is the sum of the parts. The terms are written together again	L'intégrale ou la dérivée d'une somme est la somme des parties. On réunit les termes
+The integral that is left is one you know, or one of the rules does it	L'intégrale restante est connue, ou se calcule avec une des règles
+The letters are replaced by what the table says they are. The rule itself does not change	On remplace les lettres par ce que dit le tableau. La règle ne change pas
+The limits belong to x. With a new letter, they have to be the values of that letter	Les bornes sont celles de x. Avec une autre lettre, il faut les valeurs de cette lettre
+The question was in x, so the answer has to be too: u is replaced by what it stands for	La question était en x, la réponse aussi : on remplace u par sa valeur
+The question was in x, so the answer has to be too: w is replaced by what it stands for	La question était en x, la réponse aussi : on remplace w par sa valeur
+The series has the same value and the same derivatives at 0 as the function. So these are the numbers it needs	La série a en 0 la même valeur et les mêmes dérivées que la fonction. Ce sont donc les nombres voulus
+The top keeps its value. Now a part of it cancels with the bottom	Le haut garde sa valeur. Une partie se simplifie alors avec le bas
+The top's power is not below the bottom's. Dividing leaves a fraction that can be split	Le degré du haut n'est pas inférieur à celui du bas. La division laisse une fraction décomposable
+The two rates are multiplied. The question was in x, so u is replaced by what it stands for	On multiplie les deux dérivées. La question était en x, donc on remplace u par sa valeur
+The value at the top limit less the value at the bottom one. A constant +c would cancel, so it is left out	La valeur en haut moins la valeur en bas. Une constante +c s'annulerait, on ne l'écrit donc pas
+The value stays the same. It is only written shorter: like terms collected, common factors cancelled	La valeur reste la même. On l'écrit plus court : termes regroupés, facteurs communs simplifiés
+This is how many times the divisor goes in. Quotient times divisor plus remainder gives the start again	C'est combien de fois va le diviseur. Quotient fois diviseur plus reste redonne le départ
+Times the number in front	Fois le nombre devant
+Use an identity	Utiliser une identité
+What was found goes into the general formula in place of its letters	On met ce qu'on a trouvé dans la formule générale, à la place des lettres
+When %s = ⑥0, %s = ⑥1. When %s = ⑥2, %s = ⑥3.	Quand %s = ⑥0, %s = ⑥1. Quand %s = ⑥2, %s = ⑥3.
+Where a function has a value and no jump, its limit is just that value. So this is tried first	Là où une fonction a une valeur et pas de saut, sa limite est cette valeur. On essaie donc cela d'abord
+Write as a fraction	Écrire comme une fraction
+Write as one log	Écrire en un seul log
+Write as one sin or cos	Écrire en un seul sin ou cos
+Write the top with the bottom in it	Faire apparaître le bas dans le haut
 [CATALOG]: Search	[CATALOG] : Chercher
 A (reactant)	A (réactif)
 A 0 for each: %s	Un 0 pour chacun : %s
@@ -5612,6 +5693,8 @@ Distribution Settings	Configuration Probabilités
 Distributive law: X+Y④Z = (X+Y)④(X+Z)	Distributivité : X+Y④Z = (X+Y)④(X+Z)
 Divergent	Divergente
 Diverges	Diverge
+Diverges: %s is not defined at %s	Diverge : %s n'est pas définie en %s
+Diverges: not defined at %s	Diverge : non définie en %s
 Divide	Diviser
 Divide AB in m:n	Diviser AB en m:n
 Divide By	Diviser par
@@ -6465,6 +6548,7 @@ F(N-1): F needs a bracket	F(N-1) : F a besoin de parenthèses
 F(r+1)-F(r) = ⑥0, the term	F(r+1)-F(r) = ⑥0, le terme
 F(x) has no finite limit as x∞\x7f\x53	F(x) n'a pas de limite finie quand x∞\x7f\x53
 F(x) has no finite limit as x∞−\x7f\x53	F(x) n'a pas de limite finie quand x∞−\x7f\x53
+F(x) has no finite limit as x∞⑥0	F(x) n'a pas de limite finie quand x∞⑥0
 F(x), the cdf	F(x), la répartition
 F(x): the cdf, e.g. x/A	F(x) : la fonction de répartition, x/A
 F(x): the cumulative function,\nx/A when X is uniform, 0 to A	F(x) : la fonction de répartition,\nx/A quand X est uniforme, de 0 à A
@@ -7193,6 +7277,7 @@ For these x, the range is	Pour ces x, l'ensemble image est
 For two right-angled triangles with one side in common	Pour deux triangles rectangles ayant un côté commun
 For x and y together: Region of Inequalities	Pour x et y ensemble : Région d'inéquations
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Pour y=x④2②+bx+c. Si elle commence par un autre nombre, tapez aussi où elle coupe l'axe y
+For ⑥0: ⑥1	Pour ⑥0 : ⑥1
 Force (load)	Force (charge)
 Force (or velocity)	Force (ou vitesse)
 Force = impulse÷time	Force = impulsion÷durée
@@ -9815,7 +9900,7 @@ Linear Search	Recherche linéaire
 Linear interpolation	Interpolation linéaire
 Linear programme	Programme linéaire
 Linear search: O(n), at most %d here. The list can be in any order	Recherche linéaire : O(n), au plus %d ici. La liste peut être dans n'importe quel ordre
-Linear: dY/dx+PY=Q with P	Linéaire : dY/dx+PY=Q avec P
+Linear: dy/dx+Py=Q with P	Linéaire : dy/dx+Py=Q avec P
 Linear: eliminate one unknown at a time	Linéaire : éliminer une inconnue à la fois
 Linear: the integrating factor is	Linéaire : le facteur intégrant est
 Linear: use an integrating factor	Linéaire : utilisez un facteur intégrant
@@ -11102,6 +11187,7 @@ No regular polygon has this	Aucun polygone régulier n'a cela
 No repeats; the order matters	Pas de répétition ; l'ordre compte
 No resistance (else the amplitude dies away)	Pas de résistance (sinon l'amplitude diminue)
 No resistance: simple harmonic motion, d²x/dt² = -ω²x	Pas de résistance : mouvement harmonique simple, d²x/dt² = -ω²x
+No root in this part	Aucune racine dans cette partie
 No root: it never gets that high	Pas de racine : il ne monte jamais si haut
 No roots in the range: no stationary points there	Pas de racine dans l'intervalle : aucun point stationnaire
 No row and column are the same as the header: no identity, so not a group	Aucune ligne et colonne ne sont comme l'en-tête : pas de neutre, donc pas un groupe
@@ -11243,6 +11329,7 @@ No working for this answer	Pas d'étapes pour cette réponse
 No working found for that value	Pas d'étapes trouvées pour cette valeur
 No working found for that\nconstant	Pas d'étapes trouvées pour\ncette constante
 No working found for those\nconstants	Pas d'étapes trouvées pour ces\nconstantes
+No x found that works	Aucun x trouvé qui convienne
 No x works	Aucun x ne convient
 No y= form to put it in	Pas de forme y= où remplacer
 No yield was given: 100 % is taken	Aucun rendement donné : 100 % est pris
@@ -11412,6 +11499,7 @@ Not commutative	Pas commutatif
 Not connected	Pas connexe
 Not connected: %s can't be reached from %s	Pas connexe : %s ne peut être atteint depuis %s
 Not cyclic	Pas cyclique
+Not defined at %s	Non définie en %s
 Not defined: the tangent is straight up	Non définie : la tangente est verticale
 Not dimensionally consistent	Non homogène
 Not divisible: rem. %s	Pas divisible : reste %s
@@ -13349,6 +13437,7 @@ Range: across, no force: R=U cos θ×t	Portée : horizontalement, aucune force :
 Range: across, to where it lands	Portée : à l'horizontale, jusqu'au\npoint de chute
 Range: across×t	Portée : horizontal×t
 Range: along the slope (the\ngreatest one: Angle empty)	Portée : le long de la pente (la plus\ngrande : Angle vide)
+Range: not found	Image : introuvable
 Range: the values it takes	Ensemble image : les valeurs prises
 Rank all the values together	Classer toutes les valeurs ensemble
 Rank each variable, the smallest 1%s:	Classer chaque variable, la plus petite 1%s :
@@ -15705,6 +15794,7 @@ The distances from a point on it to the foci add up to 2a	La somme des distances
 The distances from a point on it to the foci differ by 2a	La différence des distances d'un de ses points aux foyers est 2a
 The distribution	La loi
 The distribution of the largest	La loi du plus grand
+The domain can't be found	Le domaine est introuvable
 The domain of f\xe5\xca is the range of f	Le domaine de f\xe5\xca est l'ensemble image de f
 The domain's ends: numbers	Les bornes du domaine : des nombres
 The domain: like x>2 or 0<x<4	Le domaine : comme x>2 ou 0<x<4
@@ -15861,6 +15951,7 @@ The image is upside down: the scale factor is negative	L'image est à l'envers :
 The image of each corner: MN	L'image de chaque sommet : MN
 The index would be over 1	L'indice dépasserait 1
 The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	L'intérieur s'appelle u, donc l'extérieur est une fonction simple de u. On la dérive à part
+The insides are 0 at	Les intérieurs s'annulent en
 The integral	Intégrale
 The integral has no limit there	L'intégrale n'y a pas de limite
 The integral has no value	L'intégrale n'a pas de valeur
@@ -16276,6 +16367,7 @@ The radius is upright: the tangent is level	Le rayon est vertical : la tangente 
 The radius, and heights or the total volume	Le rayon, et les hauteurs ou le volume total
 The radius, then the angle	Le rayon, puis l'angle
 The radius: the letter on its own	Le rayon : la lettre toute seule
+The range can't be found	L'image est introuvable
 The range holds no numbers	La plage ne contient aucun nombre
 The range is for	L'ensemble image est pour
 The range is for %s < x < %s	Valable pour %s < x < %s
@@ -17520,6 +17612,7 @@ Trig Window	Fenêtre trigo
 Trig identities	Identités trigonométriques
 True	Vrai
 True for a range of x, not for\nevery x: draw both sides	Vrai sur un intervalle de x, pas\npour tout x : tracez les deux
+True for a whole stretch of x,\nnot only for single values	Vrai sur tout un intervalle de x,\npas seulement pour des valeurs
 True for every %s	Vrai pour tout %s
 True for every %s, not only this one	Vrai pour tout %s, pas seulement celui-ci
 True for every number tried. No proof found	Vrai pour chaque nombre essayé. Aucune preuve trouvée
@@ -18480,6 +18573,7 @@ What is heated	Ce qui est chauffé
 What is in it	Ce qu'il contient
 What is measured is Normal;\nor fill in P(below), P(above)	Ce qu'on mesure suit une loi normale ; ou\nremplissez P(en dessous), P(au-dessus)
 What is selected	Ce qui est sélectionné
+What is true for every u is true for this one. It is chosen so that all but one letter disappear	Ce qui est vrai pour tout u l'est pour celui-ci. Il est choisi pour qu'il ne reste qu'une lettre
 What is true for every x is true for this one. It is chosen so that all but one letter disappear	Ce qui est vrai pour tout x l'est pour celui-ci. Il est choisi pour qu'il ne reste qu'une lettre
 What it assumes	Ce qu'il suppose
 What it is used for	À quoi il sert
@@ -19777,6 +19871,7 @@ distance travelled	la distance parcourue
 distance² to the centre = ⑥0, r² = ⑥1	distance² au centre = ⑥0, r² = ⑥1
 divide by %s, the number in front of %s	diviser par %s, le nombre devant %s
 divide by %s⑥0, the number in front of %s	diviser par %s⑥0, le nombre devant %s
+divide by ⑥%d	diviser par ⑥%d
 division time	temps de division
 divisor	diviseur
 do not agree: clear one of them	ne s'accordent pas : videz l'un d'eux
@@ -21648,6 +21743,7 @@ tan of A's turn	tan de la rotation de A
 tan θ: more than 0	tan θ : plus de 0
 tan(x/2) has no value between\nthe limits: split it at π	tan(x/2) n'a pas de valeur entre\nles bornes : couper en π
 tan(y-direction, vertical)	tan(direction y, verticale)
+tan, sec, cosec and cot are fractions made of sin and cos. Then the quotient rule can be used	tan, sec, cosec et cot sont des fractions de sin et cos. On peut alors dériver un quotient
 tan=sin÷cos: cos cancels	tan=sin÷cos : cos se simplifie
 tangent	tangente
 tangent at %s	tangente en %s
@@ -21931,6 +22027,7 @@ time=amount/rate. Per g and per kg are changed into the same unit	temps=quantit�
 times	fois
 times %s	fois %s
 times U\xe5\xca = #	fois U\xe5\xca = #
+times ⑥%d	multiplier par ⑥%d
 to	à
 to 2 s.f., as the data	à 2 s.f., comme les données
 to 2nd angle	au 2e angle
@@ -22740,6 +22837,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve résout 
 ⑥0 is in it already: times n	⑥0 y est déjà : fois n
 ⑥0 is never 0, so no solution	⑥0 n'est jamais nul, donc pas de solution
 ⑥0 is not 0	⑥0 n'est pas 0
+⑥0 is not defined at ⑥1	⑥0 n'est pas définie en ⑥1
 ⑥0 is not enough: it slips	⑥0 ne suffit pas : elle glisse
 ⑥0 is not whole: ⑥1 values	⑥0 n'est pas entier : ⑥1 valeurs
 ⑥0 is prime	⑥0 est premier
@@ -22943,3 +23041,258 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: livret
 One value has no standard\ndeviation: it divides by n-1	Une seule valeur n'a pas\nd'écart-type : on divise par n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(moyenne de %s)² = %s-%s×%s² = %s
+When %s = ⑥0, u = ⑥1. When %s = ⑥2, u = ⑥3.	Si %s = ⑥0, u = ⑥1. Si %s = ⑥2, u = ⑥3.
+Try one word of the question:	Essayez un mot de la question :
+tangent, roots, friction, mean	tangent, roots, friction, mean
+Maths	Maths
+[CATALOG]\tSearch: {try it now}	[CATALOG]\tChercher : {essayez}
+Prove, show that, disprove	Démontrer, montrer que, réfuter
+Prove it, or find a counter example	Démontrer, ou trouver un contre-exemple
+Sums of terms, no solutions, contradiction	Sommes, pas de solution, par l'absurde
+Every line from one side to the other	Chaque ligne d'un membre à l'autre
+Roots, factors, functions, graphs moved	Racines, facteurs, fonctions, graphes
+Where a line and a curve meet	Où une droite et une courbe se coupent
+Roots of a quadratic, cubic or quartic	Racines, du degré 2 au degré 4
+How many roots, or k for equal roots	Nombre de racines, ou k pour une double
+The values of k for which they meet or not	Les k pour lesquels ils se coupent
+Show a factor, find k, factorise fully	Montrer un facteur, trouver k, factoriser
+Split a fraction into A/( ) + B/( )	Décomposer en A/( ) + B/( )
+Domain, range, inverse, composite fg(x)	Domaine, image, réciproque, composée fg(x)
+What f(x+a), f(ax), af(x) do to the graph	L'effet de f(x+a), f(ax), af(x)
+Where a point goes when the graph moves	Où va un point quand le graphe bouge
+Find a, b, c from points and conditions	Trouver a, b, c par des points
+Coordinates	Coordonnées
+Lines, circles, parametric curves	Droites, cercles, courbes paramétrées
+Midpoint, length, gradient, line equation	Milieu, longueur, pente, équation
+Centre, radius, equation, tangent	Centre, rayon, équation, tangente
+dy/dx, tangent, area, Cartesian equation	dy/dx, tangente, aire, forme cartésienne
+Parallel, perpendicular, which shape it is	Parallèles, perpendiculaires, la figure
+Sequences	Suites
+Series, sums, binomial expansion	Séries, sommes, binôme
+(a+bx)^n in rising powers, where valid	(a+bx)^n par puissances, où c'est valable
+One term, or the unknown in the bracket	Un terme, ou l'inconnue entre parenthèses
+nth term and sum, with a and d	n-ième terme et somme, avec a et d
+nth term, sum, sum to infinity, with a and r	n-ième terme, sommes, avec a et r
+u(n+1)=pu(n)+q: find p and q, the limit	u(n+1)=pu(n)+q : p, q, la limite
+Terms with k in them: find k	Des termes avec k : trouver k
+u(n+1) with k in it: find k, add the terms	u(n+1) avec k : trouver k, la somme
+Trigonometry	Trigonométrie
+Triangles, sectors, trig equations	Triangles, secteurs, équations trig.
+Every angle in the range, in any unit	Tous les angles de l'intervalle
+a sin x + b cos x as one sine or cosine	a sin x + b cos x en un seul sinus
+Missing sides, angles and the area	Côtés, angles et aire manquants
+Arc length, area of a sector or segment	Longueur d'arc, aire d'un secteur
+Tides, wheels, daylight: a sine model	Marées, roues, jour : modèle en sinus
+Exponentials, Logs	Exp., logarithmes
+Growth, decay, equations with logs	Croissance, décroissance, logarithmes
+Solve it with the laws of logs	Résoudre avec les règles des log
+Write a log with the letters given	Écrire un log avec les lettres données
+Growth, decay: constants, values, times	Constantes, valeurs, durées
+Put values in, solve for the one missing	Remplacer, trouver celle qui manque
+Differentiation	Dérivation
+Gradients, tangents, turning points, rates	Pentes, tangentes, extremums, taux
+Turning points, maximum or minimum	Extremums, maximum ou minimum
+The line that touches, or is perpendicular	La droite qui touche, ou à angle droit
+The largest area or volume, the least cost	La plus grande aire, le moindre coût
+dV/dt from dr/dt: the chain rule	dV/dt par dr/dt : dérivée composée
+Areas, methods, differential equations	Aires, méthodes, équations diff.
+Area between a curve and a line or the axis	Aire entre une courbe et une droite
+Integrate with a letter u for part of it	Intégrer en posant u pour une partie
+Integrate a product: x sin x, x ln x	Intégrer un produit : x sin x, x ln x
+A new integral from the values given	Une autre intégrale par celles données
+Separate the variables, find the constant	Séparer les variables, la constante
+Roots by iteration, the trapezium rule	Racines par itération, trapèzes
+Show a root lies between, then iterate	Encadrer une racine, puis itérer
+Closer to a root, one step at a time	Plus près d'une racine, pas à pas
+Estimate an area from strips	Estimer une aire par des bandes
+How far an estimate is from the true value	L'écart entre estimation et vraie valeur
+Position vectors, lengths, shapes	Vecteurs position, longueurs, figures
+AB, its length, the angle, a unit vector	AB, sa longueur, l'angle, unitaire
+A point that divides a line in a ratio	Un point qui partage un segment
+Averages, spread, outliers, correlation	Moyennes, dispersion, corrélation
+Averages, spread, outliers, comparing	Moyennes, dispersion, valeurs aberrantes
+Heights and widths of bars, frequencies	Hauteurs, largeurs, effectifs
+A curve over a histogram	Une courbe sur un histogramme
+What AQA's data on cars says	Ce que disent les données AQA (voitures)
+The line of best fit, y = a + bx	La droite d'ajustement, y = a + bx
+Venn diagrams, tables, given that	Diagrammes de Venn, tableaux, sachant
+P(A and B), P(A or B), P(A given B)	P(A et B), P(A ou B), P(A sachant B)
+Probabilities from a two-way table	Probabilités d'un tableau croisé
+Three sets: fill the diagram, read it	Trois ensembles : remplir, lire
+Fill the diagram, find the missing values	Remplir le diagramme, ce qui manque
+Two or more picked, without replacement	Deux tirages ou plus, sans remise
+Two things, each normal: both happen	Deux lois normales : les deux à la fois
+The chance doesn't change with x	La probabilité ne dépend pas de x
+What is expected to be won or lost	Ce qu'on peut espérer gagner ou perdre
+A table of x and P(X=x): E(X), Var(X)	Tableau de x et P(X=x) : E(X), Var(X)
+Distributions	Lois
+Binomial and normal	Binomiale et normale
+P(X=x), at most, at least, mean, variance	P(X=x), au plus, au moins, espérance
+P(a<X<b), or find x, the mean or the SD	P(a<X<b), ou x, moyenne, écart-type
+A binomial worked out with the normal	Une binomiale par la loi normale
+Hypothesis Tests	Tests d'hypothèse
+H0, H1, critical region, conclusion	H0, H1, région critique, conclusion
+Has the proportion changed? And why	La proportion a-t-elle changé ?
+Has the mean changed? And why	La moyenne a-t-elle changé ?
+Is there correlation? And why	Y a-t-il une corrélation ?
+suvat, graphs, projectiles, calculus	suvat, graphes, projectiles, dérivées
+s, u, v, a, t: any three give the others	s, u, v, a, t : trois donnent les autres
+Distance and acceleration from the graph	Distance et accélération par le graphe
+Speeds up, steady, slows down	Accélère, constant, ralentit
+s, v, a as formulae in t: from one to another	s, v, a en fonction de t : l'un par l'autre
+Position, velocity, force with i and j	Position, vitesse, force avec i et j
+Range, height, time and speed of a throw	Portée, hauteur, durée, vitesse d'un jet
+F=ma, friction, pulleys, moments	F=ma, frottement, poulies, moments
+Add the forces, then F=ma	Additionner les forces, puis F=ma
+Weight, reaction, friction, acceleration	Poids, réaction, frottement, accélération
+Tension, acceleration of two things joined	Tension, accélération de deux corps liés
+The tension in each string	La tension de chaque fil
+A beam on supports: reactions, distances	Poutre sur appuis : réactions, distances
+A ladder on a wall: friction and reactions	Échelle au mur : frottement, réactions
+What to write for: state an assumption	Que répondre : donner une hypothèse
+a+bi, Argand diagrams, roots	a+bi, plan complexe, racines
+Add, multiply, divide, modulus, argument	Additionner, multiplier, module, argument
+Solve z^n = w, or a polynomial	Résoudre z^n = w, ou un polynôme
+The roots as corners of a polygon	Les racines, sommets d'un polygone
+Draw a locus, greatest and least |z| and arg	Tracer un lieu, |z| et arg extrêmes
+cos 5x in powers of cos x, and back	cos 5x en puissances de cos x, et retour
+Sum a series of sines or cosines	Somme d'une série de sinus ou cosinus
+What w = f(z) does to a line or circle	L'effet de w = f(z) sur droite ou cercle
+Inverse, transformations, eigenvalues	Inverse, transformations, valeurs propres
+Multiply, determinant, inverse, solve	Produit, déterminant, inverse, résoudre
+Matrix of a rotation, reflection, stretch	Matrice d'une rotation, symétrie
+Three equations: one point, a line, or none	Trois équations : point, droite ou rien
+Factorise it by rows and columns	Factoriser par lignes et colonnes
+Eigenvectors, powers of a matrix	Vecteurs propres, puissances
+A matrix fits its own equation	Une matrice vérifie son équation
+3D Vectors	Vecteurs 3D
+Lines, planes, distances, angles	Droites, plans, distances, angles
+Where they meet, the angle, the distance	Intersection, angle, distance
+Normal to two vectors, area, volume	Normal à deux vecteurs, aire, volume
+The angles a vector makes with the axes	Les angles d'un vecteur avec les axes
+Prove for every whole number n	Démontrer pour tout entier n
+Prove the formula for a sum	Démontrer la formule d'une somme
+Prove it is divisible by a number	Démontrer la divisibilité
+Prove the formula for a power of a matrix	La formule d'une puissance de matrice
+Prove the formula for a sequence	Démontrer la formule d'une suite
+Prove the formula for the nth derivative	La formule de la dérivée n-ième
+Algebra, Series	Algèbre, séries
+Roots, sums, Maclaurin, limits	Racines, sommes, Maclaurin, limites
+Sums and products of roots, new equations	Sommes et produits de racines
+Standard sums, the method of differences	Sommes connues, méthode des différences
+The series of f(x) in powers of x	La série de f(x) en puissances de x
+The series of f(x) in powers of x-a	La série de f(x) en puissances de x-a
+The limit of a fraction that gives 0/0	La limite d'une fraction 0/0
+Solve it with a fraction or a modulus	La résoudre avec fraction ou module
+The nth derivative of a product	La dérivée n-ième d'un produit
+Curves	Courbes
+Asymptotes, conics, polar curves	Asymptotes, coniques, courbes polaires
+Asymptotes, turning points, the range	Asymptotes, extremums, image
+Ellipse, hyperbola, parabola: draw, move	Ellipse, hyperbole, parabole : tracer
+Its equation from focus and directrix	Son équation par foyer et directrice
+Draw it, area, tangents, Cartesian form	Tracé, aire, tangentes, forme cartésienne
+Improper integrals, volumes, arc length	Intégrales impropres, volumes, arcs
+To infinity, mean value, volume turned	À l'infini, valeur moyenne, volume
+Length of a curve, area of its surface	Longueur d'une courbe, aire de surface
+Find and use a formula for I(n)	Trouver et utiliser une formule de I(n)
+Integrate or solve with t=tan(x/2)	Intégrer ou résoudre avec t=tan(x/2)
+Partial derivatives, saddle, tangent plane	Dérivées partielles, col, plan tangent
+Hyperbolic	Hyperboliques
+Solve it, with the answers as logs	La résoudre, réponses en logarithmes
+Definitions, graphs, identities, inverses	Définitions, graphes, identités
+Diff. Equations	Équations diff.
+First and second order, coupled, damping	Ordre 1 et 2, couplées, amortissement
+Integrating factor, or second order	Facteur intégrant, ou second ordre
+Two equations together: x and y in t	Deux équations liées : x et y selon t
+Light, heavy or critical damping	Amortissement faible, fort, critique
+Solve it with the substitution given	La résoudre avec le changement donné
+The solution as a series in x	La solution en série de x
+Simpson, Euler, iteration, errors	Simpson, Euler, itération, erreurs
+Estimate an area: Simpson, mid-ordinate	Estimer une aire : Simpson, points milieux
+Estimate y step by step from dy/dx	Estimer y pas à pas avec dy/dx
+Bisection, false position, secant	Dichotomie, fausse position, sécante
+How fast it converges, a better value	Vitesse de convergence, meilleure valeur
+Midpoint, trapezium, Simpson together	Point milieu, trapèzes, Simpson ensemble
+Forward and central difference	Différence avant et centrée
+Newton's and Lagrange's polynomial	Polynômes de Newton et de Lagrange
+Absolute and relative error, rounding	Erreur absolue et relative, arrondi
+Random Variables	Variables aléat.
+Poisson, uniform, exponential, pdf	Poisson, uniforme, exponentielle, pdf
+E(X), Var(X), and of aX+b	E(X), Var(X), et de aX+b
+P(X=x), at most, at least, two together	P(X=x), au plus, au moins, deux sommées
+How many tries until the first success	Nombre d'essais jusqu'au premier succès
+Any value as likely as another	Toutes les valeurs aussi probables
+The waiting time until it happens	Le temps d'attente avant l'événement
+Find k, the mean, the median, F(x)	Trouver k, espérance, médiane, F(x)
+G(t): mean and variance from it	G(t) : en tirer espérance et variance
+Several normal values added or averaged	Plusieurs valeurs normales, leur somme
+The chance that some of them do it	La probabilité que certains réussissent
+Random numbers used for a probability	Nombres aléatoires pour une probabilité
+Tests, Estimates	Tests, estimations
+Chi squared, t test, intervals	Khi-deux, test t, intervalles
+Are two things linked? A table of counts	Y a-t-il un lien ? Tableau d'effectifs
+Does the data fit the model?	Les données suivent-elles le modèle ?
+Has the mean or median changed?	Moyenne ou médiane a-t-elle changé ?
+Between which values the mean lies	Entre quelles valeurs est la moyenne
+Critical region, both errors, power	Région critique, deux erreurs, puissance
+Do two groups have the same mean?	Deux groupes ont-ils la même moyenne ?
+Has the spread changed? Are two the same?	La dispersion a-t-elle changé ?
+Compare two groups by their ranks	Comparer deux groupes par les rangs
+Do two rankings agree?	Deux classements s'accordent-ils ?
+r and the line from the data	r et la droite par les données
+The line and residuals from Sxx, Sxy, Syy	Droite et résidus par Sxx, Sxy, Syy
+Use the line: is the estimate reliable?	L'estimation est-elle fiable ?
+Is it unbiased? Which one is better?	Est-il sans biais ? Lequel est meilleur ?
+What to write for: explain, comment	Que répondre : expliquer, commenter
+Momentum, Energy	Chocs, énergie
+Collisions, impulse, work, power	Chocs, impulsion, travail, puissance
+Speeds after they hit, e, energy lost	Vitesses après le choc, e, énergie perdue
+Will they collide again?	Y aura-t-il un autre choc ?
+Speed and direction after a wall or floor	Vitesse et direction après un mur
+Two spheres that hit at an angle	Deux sphères qui se heurtent de biais
+Force x time = change of momentum	Force x temps = variation
+Work done, kinetic and potential energy	Travail, énergie cinétique et potentielle
+Power, driving force, greatest speed	Puissance, force motrice, vitesse max.
+Two blocks joined, by energy	Deux blocs liés, par l'énergie
+Hooke's law, the energy in a spring	Loi de Hooke, énergie d'un ressort
+Check or find a formula by M, L, T	Vérifier une formule par M, L, T
+Circles, SHM	Cercles, MHS
+Circular motion, oscillations	Mouvement circulaire, oscillations
+Conical pendulum, bends, a turning disc	Pendule conique, virages, disque
+Will it go all the way round? Tension	Fait-il le tour complet ? Tension
+Period, amplitude, speed, time	Période, amplitude, vitesse, temps
+Centre of mass, toppling, rods	Centre de masse, basculement, tiges
+A lamina or solid made of parts	Plaque ou solide en plusieurs parties
+Of a region under a curve, by integration	D'une région sous une courbe
+Which happens first on a slope	Ce qui arrive d'abord sur une pente
+Three forces that balance	Trois forces en équilibre
+One force and a turning effect instead	Une force et un couple à la place
+Friction at the wall and at the ground	Frottement au mur et au sol
+A rod on a peg, or fixed at a hinge	Tige sur une cheville ou une charnière
+More Motion	Mouvement (suite)
+Projectiles, vectors, variable force	Projectiles, vecteurs, force variable
+Thrown up or down a slope	Lancé en haut ou en bas d'une pente
+y in terms of x, what can be reached	y selon x, ce qu'on peut atteindre
+Differentiate and integrate i, j, k	Dériver et intégrer i, j, k
+Resistance that depends on speed, or x	Résistance selon la vitesse, ou x
+Where and when they meet	Où et quand ils se rencontrent
+What to write for: explain, improve	Que répondre : expliquer, améliorer
+Discrete, Numbers	Discret, nombres
+Networks, groups, congruences, counting	Réseaux, groupes, congruences
+Networks, critical path, games, simplex	Réseaux, chemin critique, jeux, simplexe
+Cayley tables, subgroups, order	Tables de Cayley, sous-groupes, ordre
+Is it associative? Identity, inverses	Est-ce associatif ? Neutre, inverses
+Solve ax = b (mod n)	Résoudre ax = b (mod n)
+The HCF, and ax + by = HCF	Le PGCD, et ax + by = PGCD
+The remainder or last digit of a power	Reste ou dernier chiffre d'une puissance
+Tests for 3, 9, 11, missing digits	Critères pour 3, 9, 11, chiffres manquants
+Change a number to another base	Changer un nombre de base
+Arrangements, choices, codes	Arrangements, choix, codes
+The formula for u(n) from u(n+1)	La formule de u(n) par u(n+1)
+What to know, topic by topic	L'essentiel, thème par thème
+Motion, Speed	Mouvement
+Equilibrium	Équilibre
+TeX Typing	Saisie TeX
+TeX Typing (Experimental)	Saisie TeX (expérimental)
+Typed maths looks like print.	Les formules sont imprimées.
+× is shown as a dot.	× est affiché par un point.

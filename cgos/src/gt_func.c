@@ -14,6 +14,9 @@
 #include "cas.h"
 #include "vars.h"
 #include "catalog.h"
+#include "readtext.h"
+#include "tex.h"
+#include "working.h"
 #include "fn_fnmem.h"
 #include "art.h"          /* OPT1: the shared pictures (art.c) */
 #include "conic.h"
@@ -79,8 +82,15 @@ static int row_label(int i, int part, int L, uint16_t col, bool filled)
     func_t const *f = &gt_fn[i];
     int type = i < gt_nfn ? f->type : new_type, rel = i < gt_nfn ? f->rel : new_rel;
     snprintf(t, sizeof t, "%s%d", type == GT_PARAM && part ? "\xE5\xB4t" : names[type], i + 1);
-    int x = os_text(FR_X + 40, FR_Y + L, OSF_MATH, col, t) - FR_X;
     char const *sign = !filled || type == GT_EQ ? ":" : rel ? gt_rel_text[rel] : "=";
+    if(m2_tex_size >= 0) {              /* V210TEXIN: in the letters of what it is the name of: y₁= */
+        static char const *const own[5] = { "y", "r", "Xt", "X", "Eq" };
+        int n = sprintf(t, "%s", type == GT_PARAM && part ? "Yt" : own[type]);
+        if(i > 8) n += sprintf(t + n, "\xE5%c", 0xD0 + (i + 1) / 10);
+        sprintf(t + n, "\xE5%c%s", 0xD0 + (i + 1) % 10, sign);
+        return m2_draw_label(t, type == GT_EQ ? 2 : 0, 40, false, L, col);
+    }
+    int x = os_text(FR_X + 40, FR_Y + L, OSF_MATH, col, t) - FR_X;
     os_text(FR_X + x, FR_Y + L, OSF_MATH, col, sign);
     return x + 18;
 }
@@ -252,24 +262,26 @@ static void param_row(int i, int L, int t0, int l2, int t2, int d1, int d2, int 
 
 void gt_draw_functions(cursor_t const *edit, int editing)
 {
+    M2_TEX(rt_typing());                /* V210TEXIN: the functions */
     os_clear();
     int rows = frows();
     int bot = at_bottom(192);               /* the row above the tab bar */
     /* lay out: rows stack like Calculate's lines from top 48, then the buttons */
     int tops[NFUNC + 1], Ls[NFUNC], downs[NFUNC], L2[NFUNC], down1[NFUNC], tops2[NFUNC], down2[NFUNC];
     int top = 48, w, up, down;
+    int const plain = m2_tex_size >= 0 ? TEX_TYPED_DOWN : 21;      /* (a row with nothing in it is as high as a typed one: nothing moves at its first key) */
     int const blk = gt_dyna ? 24 : 48;      /* the buttons */
     if(!(fsel >= 0 && fsel < rows && two_lines(fsel))) fpart = 0;
     for(int i = 0; i < rows; i++) {
         bool two = two_lines(i);
         bool filled = i < gt_nfn && (!m2_empty(gt_fn[i].e) || i == editing);
-        up = 0; down = 21;
+        up = 0; down = plain;
         if(two ? i < gt_nfn && (!m2_empty(gt_fn[i].e) || (i == editing && edit_part == 0)) : filled) m2_measure(gt_fn[i].e, &w, &up, &down);
         if(filled && gt_lin_kind(i, NULL)) { up = 0; down = 69; }     /* GT4: "1:Line" and its values (measured: 72 rows) */
         tops[i] = top; Ls[i] = top + up; downs[i] = down1[i] = down;
         top = Ls[i] + down + 3;
         if(two) {           /* the Yt line (V1APPS3: the empty row's too) */
-            up = 0; down = 21;
+            up = 0; down = plain;
             if(i < gt_nfn && (!m2_empty(gt_fn[i].e2) || (i == editing && edit_part == 1))) m2_measure(gt_fn[i].e2, &w, &up, &down);
             tops2[i] = top;
             L2[i] = top + up;
@@ -1728,9 +1740,13 @@ void gt_eq_solve(int f, void (*under)(void))
     int n = cas_work_nrows;
     expr_t **rows = malloc((n + 1) * sizeof *rows);
     if(rows) {
-        rows[0] = res;
-        for(int i = 0; i < n; i++) rows[i + 1] = cas_work_rows[i];
-        working_view(gt_fn[f].e, rows, n + 1);
+        /* V210WORKING: the answer last, when the lines don't end with it themselves */
+        bool said = false;
+        for(int i = 0; i < n; i++) { rows[i] = cas_work_rows[i]; said |= rows[i]->step & WK_END || (rows[i]->step & 0x3f) == WK_ANS; }
+        res->step = WK_ANS;
+        rows[n] = res;
+        strcpy(working_title, "Solve");
+        working_view(gt_fn[f].e, rows, said ? n : n + 1);
         free(rows);
     }
     for(int i = 0; i < n; i++) m2_free(cas_work_rows[i]);

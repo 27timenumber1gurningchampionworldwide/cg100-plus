@@ -438,6 +438,13 @@ uint32_t parts_idle(uint32_t enough)
     n += (uint32_t)anim_held() + py_held() + notes_held();
     return n >= enough ? n : n + (uint32_t)theme_held();        /* (which looks at every pixel in a dark theme, 20 ms) */
 }
+/* that much is free, or would be with what nothing runs in closed */
+bool parts_spare(uint32_t size)
+{
+    mem_area_t a;
+    if(!mem_big(&a)) return true;
+    return a.free >= size || a.free + parts_idle(size - a.free) >= size;
+}
 int parts_open_names(char *t, int size)
 {
     int n = 0;
@@ -631,7 +638,9 @@ bool part_quiet_(late_t const *p, char const *name)
 static void trim(void)
 {
     #define FORMS_(i) (!strcmp(part_list[i].name, "solve") || !strcmp(part_list[i].name, "furth") || !strcmp(part_list[i].name, "cas"))
-    uint32_t need = 336 * 1024, forms[2] = { 0, 0 };    /* (256 KB of work, what lies between the blocks, and some for the screens; their small things have memroom.c's 128 KB) */
+    /* (256 KB of work, what lies between the blocks, and some for the screens; their small things have memroom.c's 128 KB. With 336 a form's result
+       could find 228 KB, and its maths letters ask for 240 (rt_room): 48 more. Casio's apps have 107 KB in hand before one of them would go) */
+    uint32_t need = 384 * 1024, forms[2] = { 0, 0 };
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
         if(open_[i].raw && busy(&part_list[i])) return;
         if(!FORMS_(i)) continue;
@@ -747,7 +756,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 {
     int why = part_open_(p, name);
     static char const casio[] = "graph solid stat sheet data prob";         /* (CGCASIO.CGP's) */
-    if(why) can_not(strstr(casio, name) ? "Casio's apps" : name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : !strcmp(name, "sci") ? "Subject Forms" : "A-level Maths", why, behind);
+    if(why) can_not(strstr(casio, name) ? "Casio's apps" : name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : !strcmp(name, "sci") ? "Subject Forms" : !strncmp(name, "tex", 3) || name[0] == 'r' ? "Smooth Text" : "A-level Maths", why, behind);
     return !why;
 }
 bool part_need(late_t const *p) { (void)p; return true; }
@@ -756,6 +765,7 @@ void *parts_room_(late_t const *with, uint32_t size, char **mine, uint32_t n) { 
 bool parts_close_one(void) { return false; }
 bool parts_make_hole(uint32_t size) { (void)size; return false; }
 uint32_t parts_idle(uint32_t enough) { (void)enough; return 0; }
+bool parts_spare(uint32_t size) { (void)size; return true; }
 bool parts_ahead(void) { return false; }
 int parts_open_names(char *t, int size) { (void)size; t[0] = 0; return 0; }
 #ifdef CG_LATE_TEST

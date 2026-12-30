@@ -15,7 +15,7 @@ from critcalcfixtest import check, flat
 STORE = tempfile.mkdtemp(prefix='csf')
 SUBJ = 'maths,further=all,biology,chemistry,physics,computing'
 S = lambda w: '{SHIFT CATALOG}"%s"' % w
-CS, DISC, PH, BIO, MF = '{LEFT}{LEFT}{OK}', '0{UP}{OK}', '{UP}{OK}', '{UP}{UP}{RIGHT}{RIGHT}{OK}', '{SQRT}3'
+CS, DISC, PH, BIO, MF = '{LEFT}{LEFT}{OK}', '0{UP}{OK}', '{UP}{UP}{RIGHT}{RIGHT}{OK}', '{UP}{UP}{OK}', '{SQRT}3'      # (V210FINDIT: Maths and Further Maths are in front of Biology)
 COPY, PASTE = '{SHIFT 0}', '{SHIFT 0};{HOME}1{SHIFT DOT};'
 UNDO, REDO = '{SHIFT BACK}', '{SHIFT OK}'
 OHM = PH + '61'                                     # Current, V, R, Power
@@ -94,7 +94,7 @@ JOBS = [
     ('15 back where it was', MF + '____{OK}{RIGHT}{RIGHT}{BACK}{OK}', ['Line20'], ['~Line2 |'], 'a'),
     ('15 another one at its top', MF + '____{OK}{RIGHT}{BACK}{UP}{OK}', ['See'], [], 'a'),
     ('16 an empty note', MF + '{OK}', ['This note is empty'], [], 'a'),
-    ('18 Further Maths', S('further') + '{OK}', ['Further: Complex Numbers', 'Further: Regular Polygon'], ['Large Data Set']),
+    ('18 Further Maths', S('further') + '{OK}', ['Further Maths', 'Complex Numbers', 'Matrices', '3D Vectors'], ['Large Data Set']),
     ('19 Delete names it', MF + '__{TOOLS}2', ['[Cafe]', 'Delete?'], [], 'a'),
     ('19 DEL asks too', MF + '__{DEL}', ['[Cafe]', 'Delete?'], [], 'a'),
     ('19 a long name', MF, ['A very long file name about the whole o\xe5\x94'], [], 'a'),
@@ -164,7 +164,7 @@ if __name__ == '__main__':
         for y in range(48, p.h):
             run = run + 1 if p.at(8, y) == (0, 0, 0) else 0
             best = max(best, run)
-        check('23 a formula on three lines is one bar', best > 60, best)
+        check('23 a formula on three lines is one bar', best > 55, best)          # (three lines of the printed-book letters; 60 with Casio's)
         check('23 e to the x ln(a)', 'xln(a)' in flat(more[2][1]), more[2][1][:300])
         p = Pic(more[3][2])
         ink = max(x for x in range(p.w - 12) for y in range(94, 116) if p.at(x, y) == (0, 0, 0))

@@ -136,6 +136,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_CARETSHAPE] = { "Shape", "Casio\nThin\nBlock\nOutline\nUnderline", T_LIST },
     [SI_BOARD]      = { "Exam Board", NULL, T_SUBJ },              /* V200SUBJ: the maths' one; My Subjects (subject.c) */
     [SI_SUBJ ... SI_SUBJ_LAST] = { "Subject", NULL, T_VALUE },
+    [SI_SEARCHES]   = { "Searches", NULL, T_VALUE },             /* V210FINDIT: not a row (home.c) */
     [SI_SUBJASKED]  = { "Subjects answered", NULL, T_VALUE },     /* V200ONEASK: not a row (onboard.c) */
     [SI_LANG]       = { "Language", NULL, T_VALUE },             /* V200LANG: not a row (lang.c) */
     [SI_REGION]    = { "Country", NULL, T_VALUE },              /* V200COUNTRY: not a row (country.c) */
@@ -154,6 +155,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
     [SI_TOPBAR]     = { "Top Bar", "Solid (Casio)\nLight Tint\nDark Tint", T_LIST },     /* V220TOPBAR */
     [SI_BARHIDE]    = { "Hide on Scroll", NULL, T_TOG },
+    [SI_TEXTYPE]    = { "TeX Typing (Experimental)", NULL, T_TOG },  /* V210TEXIN */
     [SI_TOOLHINT]   = { "TOOLS Hints", "Until Used\nOn\nOff", T_LIST },     /* V210HINT */
 };
 
@@ -973,7 +975,7 @@ static srow_t const sys_rows[] = {
     { "Large Text", "Display Settings", "big bigger larger font size text letters read reading see eyesight vision "
       "zoom magnify accessibility", W_CG, SP_DISPLAY, SI_LARGETEXT },
     { "Smooth Text", "Display Settings", "font fonts typeface letters text size smooth sharp notes reading read bigger smaller", W_CG, SP_DISPLAY, SI_SMOOTHTEXT },   /* V200FONT */
-    { "Bold Maths", "Display Settings", "formula formulas equations tex latex thick thicker thin heavier weight notes", W_CG, SP_DISPLAY, SI_BOLDMATHS },   /* V210TEX */
+    { "Bold Maths", "Display Settings", "formula formulas equations thick thicker thin heavier weight notes", W_CG, SP_DISPLAY, SI_BOLDMATHS },   /* V210TEX */
     { "Colour-blind Safe", "Display Settings", "colour color colours colors blind colourblind colorblind blindness "
       "graph graphs red green daltonism deuteranopia protanopia tritanopia lines accessibility", W_CG, SP_DISPLAY, SI_GRAPHCOL },
     { "Opening Animations", "Display Settings", "menu animation animate slide transition transitions motion effect effects", W_CG, SP_DISPLAY, SI_MENUANIM },   /* V110MYTHEME */
@@ -996,6 +998,7 @@ static srow_t const sys_rows[] = {
     { "TOOLS Hints", "System > CG100+", "working hint hints tag label grey gray text under answer show working", W_CG, SP_CG, SI_TOOLHINT },   /* V210HINT */
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
     { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
+    { "TeX Typing", "System > CG100+", "latex tex dot typeset typing", W_CG, SP_CG, SI_TEXTYPE },   /* V210TEXIN */
     { "Notes on HOME", "System > CG100+", "home icon cell", W_CG, SP_CG, SI_NOTESHOME },   /* V210NOTES (without notes: none) */
     { "Shortcut Keys", "System > CG100+", "key keybind keybinds keybinding shortcut hotkey tools exit add-in addin menu casio home catalog", W_CG, SP_CG, SI_TOOLSOPEN },   /* V210KEYS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },

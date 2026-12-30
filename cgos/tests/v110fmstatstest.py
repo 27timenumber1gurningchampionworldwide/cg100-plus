@@ -7,7 +7,9 @@ with the question and the calculator types it.    tests/v110fmstatstest.py [-v] 
 2. a Further question's words find its type, and an A-level question's words list A-level rows first;
 3. what is typed wrong is said at once; 4. + off (SIM_VANILLA=1): none of it.
 Prints 'passed N of M'."""
+from said import Said
 import os, re, subprocess, sys
+import searchlist as SL
 from qnames import full
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -62,7 +64,7 @@ Q = [
     ("Jun23 q3c", "EXP COS 6 MUL DIV DOT DIV COS 7 SQUARE EXE 0 DOT 5 5 EXE DOWN 5 EXE DOWN DOWN DOWN DOWN DOWN EXE",
      ["4 failures, then a success: 0.45^4×0.55", "P(X=5) = 0.022553"]),
     ("Jun23 q3d", "EXP COS EXP DIV SIN DOT DIV COS 7 SQUARE EXE 0 DOT 5 5 EXE 5 EXE 1 0 EXE DOWN DOWN DOWN DOWN DOWN EXE",
-     ["4 successes in the first 9 tries, B(9, 0.55), then a success: 0.21276×0.55", "P(X=10) = 0.11702"]),
+     ["4 successes in the first 9 tries, B(9, 0.55), then a success:", "0.21276×0.55", "P(X=10) = 0.11702"]),
     ("Jun23 q3e", "EXP COS 6 MUL DIV DOT DIV COS 7 SQUARE EXE DOWN DOWN 2 EXE DOWN DOWN DOWN 0 DOT 2 4 9 6 EXE EXE 2 EXE",
      ["p²-p+0.2496 = 0", "p = 0.48 or p = 0.52", "and it is the smaller: p = 0.48"]),
     ("Jun23 q4a", "DIV SIN COS SQRT LPAR 8 SQUARE MUL MUL DOWN EXE EXE 1 EXE 1 3 DOT 1 2 5 COMMA DOT 0 3 EXE 1 0 EXE DOWN DOWN DOWN DOWN DOWN DOWN EXE 1 DOWN 3 1 EXE DOWN DOWN DOWN EXE",
@@ -160,7 +162,7 @@ Q = [
     ("Jun25 q9", "COMMA 9 9 POW 8 SQUARE MUL MUL DOT 9 EXP DOT EXP COS DIV EXE 2 3 COMMA 4 2 COMMA 4 6 COMMA 4 5 COMMA 2 0 COMMA 1 5 COMMA 7 COMMA 2 COMMA 0 EXE EXE 5 DOWN DOWN DOWN DOWN EXE 1 5 EXE EXE",
      ["Mean = Σxf÷Σf = 480÷200 = 2.4", "P(X=2)=0.2613, expected 52.254", "Observed: 23, 42, 46, 45, 20, 15, 9", "= 4.5931", "7 classes-1-1", "4.593<11.07"]),
     ("Jun25 q12", "POW COS MUL SQRT 6 SQUARE DIV SQUARE DOT 6 XTT 8 POW 9 7 DOWN DOWN EXE 1 COMMA 0 EXE ALPHA 4 COMMA 1 MINUS ALPHA 4 EXE DOWN DOWN 6 4 EXE 0 DOT 1 EXE NEXTTAB",
-     ["SD of Y = √Var(Y) = 2.4"]),
+     ["SD of Y = √(Var(Y)) = 2.4"]),
     ("Jun25 q2b", "8 9 6 7 XTT RPAR RPAR MINUS DOT POW COS MUL DIV 6 COS FRAC 1 DIV SQUARE POW DOWN DOWN EXE EXE 1 EXE 1 2 0 COMMA DOT 8 EXE 5 EXE 3 0 COMMA DOT 9 EXE 5 EXE 5 0 COMMA 1 DOT 2 EXE 5 EXE DOWN DOWN EXE 1 4 9 5 EXE DOWN DOWN DOWN DOWN EXE",
      ["W~N(500, 14.45)", "P(W>495) = 0.9058"]),
     ("Jun25 q2c", "8 9 6 7 XTT RPAR RPAR MINUS DOT POW COS MUL DIV 6 COS FRAC 1 DIV SQUARE POW DOWN DOWN EXE EXE 1 EXE 2 2 0 COMMA DOT 8 EXE 3 EXE 3 0 COMMA DOT 9 EXE 2 EXE DOWN DOWN DOWN DOWN EXE 1 1 EXE DOWN DOWN DOWN DOWN EXE",
@@ -237,7 +239,7 @@ WORDS = [
     ("effect size", "Further: Explain"),
 ]
 ALEVEL = ["binomial distribution", "normal distribution", "hypothesis test", "critical region", "correlation", "probability", "mean", "standard deviation", "variance", "sample", "median", "test", "independent", "significance level", "histogram"]
-rows = lambda d: [t for x, y, t in sorted(d, key=lambda r: r[1]) if x in (44, 67, 73) and y >= 72]
+rows = lambda d: [t for x, y, t in sorted(d, key=lambda r: r[1]) if x in SL.XS and y >= SL.Y0]
 jobs = {}
 for n, k, w in Q: jobs[n] = ('HOME CATALOG ' + k + ' DOWN' * 110, False)
 for q in [q for q, r in WORDS] + ALEVEL:
@@ -257,7 +259,7 @@ with ThreadPoolExecutor(os.cpu_count() or 4) as ex: R = dict(zip(jobs, ex.map(la
 for n, k, want in Q:
     rc, segs = R[n]
     seen = flat(' '.join(t for s in segs[len(k.split()) + 1:] for x, y, t in s))
-    miss = [w for w in want if flat(w) not in seen]
+    miss = [w for w in want if flat(w) not in Said(seen)]
     check(n, rc == 0 and not miss, 'not shown: %r' % miss)
 for q, r in WORDS:
     for at in ('HOME ', 'Question '):
