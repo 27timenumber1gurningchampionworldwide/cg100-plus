@@ -93,7 +93,7 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
             k = ['CATALOG'] + ['DOT' if c == ' ' else LET[c] for c in w.upper()]
             log = sim(k, SIM_SEARCHLOG='1', SIM_BOARD='2' if (s or f and f['subject']) == 'GCSE Maths' else '0')[1]
             last = log[log.rfind('\nKEY '):]
-            rows = [plain(m.group(3)) for m in re.finditer(r'TEXT (\d+) (\d+) (.*)', last) if m.group(1) in ('44', '67')]
+            rows = [plain(m.group(3)) for m in re.finditer(r'TEXT (\d+) (\d+) (.*)', last) if int(m.group(1)) in SL.XS and int(m.group(2)) >= SL.Y0]
             tail = re.search(r'\nSCIENCE@\d+\|(.*)', plain(log[log.rfind('\nSCIENCE'):]))
             return f, w, rows, tail.group(1).split('|') if tail else []
         for f, w, rows, tail in ex.map(search, list(forms.values())):

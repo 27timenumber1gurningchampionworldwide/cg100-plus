@@ -816,9 +816,12 @@ static int win_rows(int n)
 /* The thumb from y0 to y1, and the frame to the panel: the rows that changed */
 static void win_end(bool thumb, int y0, int y1)
 {
+    static int was0, was1;                  /* the thumb on the screen */
     if(thumb && (win_all || win_by)) {
         int const x = POP_R - 1;
-        if(!win_all) box(x - 1, ITEM0 - 4, x + 1, WIN_LAST, OS_WHITE);
+        if(!win_all) box(x - 1, was0, x + 1, was1, OS_WHITE);
+        was0 = y0;
+        was1 = y1;
         box(x, y0, x, y1, OS_BLACK);
         box(x - 1, y0 + 1, x - 1, y1 - 1, OS_BLACK);
         box(x + 1, y0 + 1, x + 1, y1 - 1, OS_BLACK);

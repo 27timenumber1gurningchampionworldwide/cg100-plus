@@ -328,3 +328,4 @@ v210ocrmathstest 161 161
 v210memtest 273 273
 v210perftest 147 147
 v210findittest 232 232
+v210bigsearchtest 90 90

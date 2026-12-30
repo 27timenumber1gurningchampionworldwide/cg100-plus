@@ -160,10 +160,10 @@ with ThreadPoolExecutor(16) as ex:
     for (q, k, first, shows), (h, segs, rc) in list(zip(Q, got)) + list(zip(FILES, fgot)):
         lst, opened, back1 = segs[-4], segs[-3], segs[-2]
         r = rows(lst)
-        check('%s: the first row %r' % (q, first), rc == 0 and r[:1] == [first], '-> %r' % r[:3])
+        check('%s: the first row %r' % (q, first), rc == 0 and r and SL.same(r[0], first), '-> %r' % r[:3])
         check('%s: EXE opens it (%s)' % (q, ', '.join(shows) or 'its screen'),
               all(s in texts(opened) for s in shows) and not title(opened), '-> %r' % texts(opened)[:8])
-        check('%s: BACK is the results again' % q, title(back1) and first in rows(back1), '-> %r' % texts(back1)[:4])
+        check('%s: BACK is the results again' % q, title(back1) and any(SL.same(t, first) for t in rows(back1)), '-> %r' % texts(back1)[:4])
         check('%s: BACK again is HOME as it was' % q, h == homeplain[0])
     for w, (h, segs, rc) in zip(NONE, ngot):
         check('%s: No Match, EXE stays, BACK is HOME' % w, 'No Match' in texts(segs[-2]) and h == homeplain[0], '-> %r' % texts(segs[-2])[:3])
