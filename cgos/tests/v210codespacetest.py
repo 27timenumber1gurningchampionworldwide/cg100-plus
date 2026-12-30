@@ -109,7 +109,7 @@ for body, words in ('echo oops >&2; exit 3', 'oops'), ('kill -SEGV $$', 'crashed
 for f in ('README.md', 'docs/DEVELOPING.md'):
     t = read(f)
     check(f + ': the link', 'https://codespaces.new/PointOfPressure/cg100-plus' in t)
-    for c in ('cgos/sim/page.py', './build.sh cgos', 'cgos/tests/run.sh --public cqtest'):
+    for c in ('./build.sh cgos',) + (('cgos/sim/page.py', 'cgos/tests/run.sh --public cqtest') if 'DEVELOPING' in f else ()):     # (the README names the guide)
         check('%s: %s' % (f, c), '\n    ' + c in t and os.access(os.path.join(ROOT, c.split()[0]), os.X_OK))
 t = read('docs/DEVELOPING.md')
 check('the files for the calculator: all of one build', 'cgos/CGOS.g3a cgos/CG*.CGP' in t and 'from the same build' in t)
