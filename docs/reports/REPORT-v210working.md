@@ -116,7 +116,13 @@ Raised in `v103perftest.txt` and `v210perftest.txt`, each with its reason in the
 
 201 openings leave the memory as `main` does. One Working takes 25 to 30 KB while it is open (18 to 24 before). With no room for that it says "Not enough memory" and Calculate goes on. A form that is short of memory (under 256 KB) keeps Casio's letters.
 
-The core is 1,252,052 bytes (1,222,876 before; the limit is 2,097,152).
+The core is 1,252,040 bytes (1,222,876 before; the limit is 2,097,152).
+
+## A crash found on the way
+
+The last full run found that the calculator could start again from nothing (the language screen): Projectile, Empirical Formula, Python, then a digit in a Biology form. The fault is not in the Working. Each part of CG100+ (the files *.CGP) has one page of addresses behind it for itself, but the linker gave that page to the next part when the part has no variables of its own. With both open one of them had the other's page: Python and the sciences, Biology and Chemistry, Physics and GCSE Maths, the letters' parts. `main` has the same layout; these keys don't bring it out there, because less is open at once.
+
+Mended in `lib/cg100.cmake` (and `lib/coldlink.py`, which reads what it writes). The linker now stops with "part sci begins in the pages of pyplus" if it happens again; the old layout was tried and is refused. `partscachetest`, which walks through all the parts: 28 of 53 before, 53 of 53 now. `lib/` is shared with cg100-sdk: the same change belongs there.
 
 ## Notes from the inbox
 

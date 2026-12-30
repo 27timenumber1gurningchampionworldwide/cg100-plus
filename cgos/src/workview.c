@@ -1201,10 +1201,10 @@ static void say_line(wvline_t const *l, int x, int y)       /* the line whole, a
 /* ... and once whole as a sentence, however it is laid out: "By parts: u=x, dv/dx=sin(4x)" for a name and its table (x 900: not where it is
    drawn, as sci.c's): what a Working says is checked there, how it looks in v210workingtest */
 static char said_name[100];
+static int said;                    /* (from the page's first: the same page opened again logs the same) */
 static void say_out(char const *t)
 {
-    static int at;
-    fprintf(stderr, "TEXT 900 %d ", 1000 + at++);
+    fprintf(stderr, "TEXT 900 %d ", 1000 + said++);
     for(unsigned char const *p = (unsigned char const *)t; *p; p++) fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
     fputc('\n', stderr);
 }
@@ -1986,6 +1986,9 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     snprintf(title, sizeof title, "%s", strncmp(working_title, "Working: ", 9) ? working_title : working_title + 9);
     working_title[0] = 0;
     memset(&v, 0, sizeof v);
+#ifdef M2_HOST
+    said = 0;
+#endif
     v.notes = working_notes;
     working_notes = false;
     /* the rows: the verb, the question, the Working's: copies, for they are changed. What they and their drawing take is asked for first, and held
