@@ -322,7 +322,7 @@ chemteststest 38 38
 v210findgcsetest 1283 1283
 v210ghfasttest 52 52
 nightlytest 223 223
-v210codespacetest 40 40
+v210codespacetest 42 42
 resetalltest 241 241
 v210ocrmathstest 161 161
 v210memtest 273 273

@@ -109,8 +109,10 @@ for body, words in ('echo oops >&2; exit 3', 'oops'), ('kill -SEGV $$', 'crashed
 for f in ('README.md', 'docs/DEVELOPING.md'):
     t = read(f)
     check(f + ': the link', 'https://codespaces.new/PointOfPressure/cg100-plus' in t)
-    for c in ('./build.sh cgos',) + (('cgos/sim/page.py', 'cgos/tests/run.sh --public cqtest') if 'DEVELOPING' in f else ()):     # (the README names the guide)
+    for c in ('./build.sh cgos',) + (('cgos/sim/page.py', 'cgos/tests/run.sh --public cqtest') if 'DEVELOPING' in f else ()):
         check('%s: %s' % (f, c), '\n    ' + c in t and os.access(os.path.join(ROOT, c.split()[0]), os.X_OK))
+for f in ('docs/DEVELOPING.md', 'docs/ARCHITECTURE.md'):     # (what the README leaves to the guides is one click away)
+    check('README links to ' + f, '](%s' % f in read('README.md') and os.path.exists(os.path.join(ROOT, f)))
 t = read('docs/DEVELOPING.md')
 check('the files for the calculator: all of one build', 'cgos/CGOS.g3a cgos/CG*.CGP' in t and 'from the same build' in t)
 check('README links to a heading that is there', '#in-the-browser-github-codespaces' in read('README.md') and '\n## In the browser (GitHub Codespaces)\n' in t)

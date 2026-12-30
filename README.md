@@ -126,7 +126,7 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 
 Copy those files to the top folder of the calculator in USB Flash mode. Add-ins only open on a calculator that has Casio Unlocked's add-in menu.
 
-[docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator, the tests, giac's part and the add-in base.
+[docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator, the tests, giac's part and the add-in base. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) says how it is split into files and what each one is for.
 
 | Repository | What it is |
 |---|---|
