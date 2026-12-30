@@ -6,7 +6,7 @@ q12a range working a1483b453b3ab661
 q09 range from 0 to 1 result 28e74fc3fdcd6817
 q09 range from 0 to 1 result, down b2bd62c0c1dbf6f4
 q09 range from 1 to 0: the true reason 72153e3493b080f1
-q09 minimum value + on: past the asymptote fac00ead9d272a66
+q09 minimum value + on: past the asymptote 759618a21b225011
 q09 minimum value + off: Casio 35327c6aab98dee2
 q09 maximum value + on: none in the window ea5cb29b16e42973
 1/x minimum + on: none in the window dc465c9d61313690
