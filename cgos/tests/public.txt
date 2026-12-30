@@ -68,8 +68,7 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 39 0 2
-latetest 3813 0 721
-latetest 3809 0 533
+latetest 3816 0 690
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -123,7 +122,7 @@ py129test 123 27 24 image
 pycmptest 797 0 3
 qwertytest 92 0 6
 recurtest 2413 49 157 image
-resetalltest 241 0 0
+resetalltest 243 0 0
 rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1810 0 138
@@ -161,7 +160,6 @@ v101darktest 0 16 0 image emulator
 v101filestest 102 10 11 image
 v101geom3test 25 0 3
 v101geomtest 10 649 31 image
-v101indextest 451 98 12 image
 v101indextest 452 97 11 image
 v101insttest 2 2 0 image installer
 v101listtest 45 0 1
