@@ -127,6 +127,8 @@ bool cas_solve_approx(void);          /* the last solve gave decimals found nume
 
 /* Part 3 (cas_int.c) */
 void cas_square_rows(cx b, cx p, cx X, cx K, bool root);    /* V110FMPURE: b = pX^2+K, its lines in the Working */
+extern cx cas_int_lo, cas_int_hi;      /* ... and its limits, when the rows can carry them; 0 */
+extern bool cas_int_between;           /* set round it for an integral between limits: its rows are F(x) = ..., the last one [F(x)] is the caller's */
 cx cas_integrate(cx f, int sym);      /* an antiderivative (no +C), checked by differentiating; 0 if none found */
 char const *cas_int_method(void);     /* the first method it used, or NULL */
 cx cas_partfrac(cx f, int sym);       /* partial fractions (checked), or 0 */
@@ -409,11 +411,19 @@ static inline void cas_work_reset(void) { cas_nwork = 0; }
 void cas_work(char const *label, cx a);
 int cas_work_n(void);
 void cas_work_trim(int n);              /* forget the lines after the first n */
+/* V210WORKING: what kind of row it is, said by who writes it (WK_, WR_: working.h). A row written with cas_work() or cas_work_text() alone gets its kind when
+   the rows are made: its label is a step's name if it is words */
+void cas_step(char const *name, int rule);      /* a step: "By parts", WR_PARTS */
+void cas_let(int v, int n, char const *const *name, cx const *a);      /* what is called what, two beside each other: "u", "dv/d@", ... (@: the letter v) */
+void cas_work_mark(int kind, int rule);         /* the last row is of that kind */
+int cas_work_kind(int i);
+int cas_work_rule(int i);
 void cas_work_drop(int at, int n);
 int cas_ratio_tan(cx a, cx *u, double *bad, int max);      /* EDXFIX2: (1-cos 2u+sin 2u)/(1+cos 2u+sin 2u) is tan u */
 cx cas_root_cancel(cx r, int s);               /* EDXFIX2: a bracket in root x cancelled top and bottom */
 char const *cas_work_label(int i);
 cx cas_work_expr(int i);
+extern bool cas_work_answer;           /* set round cas_line: the rows end with the answer itself (a page of the Working: not a form that shows it beside them) */
 extern struct expr **cas_work_rows;    /* set by cas_line on success: the rows (caller frees) */
 extern int cas_work_nrows;
 void cas_render_work(void);           /* the logged lines into cas_work_rows (cas_cmd.c) */

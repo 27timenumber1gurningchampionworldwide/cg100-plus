@@ -516,6 +516,7 @@ expr_t *m2_copy(expr_t const *e, expr_t *parent, int parent_item)
     expr_t *d = m2_new(parent, parent_item, e->small);
     if(!d) return NULL;
     d->why = e->why;
+    d->step = e->step; d->lab = e->lab; d->rule = e->rule;
     if(e->n) {
         d->it = malloc(e->n * sizeof *d->it);
         if(!d->it) { free(d); return NULL; }
@@ -1478,6 +1479,7 @@ bool m2_tex_bold;
 #ifdef M2_HOST
 bool tex_measure(expr_t const *e, int size, int *w, int *up, int *down) __attribute__((weak));
 bool tex_x_of(expr_t const *e, int size, int i, int *x) __attribute__((weak));
+bool tex_places(expr_t const *e, int size, int *x) __attribute__((weak));
 bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold) __attribute__((weak));
 #endif
 
@@ -2179,6 +2181,20 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
     if(top_call) blue_brackets = false;
 }
 
+void m2_places(expr_t const *e, int *x)
+{
+    if(m2_tex_size >= 0 && tex_places(e, m2_tex_size, x)) return;
+    int W = 0, deep = 0;
+    for(int k = 0; k <= e->n; k++) {
+        int w = 0, up, down;
+        x[k] = deep ? -1 : W;
+        if(k == e->n) { x[k] = W; break; }
+        measure_item(&e->it[k], e, &w, &up, &down);
+        W += w;
+        deep += bracket_of(&e->it[k]);
+        if(deep < 0) deep = 0;
+    }
+}
 int m2_x_of(expr_t const *e, int i)
 {
     int tx;
@@ -2462,6 +2478,16 @@ static int lin(expr_t const *e, char *out, int n, int size)
                 if(m2_grid_cell(it, k)) n = lin(m2_grid_cell(it, k), out, n, size);
                 if(k % cols == cols - 1) n = put(out, n, size, "]");
             }
+            n = put(out, n, size, "]");
+            continue;
+        }
+        if(it->kind == IT_NOTE && it->code >= ND_INT && it->code < ND_ENDS) {        /* V210WORKING: the sign, [from,to] */
+            n = put(out, n, size, it->code == ND_INT ? "\xe6\xbb" : it->code == ND_SUM ? "Sum" : "Product");
+            if(!it->b && !it->c) continue;
+            n = put(out, n, size, "[");
+            if(it->b) n = lin(it->b, out, n, size);
+            n = put(out, n, size, ",");
+            if(it->c) n = lin(it->c, out, n, size);
             n = put(out, n, size, "]");
             continue;
         }

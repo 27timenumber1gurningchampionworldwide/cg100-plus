@@ -18,7 +18,10 @@ void cas_steps_primes(int64_t n);
 void cas_steps_compsq(cx f, int v, cx r);
 void cas_steps_cancel(cx a, cx r);              /* simplify( of a fraction */
 void cas_steps_partfrac(cx a, int v, cx r);
+void cas_steps_split(cx a, int v, cx r);         /* the same for an integral: a = A/( ) + B/( ), then A and B */
 extern bool cas_steps_own_identity;     /* the caller writes the identity itself (Solve a Question): "Then match coefficients" stays */
+void cas_steps_line(cx a, int v);               /* "= a", or "d/dx(...) = a" */
+extern cx cas_steps_of;                         /* the term the next lines of a derivative are about, 0: the question itself */
 void cas_steps_power(cx a, int v);              /* d/dx of kx^n */
 void cas_steps_term(cx t, int v);               /* d/dx of t = ... */
 void cas_steps_chain(cx a, cx u, int v);        /* y = g(u), dy/du, dy/dx with u put back */

@@ -68,6 +68,7 @@ struct expr {
     bool small;             /* drawn in the small font (exponents, indices) */
     uint8_t less;           /* V210TEX: a page's formula: how many sizes smaller than the page's, so that it fits (tex.c) */
     uint8_t why;            /* a line of a Working: 1 + its reason's place in cas_why.c's table, 0: not looked up */
+    uint8_t step, lab, rule;        /* V210WORKING: a row of a Working: its kind (WK_...), how many items at its start are its name, its general rule (WR_...): working.h */
 };
 
 typedef struct { expr_t *e; int pos; } cursor_t;
@@ -111,6 +112,7 @@ bool m2_down(cursor_t *c);
 /* Layout: width, rows above and below the main line's top L */
 void m2_measure(expr_t const *e, int *w, int *up, int *down);
 int m2_x_of(expr_t const *e, int i);            /* where item i's ink begins */
+void m2_places(expr_t const *e, int *x);        /* V210WORKING: that of every item, x[e->n]: the width; -1: inside a bracket, or not a place to begin a line */
 /* Rows really drawn above L (a fraction with a flat numerator: one less) */
 int m2_ink_up(expr_t const *e);
 int m2_operand_start(expr_t const *e, int i);   /* start of the operand ending before item i */

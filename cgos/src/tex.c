@@ -654,6 +654,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
         else if(over > 1 && cl == ORD && i < b && e->it[i].kind == IT_CHAR && !plain(e, i)) n.w += over / 2;     /* (f( and V): a lean that would touch what is next) */
         int gap = room(was, cl == CLOSE && it->kind != IT_CHAR ? ORD : it->kind == IT_CHAR && cl == CLOSE && it->code != ')' && it->code != ']' && it->code != '}' && it->code != '!' ? OPEN : cl, s) + before;
         if((words || spaced) && was != NONE && gap < part(s, 280)) gap = part(s, 280);
+        if(was == OP && it->kind == IT_CHAR && it->code == '(' && from > a && e->it[from - 1].kind == IT_NOTE && e->it[from - 1].code == ND_INT && n.h > part(s, 900)) gap += part(s, 140);       /* V210WORKING: a tall bracket touched the ∫ */
         words = spaced;
         x += gap;
         move(at, x, 0);
@@ -698,6 +699,17 @@ bool tex_x_of(expr_t const *e, int size, int i, int *x)
     while(i > 0 && m[i] < 0) i--;
     *x = m[i];
     free(m);
+    return !bad;
+}
+
+bool tex_places(expr_t const *e, int size, int *x)
+{
+    LATE(tex);
+    memset(x, 0, ((size_t)e->n + 1) * sizeof *x);
+    marks = x;
+    box_t const b = all(e, size);
+    marks = NULL;
+    x[e->n] = b.w;
     return !bad;
 }
 

@@ -34,6 +34,7 @@ static int run(int x, int y, uint16_t color, char const *s, bool bold, int draw)
     return z == RT_SMALL ? rfont_s(x, y, color, s, bold, draw) : z == RT_LARGE ? rfont_l(x, y, color, s, bold, draw) : rfont_n(x, y, color, s, bold, draw);
 }
 #ifdef M2_HOST
+bool rt_hush;                           /* (workview.c: its line is logged whole) */
 __attribute__((weak)) void sim_raw_log(int x, int y, int font, char const *str);
 #endif
 int rt_text(int x, int y, uint16_t color, char const *s, bool bold)
@@ -44,7 +45,7 @@ int rt_text(int x, int y, uint16_t color, char const *s, bool bold)
         return os_text_raw_width(OSF_MENU, s) + bold;
     }
 #ifdef M2_HOST
-    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+    if(sim_raw_log && !rt_hush) sim_raw_log(x, y, OSF_MENU, s);
 #endif
     return run(x, y + base[rt_size()], color, s, bold, 1);
 }
@@ -72,7 +73,7 @@ void rt_label_page(void) { small = os_extras && set_v[SI_SMOOTHTEXT] && PART_QUI
 int rt_label(int x, int y, uint16_t color, char const *s, bool bold)
 {
 #ifdef M2_HOST
-    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+    if(sim_raw_log && !rt_hush) sim_raw_log(x, y, OSF_MENU, s);
 #endif
     if(small) return rfont_s(x, y + base[RT_SMALL], color, s, bold, 1);
     os_text_raw(x, y, OSF_NARROW, color, s);
@@ -86,7 +87,7 @@ void rt_code_page(void) { code = os_extras && set_v[SI_SMOOTHTEXT] && PART_QUIET
 void rt_code(int x, int y, uint16_t color, char const *s)
 {
 #ifdef M2_HOST
-    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+    if(sim_raw_log && !rt_hush) sim_raw_log(x, y, OSF_MENU, s);
 #endif
     if(code) { rfont_c(x, y + RT_CODE_BASE, color, s, 0, 1); return; }
     for(; *s; s++, x += RT_CODE_W) {
