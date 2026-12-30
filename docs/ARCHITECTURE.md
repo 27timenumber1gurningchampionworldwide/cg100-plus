@@ -19,7 +19,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
-| `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. `rfc` has the letters of code in notes, one size. And its maths, in TeX's letters (`tex.h`): `tex` has what sets it and the three smaller sets of letters, `texm` and `texl` the larger. Without it Casio's letters | |
+| `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. `rfc` has the letters of code in notes, one size. And its maths, in TeX's letters (`tex.h`): `tex` has what sets it and the three smaller sets of letters, `texm` and `texl` the larger, `texin` a typed line's. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations, CAS pages and pages that check working: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
 | `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |
@@ -58,6 +58,18 @@ One tree (`expr_t`, `math2d.h`), two ways to draw it:
 - `tex.c` (V210TEX): as TeX does, in Computer Modern: a note's page and drawings, My files. A page says so with `M2_TEX(rt_maths())` round its layout and round its drawing;
   `m2_measure`, `m2_draw` and `m2_x_of` then ask `tex.c` first. What it can't do (no memory, a sign it doesn't know) is drawn by `math2d.c` as a whole. A Working is drawn with it too (below). One pass makes a
   list of letters and lines and how large it is: nothing is measured twice.
+
+### A line that is typed (V210TEXIN)
+
+System > CG100+ > TeX Typing (Experimental) gives Calculate's lines, Graph&Table's functions and Recursion's relations the same letters while they are typed. There is one
+tree (`expr_t`), one editor (`calc.c`) and still two drawers: `math2d.c` for Casio's look, `tex.c` for TeX's. Whoever draws such a page puts `M2_TEX(rt_typing())`
+round its layout and its drawing; `rt_typing()` is -1 with the switch off, without `CGFONT.CGP` or without memory, and then everything is Casio's. `TEX_TYPED` is the size
+that knows what only a typed line has: empty boxes, brackets still open, the Catalog's names, the cursor (`tex_here_t`) and the lit run. What decides an *answer* by its width
+(`exact_calc` and its like in `calc.c`) stays outside of the scope: an answer never depends on the letters. A sign is only ever changed on its way to the screen: × is
+`0xA9` in the line, the history and the clipboard, and drawn as a dot unless the line has a vector or a matrix in it (`tex_vectors`).
+A new template of the editor needs `template()` in `tex.c` too, or a line that has it is drawn in Casio's letters as a whole.
+`tex.c` is compiled twice: as itself for the pages that are read (`typed` is false there, and the compiler leaves out what only a typed line has) and by `texin.c` for typed
+lines, a part of its own (`texin`, in `CGFONT.CGP` too). So a page opens no later for it with the switch off. `math2d.c` picks one by the size.
 
 ### A Working (V210WORKING)
 

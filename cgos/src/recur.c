@@ -21,6 +21,8 @@
 #include "apps.h"
 #include "vars.h"
 #include "settings.h"
+#include "readtext.h"
+#include "tex.h"
 #include "catalog.h"
 #include "x_eqx.h"
 #include <gint/display.h>
@@ -482,6 +484,7 @@ static char const *const type_labels[RT_COUNT] = {
 
 static void draw_sequences(void)
 {
+    M2_TEX(rt_typing());                /* V210TEXIN: the relations */
     os_clear();
     row_t r[9];
     int nr = list_rows(r), bot = at_bottom(192);
@@ -489,9 +492,10 @@ static void draw_sequences(void)
     int tops[10], Ls[9], downs[9], top = 48;
     for(int i = 0; i < nr; i++) {
         expr_t *e = row_expr(r[i]);
-        int w, up = 0, down = 21;
+        int const plain = m2_tex_size >= 0 ? TEX_TYPED_DOWN : 21;
+        int w, up = 0, down = plain;
         if(!m2_empty(e) || i == editing) m2_measure(e, &w, &up, &down);
-        if(down < 21) down = 21;
+        if(down < plain) down = plain;
         tops[i] = top; Ls[i] = top + up; downs[i] = down;
         top = Ls[i] + down + 3;
     }
@@ -524,9 +528,16 @@ static void draw_sequences(void)
         char ascii[160];
         double v0;
         uint16_t fg = s ? OS_WHITE : OS_BLACK, lc = ed ? popup_colours[rc_seq[seq].colour] : fg;
-        int w = os_text_width(OSF_MATH, name);
-        os_text(FR_X + eq - w, FR_Y + L, OSF_MATH, lc, name);
-        os_text(FR_X + eq, FR_Y + L, OSF_MATH, lc, !part && (filled || ed) ? "=" : ":");
+        char const *const sign = !part && (filled || ed) ? "=" : ":";
+        if(m2_tex_size >= 0) {
+            strcat(name, sign);
+            m2_draw_label(name, 0, eq + 18, true, L, lc);
+        }
+        else {
+            int w = os_text_width(OSF_MATH, name);
+            os_text(FR_X + eq - w, FR_Y + L, OSF_MATH, lc, name);
+            os_text(FR_X + eq, FR_Y + L, OSF_MATH, lc, sign);
+        }
         if(ed) {                        /* (V110KEYS, measured: a long line scrolls sideways, as Graph&Table's) */
             field_keep_x = at_right(318);
             field_lmark_dx = 2;
@@ -540,6 +551,7 @@ static void draw_sequences(void)
             if(s) m2_draw_color(e, eq + 18, L, OS_WHITE);
             else m2_draw(e, eq + 18, L, NULL);
         }
+        else if(part && m2_tex_size >= 0) m2_draw_label("0", 0, eq + 18, false, L, fg);
         else if(part) os_text(FR_X + eq + 18, FR_Y + L, OSF_MATH, fg, "0");
         if(s)
             for(int y = 0; y < 17; y++)

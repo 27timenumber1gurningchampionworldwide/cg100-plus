@@ -105,6 +105,7 @@ static uint16_t spelled(expr_t const *e, int i)
     while(n < 30 && (t[n] = name_char(code_at(e, s + n))) != 0) n++;
     return n >= 4 && i - s < n && cas_spelled(t, n) >> (i - s) & 1 ? (uint8_t)t[i - s] : 0;
 }
+bool m2_spelled(expr_t const *e, int i) { return m2_sum_letter && spelled(e, i); }
 uint16_t m2_shown_code(expr_t const *e, int i)
 {
     uint16_t k = e->it[i].code;
@@ -1489,17 +1490,27 @@ static void measure_item_(item_t const *it, expr_t const *ce, int *w, int *up, i
 
 /* V210TEX: math2d.h. (the test programs that are built from this file alone have no tex.c) */
 int m2_tex_size = -1;
-bool m2_tex_bold;
+bool m2_tex_bold, m2_tex_dot;
 #ifdef M2_HOST
 bool tex_measure(expr_t const *e, int size, int *w, int *up, int *down) __attribute__((weak));
 bool tex_x_of(expr_t const *e, int size, int i, int *x) __attribute__((weak));
 bool tex_places(expr_t const *e, int size, int *x) __attribute__((weak));
-bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold) __attribute__((weak));
+bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold, cursor_t const *c, tex_here_t *at) __attribute__((weak));
+bool texin_measure(expr_t const *e, int size, int *w, int *up, int *down) __attribute__((weak));
+bool texin_x_of(expr_t const *e, int size, int i, int *x) __attribute__((weak));
+bool texin_places(expr_t const *e, int size, int *x) __attribute__((weak));
+bool texin_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold, cursor_t const *c, tex_here_t *at) __attribute__((weak));
 #endif
+#define TEX(what) (m2_tex_size == TEX_TYPED ? texin_##what : tex_##what)      /* V210TEXIN: a typed line has its own (tex.h) */
 
 void m2_measure(expr_t const *e, int *w, int *up, int *down)
 {
-    if(m2_tex_size >= 0 && tex_measure(e, m2_tex_size, w, up, down)) return;
+    if(m2_tex_size >= 0) {
+        if(TEX(measure)(e, m2_tex_size, w, up, down)) return;
+        M2_TEX(-1);                     /* (one it can't set is Casio's as a whole: no fraction of it in other letters) */
+        m2_measure(e, w, up, down);
+        return;
+    }
     COST(COST_MEASURE);
     int W = 0, U = 0, D = e->small ? 17 : 21;
     if(e->n == 0)
@@ -1519,6 +1530,12 @@ void m2_measure(expr_t const *e, int *w, int *up, int *down)
    numerator line begins at T + 1). Results are stacked by this. */
 int m2_ink_up(expr_t const *e)
 {
+    if(m2_tex_size == TEX_TYPED) {
+        int w, up, down;
+        if(texin_measure(e, m2_tex_size, &w, &up, &down)) return up;
+        M2_TEX(-1);
+        return m2_ink_up(e);
+    }
     int U = 0;
     bool braces = false;                /* LST1: a list's tall braces are drawn from the first row */
     for(int i = 0; i < e->n; i++) if(e->it[i].kind == IT_CHAR && e->it[i].code == '{') braces = true;
@@ -1549,6 +1566,13 @@ static int sel_rx0, sel_rx1, sel_ry0, sel_ry1;
 static bool blink_ins;              /* ... INS's |>, which takes the place of the next item */                /* keys handed to the apps so far */
 
 void m2_blink_drop(void) { m2_blink.w = 0; }
+void m2_char(int x, int y, uint16_t code, int small, uint16_t color)
+{
+    uint16_t const saved = ink;
+    ink = color;
+    glyph1(x, y, code, small);
+    ink = saved;
+}
 
 /* the box x0..x1, y0..y1 (frame coordinates) as px() would draw it, on the screen */
 static void blink_box(int x0, int y0, int x1, int y1)
@@ -1862,6 +1886,50 @@ static void tall_brace(int x, int top, int bot, int L, bool open)
    of the expression was drawn over the cursor after it (INS's |> over the next
    character, an empty slot's box), the box is drawn again without the cursor */
 static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c);
+/* V210TEXIN: the cursor in a line of TeX's letters, drawn last, over them. at: on the panel */
+static void tex_cursor(expr_t const *e, int x, int L, cursor_t const *c, tex_here_t const *at)
+{
+    int const X = at->x - FR_X + (c->pos && c->pos >= c->e->n), y0 = at->y0 - FR_Y, y1 = at->y1 - FR_Y;
+    m2_cursor_x = X;
+    if(m2_cursor_off) { m2_blink.w = 0; return; }
+    m2_blink_t *const b = &m2_blink;
+    uint16_t const saved = ink;
+    bool const lit = m2_sel_e && c->e == m2_sel_e;
+    int const s = lit ? SHAPE_CASIO : CARET_GET(caret_shape, SHAPE_CASIO), n = c->e->n;
+    blink_ins = false;
+    if(m2_ins && !c->e->small && (c->pos < n || !n)) {
+        blink_box(X, y0, X + 16, y1);
+        blink_ins = true;
+        ink = OS_WHITE;
+        for(int k = 0; k < (at->wide > 17 && n && c->e->it[c->pos].kind == IT_CHAR ? at->wide : 17); k++) vline(X + k, y0, y1);
+        ink = OS_BLACK;
+        for(int r = 0; r < 22; r++) for(int k = 0; k < 17; k++) if(over_cursor[r] >> (31 - k) & 1) px(X + k, y1 - 21 + r);
+        ink = saved;
+        blink_drawn();
+        b->ins = true;
+    }
+    else if(s && (s == SHAPE_THIN || c->pos >= n || c->e->it[c->pos].kind == IT_CHAR)) {
+        shape_box(s, X - (s == SHAPE_THIN), at->wide > 4 ? at->wide : at->small ? 8 : 13, y0, y1);
+        if(b->w) blink_shape(s);
+        blink_todo = 0;
+    }
+    else {
+        blink_box(X - 1, y0, X, y1);
+        /* (in the lit run it is white, as Casio's) */
+        ink = at->lit && at->x > at->lx0 && at->x <= at->lx1 ? OS_WHITE : OS_BLACK;
+        vline(X - 1, y0, y1); vline(X, y0, y1);
+        ink = saved;
+        blink_drawn();
+    }
+    blink_fresh = false;
+    if(!b->w) return;
+    int w, up, down;
+    m2_measure(e, &w, &up, &down);
+    b->text = true;
+    b->lx = (int16_t)x; b->L = (int16_t)L; b->top = (int16_t)(L - up); b->bot = (int16_t)(L + down);
+    b->lit = at->lit;
+    b->lx0 = (int16_t)at->lx0; b->lx1 = (int16_t)at->lx1; b->ly0 = (int16_t)at->ly0; b->ly1 = (int16_t)at->ly1;
+}
 static int draw_depth;
 void m2_draw(expr_t const *e, int x, int L, cursor_t const *c)
 {
@@ -1871,7 +1939,14 @@ void m2_draw(expr_t const *e, int x, int L, cursor_t const *c)
         if(k.y1 >= DHEIGHT) k.y1 = DHEIGHT - 1;
         if(k.x0 < 0) k.x0 = 0;
         if(k.y0 < 0) k.y0 = 0;
-        if(tex_draw(e, m2_tex_size, x + FR_X, L + FR_Y, ink, &k, m2_tex_bold)) return;
+        tex_here_t at;
+        if(TEX(draw)(e, m2_tex_size, x + FR_X, L + FR_Y, ink, &k, m2_tex_bold, c, &at)) {
+            if(c && at.found) tex_cursor(e, x, L, c, &at);
+            return;
+        }
+        M2_TEX(-1);
+        m2_draw(e, x, L, c);
+        return;
     }
     if(!draw_depth) blink_fresh = sel_lit = false;
     draw_depth++;
@@ -2197,7 +2272,7 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
 
 void m2_places(expr_t const *e, int *x)
 {
-    if(m2_tex_size >= 0 && tex_places(e, m2_tex_size, x)) return;
+    if(m2_tex_size >= 0 && TEX(places)(e, m2_tex_size, x)) return;
     int W = 0, deep = 0;
     for(int k = 0; k <= e->n; k++) {
         int w = 0, up, down;
@@ -2212,7 +2287,7 @@ void m2_places(expr_t const *e, int *x)
 int m2_x_of(expr_t const *e, int i)
 {
     int tx;
-    if(m2_tex_size >= 0 && tex_x_of(e, m2_tex_size, i, &tx)) return tx;
+    if(m2_tex_size >= 0 && TEX(x_of)(e, m2_tex_size, i, &tx)) return tx;
     int x = 0, w, up, down, before = 0, after;
     for(int k = 0; k < i; k++) { measure_item(&e->it[k], e, &w, &up, &down); x += w; }
     if(face->gap[0] && i < e->n && e->it[i].kind == IT_CHAR) sides(e, i, &before, &after);
@@ -2225,6 +2300,21 @@ void m2_draw_color(expr_t const *e, int x, int L, uint16_t color)
     ink = color;
     m2_draw(e, x, L, NULL);
     ink = saved;
+}
+
+int m2_draw_label(char const *s, int up, int x, bool ends, int L, uint16_t color)
+{
+    expr_t *const e = m2_new(NULL, 0, false);
+    if(!e) return x;
+    cursor_t c = { e, 0 };
+    m2_insert_string(&c, s);
+    for(int i = 0; i < up && i < e->n; i++) e->it[i].up = 1;
+    int w, u, d;
+    m2_measure(e, &w, &u, &d);
+    if(ends) x -= w;
+    m2_draw_color(e, x, L, color);
+    m2_free(e);
+    return x + w;
 }
 
 //--- Text form --------------------------------------------------------------

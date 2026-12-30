@@ -273,6 +273,8 @@ try:
     # CAS (Experimental) and its documents, off by default
     CAS = 'SHIFT CATALOG SQRT XTT MUL OK'
     jobs += [(k, None, {'SIM_CASHOME': '1'}) for k in (CAS, CAS + ' XTT SQUARE MINUS 1 EXE', CAS + ' CATALOG', 'SQRT DOWN DOWN OK TOOLS 4')]
+    # TeX Typing: a typed line's own drawer, with the largest letters
+    jobs += [(k, {'catalog', 'tex', 'texl', 'texin'} if k[0] == '1' else None, {'SIM_TEXTYPE': '1'}) for k in ('1 1 FRAC 2 RIGHT MUL SIN XTT RPAR LEFT LEFT DEL', '1 SQRT 8 EXE UP', '5 XTT SQUARE MUL 2 EXE UP', '7 2 MUL 3')]
     def pair(j):
         runs = j[0] if isinstance(j[0], tuple) else (j[0],)
         return shot('../sim/build/sim', runs, **j[2]), shot(tmp + '/sim', runs, **j[2])

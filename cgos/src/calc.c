@@ -382,6 +382,7 @@ static int total_height(void)
 /* Top (in history rows) and height of history line k (2i / 2i+1) */
 static void line_span(int k, int *top, int *h)
 {
+    M2_TEX(rt_typing());                /* V210TEXIN: (and round all that lays the lines out or draws them) */
     int y = 0;
     for(int i = 0; i < nhist; i++) {
         for(int j = 0; j < 2; j++) {
@@ -414,6 +415,7 @@ static void hint_update(void)
 static void keep_visible(void)
 {
     hint_update();
+    M2_TEX(rt_typing());
     int H = total_height();
     int k = sel >= 0 ? sel : edit >= 0 ? 2 * edit : -1;
     /* HIST1 (measured): the input line at the bottom is scrolled 2 rows further. V110KEYS: typed in as well as empty,
@@ -683,6 +685,7 @@ static void note_put(int y, uint16_t fg, char const *t)
 
 static void draw_screen(void)
 {
+    M2_TEX(rt_typing());
     os_clear();
     hint_update();
     if(tab) { draw_list_tab(); return; }
@@ -4007,6 +4010,7 @@ os_next_t calc_run(void)
                 if(k == K_LEFT || k == K_RIGHT) {       /* LST1: a wide list result scrolls */
                     entry_t *h = &hist[sel / 2];
                     int w, u, d;
+                    M2_TEX(rt_typing());
                     m2_measure(h->res, &w, &u, &d);
                     if(w > RIGHT && (list_line(h->res) || wide_row(h->res))) {
                         h->rscroll += k == K_RIGHT ? 24 : -24;
