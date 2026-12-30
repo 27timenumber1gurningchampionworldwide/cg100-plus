@@ -12,6 +12,8 @@ In every picture the left one of a pair is before, the right one is with the swi
 
 The Solver and the forms could have it too, but only as whole pages: their labels ("Solve for", "Lower=") are Casio's bold letters, and one thin line among them looks like a mistake. That is a job of its own.
 
+The padding in front of parts' variables (`parts.c`) is up to 4 KB for each open part. Packing them together would give back about 20 KB in every app and stop the memory numbers from jumping with each build. I left it alone: every part depends on it.
+
 ## How it is built
 
 There is one tree for a line, one editor, and still two drawers: Casio's and the one the notes and Show Working use (`tex.c`). Three ways were compared:
@@ -60,7 +62,7 @@ From the key to the picture, in the emulator:
 The limit was 50. costtest: 598 of 598. No request for memory failed with every part installed. With the switch on 32 KB less is free. With it off:
 
 - The first page of notes or Working opens within 1 ms of what it did.
-- Up to 13 KB less is free. 3 KB of it is new code and data in the core. The rest is padding: a part's variables start on a 4 KB page, and how much is lost in front of them changes with every build. Three memory lines in `v210perftest.txt` are recorded lower for it (Practise, Slope Field twice); they were 30 KB down before this job already.
+- Up to 13 KB less is free. 3 KB of it is new code and data in the core. The rest is padding: a part's variables start on a 4 KB page, and how much is lost in front of them changes with every build. Three memory lines in `v210perftest.txt` are recorded lower for it (Practise, Slope Field twice); they were 30 KB down before this job already. One key is recorded slower for it: with every part and every subject installed, in the OLED theme, Practise's answer comes after 94 ms and not 84, because a part has to be closed first.
 - In a dark theme with animations, after two subjects had been opened, a form's Working then fell back to Casio's letters: it asked for 256 KB and had about 250. It asks for 240 now, and the letters take 204.
 
 ## Still weak
@@ -71,4 +73,4 @@ The limit was 50. costtest: 598 of 598. No request for memory failed with every 
 
 ## Tests
 
-New: `v210texintest` (649 checks, simulator) and `v210texinemutest` (21, the calculator build in the emulator: time, the same picture, memory). Changed on purpose: `v200carettest` (above), `crithomefixtest` (types "tex typing", the name without its bracket), `v200onbtest` (says why the welcome tour doesn't ask), `partstest` (two of its jobs wrote their pictures to the same files at the same time, so one could be compared with the other's; each has its own now). Nothing was run on a real calculator.
+New: `v210texintest` (649 checks, simulator) and `v210texinemutest` (21, the calculator build in the emulator: time, the same picture, memory). Changed on purpose: `v200carettest` (above), `crithomefixtest` (types "tex typing", the name without its bracket), `v200onbtest` (says why the welcome tour doesn't ask), `partstest` (two of its jobs wrote their pictures to the same files at the same time, so one could be compared with the other's; each has its own now), `onbtest` (Welcome Tour is one row further), `latetest` (four typed lines, so that the new part is used). Nothing was run on a real calculator.
