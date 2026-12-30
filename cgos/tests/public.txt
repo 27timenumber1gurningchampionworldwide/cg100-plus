@@ -17,7 +17,7 @@ cleartest 28 0 2
 clk1test 64 4 1 image loader private
 costtest 0 1 2 image
 cplxtest 2526 52 5 image
-cqtest 398 0 59
+cqtest 398 0 82
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
@@ -160,7 +160,7 @@ v101darktest 0 16 0 image emulator
 v101filestest 102 10 11 image
 v101geom3test 25 0 3
 v101geomtest 10 649 31 image
-v101indextest 451 98 8 image
+v101indextest 451 98 12 image
 v101insttest 2 2 0 image installer
 v101listtest 45 0 1
 v101mergetest 241 212 5 image giac
@@ -323,7 +323,7 @@ v210unitstest 686 0 2
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
 v210whytest 1219 47 11
-v210workinglines 229 0 15
+v210workinglines 244 0 21
 v210workingtest 47 0 2
 v210worksweep 675 0 13
 v210workviewtest 37 14 6 image

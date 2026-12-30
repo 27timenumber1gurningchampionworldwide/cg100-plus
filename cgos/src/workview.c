@@ -340,7 +340,7 @@ static void no_brackets(expr_t *e)
 {
     for(int i = 0; i < e->n; i++) {
         item_t *it = &e->it[i];
-        if(it->kind == IT_FRAC) { if(it->a) bare(it->a); if(it->b) bare(it->b); }
+        if(it->kind == IT_FRAC || it->kind == IT_POW) { if(it->a) bare(it->a); if(it->b) bare(it->b); }       /* x^(-3) is raised: it needs none */
         if(it->kind == IT_ABS && i > 2 && at(e, i - 1) == '(' && at(e, i + 1) == ')' && at(e, i - 2) == 'n' && at(e, i - 3) == 'l') {
             m2_delete_range(e, i + 1, i + 2); m2_delete_range(e, i - 1, i);
             i--;
@@ -593,6 +593,16 @@ static void bars(expr_t *e)                  /* abs(2x-1): |2x-1| */
         m2_insert_expr(&c, in);
         m2_free(in);
         m2_delete_range(e, i, to);
+    }
+}
+static void raised_fraction(expr_t *e)       /* 4/x typed, then ^3: (4/x)^3 */
+{
+    for(int i = 1; i < e->n; i++) if(e->it[i].kind == IT_POW && e->it[i - 1].kind == IT_FRAC) {
+        cursor_t c = { e, i };
+        m2_insert_char(&c, ')');
+        c.pos = i - 1;
+        m2_insert_char(&c, '(');
+        i += 2;
     }
 }
 static void lists(expr_t *e)
@@ -1854,6 +1864,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
         if(at(row[1], eq + 2) == '=' && (at(row[1], eq + 1) == 'Y' || at(row[1], eq + 1) == 'y' || at(row[1], eq + 1) == 0x90)) m2_delete_range(row[1], eq + 1, eq + 3);
         lists(row[1]);
         bars(row[1]);
+        raised_fraction(row[1]);
         work_kind(row[1]);
         if((row[1]->step & 0x3f) == WK_STEP) { row[1]->step = WK_NOTE; row[1]->lab = 0; }        /* ("Graph: y1=x²": what is given is no step) */
         /* "y = x²-2x" is the first line: not "x²-2x" over it too */

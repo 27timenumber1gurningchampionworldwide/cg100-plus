@@ -566,6 +566,7 @@ static void split_frac(cx a, cx *nu, cx *de)
 
 #define PFD 12
 /* Partial fractions of a rational function, then each piece from the table */
+static void say_powers(cx f, int s, bool shown);
 static bool pf_only;               /* cas_partfrac: stop at the decomposition */
 static cx by_partial_fractions(cx f, int s)
 {
@@ -574,6 +575,8 @@ static cx by_partial_fractions(cx f, int s)
     if(c_free_of(de, s)) return 0;
     cx nc[PFD + 1], dc[PFD + 1], qc[PFD + 1];
     int dn = cas_poly(nu, s, nc, PFD), dd = cas_poly(de, s, dc, PFD);
+    bool mono = true;                               /* a power of x alone at the bottom: each term over it, nothing to find */
+    for(int i = 0; i < dd; i++) mono &= c_is(dc[i], 0);
     if(dn < 0 || dd < 1) return 0;
     cx parts[48];
     int np = 0;
@@ -694,9 +697,10 @@ static cx by_partial_fractions(cx f, int s)
     }
     if(me) {
         cx const all = ndec > 1 ? c_raw(C_ADD, dec, ndec) : dec[0];
-        cas_step("Partial fractions", 0);
-        cas_steps_split(f, s, all);
+        cas_step(mono ? "Split the fraction" : "Partial fractions", 0);
+        if(!mono) cas_steps_split(f, s, all);
         now_line(all, s);
+        if(mono) say_powers(all, s, true);
         int const n = cas_work_n();
         now_add(c_sum(parts, np));
         if(ndec > 1) {
@@ -850,12 +854,26 @@ static void inner_rows(cx f, cx r, int s)
     snprintf(t, sizeof t, "divide by %s\x06" "0, the number in front of %s", neg ? "-" : "", name_of(s));
     cas_work_text(INT_INNER, t, &a, 1);
 }
+/* ∫(4/x³+√x)dx = ∫(4x^(-3)+x^(1/2))dx: f's terms (k times it, when it is one), the positive ones first; shown: in the order of the line above */
+static void say_powers(cx f, int s, bool shown)
+{
+    if(nested || now.inner || now.nw || now.n) return;
+    int const n = c_type(f) == C_ADD ? c_n(f) : 1;
+    cx t[6];
+    int m = 0;
+    if(n > 6 || (n > 1 && !c_is(now.k, 1))) return;
+    for(int j = 0; j < 2 * n; j++) {
+        cx const x = n > 1 ? c_arg(f, shown ? j % n : n - 1 - j % n) : c_mul(now.k, f);
+        if(shown ? j < n : below0(x) == (j >= n)) t[m++] = x;
+    }
+    cas_steps_as_powers(t, m, s, true, now.hi ? (cx[]){ now.lo, now.hi } : NULL);
+}
 /* the rows of an integral that is in the table: f is r */
 static void say_table(cx f, cx r, int s)
 {
     if(sq_Q) { cas_square_rows(sq_Q, sq_p, sq_X, sq_K, sq_root); }     /* V110FMPURE */
     else if(nested && !trig_std) cas_step("Integrate", 0);
-    else if(c_type(f) == C_SYM || (c_type(f) == C_POW && c_type(c_arg(f, 0)) == C_SYM && c_type(c_arg(f, 1)) == C_NUM && !c_is(c_arg(f, 1), -1))) cas_step(INT_POWER, WR_POWER_INT);
+    else if(c_type(f) == C_SYM || (c_type(f) == C_POW && c_type(c_arg(f, 0)) == C_SYM && c_type(c_arg(f, 1)) == C_NUM && !c_is(c_arg(f, 1), -1))) { say_powers(f, s, false); cas_step(INT_POWER, WR_POWER_INT); }
     else inner_rows(f, r, s);
     if(trig_std && c_type(trig_arg) == C_SYM && c_kind(trig_arg) == s) {     /* V1TRIG: the result used, as the formula book prints it (of x itself) */
         char t[80], nm[3];
@@ -886,6 +904,7 @@ static void say_sum(cx f, cx const *v, int n, int s)
     int hard[4], nh = 0;
     bool easy[n];
     for(int i = n - 1; i >= 0; i--) { easy[i] = nh == 4 || in_table(c_arg(f, i), s); if(!easy[i]) hard[nh++] = i; }
+    if(!nh) say_powers(f, s, false);
     cas_step(nh == n ? "Split it up" : nested ? "Integrate" : "Integrate each term", 0);
     cx const k = now.k;
     for(int i = n - 1; i >= 0; i--) if(easy[i] && !cas_error) {
@@ -914,6 +933,7 @@ static void say_as(char const *name, cx g, int s)       /* the same integral in 
 {
     if(name) cas_step(name, 0);
     now_line(g, s);
+    say_powers(g, s, true);
     go_on(g, s);
 }
 /* e^(ax) sin(bx): by parts twice, and the integral is there again: I */
@@ -1051,7 +1071,9 @@ static cx integ(cx f, int s)
             wlog = false;
             r = integ(g, s);
             wlog = me;
-            if(r) { if(me) say_as(rational ? "Split the fraction" : "Expand the brackets", g, s); break; }
+            bool under = rational;          /* (x+1)/√x too */
+            for(int i = 0; c_type(f) == C_MUL && i < c_n(f); i++) under |= c_type(c_arg(f, i)) == C_POW && !c_free_of(c_arg(c_arg(f, i), 0), s) && below0(c_arg(c_arg(f, i), 1));
+            if(r) { if(me) say_as(under ? "Split the fraction" : "Expand the brackets", g, s); break; }
         }
         bool ch = false;
         g = trig_rewrite(f, s, &ch);
@@ -2354,8 +2376,9 @@ static void area_trim_plain(int from)
 {
     for(int i = from; i < cas_work_n(); i++) {
         char const *l = cas_work_label(i);
+        if(i > from && !*l && !strcmp(cas_work_label(i - 1), "Write as a power")) continue;
         if(cas_work_expr(i) || (cas_work_txt(i)[0] && strcmp(l, INT_INNER) && strncmp(cas_work_txt(i), INT_TERM, sizeof INT_TERM - 1)) || !(!*l || !strcmp(l, INT_INNER) || !strcmp(l, INT_POWER) || !strcmp(l, "Standard integral") || !strcmp(l, "Integrate term by term")
-           || !strcmp(l, "Standard result") || !strcmp(l, "Standard integrals") || !strncmp(l, "Take out", 8))) return;
+           || !strcmp(l, "Standard result") || !strcmp(l, "Write as a power") || !strcmp(l, "Standard integrals") || !strncmp(l, "Take out", 8))) return;
     }
     cas_work_trim(from);
 }

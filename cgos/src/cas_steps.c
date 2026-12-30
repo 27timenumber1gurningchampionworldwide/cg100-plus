@@ -783,6 +783,45 @@ void cas_steps_term(cx t, int v)
     bline();
     cas_error = e0;
 }
+/* 4/x³+√x = 4x^(-3)+x^(1/2), when a term has such a power: before the terms are done one by one. of: 0 for a derivative; an integral: 1, or its limits in lim.
+   (1/x stays there: its integral is a log) */
+bool cas_steps_as_powers(cx const *t, int n, int v, bool integral, cx const *lim)
+{
+    int e0 = cas_error, some = 0;
+    char nm[4];
+    nm_of(v, nm);
+    b0();
+    if(integral) {
+        bs("= ");
+        if(lim) { B.r[0] = lim[0]; B.r[1] = lim[1]; B.k = 2; bs("\x06J01"); } else bs("\xe6\xbb");
+        if(n > 1) bs("(");
+    }
+    else if(cas_steps_of) { bv(cas_steps_of); bs(" = "); }
+    else bs("y = ");
+    for(int i = 0; i < n; i++) {
+        cx k = ONE, p = 0;
+        int64_t w;
+        bool plain = true;
+        for(int j = 0; j < (c_type(t[i]) == C_MUL ? c_n(t[i]) : 1); j++) {
+            cx f = c_type(t[i]) == C_MUL ? c_arg(t[i], j) : t[i];
+            if(c_free_of(f, v)) k = c_mul(k, f);
+            else if(c_type(f) == C_POW && c_type(c_arg(f, 0)) == C_SYM && c_free_of(c_arg(f, 1), v) && !p) p = c_arg(f, 1);
+            else plain = false;
+        }
+        if(!plain || !p || (c_integer(p, &w) && (w > 0 || (integral && w == -1)))) { bterm(t[i], !i); continue; }
+        some++;
+        if(below0(k)) { bs("-"); k = S(c_neg(k)); } else if(i) bs("+");
+        if(!c_is(k, 1)) bv(k);
+        bs(nm); bs("\x04"); bv(p); bs("\x03");
+    }
+    if(integral) { if(n > 1) bs(")"); bs("d"); bs(nm); }
+    if(some && !B.bad) {
+        cas_step("Write as a power", 0);
+        bline();
+    }
+    cas_error = e0;
+    return some;
+}
 void cas_steps_power(cx a, int v)
 {
     int e0 = cas_error;

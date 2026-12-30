@@ -294,10 +294,16 @@ static void log_diff(cx a, int v)
         int const n = c_n(a), more = n <= 6 ? 3 : 0;     /* v210work: a term that needs a rule gets its own steps, after the easy ones */
         int hard = 0;
         for(int i = 0; i < n; i++) hard += !plain_term(c_arg(a, i), v);
-        cas_step("Differentiate term by term", 0);
-        if(n > 6) return;
         int lead = n - 1;                   /* 8x - x³ as it is written: a positive term first */
         while(lead >= 0 && !(c_type(c_arg(a, lead)) == C_MUL ? c_type(c_arg(c_arg(a, lead), 0)) != C_NUM || c_float(c_arg(c_arg(a, lead), 0)) > 0 : 1)) lead--;
+        if(n <= 6) {
+            cx in[6];
+            int m = 0;
+            for(int q = lead < 0 || lead == n - 1 ? n - 1 : n; q >= 0; q--) if(q == n || q != lead || lead == n - 1) in[m++] = c_arg(a, q == n ? lead : q);
+            cas_steps_as_powers(in, m, v, false, NULL);
+        }
+        cas_step("Differentiate term by term", 0);
+        if(n > 6) return;
         for(int q = lead < 0 || lead == n - 1 ? n - 1 : n; q >= 0; q--) {
             int const i = q == n ? lead : q;
             if(q < n && q == lead && lead != n - 1) continue;
@@ -326,6 +332,12 @@ static void log_diff(cx a, int v)
             u = c_mul(u, t);
             nf++;
         }
+        if(quot && !nf && !c_is(k, 1)) {        /* 4/x³, 3/(2x+1)²: a power, not a fraction of two functions */
+            cx only = 0;
+            for(int i = 0; i < c_n(a); i++) { cx t = c_arg(a, i); if(!c_free_of(t, v)) { if(only) { only = 0; break; } only = t; } }
+            if(only) { if(plain_term(only, v)) cas_steps_power(a, v); else log_diff_k(only, k, v); return; }
+        }
+        if(quot && !nf) { cas_steps_product(k, w, v, true); return; }       /* 1/((x+1)(x+2)) */
         if(quot && nf >= 1) {
             cas_steps_product(c_mul(k, u), w, v, true);
             return;

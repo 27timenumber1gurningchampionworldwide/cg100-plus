@@ -23,6 +23,7 @@ extern bool cas_steps_own_identity;     /* the caller writes the identity itself
 void cas_steps_conj(cx n, cx d, cx conj, cx nn, cx dd);     /* n/d times conj/conj is nn/dd: "Multiply top and bottom by", the product, its value */
 void cas_steps_line(cx a, int v);               /* "= a", or "d/dx(...) = a" */
 extern cx cas_steps_of;                         /* the term the next lines of a derivative are about, 0: the question itself */
+bool cas_steps_as_powers(cx const *t, int n, int v, bool integral, cx const *lim);       /* a sum's 4/x³ is 4x^(-3): said if there is one */
 void cas_steps_power(cx a, int v);              /* d/dx of kx^n */
 void cas_steps_term(cx t, int v);               /* d/dx of t = ... */
 void cas_steps_chain(cx a, cx u, int v);        /* y = g(u), dy/du, dy/dx with u put back */
