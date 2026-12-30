@@ -183,6 +183,9 @@ enum {
     /* V210HINT: System > CG100+ > TOOLS Hints: the grey "TOOLS: Working" under an answer (0 Until Used, the default: gone for good, Off, once Working
        was opened from TOOLS; 1 On; 2 Off). + on only. Appended: older files load as Until Used */
     SI_TOOLHINT,
+    /* V210TEXIN: System > CG100+ > TeX Typing (Experimental) (0 Off, the default; 1 On): the line that is typed, and those above it, in the letters of the
+       notes' maths, the times sign as a dot (readtext.h, rt_typing). Only how it looks. + on only. Appended: older files load as Off */
+    SI_TEXTYPE,
     /* V210FINDIT: how often something was opened from HOME's search, to 3: until then HOME says that CATALOG searches (home.c). Not a row. + on only.
        Appended: older files load as 0 */
     SI_SEARCHES,

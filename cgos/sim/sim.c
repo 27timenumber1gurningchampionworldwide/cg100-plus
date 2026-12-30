@@ -295,6 +295,14 @@ void __wrap_m2_draw(expr_t const *e, int x, int L, cursor_t const *c)
         mathw(e, x, L);
     }
     __real_m2_draw(e, x, L, c);
+    /* V210TEXIN: SIM_PLACELOG=1: the cursor in a line, and the line's own box: "PLACE x y0 y1  x0 y0 x1 y1" */
+    static int pl = -1;
+    if(pl < 0) pl = getenv("SIM_PLACELOG") != NULL;
+    if(pl && c && c->e && m2_blink.w) {
+        int w, up, down;
+        m2_measure(e, &w, &up, &down);
+        fprintf(stderr, "PLACE %d %d %d  %d %d %d %d\n", m2_blink.x0 - OS_X, m2_blink.y0 - OS_Y, m2_blink.y0 + m2_blink.h - 1 - OS_Y, x, L - up, x + w, L + down);      /* (a line's x and L are the frame's) */
+    }
 }
 /* NOV0FIX1: SIM_FIELDLOG=1: every expression drawn in a colour (setup fields, labels), as "FIELD x y linear text" */
 void __real_m2_draw_color(expr_t const *e, int x, int L, uint16_t color);
@@ -2331,6 +2339,7 @@ int main(int argc, char **argv)
     /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
     if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));
     if(getenv("SIM_BOLDMATHS")) set_v[SI_BOLDMATHS] = (uint8_t)atoi(getenv("SIM_BOLDMATHS"));          /* V210TEX */
+    if(getenv("SIM_TEXTYPE")) set_v[SI_TEXTYPE] = (uint8_t)atoi(getenv("SIM_TEXTYPE"));          /* V210TEXIN */
     if(getenv("SIM_TEXTSIZE")) set_v[SI_TEXTSIZE] = atoi(getenv("SIM_TEXTSIZE"));
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
     if(getenv("SIM_MENUANIM")) set_v[SI_SELANIM] = (set_v[SI_MENUANIM] = atoi(getenv("SIM_MENUANIM"))) != 0;

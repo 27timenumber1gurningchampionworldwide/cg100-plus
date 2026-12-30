@@ -103,12 +103,12 @@ for r in LINK: jobs.append((ALIAS.get(r, r), 'Link', r))
 OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects', 'Shortcut Keys': 'Shortcut Keys'}     # these rows' own pages, at once
 def one(job):
     word, page, row = job
-    ks = typed(word.replace('-', ' '))
+    ks = typed({'TeX Typing (Experimental)': 'tex typing'}.get(word, word).replace('-', ' '))      # (V210TEXIN: nobody types the bracket; "experimental" brings texpand() up)
     a, b = run(ks)[1], run(ks + ' OK')
     return job, first(a), title(b[1]), lit(*b), b[1]
 for (word, page, row), f, t, l, log in pool.map(one, jobs):
     if word == 'CAS (Experimental)': check('search CAS (EXPERIMENTAL): its row is there, after Cash Flow', re.search(r'TEXT %d %d CAS \(Experimental\)' % (SL.X, SL.YS[1]), log.split('Search: ')[-1]), f); continue
-    check('search %s: its row is first' % word.upper(), f == word or f == word.rstrip('+'), f)
+    check('search %s: its row is first' % word.upper(), f in (word, word.rstrip('+'), word.replace(' (Experimental)', '')), f)      # (V210TEXIN: the search leaves that word out: "EXP" is on the way to maths)
     if word in OWN: check('... OK: it opens', OWN[word] in log.split('KEY OK')[-1], t)
     elif page is None: check('... OK: it opens', 'KEY OK' in log and t not in ('', 'System Manager'), t)
     elif page == 'Link' and row in ('USB Flash', 'Screen Receiver (Beta)'): check('... OK: it starts, or asks for the cable', 'Plug in the USB cable' in log, t)

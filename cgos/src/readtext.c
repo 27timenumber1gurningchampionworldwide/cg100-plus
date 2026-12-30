@@ -64,13 +64,22 @@ int rt_maths_of(bool line)
     return (line ? tex_letters_line(s) : tex_letters(s)) ? s : -1;
 }
 int rt_maths(void) { return rt_maths_of(false); }
+int rt_typing(void)
+{
+    if(set_v[SI_TEXTYPE] != 1 || !os_extras) return -1;
+    if(!PART_IS_OPEN(texin) || !PART_IS_OPEN(tex) || !PART_IS_OPEN(texl)) {         /* (asked at every key: it is opened once, and a sum's memory comes first) */
+        if(!parts_spare(RT_ROOM) || !PART_QUIET(tex) || !PART_QUIET(texin) || !tex_letters(TEX_TYPED)) return -1;
+    }
+    m2_tex_bold = set_v[SI_BOLDMATHS] == 1;
+    return TEX_TYPED;
+}
 /* In a form, whose own parts are open: are its letters open too, or is there room without closing what it works with? */
 bool rt_room(void)
 {
     if(!os_extras || !set_v[SI_SMOOTHTEXT]) return true;
     int const s = set_v[SI_TEXTSIZE];
     if(PART_IS_OPEN(tex) && (s == RT_SMALL ? PART_IS_OPEN(rfs) : s == RT_LARGE ? PART_IS_OPEN(rfl) && PART_IS_OPEN(texm) : PART_IS_OPEN(rfn))) return true;
-    return parts_spare(RT_ROOM);
+    return parts_spare(RT_ROOM - 16 * 1024);        /* (they take 204 KB. V210TEXIN: a dark theme with two subjects opened before had 250 left) */
 }
 popitem_t rt_bold_item(void) { return (popitem_t){ "Bold Maths", set_v[SI_BOLDMATHS] == 1 ? "On" : "Off", 0 }; }
 void rt_bold_turn(void)

@@ -639,7 +639,7 @@ static void trim(void)
 {
     #define FORMS_(i) (!strcmp(part_list[i].name, "solve") || !strcmp(part_list[i].name, "furth") || !strcmp(part_list[i].name, "cas"))
     /* (256 KB of work, what lies between the blocks, and some for the screens; their small things have memroom.c's 128 KB. With 336 a form's result
-       could find 228 KB, and its maths letters ask for 256, RT_ROOM: 48 more. Casio's apps have 107 KB in hand before one of them would go) */
+       could find 228 KB, and its maths letters ask for 240 (rt_room): 48 more. Casio's apps have 107 KB in hand before one of them would go) */
     uint32_t need = 384 * 1024, forms[2] = { 0, 0 };
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
         if(open_[i].raw && busy(&part_list[i])) return;
@@ -756,7 +756,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 {
     int why = part_open_(p, name);
     static char const casio[] = "graph solid stat sheet data prob";         /* (CGCASIO.CGP's) */
-    if(why) can_not(strstr(casio, name) ? "Casio's apps" : name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : !strcmp(name, "sci") ? "Subject Forms" : "A-level Maths", why, behind);
+    if(why) can_not(strstr(casio, name) ? "Casio's apps" : name[0] == 'p' && name[1] == 'y' ? "Python" : name[0] == 'p' ? "Physics" : name[0] == 'b' ? "Biology" : name[0] == 'c' && name[1] == 'h' ? "Chemistry" : name[0] == 'g' ? "GCSE Maths" : !strcmp(name, "casapp") ? "CAS" : name[0] == 'c' && name[1] == 's' ? "Computer Science" : name[0] == 'a' ? "Geometry, Financial" : name[0] == 'f' && name[1] == 'u' ? "Further Maths" : name[0] == 'u' ? "Units" : !strcmp(name, "sci") ? "Subject Forms" : !strncmp(name, "tex", 3) || name[0] == 'r' ? "Smooth Text" : "A-level Maths", why, behind);
     return !why;
 }
 bool part_need(late_t const *p) { (void)p; return true; }

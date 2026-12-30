@@ -8,6 +8,7 @@
 #include "theme.h"
 #include "working.h"
 #include "readtext.h"
+#include "tex.h"
 #include "parts.h"
 #include "cas.h"
 #include "cas_steps.h"
@@ -868,12 +869,15 @@ static void ready(expr_t *e)
 
 typedef struct { int w, up, down; } size_;
 static bool page_on_;                       /* the lines are for the page of its own, not inside a form */
+static bool dots;                           /* V210TEXIN: TeX Typing is on: × is a dot here as in the line that was typed */
 static bool no_room;                        /* a form without the memory for them: laid out and drawn in Casio's */
 static void letters_on(bool own)            /* own: a page of its own */
 {
+    dots = false;
     if(wv_flat == 2 || (!own && no_room)) { rt_casio(); ts = -1; return; }
     rt_page();
     ts = rt_maths_of(!own);
+    dots = ts >= 0 && os_extras && set_v[SI_TEXTYPE] == 1 && PART_QUIET(texin);
 }
 
 static void hold(size_ *s, int up, int down) { if(up > s->up) s->up = up; if(down > s->down) s->down = down; }
@@ -921,12 +925,13 @@ static size_ run(expr_t const *e, int i0, int i1, int x, int L, uint16_t fg, boo
         one.less = (uint8_t)less;
         int w = 0, up = 0, down = 0, dy;
         M2_TEX(ts);
+        m2_tex_dot = dots && ts >= 0 && !tex_vectors(e);
         m2_small_line = ts < 0;
         if(!draw || k < i1) m2_measure(&one, &w, &up, &down);        /* (drawn: only for where the next piece goes) */
         /* where m2_draw's line is for its base line to be the words' */
         dy = ts < 0 ? (one.it->kind == IT_FRAC && !e->parent ? 13 : 0) + (rt_smooth() ? rt_base() - 14 : 0) : rt_base() - (one.small ? 14 : 20);
         if(draw) m2_draw_color(&one, x + s.w, L + dy, fg);
-        m2_small_line = false;
+        m2_small_line = m2_tex_dot = false;
         hold(&s, up - dy, down + dy - (ts >= 0));
         s.w += w;
         i = k;
@@ -954,7 +959,9 @@ static void places(expr_t const *e, int i0, int *x, bool bold, bool big, int les
         one.it = e->it + i; one.n = one.cap = k - i;
         one.small = !big; one.less = (uint8_t)less;
         M2_TEX(ts);
+        m2_tex_dot = dots && !tex_vectors(e);
         m2_places(&one, x + i - i0);
+        m2_tex_dot = false;
         int const from = w;
         w += x[k - i0];
         for(int j = i; j < k; j++) if(x[j - i0] >= 0) x[j - i0] += from;
