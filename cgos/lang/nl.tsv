@@ -9935,7 +9935,7 @@ Linear Search	Lineair zoeken
 Linear interpolation	Lineaire interpolatie
 Linear programme	Lineair programma
 Linear search: O(n), at most %d here. The list can be in any order	Lineair zoeken: O(n), hier hoogstens %d. De lijst mag in elke volgorde staan
-Linear: dY/dx+PY=Q with P	Lineair: dY/dx+PY=Q met P
+Linear: dy/dx+Py=Q with P	Lineair: dy/dx+Py=Q met P
 Linear: eliminate one unknown at a time	Lineair: elimineer één onbekende tegelijk
 Linear: the integrating factor is	Lineair: de integrerende factor is
 Linear: use an integrating factor	Lineair: gebruik een integrerende factor

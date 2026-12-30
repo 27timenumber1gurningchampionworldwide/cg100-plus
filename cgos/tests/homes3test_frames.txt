@@ -7,11 +7,11 @@ first order typing 176f1b481b75ba8a
 first order filled 638037f52ee1a145
 first order separable, from (0, 2) 44af518c9ee52bdf
 first order separable, general 19d37bd87fe269c3
-first order linear, general 722ef83ceba2b159
-first order linear, general, down d07e5ddbe14fdac5
+first order linear, general d4576ff5a5081029
+first order linear, general, down 07a0fd6018fea721
 first order result tools c36cca923f1e0a51
 first order working fd1ca258ea3334cd
-first order linear working 00417b04410a9d74
+first order linear working 6f0118b1866d5263
 first order missing a0306ac704d606ac
 first order x without y 07e51e4116171d82
 second order setup c331116066752db1
@@ -29,7 +29,7 @@ two equations setup 062983fe8a15cc4c
 two equations descriptions f51c6698f5b48778
 two equations general eec49989f11483eb
 two equations from (1, 0) 12471571c8eea588
-two equations working 2150cb60a347abd8
+two equations working 7393fb5c8c9ccbc7
 two equations not linear 07c52c2b9a917864
 form a DE popup d93207ac404c52a4
 proportional setup c4bd32c635c9db9a

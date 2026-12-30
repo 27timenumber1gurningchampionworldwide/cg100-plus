@@ -141,7 +141,7 @@ cx cas_dsolve(cx f, int xs, int Ys, cx x0, cx y0)
     cx co[2];
     if(cas_poly(f, Ys, co, 1) == 1 && c_free_of(co[1], Ys) && c_free_of(co[0], Ys)) {
         cx P = c_neg(co[1]), Q = co[0];
-        cas_work("Linear: dY/dx+PY=Q with P=", P);
+        cas_work("Linear: dy/dx+Py=Q with P=", P);
         cx IP = side(P, xs);
         if(!IP) return 0;
         cx I = exp_of(IP);

@@ -2,6 +2,7 @@
 """V210WORKING: the page a Working is on (workview.c), from the screen: SHOWN of v210workviewtest.txt's Workings at each text size and with Casio's letters.
   pages    DOWN to the end and UP again: every row was on a page, no maths is cut at the foot, the answer is on the last page, UP ends where it began
   words    a row is in one language: "x=2 of x=3" in Dutch, not "van"; a word of one letter is a word; no command name on the page
+  letters  units, formulas and names upright, no line that ends in "cos", a part's only step without a number
   memory   a heap with no room for it: "Not enough memory", and Calculate goes on
     tests/v210workviewtest.py [-v] [word ...]"""
 import os, re, subprocess, sys
@@ -28,7 +29,8 @@ void *malloc(size_t s) { return s > 40000 && s < 60000 ? 0 : __libc_malloc(s); }
 
 def run(keys, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
-    e.update(SIM_APP='calc', SIM_RAD='1', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_LOWER='1', **env)
+    e.update(dict(dict(SIM_APP='calc', SIM_RAD='1', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_LOWER='1'), **env))
+    for k in [k for k, v in e.items() if k.startswith('SIM_') and not v]: del e[k]
     return subprocess.run([SIM] + keys.split(), env=e, capture_output=True)
 def pages(p):
     """after each key: ([(kind, x, y, text) as drawn], [the rows whole])"""
@@ -94,6 +96,25 @@ def one_letter():
     """Spanish "o" is drawn as a word, by the letters of the words: with the row's "o" italic it is maths, and "x = 2 o x = 3" is one line of it"""
     p = pages(run(SUMS['a quadratic'], SIM_LANG='es'))[-1]
     return [] if any(k == 'TEXT' and ' o ' in t for k, _, _, t in body(p)) else ['"o" is a letter of the maths']
+LETTERS = [     # app, keys, drawn as words (whole runs), rows that have to be there, what no row may be
+    ('os', 'units', 'LEFT LEFT LEFT OK' + ' DOWN' * 16 + ' OK DOWN DOWN DOWN DOWN OK DOWN 4 DOT 5 0 EXE DOWN 1 DOT 0 0 EXE NEXTTAB', [' kHz ', ' Hz'], ['=2\\xa94500=9000 Hz =9.00 kHz'], []),
+    ('os', 'chemistry', 'CATALOG 4 6 XTT SQRT DIV COS MUL SQUARE EXE DOWN DOWN EXE DOWN EXE 0 DOT 8 1 8 EXE DOWN EXE', ['Mr of CO\xe5\xd2 ', ' mol'], [], []),
+    ('os', 'one line', 'HOME CATALOG COMMA SQUARE 9 7 SQUARE DIV 6 COS SQRT DOT MUL SQUARE 5 1 SQUARE 8 SQRT SQUARE EXE DOWN DOWN 1 0 0 EXE 0 DOT 9 EXE EXE 2 0 EXE NEXTTAB', [], ['First past 20: n=17'], []),
+    ('os', 'cos 2x stays', 'HOME CATALOG 5 1 SQUARE MUL DIV COS 9 8 EXE 6 DOT MUL COS 8 EXE 3 SIN 2 XTT PLUS 3 0 RPAR MINUS 4 COS 2 XTT PLUS 3 0 RPAR EXE EXE EXE' + ' DOWN' * 7 + ' NEXTTAB TOOLS EXE',
+     ['(a) '], ['+R sin\\xe6@ cos(2\\x90+30)'], [' cos', ' sin']),
+    ('os', 'a part with one step, cm', 'HOME CATALOG SIN COS MUL DIV 9 COMMA 6 XTT 7 EXE 0 EXE 4 EXE 5 EXE 2 EXE 1 5 EXE' + ' DOWN' * 12 + ' 2 DOT 5 EXE 8 EXE EXE TOOLS EXE', ['Total', '(b) The bars in cm'], ['Total'], []),
+    ('os', 'integrating factor', '2' + ' DOWN' * 9 + ' EXE DOWN DOWN DOWN EXE XTT MINUS ALPHA MINUS EXE 0 EXE 1 EXE EXE TOOLS 3', ['Linear', ' with '],
+     ['(dy)\\xb9(dx)+Py=Q with P=1', 'Integrating factor e^(\\xe6\\xbbPdx)=e^(\\x90)'], []),
+    ('os', 'two equations', '2' + ' DOWN' * 9 + ' EXE DOWN DOWN DOWN EXE TOOLS EXE' + ' DOWN' * 8 + ' EXE NEXTTAB TOOLS 6', ['Exact Solution'], ["x''=px'+qy'"], ['{x=']),
+]
+def letters(app, name, keys, up, rows, never):
+    """units, formulas and names are upright, a row stays in one piece where it can"""
+    p = run(keys, SIM_APP=app, SIM_UPLOG='1', SIM_RAD='1' if '2 DOWN' in keys[:6] else '', SIM_SUBJ='maths,physics,chemistry' if name == 'chemistry' else '', SIM_PRSEED='3',
+            SIM_ALLROWS='1' if 'cm' in name else '', SIM_BOARD='1' if keys[:4] == 'HOME' else '')
+    err = p.stderr.decode('latin1')
+    ups = [l[3:] for l in err[err.rfind('\nKEY '):].split('\n') if l.startswith('UP ')]
+    got = [t for _, _, _, t in body(pages(p)[-1])]
+    return ['not upright: %r in %r' % (w, ups) for w in up if w not in ups] + ['no row: ' + w for w in rows if w not in got] + ['a row: ' + g for g in got for w in never if g.endswith(w) or g.startswith(w)]
 def memory():
     d = 'out/v210workview'
     os.makedirs(d, exist_ok=True)
@@ -106,7 +127,7 @@ def memory():
 
 def main():
     jobs = [('pages: %s, %s' % (n, s), paged, (n, s)) for n in SUMS for s in SIZES] + [('words: %s, %s' % (w[0], w[1]), words, w) for w in WORDS] + \
-           [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
+           [('letters: ' + w[1], letters, w) for w in LETTERS] + [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
     jobs = [j for j in jobs if not ONLY or any(w in j[0] for w in ONLY)]
     good = 0
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda j: j[1](*j[2]), jobs))

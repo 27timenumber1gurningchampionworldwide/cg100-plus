@@ -21,7 +21,7 @@ param dydx setup ccf1f4a5c90790ff
 param dydx at T=-2 ca18c3ff5b6dc228
 param dydx at T=-2 point 85067887eba9d8d1
 param dydx no T 2580b09547f91f71
-de first order deg (OCR Y420 Jun22 Q12) 14351bd9be988c4e
+de first order deg (OCR Y420 Jun22 Q12) 27605e8c8c9c0e6f
 de first order rad ee06b7563b6c68af
 trace dy/dx deg 66d8b54980d73c10
 trace dy/dx deg vanilla cedd0c5577935bc9

@@ -2,7 +2,7 @@ trig first page 06f3b7932f73
 trig down 3 f71ff3a32a8e
 trig page 2 42b662f9dd2d
 trig end af3657544077
-geometric series 3fc25bb6b087
+geometric series 6ecdecf8da07
 energy (rows carried on) 0c651d1f672f
 moments in g ef144dc12b15
 statpts 653cf5b0aa8d

@@ -62,8 +62,8 @@ One tree (`expr_t`, `math2d.h`), two ways to draw it:
 ### A Working (V210WORKING)
 
 A step is data, not a sentence whose meaning is guessed later. A row is an `expr_t` with a `step` (`WK_STEP` a named step, `WK_LET` a table of u, v, du/dx, dv/dx, `WK_LINE` "= ...",
-`WK_NOTE` words, `WK_ANS` the answer; `WK_END` marks the last line) and `lab`, how many of its items are the name. The CAS writes them (`cas_step`, `cas_let`, `cas_line` ... in
-`cas_int.c`, `cas_cmd.c`), and one view draws them for every caller: `workview.c` (`working_view` a page of its own, `wv_wrap` / `wv_draw_at` rows on somebody else's page).
+`WK_NOTE` words, `WK_ANS` the answer; `WK_END` marks the last line) and `lab`, how many of its items are the name. The CAS writes them (`cas_step`, `cas_let`, `cas_work`:
+`cas.h`, `working.h`), and one view draws them for every caller: `workview.c` (`working_view` a page of its own, `wv_wrap` / `wv_draw_at` rows on somebody else's page).
 A row without a kind (a form's text, an old one) gets one there, in `work_kind`. The view numbers the steps, sets `u` and `dv/dx` side by side, breaks a wide line at = + - outside
 brackets, never cuts maths at the foot and falls back to Casio's letters when the maths letters aren't there. The tests read a row whole ("TEXT 900 1000+n") whatever its layout: `said.py`.
 

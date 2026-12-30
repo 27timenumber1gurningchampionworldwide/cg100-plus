@@ -10007,7 +10007,7 @@ Linear Search	Pesquisa linear
 Linear interpolation	Interpolação linear
 Linear programme	Programa linear
 Linear search: O(n), at most %d here. The list can be in any order	Pesquisa linear: O(n), no máximo %d aqui. A lista pode estar em qualquer ordem
-Linear: dY/dx+PY=Q with P	Linear: dY/dx+PY=Q com P
+Linear: dy/dx+Py=Q with P	Linear: dy/dx+Py=Q com P
 Linear: eliminate one unknown at a time	Linear: eliminar uma incógnita de cada vez
 Linear: the integrating factor is	Linear: o fator integrante é
 Linear: use an integrating factor	Linear: use um fator integrante
