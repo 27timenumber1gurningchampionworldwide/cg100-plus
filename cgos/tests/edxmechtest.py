@@ -9,6 +9,7 @@
 5. AQA        the same types with AQA: its own forms, no new types
 Prints 'passed N of M'."""
 import os, re, sys, subprocess, tempfile
+from said import Said
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -115,7 +116,7 @@ PAPERS = [
     ('Jun22 P32 Q2a', form(SL, 3, 'frac{3}{4}', '5', 1, 3, N, N, N, N, '68.6'), ['P=49 N', 'F=9.8 N', 'Friction acts down the slope'], ['R=mg cos θ+P sin θ', 'P cos θ=mg sin θ+F']),
     ('Jun22 P32 Q2b', form(SL, 3, 'frac{3}{4}', '5', 3, 0, N, N, '0.5'), ['a=1.96 m/s²', '(down the slope)'], ['F=0.5×39.2', 'mg sin θ-F=ma']),
     ('Jun22 P32 Q3a', form(FM, '4', '-1', 'l', 'm', N, N, 1, '3', '1'), ['l-3m+7=0'], ['R=(l+4)i+(m-1)j N', '(l+4)÷(3) = (m-1)÷(1)']),
-    ('Jun22 P32 Q3b', form(FM, '4', '-1', '2', 'm', N, N, 1, '3', '1', '4', N, N, '4'), ['m=3', 'Distance from the start=12.6 m'], ['a=1.5i+0.5j m/s²', 's=12i+4j m']),
+    ('Jun22 P32 Q3b', form(FM, '4', '-1', '2', 'm', N, N, 1, '3', '1', '4', N, N, '4'), ['m=3', 'Distance from the start =12.6 m'], ['a=1.5i+0.5j m/s²', 's=12i+4j m']),
     ('Jun22 P32 Q4', form(LD, 1, 2, 'frac{3}{5}', '2a', N, N, N, '2m', '1.5a'), ['T=', '(6)÷(5)', '(57)÷(25)', '(8)÷(19)'], ['T×2a=Mg×a cos θ+2Mg×1.5a cos θ', 'T=2Mg cos θ', 'Up: R+T cos θ=Mg+2Mg', 'F=T sin θ', 'T=(6)÷(5)Mg', 'R=(57)÷(25)Mg', '(24)÷(25)Mg≤μ×(57)÷(25)Mg']),
     ('Jun22 P32 Q5a', form(PJ, N, 0, N, N, N, N, N, N, N, N, N, '120'), ['U² sin θ cos θ=588'], ['120=U cos θ×t', '0=U sin θ×t']),
     ('Jun22 P32 Q5bc', form(PJ, N, 0, N, N, N, N, N, N, N, N, N, '120', '10'), ['U²=1960', 'U=44.3 m/s'], ['U² sin²θ=196', 'air resistance']),
@@ -194,7 +195,7 @@ HAND = [
 ]
 for (n, k, ans, wk), (a, w) in zip(PAPERS + HAND, par(lambda q: every(q[1]), PAPERS + HAND)):
     check(n + ': the answers', all(s in a for s in ans), ([s for s in ans if s not in a], a[:400]))
-    if wk: check(n + ': the method', all(s in w for s in wk), ([s for s in wk if s not in w], w[:500]))
+    if wk: check(n + ': the method', all(s in Said(w) for s in wk), ([s for s in wk if s not in Said(w)], w[:500]))
 W = {q[0]: w for q, (a, w) in zip(PAPERS + HAND, par(lambda q: every(q[1]), PAPERS + HAND))}
 check('no angle while a letter is unknown', 'BAC' not in W['p for a straight line'])
 check('p is not shown when it is never a line', 'p=2' not in W['never a straight line'])

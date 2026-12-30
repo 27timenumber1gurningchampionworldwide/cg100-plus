@@ -26,7 +26,8 @@ F = {'sin': (math.sin, math.cos), 'cos': (math.cos, lambda x: -math.sin(x)), 'ta
      'ln': (lambda x: math.log(abs(x)), lambda x: 1 / x), 'log': (lambda x: math.log10(x), lambda x: 1 / x / math.log(10)),
      'sinh': (math.sinh, math.cosh), 'cosh': (math.cosh, math.sinh), 'tanh': (math.tanh, lambda x: 1 / math.cosh(x) ** 2),
      'arcsin': (math.asin, lambda x: 1 / math.sqrt(1 - x * x)), 'arccos': (math.acos, lambda x: -1 / math.sqrt(1 - x * x)), 'arctan': (math.atan, lambda x: 1 / (1 + x * x)),
-     'arsinh': (math.asinh, lambda x: 1 / math.sqrt(1 + x * x)), 'arcosh': (math.acosh, lambda x: 1 / math.sqrt(x * x - 1)), 'artanh': (math.atanh, lambda x: 1 / (1 - x * x)),
+     'arcsinh': (math.asinh, lambda x: 1 / math.sqrt(1 + x * x)), 'arccosh': (math.acosh, lambda x: 1 / math.sqrt(x * x - 1)), 'arctanh': (math.atanh, lambda x: 1 / (1 - x * x)),
+    'arsinh': (math.asinh, lambda x: 1 / math.sqrt(1 + x * x)), 'arcosh': (math.acosh, lambda x: 1 / math.sqrt(x * x - 1)), 'artanh': (math.atanh, lambda x: 1 / (1 - x * x)),
      'sec': (lambda x: 1 / math.cos(x), lambda x: math.sin(x) / math.cos(x) ** 2), 'cosec': (lambda x: 1 / math.sin(x), lambda x: -math.cos(x) / math.sin(x) ** 2),
      'cot': (lambda x: 1 / math.tan(x), lambda x: -1 / math.sin(x) ** 2)}
 NAMES = sorted(F, key=len, reverse=True)

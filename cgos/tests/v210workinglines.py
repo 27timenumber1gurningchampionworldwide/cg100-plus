@@ -38,7 +38,13 @@ def env_at(x, rows, upto):
     for k, _, t in rows[:upto]:
         if k != 2 or '=' not in t: continue
         n, v = t.replace(' ', '').split('=', 1)
-        if re.fullmatch('[a-z]', n):
+        if n == 'x' and 'u' in v:            # x = 2sin(u): the u that gives this x (Newton), and how it changes with x
+            u = 0.9
+            try:
+                for _ in range(60): q = value(v, {'u': D(u, 1.0)}); u = max(-1.5, min(4.0, u - (q.v - x) / (q.d or 1e-3)))
+                env['u'] = D(u, 1 / value(v, {'u': D(u, 1.0)}).d)
+            except (Bad, ValueError, ZeroDivisionError): env['u'] = D(float('nan'))
+        elif re.fullmatch('[a-z]', n):
             try: env[n] = value(v, env)
             except (Bad, ValueError, ZeroDivisionError): env[n] = D(float('nan'))
     for n in list(env):

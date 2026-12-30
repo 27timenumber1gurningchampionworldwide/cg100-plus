@@ -17,6 +17,7 @@ Replayed from HOME (SIM_APP=os, + on) with the novice's keys: the search finds s
 5. Every answer drawn with sec, cosec, tan or cot (60 commands) has the value of the CAS's own answer.
     python3 tests/v1trigtest.py [-v]"""
 import math, os, re, subprocess, sys
+from said import ordered
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,13 +49,6 @@ def strings(log):
         if p[0] in ('TEXT', 'MATH', 'FIELD') and len(p) == 4 and p[3].strip(): out.append(p[3])
     return out
 
-def ordered(have, want):
-    at, miss = 0, []
-    for w in want:
-        for i in range(at, len(have) + 1):
-            if i == len(have): miss.append(w); break
-            if w in have[i]: at = i + 1; break
-    return miss
 
 L = dict(A='XTT', B='FRAC', C='SQRT', D='POW', E='SQUARE', F='EXP', G='COMMA', H='SIN', I='COS', J='TAN', K='LPAR', L='RPAR',
          M='7', N='8', O='9', P='4', Q='5', R='6', S='MUL', T='DIV', U='1', V='2', W='3', X='PLUS', Y='MINUS', Z='0')
@@ -122,7 +116,7 @@ R = [
     ('1+tan^2 x = sec^2 x (simplify)', SIMP + '1 PLUS TAN XTT RPAR SQUARE EXE', 'sec(' + X + ')' + SQ, []),
     ('1+cot^2 x = cosec^2 x (simplify)', SIMP + '1 PLUS ' + COT + 'XTT RPAR SQUARE EXE', 'cosec(' + X + ')' + SQ, []),
     ('d/dx sec 2x = 2sec 2x tan 2x, by the chain rule', DIFF + SEC + '2 XTT RPAR EXE', '2sec(2' + X + ')tan(2' + X + ')',
-     ['Chain rule: u=2' + X, 'du/dx=2', 'y=sec(u), dy/du=sec(u)tan(u)', 'dy/dx = dy/du ' + TM + ' du/dx = 2sec(2' + X + ')tan(2' + X + ')']),
+     ['Chain rule: u=2' + X, 'du/dx=2', 'y=sec(u)', 'dy/du=sec(u)tan(u)', 'Multiply, and put u back', '= 2sec(2' + X + ')tan(2' + X + ')']),
     ('d/dx x sec x: product rule, v=sec x', DIFF + 'XTT ' + SEC + 'XTT RPAR EXE', X + 'sec(' + X + ')tan(' + X + ')+sec(' + X + ')',
      ['Product rule: u=' + X, 'v=sec(' + X + ')', 'dv/dx=sec(' + X + ')tan(' + X + ')']),
     ('d/dx sec^2 x = 2sec^2 x tan x, ends on it', DIFF + SEC + 'XTT RPAR SQUARE EXE', '2sec(' + X + ')' + SQ + 'tan(' + X + ')',

@@ -4534,7 +4534,7 @@ static bool run_cmd(char const *cmd)
                 if(ang) res_unit = DEG;
                 if(e && l && l[0] && strlen(l) <= 18 && expr_width(e) + 16 * (int)strlen(l) + 30 <= 360) add_row(l, e);
                 else if(e) { if(l && l[0]) add_wrapped(l, true); add_row("", e); }
-                else if(cas_work_txt(i)[0] && (strchr(cas_work_txt(i), 1) || (which == X_SHOW && (cas_work_asis(i) || has_bar(i)))) && nrows < MAXR - 1) {
+                else if(cas_work_txt(i)[0] && (cas_work_kind(i) == WK_LET || strchr(cas_work_txt(i), 1) || (which == X_SHOW && (cas_work_asis(i) || has_bar(i)))) && nrows < MAXR - 1) {
                     /* NOV1FIX3: and Show That's lines with values in them (F(pi/2)-F(0)=(...)-(...)) */
                     /* NOV0FIX3: a taught line (Multiply top and bottom by (1-√2√n)/(1-√2√n)) in maths, as the others */
                     if(l && l[0]) add_wrapped(l, true);
@@ -5368,6 +5368,7 @@ static int label_w(char const *s)
 /* row r (exact or decimal as FORMAT shows it) as one expression: its label, the value, its unit */
 static expr_t *row_expr(row_t const *r, expr_t const *e)
 {
+    if(!r->lab[0] && e && (e->step & 0x3f) == WK_LET) return m2_copy(e, NULL, 0);      /* u, v and their derivatives: a table */
     expr_t *s = m2_new(NULL, 0, false);
     if(!s) return NULL;
     cursor_t c = { s, 0 };

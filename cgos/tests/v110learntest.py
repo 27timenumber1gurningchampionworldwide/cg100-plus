@@ -235,7 +235,7 @@ for (d, rad), ((rows, quad), ts) in zip(CASES, par(circle_case, CASES)):
     if quad != wq: bad.append(('quadrant', quad))
     check('unit circle %s%s: sin, cos, tan, the same angles, %s' % (d, ' (Radian)' if rad else DEG, wq), not bad, bad)
 _, log = run(OPEN['circle'] + ' 1 3 5 EXE')
-check('unit circle: the angle under it, 135' + DEG + '=3' + PI + '/4', any(t.startswith(TH + '=135' + DEG + '=') for t in texts(log)) and '(3' + PI + ')' + DIV + '(4)' in texts(log), texts(log))
+check('unit circle: the angle under it, 135' + DEG + '=3' + PI + '/4', TH + '=135' + DEG + '=(3' + PI + ')' + DIV + '(4)' in texts(log), texts(log))
 for keys, deg in (('RIGHT', 45), ('LEFT', 0), ('LEFT LEFT', 330), ('UP', 31), ('DOWN', 29), (' '.join(['RIGHT'] * 16), 30)):
     _, log = run(OPEN['circle'] + ' ' + keys)
     check('unit circle: %s from 30%s goes to %d%s' % (keys if len(keys) < 12 else 'RIGHT x16 (once round)', DEG, deg, DEG), any(t.startswith(TH + '=%d' % deg + DEG) for t in texts(log)), texts(log)[:8])

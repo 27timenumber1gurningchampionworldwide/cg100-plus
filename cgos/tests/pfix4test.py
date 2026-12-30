@@ -17,6 +17,7 @@
    COMPOS): the hits, and EXE opening the form / typing 1/tan(. + off: none of the extras.
 Prints 'passed N of M'."""
 import hashlib, os, re, subprocess, sys
+from said import Said
 import mathsonly                 # (only the maths parts: its searches are about maths)
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,7 +96,7 @@ CAS = [  # (name, command, vanilla, must contain, must not contain)
 ]
 for name, cmd, van, want, bad in CAS:
     out = cas(cmd, van)
-    miss = [w for w in want if w not in out] + ['NOT ' + b for b in bad if b in out]
+    miss = [w for w in want if w not in Said(out)] + ['NOT ' + b for b in bad if b in out]
     check('cas ' + name, not miss, ('missing %r in\n%s' % (miss, out)) if miss else '')
 
 # ---- 2. key scripts from HOME ------------------------------------------------------------------------------------
@@ -184,7 +185,7 @@ for (name, keys, van, ang, app, want, bad), (h, ppm, text) in zip(SCREENS, res):
     shown = re.sub(r'\\x([0-9a-f]{2})', lambda m: chr(int(m.group(1), 16)), shown)
     shown = shown.replace('&gt;', '>').replace('&lt;', '<').replace('&amp;', '&')
     joined, tight = shown.replace('\n', ' '), shown.replace('\n', '')
-    miss = [w for w in want if w not in shown and w not in joined and w not in tight] + ['NOT ' + b for b in bad if b in shown]
+    miss = [w for w in want if w not in Said(shown) and w not in joined and w not in tight] + ['NOT ' + b for b in bad if b in shown]
     check('keys ' + name, not miss, ('%s; drawn: %r' % (miss, shown[:600])) if miss else '')
     got[name] = h
     try:

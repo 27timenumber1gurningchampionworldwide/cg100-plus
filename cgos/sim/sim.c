@@ -161,6 +161,7 @@ int sim_sprintf(char *out, char const *fmt, ...)
 static int textlog;
 static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
+extern bool rt_hush __attribute__((weak));           /* V210WORKING: a Working's line is logged whole (workview.c say_line), not in pieces too */
 extern bool slide_making __attribute__((weak));      /* V210GLIDE: a long row's picture is made: nothing of it is on the screen */
 /* GREATSAGE: a theme's name, a character of ours as SIM_TEXTLOG and the source write it */
 static char const *plain_name(char const *s)
@@ -172,17 +173,18 @@ static char const *plain_name(char const *s)
 }
 void sim_raw_log(int x, int y, int font, char const *str)
 {
+    if(&rt_hush && rt_hush) return;
     if(&slide_making && slide_making) return;
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
     forms_saw(str);
     if(!textlog) return;
-    fprintf(stderr, "TEXT %d %d ", x - OS_X, y - OS_Y);
+    fprintf(stderr, "%s %d %d ", font < 0 && font > -2000 && getenv("SIM_MATHLOG") ? "MATH" : "TEXT", x - OS_X, y - OS_Y);
     for(unsigned char const *p = (unsigned char const *)str; *p; p++)
         fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
     fputc('\n', stderr);
     static int tw = -1;          /* NOV1FIX2: SIM_TEXTW=1: and where it ends, "TEXTW x y right" */
     if(tw < 0) tw = getenv("SIM_TEXTW") != NULL;
-    if(tw) fprintf(stderr, "TEXTW %d %d %d\n", x - OS_X, y - OS_Y, x - OS_X + os_text_raw_width(font, str));
+    if(tw) fprintf(stderr, "TEXTW %d %d %d\n", x - OS_X, y - OS_Y, x - OS_X + (font <= -2000 ? -2000 - font : font < 0 ? -1 - font : os_text_raw_width(font, str)));      /* (font < 0: the width, of maths; -2000 and less: of words with maths) */
 }
 #ifdef SIM_WRAP_TEXT      /* (build.sh; the harnesses that compile sim.c themselves leave it out) */
 int __real_os_text(int x, int y, osfont_t font, uint16_t color, char const *str);
@@ -271,7 +273,7 @@ void __wrap_m2_draw(expr_t const *e, int x, int L, cursor_t const *c)
 {
     static int on = -1;
     if(on < 0) on = getenv("SIM_MATHLOG") != NULL;
-    if(on && e) {
+    if(on && e && !(&rt_hush && rt_hush)) {
         char lin[600];
         m2_to_linear((expr_t *)e, lin, sizeof lin);
         fprintf(stderr, "MATH %d %d ", x - OS_X, L - OS_Y);
@@ -297,7 +299,7 @@ void __wrap_m2_draw_color(expr_t const *e, int x, int L, uint16_t color)
 {
     static int on = -1;
     if(on < 0) on = getenv("SIM_FIELDLOG") != NULL;
-    if(on && e) {
+    if(on && e && !(&rt_hush && rt_hush)) {
         char lin[600];
         m2_to_linear((expr_t *)e, lin, sizeof lin);
         fprintf(stderr, "FIELD %d %d ", x - OS_X, L - OS_Y);

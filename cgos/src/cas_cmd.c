@@ -2634,6 +2634,25 @@ static void put_taught_(cursor_t *c, int i, char const *t)
     }
 }
 
+/* V210WORKING: u, v and their derivatives (a WK_LET row: one a line): a table of two columns, or as text "u=1, v=cos(x), ..." */
+static void put_let(expr_t *row, int i, bool table)
+{
+    char t[100];
+    int n1 = 0, k = 0;
+    for(char const *p = cas_work_txt(i); *p; p++) n1 += *p == '\n';
+    cursor_t c = { row, 0 };
+    if(table) m2_insert_grid(&c, (n1 + 1) / 2, 2);
+    for(char const *p = cas_work_txt(i); *p && (row->n || !table); k++) {
+        char const *const end = strchr(p, '\n');
+        memcpy(t, p, (size_t)(end - p));
+        t[end - p] = 0;
+        if(table) { cursor_t d = { m2_grid_cell(&row->it[0], k), 0 }; put_taught_of(&d, i, t); }
+        else { if(k) m2_insert_string(&c, ", "); put_taught_of(&c, i, t); }
+        p = end + 1;
+    }
+    if(table) row->step = WK_LET;
+}
+
 /* NOV0FIX3: row i's taught line (its label left out) as maths, with the caller's cas_show flags */
 void cas_work_row_expr(int i, struct expr *out)
 {
@@ -2641,7 +2660,8 @@ void cas_work_row_expr(int i, struct expr *out)
     cursor_t c = { out, 0 };
     bool r0 = cas_show_recip;
     cas_show_recip = row_recip(i);      /* V1TRIG */
-    put_taught(&c, i);
+    if(cas_work_kind(i) == WK_LET) put_let(out, i, true);
+    else put_taught(&c, i);
     cas_show_recip = r0;
 }
 
@@ -2655,7 +2675,8 @@ void cas_work_row_text(int i, char *out, int size)
     cas_show_posfirst = cas_work_posfirst || cas_rows_posfirst;
     cas_show_recip = row_recip(i);      /* V1TRIG */
     cursor_t c = { row, 0 };
-    put_taught(&c, i);
+    if(cas_work_kind(i) == WK_LET) put_let(row, i, false);
+    else put_taught(&c, i);
     m2_to_linear(row, out, size);
     m2_free(row);
     cas_show_work = w0;
@@ -2753,20 +2774,7 @@ static void render_work_(void)
         }
         row->rule = (uint8_t)cas_work_rule(i);
         if(cas_work_kind(i) == WK_LET) {            /* V210WORKING: a table of two columns */
-            char t[100];
-            int n1 = 0, k = 0;
-            for(char const *p = cas_work_txt(i); *p; p++) n1 += *p == '\n';
-            cursor_t c = { row, 0 };
-            m2_insert_grid(&c, (n1 + 1) / 2, 2);
-            for(char const *p = cas_work_txt(i); *p && row->n; k++) {
-                char const *const end = strchr(p, '\n');
-                memcpy(t, p, (size_t)(end - p));
-                t[end - p] = 0;
-                cursor_t d = { m2_grid_cell(&row->it[0], k), 0 };
-                put_taught_of(&d, i, t);
-                p = end + 1;
-            }
-            row->step = WK_LET;
+            put_let(row, i, true);
             rows[o++] = row;
             continue;
         }
@@ -3063,14 +3071,26 @@ bool cas_line_run(char const *ascii, expr_t *out, int *code)
 /* V210WORKING: the Working ends with the answer the line shows. Its last row is that answer already (it is marked), or has the same value in another form
    (one more step), or stops before it (the answer as it stands) */
 bool cas_work_answer;
+static bool letter_at(expr_t const *e, int i) { return i < e->n && e->it[i].kind == IT_CHAR && e->it[i].code < 0x80 && isalpha(e->it[i].code); }
 static int flat(expr_t const *e, char *t, int size)
 {
     char a[400];
     int n = 0;
     m2_to_linear(e, a, sizeof a);
-    for(char const *p = a; *p && n < size - 1; p++) if(*p != ' ' && *p != '{' && *p != '}') t[n++] = *p == '\x99' || *p == '\x87' ? '-' : *p == '\x90' ? 'x' : *p;
+    for(char const *p = a; *p && n < size - 1; p++) if(*p != ' ' && *p != '{' && *p != '}') t[n++] = *p == '\x99' || *p == '\x87' ? '-' : *p == '\x90' ? 'x' : cas_work_lower ? tolower((unsigned char)*p) : *p;
     t[n] = 0;
     return n;
+}
+/* r's a, b, c that the lines before it have as A, B, C (constants: y = Ae^x) */
+static void keep_big(expr_t *e, char const *lines)
+{
+    if(!e) return;
+    for(int i = 0; i < e->n; i++) {
+        item_t *t = &e->it[i];
+        bool const side = (i && letter_at(e, i - 1)) || letter_at(e, i + 1);
+        if(t->kind == IT_CHAR && t->code >= 'a' && t->code <= 'c' && !side && strchr(lines, t->code - 32) && !strchr(lines, t->code)) t->code -= 32;
+        keep_big(t->a, lines); keep_big(t->b, lines); keep_big(t->c, lines); keep_big(t->d, lines);
+    }
 }
 /* the roots {a, b} as they are written down: x = a or x = b; more than three: x = a, b, c, d. Any other list: its values, a comma between them */
 static void put_answer(cursor_t *c, expr_t const *out)
@@ -3080,12 +3100,14 @@ static void put_answer(cursor_t *c, expr_t const *out)
     char nm[4] = "";
     int parts = 1, deep = 0, inner = 0;
     bool ways = false;                  /* (x<-7, x>7; {x=3, y=4}, {x=4, y=3}: one or the other) */
+    bool said = false, all = true;      /* each part says so (not "a series, |x|<1") */
     if(!list) { m2_insert_expr(c, out); return; }
     for(int i = 1; i < n - 1; i++) {
         if(out->it[i].kind != IT_CHAR) continue;
         int const k = out->it[i].code;
         deep += (m2_opens(k) || k == '{' || k == '[') - (k == ')' || k == '}' || k == ']');
-        parts += k == ',' && !deep;
+        if(k == ',' && !deep) { parts++; if(!said) all = false; said = false; }
+        said |= k == '<' || k == '>' || k == 0x10 || k == 0x12 || k == '=';
         inner += k == '{' && deep == 1;
         ways |= k == '<' || k == '>' || k == 0x10 || k == 0x12 || (k == '=' && inner);
         if(ways || k == '=') answer_var = -1;       /* (these have their letter) */
@@ -3119,7 +3141,7 @@ static void put_answer(cursor_t *c, expr_t const *out)
         int const t = out->it[i].kind == IT_CHAR ? out->it[i].code : 0;
         if(i < n - 1) deep += (m2_opens(t) || t == '{' || t == '[') - (t == ')' || t == '}' || t == ']');
         if(i < n - 1 && (t != ',' || deep)) continue;
-        if(k) m2_insert_string(c, parts <= 3 && (*nm || ways) ? " or " : ", ");
+        if(k) m2_insert_string(c, parts <= 3 && (*nm || (ways && all && said)) ? " or " : ", ");
         if(*nm && (!k || parts <= 3)) { m2_insert_string(c, nm); m2_insert_string(c, " = "); }
         bool const strip = ways && out->it[a].kind == IT_CHAR && out->it[a].code == '{';
         if(strip) a++;
@@ -3210,6 +3232,11 @@ static void answer_row(expr_t const *out)
         m2_insert_string(&sc, TR("Simplify"));
         s->step = WK_STEP; s->lab = (uint8_t)s->n;
         cas_work_rows[cas_work_nrows++] = s;
+    }
+    if(cas_work_lower && !words) {
+        shown_letters(r);
+        m2_to_linear(last, b, sizeof b);
+        keep_big(r, b);
     }
     if(!words && !rel) { cursor_t h = { r, 0 }; m2_insert_string(&h, "= "); }
     r->step = WK_ANS;

@@ -69,6 +69,7 @@ static bool mark_words(expr_t *e)
         }
         if(n == 2 && i && *t == 'a' && t[1] == 't' && e->it[i - 1].kind == IT_FRAC) { i = k; continue; }       /* ½at² */
         bool word = n > 1 && !(n < 24 && maths_letters(t, n)) && !(n < 4 && at(e, k) == '(' && memcmp(t, "of", 2));
+        if((n == 2 && !memcmp(t, "SD", 2)) || (n == 3 && !memcmp(t, "IQR", 3))) word = true;
         if(n == 2 && t[1] >= 'A' && t[1] <= 'Z' && *t >= 'a') word = false;                                       /* dN, iS */
         if(n == 2 && t[1] == 'e' && *t < 'a' && k < e->n && e->it[k].kind == IT_POW) word = false;              /* Be²ˣ */
         if(word && n == 2 && !lang_cur && t[1] >= 'a') {            /* mu², 2gh, mj: two letters are a product, but for these */
@@ -89,7 +90,7 @@ static bool mark_words(expr_t *e)
     for(int i = 0; i < e->n; i++) {
         int const c = at(e, i);
         if((c == ':' || c == ';' || c == ',' || c == '.' || c == '?') && i && (e->it[i - 1].up || c == ':' || c == ';') && (i + 1 == e->n || at(e, i + 1) == ' ')) e->it[i].up = 1;
-        if(c == '-' && i && i + 1 < e->n && e->it[i + 1].up && letter(at(e, i + 1)) && at(e, i - 1) >= '1' && at(e, i - 1) <= '3' && (i == 1 || at(e, i - 2) == ' ' || at(e, i - 2) == '(')) e->it[i].up = e->it[i - 1].up = 1;       /* 2-tailed */
+        if(c == '-' && i && i + 1 < e->n && e->it[i + 1].up && strchr("tsdV", at(e, i + 1)) && at(e, i - 1) >= '1' && at(e, i - 1) <= '3' && (i == 1 || at(e, i - 2) == ' ' || at(e, i - 2) == '(')) e->it[i].up = e->it[i - 1].up = 1;       /* 2-tailed */
         if(c == '-' && i && i + 1 < e->n && e->it[i + 1].up && at(e, i + 1) >= 'a' && at(e, i + 1) <= 'z' && (letter(at(e, i - 1)) || at(e, i - 1) == 0x90) && (i == 1 || at(e, i - 2) == ' ')) e->it[i].up = 1;      /* y-axis */
         if(c >= '1' && c <= '9' && i + 1 < e->n && e->it[i + 1].up && letter(at(e, i + 1)) && !(i && at(e, i - 1) != ' ')) e->it[i].up = 1;             /* 2nd */
         if(i < 2 && c == '.' && i && at(e, 0) >= '1' && at(e, 0) <= '9' && at(e, 2) == ' ') e->it[0].up = e->it[1].up = e->it[2].up = 1;       /* 1. Number the ... */
@@ -450,14 +451,23 @@ static void word_space(expr_t *e)
 {
     for(int i = 1; i < e->n; i++) {
         int const c = at(e, i), p = at(e, i - 1);
+        /* a sign between a word and maths is drawn with the maths, which has nothing on its other side: "1 - variance", "mean ÷ p" */
+        bool const sign = !e->it[i].up && (c == 0xB9 || c == 0xA9 || c == '+' || c == 0x99 || c == 0x87 || c == '-'), was = !e->it[i - 1].up && (p == 0xB9 || p == 0xA9 || p == '+' || p == 0x99 || p == 0x87 || p == '-');
+        if((sign && !e->it[i - 1].up && p != '(' && p != '=' && p != ' ' && p != ',' && i + 1 < e->n && e->it[i + 1].up && letter(at(e, i + 1))) || (was && i > 2 && at(e, i - 2) == ' ' && e->it[i - 2].up && e->it[i - 3].up && !e->it[i].up && c != ' ')) {
+            cursor_t at_ = { e, i };
+            m2_insert_char(&at_, ' ');
+            e->it[i].up = 1;
+            if(sign) i++;
+            continue;
+        }
         if(e->it[i - 1].up && letter(p) && !e->it[i].up && (e->it[i].kind == IT_SQRT || e->it[i].kind == IT_FRAC || e->it[i].kind == IT_ABS || c == 0x90 || (c == '(' && i > 1 && e->it[i - 2].up) || (letter(c) && c != '\''))) {      /* log of x */
             cursor_t at_ = { e, i };
             m2_insert_char(&at_, ' ');
             e->it[i].up = 1;
             continue;
         }
-        if(!e->it[i - 1].up && e->it[i].up && c < 0x100 && letter(c) && (p == '=' || p == '+' || p == 0xA9)) {}       /* "n = gradient" */
-        else if(e->it[i].up || !e->it[i - 1].up || !letter(p) || !(c == '=' || c == '+' || c == '<' || c == '>' || c == 0x10 || c == 0x12)) continue;
+        if(!e->it[i - 1].up && e->it[i].up && c < 0x100 && letter(c) && (p == '=' || p == '+' || p == 0xA9 || p == 0xB9 || p == 0x99 || p == 0x87 || p == '-')) {}       /* "n = gradient" */
+        else if(e->it[i].up || !e->it[i - 1].up || !letter(p) || !(c == '=' || c == '+' || c == 0xB9 || c == '<' || c == '>' || c == 0x10 || c == 0x12)) continue;
         cursor_t at_ = { e, i };
         m2_insert_char(&at_, ' ');
         e->it[i].up = 1;
@@ -706,10 +716,16 @@ static int good_place(expr_t const *e, int i, int i0, bool text)       /* text: 
 {
     int const c = at(e, i), p = at(e, i - 1);
     if(i <= i0 || c == ' ') return 0;
-    if(p == ',' || (p == ' ' && at(e, i - 2) == ',')) return 3;
-    if(p == '(' || p == '=' || p == '+' || p == 0x99) return 0;
-    if(!e->it[i].up && (m2_sign_kind((uint16_t)c) == 2 || c == '+' || c == 0x99 || c == 0x87 || c == '-')) return i > i0 + 1 ? 2 - text : 0;
-    return p == ' ' ? 1 + text : 0;
+    int in = 0, g = 0, eq = 0;              /* eq: "median = 4, lower quartile = 3": the clause's first = stays with its name. in: brackets that are open here: "(mean of x)²" stays in one piece if anything else will do */
+    for(int k = i0; k < i; k++) { in += at(e, k) == '(' ? 1 : at(e, k) == ')' && in ? -1 : 0; eq = at(e, k) == ',' ? 0 : eq | (at(e, k) == '='); }
+    if(p == ',' || (p == ' ' && at(e, i - 2) == ',')) {
+        g = 3;
+        for(int k = i; text && k < e->n && at(e, k) != ','; k++) if(at(e, k) == '=') g = 4;      /* "..., so p = 1" begins a line */
+    }
+    else if(p == '(' || p == '=' || p == '+' || p == 0x99) return 0;
+    else if(!e->it[i].up && (m2_sign_kind((uint16_t)c) == 2 || c == '+' || c == 0x99 || c == 0x87 || c == '-')) g = i > i0 + 1 ? 2 - (text && !(c == '=' && eq)) : 0;
+    else if(p == ' ') g = 1 + text;
+    return in && g > 1 ? 1 : g;
 }
 
 //--- A row's lines -----------------------------------------------------------------------------------------------------------
@@ -882,8 +898,52 @@ static void say_line(wvline_t const *l, int x, int y)       /* the line whole, a
         if(l->kind != LN_LET) { one.it += l->i0; one.n = one.cap = l->i1 - l->i0; }
         if(!one.n) continue;
         m2_to_linear(&one, t, sizeof t);
-        sim_raw_log(FR_X + x + k * l->num, FR_Y + y, OSF_MENU, t);
+        sim_raw_log(FR_X + x + k * l->num, FR_Y + y, l->kind == LN_NAME || l->kind == LN_TEXT ? -2000 - l->w : l->kind == LN_LET ? -1 - (l->w - k * l->num) : -1 - l->w, t);
     }
+}
+/* ... and once whole as a sentence, however it is laid out: "By parts: u=x, dv/dx=sin(4x)" for a name and its table (x 900: not where it is
+   drawn, as sci.c's): what a Working says is checked there, how it looks in v210workingtest */
+static char said_name[100];
+static void say_out(char const *t)
+{
+    static int at;
+    fprintf(stderr, "TEXT 900 %d ", 1000 + at++);
+    for(unsigned char const *p = (unsigned char const *)t; *p; p++) fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
+    fputc('\n', stderr);
+}
+static void say_row(expr_t *e)
+{
+    if(!sim_raw_log || !getenv("SIM_TEXTLOG")) return;
+    char t[900];
+    int n = 0;
+    if(e->n && e->it[0].kind == IT_GRID && (e->step & 0x3f) == WK_LET) {
+        int const cols = e->it[0].code & 255, all = (e->it[0].code >> 8) * cols;
+        for(int i = 0; i < all; i++) {
+            expr_t const *c = m2_grid_cell(&e->it[0], i);
+            if(!(i % cols)) { n = i ? 0 : snprintf(t, sizeof t, "%s%s", said_name, said_name[0] ? ": " : ""); }
+            else if(c->n) n += snprintf(t + n, 4, ", ");
+            m2_to_linear(c, t + n, 400);
+            n += (int)strlen(t + n);
+            if(i % cols == cols - 1) say_out(t);
+        }
+        said_name[0] = 0;
+        return;
+    }
+    said_name[0] = 0;
+    if((e->step & 0x3f) == WK_STEP && e->lab) {
+        expr_t one = *e;
+        one.n = one.cap = e->lab;
+        m2_to_linear(&one, t, sizeof said_name);
+        if(e->lab >= e->n) snprintf(said_name, sizeof said_name, "%s", t);
+        n = (int)strlen(t);
+        n += snprintf(t + n, 4, e->lab < e->n ? ": " : ":");
+        one.it += e->lab; one.n = one.cap = e->n - e->lab;
+        for(int k = 0; k < one.n; k++) if(one.it[k].up == 2) one.it[k].code += 32;      /* (its capital is the page's) */
+        if(one.n) m2_to_linear(&one, t + n, 700);
+        for(int k = 0; k < one.n; k++) if(one.it[k].up == 2) one.it[k].code -= 32;
+    }
+    else m2_to_linear(e, t, sizeof t);
+    say_out(t);
 }
 #endif
 static int clip_a, clip_b;
@@ -892,6 +952,7 @@ static void draw_line(wvline_t const *l, int x, int y, uint16_t fg)
     int const L = y + l->up;
 #ifdef M2_HOST
     say_line(l, x, L);
+    if(!page_on_ && !l->i0 && (l->kind == LN_LET || l->kind == LN_NAME || l->i1 < l->e->n)) say_row(l->e);       /* (a form's line that isn't the whole row) */
     rt_hush = true;
 #endif
     if(l->kind == LN_LET) {
@@ -966,11 +1027,13 @@ static bool relation(expr_t const *q, args_t p)
     for(int i = p.a; i < p.b; i++) if(at(q, i) == '=' || at(q, i) == '<' || at(q, i) == '>' || at(q, i) == 0x10 || at(q, i) == 0x12) return true;
     return false;
 }
+static bool part_letters, own_letters;      /* a part's letters as they are shown; the question has them so already (its names stay capitals: A, B) */
 static void put_part(cursor_t *c, expr_t const *q, args_t p)
 {
     expr_t *e = m2_copy_range(q, p.a, p.b);
     if(!e) return;
     while(e->n && at(e, 0) == ' ') m2_delete_range(e, 0, 1);
+    if(part_letters) shown_letters(e);
     m2_insert_expr(c, e);
     m2_free(e);
 }
@@ -1014,6 +1077,12 @@ static struct { char const *cmd; char how; char const *verb; } const verbs[] = {
     { "dsolve", 'D', "Solve" }, { "dsolve2", 'n', "Solve" }, { "implicit", 's', "Differentiate implicitly" }, { "limit", 'L', "Limit" },
     { "polydiv", '/', "Divide" }, { "sumseries", 'S', "Sum of the series" }, { "tangent", 'a', "Tangent" }, { "newton", 'N', "Newton-Raphson" },
     { "FMin(", 'm' - 32, "Minimum" }, { "FMax(", 'm' - 32, "Maximum" }, { "inverse", 'f', NULL }, { "gradpt", 'a', NULL }, { "fnrange", 'f', NULL }, { "signchange", 'f', NULL }, { "trap", 'f', NULL }, { "meanval", 'f', NULL }, { "rmsval", 'f', NULL }, { "parea", 'p', NULL }, { "pcart", 'p', NULL }, { "paramdiff", 'p', NULL },
+};
+/* what the numbers in a command's brackets are, one by one; -: no more (the first lines say the rest); |for one|for two or more */
+static struct { char const *cmd, *names; } const given[] = {
+    { "cosrule(", "a= b= C=" }, { "cosrulea(", "a= b= c=" }, { "trisin(", "a= b= C=" }, { "vmag(", "|a=|A= B=" }, { "vratio(", "A= B= m= n=" }, { "vpar(", "u= v=" },
+    { "vpgram(", "A= B= C=" }, { "vtri(", "A= B= C=" }, { "factorthm(", "f(\x90)= -" }, { "transf(", "y= \xe6\x91y=" }, { "quadtp(", "-" }, { "linmodel(", "-" }, { "detank(", "-" },
+    { "binomtest(", "x= n= p= -" },
 };
 /* the question as a person writes it: its verb into *verb (English), the maths returned (the caller's) */
 static expr_t *question(expr_t const *q, char const **verb)
@@ -1182,11 +1251,33 @@ static expr_t *question(expr_t const *q, char const **verb)
         args_t const in = { i, q->n - (at(q, q->n - 1) == ')') };
         if(parts_of(q, i, p, 8) > 0 && (*verb = cat_command_name(name)) && (e = m2_new(NULL, 0, false))) {
             cursor_t c = { e, 0 };
-            put_part(&c, q, in);
+            char const *names = NULL;
+            for(unsigned k = 0; k < sizeof given / sizeof *given; k++) if(!strcmp(given[k].cmd, name)) names = given[k].names;
+            if(!names) { put_part(&c, q, in); return e; }
+            int const np = parts_of(q, i, p, 8);
+            if(*names == '|') names = np == 1 ? names + 1 : strchr(names + 1, '|') + 1;       /* (|one argument|more) */
+            part_letters = m2_lower && os_extras;
+            for(int j = 0; j < np && *names && *names != '-' && *names != '|'; j++) {
+                if(j) m2_insert_string(&c, *names == '\xe6' ? " " : ",  ");      /* (an arrow needs no comma) */
+                char t[12];
+                int k = 0;
+                for(; *names && *names != ' '; names++) {
+                    if(k < 10) t[k++] = *names;
+                    if(k == 2 && t[0] == '\xe6') t[k++] = ' ';
+                }
+                t[k] = 0;
+                if(*names) names++;
+                m2_insert_string(&c, t);
+                put_part(&c, q, p[j]);
+            }
+            part_letters = false;
+            own_letters = true;
             return e;
         }
         *verb = NULL;
     }
+    if(q->n == 1 && q->it[0].kind == IT_INTEG) *verb = "Integrate";      /* Casio's own templates */
+    if(q->n == 1 && q->it[0].kind == IT_DERIV) *verb = "Differentiate";
     return m2_copy(q, NULL, 0);
 }
 
@@ -1210,21 +1301,6 @@ static void as_drawn(expr_t *to, expr_t const *e, bool named)
     }
 }
 #ifdef M2_HOST
-void tmp_calllog(void)
-{
-    char const *fn = getenv("SIM_CALLLOG");
-    if(!fn) return;
-    static char b[20000];
-    int n = 0;
-    FILE *f = fopen("/proc/self/environ", "rb");
-    if(f) { char *e = b + 6000; int m = (int)fread(e, 1, 13000, f); fclose(f); for(int i = 0; i < m; ) { if(!strncmp(e + i, "SIM_", 4) && strncmp(e + i, "SIM_CALLLOG", 11) && n < 4000) n += snprintf(b + n, 400, "%s\x1f", e + i); i += (int)strlen(e + i) + 1; } }
-    n += snprintf(b + n, 4, "\x1e");
-    f = fopen("/proc/self/cmdline", "rb");
-    if(f) { int m = (int)fread(b + n, 1, 13000, f); fclose(f); for(int i = 0; i < m - 1; i++) if(!b[n + i]) b[n + i] = ' '; n += m; }
-    b[n - 1] = '\n';
-    f = fopen(fn, "ab");
-    if(f) { fwrite(b, 1, n, f); fclose(f); }
-}
 static void row_log(expr_t const *e, char const *what)     /* SIM_TEXTLOG: each row whole (tests/worktest.py) */
 {
     if(!getenv("SIM_TEXTLOG")) return;
@@ -1314,7 +1390,8 @@ static int why_next(expr_t *const *work, int nwork, int from, int step)
     return from;
 }
 
-static struct { wvline_t *L; int n, max, top, hx, maxx; read_page_t pg; expr_t const *lit; bool why, notes; } v;
+static struct { wvline_t *L; int n, max, top, hx, maxx; read_page_t pg; expr_t const *lit; bool why, notes; char title[48]; } v;
+#define STEP_PX 36                          /* what UP and DOWN move at least */
 static int high(int i) { return wv_line_h(&v.L[i]); }
 
 /* lines from a on that are maths, one under another: = under =, the whole in the middle */
@@ -1384,39 +1461,67 @@ static void lay_out_(expr_t **row, int nrow, int first)
     v.pg = (read_page_t){ v.n, READ_TOP + 2, FR_H + 3, high, true };
     if(v.top > read_last(&v.pg)) v.top = read_last(&v.pg);
 }
+/* the last line that is there whole, from top y on. Maths is there whole or not at all; words may be cut (*cut: the next line is) */
+static int page_last(int y, bool *cut, bool *more)
+{
+    int i = read_line(&v.pg, v.top);
+    *cut = *more = false;
+    for(; i < v.n; i++) {
+        wvline_t const *l = &v.L[i];
+        int const h = high(i);
+        if(i > v.top) {
+            /* (a small fraction is a dot deeper than it measures; the answer has its shade) */
+            if(y + l->up + l->down + (ts < 0 ? 0 : l->kind == LN_ANS ? 3 : 1) > FR_H) {
+                *more = true;
+                *cut = y < FR_H && (l->kind == LN_NAME || l->kind == LN_TEXT) && l->up + l->down <= rt_high() + 6;
+            }
+            /* a name stands with what it is the name of, a table's first row with its last */
+            if(l->kind == LN_NAME || (l->kind == LN_LET && !l->rule)) {
+                int k = i, room = h;
+                while(k + 1 < v.n && (v.L[k].kind == LN_NAME ? k == i && v.L[k + 1].kind != LN_NAME : v.L[k].kind == LN_LET && !v.L[k].rule)) { k++; room += high(k); }
+                if(k > i && y + room - high(k) + v.L[k].up + v.L[k].down > FR_H) { *more = true; *cut = false; }
+            }
+            if(*more) break;
+        }
+        y += h;
+        if(i + 1 < v.n && y >= FR_H) { *more = true; i++; break; }
+    }
+    return i - 1;
+}
 static void page(void)
 {
     letters_on();
     page_on_ = true;
     os_clear();
-    db_status_more(TR("Working"), NULL);
+    db_status_more(v.title[0] ? TR(v.title) : TR("Working"), NULL);
     if(v.why) os_text(FR_X + at_right(380) - os_text_width(OSF_MENU, WHY_HINT), FR_Y + 3, OSF_MENU, 0xad55, WHY_HINT);
     m2_clip(READ_TOP - 1, FR_H - 1);
     clip_a = READ_TOP - 1; clip_b = FR_H - 1;
     int y = read_y(&v.pg, v.top);
-    bool more = false;
-    for(int i = read_line(&v.pg, v.top); i < v.n; i++) {
+    bool cut, more;
+    int const last = page_last(y, &cut, &more);
+#ifdef M2_HOST
+    /* the rows that aren't there whole: what a Working says doesn't depend on where the page ends */
+    for(int i = 0; i < v.n; i++) if(!v.L[i].i0 && (v.L[i].kind == LN_LET || v.L[i].kind == LN_NAME || v.L[i].i1 < v.L[i].e->n || i < v.top || i > last)) say_row(v.L[i].e);
+#endif
+    for(int i = read_line(&v.pg, v.top); i <= last + cut; i++) {
         wvline_t const *l = &v.L[i];
         int const h = high(i);
-        bool const whole = y + l->up + l->down <= FR_H;
-        if(!whole && i > v.top) { more = true; if((l->kind != LN_NAME && l->kind != LN_TEXT) || l->up + l->down > rt_high() + 6) break; }     /* maths is there whole or not at all; words may be cut */
-        if(l->kind == LN_NAME && i > v.top && i + 1 < v.n && v.L[i + 1].kind != LN_NAME && y + h + v.L[i + 1].up + v.L[i + 1].down > FR_H) { more = true; break; }       /* a name stands with what it is the name of */
         lit_line = v.lit && l->e == v.lit;
         if(lit_line) {
-            drect(FR_X, FR_Y + y - 1, FR_X + WIDTH, FR_Y + (y + h - 2 < FR_H ? y + h - 2 : FR_H - 1), OS_BLACK);
-            theme_sel_rect(FR_X, FR_Y + y - 1, FR_X + WIDTH, FR_Y + (y + h - 2 < FR_H ? y + h - 2 : FR_H - 1));
+            int const b = y + h - 2 < FR_H ? y + h - 2 : FR_H - 1;
+            drect(FR_X, FR_Y + y - 1, FR_X + WIDTH, FR_Y + b, OS_BLACK);
+            theme_sel_rect(FR_X, FR_Y + y - 1, FR_X + WIDTH, FR_Y + b);
         }
         int const over = wv_line_w(l) - WIDTH, hx = over <= 0 ? 0 : v.hx < over ? v.hx : over;
         bool const low = m2_lower;
         m2_lower = false;
-        if(whole || page_row(y, h, READ_TOP, TO_PAGE)) draw_line(l, l->x - hx, y, lit_line ? OS_WHITE : OS_BLACK);
+        if(i <= last || page_row(y, h, READ_TOP, TO_PAGE)) draw_line(l, l->x - hx, y, lit_line ? OS_WHITE : OS_BLACK);
         m2_lower = low;
         page_row_end();
         if(hx > 0) wv_scroll_mark(2, y + l->up, true);
         if(over > hx) wv_scroll_mark(WIDTH - 12, y + l->up, false);
-        if(!whole) break;
         y += h;
-        if(i + 1 < v.n && y >= FR_H) more = true;
     }
     lit_line = false;
     read_bar(&v.pg, v.top);
@@ -1508,14 +1613,15 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     if(!row || !v.L) { free(row); free(v.L); return; }
     char const *verb;
     row_log(q, "WORKQ");
-    { extern void tmp_calllog(void); tmp_calllog(); }
+    own_letters = false;
     row[1] = question(q, &verb);
     if(row[1] && !verb) {
         as_drawn(row[1], q, title[0]);
         for(int i = 0; i < q->n && !verb && !title[0]; i++) if(at(q, i) == '=' || at(q, i) == '<' || at(q, i) == '>' || at(q, i) == 0x10 || at(q, i) == 0x12) verb = "Solve";       /* sin x = 1/2 */
     }
-    else if(row[1] && m2_lower && os_extras) shown_letters(row[1]);
+    else if(row[1] && m2_lower && os_extras && !own_letters) shown_letters(row[1]);
     if(title[0]) verb = title;
+    if(v.notes && title[0]) { memcpy(v.title, title, sizeof v.title); verb = NULL; }      /* a page to read has its name in the bar */
     if(verb || (q->n && !v.notes)) {
         row[0] = m2_new(NULL, 0, false);
         if(row[0]) {
@@ -1565,6 +1671,12 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
             if(k == WK_LINE || (k == WK_STEP && last->lab < last->n)) last->step |= WK_END;
         }
     }
+    /* "Area: integrate" on two lines: "Integrate" */
+    for(int i = 2; i < nrow; i++) if(row[i] && (row[i]->step & 0x3f) == WK_STEP) {
+        int k = row[i]->lab;
+        while(k < row[i]->n && (at(row[i], k) == ':' || at(row[i], k) == ' ')) k++;
+        if(k && k + 1 < row[i]->n && row[i]->it[k].up && row[i]->it[k + 1].up && at(row[i], k) >= 'a' && at(row[i], k) <= 'z' && at(row[i], k + 1) >= 'a' && at(row[i], k + 1) <= 'z') { row[i]->it[k].code -= 32; row[i]->it[k].up = 2; }
+    }
     for(int i = 2; i + 1 < nrow; i++) if(row[i] && row[i + 1]) {
         int const from = said_again(row[i], row[i + 1]);
         if(same_line(row[i], row[i + 1])) { m2_free(row[i]); row[i] = NULL; }
@@ -1602,7 +1714,14 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
             v.lit = lit >= 0 ? row[lit + 2] : NULL;
             if(v.lit) in_sight(v.lit);
         }
-        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) v.top = read_key(&v.pg, k, v.top);
+        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) {
+            int const was = v.top, from = read_line(&v.pg, was), last = read_last(&v.pg);
+            v.top = read_key(&v.pg, k, was);
+            /* a press moves two lines of words or one of maths, not one short line */
+            int moved = 0;
+            if(k == K_DOWN) for(int i = from; i < read_line(&v.pg, v.top) || (moved < STEP_PX && v.top < last); i++) { if(i >= read_line(&v.pg, v.top)) v.top++; moved += high(i); }
+            if(k == K_UP) for(int i = from - 1; i >= read_line(&v.pg, v.top) || (moved < STEP_PX && v.top > 0); i--) { if(i < read_line(&v.pg, v.top)) v.top--; if(i < 0) { v.top = 0; break; } moved += high(i); }
+        }
         else if(k == K_LEFT) { v.hx -= 24; if(v.hx < 0) v.hx = 0; }
         else if(k == K_RIGHT) { v.hx += 24; if(v.hx > v.maxx) v.hx = v.maxx; }
         else if(k == K_PLUS || k == K_MINUS || k == K_TOOLS) {

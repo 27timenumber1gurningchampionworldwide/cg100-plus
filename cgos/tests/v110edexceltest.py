@@ -13,6 +13,7 @@
 8. frames     the new screens, pixel for pixel
 Prints 'passed N of M'."""
 import os, re, struct, subprocess, sys, tempfile
+from said import Said
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -279,7 +280,7 @@ Qs = [  # (paper and question, keys, the answers the scheme wants, its method in
 res = par(lambda q: every(q[1], 1), Qs)
 for (n, k, ans, wk), (a, w) in zip(Qs, res):
     check(n + ': the answers', all(s in a for s in ans), ([s for s in ans if s not in a], a[:300]))
-    if wk: check(n + ': the method', all(s in w for s in wk), ([s for s in wk if s not in w], w[:300]))
+    if wk: check(n + ': the method', all(s in Said(w) for s in wk), ([s for s in wk if s not in Said(w)], w[:300]))
 # (a ladder's numbers: the weight and load in newtons, an angle in degrees; what cannot be)
 a, w = every(form('ladder', 0, 0, '60', '6', None, '200', None, '700', '4', None, 0), 1)
 check('ladder in newtons, by hand: S=(200×3+700×4)cos60°/(6sin60°)=327', 'S=327 N' in a and 'R=900 N' in a and '(17√(3))÷(81)' in a, a[:200])
