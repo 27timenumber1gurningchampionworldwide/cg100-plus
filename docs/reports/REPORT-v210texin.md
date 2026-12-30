@@ -30,14 +30,14 @@ The drawer got what only a typed line has: empty boxes, brackets still open, the
 
 | wanted | what it does now | how it was checked |
 |---|---|---|
-| 1 a switch | off by default, under CAS (Experimental). Turning it on says "Typed maths looks like print. × is shown as a dot." Six languages. The search has it first for "latex" and "tex typing", third for "tex", fifth for "dot" | v210texintest; the translations are mine and no native speaker has read them |
+| 1 a switch | off by default, under CAS (Experimental). Turning it on says "Typed maths looks like print. × is shown as a dot." Six languages. The search has it, as "TeX Typing", first for "latex" and "tex typing", third for "tex", fifth for "dot" | v210texintest; the translations are mine and no native speaker has read them |
 | 2 all alike | Calculate's typed line, history and answers; Graph&Table's functions with their y₁=; Recursion's relations with their uₙ₊₁= | pictures 1 and 5 |
 | 3 the dot | in those lines, in ×10ⁿ, and in Show Working while the switch is on. Half way up with room on both sides, also in a power, so 2·5 isn't 2.5. The line itself still has × | 117 lines typed with the switch off and on: the same linear text and the same answers |
 | 4 the cursor | right place and height in every template, empty boxes, selection, insert, all five shapes, glide and fade. The first figure in Graph&Table and Recursion doesn't move the rows below | the cursor walked through all 117 lines both ways: always inside its line, never two places in one; DEL gives the empty line back |
 | 5 long lines, powers | they scroll as before. Figures are 18 px as Casio's, powers 12 (Casio's 11), powers in powers 11 | picture 4 |
 | 6 without the letters | Casio's letters and not a word while typing; the switch says "Can't open Smooth Text. It isn't installed" | v210texintest |
 
-What was wrong on the way and is mended: a selection inside a fraction left a black patch, answers had Casio's small ×10, and Bold Maths came before this row in the search for "latex" (its words "tex" and "latex" are gone).
+What was wrong on the way and is mended: a selection inside a fraction left a black patch, answers had Casio's small ×10, Bold Maths came before this row in the search for "latex" (its words "tex" and "latex" are gone), and this row stood in the way of maths: "multiple of" and "EXP" listed it where a question had been. It has only its own words now, and a check for that.
 
 ![The templates](../shots/v210texin/2-templates.png)
 
@@ -73,4 +73,4 @@ The limit was 50. costtest: 598 of 598. No request for memory failed with every 
 
 ## Tests
 
-New: `v210texintest` (649 checks, simulator) and `v210texinemutest` (21, the calculator build in the emulator: time, the same picture, memory). Changed on purpose: `v200carettest` (above), `crithomefixtest` (types "tex typing", the name without its bracket), `v200onbtest` (says why the welcome tour doesn't ask), `partstest` (two of its jobs wrote their pictures to the same files at the same time, so one could be compared with the other's; each has its own now), `onbtest` (Welcome Tour is one row further), `latetest` (four typed lines, so that the new part is used). Nothing was run on a real calculator.
+New: `v210texintest` (654 checks, simulator) and `v210texinemutest` (21, the calculator build in the emulator: time, the same picture, memory). Changed on purpose: `v200carettest` (above), `crithomefixtest` (types "tex typing", the name without its bracket), `v200onbtest` (says why the welcome tour doesn't ask), `partstest` (two of its jobs wrote their pictures to the same files at the same time, so one could be compared with the other's; each has its own now), `onbtest` (Welcome Tour is one row further), `latetest` (four typed lines, so that the new part is used), `opt1test` (ten recorded screens of the search for "EX": one more match, so the scroll bar is a few pixels shorter; the rows are the same). Nothing was run on a real calculator.

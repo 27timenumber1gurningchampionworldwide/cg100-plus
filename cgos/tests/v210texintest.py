@@ -245,9 +245,11 @@ if 'signs' in PARTS:
 SW = Q('LATEX') + ' EXE'
 if 'switch' in PARTS:
     pic, log = sim(Q('LATEX'), None)
-    check('switch: HOME\'s search for latex has it first', [t for t in texts(keys_of(log)[-1]) if 'Search' not in t][-1].startswith('TeX Typing (Experimental)'), texts(keys_of(log)[-1]))
+    check('switch: HOME\'s search for latex has it first', [t for t in texts(keys_of(log)[-1]) if 'Search' not in t][-1].startswith('TeX Typing'), texts(keys_of(log)[-1]))
     for w in ('TEX', 'DOT', 'TYPING', 'TYPESET', 'TEX TYPING'):
-        check('switch: ... and ' + w, any(t.startswith('TeX Typing (Experimental)') for t in texts(keys_of(sim(Q(w), None)[1])[-1])))
+        check('switch: ... and ' + w, any(t.startswith('TeX Typing  ') for t in texts(keys_of(sim(Q(w), None)[1])[-1])))
+    for w in ('MULTIPLE OF', 'EXP', 'TIMES', 'MULTIPLY', 'PRINT'):            # (its row stood where a maths question was)
+        check('switch: not in the way of ' + w, not any('TeX Typing' in t for t in texts(keys_of(sim(Q(w), None)[1])[-1])))
     t = texts(keys_of(sim(SW, None)[1])[-1])
     check('switch: its row is on System > CG100+, after CAS (Experimental)', 'CAS (Experimental)' in t and t.index('TeX Typing (Experimental)') == t.index('CAS (Experimental)') + 1, t)
     t = texts(keys_of(sim(SW + ' EXE', None)[1])[-1])

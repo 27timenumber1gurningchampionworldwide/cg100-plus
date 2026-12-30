@@ -997,7 +997,7 @@ static srow_t const sys_rows[] = {
     { "TOOLS Hints", "System > CG100+", "working hint hints tag label grey gray text under answer show working", W_CG, SP_CG, SI_TOOLHINT },   /* V210HINT */
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
     { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
-    { "TeX Typing (Experimental)", "System > CG100+", "latex tex dot dots times multiply sign typeset typing input line pretty print printed maths letters experimental", W_CG, SP_CG, SI_TEXTYPE },   /* V210TEXIN */
+    { "TeX Typing", "System > CG100+", "latex tex dot typeset typing", W_CG, SP_CG, SI_TEXTYPE },   /* V210TEXIN */
     { "Notes on HOME", "System > CG100+", "home icon cell", W_CG, SP_CG, SI_NOTESHOME },   /* V210NOTES (without notes: none) */
     { "Shortcut Keys", "System > CG100+", "key keybind keybinds keybinding shortcut hotkey tools exit add-in addin menu casio home catalog", W_CG, SP_CG, SI_TOOLSOPEN },   /* V210KEYS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
