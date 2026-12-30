@@ -419,3 +419,9 @@ when, and makes the picture. `cgos/src/usblink.c` has the box and Link.
 | a student with a cable | the calculator charges quietly | a device their computer has no driver for | the same |
 
 The link is a developer's tool: the installer sends nothing over it. So it is what has to be asked for, not USB Flash.
+
+## The files on the calculator
+
+`CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
+
+`CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
