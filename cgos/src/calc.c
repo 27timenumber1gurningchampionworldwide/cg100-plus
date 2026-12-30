@@ -1573,7 +1573,7 @@ static void offer_rows_copy(void)
         size_t bytes = (size_t)DWIDTH * DHEIGHT * sizeof *clip_shot;
         clip_shot = malloc(bytes);
         if(clip_shot) { memcpy(clip_shot, gint_vram, bytes); os_mod_unpatch(clip_shot); }
-        int p = popup_list("Clipboard", it, m, first, clip_shot_behind);
+        int p = popup_list_own("Clipboard", it, m, first, clip_shot_behind);
         if(p >= 0) {
             expr_t *e = m2_new(NULL, 0, false);
             if(e) {

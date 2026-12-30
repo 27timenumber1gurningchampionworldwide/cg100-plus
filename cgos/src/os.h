@@ -83,11 +83,10 @@ void read_title(int y, char const *s);                  /* ... the title there, 
 static inline int list_end(bool sb) { return sb ? FR_W - 5 : FR_W - 1; }
 #define LIST_SB_X (FR_W - 2)
 /* ... and a popup's list (popup coordinates, inside its panel: x 31 to 351, the 2 px
-   margin of its left side kept on the right): the bar to 351, or to 347 when the list
+   margin of its left side kept on the right; popup_panel.h has them all, POP_BAR_END: the large panel's are others): the bar to 351, or to 347 when the list
    scrolls and its thumb is at 349-351. A popup that scrolls sets popup_scrolls while
    its rows are drawn (popup_row reads it) and clears it after. */
 extern bool popup_scrolls;
-#define POP_BAR_END (popup_bar_end ? popup_bar_end : popup_scrolls ? 347 : 351)
 extern int popup_bar_end;           /* V101GEOM3: 346: Geometry's lists that scroll and its OK / Cancel; Financial's Date behind its entry (cgemu) */
 
 /* Keys on the calculator: key_wait_release() does not wait (keywait.c).
@@ -395,6 +394,9 @@ typedef struct { char const *label; char const *value; uint8_t flags; } popitem_
 /* V110DAILY: a screen of values offered to SHIFT 0's Clipboard (calc.c) */
 void clip_offer_rows(int n, int sel, bool (*row)(int i, popitem_t *it, struct expr *out));
 int popup_list(char const *title, popitem_t const *items, int n, int sel, void (*behind)(void));
+/* V210BIGSEARCH: the same for a list of CG100+'s own (nothing CASIO has): with the + on, in the large panel when it has more rows than Casio's
+   holds. A menu CASIO has stays popup_list, whatever CG100+ added to it. A popup_art or popup_key of a list's own is not for this one */
+int popup_list_own(char const *title, popitem_t const *items, int n, int sel, void (*behind)(void));
 /* V110AUDITUI: PGUP / PGDOWN in a list, as every list of the OS has them (measured in System, Memory and
    Database): the first / last row on show, then a page at a time. top: the first row on show, vis: how many
    fit, n: all of them. Any other key: sel as it was */
@@ -426,6 +428,8 @@ int popup_list_top(char const *title, popitem_t const *items, int n, int sel, in
 int popup_choose(char const *title, char const *const *items, int n, int checked, void (*behind)(void));
 /* V200BOOT: a long one opened on the choice in use */
 int popup_choose_at(char const *title, char const *const *items, int n, int checked, void (*behind)(void));
+/* (V210BIGSEARCH: a choice CASIO doesn't have, as popup_list_own; the bar starts on row at) */
+int popup_choose_own(char const *title, char const *const *items, int n, int checked, int at, void (*behind)(void));
 /* KEYS1: the same, title centred, no check column (SHIFT 0's Clipboard popup) */
 int popup_plain(char const *title, char const *const *items, int n, void (*behind)(void));
 void popup_dim(void);

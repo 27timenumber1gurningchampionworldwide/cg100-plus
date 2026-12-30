@@ -733,7 +733,7 @@ static int home_pick(void)
             popitem_t shown[5];
             int n = 0;
             for(int i = 0; i < 5; i++) if(i == 3 ? set_v[SI_HELP] : i != 4 || recent[0] >= 0) shown[n++] = items[i];
-            int t = popup_list("Tools", shown, n, 0, draw_screen);
+            int t = popup_list_own("Tools", shown, n, 0, draw_screen);
             int const it = cell_item(sel);
             if(t == 3 && !set_v[SI_HELP]) t = 4;
             was = -1;
