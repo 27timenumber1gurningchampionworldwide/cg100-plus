@@ -85,8 +85,14 @@ A copy of this branch with the large panel given the small one's size passed pfi
 - Six rows instead of five, names in full: searchtest, edxsearchtest (its AQA lists: the same rows in the same order, a sixth added), v1solvetest, v1solve2test, v101indextest, v110learntest, v110searchtest, v110filestest, critdatafixtest, crithomefixtest, v200qpicstest, v200pridetest, v200subjtest.
 - v200holdtest: a page of the large panel may cost a quarter more (six rows, each an eighth wider). The limit for a single arrow is the old one.
 - v200dimtest knows both boxes. v210glidetest makes its own name that is three pixels too long: none of ours is any more. nov0fix2test types a longer question, because the old one fits now. v200animtest's list of Power-off styles shows its sixth row; packstest compares the large panel's inside; onbtest's picture of the search is recorded again.
+- v210perftest, a page of notes opened from the search in Dark and OLED: the first change on the screen is now the page itself. It was the lit line sliding back to its start, at 0.1 ms; that line fits now. The page is there as soon as before (235 ms).
 
 New: `v210bigsearchtest.py` (100 checks). The last step is `run.sh --touched` on the final commit; its result is in the job's closing message, as nothing is committed after it.
+
+## Not from this job
+
+`main` with v210findit merged in, without this branch, gives in v210perftest the same as with it on the Slope Field page: 764 KB of memory left (the file has 822; OLED 426, 485), and 220 ms for its picture in Dark (174; OLED 216, 170).
+Those four checks fail there and here (143 of 147). Their numbers were not changed, so whoever lands v210findit sees them.
 
 ## For Criftal
 
