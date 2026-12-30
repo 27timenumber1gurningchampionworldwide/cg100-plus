@@ -8,6 +8,8 @@ its two tabs changed places; an accent on a capital ("\u00c9q:") cut a lit row i
    in a theme too. Screens: the ones named here and crashhunt's routes;
 2. lit rows: a black line of 60 columns or more in Light is one colour in the theme, from end to end;
 3. the two screens it was seen on: the active tab is the selection's colour, the whole of the lit row the selection's.
+4. V210PYTABS: Full Screen, where a bar is wider and so less black: both corners of a tab bar that are black in Light are the bar's
+   colour in a theme (Python's Shell: white corners, and the Editor's tab lit). The same screens, and Python's and Conic's two tabs.
 Prints 'passed N of M'."""
 import io, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -39,7 +41,7 @@ def run(j):
     p = subprocess.run([SIM] + keys.split(), capture_output=True, timeout=600, env=e, cwd='../sim')
     try: a = np.asarray(Image.open(io.BytesIO(p.stdout)).convert('RGB'), dtype=np.int32)
     except Exception: return None
-    if a.shape[:2] != (216, 384): return None           # (Full Screen)
+    if a.shape[:2] != ((224, 396) if env.get('SIM_FULL') else (216, 384)): return None           # (Full Screen)
     return a[..., 0] << 16 | a[..., 1] << 8 | a[..., 2]
 
 W = lambda s: 'CATALOG ' + ' '.join('DOT' if c == ' ' else LET[c] for c in s)
@@ -118,5 +120,21 @@ check('en: the lit tab is the selection colour, the other one is not: %d screens
 d, a = dark[1, 'fr', 'Dark'], light[1, 'fr']
 rows = [(y, r) for y in range(FY + 23, FY + 80) for r in runs(a[y, FX:FX + FW], 200)]
 check('fr: Trig Equation: the whole lit row is the selection colour', not rows or [(y, r) for y, r in rows if not near(d[y, FX + r[0] + 6], p['sel']) or not near(d[y, FX + r[1] - 6], p['sel'])], len(rows))
+F = [({**e, 'SIM_FULL': '1'}, k) for e, k in S + [({'SIM_APP': 'os'}, x) for x in ('POW', 'POW NEXTTAB', 'POW NEXTTAB 1 PLUS 1 EXE')]
+     + [({'SIM_APP': 'conic'}, x) for x in ('', 'OK', 'OK NEXTTAB')]]
+with ThreadPoolExecutor(os.cpu_count()) as ex:
+    fl = list(ex.map(run, [(*x, 'en', None) for x in F]))
+    fd = list(ex.map(run, [(*x, 'en', THEMES['Dark']) for x in F]))
+bad, n = [], 0
+for x, a, d in zip(F, fl, fd):
+    if a is None or d is None: continue
+    e = a[[-22, -21, -3, -2]]
+    # (a tab bar: black in all its corners in Light, white somewhere for 120 to 260 columns, black elsewhere)
+    if (e[:, [0, 1, 2, -3, -2, -1]] != 0).any(): continue
+    w = max(runs((e[1] != 0xf8fcf8).astype(int), 1), key=lambda r: r[1] - r[0], default=(0, 0))
+    if not 120 < w[1] - w[0] < 260: continue
+    n += 1
+    if not all(near(d[y, c], p['bar']) for y in (-22, -3) for c in (1, -2)) or not near(d[-22, (w[0] + w[1]) // 2], p['sel']): bad.append((x[0]['SIM_APP'] if 'SIM_APP' in x[0] else 'os', x[1][-60:]))
+check('Full Screen: %d tab bars: corners the bar, the lit tab the selection' % n, bad or (n < 40 and n), n)
 print('passed %d of %d' % (passed, total))
 sys.exit(passed != total)

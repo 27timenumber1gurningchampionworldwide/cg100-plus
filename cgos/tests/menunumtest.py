@@ -9,6 +9,8 @@
 4. apart    Show Option Numbers is the pop-ups' alone, Menu Numbers the menus'; Geometry's tools and Financial's cards have theirs either way
 5. setting  its row, its words in HOME's search, kept in the file, an older file has it off
 6. popups   Casio's lists past the 15th row: the letters F on, their keys, as measured on OS 02.20, the + off too
+7. past Z  V210KEYS39: a list longer than 36 rows (Catalog > Algebra): the keys with a space, " and Ans in red are rows 37 to 39, with ALPHA or
+            without; their badges are there; the + off: no badge, the keys pick nothing
 Prints 'passed N of M'."""
 import onbcfg
 import scratch
@@ -17,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SIM, VERB = os.path.abspath('../sim/build/sim'), '-v' in sys.argv
-PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['off', 'look', 'keys', 'apart', 'setting', 'popups']
+PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['off', 'look', 'keys', 'apart', 'setting', 'popups', 'pastz']
 pool = ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '8')))
 passed = total = 0
 def check(name, ok, info=''):
@@ -222,5 +224,18 @@ if 'popups' in PARTS:
                 pic('os', KIND + ' ' + key(i, False), **v), pic('os', KIND + ' DOWN' * i + ' EXE', **v), pic('os', KIND, **v))))
         J.append(('popups: %s: Alpha: ALPHA and × is S, Ans' % w, lambda v=v: same(pic('os', ALPHA + ' ALPHA MUL', **v), pic('os', ALPHA + ' UP EXE', **v))))
         J.append(('popups: %s: Alpha: × alone picks nothing' % w, lambda v=v: same(pic('os', ALPHA + ' MUL', **v), pic('os', ALPHA, **v))))
+    par(J)
+if 'pastz' in PARTS:
+    ALG = 'HOME 1 CATALOG' + ' DOWN' * 14 + ' EXE'
+    J = []
+    for i, k in ((36, 'DOT'), (37, 'EXP10'), (38, 'FORMAT')):
+        for a in ('', 'ALPHA '):
+            J.append(('past Z: %s%s opens row %d' % (a, k, i + 1), lambda i=i, k=k, a=a: (lambda x, y, z: same(x, y) and not same(x, z))(
+                pic('os', ALG + ' ' + a + k), pic('os', ALG + ' DOWN' * i + ' EXE'), pic('os', ALG))))
+        J.append(('past Z: row %d has its badge' % (i + 1), lambda i=i: (lambda im: 60 < sum(im.getpixel((x, y))[0] < 128 for x in range(40, 64) for y in range(im.height - 216 + 72, im.height - 216 + 94)) < 420)(
+            pic('os', ALG + ' DOWN' * (i + 2) + ' UP UP UP UP'))))
+    LONG = 'HOME SQRT OK TOOLS 5 2'
+    for k in ('DOT', 'EXP10', 'FORMAT'):
+        J.append(('past Z: + off: %s picks nothing' % k, lambda k=k: same(pic('os', LONG + ' ' + k, SIM_VANILLA=1), pic('os', LONG, SIM_VANILLA=1))))
     par(J)
 print('passed %d of %d' % (passed, total))

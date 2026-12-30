@@ -8,7 +8,18 @@ Casio's OS for the fx-CG100, drawn again as an add-in, with exact answers, writt
 
 For the Casio fx-CG100, also sold as Graph Math+, model 876. It runs on OS 02.20, which the installer writes for you.
 
-The apps, menus and keys are the ones you know, with more inside them. Casio's own OS stays on the calculator beside it.
+## Install
+
+You need the calculator, its USB cable, fresh batteries and a Windows or Linux computer.
+
+1. Get [Casio Unlocked](https://casio.sayer.dev), open it, plug the calculator in and follow it. The first time takes about 20 minutes, most of it waiting.
+2. On the calculator press HOME, then TOOLS, and open CG100+.
+
+To update, or to change your subjects, plug the calculator in and open the same app. Your files are copied to the computer first and put back afterwards. Coming from 1.0? [What the update does](docs/release-2.0.0/notes.md).
+
+To leave CG100+ for Casio's own screens: HOME, TOOLS, OK, then HOME. To come back: TOOLS on Casio's HOME, then EXE on CG100+.
+
+**Not for exams.** Before one, put Casio's own OS back: in Casio Unlocked open Games and more, then Restore stock OS.
 
 ## What you get
 
@@ -20,9 +31,7 @@ Integrals, derivatives, equations and series give exact answers. Press TOOLS and
 
 ### Type the words in the question
 
-On HOME, press CATALOG and type what the question asks for, like stationary points. Fill in what you are given. The answer comes with its method.
-
-The letters printed on the keys type straight away. If you would rather have them in QWERTY order, press **TOOLS** in Search: the arrows and **OK** type on the screen, **EXE** goes to the list, and **TOOLS** again puts the keyboard away.
+On HOME, press CATALOG, type what the question asks for, like stationary points, and fill in what you are given.
 
 <p><img src="docs/img/solve.gif" width="792" alt="Typing stationary points on HOME, filling in a cubic, and reading its turning points and the method"></p>
 
@@ -91,7 +100,7 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 
 ### Every day
 
-- Search on HOME finds every app, tool, formula and setting by name.
+- Search on HOME finds every app, tool, formula and setting by name. TOOLS there gives a QWERTY keyboard.
 - SHIFT BACK undoes and SHIFT OK redoes, in any editor.
 - SHIFT 0 copies an answer and SHIFT . pastes it in another app.
 - CG100+ is in English, French, Spanish, Portuguese, Italian and Dutch, menus and its own pages. CAS and some of the exam content stay in English.
@@ -99,55 +108,17 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 - [Animations](docs/ANIMATIONS.md) for menus, power-off and start-up, in several styles. They can be turned off.
 - ON can open CG100+ straight away: System, Power Properties, Start in CG100+.
 
-## Install and update
-
-You need the calculator, its USB cable and a Windows or Linux computer.
-
-1. Get [Casio Unlocked](https://casio.sayer.dev), open it and plug the calculator in. The app says what to press at every step. The first time takes about 20 minutes, most of it waiting.
-2. On the calculator press HOME, then TOOLS, and open CG100+.
-3. To update, or to change your subjects, plug the calculator in and open the same app.
-
-At the first install your files are copied to the computer and put back afterwards. The same app can put Casio's own OS back at any time.
-
-Coming from CG100+ 1.0? [What is new, and what the update does](docs/release-2.0.0/notes.md).
-
-## Going back to Casio's own screens
-
-CG100+ has no switch that turns its additions off. Leave it instead, and you are in Casio's OS, unchanged:
-
-- To leave: HOME, TOOLS, OK, then HOME.
-- To come back: TOOLS on Casio's HOME, then EXE on CG100+.
-
-## Exams
-
-CG100+ is not for exams. Before one, put Casio's own OS back: open Casio Unlocked, then Games and more, then Restore stock OS.
-
-## The files on the calculator
-
-`CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
-
-`CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
-
-[How it is put together](docs/ARCHITECTURE.md).
-
 ## Known limits
 
 - Model 875, the older screen: CG100+ is experimental on it. It runs (its self-test passed on a real one), but expect bugs, and the storage stays 4.7 MB.
 - Much of 2.0.0 was tested in a simulator and in an emulator running Casio's OS, and less on a real calculator. If something is wrong, [open an issue](https://github.com/PointOfPressure/cg100-plus/issues) or say so on [Discord](https://discord.gg/RHapgDBtj7).
 - Not every answer is exact, and not every answer has its working. Where CG100+ finds no exact form you get a decimal, or it says that it can't do it.
 - Most of Casio's screens match the real OS pixel for pixel. Some still differ in small ways.
-- What CG100+ adds to Casio's apps is in English only.
 - PDFs have to be added with Casio Unlocked, which converts them. They are found by title, not by the words in them.
 
 ## Build
 
-**Without installing anything:** [open it in GitHub Codespaces](https://codespaces.new/PointOfPressure/cg100-plus), a Linux machine in your browser. The free hours are those of your own GitHub account. When it is ready, type in its terminal:
-
-    cgos/sim/page.py                    # try it: the simulator's screen and keys, on a page
-    ./build.sh cgos                     # build the files for the calculator
-    cgos/tests/run.sh --public cqtest   # run a test suite
-
-[More on that](docs/DEVELOPING.md#in-the-browser-github-codespaces), with how to get the files onto your calculator.
+**In your browser:** [open it in GitHub Codespaces](https://codespaces.new/PointOfPressure/cg100-plus); [what to type there](docs/DEVELOPING.md#in-the-browser-github-codespaces).
 
 **On your own PC:** Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
 
@@ -157,7 +128,7 @@ CG100+ is not for exams. Before one, put Casio's own OS back: open Casio Unlocke
 
 Copy those files to the top folder of the calculator in USB Flash mode. Add-ins only open on a calculator that has Casio Unlocked's add-in menu.
 
-[docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator, the tests, giac's part and the add-in base.
+[docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator, the tests, giac's part and the add-in base. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) says how it is split into files and what each one is for.
 
 | Repository | What it is |
 |---|---|
@@ -177,7 +148,7 @@ Copy those files to the top folder of the calculator in USB Flash mode. Add-ins 
 
 - [PointOfPressure](https://github.com/PointOfPressure) makes and maintains it.
 - [Criftal](https://github.com/Criftal): Edexcel, GCSE Maths, Biology, Chemistry, Physics, and statistics checked against real papers.
-- [Kin1009](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes.
+- [Kin1009](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, work on Geometry and Financial, pictures in the question list, long whole numbers, and themes.
 - [bash-zip](https://github.com/bash-zip): a fix to the simulator.
 - Thanks to OverheatedSyrup for support and early testing, and to hexfalk for support.
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.

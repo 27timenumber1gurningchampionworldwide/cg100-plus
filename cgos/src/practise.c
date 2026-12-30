@@ -768,7 +768,7 @@ static int type_answer(void)
         if(k == K_AC) { m2_clear(te); tc = (cursor_t){ te, 0 }; continue; }
         if(k == K_TOOLS) {
             static popitem_t const it[2] = { { "Working", NULL, 0 }, { "Next Question", NULL, 0 } };
-            int const r = popup_list("Tools", it, 2, 0, draw_ask);
+            int const r = popup_list_own("Tools", it, 2, 0, draw_ask);
             if(r < 0) continue;
             rc = r ? P_NEXT : P_WORKING;
             break;
@@ -851,6 +851,7 @@ static void draw_working(void)
     if(wtop) read_title(title, "Working");
     for(int i = first; i < nwr && (i < end || page_row(y, wr[i].h, y0, TO_PAGE)); page_row_end(), y += wr[i++].h) {
         if(wr[i].what == 2) draw_answer(4, y + 2);
+        else if(i >= end && !wv_words(&wr[i].w)) break;       /* (maths is there whole or not at all) */
         else wv_draw_at(&wr[i].w, 4, y, OS_BLACK, y0, FR_H - 1);
     }
     read_bar(&pg, wtop);

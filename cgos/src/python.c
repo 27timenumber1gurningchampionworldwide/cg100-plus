@@ -145,6 +145,7 @@ static void tabs(void)
     int y0 = FR_Y + at_bottom(193), x0 = FR_X, x1 = FR_X + FR_W - 1;
     bool e = tab == T_EDIT;
     drect(x0, y0, x1, y0 + 22, OS_WHITE);
+    if(!strip) theme_tabbar();          /* V210PYTABS: with Full Screen on, the Shell's bar is less than half black: it was coloured as the page */
     for(int r = 0; r < 23; r++) {
         int k = round[r], y = y0 + r, l = x0 + 25 + k, z = x1 - 25 - k;
         drect(x0, y, l, y, OS_BLACK);
@@ -910,6 +911,7 @@ static int number_key(int k)
 {
     char const *s = typed(k, false);
     int i = s && !s[1] && *s >= '0' && *s <= '9' ? (*s + 9 - '0') % 10 : letter(k) >= 'a' && letter(k) <= 'z' ? letter(k) - 'a' + 10 : -1;
+    if(os_extras && (k == K_DOT || k == K_EXP10 || k == K_FORMAT)) i = k == K_DOT ? 36 : k == K_EXP10 ? 37 : 38;      /* V210KEYS39 */
     return i >= 0 && i < n_found ? i | POP_PICK : -1;
 }
 static char *long_name(char const *s)

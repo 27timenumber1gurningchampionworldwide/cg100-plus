@@ -2759,7 +2759,7 @@ static void pick_vector(void)
         slot[n++] = i;
     }
     if(!n) { eq_error("No Vector Stored", "Store one in the Vector tab", draw_setup); return; }
-    int r = popup_list("Vector", it, n, 0, draw_setup);
+    int r = popup_list_own("Vector", it, n, 0, draw_setup);
     if(r < 0) return;
     int rw, cl;
     mat_var_dim(MAT_SLOT(true, slot[r]), &rw, &cl);
@@ -3881,21 +3881,24 @@ static bool solve_execute(void)
     res_first = 0;
     m2_free(work_q);
     work_q = m2_new(NULL, 0, false);
-    if(work_q) {                            /* the Working's first row: the question's first given ("Curve y=x³-3x²...") */
+    if(work_q) {                            /* the Working's first row: what was given ("Curve y=x³-3x²..., x=2") */
         cursor_t c = { work_q, 0 };
         int k = 0;                          /* (the first given that is filled in) */
         while(k < form->nf && !fv[k]) k++;
-        if(solve_t == XS_SUVAT || solve_t == XS_TRIANGLE)       /* V210FIND: these name every value given, as the Formula Solver's did */
+        if(k < form->nf)                    /* (V210WORKING: every type names its values, as long as they are two lines or so) */
             for(bool first = true; k < form->nf; k++) {
                 if(!fv[k]) continue;
+                if(!first && work_q->n + (int)strlen(form->f[k].name) + fv[k]->n > 75) { m2_insert_string(&c, ", ..."); break; }
                 if(!first) m2_insert_string(&c, ", ");
                 first = false;
-                m2_insert_string(&c, form->f[k].name);
-                m2_insert_expr(&c, fv[k]);
+                m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name);
+                expr_t *val = m2_copy(fv[k], NULL, 0);
+                if(val && os_extras && m2_lower) shown_letters(val);       /* (k typed as K is k, as the lines have it) */
+                m2_insert_expr(&c, val ? val : fv[k]);
+                m2_free(val);
                 char const *u = unit_of(&form->f[k]);
                 if(u && !strcmp(u, DEG)) m2_insert_string(&c, DEG);
             }
-        else if(k < form->nf) { m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name); m2_insert_expr(&c, fv[k]); }
         else m2_insert_string(&c, form->title);
     }
     return true;
@@ -4378,7 +4381,7 @@ static bool run_cmd(char const *cmd)
     cas_keep_ans = true;
     cas_show_paren = which >= X_VANGLE;     /* HOMES2: (1, 2, 3), not braces, in the Working */
     cas_show_lower = which >= X_DIVA && !caps() && which != X_IFORM;    /* ... and its letters as on the Result (w, k; the lines' L, M stay) */
-    cas_work_lower = os_extras && m2_lower && (which == X_SIMULT || de_small());      /* CRITCALCFIX: ... and y small, as it was typed (the others' letters are their own: L, M, dN/dT) */
+    cas_work_lower = os_extras && m2_lower && (which == X_SIMULT || which == X_ISUB || which == X_VPAR || de_small());      /* CRITCALCFIX: ... and y small, as it was typed (the others' letters are their own: L, M, dN/dT) */
     int ang = ev_angle;
     if(which == X_VANGLE) ev_angle = ANGLE_DEG;      /* EDXFIX5: its rows and its Working are in degrees (the command follows Angle) */
     bool ok = which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : which == X_SIMULT ? simult_line(out, &code) : cas_line(cmd, out, &code);
@@ -4522,7 +4525,7 @@ static bool run_cmd(char const *cmd)
                 if(ang) res_unit = DEG;
                 if(e && l && l[0] && strlen(l) <= 18 && expr_width(e) + 16 * (int)strlen(l) + 30 <= 360) add_row(l, e);
                 else if(e) { if(l && l[0]) add_wrapped(l, true); add_row("", e); }
-                else if(cas_work_txt(i)[0] && (strchr(cas_work_txt(i), 1) || (which == X_SHOW && (cas_work_asis(i) || has_bar(i)))) && nrows < MAXR - 1) {
+                else if(cas_work_txt(i)[0] && (cas_work_kind(i) == WK_LET || strchr(cas_work_txt(i), 1) || (which == X_SHOW && (cas_work_asis(i) || has_bar(i)))) && nrows < MAXR - 1) {
                     /* NOV1FIX3: and Show That's lines with values in them (F(pi/2)-F(0)=(...)-(...)) */
                     /* NOV0FIX3: a taught line (Multiply top and bottom by (1-√2√n)/(1-√2√n)) in maths, as the others */
                     if(l && l[0]) add_wrapped(l, true);
@@ -5356,6 +5359,7 @@ static int label_w(char const *s)
 /* row r (exact or decimal as FORMAT shows it) as one expression: its label, the value, its unit */
 static expr_t *row_expr(row_t const *r, expr_t const *e)
 {
+    if(!r->lab[0] && e && (e->step & 0x3f) == WK_LET) return m2_copy(e, NULL, 0);      /* u, v and their derivatives: a table */
     expr_t *s = m2_new(NULL, 0, false);
     if(!s) return NULL;
     cursor_t c = { s, 0 };
@@ -5494,6 +5498,7 @@ static void result_layout(void)
         if(!s) continue;
         rl_pool[rl_npool++] = s;
         m2_set_small(s);
+        if(i >= head && fg == EQ_BLUE && !s->step && s->n && !(s->it[s->n - 1].kind == IT_CHAR && s->it[s->n - 1].code == ':')) s->step = WK_NOTE;     /* a remark ("Best fit: R cos(x+a)") is no step: one line */
         wvline_t L[12];
         int n = wv_wrap(s, L, 0, 12, RES_W);
         for(int k = 0; k < n && rl_n < RL_MAX; k++) rl[rl_n++] = (rline_t){ i, 2, wv_line_h(&L[k]), 0, 0, L[k], i < head ? OS_BLACK : fg };
@@ -5542,10 +5547,12 @@ static void draw_result(void)
 }
 static int rl_high(int i) { return rl[i].h; }
 static read_page_t res_page(void) { return (read_page_t){ rl_n, VALUE_Y, VALUE_Y + WINDOW + 2, rl_high, false }; }
+static bool res_kept;                   /* only its place has changed: the lines are there already (laying them out is a third of a DOWN) */
 static void draw_result_(void)
 {
     xblank();
-    result_layout();
+    if(!res_kept || !rl_n) result_layout();
+    res_kept = false;
     read_page_t const pg = res_page();
     int const last = read_last(&pg);
     if(res_first > last) res_first = last;
@@ -5784,9 +5791,9 @@ static void fill_from_lists(void)
         slot[n++] = i;
     }
     if(!n) { eq_error("No List Stored", "Store one in Statistics", draw_setup); return; }
-    int rx = popup_list("x values", it, n, 0, draw_setup);
+    int rx = popup_list_own("x values", it, n, 0, draw_setup);
     if(rx < 0) return;
-    int rp = popup_list("Probabilities", it, n, rx + 1 < n ? rx + 1 : 0, draw_setup);
+    int rp = popup_list_own("Probabilities", it, n, rx + 1 < n ? rx + 1 : 0, draw_setup);
     if(rp < 0) return;
     int lx = slot[rx], lp = slot[rp], len = vars_list_len(lx);
     if(vars_list_len(lp) != len) { eq_error("Dimension ERROR", "The Lists are not the same length", draw_setup); return; }
@@ -5866,12 +5873,14 @@ static bool result_screen(void)
             static popitem_t const it[2] = { { "Show Working", NULL, 0 }, { "Solve It", NULL, 0 } };
             static popitem_t const itd[2] = { { "Show Working", NULL, 0 }, { "Draw", NULL, 0 } };      /* PFIX2 */
             bool drw = (which == X_INVERSE || which == X_COMPOSE) && draw_x;
-            int r = popup_list("Tools", drw ? itd : it, drw || (is_formed() && f_ok) ? 2 : 1, 0, draw_result);
+            res_kept = true;                /* (behind the popup, and after it) */
+            int r = popup_list_own("Tools", drw ? itd : it, drw || (is_formed() && f_ok) ? 2 : 1, 0, draw_result);
+            res_kept = r < 0;
             if(r == 0) show_work();
             if(r == 1 && drw) { make_draw(); return false; }
             if(r == 1) { want_solve = true; return false; }
         }
-        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); res_first = read_key(&pg, k, res_first); }
+        else if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); res_first = read_key(&pg, k, res_first); res_kept = true; }
         else if(k == K_LEFT && res_hx > 0) res_hx -= 24;           /* UX9: a headline wider than the screen */
         else if(k == K_RIGHT && res_hx < res_hmax) res_hx += 24;
     }
@@ -5912,7 +5921,7 @@ static bool pick_choice(int fi)
     snprintf(title, sizeof title, "%s", f->name);
     size_t l = strlen(title);
     if(l && title[l - 1] == ':') title[l - 1] = 0;
-    int r = popup_list(title, it, n, ch[which][fi], draw_setup);
+    int r = popup_list_own(title, it, n, ch[which][fi], draw_setup);
     if(r >= 0) ch[which][fi] = r;
     if(which == X_AREA) area_rows();            /* NOV3FIX3: Line y= comes and goes with y= */
     return r >= 0;
@@ -5972,7 +5981,7 @@ static bool form_a_de(void)
     static int last;
     static popitem_t const it[4] = { { "Proportional", NULL, 0 }, { "Tank", NULL, 0 },
         { "Forces F=ma", NULL, 0 }, { "Linked Rates", NULL, 0 } };
-    int r = popup_list("Form a DE", it, 4, last, draw_setup);
+    int r = popup_list_own("Form a DE", it, 4, last, draw_setup);
     if(r < 0) return false;
     last = r;
     int w0 = which, l0 = line, o0 = off, d0 = f_dep, i0 = f_ind;
@@ -6067,7 +6076,7 @@ static bool run_form1(int w)
             if(which == X_SOLVE && os_extras && form == &sforms[solve_t] && show_form_of(solve_t) >= 0) { show = n; it[n++] = (popitem_t){ "Show Me", NULL, 0 }; }      /* V210SHOW */
             if(practised()) { practise = n; it[n++] = (popitem_t){ "Practise", NULL, 0 }; }         /* V210PRACT */
             if(which == X_SOLVE && notes_lead(true, xq_solve_name(solve_t), &topic_due)) { topic = n; it[n++] = (popitem_t){ "Topic Notes", NULL, 0 }; }
-            int r = popup_list("Tools", it, n, 0, draw_setup);
+            int r = popup_list_own("Tools", it, n, 0, draw_setup);
             if(show && r == show) {
                 int size = 0;
                 void *d = u_snap(&size);
@@ -6118,7 +6127,7 @@ bool xq_run(int k, void (*behind)(void))
     if(k == 1) return run_form(X_SIMULT);
     if(k == 2) {
         static popitem_t const it[2] = { { "Through 3 Points", NULL, 0 }, { "From its Equation", NULL, 0 } };
-        int r = popup_list("Circle", it, 2, last_c, behind);
+        int r = popup_list_own("Circle", it, 2, last_c, behind);
         if(r < 0) return false;
         last_c = r;
         return run_form(X_CIRCLE3 + r);
@@ -6127,7 +6136,7 @@ bool xq_run(int k, void (*behind)(void))
         /* HOMES3 */
         static popitem_t const it[4] = { { "First Order", NULL, 0 }, { "Second Order", NULL, 0 }, { "Two Equations", NULL, 0 },
             { "Slope Field, Phase Plane", NULL, 0 } };          /* V210DE: drawn (de.c), a part of its own */
-        int r = popup_list("Differential Equation", it, PART_THERE(diff) ? 4 : 3, last_d, behind);
+        int r = popup_list_own("Differential Equation", it, PART_THERE(diff) ? 4 : 3, last_d, behind);
         if(r < 0) return false;
         last_d = r;
         if(r == 3) return de_open(0, behind);
@@ -6135,7 +6144,7 @@ bool xq_run(int k, void (*behind)(void))
     }
     static popitem_t const it[4] = { { "Sign Change", NULL, 0 }, { "Newton-Raphson", NULL, 0 },
         { "Fixed-Point Iteration", NULL, 0 }, { "Trapezium Rule", NULL, 0 } };
-    int r = popup_list("Numerical Methods", it, 4, last_n, behind);
+    int r = popup_list_own("Numerical Methods", it, 4, last_n, behind);
     if(r < 0) return false;
     last_n = r;
     return run_form(X_SIGN + r);
@@ -6175,7 +6184,7 @@ bool xq_vectors(void (*behind)(void))
         { "Plane Through 3 Points", NULL, 0 }, { "Point to Line Distance", NULL, 0 }, { "Triangle From Vectors", NULL, 0 },
         { "Magnitude, Unit Vector", NULL, 0 }, { "Distance AB", NULL, 0 }, { "Divide AB in m:n", NULL, 0 },    /* WK1 */
         { "Parallel Vectors: Find k", NULL, 0 }, { "Parallelogram: 4th Corner", NULL, 0 } };
-    int r = popup_list("Lines & Planes", it, 10, last, behind);
+    int r = popup_list_own("Lines & Planes", it, 10, last, behind);
     if(r < 0) return false;
     last = r;
     return run_form(X_VANGLE + r);
@@ -6207,14 +6216,14 @@ bool xq_poly(int tool, value_t const *c, int deg, void (*behind)(void))
     int w;
     if(tool == 0) {
         static popitem_t const it[3] = { { "By x-a", NULL, 0 }, { "By px+q", NULL, 0 }, { "By px" SQ "+qx+r", NULL, 0 } };
-        int r = popup_list("Divide", it, 3, last_d, behind);
+        int r = popup_list_own("Divide", it, 3, last_d, behind);
         if(r < 0) return false;
         w = X_DIVA + (last_d = r);
     }
     else if(tool == 1) w = X_FACTOR;
     else {
         static popitem_t const it[4] = { { "k" AL, NULL, 0 }, { AL "+k", NULL, 0 }, { "1/" AL, NULL, 0 }, { AL SQ, NULL, 0 } };
-        int r = popup_list("New Roots", it, 4, last_r, behind);
+        int r = popup_list_own("New Roots", it, 4, last_r, behind);
         if(r < 0) return false;
         w = X_RPK + (last_r = r);
     }
@@ -6437,7 +6446,7 @@ bool xq_calc(int tool, expr_t **paste, void (*behind)(void))
     if(tool > 2) w = X_SHOW;                /* (V210CHECK: its list had Identity Check too, now Check My Working in TOOLS itself) */
     else if(tool != 2) {
         popitem_t const *it = tool == 0 ? im : ex;
-        int r = popup_list(tool == 0 ? "Integration Methods" : "Expansions", it, tool == 0 ? 5 : 4, last[tool], behind);
+        int r = popup_list_own(tool == 0 ? "Integration Methods" : "Expansions", it, tool == 0 ? 5 : 4, last[tool], behind);
         if(r < 0) return false;
         last[tool] = r;
         w = (tool == 0 ? X_ISUB : X_BINOM) + r + (tool == 1 && r > 0);    /* (One Term's place) */
@@ -6460,7 +6469,7 @@ bool xq_cplx(expr_t **paste, void (*behind)(void))
     static int last;
     static popitem_t const it[2] = { { "Geometric", NULL, 0 }, { "With nCr", NULL, 0 } };
     *paste = NULL;
-    int r = popup_list("Complex Series", it, 2, last, behind);
+    int r = popup_list_own("Complex Series", it, 2, last, behind);
     if(r < 0) return false;
     last = r;
     pasted = NULL;

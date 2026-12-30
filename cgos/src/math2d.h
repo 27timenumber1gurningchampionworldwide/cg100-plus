@@ -35,6 +35,8 @@ enum { ND_BAR, ND_DOT, ND_DOTS, ND_LINE, ND_SUB, ND_LIM, ND_DET,       /* a line
 extern int m2_tex_size;                 /* V210TEX: -1: off. Else maths is TeX's (tex.h), of this size: readtext.h's rt_maths() says which. A page that is read has it on while
                                            it is laid out and drawn, nothing else ever: M2_TEX() */
 extern bool m2_tex_bold;                /* Bold Maths */
+extern bool m2_tex_dot;                 /* V210TEXIN: the times sign as a dot in what is only shown too: a Working, while TeX Typing is on (a typed line has it anyway) */
+void m2_char(int x, int y, uint16_t code, int small, uint16_t color);       /* one of Casio's, its cell's top left at x, y (frame) */
 /* until the block it is in ends, whichever way that is left */
 static inline void m2_tex_back(int *was) { m2_tex_size = *was; }
 #define M2_TEX(size) int m2_tex_was __attribute__((cleanup(m2_tex_back), unused)) = m2_tex_size; m2_tex_size = (size)
@@ -68,6 +70,7 @@ struct expr {
     bool small;             /* drawn in the small font (exponents, indices) */
     uint8_t less;           /* V210TEX: a page's formula: how many sizes smaller than the page's, so that it fits (tex.c) */
     uint8_t why;            /* a line of a Working: 1 + its reason's place in cas_why.c's table, 0: not looked up */
+    uint8_t step, lab, rule;        /* V210WORKING: a row of a Working: its kind (WK_...), how many items at its start are its name, its general rule (WR_...): working.h */
 };
 
 typedef struct { expr_t *e; int pos; } cursor_t;
@@ -111,6 +114,7 @@ bool m2_down(cursor_t *c);
 /* Layout: width, rows above and below the main line's top L */
 void m2_measure(expr_t const *e, int *w, int *up, int *down);
 int m2_x_of(expr_t const *e, int i);            /* where item i's ink begins */
+void m2_places(expr_t const *e, int *x);        /* V210WORKING: that of every item, x[e->n]: the width; -1: inside a bracket, or not a place to begin a line */
 /* Rows really drawn above L (a fraction with a flat numerator: one less) */
 int m2_ink_up(expr_t const *e);
 int m2_operand_start(expr_t const *e, int i);   /* start of the operand ending before item i */
@@ -159,6 +163,8 @@ extern bool m2_no_box;                  /* BASEN1: set by Base-N: its empty line
 /* ARR1: ... and, with it, a character that starts right of this x is not drawn either (9999: no limit) */
 extern int m2_last_start;
 void m2_draw_color(expr_t const *e, int x, int L, uint16_t color);
+/* V210TEXIN: Casio's codes as a line of maths (a row's "y₁="), up: its first letters stand upright; ends: it ends at x, else it begins there. Where it ends */
+int m2_draw_label(char const *s, int up, int x, bool ends, int L, uint16_t color);
 /* KEYS1: SHIFT 0 (CLIP), measured on OS 02.20: items a..b-1 of m2_sel_e (a may be above b) are
    drawn white on black over the line's full height, and no cursor is drawn while it is set */
 extern expr_t const *m2_sel_e;
@@ -183,7 +189,8 @@ void m2_to_linear(expr_t const *e, char *out, int size);
    m2_shown_letter: a lone letter (the Solver's names) */
 extern bool m2_lower;
 uint16_t m2_shown_code(expr_t const *e, int i);
-void shown_letters(expr_t *e);          /* gt_sketch.c: e with its letters as they are drawn */
+bool m2_spelled(expr_t const *e, int i);        /* item i is a letter of a CAS command's name typed letter by letter */
+void shown_letters(expr_t *e);          /* e with its letters as they are drawn */
 void m2_to_shown(expr_t const *e, char *out, int size);
 void m2_to_label(expr_t const *e, char *out, int size);     /* V1GRAPH: m2_to_shown with a fraction as a graph label writes it (1⌟x) */
 void m2_to_os(expr_t const *e, char *out, int size);       /* V110DYNA: as Dyna Graph writes it */

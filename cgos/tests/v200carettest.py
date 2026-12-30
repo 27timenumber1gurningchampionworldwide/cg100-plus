@@ -281,7 +281,7 @@ if want('pages'):
     t = rows(run(DISP, SIM_VANILLA=1))
     check('with SIM_VANILLA: no Cursor', 'Cursor' not in t, t)
     for q in ('CURSOR', 'CARET', 'SMOOTH', 'TYPING'):
-        t = rows(run('CATALOG ' + ' '.join(LET[c] for c in q), **SV))
+        t = rows(run('CATALOG ' + ' '.join(LET[c] for c in q) + (' DOWN' * 5 if q == 'TYPING' else ''), **SV))      # (V210TEXIN: TeX Typing has the word in its name: one row further down)
         check('search "%s"' % q.lower(), any('Smooth Cursor' in x for x in t), t)
     r = run('CATALOG ' + ' '.join(LET[c] for c in 'SMOOTH') + ' DOWN OK', **SV)       # (V200FONT: Smooth Text is first)
     check('... OK opens it', 'Smooth Cursor' in rows(r) or 'Medium' in rows(r), rows(r))

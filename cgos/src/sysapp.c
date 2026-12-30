@@ -1235,18 +1235,21 @@ static cgrow_t const cg_all[] = {
     { "Power Mode", PG_POWER, CK_LIST, SI_POWERMODE, TG(TG_EXTRA, 4), "Fast: quicker answers, more battery use" },
     { "Start in CG100+", PG_POWER, CK_TOG, SI_BOOTSTART, TG(TG_EXTRA, 5), "The calculator switches on in CG100+" },
     { "CAS (Experimental)", PG_CG, CK_TOG, SI_CASHOME, 0, NULL },        /* V210CAS (cw_doc.c) */
+    { "TeX Typing (Experimental)", PG_CG, CK_TOG, SI_TEXTYPE, 0, NULL },     /* V210TEXIN (readtext.h, rt_typing) */
     { "Notes on HOME", PG_CG, CK_TOG, SI_NOTESHOME, 0, NULL },           /* V210NOTES (home.c): only with notes on the calculator */
     { "TOOLS Hints", PG_CG, CK_LIST, SI_TOOLHINT, 0, NULL },             /* V210HINT */
     { "Level", PG_CG, CK_LIST, SI_LEVEL, 0, NULL },
     { NULL, PG_CG, CK_LINE, 0, 0, NULL },        /* what Advanced adds (advanced.c): only when it adds something */
 };
 #define CG_ALL (int)(sizeof cg_all / sizeof *cg_all)
+/* V210TEXIN: a name that would run into its switch in the rows' letters: in the menu's */
+static bool cg_narrow(cgrow_t const *r) { return r->item == SI_TEXTYPE && r->kind == CK_TOG && 8 + os_text_width(OSF_MATH, r->name) > 336; }
 #ifdef M2_HOST
 /* (SIM_FITALL, tests/v200langtexttest.py: a row's name against its switch or its chevron, in the language on show) */
 void cg_fit_all(void)
 {
     for(int i = 0; i < CG_ALL; i++) if(cg_all[i].name) {
-        int w = 8 + os_text_width(OSF_MATH, cg_all[i].name), room = cg_all[i].kind == CK_TOG || cg_all[i].kind == CK_FULL ? 336 : 350;
+        int w = 8 + os_text_width(cg_narrow(&cg_all[i]) ? OSF_MENU : OSF_MATH, cg_all[i].name), room = cg_all[i].kind == CK_TOG || cg_all[i].kind == CK_FULL ? 336 : 350;
         if(w > room) fprintf(stderr, "FIT setting %d|%s|\n", w - room, cg_all[i].name);
         w = cg_all[i].hint ? 8 + os_text_width(OSF_MENU, cg_all[i].hint) : 0;
         if(w > 380) fprintf(stderr, "FIT setting's hint %d|%s|\n", w - 380, cg_all[i].hint);
@@ -1475,7 +1478,8 @@ static void draw_cg(void)
             drect(FR_X, FR_Y + y, FR_X + list_end(cg_n > VIS), FR_Y + y + 23, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(cg_n > VIS), FR_Y + y + 23);
         }
-        os_text(FR_X + 8, FR_Y + y, OSF_MATH, fg, r->name);     /* (x 8: Display Settings' rows) */
+        if(cg_narrow(r)) os_text(FR_X + 8, FR_Y + y + 3, OSF_MENU, fg, r->name);
+        else os_text(FR_X + 8, FR_Y + y, OSF_MATH, fg, r->name);     /* (x 8: Display Settings' rows) */
         if(r->kind == CK_PAGE) { chevron(y, fg); continue; }
         if(r->kind == CK_TOG || r->kind == CK_FULL) {
             popup_toggle(at_right(344), y + 4, r->kind == CK_FULL ? full_wanted() : set_v[r->item] == 1, fg);
@@ -1604,11 +1608,13 @@ static os_next_t cg_page(int page, int item)
             if(r->item == SI_BOOTSTART && set_v[SI_BOOTSTART] != 1 && sys_start_no(draw_cg)) continue;      /* V103POWER: it stays Off */
             /* V201HOMEKEYS (Sayer, 26 Dec: "i can enable the CAS option but i dont actually have it"): it stays Off, and says why */
             if(r->item == SI_CASHOME && set_v[SI_CASHOME] != 1 && !PART_READY(casapp, draw_cg)) continue;
+            if(r->item == SI_TEXTYPE && set_v[SI_TEXTYPE] != 1 && !PART_READY(tex, draw_cg)) continue;      /* V210TEXIN: the same */
             if(r->kind == CK_FULL) link_full_toggle();
             else set_v[r->item] = set_v[r->item] != 1;
             if(r->item == SI_BOOTSTART) settings_files_later();     /* (and the start hook's entry) */
             else calc_save_settings();
             if(r->item == SI_HELP || r->item == SI_SMOOTHTEXT) { int const top = cg_top; cg_rows_build(r->item); cg_top = top; cg_scroll(); }       /* (Open Help, Bold Maths come and go) */
+            if(r->item == SI_TEXTYPE && set_v[SI_TEXTYPE] == 1) { popup_tip = true; popup_message("Typed maths looks like print.", "\xa9 is shown as a dot.", draw_cg); }
             if(r->item == SI_GRAPHCOL) theme_graph_colours();     /* V110FILES */
             if(r->item == SI_SELANIM) {                           /* V200HOMETILE (Animation Speed comes and goes with it) */
                 int top = cg_top;
@@ -1641,7 +1647,7 @@ static os_next_t cg_page(int page, int item)
             names[n] = choice_name(item, v, l->names[v]);
             val[n++] = (uint8_t)v;
         }
-        int p = popup_choose_at(l->title, names, n, cur, draw_cg);        /* V200UX: on the current one: OK OK to look changes nothing */
+        int p = popup_choose_own(l->title, names, n, cur, cur, draw_cg);        /* V200UX: on the current one: OK OK to look changes nothing */
         if(p < 0) continue;
         int v = val[p];
         /* Your Own: the file is looked at first; not right, it says so and nothing changes */

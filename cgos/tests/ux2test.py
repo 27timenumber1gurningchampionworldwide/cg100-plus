@@ -123,6 +123,7 @@ FRAMES = [
     ('solve-working', 'calc', EQ + ' EXE TOOLS 5'),        # UX4: FORMAT is exact <-> decimal; the Working is Tools > Show Working
     ('gsolve-root', 'gt', 'XTT SQUARE MINUS 2 EXE ' + GS + ' 1'),        # V1GRAPH: one graph, no picking (measured on the OS)
     ('gsolve-root-coords', 'gt', 'XTT SQUARE MINUS 2 EXE ' + GS + ' 1 RIGHT OK'),
+    ('gsolve-root-fraction', 'gt', '1 DOT 8 PLUS 3 DOT 8 XTT MINUS 0 DOT 2 5 XTT SQUARE EXE ' + GS + ' 1'),       # V210GRAPHROOTS: a fraction with its bar, a root with its line
     ('gsolve-min-whole', 'gt', 'XTT SQUARE MINUS 2 XTT MINUS 1 EXE ' + GS + ' 3'),
     ('gsolve-max-pi', 'gt', 'SIN XTT RPAR EXE ' + GS + ' 2'),
     ('gsolve-intersection', 'gt', 'XTT SQUARE EXE XTT PLUS 1 EXE ' + GS + ' 4'),      # PERF2: two graphs, no picking (was 4 OK OK)

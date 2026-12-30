@@ -82,6 +82,7 @@
 - `nightly-known.txt`: known ones, each with a reason. Mend rather than add.
 - `nightly_kinds.py` has the kinds of question. **A new form or command with an answer of its own needs a kind there**: how to make one, what is typed, what is
   right by SymPy or mpmath, never by CG100+. When the checker can't tell it says so (`Unsure`); a right answer called wrong costs more than a miss.
+- `v210wrongtest.py`: the 62 causes the search found on 29 December 2026 (`night29dec.txt`) and the rest of each class: roots that only touch, |f| against its own -f, small numbers, poles ("Diverges"), inequalities that repeat, domain and range.
 - `nightlytest.py`: the search itself: right answers pass, the same with a changed number are caught in every kind, a simulator that crashes, hangs or lies, the
   workflow's rules, and what was mended.
 
@@ -139,6 +140,9 @@
   v210whytest.py: which "Why?" a line gets, that none gets another's, that each text fits and can be drawn; v210matrixtest.py: Rref(, Ref(, Det( and
   a matrix's inverse from the screen, each row operation done again in fractions; v210worksweep.py [seed]: 675 random sums, every line against the
   one before it, by the calculator's own verify( ) and by SymPy. v210shots.py DIR makes the report's pictures
+- v210workinglines.py (V210WORKING): the 225 sums of v210working_sums.txt over every method: each line against the one before in numbers, the last against the answer,
+  none of the untidy forms, no command name; v210workviewtest.py: the page they are on: DOWN to the end and back at each text size, nothing cut at the foot, the languages'
+  words, a full heap. `said.py`: what a row says whatever its layout, for every suite that reads a Working from the screen ("TEXT 900 1000+n")
 - v210usbscreenstest.py (V210USBSCREENS): the pages of USB Flash and OS Update in the simulator: each look, all six languages, the box at the end, + off
 - v210usbscreensemutest.py (V210USBSCREENS): the same pages on Casio's OS, 02.20 and 02.00: every picture on the panel from the choice to our screen is
   one of them, to the pixel; the cable out at any moment, held keys, a low battery, a full storage; an unknown byte: Casio's pages. `v200usbtest.py`
@@ -150,6 +154,11 @@
   the subjects, the language, the country and the brightness; a setting added to settings.h is in it by itself
 - v210notestest.py (V210NOTES): the subjects' notes (docs/NOTES.md): each subject's folder through tools/notes.py, the page with every kind of drawing, what the
   check has to find, the page's keys; the calculator's files, their lists, links and search, damaged files. When only cgos/notes/ changed, `run.sh --touched` runs this one, v210practicaltest.py and v210gcsenotestest.py, nothing else
+- v210findittest.py (V210FINDIT): finding a tool: the topic pages of A-level Maths and Further Maths (every type of question in one topic on every board, every tool opens and BACK
+  is its list, lines that fit in six languages), HOME's hint and when it goes, the search with nothing typed or found, Search everywhere from Calculate, the tour's try, the + off, and 188
+  words people search with or a specification has (`v210findit_words.txt`: the tool in the first three rows)
+- v210bigsearchtest.py (V210BIGSEARCH): the large panel (src/popup_panel.h pop_large): which lists have it and which keep Casio's, the same box whatever is typed, its outline in every theme,
+  no word past its row in six languages, how many names are cut, what the opening and an arrow cost. Where the search's rows are on the screen: searchlist.py, for every suite that reads them
 - v210practicaltest.py (V210PRACT): the 36 required practicals (cgos/notes/*/RP*.md): all there, listed together, found by number and by what they are about, what was wrong
   once in their science, and that no line of a note begins with a space or a comma
 - v210ocrmathstest.py (V210OCRMATHS): OCR and OCR MEI for A-level Maths: choosing them, their formulae pages against the printed ones, rounding, MEI's
@@ -158,6 +167,9 @@
   their heads, no word wider than its box, practicals with their own specification's number, what is on the equation sheet; drawings that were wrong once; the search on HOME
 - v210textest.py (V210TEX): maths in TeX's letters on the pages that are read: every form of docs/NOTES.md and every formula of the notes, TeX's spaces, sizes and the base
   line, Bold Maths, contrast in every theme, off and without its part Casio's letters, the font's licence. `SIM_TEXLOG=1` prints what `tex.c` set and how large
+- v210texintest.py (V210TEXIN): TeX Typing, the line that is typed set by `tex.c`: 117 lines with the switch off and on (the same linear text, the same answers), the cursor
+  at every place of each, DEL back to the empty line, the dot for ×, the switch, the apps that have it and those that stay Casio's. `SIM_TEXTYPE=1` turns it on,
+  `SIM_PLACELOG=1` prints the cursor's box and its line's. v210texinemutest.py: the calculator build in the emulator: each key in 50 ms, the simulator's picture, memory
 - v210signstest.py (V210SIGNS): signs and code on the pages that are read: the letters were made from mkchars.py as it is now, every character of the notes, Help and the
   subjects has one, a sign's strokes are as thick as a letter's and on the middle of +, code is nine pixels a letter and as high as before, off, licence. It reads
   `cgos/src/readfont_*.h`; after a change in tools/mkchars.py run tools/mkreadfont.py twice (its first lines say how)
@@ -195,13 +207,14 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
-- packcoreemutest.py (V210PACK): the packed CGOS.g3a in the emulator with Casio's OS: six loaders start it and HOME is the unpacked one's to the pixel; ten damaged or cut
+- packcoreemutest.py (V210PACK): the packed CGOS.g3a in the emulator with Casio's OS: every loader there has been starts it and HOME is the unpacked one's to the pixel; six
+  made-up ways of starting it that can't work each get the page "CG100+ needs Casio Unlocked" and any key leaves it (V210CUBIN); ten damaged or cut
   off files, each with its message, AC, and the good one after it; how much later HOME comes; Casio's apps opened while HOME waits, and keys in the middle of that
 - v210newcoretest.py (V210NEWCORE): CGOS.g3a replaced while CG100+ runs, in a USB Flash session on Casio's OS: a new build starts by itself, the same one says nothing, a cut off,
   damaged or missing one is said and not started, a part of another build alone; the words in all six languages (the simulator)
 - v210keystest.py (V210KEYS): System > CG100+ > Shortcut Keys in the simulator: the page in six languages, CUKEYS.BIN and the settings file, SHIFT HOME and ALPHA HOME out of
   every app, popup and dialog, the questions for unsaved work. v210keysemutest.py: the same on Casio's OS in the emulator, with the loader and the OS image that know the keys (CU_KEYS,
-  ~/dev/cu-loader-v210keys built): each way in, each way out, 24 rounds, damaged files, older loaders and images.
+  ~/dev/cu-loader-v210cubin built): each way in, each way out, 24 rounds, damaged files, older loaders and images.
 - v210landtest.py (V210LAND): in a theme, the tab bars and the lit rows of the five languages, on the screens of crashhunt's routes: Casio's own colours say what is
   one bar, one tab, one row (LAND_SIM=another build's simulator)
 - v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other

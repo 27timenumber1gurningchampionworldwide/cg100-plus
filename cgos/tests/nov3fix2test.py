@@ -12,6 +12,7 @@ HOME (SIM_APP=os, + on, Degree) with the novice's keys, as critiques/nov3 and th
 - The hint lines and answers fit on screen (x + width <= 384).
     python3 tests/nov3fix2test.py [-v]"""
 import hashlib, os, subprocess, sys
+from said import ordered
 import mathsonly                 # (only the maths parts: its searches are about maths)
 from concurrent.futures import ThreadPoolExecutor
 
@@ -55,13 +56,6 @@ def too_wide(log):
         if p[0] in ('TEXTW', 'MATHW') and len(p) == 4 and int(p[3]) > 384: bad.append(l)
     return bad
 
-def ordered(have, want):
-    at, miss = 0, []
-    for w in want:
-        for i in range(at, len(have) + 1):
-            if i == len(have): miss.append(w); break
-            if w in have[i]: at = i + 1; break
-    return miss
 
 L = dict(A='XTT', B='FRAC', C='SQRT', D='POW', E='SQUARE', F='EXP', G='COMMA', H='SIN', I='COS', J='TAN', K='LPAR', L='RPAR',
          M='7', N='8', O='9', P='4', Q='5', R='6', S='MUL', T='DIV', U='1', V='2', W='3', X='PLUS', Y='MINUS', Z='0')
@@ -83,15 +77,15 @@ Q10 = QR + 'TAN XTT COMMA XTT EXE'
 SHOW = ('1 SHIFT CATALOG MUL SIN 9 3 DOT DIV SIN XTT DIV EXE SHIFT CATALOG POW MINUS EXE TAN XTT COMMA XTT EXE '
         'SHIFT CATALOG MUL SQUARE SQRT EXE SQUARE XTT EXE EXE')                              # critiques/nov3/q10a.keys, try 2
 def fn(word): return 'SHIFT CATALOG ' + ' '.join(L[c] for c in word.upper()) + ' EXE '
-FP = ('1 SHIFT CATALOG COS DIV SQUARE 6 XTT DIV COS 2 SQUARE DOT EXP 9 6 7 1 RPAR XTT DOWN DOWN EXE SQRT XTT MINUS 1 PLUS 3 '
-      'FRAC XTT RIGHT RIGHT EXE EXE 2 1 DOT 5 EXE EXE EXE')                                   # critiques/nov3/q7c.keys, last line
+FP = ('1 SHIFT CATALOG COS DIV SQUARE 6 XTT DIV COS 2 SQUARE DOT EXP 9 6 7 1 RPAR XTT EXE SQRT XTT MINUS 1 PLUS 3 '
+      'FRAC XTT RIGHT RIGHT EXE EXE 2 1 DOT 5 EXE EXE EXE')                                   # critiques/nov3/q7c.keys, last line (without its DOWN DOWN, which went round to the first row)
 FP_STAIR = FP.replace('SQRT XTT MINUS 1 PLUS 3 FRAC XTT RIGHT RIGHT', 'LPAR XTT PLUS 2 RPAR DIV 3').replace('EXE EXE EXE', 'EXE 8 EXE EXE') + ' DOWN' * 6
 Q12_LINES = ['y = 0: ' + X + SQ + ' = 2' + X + '+8', 'x = 4 or x = ' + NEG + '2', 'Positive x-axis: P = (4, 0)',
              'dy/dx at (4, 0) = (2-8)' + FR + '(8-4) = ' + NEG + '(3)' + FR + '(2)']
 Q14_LINES = ['y = 0: ', 'T = 0 or T = 4', 'T = 0: x = 0', 'T = 4: x = 20 (positive)',
              'dy/dt = 8(4) - 3(4)' + SQ + ' = ' + NEG + '16', 'dx/dt = 2(4) + 1 = 9', 'dy/dx = (' + NEG + '16)' + FR + '(9)']
 TAN_LINES = ['tan(x)=(sin(x))' + FR + '(cos(x))', 'Quotient rule: u=sin(x), v=cos(x)', 'du/dx=cos(x), dv/dx=-sin(x)',
-             'dy/dx=(v du/dx - u dv/dx)/v' + SQ, '=(cos(x)' + TM + 'cos(x)-sin(x)' + TM + '(-sin(x)))' + FR + '(cos' + SQ + '(x))',
+             '=(v(du)' + FR + '(dx)-u(dv)' + FR + '(dx))' + FR + '(v' + SQ + ')', '=(cos(x)' + TM + 'cos(x)-sin(x)' + TM + '(-sin(x)))' + FR + '(cos' + SQ + '(x))',
              '=(sin' + SQ + '(x)+cos' + SQ + '(x))' + FR + '(cos' + SQ + '(x))=(1)' + FR + '(cos' + SQ + '(x))', '=sec' + SQ + '(x)']
 RADS = 'Calculus: x in radians'
 FPLINE = r'x\xe73, x\xe74: root in 1.574' + LE + 'x' + LE + '1.575'

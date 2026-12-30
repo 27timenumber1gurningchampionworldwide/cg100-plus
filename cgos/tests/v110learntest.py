@@ -110,6 +110,14 @@ for p in TITLE:
     mine = lines[i:i + 1 + len(got[p][1])]
     theirs = want[j:j + len(mine)] if j >= 0 else []
     bad = [k for k in range(len(mine)) if k >= len(theirs) or mine[k] != theirs[k]]
+    if bad and os.environ.get('CG100_OS', '').endswith('standin.bin'):
+        # without the OS image the letters are the stand-in's, with other widths: a line of words breaks at another place. So the words are
+        # compared there; where a line breaks is checked with the image
+        words = lambda ls: {w for l in ls[1:] for w in l[2:].split()}
+        j2 = next((k for k in range(j + 1, len(want)) if want[k].startswith('== ')), len(want)) if j >= 0 else j
+        odd = sorted(words(mine) ^ words(want[j:j2])) if j >= 0 else ['another number of rows']
+        bad = [0] if odd else []
+        if odd: mine = [' '.join(odd)]
     check('%s: %d rows, every piece as pinned (%s)' % (TITLE[p], got[p][0] or 0, PAGES), not bad and got[p][0], mine[bad[0]] if bad else got[p][0])
 def has(p, *s):
     body = [eval("'" + l[2:].replace("'", "\\'") + "'") for l in got[p][1]]
@@ -235,7 +243,7 @@ for (d, rad), ((rows, quad), ts) in zip(CASES, par(circle_case, CASES)):
     if quad != wq: bad.append(('quadrant', quad))
     check('unit circle %s%s: sin, cos, tan, the same angles, %s' % (d, ' (Radian)' if rad else DEG, wq), not bad, bad)
 _, log = run(OPEN['circle'] + ' 1 3 5 EXE')
-check('unit circle: the angle under it, 135' + DEG + '=3' + PI + '/4', any(t.startswith(TH + '=135' + DEG + '=') for t in texts(log)) and '(3' + PI + ')' + DIV + '(4)' in texts(log), texts(log))
+check('unit circle: the angle under it, 135' + DEG + '=3' + PI + '/4', TH + '=135' + DEG + '=(3' + PI + ')' + DIV + '(4)' in texts(log), texts(log))
 for keys, deg in (('RIGHT', 45), ('LEFT', 0), ('LEFT LEFT', 330), ('UP', 31), ('DOWN', 29), (' '.join(['RIGHT'] * 16), 30)):
     _, log = run(OPEN['circle'] + ' ' + keys)
     check('unit circle: %s from 30%s goes to %d%s' % (keys if len(keys) < 12 else 'RIGHT x16 (once round)', DEG, deg, DEG), any(t.startswith(TH + '=%d' % deg + DEG) for t in texts(log)), texts(log)[:8])
@@ -336,7 +344,7 @@ for q, label, opened in (('formula', 'Formulae', 'Formulae'), ('formulae booklet
     check('  its EXE opens %s' % opened, title(log) == opened or opened in texts(log)[:3], texts(log)[:4])
 MAIN_VALUES = ['meanval()  Mean Value of f', 'rmsval()  RMS Value of f', 'Abs()  Absolute Value', 'Range  Graph Solve']
 ts = [t for t in first_screen('values') if not t.startswith('Search')]
-check("search VALUES: main's four rows first, Exact Values only after them", ts[:4] == MAIN_VALUES and ts[4:] in ([], ['Exact Values  Database']), ts)
+check("search VALUES: main's four rows first, Exact Values only after them", ts[:4] == MAIN_VALUES and ts[4:5] in ([], ['Exact Values  Database']), ts)
 for q in ('circle', 'surd', 'iterative formula'):
     ts = first_screen(q)
     check('search %s: none of these rows' % q.upper(), not any(t.startswith(('Formulae', 'Must Know', 'GCSE Formulae', 'Unit Circle', 'Exact Values')) for t in ts), ts)

@@ -583,6 +583,7 @@
 %s is not a whole number: as a count from %s trials it is impossible	%s is geen geheel getal: als aantal uit %s pogingen kan dat niet
 %s is not at least %s, so the statement is false	%s is niet minstens %s, dus de bewering is onjuist
 %s is not at most %s, so the statement is false	%s is niet hoogstens %s, dus de bewering is onjuist
+%s is not defined at %s	%s is niet gedefinieerd bij %s
 %s is not enough people for that time, so round up: %s	%s mensen is te weinig voor die tijd, dus rond naar boven af: %s
 %s is not enough, so %s whole ones are needed	%s is niet genoeg, dus %s hele zijn nodig
 %s is not equal to %s, so there is no stable solution	%s is niet gelijk aan %s, dus er is geen stabiele oplossing
@@ -1868,6 +1869,7 @@
 3. Pairings	3. Koppelingen
 3. Sent with the message, all encrypted with B's public key	3. Meegestuurd met het bericht, alles versleuteld met de openbare sleutel van B
 34 sarcomeres that each get 20 % shorter: -20 in Each changes by	34 sarcomeren die elk 20 % korter worden: -20 bij Elk verandert met
+3A is 2A+A, so the formula for a sum works. The double angle that is left is split the same way	3A is 2A+A, dus de somformule werkt. De dubbele hoek die overblijft splits je net zo
 3D Cone	3D-kegel
 3D Cone  3D Graph	3D-kegel  3D-grafiek
 3D Cylinder	3D-cilinder
@@ -1998,6 +2000,7 @@
 = the surd times	= de wortel keer
 = total × bar squares a to b ÷ all	= totaal × hokjes van a tot b ÷ alle
 = π×⑥0 (from ⑥1 to ⑥2) = π×⑥3	= π×⑥0 (van ⑥1 tot ⑥2) = π×⑥3
+= ①0②0③, which has no value yet	= ①0②0③, nog zonder waarde
 = ⑥0   (in terms of g)	= ⑥0   (uitgedrukt in g)
 = ⑥0  in the direction of %s	= ⑥0  in de richting van %s
 = ⑥0 (from ⑥1 to ⑥2) = ⑥3	= ⑥0 (van ⑥1 tot ⑥2) = ⑥3
@@ -2018,8 +2021,86 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, dan de lijst
 >1, not possible	>1, niet mogelijk
 ? Find this	? Dit vinden
+A number in front stays there when you differentiate. It multiplies the result	Een getal ervoor blijft staan bij het differentiëren. Het vermenigvuldigt de uitkomst
+A sum over one bottom is the sum of its terms, each over that bottom	Een som boven één noemer is de som van de termen, elk boven die noemer
 A-level Maths is damaged:\n%s	A-level Maths is beschadigd\n%s
+Add them up	Tel ze op
+Both forms have the same value for every x. The new one can be integrated term by term	Beide vormen hebben voor elke x dezelfde waarde. De nieuwe integreer je term voor term
+Both sides are divided by the same number (not 0), so each value of the angle is divided by it too	Beide kanten worden door hetzelfde getal (niet 0) gedeeld, dus elke waarde van de hoek ook
+By parts	Partieel
+By parts again	Nog eens partieel
+By parts twice gives the same integral again. Called I, it is found like the unknown in an equation	Twee keer partieel geeft weer dezelfde integraal. Die heet I en je vindt hem als een onbekende
+Close to the value, but not at it, the common factor is not 0. So it can be cancelled there	Vlak bij de waarde, maar niet erop, is de factor niet 0. Dus mag je hem wegstrepen
+Compare the %s terms: %s, so %s	Vergelijk de termen met %s: %s, dus %s
+Compare the numbers	Vergelijk de getallen
+Compare the numbers: %s, so %s	Vergelijk de getallen: %s, dus %s
+Compound angle formula	Somformule
+Differentiate from first principles	Differentieer met de definitie
+Differentiate both sides	Differentieer beide leden
+ln(y) depends on y, so the chain rule gives 1/y times dy/dx. The other side is differentiated as usual	ln(y) hangt van y af: de kettingregel geeft 1/y keer dy/dx. Het andere lid gaat zoals altijd
+Differentiate implicitly	Differentieer impliciet
+Differentiate, and put 0 in	Differentieer en vul 0 in
+Divide by the number in front of I	Deel door het getal voor I
+Divide by ⑥%d	Deel door ⑥%d
+Divide first	Deel eerst
+Divide, the highest power first	Deel, de hoogste macht eerst
+Double angle formula	Verdubbelingsformule
+Factorise, then cancel	Ontbind en streep weg
+I is a number times itself on the left now. Dividing by that number leaves the integral alone	Links staat een getal maal I. Delen door dat getal laat de integraal alleen over
+Integrate each term	Integreer elke term
+Inverse matrix	Inverse matrix
+It is in the formula booklet and holds for every A and B. A sum in the bracket can't be split term by term	Hij geldt voor elke A en B. Een som tussen haakjes kun je niet per term splitsen
+It is one of the derivatives you learn by heart or find in the formula booklet	Het is een van de afgeleiden die je uit je hoofd kent of op het formuleblad vindt
+It is the compound angle formula with A and B equal, so it is true for every angle	Het is de somformule met A en B gelijk, dus hij geldt voor elke hoek
+Laws of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply	Rekenregel: log(a)+log(b) is log(ab), want bij vermenigvuldigen tel je de machten op
+Maclaurin series	Maclaurinreeks
+Multiply by ⑥%d	Vermenigvuldig met ⑥%d
+Multiply, and put u back	Vermenigvuldig en zet u terug
+One hard integral becomes several easier ones with the same total	Eén moeilijke integraal wordt een paar makkelijke met hetzelfde totaal
+One log: add is times	Eén log: plus wordt maal
+One log: add is times, take away is divide	Eén log: plus wordt maal, min wordt gedeeld door
+Put %s = %s: %s, so %s	Neem %s = %s: %s, dus %s
+Put in	Vul in
+Put the limits in	Vul de grenzen in
+Put u	Neem u
+Put u back	Zet u terug
+Put w back	Zet w terug
+Put ⑥1 = ⑥0 in	Vul ⑥1 = ⑥0 in
 Repair it with Casio Unlocked	Herstel het met Casio Unlocked
+So	Dus
+Solve (complex)	Los op (complex)
+Split it up	Splits het op
+Split the angle	Splits de hoek
+Split the angle, then the compound angle formula	Splits de hoek, dan de somformule
+Split the fraction	Splits de breuk
+Standard derivative	Standaardafgeleide
+Sum of the series	Som van de reeks
+The chain rule read backwards. The inside becomes u, and dx is replaced by du over the derivative of u	De kettingregel andersom. De binnenkant wordt u, en dx wordt du gedeeld door de afgeleide van u
+The first term of what is left is divided by the first term of the divisor. That times the divisor is taken away	De eerste term van wat over is delen door die van de deler. Dat maal de deler gaat eraf
+The integral is back	De integraal is terug
+The integral is back: collect I	De integraal is terug: neem I samen
+The integral or gradient of a sum is the sum of the parts. The terms are written together again	De integraal of afgeleide van een som is de som van de delen. De termen komen weer bij elkaar
+The integral that is left is one you know, or one of the rules does it	De integraal die over is ken je, of hij gaat met een van de regels
+The letters are replaced by what the table says they are. The rule itself does not change	De letters worden vervangen door wat in de tabel staat. De regel blijft dezelfde
+The limits belong to x. With a new letter, they have to be the values of that letter	De grenzen horen bij x. Met een nieuwe letter moeten het waarden van die letter zijn
+The question was in x, so the answer has to be too: u is replaced by what it stands for	De vraag was in x, dus het antwoord ook: u wordt vervangen door wat het is
+The question was in x, so the answer has to be too: w is replaced by what it stands for	De vraag was in x, dus het antwoord ook: w wordt vervangen door wat het is
+The series has the same value and the same derivatives at 0 as the function. So these are the numbers it needs	De reeks heeft in 0 dezelfde waarde en afgeleiden als de functie. Dit zijn dus de getallen die nodig zijn
+The top keeps its value. Now a part of it cancels with the bottom	De teller houdt zijn waarde. Nu valt een deel weg tegen de noemer
+The top's power is not below the bottom's. Dividing leaves a fraction that can be split	De graad boven is niet lager dan onder. Na het delen blijft een breuk over die je kunt splitsen
+The two rates are multiplied. The question was in x, so u is replaced by what it stands for	De twee afgeleiden worden vermenigvuldigd. De vraag was in x, dus u wordt weer vervangen
+The value at the top limit less the value at the bottom one. A constant +c would cancel, so it is left out	De waarde boven min de waarde onder. Een constante +c valt weg, dus die laat je weg
+The value stays the same. It is only written shorter: like terms collected, common factors cancelled	De waarde blijft gelijk. Het is alleen korter: termen samengenomen, factoren weggestreept
+This is how many times the divisor goes in. Quotient times divisor plus remainder gives the start again	Zo vaak past de deler erin. Quotiënt maal deler plus rest geeft weer het begin
+Times the number in front	Maal het getal ervoor
+Use an identity	Gebruik een identiteit
+What was found goes into the general formula in place of its letters	Wat gevonden is, komt in de algemene formule op de plaats van de letters
+When %s = ⑥0, %s = ⑥1. When %s = ⑥2, %s = ⑥3.	Als %s = ⑥0, %s = ⑥1. Als %s = ⑥2, %s = ⑥3.
+Where a function has a value and no jump, its limit is just that value. So this is tried first	Waar een functie een waarde heeft en niet springt, is dat de limiet. Dus dit probeer je eerst
+Write as a fraction	Schrijf als breuk
+Write as one log	Schrijf als één log
+Write as one sin or cos	Schrijf als één sin of cos
+Write the top with the bottom in it	Schrijf de teller met de noemer erin
 [CATALOG]: Search	[CATALOG]: Zoeken
 A (reactant)	A (beginstof)
 A 0 for each: %s	Een 0 voor elk: %s
@@ -5652,6 +5733,8 @@ Distribution > Normal > TOOLS: find x, P, mu or sigma	Verdeling > Normaal > TOOL
 Distribution Settings	Instellingen Verdeling
 Distributive law: X+Y④Z = (X+Y)④(X+Z)	Distributieve wet: X+Y④Z = (X+Y)④(X+Z)
 Diverges	Divergeert
+Diverges: %s is not defined at %s	Divergeert: %s is niet gedefinieerd bij %s
+Diverges: not defined at %s	Divergeert: niet gedefinieerd bij %s
 Divide	Deel
 Divide AB in m:n	AB verdelen in m:n
 Divide By	Delen door
@@ -6497,6 +6580,7 @@ F(N-1): F needs a bracket	F(N-1): F heeft haakjes nodig
 F(r+1)-F(r) = ⑥0, the term	F(r+1)-F(r) = ⑥0, de term
 F(x) has no finite limit as x∞\x7f\x53	F(x) heeft geen eindige limiet als x∞\x7f\x53
 F(x) has no finite limit as x∞−\x7f\x53	F(x) heeft geen eindige limiet als x∞−\x7f\x53
+F(x) has no finite limit as x∞⑥0	F(x) heeft geen eindige limiet als x∞⑥0
 F(x), the cdf	F(x), de verdeling
 F(x): the cdf, e.g. x/A	F(x): de verdelingsfunctie, x/A
 F(x): the cumulative function,\nx/A when X is uniform, 0 to A	F(x): de cumulatieve functie,\nx/A als X uniform is, 0 tot A
@@ -7226,6 +7310,7 @@ For these x, the range is	Voor deze x is het bereik
 For two right-angled triangles with one side in common	Voor twee rechthoekige driehoeken met een gedeelde zijde
 For x and y together: Region of Inequalities	Voor x en y samen: Gebied van ongelijkheden
 For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Voor y=x④2②+bx+c. Begint die met een ander getal, typ dan ook het snijpunt met de y-as
+For ⑥0: ⑥1	Voor ⑥0: ⑥1
 Force	Kracht
 Force (load)	Kracht (last)
 Force (or velocity)	Kracht (of snelheid)
@@ -9853,7 +9938,7 @@ Linear Search	Lineair zoeken
 Linear interpolation	Lineaire interpolatie
 Linear programme	Lineair programma
 Linear search: O(n), at most %d here. The list can be in any order	Lineair zoeken: O(n), hier hoogstens %d. De lijst mag in elke volgorde staan
-Linear: dY/dx+PY=Q with P	Lineair: dY/dx+PY=Q met P
+Linear: dy/dx+Py=Q with P	Lineair: dy/dx+Py=Q met P
 Linear: eliminate one unknown at a time	Lineair: elimineer één onbekende tegelijk
 Linear: the integrating factor is	Lineair: de integrerende factor is
 Linear: use an integrating factor	Lineair: gebruik een integrerende factor
@@ -11139,6 +11224,7 @@ No regular polygon has this	Geen regelmatige veelhoek heeft dit
 No repeats; the order matters	Geen herhaling; de volgorde telt
 No resistance (else the amplitude dies away)	Geen weerstand (anders dooft de amplitude uit)
 No resistance: simple harmonic motion, d²x/dt² = -ω²x	Geen weerstand: harmonische beweging, d²x/dt² = -ω²x
+No root in this part	Geen wortel in dit deel
 No root: it never gets that high	Geen wortel: zo hoog komt het nooit
 No roots in the range: no stationary points there	Geen wortels in het interval: geen stationaire punten
 No row and column are the same as the header: no identity, so not a group	Geen rij en kolom zijn gelijk aan de kop: geen identiteit, dus geen groep
@@ -11280,6 +11366,7 @@ No working for this answer	Geen uitwerking bij dit antwoord
 No working found for that value	Geen uitwerking gevonden voor die waarde
 No working found for that\nconstant	Geen uitwerking gevonden\nvoor die constante
 No working found for those\nconstants	Geen uitwerking gevonden voor\ndie constanten
+No x found that works	Geen x gevonden die werkt
 No x works	Geen x voldoet
 No y= form to put it in	Geen vorm y= om het in te vullen
 No yield was given: 100 % is taken	Geen opbrengst gegeven: 100 % genomen
@@ -11449,6 +11536,7 @@ Not commutative	Niet commutatief
 Not connected	Niet samenhangend
 Not connected: %s can't be reached from %s	Niet samenhangend: %s is niet te bereiken vanaf %s
 Not cyclic	Niet cyclisch
+Not defined at %s	Niet gedefinieerd bij %s
 Not defined: the tangent is straight up	Niet gedefinieerd: de raaklijn is verticaal
 Not dimensionally consistent	Klopt dimensioneel niet
 Not divisible: rem. %s	Niet deelbaar: rest %s
@@ -13405,6 +13493,7 @@ Range: across, no force: R=U cos θ×t	Dracht: horizontaal, geen kracht: R=U cos
 Range: across, to where it lands	Dracht: horizontaal, tot waar het\nneerkomt
 Range: across×t	Dracht: horizontaal×t
 Range: along the slope (the\ngreatest one: Angle empty)	Dracht: langs de helling (de grootste:\nHoek leeg)
+Range: not found	Bereik: niet gevonden
 Range: the values it takes	Bereik: de waarden die voorkomen
 Rank all the values together	Geef alle waarden samen een rangnummer
 Rank each variable, the smallest 1%s:	Rangschik elke variabele, de kleinste 1%s:
@@ -15748,6 +15837,7 @@ The distances from a point on it to the foci add up to 2a	De afstanden van een p
 The distances from a point on it to the foci differ by 2a	De afstanden van een punt erop tot de brandpunten verschillen 2a
 The distribution	De verdeling
 The distribution of the largest	De verdeling van de grootste
+The domain can't be found	Het domein is niet te vinden
 The domain of f\xe5\xca is the range of f	Het domein van f\xe5\xca is het bereik van f
 The domain's ends: numbers	De grenzen van het domein: getallen
 The domain: like x>2 or 0<x<4	Het domein: zoals x>2 of 0<x<4
@@ -15904,6 +15994,7 @@ The image is upside down: the scale factor is negative	Het beeld staat ondersteb
 The image of each corner: MN	Het beeld van elk hoekpunt: MN
 The index would be over 1	De index zou boven 1 zijn
 The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	De binnenkant heet u, dus de buitenkant is een makkelijke functie van u. Die kan apart
+The insides are 0 at	De binnenkanten zijn 0 bij
 The integral	Integraal
 The integral has no limit there	De integraal heeft daar geen limiet
 The integral has no value	De integraal heeft geen waarde
@@ -16319,6 +16410,7 @@ The radius is upright: the tangent is level	De straal is verticaal: de raaklijn 
 The radius, and heights or the total volume	De straal, en de hoogten of het totale volume
 The radius, then the angle	De straal, dan de hoek
 The radius: the letter on its own	De straal: alleen de letter
+The range can't be found	Het bereik is niet te vinden
 The range holds no numbers	Het bereik bevat geen getallen
 The range is for	Het bereik geldt voor
 The range is for %s < x < %s	Het interval is %s < x < %s
@@ -17567,6 +17659,7 @@ Trig Window	Goniometrisch venster
 Trig identities	Goniometrische identiteiten
 True	Waar
 True for a range of x, not for\nevery x: draw both sides	Waar voor een bereik van x, niet\nvoor elke x: teken beide kanten
+True for a whole stretch of x,\nnot only for single values	Waar voor een heel stuk van x,\nniet alleen voor losse waarden
 True for every %s	Waar voor elke %s
 True for every %s, not only this one	Waar voor elke %s, niet alleen deze
 True for every number tried. No proof found	Waar voor elk geprobeerd getal. Geen bewijs gevonden
@@ -18526,6 +18619,7 @@ What is heated	Wat wordt verwarmd
 What is in it	Wat erin staat
 What is measured is Normal;\nor fill in P(below), P(above)	Wat gemeten wordt is normaal verdeeld; of\nvul P(eronder), P(erboven) in
 What is selected	Wat geselecteerd is
+What is true for every u is true for this one. It is chosen so that all but one letter disappear	Wat voor elke u geldt, geldt ook voor deze. Hij is zo gekozen dat er één letter overblijft
 What is true for every x is true for this one. It is chosen so that all but one letter disappear	Wat voor elke x geldt, geldt ook voor deze. Hij is zo gekozen dat er één letter overblijft
 What it assumes	Wat het aanneemt
 What it is used for	Waarvoor het dient
@@ -19834,6 +19928,7 @@ distances	afstanden
 distance² to the centre = ⑥0, r² = ⑥1	afstand² tot het middelpunt = ⑥0, r² = ⑥1
 divide by %s, the number in front of %s	deel door %s, het getal voor %s
 divide by %s⑥0, the number in front of %s	deel door %s⑥0, het getal voor %s
+divide by ⑥%d	deel door ⑥%d
 division time	delingstijd
 divisions	hokjes
 divisor	deler
@@ -21690,6 +21785,7 @@ tan of A's turn	tan van de draaiing van A
 tan θ: more than 0	tan θ: meer dan 0
 tan(x/2) has no value between\nthe limits: split it at π	tan(x/2) heeft geen waarde tussen\nde grenzen: splits bij π
 tan(y-direction, vertical)	tan(y-richting, verticaal)
+tan, sec, cosec and cot are fractions made of sin and cos. Then the quotient rule can be used	tan, sec, cosec en cot zijn breuken met sin en cos. Dan werkt de quotiëntregel
 tan=sin÷cos: cos cancels	tan=sin÷cos: cos valt weg
 tangent	tangens
 tangent at %s	raaklijn in %s
@@ -21973,6 +22069,7 @@ time=amount/rate. Per g and per kg are changed into the same unit	tijd=hoeveelhe
 times	keer
 times %s	keer %s
 times U\xe5\xca = #	keer U\xe5\xca = #
+times ⑥%d	maal ⑥%d
 to	tot
 to 2 s.f., as the data	op 2 s.f., zoals de gegevens
 to 2nd angle	tot 2e hoek
@@ -22777,6 +22874,7 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 ⑥0 is in it already: times n	⑥0 zit er al in: keer n
 ⑥0 is never 0, so no solution	⑥0 is nooit 0, dus geen oplossing
 ⑥0 is not 0	⑥0 is niet 0
+⑥0 is not defined at ⑥1	⑥0 is niet gedefinieerd bij ⑥1
 ⑥0 is not enough: it slips	⑥0 is niet genoeg: hij glijdt weg
 ⑥0 is not whole: ⑥1 values	⑥0 is niet geheel: ⑥1 waarden
 ⑥0 is prime	⑥0 is een priemgetal
@@ -22980,3 +23078,258 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: boekje
 One value has no standard\ndeviation: it divides by n-1	Eén waarde heeft geen standaard-\nafwijking: er wordt door n-1 gedeeld
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(gemiddelde van %s)² = %s-%s×%s² = %s
+When %s = ⑥0, u = ⑥1. When %s = ⑥2, u = ⑥3.	Als %s = ⑥0, u = ⑥1. Als %s = ⑥2, u = ⑥3.
+Try one word of the question:	Probeer één woord uit de vraag:
+tangent, roots, friction, mean	tangent, roots, friction, mean
+Maths	Wiskunde
+[CATALOG]\tSearch: {try it now}	[CATALOG]\tZoeken: {probeer het}
+Prove, show that, disprove	Bewijzen, aantonen, weerleggen
+Prove it, or find a counter example	Bewijzen, of een tegenvoorbeeld vinden
+Sums of terms, no solutions, contradiction	Sommen, geen oplossing, tegenspraak
+Every line from one side to the other	Elke regel van de ene kant naar de andere
+Roots, factors, functions, graphs moved	Nulpunten, factoren, functies, grafieken
+Where a line and a curve meet	Waar een lijn en een kromme snijden
+Roots of a quadratic, cubic or quartic	Nulpunten, van graad 2 tot graad 4
+How many roots, or k for equal roots	Hoeveel oplossingen, of k voor één
+The values of k for which they meet or not	De k waarvoor ze snijden of niet
+Show a factor, find k, factorise fully	Factor aantonen, k vinden, ontbinden
+Split a fraction into A/( ) + B/( )	Splitsen in A/( ) + B/( )
+Domain, range, inverse, composite fg(x)	Domein, bereik, inverse, fg(x)
+What f(x+a), f(ax), af(x) do to the graph	Wat f(x+a), f(ax), af(x) doen
+Where a point goes when the graph moves	Waar een punt heen gaat
+Find a, b, c from points and conditions	a, b, c vinden uit punten en voorwaarden
+Coordinates	Coördinaten
+Lines, circles, parametric curves	Lijnen, cirkels, parameterkrommen
+Midpoint, length, gradient, line equation	Midden, lengte, helling, vergelijking
+Centre, radius, equation, tangent	Middelpunt, straal, vergelijking, raaklijn
+dy/dx, tangent, area, Cartesian equation	dy/dx, raaklijn, oppervlakte, cartesisch
+Parallel, perpendicular, which shape it is	Evenwijdig, loodrecht, welke figuur
+Sequences	Rijen
+Series, sums, binomial expansion	Reeksen, sommen, binomium
+(a+bx)^n in rising powers, where valid	(a+bx)^n in machten, waar het geldt
+One term, or the unknown in the bracket	Eén term, of de onbekende tussen haakjes
+nth term and sum, with a and d	n-de term en som, met a en d
+nth term, sum, sum to infinity, with a and r	n-de term, som, oneindige som, a en r
+u(n+1)=pu(n)+q: find p and q, the limit	u(n+1)=pu(n)+q: p, q en de limiet
+Terms with k in them: find k	Termen met k: vind k
+u(n+1) with k in it: find k, add the terms	u(n+1) met k: vind k, tel op
+Trigonometry	Goniometrie
+Triangles, sectors, trig equations	Driehoeken, sectoren, vergelijkingen
+Every angle in the range, in any unit	Elke hoek in het interval
+a sin x + b cos x as one sine or cosine	a sin x + b cos x als één sinus
+Missing sides, angles and the area	Zijden, hoeken en de oppervlakte
+Arc length, area of a sector or segment	Booglengte, oppervlakte van een sector
+Tides, wheels, daylight: a sine model	Getijden, wielen, daglicht: sinusmodel
+Exponentials, Logs	Exp., logaritmen
+Growth, decay, equations with logs	Groei, verval, vergelijkingen met log
+Solve it with the laws of logs	Oplossen met de rekenregels voor log
+Write a log with the letters given	Een log schrijven met de letters
+Growth, decay: constants, values, times	Constanten, waarden, tijden
+Put values in, solve for the one missing	Invullen, de ontbrekende oplossen
+Differentiation	Differentiëren
+Gradients, tangents, turning points, rates	Hellingen, raaklijnen, toppen, snelheden
+Turning points, maximum or minimum	Toppen, maximum of minimum
+The line that touches, or is perpendicular	De lijn die raakt, of loodrecht staat
+The largest area or volume, the least cost	De grootste oppervlakte, laagste kosten
+dV/dt from dr/dt: the chain rule	dV/dt uit dr/dt: de kettingregel
+Areas, methods, differential equations	Oppervlakten, methoden, diff.verg.
+Area between a curve and a line or the axis	Oppervlakte tussen kromme en lijn
+Integrate with a letter u for part of it	Integreren met u voor een deel ervan
+Integrate a product: x sin x, x ln x	Een product integreren: x sin x, x ln x
+A new integral from the values given	Een nieuwe integraal uit de waarden
+Separate the variables, find the constant	Variabelen scheiden, constante vinden
+Roots by iteration, the trapezium rule	Nulpunten door iteratie, trapeziumregel
+Show a root lies between, then iterate	Oplossing insluiten, dan itereren
+Closer to a root, one step at a time	Stap voor stap dichter bij de oplossing
+Estimate an area from strips	Een oppervlakte schatten met stroken
+How far an estimate is from the true value	Hoe ver de schatting ernaast zit
+Position vectors, lengths, shapes	Plaatsvectoren, lengten, figuren
+AB, its length, the angle, a unit vector	AB, de lengte, de hoek, eenheidsvector
+A point that divides a line in a ratio	Een punt dat een lijnstuk verdeelt
+Averages, spread, outliers, correlation	Gemiddelden, spreiding, correlatie
+Averages, spread, outliers, comparing	Gemiddelden, spreiding, uitschieters
+Heights and widths of bars, frequencies	Hoogten, breedten, frequenties
+A curve over a histogram	Een kromme over een histogram
+What AQA's data on cars says	Wat de gegevens van AQA over auto's zeggen
+The line of best fit, y = a + bx	De best passende lijn, y = a + bx
+Venn diagrams, tables, given that	Venndiagrammen, tabellen, gegeven dat
+P(A and B), P(A or B), P(A given B)	P(A en B), P(A of B), P(A gegeven B)
+Probabilities from a two-way table	Kansen uit een kruistabel
+Three sets: fill the diagram, read it	Drie verzamelingen: invullen, aflezen
+Fill the diagram, find the missing values	Diagram invullen, ontbrekende waarden
+Two or more picked, without replacement	Twee of meer trekken, zonder terugleggen
+Two things, each normal: both happen	Twee normale: allebei gebeuren
+The chance doesn't change with x	De kans verandert niet met x
+What is expected to be won or lost	Wat naar verwachting wint of verliest
+A table of x and P(X=x): E(X), Var(X)	Tabel van x en P(X=x): E(X), Var(X)
+Distributions	Verdelingen
+Binomial and normal	Binomiaal en normaal
+P(X=x), at most, at least, mean, variance	P(X=x), hoogstens, minstens, variantie
+P(a<X<b), or find x, the mean or the SD	P(a<X<b), of x, gemiddelde, afwijking
+A binomial worked out with the normal	Een binomiale met de normale benaderen
+Hypothesis Tests	Hypothesetests
+H0, H1, critical region, conclusion	H0, H1, kritiek gebied, conclusie
+Has the proportion changed? And why	Is de verhouding veranderd?
+Has the mean changed? And why	Is het gemiddelde veranderd?
+Is there correlation? And why	Is er correlatie?
+suvat, graphs, projectiles, calculus	suvat, grafieken, worpen, afgeleiden
+s, u, v, a, t: any three give the others	s, u, v, a, t: uit drie volgt de rest
+Distance and acceleration from the graph	Afstand en versnelling uit de grafiek
+Speeds up, steady, slows down	Versnelt, constant, vertraagt
+s, v, a as formulae in t: from one to another	s, v, a als formules in t
+Position, velocity, force with i and j	Plaats, snelheid, kracht met i en j
+Range, height, time and speed of a throw	Bereik, hoogte, tijd, snelheid van een worp
+F=ma, friction, pulleys, moments	F=ma, wrijving, katrollen, momenten
+Add the forces, then F=ma	Krachten optellen, dan F=ma
+Weight, reaction, friction, acceleration	Gewicht, reactie, wrijving, versnelling
+Tension, acceleration of two things joined	Spankracht, versnelling van twee lichamen
+The tension in each string	De spankracht in elk touw
+A beam on supports: reactions, distances	Balk op steunen: reacties, afstanden
+A ladder on a wall: friction and reactions	Ladder tegen de muur: wrijving, reacties
+What to write for: state an assumption	Wat te schrijven: noem een aanname
+a+bi, Argand diagrams, roots	a+bi, complexe vlak, wortels
+Add, multiply, divide, modulus, argument	Optellen, delen, modulus, argument
+Solve z^n = w, or a polynomial	z^n = w of een veelterm oplossen
+The roots as corners of a polygon	De wortels als hoeken van een veelhoek
+Draw a locus, greatest and least |z| and arg	Meetkundige plaats, |z| en arg
+cos 5x in powers of cos x, and back	cos 5x in machten van cos x, en terug
+Sum a series of sines or cosines	Som van een reeks sinussen of cosinussen
+What w = f(z) does to a line or circle	Wat w = f(z) met een lijn of cirkel doet
+Inverse, transformations, eigenvalues	Inverse, transformaties, eigenwaarden
+Multiply, determinant, inverse, solve	Product, determinant, inverse, oplossen
+Matrix of a rotation, reflection, stretch	Matrix van een draaiing of spiegeling
+Three equations: one point, a line, or none	Drie vergelijkingen: punt, lijn of niets
+Factorise it by rows and columns	Ontbinden met rijen en kolommen
+Eigenvectors, powers of a matrix	Eigenvectoren, machten van een matrix
+A matrix fits its own equation	Een matrix voldoet aan haar vergelijking
+3D Vectors	3D-vectoren
+Lines, planes, distances, angles	Lijnen, vlakken, afstanden, hoeken
+Where they meet, the angle, the distance	Waar ze snijden, de hoek, de afstand
+Normal to two vectors, area, volume	Loodrecht op twee vectoren, inhoud
+The angles a vector makes with the axes	De hoeken van een vector met de assen
+Prove for every whole number n	Bewijzen voor elk geheel getal n
+Prove the formula for a sum	De formule voor een som bewijzen
+Prove it is divisible by a number	Bewijzen dat het deelbaar is
+Prove the formula for a power of a matrix	De formule voor een macht van een matrix
+Prove the formula for a sequence	De formule voor een rij bewijzen
+Prove the formula for the nth derivative	De formule voor de n-de afgeleide
+Algebra, Series	Algebra, reeksen
+Roots, sums, Maclaurin, limits	Wortels, sommen, Maclaurin, limieten
+Sums and products of roots, new equations	Sommen en producten van wortels
+Standard sums, the method of differences	Bekende sommen, verschilmethode
+The series of f(x) in powers of x	De reeks van f(x) in machten van x
+The series of f(x) in powers of x-a	De reeks van f(x) in machten van x-a
+The limit of a fraction that gives 0/0	De limiet van een breuk die 0/0 geeft
+Solve it with a fraction or a modulus	Oplossen met een breuk of modulus
+The nth derivative of a product	De n-de afgeleide van een product
+Curves	Krommen
+Asymptotes, conics, polar curves	Asymptoten, kegelsneden, poolkrommen
+Asymptotes, turning points, the range	Asymptoten, toppen, het bereik
+Ellipse, hyperbola, parabola: draw, move	Ellips, hyperbool, parabool tekenen
+Its equation from focus and directrix	Vergelijking uit brandpunt, richtlijn
+Draw it, area, tangents, Cartesian form	Tekenen, oppervlakte, raaklijnen
+Improper integrals, volumes, arc length	Oneigenlijke integralen, inhoud, boog
+To infinity, mean value, volume turned	Tot oneindig, gemiddelde, inhoud
+Length of a curve, area of its surface	Lengte van een kromme, oppervlakte
+Find and use a formula for I(n)	Een formule voor I(n) vinden, gebruiken
+Integrate or solve with t=tan(x/2)	Integreren of oplossen met t=tan(x/2)
+Partial derivatives, saddle, tangent plane	Partiële afgeleiden, zadel, raakvlak
+Hyperbolic	Hyperbolisch
+Solve it, with the answers as logs	Oplossen, met logaritmen als antwoord
+Definitions, graphs, identities, inverses	Definities, grafieken, identiteiten
+Diff. Equations	Diff.verg.
+First and second order, coupled, damping	Orde 1 en 2, gekoppeld, demping
+Integrating factor, or second order	Integrerende factor, of tweede orde
+Two equations together: x and y in t	Twee vergelijkingen samen: x en y in t
+Light, heavy or critical damping	Lichte, zware of kritieke demping
+Solve it with the substitution given	Oplossen met de gegeven substitutie
+The solution as a series in x	De oplossing als reeks in x
+Simpson, Euler, iteration, errors	Simpson, Euler, iteratie, fouten
+Estimate an area: Simpson, mid-ordinate	Oppervlakte schatten: Simpson, midden
+Estimate y step by step from dy/dx	y stap voor stap schatten uit dy/dx
+Bisection, false position, secant	Bisectie, regula falsi, secans
+How fast it converges, a better value	Hoe snel het convergeert, beter getal
+Midpoint, trapezium, Simpson together	Midden, trapezium, Simpson samen
+Forward and central difference	Voorwaarts en centraal verschil
+Newton's and Lagrange's polynomial	Veelterm van Newton en Lagrange
+Absolute and relative error, rounding	Absolute en relatieve fout, afronden
+Random Variables	Kansvariabelen
+Poisson, uniform, exponential, pdf	Poisson, uniform, exponentieel, dichtheid
+E(X), Var(X), and of aX+b	E(X), Var(X), en van aX+b
+P(X=x), at most, at least, two together	P(X=x), hoogstens, minstens, twee samen
+How many tries until the first success	Hoeveel pogingen tot het eerste succes
+Any value as likely as another	Elke waarde even waarschijnlijk
+The waiting time until it happens	De wachttijd tot het gebeurt
+Find k, the mean, the median, F(x)	k, gemiddelde, mediaan, F(x) vinden
+G(t): mean and variance from it	G(t): gemiddelde en variantie eruit
+Several normal values added or averaged	Normale waarden opgeteld of gemiddeld
+The chance that some of them do it	De kans dat sommigen het doen
+Random numbers used for a probability	Toevalsgetallen voor een kans
+Tests, Estimates	Toetsen, schatten
+Chi squared, t test, intervals	Chi-kwadraat, t-toets, intervallen
+Are two things linked? A table of counts	Hangen ze samen? Een tabel met aantallen
+Does the data fit the model?	Passen de gegevens bij het model?
+Has the mean or median changed?	Is gemiddelde of mediaan veranderd?
+Between which values the mean lies	Tussen welke waarden het gemiddelde ligt
+Critical region, both errors, power	Kritiek gebied, beide fouten, vermogen
+Do two groups have the same mean?	Hebben twee groepen één gemiddelde?
+Has the spread changed? Are two the same?	Is de spreiding veranderd?
+Compare two groups by their ranks	Twee groepen vergelijken op rang
+Do two rankings agree?	Komen twee ranglijsten overeen?
+r and the line from the data	r en de lijn uit de gegevens
+The line and residuals from Sxx, Sxy, Syy	Lijn en residuen uit Sxx, Sxy, Syy
+Use the line: is the estimate reliable?	Is de schatting betrouwbaar?
+Is it unbiased? Which one is better?	Is hij zuiver? Welke is beter?
+What to write for: explain, comment	Wat te schrijven: leg uit, bespreek
+Momentum, Energy	Impuls, energie
+Collisions, impulse, work, power	Botsingen, stoot, arbeid, vermogen
+Speeds after they hit, e, energy lost	Snelheden na de botsing, e, energie
+Will they collide again?	Botsen ze nog een keer?
+Speed and direction after a wall or floor	Snelheid en richting na muur of vloer
+Two spheres that hit at an angle	Twee bollen die schuin botsen
+Force x time = change of momentum	Kracht x tijd = verandering van impuls
+Work done, kinetic and potential energy	Arbeid, kinetische en potentiële energie
+Power, driving force, greatest speed	Vermogen, aandrijfkracht, topsnelheid
+Two blocks joined, by energy	Twee blokken verbonden, met energie
+Hooke's law, the energy in a spring	Wet van Hooke, energie in een veer
+Check or find a formula by M, L, T	Een formule controleren met M, L, T
+Circles, SHM	Cirkels, trilling
+Circular motion, oscillations	Cirkelbeweging, trillingen
+Conical pendulum, bends, a turning disc	Conische slinger, bochten, draaischijf
+Will it go all the way round? Tension	Gaat het helemaal rond? Spankracht
+Period, amplitude, speed, time	Periode, amplitude, snelheid, tijd
+Centre of mass, toppling, rods	Zwaartepunt, omkantelen, staven
+A lamina or solid made of parts	Plaat of lichaam uit delen
+Of a region under a curve, by integration	Van een gebied onder een kromme
+Which happens first on a slope	Wat op een helling het eerst gebeurt
+Three forces that balance	Drie krachten in evenwicht
+One force and a turning effect instead	Eén kracht en een koppel in plaats ervan
+Friction at the wall and at the ground	Wrijving aan de muur en op de grond
+A rod on a peg, or fixed at a hinge	Een staaf op een pen of aan een scharnier
+More Motion	Meer beweging
+Projectiles, vectors, variable force	Worpen, vectoren, veranderlijke kracht
+Thrown up or down a slope	Een helling op of af gegooid
+y in terms of x, what can be reached	y uitgedrukt in x, wat bereikbaar is
+Differentiate and integrate i, j, k	i, j, k differentiëren en integreren
+Resistance that depends on speed, or x	Weerstand die van snelheid of x afhangt
+Where and when they meet	Waar en wanneer ze elkaar treffen
+What to write for: explain, improve	Wat te schrijven: leg uit, verbeter
+Discrete, Numbers	Discreet, getallen
+Networks, groups, congruences, counting	Netwerken, groepen, congruenties
+Networks, critical path, games, simplex	Netwerken, kritiek pad, spelen, simplex
+Cayley tables, subgroups, order	Cayleytabellen, ondergroepen, orde
+Is it associative? Identity, inverses	Associatief? Neutraal element, inversen
+Solve ax = b (mod n)	ax = b (mod n) oplossen
+The HCF, and ax + by = HCF	De GGD, en ax + by = GGD
+The remainder or last digit of a power	Rest of laatste cijfer van een macht
+Tests for 3, 9, 11, missing digits	Regels voor 3, 9, 11, ontbrekende cijfers
+Change a number to another base	Een getal in een ander grondtal
+Arrangements, choices, codes	Rangschikkingen, keuzes, codes
+The formula for u(n) from u(n+1)	De formule voor u(n) uit u(n+1)
+What to know, topic by topic	Wat je moet weten, per onderwerp
+Motion, Speed	Beweging
+Equilibrium	Evenwicht
+TeX Typing	TeX-invoer
+TeX Typing (Experimental)	TeX-invoer (experimenteel)
+Typed maths looks like print.	Formules zien er gedrukt uit.
+× is shown as a dot.	× wordt een punt.

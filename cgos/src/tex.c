@@ -22,9 +22,10 @@
 enum { E15, E17, E19, E24, E28 };
 static uint8_t const em_px[] = { 15, 17, 19, 24, 28 }, em_xh[] = { 7, 7, 8, 10, 12 }, em_axis[] = { 4, 5, 5, 7, 8 };      /* (tools/mktexfont.py's; axis: the row of a fraction's bar) */
 /* a page's sizes: a formula on a line of its own, one in a sentence: its letters, its raised ones, what is raised in those */
-static uint8_t const sizes[4][2][3] = {
+static uint8_t const sizes[5][2][3] = {
     { { E19, E15, E15 }, { E17, E15, E15 } }, { { E24, E17, E15 }, { E19, E15, E15 } }, { { E28, E19, E15 }, { E24, E17, E15 } },
-    { { E19, E15, E15 }, { E19, E15, E15 } } };
+    { { E19, E15, E15 }, { E19, E15, E15 } },
+    { { E28, E19, E17 }, { E19, E17, E17 } } };             /* V210TEXIN: a line that is typed: figures as high as Casio's, powers no lower than its */
 static uint8_t const *now;                  /* one of these */
 enum { SD, ST, SS, SSS };                   /* the styles: on its own line, in a sentence, raised, raised twice */
 static int set_of(int s) { return now[s < SS ? 0 : s - 1]; }
@@ -40,18 +41,42 @@ static void ask(int set, int id, tx_glyph_t *g)
     default:  tx_28(id, g, NULL, 0, 0, 0, 0, 0, NULL, 0);
     }
 }
+#ifndef TEX_IN
+bool tex_letters_line(int size) { return size < 2 || PART_QUIET(texm); }       /* maths in lines of words, or a size smaller: never the largest of its size */
 bool tex_letters(int size)                 /* (the three smaller sets are the engine's own pack: every page has them) */
 {
     unsigned want = 0;
     for(int k = 0; k < 6; k++) want |= 1u << sizes[size][k / 3][k % 3];
     return (!(want >> E24 & 1) || PART_QUIET(texm)) && (!(want >> E28 & 1) || PART_QUIET(texl));
 }
+#endif
 
 //--- The list -------------------------------------------------------------------------------------------------------------------------
 
 static tp_t *tp;
 static int tn, tcap;
 static bool bad;
+/* V210TEXIN: a line that is typed (TEX_TYPED). What an item looks like depends on what stands before it alone, so that a key moves nothing to the left of
+   the cursor; an empty box is drawn; the cursor's place and the lit run's ends are entries of the list like a letter (TP_HERE, TP_LIT), so they move with
+   the fraction or the root they are in */
+#ifdef TEX_IN
+enum { typed = true };                  /* texin.c: this file once more, for the typed line alone, in a part of its own: a page that is read opens none of it, */
+#define tex_measure texin_measure
+#define tex_draw texin_draw
+#define tex_x_of texin_x_of
+#define tex_places texin_places
+#define OPEN_PART() LATE(texin)
+#else
+enum { typed = false };                 /* ... and here the compiler leaves out what only a typed line has */
+#define OPEN_PART() LATE(tex)
+#endif
+static bool times;                      /* × stays × (there is a vector or a matrix in the line) */
+static cursor_t const *cur_;            /* where the cursor is, NULL: none */
+static expr_t const *lit_;              /* what has the lit run: items lit_a to lit_b */
+static int lit_a, lit_b;
+static bool coloured;                   /* the line that is typed in: its brackets have Casio's colours, by depth */
+static int depth;
+static bool e_small;                    /* the whole line is a small one */
 typedef struct { int w, h, d; } box_t;      /* h rows above the base line, d below it */
 
 static tp_t *add(int kind, int id, int s, int x, int y, int w, int h)
@@ -73,6 +98,17 @@ static void grow(box_t *b, box_t const *a, int dy)       /* b holds a, dy lower,
     if(a->d + dy > b->d) b->d = a->d + dy;
 }
 static void rule(int s, int x, int y, int w, int h) { add(TP_RULE, 0, s, x, y, w, h); }
+/* the place before item i of e is at x; b: what the cursor is as high as; wide: the item's width */
+static void here(expr_t const *e, int i, int s, int x, box_t const *b, int wide)
+{
+    if(!typed) return;
+    if(cur_ && cur_->e == e && cur_->pos == i) {
+        int const em = em_px[set_of(s)], up = em * 19 / 28, low = e->n ? em * 4 / 28 : 0;       /* (an empty box: as high as that) */
+        int const h = b && b->h > up ? b->h : up, d = b && b->d > low ? b->d : low;
+        add(TP_HERE, wide, s, x, -h, s >= SS || e->small, h + d);
+    }
+    if(e == lit_ && (i == lit_a || i == lit_b)) add(TP_LIT, i == lit_b, s, x, 0, 0, 0);
+}
 
 //--- Letters --------------------------------------------------------------------------------------------------------------------------
 
@@ -116,6 +152,18 @@ static box_t letter(uint16_t c, int look, int s, int x, int *over)
     tx_map_t const *m = mapped(c);
     if(m && look == L_BOLD && !m->it[L_BOLD]) return glyph(m->it[L_SLANT], s, x, TP_FAT, over);
     if(m) return glyph(m->it[look == L_BOLD && s >= SS && set_of(s) == E15 ? L_UP : look], s, x, look == L_BOLD && set_of(s) == E15 ? TP_FAT : TP_LETTER, over);
+    if(typed) {                             /* (a sign of Casio's keys that print doesn't have: as Casio draws it) */
+        if(c == 0x89 || c == 0x99) return letter(c == 0x89 ? '+' : '-', look, s, x, over);
+        if(c == 0xE6F1) return letter('y', L_SLANT, s, x, over);
+        if(c == 0x86) return glyph(TX_ROOT, s, x, TP_LETTER, over);
+        if(c == 0x1C || c == 0xE5B1) return letter(c == 0x1C ? 'C' : 'P', L_UP, s, x, over);      /* 5C3: upright, so it isn't the letter C */
+#ifdef M2_HOST
+        if(getenv("SIM_TEXLOG")) fprintf(stderr, "TEXCASIO %x\n", c);
+#endif
+        bool const little = s >= SS || e_small;
+        add(TP_CASIO, c, s, x, little ? -14 : -20, little, 0);
+        return (box_t){ little ? 12 : 18, little ? 13 : 19, little ? 3 : 2 };
+    }
     /* not one of TeX's here: in the words' letters */
     char one[3] = { (char)(c < 0x100 ? c : c >> 8), (char)(c < 0x100 ? 0 : c), 0 };
     bool const small = s >= SS;
@@ -143,11 +191,55 @@ static int name_in(char const *t, int n, bool raised, int *skip)
     for(int i = 1; i < n; i++) if(t[i] < 'a') return 0;          /* a word: "constant" */
     return n;
 }
+/* V210TEXIN: is the letter item i is one of a word (No Solution, Mat A, solve( letter by letter)? What is typed with ALPHA is a capital, whatever it is drawn as,
+   so a word is a run with small letters in it */
+static bool is_letter(expr_t const *e, int i)
+{
+    if(i < 0 || i >= e->n || e->it[i].kind != IT_CHAR) return false;
+    int const c = e->it[i].code;
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+}
+static bool of_word(expr_t const *e, int i)
+{
+    if(!is_letter(e, i)) return false;
+    if(m2_spelled(e, i)) return true;
+    int p = i, q = i + 1, low = 0, skip;
+    while(is_letter(e, p - 1)) p--;
+    while(is_letter(e, q)) q++;
+    char t[24];
+    int const n = q - p;
+    if(n < 2 || n > 23) return n > 23;
+    for(int k = 0; k < n; k++) { t[k] = (char)e->it[p + k].code; low += t[k] >= 'a'; }
+    if(low < n - 1) return false;
+    if(low < n) return n > 2 || !memcmp(t, "No", 2);
+    bool const alone = p > 0 && e->it[p - 1].kind == IT_CHAR && e->it[p - 1].code == ' ' && q < e->n && e->it[q].kind == IT_CHAR && e->it[q].code == ' ';
+    return n > 3 || alone || name_in(t, n, false, &skip) == n;
+}
+/* ... and is it a figure (or the sign before them) of a power of ten after Casio's one-character \xd7 10 (0x0F)? */
+static bool of_ten(expr_t const *e, int i)
+{
+    int k = i;
+    if(e->it[k].kind != IT_CHAR) return false;
+    int const c = e->it[k].code;
+    if(!((c >= '0' && c <= '9') || c == '-' || c == '+' || c == 0x87)) return false;
+    if(c >= '0' && c <= '9') while(k > 0 && e->it[k - 1].kind == IT_CHAR && e->it[k - 1].code >= '0' && e->it[k - 1].code <= '9') k--;
+    if(k > 0 && k <= i && e->it[k - 1].kind == IT_CHAR && (c >= '0' && c <= '9') && (e->it[k - 1].code == '-' || e->it[k - 1].code == '+' || e->it[k - 1].code == 0x87)) k--;
+    return k > 0 && e->it[k - 1].kind == IT_CHAR && e->it[k - 1].code == 0x0F;
+}
 static int plain(expr_t const *e, int i)    /* the letter item i is, 0: none */
 {
     if(e->it[i].kind != IT_CHAR || e->it[i].up) return 0;
     int const c = m2_shown_code(e, i);
     return c == 0x90 ? 'x' : (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ? c : 0;
+}
+/* a function's name is what comes next: TeX's own thin space stands before it, a typed one goes */
+static bool name_next(expr_t const *e, int i, int b, bool raised)
+{
+    char t[8];
+    int k = 0, skip;
+    if(i < b && e->it[i].kind == IT_CHAR) { int const c = m2_shown_code(e, i); if(c >= TOK_SIN && c <= TOK_LN) return true; }
+    while(k < 7 && i + k < b && plain(e, i + k)) { t[k] = (char)plain(e, i + k); k++; }
+    return k < 6 && name_in(t, k, raised, &skip) && !skip;
 }
 /* [H⁺], [NO_2]: a concentration, its letters upright: it begins with a capital, and has only letters, numbers, charges */
 static bool chemical(expr_t const *e, int a, int b)
@@ -230,8 +322,22 @@ static box_t bracket(int c, int h, int d, int s, int x, bool open)
 }
 
 static box_t put(expr_t const *e, int a, int b, int s, int look, bool low);
-static box_t slot(expr_t const *e, int s, int look, bool low) { return e ? put(e, 0, e->n, s, look, low) : (box_t){ 0, 0, 0 }; }
+static box_t slot(expr_t const *e, int s, int look, bool low)
+{
+    if(!e) return (box_t){ 0, 0, 0 };
+    if(e->n || !typed) return put(e, 0, e->n, s, look, low);
+    /* nothing typed in it yet: a box as large as a figure */
+    int const em = em_px[set_of(s)], w = em * 13 / 28 + 1, h = em * 19 / 28;
+    add(TP_BOX, 0, s, 1, -h, w, h);
+    box_t const b = { w + 3, h + 1, 0 };
+    here(e, 0, s, 0, NULL, w + 1);
+    return b;
+}
+/* the brackets' colour from the list's entry on */
+static void tint(int from, int deep) { if(coloured) for(int i = from; i < tn; i++) tp[i].set |= (uint8_t)((1 + deep % 5) << 4); }
 static int up(int s) { return s < SS ? SS : SSS; }
+static int thin_gap(int s) { int const g = part(s, 167); return g < 3 ? 3 : g; }
+static bool is_name(int c) { return c >= TOK_BASE || (c >= 0xD000 && c < 0xE000); }      /* a key's or the Catalog's name, one item */
 
 static box_t root(expr_t const *of, expr_t const *index, int s, int look)
 {
@@ -254,13 +360,10 @@ static box_t root(expr_t const *of, expr_t const *index, int s, int look)
     return (box_t){ lead + sign + r.w + 2, index && n.h > -top + 1 ? n.h : -top + 1, low };
 }
 
-static box_t fraction(expr_t const *over, expr_t const *under, int s, int look)
+/* what is over the bar is in the list from at on, what is under it from mid on */
+static box_t stacked(int at, int mid, box_t n, box_t d, int s)
 {
-    int const inner = s < SS ? s + 1 : SSS, ax = em_axis[set_of(s)], clear = s == SD ? 3 : 2;
-    int const at = tn;
-    box_t n = slot(over, inner, look, false);
-    int const mid = tn;
-    box_t d = slot(under, inner, look, true);
+    int const ax = em_axis[set_of(s)], clear = s == SD ? 3 : 2;
     int w = (n.w > d.w ? n.w : d.w) + (s == SD ? 4 : 2);
     int ny = part(s, s == SD ? 600 : 400), dy = part(s, s == SD ? 640 : 360);
     if(ny < ax + clear + n.d) ny = ax + clear + n.d;
@@ -269,6 +372,14 @@ static box_t fraction(expr_t const *over, expr_t const *under, int s, int look)
     move(mid, 1 + (w - d.w) / 2, dy);
     rule(s, 1, -ax, w, 1);
     return (box_t){ w + 2, ny + n.h, dy + d.d };
+}
+static box_t fraction(expr_t const *over, expr_t const *under, int s, int look)
+{
+    int const inner = s < SS ? s + 1 : SSS, at = tn;
+    box_t const n = slot(over, inner, look, false);
+    int const mid = tn;
+    box_t const d = slot(under, inner, look, true);
+    return stacked(at, mid, n, d, s);
 }
 
 /* a matrix, or the rows of cases. round: ND_DET, ND_COL, ND_CASES, -1: [ ] */
@@ -327,7 +438,8 @@ static int raised_of(int c)                 /* ² ₂ ⁺ ₋ as a character: wh
 {
     if(c >= 0xE5C0 && c <= 0xE5C9) return '0' + c - 0xE5C0;
     if(c >= 0xE5D0 && c <= 0xE5D9) return 0x10000 + '0' + c - 0xE5D0;
-    static struct { uint16_t c; uint8_t is, low; } const odd[] = { { 0xE5CB, '+', 0 }, { 0xE5CC, '-', 0 }, { 0xE5DB, '+', 1 }, { 0xE5DC, '-', 1 }, { 0xE5DD, 'x', 0 }, { 0xE5DE, 'n', 1 },
+    if(c >= 0xE730 && c <= 0xE739) return 0x10000 + '0' + c - 0xE730;      /* (the small ones of u₂) */
+    static struct { uint16_t c; uint8_t is, low; } const odd[] = { { 0xE5CB, '+', 0 }, { 0xE5CC, '-', 0 }, { 0xE5DB, '+', 1 }, { 0xE5DC, '-', 1 }, { 0xE5DD, 'x', 0 }, { 0xE5CD, '0', 1 }, { 0xE5CE, '1', 1 }, { 0xE5CF, '2', 1 }, { 0xE5DE, 'n', 1 },
         { 0xE82E, 'n', 0 }, { 0xE829, 'i', 0 }, { 0xE84C, 'x', 1 }, { 0xE840, 'i', 1 }, { 0xE83D, 'a', 1 }, { 0xE83C, 'T', 0 } };
     for(unsigned k = 0; k < sizeof odd / sizeof *odd; k++) if(odd[k].c == c) return odd[k].is + (odd[k].low ? 0x10000 : 0);
     return 0;
@@ -335,28 +447,32 @@ static int raised_of(int c)                 /* ² ₂ ⁺ ₋ as a character: wh
 static bool lifted(item_t const *it) { return it->kind == IT_CHAR && (it->code == '\'' || it->code == 0xE6DD || it->code == 0x8C || it->code == 0x9C); }     /* a prime, a degree sign: small and high */
 static bool is_script(item_t const *it)
 {
-    return it->kind == IT_POW || (it->kind == IT_NOTE && it->code == ND_SUB) || lifted(it) || (it->kind == IT_CHAR && raised_of(it->code));
+    return it->kind == IT_POW || (it->kind == IT_NOTE && it->code == ND_SUB) || lifted(it) || (it->kind == IT_CHAR && raised_of(it->code)) || (typed && it->kind == IT_CHAR && it->code == 0xE5CA);
 }
 
 /* what is raised and lowered behind a thing that is n, from item i on: at x. over: how much further right the raised part stands; flat: the thing is one
    letter (its power stands as high as every letter's). The item after them; *w: how wide they are */
+static int script_x[64];                /* V210TEXIN: where each of the last run's began, from the thing's end: the cursor's places among them */
 static int scripts(expr_t const *e, int i, int b, box_t *n, int s, int look, bool low, int x, int over, bool flat, int *w)
 {
     box_t hi = { 0, 0, 0 }, lo = { 0, 0, 0 };
     int const t = up(s), at = tn;
     int his = 0;                            /* (the raised ones are kept first in the list by a mark: their y is moved after) */
     uint8_t which[64];                      /* (not static: what is raised can have scripts of its own) */
-    int groups = 0, start[64];
+    int groups = 0, start[64], began[64];
     for(; i < b && is_script(&e->it[i]); i++) {
         item_t const *it = &e->it[i];
         int const c = it->kind == IT_CHAR ? it->code : 0, r = c ? raised_of(c) : 0;
+        if(typed && c && of_ten(e, i)) break;
         bool const below = r >> 16 || it->kind == IT_NOTE;
         box_t *const q = below ? &lo : &hi;
         if(groups == 63) { bad = true; break; }
-        start[groups] = tn; which[groups++] = below;
         int const px = q->w;
+        began[groups] = px;
+        start[groups] = tn; which[groups++] = below;
         box_t g;
-        if(it->kind == IT_CHAR) g = letter((uint16_t)(r ? (r & 0xffff) == 'x' ? 0x90 : r & 0xffff : c == 0x8C || c == 0x9C ? 0xE873 : 0xE6DD), look, t, 0, NULL);
+        if(c == 0xE5CA) { g = letter('-', L_UP, t, 0, NULL); box_t const one = letter('1', L_UP, t, g.w, NULL); grow(&g, &one, 0); g.w += one.w; }
+        else if(it->kind == IT_CHAR) g = letter((uint16_t)(r ? (r & 0xffff) == 'x' ? 0x90 : r & 0xffff : c == 0x8C || c == 0x9C ? 0xE873 : 0xE6DD), look, t, 0, NULL);
         else g = slot(it->a, t, look == L_BOLD ? L_SLANT : look, below || low);
         move(start[groups - 1], px, 0);
         grow(q, &g, 0);
@@ -377,6 +493,7 @@ static int scripts(expr_t const *e, int i, int b, box_t *n, int s, int look, boo
         tp[j].y = (int16_t)(tp[j].y + (which[k] ? v : -u));
     }
     (void)at;
+    for(int k = 0; k < groups; k++) script_x[k] = began[k] + (which[k] ? 0 : over);
     if(his) grow(n, &hi, -u);
     if(los) grow(n, &lo, v);
     int const a_ = his ? over + hi.w : 0;
@@ -398,8 +515,24 @@ static int closes(expr_t const *e, int i, int b, int c)
 }
 
 static bool above_limits(int nd, int s) { return s == SD && nd != ND_INT; }
+/* V210TEXIN: "r=1", "x→0": a template keeps the letter and where it starts apart. The letter NULL: x, eq 0: only what it starts from */
+static box_t from_to(expr_t const *of, int eq, expr_t const *lo, int t, int look)
+{
+    if(!eq) return slot(lo, t, look, true);
+    box_t n = of ? slot(of, t, look, true) : letter(0x90, look, t, 0, NULL), q;
+    int at = tn;
+    q = letter((uint16_t)eq, L_UP, t, n.w + 1, NULL);
+    grow(&n, &q, 0);
+    n.w += q.w + 2;
+    at = tn;
+    q = slot(lo, t, look, true);
+    move(at, n.w, 0);
+    grow(&n, &q, 0);
+    n.w += q.w;
+    return n;
+}
 /* a sum, a product, an integral, lim, with what belongs to it */
-static box_t large(item_t const *it, int s, int look)
+static box_t large(item_t const *it, int s, int look, expr_t const *of, int eq)
 {
     int const nd = it->code, set = set_of(s), em = em_px[set], t = up(s);
     int over = 0;
@@ -415,7 +548,7 @@ static box_t large(item_t const *it, int s, int look)
     }
     int const mid = tn;
     if(above_limits(nd, s)) {
-        box_t l = slot(lo, t, look, true);
+        box_t l = from_to(of, eq, lo, t, look);
         int const end = tn;
         box_t h = slot(hi, t, look, false);
         int w = n.w > l.w ? n.w : l.w;
@@ -429,7 +562,7 @@ static box_t large(item_t const *it, int s, int look)
         n.w = w;
         return n;
     }
-    box_t l = slot(lo, t, look, true);
+    box_t l = from_to(of, eq, lo, t, look);
     int const end = tn;
     box_t h = slot(hi, t, look, false);
     int const S = em_px[set_of(t)];
@@ -464,10 +597,146 @@ static box_t accent(item_t const *it, int s, int look)
     return n;
 }
 
+/* V210TEXIN: what only the keys make. ( ) round what a sum, a limit, d/dx is of, at x: b holds it too */
+static void round_it(expr_t const *of, int s, int look, bool low, box_t *b)
+{
+    int const in0 = tn, deep = depth++;
+    box_t const in = slot(of, s, look, low);
+    int const mid = tn;
+    box_t const l = bracket('(', in.h, in.d, s, b->w, true);
+    tint(mid, deep);
+    for(int k = in0; k < mid; k++) tp[k].x = (int16_t)(tp[k].x + b->w + l.w);
+    int const end = tn;
+    box_t const r = bracket(')', in.h, in.d, s, b->w + l.w + in.w, false);
+    tint(end, deep);
+    depth = deep;
+    grow(b, &in, 0); grow(b, &l, 0); grow(b, &r, 0);
+    b->w += l.w + in.w + r.w;
+}
+/* what is raised, right of b */
+static void raise(expr_t const *of, int s, int look, bool low, box_t *b)
+{
+    int const at = tn;
+    box_t const hi = slot(of, up(s), look, low);
+    int u = part(s, s == SD ? low ? 330 : 400 : low ? 270 : 320);
+    if(u < hi.d + part(s, 108)) u = hi.d + part(s, 108);
+    move(at, b->w, -u);
+    grow(b, &hi, -u);
+    b->w += hi.w + 1;
+}
+/* a key's or a command's name, n bytes of Casio's codes; look: L_UP but for a letter with its index */
+static box_t name_of(char const *t, int n, int s, int look)
+{
+    box_t b = { 0, 0, 0 };
+    for(int i = 0; i < n; i++) {
+        uint8_t const c1 = (uint8_t)t[i];
+        bool const two = (c1 == 0x7F || (c1 >= 0xE5 && c1 <= 0xE8)) && i + 1 < n;
+        uint16_t const c = two ? (uint16_t)(c1 << 8 | (uint8_t)t[++i]) : c1;
+        int const r = raised_of(c), at = tn;
+        if(c == 0xE5CA || r) {                              /* sin⁻¹ */
+            int const v = up(s), dy = r >> 16 ? part(s, 170) : -part(s, s == SD ? 400 : 320);
+            box_t m = letter(r ? (uint16_t)r : '-', look, v, 0, NULL);
+            if(!r) { box_t const one = letter('1', L_UP, v, m.w, NULL); grow(&m, &one, 0); m.w += one.w; }
+            move(at, b.w, dy);
+            grow(&b, &m, dy);
+            b.w += m.w + 1;
+            continue;
+        }
+        box_t const g = letter(c == 0x90 ? 'x' : c == 0x7F50 ? 'i' : c, look, s, b.w, NULL);
+        grow(&b, &g, 0);
+        b.w += g.w;
+    }
+    return b;
+}
+/* the templates; false: it is none of them */
+static bool template(item_t const *it, int s, int look, bool low, box_t *n, int *cl, int *after)
+{
+    int const em = em_px[set_of(s)], thin = part(s, 167);
+    item_t as = { .kind = IT_NOTE, .b = it->b, .c = it->c };        /* (what large() reads) */
+    int at;
+    box_t q;
+    switch(it->kind) {
+    case IT_MIXED:
+        *n = slot(it->a, s, look, low);
+        at = tn;
+        q = fraction(it->b, it->c, s, look);
+        move(at, n->w + thin / 2, 0);
+        grow(n, &q, 0);
+        n->w += thin / 2 + q.w;
+        *cl = INNER;
+        return true;
+    case IT_POWB:
+        *n = slot(it->a, s, look, low);
+        raise(it->b, s, look, low, n);
+        return true;
+    case IT_INTEG: {
+        as.code = ND_INT;
+        *n = large(&as, s, look, NULL, 0);
+        n->w += thin;
+        at = tn;
+        q = slot(it->a, s, look, low);
+        move(at, n->w, 0);
+        grow(n, &q, 0);
+        n->w += q.w + thin;
+        q = letter('d', look, s, n->w, NULL);
+        grow(n, &q, 0);
+        n->w += q.w;
+        at = tn;
+        q = it->d ? slot(it->d, s, look, low) : letter(0x90, look, s, 0, NULL);
+        move(at, n->w, 0);
+        grow(n, &q, 0);
+        n->w += q.w;
+        *cl = OP; *after = ORD;
+        return true; }
+    case IT_SUM: case IT_LIM: {
+        bool const lim = it->kind == IT_LIM;
+        as.code = lim ? ND_LIM : it->code == 1 ? ND_PROD : ND_SUM;
+        if(lim) { as.a = it->c; as.b = as.c = NULL; }
+        else { as.b = it->c; as.c = it->d; }
+        *n = large(&as, s, look, it->b, lim ? 0xE691 : '=');
+        n->w += thin / 2;
+        round_it(it->a, s, look, low, n);
+        *cl = OP; *after = CLOSE;
+        return true; }
+    case IT_DERIV: {
+        int const v = s < SS ? s + 1 : SSS, times_ = it->code >= 2 && it->code <= 9 ? it->code : 0;
+        box_t two = { 0, 0, 0 };
+        #define TWICE(b) if(times_) { int const at_ = tn; two = letter((uint16_t)('0' + times_), L_UP, up(v), 0, NULL); move(at_, (b).w, -part(v, 320)); grow(&(b), &two, -part(v, 320)); (b).w += two.w + 1; }
+        at = tn;
+        box_t over = letter('d', look, v, 0, NULL);
+        TWICE(over)
+        int const mid = tn;
+        box_t under = letter('d', look, v, 0, NULL);
+        int const at2 = tn;
+        q = it->d ? slot(it->d, v, look, true) : letter(0x90, look, v, 0, NULL);
+        move(at2, under.w, 0);
+        grow(&under, &q, 0);
+        under.w += q.w;
+        TWICE(under)
+        *n = stacked(at, mid, over, under, s);
+        round_it(it->a, s, look, low, n);
+        if(it->b) {                                         /* |x=2 */
+            at = tn;
+            q = from_to(it->d, '=', it->b, up(s), look);
+            int const v_ = part(s, 330) + (q.h > em / 3 ? (q.h - em / 3) / 2 : 0);
+            move(at, n->w + 6, v_);
+            int const top = -part(s, 750), end = v_ + q.d + 1;
+            rule(s, n->w + 3, top, 1, end - top);
+            grow(n, &q, v_);
+            if(end > n->d) n->d = end;
+            if(-top > n->h) n->h = -top;
+            n->w += 6 + q.w + 1;
+        }
+        *cl = INNER; *after = CLOSE;
+        return true; }
+    }
+    return false;
+}
+
 static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
 {
-    box_t o = { 0, 0, 0 };
-    int x = 0, was = NONE, bars = 0;
+    box_t o = { 0, 0, 0 }, left = { 0, 0, 0 };              /* left: the item before, for the cursor beside it */
+    int x = 0, was = NONE, bars = 0, bar = 0;
     bool integral = false, words = false;
     int *const mark = marks;
     marks = NULL;
@@ -475,7 +744,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
         if(e->it[i].kind == IT_CHAR && e->it[i].code == '|') bars++;
         else if(e->it[i].kind == IT_NOTE && e->it[i].code == ND_INT) integral = true;
     }
-    if(b - a > 3 && plain(e, a) == 'd' && plain(e, a + 1) && e->it[a + 2].kind == IT_CHAR && e->it[a + 2].code == '=') integral = true;      /* dx=2u du */
+    if(!typed && b - a > 3 && plain(e, a) == 'd' && plain(e, a + 1) && e->it[a + 2].kind == IT_CHAR && e->it[a + 2].code == '=') integral = true;      /* dx=2u du */
     for(int i = a; i < b && !bad; ) {
         item_t const *it = &e->it[i];
         int const from = i, at = tn;
@@ -487,16 +756,58 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
         case IT_CHAR: {
             int const c = m2_shown_code(e, i - 1);
             char const *name = NULL;
+            if(typed && of_ten(e, from)) {                               /* 2ᴇ3: 2·10 and a raised 3 */
+                int const u = part(s, s == SD ? 400 : 320);
+                n = letter((uint16_t)(c == 0x87 ? '-' : c), L_UP, up(s), 0, NULL);
+                move(at, 0, -u);
+                n.h += u; n.d -= u;
+                if(n.d < 0) n.d = 0;
+                break;
+            }
             if(is_script(it)) { i--; flat = true; break; }              /* (one with nothing before it) */
-            if(c >= TOK_BASE) {                                     /* sin( and the like: the name, then its bracket below */
+            if(typed && (c == 0x0F || c == 0xE6F4 || c == 0xE6F5 || (c >= 0xE6FC && c <= 0xE6FE))) {     /* Casio's \xd7 10, one character or two */
+                if(c == 0xE6F5 || c == 0xE6FD || c == 0xE6FE) {              /* (E6FE: an answer's, with the power's minus) */
+                    n = letter('0', L_UP, s, 0, NULL);
+                    flat = true;
+                    if(c == 0xE6FE) {
+                        int const st = tn, u = part(s, s == SD ? low ? 330 : 400 : low ? 270 : 320);
+                        box_t const m = letter('-', L_UP, up(s), 0, NULL);
+                        move(st, n.w, -u);
+                        grow(&n, &m, -u);
+                        n.w += m.w;
+                    }
+                    break;
+                }
+                n = letter(times ? 0xA9 : 0xE6AA, L_UP, s, 0, NULL);
+                n.w += thin_gap(s);
+                box_t q = letter('1', L_UP, s, n.w, NULL);
+                grow(&n, &q, 0); n.w += q.w;
+                if(c == 0x0F) { q = letter('0', L_UP, s, n.w, NULL); grow(&n, &q, 0); n.w += q.w; }
+                before = was == NONE ? 0 : thin_gap(s);
+                break;
+            }
+            char const *const full = typed && is_name(c) ? m2_token_text((uint16_t)c) : NULL;      /* (after what is drawn nothing asks for another) */
+            int const long_ = full ? (int)strlen(full) : 0;
+            bool const opens = long_ && full[long_ - 1] == '(';
+            if(full && !opens) {                                        /* Ans */
+                /* Recursion's u and its index: a letter for a number, as in the row's own name */
+                bool index = long_ >= 3 && full[0] >= 'a' && full[0] <= 'z';
+                for(int k = 1; k < long_ && index; k += 2) index = (uint8_t)full[k] == 0xE5 && k + 1 < long_ && raised_of(0xE500 | (uint8_t)full[k + 1]) >> 16;
+                n = name_of(full, long_, s, index || long_ == 1 ? look : L_UP);
+                flat = true;
+                break;
+            }
+            if(!typed && c >= TOK_BASE) {                                     /* sin( and the like: the name, then its bracket below */
                 static char const *const names[] = { [TOK_SIN - TOK_BASE] = "sin", [TOK_COS - TOK_BASE] = "cos", [TOK_TAN - TOK_BASE] = "tan", [TOK_LOG - TOK_BASE] = "log", [TOK_LN - TOK_BASE] = "ln",
                     [TOK_ASIN - TOK_BASE] = "sin", [TOK_ACOS - TOK_BASE] = "cos", [TOK_ATAN - TOK_BASE] = "tan" };
                 if(c > TOK_LN || !(name = names[c - TOK_BASE])) { bad = true; break; }
             }
-            if(name || c == '(' || c == '[' || c == '{') {
-                int const open = name ? '(' : c, end = closes(e, i - 1, b, open);
+            if(name || opens || c == '(' || c == '[' || c == '{') {
+                bool const named = name || opens;
+                int const open = named ? '(' : c, shut = closes(e, i - 1, b, open), end = shut < 0 && typed ? b : shut, deep = depth;
                 int px = 0;
-                if(name) {
+                if(opens) { n = name_of(full, long_ - 1, s, L_UP); px = n.w + (s < SS); cl = OP; }
+                else if(name) {
                     n = word(name, s, 0);
                     if(c >= TOK_ASIN && c <= TOK_ATAN) {            /* sin⁻¹ */
                         int const st = tn, t = up(s);
@@ -510,26 +821,33 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
                     px = n.w + (s < SS);
                     cl = OP;
                 }
-                if(end < 0) { box_t const g = letter((uint16_t)open, L_UP, s, px, NULL); grow(&n, &g, 0); n.w = px + g.w; if(!name) cl = OPEN; break; }
+                if(end < 0) { box_t const g = letter((uint16_t)open, L_UP, s, px, NULL); grow(&n, &g, 0); n.w = px + g.w; if(!named) cl = OPEN; break; }
                 /* what is inside, then the brackets round it */
                 int const st = tn;
-                box_t in = put(e, i, end, s, open == '[' && chemical(e, i, end) ? L_UP : look, low);
+                if(open == '(') depth++;
+                box_t in = put(e, i, end, s, open == '[' && !typed && chemical(e, i, end) ? L_UP : look, low);
+                depth = deep;
                 int const mid = tn;
                 box_t l = bracket(open, in.h, in.d, s, px, true);
+                if(open == '(') tint(mid, deep);
                 for(int k = st; k < mid; k++) tp[k].x = (int16_t)(tp[k].x + px + l.w);
                 if(mark) mark[end] = px + l.w + in.w;                  /* (made whole below: + x) */
-                box_t r = bracket(open == '(' ? ')' : open == '[' ? ']' : '}', in.h, in.d, s, px + l.w + in.w, false);
+                int const last = tn;
+                box_t r = { 0, 0, 0 };                                  /* (V210TEXIN: one still open holds the rest of the line) */
+                if(shut >= 0) r = bracket(open == '(' ? ')' : open == '[' ? ']' : '}', in.h, in.d, s, px + l.w + in.w, false);
+                if(open == '(') tint(last, deep);
                 grow(&n, &in, 0); grow(&n, &l, 0); grow(&n, &r, 0);
                 n.w = px + l.w + in.w + r.w;
                 flat = l.h <= em_px[set_of(s)];
-                i = end + 1;
-                if(!name) cl = CLOSE;
+                i = shut >= 0 ? end + 1 : b;
+                if(!named) cl = CLOSE;
                 after = CLOSE;
                 if(mark) for(int k = from + 1; k <= end; k++) mark[k] = -1;     /* (inside it: not a place to begin a row) */
                 break;
             }
             int const p = plain(e, i - 1);
-            if(p && look == L_SLANT) {                              /* a run of letters: is there a name in it? */
+            if(p && typed && of_word(e, from)) { n = letter((uint16_t)c, L_UP, s, 0, NULL); flat = true; break; }
+            if(p && look == L_SLANT && !typed) {                              /* a run of letters: is there a name in it? */
                 char t[24];
                 int k = 0, skip;
                 if(from == a || !plain(e, from - 1) || spaced) {
@@ -572,10 +890,29 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
                 if(!spaced && p1 && c1 != ' ' && !p1->up && (p1->kind == IT_POW || (p1->kind == IT_CHAR && p1->code >= '0' && p1->code <= '9'))) before = part(s, 167);      /* 9 "N": a unit */
                 break;
             }
-            cl = class_of(c);
-            if(c == ' ' && was == PUNCT) { if(mark) mark[from] = x; continue; }
+            cl = c == 0x89 || c == 0x99 ? BIN : class_of(c);
+            if(!typed && c == ' ' && (was == PUNCT || was == OP || name_next(e, i, b, s >= SS))) { if(mark) mark[from] = x; continue; }
+            if(typed && c == '|') { n = letter('|', L_UP, s, 0, NULL); cl = ORD; break; }
             if(c == '|' && bars == 1) { before = part(s, 167); rule(s, 1, -part(s, 740), 1, part(s, 980)); n = (box_t){ 3 + before, part(s, 740), part(s, 240) }; break; }
-            if(cl == BIN && (was == NONE || was == BIN || was == REL || was == OPEN || was == PUNCT || was == OP || i == b)) cl = ORD;     /* a sign, not a sum */
+            if(c == '|' && !(bars & 1)) cl = bar++ & 1 ? CLOSE : OPEN;      /* |-3|: its minus is a sign */
+            if(cl == BIN && (was == NONE || was == BIN || was == REL || was == OPEN || was == PUNCT || was == OP || (i == b && !typed))) cl = ORD;     /* a sign, not a sum */
+            if(typed && (c == 0x1C || c == 0xE5B1)) cl = OP;            /* 5C3: a thin space round it */
+            if(typed && c == 0x87) {                                     /* Casio's (-): a sign. After a figure (2-3 is 2 times -3) it is a short one, or it read as a minus */
+                bool const mul = was == ORD || was == CLOSE || was == INNER;
+                cl = ORD;
+                n = letter('-', L_UP, mul ? up(s) : s, 0, NULL);
+                if(mul) move(at, 1, em_axis[set_of(up(s))] - em_axis[set_of(s)] - 3);
+                n.w += mul;
+                flat = true;
+                break;
+            }
+            if(c == 0xA9 && (typed || m2_tex_dot) && !times) {           /* the times sign as a dot: half way up, and room round it in a power too, or 2·5 read as 2.5 */
+                if(s >= SS) before = thin_gap(s);
+                n = letter(0xE6AA, L_UP, s, 0, NULL);
+                if(s >= SS) n.w += thin_gap(s);
+                flat = true;
+                break;
+            }
             n = letter((uint16_t)c, look == L_BOLD && !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == 0x90 || (c >= 0xE640 && c < 0xE659)) ? L_UP : look, s, 0, &over);
             flat = true;
             break; }
@@ -598,15 +935,10 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
             int const st = tn, v = part(s, 200);
             box_t const base = slot(it->a, up(s), look, true);
             move(st, n.w, v);
-            int const nx = n.w + base.w + 1, in0 = tn;
-            box_t const in = slot(it->b, s, look, low);
-            int const mid = tn;
-            box_t const l = bracket('(', in.h, in.d, s, nx, true);
-            for(int k = in0; k < mid; k++) tp[k].x = (int16_t)(tp[k].x + nx + l.w);
-            box_t const r = bracket(')', in.h, in.d, s, nx + l.w + in.w, false);
-            grow(&n, &base, v); grow(&n, &in, 0); grow(&n, &l, 0); grow(&n, &r, 0);
-            n.w = nx + l.w + in.w + r.w;
-            flat = l.h <= em_px[set_of(s)];
+            n.w += base.w + 1;
+            round_it(it->b, s, look, low, &n);
+            flat = n.h <= em_px[set_of(s)];
+            grow(&n, &base, v);
             cl = OP; after = CLOSE;
             break; }
         case IT_GRID: n = grid(it, s, look, -1); cl = INNER; break;
@@ -614,7 +946,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
         case IT_NOTE:
             switch(it->code) {
             case ND_SUB: i--; flat = true; break;
-            case ND_LIM: case ND_INT: case ND_SUM: case ND_PROD: n = large(it, s, look); cl = OP; break;
+            case ND_LIM: case ND_INT: case ND_SUM: case ND_PROD: n = large(it, s, look, NULL, 0); cl = OP; break;
             case ND_DET: case ND_COL: case ND_CASES:
                 if(!it->a || !it->a->n || it->a->it[0].kind != IT_GRID) { bad = true; break; }
                 n = grid(&it->a->it[0], s, look, it->code); cl = INNER; break;
@@ -642,9 +974,12 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
             default: n = accent(it, s, look); flat = it->code == ND_LINE; break;
             }
             break;
-        default: bad = true;
+        default:
+            if(!typed || !template(it, s, look, low, &n, &cl, &after)) bad = true;
         }
-        if(i < b && is_script(&e->it[i])) {
+        box_t const bare = n;
+        int const bare_i = i;
+        if(i < b && is_script(&e->it[i]) && !(typed && of_ten(e, i))) {
             int w;
             int const k = i;
             i = scripts(e, i, b, &n, s, look, low, n.w, over, flat, &w);
@@ -654,34 +989,92 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
         else if(over > 1 && cl == ORD && i < b && e->it[i].kind == IT_CHAR && !plain(e, i)) n.w += over / 2;     /* (f( and V): a lean that would touch what is next) */
         int gap = room(was, cl == CLOSE && it->kind != IT_CHAR ? ORD : it->kind == IT_CHAR && cl == CLOSE && it->code != ')' && it->code != ']' && it->code != '}' && it->code != '!' ? OPEN : cl, s) + before;
         if((words || spaced) && was != NONE && gap < part(s, 280)) gap = part(s, 280);
+        if(was == OP && it->kind == IT_CHAR && it->code == '(' && from > a && e->it[from - 1].kind == IT_NOTE && e->it[from - 1].code == ND_INT && n.h > part(s, 900)) gap += part(s, 140);       /* V210WORKING: a tall bracket touched the ∫ */
         words = spaced;
         x += gap;
         move(at, x, 0);
+        if(typed) {                         /* the place before it: in the middle of the gap. A line's first is as high as what comes after it */
+            if(from > a) here(e, from, s, x - gap / 2, &left, n.w);
+            else here(e, from, s, x, a ? NULL : &n, n.w);
+            for(int k = bare_i; k < i; k++) here(e, k, s, k == bare_i ? x + bare.w : x + bare.w + script_x[k - bare_i < 63 ? k - bare_i : 63], k == bare_i ? &bare : &n, 6);
+            left = n;
+        }
         if(mark) { mark[from] = x; for(int k = from + 1; k < i; k++) if(mark[k] > 0) mark[k] += x; }
         grow(&o, &n, 0);
         x += n.w;
         was = after < 0 ? cl : after;
     }
     if(mark) mark[b] = x;
+    if(typed) {
+        if(b > a && was != NONE) x += room(was, ORD, s);              /* (the room behind a + is there before what comes next) */
+        here(e, b, s, x, b > a ? &left : NULL, 0);
+        if(e == lit_ && !a && b == e->n) {
+            int const em = em_px[set_of(s)], h = o.h + 1 > em * 20 / 28 ? o.h + 1 : em * 20 / 28, d = o.d + 1 > em * 6 / 28 ? o.d + 1 : em * 6 / 28;
+            add(TP_LITBOX, 0, s, 0, -h, x, h + d);
+        }
+    }
     o.w = x;
     return o;
 }
 
 //--- Asked by math2d.c -----------------------------------------------------------------------------------------------------------------------
 
+#ifdef TEX_IN
+/* A vector or a matrix in the line e is in (a slot is measured alone too): × and · are two things there, and × stays × */
+static bool vectors(expr_t const *e)
+{
+    if(!e) return false;
+    for(int i = 0; i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        if(it->kind == IT_GRID || (it->kind == IT_NOTE && (it->code == ND_LINE || it->code == ND_COL))) return true;
+        if(it->kind != IT_CHAR) { if(vectors(it->a) || vectors(it->b) || vectors(it->c) || vectors(it->d)) return true; continue; }
+        int const c = it->code;
+        if(is_name(c)) {
+            char const *t = m2_token_text((uint16_t)c);
+            if(!memcmp(t, "Mat", 3) || !memcmp(t, "Vct", 3) || !memcmp(t, "Cross", 5) || !memcmp(t, "DotP", 4)) return true;
+        }
+        if((c == 'V' || c == 'M') && i + 2 < e->n && e->it[i + 1].kind == IT_CHAR && e->it[i + 2].kind == IT_CHAR && e->it[i + 2].code == 't' && e->it[i + 1].code == (c == 'V' ? 'c' : 'a')) return true;
+    }
+    return false;
+}
+bool tex_vectors(expr_t const *e)
+{
+    while(e && e->parent) e = e->parent;
+    return vectors(e);
+}
+static bool has_times(expr_t const *e)
+{
+    for(int i = 0; e && i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        if(it->kind == IT_CHAR ? it->code == 0xA9 || it->code == 0x0F || it->code == 0xE6F4 || it->code == 0xE6FC : has_times(it->a) || has_times(it->b) || has_times(it->c) || has_times(it->d)) return true;
+    }
+    return false;
+}
+#endif
 static box_t all(expr_t const *e, int size)
 {
-    now = sizes[size > e->less ? size - e->less : 0][e->small];
+#ifdef TEX_IN
+    e_small = e->small;
+    times = has_times(e) && tex_vectors(e);
+#endif
+    depth = 0;
+    now = sizes[typed || size > e->less ? size - (typed ? 0 : e->less) : 0][e->small];
     tn = 0;
     bad = false;
+    if(typed && !e->n) return slot(e, e->small ? ST : SD, L_SLANT, false);
     return put(e, 0, e->n, e->small ? ST : SD, L_SLANT, false);
 }
 bool tex_measure(expr_t const *e, int size, int *w, int *up_, int *down)
 {
-    LATE(tex);
+    OPEN_PART();
     box_t const b = all(e, size);
     int const base = e->small ? TEX_BASE_SMALL : TEX_BASE;
     *w = b.w; *up_ = b.h - base; *down = b.d + base;
+    if(typed) {                             /* (a bracket is a row higher and lower than the letters: the same line) */
+        int const least = e->small ? TEX_TYPED_DOWN_SMALL : TEX_TYPED_DOWN;
+        if(*up_ < 2) *up_ = 0;
+        if(*down < least + 2) *down = least;
+    }
 #ifdef M2_HOST
     if(getenv("SIM_TEXLOG")) fprintf(stderr, "TEX %d %d %d %d\n", !bad, b.w, b.h, b.d);        /* (tests/v210textest.py) */
 #endif
@@ -689,7 +1082,7 @@ bool tex_measure(expr_t const *e, int size, int *w, int *up_, int *down)
 }
 bool tex_x_of(expr_t const *e, int size, int i, int *x)
 {
-    LATE(tex);
+    OPEN_PART();
     int *const m = calloc((size_t)e->n + 1, sizeof *m);
     if(!m) return false;
     marks = m;
@@ -698,6 +1091,17 @@ bool tex_x_of(expr_t const *e, int size, int i, int *x)
     while(i > 0 && m[i] < 0) i--;
     *x = m[i];
     free(m);
+    return !bad;
+}
+
+bool tex_places(expr_t const *e, int size, int *x)
+{
+    OPEN_PART();
+    memset(x, 0, ((size_t)e->n + 1) * sizeof *x);
+    marks = x;
+    box_t const b = all(e, size);
+    marks = NULL;
+    x[e->n] = b.w;
     return !bad;
 }
 
@@ -745,7 +1149,7 @@ static void stroke(int x0, int y0, int x1, int y1, int thick)
 /* ( ) { }: a row at a time, their middle line a curve, thick where it is upright, thin at its ends */
 static void curved(tp_t const *q, int X, int Y, bool bold)
 {
-    int const em = em_px[q->set], thick = em * 22 + (bold ? 160 : 0), thin = em * 9 + 40 + (bold ? 130 : 0), W = (q->w << 8) - thick;
+    int const em = em_px[q->set & TP_SET], thick = em * 22 + (bold ? 160 : 0), thin = em * 9 + 40 + (bold ? 130 : 0), W = (q->w << 8) - thick;
     bool const brace = q->kind >= TP_BRACE, mirror = q->kind == TP_CLOSE || q->kind == TP_ENDBRACE;
     int const r = brace ? q->h / 2 > em / 2 ? em / 2 : q->h / 2 : 0;
     for(int j = 0; j < q->h; j++) {
@@ -776,26 +1180,43 @@ static void curved(tp_t const *q, int X, int Y, bool bold)
         else across(Y + j, x + a, x + b, most);
     }
 }
-bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold)
+static void letters(int set, int x, int y, uint16_t color, tclip_t const *clip, bool bold)     /* set: with its colour */
 {
-    LATE(tex);
-    all(e, size);
-    if(bad) return false;
-    int const y = L + (e->small ? TEX_BASE_SMALL : TEX_BASE);
-    cl_ = clip; ink = color;
-    unsigned sets = 0;
+    switch(set & TP_SET) {
+    case E15: tx_15(0, NULL, tp, tn, set, x, y, color, clip, bold); break;
+    case E17: tx_17(0, NULL, tp, tn, set, x, y, color, clip, bold); break;
+    case E19: tx_19(0, NULL, tp, tn, set, x, y, color, clip, bold); break;
+    case E24: tx_24(0, NULL, tp, tn, set, x, y, color, clip, bold); break;
+    default:  tx_28(0, NULL, tp, tn, set, x, y, color, clip, bold);
+    }
+}
+static uint16_t const by_depth[5] = { 0x001f, 0xf800, 0x07e0, 0xf81f, 0x0000 };      /* (math2d.c's, measured) */
+static void put_out(int x, int y, uint16_t color, tclip_t const *clip, bool bold, bool one)      /* one: all in color, the brackets too */
+{
+    cl_ = clip;
+    unsigned sets[6] = { 0 };
     for(int i = 0; i < tn; i++) {
-        tp_t const *q = &tp[i];
-        int const X = x + q->x, Y = y + q->y;
+        tp_t *q = &tp[i];
+        int const X = x + q->x, Y = y + q->y, deep = q->set >> 4;
+        ink = deep && !one ? by_depth[deep - 1] : color;
         switch(q->kind) {
-        case TP_LETTER: case TP_FAT: sets |= 1u << q->set; break;
+        case TP_LETTER: case TP_FAT:
+            /* (a line that goes on past the edge: whole letters only, and none that starts under the arrow) */
+            if(typed && m2_whole_chars && (X < clip->x0 + 2 || X + 40 > clip->x1 || X > m2_last_start + FR_X)) {
+                tx_glyph_t g;
+                bool const small = (q->set & TP_SET) != set_of(SD);
+                ask(q->set & TP_SET, q->id, &g);
+                if(X + g.x < clip->x0 - 2 || X + g.x + g.w - 1 > clip->x1 || (!small && X > m2_last_start + FR_X)) break;
+            }
+            sets[deep] |= 1u << (q->set & TP_SET);
+            break;
         case TP_RULE:
             fill(X, Y, q->w, q->h);
             if(bold && q->h == 1) for(int k = 0; k < q->w; k++) dot(X + k, Y - 1, 18);
             if(bold && q->w == 1) for(int k = 0; k < q->h; k++) dot(X + 1, Y + k, 18);
             break;
         case TP_ROOT: {
-            int const f = bold ? 150 : 0, w = q->w << 8, x8 = X << 8, y8 = Y << 8, h = q->h << 8, em = em_px[q->set];
+            int const f = bold ? 150 : 0, w = q->w << 8, x8 = X << 8, y8 = Y << 8, h = q->h << 8, em = em_px[q->set & TP_SET];
             stroke(x8 + w * 23 / 100, y8 + h - em * 256 * 47 / 100, x8 + w * 6 / 100, y8 + h - em * 256 * 37 / 100, 200 + f);
             stroke(x8 + w * 24 / 100, y8 + h - em * 256 * 47 / 100, x8 + w * 48 / 100, y8 + h, em * 21 + f);
             stroke(x8 + w - 100, y8, x8 + w * 50 / 100, y8 + h, em * 5 + 170 + f);
@@ -806,13 +1227,50 @@ bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t c
             if(q->kind == TP_OTHER) rt_text(X, Y - rt_base(), color, one, bold);
             else rt_label(X, Y - 12, color, one, bold);
             break; }
+        case TP_CASIO: m2_char(X - FR_X, Y - FR_Y, q->id, q->w, color); break;
+        case TP_BOX: fill(X, Y, q->w, 1); fill(X, Y + q->h - 1, q->w, 1); fill(X, Y, 1, q->h); fill(X + q->w - 1, Y, 1, q->h); break;
+        case TP_HERE: case TP_LIT: case TP_LITBOX: break;
         default: curved(q, X, Y, bold);
         }
     }
-    if(sets >> E15 & 1) tx_15(0, NULL, tp, tn, E15, x, y, color, clip, bold);
-    if(sets >> E17 & 1) tx_17(0, NULL, tp, tn, E17, x, y, color, clip, bold);
-    if(sets >> E19 & 1) tx_19(0, NULL, tp, tn, E19, x, y, color, clip, bold);
-    if(sets >> E24 & 1) tx_24(0, NULL, tp, tn, E24, x, y, color, clip, bold);
-    if(sets >> E28 & 1) tx_28(0, NULL, tp, tn, E28, x, y, color, clip, bold);
+    for(int deep = 0; deep < 6; deep++) for(int k = E15; k <= E28; k++)
+        if(sets[deep] >> k & 1) letters(k | deep << 4, x, y, deep && !one ? by_depth[deep - 1] : color, clip, bold);
+}
+bool tex_draw(expr_t const *e, int size, int x, int L, uint16_t color, tclip_t const *clip, bool bold, cursor_t const *c, tex_here_t *at)
+{
+    OPEN_PART();
+    if(typed) {
+        cur_ = c && c->e ? c : NULL;
+        coloured = c && !e->parent;
+        lit_ = c ? m2_sel_e : NULL;
+        lit_a = m2_sel_a < m2_sel_b ? m2_sel_a : m2_sel_b;
+        lit_b = m2_sel_a < m2_sel_b ? m2_sel_b : m2_sel_a;
+        if(lit_a == lit_b) lit_ = NULL;
+    }
+    all(e, size);
+    if(typed) { cur_ = NULL; lit_ = NULL; coloured = false; }
+    if(bad) return false;
+    int const y = L + (e->small ? TEX_BASE_SMALL : TEX_BASE);
+    int lx[2] = { -1, -1 }, ly0 = 0, ly1 = 0;
+    static tex_here_t none;
+    if(!at) at = &none;
+    at->found = at->lit = false;
+    if(typed) for(int i = 0; i < tn; i++) {
+        tp_t const *q = &tp[i];
+        if(q->kind == TP_HERE) { at->found = true; at->x = x + q->x; at->y0 = y + q->y; at->y1 = y + q->y + q->h - 1; at->wide = q->id; at->small = q->w; }
+        else if(q->kind == TP_LIT) lx[q->id] = x + q->x;
+        else if(q->kind == TP_LITBOX) { ly0 = y + q->y; ly1 = ly0 + q->h; }
+    }
+    if(clip->y1 < clip->y0 || clip->x1 < clip->x0) return true;            /* (only where the cursor would be) */
+    put_out(x, y, color, clip, bold, false);
+    if(lx[0] >= 0 && lx[1] > lx[0]) {                    /* CLIP: white on black */
+        tclip_t k = { (int16_t)(lx[0] > clip->x0 ? lx[0] : clip->x0), (int16_t)(ly0 > clip->y0 ? ly0 : clip->y0), (int16_t)(lx[1] - 1 < clip->x1 ? lx[1] - 1 : clip->x1), (int16_t)(ly1 < clip->y1 ? ly1 : clip->y1) };
+        if(k.x0 <= k.x1 && k.y0 <= k.y1) {
+            cl_ = &k; ink = OS_BLACK;
+            fill(k.x0, k.y0, k.x1 - k.x0 + 1, k.y1 - k.y0 + 1);
+            put_out(x, y, OS_WHITE, &k, bold, true);
+            at->lit = true; at->lx0 = k.x0; at->ly0 = k.y0; at->lx1 = k.x1; at->ly1 = k.y1;
+        }
+    }
     return true;
 }

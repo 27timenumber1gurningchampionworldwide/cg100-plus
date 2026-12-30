@@ -1,6 +1,6 @@
-isect two graphs: first 1b41332e40285c8c
-isect two graphs: RIGHT, exact Y in Degree 58cf2b07fd47bf31
-isect two graphs: OK coordinates bbae27bff3791571
+isect two graphs: first 508491ca924e5fce
+isect two graphs: RIGHT, exact Y in Degree c1175a4363d7d924
+isect two graphs: OK coordinates fc34c153aebe5301
 isect three graphs asks 5ec3b876ac711ed8
 isect three graphs second 6b152854678fe5f0
 integral intersection two graphs b674a2a8486536d4
@@ -25,7 +25,7 @@ solver line long cf65de1dc3ad557a
 solver x2=2 exact 63e79ebee0c47963
 solver x2=2 + off 4bc8d548d0c79790
 solver x2+x-1=0 exact fa2b33bc2c6af956
-solver x2=9 whole 6817580aafd5bc34
+solver x2=9 whole 95079ee7b1783083
 solver x2=9 + off 465fc27f2ab782e7
 SolveN x2+x-1 exact 5210346a814df82d
 SolveN x2+x-1 FORMAT f0afc4cd0335bfe4
