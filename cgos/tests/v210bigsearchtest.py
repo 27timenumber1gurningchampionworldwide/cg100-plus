@@ -12,6 +12,7 @@ two     rows two places high in the notes: a step draws only what changes, and e
 cut     how many names are cut in each language: no more than when it was made
 cost    an arrow, a list that scrolls, the search opening: no more than before the large panel (and what a row more takes)
 The panel's box is read from Light's picture (its two long black lines). Prints 'passed N of M'."""
+import scratch
 import io, os, re, subprocess, sys
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
