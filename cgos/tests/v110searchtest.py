@@ -14,6 +14,7 @@ And: HOME from what opened (the app lit, as after it), the same lists and screen
 Prints 'passed N of M'."""
 import hashlib, os, re, shutil, subprocess, sys, tempfile
 import scratch
+import searchlist as SL
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SIM = os.environ.get('COST_SIM', '../sim/build/sim')
@@ -44,7 +45,7 @@ def run(keys, **env):
         segs.append(out)
     return hashlib.md5(p.stdout).hexdigest(), segs, p.returncode
 
-rows = lambda d: [t for x, y, t in sorted(d, key=lambda r: r[1]) if x in (44, 67) and y >= 72]
+rows = lambda d: [t for x, y, t in sorted(d, key=lambda r: r[1]) if x in SL.XS and y >= SL.Y0]
 texts = lambda d: [t for x, y, t in d]
 title = lambda d: [t for x, y, t in d if t.startswith('Search:')]
 
@@ -85,14 +86,14 @@ Q = [
     ('help', None, 'CG100+ Help  System > CG100+', ['CG100+ Help', 'Menu Numbers']),       # (V200ONB: the switch, with Help off)
     ('suvat', None, 'Constant Acceleration  Question', ['Constant Acceleration', 'u=']),
     ('projectile', None, 'Projectiles  Question', ['Projectile']),
-    ('pulley', None, 'Connected Particles: Pulley', ['Connected Particles']),
+    ('pulley', None, 'Connected Particles: Pulley  Question', ['Connected Particles']),
     ('conditional probability', None, 'Conditional Probability  Question', ['Two Events A, B']),
     ('integration by parts', None, 'By Parts  Integration', ['By Parts', 'u=']),
     ('binomial expansion', None, 'Binomial  Expansions', ['Binomial Expansion', 'Bracket=']),
     ('area', None, 'Area Between  Question', ['Curve y=']),
     ('stationary points', None, 'Stationary Points  Question', ['Stationary Points', 'Curve y=']),   # V200PAPERS: the question form before a command to type
     # V200AQAMATHS: the two tests that show the hypotheses, the p-value and the conclusion before Statistics' own menu
-    ('hypothesis test', None, 'Binomial Hypothesis Test', ['Binomial Test', 'n=']),
+    ('hypothesis test', None, 'Binomial Hypothesis Test  Question', ['Binomial Test', 'n=']),
     ('regression', None, 'Regression  Statistics', ['List 1']),
     ('standard deviation', None, 'Mean, SD, quartiles  1-Variable', ['List 1', 'TOOLS > Comment;  IQR = Q3 - Q1']),
     ('tangent', None, 'Tangent and Normal  Question', ['Curve y=', 'At x=']),      # (V200UX: the question type before the note on where Sketch has it)
@@ -131,7 +132,7 @@ Q = [
     ('iorn', None, 'Iron (Fe, 26)  Periodic Table', ['26 Fe']),
     ('stastics', None, 'Statistics', ['List 1']),
     ('chian rule', None, 'diff()  dy/dx: Differentiate', ['diff(']),
-    ('hypothisis test', None, 'Binomial Hypothesis Test', ['Binomial Test', 'n=']),
+    ('hypothisis test', None, 'Binomial Hypothesis Test  Question', ['Binomial Test', 'n=']),
     ('oxgyen', None, 'Oxygen (O, 8)  Periodic Table', ['8 O']),
     ('avagadro', None, 'Avogadro constant  Constants', ['Physico-Chemical']),
 ]

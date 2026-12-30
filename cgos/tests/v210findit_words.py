@@ -2,6 +2,7 @@
 """V210FINDIT: how many of v210findit_words.txt's searches on HOME have the right row among the first three (docs/reports/REPORT-v210findit.md).
     python3 tests/v210findit_words.py [-v] [the simulator]      prints a line for each that has not, and the counts"""
 import os, re, subprocess, sys
+import searchlist as SL
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
@@ -15,7 +16,7 @@ def rows(sim, words, subjects, more=()):
     p = subprocess.run([sim, 'HOME', 'CATALOG'] + [LET[c] for c in words] + list(more), capture_output=True, timeout=300, env=e)
     log = p.stderr.decode('latin-1')
     t = re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', log[max(log.rfind('\nKEY '), 0):], re.M)
-    return [s for x, y, s in t if x == '44' and int(y) in (72, 97, 122, 147, 172)]
+    return [s for x, y, s in t if int(x) == SL.X and int(y) in SL.YS]
 
 
 def cases():

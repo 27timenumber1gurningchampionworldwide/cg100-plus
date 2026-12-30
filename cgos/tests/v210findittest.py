@@ -4,6 +4,7 @@ search with nothing typed and with nothing found, the search from Calculate, the
 
     tests/v210findittest.py [-v] [part ...]     topics open pages hint empty calculate tour kept vanilla words keys"""
 import scratch
+import searchlist as SL
 import os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +32,7 @@ class Run:
         log = self.err[max(self.err.rfind('\nKEY '), 0):]
         self.at = [(int(x), int(y), s) for x, y, s in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', log, re.M)]
         self.text = [s for x, y, s in self.at]
-        self.rows = [s for x, y, s in self.at if x == 44 and y in (72, 97, 122, 147, 172)]        # (a search's list)
+        self.rows = [s for x, y, s in self.at if x == SL.X and y in SL.YS]        # (a search's list)
     def has(self, s): return any(s in t for t in self.text)
 def par(f, xs):
     with ThreadPoolExecutor(int(os.environ.get('CG_QUICK_JOBS', 8))) as ex: return list(ex.map(f, xs))
@@ -110,7 +111,7 @@ if want('empty'):
     r = Run('CATALOG').rows
     check('nothing typed: the subjects first', r[:3] == ['A-level Maths  HOME', 'Further Maths  HOME', 'Physics  HOME'], r)
     # (a step down draws only its new row)
-    seen = re.findall(r'^TEXT 44 172 (.*)$', Run('CATALOG ' + 'DOWN ' * 24).err, re.M)
+    seen = re.findall(r'^TEXT %d %d (.*)$' % (SL.X, SL.YS[-1]), Run('CATALOG ' + 'DOWN ' * 24).err, re.M)
     at = [next((i for i, s in enumerate(seen) if w in s), 99) for w in ('My Subjects', 'Theme', 'sum', 'modulus')]
     check('... then the settings asked for most, then the signs', at[0] < at[1] < min(at[2:]) and max(at) < 99, (at, seen))
     r = Run('CATALOG', SIM_SUBJ='none').rows

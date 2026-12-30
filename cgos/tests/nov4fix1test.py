@@ -12,6 +12,7 @@
   Sequence Behaviour first, no Binomial; a word cut by the cap is not searched.
     python3 tests/nov4fix1test.py [-v]"""
 import os, subprocess, sys
+import searchlist as SL
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,8 +52,8 @@ def rows(log):
     out, last = [], None
     for l in after_last_key(log):
         p = l.split(' ', 3)
-        if p[0] == 'TEXT' and len(p) == 4 and p[1] == '44' and not p[3].startswith('Search: '): last = [p[3], 0]; out.append(last)     # (NOV4FIX1: a long query's box can start at x=44)
-        elif p[0] == 'TEXTW' and last is not None and p[1] == '44': last[1] = int(p[3]); last = None
+        if p[0] == 'TEXT' and len(p) == 4 and p[1] == str(SL.X) and not p[3].startswith('Search: '): last = [p[3], 0]; out.append(last)     # (NOV4FIX1: a long query's box can start at the same x)
+        elif p[0] == 'TEXTW' and last is not None and p[1] == str(SL.X): last[1] = int(p[3]); last = None
     return out
 
 def too_wide(log, edge=384):
@@ -163,7 +164,7 @@ for (q, first, never), log in zip(SEARCH, res_q):
     names = [n for n, w in rows(log)]
     ok = names and names[0] == first and not any(n.startswith(b) for n in names for b in never)
     check('search "%s"' % q, ok, '-> %s' % names)
-    check('search "%s": each row in full' % q, all(w <= 344 for n, w in rows(log)), '')
+    check('search "%s": each row in full' % q, all(w <= SL.END for n, w in rows(log)), '')
 
 # the query takes 64 letters (the box scrolls, its end in view), not 30
 box = [s for s in strings(long_log) if s.startswith('Search: ')]
