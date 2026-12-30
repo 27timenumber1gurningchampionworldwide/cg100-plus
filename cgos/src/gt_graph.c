@@ -2932,6 +2932,7 @@ static void kp_release(void)
 {
     free(kp);
     kp = NULL;
+    gt_exact_shapes_free();
     nkp = 0;
     kp_fi = -1;
     kp_box_heap(false);
@@ -4376,25 +4377,53 @@ static char gs_xs[24], gs_ys[24];
 
 /* CG100+: a result's name at the right (row name_y), its exact values (blue) on row ey; the name moves up
    to row name_y2 where they reach it (Graph Solve; V110TRACE: Trace on a key point, Key Points) */
-static void exact_row(char const *what, char const *exs, char const *eys, int ey, int name_y, int name_y2)
+static int exact_measure(char const *t, int *up, int *down)
+{
+    expr_t const *e = t[0] ? gt_exact_shape(t) : NULL;
+    int w, u, d;
+    if(!e) return 0;
+    m2_small_mid = true;
+    m2_measure(e, &w, &u, &d);
+    m2_small_mid = false;
+    if(u > *up) *up = u;
+    if(d > *down) *down = d;
+    return w;
+}
+/* NAME=value at x, its line's top at y; the x behind it. A fraction or a root as it is written (V210GRAPHROOTS) */
+static int exact_value(int x, int y, char const *name, char const *ex)
 {
     char t[64];
+    expr_t const *e = gt_exact_shape(ex);
+    snprintf(t, sizeof t, "%s=%s", name, e ? "" : ex);
+    gt_readout(x, y, 0x001f, t);
+    x += os_text_width(OSF_MENU, t);
+    if(!e) return x;
+#ifdef M2_HOST
+    if(getenv("SIM_TEXTLOG")) {         /* the tests read it as one line, as it was drawn before */
+        fprintf(stderr, "TEXT %d %d %s=", x, y, name);
+        for(unsigned char const *p = (unsigned char const *)ex; *p; p++) fprintf(stderr, *p >= 0x20 && *p < 0x7f ? "%c" : "\\x%02x", *p);
+        fputc('\n', stderr);
+    }
+#endif
+    int up = 0, down = 0, w = exact_measure(ex, &up, &down);
+    m2_small_mid = true;
+    m2_draw_color(e, x + 1, y + 1, OS_WHITE);
+    m2_draw_color(e, x, y, 0x001f);
+    m2_small_mid = false;
+    return x + w;
+}
+static void exact_row(char const *what, char const *exs, char const *eys, int ey, int name_y, int name_y2)
+{
     int w = os_text_width(OSF_MENU, what);
     if(exs[0] || eys[0]) {
         /* CG100+: the exact values on a row of their own, the OS's decimals under them */
-        int ex = 0;
-        if(exs[0]) {
-            snprintf(t, sizeof t, "X=%s", exs);
-            gt_readout(0, ey, 0x001f, t);
-            ex = os_text_width(OSF_MENU, t);
-        }
-        if(eys[0]) {
-            snprintf(t, sizeof t, "Y=%s", eys);
-            int yx = at_mid_x(192) > ex + 8 ? at_mid_x(192) : ex + 8;
-            gt_readout(yx, ey, 0x001f, t);
-            ex = yx + os_text_width(OSF_MENU, t);
-        }
-        if(ex + 6 > at_right(379) - w) name_y = name_y2;       /* the name moves up out of their way */
+        int ex = 0, up = 0, down = 18;
+        exact_measure(exs, &up, &down);
+        exact_measure(eys, &up, &down);
+        ey -= down - 18;
+        if(exs[0]) ex = exact_value(0, ey, "X", exs);
+        if(eys[0]) ex = exact_value(at_mid_x(192) > ex + 8 ? at_mid_x(192) : ex + 8, ey, "Y", eys);
+        if(ex + 6 > at_right(379) - w) name_y = name_y2 < ey - up - 18 ? name_y2 : ey - up - 18;       /* the name moves up out of their way */
     }
     if(what[0]) gt_readout(at_right(379) - w, name_y, OS_BLACK, what);
 }
@@ -5622,6 +5651,7 @@ found:
     }
     gs_xs[0] = gs_ys[0] = 0;
     gt_label2 = -1;
+    gt_exact_shapes_free();
 }
 
 

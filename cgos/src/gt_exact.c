@@ -103,6 +103,35 @@ static void untop(char *t)
 }
 static int shown_len(char const *t) { int n = 0; for(; *t; t++, n++) if((unsigned char)*t >= 0xe5 && (unsigned char)*t <= 0xe7 && t[1]) t++; return n; }
 
+/* V210GRAPHROOTS: the exact values as they are written (a fraction with its bar, a root with its line), kept by their
+   one-line text, which is what the callers hold: exact_row (gt_graph.c) draws these. The oldest makes room. */
+enum { SHAPES = 32 };
+static struct { char t[24]; expr_t *e; } *shape;
+static int shape_at;
+void gt_exact_shapes_free(void)
+{
+    for(int i = 0; shape && i < SHAPES; i++) if(shape[i].e) m2_free(shape[i].e);
+    free(shape);
+    shape = NULL;
+    shape_at = 0;
+}
+expr_t const *gt_exact_shape(char const *t)
+{
+    for(int i = 0; shape && i < SHAPES; i++) if(shape[i].e && !strcmp(shape[i].t, t)) return shape[i].e;
+    return NULL;
+}
+static void shape_keep(char const *t, expr_t *e)        /* takes e */
+{
+    bool flat = true;
+    for(int i = 0; i < e->n; i++) flat &= e->it[i].kind == IT_CHAR;
+    if(flat || strlen(t) >= sizeof shape->t || gt_exact_shape(t) || (!shape && !(shape = calloc(SHAPES, sizeof *shape)))) { m2_free(e); return; }
+    if(shape[shape_at].e) m2_free(shape[shape_at].e);
+    m2_set_small(e);
+    snprintf(shape[shape_at].t, sizeof shape->t, "%s", t);
+    shape[shape_at].e = e;
+    shape_at = (shape_at + 1) % SHAPES;
+}
+
 static bool exact_text(cx a, double want, char *out, int size)
 {
     if(!a || cas_error || c_has_float(a)) return false;
@@ -111,21 +140,26 @@ static bool exact_text(cx a, double want, char *out, int size)
     expr_t *e = m2_new(NULL, 0, false);
     if(!e) return false;
     cas_show(a, e);
+    expr_t *whole = m2_copy(e, NULL, 0);
     roots_flat(e);
     char lin[96];
     m2_to_linear(e, lin, sizeof lin);
     m2_free(e);
     tidy(lin);
     untop(lin);
-    if(cas_error || (int)strlen(lin) >= size || shown_len(lin) > 16) return false;
+    if(cas_error || (int)strlen(lin) >= size || shown_len(lin) > 16) goto no;
     for(char const *q = lin; *q; q++) {          /* of the two-byte characters only pi can be drawn small */
         unsigned char b = (unsigned char)*q;
         if(b == 0xe6 && (unsigned char)q[1] == 0x4f) { q++; continue; }
         if(b == 0xe5 && (unsigned char)q[1] >= 0xc3 && (unsigned char)q[1] <= 0xc9 && (unsigned char)q[2] == 0x86) { q++; continue; }
-        if(b == 0xe5 || b == 0xe6 || b == 0xe7 || b == 0x7f) return false;
+        if(b == 0xe5 || b == 0xe6 || b == 0xe7 || b == 0x7f) goto no;
     }
     snprintf(out, size, "%s", lin);
+    if(whole) shape_keep(out, whole);
     return true;
+no:
+    if(whole) m2_free(whole);
+    return false;
 }
 
 static void num_text(double v, int sig, char *out, int size)
