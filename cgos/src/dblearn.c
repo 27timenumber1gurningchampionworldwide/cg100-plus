@@ -223,7 +223,7 @@ static void page_draw(void)
         bool lit = i >= sel && i < e;
         uint16_t fg = lit ? OS_WHITE : OS_BLACK;
         if(lit) {
-            int y1 = y + l->h - 3 + (i + 1 < e);        /* (CRITSUBJECTSFIX: no white line between two lines of one formula) */
+            int y1 = y + l->h - wv_gap() + (i + 1 < e);        /* (CRITSUBJECTSFIX: no white line between two lines of one formula) */
             drect(FR_X, FR_Y + y - 1, FR_X + list_end(sb), FR_Y + y1, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y - 1, FR_X + list_end(sb), FR_Y + y1);
             if(i == sel && l->kind >= 'a') db_chevron(y + (l->h - 24) / 2, fg);

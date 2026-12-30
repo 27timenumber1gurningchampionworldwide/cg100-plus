@@ -2605,6 +2605,7 @@ static void put_taught_(cursor_t *c, int i, char const *t)
     char run[100];
     int n = 0, depth = 0;
     unsigned char last = 0;                                 /* the last thing put in that is not a space */
+    char const *const t0 = t;
     bool slot = false, slot_was = false;                    /* PFIX1: just inside a fraction's top or bottom */
     while(1) {
         unsigned char ch = (unsigned char)*t;
@@ -2655,6 +2656,8 @@ static void put_taught_(cursor_t *c, int i, char const *t)
                 || last == '<' || last == '>' || last == 0x10 || last == 0x12;
             if(c_type(v) == C_ADD && (*t == '(' || *t == '/' || (unsigned char)*t == 0xA9 || (unsigned char)*t == 0xB9)) sep = false;     /* EDXFIX9: = (1+ln 2)(x-2); V210NIGHTLY: and (1+ln 2)÷3 */
             bool const pow = *t == 4 || ((unsigned char)*t == 0xE5 && ((unsigned char)t[1] == 0xC2 || (unsigned char)t[1] == 0xC3));     /* V210NIGHTLY: a small 2 or 3 after it as well: (-4)² */
+            /* "so -6a+6 = 0", "the tangent's is -5/4": a word stands before it, and nothing that would take only its end behind it */
+            if((!*t || *t == ',' || (*t == ' ' && t[1] == '=')) && t - t0 >= 5 && t[-3] == ' ' && (!memcmp(t - 5, "so", 2) || !memcmp(t - 5, "is", 2)) && (t - t0 == 5 || t[-6] == ' ')) sep = true;
             int64_t rp, rq;
             bool const root = pow && *t != 4 && c_type(v) == C_POW && c_rational(c_arg(v, 1), &rp, &rq) && rp == 1 && rq == 2;     /* (√3² needs none) */
             bool br = !root && ref_brackets(v, pow) && (pow || !sep) && !(slot_was && (*t == 2 || *t == 3));

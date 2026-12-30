@@ -3,6 +3,7 @@
   pages    DOWN to the end and UP again: every row was on a page, no maths is cut at the foot, the answer is on the last page, UP ends where it began
   words    a row is in one language: "x=2 of x=3" in Dutch, not "van"; a word of one letter is a word; no command name on the page
   letters  units, formulas and names upright, no line that ends in "cos", a part's only step without a number
+  moved    a page that scrolls is moved, not drawn again: dot for dot the page as it is when it is drawn whole (SIM_MOVECHECK)
   memory   a heap with no room for it: "Not enough memory", and Calculate goes on
     tests/v210workviewtest.py [-v] [word ...]"""
 import os, re, subprocess, sys
@@ -19,6 +20,7 @@ SUMS = {
     'a trig equation': '2 SIN XTT RPAR SQUARE PLUS 3 COS XTT RPAR SHIFT LPAR 3' + OPEN,
 }
 SIZES = {'small': {'SIM_TEXTSIZE': '0'}, 'normal': {}, 'large': {'SIM_TEXTSIZE': '2'}, 'Casio': {'SIM_SMOOTHTEXT': '0'}}
+LOOKS = dict(SIZES, dark={'SIM_THEME': '2'})
 COMMAND = re.compile(r'\b(integrate|diff|solve|trigsolve|expand|factor|simplify)\(')
 FAIL_C = """#include <stdlib.h>
 #include <string.h>
@@ -133,6 +135,11 @@ def no_name_alone(sum_):
     """the last line of a page isn't a step's name without anything under it"""
     p = pages(run('EXE TOOLS 5' + ' DOWN' * 12, SIM_TYPED=sum_))
     return ['alone at the foot: ' + q[-1][3] for q in map(body, p[-13:]) if q and q[-1][0] == 'TEXT' and q[-1][3] in NAMES and q[-1][2] < 206]
+def moved(name, look):
+    """what by_moving() leaves on the screen, against the same page drawn from nothing"""
+    p = run(SUMS[name] + ' DOWN' * 9 + ' UP DOWN UP UP' + ' UP' * 9 + ' PGDOWN PGDOWN PGUP PLUS DOWN DOWN MINUS DOWN UP UP', SIM_MOVECHECK='1', **LOOKS[look])
+    m = re.findall(r'^MOVED (.*)', p.stderr.decode('latin1'), re.M)
+    return ['the simulator: %d' % p.returncode] if p.returncode else ['nothing moved'] if not m else [x for x in m if 'WRONG' in x]
 def memory():
     d = 'out/v210workview'
     os.makedirs(d, exist_ok=True)
@@ -144,7 +151,7 @@ def memory():
     return [w for w, ok in (('no message', 'Not enough memory' in last), ('stopped', not p.returncode and not q.returncode), ('Calculate does not go on', ' 2' in q.stderr.decode('latin1')[-400:])) if not ok]
 
 def main():
-    jobs = [('pages: %s, %s' % (n, s), paged, (n, s)) for n in SUMS for s in SIZES] + [('words: %s, %s' % (w[0], w[1]), words, w) for w in WORDS] + \
+    jobs = [('pages: %s, %s' % (n, s), paged, (n, s)) for n in SUMS for s in SIZES] + [('moved: %s, %s' % (n, s), moved, (n, s)) for n in SUMS for s in LOOKS if n != 'a quadratic' or s == 'large'] + [('words: %s, %s' % (w[0], w[1]), words, w) for w in WORDS] + \
            [('letters: ' + w[1], letters, w) for w in LETTERS] + [('typed: ' + w[0], typed, w) for w in TYPED] + [('name alone: ' + w, no_name_alone, (w,)) for w in ('diff(x^2/(x+1),x)', 'diff(x^2*sin(x),x)', 'integrate(x^2*sin(x),x,0,pi)')] + [('words: one letter', one_letter, ()), ('memory: no room', memory, ())]
     jobs = [j for j in jobs if not ONLY or any(w in j[0] for w in ONLY)]
     good = 0

@@ -29,6 +29,7 @@ typedef struct { expr_t *e; int i0, i1, x, up, down; bool rule; uint8_t kind, le
 int wv_wrap(expr_t *e, wvline_t *L, int n, int max, int width);
 bool wv_words(wvline_t const *l);                      /* words: they may be cut at a page's foot, maths not */
 int wv_line_h(wvline_t const *l);                       /* its height, with the gap under it */
+int wv_gap(void);                       /* the rows at its foot a lit bar leaves out */
 int wv_line_w(wvline_t const *l);                       /* its width */
 /* line l with its left edge at x (frame), top at y, in fg; drawn only between y0 and y1 */
 void wv_draw_at(wvline_t const *l, int x, int y, uint16_t fg, int y0, int y1);

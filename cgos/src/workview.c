@@ -123,6 +123,7 @@ static bool mark_words(expr_t *e)
         i = k;
     }
     mark_formula(e);
+    for(int i = 0; i + 1 < e->n; i++) if(at(e, i) == '_' && at(e, i + 1) == '_') { any = true; e->it[i].up = e->it[i + 1].up = 1; }      /* a blank to fill in */
     if(!any) return false;
     for(int i = 0; i < e->n; i++) {
         int const c = at(e, i);
@@ -423,6 +424,11 @@ static void as_read(expr_t *e)
             else if(it.code == 0x86) {      /* √(3²+4²), √21 as characters: a root */
                 int k = i + 1, deep = 0;
                 if(m2_opens(at(e, k))) { do { deep += m2_opens(at(e, k)) - (at(e, k) == ')'); k++; } while(deep && k < e->n); if(deep) continue; }
+                else if(letter(at(e, k)) && letter(at(e, k + 1)) && letter(at(e, k + 2)) && m2_opens(at(e, k + 3))) {        /* √Var(X) */
+                    k += 3;
+                    do { deep += m2_opens(at(e, k)) - (at(e, k) == ')'); k++; } while(deep && k < e->n);
+                    if(deep) continue;
+                }
                 else if(k < e->n && e->it[k].up && letter(at(e, k))) while(k < e->n && e->it[k].up && letter(at(e, k))) k++;        /* √variance */
                 else { while((at(e, k) >= '0' && at(e, k) <= '9') || at(e, k) == '.') k++; if(k == i + 1 && (letter(at(e, k)) || at(e, k) == 0x90)) k++; }
                 if(k == i + 1) continue;
@@ -881,6 +887,7 @@ static void places(expr_t const *e, int i0, int *x, bool bold, bool big, int les
     }
     x[e->n - i0] = w;
 }
+static bool sign_of_order(int c) { return c == '=' || c == '<' || c == '>' || c == 0x10 || c == 0x12; }
 /* how good a place to begin a line item i is: 3 after ", ", 2 before = + -, 1 after a space, 0: none */
 static int good_place(expr_t const *e, int i, int i0, bool text)       /* text: a sentence, whose "x - 3" stays in one piece */
 {
@@ -909,6 +916,10 @@ static int good_place(expr_t const *e, int i, int i0, bool text)       /* text: 
             if(k > i && k < e->n && at(e, k) >= 0xE5C0 && at(e, k) <= 0xE5DF) return 0;
         }
         g = 1 + text;
+        /* "x = 1 or x = 2": a line begins with the or, not inside one of the roots */
+        int k = i;
+        while(k < e->n && letter(at(e, k)) && e->it[k].up) k++;
+        if(k > i && k - i < 4 && i > 1 && !e->it[i - 2].up && at(e, k) == ' ' && k + 1 < e->n && !e->it[k + 1].up) for(k++; k < e->n && !(at(e, k) == ' ' && e->it[k].up); k++) if(sign_of_order(at(e, k))) { g = 4; break; }
     }
     return in && g > 1 ? 1 : g;
 }
@@ -1030,6 +1041,7 @@ static int wrap(expr_t *e, wvline_t *L, int n, int max, int width)
 }
 bool wv_words(wvline_t const *l) { return l->kind == LN_TEXT || l->kind == LN_NAME; }
 int wv_line_h(wvline_t const *l) { return l->up + l->down + (l->kind == LN_LET ? l->rule ? 5 : 0 : l->kind == LN_ANS ? 7 : l->kind == LN_MATH && page_on_ ? l->up + l->down > 30 ? 8 : 5 : 3); }
+int wv_gap(void) { letters_on(false); return ts < 0 ? 3 : 1; }      /* what of it is below its ink: the rows a lit bar leaves out */
 int wv_line_w(wvline_t const *l) { return l->x + l->w; }
 
 //--- Drawing -----------------------------------------------------------------------------------------------------------------
