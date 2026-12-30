@@ -24,6 +24,7 @@
  sin θ
  tan θ
  tan θ−
+ terms
  to both sides
  what why how does do is but when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each also very more most only same other such any all both
  what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will
@@ -312,6 +313,7 @@ Colours: 2^%s = %s
 Comment: Compare
 Comment: Correlation
 Comment: Remove a Value
+Compare the
 Compared: EF
 Complementary function: ⑥0
 Complete the square: ⑥0
@@ -409,6 +411,8 @@ Español
 Estimate = %s (4 s.f.)
 Estimate=%s=%s
 Even: P
+Every
+Every 
 Everyone: %s
 Everything on one side: %s=0
 Exact value: %s
@@ -449,6 +453,7 @@ Formulae: Edexcel
 Formulae: GCSE
 Formulae: OCR
 Formulae: OCR MEI
+Found num
 Frac
 Français
 Friction = μR = ⑥0
@@ -490,6 +495,7 @@ Greatest speed = aω = ⑥0
 Greatest |z| = ⑥0+⑥1 = ⑥2
 Greatest: %s + %s = ⑥0, so %s = %s
 Greatest: %s+%s-%s
+Grows
 Half of
 Hardy-Weinberg
 Height = ⑥0
@@ -508,6 +514,8 @@ Impulse = Ft: F = ⑥0÷⑥1 = ⑥2
 Impulse = m(v-u) = \x070
 Impulse = m(v-u) = ⑥0×⑥1 = ⑥2
 Impulse: on B, in N s
+In the
+In the 
 In triangle ABC, a = %0 cm, b = %1 cm and C = %5°. Find c to 3 significant figures
 In triangle ABC, a = %0 cm, b = %1 cm and c = %2 cm. Find A to 3 significant figures
 In triangle ABC, c = %2 cm, A = %3° and B = %4°. Find a to 3 significant figures
@@ -691,6 +699,7 @@ Power: %s
 Power: in W (18 kW: 18000)
 Power=%s
 Pqdx
+Printed
 Probability: 0 to 1
 Probability: Multiply
 Probability: top
@@ -760,6 +769,7 @@ Right side = ⑥0
 Rnd
 RndFix
 Rod's weight: in N
+Root (
 Runge-Kutta 4
 R×cos (θ-(3π)\xbb2)=P
 R×cos (θ-π)=P
@@ -877,9 +887,11 @@ The rows of a matrix are (%0) and (%1). Find both eigenvalues
 The rows of a matrix are (%0) and (%1). Find its determinant
 The sum of the first n terms of an arithmetic series is $%7$. Find its common difference
 The sum of the first n terms of an arithmetic series is $%7$. Find its nth term
+The value
 Then n=: 0 to 12
 Then: %s
 Theoretical mass=%s×%s=%s g
+This can
 Thumbs.db
 Times it happened=%s×%s=%s
 Together: %s
@@ -1073,6 +1085,9 @@ cos ⑥0 = 1-2sin² ⑥1
 cos ⑥0θ = ⑥1
 cos(%s+%s)=cos %s cos %s-sin %s sin %s
 cos(-⑥0) = cos ⑥0, sin(-⑥0) = -sin ⑥0
+cos(A+B) = cos A cos B-sin A sin B
+cos(⑥0) = 1-2sin²(⑥1)
+cos(⑥0) = 2cos²(⑥1)-1
 cos(⑥0+⑥1) = cos ⑥0 cos ⑥1 - sin ⑥0 sin ⑥1
 cos\xe5\xca
 cosec x = 1÷sin x
@@ -1289,6 +1304,7 @@ sin %s
 sin %s = tan %s cos %s = ⑥0
 sin %s=2×%s÷(%s×%s)=%s
 sin %s°
+sin 2A = 2 sin A cos A
 sin 2θ = 2 sin θ cos θ
 sin 2θ=⑥0
 sin 2⑥0 = 2sin ⑥0 cos ⑥0
@@ -1306,6 +1322,7 @@ sin ⑥0θ = ⑥1
 sin(%s+%s)=sin %s cos %s+cos %s sin %s
 sin(2θ+α) = ⑥0
 sin(2θ-α) = ⑥0
+sin(A+B) = sin A cos B+cos A sin B
 sin(⑥0+⑥1) = sin ⑥0 cos ⑥1 + cos ⑥0 sin ⑥1
 sin(⑥1) = 2 sin(⑥0) cos(⑥0)
 sin\xe5\xca
@@ -1365,6 +1382,7 @@ tan²θ
 tanα
 tanθ=%s÷%s, θ=%s°
 tanθ=%s÷%s, θ=%s° %s %si
+terms
 text=#e0f0ff
 the line is too long: its end is not drawn. Two lines, or fewer points
 the mark's room
@@ -1402,9 +1420,13 @@ y=a+b sin(kt+α)
 y=ab^x: log y=log a+x log b
 y=ax^n: log y=log a+n log x
 y=cosec(u), dy/du=-cosec(u)cot(u)
+y=cosec(u)\ndu/d@=⑥1\ndy/du=-cosec(u)cot(u)\n
 y=cot(u), dy/du=-cosec²(u)
+y=cot(u)\ndu/d@=⑥1\ndy/du=-cosec²(u)\n
 y=sec(u), dy/du=sec(u)tan(u)
+y=sec(u)\ndu/d@=⑥1\ndy/du=sec(u)tan(u)\n
 y=tan(u), dy/du=sec²(u)
+y=tan(u)\ndu/d@=⑥1\ndy/du=sec²(u)\n
 y=x tan α-
 y=|%s sin(%st%s)%s|
 y=|b sin(kt+α)|
@@ -1440,6 +1462,7 @@ zLow
 μ≥tan θ
 π rad
 ω² ≤ g tan α÷r = ⑥0
+∫udv=uv-∫vdu
 ①1②cosh x③
 ①sinh x②cosh x③
 ⑥0 = 0 (mod ⑥1)

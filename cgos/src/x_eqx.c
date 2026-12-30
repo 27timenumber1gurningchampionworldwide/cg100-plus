@@ -3890,21 +3890,24 @@ static bool solve_execute(void)
     res_first = 0;
     m2_free(work_q);
     work_q = m2_new(NULL, 0, false);
-    if(work_q) {                            /* the Working's first row: the question's first given ("Curve y=x³-3x²...") */
+    if(work_q) {                            /* the Working's first row: what was given ("Curve y=x³-3x²..., x=2") */
         cursor_t c = { work_q, 0 };
         int k = 0;                          /* (the first given that is filled in) */
         while(k < form->nf && !fv[k]) k++;
-        if(solve_t == XS_SUVAT || solve_t == XS_TRIANGLE)       /* V210FIND: these name every value given, as the Formula Solver's did */
+        if(k < form->nf)                    /* (V210WORKING: every type names its values, as long as they are two lines or so) */
             for(bool first = true; k < form->nf; k++) {
                 if(!fv[k]) continue;
+                if(!first && work_q->n + (int)strlen(form->f[k].name) + fv[k]->n > 75) { m2_insert_string(&c, ", ..."); break; }
                 if(!first) m2_insert_string(&c, ", ");
                 first = false;
-                m2_insert_string(&c, form->f[k].name);
-                m2_insert_expr(&c, fv[k]);
+                m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name);
+                expr_t *val = m2_copy(fv[k], NULL, 0);
+                if(val && os_extras && m2_lower) shown_letters(val);       /* (k typed as K is k, as the lines have it) */
+                m2_insert_expr(&c, val ? val : fv[k]);
+                m2_free(val);
                 char const *u = unit_of(&form->f[k]);
                 if(u && !strcmp(u, DEG)) m2_insert_string(&c, DEG);
             }
-        else if(k < form->nf) { m2_insert_string(&c, board_fixes() ? fname(&form->f[k]) : form->f[k].name); m2_insert_expr(&c, fv[k]); }
         else m2_insert_string(&c, form->title);
     }
     return true;
@@ -4387,7 +4390,7 @@ static bool run_cmd(char const *cmd)
     cas_keep_ans = true;
     cas_show_paren = which >= X_VANGLE;     /* HOMES2: (1, 2, 3), not braces, in the Working */
     cas_show_lower = which >= X_DIVA && !caps() && which != X_IFORM;    /* ... and its letters as on the Result (w, k; the lines' L, M stay) */
-    cas_work_lower = os_extras && m2_lower && (which == X_SIMULT || de_small());      /* CRITCALCFIX: ... and y small, as it was typed (the others' letters are their own: L, M, dN/dT) */
+    cas_work_lower = os_extras && m2_lower && (which == X_SIMULT || which == X_ISUB || which == X_VPAR || de_small());      /* CRITCALCFIX: ... and y small, as it was typed (the others' letters are their own: L, M, dN/dT) */
     int ang = ev_angle;
     if(which == X_VANGLE) ev_angle = ANGLE_DEG;      /* EDXFIX5: its rows and its Working are in degrees (the command follows Angle) */
     bool ok = which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : which == X_SIMULT ? simult_line(out, &code) : cas_line(cmd, out, &code);

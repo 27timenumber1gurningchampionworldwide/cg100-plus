@@ -134,9 +134,7 @@ cx cas_dsolve(cx f, int xs, int Ys, cx x0, cx y0)
         r = sol && !cas_error && c_n(sol) == 1 ? c_rel(R_EQ, Y, c_arg(sol, 0)) : both;
         cas_error = 0;
         cx const z = x0 ? fix_constant(both, r, Ys, xs, x0, y0, CC) : r;
-        char mk[32];
-        snprintf(mk, sizeof mk, "Make %c the subject", letter(Ys));
-        if(z && r != both) cas_step(mk, 0);
+        if(z && r != both) cas_step("Make it the subject", 0);
         return z;
     }
     /* linear: f = -P Y + Q */

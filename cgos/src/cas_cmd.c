@@ -2726,8 +2726,13 @@ static void set_kind(expr_t *row, int i, int lab)
     size_t const n = strlen(l);
     if(kind == WK_STEP) row->lab = (uint8_t)(n && l[n - 1] == ':' ? lab - 1 : row->n < 250 ? row->n : lab);      /* ("Multiply top and bottom by 2-√3": all of it is the name) */
     if(kind) return;
-    if(work_fact(l)) { row->step = WK_NOTE; return; }
-    if(n > 3 && l[n - 1] == ':' && !strchr(l, '=') && (cas_work_expr(i) || cas_work_txt(i)[0])) { row->step = WK_STEP; row->lab = (uint8_t)(lab - 1); }
+    if(work_fact(l) && l[n - 1] != '=') { row->step = WK_NOTE; return; }        /* ("f(2)=" is maths) */
+    if(n > 3 && l[n - 1] == ':' && !strchr(l, '=') && (cas_work_expr(i) || cas_work_txt(i)[0])) { 
+        /* ("Continuous and the sign changes: a root lies between 1 and 2" is a sentence) */
+        char const *const t = cas_work_txt(i);
+        row->step = cas_work_expr(i) || strpbrk(t, "=\x06\x01<>\x10\x12") ? WK_STEP : WK_NOTE;
+        if(row->step == WK_STEP) row->lab = (uint8_t)(lab - 1);
+    }
 }
 static void render_work_(void)
 {

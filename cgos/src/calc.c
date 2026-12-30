@@ -2169,7 +2169,9 @@ static void fmin_working(entry_t *h, char const *ascii)
     if(!ft || fn_var_used < 0 || fn_var_used > 26) return;
     double xv = mat_of(h->val)->v[0].d, yv = mat_of(h->val)->v[1].d;
     char nm[2] = { fn_var_used == 26 ? 'x' : (char)('A' + fn_var_used), 0 }, t[96], xs[32], ys[32];
-    char const *vn = fn_value_name ? (char[]){ fn_value_name, 0 } : "value";
+    int const small = os_extras && m2_lower ? 32 : 0;       /* V210WORKING: the letters as the line shows them */
+    nm[0] |= (char)small;
+    char const *vn = fn_value_name ? (char[]){ (char)(fn_value_name | small), 0 } : "value";
     if(!cas_here()) return;
     cas_reset();
     cas_work_reset();
