@@ -58,7 +58,7 @@ The subjects' tools are pages, not pop-ups, so they stay as they are.
 | Typing a letter | | +0.8 to +1.7 % |
 
 **Over 2 %:** a whole page and the keyboard's opening, because they draw one row more, and a move among the letters, because they are further apart. No picture or buffer was added; the core is
-1,227,908 bytes, 2.7 KB more than before.
+1,229,412 bytes with `main` merged in, 2.7 KB of it from this job.
 
 ## Item by item
 

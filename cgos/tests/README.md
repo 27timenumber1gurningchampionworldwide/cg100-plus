@@ -82,6 +82,7 @@
 - `nightly-known.txt`: known ones, each with a reason. Mend rather than add.
 - `nightly_kinds.py` has the kinds of question. **A new form or command with an answer of its own needs a kind there**: how to make one, what is typed, what is
   right by SymPy or mpmath, never by CG100+. When the checker can't tell it says so (`Unsure`); a right answer called wrong costs more than a miss.
+- `v210wrongtest.py`: the 62 causes the search found on 29 December 2026 (`night29dec.txt`) and the rest of each class: roots that only touch, |f| against its own -f, small numbers, poles ("Diverges"), inequalities that repeat, domain and range.
 - `nightlytest.py`: the search itself: right answers pass, the same with a changed number are caught in every kind, a simulator that crashes, hangs or lies, the
   workflow's rules, and what was mended.
 
@@ -153,6 +154,8 @@
 - v210findittest.py (V210FINDIT): finding a tool: the topic pages of A-level Maths and Further Maths (every type of question in one topic on every board, every tool opens and BACK
   is its list, lines that fit in six languages), HOME's hint and when it goes, the search with nothing typed or found, Search everywhere from Calculate, the tour's try, the + off, and 188
   words people search with or a specification has (`v210findit_words.txt`: the tool in the first three rows)
+- v210bigsearchtest.py (V210BIGSEARCH): the large panel (src/popup_panel.h pop_large): which lists have it and which keep Casio's, the same box whatever is typed, its outline in every theme,
+  no word past its row in six languages, how many names are cut, what the opening and an arrow cost. Where the search's rows are on the screen: searchlist.py, for every suite that reads them
 - v210practicaltest.py (V210PRACT): the 36 required practicals (cgos/notes/*/RP*.md): all there, listed together, found by number and by what they are about, what was wrong
   once in their science, and that no line of a note begins with a space or a comma
 - v210ocrmathstest.py (V210OCRMATHS): OCR and OCR MEI for A-level Maths: choosing them, their formulae pages against the printed ones, rounding, MEI's
