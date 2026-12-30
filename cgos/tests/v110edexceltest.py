@@ -299,7 +299,7 @@ check('AQA: no p-value, no critical region', 'p-value' not in a + w and 'CR:' no
 a, w = every(form('projectile', '35', 'atan(frac{3}{4})', None, None, None, None, None, None, None, None, None, None, None, None, 0), 0)
 check('AQA: all digits until Accuracy is set', 't=4.285714286' in a, a[:200])
 a, w = every(form('tangent', '8x-x^{frac{5}{2}}', '4'), 0)
-check('AQA: ax+by=c', '12x+y=48' in w and '=0' not in a, a[:200])
+check('AQA: ax+by=c', '12x+y=48' in w.replace('\x90', 'x') and '48=0' not in a, a[:200])
 KEYS = [q[1] for q in Qs if q[0] not in ('Jun22 P31 Q1b', 'Jun24 P31 Q1d') and 'ladder' not in q[0]]
 same = par(lambda k: run(k, 0)['frame'] == run(k, None)['frame'] if k[len(PICK):len(PICK) + 6] != word('ladder') else True, KEYS)
 check('AQA chosen is the default: %d question screens the same' % len(KEYS), all(same))

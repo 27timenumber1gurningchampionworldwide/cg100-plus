@@ -99,7 +99,7 @@ EQ_TYPES = 'HOME 2 '
 
 SCREENS = [  # (name, keys, vanilla, words drawn in order, words not drawn, Working lines in order)
     ('Q10b: "area of the shaded region" opens Area', AREA, False, ['Area Between', 'Curve y=', 'Line:', 'x-axis', 'Line y=', '(for Line: y=)', 'From=', 'To='], ['Missing', 'Through'], []),
-    ('Q10b: Area = pi-2, the lines on the Result', Q10B, False, ['Area=', PI + '-2', 'Line: y = tan(', ' = 1'],
+    ('Q10b: Area = pi-2, the lines on the Result', Q10B, False, ['Area=', PI + '-2', 'Line: y = tan' + SQ + '(', ' = 1'],
      ['ERROR', 'No exact'], []),
     ('Q10b [W]: line, rectangle, identity, integral, limits, area', Q10B + W, False, ['Working: Area'], [], Q10B_LINES),
     ('Q10b: Line: shows Through curve at From and To', Q10B + ' BACK', False, ['Line:', 'Through curve at From and To', '(for Line: y=)'], ['Missing'], []),

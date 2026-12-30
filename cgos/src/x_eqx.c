@@ -5507,6 +5507,7 @@ static void result_layout(void)
         if(!s) continue;
         rl_pool[rl_npool++] = s;
         m2_set_small(s);
+        if(i >= head && fg == EQ_BLUE && !s->step && s->n && !(s->it[s->n - 1].kind == IT_CHAR && s->it[s->n - 1].code == ':')) s->step = WK_NOTE;     /* a remark ("Best fit: R cos(x+a)") is no step: one line */
         wvline_t L[12];
         int n = wv_wrap(s, L, 0, 12, RES_W);
         for(int k = 0; k < n && rl_n < RL_MAX; k++) rl[rl_n++] = (rline_t){ i, 2, wv_line_h(&L[k]), 0, 0, L[k], i < head ? OS_BLACK : fg };

@@ -935,8 +935,9 @@ static void say_exp_trig(cx f, int s)
     cas_work_mark(WK_LINE, 0);
     cas_step("By parts again", 0);
     cas_let(s, 4, nm, (cx[]){ u1, E, cas_diff(u1, s), V });
-    snprintf(t, sizeof t, "I = \x06" "0%s\x06" "1%s\x06" "2I", m2 ? "+" : "-", m3 ? "-" : "+");
-    cas_work_text("", t, (cx[]){ uv, m2 ? c_neg(uv2) : uv2, m3 ? c_neg(kk) : kk }, 3);
+    cx const c3 = m3 ? c_neg(kk) : kk;
+    snprintf(t, sizeof t, c_is(c3, 1) ? "I = \x06" "0%s\x06" "1%sI" : "I = \x06" "0%s\x06" "1%s\x06" "2I", m2 ? "+" : "-", m3 ? "-" : "+");
+    cas_work_text("", t, (cx[]){ uv, m2 ? c_neg(uv2) : uv2, c3 }, c_is(c3, 1) ? 2 : 3);
     cas_work_mark(WK_LINE, 0);
     cas_step("The integral is back: collect I", 0);
     snprintf(t, sizeof t, "\x06" "0I = \x06" "1%s\x06" "2", m2 ? "+" : "-");
@@ -2265,6 +2266,8 @@ static cx area_raw(cx a, int s, cx with)
     }
     return c_free_of(a, s) ? a : cas_subst(a, s, with);
 }
+int cas_work_recip;                     /* V1TRIG: the Working shown with cas_show_recip (cas_line): 1 every row,
+                                           2 the first and last rows with a value only (Show That's tan = sin/cos rows stay) */
 static bool has_tan(cx f)
 {
     if(is_fn(f, F_TAN)) return true;

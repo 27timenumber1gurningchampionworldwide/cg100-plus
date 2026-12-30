@@ -284,9 +284,9 @@ jobs = [
     ('Solve a Question, (1-5x)^7', QX + B7 + ' ' + T('4;') + ' NEXTTAB', W7),
     ('Solve a Question, (2+3x)^-2', QX + B2 + ' ' + T('3;') + ' NEXTTAB', W2),
     ('Calculate, (3+kx)(1-5x)^7', FORM + B7 + ' EXE ' + T('2;1477;3+Kx;') + ' NEXTTAB TOOLS 1',
-     ['Everywayofmaking', '3\xa9525\x90=1575\x90', 'K\x90\xa9(-35\x90)=-35K\x90', '1575-35K=1477', '-35K=-98']),
+     ['Everywayofmaking', '3\xa9525\x90\xe5\xc2=1575\x90', 'k\x90\xa9(-35\x90)=-35k\x90', '1575-35k=1477', '-35k=-98']),
     ('Solve a Question, (3+kx)(1-5x)^7', QK + B7 + ' ' + T('3+Kx;2;1477;') + ' NEXTTAB',
-     ['Coefficientgiven:findtheletter', '3\xa9525\x90=1575\x90', 'K\x90\xa9(-35\x90)=-35K\x90', '1575-35K=1477', '-35K=-98']),
+     ['Coefficientgiven:findtheletter', '3\xa9525\x90\xe5\xc2=1575\x90', 'k\x90\xa9(-35\x90)=-35k\x90', '1575-35k=1477', '-35k=-98']),
     ('Solve a Question, (2+kx)^5, two answers', QK + T('(2+Kx)^5>;;2;720;') + ' NEXTTAB', ['K=-3orK=3']),
     ('Solve a Question, (1+3x)^n', QK + T('(1+3x)^N>;;2;189;') + ' NEXTTAB', ['SoN(N-1)=42', 'TryN=7:']),
 ]

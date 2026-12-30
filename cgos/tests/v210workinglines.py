@@ -80,7 +80,7 @@ def check(cmd, ans, rows):
     for i, (k, end, t) in enumerate(rows):
         s = t.replace(' ', '')
         if re.search(COMMANDS, t): bad.append('a command name: ' + t)
-        for p, w in ((r'[+-][+-]', 'two signs'), (r'(?<![\d.^)¹²³⁴⁵⁶⁷⁸⁹⁰])1[xuv](?![a-z])', '1x'), (r'\^\(1\)(?!÷)', '^1'), (r'[xuv]1(?!\d)', 'x1'), (r'×1(?![\d.])', 'times 1'), (r'(?<![\d.])1×', '1 times'), (r'\(\)', 'nothing'), (r'\?|~', 'a mark')):
+        for p, w in ((r'[+-][+-]', 'two signs'), (r'(?<![\d.^)¹²³⁴⁵⁶⁷⁸⁹⁰])1[xuvI](?![a-z])', '1x'), (r'\^\(1\)(?!÷)', '^1'), (r'[xuv]1(?!\d)', 'x1'), (r'×1(?![\d.])', 'times 1'), (r'(?<![\d.])1×', '1 times'), (r'\(\)', 'nothing'), (r'\?|~', 'a mark')):
             if re.search(p, s) and w != 'x1' and not ('times' in w and name in ('mdet', 'minv', 'solve')) and not (w == '1x' and name in ('binomial', 'mdet', 'minv')): bad.append('%s: %s' % (w, t))
         if k == 1 and not end and (i + 1 == len(rows) or rows[i + 1][0] == 1) and ':' not in t and not re.search(r'[=<>≤≥]', t) and i + 1 == len(rows): bad.append('a step with nothing under it: ' + t)
     # chain

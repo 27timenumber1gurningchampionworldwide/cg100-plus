@@ -23271,3 +23271,4 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: libretto
 One value has no standard\ndeviation: it divides by n-1	Un solo valore non ha dev.\nstandard: si divide per n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(media di %s)² = %s-%s×%s² = %s
+When %s = ⑥0, u = ⑥1. When %s = ⑥2, u = ⑥3.	Se %s = ⑥0, u = ⑥1. Se %s = ⑥2, u = ⑥3.

@@ -178,7 +178,9 @@ void sim_raw_log(int x, int y, int font, char const *str)
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
     forms_saw(str);
     if(!textlog) return;
-    fprintf(stderr, "%s %d %d ", font < 0 && font > -2000 && getenv("SIM_MATHLOG") ? "MATH" : "TEXT", x - OS_X, y - OS_Y);
+    static int ml = -1;
+    if(ml < 0) ml = getenv("SIM_MATHLOG") != NULL;
+    fprintf(stderr, "%s %d %d ", font < 0 && font > -2000 && ml ? "MATH" : "TEXT", x - OS_X, y - OS_Y);
     for(unsigned char const *p = (unsigned char const *)str; *p; p++)
         fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' ? "%c" : "\\x%02x", *p);
     fputc('\n', stderr);

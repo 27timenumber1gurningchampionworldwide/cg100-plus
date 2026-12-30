@@ -146,7 +146,7 @@ static void page_build(char const *s)
     read_on = words && rt_smooth();
     bool lw = m2_lower;
     int lang = lang_cur;
-    wv_flat = true;
+    wv_flat = 1;
     lang_cur = LANG_EN;                     /* (its words are the paper's: measured and drawn as they are) */
     m2_lower = false;                       /* (sin A, not sin a: the documents' capitals) */
     for(; *s; s += strlen(s) + 1, row++) {
@@ -176,7 +176,7 @@ static void page_build(char const *s)
         }
     }
     read_on = false;
-    wv_flat = false;
+    wv_flat = 0;
     m2_lower = lw;
     lang_cur = lang;
 }
@@ -451,7 +451,7 @@ static int row(int y, int n, char const *const *s, int const *x, uint16_t const 
     wvline_t l[6];
     expr_t *e[6];
     int U = 0, D = 0;
-    wv_flat = true;
+    wv_flat = 2;                            /* (the columns' places are for Casio's letters) */
     for(int i = 0; i < n; i++) {
         e[i] = made(s[i], s[i] + strlen(s[i]));
         l[i].e = NULL;
@@ -459,7 +459,6 @@ static int row(int y, int n, char const *const *s, int const *x, uint16_t const 
         if(l[i].up > U) U = l[i].up;
         if(l[i].down > D) D = l[i].down;
     }
-    wv_flat = false;
     /* a value too wide for the column after it (a decimal): that column goes under it */
     int under = 0;
     if(n == 3 && !mid && l[1].e && l[2].e && x[1] + wv_line_w(&l[1]) + 12 > x[2]) under = l[2].up + l[2].down + 1;
@@ -471,6 +470,7 @@ static int row(int y, int n, char const *const *s, int const *x, uint16_t const 
         }
         m2_free(e[i]);
     }
+    wv_flat = 0;
     return U + D + 3 + under;
 }
 

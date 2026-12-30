@@ -127,8 +127,6 @@ static bool definite_ok(cx f, int v, cx lo, cx hi)
 
 /* NOV2FIX2: y = u^n: dy/du, dy/dx put together; 1/sin, 1/cos typed as cosec, sec: ending in those (AQA Jun22 Q15a) */
 static bool diff_recip;                 /* the line typed has cosec(, sec( or cot( */
-int cas_work_recip;                  /* V1TRIG: the Working shown with cas_show_recip (cas_line): 1 every row,
-                                           2 the first and last rows with a value only (Show That's tan = sin/cos rows stay) */
 static bool row_recip(int i)
 {
     if(cas_work_recip != 2) return cas_work_recip == 1;
@@ -298,7 +296,13 @@ static void log_diff(cx a, int v)
         for(int i = 0; i < n; i++) hard += !plain_term(c_arg(a, i), v);
         cas_step("Differentiate term by term", 0);
         if(n > 6) return;
-        for(int i = n - 1; i >= 0; i--) if(hard > more || plain_term(c_arg(a, i), v)) cas_steps_term(c_arg(a, i), v);
+        int lead = n - 1;                   /* 8x - x³ as it is written: a positive term first */
+        while(lead >= 0 && !(c_type(c_arg(a, lead)) == C_MUL ? c_type(c_arg(c_arg(a, lead), 0)) != C_NUM || c_float(c_arg(c_arg(a, lead), 0)) > 0 : 1)) lead--;
+        for(int q = lead < 0 || lead == n - 1 ? n - 1 : n; q >= 0; q--) {
+            int const i = q == n ? lead : q;
+            if(q < n && q == lead && lead != n - 1) continue;
+            if(hard > more || plain_term(c_arg(a, i), v)) cas_steps_term(c_arg(a, i), v);
+        }
         cx const of = cas_steps_of;
         for(int i = n - 1; i >= 0 && hard <= more; i--) if(!plain_term(c_arg(a, i), v)) {
             cas_steps_of = c_arg(a, i);

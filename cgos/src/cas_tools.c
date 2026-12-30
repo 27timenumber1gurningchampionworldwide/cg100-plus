@@ -720,7 +720,7 @@ cx cas_logcombine(cx f)
 {
     cx g = cas_expand(f), other[24], base[6], prod[6];
     int n = c_type(g) == C_ADD ? c_n(g) : 1, no = 0, logs = 0, nb = 0, cnt[6] = { 0 };
-    bool ln_only = true, moved = false;
+    bool ln_only = true, moved = false, power = false;
     cas_log_groups = 0;
     struct { cx t; bool minus; } one[6];
     int nl = 0;
@@ -745,6 +745,7 @@ cx cas_logcombine(cx f)
         }
         if(!c_is(B, 1)) ln_only = false;
         if(!c_is(k, 1)) moved = true;
+        if(!c_is(k, 1) && !c_is(k, -1)) power = true;
         cnt[j]++;
         logs++;
     }
@@ -763,7 +764,7 @@ cx cas_logcombine(cx f)
             k += snprintf(t + k, sizeof t - k, "%s\x06%d", one[i].minus ? "-" : k > 2 ? "+" : "", i);
             less |= one[i].minus;
         }
-        if(moved) {
+        if(power) {
             cas_step("Power law", WR_LOG_POWER);
             cas_work_text("", t, ref, nl);
             cas_work_mark(WK_LINE, 0);

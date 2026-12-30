@@ -316,7 +316,7 @@ static cx sa_root(cx a, int s)
         for(int i = 0; i < c_n(a); i++) { cx r = sa_root(c_arg(a, i), s); if(r) return r; }
     return 0;
 }
-/* "sqrt(1-x^2/2)=(1+u)^(1/2), u=-x^2/2: ~ 1+u/2 = 1-x^2/4" (with the u^2 term when u has an x term) */
+/* "u=-x^2/2", "sqrt(1-x^2/2)=(1+u)^(1/2) ~ 1+u/2 = 1-x^2/4" (with the u^2 term when u has an x term) */
 static void sa_binomial(cx N, int s)
 {
     int e0 = cas_error;
@@ -330,14 +330,15 @@ static void sa_binomial(cx N, int s)
     cx to2 = series_(P, s, 2, false);
     if(!to2 || cas_error) { cas_error = e0; return; }
     char t[100];
-    int n = snprintf(t, sizeof t, "\x06" "0=(1+u)\x04\x06" "1\x03, u=\x06" "2: " APPROX " 1");
+    int n = snprintf(t, sizeof t, "\x06" "0=(1+u)\x04\x06" "1\x03 " APPROX " 1");
     int64_t aa = a < 0 ? -a : a;
     if(aa == 1) n += snprintf(t + n, sizeof t - n, "%s\x01u\x02%d\x03", a < 0 ? "-" : "+", (int)b);
     else n += snprintf(t + n, sizeof t - n, "%s\x01%du\x02%d\x03", a < 0 ? "-" : "+", (int)aa, (int)b);
     if(lin) n += snprintf(t + n, sizeof t - n, "+\x06" "3u\x04" "2\x03");
     snprintf(t + n, sizeof t - n, "=\x06" "4");
     cx k2 = cas_simplify(c_div(c_mul(p, c_sub(p, c_int(1))), c_int(2)));
-    cas_work_text("Expand:", t, (cx[]){ P, p, u, k2, to2 }, 5);
+    cas_work_text("Expand:", "u=\x06" "0", (cx[]){ u }, 1);
+    cas_work_text("", t, (cx[]){ P, p, u, k2, to2 }, 5);
 }
 
 cx cas_smallangle(cx f, int s)

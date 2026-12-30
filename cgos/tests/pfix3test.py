@@ -59,7 +59,7 @@ NR = ['f\'(x)= ((-4)+(6*(x**2)))', 'Each step: new x = x - f(x)/f\'(x)',
       '= (4%s%s+3)%s(6%s%s-4)' % (XN, CU, DIV, XN, SQ)]
 CAS = [  # (name, command, vanilla, must contain, must not contain)
     ('integrate 4x sin 2x, 0 to pi: Casio value, the area 4pi (Q14)', Q14, False,
-     ['= ((-2)*pi)', 'area: Area (crosses at %s/2) = 4%s' % (PI, PI), '(sin((2*x))+((-2)*x*cos((2*x))))', 'Put the limits in', '= ((-2)*pi)'] + AREA14, []),
+     ['= ((-2)*pi)', 'area: Area (crosses at %s/2) = 4%s' % (PI, PI), '(sin((2*x))+((-2)*x*cos((2*x))))', 'F(b)-F(a)= ((-2)*pi)'] + AREA14, []),
     ('integrate 4x sin 2x, + off: the same CAS', Q14, True, ['= ((-2)*pi)'] + AREA14, []),
     ('integrate x^2-1, 0 to 3: crosses at 1, area 22/3', 'integrate(x^(2)-1,x,0,3)', False,
      ['= 6', 'area: Area (crosses at 1) = 22/3', '[F(x)] from 0 to 1 = %s(2)%s(3)' % (NEG, DIV), '[F(x)] from 1 to 3 = (20)%s(3)' % DIV,
@@ -120,10 +120,10 @@ FP = FPF + 'DOWN 1 EXE 3 EXE '
 AREA_TXT = 'Area (crosses at %s/2) = 4%s' % (PI, PI)
 AREA_DEC = 'Area (crosses at 1.570796327) = 12.56637061'
 SCREENS = [  # (name, keys, vanilla, angle, app, words drawn, words not drawn)
-    ('Q14 "area" search, Area: 4pi, the area', TYPED, False, 'deg', None, ['Area=', 'Take out 4', 'By parts: u=' + X], ['ERROR']),     # (the value is maths: the frame holds 4pi)
-    ('Q14 "area" search, Area, FORMAT: decimals', TYPED + 'FORMAT', False, 'deg', None, ['Area=', 'Take out 4'], ['ERROR']),     # (the frame holds 12.56637061)
+    ('Q14 "area" search, Area: 4pi, the area', TYPED, False, 'deg', None, ['Area=', 'By parts: u=4' + X], ['ERROR']),     # (the value is maths: the frame holds 4pi)
+    ('Q14 "area" search, Area, FORMAT: decimals', TYPED + 'FORMAT', False, 'deg', None, ['Area=', 'By parts: u=4' + X], ['ERROR']),     # (the frame holds 12.56637061)
     ('Q14 "area" search, Area, Working: the area lines', TYPED + 'TOOLS EXE ' + D(16), False, 'deg', None,
-     ['Crosses the x-axis at x =', '[F(x)] from 0 to', 'Area = %s + |%s3%s| = 4%s' % (PI, '-', PI, PI)], []),
+     ['Crosses the x-axis at x =', '(F(x),0,(%s)%s(2))=%s' % (PI, DIV, PI), 'Area = %s + |%s3%s| = 4%s' % (PI, '-', PI, PI)], []),
     # NOV1FIX3: the template typed from the Catalog asks for the integral, not the area: no area lines (nov1 Q8)
     ('Q14 integral template: no area line (not asked)', TPL, False, 'deg', None, ['TOOLS: Working'], [AREA_TXT]),
     ('Q14 integral template rad: no area line', TPL, False, 'rad', None, ['TOOLS: Working'], [AREA_TXT]),

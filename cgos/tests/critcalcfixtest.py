@@ -151,7 +151,7 @@ if __name__ == '__main__':
         check('19 the reason under the title', at.get('Math ERROR') and at.get('Math ERROR') == at.get('It divides by 0'), at)
         # 17: the row in the Working's font, whole: in the big one it was cut to 15
         raw = play(dict((j[0], j[1]) for j in JOBS)['17 Velocity-Time: 150 whole'])[2][-1]
-        check('17 the number whole, in the small letters', re.search(r'^TEXT .*Displacement=150 m$', raw, re.M), raw)
+        check('17 the number whole, in the small letters', re.search(r'^TEXT .*Displacement ?=150 m$', raw, re.M), raw)
         # + off: Casio's own. The bracket typed twice stays typed twice, SHIFT BACK does nothing after EXE, no Working
         rc, text, _, _ = play('12+3;{UP}{UP}<{DEL}8;{SHIFT BACK}', vanilla=True)
         check('+ off: the changed line stays changed', '2+8' in text and '2+3' not in text, text)

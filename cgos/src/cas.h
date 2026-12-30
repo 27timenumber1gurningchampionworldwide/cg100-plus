@@ -449,7 +449,7 @@ bool cas_here(void);
    cas_show_index forces it for one call, cas_index_on (set by settings.c) says whether the setting is on */
 extern bool cas_show_index;
 extern bool (*cas_index_on)(void);
-extern int cas_work_recip;                   /* (cas_cmd.c) the Working's rows so: 1 every row, 2 cas_line's choice */
+extern int cas_work_recip;                   /* (cas_int.c) the Working's rows so: 1 every row, 2 cas_line's choice */
 extern bool cas_show_recip;                  /* V1TRIG: sin, cos powers shown as sec, cosec, tan, cot (1/cos²x is sec(x)²) */
 extern bool cas_show_kfirst;                 /* NOV1FIX3: the next sum shown has its constant first */
 bool cas_expr_decimal(struct expr const *in, struct expr *out);   /* UX4: FORMAT: any symbolic answer's numbers as decimals */

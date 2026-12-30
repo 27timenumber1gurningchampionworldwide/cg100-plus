@@ -9,13 +9,21 @@ SIGNS = [('\x90', 'x'), ('\x87', '-'), ('\x99', '-'), ('\xb9', '/'), ('\xf7', '/
 @functools.lru_cache(20000)
 def plain(s):
     s = re.sub(r'\\x([0-9a-f]{2})', lambda m: chr(int(m.group(1), 16)), s)
+    s = re.sub(r'\b([Hu])\((\d)\)', r'\1\2', s.replace('\u207b\xb9', '\xe5\xca'))              # (a small 0 under H)
     for a, b in SIGNS: s = s.replace(a, b)
     s = re.sub(r'Working: ([\w(),.]+)', lambda m: VERB.get(m.group(1), m.group(1)), s)
     s = s.replace(' ', '').replace('\xe5\xca', '\u207b\xb9').replace('\xe5Q', '\u03a3')
-    s = re.sub(r'\^\(?(-?\d+)\)?(?![\w.])', lambda m: ''.join('\u207b' if c == '-' else '\u2070\xb9\xb2\xb3\u2074\u2075\u2076\u2077\u2078\u2079'[int(c)] for c in m.group(1)), s)     # 5^(2) is 5²
+    s = re.sub(r'\^(?:\((-?\d+)\)|(-?\d+)(?![\w.)]))', lambda m: ''.join('\u207b' if c == '-' else '\u2070\xb9\xb2\xb3\u2074\u2075\u2076\u2077\u2078\u2079'[int(c)] for c in m.group(1) or m.group(2)), s)     # 5^(2) is 5²
     s = re.sub(r'\^\(([\w+-]+)\)', r'^\1', s)
     s = re.sub(r'\u221a\(([\w.]+)\)', '\u221a\\1', s)
-    s = re.sub(r'\b([Hu])\((\d)\)', r'\1\2', s)              # (a small 0 under H)
+    k = 0
+    while True:                                                   # sin(x)² is drawn sin²(x)
+        m = re.compile(r'(sinh?|cosh?|tanh?|sech?|cosech?|coth?)\(').search(s, k)
+        if not m: break
+        k, d = m.end(), 1
+        while k < len(s) and d: d += (s[k] == '(') - (s[k] == ')'); k += 1
+        if k < len(s) and s[k] in '\xb2\xb3\u2074\u2075\u2076\u2077\u2078\u2079': s = s[:m.end() - 1] + s[k] + s[m.end() - 1:k] + s[k + 1:]
+        k = m.end()
     return re.sub(r'\(([\w\xb2\xb3]+)\)/\(([\w\xb2\xb3]+)\)', r'\1/\2', s)
 class Said(str):
     def __contains__(self, w): return str.__contains__(self, w) or (len(w) > 1 and plain(w) in plain(str(self)))

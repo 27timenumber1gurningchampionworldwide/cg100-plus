@@ -122,7 +122,7 @@ SCREENS = [  # (name, keys, words drawn in order, words not drawn, Working lines
     ('They never meet (e^x = -1): said plainly', NEVER, ['Math ERROR', 'They never meet after From'], ['Area='], []),
     ('Sloped line (x², y=2x) [W]: Area = integral of (2x - x²), 4/3', SLOPE + W, ['Working: Area'], ['ERROR'],
      ['Area = ((2' + X + '-' + X + SQ + '),0,2)', '= [' + X + SQ + '-(' + X + CU + ')' + FR + '(3)] from 0 to 2', '= (4-(8)' + FR + '(3)) - 0', 'Area = (4)' + FR + '(3)']),
-    ('nov3 Q10b: Area = pi-2', Q10B, ['Area=', PI + '-2', 'Line: y = tan('], ['ERROR', 'No exact'], []),
+    ('nov3 Q10b: Area = pi-2', Q10B, ['Area=', PI + '-2', 'Line: y = tan' + SQ + '('], ['ERROR', 'No exact'], []),
     ('nov3 Q10b [W]: line, rectangle, identity, area', Q10B + W, ['Working: Area'], [], Q10B_LINES),
     ('nov2 Q14b: Area = 32ln 2 - 33/2', Q14B, ['Area=', '32ln(2)-(33)' + FR + '(2)', 'By parts: u=ln('], ['(' + NEG], []),
     ('nov2 Q14b [W]: below the x-axis', Q14B + W, [], [], ['By parts: u=ln(' + X + ')', 'Negative: the region is below the x-axis, so Area=32ln(2)-(33)' + FR + '(2)']),

@@ -93,11 +93,11 @@ CAS = [  # (name, command, angle, vanilla, must contain, must not contain)
      ['Integrate: U-ln(', ')+c', 'Back in x: e^(%s)-ln(e^(%s)+1)+1+c' % (X, X), ' = e^(%s)-ln(e^(%s)+1)+k, where k=c+1' % (X, X)], ['goes into C']),
     ('intsub between limits: no c', 'intsub(e^(2x)/(e^(x)+1),U=(e^(x)+1),0,1)', 'deg', False, ['Integrate: (U+((-1)*log(Abs(U))))'], ['+c']),
     ('intparts: + c', 'intparts(xe^(x))', 'deg', False, ['Integral: ', '+c'], []),
-    ('integrate 4x sin 2x: Take out 4, + c (AQA 7357/1 Jun25 Q14)', 'integrate(4xsin(2x))', 'deg', False,
-     [' Take out 4: ', ' = \x872%scos(2%s)+sin(2%s)+c' % (X, X, X), 'By parts: u= x'], []),
-    ('integrate 4x sin 2x from 0 to pi: Take out 4, no c', 'integrate(4xsin(2x),x,0,pi)', 'rad', False, [' Take out 4: ', 'Put the limits in', '= ((-2)*pi)'], ['+c']),
+    ('integrate 4x sin 2x: u = 4x, + c (AQA 7357/1 Jun25 Q14)', 'integrate(4xsin(2x))', 'deg', False,
+     ['u=4' + X + ', dv/dx=sin(2', ' = \x872%scos(2%s)+sin(2%s)+c' % (X, X, X)], []),
+    ('integrate 4x sin 2x from 0 to pi: u = 4x, no c', 'integrate(4xsin(2x),x,0,pi)', 'rad', False, ['u=4' + X + ', dv/dx=sin(2', 'F(b)-F(a)= ((-2)*pi)', '= ((-2)*pi)'], ['+c']),
     ('integrate x^2: + c', 'integrate(x^(2))', 'deg', False, ['Add 1 to the power, divide by the new power', ' = (%s%s)/(3)+c' % (X, '\xe5\xc3')], []),
-    ('integrate between limits: no c', 'integrate(x^(2),x,0,1)', 'deg', False, ['Put the limits in'], ['+c']),
+    ('integrate between limits: no c', 'integrate(x^(2),x,0,1)', 'deg', False, ['F(b)-F(a)= (1/3)'], ['+c']),
 ]
 def norm(s):            # the fraction bar as cas_work_row_text writes it
     return s.replace('\xa9', '*')

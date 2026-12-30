@@ -477,7 +477,7 @@ static box_t accent(item_t const *it, int s, int look)
 static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
 {
     box_t o = { 0, 0, 0 };
-    int x = 0, was = NONE, bars = 0;
+    int x = 0, was = NONE, bars = 0, bar = 0;
     bool integral = false, words = false;
     int *const mark = marks;
     marks = NULL;
@@ -585,6 +585,7 @@ static box_t put(expr_t const *e, int a, int b, int s, int look, bool low)
             cl = class_of(c);
             if(c == ' ' && (was == PUNCT || was == OP || name_next(e, i, b, s >= SS))) { if(mark) mark[from] = x; continue; }
             if(c == '|' && bars == 1) { before = part(s, 167); rule(s, 1, -part(s, 740), 1, part(s, 980)); n = (box_t){ 3 + before, part(s, 740), part(s, 240) }; break; }
+            if(c == '|' && !(bars & 1)) cl = bar++ & 1 ? CLOSE : OPEN;      /* |-3|: its minus is a sign */
             if(cl == BIN && (was == NONE || was == BIN || was == REL || was == OPEN || was == PUNCT || was == OP || i == b)) cl = ORD;     /* a sign, not a sum */
             n = letter((uint16_t)c, look == L_BOLD && !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == 0x90 || (c >= 0xE640 && c < 0xE659)) ? L_UP : look, s, 0, &over);
             flat = true;

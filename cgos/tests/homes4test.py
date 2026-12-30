@@ -14,7 +14,7 @@ PNGs in tests/homes4_frames/), the text drawn (SIM_TEXTLOG) for labels, hints
 and errors, no [ ] { } or command name on any of them, and behaviours (FORMAT
 twice, BACK, fields kept, OK pastes, extras off = Casio's menus).
     python3 tests/homes4test.py [-v] [--update]"""
-import hashlib, os, subprocess, sys
+import hashlib, os, re, subprocess, sys
 from said import Said, no_grid
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__)))

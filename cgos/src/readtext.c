@@ -23,6 +23,7 @@ void rt_page(void)
     int const s = rt_size();
     smooth = s == RT_SMALL ? PART_QUIET(rfs) : s == RT_LARGE ? PART_QUIET(rfl) : PART_QUIET(rfn);
 }
+void rt_casio(void) { smooth = false; }
 void rt_at_most(int s) { most = (uint8_t)s; rt_page(); }
 bool rt_smooth(void) { return smooth; }
 int rt_high(void) { return smooth ? high[rt_size()] : 20; }

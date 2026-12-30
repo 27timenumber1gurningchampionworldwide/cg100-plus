@@ -1485,3 +1485,10 @@ zLow
 ⑥0tan²α-⑥1tan α+⑥2 = 0
 ⑥0×⑥1 cos α = ⑥2
 ⑥3×cos %s×⑥4
+tan²(⑥0) = sec²(⑥0) - 1
+cot²(⑥0) = cosec²(⑥0) - 1
+sin 2u = 2 sin u cos u = ⑥0
+sinh 2u = 2 sinh u cosh u = ⑥0
+Write the top with
+Rectangles
+ from

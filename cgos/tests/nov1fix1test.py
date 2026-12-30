@@ -63,7 +63,7 @@ J23Q15A = '1 ' + S('stationary point') + ' EXE XTT SQUARE PLUS 2 ALPHA MINUS POW
 
 CASES = [
  # (name, keys, [must show, in this order on the last screen], [must not show])
- ('Jun24 Q5 Trig Solve: x=90, 270', J24Q5, ['x=', '90', '270', 'In one function: sin(x)'], []),
+ ('Jun24 Q5 Trig Solve: x=90, 270', J24Q5, ['x=', '90', '270', 'In one function: sin²(x)'], []),
  ('Jun24 Q6 chain: the answer and the grey row', J24Q6, ['7(3x²+5)(x³+5x)⁶', 'TOOLS: Working'], ['EXE: Working']),
  ('Jun24 Q6 chain [W]: Chain rule', J24Q6 + W, ['Working: diff', 'Chain rule: u=x', 'Multiply, and put u back'], []),
  ('Jun24 Q13a factorthm: the answer and the grey row', J24Q13A, ['Factor', 'TOOLS: Working'], []),

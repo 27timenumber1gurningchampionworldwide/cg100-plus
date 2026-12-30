@@ -1,10 +1,10 @@
-trig first page ed83a2f39cb4
-trig down 3 b48fc2fa0492
-trig page 2 32673ef3e7bb
-trig end a05e86c23565
-geometric series aadaa1fccf2c
-energy (rows carried on) 3bcb72e22ae1
-moments in g fe282db1e4c6
-statpts 5e7c3fda875e
-sumseries 75578d4c314c
+trig first page 06f3b7932f73
+trig down 3 f71ff3a32a8e
+trig page 2 42b662f9dd2d
+trig end af3657544077
+geometric series 3fc25bb6b087
+energy (rows carried on) 0c651d1f672f
+moments in g ef144dc12b15
+statpts 653cf5b0aa8d
+sumseries bd5a49c98c99
 rform in decimals: the number first c1a610b6914f
