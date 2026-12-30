@@ -2053,6 +2053,7 @@ A-level Maths is damaged:\n%s	A-level Maths: ficheiro danificado\n%s
 Add them up	Somá-los
 Both forms have the same value for every x. The new one can be integrated term by term	As duas formas valem o mesmo para todo o x. A nova integra-se termo a termo
 Both sides are divided by the same number (not 0), so each value of the angle is divided by it too	Os dois lados dividem-se pelo mesmo número (não 0), por isso cada valor do ângulo também
+By parts	Por partes
 By parts again	De novo por partes
 By parts twice gives the same integral again. Called I, it is found like the unknown in an equation	Duas vezes por partes dá o mesmo integral. Chamado I, acha-se como a incógnita de uma equação
 Close to the value, but not at it, the common factor is not 0. So it can be cancelled there	Perto do valor, mas não nele, o fator comum não é 0. Por isso pode simplificar-se
@@ -2089,6 +2090,7 @@ Put u back	Repor u
 Put w back	Repor w
 Put ⑥1 = ⑥0 in	Substituir ⑥1 = ⑥0
 Repair it with Casio Unlocked	Repare-o com o Casio Unlocked
+So	Logo
 Solve (complex)	Resolver (complexos)
 Split it up	Separar
 Split the angle	Separar o ângulo

@@ -2570,7 +2570,14 @@ static void put_taught_of(cursor_t *c, int i, char const *t)
     put_taught_(c, i, t);
     cas_show_asis = a0;
 }
-static void put_taught(cursor_t *c, int i) { put_taught_of(c, i, TR(cas_work_txt(i))); }       /* (V200LANGTEXT: the marks and their values stay in it) */
+static void put_taught(cursor_t *c, int i)
+{
+    char const *s = cas_work_txt(i), *t = TR(s);            /* (V200LANGTEXT: the marks and their values stay in it) */
+    uint8_t const lang = lang_cur;
+    if(t != s && strcmp(t, s)) lang_cur = 0;                /* (translated once: the Dutch "of" is an English word too) */
+    put_taught_of(c, i, t);
+    lang_cur = lang;
+}
 static void put_taught_(cursor_t *c, int i, char const *t)
 {
     char run[100];

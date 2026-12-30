@@ -2038,6 +2038,7 @@ A-level Maths is damaged:\n%s	A-level Maths : fichier endommagé\n%s
 Add them up	Les additionner
 Both forms have the same value for every x. The new one can be integrated term by term	Les deux formes ont la même valeur pour tout x. La nouvelle s'intègre terme à terme
 Both sides are divided by the same number (not 0), so each value of the angle is divided by it too	On divise les deux membres par le même nombre (non nul), donc chaque valeur de l'angle aussi
+By parts	Par parties
 By parts again	Encore par parties
 By parts twice gives the same integral again. Called I, it is found like the unknown in an equation	Deux fois par parties redonne la même intégrale. Appelée I, on la trouve comme une inconnue
 Close to the value, but not at it, the common factor is not 0. So it can be cancelled there	Près de la valeur, mais pas en elle, le facteur commun n'est pas 0. On peut donc simplifier
@@ -2074,6 +2075,7 @@ Put u back	Remettre u
 Put w back	Remettre w
 Put ⑥1 = ⑥0 in	Remplacer ⑥1 = ⑥0
 Repair it with Casio Unlocked	Réparez-le avec Casio Unlocked
+So	Donc
 Solve (complex)	Résoudre (complexes)
 Split it up	Séparer
 Split the angle	Séparer l'angle

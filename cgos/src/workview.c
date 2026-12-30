@@ -77,6 +77,7 @@ static bool mark_words(expr_t *e)
         if(n == 2 && i && *t == 'a' && t[1] == 't' && e->it[i - 1].kind == IT_FRAC) { i = k; continue; }       /* ½at² */
         bool word = n > 1 && !(n < 24 && maths_letters(t, n)) && !(n < 4 && at(e, k) == '(' && memcmp(t, "of", 2));
         if((n == 2 && !memcmp(t, "SD", 2)) || (n == 3 && !memcmp(t, "IQR", 3))) word = true;
+        if(n == 3 && lang_cur && !memcmp(t, "min", 3) && at(e, k) == ' ' && letter(at(e, k + 1))) word = true;       /* (Dutch: minus) */
         if(n == 2 && t[1] >= 'A' && t[1] <= 'Z' && *t >= 'a') word = false;                                       /* dN, iS */
         if(n == 2 && t[1] == 'e' && *t < 'a' && k < e->n && e->it[k].kind == IT_POW) word = false;              /* Be²ˣ */
         if(word && n == 2 && !lang_cur && t[1] >= 'a') {            /* mu², 2gh, mj: two letters are a product, but for these */
@@ -87,6 +88,11 @@ static bool mark_words(expr_t *e)
         if(n == 1 && (*t == 'a' || *t == 'A') && at(e, k) == ' ' && letter(at(e, k + 1)) && letter(at(e, k + 2)) && (!i || at(e, i - 1) == ' ') && at(e, k + 1) >= 'a') word = true;      /* a number */
         if(n == 1 && *t == 'a' && i > 1 && at(e, i - 1) == ' ' && (at(e, i - 2) == ':' || (e->it[i - 2].up && letter(at(e, i - 2)))) && at(e, k) == ' ' && at(e, k + 1) >= '0' && at(e, k + 1) <= '9') word = true;      /* a 10% chance */
         if(n == 1 && lang_cur && i > 1 && at(e, i - 1) == ' ' && e->it[i - 2].up && at(e, k) == ' ' && letter(at(e, k + 1)) && letter(at(e, k + 2))) word = true;
+        /* "x = 2 o x = 3", "um deles é 0": a word of one letter, with no sign beside it */
+        if(n == 1 && lang_cur && i > 1 && at(e, i - 1) == ' ' && at(e, k) == ' ' && k + 1 < e->n && (at(e, i) > 0xE600 || strchr("oeya", *t))) {
+            int const p = at(e, i - 2), q = at(e, k + 1);
+            word = !(p && p < 0x80 && strchr("=+-<>*/(,", p)) && p != 0x99 && p != 0x87 && !(q && q < 0x80 && strchr("=+-<>*/),", q)) && q != 0x99 && q != 0x87;
+        }
         if(word) {
             any = true;
             for(int j = i; j < k; j++) e->it[j].up = 1;
@@ -735,8 +741,11 @@ static size_ run(expr_t const *e, int i0, int i1, int x, int L, uint16_t fg, boo
         }
         if(nb) {
             buf[nb] = 0;
+            uint8_t const lang = lang_cur;
+            lang_cur = 0;                   /* (the row is in the language already: Dutch "of" isn't English "of") */
             if(draw) rt_text(FR_X + x + s.w, FR_Y + L, fg, buf, bold);
             s.w += rt_width(buf, bold);
+            lang_cur = lang;
             i = k;
             continue;
         }
@@ -1549,21 +1558,25 @@ static void lay_out_(expr_t **row, int nrow, int first)
 static int page_last(int y, bool *cut, bool *more)
 {
     int i = read_line(&v.pg, v.top);
+    bool split = false;
     *cut = *more = false;
     for(; i < v.n; i++) {
         wvline_t const *l = &v.L[i];
         int const h = high(i);
         if(i > v.top) {
             /* (a small fraction is a dot deeper than it measures; the answer has its shade) */
-            if(y + l->up + l->down + (ts < 0 ? 0 : l->kind == LN_ANS ? 3 : 1) > FR_H) {
+            if(y + l->up + l->down + (ts < 0 ? 0 : l->kind == LN_ANS ? 3 : 2) > FR_H) {
                 *more = true;
                 *cut = y < FR_H && (l->kind == LN_NAME || l->kind == LN_TEXT);
                 for(int k = l->i0; k < l->i1; k++) if(l->e->it[k].kind != IT_CHAR) *cut = false;
             }
             /* a name stands with what it is the name of, a table's first row with its last */
             if(l->kind == LN_NAME || (l->kind == LN_LET && !l->rule)) {
-                int k = i, room = h;
-                while(k + 1 < v.n && (v.L[k].kind == LN_NAME ? k == i && v.L[k + 1].kind != LN_NAME : v.L[k].kind == LN_LET && !v.L[k].rule)) { k++; room += high(k); }
+                int k = i, room = h, one = 0;
+                while(k + 1 < v.n && (v.L[k].kind == LN_NAME ? k == i && v.L[k + 1].kind != LN_NAME : v.L[k].kind == LN_LET && !v.L[k].rule)) { k++; room += high(k); if(!one && v.L[k].kind == LN_LET) one = room; }
+                /* (large letters: half a page left empty is worse than a table's first row alone) */
+                if(one && FR_H - y > 70 && y + one + 2 < FR_H) split = true;
+                if(split) k = i;
                 if(k > i && y + room - high(k) + v.L[k].up + v.L[k].down > FR_H) { *more = true; *cut = false; }
             }
             if(*more) break;
@@ -1682,6 +1695,7 @@ static int said_again(expr_t const *a, expr_t const *b)
     m2_to_linear(&tail, t, sizeof t);
     return strcmp(s, t) ? -1 : from;
 }
+#define WORK_ROOM 40000     /* bytes: a long one takes 30000 at most, its rows' copies with it */
 void working_view(expr_t const *q, expr_t *const *work, int nwork)
 {
     char title[48];
@@ -1690,8 +1704,13 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     memset(&v, 0, sizeof v);
     v.notes = working_notes;
     working_notes = false;
-    /* the rows: the verb, the question, the Working's: copies, for they are changed */
+    /* the rows: the verb, the question, the Working's: copies, for they are changed. What they and their drawing take is asked for first, and held
+       while the letters come from their part: nothing later on finds the heap full */
     int const nrow = nwork + 2;
+    void *room = malloc(WORK_ROOM + (size_t)nrow * 512);
+    if(!room) { popup_message("Not enough memory", NULL, NULL); return; }
+    letters_on();
+    free(room);
     expr_t **row = calloc((size_t)nrow, sizeof *row);
     v.max = 6 * nrow + 40;
     v.L = malloc((size_t)v.max * sizeof *v.L);

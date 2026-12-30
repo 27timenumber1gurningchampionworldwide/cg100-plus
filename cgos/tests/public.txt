@@ -322,9 +322,11 @@ v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
-v210whytest 979 47 7
-v210workingtest 47 0 1
+v210whytest 1207 47 10
+v210workinglines 225 0 14
+v210workingtest 47 0 2
 v210worksweep 675 0 13
+v210workviewtest 21 14 5 image
 v210wrongtest 194 0 8
 vartest 122 31 31 image
 wa1test 614 0 59
