@@ -65,6 +65,8 @@ Dyna Graph, Conic Graphs, Geometry, Financial, Statistics, Distribution, Recursi
 
 In **Recursion → TOOLS → Find Formula**, enter each term with **EXE**. Select **Execute** or press **EXE** on the blank row to solve. Switching to **Result** saves the term being entered and solves immediately. Use the arrows to select a term, then press **OK** to edit it, type to replace it or press **DEL** to remove it. **BACK** from the answer returns to the list. For example, 1, 4, 9, 16 gives u(n) = n² and predicts 25. The first term is u(1). A finite list can fit more than one rule.
 
+Scroll down on **Result** for the working. Enter fractions with the fraction or division key to keep rational values exact within the calculator's limits. The finder checks arithmetic and geometric progressions, triangular numbers, factorials, reciprocals, Fibonacci-type and first-order linear recurrences, polynomials through degree five and repeating blocks of up to 64 terms. A repeating block needs two complete cycles. Fourth and fifth powers need at least six and seven terms respectively for general polynomial fitting.
+
 ### Python
 
 MicroPython 1.29, with files, statistics, fractions, json and more. Scripts written for Casio's Python still run. [What it can do](docs/PYTHON.md).
