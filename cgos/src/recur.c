@@ -897,6 +897,62 @@ static void show_differences(seq_num const *a, int n, int degree, seq_num leadin
     }
 }
 
+/* Estimate integer exponents from magnitudes, then verify signs and every
+   supplied term. A log estimate alone is never a match. */
+static int rule_exponent(double base, double result)
+{
+    if(!base || !result || fabs(base) == 1) return 0;
+    double p = round(log(fabs(result))/log(fabs(base)));
+    return fabs(p) >= 2 && fabs(p) <= 1000000 ? (int)p : 0;
+}
+
+static seq_num rule_power(seq_num base, int p)
+{
+    if(p < 0) {
+        if(!base.d) return (seq_num){ NAN, 0, 0 };
+        base = ratio_term(integer_term(1), base);
+        p = -p;
+    }
+    seq_num v = integer_term(1);
+    while(p) {
+        if(p & 1) v = times_term(v, base);
+        p >>= 1;
+        if(p) base = times_term(base, base);
+        if(!isfinite(v.d) || !isfinite(base.d)) return (seq_num){ NAN, 0, 0 };
+    }
+    return v;
+}
+
+static int power_match(seq_num const *a, int n, bool repeated)
+{
+    if(n < 3 || !a[0].d) return 0;
+    int p = repeated ? rule_exponent(a[0].d, a[1].d)
+                     : rule_exponent(2, a[1].d/a[0].d);
+    if(!p) return 0;
+    for(int i = 1; i < n; i++) {
+        seq_num v = repeated ? rule_power(a[i-1], p)
+                             : times_term(a[0], rule_power(integer_term(i+1), p));
+        if(!v.d || !same_term(v, a[i])) return 0;
+    }
+    return p;
+}
+
+/* Solve two independent equations for u(n)=A u(n-1)+B u(n-2).
+   Require at least one further term to confirm the prediction. */
+static bool second_order(seq_num const *a, int n, seq_num *x, seq_num *y)
+{
+    if(n < 5) return false;
+    seq_num det = minus_term(times_term(a[1], a[1]), times_term(a[0], a[2]));
+    if(!det.d || !isfinite(det.d)) return false;
+    *x = ratio_term(minus_term(times_term(a[2], a[1]), times_term(a[0], a[3])), det);
+    *y = ratio_term(minus_term(times_term(a[1], a[3]), times_term(a[2], a[2])), det);
+    if(!x->q || !y->q || !y->d) return false;
+    for(int i = 2; i < n; i++)
+        if(!same_term(a[i], plus_term(times_term(*x, a[i-1]), times_term(*y, a[i-2])))) return false;
+    return true;
+}
+
+
 static void rule_solve(seq_num const *a, int n)
 {
     char expr[208] = "", buf[240], v[32];
@@ -927,7 +983,11 @@ static void rule_solve(seq_num const *a, int n)
         if(i == n) { period = p; break; }
     }
     char const *kind = NULL;
-    int seeds = 0;
+    int seeds = 0, power = 0;
+    bool repeated = false, product = n >= 4, second = false;
+    seq_num cx = zero, cy = zero;
+    for(int i = 2; product && i < n; i++)
+        product = same_term(a[i], times_term(a[i-1], a[i-2]));
     bool polynomial = false;
     if(degree == 0 || degree == 1) polynomial = true;
     else if(geometric) {
@@ -958,6 +1018,20 @@ static void rule_solve(seq_num const *a, int n)
         snprintf(expr, sizeof expr, "u(n-%d)", period);
         next = a[n-period];
     }
+    else if((power = power_match(a, n, true)) != 0) {
+        repeated = true;
+        seeds = 1;
+        kind = power == 2 ? "Repeated squaring" : "Repeated power";
+        snprintf(expr, sizeof expr, "u(n-1)^%d", power);
+        next = rule_power(last, power);
+    }
+    else if((degree < 0 || degree > 1) && (power = power_match(a, n, false)) != 0 &&
+            (power < 0 || degree != power)) {
+        kind = "Power sequence";
+        snprintf(buf, sizeof buf, "n^%d", power);
+        rule_term(expr, sizeof expr, first, buf);
+        next = times_term(first, rule_power(integer_term(n+1), power));
+    }
     else if(fib || affine) {
         kind = fib ? "Fibonacci type" : "Recurrence";
         seeds = fib ? 2 : 1;
@@ -972,8 +1046,23 @@ static void rule_solve(seq_num const *a, int n)
             next = plus_term(times_term(m, last), b);
         }
     }
+    else if(product) {
+        kind = "Product recurrence";
+        seeds = 2;
+        strcpy(expr, "u(n-1) x u(n-2)");
+        next = times_term(last, a[n-2]);
+    }
+    else if((degree < 0 || degree > 2) && second_order(a, n, &cx, &cy)) {
+        kind = "Second order";
+        seeds = 2;
+        second = true;
+        rule_term(expr, sizeof expr, cx, "u(n-1)");
+        rule_term(expr, sizeof expr, cy, "u(n-2)");
+        next = plus_term(times_term(cx, last), times_term(cy, a[n-2]));
+    }
     else polynomial = degree >= 0;
     if(polynomial) {
+        power = 0;
         static char const *const names[] = {"Constant", "Arithmetic", "Quadratic", "Cubic", "Quartic", "Quintic"};
         static char const *const vars[] = {"", "n", "n^2", "n^3", "n^4", "n^5"};
         kind = triangular ? "Triangular" : names[degree];
@@ -981,7 +1070,7 @@ static void rule_solve(seq_num const *a, int n)
         if(!*expr) strcpy(expr, "0");
         next = poly_at(coef, degree, n+1);
     }
-    if(!kind || !isfinite(next.d)) {
+    if(!kind || (!power && !isfinite(next.d))) {
         rule_add("No simple rule found");
         rule_add("Check the terms or try");
         rule_add("a different sequence.");
@@ -993,7 +1082,8 @@ static void rule_solve(seq_num const *a, int n)
     rule_add(buf);
     for(int i = 0; i < seeds; i++) rule_value(i ? "u(2) = " : "u(1) = ", a[i]);
     snprintf(buf, sizeof buf, "Next: u(%d) = ", n+1);
-    rule_value(buf, next);
+    if(power && (!isfinite(next.d) || !next.d || fabs(next.d) >= 1e100)) rule_add("Next: out of range");
+    else rule_value(buf, next);
     rule_add("Working");
     if(polynomial) {
         if(!degree) rule_add("Every term is the same.");
@@ -1019,7 +1109,32 @@ static void rule_solve(seq_num const *a, int n)
         snprintf(buf, sizeof buf, "Next matches term %d.", n%period+1);
         rule_add(buf);
     }
+    else if(repeated) {
+        if(power == 2) strcpy(buf, "Square each term.");
+        else if(power == 3) strcpy(buf, "Cube each term.");
+        else snprintf(buf, sizeof buf, "Raise each term to %d.", power);
+        rule_add(buf);
+        for(int j = 1; j < n && j <= 3; j++) {
+            seq_text(a[j-1], v, sizeof v);
+            snprintf(buf, sizeof buf, "(%s)^%d = ", v, power);
+            rule_value(buf, a[j]);
+        }
+        seq_text(first, v, sizeof v);
+        rule_add("Equivalent nth term");
+        snprintf(buf, sizeof buf, "u(n) = (%s)^((%d)^(n-1))", v, power);
+        rule_add(buf);
+    }
+    else if(power) {
+        snprintf(buf, sizeof buf, "Raise the index to %d.", power);
+        rule_add(buf);
+        rule_value("Multiply by ", first);
+    }
     else if(fib) rule_add("Add the last two terms.");
+    else if(product) rule_add("Multiply the last two terms.");
+    else if(second) {
+        rule_value("Previous term times ", cx);
+        rule_value("Plus term before times ", cy);
+    }
     else {
         rule_value("Ratio of differences = ", m);
         rule_value("Second - ratio x first = ", b);
@@ -1121,11 +1236,22 @@ static bool finder_math(char const *s, int y, int height, uint16_t ink)
             }
             else while(s < end) m2_insert_char(&c, *s++);
         }
-        else if(!strncmp(s, "^(n-1)", 6)) { m2_insert_pow(&c, "n-1"); s += 6; }
-        else if(*s == '^' && (s[1] >= '2' && s[1] <= '5')) {
-            char power[] = { s[1], 0 };
-            m2_insert_pow(&c, power);
+        else if(!strncmp(s, "^((", 3) && strstr(s, ")^(n-1))")) {
             s += 2;
+            m2_insert_pow(&c, NULL);
+            while(*s != ')') m2_insert_char(&c, *s++);
+            m2_insert_char(&c, ')');
+            m2_insert_pow(&c, "n-1");
+            m2_right(&c);
+            s += 8;
+        }
+        else if(!strncmp(s, "^(n-1)", 6)) { m2_insert_pow(&c, "n-1"); s += 6; }
+        else if(*s == '^' && (s[1] == '-' || (s[1] >= '0' && s[1] <= '9'))) {
+            s++;
+            m2_insert_pow(&c, NULL);
+            if(*s == '-') { m2_insert_char(&c, 0x87); s++; }
+            while(*s >= '0' && *s <= '9') m2_insert_char(&c, *s++);
+            m2_right(&c);
         }
         else {
             if(*s != ' ') m2_insert_char(&c, *s == 'x' ? 0xa9 : (unsigned char)*s);
@@ -1153,7 +1279,7 @@ static bool finder_answer(seq_num const *terms, int n)
     int top = 0, height[32], end = rule_count, tail = 0;
     for(int i = 0; i < rule_count; i++) {
         char const *line = rule_lines[i];
-        height[i] = strstr(line, "u(") && strchr(line, '/') ? 48 : 28;
+        height[i] = strstr(line, "u(") && (strchr(line, '/') || strstr(line, "^((")) ? 48 : 28;
 #ifdef M2_HOST
         if(getenv("SIM_TEXTLOG")) fprintf(stderr, "RULE %s\n", line);
 #endif
